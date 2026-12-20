@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Logs / scratch
+*.log
+tmp/
+# Run records (harness/run_record.py): local, never committed
+runs/
+
+# Dependencies / build output
+node_modules/
+dist/
+coverage/
+coverage.xml
+.coverage
+.venv/
+__pycache__/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Local, per-machine Claude Code config
+.claude/settings.local.json
+.uv-requirements.txt
+
+# Role team run state: local
+.team-run/
+out/

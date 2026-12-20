@@ -1,0 +1,11 @@
+[project]
+apps = ["."]
+
+[team]
+mode = "role"
+
+[context]
+max_pack_lines = 600
+
+[verify]
+full = "make check"

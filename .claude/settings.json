@@ -1,0 +1,43 @@
+{
+  "extraKnownMarketplaces": {
+    "agentic-dev-kit": {
+      "source": {
+        "source": "github",
+        "repo": "odere-pro/agentic-dev-kit"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "pii-guard@agentic-dev-kit": true,
+    "reg-check@agentic-dev-kit": true,
+    "house-rules@agentic-dev-kit": true,
+    "gateway-guard@agentic-dev-kit": true,
+    "eval-kit@agentic-dev-kit": true,
+    "team-build@agentic-dev-kit": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "git -C \"$CLAUDE_PROJECT_DIR\" config core.hooksPath .githooks",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/hook-redlines.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
