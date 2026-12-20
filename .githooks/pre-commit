@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+node scripts/redline-staged.mjs
+make --no-print-directory -s redline-licences redline-release

@@ -1,0 +1,4 @@
+# One lower-case SHA-256 hex digest per line. Blank lines and lines that start with # are ignored. Make a digest with: node scripts/redline-source.mjs --hash "<term>"
+3396d734b7ab7a4f413b2933bc26f3a0453738a05330b94e106aab6a6354bbdb
+d646ee81fd62277021d55cb24036f3edd20d9a96fc19f246395bd4f93bdd66a6
+0c6c1ca687f8d69684711b91f2b52a7dfc554aed38a98133d6b7d82eaaa76ad6
