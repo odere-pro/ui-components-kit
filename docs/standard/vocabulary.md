@@ -48,7 +48,7 @@ The file [vocabulary-groups.csv](vocabulary-groups.csv) lists each group, what i
 | prose | Markdown text outside code spans. Only a word with 2 or more capitals, for example a PascalCase component name |
 | name | A whole name: a Markdown code span, a cell of a `Prop` column, a code identifier, an object key, a CSS class name |
 | value | A whole value: a Markdown code span or a string in code |
-| path | Each part of a token path such as `color.bg`, and of a custom property such as `--ui-color-bg` |
+| path | Each part of a token path such as `color.page`, and of a custom property such as `--ui-color-page` |
 
 - A name or a value matches when it is equal to the word with no spaces, dashes or underscores.
 - A word with a capital matches only with the same capitals. Then a variable in lower case does not match a PascalCase word.

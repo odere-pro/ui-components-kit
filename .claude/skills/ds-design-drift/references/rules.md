@@ -206,6 +206,7 @@ The edge of a control must have a contrast of 3:1 or more, from the Web Content 
 | line | `#D5D4D0` | Dividers. Decoration only |
 | surface | `#ECEBE7` | Cards and panels: one step darker than the page |
 | page | `#F5F4F0` | Rice paper |
+| side | `#ECEBE7` | Side columns. The same value as the surface |
 | seal | `#BD4D00` | The one accent. Not for text |
 | on seal | `#FFFFFF` | Text on a seal button |
 
@@ -286,6 +287,7 @@ The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. It is 
 - The subtle grey is for the control edge and icons, not for text.
 - The fill of B1 is ink at 7% on its background, so it works on the page and on a card.
 - The agent glow is decoration. It carries no information, so it has no contrast need. The words of the state carry the state.
+- The state mark of a Badge is decoration, as the agent glow. It has no contrast need on its wash. The word of the Badge carries the state and meets the text contrast.
 
 ## K-1: Buttons
 

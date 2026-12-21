@@ -69,10 +69,10 @@ These rules come from the design system guide and `docs/design/`. Some checks ar
 | Rule | Why | Source | Check | State |
 |---|---|---|---|---|
 | A package never imports from a package on its right in the layer chain | A one-way chain keeps each layer replaceable | `docs/design-system.md` | `import lint` | planned, phase 1 |
-| DS-3: `--ui-*` variables only | A theme can then change each value | `docs/standard/design-standard.md` | `make design-check` finds a raw colour or size on a changed line; the full `token lint` is planned, phase 3 | live |
+| DS-3: `--ui-*` variables only | A theme can then change each value | `docs/standard/design-standard.md` | `make design-check` finds a raw colour or size on a changed line; `make token-lint` finds a `var(--ui-*)` on a changed line that names no token of `packages/tokens/tokens.json` | live |
 | A component style uses only the values of `docs/design/`: spacing (L-1), border and focus ring (L-4), corners (L-5), fonts and type roles (T-1, T-2), the palette (C-1, C-2) and motion (M-3, M-5, K-2, S-3) | A component that drifts from the rules breaks the look of the system | `docs/design/README.md` | `make design-check` | live |
 | The rule book of the skill `ds-design-drift` is the current copy of `docs/design/` | The skill and the reviewer must read the rules that apply now | `docs/design/AGENTS.md` | `make design-refs-check` | live |
-| A token layer refers only to the layer before it | A change stays local to one layer | `docs/design-system.md` | `token lint` | planned, phase 3 |
+| A token layer refers only to the layer before it | A change stays local to one layer | `docs/design-system.md` | `token layer lint` | planned, phase 3 |
 | Each component has one spec, and the 3 libraries follow it | The 3 libraries stay in parity | `docs/design-system.md` | `ds-parity-checker` agent | planned, phase 4 |
 | DS-1: accessibility check | All users can use each component | `docs/standard/design-standard.md` | `ds-a11y-reviewer` agent | planned, phase 4 |
 | DS-2: token contrast | Text stays readable in each theme and mode | `docs/standard/design-standard.md` | `contrast test` | planned, phase 3 |
@@ -89,7 +89,7 @@ These external standards and practices come from the plan. Their checks are writ
 |---|---|---|---|---|
 | WCAG 2.2 AA: each component meets level AA | All users can use each component | `docs/design-system.md` | `axe test in each story` | planned, phase 4 |
 | WAI-ARIA Authoring Practices: each widget follows the pattern of its role | Keyboard and screen reader users get the expected behaviour | `docs/design-system.md` | `ds-a11y-reviewer` agent | planned, phase 4 |
-| DTCG token format: `tokens.json` stays in the DTCG form that Figma tools import | A design tool and the build read the same file | `docs/design-system.md` | `token lint` | planned, phase 3 |
+| DTCG token format: `tokens.json` stays in the DTCG and Tokens Studio multi-set form that Figma tools import | A design tool and the build read the same file | `docs/design-system.md` | `make figma-check` | live |
 | Semver with Changesets: each package change has a changeset and a version | A user knows the size of each change before an update | `docs/design-system.md` | `changeset status` | planned, phase 5 |
 | Coverage target: 90 percent or more in `core` and `tokens` | Behaviours and the token build stay tested | `docs/design-system.md` | `vitest coverage threshold` | planned, phase 3 |
 | Size budget: the JS and CSS size of each package stays in budget | A user ships less code | `docs/design-system.md` | `size-limit` | planned, phase 4 |
