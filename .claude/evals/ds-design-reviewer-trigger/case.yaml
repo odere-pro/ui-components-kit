@@ -1,0 +1,17 @@
+schema_version: "1.0"
+name: ds-design-reviewer-trigger
+tags: [trigger]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 10
+  allowed_tools: [Read, Glob, Grep, Skill, Agent]
+  prompt: >-
+    Review the design quality of my change to the Badge style in packages/css/src/badge.css against the design standard of the design library.
+graders:
+  - name: 'agent-used'
+    type: 'tool_used'
+    tool: 'Agent'
+    input_match: '"subagent_type"\s*:\s*"(?:[\w.-]+:)?ds-design-reviewer"'
+    min: 1

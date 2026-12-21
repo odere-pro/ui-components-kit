@@ -10,7 +10,7 @@ Bottom line: this standard gives 7 design rules, DS-1 to DS-7. The register [sta
 
 ## How to use this standard
 
-- A spec, a component and a review cite a rule by its ID, for example DS-1.
+- A spec, a component and a review cite a rule by its ID, such as DS-1.
 - Use the terms of [vocabulary.csv](vocabulary.csv). Add a term there before you use it. [vocabulary.md](vocabulary.md) explains the file.
 
 ## Never-cut rules
@@ -34,7 +34,7 @@ Bottom line: this standard gives 7 design rules, DS-1 to DS-7. The register [sta
 
 ### DS-1: accessibility check
 
-- A native element comes first. A component adds ARIA (Accessible Rich Internet Applications) attributes only when no native element does the job.
+- A native element comes first. A component adds ARIA (Accessible Rich Internet Applications) attributes only when no native element has the same function.
 - Colour is never the only sign of a state.
 - The check reads the spec and the 3 libraries of the component.
 

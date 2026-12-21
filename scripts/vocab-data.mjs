@@ -115,7 +115,7 @@ export function loadVocab(text, groups) {
     }));
   const terms = new Set(rows.map((row) => row.term.toLowerCase()));
   const byWord = new Map();
-  for (const row of rows) {
+  for (const row of rows.filter((item) => item.checks.length > 0)) {
     for (const word of row.deny) {
       if (word.includes('(') || terms.has(word.toLowerCase())) continue;
       const known = byWord.get(word.toLowerCase());

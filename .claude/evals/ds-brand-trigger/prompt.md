@@ -1,0 +1,8 @@
+---
+max_turns: 6
+allowed_tools: [Read, Glob, Grep, Skill]
+tags: [trigger]
+runs: 3
+---
+
+Pick the accent colour and the font for the default theme of the design library.

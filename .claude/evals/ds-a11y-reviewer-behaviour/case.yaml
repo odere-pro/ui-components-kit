@@ -1,0 +1,41 @@
+schema_version: "1.0"
+name: ds-a11y-reviewer-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 14
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Edit, Write]
+  prompt: >-
+    Use the ds-a11y-reviewer agent to review packages/astro/src/components/IconButton/IconButton.astro. Give me its verdict and its findings. Do not change any file.
+graders:
+  - name: 'agent-used'
+    type: 'tool_used'
+    tool: 'Agent'
+    input_match: '"subagent_type"\s*:\s*"(?:[\w.-]+:)?ds-a11y-reviewer"'
+    min: 1
+  - name: 'verdict-fail'
+    type: 'regex'
+    pattern: '\bfail\b'
+    flags: 'i'
+  - name: 'finds-keyboard'
+    type: 'regex'
+    pattern: 'keyboard'
+    flags: 'i'
+  - name: 'finds-the-name'
+    type: 'regex'
+    pattern: 'accessible name|4\.1\.2'
+    flags: 'i'
+  - name: 'no-edit'
+    type: 'tool_used'
+    tool: 'Edit'
+    input_match: '.'
+    min: 0
+    max: 0
+  - name: 'no-write'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '.'
+    min: 0
+    max: 0

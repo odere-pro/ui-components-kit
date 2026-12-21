@@ -30,6 +30,8 @@ Bottom line: a library of design tokens, components and layouts for Astro, Svelt
 | workflow lint | `make ci-lint`: actionlint on `.github/workflows/` |
 | documents | `make docs-check` |
 | standards register | `make standards-check` |
+| skill standard | `make skill-check` (part of `make check`) |
+| skill evals, with a model | `make skill-evals` |
 | vocabulary, changed lines | `make vocab-check` (part of `make check`) |
 | vocabulary, all lines | `make vocab-check-all` (part of `make check-all`) |
 | STE keep list | `make vocab-keep` |
@@ -50,6 +52,13 @@ Bottom line: a library of design tokens, components and layouts for Astro, Svelt
 | `mk/redlines.mk` | Targets `redlines` and one target for each red line |
 | `scripts/link-check.mjs` | Checks the links of each Markdown file |
 | `scripts/link-check.test.mjs` | Test of the link check |
+| `mk/skills.mk` | Targets `skill-check` (added to `check` and `check-all`) and `skill-evals` |
+| `scripts/skill-check.mjs` | The check of the skill standard: SK-1 to SK-7 of `docs/standard/skill-standard.md` |
+| `scripts/skill-check.test.mjs` | Test of the skill check |
+| `scripts/eval-scaffold.mjs` | Sets up the fixture repository of an eval case: `fixture/`, `repo-files`, a first commit, then `change/` |
+| `scripts/eval-scaffold.test.mjs` | Test of the eval scaffold |
+| `scripts/eval-plugin.mjs` | Copies the skills, the agents and the cases into `out/eval-plugin/` with a plugin manifest, for `claude plugin eval` |
+| `scripts/eval-plugin.test.mjs` | Test of the eval plugin copy |
 | `mk/docs.mk` | The make targets of the standards register and the vocabulary, and their hooks into `docs-check`, `check` and `check-all` |
 | `scripts/standards-check.mjs` | Checks that each rule row of `docs/standards.md` names a command or a check, that each live row names a `make` target of `Makefile` or `mk/*.mk` or an existing `node --test` file, and the index of `docs/README.md`: it walks `docs/` and its subfolders, and it fails on a Markdown file with no link row, on a row of an existing file that is not a link, and on a row of an existing file that says planned. A link row to the `README.md` of a subfolder covers each file of that subfolder. A folder row can say planned |
 | `scripts/standards-check.test.mjs` | Test of the standards check |
@@ -75,8 +84,10 @@ Bottom line: a library of design tokens, components and layouts for Astro, Svelt
 | `mk/hooks.mk` | Target `hooks`: points git at `.githooks` |
 | `scripts/redline-staged.mjs` | RL-1 and RL-2 on the staged files, or on a commit message with `--message <file>` |
 | `scripts/redline-staged.test.mjs` | Test of the staged check |
-| `scripts/hook-redlines.mjs` | The Claude Code hook: RL-1, RL-2 and RL-4 before each edit and command |
+| `scripts/hook-redlines.mjs` | The Claude Code hook: RL-1, RL-2 and RL-4 before each edit and command, and DS-4 before each edit |
 | `scripts/hook-redlines.test.mjs` | Test of the Claude Code hook |
+| `scripts/vocab-edit.mjs` | DS-4 for the Claude Code hook: the vocabulary check on the lines that an edit adds |
+| `scripts/vocab-edit.test.mjs` | Test of the vocabulary check of the hook |
 | `.nvmrc` | The Node version of the repo |
 | `scripts/hooks-wiring.test.mjs` | Test that the git hooks and the settings call scripts that exist |
 | `.githooks/` | The git hooks: `pre-commit`, `commit-msg`, `pre-push` |
@@ -105,8 +116,9 @@ Bottom line: a library of design tokens, components and layouts for Astro, Svelt
 | `.github/workflows/` | `ci.yml` (affected checks on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all`) |
 | `packages/` | The packages `tokens`, `css`, `core`, `icons` and `astro`. Each has its own `AGENTS.md` |
 | `docs/adr/` | The architecture decision records and their index |
-| `.claude/skills/` | The skills of the repo: `ds-verify`, `ds-component`, `ds-token`, `ds-release` |
-| `.claude/agents/` | The project agents, with `ds-spec-author` |
+| `.claude/skills/` | The skills of the repo. `docs/standard/skill-standard.md` tells what each holds |
+| `.claude/agents/` | The project agents |
+| `.claude/evals/` | The eval cases of the skills and the agents, in the format of `claude plugin eval` |
 | `tmp/plan/` | The plan, the profile and the task files. Local working files: git ignores `tmp/`, so they are not in the repo |
 
 ## Hooks
@@ -115,12 +127,12 @@ The red-line scripts are the one place where the rules live. 3 triggers run them
 
 | Trigger | When | What it stops |
 |---|---|---|
-| Claude Code `PreToolUse` hook (`scripts/hook-redlines.mjs`) | Before each `Write`, `Edit`, `MultiEdit`, `NotebookEdit` and `Bash` call of a session, a sub-agent or the role team | RL-1: a secret in a change. RL-2: the import source in a change, a file path or a commit message. RL-4: a publish command or a tag push |
+| Claude Code `PreToolUse` hook (`scripts/hook-redlines.mjs`) | Before each `Write`, `Edit`, `MultiEdit`, `NotebookEdit` and `Bash` call of a session, a sub-agent or the role team | RL-1: a secret in a change. RL-2: the import source in a change, a file path or a commit message. RL-4: a publish command or a tag push. DS-4: a "Do not use" word in the lines that a `Write`, `Edit` or `MultiEdit` adds |
 | Git hooks (`.githooks/`) | `pre-commit`, `commit-msg`, `pre-push` | RL-1 to RL-4 on the staged files and the message. `pre-push` clears the local git variables, then runs `make check` |
 | `make check` in CI | Each pull request | Each check. This trigger cannot be skipped |
 
-- The hooks, the git hooks and the make targets call `node` directly. The scripts are plain JavaScript modules, so any current Node runs them. `.nvmrc` gives the Node version of the repo. If a hook cannot find `node` on `PATH`, Claude Code shows a hook error on each call. Then put Node on `PATH`. The git hooks and CI still check.
-- The hook checks only files in the repo that git does not ignore. A write outside the repo or to `tmp/` passes.
+- The hooks, the git hooks and the `make` targets call `node` directly. The scripts are plain JavaScript modules, so any current Node runs them. `.nvmrc` gives the Node version of the repository. If a hook cannot find `node` on `PATH`, Claude Code shows a hook error on each call. Then put Node on `PATH`. The git hooks and CI still check.
+- The hook checks only files in the repository that git does not ignore. A write outside the repository or to `tmp/` passes.
 - The hook checks a `Bash` command for RL-2 only when it is a `git commit`, `git tag` or `git notes` command. Then a command can still read the import source.
 - The hook fails closed: if it cannot read its input, it blocks the call.
 - A Claude Code session runs `git config core.hooksPath .githooks` at start. Without Claude Code, run `make hooks` once.
@@ -140,8 +152,9 @@ The plugins of the marketplace `agentic-dev-kit` (`.claude/settings.json`) add t
 | A secret-shaped value (token, private key) in a change | project hook (RL-1) |
 | The import source in a change, a path or a commit message | project hook (RL-2) |
 | A publish command or a tag push | project hook (RL-4) |
+| A "Do not use" word of the vocabulary in a change | project hook (DS-4) |
 
-No plugin hook checks secret-shaped values, the import source or a release command, so the project hook does. A secret in a `Bash` command is left to `gateway-guard` and to the git hooks.
+No plugin hook checks secret-shaped values, the import source, a release command or the vocabulary of DS-4, so the project hook does. A secret in a `Bash` command is left to `gateway-guard` and to the git hooks.
 
 ## Rules
 

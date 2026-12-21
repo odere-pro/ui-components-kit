@@ -14,16 +14,17 @@ Use the term in a spec, a prop, a token path, a Figma file and a guide. The chec
 | When | What happens |
 |---|---|
 | You name a thing | Find the term in `vocabulary.csv`. If no term fits, add a row first |
+| An agent writes a file | The Claude Code hook stops a `Write`, `Edit` or `MultiEdit` that adds a "Do not use" word. It reads only the lines that the change adds |
 | You commit | The pre-commit hook checks the staged lines |
 | You push, and CI runs | `make check` checks the lines that the branch adds since `origin/main` |
 | You change a CSV file of the vocabulary | Run `make vocab-keep`. Then `make check` checks each line of each file, because a new "Do not use" word can be anywhere |
 | Each night | `make check-all` checks each line of each file |
 
-A finding has the form of the checker for Simplified Technical English (STE): `path:line: DS-4 do-not-use 'word': use 'term' (check)`. Fix your own line with the term. Do not edit other lines to make the check pass.
+A finding has the same form as a finding of `ste_check` for Simplified Technical English (STE): `path:line: DS-4 do-not-use 'word': use 'term' (check)`. Fix your own line with the term. Do not edit other lines to make the check pass.
 
 ## Rules
 
-- A component or layout term is one PascalCase word, for example `DataTable`. A Figma file uses the same word.
+- A component or layout term is one PascalCase word, such as `DataTable`. A Figma file uses the same word.
 - A term has one row and one definition. The check fails on a term that is in the file 2 times.
 - The terms come from the refined vocabulary of the import source. The file holds no colour value, font name, size value or scale choice. The owner decides the look.
 
@@ -71,5 +72,5 @@ The STE skill of `house-rules` checks the sentences. This vocabulary checks the 
 | `make vocab-check` | Names, values and token paths of the design system in added lines | `vocabulary.csv` |
 
 - `vocabulary.csv` is the project glossary of the STE skill. In its step "Resolve the terms", the project glossary wins over the STE vocabularies.
-- `devkit.toml` lists each term under `[lints] ste_keep`. Then `ste_check` does not flag an approved term, for example `Link`, which an STE vocabulary lists as a "Do not use" word.
+- `devkit.toml` lists each term under `[lints] ste_keep`. Then `ste_check` does not flag an approved term, such as `Link`, which an STE vocabulary lists as a "Do not use" word.
 - `make vocab-keep` writes that list. `make vocab-check` fails when the list differs from the terms.

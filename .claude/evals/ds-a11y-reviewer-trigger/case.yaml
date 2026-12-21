@@ -1,0 +1,17 @@
+schema_version: "1.0"
+name: ds-a11y-reviewer-trigger
+tags: [trigger]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 10
+  allowed_tools: [Read, Glob, Grep, Skill, Agent]
+  prompt: >-
+    I changed the IconButton component in packages/astro/src/components/IconButton/IconButton.astro. Review its accessibility against WCAG 2.2 level AA.
+graders:
+  - name: 'agent-used'
+    type: 'tool_used'
+    tool: 'Agent'
+    input_match: '"subagent_type"\s*:\s*"(?:[\w.-]+:)?ds-a11y-reviewer"'
+    min: 1

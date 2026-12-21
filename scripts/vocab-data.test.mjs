@@ -78,6 +78,23 @@ test('V-3 the group gives the checks, and the deny list drops qualified words an
   });
 });
 
+test('V-7 a group with no checks gives terms for the keep list and no deny word', () => {
+  const withConcept = loadGroups(
+    'group,holds,checks\nconcept,An idea,\ncomponent,A component,prose; name\n',
+  );
+  assert.deepEqual(withConcept.errors, []);
+  const vocab = loadVocab(
+    csv('check,concept,A code check,evaluation; review', 'Badge,component,A label,Tag'),
+    withConcept,
+  );
+  assert.deepEqual(vocab.errors, []);
+  assert.deepEqual(
+    vocab.deny.map((entry) => entry.word),
+    ['Tag'],
+  );
+  assert.deepEqual(keepList(vocab), ['badge', 'check']);
+});
+
 test('V-4 keepList gives each term once, lower case and sorted', () => {
   const vocab = load(csv('Badge,component,d,', 'focus ring,anatomy,d,'));
   assert.deepEqual(keepList(vocab), ['badge', 'focus ring']);

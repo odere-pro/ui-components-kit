@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { findCommands } from './redline-release.mjs';
 import { scanText } from './redline-secrets.mjs';
 import { lineHits, parseHashes } from './redline-source.mjs';
+import { vocabReasons } from './vocab-edit.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const COMMIT = /\bgit\b[^\n]*\b(?:commit|tag|notes)\b/;
@@ -74,6 +75,7 @@ export function decide(event, root, hashes, isIgnored) {
   if (lineHits(rel, hashes).length > 0)
     reasons.push('RL-2: the file path names the import source. The repo is standalone.');
   reasons.push(...sourceReason(added.texts, hashes, `the change to ${rel}`));
+  reasons.push(...vocabReasons(event, root, rel));
   return reasons;
 }
 

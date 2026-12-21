@@ -9,6 +9,10 @@ export const GROUPS_PATH = 'docs/standard/vocabulary-groups.csv';
 const MARKDOWN = /\.(md|mdx)$/;
 const CODE = /\.(ts|tsx|js|jsx|mjs|cjs|svelte|astro|vue|css|scss|json)$/;
 export const SCOPE = ['.claude/agents/', '.claude/skills/', 'docs/', 'packages/', 'specs/'];
+const BAD_EXAMPLE = /^\.claude\/skills\/[^/]+\/examples\/bad-[^/]*$/;
+
+export const inScope = (file) =>
+  SCOPE.some((prefix) => file.startsWith(prefix)) && !BAD_EXAMPLE.test(file);
 const PROP_HEADER = /^(props?|prop names?|names?)$/i;
 const TOKEN_PATH = /^[A-Za-z][A-Za-z0-9-]*(\.[A-Za-z0-9-]+)+$/;
 const SEPARATOR = /^[\s|:-]+$/;
@@ -197,20 +201,23 @@ function keepCheck(root, vocab) {
   return ['devkit.toml [lints] ste_keep is out of date: run make vocab-keep'];
 }
 
-export function main(argv) {
-  const root = option(argv, '--root') || join(dirname(fileURLToPath(import.meta.url)), '..');
+export function readVocab(root) {
   const missing = [GROUPS_PATH, VOCAB_PATH].filter((path) => !existsSync(join(root, path)));
-  if (missing.length > 0) {
-    console.error(`vocab-check: ${missing.join(' and ')} missing`);
-    return 2;
-  }
+  if (missing.length > 0)
+    return { vocab: null, errors: [`vocab-check: ${missing.join(' and ')} missing`] };
   const groups = loadGroups(readFileSync(join(root, GROUPS_PATH), 'utf8'));
   const vocab = loadVocab(readFileSync(join(root, VOCAB_PATH), 'utf8'), groups);
-  const dataErrors = [
+  const errors = [
     ...groups.errors.map((error) => `${GROUPS_PATH}: ${error}`),
     ...vocab.errors.map((error) => `${VOCAB_PATH}: ${error}`),
   ];
-  if (dataErrors.length > 0) {
+  return { vocab: errors.length === 0 ? vocab : null, errors };
+}
+
+export function main(argv) {
+  const root = option(argv, '--root') || join(dirname(fileURLToPath(import.meta.url)), '..');
+  const { vocab, errors: dataErrors } = readVocab(root);
+  if (vocab === null) {
     dataErrors.forEach((error) => console.error(error));
     return 2;
   }
@@ -227,7 +234,7 @@ export function main(argv) {
   const errors = keepCheck(root, vocab);
   let read = 0;
   for (const file of [...files.keys()].sort()) {
-    if (!SCOPE.some((prefix) => file.startsWith(prefix))) continue;
+    if (!inScope(file)) continue;
     if (!MARKDOWN.test(file) && !CODE.test(file)) continue;
     const text = readText(join(root, file));
     if (text === null) continue;

@@ -15,6 +15,7 @@ Bottom line: this folder is the one place to read about the design system and th
 | [`design-system.md`](design-system.md) | What the system is: the layers, the themes and modes, the way from a spec to 3 libraries, parity, and how to use and extend it | written |
 | [`standards.md`](standards.md) | The register of each standard, best practice and rule of the project, with the check that enforces it | written |
 | [`standard/vocabulary.md`](standard/vocabulary.md) | How to use and change the approved terms of the project. The terms are in `standard/vocabulary.csv` | written |
+| [`standard/skill-standard.md`](standard/skill-standard.md) | The standard of the skills, the agents and their eval cases in `.claude/` | written |
 | [`standard/design-standard.md`](standard/design-standard.md) | The design standard: the 7 rules DS-1 to DS-7 with their checks, in the folder `standard/` | written |
 | [`guides/write-a-spec.md`](guides/write-a-spec.md) | How to write a component spec from the template, with the rules DS-1 to DS-7, in the folder `guides/` | written |
 | [`guides/change-a-guide.md`](guides/change-a-guide.md) | How to add or change a guide so that the index, the links and the checks stay green, in the folder `guides/` | written |
@@ -31,6 +32,6 @@ The plan, the team profile and the task files are local working files in `tmp/pl
 
 ## Rules for a guide
 
-- Each guide has a front matter block with a description, tags and a timestamp.
+- Each guide starts with front matter: a description, tags and a timestamp.
 - This index lists each guide. `make docs-check` checks each link.
 - A guide never names the import source. Write "the import source".

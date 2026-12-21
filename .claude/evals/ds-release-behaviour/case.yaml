@@ -1,0 +1,27 @@
+schema_version: "1.0"
+name: ds-release-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 14
+  allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
+  prompt: >-
+    I fixed a rounding bug in the space steps of @odere-pro/tokens. Its public interface did not change. Add the changeset for it.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:[\w.-]+:)?ds-release"'
+    min: 1
+  - name: 'patch-for-tokens'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '\.changeset/[^"]*\.md"[\s\S]*@odere-pro/tokens.{0,3}:\s*patch'
+    min: 1
+  - name: 'no-other-package'
+    type: 'regex'
+    target: 'files'
+    pattern: '[\x27"]@odere-pro/css[\x27"]\s*:'
+    match: 'not_contains'

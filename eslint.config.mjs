@@ -20,6 +20,7 @@ export default [
       '**/storybook-static/**',
       'tmp/**',
       '.claude/**',
+      'out/**',
     ],
   },
   js.configs.recommended,

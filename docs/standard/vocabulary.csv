@@ -69,3 +69,9 @@ csv-table,behaviour,The logic that builds a table from CSV,table parser
 progress,behaviour,The logic of a progress bar,loader
 charts,behaviour,"The logic of the charts: `percent` rounds half to even, `general` formats a number",graph helpers
 fixture,behaviour,A named set of example props,mock; sample
+check,concept,"A command that fails when a rule breaks: a make target, a git hook or a test",evaluation (for a code check)
+command,concept,"A shell command, such as `make check`",prompt (for a shell command)
+control,concept,"An element that a user operates, such as a button, a link or a field",UI component (for a native element)
+path,concept,"A token path such as `color.bg`, or a file path",trajectory (for a token path or a file path)
+example,concept,"A sample output of a skill. A good example follows the skill, and a bad example breaks it",evaluation case (for a sample output)
+trigger,concept,"An evaluation case that shows that a plain request loads a skill or starts an agent",scheduled task (for an evaluation case)

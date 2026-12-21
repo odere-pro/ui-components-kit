@@ -11,3 +11,4 @@ specs
 *.md
 .claude
 .githooks
+out

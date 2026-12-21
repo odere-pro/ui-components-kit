@@ -1,6 +1,6 @@
 ---
 name: ds-component
-description: Add or change a component of the design library through the loop spec, style, implementation, stories, tests. Use when asked to add, build, port or fix a component in a library package.
+description: "Add or change a component of the design library through the loop spec, style, implementation, stories, tests. Use when asked to add, build, port or fix a component in a library package."
 ---
 
 # ds-component
@@ -17,6 +17,7 @@ Bottom line: the spec is the source. Write or read the spec first, then the styl
 6. Run `pnpm --filter @odere-pro/astro run test`. The story tests run in the light and the dark mode with the axe check.
 7. Run the skill `ds-verify` for the rest of the checks.
 8. Ask the agents `ds-a11y-reviewer` and `ds-design-reviewer` for a review. After a change in 1 library, ask `ds-parity-checker`.
+9. Report in the shape of [templates/component-report.md](templates/component-report.md).
 
 ## Rules
 
@@ -24,3 +25,10 @@ Bottom line: the spec is the source. Write or read the spec first, then the styl
 - Names of props, classes, parts and states come from the vocabulary of the project.
 - An axe violation fails the test. Do not turn the check off for a story. Fix the component.
 - Use `A11Y_FAULT=1` or `A11Y_FAULT=dark` only to prove that the check still fails a fault.
+
+## References and examples
+
+- [references/sources.md](references/sources.md): where the facts about a component live.
+- [templates/component-report.md](templates/component-report.md): the shape of the report of a component change.
+- [examples/good-component-report.md](examples/good-component-report.md): a change that follows the loop.
+- [examples/bad-component-report.md](examples/bad-component-report.md): a change with no spec and a check turned off.

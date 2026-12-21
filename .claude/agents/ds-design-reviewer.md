@@ -1,6 +1,6 @@
 ---
 name: ds-design-reviewer
-description: Checks a spec, a component, a theme or a page of the design library against the design standard, the collected principles and the design direction that the owner chose. Use after a visual or UX change and before the task closes. It reports findings with a rule and a location. It never edits a file.
+description: "Checks a spec, a component, a theme or a page of the design library against the design standard, the collected principles and the design direction that the owner chose. Use after a visual or UX change and before the task closes. It reports findings with a rule and a location. It never edits a file."
 tools: Read, Glob, Grep, Bash
 model: opus
 ---

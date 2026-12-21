@@ -6,7 +6,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { loadGroups, loadVocab } from './vocab-data.mjs';
-import { checkMarkdown, checkCode } from './vocab-check.mjs';
+import { checkMarkdown, checkCode, inScope } from './vocab-check.mjs';
 import { parseDiff } from './vocab-diff.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -246,4 +246,13 @@ test('VC-5 a vocabulary that breaks the schema stops the check with exit 2', () 
 test('VC-6 the repo passes the full check', () => {
   const result = run(join(here, '..'), '--all');
   assert.equal(result.status, 0, result.stderr);
+});
+
+test('VC-7 inScope reads the 5 folders and skips the bad examples of a skill', () => {
+  assert.equal(inScope('docs/a.md'), true);
+  assert.equal(inScope('.claude/skills/ds-x/SKILL.md'), true);
+  assert.equal(inScope('.claude/skills/ds-x/examples/good-name.md'), true);
+  assert.equal(inScope('.claude/skills/ds-x/examples/bad-name.md'), false);
+  assert.equal(inScope('scripts/a.mjs'), false);
+  assert.equal(inScope('.claude/evals/x/prompt.md'), false);
 });

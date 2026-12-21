@@ -1,6 +1,6 @@
 ---
 name: ds-brand
-description: Keep the brand and look work of the design library tied to the owner choices. Use when a task touches the look of a theme, a component or a page: colour, type, icons or scale. It makes no look choice and sends each look question to the owner.
+description: "Keep the brand and look work of the design library tied to the choices of the owner. Use when a task touches the look of a theme, a component or a page: colour, type, icons or scale. It makes no look choice and sends each look question to the owner."
 ---
 
 # ds-brand
@@ -11,7 +11,7 @@ Bottom line: this skill makes no look choice. The owner picks the design directi
 
 1. Read `docs/references/taste.md` if the file exists. It holds the taste profile of the owner.
 2. Read `docs/references/direction.md` if the file exists. It holds the chosen direction.
-3. If the direction is not chosen, stop and ask the owner. Prepare the options with sources. Do not pick one.
+3. If the direction does not answer the question, stop. Ask the owner in the shape of [templates/owner-question.md](templates/owner-question.md). Do not pick an option.
 4. Take each look value from a token of the theme. A component style reads only `--ui-*` variables.
 5. Check the result against `docs/standard/design-standard.md`.
 
@@ -20,3 +20,10 @@ Bottom line: this skill makes no look choice. The owner picks the design directi
 - Write no colour value, font name, icon set or scale in a spec, a guide or a skill.
 - No look value becomes the default theme without the owner.
 - Use only the terms of `docs/standard/vocabulary.csv`.
+
+## References and examples
+
+- [references/owner-choices.md](references/owner-choices.md): where the choices of the owner live.
+- [templates/owner-question.md](templates/owner-question.md): the shape of a look question to the owner.
+- [examples/good-owner-question.md](examples/good-owner-question.md): a question with sourced options and no pick.
+- [examples/bad-owner-question.md](examples/bad-owner-question.md): an agent that picks a look and writes it.

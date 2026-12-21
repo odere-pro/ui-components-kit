@@ -6,5 +6,7 @@ export default {
     '**/.astro/**',
     '**/storybook-static/**',
     'tmp/**',
+    '.claude/evals/**',
+    'out/**',
   ],
 };
