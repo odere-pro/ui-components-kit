@@ -29,6 +29,7 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0015](0015-skills-and-agents-with-evals.md) | Give each skill and agent eval cases, a template and examples | Accepted |
 | [0016](0016-ink-and-light-direction.md) | Use the direction One field of light from board R-7 | Accepted |
 | [0017](0017-design-docs-follow-the-guide.md) | Keep the design rules in the order of the guide | Accepted |
+| [0018](0018-print-mode.md) | Make print a third mode with its own values (option B) | Accepted |
 
 ## Rules for a record
 

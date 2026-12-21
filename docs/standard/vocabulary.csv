@@ -27,7 +27,7 @@ label,anatomy,The visible text of a control,caption (for a control)
 caption,anatomy,The text of a table or a figure,label (for a table)
 focus ring,anatomy,The ring on `:focus-visible`,glow; outline halo
 target,anatomy,"The goal value of a chart, drawn dashed",goal line
-series,anatomy,"One data line of a chart, with the colour `color.series.N`",category colour
+series,anatomy,One data line of a chart. A line of context is grey ink: `color.chart-context`,category colour
 key,anatomy,"One entry of a Legend: `s1` to `s6`, `done` or `target`",swatch
 pressed,state,A Button that the user has turned on,active; selected; toggled
 current,state,A Link that points to the page that the user reads,active; selected
@@ -45,23 +45,22 @@ variant,variant,"A named look of one component: `plain`, `chip`, `default` or `q
 plain,variant,The variant of a Button with no chip look,basic; flat
 chip,variant,"The variant of a Button with the small pressable look, used in a FilterBar",pill; tag; pill button
 default,variant,The variant of a Link with the normal look,normal; standard
-quiet,variant,The variant of a Link with the low-emphasis look,subtle; muted link
+quiet,variant,The variant of a Link with the low-emphasis look,muted link
 tone,variant,"The state colour of a Badge: `pass`, `fail`, `warn` or `neutral`",status colour; kind
 screen,size,"A width range: wide, laptop, narrow or mobile",viewport size; device
 breakpoint,size,The edge width of a screen,screen (for the edge)
 step,size,"One step of the type scale, `size.font.step-*`",font size level
-space,size,The space between blocks: `space.1` to `space.7`,margin scale; padding scale
-gap,size,A fine space inside a component: `gap.*`,spacing; padding
+space,size,"The one spacing scale for padding, gaps and margins: `space.1` to `space.9`",margin scale; padding scale; gap scale
 measure,size,The width of a line of text: `width.measure`,line length
-ground,token-role,"The colour behind text: `color.bg`, `color.surface` or `color.raised`",backdrop; background layer
-text,token-role,"The colour of text: `color.text`, `color.muted` or `color.faint`",foreground
+ground,token-role,"The colour behind text: `color.page`, `color.surface` or `color.side`",backdrop; background layer
+text,token-role,The colour of text: `color.text` or `color.muted`,foreground
+subtle,token-role,The colour of the control edge and of icons: `color.subtle`. It is not for text,faint
 line,token-role,The colour of a rule or a border: `color.line`,divider colour; stroke
-tone colour,token-role,"The colour of a tone: `color.pass`, `color.fail`, `color.warn` or `color.neutral`",status colour
-accent,token-role,The colour that marks a link or an action: `color.link` or `color.accent`,brand colour; highlight
-series colour,token-role,The colour of one chart series: `color.series.1` to `color.series.6`,category colour
-mode,token-role,The state of the page colours: dark or light. Print is for paper,theme (for dark or light); colour scheme
+agent colour,token-role,The colour of an agent state and its wash: `color.agent.<state>` and `color.agent.<state>-wash`,status colour; tone colour
+accent,token-role,"The seal, the one accent colour: `color.seal`, and the text on it: `color.on-seal`. It is not for text",brand colour; highlight
+mode,token-role,"The state of the page colours: light, dark or print",theme (for dark or light); colour scheme
 theme,token-role,One full look: a set of token values,skin
-token set,token-role,"A group of token values: `core`, `mode-dark`, `mode-light`, `print` or a `screen-*` set",token file; preset
+token set,token-role,"A group of token values: `primitive`, `semantic`, `light`, `dark`, `component`, or a set of the `classic` theme",token file; preset
 copy,behaviour,The logic that copies a code block,clipboard
 filters,behaviour,The logic that filters the rows of a table,search
 scrollspy,behaviour,The logic that marks the section in view,scroll tracker
@@ -72,6 +71,6 @@ fixture,behaviour,A named set of example props,mock; sample
 check,concept,"A command that fails when a rule breaks: a make target, a git hook or a test",evaluation (for a code check)
 command,concept,"A shell command, such as `make check`",prompt (for a shell command)
 control,concept,"An element that a user operates, such as a button, a link or a field",UI component (for a native element)
-path,concept,"A token path such as `color.bg`, or a file path",trajectory (for a token path or a file path)
+path,concept,"A token path such as `color.page`, or a file path",trajectory (for a token path or a file path)
 example,concept,"A sample output of a skill. A good example follows the skill, and a bad example breaks it",evaluation case (for a sample output)
 trigger,concept,"An evaluation case that shows that a plain request loads a skill or starts an agent",scheduled task (for an evaluation case)

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/docs/design/colour.md",
+        "$TURBO_ROOT$/docs/design/layout.md",
+        "$TURBO_ROOT$/docs/standard/vocabulary.csv"
+      ]
+    }
+  }
+}

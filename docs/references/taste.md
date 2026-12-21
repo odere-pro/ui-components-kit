@@ -455,3 +455,17 @@ Part 8 of the [design overview](https://claude.ai/artifact/AmejiAwMbup7QHmDYDz2L
 - The owner liked each proposal, so each one is now a rule of the [design system](../design/README.md).
 - No question of the research stream stays open.
 
+
+### Owner verdicts on the token contract (2026-12-22)
+
+The token work showed 2 open values: the colour of the light side column, and the state mark of a Badge on its own wash.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Light side column `#ECEBE7`, the surface value, as in the design overview | like | "Confirm #ECEBE7" |
+| (a) The 5 × 5 px state mark is decoration, as the agent glow. The word carries the state | like | "Confirm (a)" |
+| (b) Darker mark colours, with the pairs in C-5 | not picked | — |
+| (c) The mark only on the page, not on the wash | not picked | — |
+
+- C-1: the light side column has the surface value. [colour.md](../design/colour.md) has the rule.
+- C-6: the state mark of a Badge is decoration. [colour.md](../design/colour.md) has the rule. The measured mark-on-wash pairs: light done 2.55:1, light waiting for input 2.81:1, light working 2.90:1, dark error 2.76:1.
