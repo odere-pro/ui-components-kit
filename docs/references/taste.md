@@ -1,0 +1,457 @@
+---
+description: "The taste profile of the owner: each reference the owner liked, disliked or wants, with the reason, board by board."
+tags: [references, taste, research]
+timestamp: 2026-12-20T21:10:00Z
+---
+
+# Taste profile
+
+Bottom line: the owner chose one style: sumi-e ink wash and ma (negative space). Ink on rice paper is the direction, and dark mode is its inverse. Empty space carries the layout, and one accent of English Red marks the important thing like a seal. Each board adds verdicts to this file. The researcher reads this file before each board.
+
+## How to read this file
+
+- The verdict "like" means that the reference can enter the design direction.
+- The verdict "want" means that the owner wants this property, but not this reference as it is.
+- The verdict "dislike" means that the direction must avoid this property. The category file lists it under "Avoid".
+- Only the owner gives a verdict. An agent records it and never adds one.
+
+## Owner decision of 2026-12-20: one style, ink on paper
+
+The owner chose one style and showed a reference screenshot of a dark documentation page for its layout and tones. Later the same day the owner said: "Ink on paper is direction here". So light mode is the primary mode. The screenshot stays outside the repo. This file describes its look only.
+
+| Decision | What it means |
+|---|---|
+| One style: sumi-e ink wash and ma | Ink tones on paper, the subject reduced to its core, and empty space that carries the layout |
+| Ink on paper is the direction | Light mode is primary: ink `#0D0D0D` on rice paper `#F5F4F0`, with a contrast of 17.66:1. Dark mode is the inverse |
+| Swiss style is not a second style | Only its grid discipline stays, as a layout rule: columns, alignment and 1 px lines |
+| One strong accent | Vermilion `#C23B22`, used like a seal: small, rare and on the most important mark |
+
+### The look of the reference
+
+- 3 columns: a narrow navigation on the left, a table of contents on the right, and a wide, quiet centre column.
+- The side columns use the darkest ink. The centre is one step lighter.
+- Much empty space, 1 px lines and no ornament. No brush texture.
+- Small labels in uppercase with wide letter spacing.
+- A sans serif for headings and text.
+- Panels that need a role get a wash: a low-saturation tint, not a colour.
+
+### Ink tones sampled from the reference
+
+These tones are one candidate for the dark inverse (card I2 on board R-2). The colour board (R-4) builds the ramp from the owner's verdicts.
+
+| Role | Value |
+|---|---|
+| Side columns (darkest ink) | `#111111` |
+| Page | `#171717` |
+| Panel | `#1F1F1F` |
+| Line and border | `#6D6D6D` |
+| Secondary text | `#8F8F8F` |
+| Heading text | `#F5F5F5` |
+
+| Wash | Panel | Border |
+|---|---|---|
+| Green | `#212E25` | `#486B56` |
+| Violet | `#2B2A33` | `#403D4E` |
+| Red | `#362323` | not sampled |
+
+## Seed: the owner's collection
+
+The owner collected these references on 2026-12-20. Each item has the verdict "like", unless the decision above changed it. A board does not show them again.
+
+### Art styles
+
+| Reference | Verdict | What the owner takes from it |
+|---|---|---|
+| Sumi-e ink wash and ma ([Ma (negative space)](https://en.wikipedia.org/wiki/Ma_(negative_space)), [Ink wash design reference](https://chrislemke.github.io/website_designs/examples/Ink_Wash.html)) | like, the one style | Ink tones, the subject reduced to its core, and empty space that carries the layout |
+| Swiss / International Typographic Style ([Swiss Grid, Poster House](https://swissgrid.posterhouse.org), [Swiss National Library](https://www.nb.admin.ch/snl/en/home/publications-research/dossiers/swiss-poster/international-style.html)) | want: the grid discipline only | A strict column grid and alignment. Not a second style |
+
+### Palette seed
+
+| Role | Value | Note |
+|---|---|---|
+| Ink | `#0D0D0D` | Text in light mode |
+| Rice paper | `#F5F4F0` | The page in light mode |
+| Vermilion | `#C23B22` | The one accent, used like a seal |
+
+Vermilion on paper has a contrast of 4.84:1, so it passes for text. On a dark page it fails: 3.65:1 on `#0D0D0D` and 3.37:1 on `#171717`. The owner's palette picker uses `#E2583D` as its dark vermilion, with 5.27:1 on `#0D0D0D` and 4.86:1 on `#171717`. The colour board (R-4) confirms the dark seal with the owner.
+
+### Product UIs
+
+| Reference | Verdict | What the owner takes from it |
+|---|---|---|
+| [Linear](https://linear.app) | like | A calm interface, a dimmed navigation, and agent sessions with clear states |
+| [Claude](https://claude.com), [Anthropic](https://www.anthropic.com) | like | A warm off-white page, near-black text and serif-led editorial pages |
+| [iA Writer](https://ia.net/writer) | like | A focus mode, few controls, and AI text marked apart from the text of the user |
+
+### Agent UI practices
+
+The owner likes these practices. The file `agentic-ui.md` maps each practice to a component when task R-6 runs.
+
+| Practice | Source |
+|---|---|
+| Show a preview of a change before the agent applies it | [Cursor](https://cursor.com) |
+| Always label the agent as an agent | [Linear](https://linear.app/now/our-approach-to-building-the-agent-interaction-sdk) |
+| Acknowledge the task at once | [Linear best practices](https://linear.app/developers/agent-best-practices) |
+| Use 4 states only: working, waiting for input, error, done | [Linear agent interaction](https://linear.app/developers/agent-interaction) |
+| Tell the state in words, not with a spinner | [Smashing Magazine](https://smashingmagazine.com/2026/05/practical-interface-patterns-ai-transparency/) |
+| Keep the progress log apart from the conversation. Collapse it, and let each step open | The owner |
+| Keep the work log short: files read, changes, commands and time | [Conductor](https://www.conductor.build/workflows/run-parallel-claude-codes) |
+| Show a diff inline where the change is, with accept and reject | [Zed](https://zed.dev/docs/ai/agent-panel) |
+| Never ask for approval twice. A commit of the changes closes the review | [Zed](https://zed.dev/releases/preview?b=56) |
+| Give each task its own workspace, branch, diff and review step | [Conductor](https://www.conductor.build/docs) |
+| Mark AI text apart from the text of the user | [iA Writer](https://ia.net/writer) |
+
+## Owner tools
+
+| Tool | Use |
+|---|---|
+| Sanzo Wada palette picker, a private artifact of the owner | The colour board (R-4) uses it. It shows the 348 combinations of Sanzo Wada, checks the contrast of each pair, previews a palette on an agent card and keeps a shortlist. It loads the npm data set `dictionary-of-colour-combinations` 1.0.2, MIT licence, recorded in [licences.md](licences.md). Its light tokens give the muted text `#66665F` and the line `#DCDBD4` |
+
+## Open questions for the boards
+
+Board R-7 answered the open questions of the boards on 2026-12-21. [direction.md](direction.md) gives each answer.
+
+The owner closed the last question, the spacing steps, the padding rule and the borders, on the design overview on 2026-12-21.
+
+## Board verdicts
+
+Each board adds one section here when the owner gives the verdicts.
+
+### Board R-2: data, density and the dark inverse (2026-12-20)
+
+The owner marked 10 specimens in ink on paper. The owner gave 9 likes and 1 dislike, with no reasons. The category file is [products.md](products.md).
+
+| Card | Specimen | Reference | Verdict |
+|---|---|---|---|
+| D1 | Grey bars, one bar in vermilion | [Datawrapper colour guide](https://www.datawrapper.de/blog/colors-for-data-vis-style-guides) | like |
+| D2 | A 1.25 px ink line on hairline guides, one vermilion dot on the last value | [Observable Plot](https://observablehq.com/plot/marks/line) | like |
+| D3 | A sparkline inside a sentence, a side note in the margin | [Tufte CSS](https://edwardtufte.github.io/tufte-css/) | dislike |
+| D4 | A stat row: large tabular figures, monospace labels, 1 px column lines | [Swiss Grid, Poster House](https://swissgrid.posterhouse.org) | like |
+| N1 | Table rows of 28 px | [Carbon data table](https://carbondesignsystem.com/components/data-table/usage/) | like |
+| N2 | Table rows of 40 px | [Primer DataTable](https://primer.style/components/data-table) | like |
+| N3 | Table rows of 56 px | [Primer DataTable](https://primer.style/components/data-table) | like |
+| I1 | Dark inverse: paper text on ink `#0D0D0D` | The palette seed | like |
+| I2 | Dark inverse: the tones of the reference screenshot | The reference screenshot | like |
+| I3 | Dark inverse: the dark tokens of the palette picker | The palette picker of the owner | like |
+
+What the verdicts mean for the direction:
+
+- Charts use grey ink for context and vermilion for one mark only.
+- Numbers stand in their own row or chart, not inside a sentence. Margin notes are not part of the style.
+- Tables offer 2 row heights. The owner chose 34 px and 55 px on 2026-12-21, in place of 28, 40 and 56 px. See the owner rules below.
+- The 4 agent states use washes from Sanzo Wada combinations No. 137 and No. 152, with ink text. The owner liked the 3 cards that show them. Board R-4 confirms the washes.
+- The owner liked all 3 dark inverses. Board R-4 asks which one is the default.
+
+### Board R-3: type (2026-12-20)
+
+The owner marked 11 fonts. Each font was set in ink on paper at the sizes of the library. The category file is [type.md](type.md).
+
+| Card | Font | Role | Verdict |
+|---|---|---|---|
+| S1 | Inter | sans | dislike |
+| S2 | IBM Plex Sans | sans | dislike |
+| S3 | Geist | sans | like |
+| S4 | Instrument Sans | sans | want |
+| M1 | JetBrains Mono | mono | dislike |
+| M2 | IBM Plex Mono | mono | dislike |
+| M3 | Geist Mono | mono | like |
+| M4 | Fragment Mono | mono | like |
+| R1 | Source Serif 4 | serif | like |
+| R2 | Newsreader | serif | dislike |
+| R3 | Literata | serif | dislike |
+
+The owner also said: "Font licensing is important I want to be source it will have opesource licence". So each font of the library must have an open-source licence, checked in its source repository. [licences.md](licences.md) holds this rule.
+
+What the verdicts mean for the direction:
+
+- Geist is the sans for headings, text, tables and buttons.
+- The library has a serif: Source Serif 4, for long reading only. The one-family rule of 2026-12-21 replaces this line.
+- The monospace is Fragment Mono. The owner chose it on 2026-12-21, after the design overview.
+- The owner wants the quiet, editorial feel of Instrument Sans, but not the font. Board R-7 shows how Geist gets that feel.
+
+### Board R-4: colour (2026-12-21)
+
+The owner answered 4 questions with 12 specimens. Code computed the contrast of each pair. The category file is [colour.md](colour.md).
+
+| Card | Specimen | Verdict |
+|---|---|---|
+| A1 | Light greys: ink mixed into paper, like ink diluted in water | like |
+| A2 | Light greys: the tokens of the palette picker | dislike |
+| A3 | Light greys: neutral greys with no warmth | dislike |
+| B1 | Dark seal `#E2583D` from the palette picker | dislike |
+| B2 | Dark seal `#D96629`, English Red of Sanzo Wada | like |
+| B3 | Dark seal `#F15A30`, Peach Red of Sanzo Wada | dislike |
+| C1 | State washes from Sanzo Wada No. 137 and No. 152 | dislike |
+| C2 | State washes from Sanzo Wada No. 283 and No. 274: earth pigments | like |
+| C3 | State washes from Sanzo Wada No. 223 and No. 188: pale tints | dislike |
+| D1 | Dark mode: ink stone, `#0D0D0D` page | dislike |
+| D2 | Dark mode: the tones of the reference screenshot | like |
+| D3 | Dark mode: the dark tokens of the palette picker | dislike |
+
+What the verdicts mean for the direction:
+
+- Light greys are ink diluted in paper. They are warm, because the paper is warm.
+- The dark seal is English Red `#D96629`. It is more orange than the light seal, like cinnabar seal paste.
+- The 4 agent states use earth pigments: Olympic Blue, Dark Citrine, Ochre Red and Chromium Green.
+- The default dark mode uses the reference tones: side column `#111111`, page `#171717`, card `#1F1F1F`. The owner keeps no second dark theme.
+- The owner disliked the picker tokens (A2) and the picker seal (B1), but liked a Sanzo Wada colour for the seal. So the palette picker stays a tool, not a source of fixed tokens.
+
+### Owner rules after the design overview (2026-12-21)
+
+The owner looked at the first design overview and gave 2 rules.
+
+| Rule | Words of the owner |
+|---|---|
+| One font family for all text. A monospace only for code | "Make sure you use one font family for the text context except code, no need to mix font types" |
+| The golden ratio sets the spacing, the grid, the layout and the type sizes | "Have you design paddings (using golden rule)? grids? layouts? titles sections text types (sizes, text styles, also use (using golden rule))" |
+
+What the rules mean for the direction:
+
+- Geist sets headings, text, labels, tables and buttons. Source Serif 4 leaves the library.
+- Spacing uses the Fibonacci numbers 3, 5, 8, 13, 21, 34, 55, 89 and 144. Each step is close to 1.618 times the step before it.
+- The body text is 16 px with a line height of 26 px (16 × 1.618).
+- The type scale uses golden steps (×1.618): 13, 16, 26, 42 and 68 px. The owner chose it on the design overview on 2026-12-21. [../design/type.md](../design/type.md) has each role.
+- Table rows are 34 px (compact) and 55 px (comfortable), 2 Fibonacci numbers. The owner chose them on the design overview on 2026-12-21.
+- The layout grid has 13 columns. A split of 5 and 8 columns gives the golden ratio, because 8 ÷ 5 = 1.6.
+
+### Owner verdicts on the design overview, round 2 (2026-12-21)
+
+The owner looked at the headings, the lead and the spacing inside components, and gave these verdicts.
+
+| Verdict | Words of the owner |
+|---|---|
+| Fragment Mono is the font for code | "Code only fragment mono" |
+| Golden steps only: 13, 16, 26, 42 and 68 px | "type family golden only" |
+| 4 heading levels. H5 and H6 use the H4 style. All 4 headings use one case | "h1-h4 only every thing below is like h4, all h1 - h4 are teh same or all caps or none" |
+| Padding inside components is small and follows the golden ratio. A border must not change the size of a component | "make sure inner paddings are minimalitic, work with each other, follow the golden rule also, keep in mind border add height and width, that should not brake design and consistency" |
+| The library gets borders and rounded corners like iOS | "also think and design borderes and rounded borders, similar to iOS borderes" |
+
+What the verdicts mean for the direction:
+
+- [../design/type.md](../design/type.md) has the size of each heading. The lead is 26 px in a light weight, so it does not look like the body.
+- Geist Mono leaves the library.
+- The design overview shows the heading case, the padding, the borders and the corners as proposals.
+
+### Owner verdicts on the design overview, round 3 (2026-12-21)
+
+The owner compared both heading cases and both corner shapes with the switches on the design overview.
+
+| Verdict | Words of the owner |
+|---|---|
+| No heading uses capitals | "no caps" |
+| Corners are continuous, like iOS: 5, 8, 13 and 21 px | "continue like iOS" |
+
+[../design/type.md](../design/type.md) has the heading rule. [../design/layout.md](../design/layout.md) has the corners.
+
+### Board R-5: icon sets (2026-12-21)
+
+The owner gave a verdict on 10 icon sets. Each set showed the same 8 icons in the palette of the owner, at 21 px and 16 px, in light mode and dark mode. The category file is [icons.md](icons.md).
+
+| Card | Set | Verdict |
+|---|---|---|
+| I1 | Lucide, a stroke set, shown with a 1 px line | like |
+| I2 | Tabler, a stroke set | dislike |
+| I3 | Iconoir, a stroke set | dislike |
+| I4 | Heroicons outline, a stroke set | dislike |
+| I5 | Mynaui, a stroke set | dislike |
+| I6 | Phosphor, light weight, filled shapes with round ends | dislike |
+| I7 | Fluent System Icons, 20 regular, filled shapes with round ends | like |
+| I8 | Bootstrap Icons, filled shapes with round ends | dislike |
+| I9 | Carbon, filled shapes with square ends | like |
+| I10 | Material Symbols, weight 300, filled shapes with square ends | dislike |
+
+| Words of the owner |
+|---|
+| "also it feels that there is not all icons present in here, the screen short I have shared in screenshots are just refences to spot the problem of absent icons" |
+
+What the verdicts mean for the direction:
+
+- The owner liked one set from each group: a stroke set, a set with round ends and a set with square ends.
+- 8 icons do not show if a set has all the icons that the library needs. Round 2 of the board shows 65 icons for each liked set: the 29 icons of the screenshots of the owner, and 36 common icons.
+- All 3 liked sets have all 65 icons.
+
+Round 2 showed the 65 icons of each liked set. The owner chose one set.
+
+| Card | Set | Verdict |
+|---|---|---|
+| F1 | Lucide, 65 icons with a 1 px line | dislike |
+| F2 | Fluent System Icons, 65 icons, 20 regular | like |
+| F3 | Carbon, 65 icons | dislike |
+
+- The library uses Fluent System Icons, the regular style.
+
+### Board R-6: web trends (2026-12-21)
+
+The board showed 12 web trends of 2025 and 2026, each drawn in the palette of the owner. The category file is [trends.md](trends.md).
+
+| Card | Trend | Verdict |
+|---|---|---|
+| T1 | Short, quiet micro-interactions: a button that shrinks when you press it | dislike |
+| T2 | Motion driven by scroll: a hairline reading bar | like |
+| T3 | View transitions between pages: a 0.5 s fade, and the card title moves into the heading | dislike |
+| T4 | Large editorial type | like |
+| T5 | Bento grids | like |
+| T6 | Editorial grid and white space: uneven columns | dislike |
+| T7 | Human-made imagery | like |
+| T8 | Mesh gradients, grain and the AI glow | like |
+| T9 | Liquid glass | like |
+| T10 | Dark first | like |
+| T11 | Chat next to a work surface | like |
+| T12 | Agent status surfaces | like |
+
+| Words of the owner |
+|---|
+| "Short, quiet micro-interactions I do not like proposed options, look how it is implemented in claude desktop, higlights, animation, scrolls, transitions between pages" |
+| "Human-made imagery - Human craft, toned to ink, with grain is better" |
+
+Round 2 showed 12 motion options in 4 groups. Each option used a timing from the style sheets of the Claude app.
+
+| Card | Option | Verdict |
+|---|---|---|
+| M1 | Hover fill at once, 0 ms | dislike |
+| M2 | Hover fill that fades in 150 ms | like |
+| M3 | Buttons of a message that fade in on hover | dislike |
+| M4 | New messages rise 10 px and fade in, 200 ms | like |
+| M5 | Menus grow from 92% with a small overshoot, 450 ms | like |
+| M6 | A shimmer on the words of the working step, 2 s | like |
+| M7 | Smooth scroll to a target | like |
+| M8 | Instant scroll to a target | dislike |
+| M9 | The log follows the newest line while text streams in | dislike |
+| M10 | Cross-fade between views, 250 ms | dislike |
+| M11 | The page grows from the card, 120 ms | dislike |
+| M12 | Instant page swap | like |
+
+| Words of the owner |
+|---|
+| "missing styled scrollbars" |
+
+What the verdicts mean for the direction:
+
+- Motion is short and quiet. Pages change with no motion, and only small parts move.
+- Pictures are toned to ink and have grain.
+- Round 3 of the board shows 3 kinds of scrollbar.
+
+Round 3 showed 3 scrollbars.
+
+| Card | Option | Verdict |
+|---|---|---|
+| S1 | A thin thumb in ink at 35%, always visible, as in the Claude app | dislike |
+| S2 | A thumb that shows only on hover | dislike |
+| S3 | A thin thumb in the line colour of the paper that darkens on hover | like |
+
+- Scrollbars are hairlines in the line colour. The owner closed board R-6 on 2026-12-21.
+
+### Board R-7: design directions (2026-12-21)
+
+The board showed 3 directions of the one style. Each direction showed the same components in light and dark mode.
+
+| Card | Direction | Verdict |
+|---|---|---|
+| D1 | Ma: light weights, wide space, 55 px rows, one line of figures, no glow and no glass | no verdict |
+| D2 | Desk: 34 px rows, bento figures, the chat next to the work surface, glass on the composer | dislike |
+| D3 | Ink and light: 110 px display type on an ink mesh with grain, a glass toolbar, a pigment glow on the composer, dark first | want |
+
+| Words of the owner |
+|---|
+| "I like how clean is Ma" |
+| "I also like Ink and light is is more agentic" |
+| "Can you prioritise clean design in Ink and light?" |
+
+What the verdicts mean for the direction:
+
+- The direction is D3 Ink and light, made as clean as D1 Ma.
+- The dense rows and the 5 + 8 chat split of D2 are not the direction.
+- Round 2 of the board shows 3 clean versions of Ink and light. They differ in how much light they keep.
+
+Round 2 showed 3 clean versions of Ink and light. All 3 used Geist 300 display type, 55 px rows and the error word and icon of Ma. A glow of 2 colours showed around the composer only while an agent worked.
+
+| Card | Version | Verdict |
+|---|---|---|
+| C1 | Light on the agent only: no mesh, one line of figures | like |
+| C2 | One field of light: C1 and an ink mesh with grain behind the page title | like |
+| C3 | Ink and light, tidied: the mesh, a glass toolbar and bento figures in hairline cells | dislike |
+
+| Words of the owner |
+|---|
+| "AI overlay animation is feel clunky make it smoother" |
+| "the gradient looks cut the glass effect look like not complete" |
+| "Also the table header dividers are too contrast" |
+| "the buttons looks also not great" |
+
+What the verdicts mean for the direction:
+
+- The glow turns slowly and smoothly. It fades in and out.
+- The second button is quieter than the outline in ink of round 2. Round 3 shows 3 forms.
+- The mesh fades into the page. It has no hard boundary.
+- The glass toolbar and the bento figures are not in the direction.
+- The line under a table header and above the figures is in the line colour, not in ink.
+- Round 3 of the board shows C1 and C2 with these changes.
+
+Round 3 showed C1 and C2 with the changes as F1 and F2, and 3 forms of the second button.
+
+| Card | Option | Verdict |
+|---|---|---|
+| F1 | Light on the agent only: no mesh | dislike |
+| F2 | One field of light: an ink mesh with grain behind the page title that fades into the page | like |
+| B1 | Second button: a quiet fill of ink at 7%, no border, a muted icon | like |
+| B2 | Second button: a border in the line colour, no fill | dislike |
+| B3 | Second button: text only until you point at it | dislike |
+
+| Words of the owner |
+|---|
+| "The light theme button colour looks danger and as a different colour, in dark mode it is more orange and in the light mode it is more like red, revisit and double check colour theme" |
+
+What the verdicts mean for the direction:
+
+- The direction is F2 with the B1 button.
+- The light seal `#C23B22` has a hue of 33° in the Oklch colour space, which measures hue as the eye sees it. The error colour `#AB544D` has a hue of 26°, so the light seal looks like an error. The dark seal `#D96629` has a hue of 45°.
+- Round 4 of the board shows 3 seal pairs with one hue in both modes.
+
+Round 4 showed 3 seal pairs on the hue of English Red, 45°.
+
+| Card | Seal | Verdict |
+|---|---|---|
+| S1 | `#D96629` with an ink label in both modes | dislike |
+| S2 | `#C4530C` with a white label in both modes | dislike |
+| S3 | Light `#BD4D00` with a white label (4.97:1), dark `#D96629` with an ink label (5.44:1) | like |
+
+| Words of the owner |
+|---|
+| "Last thing that the font style feels to thick and bold" |
+| "See Like Want Dislike text style - feels OK" |
+
+What the verdicts mean for the direction:
+
+- The seal is S3: one hue in both modes, a deeper step in light mode.
+- The labels of the buttons look too heavy. The verdict buttons of the board look correct.
+- Round 5 of the board shows 3 lighter forms of the button label.
+
+Round 5 showed 3 lighter forms of the button label, with the S3 seal and the B1 button.
+
+| Card | Label | Verdict |
+|---|---|---|
+| W1 | Geist 500 with greyscale smoothing | dislike |
+| W2 | Geist 450 with greyscale smoothing | like |
+| W3 | Geist 400 with greyscale smoothing | dislike |
+
+- The label of a button is Geist 450, and all text uses greyscale smoothing.
+- The owner closed board R-7 on 2026-12-21. The direction is F2 with the B1 button, the S3 seal and the W2 label. [direction.md](direction.md) holds it.
+
+### Design overview: the last 8 gaps (2026-12-21)
+
+Part 8 of the [design overview](https://claude.ai/artifact/AmejiAwMbup7QHmDYDz2Lp) drew one proposal for each part that board R-7 did not show, in dark mode and in light mode.
+
+| Gap | Proposal | Verdict |
+|---|---|---|
+| G1 | The spacing steps, the padding rule and the borders of [../design/layout.md](../design/layout.md) | like |
+| G2 | Button states: hover, pressed, focus and disabled | like |
+| G3 | The screen on a phone of 390 px | like |
+| G4 | Charts with grey ink and one value in the seal colour | like |
+| G5 | The 110 px page title on an app screen, H1 on a document | like |
+| G6 | Fields, a select, check boxes, a menu, a toast, a dialog and the empty state | like |
+| G7 | `ProgressLog`, `InlineDiff` and `TaskCard` | like |
+| G8 | A picture in a 1 px frame with a caption | like |
+
+- The owner liked each proposal, so each one is now a rule of the [design system](../design/README.md).
+- No question of the research stream stays open.
+

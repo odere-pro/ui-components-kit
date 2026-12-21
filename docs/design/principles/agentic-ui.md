@@ -1,0 +1,23 @@
+---
+description: "Agent UI principles for the design library: scope, progress, streaming, stop, approvals, undo, provenance, trust, failure and keyboard input."
+tags: [principles, agentic-ui]
+timestamp: 2026-12-20T21:50:00Z
+---
+
+# Agent UI
+
+Bottom line: the agent says what it can do and shows its work as a trace that the user can fold. It asks for approval in proportion to the risk, and it prefers undo to warnings. The agent components of the library and their rules are in [../agent-parts.md](../agent-parts.md).
+
+| Principle | Source | Example in a component |
+|---|---|---|
+| Say what the assistant can do and cannot do, at first use and in context. | [Microsoft HAX G1](https://www.microsoft.com/en-us/haxtoolkit/guideline/make-clear-what-the-system-can-do/), [PAIR: Mental models](https://pair.withgoogle.com/chapter/mental-models/) | The empty state of `ChatThread` has one line on the scope and the limits, and 3 to 5 starter prompts. |
+| Show the plan, the tool calls and the evidence as a trace that the user can fold. Keep planned steps apart from done steps. | [Shape of AI: Stream of thought](https://www.shapeof.ai/patterns/stream-of-thought) | `ToolCallCard` shows the tool name, the folded arguments, the state and the duration. |
+| Streaming text must not flood a screen reader. Hold the announcements while the text arrives, then announce once. | [MDN: aria-busy](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy), [MDN: Live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions) | `MessageStream` sets `aria-busy="true"` during the stream and announces "Response complete" at the end. |
+| Keep Stop in the same place and always usable. Let the user pause without a loss of work. | [Shape of AI: Controls](https://www.shapeof.ai/patterns/controls), [HAX G8](https://www.microsoft.com/en-us/haxtoolkit/guideline/support-efficient-dismissal/) | The send button of `Composer` becomes Stop during a run. Escape stops the run. |
+| Show the steps before the run. Ask for approval in proportion to the risk: always for an action that costs money or that cannot be undone. | [Shape of AI: Action plan](https://www.shapeof.ai/patterns/action-plan), [Shape of AI: Verification](https://www.shapeof.ai/patterns/verification) | `ApprovalCard` shows the action, its target and its effect, with "Run command" and "Skip", not "Yes" and "No". |
+| Prefer undo to a warning, because people confirm out of habit. Keep confirmations for actions that cannot be undone. | [A List Apart: Never use a warning when you mean undo](https://alistapart.com/article/neveruseawarning/), [NN/g: Confirmation dialogs](https://www.nngroup.com/articles/confirmation-dialog/) | A file change of the agent shows a `DiffCard` with "Revert". Only a deploy or a delete opens a `Dialog`. |
+| Make AI output easy to edit, refine or roll back. | [HAX G9](https://www.microsoft.com/en-us/haxtoolkit/guideline/support-efficient-correction/) | `Message` has Edit, Retry and Branch. A new answer keeps the earlier versions. |
+| Link each claim to a source that the user can open. Say when a source is missing. Label what the AI made. | [Shape of AI: Citations](https://www.shapeof.ai/patterns/citations), [Disclosure](https://www.shapeof.ai/patterns/disclosure), [Footprints](https://www.shapeof.ai/patterns/footprints) | `CitationChip` opens a preview of the source. `ProvenanceBadge` ("AI draft") marks generated content. |
+| Help the user set the right level of trust. Explain why when the stakes are high. Show confidence only when it helps a decision. | [PAIR: Explainability and trust](https://pair.withgoogle.com/chapter/explainability-trust/), [HAX G11](https://www.microsoft.com/en-us/haxtoolkit/guideline/make-clear-why-the-system-did-what-it-did/) | `ConfidenceTag` uses words (High, Medium, Low), not percentages. "Why this?" is folded by default. |
+| When the agent fails, say what happened, give control back with the context, and offer a next step. | [PAIR: Errors and graceful failure](https://pair.withgoogle.com/chapter/errors-failing/) | `RunErrorState` shows the cause, the last good step, "Retry from step 3" and "Do it manually". |
+| Keyboard first: one shortcut opens a command palette that finds each action. The user can turn off or change single-key shortcuts. | [APG: Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/), [WCAG 2.1.4 Character Key Shortcuts](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html) | `CommandPalette` and the slash menu of `Composer` follow the APG combobox pattern. "/" works only when `Composer` has focus. |

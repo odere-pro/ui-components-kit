@@ -9,7 +9,7 @@ You research one category for the design library. The owner of the repo decides 
 
 Read first:
 
-1. `docs/references/taste.md`, if the file is there. It tells what the owner likes and rejects. Give more of the first and none of the second.
+1. `docs/references/AGENTS.md`, then `docs/references/taste.md`. The taste file tells what the owner likes and rejects. Give more of the first and none of the second.
 2. The section "Design research and direction" of `tmp/plan/PLAN.md`, if your checkout has it.
 
 Rules:

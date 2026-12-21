@@ -1,0 +1,49 @@
+---
+description: "The screens of the library: the app screen with its page title over the ink mesh, the figures, the chat and the change, the two modes and the screen on a phone."
+tags: [design, screens, layout]
+timestamp: 2026-12-21T12:21:30Z
+---
+
+# Screens
+
+Bottom line: an app screen has the navigation in 3 columns and the content in 10. One page title in Geist 300 sits over a soft ink mesh, and the chat and the change sit in 2 equal columns. Both modes are first-class, and the app follows the system.
+
+## The app screen (S-1)
+
+| Part | Rule |
+|---|---|
+| Columns | The navigation takes 3 of 13 columns, and the content takes 10. The side column uses the side colour in dark mode |
+| Page title | The Display role of [type.md](type.md): Geist 300 at 110 px, once on the screen |
+| Behind the title | An ink mesh with grain. It fades into the page, with no hard boundary |
+| Lead | Geist 300 at 26 px in the muted colour, 672 px wide or less |
+| Figures | One line of figures in Geist 300 at 42 px, between 2 lines in the line colour. One seal mark on the figure to act on |
+| Rows | 55 px. 34 px for compact rows, such as a row of `ProgressLog` |
+| Chat and change | 2 equal columns. The chat steers, and the change shows the work: a document, a diff or a result |
+| Composer | Under the chat. The agent glow of [agent-parts.md](agent-parts.md) shows around it while an agent works |
+
+## The mesh (S-2)
+
+- The mesh is behind the page title of an app screen only. A document, a guide or a settings page has no mesh.
+- On the mesh, small text uses the text colour, not the muted colour. [colour.md](colour.md) gives the contrast.
+
+## What the screen does not have (S-3)
+
+- No glass: no panel blurs the content behind it.
+- No bento tiles: the figures sit in one line.
+- No coloured rows: a row with an error shows its icon and its word.
+
+## Modes (S-4)
+
+- Light and dark are equal. Each screen works in both modes.
+- The app follows the system setting. The user can change it.
+- A picture keeps its own tones in both modes.
+
+## The screen on a phone (S-5)
+
+| Part | Rule at 390 px |
+|---|---|
+| Navigation | A top bar of 55 px |
+| Page title | 42 px in weight 300 |
+| Figures | 2 columns |
+| Chat and change | The chat sits above the change |
+| Rows | 55 px |

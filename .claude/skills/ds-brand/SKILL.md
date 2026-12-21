@@ -9,11 +9,12 @@ Bottom line: this skill makes no look choice. The owner picks the design directi
 
 ## Steps
 
-1. Read `docs/references/taste.md` if the file exists. It holds the taste profile of the owner.
-2. Read `docs/references/direction.md` if the file exists. It holds the chosen direction.
-3. If the direction does not answer the question, stop. Ask the owner in the shape of [templates/owner-question.md](templates/owner-question.md). Do not pick an option.
+1. Read `docs/design/AGENTS.md` and the sections of `docs/design/` that the task touches. They hold the rules of the chosen direction.
+2. Read `docs/references/taste.md` for the reasons behind a rule.
+3. If the rules do not answer the question, stop. Ask the owner in the shape of [templates/owner-question.md](templates/owner-question.md). Do not pick an option.
 4. Take each look value from a token of the theme. A component style reads only `--ui-*` variables.
 5. Check the result against `docs/standard/design-standard.md`.
+6. If the owner gives a new verdict, use the skill `ds-design-rule`.
 
 ## Limits
 

@@ -40,6 +40,9 @@ Bottom line: a library of design tokens, components and layouts for Astro, Svelt
 | RL-2 import source | `make redline-source` |
 | RL-3 licences | `make redline-licences` |
 | RL-4 release | `make redline-release` |
+| design rules, changed lines | `make design-check` (part of `make check`): `docs/design/` values in the style files of `packages/` |
+| design rules, all files | `make design-check-all`: an audit of each style file. It fails until phase 3 brings the tokens |
+| rule book of the drift skill | `make design-refs` writes it, `make design-refs-check` (part of `docs-check`) fails when it is old |
 | git hooks on | `make hooks` |
 | install the workspace | `make install` (`pnpm install --frozen-lockfile`) |
 
@@ -115,7 +118,16 @@ Bottom line: a library of design tokens, components and layouts for Astro, Svelt
 | `.changeset/` | The Changesets config and the pending changesets |
 | `.github/workflows/` | `ci.yml` (affected checks on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all`) |
 | `packages/` | The packages `tokens`, `css`, `core`, `icons` and `astro`. Each has its own `AGENTS.md` |
+| `docs/design/` | The design system: one home for each design rule, in the 8 sections of the design system guide. Its `AGENTS.md` tells how to read and change a rule |
+| `docs/references/` | The research record: verdicts of the owner, sources, rejected options and `licences.md`. Its `AGENTS.md` tells how to run a review board |
 | `docs/adr/` | The architecture decision records and their index |
+| `mk/design.mk` | Targets `design-check`, `design-check-all`, `design-refs` and `design-refs-check`, and their hooks into `check` and `docs-check` |
+| `scripts/design-rules.mjs` | Reads the rule sections of `docs/design/` by ID, and the allowed values of their tables: spacing, padding, border, corners, type, palette and motion |
+| `scripts/design-css.mjs` | Reads the CSS of a style file or of the `<style>` blocks of a component into declarations with line numbers, and finds the nearest palette colour |
+| `scripts/design-drift.mjs` | Finds each declaration value outside the rules, with the rule ID and the nearest allowed value |
+| `scripts/design-check.mjs` | The design drift check. With no path it reads the changed lines of `packages/`. `--all` reads each style file. A path reads that file. `--json` prints JSON |
+| `scripts/design-check.test.mjs` | Test of the design rules, the drift check, the examples of `ds-design-drift` and its rule book |
+| `scripts/design-refs.mjs` | Writes or checks `.claude/skills/ds-design-drift/references/rules.md`, the copy of each rule section with its ID |
 | `.claude/skills/` | The skills of the repo. `docs/standard/skill-standard.md` tells what each holds |
 | `.claude/agents/` | The project agents |
 | `.claude/evals/` | The eval cases of the skills and the agents, in the format of `claude plugin eval` |
@@ -136,6 +148,7 @@ The red-line scripts are the one place where the rules live. 3 triggers run them
 - The hook checks a `Bash` command for RL-2 only when it is a `git commit`, `git tag` or `git notes` command. Then a command can still read the import source.
 - The hook fails closed: if it cannot read its input, it blocks the call.
 - A Claude Code session runs `git config core.hooksPath .githooks` at start. Without Claude Code, run `make hooks` once.
+- `pre-push` unsets each local git variable (`git rev-parse --local-env-vars`) before `make check`. Git sets them for a hook, and the tests make temporary repos that would then act on this repo.
 - `git commit --no-verify` skips the git hooks. CI does not skip.
 - A blocked call shows the red line and a count, never the secret or the term.
 

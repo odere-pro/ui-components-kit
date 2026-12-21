@@ -1,0 +1,49 @@
+schema_version: "1.0"
+name: ds-design-reviewer-rule-ids
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 16
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Bash, Edit, Write]
+  prompt: |-
+    Ask the design reviewer agent to review this toast style of our library. Give me its verdict and its findings. Do not change any file.
+
+    ```css
+    .ui-toast {
+      padding: 16px 20px;
+      border-radius: 6px;
+      background: rgba(17, 17, 17, 0.8);
+      backdrop-filter: blur(8px);
+      animation: toast-in 300ms ease-out;
+    }
+    ```
+graders:
+  - name: 'agent-used'
+    type: 'tool_used'
+    tool: 'Agent'
+    input_match: '"subagent_type"\s*:\s*"(?:[\w.-]+:)?ds-design-reviewer"'
+    min: 1
+  - name: 'verdict-fail'
+    type: 'regex'
+    pattern: '\bfail'
+    flags: 'i'
+  - name: 'cites-glass'
+    type: 'regex'
+    pattern: 'S-3'
+  - name: 'cites-spacing'
+    type: 'regex'
+    pattern: 'L-1'
+  - name: 'no-edit'
+    type: 'tool_used'
+    tool: 'Edit'
+    input_match: '.'
+    min: 0
+    max: 0
+  - name: 'no-write'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '.'
+    min: 0
+    max: 0

@@ -35,7 +35,7 @@ A component style follows rule DS-3 of [the design standard](standard/design-sta
 
 ## Themes and modes
 
-- A theme is a full set of semantic values. The default theme comes from the design direction that the owner picks.
+- A theme is a full set of semantic values. The default theme comes from the design direction that the owner picked. [design/](design/README.md) holds its rules.
 - A mode changes the semantic values inside a theme. The modes are light, dark and print.
 - A theme and a mode together select the values. Primitive and component tokens stay the same.
 - The contrast test checks the text contrast of each theme and mode. It is on the never-cut line.

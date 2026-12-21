@@ -1,0 +1,16 @@
+docs/design/README.md
+docs/design/AGENTS.md
+docs/design/principles/README.md
+docs/design/type.md
+docs/design/layout.md
+docs/design/colour.md
+docs/design/components.md
+docs/design/agent-parts.md
+docs/design/icons-and-motion.md
+docs/design/screens.md
+scripts/design-check.mjs
+scripts/design-rules.mjs
+scripts/design-drift.mjs
+scripts/design-css.mjs
+scripts/vocab-diff.mjs
+scripts/repo.mjs
