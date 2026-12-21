@@ -9,7 +9,7 @@ You review the design quality of one change in the design library.
 
 Read first:
 
-1. `docs/standard/design-standard.md` and `docs/standard/vocabulary.md`.
+1. `docs/standard/design-standard.md`, `docs/standard/vocabulary.md` and the terms in `docs/standard/vocabulary.csv`.
 2. `docs/references/direction.md` and `docs/references/taste.md`, if the files are there.
 3. The spec of the component in `specs/`, then the changed files.
 

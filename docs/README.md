@@ -6,15 +6,18 @@ timestamp: 2026-12-20T20:40:00Z
 
 # Guides
 
-Bottom line: this folder is the one place to read about the design system and the rules of the project. Each guide is a Markdown file in Simplified Technical English. This index lists each guide. A guide with the state "planned" has no file yet.
+Bottom line: this folder is the one place to read about the design system and the rules of the project. Each guide is a Markdown file in Simplified Technical English. This index lists each guide. A guide with the state "planned" has no file yet. The author adds its link when the file exists, because `make docs-check` fails on a broken link.
 
 ## Guides
 
 | Guide | What it holds | State |
 |---|---|---|
-| `design-system.md` | What the system is: the layers, the themes and modes, the way from a spec to 3 libraries, parity, and how to use and extend it | planned, phase 2 |
-| `standards.md` | The register of each standard, best practice and rule of the project, with the check that enforces it | planned, phase 2 |
-| `standard/` | The project vocabulary and the UX and UI design standard | planned, phase 2 |
+| [`design-system.md`](design-system.md) | What the system is: the layers, the themes and modes, the way from a spec to 3 libraries, parity, and how to use and extend it | written |
+| [`standards.md`](standards.md) | The register of each standard, best practice and rule of the project, with the check that enforces it | written |
+| [`standard/vocabulary.md`](standard/vocabulary.md) | How to use and change the approved terms of the project. The terms are in `standard/vocabulary.csv` | written |
+| [`standard/design-standard.md`](standard/design-standard.md) | The design standard: the 7 rules DS-1 to DS-7 with their checks, in the folder `standard/` | written |
+| [`guides/write-a-spec.md`](guides/write-a-spec.md) | How to write a component spec from the template, with the rules DS-1 to DS-7, in the folder `guides/` | written |
+| [`guides/change-a-guide.md`](guides/change-a-guide.md) | How to add or change a guide so that the index, the links and the checks stay green, in the folder `guides/` | written |
 | `principles/` | The collected UX and UI principles, with sources | planned, phase 2 |
 | `references/` | The reference library, the taste profile of the owner and the design direction | planned, phase 2 |
 | `foundations/` | Colour, type, spacing, grid, motion, interaction and icons: the design blocks and their tokens | planned, phase 3 |

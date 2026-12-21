@@ -29,6 +29,10 @@ Bottom line: a library of design tokens, components and layouts for Astro, Svelt
 | size budget | `make size-check`: `size-limit` on each package. `SIZE_BUDGET_BYTES` sets the budget (default 2048) |
 | workflow lint | `make ci-lint`: actionlint on `.github/workflows/` |
 | documents | `make docs-check` |
+| standards register | `make standards-check` |
+| vocabulary, changed lines | `make vocab-check` (part of `make check`) |
+| vocabulary, all lines | `make vocab-check-all` (part of `make check-all`) |
+| STE keep list | `make vocab-keep` |
 | all red lines | `make redlines` |
 | RL-1 secrets | `make redline-secrets` |
 | RL-2 import source | `make redline-source` |
@@ -46,6 +50,14 @@ Bottom line: a library of design tokens, components and layouts for Astro, Svelt
 | `mk/redlines.mk` | Targets `redlines` and one target for each red line |
 | `scripts/link-check.mjs` | Checks the links of each Markdown file |
 | `scripts/link-check.test.mjs` | Test of the link check |
+| `mk/docs.mk` | The make targets of the standards register and the vocabulary, and their hooks into `docs-check`, `check` and `check-all` |
+| `scripts/standards-check.mjs` | Checks that each rule row of `docs/standards.md` names a command or a check, that each live row names a `make` target of `Makefile` or `mk/*.mk` or an existing `node --test` file, and the index of `docs/README.md`: it walks `docs/` and its subfolders, and it fails on a Markdown file with no link row, on a row of an existing file that is not a link, and on a row of an existing file that says planned. A link row to the `README.md` of a subfolder covers each file of that subfolder. A folder row can say planned |
+| `scripts/standards-check.test.mjs` | Test of the standards check |
+| `scripts/vocab-check.mjs` | The vocabulary check (DS-4). `docs/standard/vocabulary.md` tells how it works |
+| `scripts/vocab-check.test.mjs` | Test of the vocabulary check, with temp repos for the changed-line scope |
+| `scripts/vocab-data.mjs` | Reads the 2 CSV files of the vocabulary and the `ste_keep` list of `devkit.toml` |
+| `scripts/vocab-data.test.mjs` | Test of the vocabulary data |
+| `scripts/vocab-diff.mjs` | Finds the lines that the vocabulary check reads |
 | `scripts/repo.mjs` | Shared helpers: tracked files and text read |
 | `scripts/redline-secrets.mjs` | RL-1: finds secret-shaped content and tracked `.env` files |
 | `scripts/redline-secrets.test.mjs` | Test of RL-1 |

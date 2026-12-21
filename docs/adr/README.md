@@ -25,6 +25,7 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0011](0011-owner-in-the-loop-for-references.md) | Keep the owner in the loop for each reference | Accepted |
 | [0012](0012-guides-collected-in-docs.md) | Collect the guides in docs, with one index | Accepted |
 | [0013](0013-agent-team-with-state-in-files.md) | Work with a team of agents, with state in files and fresh sessions | Accepted |
+| [0014](0014-vocabulary-as-data-checked-on-changed-lines.md) | Keep the vocabulary as data and check the changed lines | Accepted |
 
 ## Rules for a record
 
