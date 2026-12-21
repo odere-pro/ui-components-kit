@@ -6,6 +6,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkMessage, checkStaged } from './redline-staged.mjs';
 import { hashTerm } from './redline-source.mjs';
+import { clearGitEnv } from './git-env.mjs';
+
+clearGitEnv();
 
 const HASHES = new Set([hashTerm('zorp quux')]);
 const token = ['npm', '_', 'b'.repeat(36)].join('');
@@ -13,7 +16,21 @@ const token = ['npm', '_', 'b'.repeat(36)].join('');
 function repo() {
   const root = mkdtempSync(join(tmpdir(), 'redline-staged-'));
   const git = (...args) => {
-    execFileSync('git', ['-C', root, '-c', 'user.name=t', '-c', 'user.email=t@t.t', '-c', 'commit.gpgsign=false', ...args], { stdio: 'ignore' });
+    execFileSync(
+      'git',
+      [
+        '-C',
+        root,
+        '-c',
+        'user.name=t',
+        '-c',
+        'user.email=t@t.t',
+        '-c',
+        'commit.gpgsign=false',
+        ...args,
+      ],
+      { stdio: 'ignore' },
+    );
   };
   git('init', '-q');
   return { root, git };

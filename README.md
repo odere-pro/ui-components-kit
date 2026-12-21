@@ -1,12 +1,16 @@
 # design-library
 
-One design system and 3 component libraries.
+One design system and 3 component libraries for Astro, SvelteKit and React.
 
 ## Goal
 
-This repo holds a design system: design tokens, themes, UX and UI rules, patterns and component specs. Each component has one spec and 3 native versions: Astro, Svelte for SvelteKit, and React. The versions share the tokens, the styles, the behaviour code and the fixtures, and tests prove that they look and behave the same.
+This repo holds design tokens, themes, UX and UI rules, patterns and component specs. Each component has one spec and 3 native versions: Astro, Svelte for SvelteKit, and React. The versions share the tokens, the styles, the behaviour code and the fixtures. Tests prove that they look and behave the same.
 
-The packages have the npm scope `@odere-pro`:
+Developers and agents use the packages to build sites and apps with a consistent look.
+
+## Packages
+
+The packages have the npm scope `@odere-pro`. The folder `packages/` holds these 5 packages now.
 
 | Package | What it holds |
 |---|---|
@@ -14,25 +18,44 @@ The packages have the npm scope `@odere-pro`:
 | `@odere-pro/css` | The theme and the styles of each component |
 | `@odere-pro/core` | Behaviour code and the contract of each component, with no framework |
 | `@odere-pro/icons` | The icon set |
-| `@odere-pro/astro`, `@odere-pro/svelte`, `@odere-pro/react` | The component libraries |
+| `@odere-pro/astro` | The Astro component library |
 
-Developers and agents use the packages to build sites and apps with a consistent look.
+The packages `@odere-pro/svelte` and `@odere-pro/react` are planned. They are not in `packages/` yet.
 
 ## Status
 
-Phase 0, bootstrap. The repo holds the first checks, the guide index and the agent files. No package exists yet.
+The repo is a pnpm workspace with Turborepo, strict TypeScript and lint tools. Each package is a skeleton. `@odere-pro/astro` has a Storybook 11 workbench with 1 sample component. No package is published yet.
 
-| Read | Path |
-|---|---|
-| The guides | [docs/README.md](docs/README.md) |
-| The rules for agents | [AGENTS.md](AGENTS.md) |
+The owner starts each release from a manual workflow.
+
+## Install
+
+You need Node 26 and pnpm. Run this command from the repo root:
+
+```bash
+make install
+```
+
+`make install` runs `pnpm install --frozen-lockfile`. It installs each package of the workspace from the lock file.
 
 ## Checks
 
 ```bash
 make check
+make check-all
 ```
 
-`make check` runs each check of the repo. It needs Node 26.
+- `make check` runs the link check, the red lines and the script tests. Then it runs lint, typecheck and test of the affected packages only: the packages that changed since `main` and the packages that depend on them.
+- `make check-all` runs the same checks on each package. Then it runs lint and the format check on the whole repo.
+- `make pack-check` checks the packed form of each package.
+
+The package tests of `@odere-pro/astro` run the stories in Chromium, in the light and the dark mode, with an accessibility check.
+
+## Read more
+
+| Read | Path |
+|---|---|
+| The guides | [docs/README.md](docs/README.md) |
+| The rules for agents | [AGENTS.md](AGENTS.md) |
 
 Remote: https://github.com/odere-pro/design-library

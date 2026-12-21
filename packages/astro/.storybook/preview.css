@@ -1,0 +1,21 @@
+:root,
+[data-mode='light'] {
+  --ui-color-surface: #fff;
+  --ui-color-text: #1a1a1a;
+  --ui-color-accent: #1f4fbf;
+  --ui-color-on-accent: #fff;
+  --ui-color-probe: #1a1a1a;
+}
+
+[data-mode='dark'] {
+  --ui-color-surface: #121212;
+  --ui-color-text: #f2f2f2;
+  --ui-color-accent: #8fb0ff;
+  --ui-color-on-accent: #0b1a3a;
+  --ui-color-probe: #1e1e1e;
+}
+
+body {
+  background: var(--ui-color-surface);
+  color: var(--ui-color-text);
+}

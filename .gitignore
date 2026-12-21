@@ -33,3 +33,8 @@ __pycache__/
 # Role team run state: local
 .team-run/
 out/
+
+# Build output of turbo and Storybook
+.turbo/
+storybook-static/
+.astro/

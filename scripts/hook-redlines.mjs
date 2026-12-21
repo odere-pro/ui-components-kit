@@ -37,12 +37,20 @@ function insideRepo(root, path) {
 
 function secretReason(texts, where) {
   const count = texts.reduce((sum, text) => sum + scanText(text).length, 0);
-  return count > 0 ? [`RL-1: ${where} holds ${count} secret-shaped value(s). Read it from the environment, never write it.`] : [];
+  return count > 0
+    ? [
+        `RL-1: ${where} holds ${count} secret-shaped value(s). Read it from the environment, never write it.`,
+      ]
+    : [];
 }
 
 function sourceReason(texts, hashes, where) {
   const count = texts.reduce((sum, text) => sum + lineHits(text, hashes).length, 0);
-  return count > 0 ? [`RL-2: ${where} names the import source on ${count} line(s). The repo is standalone. Write "the import source".`] : [];
+  return count > 0
+    ? [
+        `RL-2: ${where} names the import source on ${count} line(s). The repo is standalone. Write "the import source".`,
+      ]
+    : [];
 }
 
 export function decide(event, root, hashes, isIgnored) {
@@ -50,9 +58,12 @@ export function decide(event, root, hashes, isIgnored) {
     const command = str(event.tool_input?.command);
     const reasons = [];
     if (findCommands(command).length > 0) {
-      reasons.push('RL-4: the command publishes a package or pushes a tag. Only the manual release workflow that the owner starts does this.');
+      reasons.push(
+        'RL-4: the command publishes a package or pushes a tag. Only the manual release workflow that the owner starts does this.',
+      );
     }
-    if (COMMIT.test(command)) reasons.push(...sourceReason([command], hashes, 'the commit or tag text'));
+    if (COMMIT.test(command))
+      reasons.push(...sourceReason([command], hashes, 'the commit or tag text'));
     return reasons;
   }
   const added = addedText(event);
@@ -60,7 +71,8 @@ export function decide(event, root, hashes, isIgnored) {
   const rel = insideRepo(root, added.path);
   if (rel === null || isIgnored(rel)) return [];
   const reasons = secretReason(added.texts, `the change to ${rel}`);
-  if (lineHits(rel, hashes).length > 0) reasons.push('RL-2: the file path names the import source. The repo is standalone.');
+  if (lineHits(rel, hashes).length > 0)
+    reasons.push('RL-2: the file path names the import source. The repo is standalone.');
   reasons.push(...sourceReason(added.texts, hashes, `the change to ${rel}`));
   return reasons;
 }
@@ -79,15 +91,23 @@ function gitIgnored(root) {
 function main() {
   try {
     const event = JSON.parse(readFileSync(0, 'utf8'));
-    if (event === null || typeof event !== 'object') throw new Error('the event is not a JSON object');
+    if (event === null || typeof event !== 'object')
+      throw new Error('the event is not a JSON object');
     const root = process.env.CLAUDE_PROJECT_DIR || process.cwd();
     const hashFile = process.env.REDLINE_HASHES || join(HERE, 'redline-source.hashes');
-    const reasons = decide(event, root, parseHashes(readFileSync(hashFile, 'utf8')), gitIgnored(root));
+    const reasons = decide(
+      event,
+      root,
+      parseHashes(readFileSync(hashFile, 'utf8')),
+      gitIgnored(root),
+    );
     if (reasons.length === 0) return 0;
     console.error(reasons.join('\n'));
     return 2;
   } catch (error) {
-    console.error(`hook-redlines failed closed: ${error instanceof Error ? error.message : String(error)}`);
+    console.error(
+      `hook-redlines failed closed: ${error instanceof Error ? error.message : String(error)}`,
+    );
     return 2;
   }
 }

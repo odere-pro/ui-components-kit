@@ -1,0 +1,37 @@
+---
+description: "The index of the architecture decision records of the design library."
+tags: [docs, readme]
+timestamp: 2026-12-20T21:00:00Z
+---
+
+# Architecture decision records
+
+Bottom line: this folder holds one record for each decision of the project. Read a record to learn what the team decided, why and what follows. A decision that must last goes here.
+
+## Records
+
+| Record | Decision | Status |
+|---|---|---|
+| [0001](0001-three-native-implementations.md) | Build each component three times, natively | Accepted |
+| [0002](0002-storybook-per-library.md) | Use one Storybook 11 for each library | Accepted |
+| [0003](0003-import-everything-astro-first.md) | Import everything from the import source, Astro first | Accepted |
+| [0004](0004-code-first-tokens.md) | Keep tokens in code first, and compatible with Figma | Accepted |
+| [0005](0005-manual-release.md) | Release by hand first, with a changelog from day one | Accepted |
+| [0006](0006-self-hosted-visual-regression.md) | Run visual regression in CI, with no hosted service | Accepted |
+| [0007](0007-own-skills-and-agents.md) | Ship the skills and agents of the project in the repo | Accepted |
+| [0008](0008-affected-only-checks.md) | Run only the checks that a change touches | Accepted |
+| [0009](0009-own-vocabulary-and-design-standard.md) | Keep one vocabulary and one UX and UI design standard | Accepted |
+| [0010](0010-design-from-references.md) | Design the look from collected references and principles | Accepted |
+| [0011](0011-owner-in-the-loop-for-references.md) | Keep the owner in the loop for each reference | Accepted |
+| [0012](0012-guides-collected-in-docs.md) | Collect the guides in docs, with one index | Accepted |
+| [0013](0013-agent-team-with-state-in-files.md) | Work with a team of agents, with state in files and fresh sessions | Accepted |
+
+## Rules for a record
+
+- Each record has a front matter block with a description, tags and a timestamp.
+- Each record has the sections Status, Context, Decision and Consequences.
+- A new record takes the next number. An old record is never deleted: a new record replaces it and sets the old status to Superseded.
+- A record never names the import source. Write "the import source".
+- This index lists each record. `make docs-check` checks each link.
+
+Back to the [guides](../README.md).

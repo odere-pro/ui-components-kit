@@ -1,0 +1,30 @@
+{
+  "name": "@odere-pro/tokens",
+  "version": "0.0.0",
+  "description": "Design tokens of the design library: the --ui- variable names.",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src",
+    "pack-check": "publint --strict && attw --pack . --profile esm-only"
+  },
+  "devDependencies": {
+    "vitest": "catalog:"
+  }
+}

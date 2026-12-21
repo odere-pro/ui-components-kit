@@ -1,0 +1,15 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<p class="ui-contrast-probe">{text}</p>
+
+<style>
+  .ui-contrast-probe {
+    color: var(--ui-color-probe);
+  }
+</style>
