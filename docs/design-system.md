@@ -28,7 +28,7 @@ The folder `specs/` holds one spec for each component. A spec gives the purpose,
 The token file has 3 layers. Each layer refers only to the layer before it.
 
 1. Primitive: raw scales, such as colours, sizes and steps of type.
-2. Semantic: roles, such as surface, text and accent. A role points to a primitive.
+2. Semantic: roles, such as ground, text and accent. A role points to a primitive.
 3. Component: the values of one component. A component token points to a semantic token.
 
 A component style follows rule DS-3 of [the design standard](standard/design-standard.md): `--ui-*` variables only. The token lint fails on a variable with no token.
@@ -45,18 +45,18 @@ A component style follows rule DS-3 of [the design standard](standard/design-sta
 
 1. Write the spec in `specs/`, with the words of the project vocabulary.
 2. Add or change the tokens that the spec names.
-3. Write the CSS file of the component in `@odere-pro/css`. Use class names, `data-variant` and ARIA state selectors.
+3. Write the CSS file of the component in `@odere-pro/css`. Use class names, `data-variant` and ARIA (Accessible Rich Internet Applications) state selectors.
 4. Write the contract in `@odere-pro/core`: the prop types and the named fixtures.
 5. Build the component in each library: `.astro`, `.svelte` and `.tsx`. Each one uses the same CSS classes and the same behaviour code.
 6. Write one story for each fixture. A story has the same id in each library.
-7. Run the checks. The spec-coverage script fails when a spec has no implementation, no story for a fixture or no test in a library.
+7. Run the checks. The spec-coverage script reads each spec. It fails on a spec with no implementation, no story for a fixture or no test in a library.
 
 ## Parity
 
 Parity means that the 3 libraries give the same result for the same story id.
 
 - The parity test mounts the same story in the 3 built Storybooks.
-- It compares the DOM, the accessibility tree and the screenshot.
+- It compares the Document Object Model (DOM), the accessibility tree and the screenshot.
 - A difference fails the check. The agent `ds-parity-checker` finds and reports differences.
 - Parity needs the Svelte and React libraries. Until they exist, the test runs on the libraries that exist.
 

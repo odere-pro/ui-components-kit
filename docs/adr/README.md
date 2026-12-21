@@ -26,12 +26,13 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0012](0012-guides-collected-in-docs.md) | Collect the guides in docs, with one index | Accepted |
 | [0013](0013-agent-team-with-state-in-files.md) | Work with a team of agents, with state in files and fresh sessions | Accepted |
 | [0014](0014-vocabulary-as-data-checked-on-changed-lines.md) | Keep the vocabulary as data and check the changed lines | Accepted |
+| [0015](0015-skills-and-agents-with-evals.md) | Give each skill and agent eval cases, a template and examples | Accepted |
 
 ## Rules for a record
 
-- Each record has a front matter block with a description, tags and a timestamp.
-- Each record has the sections Status, Context, Decision and Consequences.
-- A new record takes the next number. An old record is never deleted: a new record replaces it and sets the old status to Superseded.
+- Each record starts with front matter: a description, tags and a timestamp.
+- Each record has the same 4 sections as [record 0001](0001-three-native-implementations.md).
+- A new record takes the next number. An old record is never deleted: a new record replaces it and marks the old record as `Superseded`.
 - A record never names the import source. Write "the import source".
 - This index lists each record. `make docs-check` checks each link.
 

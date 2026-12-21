@@ -60,4 +60,4 @@ State how the component meets each rule of the design standard guide.
 
 ## Fixtures
 
-List each fixture: a named set of example props.
+List each fixture: a named set of props for the stories and the tests.

@@ -1,6 +1,6 @@
 ---
 name: ds-a11y-reviewer
-description: Finds accessibility faults in a component, a story or a spec of the design library against WCAG 2.2 level AA and the WAI-ARIA Authoring Practices. Use after a component change and when an accessibility check fails. It reports findings. It never edits a file.
+description: "Finds accessibility faults in a component, a story or a spec of the design library against WCAG 2.2 level AA and the WAI-ARIA Authoring Practices. Use after a component change and when an accessibility check fails. It reports findings. It never edits a file."
 tools: Read, Glob, Grep, Bash
 model: sonnet
 ---

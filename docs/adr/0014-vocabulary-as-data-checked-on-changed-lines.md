@@ -20,6 +20,7 @@ The first vocabulary was a set of Markdown tables. The check had to parse the ta
 
 - The terms and the groups will be CSV data in `docs/standard/`. People and code will read the same files.
 - The vocabulary check will read only the lines that a change adds, at the points of record 0008.
+- The Claude Code hook will also read the lines that each edit adds. Then an agent finds a fault when it writes the line, not at the commit.
 - The vocabulary will add to the STE skill: the terms will be its project glossary, and the STE checker will keep each term.
 - [vocabulary.md](../standard/vocabulary.md) will tell how the check works.
 

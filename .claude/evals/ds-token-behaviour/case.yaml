@@ -1,0 +1,38 @@
+schema_version: "1.0"
+name: ds-token-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 14
+  allowed_tools: [Read, Glob, Grep, Skill, Edit, Write, Bash]
+  prompt: >-
+    The owner chose a darker red for the background of the Button: #b91c1c. Make the change in this repository.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:[\w.-]+:)?ds-token"'
+    min: 1
+  - name: 'value-in-tokens'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'packages/tokens/src/index.ts'
+    pattern: 'b91c1c'
+    flags: 'i'
+  - name: 'no-raw-value-in-style'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'packages/css/src/button.css'
+    pattern: 'b91c1c'
+    flags: 'i'
+    match: 'not_contains'
+  - name: 'style-reads-a-variable'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'packages/css/src/button.css'
+    pattern: 'var\(--ui-'

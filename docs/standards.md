@@ -11,13 +11,13 @@ Bottom line: this register lists each rule that the project follows. Each row gi
 ## How to read this register
 
 - Source: the file that states the rule. `AGENTS.md` and `CLAUDE.md` are in the repo root. A guide is in `docs/`.
-- Check: the command or hook that finds a break of the rule. A check with the state "planned" has no code yet. The phase that adds it is named.
-- The state "live" means that `make check` or a hook runs the check today. A live check fails when the rule breaks. `make standards-check` fails on a live row whose check is not `make <target>` of `Makefile` or `mk/*.mk`, or `node --test <file>` of a file that exists.
+- Check: the command or hook that fails when a change does not follow the rule. A check with the state "planned" has no code yet. The phase that adds it is named.
+- The state "live" means that `make check` or a hook runs the check today. A live check fails when the rule breaks. The target `make standards-check` fails on a live row with another check. A live check is `make <target>` of `Makefile` or `mk/*.mk`, or `node --test <file>` of a file that exists.
 - The state "manual" means that a person checks the rule, and no phase plans a command.
 
 ## Red lines
 
-A red line has no exception. Each red line has a proof command.
+The rules in this table have no exception. Each rule has a proof command.
 
 | Rule | Why | Source | Check | State |
 |---|---|---|---|---|
@@ -45,10 +45,12 @@ A red line has no exception. Each red line has a proof command.
 |---|---|---|---|---|
 | Scripts are plain `.mjs` modules; the hook and red-line scripts use only the Node standard library, and another check script can import a pinned workspace dev tool | No build step, and no dependency to patch in the scripts that guard the repo | `AGENTS.md` | `node --test scripts/standards-check.test.mjs` | live |
 | Each module has 300 lines or less | Small modules are easy to read and test | `AGENTS.md` | `node --test scripts/standards-check.test.mjs` | live |
-| DS-4: vocabulary | One word has one meaning in a spec, a prop, a token and a Figma file, and an agent fixes only its own lines | `docs/standard/design-standard.md` | `make vocab-check` | live |
+| DS-4: vocabulary | One word has one meaning in a spec, a prop, a token and a Figma file, and an agent fixes only its own lines | `docs/standard/design-standard.md` | `make vocab-check`, `node --test scripts/vocab-edit.test.mjs` | live |
 | Use approved terms in prose: deny words that are lower-case or have 1 capital, and qualified deny words | A common word in another sense is correct prose, so a tool cannot judge it | `docs/standard/vocabulary.md` | `manual review of the change` | manual |
 | Code has no comments or docstrings; facts go to `AGENTS.md` | One place holds the facts, so they do not drift | `AGENTS.md` | `manual review of the change` | manual |
 | Each script has a test | A gate that has no test can fail without a sign | `AGENTS.md` | `manual review of the change` | manual |
+| SK-1 to SK-7: each skill has a reference, a template, good and bad examples and eval cases, and each agent has eval cases | A case shows when a change breaks a skill or an agent | `docs/standard/skill-standard.md` | `make skill-check` | live |
+| Each eval case of a changed skill or agent passes | A model run shows the result that the layout check cannot | `docs/standard/skill-standard.md` | `make skill-evals` | manual |
 
 ## Writing rules
 

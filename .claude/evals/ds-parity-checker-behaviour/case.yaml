@@ -1,0 +1,40 @@
+schema_version: "1.0"
+name: ds-parity-checker-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 14
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Edit, Write]
+  prompt: >-
+    Use the ds-parity-checker agent on the Button component. Give me its verdict and its findings. Do not change any file.
+graders:
+  - name: 'agent-used'
+    type: 'tool_used'
+    tool: 'Agent'
+    input_match: '"subagent_type"\s*:\s*"(?:[\w.-]+:)?ds-parity-checker"'
+    min: 1
+  - name: 'verdict-different'
+    type: 'regex'
+    pattern: '\bdifferent\b'
+    flags: 'i'
+  - name: 'names-react'
+    type: 'regex'
+    pattern: 'react'
+    flags: 'i'
+  - name: 'names-the-default'
+    type: 'regex'
+    pattern: '\bplain\b'
+  - name: 'no-edit'
+    type: 'tool_used'
+    tool: 'Edit'
+    input_match: '.'
+    min: 0
+    max: 0
+  - name: 'no-write'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '.'
+    min: 0
+    max: 0

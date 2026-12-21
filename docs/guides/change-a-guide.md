@@ -11,7 +11,7 @@ Bottom line: edit the guide, keep its front matter, update its row in [the index
 ## Steps
 
 1. Write in Simplified Technical English. Keep each sentence at 25 words or less.
-2. Start the file with a front matter block: a description, tags and a timestamp.
+2. Start the file with front matter: a description, tags and a timestamp.
 3. Put the answer in the first sentence, after the title.
 4. Use only the terms of [the vocabulary](../standard/vocabulary.md).
 5. Add or update one row for the guide in `docs/README.md`. Write a link and the state "written". Replace a row. Do not add a second one.
