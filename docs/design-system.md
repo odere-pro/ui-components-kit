@@ -1,0 +1,81 @@
+---
+description: "The design system: layers, themes and modes, the way from a spec to 3 libraries, parity, and how to use and extend it."
+tags: [design, docs]
+timestamp: 2026-12-20T21:00:00Z
+---
+
+# Design system
+
+Bottom line: the design library is one design system with 3 native component libraries, for Astro, Svelte and React. One spec for each component is the source. The 3 libraries follow the spec and share the same tokens and styles.
+
+## Layers
+
+Dependencies point one way. A package never imports from a package on its right.
+
+`tokens` → `css` → `core` → `astro` | `svelte` | `react`
+
+| Layer | Package | What it holds |
+|---|---|---|
+| Tokens | `@odere-pro/tokens` | The design values in the DTCG format. The build makes CSS variables, JavaScript and type files |
+| CSS | `@odere-pro/css` | The theme and one CSS file for each component. This is the one styling source of the 3 libraries |
+| Core | `@odere-pro/core` | Behaviour in TypeScript with no framework. The contract of each component: prop types and named fixtures |
+| Libraries | `@odere-pro/astro`, `@odere-pro/svelte`, `@odere-pro/react` | The components and layouts of one framework |
+
+The folder `specs/` holds one spec for each component. A spec gives the purpose, the anatomy, the props, the states, the interaction, the accessibility rules, the tokens used and do and do not.
+
+## Token layers
+
+The token file has 3 layers. Each layer refers only to the layer before it.
+
+1. Primitive: raw scales, such as colours, sizes and steps of type.
+2. Semantic: roles, such as surface, text and accent. A role points to a primitive.
+3. Component: the values of one component. A component token points to a semantic token.
+
+A component style follows rule DS-3 of [the design standard](standard/design-standard.md): `--ui-*` variables only. The token lint fails on a variable with no token.
+
+## Themes and modes
+
+- A theme is a full set of semantic values. The default theme comes from the design direction that the owner picks.
+- A mode changes the semantic values inside a theme. The modes are light, dark and print.
+- A theme and a mode together select the values. Primitive and component tokens stay the same.
+- The contrast test checks the text contrast of each theme and mode. It is on the never-cut line.
+- The toolbar of each Storybook switches the theme and the mode.
+
+## From a spec to 3 libraries
+
+1. Write the spec in `specs/`, with the words of the project vocabulary.
+2. Add or change the tokens that the spec names.
+3. Write the CSS file of the component in `@odere-pro/css`. Use class names, `data-variant` and ARIA state selectors.
+4. Write the contract in `@odere-pro/core`: the prop types and the named fixtures.
+5. Build the component in each library: `.astro`, `.svelte` and `.tsx`. Each one uses the same CSS classes and the same behaviour code.
+6. Write one story for each fixture. A story has the same id in each library.
+7. Run the checks. The spec-coverage script fails when a spec has no implementation, no story for a fixture or no test in a library.
+
+## Parity
+
+Parity means that the 3 libraries give the same result for the same story id.
+
+- The parity test mounts the same story in the 3 built Storybooks.
+- It compares the DOM, the accessibility tree and the screenshot.
+- A difference fails the check. The agent `ds-parity-checker` finds and reports differences.
+- Parity needs the Svelte and React libraries. Until they exist, the test runs on the libraries that exist.
+
+## Use the system
+
+1. Pick the package of your framework: `@odere-pro/astro`, `@odere-pro/svelte` or `@odere-pro/react`.
+2. Install it. Import the CSS of the theme once, at the root of the app.
+3. Import a component and pass the props that its spec lists.
+4. Set the theme and the mode on the root element of the page.
+5. Use `--ui-*` variables for your own styles. Do not use raw values.
+
+## Extend the system
+
+- Add a component: write the spec, then follow the steps in "From a spec to 3 libraries".
+- Change a token: edit the token file, rebuild, then run the contrast test and the token lint.
+- Add a theme: add the semantic values for each mode. The contrast test must pass.
+- Use only approved terms in names. The vocabulary lint fails on a term that is not approved.
+- Run `make check` before each commit.
+
+## Related guides
+
+- [The index of the guides](README.md)

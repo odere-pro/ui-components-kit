@@ -1,0 +1,71 @@
+term,group,definition,do_not_use
+Badge,component,A short state label that shows the colour of its tone,Tag; Pill; Status
+BarChart,component,"Step budgets against a target, with a measured bar",Histogram; ColumnChart
+BulletChart,component,One bullet bar for each row,GaugeChart; MeterRow
+Button,component,A button with a plain look or a chip look,Btn; Action
+CopyButton,component,A copy button over a code block,ClipboardButton; CopyIcon
+DataTable,component,A table that a CSV text fills,CsvTable; Grid
+Figure,component,An image or a drawing with a caption,Image; Picture
+FilterBar,component,Chips that filter the rows of a table,Filters; ChipBar
+Kicker,component,A short label above a heading,Eyebrow; Overline
+Lead,component,The opening sentence of a part,Intro; Standfirst
+Legend,component,The keys of a chart,Key; ChartKey
+Link,component,A link with a default look or a quiet look,Anchor; Hyperlink
+ModeSwitch,component,The button that switches between the dark mode and the light mode,ThemeToggle; ThemeSwitch
+PartNav,component,"The links to the parts, with a counter",Sidebar; PageNav
+ProgressBar,component,A native progress bar,Meter; Loader
+StatTiles,component,Large value tiles,Cards; Metrics
+Table,component,A data table with a caption and number columns,SimpleTable; Grid
+Toc,component,The links to the sections of one part,Contents; SectionNav
+VisuallyHidden,component,Text for a screen reader only,SrOnly; Hidden
+Frame,layout,"The 3 columns of a page: the left slot, the main slot and the right slot. It loads the global theme",Shell; PageLayout
+Part,layout,"The upper of the 2 levels of a long page, with a kicker, a heading and a lead",Chapter; Block
+Section,layout,"The lower of the 2 levels of a long page, inside a part",Subsection; Chapter
+DocLayout,layout,The frame of one document page,PageTemplate; ArticleLayout
+slot,anatomy,A place in a layout or a component for content,hole; outlet
+label,anatomy,The visible text of a control,caption (for a control)
+caption,anatomy,The text of a table or a figure,label (for a table)
+focus ring,anatomy,The ring on `:focus-visible`,glow; outline halo
+target,anatomy,"The goal value of a chart, drawn dashed",goal line
+series,anatomy,"One data line of a chart, with the colour `color.series.N`",category colour
+key,anatomy,"One entry of a Legend: `s1` to `s6`, `done` or `target`",swatch
+pressed,state,A Button that the user has turned on,active; selected; toggled
+current,state,A Link that points to the page that the user reads,active; selected
+external,state,A Link that leaves the site,outbound; offsite
+focus-visible,state,"A control that has the keyboard focus, with the focus ring on",focused (for the ring)
+hover,state,A control under the pointer,mouse-over; rollover
+disabled,state,A control that the user cannot use now. It stays visible,inactive; greyed out
+invalid,state,A field whose value fails its rule. The label or a message says why,error state; wrong
+loading,state,A component that waits for its data and shows that it waits,spinning; fetching
+working,agent-state,"An open state: the agent does its task and needs nothing from a person. A component that waits for data is `loading`, not `working`",busy; running
+waiting for input,agent-state,An open state: the agent has stopped and a person must answer before it goes on,blocked; paused; idle
+error,agent-state,A closed state: the agent has stopped because the task failed and it cannot go on alone,failed; crashed; broken
+done,agent-state,A closed state: the agent has finished the task and has no more work,complete; finished; success
+variant,variant,"A named look of one component: `plain`, `chip`, `default` or `quiet`",kind; flavour; type (for a look)
+plain,variant,The variant of a Button with no chip look,basic; flat
+chip,variant,"The variant of a Button with the small pressable look, used in a FilterBar",pill; tag; pill button
+default,variant,The variant of a Link with the normal look,normal; standard
+quiet,variant,The variant of a Link with the low-emphasis look,subtle; muted link
+tone,variant,"The state colour of a Badge: `pass`, `fail`, `warn` or `neutral`",status colour; kind
+screen,size,"A width range: wide, laptop, narrow or mobile",viewport size; device
+breakpoint,size,The edge width of a screen,screen (for the edge)
+step,size,"One step of the type scale, `size.font.step-*`",font size level
+space,size,The space between blocks: `space.1` to `space.7`,margin scale; padding scale
+gap,size,A fine space inside a component: `gap.*`,spacing; padding
+measure,size,The width of a line of text: `width.measure`,line length
+ground,token-role,"The colour behind text: `color.bg`, `color.surface` or `color.raised`",backdrop; background layer
+text,token-role,"The colour of text: `color.text`, `color.muted` or `color.faint`",foreground
+line,token-role,The colour of a rule or a border: `color.line`,divider colour; stroke
+tone colour,token-role,"The colour of a tone: `color.pass`, `color.fail`, `color.warn` or `color.neutral`",status colour
+accent,token-role,The colour that marks a link or an action: `color.link` or `color.accent`,brand colour; highlight
+series colour,token-role,The colour of one chart series: `color.series.1` to `color.series.6`,category colour
+mode,token-role,The state of the page colours: dark or light. Print is for paper,theme (for dark or light); colour scheme
+theme,token-role,One full look: a set of token values,skin
+token set,token-role,"A group of token values: `core`, `mode-dark`, `mode-light`, `print` or a `screen-*` set",token file; preset
+copy,behaviour,The logic that copies a code block,clipboard
+filters,behaviour,The logic that filters the rows of a table,search
+scrollspy,behaviour,The logic that marks the section in view,scroll tracker
+csv-table,behaviour,The logic that builds a table from CSV,table parser
+progress,behaviour,The logic of a progress bar,loader
+charts,behaviour,"The logic of the charts: `percent` rounds half to even, `general` formats a number",graph helpers
+fixture,behaviour,A named set of example props,mock; sample

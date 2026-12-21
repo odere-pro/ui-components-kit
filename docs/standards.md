@@ -1,0 +1,90 @@
+---
+description: "The register of each standard, best practice and rule of the design library, with why, source and the check that enforces it."
+tags: [docs, standards]
+timestamp: 2026-12-20T21:30:00Z
+---
+
+# Standards register
+
+Bottom line: this register lists each rule that the project follows. Each row gives the reason, the source and the check that enforces it. `make standards-check` fails when a rule row names no command or check.
+
+## How to read this register
+
+- Source: the file that states the rule. `AGENTS.md` and `CLAUDE.md` are in the repo root. A guide is in `docs/`.
+- Check: the command or hook that finds a break of the rule. A check with the state "planned" has no code yet. The phase that adds it is named.
+- The state "live" means that `make check` or a hook runs the check today. A live check fails when the rule breaks. `make standards-check` fails on a live row whose check is not `make <target>` of `Makefile` or `mk/*.mk`, or `node --test <file>` of a file that exists.
+- The state "manual" means that a person checks the rule, and no phase plans a command.
+
+## Red lines
+
+A red line has no exception. Each red line has a proof command.
+
+| Rule | Why | Source | Check | State |
+|---|---|---|---|---|
+| RL-1: no tracked file holds a secret, a token or the content of `.env` | A leaked key in a public repo cannot be undone | `AGENTS.md` | `make redline-secrets` | live |
+| RL-2: no tracked file and no commit message names the import source | The repo must stand alone | `CLAUDE.md` | `make redline-source` | live |
+| RL-3: each third-party font, icon set and data set has an open licence and a row in the licence register | A user must be free to ship the package | `AGENTS.md` | `make redline-licences` | live |
+| RL-4: no agent publishes a package or pushes a tag | A release is an owner decision | `AGENTS.md` | `make redline-release` | live |
+
+## Process rules
+
+| Rule | Why | Source | Check | State |
+|---|---|---|---|---|
+| Run `make check` before each commit and each push | One gate gives one proof that the repo is green | `AGENTS.md` | `make check` | live |
+| Each Markdown link resolves | A broken link sends a reader to nothing | `docs/README.md` | `make docs-check` | live |
+| Each guide has a row in the docs index | A reader finds each guide from one place | `docs/README.md` | `make standards-check` | live |
+| Each rule row of this register names a command or a check | A rule with no check is a wish | `docs/standards.md` | `make standards-check` | live |
+| A change passes the red-line hook before a write or a command | A hook stops a break before it is on disk | `AGENTS.md` | `node --test scripts/hook-redlines.test.mjs` | live |
+| A commit passes the git hooks | A local gate stops a break before CI | `AGENTS.md` | `node --test scripts/hooks-wiring.test.mjs` | live |
+| Plans and task files stay in `tmp/plan/` and are never committed | The plan is a local working file | `CLAUDE.md` | `manual review of git status` | manual |
+| A lasting decision goes to an ADR in the docs folder, which is planned, phase 1 | A later reader finds the reason | `CLAUDE.md` | `manual review of the change` | manual |
+
+## Code rules
+
+| Rule | Why | Source | Check | State |
+|---|---|---|---|---|
+| Scripts are plain `.mjs` modules; the hook and red-line scripts use only the Node standard library, and another check script can import a pinned workspace dev tool | No build step, and no dependency to patch in the scripts that guard the repo | `AGENTS.md` | `node --test scripts/standards-check.test.mjs` | live |
+| Each module has 300 lines or less | Small modules are easy to read and test | `AGENTS.md` | `node --test scripts/standards-check.test.mjs` | live |
+| DS-4: vocabulary | One word has one meaning in a spec, a prop, a token and a Figma file, and an agent fixes only its own lines | `docs/standard/design-standard.md` | `make vocab-check` | live |
+| Use approved terms in prose: deny words that are lower-case or have 1 capital, and qualified deny words | A common word in another sense is correct prose, so a tool cannot judge it | `docs/standard/vocabulary.md` | `manual review of the change` | manual |
+| Code has no comments or docstrings; facts go to `AGENTS.md` | One place holds the facts, so they do not drift | `AGENTS.md` | `manual review of the change` | manual |
+| Each script has a test | A gate that has no test can fail without a sign | `AGENTS.md` | `manual review of the change` | manual |
+
+## Writing rules
+
+| Rule | Why | Source | Check | State |
+|---|---|---|---|---|
+| Each guide is in Simplified Technical English | Users and agents read the guide with no doubt | `docs/README.md` | `house-rules:ste` skill | manual |
+| Each guide has a front matter block with a description, tags and a timestamp | Tools find and date a guide | `docs/README.md` | `house-rules:frontmatter` skill | manual |
+| No guide names the import source; write "the import source" | RL-2 holds for each file | `docs/README.md` | `make redline-source` | live |
+
+## Design rules
+
+These rules come from the design system guide. Their checks are written in later phases.
+
+| Rule | Why | Source | Check | State |
+|---|---|---|---|---|
+| A package never imports from a package on its right in the layer chain | A one-way chain keeps each layer replaceable | `docs/design-system.md` | `import lint` | planned, phase 1 |
+| DS-3: `--ui-*` variables only | A theme can then change each value | `docs/standard/design-standard.md` | `token lint` | planned, phase 3 |
+| A token layer refers only to the layer before it | A change stays local to one layer | `docs/design-system.md` | `token lint` | planned, phase 3 |
+| Each component has one spec, and the 3 libraries follow it | The 3 libraries stay in parity | `docs/design-system.md` | `ds-parity-checker` agent | planned, phase 4 |
+| DS-1: accessibility check | All users can use each component | `docs/standard/design-standard.md` | `ds-a11y-reviewer` agent | planned, phase 4 |
+| DS-2: token contrast | Text stays readable in each theme and mode | `docs/standard/design-standard.md` | `contrast test` | planned, phase 3 |
+| No colour, font, icon set or scale is the default theme before the owner picks the design direction | The owner judges the look | `docs/design-system.md` | `owner decision, see the profile` | manual |
+| DS-5: focus visible | A keyboard user must see where the focus is | `docs/standard/design-standard.md` | `ds-a11y-reviewer` agent | planned, phase 4 |
+| DS-6: target size | A user with a pointer or a finger hits a control with no error | `docs/standard/design-standard.md` | `ds-a11y-reviewer` agent | planned, phase 4 |
+| DS-7: reduced motion | A user who asks for less motion gets none | `docs/standard/design-standard.md` | `ds-a11y-reviewer` agent | planned, phase 4 |
+
+## Standards in use
+
+These external standards and practices come from the plan. Their checks are written in later phases.
+
+| Rule | Why | Source | Check | State |
+|---|---|---|---|---|
+| WCAG 2.2 AA: each component meets level AA | All users can use each component | `docs/design-system.md` | `axe test in each story` | planned, phase 4 |
+| WAI-ARIA Authoring Practices: each widget follows the pattern of its role | Keyboard and screen reader users get the expected behaviour | `docs/design-system.md` | `ds-a11y-reviewer` agent | planned, phase 4 |
+| DTCG token format: `tokens.json` stays in the DTCG form that Figma tools import | A design tool and the build read the same file | `docs/design-system.md` | `token lint` | planned, phase 3 |
+| Semver with Changesets: each package change has a changeset and a version | A user knows the size of each change before an update | `docs/design-system.md` | `changeset status` | planned, phase 5 |
+| Coverage target: 90 percent or more in `core` and `tokens` | Behaviours and the token build stay tested | `docs/design-system.md` | `vitest coverage threshold` | planned, phase 3 |
+| Size budget: the JS and CSS size of each package stays in budget | A user ships less code | `docs/design-system.md` | `size-limit` | planned, phase 4 |
+| Test layers: static, unit, component, visual, parity, pack and budget each prove one thing | A fault shows in the cheapest layer | `docs/design-system.md` | `make check` | planned, phase 1 |

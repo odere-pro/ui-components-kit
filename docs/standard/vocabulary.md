@@ -1,0 +1,75 @@
+---
+description: "How to use and change the approved terms of the project. The terms are in vocabulary.csv: components, layouts, anatomy, states, agent states, variants, sizes, token roles and behaviours."
+tags: [design]
+timestamp: 2026-12-21T00:29:19Z
+---
+
+# Vocabulary
+
+Bottom line: use one word for one meaning. The file [vocabulary.csv](vocabulary.csv) holds the approved terms, one row for each term.
+Use the term in a spec, a prop, a token path, a Figma file and a guide. The check fails on a "Do not use" word in a line that a change adds, and the finding gives the term to use.
+
+## Use it
+
+| When | What happens |
+|---|---|
+| You name a thing | Find the term in `vocabulary.csv`. If no term fits, add a row first |
+| You commit | The pre-commit hook checks the staged lines |
+| You push, and CI runs | `make check` checks the lines that the branch adds since `origin/main` |
+| You change a CSV file of the vocabulary | Run `make vocab-keep`. Then `make check` checks each line of each file, because a new "Do not use" word can be anywhere |
+| Each night | `make check-all` checks each line of each file |
+
+A finding has the form of the checker for Simplified Technical English (STE): `path:line: DS-4 do-not-use 'word': use 'term' (check)`. Fix your own line with the term. Do not edit other lines to make the check pass.
+
+## Rules
+
+- A component or layout term is one PascalCase word, for example `DataTable`. A Figma file uses the same word.
+- A term has one row and one definition. The check fails on a term that is in the file 2 times.
+- The terms come from the refined vocabulary of the import source. The file holds no colour value, font name, size value or scale choice. The owner decides the look.
+
+## The columns
+
+| Column | Content |
+|---|---|
+| `term` | The approved term |
+| `group` | One group of `vocabulary-groups.csv` |
+| `definition` | One sentence. It can hold a token path in backticks |
+| `do_not_use` | The words not to use for this meaning, with `;` between them. A word with a qualifier in brackets, for example `label (for a table)`, is a note for the reader. The check does not read it |
+
+The file is CSV with a header row. A cell with a comma or a quote is in double quotes. The check fails on an unknown group, an empty definition and a row with another count of cells.
+
+## The groups
+
+The file [vocabulary-groups.csv](vocabulary-groups.csv) lists each group, what it holds and how the check reads its "Do not use" words. A change of the file changes the check.
+
+| Checked as | Where the check reads the word |
+|---|---|
+| prose | Markdown text outside code spans. Only a word with 2 or more capitals, for example a PascalCase component name |
+| name | A whole name: a Markdown code span, a cell of a `Prop` column, a code identifier, an object key, a CSS class name |
+| value | A whole value: a Markdown code span or a string in code |
+| path | Each part of a token path such as `color.bg`, and of a custom property such as `--ui-color-bg` |
+
+- A name or a value matches when it is equal to the word with no spaces, dashes or underscores.
+- A word with a capital matches only with the same capitals. Then a variable in lower case does not match a PascalCase word.
+- A word in lower case matches each case.
+- In CSS the check reads only custom properties and class names, because the property names belong to CSS.
+
+## What the check reads
+
+1. The check reads the folders of the list `SCOPE` in `scripts/vocab-check.mjs`. The scripts of the repo are not in the scope.
+2. It finds the merge base of `HEAD` and `origin/main`, or `main` if `origin/main` is missing. `VOCAB_BASE=<ref>` sets another base.
+3. It reads the added lines of each changed file, and each line of an untracked file.
+4. If no merge base exists, it reads each line of each file and says why.
+
+## Work with the STE skill
+
+The STE skill of `house-rules` checks the sentences. This vocabulary checks the names of the design system. The 2 do not check the same thing.
+
+| Tool | What it checks | Words it uses |
+|---|---|---|
+| STE skill and `ste_check` | Sentence length, voice, modal verbs, abbreviations, general "Do not use" words | The STE vocabularies 1 to 8 |
+| `make vocab-check` | Names, values and token paths of the design system in added lines | `vocabulary.csv` |
+
+- `vocabulary.csv` is the project glossary of the STE skill. In its step "Resolve the terms", the project glossary wins over the STE vocabularies.
+- `devkit.toml` lists each term under `[lints] ste_keep`. Then `ste_check` does not flag an approved term, for example `Link`, which an STE vocabulary lists as a "Do not use" word.
+- `make vocab-keep` writes that list. `make vocab-check` fails when the list differs from the terms.

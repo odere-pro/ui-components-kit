@@ -14,7 +14,7 @@ Check:
 - Semantics: the correct native element, or the correct role, name and state.
 - Keyboard: each action works with the keyboard, the focus order is logical, focus is visible and never trapped.
 - Names: each control has an accessible name. A picture with meaning has a text alternative.
-- Contrast: text 4.5:1, large text and the parts of a control 3:1, in each mode.
+- Contrast: the targets of rule DS-2 in `docs/standard/design-standard.md`.
 - Target size: 24 by 24 CSS pixels or more.
 - Motion: the reduced-motion form is there.
 - State changes reach a screen reader.
