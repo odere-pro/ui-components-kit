@@ -1,0 +1,27 @@
+---
+description: "The licence of each font, icon set and data set from a third party that the design library uses or proposes."
+tags: [references, licences]
+timestamp: 2026-12-20T21:10:00Z
+---
+
+# Licences
+
+Bottom line: each font, icon set and data set from a third party has one row here. Add the row before the asset enters a category file or the repo. `make redline-licences` fails when a tracked font file has no row. It also fails for a file in a `vendor/` or `third-party/` folder with no row.
+
+## Rules
+
+- Only an open licence is allowed: for example the licences with the Software Package Data Exchange (SPDX) names `OFL-1.1`, `MIT`, `Apache-2.0`, `ISC` or `CC0-1.0`.
+- The first cell of a row is the path of the asset in the repo. If the asset is not in the repo yet, write `none yet`.
+- Give the link to the licence text and to the source.
+- Each font must have an open-source licence. The owner set this rule on 2026-12-20. `OFL-1.1` is on the licence list of the Open Source Initiative (OSI).
+- Check the licence file in the source repository of the font, not only a catalogue page. Write the date of the check.
+- Some licences name a Reserved Font Name. A changed version of that font, for example a subset, must not use that name.
+
+## Assets
+
+| Path in the repo | Asset | Kind | Licence | Licence text | Source | Added for |
+|---|---|---|---|---|---|---|
+| none yet | `dictionary-of-colour-combinations` 1.0.2: the colours and the 348 combinations of Sanzo Wada | data set | `MIT` | `LICENSE.md` in the npm package, checked 2026-12-20 | [GitHub repository](https://github.com/mattdesl/dictionary-of-colour-combinations), npm package of the same name | The washes on board R-2 and the colour board R-4 |
+| none yet | Geist, the sans serif | font | `OFL-1.1`, no Reserved Font Name | [OFL.txt](https://github.com/vercel/geist-font/blob/main/OFL.txt), checked 2026-12-20. The copy on Google Fonts is `OFL-1.1` too | [vercel/geist-font](https://github.com/vercel/geist-font), Google Fonts | Board R-3: the one font family for all text |
+| none yet | Fragment Mono | font | `OFL-1.1`, no Reserved Font Name | [OFL.txt](https://github.com/googlefonts/fragment-mono/blob/main/OFL.txt), checked 2026-12-20. The copy on Google Fonts is `OFL-1.1` too | [weiweihuanghuang/fragment-mono](https://github.com/weiweihuanghuang/fragment-mono), the upstream of [googlefonts/fragment-mono](https://github.com/googlefonts/fragment-mono), Google Fonts | The font for code only. The owner chose it on 2026-12-21 |
+| none yet | Fluent System Icons, `@fluentui/svg-icons` 1.1.348 | icon set | `MIT` | [LICENSE](https://github.com/microsoft/fluentui-system-icons/blob/main/LICENSE), checked 2026-12-21 | [microsoft/fluentui-system-icons](https://github.com/microsoft/fluentui-system-icons), npm | Board R-5: the icon set of the library. The owner chose it on 2026-12-21 |

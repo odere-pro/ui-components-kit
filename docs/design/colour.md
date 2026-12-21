@@ -1,0 +1,100 @@
+---
+description: "The colours of the library: the light and dark palettes, the seal, the washes of the 4 agent states, and the contrast of each pair against WCAG 2.2 AA."
+tags: [design, colour, contrast]
+timestamp: 2026-12-21T12:21:30Z
+---
+
+# Colour
+
+Bottom line: light mode is ink diluted in rice paper, and dark mode uses deep warm-neutral tones. The seal is English Red in both modes and the one colour of the library. The 4 agent states use earth pigments. Each text pair passes 4.5:1.
+
+## Light mode (C-1)
+
+| Role | Value | Use |
+|---|---|---|
+| text | `#0D0D0D` | Text and headings |
+| muted | `#5C5C5A` | Secondary text, labels, the lead |
+| subtle | `#868583` | The control edge, icons. Not for text |
+| line | `#D5D4D0` | Dividers. Decoration only |
+| surface | `#ECEBE7` | Cards and panels: one step darker than the page |
+| page | `#F5F4F0` | Rice paper |
+| seal | `#BD4D00` | The one accent. Not for text |
+| on seal | `#FFFFFF` | Text on a seal button |
+
+Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, line 14% and surface 4%.
+
+## Dark mode (C-2)
+
+| Role | Value | Use |
+|---|---|---|
+| side | `#111111` | Side columns |
+| page | `#171717` | The page |
+| card | `#1F1F1F` | Cards and panels |
+| line | `#333333` | Dividers. Decoration only |
+| subtle | `#6D6D6D` | The control edge, icons. Not for text |
+| muted | `#8F8F8F` | Secondary text, labels, the lead |
+| text | `#F5F5F5` | Text and headings |
+| seal | `#D96629` | The one accent. Not for text |
+| on seal | `#0D0D0D` | Text on a seal button |
+
+## The seal (C-3)
+
+- The seal is a fill, the focus ring or one mark. The library has no seal text.
+- One seal button for each view, for its most important action. The seal also marks the one value that matters in a chart or a row of figures.
+- The seal has one hue in both modes: 45° in the Oklch colour space, which measures hue as the eye sees it. Light mode uses a deeper step, so a white label passes.
+- The error colour `#AB544D` has a hue of 26°. The seal is 19° away from it, so the seal does not look like an error.
+
+## Agent states (C-4)
+
+Each state has a colour, a wash and a word. The wash is 20% of the colour on the light page, or 24% on the dark page. The text on a wash is ink in light mode and `#F5F5F5` in dark mode. A small square in the full colour is a second cue, and the word always names the state.
+
+| State | Colour | Light wash | Text on it | Dark wash | Text on it |
+|---|---|---|---|---|---|
+| working | Olympic Blue `#5A82B3` | `#D6DDE4` | 14.18:1 | `#27313C` | 12.11:1 |
+| waiting for input | Dark Citrine `#8B835B` | `#E0DDD2` | 14.29:1 | `#333127` | 11.97:1 |
+| error | Ochre Red `#AB544D` | `#E6D4CF` | 13.59:1 | `#3B2624` | 12.94:1 |
+| done | Chromium Green `#719470` | `#DBE1D6` | 14.58:1 | `#2D352C` | 11.62:1 |
+
+A state colour is not the seal. The error colour and the seal have almost the same lightness, 1.03:1, so an error always shows its icon and its word.
+
+## Contrast (C-5)
+
+Code computed each ratio with the formula of the Web Content Accessibility Guidelines (WCAG) 2.2. B1 is the fill of the quiet button: ink at 7% on its background. The spot of the mesh is the worst case: the 2 strongest fields of the mesh at full strength, before the fade.
+
+| Pair | Colours | Ratio | Need |
+|---|---|---|---|
+| Light: text on page | `#0D0D0D` on `#F5F4F0` | 17.66:1 | text 4.5:1 |
+| Light: text on surface | `#0D0D0D` on `#ECEBE7` | 16.29:1 | text 4.5:1 |
+| Light: muted on page | `#5C5C5A` on `#F5F4F0` | 6.09:1 | text 4.5:1 |
+| Light: muted on surface | `#5C5C5A` on `#ECEBE7` | 5.62:1 | text 4.5:1 |
+| Light: subtle on page | `#868583` on `#F5F4F0` | 3.35:1 | control 3:1 |
+| Light: white on seal | `#FFFFFF` on `#BD4D00` | 4.97:1 | text 4.5:1 |
+| Light: seal on page | `#BD4D00` on `#F5F4F0` | 4.52:1 | non-text 3:1 |
+| Light: seal on surface | `#BD4D00` on `#ECEBE7` | 4.17:1 | non-text 3:1 |
+| Light: text on B1 on the page | `#0D0D0D` on `#E5E4E0` | 15.28:1 | text 4.5:1 |
+| Light: text on B1 on the surface | `#0D0D0D` on `#DCDBD8` | 14.04:1 | text 4.5:1 |
+| Light: muted icon on B1 on the surface | `#5C5C5A` on `#DCDBD8` | 4.84:1 | non-text 3:1 |
+| Light: title on the darkest spot of the mesh | `#0D0D0D` on `#D3C5B8` | 11.52:1 | text 4.5:1 |
+| Light: lead on the darkest spot of the mesh | `#5C5C5A` on `#D3C5B8` | 3.97:1 | large text 3:1 |
+| Dark: text on page | `#F5F5F5` on `#171717` | 16.44:1 | text 4.5:1 |
+| Dark: text on card | `#F5F5F5` on `#1F1F1F` | 15.12:1 | text 4.5:1 |
+| Dark: text on side | `#F5F5F5` on `#111111` | 17.32:1 | text 4.5:1 |
+| Dark: muted on page | `#8F8F8F` on `#171717` | 5.54:1 | text 4.5:1 |
+| Dark: muted on card | `#8F8F8F` on `#1F1F1F` | 5.10:1 | text 4.5:1 |
+| Dark: ink on seal | `#0D0D0D` on `#D96629` | 5.44:1 | text 4.5:1 |
+| Dark: seal on page | `#D96629` on `#171717` | 5.02:1 | non-text 3:1 |
+| Dark: seal on card | `#D96629` on `#1F1F1F` | 4.62:1 | non-text 3:1 |
+| Dark: text on B1 on the page | `#F5F5F5` on `#272727` | 13.70:1 | text 4.5:1 |
+| Dark: text on B1 on the card | `#F5F5F5` on `#2E2E2E` | 12.46:1 | text 4.5:1 |
+| Dark: muted icon on B1 on the card | `#8F8F8F` on `#2E2E2E` | 4.20:1 | non-text 3:1 |
+| Dark: title on the brightest spot of the mesh | `#F5F5F5` on `#443228` | 11.12:1 | text 4.5:1 |
+| Dark: lead on the brightest spot of the mesh | `#8F8F8F` on `#443228` | 3.75:1 | large text 3:1 |
+
+The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. It is decoration only, so it has no contrast need.
+
+## Rules from the contrast check (C-6)
+
+- On the mesh, small text uses the text colour, not the muted colour. The muted lead passes only as large text: 24 px or more.
+- The subtle grey is for the control edge and icons, not for text.
+- The fill of B1 is ink at 7% on its background, so it works on the page and on a card.
+- The agent glow is decoration. It carries no information, so it has no contrast need. The words of the state carry the state.

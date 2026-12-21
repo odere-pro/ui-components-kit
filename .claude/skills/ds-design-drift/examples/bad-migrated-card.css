@@ -1,0 +1,22 @@
+.ui-card {
+  display: grid;
+  gap: 4px;
+  padding: 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 60%);
+  backdrop-filter: blur(12px);
+  font-family: Inter, sans-serif;
+  animation: card-in 250ms ease-out;
+}
+
+.ui-card h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 28px;
+}
+
+[data-mode='dark'] .ui-card {
+  background: #0f172a;
+}

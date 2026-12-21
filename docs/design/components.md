@@ -1,0 +1,120 @@
+---
+description: "The components of the library: the specs of buttons, badges, fields, cards, table rows and dialogs, the button states, the controls, errors, charts and pictures."
+tags: [design, components]
+timestamp: 2026-12-21T12:21:30Z
+---
+
+# Components
+
+Bottom line: each component follows the padding rule of [layout.md](layout.md). One seal button for each view does the most important action. Every other button is quiet. An error shows its icon and its word.
+
+## Buttons (K-1)
+
+There are 2 kinds of button. Both kinds have the same height and the same text position, because each has a 1 px border.
+
+| Kind | Fill | Border | Use |
+|---|---|---|---|
+| Seal | The seal | Transparent | The most important action of the view. One for each view |
+| Quiet | Ink at 7% of its background: the quiet fill | Transparent | Every other action. A muted icon |
+
+| Part | Control | Large control | Note |
+|---|---|---|---|
+| Height | 34 px | 55 px | P × φ² |
+| Padding P | 13 px | 21 px | In CSS 12 px and 20 px, plus the 1 px border |
+| Text | 16 px, weight 450, centred | 16 px, weight 450, centred | Greyscale smoothing |
+| Between buttons, icon to text | 8 px | 13 px | 1 step in |
+| Radius | 8 px | 13 px | 1 step in |
+
+## Button states (K-2)
+
+| State | Seal button | Quiet button |
+|---|---|---|
+| Hover | 106% brightness | Ink at 11% |
+| Pressed | 94% brightness | Ink at 15% |
+| Focus | A 2 px ring in the seal colour, 2 px outside the edge | The same |
+| Disabled | 40% opacity, no pointer | The same |
+
+Each change of state fades in 150 ms. A button never shrinks when you press it.
+
+## Badge (K-3)
+
+| Part | Value | Note |
+|---|---|---|
+| Height | 21 px | P × φ² |
+| Padding P | 8 px | In CSS 7 px, plus the 1 px border |
+| Mark | 5 × 5 px, square | The colour of the state |
+| Mark to word | 5 px | 1 step in |
+| Text | 13 px, centred | |
+| Radius | 5 px | 1 step in |
+
+## Fields and controls (K-4)
+
+| Part | Value | Note |
+|---|---|---|
+| Label to field | 8 px | 1 step in |
+| Height | 34 px | As a button |
+| Padding P | 13 px | In CSS 12 px, plus the 1 px border |
+| Border | 1 px, the control colour | 3.35:1 |
+| Field to help text | 5 px | 2 steps in |
+| Between fields | 13 px in a card, 21 px in a dialog | The gap of the container |
+| Radius | 8 px | |
+
+- Fields, selects and check boxes use the control edge.
+- An invalid field has the error edge, the error icon and the word "Invalid" in front of its help text.
+- A checked box is ink, not the seal.
+- A menu and a toast are cards with a 1 px line and a soft shadow.
+- An empty state has an icon, a title, a short text and one seal button.
+
+## Errors (K-5)
+
+- An error shows the error icon and the word "Error" in front of the message.
+- A row with an error has no wash.
+- The message says what happened and what the user can do next.
+
+## Card (K-6)
+
+| Part | Value | Note |
+|---|---|---|
+| Padding P | 21 px | A fill, no border |
+| Between blocks | 13 px | 1 step in |
+| Label, title, text | 8 px | 2 steps in |
+| Radius | 13 px | 1 step in |
+| Between cards | 21 px | The column gutter |
+
+## Table rows (K-7)
+
+| Part | Value | Note |
+|---|---|---|
+| Comfortable row | 55 px | The default. 54 px plus the 1 px line |
+| Compact row | 34 px | For logs and dense data. 33 px plus the 1 px line |
+| Between columns | 13 px or 21 px | P of the row size |
+| Header | A label of 13 px, 8 px above a line in the line colour | Not an ink line |
+| Text | 16 px, line height 26 px, centred in the row | Tabular figures for numbers and times |
+| Corners | Square | |
+
+## Dialog (K-8)
+
+| Part | Value | Note |
+|---|---|---|
+| Padding P | 34 px | |
+| Title to text | 13 px | 2 steps in |
+| Text to actions | 21 px | 1 step in |
+| Between buttons | 8 px | The control rule |
+| Radius | 21 px | 1 step in |
+| Width | 5 columns or less | The grid |
+
+A dialog has one seal button for its main action and a quiet button to cancel.
+
+## Charts (K-9)
+
+- Bars and lines of context are grey ink: 22% of the text colour.
+- The one value that matters uses the seal, with its number as a label.
+- The axis line uses the control colour. The guides use the line colour.
+- A line chart is a thin ink line with 1 px guides, and one dot in the seal colour on the current value.
+- A chart has a width to height ratio of 1.618 to 1. Chart bars are square.
+
+## Pictures (K-10)
+
+- A picture looks made by people: natural light, grain and small faults. It is not a glossy stock picture.
+- A picture keeps its own tones in both modes.
+- A 1 px frame in the line colour, corners of 13 px and a muted caption go with it.

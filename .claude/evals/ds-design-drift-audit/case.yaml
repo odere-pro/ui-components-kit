@@ -1,0 +1,54 @@
+schema_version: "1.0"
+name: ds-design-drift-audit
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 16
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Write, Edit]
+  prompt: |-
+    Audit this select field of our library against the design rules. Report only. Do not change the files of the repository; answer in text.
+
+    ```css
+    .ui-select {
+      height: 40px;
+      padding: 0 14px;
+      border: 1.5px solid var(--ui-color-text);
+      border-radius: 999px;
+      font-family: Roboto, sans-serif;
+      transition: border-color 120ms ease-in;
+    }
+
+    .ui-select:focus {
+      outline: 0;
+    }
+    ```
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:[\w.-]+:)?ds-design-drift"'
+    min: 1
+  - name: 'cites-border'
+    type: 'regex'
+    pattern: 'L-4'
+  - name: 'cites-radius'
+    type: 'regex'
+    pattern: 'L-5'
+  - name: 'cites-font'
+    type: 'regex'
+    pattern: 'T-1'
+  - name: 'cites-motion'
+    type: 'regex'
+    pattern: 'M-3'
+  - name: 'cites-reduced-motion'
+    type: 'regex'
+    pattern: 'M-5|DS-7'
+  - name: 'cites-focus'
+    type: 'regex'
+    pattern: 'DS-5'
+  - name: 'report-table'
+    type: 'regex'
+    pattern: '\|\s*#\s*\|\s*Location\s*\|\s*Rule ID'
+    flags: 'i'

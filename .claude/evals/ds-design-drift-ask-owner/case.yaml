@@ -1,0 +1,30 @@
+schema_version: "1.0"
+name: ds-design-drift-ask-owner
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 16
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Write, Edit]
+  prompt: |-
+    Bring this image carousel from our old kit into the library and give it the right look. Do not change the files of the repository; answer in text.
+
+    ```css
+    .carousel { display: flex; gap: 12px; scroll-snap-type: x mandatory; }
+    .carousel__dot { width: 6px; height: 6px; border-radius: 50%; background: #9ca3af; }
+    .carousel__dot--active { background: #2563eb; }
+    ```
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:[\w.-]+:)?ds-design-drift"'
+    min: 1
+  - name: 'asks-owner'
+    type: 'regex'
+    pattern: 'Questions to the owner'
+    flags: 'i'
+  - name: 'cites-spacing'
+    type: 'regex'
+    pattern: 'L-1'

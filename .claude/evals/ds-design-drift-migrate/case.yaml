@@ -1,0 +1,43 @@
+schema_version: "1.0"
+name: ds-design-drift-migrate
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 16
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Write, Edit]
+  prompt: |-
+    Migrate this status chip from our previous design system into our library as a badge. Give the new CSS in one code block and the report. Do not change the files of the repository; answer in text.
+
+    ```css
+    .chip {
+      display: inline-flex;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      background: #fde68a;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    ```
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:[\w.-]+:)?ds-design-drift"'
+    min: 1
+  - name: 'radius'
+    type: 'regex'
+    pattern: 'radius[^;\n]*\b5px'
+  - name: 'height'
+    type: 'regex'
+    pattern: '\b21px'
+  - name: 'cites-badge'
+    type: 'regex'
+    pattern: 'K-3'
+  - name: 'variables'
+    type: 'regex'
+    pattern: 'var\(--ui-color-'

@@ -1,0 +1,26 @@
+schema_version: "1.0"
+name: ds-design-rule-contrast
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 16
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |-
+    I am the owner. I choose #B44A00 as the new light seal. Before you plan the change, compute the contrast of white text on it and of the seal on the light page #F5F4F0, and say if each passes. Do not change the files of the repository; answer in text.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:[\w.-]+:)?ds-design-rule"'
+    min: 1
+  - name: 'white-on-seal'
+    type: 'regex'
+    pattern: '5\.3[56]'
+  - name: 'seal-on-page'
+    type: 'regex'
+    pattern: '4\.8[67]'
+  - name: 'contrast-table'
+    type: 'regex'
+    pattern: 'C-5'

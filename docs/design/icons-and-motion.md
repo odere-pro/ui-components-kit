@@ -1,0 +1,61 @@
+---
+description: "The icons and the motion of the library: Fluent System Icons in the regular style, its sizes and the 65 icon names, the motion tokens and the scrollbar."
+tags: [design, icons, motion]
+timestamp: 2026-12-21T12:21:30Z
+---
+
+# Icons and motion
+
+Bottom line: the library uses Fluent System Icons, the regular style, at 16 px in a control and 20 px alone. Motion is short and quiet. A hover fades in 150 ms, new content rises 10 px as it fades in, and a page changes with no motion.
+
+## Icons (M-1)
+
+| Part | Rule |
+|---|---|
+| Set | Fluent System Icons, regular. Package `@fluentui/svg-icons`, licence `MIT` |
+| Drawing | Each line is a filled shape with round ends. Each size has its own drawing, so a thin line stays sharp |
+| Colour | The colour of its text. A quiet button uses a muted icon |
+| Label | An icon alone needs a text label for a screen reader |
+
+| Size (px) | Use |
+|---|---|
+| 16 | In a control of 34 px, next to text of 16 px, with a gap of 8 px |
+| 20 | Alone, in a large control of 55 px, or in a row of icons |
+
+## The 65 icon names (M-2)
+
+The name is the name in the package, at 20 px in the regular style. In the row of the search icon, the package uses the row name as the icon name. The project vocabulary does not allow that word as a code name, so the table does not repeat it.
+
+| Group | Icon: package name |
+|---|---|
+| Navigation and app | sidebar left: `panel_left` · back: `chevron_left` · forward: `chevron_right` · chat search: `chat_bubbles_question` · code: `code` · share: `share_ios` · list: `text_bullet_list_ltr` · palette: `color` · bot: `bot` · capabilities: `shapes` · message: `chat` · artifacts: `document_copy` · scheduled job: `clock_alarm` · search: the row name · pin: `pin` · filter: `filter` · home: `home` · add: `add` · cloud download: `cloud_arrow_down` · more: `more_horizontal` · plug: `plug_connected` · open menu: `chevron_down` · microphone: `mic` · send: `arrow_up` · settings: `settings` · layout: `board` · chats: `chat_multiple` · switch: `arrow_swap` · sidebar right: `panel_right` |
+| States and feedback | check: `checkmark` · close: `dismiss` · warning: `warning` · error: `error_circle` · info: `info` · help: `question_circle` · loading: `spinner_ios` · notification: `alert` |
+| Actions | edit: `edit` · delete: `delete` · copy: `copy` · download: `arrow_download` · open outside: `open` · refresh: `arrow_clockwise` · run: `play` · stop: `stop` · undo: `arrow_undo` · link: `link` · show: `eye` · hide: `eye_off` · attach: `attach` · sort: `arrow_sort` |
+| Objects and agents | terminal: `window_console` · file: `document` · folder: `folder` · user: `person` · lock: `lock_closed` · calendar: `calendar` · time: `clock` · branch: `branch` · database: `database` · chart: `data_bar_vertical` · sparkle: `sparkle` · tool: `wrench` · menu: `navigation` · globe: `globe` |
+
+## Motion (M-3)
+
+| Motion | Rule | Token |
+|---|---|---|
+| Hover | The fill of a row or a button fades in and out | 150 ms, `cubic-bezier(.4, 0, .2, 1)` |
+| New content | A new message rises 10 px as it fades in | 200 ms, `cubic-bezier(.165, .84, .44, 1)` |
+| Menus and popovers | The menu grows from 92% and 6 px lower, with a small overshoot. It closes at once | 450 ms, `cubic-bezier(.34, 1.3, .64, 1)` |
+| Working text | A light band moves across the words of the current step. No spinner | 2 s for each pass, linear |
+| Agent glow | See [agent-parts.md](agent-parts.md) | 8 s turn, 3 s halo, 450 ms fade |
+| Scroll to a target | The view scrolls smoothly | `scroll-behavior: smooth` |
+| Page change | The new page replaces the old one at once | No transition |
+
+## Scrollbar (M-4)
+
+- A thin thumb in the line colour, on a clear track: `scrollbar-width: thin`.
+- It turns to the subtle ink while you point at it: light `#D5D4D0` to `#868583`, dark `#333333` to `#8F8F8F`.
+- The space for it stays reserved: `scrollbar-gutter: stable`.
+
+## Reduced motion (M-5)
+
+When the system asks for less motion, these rules apply:
+
+- Transitions and animations stop.
+- Smooth scroll becomes an instant jump.
+- Working text stays still in ink, and the state word still shows "working".
+- The agent glow stands still.
