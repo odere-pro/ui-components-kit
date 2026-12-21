@@ -20,7 +20,9 @@ export function extractLinks(text) {
 }
 
 function isLocal(target) {
-  return !/^[a-z][a-z0-9+.-]*:/i.test(target) && !target.startsWith('#') && !target.startsWith('//');
+  return (
+    !/^[a-z][a-z0-9+.-]*:/i.test(target) && !target.startsWith('#') && !target.startsWith('//')
+  );
 }
 
 export function checkFile(file) {

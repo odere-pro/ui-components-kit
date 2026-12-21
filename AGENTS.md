@@ -22,7 +22,12 @@ Bottom line: a library of design tokens, components and layouts for Astro, Svelt
 
 | Gate | Command |
 |---|---|
-| all checks | `make check` (script tests, `docs-check`, `redlines`) |
+| all checks, affected only | `make check`: script tests, `docs-check`, `redlines`, then `turbo run lint typecheck test --affected` |
+| all checks, each package | `make check-all`: script tests, `docs-check`, `redlines`, lint, typecheck and test of each package, then `pnpm run lint` on the repo |
+| cache proof | `make speed-check`: runs turbo twice and fails on a cache miss in the second run |
+| package checks | `make pack-check`: `publint` and `attw` on the packed form of each package |
+| size budget | `make size-check`: `size-limit` on each package. `SIZE_BUDGET_BYTES` sets the budget (default 2048) |
+| workflow lint | `make ci-lint`: actionlint on `.github/workflows/` |
 | documents | `make docs-check` |
 | all red lines | `make redlines` |
 | RL-1 secrets | `make redline-secrets` |
@@ -30,6 +35,7 @@ Bottom line: a library of design tokens, components and layouts for Astro, Svelt
 | RL-3 licences | `make redline-licences` |
 | RL-4 release | `make redline-release` |
 | git hooks on | `make hooks` |
+| install the workspace | `make install` (`pnpm install --frozen-lockfile`) |
 
 ## Files
 
@@ -50,6 +56,10 @@ Bottom line: a library of design tokens, components and layouts for Astro, Svelt
 | `scripts/redline-licences.test.mjs` | Test of RL-3 |
 | `scripts/redline-release.mjs` | RL-4: finds publish commands and tag pushes outside a manual workflow |
 | `scripts/redline-release.test.mjs` | Test of RL-4 |
+| `scripts/speed-check.mjs` | Runs turbo twice and fails when the second run has a cache miss. `--from-file <file>` reads a saved summary |
+| `scripts/speed-check.test.mjs` | Test of the speed check |
+| `scripts/staged-lint.mjs` | Runs ESLint (`.mjs`, `.cjs`, `.js`, `.ts`, `.tsx`, `.mts`), Stylelint and Prettier on the staged files only |
+| `scripts/staged-lint.test.mjs` | Test of the staged lint plan |
 | `mk/hooks.mk` | Target `hooks`: points git at `.githooks` |
 | `scripts/redline-staged.mjs` | RL-1 and RL-2 on the staged files, or on a commit message with `--message <file>` |
 | `scripts/redline-staged.test.mjs` | Test of the staged check |
@@ -59,6 +69,32 @@ Bottom line: a library of design tokens, components and layouts for Astro, Svelt
 | `scripts/hooks-wiring.test.mjs` | Test that the git hooks and the settings call scripts that exist |
 | `.githooks/` | The git hooks: `pre-commit`, `commit-msg`, `pre-push` |
 | `.claude/settings.json` | The plugins and the hooks of Claude Code for this repo |
+| `package.json` | The private root package: the scripts `build`, `typecheck`, `test` and `lint` run through Turborepo |
+| `pnpm-lock.yaml` | The lock file of pnpm. `make install` uses it with `--frozen-lockfile` |
+| `pnpm-workspace.yaml` | The workspace globs (`packages/*`) and the version catalog |
+| `turbo.json` | The Turborepo tasks (`build`, `lint`, `typecheck`, `test`, `pack-check`, `build-storybook`), their outputs and the global inputs of the cache |
+| `tsconfig.base.json` | The strict TypeScript settings that each package extends |
+| `.npmrc` | The pnpm settings: strict engines, exact versions, auto-installed peers |
+| `mk/workspace.mk` | Targets `install`, `affected` (added to `check`), `check-all`, `speed-check`, `pack-check`, `size-check` and `ci-lint` |
+| `scripts/workspace.test.mjs` | Test of the workspace files |
+| `eslint.config.mjs` | ESLint for JavaScript and TypeScript, and the boundaries rule for the layer order `tokens`, `css`, `core`, then the libraries |
+| `stylelint.config.mjs` | Stylelint with the standard config |
+| `.prettierrc.json` | The Prettier settings |
+| `.prettierignore` | The files that Prettier does not check |
+| `scripts/boundaries.test.mjs` | Test of the boundaries rule, from the repo root and from a package folder |
+| `scripts/packages.test.mjs` | Test of the package rules: scope, `publishConfig`, exports, no outside runtime dependency, Vitest |
+| `scripts/release.test.mjs` | Test of Changesets, `pack-check`, the size budget and the rule that no script publishes |
+| `scripts/git-env.mjs` | Clears the `GIT_*` variables, so a test that makes a temp repo never acts on the repo of a git hook |
+| `scripts/git-env.test.mjs` | Test that the temp-repo tests leave the repo of `GIT_DIR` alone, and that `pre-push` clears the local git variables |
+| `scripts/ci-lint.mjs` | Lints each workflow file with actionlint |
+| `scripts/ci-lint.test.mjs` | Test of the workflow lint and of the content of the 3 workflows |
+| `.size-limit.js` | The size budget of each package |
+| `.changeset/` | The Changesets config and the pending changesets |
+| `.github/workflows/` | `ci.yml` (affected checks on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all`) |
+| `packages/` | The packages `tokens`, `css`, `core`, `icons` and `astro`. Each has its own `AGENTS.md` |
+| `docs/adr/` | The architecture decision records and their index |
+| `.claude/skills/` | The skills of the repo: `ds-verify`, `ds-component`, `ds-token`, `ds-release` |
+| `.claude/agents/` | The project agents, with `ds-spec-author` |
 | `tmp/plan/` | The plan, the profile and the task files. Local working files: git ignores `tmp/`, so they are not in the repo |
 
 ## Hooks
@@ -68,7 +104,7 @@ The red-line scripts are the one place where the rules live. 3 triggers run them
 | Trigger | When | What it stops |
 |---|---|---|
 | Claude Code `PreToolUse` hook (`scripts/hook-redlines.mjs`) | Before each `Write`, `Edit`, `MultiEdit`, `NotebookEdit` and `Bash` call of a session, a sub-agent or the role team | RL-1: a secret in a change. RL-2: the import source in a change, a file path or a commit message. RL-4: a publish command or a tag push |
-| Git hooks (`.githooks/`) | `pre-commit`, `commit-msg`, `pre-push` | RL-1 to RL-4 on the staged files and the message. `pre-push` runs `make check` |
+| Git hooks (`.githooks/`) | `pre-commit`, `commit-msg`, `pre-push` | RL-1 to RL-4 on the staged files and the message. `pre-push` clears the local git variables, then runs `make check` |
 | `make check` in CI | Each pull request | Each check. This trigger cannot be skipped |
 
 - The hooks, the git hooks and the make targets call `node` directly. The scripts are plain JavaScript modules, so any current Node runs them. `.nvmrc` gives the Node version of the repo. If a hook cannot find `node` on `PATH`, Claude Code shows a hook error on each call. Then put Node on `PATH`. The git hooks and CI still check.
@@ -98,5 +134,6 @@ No plugin hook checks secret-shaped values, the import source or a release comma
 ## Rules
 
 - Scripts are plain JavaScript modules (`.mjs`) that Node runs with no build step. They use only the standard library of Node. Tests run with `node --test`.
+- Exception: a check script or a test under `scripts/` can import a pinned workspace dev tool (ESLint, actionlint). The hook scripts and the red-line scripts use only the standard library.
 - Each module has 300 lines or less.
 - Do not add comments or docstrings in code. Put facts in `AGENTS.md`.

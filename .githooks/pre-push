@@ -1,3 +1,4 @@
 #!/bin/sh
 set -e
+unset $(git rev-parse --local-env-vars)
 make --no-print-directory check

@@ -1,5 +1,3 @@
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readText, trackedFiles } from './repo.mjs';
 
@@ -24,8 +22,16 @@ function triggerNames(text) {
   const lines = text.split('\n');
   const start = lines.findIndex((line) => /^["']?on["']?\s*:/.test(line));
   if (start === -1) return null;
-  const inline = lines[start].replace(/^["']?on["']?\s*:/, '').replace(/#.*$/, '').trim();
-  if (inline !== '') return inline.replace(/[[\]{}]/g, '').split(',').map((name) => name.trim()).filter(Boolean);
+  const inline = lines[start]
+    .replace(/^["']?on["']?\s*:/, '')
+    .replace(/#.*$/, '')
+    .trim();
+  if (inline !== '')
+    return inline
+      .replace(/[[\]{}]/g, '')
+      .split(',')
+      .map((name) => name.trim())
+      .filter(Boolean);
   const names = [];
   let indent = -1;
   for (const line of lines.slice(start + 1)) {
@@ -46,7 +52,6 @@ export function isManualOnly(text) {
 }
 
 export function scanRepo(root) {
-  if (!existsSync(join(root, '.github/workflows'))) return [];
   const report = [];
   for (const file of trackedFiles(root)) {
     if (file.endsWith('.md')) continue;
@@ -63,7 +68,8 @@ export function scanRepo(root) {
 
 function main() {
   const report = scanRepo(process.cwd());
-  for (const line of report) console.error(`${line}: publish or tag push outside a manual workflow`);
+  for (const line of report)
+    console.error(`${line}: publish or tag push outside a manual workflow`);
   return report.length === 0 ? 0 : 1;
 }
 

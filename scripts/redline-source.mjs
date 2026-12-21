@@ -29,7 +29,9 @@ function lineHasHit(line, hashes) {
   const words = line.toLowerCase().match(/[a-z0-9]+/g) ?? [];
   for (let size = 1; size <= 3; size += 1) {
     for (let start = 0; start + size <= words.length; start += 1) {
-      const digest = createHash('sha256').update(words.slice(start, start + size).join(' ')).digest('hex');
+      const digest = createHash('sha256')
+        .update(words.slice(start, start + size).join(' '))
+        .digest('hex');
       if (hashes.has(digest)) return true;
     }
   }

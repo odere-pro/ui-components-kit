@@ -5,6 +5,9 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { scanText, envFileFindings, scanRepo } from './redline-secrets.mjs';
+import { clearGitEnv } from './git-env.mjs';
+
+clearGitEnv();
 
 const npmToken = 'npm_' + 'a1B2c3D4e5'.repeat(4).slice(0, 36);
 const ghToken = 'ghp_' + 'x9Y8z7'.repeat(6);
@@ -17,12 +20,18 @@ test('P0-1b RL-1 scanText finds private key blocks', () => {
 
 test('P0-1b RL-1 scanText finds npm, GitHub and AWS tokens', () => {
   const text = [npmToken, ghToken, 'github_pat_' + 'A1b2C3d4E5f6G7h8I9j0K1', awsKey].join('\n');
-  assert.deepEqual(scanText(text).map((f) => f.kind), ['npm-token', 'github-token', 'github-token', 'aws-key-id']);
+  assert.deepEqual(
+    scanText(text).map((f) => f.kind),
+    ['npm-token', 'github-token', 'github-token', 'aws-key-id'],
+  );
 });
 
 test('P0-1b RL-1 scanText finds a generic assignment with a long value', () => {
-  const text = 'const api_key = "' + 'q'.repeat(24) + '";\nsecret: \'' + 'w'.repeat(20) + '\'';
-  assert.deepEqual(scanText(text).map((f) => f.line), [1, 2]);
+  const text = 'const api_key = "' + 'q'.repeat(24) + '";\nsecret: \'' + 'w'.repeat(20) + "'";
+  assert.deepEqual(
+    scanText(text).map((f) => f.line),
+    [1, 2],
+  );
 });
 
 test('P0-1b RL-1 scanText ignores short values and plain prose', () => {

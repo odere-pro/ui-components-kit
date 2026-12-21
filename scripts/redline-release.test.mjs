@@ -1,10 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { findCommands, isManualOnly, scanRepo } from './redline-release.mjs';
+import { clearGitEnv } from './git-env.mjs';
+
+clearGitEnv();
 
 const publish = ['npm', 'publish'].join(' ');
 const pnpmPublish = ['pnpm', 'publish'].join(' ');
@@ -12,7 +16,16 @@ const tagPush = ['git', 'push', '--tags'].join(' ');
 const originPush = ['git', 'push', 'origin', 'v1.0.0'].join(' ');
 
 test('P0-1b RL-4 findCommands finds publish commands and tag pushes', () => {
-  const text = ['ok', publish, pnpmPublish, 'changeset ' + 'publish', 'yarn npm ' + 'publish', tagPush, originPush, 'git push --follow-' + 'tags'].join('\n');
+  const text = [
+    'ok',
+    publish,
+    pnpmPublish,
+    'changeset ' + 'publish',
+    'yarn npm ' + 'publish',
+    tagPush,
+    originPush,
+    'git push --follow-' + 'tags',
+  ].join('\n');
   assert.deepEqual(findCommands(text), [2, 3, 4, 5, 6, 7, 8]);
 });
 
@@ -41,8 +54,18 @@ function repo(files) {
   return root;
 }
 
-test('P0-1b RL-4 scanRepo passes without a workflows folder', () => {
-  assert.deepEqual(scanRepo(repo({ 'a.sh': publish })), []);
+test('F-13 RL-4 scanRepo scans tracked files without a workflows folder', () => {
+  const root = repo({ 'a.sh': publish, 'b.txt': 'npm install' });
+  const report = scanRepo(root);
+  assert.ok(report.length >= 1);
+  assert.deepEqual(report, ['a.sh:1']);
+});
+
+test('F-13 RL-4 command line exits non-zero without a workflows folder', () => {
+  const root = repo({ 'a.sh': publish });
+  const script = fileURLToPath(new URL('./redline-release.mjs', import.meta.url));
+  const result = spawnSync('node', [script], { cwd: root });
+  assert.notEqual(result.status, 0);
 });
 
 test('P0-1b RL-4 scanRepo fails a command in a script and an automatic workflow', () => {

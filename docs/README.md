@@ -20,7 +20,7 @@ Bottom line: this folder is the one place to read about the design system and th
 | `foundations/` | Colour, type, spacing, grid, motion, interaction and icons: the design blocks and their tokens | planned, phase 3 |
 | `patterns/` | UX patterns that use the components, with do and do not | planned, phase 4 |
 | `guides/` | How to add a component, change a token, add a theme, test, release and use a library | planned, phases 1 to 5 |
-| `adr/` | The architecture decision records | planned, phase 1 |
+| [`adr/`](adr/README.md) | The architecture decision records | written, phase 1 |
 
 ## Plan
 

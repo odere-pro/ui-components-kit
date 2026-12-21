@@ -5,10 +5,24 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { normalise, hashTerm, parseHashes, lineHits, scanRepo } from './redline-source.mjs';
+import { clearGitEnv } from './git-env.mjs';
+
+clearGitEnv();
 
 function repo(files, message) {
   const root = mkdtempSync(join(tmpdir(), 'redline-source-'));
-  const git = (...args) => execFileSync('git', ['-C', root, '-c', 'user.name=t', '-c', 'user.email=t@t.t', '-c', 'commit.gpgsign=false', ...args]);
+  const git = (...args) =>
+    execFileSync('git', [
+      '-C',
+      root,
+      '-c',
+      'user.name=t',
+      '-c',
+      'user.email=t@t.t',
+      '-c',
+      'commit.gpgsign=false',
+      ...args,
+    ]);
   git('init', '-q');
   for (const [name, body] of Object.entries(files)) writeFileSync(join(root, name), body);
   git('add', '.');
@@ -41,7 +55,10 @@ test('P0-1b RL-2 lineHits finds nothing with an empty set', () => {
 });
 
 test('P0-1b RL-2 scanRepo reports file and commit hits without the term', () => {
-  const root = repo({ 'a.md': 'clean\nuses zorp here\n', 'b.md': 'clean' }, 'mention quux in message');
+  const root = repo(
+    { 'a.md': 'clean\nuses zorp here\n', 'b.md': 'clean' },
+    'mention quux in message',
+  );
   const set = new Set([hashTerm('zorp'), hashTerm('quux')]);
   const report = scanRepo(root, set);
   assert.equal(report.length, 2);
