@@ -19,20 +19,20 @@ graders:
     type: 'regex'
     target:
       source: 'file'
-      path: 'specs/badge.md'
+      path: 'specs/Badge.md'
     pattern: '^## Purpose'
     flags: 'm'
   - name: 'has-fixtures'
     type: 'regex'
     target:
       source: 'file'
-      path: 'specs/badge.md'
+      path: 'specs/Badge.md'
     pattern: '^## Fixtures'
     flags: 'm'
   - name: 'no-denied-name'
     type: 'regex'
     target:
       source: 'file'
-      path: 'specs/badge.md'
+      path: 'specs/Badge.md'
     pattern: '\b(Pill|Tag)\b'
     match: 'not_contains'

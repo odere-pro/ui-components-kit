@@ -1,0 +1,25 @@
+---
+import * as astro from '@odere-pro/astro';
+import * as core from '@odere-pro/core';
+import * as css from '@odere-pro/css';
+import * as icons from '@odere-pro/icons';
+import * as tokens from '@odere-pro/tokens';
+
+const entries = { astro, core, css, icons, tokens };
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fixture app</title>
+  </head>
+  <body>
+    <ul>
+      {
+        Object.entries(entries).map(([name, entry]) => (
+          <li data-package={name}>{Object.keys(entry).length}</li>
+        ))
+      }
+    </ul>
+  </body>
+</html>

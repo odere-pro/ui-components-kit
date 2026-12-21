@@ -14,12 +14,13 @@ test('F-7 ci-lint finds a fault in a broken workflow', async () => {
   assert.ok(findings.length >= 1);
 });
 
-test('F-7 the 3 workflows exist and have no lint finding', async () => {
+test('F-7 the 4 workflows exist and have no lint finding', async () => {
   const files = workflowFiles();
   assert.deepEqual(files.map((file) => file.split('/').pop()).sort(), [
     'ci.yml',
     'nightly.yml',
     'pages.yml',
+    'release.yml',
   ]);
   for (const file of files) {
     assert.deepEqual(await lintWorkflow(read(file), file), [], file);

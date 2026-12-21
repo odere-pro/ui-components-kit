@@ -1,0 +1,16 @@
+{
+  "name": "fixture-astro-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@odere-pro/astro": "file:tarballs/astro.tgz",
+    "@odere-pro/core": "file:tarballs/core.tgz",
+    "@odere-pro/css": "file:tarballs/css.tgz",
+    "@odere-pro/icons": "file:tarballs/icons.tgz",
+    "@odere-pro/tokens": "file:tarballs/tokens.tgz",
+    "astro": "7.5.2"
+  }
+}

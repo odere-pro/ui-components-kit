@@ -19,11 +19,12 @@ Bottom line: this folder is the one place to read about the design system and th
 | [`standard/design-standard.md`](standard/design-standard.md) | The design standard: the 7 rules DS-1 to DS-7 with their checks, in the folder `standard/` | written |
 | [`guides/write-a-spec.md`](guides/write-a-spec.md) | How to write a component spec from the template, with the rules DS-1 to DS-7, in the folder `guides/` | written |
 | [`guides/change-a-guide.md`](guides/change-a-guide.md) | How to add or change a guide so that the index, the links and the checks stay green, in the folder `guides/` | written |
+| [`guides/release.md`](guides/release.md) | How to add a changeset, see the next versions and run the release dry run, and the steps of the owner for a release, in the folder `guides/` | written |
 | [design/](design/README.md) | The design system: principles, type, layout, colour, components, agent parts, icons and motion, and screens. The one home of each design rule | written, phase 2 |
 | [design/principles/](design/principles/README.md) | The principles of the look, and the UX and UI principles in 8 areas, each with a source | written, phase 2 |
 | [references/](references/README.md) | The research record: the verdicts of the owner, the sources, the rejected options and the licences | written, phase 2 |
 | `patterns/` | UX patterns that use the components, with do and do not | planned, phase 4 |
-| `guides/` | How to add a component, change a token, add a theme, test, release and use a library | planned, phases 1 to 5 |
+| `guides/` | How to add a component, change a token, add a theme, test and use a library | planned, phases 1 to 5 |
 | [`adr/`](adr/README.md) | The architecture decision records | written, phase 1 |
 
 ## Plan

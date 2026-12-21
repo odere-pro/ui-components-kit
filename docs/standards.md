@@ -25,6 +25,7 @@ The rules in this table have no exception. Each rule has a proof command.
 | RL-2: no tracked file and no commit message names the import source | The repo must stand alone | `CLAUDE.md` | `make redline-source` | live |
 | RL-3: each third-party font, icon set and data set has an open licence and a row in the licence register | A user must be free to ship the package | `AGENTS.md` | `make redline-licences` | live |
 | RL-4: no agent publishes a package or pushes a tag | A release is an owner decision | `AGENTS.md` | `make redline-release` | live |
+| The release dry run calls no publish command and no tag push, and `release.yml` gates each publish step on the input `dry-run` | The owner reads the report before a release, and a dry run cannot release | `docs/guides/release.md` | `node --test scripts/release-dry-run.test.mjs` | live |
 
 ## Process rules
 
@@ -45,6 +46,7 @@ The rules in this table have no exception. Each rule has a proof command.
 |---|---|---|---|---|
 | Scripts are plain `.mjs` modules; the hook and red-line scripts use only the Node standard library, and another check script can import a pinned workspace dev tool | No build step, and no dependency to patch in the scripts that guard the repo | `AGENTS.md` | `node --test scripts/standards-check.test.mjs` | live |
 | Each module has 300 lines or less | Small modules are easy to read and test | `AGENTS.md` | `node --test scripts/standards-check.test.mjs` | live |
+| Each package installs from its packed tarball in an Astro app outside the workspace, and the app builds | A package can pass its own tests and still fail for a user | `fixtures/astro-app/AGENTS.md` | `make fixture-check` | live |
 | DS-4: vocabulary | One word has one meaning in a spec, a prop, a token and a Figma file, and an agent fixes only its own lines | `docs/standard/design-standard.md` | `make vocab-check`, `node --test scripts/vocab-edit.test.mjs` | live |
 | Use approved terms in prose: deny words that are lower-case or have 1 capital, and qualified deny words | A common word in another sense is correct prose, so a tool cannot judge it | `docs/standard/vocabulary.md` | `manual review of the change` | manual |
 | Code has no comments or docstrings; facts go to `AGENTS.md` | One place holds the facts, so they do not drift | `AGENTS.md` | `manual review of the change` | manual |
