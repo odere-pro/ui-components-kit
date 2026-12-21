@@ -1,0 +1,140 @@
+---
+description: "The spec of ModeSwitch: the quiet button that switches the page between the dark mode and the light mode, and keeps the choice."
+tags: [spec, component]
+timestamp: 2026-12-21T14:00:00Z
+---
+
+# ModeSwitch
+
+Bottom line: ModeSwitch is a quiet button that switches the page between the dark mode and the light mode, and the page keeps the choice of the user.
+
+## Purpose
+
+- The user switches the mode of the page with one click. Light and dark are equal (S-4, P-5).
+- On the first visit, the page follows the system setting of the mode. The user can change it (S-4).
+- The label names the current mode: the prop `dark` in the dark mode, and the prop `light` in the light mode.
+- The screen reader name is the label, a colon and the action text. The action text is `toLight` in the dark mode and `toDark` in the light mode. Example: "Dark: Switch to light mode".
+- A click, Enter or Space switches the mode. The native button gives Enter and Space.
+- The shortcut also switches the mode from anywhere on the page. `aria-keyshortcuts` gives the shortcut in capitals.
+- The shortcut does nothing when Alt, Control or Meta is down. Shift does not stop it, because the behaviour compares the keyboard key in lower case.
+- The shortcut does nothing when the focus is in a field: `input`, `textarea`, `select` or editable content.
+- The behaviour writes the new mode to a data attribute of the page root. It also writes the mode to the local storage of the browser.
+- A stored mode wins over the system setting. With no stored mode, the label follows a change of the system setting at once.
+- If the storage refuses the write, the switch still works. Then the next visit does not keep the choice.
+- A page can hold more than one ModeSwitch. Each carries the attribute `data-ui-mode`. One behaviour binds all of them, with one listener for the shortcut, so all show the same mode.
+- The behaviour reads the shortcut from the first ModeSwitch of the page.
+- Before the first paint, the page sets the stored mode on the page root. Else the page shows the dark mode for a short time.
+- The built button shows the `dark` label and its screen reader name. The behaviour sets the label of the current mode when it runs. Without the script, the button does nothing: see Q-6.
+- The ModeSwitch does not show in print.
+- A page puts the ModeSwitch in a slot of the Frame, for example in the navigation column.
+
+## Anatomy
+
+| Part | Definition |
+|---|---|
+| button | The native `<button type="button">` element. The control that the user operates |
+| label | The visible text of the control: the prop `dark` or `light` of the current mode |
+| icon | An icon of 16 px in front of the label. It shows only if the answer to Q-2 gives one |
+| screen reader name | The `aria-label` of the button: the label, a colon and the action text |
+| focus ring | The ring on `:focus-visible` |
+
+## Props
+
+| Prop | Values | Default | Definition |
+|---|---|---|---|
+| `dark` | A string. Required | None | The label in the dark mode |
+| `light` | A string. Required | None | The label in the light mode |
+| `toDark` | A string. Required | None | The action text for a screen reader in the light mode |
+| `toLight` | A string. Required | None | The action text for a screen reader in the dark mode |
+| `shortcut` | A string of one character. Optional | `"t"` | The keyboard key that switches the mode. Q-1 can change or remove this prop |
+
+- No prop name breaks the vocabulary, so each name stays as in the import source.
+- The ModeSwitch has no `variant` prop. Its look is always the quiet button of K-1.
+- The ModeSwitch has no `disabled` prop.
+
+## States
+
+| State | When it applies |
+|---|---|
+| dark mode | The page shows the dark mode. The label is `dark` and the action text is `toLight` |
+| light mode | The page shows the light mode. The label is `light` and the action text is `toDark` |
+| hover | The pointer is on the button. The fill fades to the quiet hover fill (K-2, M-3) |
+| the press (no approved term: see "Proposed terms") | A pointer or a keyboard key holds the button down. The fill is the quiet press fill (K-2). The button does not shrink (K-2) |
+| focus-visible | The button has the keyboard focus. The focus ring shows (L-4, K-2) |
+
+- The ModeSwitch is not a Button in the state `pressed`. The label names the mode, so it needs no `aria-pressed`.
+- The ModeSwitch has no `current`, `disabled`, `invalid` or `loading` state.
+
+## Tokens
+
+The component style reads only `--ui-*` variables. The token paths come from the table "Token paths" of [the spec index](README.md#token-paths).
+
+| Token path | Variable | Value | Rule | Use |
+|---|---|---|---|---|
+| `size.control.medium` | `--ui-size-control-medium` | 34 px, with the border | L-3, K-1 | The height of the button |
+| `space.4` | `--ui-space-4` | 13 px | L-1, L-3, K-1 | The padding P on each side of the label. In CSS it is P − 1 px, plus the border (L-4) |
+| `border.width` | `--ui-border-width` | 1 px, inside the height, colour `transparent` | L-4, K-1 | The border of the button |
+| `radius.control` | `--ui-radius-control` | 8 px, a continuous corner | L-5, K-1 | The corners of the button |
+| `font.sans` | `--ui-font-sans` | Geist | T-1 | The font of the label |
+| `type.button` | `--ui-type-button-size`, `--ui-type-button-line-height`, `--ui-type-button-weight`, `--ui-type-button-letter-spacing` | 16 px, 26 px, 450, 0 | T-2, K-1 | The label: centred, with greyscale smoothing |
+| `color.text` | `--ui-color-text` | `#0D0D0D` light, `#F5F5F5` dark | C-1, C-2, C-5 | The colour of the label |
+| `color.fill.quiet` | `--ui-color-fill-quiet` | Ink at 7% of its ground: `#E5E4E0` light and `#272727` dark on the page | K-1, C-5, C-6 | The fill of the button |
+| `color.fill.quiet-hover` | `--ui-color-fill-quiet-hover` | Ink at 11% of its ground | K-2 | The fill on hover |
+| `color.fill.quiet-pressed` | `--ui-color-fill-quiet-pressed` | Ink at 15% of its ground | K-2 | The fill during the press |
+| `color.focus` | `--ui-color-focus` | `#BD4D00` light, `#D96629` dark | L-4, K-2 | The colour of the focus ring |
+| `focus.width` | `--ui-focus-width` | 2 px | L-4, K-2 | The width of the focus ring |
+| `focus.offset` | `--ui-focus-offset` | 2 px | L-4, K-2 | The space between the edge and the focus ring |
+| `motion.hover` | `--ui-motion-hover` | 150 ms, `cubic-bezier(.4, 0, .2, 1)` | M-3, K-2 | The fade of the fill |
+| `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The icon, only if Q-2 gives one |
+| `space.3` | `--ui-space-3` | 8 px | L-3, K-1, M-1 | The gap from the icon to the label, only if Q-2 gives an icon |
+| `color.muted` | `--ui-color-muted` | `#5C5C5A` light, `#8F8F8F` dark | K-1, M-1, C-1, C-2 | The colour of the icon, only if Q-2 gives one. Not for the label |
+
+## Design rules
+
+| ID | How the component meets the rule |
+|---|---|
+| DS-1 | A native `<button type="button">` with no ARIA role. The `aria-label` starts with the visible label, so it meets WCAG 2.5.3 Label in Name. `aria-keyshortcuts` names the shortcut. Tab reaches the button, and Enter or Space switches the mode. The label names the mode, so colour is not the only sign. The shortcut of the import source does not meet WCAG 2.1.4 Character Key Shortcuts. It is one character, it works on the whole page, and the user cannot turn it off or remap it. The `shortcut` prop lets only the author change it. See Q-1 |
+| DS-2 | C-5 gives these pairs. `color.text` on `color.fill.quiet` on `color.bg`: 15.28:1 light, 13.70:1 dark. On `color.surface`: 14.04:1 light, 12.46:1 dark. `color.muted` icon on `color.fill.quiet` on `color.surface`: 4.84:1 light, 4.20:1 dark. `color.focus` on `color.bg`: 4.52:1 light, 5.02:1 dark (L-4). C-5 does not give `color.text` on `color.fill.quiet-hover` and `color.fill.quiet-pressed`. The DS-2 test must compute them in each mode |
+| DS-3 | The style reads only the `--ui-*` variables of the table "Tokens". The border colour is the keyword `transparent` of K-1, not a colour value |
+| DS-4 | The spec uses only approved terms. "Proposed terms" lists 3 missing terms. The import source stores the mode under a word that the vocabulary does not allow for dark or light: see Q-5 |
+| DS-5 | The focus ring shows on `:focus-visible` only: `color.focus`, 2 px wide, 2 px outside the edge (L-4, K-2). It is an outline, so it does not move the layout |
+| DS-6 | The button is 34 px high and 26 px wide or more: 2 × 13 px of padding P plus the label. It meets the target of 24 by 24 px of WCAG 2.5.8. Q-3 asks about the large control on a phone |
+| DS-7 | The one transition is the fade of the fill, 150 ms (M-3). Reduced motion stops it (M-5). No rule gives a transition for the change of the page colours: see Q-4 |
+
+## Fixtures
+
+| Fixture | Props | Use |
+|---|---|---|
+| `default` | `dark` "Dark", `light` "Light", `toDark` "Switch to dark mode", `toLight` "Switch to light mode" | The default shortcut `t` |
+| `otherShortcut` | `dark` "Dark", `light` "Light", `toDark` "Use dark", `toLight` "Use light", `shortcut` "m" | Another shortcut |
+| `long` | `dark` "Use the dark mode", `light` "Use the light mode", `toDark` "Switch the full site to the dark mode", `toLight` "Switch the full site to the light mode" | A long label |
+
+- `otherShortcut` was `otherKey` in the import source. The vocabulary gives "key" another meaning: an entry of a Legend.
+- The labels of the import source start with a glyph character. The fixtures leave it out until the answer to Q-2.
+- The stories and the tests also set these conditions, which are not props:
+  - The system setting is dark, and no mode is stored.
+  - The system setting is light, and no mode is stored.
+  - The stored mode differs from the system setting.
+  - The storage refuses the write.
+  - 2 ModeSwitch on one page.
+  - The focus is in a field when the user types the shortcut.
+  - The page prints.
+
+## Questions to the owner
+
+| ID | Question | Options |
+|---|---|---|
+| Q-1 | The shortcut is one character and works on the whole page. The user cannot turn it off or remap it, so it fails WCAG 2.1.4. What do we do? | A: drop the shortcut and the prop `shortcut`. B: the shortcut needs a modifier key, such as Alt. C: a setting that lets the user turn the shortcut off |
+| Q-2 | M-2 has no sun icon and no moon icon. The labels of the import source use glyph characters. How does the button show the mode? | A: words only. B: a new icon from the set of M-1, added to M-2 after a verdict of the owner. C: the glyph characters in the label |
+| Q-3 | L-3 gives the large control of 55 px for a touch button. No rule says if the ModeSwitch uses it on a phone (S-5) | A: the control of 34 px on each screen. B: the large control on the mobile screen: 55 px high, padding P 21 px, radius 13 px (L-3, K-1, L-5) |
+| Q-4 | No rule gives a transition when the page colours change to the other mode | A: no transition, as the page change of M-3. B: the fade of 150 ms of the hover motion of M-3. Reduced motion stops it (M-5) |
+| Q-5 | The import source stores the mode under a storage key and a root attribute with a word that the vocabulary does not allow for dark or light. Which names do we use? | A: names with the term "mode", for example `data-mode`. B: the names of the import source, so a choice that a reader stored stays |
+| Q-6 | Before the script runs, or without it, the button shows the `dark` label and does nothing. On a light system setting, that label is wrong | A: the button does not show until the script runs. B: the button shows the `dark` label, as in the import source |
+
+## Proposed terms
+
+| Term | Group | Definition |
+|---|---|---|
+| held | state | A control that a pointer or a keyboard key holds down now. K-2 gives its look. It is not `pressed` |
+| mode-switch | behaviour | The logic that reads, switches and stores the mode |
+| shortcut | concept | A keyboard key that starts the action of a control from anywhere on the page |
