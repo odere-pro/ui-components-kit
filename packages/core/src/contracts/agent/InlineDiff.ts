@@ -1,0 +1,68 @@
+import { defineContract, listOf, oneOf, optional, shape, string, type PropsOf } from '../schema.ts';
+import { diffLine } from './states.ts';
+
+export const decisions = ['accepted', 'rejected'] as const;
+
+const texts = { accept: 'Accept', reject: 'Reject', acceptAll: 'Accept all' };
+
+export const inlineDiff = defineContract({
+  name: 'InlineDiff',
+  group: 'component',
+  props: {
+    file: string(),
+    hunks: listOf(
+      shape({ id: string(), lines: listOf(diffLine()), decision: optional(oneOf(decisions)) }),
+    ),
+    texts: shape({ accept: string(), reject: string(), acceptAll: string() }),
+  },
+  fixtures: {
+    default: {
+      file: 'src/report.ts',
+      hunks: [
+        {
+          id: 'h1',
+          lines: [
+            { change: 'removed', text: '  return orders.length;' },
+            { change: 'added', text: '  return orders.filter(isOpen).length;' },
+          ],
+        },
+      ],
+      texts,
+    },
+    decided: {
+      file: 'src/report.ts',
+      hunks: [
+        {
+          id: 'h1',
+          lines: [{ change: 'added', text: 'import { isOpen } from "./orders";' }],
+          decision: 'accepted',
+        },
+        {
+          id: 'h2',
+          lines: [{ change: 'removed', text: 'const limit = 10;' }],
+          decision: 'rejected',
+        },
+      ],
+      texts,
+    },
+    long: {
+      file: 'src/reports/weekly/stores/north/a-file-with-a-long-path-that-wraps.ts',
+      hunks: Array.from({ length: 6 }, (_, i) => ({
+        id: `h${i + 1}`,
+        lines: [
+          {
+            change: 'removed' as const,
+            text: `  const old${i} = 'a long line of code that must wrap';`,
+          },
+          {
+            change: 'added' as const,
+            text: `  const new${i} = 'a long line of code that must wrap';`,
+          },
+        ],
+      })),
+      texts,
+    },
+  },
+});
+
+export type InlineDiffProps = PropsOf<typeof inlineDiff>;

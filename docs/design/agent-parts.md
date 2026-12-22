@@ -10,7 +10,7 @@ Bottom line: an agent always has a label and one of 4 states in words. Its work 
 
 ## Components (A-1)
 
-The names are proposals. The specification stream gives each component its final name and its spec.
+The owner approved the 9 names on 2026-12-21. `docs/standard/vocabulary.csv` lists them in the group `component`. The specification stream gives each component its spec.
 
 | Component | What it does |
 |---|---|

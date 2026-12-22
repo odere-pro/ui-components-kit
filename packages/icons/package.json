@@ -1,11 +1,12 @@
 {
   "name": "@odere-pro/icons",
   "version": "0.0.0",
-  "description": "Icons of the design library: the size scale.",
+  "description": "Icons of the design library: 65 icons at 16 and 20 px, and the size scale.",
   "type": "module",
   "sideEffects": false,
   "files": [
-    "dist"
+    "dist",
+    "NOTICE.md"
   ],
   "exports": {
     ".": {
@@ -25,6 +26,7 @@
     "pack-check": "publint --strict && attw --pack . --profile esm-only"
   },
   "devDependencies": {
+    "@fluentui/svg-icons": "1.1.348",
     "vitest": "catalog:"
   }
 }

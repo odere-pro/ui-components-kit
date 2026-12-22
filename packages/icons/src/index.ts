@@ -1,4 +1,6 @@
-export const iconSizes = { sm: 16, md: 20, lg: 24 } as const;
+export * from './icons.js';
+
+export const iconSizes = { sm: 16, md: 20 } as const;
 
 export type IconSize = keyof typeof iconSizes;
 

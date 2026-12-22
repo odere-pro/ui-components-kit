@@ -63,7 +63,7 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 | Edge | Light | Dark | Contrast on the page, light / dark | Use |
 |---|---|---|---|---|
 | Line | `#D5D4D0` | `#333333` | 1.35 / 1.42 | Dividers, table rows, the line under a table header, the edge of a code block. Decoration only |
-| Control | `#868583` | `#6D6D6D` | 3.35 / 3.46 | Fields, outline buttons, check boxes. 3.09 / 3.19 on the surface and the card |
+| Control | `#868583` | `#6D6D6D` | 3.35 / 3.46 | Fields, outline buttons, check boxes. 3.09 / 3.19 on the surface |
 | Strong | `#0D0D0D` | `#F5F5F5` | 17.66 / 16.44 | The selected item |
 | Focus | `#BD4D00` | `#D96629` | 4.52 / 5.02 | The focus ring |
 

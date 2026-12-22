@@ -26,6 +26,8 @@ Bottom line: the library uses Fluent System Icons, the regular style, at 16 px i
 
 The name is the name in the package, at 20 px in the regular style. In the row of the search icon, the package uses the row name as the icon name. The project vocabulary does not allow that word as a code name, so the table does not repeat it.
 
+The set has no 16 px drawing of share and terminal. At 16 px, share uses `share_16_regular` and terminal uses `window_dev_tools_16_regular`. At 20 px, they use `share_ios_20_regular` and `window_console_20_regular`.
+
 | Group | Icon: package name |
 |---|---|
 | Navigation and app | sidebar left: `panel_left` · back: `chevron_left` · forward: `chevron_right` · chat search: `chat_bubbles_question` · code: `code` · share: `share_ios` · list: `text_bullet_list_ltr` · palette: `color` · bot: `bot` · capabilities: `shapes` · message: `chat` · artifacts: `document_copy` · scheduled job: `clock_alarm` · search: the row name · pin: `pin` · filter: `filter` · home: `home` · add: `add` · cloud download: `cloud_arrow_down` · more: `more_horizontal` · plug: `plug_connected` · open menu: `chevron_down` · microphone: `mic` · send: `arrow_up` · settings: `settings` · layout: `board` · chats: `chat_multiple` · switch: `arrow_swap` · sidebar right: `panel_right` |

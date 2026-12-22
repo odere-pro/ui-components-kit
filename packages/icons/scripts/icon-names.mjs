@@ -1,0 +1,80 @@
+export const ICON_SOURCES = [
+  ['panel_left'],
+  ['chevron_left'],
+  ['chevron_right'],
+  ['chat_bubbles_question'],
+  ['code'],
+  ['share_ios'],
+  ['text_bullet_list_ltr'],
+  ['color'],
+  ['bot'],
+  ['shapes'],
+  ['chat'],
+  ['document_copy'],
+  ['clock_alarm'],
+  ['search', 'filters'],
+  ['pin'],
+  ['filter'],
+  ['home'],
+  ['add'],
+  ['cloud_arrow_down'],
+  ['more_horizontal'],
+  ['plug_connected'],
+  ['chevron_down'],
+  ['mic'],
+  ['arrow_up'],
+  ['settings'],
+  ['board'],
+  ['chat_multiple'],
+  ['arrow_swap'],
+  ['panel_right'],
+  ['checkmark'],
+  ['dismiss'],
+  ['warning'],
+  ['error_circle'],
+  ['info'],
+  ['question_circle'],
+  ['spinner_ios'],
+  ['alert'],
+  ['edit'],
+  ['delete'],
+  ['copy'],
+  ['arrow_download'],
+  ['open'],
+  ['arrow_clockwise'],
+  ['play'],
+  ['stop'],
+  ['arrow_undo'],
+  ['link'],
+  ['eye'],
+  ['eye_off'],
+  ['attach'],
+  ['arrow_sort'],
+  ['window_console'],
+  ['document'],
+  ['folder'],
+  ['person'],
+  ['lock_closed'],
+  ['calendar'],
+  ['clock'],
+  ['branch'],
+  ['database'],
+  ['data_bar_vertical'],
+  ['sparkle'],
+  ['wrench'],
+  ['navigation'],
+  ['globe'],
+];
+
+export const SIXTEEN_PX_DRAWINGS = { share_ios: 'share', window_console: 'window_dev_tools' };
+
+export const SIZES = [16, 20];
+
+const camel = (name) => name.replace(/_([a-z0-9])/g, (_, letter) => letter.toUpperCase());
+
+export const exportBase = ([source, term]) => camel(term ?? source);
+
+export const exportName = (entry, size) => `${exportBase(entry)}${size}`;
+
+export const sourceFile = (source, size) =>
+  `${size === 16 ? (SIXTEEN_PX_DRAWINGS[source] ?? source) : source}_${size}_regular.svg`;

@@ -480,6 +480,18 @@ The owner answered 5 spec questions and 2 accessibility questions in the coordin
 - K-9: the context grey is 45% of the text colour, the lightest whole share with 3:1 or more on the page and the surface in both modes. Code computed the share. [components.md](../design/components.md) has the rule, and [colour.md](../design/colour.md) has the 4 pairs.
 - SQ-3 stays open until the owner picks a set on a review board.
 
+### Icons with no 16 px drawing (2026-12-21)
+
+The core stream found that the Fluent set has no 16 px drawing of 2 icons of M-2: `share_ios` (share) and `window_console` (terminal). The owner chose from 3 options in a question of the core stream.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| At 16 px, use the Fluent drawings `share_16_regular` and `window_dev_tools_16_regular`. At 20 px, keep `share_ios_20_regular` and `window_console_20_regular` | like | "Use Fluent 16 px alts" |
+| Show the 20 px drawing at 16 px | dislike | none |
+| Give the 2 icons a 20 px export only | dislike | none |
+
+- M-2: at 16 px, share and terminal use the Fluent 16 px drawings above. [icons-and-motion.md](../design/icons-and-motion.md) has the rule.
+
 ### Owner verdicts on the token contract (2026-12-22)
 
 The token work showed 2 open values: the colour of the light side column, and the state mark of a Badge on its own wash.
@@ -493,3 +505,31 @@ The token work showed 2 open values: the colour of the light side column, and th
 
 - C-1: the light side column has the surface value. [colour.md](../design/colour.md) has the rule.
 - C-6: the state mark of a Badge is decoration. [colour.md](../design/colour.md) has the rule. The measured mark-on-wash pairs: light done 2.55:1, light waiting for input 2.81:1, light working 2.90:1, dark error 2.76:1.
+
+The contrast test showed 2 more gaps: the mesh spot had no token, and C-5 had 1 side row.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Mesh spot: its own colour token in light and dark, with the C-5 spot values | like | "Own token" |
+| Side column: contrast rows for muted text, the control edge and the seal | like | "Add the rows" |
+
+- C-1, C-2: the mesh spot is a colour role: `#D3C5B8` in light mode, `#443228` in dark mode. [colour.md](../design/colour.md) has the rule.
+- C-6: the mesh spot is only the contrast reference for text on the mesh (option a, "pick - a"). No component uses it as a fill, so the control edge (2.19:1 light, 2.34:1 dark), the light seal (2.95:1) and the light chart grey (2.80:1) have no need on it.
+- C-2: the mesh spot row stays between side and page ("keep").
+- The raw colours of the mesh spot are named by pigment: `palette.ink-mesh.light` and `palette.ink-mesh.dark` ("rename", ink mesh).
+- C-5: the side column has rows for muted text, the control edge and the seal in both modes. Each row meets its need. [colour.md](../design/colour.md) has the rows.
+
+### Owner verdicts on the token build (2026-12-22)
+
+The design review of the token build asked 4 questions about the modes and one name.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The root attribute `data-mode` sets the mode | like | "Confirm all 4" |
+| Dark is the default mode when the root has no `data-mode` and the system gives no setting | like | "Confirm all 4" |
+| Light is the default mode | not picked | — |
+| Each mode sets the CSS property `color-scheme` | like | "Confirm all 4" |
+| The dark role "card" is renamed "surface", as the token and the vocabulary | like | "Confirm all 4" |
+
+- S-4: `data-mode` sets the mode, dark is the default, and each mode sets `color-scheme`. [screens.md](../design/screens.md) has the rule.
+- C-2, C-5: the dark role is "surface". [colour.md](../design/colour.md) has the rule.

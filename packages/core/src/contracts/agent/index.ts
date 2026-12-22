@@ -1,0 +1,32 @@
+export * from './states.ts';
+export * from './AgentLabel.ts';
+export * from './AgentState.ts';
+export * from './ChangePreview.ts';
+export * from './ProgressLog.ts';
+export * from './WorkSummary.ts';
+export * from './InlineDiff.ts';
+export * from './ReviewPanel.ts';
+export * from './TaskCard.ts';
+export * from './ProvenanceBadge.ts';
+
+import { agentLabel } from './AgentLabel.ts';
+import { agentStateContract } from './AgentState.ts';
+import { changePreview } from './ChangePreview.ts';
+import { progressLog } from './ProgressLog.ts';
+import { workSummary } from './WorkSummary.ts';
+import { inlineDiff } from './InlineDiff.ts';
+import { reviewPanel } from './ReviewPanel.ts';
+import { taskCard } from './TaskCard.ts';
+import { provenanceBadge } from './ProvenanceBadge.ts';
+
+export const agentParts = [
+  agentLabel,
+  agentStateContract,
+  changePreview,
+  progressLog,
+  workSummary,
+  inlineDiff,
+  reviewPanel,
+  taskCard,
+  provenanceBadge,
+] as const;

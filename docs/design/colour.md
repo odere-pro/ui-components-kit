@@ -19,6 +19,7 @@ Bottom line: light mode is ink diluted in rice paper, and dark mode uses deep wa
 | surface | `#ECEBE7` | Cards and panels: one step darker than the page |
 | page | `#F5F4F0` | Rice paper |
 | side | `#ECEBE7` | Side columns. The same value as the surface |
+| mesh spot | `#D3C5B8` | The darkest spot of the mesh: the contrast reference for text on the mesh. Not a fill |
 | seal | `#BD4D00` | The one accent. Not for text |
 | on seal | `#FFFFFF` | Text on a seal button |
 
@@ -29,8 +30,9 @@ Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, line 14% and su
 | Role | Value | Use |
 |---|---|---|
 | side | `#111111` | Side columns |
+| mesh spot | `#443228` | The brightest spot of the mesh: the contrast reference for text on the mesh. Not a fill |
 | page | `#171717` | The page |
-| card | `#1F1F1F` | Cards and panels |
+| surface | `#1F1F1F` | Cards and panels |
 | line | `#333333` | Dividers. Decoration only |
 | subtle | `#6D6D6D` | The control edge, icons. Not for text |
 | muted | `#8F8F8F` | Secondary text, labels, the lead |
@@ -66,34 +68,41 @@ Code computed each ratio with the formula of the Web Content Accessibility Guide
 |---|---|---|---|
 | Light: text on page | `#0D0D0D` on `#F5F4F0` | 17.66:1 | text 4.5:1 |
 | Light: text on surface | `#0D0D0D` on `#ECEBE7` | 16.29:1 | text 4.5:1 |
+| Light: text on side | `#0D0D0D` on `#ECEBE7` | 16.29:1 | text 4.5:1 |
 | Light: muted on page | `#5C5C5A` on `#F5F4F0` | 6.09:1 | text 4.5:1 |
 | Light: muted on surface | `#5C5C5A` on `#ECEBE7` | 5.62:1 | text 4.5:1 |
+| Light: muted on side | `#5C5C5A` on `#ECEBE7` | 5.62:1 | text 4.5:1 |
 | Light: subtle on page | `#868583` on `#F5F4F0` | 3.35:1 | control 3:1 |
+| Light: subtle on side | `#868583` on `#ECEBE7` | 3.09:1 | control 3:1 |
 | Light: white on seal | `#FFFFFF` on `#BD4D00` | 4.97:1 | text 4.5:1 |
 | Light: seal on page | `#BD4D00` on `#F5F4F0` | 4.52:1 | non-text 3:1 |
 | Light: seal on surface | `#BD4D00` on `#ECEBE7` | 4.17:1 | non-text 3:1 |
+| Light: seal on side | `#BD4D00` on `#ECEBE7` | 4.17:1 | non-text 3:1 |
 | Light: text on B1 on the page | `#0D0D0D` on `#E5E4E0` | 15.28:1 | text 4.5:1 |
 | Light: text on B1 on the surface | `#0D0D0D` on `#DCDBD8` | 14.04:1 | text 4.5:1 |
 | Light: muted icon on B1 on the surface | `#5C5C5A` on `#DCDBD8` | 4.84:1 | non-text 3:1 |
 | Light: title on the darkest spot of the mesh | `#0D0D0D` on `#D3C5B8` | 11.52:1 | text 4.5:1 |
 | Light: lead on the darkest spot of the mesh | `#5C5C5A` on `#D3C5B8` | 3.97:1 | large text 3:1 |
 | Dark: text on page | `#F5F5F5` on `#171717` | 16.44:1 | text 4.5:1 |
-| Dark: text on card | `#F5F5F5` on `#1F1F1F` | 15.12:1 | text 4.5:1 |
+| Dark: text on surface | `#F5F5F5` on `#1F1F1F` | 15.12:1 | text 4.5:1 |
 | Dark: text on side | `#F5F5F5` on `#111111` | 17.32:1 | text 4.5:1 |
 | Dark: muted on page | `#8F8F8F` on `#171717` | 5.54:1 | text 4.5:1 |
-| Dark: muted on card | `#8F8F8F` on `#1F1F1F` | 5.10:1 | text 4.5:1 |
+| Dark: muted on surface | `#8F8F8F` on `#1F1F1F` | 5.10:1 | text 4.5:1 |
+| Dark: muted on side | `#8F8F8F` on `#111111` | 5.84:1 | text 4.5:1 |
+| Dark: subtle on side | `#6D6D6D` on `#111111` | 3.65:1 | control 3:1 |
 | Dark: ink on seal | `#0D0D0D` on `#D96629` | 5.44:1 | text 4.5:1 |
 | Dark: seal on page | `#D96629` on `#171717` | 5.02:1 | non-text 3:1 |
-| Dark: seal on card | `#D96629` on `#1F1F1F` | 4.62:1 | non-text 3:1 |
+| Dark: seal on surface | `#D96629` on `#1F1F1F` | 4.62:1 | non-text 3:1 |
+| Dark: seal on side | `#D96629` on `#111111` | 5.29:1 | non-text 3:1 |
 | Dark: text on B1 on the page | `#F5F5F5` on `#272727` | 13.70:1 | text 4.5:1 |
-| Dark: text on B1 on the card | `#F5F5F5` on `#2E2E2E` | 12.46:1 | text 4.5:1 |
-| Dark: muted icon on B1 on the card | `#8F8F8F` on `#2E2E2E` | 4.20:1 | non-text 3:1 |
+| Dark: text on B1 on the surface | `#F5F5F5` on `#2E2E2E` | 12.46:1 | text 4.5:1 |
+| Dark: muted icon on B1 on the surface | `#8F8F8F` on `#2E2E2E` | 4.20:1 | non-text 3:1 |
 | Dark: title on the brightest spot of the mesh | `#F5F5F5` on `#443228` | 11.12:1 | text 4.5:1 |
 | Dark: lead on the brightest spot of the mesh | `#8F8F8F` on `#443228` | 3.75:1 | large text 3:1 |
 | Light: chart context grey (45% ink) on page | `#8D8C8A` on `#F5F4F0` | 3.05:1 | non-text 3:1 |
 | Light: chart context grey (45% ink) on surface | `#888785` on `#ECEBE7` | 3.01:1 | non-text 3:1 |
 | Dark: chart context grey (45% text colour) on page | `#7B7B7B` on `#171717` | 4.24:1 | non-text 3:1 |
-| Dark: chart context grey (45% text colour) on card | `#7F7F7F` on `#1F1F1F` | 4.12:1 | non-text 3:1 |
+| Dark: chart context grey (45% text colour) on surface | `#7F7F7F` on `#1F1F1F` | 4.12:1 | non-text 3:1 |
 
 The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. It is decoration only, so it has no contrast need.
 
@@ -103,4 +112,5 @@ The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. It is 
 - The subtle grey is for the control edge and icons, not for text.
 - The fill of B1 is ink at 7% on its background, so it works on the page and on a card.
 - The agent glow is decoration. It carries no information, so it has no contrast need. The words of the state carry the state.
+- The mesh spot is the contrast reference for text on the mesh. No component uses it as a fill.
 - The state mark of a Badge is decoration, as the agent glow. It has no contrast need on its wash. The word of the Badge carries the state and meets the text contrast.

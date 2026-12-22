@@ -1,0 +1,32 @@
+import { defineContract, optional, string, type PropsOf } from '../schema.ts';
+
+export const part = defineContract({
+  name: 'Part',
+  group: 'layout',
+  props: {
+    id: string(),
+    number: string(),
+    kicker: string(),
+    title: string(),
+    lead: optional(string()),
+  },
+  fixtures: {
+    default: {
+      id: 'start',
+      number: '1',
+      kicker: 'Part 1',
+      title: 'Start',
+      lead: 'What the part shows.',
+    },
+    noLead: { id: 'use', number: '2', kicker: 'Part 2', title: 'Use it' },
+    long: {
+      id: 'long-start',
+      number: '12',
+      kicker: 'Part 12 of the reference',
+      title: 'A part with a long title that must wrap onto more than one line',
+      lead: 'One long sentence that tells the reader what the part shows and why each section is important.',
+    },
+  },
+});
+
+export type PartProps = PropsOf<typeof part>;
