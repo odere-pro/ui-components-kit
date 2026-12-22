@@ -1,0 +1,14 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-lead {
+    margin: 0;
+    color: var(--ui-color-muted);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-lead-size);
+    font-weight: var(--ui-type-lead-weight);
+    line-height: var(--ui-type-lead-line-height);
+    letter-spacing: var(--ui-type-lead-letter-spacing);
+    overflow-wrap: anywhere;
+  }
+}

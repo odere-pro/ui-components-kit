@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { bindCopy } from './copy.ts';
 import { bindCsvTable } from './csv-table.ts';
 import { bindFilters } from './filters.ts';
+import { bindInlineDiff } from './diff-decisions.ts';
 import { bindModeSwitches, type ModeEnv } from './mode.ts';
 import { watchProgress } from './progress.ts';
 import { bindScrollspy } from './scrollspy.ts';
@@ -16,22 +17,28 @@ const el = (tag: string, attrs: Record<string, string> = {}): HTMLElement => {
 
 const modeEnv = (): ModeEnv => ({
   root: document.documentElement,
-  doc: document,
   query: new EventTarget() as unknown as ModeEnv['query'],
   storage: undefined,
 });
 
 const binders: Record<string, Binder> = {
   mode: (root) => {
-    root.append(el('button', { 'data-ui-mode': '' }));
+    const node = el('span', { 'data-ui-mode': '' });
+    node.append(el('button'));
+    root.append(node);
     return bindModeSwitches(root, modeEnv());
   },
-  copy: (root) => bindCopy(root, el('pre'), undefined),
+  copy: (root) => {
+    root.innerHTML =
+      '<button></button><span data-ui-copy-label></span><span data-ui-copy-live><span></span></span><pre></pre>';
+    return bindCopy(root, undefined);
+  },
   filters: (root) => {
     root.append(el('button', { 'data-value': 'a' }));
     return bindFilters(root, [el('tr')]);
   },
   scrollspy: (root) => bindScrollspy(root, window),
+  diffDecisions: (root) => bindInlineDiff(root),
   progress: (root) => {
     root.append(el('div', { 'data-ui-progress': '' }));
     return watchProgress(root, window);
@@ -50,8 +57,8 @@ describe('C-1 each DOM behaviour takes a root element and returns a cleanup func
     document.body.replaceChildren();
   });
 
-  it('covers the 6 DOM behaviours', () => {
-    expect(Object.keys(binders)).toHaveLength(6);
+  it('covers the 7 DOM behaviours', () => {
+    expect(Object.keys(binders)).toHaveLength(7);
   });
 
   it.each(Object.keys(binders))('%s removes each listener that it added', (name) => {

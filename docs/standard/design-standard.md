@@ -47,6 +47,7 @@ Bottom line: this standard gives 7 design rules, DS-1 to DS-7. The register [sta
 
 - The build writes the `--ui-*` variables from the token paths.
 - A raw colour, size or font value in a component style breaks the rule.
+- One exception, from the owner on 2026-12-22: the clip box of `visually-hidden.css` writes 1 px and -1 px. It is a technique, not a design value. The drift check allows these 2 values in that file only.
 
 ### DS-4: vocabulary
 

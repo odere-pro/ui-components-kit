@@ -3,7 +3,18 @@ import { diffLine } from './states.ts';
 
 export const decisions = ['accepted', 'rejected'] as const;
 
-const texts = { accept: 'Accept', reject: 'Reject', acceptAll: 'Accept all' };
+const texts = {
+  accept: 'Accept',
+  reject: 'Reject',
+  acceptAll: 'Accept all',
+  undo: 'Undo',
+  accepted: 'Accepted',
+  rejected: 'Rejected',
+  allAccepted: 'All changes accepted',
+  undone: 'Undone',
+};
+
+export const inlineDiffEvents = ['accept', 'reject', 'acceptAll', 'undo'] as const;
 
 export const inlineDiff = defineContract({
   name: 'InlineDiff',
@@ -13,7 +24,16 @@ export const inlineDiff = defineContract({
     hunks: listOf(
       shape({ id: string(), lines: listOf(diffLine()), decision: optional(oneOf(decisions)) }),
     ),
-    texts: shape({ accept: string(), reject: string(), acceptAll: string() }),
+    texts: shape({
+      accept: string(),
+      reject: string(),
+      acceptAll: string(),
+      undo: string(),
+      accepted: string(),
+      rejected: string(),
+      allAccepted: string(),
+      undone: string(),
+    }),
   },
   fixtures: {
     default: {
@@ -66,3 +86,15 @@ export const inlineDiff = defineContract({
 });
 
 export type InlineDiffProps = PropsOf<typeof inlineDiff>;
+
+export const inlineDiffProblems = (props: InlineDiffProps): string[] => {
+  const problems: string[] = [];
+  if (props.hunks.length === 0) problems.push('hunks: the list is empty');
+  const ids = props.hunks.map((hunk) => hunk.id);
+  const twice = new Set(ids.filter((id, index) => ids.indexOf(id) !== index));
+  for (const id of twice) problems.push(`hunks: the id ${id} is not unique`);
+  for (const [key, text] of Object.entries(props.texts)) {
+    if (text.trim() === '') problems.push(`texts.${key}: the text is empty`);
+  }
+  return problems;
+};

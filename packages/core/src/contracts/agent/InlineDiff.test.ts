@@ -1,0 +1,66 @@
+import { describe, expect, it } from 'vitest';
+import { fits } from '../schema.ts';
+import {
+  inlineDiff,
+  inlineDiffEvents,
+  inlineDiffProblems,
+  type InlineDiffProps,
+} from './InlineDiff.ts';
+
+const base = inlineDiff.fixtures.default;
+
+describe('ID-UNDO the InlineDiff contract gives Undo', () => {
+  it.each(['undo', 'accepted', 'rejected', 'allAccepted', 'undone'])(
+    'requires the text %s in texts',
+    (key) => {
+      expect(inlineDiff.props.texts).toMatchObject({
+        fields: { [key]: { type: 'string', optional: false } },
+      });
+      const texts: Record<string, string> = { ...base.texts };
+      delete texts[key];
+      expect(fits(inlineDiff.props, { ...base, texts })).toContain(`props.texts.${key}: missing`);
+    },
+  );
+
+  it('gives each fixture the label Undo, the 2 decision words and the 2 messages', () => {
+    for (const fixture of Object.values(inlineDiff.fixtures)) {
+      expect(fixture.texts).toMatchObject({
+        undo: 'Undo',
+        accepted: 'Accepted',
+        rejected: 'Rejected',
+        allAccepted: 'All changes accepted',
+        undone: 'Undone',
+      });
+    }
+  });
+
+  it('names the 4 events, with undo for a hunk that is put back', () => {
+    expect(inlineDiffEvents).toEqual(['accept', 'reject', 'acceptAll', 'undo']);
+  });
+});
+
+describe('ID-PROBLEMS the InlineDiff refuses props that it cannot show', () => {
+  it('finds no problem in a fixture', () => {
+    for (const fixture of Object.values(inlineDiff.fixtures)) {
+      expect(inlineDiffProblems(fixture)).toEqual([]);
+    }
+  });
+
+  it('refuses 2 hunks with the same id', () => {
+    const hunk = base.hunks[0];
+    if (hunk === undefined) throw new Error('the default fixture has no hunk');
+    const props: InlineDiffProps = { ...base, hunks: [hunk, hunk] };
+    expect(inlineDiffProblems(props)).toEqual(['hunks: the id h1 is not unique']);
+    const thrice: InlineDiffProps = { ...base, hunks: [hunk, hunk, hunk] };
+    expect(inlineDiffProblems(thrice)).toEqual(['hunks: the id h1 is not unique']);
+  });
+
+  it('refuses an empty text of a button', () => {
+    const props: InlineDiffProps = { ...base, texts: { ...base.texts, undo: ' ' } };
+    expect(inlineDiffProblems(props)).toEqual(['texts.undo: the text is empty']);
+  });
+
+  it('refuses an empty list of hunks', () => {
+    expect(inlineDiffProblems({ ...base, hunks: [] })).toEqual(['hunks: the list is empty']);
+  });
+});

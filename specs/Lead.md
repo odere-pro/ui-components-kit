@@ -53,7 +53,9 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 - The token package gives the 4 parts of the type role as `type.lead.*`, and the CSS variables `--ui-type-lead-*`.
 - The global style gives greyscale smoothing to all text, the Lead included (T-2).
-- The gap above the Lead is 21 px, `space.5` (L-1: "a heading sits 21 px above its text"). Q-1 asks which component sets it.
+- The gap above the Lead is 21 px, `space.5` (L-1: "a heading sits 21 px above its text"). The Part layout and the app screen set it. The Lead has no outer margin (Q-1).
+- The Lead keeps the Lead role on a phone (Q-2). It sits on the page, the surface and the mesh, not in the side column (Q-3).
+- `width.measure` is not a token yet (SQ-6). Until it is, the Lead has no largest width of its own.
 
 ## Design rules
 
@@ -81,6 +83,6 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 | ID | Question | Options from the rules |
 |---|---|---|
-| Q-1 | L-1 gives 21 px between a heading and its text. No rule says if the Lead or the layout around it sets this gap | A: the Part layout and the app screen set the gap with `space.5`. The Lead has no outer margin, as in the import source. B: the Lead sets a top margin of `space.5` itself |
-| Q-2 | T-3 and S-5 give the Display title 42 px on a phone. No rule gives the size of the Lead on a phone | A: the Lead keeps the Lead role of T-2, 26 px, on a phone. It stays large text and passes on the mesh (C-6). B: the Lead uses the Body role of T-2, 16 px, on a phone. Then on the mesh it uses `color.text`, because small text on the mesh uses the text colour (C-6, S-2) |
-| Q-3 | C-5 has no pair for muted text on the side ground (C-1 and C-2 each give a side colour). Can a Lead sit in the side column? | A: no. The Lead sits only on the page, the surface and the mesh. B: yes. Compute the pair in code and add its row to C-5 with the skill `ds-design-rule` |
+| Q-1 | L-1 gives 21 px between a heading and its text. No rule says if the Lead or the layout around it sets this gap | A: the Part layout and the app screen set the gap with `space.5`. The Lead has no outer margin, as in the import source. B: the Lead sets a top margin of `space.5` itself. Answered A, 2026-12-22: the layout sets the gap |
+| Q-2 | T-3 and S-5 give the Display title 42 px on a phone. No rule gives the size of the Lead on a phone | A: the Lead keeps the Lead role of T-2, 26 px, on a phone. It stays large text and passes on the mesh (C-6). B: the Lead uses the Body role of T-2, 16 px, on a phone. Then on the mesh it uses `color.text`, because small text on the mesh uses the text colour (C-6, S-2). Answered A, 2026-12-22: 26 px on a phone |
+| Q-3 | C-5 has no pair for muted text on the side ground (C-1 and C-2 each give a side colour). Can a Lead sit in the side column? | A: no. The Lead sits only on the page, the surface and the mesh. B: yes. Compute the pair in code and add its row to C-5 with the skill `ds-design-rule`. Answered A, 2026-12-22: no |

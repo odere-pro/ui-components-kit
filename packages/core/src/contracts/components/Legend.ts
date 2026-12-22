@@ -1,6 +1,16 @@
 import { defineContract, listOf, oneOf, shape, string, type PropsOf } from '../schema.ts';
 
-export const legendKeys = ['s1', 's2', 's3', 's4', 's5', 's6', 'done', 'target'] as const;
+export const legendKeys = [
+  's1',
+  's2',
+  's3',
+  's4',
+  's5',
+  's6',
+  'context',
+  'measured',
+  'target',
+] as const;
 
 export const legend = defineContract({
   name: 'Legend',
@@ -10,19 +20,19 @@ export const legend = defineContract({
     default: {
       items: [
         { key: 's1', label: 'Fetch' },
-        { key: 'done', label: 'Measured' },
+        { key: 'measured', label: 'Measured' },
       ],
     },
     series: {
       items: [
         { key: 's1', label: 'Fetch' },
         { key: 's2', label: 'Render' },
-        { key: 'done', label: 'Measured' },
+        { key: 'measured', label: 'Measured' },
       ],
     },
     target: {
       items: [
-        { key: 'done', label: 'Value now' },
+        { key: 'measured', label: 'Value now' },
         { key: 'target', label: 'Target' },
       ],
     },
@@ -36,3 +46,15 @@ export const legend = defineContract({
 });
 
 export type LegendProps = PropsOf<typeof legend>;
+
+export const legendProblems = (props: LegendProps): string[] => {
+  if (props.items.length === 0) return ['items: the Legend has no key'];
+  const seen = new Set<string>();
+  return props.items.flatMap((item, i) => {
+    const label = item.label.trim();
+    if (label === '') return [`items[${i}].label: the label is empty`];
+    if (seen.has(label)) return [`items[${i}].label: another key has the label "${label}"`];
+    seen.add(label);
+    return [];
+  });
+};

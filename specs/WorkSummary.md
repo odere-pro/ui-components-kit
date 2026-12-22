@@ -37,7 +37,8 @@ Bottom line: a WorkSummary is one closed line of counts: the files read, the fil
 | icon | The chevron icon `chevron_down` at 16 px. It shows if the log is open |
 
 - The WorkSummary has no slot. Each text comes from a prop.
-- The line is 34 px high (K-1, L-3). Its 1 px border is transparent (K-1, L-4).
+- The line is a summary, not a control, so it has no control height. Its Small text fits: the line is as high as the Small line height, 21 px (T-2, Q-5). Only its open button is a control (owner answer, 2026-12-22). [Q-10](#questions-to-the-owner) asks which part is the open button.
+- The border of the button is 1 px and transparent (K-1, L-4).
 - At rest, the line has the quiet fill of K-1: ink at 7% (Q-8).
 
 ## Props
@@ -83,12 +84,12 @@ The component style reads only `--ui-*` variables.
 
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
-| `height.control` | `--ui-height-control` | 34 px | K-1, L-3 | The height of the line |
-| `border.width` | `--ui-border-width` | 1 px, transparent | K-1, L-4 | The border of the button, inside the 34 px |
+| `height.control` | `--ui-height-control` | 34 px | K-1, L-3 | The height of the open button, if Q-10 gives option B. The line has no control height |
+| `border.width` | `--ui-border-width` | 1 px, transparent | K-1, L-4 | The border of the button |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1, A-5 | All text: the words and the value of each item (Q-1) |
 | `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The line. [Q-5](#questions-to-the-owner) |
-| `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The values |
-| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2, M-1 | The words of each item other than the value, and the icon |
+| `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, C-6 | All text of the line: the words and the values. C-6: text on the quiet fill is the text colour |
+| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2, M-1, C-6 | The icon. An icon on the quiet fill is muted (C-6) |
 | `color.fill.quiet` | `--ui-color-fill-quiet` | Ink at 7% | K-1 | The fill of the line at rest (Q-8) |
 | `color.focus` | `--ui-color-focus` | The focus colour | L-4, K-2 | The focus ring |
 | `focus.width`, `focus.offset` | `--ui-focus-width`, `--ui-focus-offset` | 2 px and 2 px | L-4, K-2 | The focus ring |
@@ -99,18 +100,18 @@ The component style reads only `--ui-*` variables.
 | `color.fill.quiet-hover` | `--ui-color-fill-quiet-hover` | Ink at 11% | K-2 | The hover fill, only if Q-2 gives option B |
 | `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms | M-3 | The fade of the hover fill, only if Q-2 gives option B |
 
-- The line has the quiet fill at rest (Q-8). It has no visible border: its border is transparent (K-1, L-4).
+- The line has the quiet fill at rest (Q-8). The border of the button is transparent, so it shows no edge (K-1, L-4).
 
 ## Design rules
 
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | One native `button` with `type="button"` and `aria-expanded`. It has no `aria-controls`, because the contract has no prop for the id of the log. Its name comes from its content: the text of each item, with a space between each 2 items. So the name holds the visible text (WCAG 2.5.3). The counts and the run time are text, so colour is never the only sign. The chevron icon has `aria-hidden="true"`, because the native expanded state says it |
-| DS-2 | `color.text` on `color.page` and on `color.surface` needs 4.5:1, because 13 px is not large text: 17.66 and 16.29 to 1 in light mode, 16.44 and 15.12 to 1 in dark mode (C-5). `color.muted` on `color.page`: 6.09 to 1 in light mode and 5.54 to 1 in dark mode (C-5). `color.muted` on `color.surface`: 5.62 to 1 in light mode and 5.10 to 1 in dark mode (C-5). The line has the quiet fill (Q-8). `color.text` on the quiet fill: 15.28 and 14.04 to 1 in light mode, 13.70 and 12.46 to 1 in dark mode (C-5, B1). The test must compute `color.muted` on the quiet fill, and both inks on the hover fill if Q-2 gives option B |
+| DS-2 | `color.text` on `color.page` and on `color.surface` needs 4.5:1, because 13 px is not large text: 17.66 and 16.29 to 1 in light mode, 16.44 and 15.12 to 1 in dark mode (C-5). The line has the quiet fill (Q-8), and all its text is `color.text`: 15.28 and 14.04 to 1 in light mode, 13.70 and 12.46 to 1 in dark mode (C-5, B1). The icon is `color.muted` and needs 3:1 on the quiet fill (C-6): 4.84:1 on the light surface and 4.20:1 on the dark surface, the worst grounds. The test computes the page and print pairs. The test must compute both inks on the hover fill if Q-2 gives option B |
 | DS-3 | The style uses only the variables of the section "Tokens" |
 | DS-4 | The spec uses the terms label, slot, hover, focus-visible, focus ring, fixture and ProgressLog. The names `summary`, `item` and `value` of the anatomy and the states open and closed are proposals. See [Proposed terms](#proposed-terms) |
 | DS-5 | On `:focus-visible` the button shows a 2 px outline in `color.focus`, 2 px outside its edge (L-4, K-2). Never remove the outline |
-| DS-6 | The line is 34 px high and takes the width of its content or more (K-1, L-3). This meets the 24 by 24 px of WCAG 2.2 criterion 2.5.8 |
+| DS-6 | The line is as high as its Small text, 21 px (T-2, owner answer, 2026-12-22). The open button is the one control. [Q-10](#questions-to-the-owner) gives its target size (WCAG 2.2 criterion 2.5.8) |
 | DS-7 | If Q-2 gives option B, the hover fill fades in 150 ms (M-3), and reduced motion stops it (M-5). The icon changes with no transition |
 
 ## Fixtures
@@ -137,6 +138,7 @@ The component style reads only `--ui-*` variables.
 | Q-7 | No rule gives the gap between the items | A: 8 px (`space.3`), as the gap between buttons (K-1). B: 13 px (`space.4`), as the gap between blocks of a card (K-6) |
 | Q-8 | Closed. A-5 gives no fill rule for a WorkSummary. K-1 gives the quiet fill to each button other than the seal button | Owner answer, 2026-12-22: option B. The line at rest has the quiet fill of K-1 (`color.fill.quiet`), ink at 7% |
 | Q-9 | The contract puts each count and its words in one text, so an item has no label part and no value part. Q-6 gives a gap between them | A: follow the contract: one text for each item. The gap of Q-6 is a space of the text, and the value part goes. B: 2 texts, a label and a value, with the gap of Q-6. The contract changes |
+| Q-10 | The owner answer of 2026-12-22 says that the line is not a control, and that only its open button is a control. The contract has one native `button` for the whole line, with its name from the text of the items | A: the whole line stays one native `button`, with no control height. The contract does not change. The line is then still a control, so A needs an exception to the control height of K-1 and L-3. The spacing exception of WCAG 2.5.8 lets a 21 px target pass when nothing else is within 24 px. B: the line is text, and a separate chevron button of 34 px (`height.control`) opens the log. The contract changes. `aria-expanded` moves to the chevron button. A name from the line with `aria-labelledby` holds only the counts and no action (WCAG 2.4.6), so the button needs its own text from a prop. The 34 px button makes the line 34 px high, and the target is the button only. With A or B, Q-2 gives the hover of the part that is the button |
 
 ## Proposed terms
 

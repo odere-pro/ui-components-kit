@@ -96,8 +96,8 @@ The component style reads only `--ui-*` variables.
 | `space.4` | `--ui-space-4` | 13 px | K-6, L-1 | The gap between blocks |
 | `space.3` | `--ui-space-3` | 8 px | K-6, L-1 | The gap between the label, the title and the text |
 | `radius.large` | `--ui-radius-large` | 13 px | A-5, K-6, L-5 | The corners |
-| `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The title |
-| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The age, the branch and the diff size. [Q-2](#questions-to-the-owner) |
+| `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, C-4, C-6 | The title. Each fact on a wash, if Q-1 gives option B |
+| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The age, the branch and the diff size on `color.surface` only. [Q-2](#questions-to-the-owner) |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1, A-5 | The title, the age and the branch name (Q-3) |
 | `type.h4.*`, `type.small.*` | `--ui-type-h4-*`, `--ui-type-small-*` | The roles of T-2 | T-2 | The title and the facts. [Q-4](#questions-to-the-owner) |
 
@@ -109,7 +109,7 @@ The component style reads only `--ui-*` variables.
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | The native `article` with an `h3` heading for the title. The `AgentState` gives the state in words, so colour is never the only sign. The facts are a `dl` with a `dt` and a `dd` for each fact (WCAG 1.3.1). The prop `texts` gives the text of each `dt` (Q-8). The native `button` of the Button opens the review. It has `aria-describedby` with the id of the heading (WCAG 2.4.6). The card is not a control and has no ARIA role of its own |
-| DS-2 | `color.text` on `color.surface`: 16.29 to 1 in light mode and 15.12 to 1 in dark mode (C-5). `color.muted` on `color.surface`: 5.62 to 1 in light mode and 5.10 to 1 in dark mode (C-5). The text needs 4.5:1. If Q-1 gives option B, `color.text` on each wash: 13.59 to 14.58 to 1 in light mode and 11.62 to 12.94 to 1 in dark mode (C-4). Then the test must compute `color.muted` on each wash. The pairs of the `AgentState` and the quiet button are in their specs |
+| DS-2 | `color.text` on `color.surface`: 16.29 to 1 in light mode and 15.12 to 1 in dark mode (C-5). `color.muted` on `color.surface`: 5.62 to 1 in light mode and 5.10 to 1 in dark mode (C-5). The text needs 4.5:1. If Q-1 gives option B, `color.text` on each wash: 13.59 to 14.58 to 1 in light mode and 11.62 to 12.94 to 1 in dark mode (C-4). Then all text on a wash is `color.text`, also the facts (C-4, C-6). `color.muted` on a dark wash has only 3.92 to 4.36:1 (C-6). The pairs of the `AgentState` and the quiet button are in their specs |
 | DS-3 | The style uses only the variables of the section "Tokens" |
 | DS-4 | The spec uses the terms working, waiting for input, error, done, label, slot, hover, focus-visible, pressed, disabled, Button and fixture. The names of the anatomy follow A-1. The prop name `texts` is a proposal. See [Proposed terms](#proposed-terms) |
 | DS-5 | The card is not a control and has no focus ring. The quiet button shows its 2 px ring in `color.focus` (L-4, K-2) |
@@ -134,7 +134,7 @@ The component style reads only `--ui-*` variables.
 | ID | Question | Options |
 |---|---|---|
 | Q-1 | A-2 gives a wash as a second cue. No rule says where it sits on a card | A: the wash is the ground of the `AgentState` only. B: the wash is the fill of the card in the 3 states other than error. C: no wash. This option changes A-2 and C-4. See [AgentState](AgentState.md) Q-1 |
-| Q-2 | No rule gives the colour of the age, the branch and the diff size | A: all in `color.muted`. B: the age in `color.muted`, the branch and the diff size in `color.text` |
+| Q-2 | No rule gives the colour of the age, the branch and the diff size | A: all in `color.muted`. B: the age in `color.muted`, the branch and the diff size in `color.text`. With A or B, all text on a wash is `color.text` (C-4, C-6) |
 | Q-3 | Closed. A-5 names mono for file names, commands and code. A branch name is not on the list | Owner answer, 2026-12-22: option B. The branch name is in the sans font (`font.sans`, T-1). A-5 does not change |
 | Q-4 | No rule gives the type role of the title and the facts | A: H4 for the title, Small for the facts. B: Body for the title, Small for the facts |
 | Q-5 | No rule says what a long title or a long branch does | A: the title wraps and the branch ends with an ellipsis. This option needs a way to read the full text. B: both wrap |

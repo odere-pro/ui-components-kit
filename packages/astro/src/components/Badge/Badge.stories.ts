@@ -1,0 +1,69 @@
+import { badge } from '@odere-pro/core';
+import { expect } from 'storybook/test';
+import Badge from './Badge.astro';
+import { firstOf, tokenRgb } from '../../test/computed.ts';
+
+type Play = { canvasElement: HTMLElement };
+
+const fixtures = badge.fixtures;
+const box = (root: HTMLElement) => firstOf<HTMLSpanElement>(root, '.ui-badge');
+
+const shape = async ({ canvasElement }: Play) => {
+  const style = getComputedStyle(box(canvasElement));
+  await expect(style.minHeight).toBe('21px');
+  await expect(style.borderTopLeftRadius).toBe('5px');
+  await expect(style.borderTopWidth).toBe('1px');
+  await expect(style.borderTopColor).toBe(tokenRgb('--ui-color-line'));
+  await expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  await expect(style.paddingLeft).toBe('7px');
+  await expect(style.columnGap).toBe('5px');
+  await expect(style.fontSize).toBe('13px');
+  await expect(style.fontWeight).toBe('400');
+  await expect(style.lineHeight).toBe('21px');
+  await expect(style.fontFamily).toMatch(/^Geist\b/);
+  await expect(box(canvasElement).getBoundingClientRect().height).toBeGreaterThanOrEqual(21);
+};
+
+const marked = (token: string) => async (play: Play) => {
+  await shape(play);
+  await expect(getComputedStyle(box(play.canvasElement)).color).toBe(tokenRgb('--ui-color-text'));
+  const mark = firstOf<HTMLSpanElement>(play.canvasElement, '.ui-badge > span');
+  const style = getComputedStyle(mark);
+  await expect(mark.getAttribute('aria-hidden')).toBe('true');
+  await expect(style.width).toBe('5px');
+  await expect(style.height).toBe('5px');
+  await expect(style.borderTopLeftRadius).toBe('0px');
+  await expect(style.backgroundColor).toBe(tokenRgb(token));
+};
+
+const unmarked = async (play: Play) => {
+  await shape(play);
+  await expect(getComputedStyle(box(play.canvasElement)).color).toBe(tokenRgb('--ui-color-muted'));
+  await expect(play.canvasElement.querySelector('.ui-badge > span')).toBeNull();
+};
+
+export default {
+  title: 'Components/Badge',
+  component: Badge,
+};
+
+export const Default = { args: fixtures.default, play: unmarked };
+
+export const Pass = { args: fixtures.pass, play: marked('--ui-color-agent-done') };
+
+export const Fail = { args: fixtures.fail, play: marked('--ui-color-agent-error') };
+
+export const Warn = { args: fixtures.warn, play: marked('--ui-color-agent-waiting-for-input') };
+
+export const Neutral = { args: fixtures.neutral, play: unmarked };
+
+export const Long = {
+  args: fixtures.long,
+  play: async (play: Play) => {
+    await marked('--ui-color-agent-waiting-for-input')(play);
+    play.canvasElement.style.inlineSize = '320px';
+    const rect = box(play.canvasElement).getBoundingClientRect();
+    await expect(rect.width).toBeLessThanOrEqual(320);
+    await expect(rect.height).toBeGreaterThan(21);
+  },
+};

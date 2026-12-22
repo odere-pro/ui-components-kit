@@ -1,0 +1,87 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-inline-diff {
+    position: relative;
+    display: grid;
+    gap: var(--ui-space-4);
+    min-inline-size: 0;
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+  }
+
+  .ui-inline-diff > p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-inline-diff > [data-ui-hunk] {
+    display: grid;
+    gap: var(--ui-space-3);
+    padding: calc(var(--ui-space-4) - var(--ui-border-width));
+    border: var(--ui-border-width) solid var(--ui-color-line);
+    min-inline-size: 0;
+    border-radius: var(--ui-radius-control);
+    corner-shape: squircle;
+  }
+
+  .ui-inline-diff > [data-ui-hunk]:focus-visible {
+    outline: var(--ui-focus-width) solid var(--ui-color-focus);
+    outline-offset: var(--ui-focus-offset);
+  }
+
+  .ui-inline-diff > [data-ui-hunk] > ol {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-inline-diff > [data-ui-hunk] > ol > li {
+    display: grid;
+    grid-template-columns: var(--ui-space-3) minmax(0, 1fr);
+    column-gap: var(--ui-space-2);
+    padding-inline: var(--ui-space-3);
+    font-family: var(--ui-font-mono);
+    font-size: var(--ui-type-code-size);
+    font-weight: var(--ui-type-code-weight);
+    line-height: var(--ui-type-code-line-height);
+    letter-spacing: var(--ui-type-code-letter-spacing);
+  }
+
+  .ui-inline-diff > [data-ui-hunk] > ol > li[data-change='added'],
+  .ui-inline-diff > [data-ui-hunk] > ol > li[data-change='removed'] {
+    background: var(--ui-color-fill-quiet);
+  }
+
+  .ui-inline-diff > [data-ui-hunk] > ol > li > code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-inline-diff > [data-ui-hunk] > ol > li[data-change='removed'] > code {
+    text-decoration-line: line-through;
+  }
+
+  .ui-inline-diff > [data-ui-hunk] > div,
+  .ui-inline-diff [data-ui-actions]:not([hidden]),
+  .ui-inline-diff [data-ui-pending]:not([hidden]),
+  .ui-inline-diff [data-ui-decided]:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-space-3);
+  }
+
+  .ui-inline-diff [data-ui-word][hidden] {
+    display: none;
+  }
+
+  .ui-inline-diff [data-ui-word] {
+    color: var(--ui-color-muted);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+  }
+}

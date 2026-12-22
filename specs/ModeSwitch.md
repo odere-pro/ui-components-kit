@@ -25,7 +25,10 @@ Bottom line: ModeSwitch is a quiet button that switches the page between the dar
 - A page can hold more than one ModeSwitch. Each carries the attribute `data-ui-mode`. One behaviour binds all of them, so all show the same mode.
 - Each ModeSwitch listens for its own shortcut, on its own button. The behaviour reads the shortcut from the `aria-keyshortcuts` attribute of that button, in lower case.
 - Before the first paint, the page sets the stored mode on the page root. Else the page shows the dark mode for a short time.
-- The built button shows the `dark` label and its screen reader name. The behaviour sets the label of the current mode when it runs. Without the script, the button does nothing: see Q-6.
+- The built button shows the `dark` label and its screen reader name, with the `hidden` attribute. The behaviour removes `hidden` and sets the label of the current mode when it binds. Without the script, the button does not show (Q-6).
+- After a change of mode, a polite status region says the label of the new mode. The behaviour clears it first, so each change is said. A change of the system setting is not said (Q-7).
+- The core package gives one pre-paint snippet, `mode.prePaint`. A page puts it in an inline script in its `head`. Only the behaviour sets the label (Q-8).
+- Each ModeSwitch binds once. A second bind does nothing until the cleanup of the first.
 - The ModeSwitch does not show in print.
 - A page puts the ModeSwitch in a slot of the Frame, for example in the navigation column.
 
@@ -35,7 +38,7 @@ Bottom line: ModeSwitch is a quiet button that switches the page between the dar
 |---|---|
 | button | The native `<button type="button">` element. The control that the user operates |
 | label | The visible text of the control: the prop `dark` or `light` of the current mode |
-| icon | An icon of 16 px in front of the label. It shows only if the answer to Q-2 gives one |
+| status region | A `span` with `role="status"` around a VisuallyHidden component. It holds the label of the new mode after a change (Q-7) |
 | screen reader name | The `aria-label` of the button: the label, a colon and the action text |
 | focus ring | The ring on `:focus-visible` |
 
@@ -87,9 +90,6 @@ The component style reads only `--ui-*` variables. The token paths come from the
 | `focus.width` | `--ui-focus-width` | 2 px | L-4, K-2 | The width of the focus ring |
 | `focus.offset` | `--ui-focus-offset` | 2 px | L-4, K-2 | The space between the edge and the focus ring |
 | `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms, `cubic-bezier(.4, 0, .2, 1)` | M-3, K-2 | The fade of the fill |
-| `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The icon, only if Q-2 gives one |
-| `space.3` | `--ui-space-3` | 8 px | L-3, K-1, M-1 | The gap from the icon to the label, only if Q-2 gives an icon |
-| `color.muted` | `--ui-color-muted` | `#5C5C5A` light, `#8F8F8F` dark | K-1, M-1, C-1, C-2 | The colour of the icon, only if Q-2 gives one. Not for the label |
 
 ## Design rules
 
@@ -100,8 +100,8 @@ The component style reads only `--ui-*` variables. The token paths come from the
 | DS-3 | The style reads only the `--ui-*` variables of the table "Tokens". The border colour is the keyword `transparent` of K-1, not a colour value |
 | DS-4 | The spec uses only approved terms. "Proposed terms" lists 3 missing terms. The import source stores the mode under a word that the vocabulary does not allow for dark or light. Q-5 is answered: the root attribute is `data-mode` (S-4) |
 | DS-5 | The focus ring shows on `:focus-visible` only: `color.focus`, 2 px wide, 2 px outside the edge (L-4, K-2). It is an outline, so it does not move the layout |
-| DS-6 | The button is 34 px high and 26 px wide or more: 2 × 13 px of padding P plus the label. It meets the target of 24 by 24 px of WCAG 2.5.8. Q-3 asks about the large control on a phone |
-| DS-7 | The one transition is the fade of the fill, 150 ms (M-3). Reduced motion stops it (M-5). No rule gives a transition for the change of the page colours: see Q-4 |
+| DS-6 | The button is 34 px high and 26 px wide or more: 2 × 13 px of padding P plus the label. It meets the target of 24 by 24 px of WCAG 2.5.8. The button is 34 px on each screen (Q-3) |
+| DS-7 | The one transition is the fade of the fill, 150 ms (M-3). Reduced motion stops it (M-5). The page colours change with no transition (Q-4) |
 
 ## Fixtures
 
@@ -112,7 +112,7 @@ The component style reads only `--ui-*` variables. The token paths come from the
 | `long` | `dark` "Use the dark mode", `light` "Use the light mode", `toDark` "Switch the full site to the dark mode", `toLight` "Switch the full site to the light mode" | A long label |
 
 - The fixture `shortcut` was `otherKey` in the import source. The vocabulary gives "key" another meaning: an entry of a Legend.
-- The labels of the import source start with a glyph character. The fixtures leave it out until the answer to Q-2.
+- The labels of the import source start with a glyph character. The fixtures leave it out: the ModeSwitch shows words only (Q-2).
 - The tests also set these conditions, which are not props. They are test conditions only, with no story, so they have no story id:
   - The system setting is dark, and no mode is stored.
   - The system setting is light, and no mode is stored.
@@ -127,13 +127,13 @@ The component style reads only `--ui-*` variables. The token paths come from the
 | ID | Question | Options |
 |---|---|---|
 | Q-1 | The shortcut is one character and works on the whole page. The user cannot turn it off or remap it, so it fails WCAG 2.1.4. What do we do? | Answered A11Y-1, 2026-12-21: rule S-4. The one-letter shortcut works only while the ModeSwitch has focus (WCAG 2.1.4). The prop `shortcut` stays |
-| Q-2 | M-2 has no sun icon and no moon icon. The labels of the import source use glyph characters. How does the button show the mode? | A: words only. B: a new icon from the set of M-1, added to M-2 after a verdict of the owner. Option C (the glyph characters of the import source) is dropped, 2026-12-21: a glyph is an icon outside the set of M-1 |
-| Q-3 | L-3 gives the large control of 55 px for a touch button. No rule says if the ModeSwitch uses it on a phone (S-5) | A: the control of 34 px on each screen. B: the large control on the mobile screen: 55 px high, padding P 21 px, radius 13 px (L-3, K-1, L-5) |
-| Q-4 | No rule gives a transition when the page colours change to the other mode | A: no transition, as the page change of M-3. B: a new row of M-3 for the change of mode, a fade of 150 ms as the hover motion. M-3 gives the hover fade for a fill only, so this needs a verdict of the owner. Reduced motion stops it (M-5) |
+| Q-2 | M-2 has no sun icon and no moon icon. The labels of the import source use glyph characters. How does the button show the mode? | A: words only. B: a new icon from the set of M-1, added to M-2 after a verdict of the owner. Option C (the glyph characters of the import source) is dropped, 2026-12-21: a glyph is an icon outside the set of M-1. Answered A, 2026-12-22: words only |
+| Q-3 | L-3 gives the large control of 55 px for a touch button. No rule says if the ModeSwitch uses it on a phone (S-5) | A: the control of 34 px on each screen. B: the large control on the mobile screen: 55 px high, padding P 21 px, radius 13 px (L-3, K-1, L-5). Answered A, 2026-12-22: the control of 34 px on each screen |
+| Q-4 | No rule gives a transition when the page colours change to the other mode | A: no transition, as the page change of M-3. B: a new row of M-3 for the change of mode, a fade of 150 ms as the hover motion. M-3 gives the hover fade for a fill only, so this needs a verdict of the owner. Reduced motion stops it (M-5). Answered A, 2026-12-22: no transition |
 | Q-5 | The import source stores the mode under a storage key and a root attribute with a word that the vocabulary does not allow for dark or light. Which names do we use? | Answered A, 2026-12-22: rule S-4. The root attribute is `data-mode`, and the token build writes its blocks for that name |
-| Q-6 | Before the script runs, or without it, the button shows the `dark` label and does nothing. On a light system setting, that label is wrong | A: the button does not show until the script runs. B: the button shows the `dark` label, as in the import source |
-| Q-7 | A change of mode changes the name of the button. No rule says if a screen reader hears the new mode (WCAG 4.1.3) | A: a polite status region gives the new mode, with its text from a prop. B: no announcement: the new name is read when the focus returns to the button |
-| Q-8 | The pre-paint script and the label update can sit in a different place in each library | A: one pre-paint snippet from the core package, and only the behaviour sets the label. B: each library writes its own pre-paint script |
+| Q-6 | Before the script runs, or without it, the button shows the `dark` label and does nothing. On a light system setting, that label is wrong | A: the button does not show until the script runs. B: the button shows the `dark` label, as in the import source. Answered A, 2026-12-22: the button does not show until the script runs |
+| Q-7 | A change of mode changes the name of the button. No rule says if a screen reader hears the new mode (WCAG 4.1.3) | A: a polite status region gives the new mode, with its text from a prop. B: no announcement: the new name is read when the focus returns to the button. Answered A, 2026-12-22: a polite status region says the label of the new mode, the prop `dark` or `light` |
+| Q-8 | The pre-paint script and the label update can sit in a different place in each library | A: one pre-paint snippet from the core package, and only the behaviour sets the label. B: each library writes its own pre-paint script. Answered A, 2026-12-22: one pre-paint snippet from the core package, and only the behaviour sets the label |
 
 ## Proposed terms
 

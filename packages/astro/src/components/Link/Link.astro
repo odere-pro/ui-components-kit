@@ -1,0 +1,24 @@
+---
+import '@odere-pro/css/components/link.css';
+import { linkProblems, type LinkProps } from '@odere-pro/core';
+import { open16 } from '@odere-pro/icons';
+import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.astro';
+
+type Props = LinkProps;
+
+const problems = linkProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Link: ${problems.join('; ')}`);
+const { href, label, current, external, externalHint } = Astro.props;
+const outside = external === true;
+---
+
+<a
+  class="ui-link"
+  href={href}
+  aria-current={current === true ? 'page' : undefined}
+  target={outside ? '_blank' : undefined}
+  rel={outside ? 'noopener' : undefined}
+  >{label}{outside && <Fragment set:html={open16} />}{
+    outside && <VisuallyHidden text={` ${externalHint ?? ''}`} />
+  }</a
+>

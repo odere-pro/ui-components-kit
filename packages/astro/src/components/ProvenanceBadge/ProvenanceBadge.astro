@@ -1,0 +1,15 @@
+---
+import '@odere-pro/css/components/provenance-badge.css';
+import { emptyText, type ProvenanceBadgeProps } from '@odere-pro/core';
+import { sparkle16 } from '@odere-pro/icons';
+
+type Props = ProvenanceBadgeProps;
+
+const problems = emptyText(Astro.props, ['label', 'agent']);
+if (problems.length > 0) throw new Error(`ProvenanceBadge: ${problems.join('; ')}`);
+const { label, agent } = Astro.props;
+---
+
+<span class="ui-provenance-badge"
+  ><Fragment set:html={sparkle16} /><span>{label}</span>{' '}<span>{agent}</span></span
+>

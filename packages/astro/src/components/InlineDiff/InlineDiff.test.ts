@@ -1,0 +1,144 @@
+import { describe, expect, it } from 'vitest';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { inlineDiff } from '@odere-pro/core';
+import InlineDiff from './InlineDiff.astro';
+import * as stories from './InlineDiff.stories.ts';
+
+const render = async (props: object | undefined) => {
+  const container = await AstroContainer.create();
+  return container.renderToString(InlineDiff, { props: { ...props } });
+};
+
+const fixtures = inlineDiff.fixtures;
+const all = (html: string, pattern: RegExp) => [...html.matchAll(pattern)].map((m) => m[0]);
+const idOf = (tag: string, name: string) => new RegExp(`\\s${name}="([^"]+)"`).exec(tag)?.[1];
+
+describe('W24-ID-1 InlineDiff renders the lines of each hunk', () => {
+  it('writes the file name in a code element and one ol for each hunk', async () => {
+    const html = await render(fixtures.long);
+    expect(html).toMatch(/<p><code>src\/reports\/weekly\/[^<]+\.ts<\/code><\/p>/);
+    expect(all(html, /<div data-ui-hunk[^>]*>/g)).toHaveLength(6);
+    expect(all(html, /<ol id="[^"]+" role="list">/g)).toHaveLength(6);
+  });
+
+  it('writes a sign span and a code element for each line, in order', async () => {
+    const html = await render(fixtures.default);
+    expect(html).toContain(
+      '<li data-change="removed"><span>-</span><code>  return orders.length;</code></li>',
+    );
+    expect(html).toContain(
+      '<li data-change="added"><span>+</span><code>  return orders.filter(isOpen).length;</code></li>',
+    );
+    expect(html.indexOf('data-change="removed"')).toBeLessThan(html.indexOf('data-change="added"'));
+  });
+
+  it('gives a hunk no ARIA role and each ol a unique id', async () => {
+    const html = await render(fixtures.long);
+    expect(all(html, /<div data-ui-hunk[^>]*>/g).join('')).not.toContain('role=');
+    const ids = all(html, /<ol id="[^"]+" role="list">/g).map((tag) => idOf(tag, 'id'));
+    expect(new Set(ids).size).toBe(6);
+    const other = await render(fixtures.long);
+    const first = (text: string) => idOf(/<ol id="[^"]+" role="list">/.exec(text)?.[0] ?? '', 'id');
+    expect(first(other)).not.toBe(first(html));
+  });
+});
+
+describe('W24-ID-2 InlineDiff renders the buttons of each hunk', () => {
+  it('writes quiet native buttons that point to the lines of their hunk', async () => {
+    const html = await render(fixtures.default);
+    const list = idOf(/<ol id="[^"]+" role="list">/.exec(html)?.[0] ?? '', 'id');
+    for (const action of ['accept', 'reject']) {
+      const tag = new RegExp(`<button[^>]*data-ui-action="${action}"[^>]*>`).exec(html)?.[0] ?? '';
+      expect(tag).toContain('class="ui-button"');
+      expect(tag).toContain('type="button"');
+      expect(tag).toContain('data-variant="plain"');
+      expect(tag).not.toContain('data-seal');
+      expect(idOf(tag, 'aria-describedby')).toBe(list);
+    }
+    expect(html).toMatch(/data-ui-action="accept"[^>]*>Accept<\/button>/);
+    expect(html).toMatch(/data-ui-action="reject"[^>]*>Reject<\/button>/);
+  });
+
+  it('writes Undo after the word of the decision, described by the word and the lines', async () => {
+    const html = await render(fixtures.decided);
+    const undo = all(html, /<button[^>]*data-ui-action="undo"[^>]*>/g);
+    expect(undo).toHaveLength(2);
+    const words = all(html, /<span data-ui-word id="[^"]+">[^<]*<\/span>/g);
+    expect(words.map((w) => w.replace(/<[^>]+>/g, ''))).toEqual(['Accepted', 'Rejected']);
+    const lists = all(html, /<ol id="[^"]+" role="list">/g).map((tag) => idOf(tag, 'id'));
+    expect(idOf(undo[0] ?? '', 'aria-describedby')).toBe(
+      `${idOf(words[0] ?? '', 'id')} ${lists[0]}`,
+    );
+  });
+
+  it('shows the word of a decision outside the row that waits for the behaviour', async () => {
+    const html = await render(fixtures.decided);
+    for (const hunk of html.split('<div data-ui-hunk').slice(1)) {
+      expect(hunk.indexOf('data-ui-word')).toBeLessThan(hunk.indexOf('data-ui-actions hidden'));
+      expect(/<span data-ui-word[^>]*>/.exec(hunk)?.[0]).not.toMatch(/\shidden/);
+    }
+  });
+
+  it('shows the pending group or the decided group of a hunk, never both', async () => {
+    const pending = await render(fixtures.default);
+    expect(pending).toMatch(/<div data-ui-pending>/);
+    expect(pending).toMatch(/<div data-ui-decided hidden>/);
+    const decided = await render(fixtures.decided);
+    expect(all(decided, /<div data-ui-pending hidden>/g)).toHaveLength(2);
+    expect(all(decided, /<div data-ui-decided>/g)).toHaveLength(1);
+    expect(all(decided, /<div data-ui-decided hidden>/g)).toHaveLength(1);
+    expect(all(decided, /data-decision="(accepted|rejected)"/g)).toHaveLength(2);
+  });
+
+  it('hides each action row until the behaviour binds', async () => {
+    const html = await render(fixtures.default);
+    const rows = all(html, /<div data-ui-actions[^>]*>/g);
+    expect(rows).toHaveLength(2);
+    expect(rows.every((row) => / hidden[\s>]/.test(row))).toBe(true);
+  });
+});
+
+describe('W24-ID-3 InlineDiff has one seal button and one status region', () => {
+  it('writes one seal button "Accept all", disabled only when each hunk has a decision', async () => {
+    const open = await render(fixtures.default);
+    const seal = all(open, /<button[^>]*data-seal[^>]*>/g);
+    expect(seal).toHaveLength(1);
+    expect(seal[0]).toContain('data-ui-action="acceptAll"');
+    expect(seal[0]).not.toMatch(/\sdisabled/);
+    const done = await render(fixtures.decided);
+    expect(/<button[^>]*data-seal[^>]*>/.exec(done)?.[0]).toMatch(/\sdisabled/);
+  });
+
+  it('writes an empty status region and the 4 words on the root', async () => {
+    const html = await render(fixtures.default);
+    expect(html).toMatch(/<p class="ui-visually-hidden" role="status" data-ui-status><\/p>/);
+    const root = /<div class="ui-inline-diff"[^>]*>/.exec(html)?.[0] ?? '';
+    expect(root).toContain('data-ui-inline-diff');
+    expect(root).toContain('data-accepted="Accepted"');
+    expect(root).toContain('data-rejected="Rejected"');
+    expect(root).toContain('data-all-accepted="All changes accepted"');
+    expect(root).toContain('data-undone="Undone"');
+  });
+
+  it('writes no style attribute and no inline handler', async () => {
+    for (const fixture of Object.values(fixtures)) {
+      expect(await render(fixture)).not.toMatch(/\sstyle=|\son\w+=/);
+    }
+  });
+
+  it('refuses props that it cannot show', async () => {
+    await expect(render({ ...fixtures.default, hunks: [] })).rejects.toThrow(
+      /InlineDiff: hunks: the list is empty/,
+    );
+  });
+});
+
+describe('W24-ID-4 the stories come from the core fixtures', () => {
+  it('has one story for each fixture, with the fixture as its args', () => {
+    const named = stories as unknown as Record<string, { args?: unknown }>;
+    for (const [name, fixture] of Object.entries(fixtures)) {
+      const story = named[name.charAt(0).toUpperCase() + name.slice(1)];
+      expect(story?.args, name).toEqual(fixture);
+    }
+  });
+});

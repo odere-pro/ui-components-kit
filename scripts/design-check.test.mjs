@@ -209,3 +209,24 @@ test('DC-16 the skill examples and the colour principles use only exported token
     );
   }
 });
+
+test('DC-17 the clip box of visually-hidden.css may hold 1 px, and no other raw value', () => {
+  const root = mkdtempSync(join(tmpdir(), 'design-check-'));
+  mkdirSync(join(root, 'docs'), { recursive: true });
+  cpSync(join(ROOT, 'docs/design'), join(root, 'docs/design'), { recursive: true });
+  const body = '.ui-a {\n  block-size: 1px;\n  margin: -1px;\n  gap: 4px;\n  color: #ff0000;\n}\n';
+  mkdirSync(join(root, 'packages/css/styles/components'), { recursive: true });
+  const hidden = 'packages/css/styles/components/visually-hidden.css';
+  const other = 'packages/css/styles/components/other.css';
+  writeFileSync(join(root, hidden), body);
+  writeFileSync(join(root, other), body);
+  const lines = (file) =>
+    checkFiles(root, new Map([[file, 'all']])).map((item) => `${item.line} ${item.id}`);
+  assert.ok(lines(other).includes('2 L-1'));
+  assert.ok(lines(other).includes('3 DS-3'));
+  assert.ok(lines(other).some((item) => item.startsWith('5 ')));
+  assert.deepEqual(
+    lines(hidden),
+    lines(other).filter((item) => !/^[23] /.test(item)),
+  );
+});

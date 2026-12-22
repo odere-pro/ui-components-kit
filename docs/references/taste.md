@@ -660,6 +660,67 @@ The decision sheet of the specs gave a recommended option for some questions. Th
 
 - K-9 of [components.md](../design/components.md) and L-3 of [layout.md](../design/layout.md) have the rules. [specs/README.md](../../specs/README.md) has the library rules. `docs/standard/vocabulary.csv` has the term `measured`.
 
+### Owner verdict on the questions of the wave 2 controls (2026-12-22)
+
+The build session of the controls showed the open questions of the Badge, the Link, the Kicker, the Lead, VisuallyHidden, the CopyButton and the ModeSwitch, with one recommended pick each.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Badge: the text in Small | like | "Small (Recommended)" |
+| Each recommended pick of the list: the Badge wraps, its mark is `space.2` and an empty `span` with `aria-hidden`. The Kicker is a plain `p`. The Lead has no outer margin. VisuallyHidden keeps its raw 1 px as a named exception of DS-3. The CopyButton sits in a row above the code block, with 13 px of code padding, a new delay on each press and the behaviour as the owner of its texts. The ModeSwitch shows words only, is 34 px on each screen, has no transition and gets one pre-paint snippet from the core package | like | "Take all picks (Recommended)" |
+
+- The specs of the 7 components hold each answer. The later sheet changed the Link and the CopyButton: see the next verdict.
+
+### Owner verdict on the Link and the CopyButton (2026-12-22)
+
+The owner had 2 sets of answers for the Button, the Link, the CopyButton and the ModeSwitch: the answers in the build session and a later sheet of the coordinator session. The build session showed the 8 differences.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The later sheet for the Link and the CopyButton only. The Button and the ModeSwitch keep the answers of the build session | like | "Set 2, Link/Copy only" |
+| LK-1: on hover, the underline changes to the strong edge of L-4 in the 150 ms fade of M-3 | like | No words: a row of the later sheet |
+| LK-2: the current Link has a 1 px line in the strong edge at its start, in place of weight 500 | like | No words: a row of the later sheet |
+| The gap from that line to the text is 8 px (`space.3`) | like | "8 px, space.3 (Recommended)" |
+| LK-4: the target height follows the line height of the text role, never under 24 px | like | No words: a row of the later sheet |
+| LK-6: the focus ring of a Link has the 5 px corner of L-5 | like | No words: a row of the later sheet |
+| LK-7: the variant `quiet` goes, because it looks the same as `default` | like | No words: a row of the later sheet |
+| NM-2: the prop for the new tab text is `externalHint`, in place of the name of the build session | like | No words: a row of the later sheet |
+| CB-2: a failed copy shows the `error_circle` icon and the word "Error" before the text, as K-5 | like | No words: a row of the later sheet |
+| The page colour label on the ink fill, the separate prop `seal`, words only on the ModeSwitch, 34 px everywhere and no fade of the mode change | like | "Set 2, Link/Copy only": the answers of the build session stay |
+
+- K-11 of [components.md](../design/components.md) has the Link rules. K-5 has the word "Error". [Link.md](../../specs/Link.md) and [CopyButton.md](../../specs/CopyButton.md) hold the answers.
+
+### Owner settlement of the answer conflicts (2026-12-22, 07:40)
+
+The coordinator session showed the owner each conflict between its sheet and the build session. This settlement wins over each earlier answer, also over "Set 2, Link/Copy only".
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| OQ-1 to OQ-3: the Button keeps the prop `seal`, the boolean `large` and the label `color.page` on the ink fill, as merged | like | No words: a row of the settlement |
+| OQ-4: each ink-filled control changes brightness on hover and on press, as the seal button of K-2 | like | No words: a row of the settlement |
+| OQ-5 to OQ-7: the current Link has a strong-edge line at its start, the variant `quiet` goes, and the focus ring of a Link has the 5 px corner | like | No words: a row of the settlement |
+| OQ-8: the Link keeps the prop `externalText` | like | No words: a row of the settlement |
+| OQ-9: a mode change cross-fades the page in 150 ms, a new row of M-3. Reduced motion stops it. It is the one exception to the dislike of cross-fades in this file | like | No words: a row of the settlement |
+| OQ-10: the ModeSwitch and the FilterBar use the large control on the mobile screen | like | No words: a row of the settlement |
+| The mobile screen of OQ-10 is each screen with a touch pointer, `(pointer: coarse)` | like | "Touch pointer (Recommended)", in the build session |
+
+- K-2 of [components.md](../design/components.md), M-3 of [icons-and-motion.md](../design/icons-and-motion.md) and L-3 of [layout.md](../design/layout.md) have the rules.
+
+### Final pick of the answer set (2026-12-22)
+
+The coordinator session asked the owner which set is final. The owner chose the set of the W2-1 build session. This pick wins over the settlement of 07:40.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The set of the W2-1 build session is final | like | "W2-1's set" |
+| The Button stays as merged: the label `color.page` on the ink fill, and no change of the ink fill on hover or hold. OQ-4 does not apply | like | "W2-1's set" |
+| The Link keeps the prop `externalHint` (NM-2). OQ-8 does not apply. The variant `quiet` goes, the start line is 8 px from the text, and the focus ring has the 5 px corner | like | "W2-1's set" |
+| The CopyButton has the prop `errorLabel` | like | "W2-1's set" |
+| The ModeSwitch shows words only, is 34 px on each screen, and a mode change has no fade. OQ-9 and OQ-10 do not apply | like | "W2-1's set" |
+
+- The rules of K-2, M-3 and L-3 did not change. The settlement section above names rule changes that were not made.
+- The cross-fade of the page stays a dislike, with no exception.
+
 ### Owner verdicts on the classic theme (2026-12-22)
 
 Classic keeps the look of the import source. The owner saw a review board and the design system guide drawn in the classic colours.
@@ -716,6 +777,7 @@ The design audit found rules that disagreed with each other or with WCAG 2.2. Th
 | The working band moves once for each step, and the turn of the agent glow stops after 5 s (WCAG 2.2.2) | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
 | A pause control near the composer | not picked | — |
 | One seal button for each page. A page shows one `InlineDiff` at a time | like | No words: the owner chose this option, in the coordinator session on 2026-12-22 |
+| The `InlineDiff` is the example of "Prefer undo to a warning": an accepted hunk can be put back with Undo, with no dialog first | like | "InlineDiff: an accepted hunk can be put back with Undo", in the coordinator session on 2026-12-22 |
 | The hover thumb of the scrollbar has the subtle colour: `#868583` light, `#6D6D6D` dark | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
 | The wording of L-1, L-4, C-3, S-3, A-1, A-4 and T-2 names each exception | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
 
@@ -728,5 +790,15 @@ The design audit found rules that disagreed with each other or with WCAG 2.2. Th
 | [layout.md](../design/layout.md) | L-1, L-4 |
 | [icons-and-motion.md](../design/icons-and-motion.md) | M-3, M-4 |
 | [screens.md](../design/screens.md) | S-2, S-3 |
-| [agent-parts.md](../design/agent-parts.md) | A-1, A-4, A-5 |
+| [agent-parts.md](../design/agent-parts.md) | A-1 (with the Undo of the `InlineDiff`), A-4, A-5 |
 | [type.md](../design/type.md) | T-2 |
+
+### Owner verdict on the small type step (2026-12-22)
+
+The design audit found that 16 ÷ 13 = 1.23, not 1.618.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Name 13 px as the one small step below 16 px. No size changes | like | "Name 13 px as exception" |
+
+- The rule text of T-2 says it as "13 px is the one step that is not golden". The T-2 note also names Figure and Lead with their line heights. This follows the verdict "Table wins" of 2026-12-22.

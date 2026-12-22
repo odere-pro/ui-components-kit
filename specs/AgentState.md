@@ -39,6 +39,8 @@ Bottom line: an AgentState shows the state of an agent in words: working, waitin
 - [Q-6](#questions-to-the-owner) asks if the mark also shows in the state error.
 - [Q-9](#questions-to-the-owner) asks where the mark or the icon sits next to a step that wraps.
 - Markup: the root `span` holds the mark, a `span` for the label, then a `span` for the step. The mark is a child `span` with `aria-hidden="true"`.
+- One space character sits between the label and the step, so the 2 texts stay apart in a copy, with no style and for a screen reader (WCAG 1.3.1). The visible space is the CSS gap.
+- In print and in forced colours, the band stops and the text is plain ink. In print the mark keeps its colour (`print-color-adjust: exact`).
 - In the state error, the icon has `aria-hidden="true"`.
 - The light band is a style on `data-state="working"` of the root `span`. It goes on the `span` of the step if `step` is set, else on the `span` of the label. It adds no element.
 - The wash is the second cue of A-2. See [Q-1](#questions-to-the-owner) for its place.
@@ -76,7 +78,7 @@ The component style reads only `--ui-*` variables. Each variable is `--ui-` plus
 | `color.agent.working`, `color.agent.waiting-for-input`, `color.agent.error`, `color.agent.done` | `--ui-color-agent-working` and the 3 others | Colour of the state in each mode | C-4 | The mark |
 | `color.agent.working-wash`, `color.agent.waiting-for-input-wash`, `color.agent.done-wash` | `--ui-color-agent-working-wash` and the 2 others | 20% of the colour in light mode, 24% in dark mode | C-4 | The wash, only if Q-1 gives option A or B |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, C-4 | The label, and the icon of the state error |
-| `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The error icon |
+| `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The error icon. No token yet (SQ-6): the icon carries its own size |
 | No path: [Q-3](#questions-to-the-owner) | None | 5 × 5 px | K-3, C-4 | The size of the mark |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1, A-5 | The label |
 | `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The label. [Q-4](#questions-to-the-owner) asks for the role |
@@ -122,9 +124,11 @@ The component style reads only `--ui-*` variables. Each variable is `--ui-` plus
 | Q-5 | Closed. No rule says what a long step does | Owner answer, 2026-12-22: option B. The step wraps with the line height of its type role (T-2), and the AgentState grows in height |
 | Q-6 | A-2 and K-5 give the state error its icon and its word. C-4 gives each state a square mark. No rule says if the error shows both | A: the icon only. B: the icon and the mark |
 | Q-7 | Closed. L-1 gives only the scale. No rule gives the gap from the mark or the icon to the label of an AgentState | Owner answer, 2026-12-22: option A. 5 px (`space.2`), the mark to word gap of a Badge (K-3), 1 step in of a small control (L-3) |
-| Q-8 | The light band runs while the agent works, often more than 5 s, with no pause (WCAG 2.2.2). No rule gives its colours or the text pair at its lightest point | A: the band runs one pass each time the step text changes. B: a page control stops it. With A or B, the owner also gives the colours of the band |
+| Q-8 | The light band runs while the agent works, often more than 5 s, with no pause (WCAG 2.2.2). No rule gives its colours or the text pair at its lightest point | A: the band runs one pass each time the step text changes. B: a page control stops it. With A or B, the owner also gives the colours of the band. Partly answered. Owner answer, 2026-12-22 (OQ-15): option A, one pass for each step. The colours of the band stay open. The build dips to `color.muted`, which has 3.92 to 4.36:1 on a dark wash (C-6), so the owner must also say if an AgentState sits on a wash |
 | Q-9 | Q-5 lets a long step wrap. No rule says where the mark or the icon sits next to text of more than one line | A: the mark or the icon lines up with the first line of the text. B: the mark or the icon is centred on the height of the text, as the text of a table row (K-7) |
 | Q-10 | The step has no colour, type role, gap or DS-2 pair. Q-4 asks only for the type role of the label | A: the look of the label: the same colour and role, 5 px (`space.2`) after the label, 2 steps in (L-3). B: secondary words: muted in Small, 8 px (`space.3`) after the label, 1 step in (L-3) |
+
+- The Astro build of wave 2 uses option B of Q-1 (the AgentState draws no wash), option A of Q-3, Q-6, Q-9, Q-10 and Q-11, and one pass of the band from `color.text` to `color.muted` and back (Q-8). The coordinator has the questions. An answer changes only the style file.
 
 ## Proposed terms
 

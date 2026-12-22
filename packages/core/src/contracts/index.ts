@@ -1,5 +1,6 @@
 export * from './schema.ts';
 export * from './coverage.ts';
+export * from './problems.ts';
 export * from './plain-components.ts';
 export * from './Badge.types.ts';
 export * from './Button.types.ts';

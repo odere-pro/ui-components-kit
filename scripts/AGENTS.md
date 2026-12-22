@@ -68,7 +68,7 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/design-rules.mjs` | Reads the rule sections of `docs/design/` by ID, and the allowed values of their tables: spacing, padding, border, corners, type, palette and motion |
 | `scripts/design-css.mjs` | Reads the CSS of a style file or of the `<style>` blocks of a component into declarations with line numbers, and finds the nearest palette colour |
 | `scripts/design-drift.mjs` | Finds each declaration value outside the rules, with the rule ID and the nearest allowed value |
-| `scripts/design-check.mjs` | The design drift check. With no path it reads the changed lines of `packages/`. `--all` reads each style file. A path reads that file. `--json` prints JSON |
+| `scripts/design-check.mjs` | The design drift check. With no path it reads the changed lines of `packages/`. `--all` reads each style file. A path reads that file. `--json` prints JSON. It allows 1 px and -1 px in the clip box of `visually-hidden.css` (DS-3) |
 | `scripts/design-check.test.mjs` | Test of the design rules, the drift check, the examples of `ds-design-drift` and its rule book |
 | `scripts/design-refs.mjs` | Writes or checks `.claude/skills/ds-design-drift/references/rules.md`, the copy of each rule section with its ID |
 | `scripts/fixture-check.mjs` | Packs each package, installs the tarballs in a temp copy of `fixtures/astro-app`, checks each entry and each named import, and builds the app. `--if-changed` skips it when no package changed since `TURBO_SCM_BASE` (default `origin/main`). `--verify <app>` runs only the export check |

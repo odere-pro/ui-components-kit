@@ -17,7 +17,9 @@ Bottom line: the Kicker shows a short label above a heading, so the reader sees 
 - A CSS transform makes the text uppercase. The source text stays as the author wrote it. A screen reader reads the source text, not capital letters.
 - Write the text in sentence case. Do not type it in capitals, because some screen readers then read each letter.
 - A long text wraps to the next line. The Kicker does not cut the text.
-- The link between the Kicker and its heading is open. See Q-1.
+- The Kicker is a plain `p` before the heading, with no link to it. A screen reader reads it as the text before the heading (Q-1).
+- The Kicker has no outer margin. The parent sets the 8 px gap to the heading (Q-2).
+- The Kicker does not sit on the mesh (Q-3).
 
 ## Anatomy
 
@@ -49,7 +51,7 @@ The component style reads only `--ui-*` variables. The build writes each variabl
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2: muted, "Secondary text, labels, the lead" | The colour of the text |
 | `font.sans` | `--ui-font-sans` | Geist | T-1: "Labels use Geist, not a monospace" | The font of the text |
 | `type.label.*` | `--ui-type-label-*` | Size 13 px, line height 21 px, weight 500, letter spacing 0.08em, uppercase | T-2: role Label | The type role of the text |
-| `space.3` | `--ui-space-3` | 8 px | L-1: "A label sits 8 px above its heading". K-6: label, title, text 8 px | The gap from the Kicker to its heading. Q-2 asks which element sets it |
+| `space.3` | `--ui-space-3` | 8 px | L-1: "A label sits 8 px above its heading". K-6: label, title, text 8 px | The gap from the Kicker to its heading. The parent sets it (Q-2) |
 
 - The text uses greyscale smoothing (T-2).
 - The Kicker never uses `color.seal`. C-3 says that the library has no seal text.
@@ -83,9 +85,9 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 
 | ID | Question | Options |
 |---|---|---|
-| Q-1 | No rule says whether the Kicker is linked to its heading for a screen reader | A: a plain `p` before the heading, with no link. A screen reader reads it as the text before the heading. B: the Kicker and its heading sit in a native `hgroup`, which the parent (for example the Part) gives. DS-1 puts a native element first. A Kicker inside the heading element is not an option, because T-2 says that no heading uses capitals |
-| Q-2 | L-1 and K-6 give the gap of 8 px (`space.3`) from the Kicker to its heading. No rule says which element sets it | A: the Kicker sets a bottom margin of `space.3`, so the gap goes with the Kicker. B: the Kicker has no outer margin, and the parent (the Part, or a card of K-6) sets a gap of `space.3` |
-| Q-3 | Can a Kicker sit on the mesh, above the Display title of an app screen? C-6 and S-2 say that small text on the mesh uses `color.text` | A: no. The Kicker is for a Part on a document page, and T-3 says that a document page has no mesh. B: yes. On the mesh the Kicker uses `color.text`, and the screen sets that colour |
+| Q-1 | No rule says whether the Kicker is linked to its heading for a screen reader | A: a plain `p` before the heading, with no link. A screen reader reads it as the text before the heading. B: the Kicker and its heading sit in a native `hgroup`, which the parent (for example the Part) gives. DS-1 puts a native element first. A Kicker inside the heading element is not an option, because T-2 says that no heading uses capitals. Answered A, 2026-12-22: a plain `p` before the heading |
+| Q-2 | L-1 and K-6 give the gap of 8 px (`space.3`) from the Kicker to its heading. No rule says which element sets it | A: the Kicker sets a bottom margin of `space.3`, so the gap goes with the Kicker. B: the Kicker has no outer margin, and the parent (the Part, or a card of K-6) sets a gap of `space.3`. Answered B, 2026-12-22: the parent sets the gap |
+| Q-3 | Can a Kicker sit on the mesh, above the Display title of an app screen? C-6 and S-2 say that small text on the mesh uses `color.text` | A: no. The Kicker is for a Part on a document page, and T-3 says that a document page has no mesh. B: yes. On the mesh the Kicker uses `color.text`, and the screen sets that colour. Answered A, 2026-12-22: no |
 
 ## Proposed terms
 

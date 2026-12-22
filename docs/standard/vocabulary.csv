@@ -1,5 +1,5 @@
 term,group,definition,do_not_use
-Badge,component,A short state label that shows the colour of its tone,Tag; Pill; Status
+Badge,component,"A short state label: a word, and a square mark in the colour of its tone",Tag; Pill; Status
 BarChart,component,"Step budgets against a target, with a measured bar",Histogram; ColumnChart
 BulletChart,component,One bullet bar for each row,GaugeChart; MeterRow
 Button,component,A button with a plain look or a chip look,Btn; Action
@@ -10,7 +10,7 @@ FilterBar,component,Chips that filter the rows of a table,Filters; ChipBar
 Kicker,component,A short label above a heading,Eyebrow; Overline
 Lead,component,The opening sentence of a part,Intro; Standfirst
 Legend,component,The keys of a chart,Key; ChartKey
-Link,component,A link with a default look or a quiet look,Anchor; Hyperlink
+Link,component,"A link in the text colour, with an underline in the seal colour (K-11)",Anchor; Hyperlink
 ModeSwitch,component,The button that switches between the dark mode and the light mode,ThemeToggle; ThemeSwitch
 PartNav,component,"The links to the parts, with a counter",Sidebar; PageNav
 ProgressBar,component,A native progress bar,Meter; Loader
@@ -44,6 +44,7 @@ agent,anatomy,The prop of AgentLabel and ProvenanceBadge that holds the name of 
 pressed,state,A Button that the user has turned on,active; selected; toggled
 current,state,A Link that points to the page that the user reads,active; selected
 external,state,A Link that leaves the site,outbound; offsite
+externalHint,anatomy,"The text that a screen reader reads after the label of an external Link, in a VisuallyHidden component. A prop of a Link, required when `external` is true",new window text
 focus-visible,state,"A control that has the keyboard focus, with the focus ring on",focused (for the ring)
 hover,state,A control under the pointer,mouse-over; rollover
 disabled,state,A control that the user cannot use now. It stays visible,inactive; greyed out
@@ -51,15 +52,15 @@ invalid,state,A field whose value fails its rule. The label or a message says wh
 loading,state,A component that waits for its data and shows that it waits,spinning; fetching
 working,agent-state,"An open state: the agent does its task and needs nothing from a person. A component that waits for data is `loading`, not `working`",busy; running
 waiting for input,agent-state,An open state: the agent has stopped and a person must answer before it goes on,blocked; paused; idle
-error,agent-state,A closed state: the agent has stopped because the task failed and it cannot go on alone,failed; crashed; broken
-done,agent-state,A closed state: the agent has finished the task and has no more work,complete; finished; success
-variant,variant,"A named look of one component: `plain`, `chip`, `default` or `quiet`",kind; flavour; type (for a look)
+error,agent-state,A closed state: the agent has stopped because the task failed and it cannot go on alone. Also the result of a failed copy of a CopyButton,failed; crashed; broken
+done,agent-state,A closed state: the agent has finished the task and has no more work. Also the result of a good copy of a CopyButton,complete; finished; success
+errorLabel,anatomy,"The word in front of the text of a failed copy of a CopyButton, for example ""Error"" (K-5). A prop of a CopyButton",error prefix
+variant,variant,"A named look of one component, for example `plain` or `chip` of a Button",kind; flavour; type (for a look)
 plain,variant,The variant of a Button with no chip look,basic; flat
 chip,variant,"The variant of a Button with the small pressable look, used in a FilterBar",pill; tag; pill button
-default,variant,The variant of a Link with the normal look,normal; standard
-quiet,variant,"The low-emphasis look: the quiet variant of a Link, and the quiet button of K-1 with its fill `color.fill.quiet`",muted link
-tone,variant,"The state colour of a Badge: `pass`, `fail`, `warn` or `neutral`",status colour; kind
-seal,variant,"The look of the one Button of a view that does its most important action: the seal fill of K-1. A prop of a `plain` Button, never with `pressed`",primary; call to action; accent button
+quiet,variant,"The low-emphasis look of the quiet button of K-1, with its fill `color.fill.quiet`",muted link
+tone,variant,"The state of a Badge that sets the colour of its mark: `pass`, `fail`, `warn` or `neutral`",status colour; kind
+seal,variant,"The look of the one Button of a page that does its most important action: the seal fill of K-1. A prop of a `plain` Button, never with `pressed`",primary; call to action; accent button
 large,variant,"The size of a Button as a large control of L-3: 55 px high, `height.large`. A prop of a Button",big; touch size
 screen,size,"A width range: wide, laptop, narrow or mobile",viewport size; device
 breakpoint,size,The edge width of a screen,screen (for the edge)
@@ -92,6 +93,7 @@ filters,behaviour,The logic that filters the rows of a table,search
 scrollspy,behaviour,The logic that marks the section in view,scroll tracker
 csv-table,behaviour,The logic that builds a table from CSV,table parser
 progress,behaviour,The logic of a progress bar,loader
+diff-decisions,behaviour,"The logic of Accept, Reject, Undo and Accept all of an InlineDiff",approvals
 charts,behaviour,"The logic of the charts: `percent` rounds half to even, `general` formats a number",graph helpers
 fixture,behaviour,A named set of example props,mock; sample
 check,concept,"A command that fails when a rule breaks: a make target, a git hook or a test",evaluation (for a code check)

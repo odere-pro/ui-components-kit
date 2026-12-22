@@ -43,12 +43,23 @@ const inkFill = async (play: Play) => {
   const style = getComputedStyle(box(play.canvasElement));
   await expect(style.backgroundColor).toBe(tokenRgb('--ui-color-text'));
   await expect(style.color).toBe(tokenRgb('--ui-color-page'));
+  await expect(style.printColorAdjust).toBe('exact');
+  for (const selector of [
+    '.ui-button[aria-pressed="true"]:hover:not(:disabled)',
+    '.ui-button[aria-pressed="true"]:active:not(:disabled)',
+  ]) {
+    const rule = ruleOf(selector);
+    await expect(rule.background).toBe('var(--ui-color-text)');
+    await expect(rule.color).toBe('var(--ui-color-page)');
+    await expect(rule.filter).toBe('');
+  }
 };
 
 const seal = async (play: Play) => {
   const style = getComputedStyle(box(play.canvasElement));
   await expect(style.backgroundColor).toBe(tokenRgb('--ui-color-seal'));
   await expect(style.color).toBe(tokenRgb('--ui-color-on-seal'));
+  await expect(style.printColorAdjust).toBe('exact');
 };
 
 const large = async ({ canvasElement }: Play) => {
@@ -127,9 +138,6 @@ export const Pressed = {
   play: async (play: Play) => {
     await inkFill(play);
     await expect(box(play.canvasElement)).toHaveAttribute('aria-pressed', 'true');
-    const hoverRule = ruleOf('.ui-button[aria-pressed="true"]:hover:not(:disabled)');
-    await expect(hoverRule.background).toBe('var(--ui-color-text)');
-    await expect(hoverRule.color).toBe('var(--ui-color-page)');
   },
 };
 

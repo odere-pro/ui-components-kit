@@ -12,12 +12,12 @@ Bottom line: a Button is a native button with a text label that runs one task on
 
 - A Button runs one task on the page when the user activates it. It is `type="button"`, so it never submits a form.
 - The variant `plain` is a single button, for example the button of a CopyButton. The variant `chip` is one chip of a FilterBar.
-- The prop `seal` turns on the seal look (K-1). One seal button for each view does the most important action. Every other Button is quiet (K-1).
+- The prop `seal` turns on the seal look (K-1). One seal button for each page does the most important action. Every other Button is quiet (K-1).
 - Only a `plain` Button takes `seal`, and a seal Button takes no `pressed` value (Q-11, Q-13). The core contract refuses the other cases, and a Button with an empty label.
 - The prop `large` makes the large control of K-1 and L-3.
 - When `pressed` has a value, the Button is a toggle. It writes `aria-pressed="true"` or `aria-pressed="false"`.
 - When `pressed` has no value, the Button writes no `aria-pressed` attribute. Then it is not a toggle.
-- A Button that is turned on has an ink fill, as the checked box of K-4 (K-1). This is true for a chip and for a `plain` toggle (Q-12). The label on the ink fill is `color.page` (Q-9). Hover does not change the ink fill (Q-10).
+- A Button that is turned on has an ink fill, as the checked box of K-4 (K-1). This is true for a chip and for a `plain` toggle (Q-12). The label on the ink fill is `color.page` (Q-9). Hover does not change the ink fill (Q-10). In print, the seal and the ink fill keep their colours, so the turned-on state shows on paper (C-8).
 - The Button holds no logic. A behaviour, for example `filters`, reads `data-value` and sets `aria-pressed` on each chip.
 - Each library writes only the first value of `aria-pressed`. After the first render, the behaviour owns it, and a library does not write it again from its own state.
 - The style selects the turned-on look with `[aria-pressed="true"]`, not with a class or a `data-` attribute.
@@ -144,10 +144,10 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Q-7 | K-1 gives a height of 34 px. No rule says what a long label does | A: the label stays on one line and the Button gets wider. The container wraps the buttons. B: the label wraps, and 34 px is the least height. Answered B, 2026-12-22: the label wraps, and 34 px is the least height |
 | Q-8 | K-1 gives a separate prop for the seal look. The vocabulary has no name for it | A: the prop `seal` (`boolean`), with a new vocabulary term. B: another name that the owner gives. Answered A, 2026-12-22: the prop `seal`, with the vocabulary term `seal` |
 | Q-9 | K-1 gives an ink fill to a chip that is turned on. No rule gives the colour of the label on that fill | A: the page colour of C-1 and C-2 (`color.page`): 17.66:1 light and 16.44:1 dark, the pair of text on the page (C-5). B: the surface colour (`color.surface`): 16.29:1 light and 15.12:1 dark (C-5). Answered A, 2026-12-22: `color.page` |
-| Q-10 | K-2 gives the hover look of the quiet button and of the seal button. No rule gives the hover look of a chip that is turned on | A: no change on hover, so the ink fill stays. B: a brightness change, as the seal button of K-2. Answered A, 2026-12-22: no change on hover |
+| Q-10 | K-2 gives the hover look of the quiet button and of the seal button. No rule gives the hover look of a chip that is turned on | A: no change on hover, so the ink fill stays. B: a brightness change, as the seal button of K-2. Answered A, 2026-12-22: no change on hover. The owner confirmed it again on 2026-12-22 (the final pick of the W2-1 set) |
 | Q-11 | No rule says which look wins when the seal prop is on and `pressed` is `true` | A: a seal button is never a toggle, so the seal prop and `pressed` do not go together. B: the ink fill of K-1 wins while `pressed` is `true`. Answered A, 2026-12-22: a seal Button is never a toggle |
 | Q-12 | K-1 gives the ink fill to a chip that is turned on. `pressed` is also allowed on a `plain` Button, and no rule gives its turned-on look | A: the ink fill of K-1, as a chip. B: `pressed` only on a `chip`. Answered A, 2026-12-22: the ink fill, as a chip |
-| Q-13 | K-1 gives the seal look to the most important action of a view. No rule says if a `chip` can take it | A: the seal prop only on a `plain` Button. B: a `chip` can also take it. Answered A, 2026-12-22: the seal prop only on a `plain` Button |
+| Q-13 | K-1 gives the seal look to the most important action of a page. No rule says if a `chip` can take it | A: the seal prop only on a `plain` Button. B: a `chip` can also take it. Answered A, 2026-12-22: the seal prop only on a `plain` Button |
 
 ## Proposed terms
 

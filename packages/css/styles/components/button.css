@@ -55,6 +55,7 @@
   .ui-button[data-seal] {
     background: var(--ui-color-seal);
     color: var(--ui-color-on-seal);
+    print-color-adjust: exact;
   }
 
   .ui-button[data-seal] > svg {
@@ -76,6 +77,7 @@
   .ui-button[aria-pressed='true']:active:not(:disabled) {
     background: var(--ui-color-text);
     color: var(--ui-color-page);
+    print-color-adjust: exact;
   }
 
   .ui-button[aria-pressed='true'] > svg {

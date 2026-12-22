@@ -24,6 +24,7 @@ The story tests need Chromium: `pnpm --filter @odere-pro/astro exec playwright i
 - Vitest runs 3 projects. `unit` (Node) renders each component with the Astro container API (`astro/container`), through the Vite config of `getViteConfig`. `stories-light` and `stories-dark` (Chromium) run each story, its `play` checks and axe.
 - `.storybook/preview.ts` loads `@odere-pro/css/theme.css`, sets `a11y.test` to `error` and starts in the dark mode (S-4).
 - `A11Y_MODE=light` or `dark` runs 1 mode. `A11Y_FAULT=1` adds a button with no name, `A11Y_FAULT=dark` adds low contrast in the dark mode only. Each must fail.
+- `src/test/motion.ts` reads a rule inside a media block (`mediaRuleOf`) and the play time of the animations of an element (`playSeconds`). The agent parts use it for reduced motion and the limit of 5 s (WCAG 2.2.2).
 - `src/test/computed.ts` reads a token and a computed style in a story. `src/test/StoryIcon.astro` puts an icon in a slot: the slot sanitiser of Storybook drops a plain SVG string.
 
 ## Files
@@ -38,6 +39,7 @@ The story tests need Chromium: `pnpm --filter @odere-pro/astro exec playwright i
 | `src/index.ts`, `src/index.test.ts` | The class name helper and its test |
 | `src/env.d.ts` | The types of Astro files for `tsc` |
 | `src/components/<Name>/` | One component: `<Name>.astro`, `<Name>.stories.ts`, `<Name>.test.ts` |
+| `TODO.md` | The open items of the package |
 | `src/a11y-fault/` | The fault stories that prove the axe check fails |
 
 ## The component pattern
@@ -46,10 +48,19 @@ Each batch copies this pattern. Button is the reference: `src/components/Button/
 
 1. Read the spec and the contract `<name>` in `@odere-pro/core`. Write the style first: see `packages/css/AGENTS.md`.
 2. Write `<Name>.test.ts` first and see it fail. It renders each fixture of `<name>.fixtures` with the container API and checks the markup: the native element, each ARIA attribute, each data attribute, no `style` and no inline handler.
-3. Write `<Name>.astro`. `type Props` is the props type of core. Line 1 of the frontmatter imports `@odere-pro/css/components/<name>.css`. If core gives a problems function, such as `buttonProblems`, throw its problems.
+3. Write `<Name>.astro`. `type Props` is the props type of core. The frontmatter imports `@odere-pro/css/components/<name>.css`, after the style of each component that it reuses, such as `button.css`. If core gives a problems function, such as `buttonProblems`, throw its problems.
 4. Write `<Name>.stories.ts`: one story for each fixture, with the fixture as its `args`. The export name is the fixture name in PascalCase. A unit test checks the match. Each story has a `play` check of the computed size, colour or state.
 5. A slot is the default slot. An icon in a slot is an SVG of `@odere-pro/icons` with `aria-hidden="true"`, so the label stays the name (M-1). A story fills the slot with `{ component: StoryIcon, props: { svg } }`.
-6. Add the export to the fixture app only if it is part of the contract of the package.
+6. A fixed icon of a part with no slot, such as the bot icon of AgentLabel, comes from `@odere-pro/icons` in the component, with `set:html`. `block-size: 1lh` in the style keeps it on the first line of a text that wraps.
+7. Add the export to the fixture app only if it is part of the contract of the package.
+8. A component with a behaviour renders its part with `hidden` and a `<script>` that binds the core behaviour. The behaviour removes `hidden` and binds each root once, so a story can bind first with a fake writer or a fake mode root.
+
+A page with a ModeSwitch puts `<script is:inline set:html={mode.prePaint} />` in its `head`, so the stored mode is set before the first paint.
+
+## Agent parts
+
+- A part with a behaviour of core renders the first markup only. Its `<script>` binds the behaviour, and each story binds it in its `play` (JS-1). The `InlineDiff` binds `diffDecisions`, and `packages/core/AGENTS.md` gives its data attributes.
+- A part whose buttons need `aria-describedby` writes a native `button` with the class `ui-button` and imports `button.css`, because the Button passes no other attribute on. The `InlineDiff` does this for Accept, Reject, Undo and "Accept all".
 
 ## Rules
 
