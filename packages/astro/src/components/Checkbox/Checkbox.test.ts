@@ -16,7 +16,7 @@ const render = async (props: object | undefined) => {
 describe('Checkbox renders a native check box in its label', () => {
   it('puts the box, the check and the text in one label', async () => {
     const { html, input } = await render(fixtures.default);
-    expect(html).toMatch(/<label class="ui-checkbox">\s*<input[^>]*><svg/);
+    expect(html).toMatch(/<label class="ui-checkbox" data-part="root">\s*<input[^>]*><svg/);
     expect(html).toContain(`${checkmark16}<span data-part="label">Open a pull request</span>`);
     expect(input).toContain('type="checkbox"');
     expect(input).toContain('name="pull-request"');

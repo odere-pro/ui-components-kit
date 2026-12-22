@@ -110,6 +110,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `color.chart-context` | `--ui-color-chart-context` | Grey ink: 45% of the text colour | K-9 | The track (Q-2) |
 | `space.2` | `--ui-space-2` | 5 px | L-1, K-3 | The height of the bar (Q-1) |
 | `space.3` | `--ui-space-3` | 8 px | L-1, L-3 | The gap from the bar to the value text (Q-6) |
+| `space.8` | `--ui-space-8` | 89 px | L-1 | The least width of the bar. A long value text wraps next to it |
 | `space.3` | `--ui-space-3` | 8 px | L-1, K-4 | The gap from the label to the bar (Q-8) |
 | None | None | Square, no radius | L-5, K-9 | The corners of the track and the filled part. Q-4 is closed |
 
@@ -169,6 +170,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 - `full` shows `value` equal to `max`: the filled part fills the track (K-9).
 - In a story, the behaviour replaces the value and the text of `default` and `long` on load. The story then shows the percent read of the story page.
 - A test with no script reads the start values of a bar with a `template`. For `default`: `value="0"`, `max="100"`, the value text "0%" and `aria-valuetext="0%"`. For `long`: `value="0"`, `max="8"` and the value text "0% of the long guide".
+- The story `LongText` shows a value text of 50 letters at 320 px: the bar is 89 px wide and the text wraps next to it.
 - A test reads `aria-valuetext="0%"` on `empty` and `aria-valuetext="100%"` on `full`.
 
 ## Questions to the owner

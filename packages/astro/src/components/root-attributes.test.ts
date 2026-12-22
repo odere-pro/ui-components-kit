@@ -26,7 +26,7 @@ const rootOf = async (component: AstroComponent, props: object): Promise<Map<str
 const valuesOf = (root: Map<string, string>) =>
   [...root].map(([key, value]) => [
     key,
-    key === 'aria-labelledby' ? value.replace(/\w+$/, '') : value,
+    ['aria-labelledby', 'aria-describedby'].includes(key) ? value.replace(/\w+$/, '') : value,
   ]);
 
 const fixturesOf = (name: string): [string, object][] =>

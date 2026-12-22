@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { barLayout, bulletLayout, general, withUnit } from './charts.ts';
+import {
+  barLayout,
+  bulletLayout,
+  exact,
+  general,
+  lineLayout,
+  lineScale,
+  withUnit,
+} from './charts.ts';
 
 describe('C-1 charts', () => {
   it('formats a number with 6 significant digits at most', () => {
@@ -63,5 +71,136 @@ describe('C-1 charts', () => {
     expect(withUnit(0.3 * 6, 's')).toBe('1.8 s');
     expect(withUnit(340, 'KB')).toBe('340 KB');
     expect(withUnit(64)).toBe('64');
+  });
+});
+
+const pointsOf = (path: string): number[][] =>
+  path
+    .slice(1)
+    .split('L')
+    .map((point) => point.split(' ').map(Number));
+
+describe('K-9 the scale of a line has 2 to 4 guides at round values around each value', () => {
+  it.each([
+    [
+      [12, 34],
+      [10, 20, 30, 40],
+    ],
+    [
+      [22, 19, 24, 21, 28, 26, 34],
+      [10, 20, 30, 40],
+    ],
+    [
+      [12, 9],
+      [9, 10, 11, 12],
+    ],
+    [
+      [-5, 30],
+      [-20, 0, 20, 40],
+    ],
+    [
+      [-34, -12],
+      [-40, -30, -20, -10],
+    ],
+    [
+      [0.1, 0.3],
+      [0.1, 0.2, 0.3],
+    ],
+    [
+      [1000000, 1000003],
+      [1000000, 1000001, 1000002, 1000003],
+    ],
+    [
+      [0, 100],
+      [0, 50, 100],
+    ],
+  ])('%j has the guides %j', (values, guides) => {
+    expect(lineScale(values).guides).toEqual(guides);
+  });
+
+  it('holds each value between its lowest and its highest guide, for 400 ranges', () => {
+    for (let i = 1; i <= 400; i += 1) {
+      const least = ((i * 37) % 101) - 50 + i / 7;
+      const most = least + ((i * 53) % 97) / 3 + 10 ** ((i % 9) - 4);
+      const { low, high, guides } = lineScale([least, most]);
+      const slack = (high - low) * 1e-6;
+      expect(guides.length).toBeGreaterThanOrEqual(2);
+      expect(guides.length).toBeLessThanOrEqual(4);
+      expect(low - slack).toBeLessThanOrEqual(least);
+      expect(high + slack).toBeGreaterThanOrEqual(most);
+    }
+  });
+});
+
+describe('K-9 the line goes from point to point and ends at the dot', () => {
+  it('puts the points at equal distances, and the last one at the end', () => {
+    const { path, dot } = lineLayout([10, 40, 10]);
+    expect(pointsOf(path)).toEqual([
+      [0, 83],
+      [50, 6],
+      [100, 83],
+    ]);
+    expect(dot).toEqual({ x: 100, y: 83 });
+  });
+
+  it('puts the number above the dot when the line comes from below, with free space there', () => {
+    const { number, dot } = lineLayout([10, 20, 40]);
+    expect(number).toEqual({ y: dot.y, below: false });
+    expect(dot.y).toBe(17);
+  });
+
+  it('puts the number below the dot when the line comes from above, with free space there', () => {
+    const { number, dot } = lineLayout([40, 20, 10]);
+    expect(number).toEqual({ y: dot.y, below: true });
+    expect(dot.y).toBe(83);
+    expect(lineLayout([12, 9]).number.below).toBe(true);
+  });
+
+  it('looks only at the line near the dot', () => {
+    expect(lineLayout([90, 10, 10, 10, 10, 10, 10, 20, 30]).number.below).toBe(false);
+  });
+
+  it('puts the number past each value of the last third, so the line does not cross it', () => {
+    for (const values of [
+      [20, 20, 20, 20, -10, 30, 20],
+      [20, 20, 20, 20, 50, 10, 20],
+      [20, 20, 20, 20, 60, 10, 20],
+    ]) {
+      const { path, number } = lineLayout(values);
+      const near = pointsOf(path)
+        .slice(4)
+        .map(([, y]) => y);
+      const side = number.below ? Math.max(...near) : Math.min(...near);
+      expect(number.y, String(values)).toBe(side);
+    }
+  });
+
+  it('draws equal values as a flat line in the middle, also for 0 and for values under 0', () => {
+    for (const value of [20, 0, -7.3]) {
+      const { path, dot, number, guides } = lineLayout([value, value, value]);
+      expect(new Set(pointsOf(path).map(([, y]) => y))).toEqual(new Set([55.5]));
+      expect(dot).toEqual({ x: 100, y: 55.5 });
+      expect(number).toEqual({ y: 55.5, below: false });
+      expect(guides.length).toBeGreaterThanOrEqual(3);
+    }
+    expect(lineLayout([20, 20]).guides.map(({ text }) => text)).toEqual(['18', '20', '22']);
+  });
+
+  it('puts a higher value higher, also under 0', () => {
+    const ys = pointsOf(lineLayout([-30, -20, 5]).path).map(([, y]) => y ?? 0);
+    expect(ys).toEqual([...ys].sort((one, two) => two - one));
+    expect(new Set(ys).size).toBe(3);
+  });
+
+  it('gives finite numbers for no point and for 1 point', () => {
+    expect(lineLayout([]).path).toBe('');
+    expect(lineLayout([]).dot).toEqual({ x: 100, y: 55.5 });
+    expect(lineLayout([7]).path).toBe('M100 55.5');
+    expect(JSON.stringify([lineLayout([]), lineLayout([7])])).not.toContain('null');
+  });
+
+  it('writes a number of 7 digits as it is, with no noise of a float', () => {
+    expect(exact(1000002)).toBe('1000002');
+    expect(exact(0.1 + 0.2)).toBe('0.3');
   });
 });

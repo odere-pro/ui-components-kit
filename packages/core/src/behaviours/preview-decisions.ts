@@ -9,6 +9,14 @@ const decisionOf = { apply: 'accepted', discard: 'rejected' } as const;
 const partOf = (root: HTMLElement, selector: string): HTMLElement | null =>
   root.querySelector<HTMLElement>(selector);
 
+const agentIsDone = (root: HTMLElement): void => {
+  const line = partOf(root, ':scope > [data-state]');
+  const state = line && partOf(line, '[data-part="state"]');
+  if (!line || !state) return;
+  line.dataset.state = 'done';
+  state.textContent = root.dataset.uiDone ?? '';
+};
+
 export function bindChangePreview(root: HTMLElement): () => void {
   return bindOnce(root, () => {
     const actions = partOf(root, '[data-ui-actions]');
@@ -18,6 +26,7 @@ export function bindChangePreview(root: HTMLElement): () => void {
       const decision = decisionOf[action];
       const text = root.dataset[decision === 'accepted' ? 'uiAccepted' : 'uiRejected'] ?? '';
       root.dataset.decision = decision;
+      agentIsDone(root);
       if (actions) actions.hidden = true;
       if (word) {
         word.textContent = text;

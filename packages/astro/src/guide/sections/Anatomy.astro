@@ -2,10 +2,10 @@
 import './anatomy.css';
 import Badge from '../../components/Badge/Badge.astro';
 import Button from '../../components/Button/Button.astro';
-import ChangePreview from '../../components/ChangePreview/ChangePreview.astro';
+import Card from '../../components/Card/Card.astro';
+import Dialog from '../../components/Dialog/Dialog.astro';
 import Field from '../../components/Field/Field.astro';
 import Table from '../../components/Table/Table.astro';
-import Missing from '../Missing.astro';
 import AnatomyDrawing from './AnatomyDrawing.astro';
 import {
   badgeFacts,
@@ -82,18 +82,27 @@ const taskRows = [
 
 <AnatomyDrawing name="card" title="Card" facts={cardFacts}>
   <div class="anatomy-card" data-specimen="anatomy-card-part">
-    <ChangePreview
+    <Card
+      label="Agent · waiting for input"
       title="Update the colour tokens"
-      file="Read 4 files, changed 2."
-      lines={[{ change: 'added', text: '--seal-dark: #D97757;' }]}
-      applyLabel="Accept change"
-      discardLabel="Reject"
-      acceptedText="Accepted"
-      rejectedText="Rejected"
-      removedText="Removed"
-      addedText="Added"
-    />
+      text="Read 4 files, changed 2."
+      level={4}
+    >
+      <p class="anatomy-card-line">+ --seal-dark: #D97757;</p>
+      <div slot="actions" class="anatomy-row">
+        <span class="anatomy-part">
+          <Button label="Accept change" />
+          <span class="anatomy-padding" data-edge="ink" aria-hidden="true"></span>
+        </span>
+        <span class="anatomy-gap" aria-hidden="true"></span>
+        <span class="anatomy-part">
+          <Button label="Reject" />
+          <span class="anatomy-padding" aria-hidden="true"></span>
+        </span>
+      </div>
+    </Card>
     <span class="anatomy-padding" data-edge="ink" aria-hidden="true"></span>
+    <span class="anatomy-band" data-at="label" aria-hidden="true"></span>
     <span class="anatomy-band" data-at="title" aria-hidden="true"></span>
     <span class="anatomy-band" data-at="lines" aria-hidden="true">13</span>
     <span class="anatomy-band" data-at="actions" aria-hidden="true">13</span>
@@ -127,5 +136,19 @@ const taskRows = [
 </AnatomyDrawing>
 
 <AnatomyDrawing name="dialog" title="Dialog" facts={dialogFacts}>
-  <Missing part="dialog" specimen="anatomy-dialog-part" />
+  <div class="anatomy-dialog" data-specimen="anatomy-dialog-part">
+    <Dialog
+      id="anatomy-dialog"
+      title="Delete the run?"
+      text="The run and its log leave the history. You cannot undo this."
+      confirmLabel="Delete the run"
+      cancelLabel="Cancel"
+      destructive
+      open
+    />
+    <span class="anatomy-padding" data-edge="ink" aria-hidden="true"></span>
+    <span class="anatomy-band" data-at="title" aria-hidden="true">13</span>
+    <span class="anatomy-band" data-at="actions" aria-hidden="true">21</span>
+    <span class="anatomy-number" aria-hidden="true"><span>34</span></span>
+  </div>
 </AnatomyDrawing>

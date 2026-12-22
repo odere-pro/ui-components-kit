@@ -44,8 +44,8 @@ describe('W23-1 FilterBar renders a hidden group of chips and a live region', ()
     ]);
     expect(chips[0]).toMatch(/\sdata-value(="")?[\s>]/);
     expect(chips[1]).toContain('data-value="Pass"');
-    expect(html).toMatch(/>All<\/button>/);
-    expect(html).toMatch(/>Fail<\/button>/);
+    expect(html).toMatch(/><span data-part="label">All<\/span><\/button>/);
+    expect(html).toMatch(/><span data-part="label">Fail<\/span><\/button>/);
   });
 
   it('writes one chip for each of the 9 filters of the long fixture', async () => {

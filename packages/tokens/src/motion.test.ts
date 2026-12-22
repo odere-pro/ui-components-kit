@@ -2,7 +2,7 @@ import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { cssPath } from '../build.mjs';
-import { group, read, resolve, tableRows } from './testing/rules.js';
+import { group, read, resolve, semantic, tableRows } from './testing/rules.js';
 
 const rows = tableRows(read('docs/design/icons-and-motion.md'), '## Motion (M-3)');
 const motions: [string, string][] = [
@@ -84,13 +84,17 @@ test('MOTION-1 one prefers-reduced-motion block sets each duration to 0s, before
   ]);
   assert.deepEqual(
     set.map(([name]) => name).sort(),
-    group('duration')
-      .map((path) => `--ui-${path.replace(/\./g, '-')}`)
+    [...semantic]
+      .filter(([, token]) => token.$type === 'duration')
+      .map(([path]) => `--ui-${path.replace(/\./g, '-')}`)
       .sort(),
   );
   for (const [name, value] of set) assert.equal(value, '0s', name);
   const outside = (css.slice(0, start) + css.slice(start + body.length))
     .split('\n}')
-    .filter((block) => !/^\s*:root \{/.test(block) && /--ui-duration-/.test(block));
+    .filter(
+      (block) =>
+        !/^\s*:root \{/.test(block) && /--ui-(duration|aura-(turn|pulse|motion))/.test(block),
+    );
   assert.deepEqual(outside, [], 'a duration outside :root would win over the reduced motion block');
 });

@@ -1,0 +1,44 @@
+---
+import '@odere-pro/css/components/button.css';
+import '@odere-pro/css/components/toast.css';
+import { rootAttributes, toastProblems, type ToastProps } from '@odere-pro/core';
+import { dismiss16 } from '@odere-pro/icons';
+import type { HTMLAttributes } from 'astro/types';
+import Button from '../Button/Button.astro';
+
+type Props = ToastProps & Omit<HTMLAttributes<'div'>, keyof ToastProps>;
+
+const problems = toastProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Toast: ${problems.join('; ')}`);
+
+const { message, actionLabel, closeLabel, ...attributes } = Astro.props;
+const root = rootAttributes(
+  {
+    class: 'ui-toast',
+    'data-part': 'root',
+    'data-ui-toast': '',
+    'data-open': message === undefined ? undefined : '',
+  },
+  attributes,
+);
+---
+
+<div {...root}>
+  <span data-part="mark" aria-hidden="true"></span>
+  <div data-part="message" role="status">{message}</div>
+  <div data-part="actions">
+    <Button label={actionLabel ?? closeLabel} value="action" hidden>
+      <slot name="buttonIcon" /><span slot="labelContent" data-ui-toast-label>{actionLabel}</span>
+    </Button>
+    <Button label={closeLabel} value="dismiss" iconAlone hidden>
+      <Fragment set:html={dismiss16} />
+    </Button>
+  </div>
+</div>
+
+<script>
+  import { toastMessages } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => toastMessages.bindToasts(document));
+</script>

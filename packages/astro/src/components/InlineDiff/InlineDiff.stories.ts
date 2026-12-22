@@ -3,6 +3,7 @@ import { expect, userEvent } from 'storybook/test';
 import InlineDiff from './InlineDiff.astro';
 import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
 import { nextFrame } from '@odere-pro/test-kit/wait.ts';
+import { swatchesStayWithTheirValue, swatchFills, swatchLook } from '../../test/swatches.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -38,6 +39,7 @@ const sideBySide = async (root: HTMLElement) => {
   await expect(file.bottom).toBeLessThan(accept.bottom);
   await expect(file.left).toBe(lines.left);
   await expect(reject.right).toBeCloseTo(lines.right, 1);
+  await expect(reject.left - accept.right).toBeCloseTo(5, 1);
   const foot = firstOf(root, '[data-ui-foot]');
   await expect(getComputedStyle(foot).borderTopWidth).toBe('1px');
   await expect(foot.getBoundingClientRect().top - lines.bottom).toBe(8);
@@ -73,7 +75,7 @@ const look = async (root: HTMLElement) => {
   await expect(seal.color).toBe(tokenRgb('--ui-color-on-seal'));
   const quiet = getComputedStyle(firstOf(root, '[data-value="accept"]'));
   await expect(quiet.minHeight).toBe('34px');
-  await expect(getComputedStyle(firstOf(root, '[data-ui-pending]')).columnGap).toBe('8px');
+  await expect(getComputedStyle(firstOf(root, '[data-ui-pending]')).columnGap).toBe('5px');
   await expect(root.querySelectorAll('.ui-button[data-seal]')).toHaveLength(1);
   for (const name of ['accept', 'reject', 'acceptAll']) {
     const icon = firstOf(action(root, name), 'svg').getBoundingClientRect();
@@ -256,4 +258,25 @@ export const AcceptAll = {
     await expect(firstOf<HTMLElement>(root, '[data-id="h2"]').dataset.decision).toBe('rejected');
     await expect(action(root, 'acceptAll')).toBeDisabled();
   }),
+};
+
+export const Colours = {
+  args: fixtures.colours,
+  play: async ({ canvasElement }: Play) => {
+    await bound(canvasElement);
+    await expect(swatchFills(canvasElement)).toEqual([
+      '#f5f4f0',
+      '#c23b22',
+      '#bd4d00',
+      'rgb(13 13 13 / 0.07)',
+      'rgb(13 13 13 / 0.11)',
+      '#ffffff',
+    ]);
+    await expect(canvasElement.querySelectorAll('[data-ui-swatch] > path')).toHaveLength(2);
+    await swatchLook(
+      canvasElement,
+      (fixtures.colours?.hunks ?? []).flatMap(({ lines }) => lines.map(({ text }) => text)),
+    );
+    await swatchesStayWithTheirValue(canvasElement);
+  },
 };

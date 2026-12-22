@@ -103,9 +103,9 @@ export const buildCss = async (file, theme = themes.default) => {
       block(
         ':root',
         new Map(
-          [...resolved[first].keys()]
-            .filter((name) => name.startsWith(`--${prefix}-duration-`))
-            .map((name) => [name, '0s']),
+          [...resolved[first]]
+            .filter(([, value]) => /^[\d.]+m?s$/.test(String(value)))
+            .map(([name]) => [name, '0s']),
         ),
         '  ',
       ),

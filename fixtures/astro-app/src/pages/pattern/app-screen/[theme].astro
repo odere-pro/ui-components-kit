@@ -1,0 +1,36 @@
+---
+import classic from '@odere-pro/tokens/classic.css?raw';
+import Button from '@odere-pro/astro/Button.astro';
+import Frame from '@odere-pro/astro/Frame.astro';
+import Kicker from '@odere-pro/astro/Kicker.astro';
+import Link from '@odere-pro/astro/Link.astro';
+import PageTitle from '@odere-pro/astro/PageTitle.astro';
+
+export const getStaticPaths = () =>
+  ['light', 'dark', 'classic-light', 'classic-dark'].map((theme) => ({ params: { theme } }));
+
+const { theme } = Astro.params;
+const rows = Array.from({ length: 30 }, (_, index) => `Order ${index + 1} of the week.`);
+---
+
+<html lang="en" data-mode={theme.replace('classic-', '')}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>The app screen</title>
+  </head>
+  <body>
+    <Frame leftLabel="Stores" skipLabel="Skip to the content">
+      <Link slot="left" href="#main" label="Orders" />
+      <PageTitle
+        slot="header"
+        title="Open orders"
+        lead="The agent counts the orders of each store and shows each change before it happens."
+      />
+      <Kicker text="Orders" />
+      <Button label="Count the orders" seal />
+      {rows.map((row) => <p>{row}</p>)}
+    </Frame>
+    {theme.startsWith('classic') && <style is:inline set:html={classic} />}
+  </body>
+</html>

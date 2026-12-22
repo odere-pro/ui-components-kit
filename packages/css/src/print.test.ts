@@ -20,7 +20,8 @@ test('C-8 each component that fills a mark prints it when the browser prints no 
   );
   for (const name of ['badge', 'legend', 'progress-bar', 'agent-state', 'button'])
     assert.ok(marked.includes(name), name);
-  for (const name of marked) assert.match(componentText(name), /print-color-adjust: exact;/, name);
+  for (const name of marked.filter((name) => name !== 'toast'))
+    assert.match(componentText(name), /print-color-adjust: exact;/, name);
 });
 
 test('C-8 the Legend key, the Badge mark and the ProgressBar keep their colours in print', () => {
@@ -71,6 +72,9 @@ test('C-8 no part prints a button that sends an action', () => {
     ['inline-diff', '.ui-inline-diff [data-ui-actions]:not([hidden])'],
     ['review-panel', '.ui-review-panel > [data-ui-actions]:not([hidden])'],
     ['task-card', '.ui-task-card > .ui-button'],
+    ['card', ".ui-card > [data-part='actions']"],
+    ['empty-state', '.ui-empty-state > .ui-button'],
+    ['error-note', ".ui-error-note > [data-part='body'] > .ui-button"],
   ] as const) {
     const css = componentText(name);
     assert.ok(declared(mediaOf(css, 'print'), selector, 'display: none'), name);

@@ -1,9 +1,19 @@
-import { defineContract, listOf, oneOf, optional, string, type PropsOf } from '../schema.ts';
+import { defineContract, listOf, oneOf, optional, shape, string, type PropsOf } from '../schema.ts';
 import { emptyText } from '../problems.ts';
 import { decisions } from './InlineDiff.ts';
-import { diffChanges, diffLine } from './states.ts';
+import { diffChanges, diffLine, stateLabels } from './states.ts';
+
+const agentLine = {
+  label: 'Agent',
+  stateLabels: {
+    'waiting-for-input': stateLabels['waiting-for-input'],
+    done: stateLabels.done,
+  },
+  time: '12.4 s',
+};
 
 const words = {
+  agentLine,
   acceptedText: 'Applied',
   rejectedText: 'Discarded',
   removedText: 'Removed',
@@ -14,6 +24,13 @@ export const changePreview = defineContract({
   name: 'ChangePreview',
   group: 'component',
   props: {
+    agentLine: optional(
+      shape({
+        label: string(),
+        stateLabels: shape({ 'waiting-for-input': string(), done: string() }),
+        time: optional(string()),
+      }),
+    ),
     title: string(),
     file: optional(string()),
     lines: listOf(diffLine()),
@@ -74,6 +91,23 @@ export const changePreview = defineContract({
       decision: 'rejected',
       ...words,
     },
+    colours: {
+      title: 'Give the seal its own hue',
+      file: 'src/tokens.css',
+      lines: [
+        { change: 'same', text: ':root {' },
+        { change: 'same', text: '  --page: #F5F4F0;' },
+        { change: 'removed', text: '  --seal: #C23B22;' },
+        { change: 'added', text: '  --seal: #BD4D00;' },
+        { change: 'removed', text: '  --quiet: rgba(13, 13, 13, 0.07);' },
+        { change: 'added', text: '  --quiet: rgb(13 13 13 / 11%);' },
+        { change: 'same', text: '  --paper: #FFFFFF; /* see #123 */' },
+        { change: 'same', text: '}' },
+      ],
+      applyLabel: 'Apply',
+      discardLabel: 'Discard',
+      ...words,
+    },
   },
 });
 
@@ -81,8 +115,21 @@ export type ChangePreviewProps = PropsOf<typeof changePreview>;
 
 export const changePreviewEvents = ['apply', 'discard'] as const;
 
-export const changePreviewProblems = (props: ChangePreviewProps): string[] =>
-  emptyText(props, [
+export const changePreviewState = (
+  decision: ChangePreviewProps['decision'],
+): 'waiting-for-input' | 'done' => (decision === undefined ? 'waiting-for-input' : 'done');
+
+const agentLineTexts = (line: ChangePreviewProps['agentLine']): string[] =>
+  line === undefined
+    ? []
+    : [
+        ...emptyText(line, ['label', 'time'], 'agentLine.'),
+        ...emptyText(line.stateLabels, ['waiting-for-input', 'done'], 'agentLine.stateLabels.'),
+      ];
+
+export const changePreviewProblems = (props: ChangePreviewProps): string[] => [
+  ...agentLineTexts(props.agentLine),
+  ...emptyText(props, [
     'title',
     'file',
     'applyLabel',
@@ -91,4 +138,5 @@ export const changePreviewProblems = (props: ChangePreviewProps): string[] =>
     'rejectedText',
     'removedText',
     'addedText',
-  ]);
+  ]),
+];

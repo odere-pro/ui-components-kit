@@ -99,7 +99,9 @@ describe('W24-RP-3 an open review shows the changes, a quiet commit button and a
     expect(commit).toContain('class="ui-button"');
     expect(commit).not.toContain('data-seal');
     expect(html).toMatch(/<div data-ui-actions hidden>/);
-    expect(html).toMatch(/data-value="commit"[^>]*>Commit<\/button>/);
+    expect(html).toMatch(
+      /data-value="commit"[^>]*><span data-part="label">Commit<\/span><\/button>/,
+    );
     expect(html).toContain('<p role="status" data-ui-status></p>');
     expect(html.match(/data-seal/g)).toBeNull();
   });

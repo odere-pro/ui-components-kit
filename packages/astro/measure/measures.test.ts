@@ -85,6 +85,37 @@ describe('the measures find a planted fault', () => {
     },
   );
 
+  it.for([
+    ['an entry of a menu that is disabled', 'aria-disabled="true"', []],
+    ['an entry of a menu', '', ['the contrast is too low']],
+  ] as const)('reads the grey text of %s', async ([, state, faults]) => {
+    const entry = `<div role="menuitem" tabindex="-1" ${state} style="height:34px;color:#999">Delete</div>`;
+    const menu = await plant(`<div role="menu" style="${page}">${entry}</div>`);
+    const found = await menu.evaluate(() => window.measures.look());
+    expect(found.map((finding) => finding.fault)).toEqual(faults);
+  });
+
+  it.for([
+    ['with the full text next to it', 'aria-hidden="true"', 'A long title', false],
+    ['with another text next to it', 'aria-hidden="true"', 'A title', true],
+    ['that a screen reader reads', '', 'A long title', true],
+  ] as const)('reads a short name %s', async ([, state, full, isFault]) => {
+    const look = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40px';
+    const name = `<p ${state} style="margin:0;${look}">A long title</p>`;
+    const list = `<ul hidden><li><a href="#one">${full}</a></li></ul>`;
+    const nav = await plant(`<nav style="${page}">${name}${list}</nav>`);
+    const found = await nav.evaluate(() => window.measures.look());
+    expect(found.some(({ fault }) => fault.startsWith('text '))).toBe(isFault);
+  });
+
+  it('finds nothing in a level line of a chart', async () => {
+    const line = '<svg viewBox="0 0 100 100"><path d="M0 50H100" stroke="#000"/></svg>';
+    const chart = await plant(
+      `<div style="${page}">Text<svg width="40" height="40">${line}</svg></div>`,
+    );
+    expect(await chart.evaluate(() => window.measures.look())).toEqual([]);
+  });
+
   it('finds nothing in a box of a chart', async () => {
     const box = '<svg width="40" height="3"></svg>';
     const chart = await plant(`<div style="${page}">Text${box}</div>`);

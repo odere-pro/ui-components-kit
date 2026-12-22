@@ -65,7 +65,7 @@ const neededFor = (style: CSSStyleDeclaration): number => {
 };
 
 const isDisabled = (element: Element): boolean =>
-  element.closest(':disabled') !== null ||
+  element.closest(':disabled, [aria-disabled="true"]') !== null ||
   element.closest('label')?.control?.matches(':disabled') === true;
 
 export const contrastFindings = (texts: Text[]): Finding[] =>

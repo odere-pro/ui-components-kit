@@ -14,7 +14,7 @@ const madeIds = (html: string): string[] =>
 
 const withPlaces = (html: string): string =>
   madeIds(html).reduce(
-    (text, id, place) => text.replace(new RegExp(`${id}(?=["\\s])`, 'g'), `id-${place}`),
+    (text, id, place) => text.replace(new RegExp(`${id}(?=["\\s)])`, 'g'), `id-${place}`),
     html,
   );
 

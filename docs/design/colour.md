@@ -16,7 +16,7 @@ Bottom line: light mode is ink diluted in rice paper, and dark mode uses deep wa
 | muted | `#5C5C5A` | Secondary text, labels, the lead |
 | subtle | `#868583` | The control edge, icons. Not for text |
 | line | `#D5D4D0` | Dividers. Decoration only |
-| track | `#B6B6B3` | The empty dots of a ProgressBar. Decoration only (K-12) |
+| track | `#B6B6B3` | The empty dots of a ProgressBar (K-12) and the check pattern of a swatch (A-6). Decoration only |
 | surface | `#ECEBE7` | Cards and panels: one step darker than the page |
 | page | `#F5F4F0` | Rice paper |
 | side | `#ECEBE7` | Side columns. The same value as the surface |
@@ -35,7 +35,7 @@ Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, track 27%, line
 | page | `#171717` | The page |
 | surface | `#1F1F1F` | Cards and panels |
 | line | `#333333` | Dividers. Decoration only |
-| track | `#535353` | The empty dots of a ProgressBar. Decoration only (K-12) |
+| track | `#535353` | The empty dots of a ProgressBar (K-12) and the check pattern of a swatch (A-6). Decoration only |
 | subtle | `#6D6D6D` | The control edge, icons. Not for text |
 | muted | `#8F8F8F` | Secondary text, labels, the lead |
 | text | `#F5F5F5` | Text and headings |
@@ -108,6 +108,10 @@ Code computed each ratio with the formula of the Web Content Accessibility Guide
 | Light: chart context grey (45% ink) on surface | `#888785` on `#ECEBE7` | 3.01:1 | non-text 3:1 |
 | Dark: chart context grey (45% text colour) on page | `#7B7B7B` on `#171717` | 4.24:1 | non-text 3:1 |
 | Dark: chart context grey (45% text colour) on surface | `#7F7F7F` on `#1F1F1F` | 4.12:1 | non-text 3:1 |
+| Light: muted edge of a swatch on the error wash | `#5C5C5A` on `#E6D4CF` | 4.69:1 | non-text 3:1 |
+| Light: muted edge of a swatch on the done wash | `#5C5C5A` on `#DBE1D6` | 5.03:1 | non-text 3:1 |
+| Dark: muted edge of a swatch on the error wash | `#8F8F8F` on `#3B2624` | 4.36:1 | non-text 3:1 |
+| Dark: muted edge of a swatch on the done wash | `#8F8F8F` on `#2D352C` | 3.92:1 | non-text 3:1 |
 | Light: text on track (filled part of a ProgressBar) | `#0D0D0D` on `#B6B6B3` | 9.56:1 | non-text 3:1 |
 | Dark: text on track (filled part of a ProgressBar) | `#F5F5F5` on `#535353` | 7.06:1 | non-text 3:1 |
 | Light: series 1 (indigo) on page | `#332288` on `#F5F4F0` | 11.06:1 | non-text 3:1 |
@@ -167,6 +171,7 @@ The track colour has 1.85:1 on the light page, 2.33:1 on the dark page and 3.11:
 - The fill of B1 is ink at 7% on its background, so it works on the page and on a card.
 - The agent aura is decoration. It carries no information, so it has no contrast need. The words of the state carry the state.
 - The mesh spot is the contrast reference for text on the mesh. No component uses it as a fill.
+- The mesh spot has the seal field over the ink field. The browser draws them in the other order, as the design guide does. Then the lead has 3.92:1 in light mode, 3.65:1 in dark mode, and 4.39:1 and 3.01:1 in classic. Each one passes.
 - The state mark of a Badge is decoration, as the agent aura. It has no contrast need on its ground. The word of the Badge carries the state and meets the text contrast.
 - Text on the quiet fill always has the text colour, not the muted colour. C-4 gives the text on a wash.
 - In dark mode, muted text has 3.92:1 to 4.36:1 on a wash and 4.20:1 on the quiet fill of the surface. Each is under 4.5:1.
@@ -199,7 +204,7 @@ Print is ink on white paper. The seal is the one colour that stays. Print has no
 | muted | `#5C5C5A` | Secondary text, labels, the lead |
 | subtle | `#0D0D0D` | The control edge, icons. Not for text |
 | line | `#0D0D0D` | Dividers. Decoration only |
-| track | `#929292` | The empty dots of a ProgressBar. Decoration only (K-12) |
+| track | `#929292` | The empty dots of a ProgressBar (K-12) and the check pattern of a swatch (A-6). Decoration only |
 | surface | `#FFFFFF` | Cards and panels: the paper |
 | page | `#FFFFFF` | The paper |
 | side | `#FFFFFF` | Side columns: the paper |
@@ -214,11 +219,12 @@ Print is ink on white paper. The seal is the one colour that stays. Print has no
 - A card takes a 1 px edge in the line colour, so it shows on the paper (K-6).
 - Icons print in ink: the subtle role.
 - A selected item shows its state through the ink fill and the text, not through its edge.
-- Each chart series keeps its light value of C-7 in print. On the paper: indigo 12.17:1, cyan 3.59:1, teal 3.61:1, green 5.66:1, sand 3.59:1 and rose 3.66:1. Each is 3:1 or more. Charts are the one exception to ink and the seal.
+- Each chart series keeps its light value of C-7 in print. On the paper: indigo 12.17:1, cyan 3.59:1, teal 3.61:1, green 5.66:1, sand 3.59:1 and rose 3.66:1. Each is 3:1 or more. Charts are an exception to ink and the seal.
+- The swatch of a colour value keeps its colour in print, because the colour is its content (A-6 of [agent-parts.md](agent-parts.md)). It is the second and last exception.
 
 ## Classic theme (C-9)
 
-Classic is the second theme of the library. It changes the colour roles of this table only. Its fonts are those of T-1. A role that this table does not list keeps its value of the default theme: the mesh spot, the chart context and the 4 washes. In print, classic uses C-8.
+Classic is the second theme of the library. It changes the colour roles of this table and the fields of the mesh only. Its fonts are those of T-1. Each other role keeps its value of the default theme: the chart context and the 4 washes. In print, classic uses C-8.
 
 | Role | Light | Dark |
 |---|---|---|
@@ -232,6 +238,7 @@ Classic is the second theme of the library. It changes the colour roles of this 
 | subtle | `#5F5F5F` | `#8A8A8A` |
 | seal | `#A84D2B` | `#D97757` |
 | on seal | `#FFFFFF` | `#171717` |
+| mesh spot | `#DFD5D0` | `#483C38` |
 | working | `#2459D6` | `#7AA7FF` |
 | waiting for input | `#8A6400` | `#D9B45A` |
 | error | `#C23A32` | `#E5675F` |
@@ -244,6 +251,8 @@ Classic is the second theme of the library. It changes the colour roles of this 
 | series 6 | `#5B6570` | `#9AA3AD` |
 
 - The subtle role uses the muted grey, so each edge has 3:1 or more.
+- In classic, the seal field of the mesh (S-2) has 12% in both modes. With 16% in the dark mode, the muted lead has less than 3:1 on the mesh spot. With 12%, it has 3.07:1.
+- The ink fields of the mesh are `#0D0D0D` in the light mode and `#EDEDED` in the dark mode.
 - The chart context keeps its default value: 45% of the classic text has 2.91:1 on the light page, under the 3:1 of a mark.
 - The contrast test checks each pair of C-5 on the classic values, in each mode.
 - A component token follows its source role (K-1, L-4). So in classic the focus ring and the strong edge follow the classic seal and text, and the quiet fills follow the classic text.

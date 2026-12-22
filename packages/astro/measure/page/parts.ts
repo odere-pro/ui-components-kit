@@ -2,7 +2,7 @@ import { isShown, nameOf, type Finding, type Text } from './dom.ts';
 
 const LEAST_TARGET = 24;
 const CONTROLS = 'a[href], button, input, select, textarea, summary, [tabindex="0"]';
-const ICONS = 'svg[viewBox]';
+const ICONS = 'svg[viewBox]:not(svg svg)';
 const DRAWN = 'path, rect, circle, line, polyline, polygon, ellipse, text, use';
 
 const find = (fault: string, element: Element, detail = ''): Finding => ({

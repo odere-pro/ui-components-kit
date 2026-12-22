@@ -1,5 +1,5 @@
 ---
-description: "The draft spec of the Composer: the field where the user writes to an agent, with a send button, the agent aura and the line of the working text."
+description: "The spec of the Composer: the field where the user writes to an agent, with a send button, the agent aura and the line of the working text."
 tags: [spec, component]
 timestamp: 2026-12-22T12:52:00Z
 ---
@@ -15,17 +15,19 @@ Bottom line: a Composer is the field where the user writes to an agent, with a b
 - The field, the aura and the working text are one component. The aura shows around the composer only, and the text sits above it (A-4). They start and stop together.
 - The Composer is a native `form` with a native `textarea`. The `textarea` has a label for a screen reader.
 - Enter sends the message. Shift+Enter makes a new line. Enter does not send while an input method composes a character.
-- The behaviour `composer` of the core package sends the event, grows the field and shows the buttons. The buttons have the `hidden` attribute until the behaviour binds.
+- The behaviour `compose` of the core package sends the event, grows the field and shows the buttons. The buttons have the `hidden` attribute until the behaviour binds. So a page with no script cannot send a message.
 - The Composer sends `send` with the text. If the page does not cancel the event, the field becomes empty. The focus stays in the field.
 - An empty field sends nothing. The send button is not disabled, so the user can always find it.
 - While `working` has a text, the Composer is in the state working. The user can still write.
+- `compose.setWorking(root, text)` of the core package sets the working text after the load. With `undefined`, the agent stops. A page in Astro calls it, because its component does not render again.
 - With `stopLabel`, the button Stop shows next to the button Send while the agent works (Q-3). If Stop has the focus when the agent stops, the focus moves to the field.
-- The working text has `role="status"`. The region is on the page from the start, so a screen reader reads each new text (Web Content Accessibility Guidelines (WCAG) 4.1.3).
+- The working text has `role="status"`. The region is on the page from the start, so a screen reader reads each new text (Web Content Accessibility Guidelines (WCAG) 4.1.3). It reads nothing when the agent stops: the page tells the user about the reply.
 - The aura is decoration. The words of the working text carry the state (A-4).
 - The Composer writes no `style` attribute and no inline event handler. The behaviour sets the height of the field with a property of the element.
 - Keyboard: Tab moves to the attach button, to the field, to the stop button and then to the send button.
 - Screen reader: it reads the label of the field, then the name of each button.
 - In print, the Composer does not show.
+- In forced colours, there is no aura, and the working text has the text colour of the system.
 - The Composer holds no fixed text. Each text comes from a prop.
 
 ## Anatomy
@@ -37,12 +39,14 @@ Bottom line: a Composer is the field where the user writes to an agent, with a b
 | box | `div` | `box` | The control with the edge. The aura is around it |
 | aura | 2 `span` elements with `aria-hidden="true"` | `aura-edge`, `aura-pulse` | The turning line and the pulse of A-4 |
 | attach | A quiet [Button](Button.md) | The parts of that spec | Opens the file dialog of the page. Only with `attachLabel` |
-| field | `textarea` | `field` | The text of the user |
+| control | `textarea` | `control` | The text of the user |
 | send | A quiet [Button](Button.md) | The parts of that spec | Sends the message: the icon `arrow_up` (M-2) |
 | stop | A quiet [Button](Button.md) | The parts of that spec | Stops the agent: the icon `stop` (M-2) |
 
 - The visible name of the field is its placeholder in the guide. A placeholder goes away, so the prop `label` gives the name with `aria-label`.
-- The field starts at one line and grows with its text. Q-4 gives the end.
+- The field starts at one line, grows to 5 lines, then scrolls (A-5).
+- The working text keeps the space of one line when no agent works, so the box does not move (A-4).
+- The pulse is cut at the edge of the box, because the box has no fill.
 - The Document Object Model (DOM) order is attach, field, stop, send.
 - The buttons stay at the lower edge of the box while the field grows.
 
@@ -91,14 +95,16 @@ The component style reads only `--ui-*` variables.
 | `height.large` | `--ui-height-large` | 55 px | L-3 | The least height of the box |
 | `height.control` | `--ui-height-control` | 34 px | L-3, K-1 | The buttons |
 | `radius.large` | `--ui-radius-large` | 13 px | L-3, L-5 | The corners of the box |
-| `space.4` | `--ui-space-4` | 13 px | L-3 | The padding at the start side |
-| `space.3` | `--ui-space-3` | 8 px | L-3 | The padding at the end side, between the parts, and the working text to the box |
+| `space.4` | `--ui-space-4` | 13 px | A-5 | The edge to the text at the start side |
+| `space.3` | `--ui-space-3` | 8 px | A-5 | The edge to a button, between the parts, and the working text to the box |
 | `type.body.*`, `type.small.*` | `--ui-type-body-*`, `--ui-type-small-*` | The roles of T-2 | T-2 | The field and the working text |
-| `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The icon of the working text and of each button |
+| `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The icon of the working text and of each button. The icon carries its own size: no token yet (SQ-6) |
 | `duration.working`, `easing.working` | `--ui-duration-working`, `--ui-easing-working` | 2 s, linear | M-3 | One pass of the light band |
 | `duration.menu`, `easing.enter` | `--ui-duration-menu`, `--ui-easing-enter` | 450 ms | A-4 | The aura fades in and out |
-| No path: Q-5 | None | 8 s, 5 s, 3 s, 14% and 30% | A-4 | The turn and the pulse of the aura |
-| No path: Q-5 | None | The size and the blur of the pulse | A-4 | The pulse |
+| `aura.turn`, `aura.pulse`, `aura.motion` | `--ui-aura-turn`, `--ui-aura-pulse`, `--ui-aura-motion` | 8 s, 3 s and 5 s | A-4 | The turn, the pulse and the end of the motion |
+| `aura.rest`, `aura.peak`, `aura.edge` | `--ui-aura-rest`, `--ui-aura-peak`, `--ui-aura-edge` | 14%, 30% and 85% | A-4 | The strength of the pulse and of the edge |
+| `aura.blur` | `--ui-aura-blur` | 21 px | A-4 | The blur of the pulse |
+| `space.1` | `--ui-space-1` | 3 px | A-4 | With the 1 px edge, how much lower the pulse sits |
 
 ## Design rules
 
@@ -106,8 +112,8 @@ The component style reads only `--ui-*` variables.
 |---|---|
 | DS-1 | The native `form`, `textarea` and `button`, each with a name (WCAG 4.1.2). `role="status"` for the working text (WCAG 4.1.3). Each motion stops after 5 s or less (WCAG 2.2.2). The label holds the words of the placeholder or more (WCAG 2.5.3) |
 | DS-2 | The control edge on the page: 3.35 and 3.46 to 1. `color.muted` on the page: 6.09 and 5.54 to 1 (C-5). The light band of the working text goes between `color.muted` and `color.text`, so its lowest point has the ratio of `color.muted`. The aura is decoration (C-6) |
-| DS-3 | The style uses only the variables of the section "Tokens". The values of the aura need tokens (Q-5) |
-| DS-4 | The spec uses the terms aura, working, label and focus-visible. Composer is a proposal, from the definition of aura. See [Proposed terms](#proposed-terms) |
+| DS-3 | The style uses only the variables of the section "Tokens". The turn runs 0.625 times, because 5 s is that part of 8 s. The second pulse has the 2 s that are left of the 5 s |
+| DS-4 | The spec uses the terms aura, working, label and focus-visible. Composer, working text, the names of its props and `compose` are terms too |
 | DS-5 | The 2 px ring in `color.focus` around the box while the field has the focus. Each button has its own ring (L-4, K-2) |
 | DS-6 | The box is 55 px high and each button is 34 by 34 px (L-3). Each meets the 24 by 24 px of WCAG 2.2 criterion 2.5.8 |
 | DS-7 | Reduced motion stops the turn, the fade and the light band, and the pulse stays still at 14% (A-4, M-5) |
@@ -120,26 +126,19 @@ The component style reads only `--ui-*` variables.
 | `working` | `{ label: "Reply to the agent", placeholder: "Reply to the agent", sendLabel: "Send", stopLabel: "Stop the agent", working: "agent-2 is writing a reply" }` | The aura, the working text and the stop button |
 | `long` | `{ label: "Reply to the agent with the next step of the weekly report", placeholder: "Reply to the agent with the next step of the weekly report", sendLabel: "Send", working: "agent-2 reads the orders of each store and compares them with the week before" }` | A long working text |
 
-- One more story types a text of 8 lines, to show the growth of the field.
+- The story `Grown` has 5 lines, then 8 lines. The story `Keyboard` types with the keys. The story `Writes` has the focus ring and the aura together. The story `Starts` turns the state working on and off.
 
 ## Questions to the owner
 
-| ID | Question | Options |
-|---|---|---|
-| Q-1 | The send button, the attach button, the button of the top bar of the [AppNav](AppNav.md) and a trigger of a [Menu](Menu.md) show an icon alone. The [Button](Button.md) always shows its label. M-1 asks for a text label for a screen reader | A: the Button gets the prop `iconAlone`: the label is visually hidden, and the control is 34 by 34 px. B: a new component for a button with an icon alone. Answered A, 2026-12-22 ("Accept recommended"): the Button has the prop `iconAlone` |
-| Q-2 | The guide draws the send button in the seal. The owner said on 2026-12-22 that it is a quiet button (K-1). No rule says it | A: quiet, and S-1 or A-5 gives the rule. B: the seal when the page has no other seal button. Recommended: A |
-| Q-3 | No rule says how the user stops the agent | A: Stop takes the place of Send while the agent works and the field is empty. B: Stop is a second button next to Send. C: no stop button here. Recommended: B, because a control that changes its action under the pointer causes errors |
-| Q-4 | No rule gives the height of a long message | A: the field grows to 5 lines, then it scrolls. B: it grows with no end. Recommended: A |
-| Q-5 | A-4 gives the times of the aura and 2 strengths of the pulse, but no token has them. It gives no size and no blur for the pulse. The guide draws the pulse 4 px above, 13 px in at the sides and 4 px below the box, with 21 px of blur, and the edge at 85% | A: component tokens for the aura, with the times of A-4 and the size and blur of the guide. B: numbers in the style. Recommended: A |
-| Q-6 | The aura and the focus ring can show at the same time around one box | A: the ring is outside the aura and always on top. B: the aura stops while the field has the focus. Recommended: A, because the ring needs 3 to 1 on the page and the aura has no need |
-| Q-7 | A-4 gives the working text the light band. The AgentState moves the band from `color.text` to `color.muted` and back (AgentState Q-8). The guide draws the line in `color.muted` with a band in `color.text` | A: the line is muted and the band is `color.text`, as the guide. B: as the AgentState. Recommended: A, because Small text next to a field is secondary. Both pass 4.5 to 1 |
-| Q-8 | The ground of the box: the guide fills it as a field | See [Field](Field.md) Q-2. One answer for both. The recommended answer is no fill |
+No question is open. The owner answered each one on 2026-12-22 with "accept recommended". One point is not confirmed: the second pulse of A-4 has 2 s, not 3 s, so that it ends at 14% after 5 s.
 
-## Proposed terms
-
-| Term | Group | Definition |
-|---|---|---|
-| Composer | component | The field where the user writes to an agent, with a button to send |
-| working text | anatomy | The line that says what the agent does now, with one pass of a light band |
-| send, stop, attach | anatomy | The 3 buttons of a Composer |
-| composer | behaviour | The logic that sends the text of a Composer and grows its field |
+| ID | Question | Answer | Home |
+|---|---|---|---|
+| Q-1 | How does a Button show an icon alone? | A: the prop `iconAlone` of the [Button](Button.md) | Rules K-1 and L-3 |
+| Q-2 | The look of the send button | A: quiet | Rule A-5 |
+| Q-3 | How does the user stop the agent? | B: Stop is a second button next to Send | Rule A-5 |
+| Q-4 | The height of a long message | A: 5 lines, then it scrolls | Rule A-5 |
+| Q-5 | The values of the aura | A: tokens, with the times of A-4 and the size and the blur of the guide | Rule A-4 |
+| Q-6 | The aura and the focus ring at the same time | A: the ring is outside the aura and always shows | Rule A-4 |
+| Q-7 | The light band of the working text | A: muted, with a band in `color.text` | Rule A-4 |
+| Q-8 | The ground of the box | No fill, as [Field](Field.md) Q-2 | Rule A-5 |

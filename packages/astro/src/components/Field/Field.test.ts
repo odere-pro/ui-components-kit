@@ -24,7 +24,9 @@ describe('Field renders a label, a native control and the text under it', () => 
     expect(control).toContain('type="text"');
     expect(control).toContain('name="agent"');
     expect(control).toContain('value="agent-2"');
-    expect(html).toContain(`<label for="${idOf(html, 'control')}">Agent name</label>`);
+    expect(html).toContain(
+      `<label data-part="label" for="${idOf(html, 'control')}">Agent name</label>`,
+    );
     expect(control).toContain(`aria-describedby="${idOf(html, 'help')}"`);
     expect(control).not.toContain('aria-invalid');
     expect(html).not.toContain('data-part="message"');

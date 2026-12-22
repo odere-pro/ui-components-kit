@@ -70,6 +70,22 @@ describe('W23-2 Frame renders the 3 slots in native landmarks', () => {
     expect(tags.find((tag) => tag.startsWith('<main'))).toContain('id="main"');
   });
 
+  it('S-1 puts the header slot first in the main, above the content', async () => {
+    const { html } = await render(frame.fixtures.leftOnly, {
+      left: slots.left,
+      header: '<header><h1>Orders</h1></header>',
+      default: slots.default,
+    });
+    expect(html).toMatch(
+      /<main id="main" tabindex="-1">\s*<header><h1>Orders<\/h1><\/header>\s*<div data-slot="content">\s*<p>The first paragraph of the page\.<\/p>\s*<\/div>\s*<\/main>/,
+    );
+  });
+
+  it('S-1 writes no content box when the header slot has no content', async () => {
+    const { html } = await render(frame.fixtures.default, { ...slots, header: ' \n ' });
+    expect(html).not.toContain('data-slot="content"');
+  });
+
   it('writes no style attribute and no inline handler', async () => {
     const { right, ...one } = slots;
     for (const fixture of Object.values(frame.fixtures)) {

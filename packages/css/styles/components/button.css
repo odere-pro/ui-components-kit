@@ -6,6 +6,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--ui-space-3);
+    max-inline-size: 100%;
     min-block-size: var(--ui-height-control);
     margin: 0;
     padding-block: 0;
@@ -27,6 +28,11 @@
     transition-property: background-color, color, filter;
     transition-duration: var(--ui-duration-hover);
     transition-timing-function: var(--ui-easing-hover);
+  }
+
+  .ui-button > :is([data-part='label'], [data-ui-copy-label]) {
+    min-inline-size: 0;
+    overflow-wrap: break-word;
   }
 
   .ui-button > svg {

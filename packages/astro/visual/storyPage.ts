@@ -28,4 +28,6 @@ export const fitPage = async (width: number, fluid: boolean, padding: number) =>
   const fullWidth = overflows ? root.scrollWidth + padding + width - root.clientWidth : width;
   await setViewport(fullWidth, MIN_HEIGHT);
   await setViewport(fullWidth, Math.max(MIN_HEIGHT, root.scrollHeight));
+  window.dispatchEvent(new Event('resize'));
+  await nextFrame();
 };

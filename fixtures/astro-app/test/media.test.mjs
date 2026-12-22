@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { browserName, openBrowser, openPage } from './site.mjs';
 import {
   addMediaTools,
+  openLayers,
   pixelOf,
   problemsOf,
   pseudoRules,
@@ -10,7 +11,7 @@ import {
   settings,
   uncovered,
 } from './media.mjs';
-import { pixels, rows } from './media-rows.mjs';
+import { kept, pixels, rows } from './media-rows.mjs';
 
 const unsupported = { webkit: { 'forced-colors': 'WebKit has no forced colours' } };
 
@@ -23,6 +24,7 @@ after(() => browser.close());
 const pageWith = async (setting) => {
   const page = await openPage(browser, '/media/', setting);
   await addMediaTools(page);
+  if (!setting?.forcedColors) await openLayers(page);
   return page;
 };
 
@@ -62,6 +64,17 @@ for (const [name, setting] of Object.entries(settings))
       }
     });
   });
+
+for (const name of ['print', 'forced-colors'])
+  test(
+    `A-6 a swatch keeps its colour in the real ${name} setting`,
+    { skip: unsupported[browserName]?.[name] },
+    async () => {
+      const page = await pageWith(settings[name]);
+      assert.deepEqual(await problemsOf(page, kept), []);
+      await page.context().close();
+    },
+  );
 
 test('M-18 a Button with the focus has readable text and a ring in forced colours', async () => {
   const page = await openPage(browser, '/media/', { forcedColors: 'active' });

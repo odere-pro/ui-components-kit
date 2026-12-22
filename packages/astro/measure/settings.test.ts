@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { stopMotion } from './looks.ts';
+import { setWidth, stopMotion } from './looks.ts';
 import { storyIds } from './site.ts';
 import { startStorybook } from './storybook.ts';
 
@@ -10,13 +10,18 @@ const lines = (findings: { fault: string; element: string; detail: string }[]) =
 ];
 
 const freeTexts = {
+  'components-appnav--default': '.ui-app-nav > ul span',
+  'components-button--default': '.ui-button',
   'components-callout--default': '.ui-callout',
-  'components-filterbar--default': '.ui-filter-bar > [role="status"]',
+  'components-filterbar--default': '.ui-filter-bar',
   'components-kicker--default': '.ui-kicker',
   'components-lead--default': '.ui-lead',
   'components-legend--default': '.ui-legend',
   'components-link--default': '.ui-link',
-  'components-progressbar--default': '.ui-progress-bar > label',
+  'components-modeswitch--default': '.ui-mode-switch > button',
+  'components-pagetitle--default': '.ui-page-title > .ui-lead',
+  'components-pagetitle--no-lead': '.ui-page-title > h1',
+  'components-progressbar--default': '.ui-progress-bar',
   'components-toc--default': '.ui-toc',
   'agent-parts-reviewpanel--default': '.ui-review-panel > ul code',
 };
@@ -41,8 +46,9 @@ describe.for(['light', 'dark'] as const)('forced colours, %s', (colorScheme) => 
 
 describe('a word of 53 letters at 320 px', () => {
   it.concurrent.for(Object.entries(freeTexts))('%s keeps it in its box', async ([id, part]) => {
-    const { page, open } = await storybook.newPage({ viewport: { width: 320, height: 900 } });
+    const { page, open } = await storybook.newPage();
     await open(id);
+    await setWidth(page, 320);
     await stopMotion(page);
     const findings = await page.evaluate(
       ([word, selector]) => window.measures.fitWord(word, selector),

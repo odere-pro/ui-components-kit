@@ -94,18 +94,18 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [TaskCard](TaskCard.md) | component | 3 |
 | [ToolCallCard](ToolCallCard.md) | component | 3 |
 | [WorkSummary](WorkSummary.md) | component | 3 |
-| [PageTitle](PageTitle.md) | component | 4, draft |
-| [Dialog](Dialog.md) | component | 4, draft |
-| [LineChart](LineChart.md) | component | 4, draft |
+| [PageTitle](PageTitle.md) | component | 4 |
+| [Dialog](Dialog.md) | component | 4 |
+| [LineChart](LineChart.md) | component | 4 |
 | [Field](Field.md) | component | 4 |
-| [EmptyState](EmptyState.md) | component | 4, draft |
-| [Menu](Menu.md) | component | 4, draft |
-| [AppNav](AppNav.md) | component | 4, draft |
-| [Composer](Composer.md) | component | 4, draft |
-| [Toast](Toast.md) | component | 4, draft |
-| [Card](Card.md) | component | 4, draft |
-| [ErrorNote](ErrorNote.md) | component | 4, draft |
-| [AgentLine](AgentLine.md) | component | 4, draft |
+| [EmptyState](EmptyState.md) | component | 4 |
+| [Menu](Menu.md) | component | 4 |
+| [AppNav](AppNav.md) | component | 4 |
+| [Composer](Composer.md) | component | 4 |
+| [Toast](Toast.md) | component | 4 |
+| [Card](Card.md) | component | 4 |
+| [ErrorNote](ErrorNote.md) | component | 4 |
+| [AgentLine](AgentLine.md) | component | 4 |
 | [ChatBubble](ChatBubble.md) | component | 4 |
 | [Checkbox](Checkbox.md) | component | 4 |
 
@@ -128,6 +128,7 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 | `color.surface` | C-1: surface, C-2: card | The ground of a card or a panel |
 | `color.side` | C-1, C-2: side | The ground of the side column |
 | `color.mesh-spot` | C-1, C-2: mesh spot | The contrast reference for text on the mesh. Not a fill |
+| `color.mesh.ink`, `color.mesh.ink-soft`, `color.mesh.seal` | S-2, C-9 | The 3 fields of the mesh behind a page title |
 | `color.text` | C-1, C-2: text | Text and headings |
 | `color.muted` | C-1, C-2: muted | Secondary text, labels, the lead |
 | `color.line` | L-4: line | Dividers, table rows, the edge of a code block. Decoration only |
@@ -174,7 +175,7 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 |---|---|---|
 | `font.sans` | T-1 | All text |
 | `font.mono` | T-1 | Code only: file names, commands, diffs |
-| `type.display.*`, `type.h1.*`, `type.h2.*`, `type.h3.*`, `type.h4.*`, `type.figure.*`, `type.lead.*`, `type.body.*`, `type.small.*`, `type.label.*`, `type.button.*`, `type.code.*` | T-2 | One type role: `size`, `line-height`, `weight` and `letter-spacing`. The CSS variables are `--ui-type-<role>-*` |
+| `type.display.*`, `type.title.*`, `type.h1.*`, `type.h2.*`, `type.h3.*`, `type.h4.*`, `type.figure.*`, `type.lead.*`, `type.body.*`, `type.small.*`, `type.label.*`, `type.button.*`, `type.code.*` | T-2 | One type role: `size`, `line-height`, `weight` and `letter-spacing`. The CSS variables are `--ui-type-<role>-*` |
 | `duration.hover`, `easing.hover` | M-3 | 150 ms, the fade of a fill |
 | `duration.enter`, `easing.enter` | M-3 | 200 ms, new content rises 10 px |
 | `duration.menu`, `easing.menu` | M-3 | 450 ms, a menu or a popover opens |

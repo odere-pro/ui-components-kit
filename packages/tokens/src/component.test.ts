@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { flattenSet, read, section, tableRows } from './testing/rules.js';
+import { flattenSet, read, resolve, section, tableRows } from './testing/rules.js';
 
 type Token = { $type: string; $value: unknown };
 
@@ -161,4 +161,10 @@ test('T-2b text and muted icons stay readable on each quiet fill, on each ground
     }
   }
   assert.equal(count, modes.length * 3 * 3 * 2);
+});
+
+test('K-8 the least width of the Dialog is the value of the rule', () => {
+  const least = /\| Width \|[^\n]*?(\d+) px \(`width\.dialog`\) or more/.exec(components);
+  assert.ok(least, 'K-8 gives no least width');
+  assert.equal(resolve('width.dialog').$value, `${String(least[1])}px`);
 });

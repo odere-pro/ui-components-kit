@@ -1,8 +1,9 @@
 ---
 import ChangePreview from '../../components/ChangePreview/ChangePreview.astro';
 import ChatBubble from '../../components/ChatBubble/ChatBubble.astro';
+import Composer from '../../components/Composer/Composer.astro';
 import ProvenanceBadge from '../../components/ProvenanceBadge/ProvenanceBadge.astro';
-import Missing from '../Missing.astro';
+import VisuallyHidden from '../../components/VisuallyHidden/VisuallyHidden.astro';
 import { change } from './screens-data.ts';
 
 interface Props {
@@ -28,13 +29,18 @@ const id = (name: string) => `${prefix}-${name}-${mode}`;
         </p>
       </div>
     </div>
-    <div class="guide-screen-turn" data-start>
-      <Missing part="working text" specimen={id('working-text')} />
-      <Missing part="composer with the agent aura" specimen={id('composer')} />
-    </div>
+    <Composer
+      label="Reply to the agent"
+      placeholder="Reply to the agent"
+      sendLabel="Send"
+      stopLabel="Stop the agent"
+      attachLabel="Attach a file"
+      working="agent-2 is writing a reply"
+      data-specimen={id('composer')}
+    />
   </div>
   <div>
+    <h2 class="guide-screen-heading"><VisuallyHidden text="The change" /></h2>
     <ChangePreview {...change} data-specimen={id('change-preview')} />
-    <Missing part="state line of a change" specimen={id('change-state')} />
   </div>
 </div>

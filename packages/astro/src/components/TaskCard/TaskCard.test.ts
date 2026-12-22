@@ -38,7 +38,7 @@ describe('W24-TC-2 the parts come in the order of A-5, the order of the look', (
   it('writes the state and the age, then the title, then the facts, then the button', async () => {
     const html = await render(fixtures.default);
     expect(html).toMatch(
-      /<article[^>]*><header><span class="ui-agent-state" data-state="working">[\s\S]*<\/span> <span><span class="ui-visually-hidden">Age <\/span>4 min<\/span><\/header><h3[^>]*>[^<]*<\/h3><dl>[\s\S]*<\/dl><button[^>]*>[\s\S]*Open the review<\/button><\/article>/,
+      /<article[^>]*><header><span class="ui-agent-state" data-state="working">[\s\S]*<\/span> <span><span class="ui-visually-hidden">Age <\/span>4 min<\/span><\/header><h3[^>]*>[^<]*<\/h3><dl>[\s\S]*<\/dl><button[^>]*>[\s\S]*<span data-part="label">Open the review<\/span><\/button><\/article>/,
     );
   });
 
@@ -101,7 +101,9 @@ describe('W24-TC-4 the review button is quiet, hidden until bound, and names its
     expect(button).not.toContain('data-seal');
     expect(attr(button, 'aria-describedby')).toBe(attr(heading, 'id'));
     expect(all(html, /<button([^>]*)>/g)).toHaveLength(1);
-    expect(html).toContain(`${chevronRight16}Open the review</button>`);
+    expect(html).toContain(
+      `${chevronRight16}<span data-part="label">Open the review</span></button>`,
+    );
   });
 });
 

@@ -1,6 +1,7 @@
 @layer reset, tokens, base, components;
 
 @layer components {
+  .ui-card,
   .ui-change-preview,
   .ui-review-panel,
   .ui-task-card {
@@ -15,6 +16,7 @@
     font-family: var(--ui-font-sans);
   }
 
+  [data-mode='print'] .ui-card,
   [data-mode='print'] .ui-change-preview,
   [data-mode='print'] .ui-review-panel,
   [data-mode='print'] .ui-task-card {
@@ -23,6 +25,7 @@
   }
 
   @media print {
+    .ui-card,
     .ui-change-preview,
     .ui-review-panel,
     .ui-task-card {

@@ -1,0 +1,44 @@
+---
+import '@odere-pro/css/components/button.css';
+import '@odere-pro/css/components/error-note.css';
+import { errorNoteProblems, partId, rootAttributes, type ErrorNoteProps } from '@odere-pro/core';
+import { errorCircle20 } from '@odere-pro/icons';
+import Button from '../Button/Button.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = ErrorNoteProps & Omit<HTMLAttributes<'div'>, keyof ErrorNoteProps>;
+
+const problems = errorNoteProblems(Astro.props);
+if (problems.length > 0) throw new Error(`ErrorNote: ${problems.join('; ')}`);
+
+const { errorLabel, message, detail, buttonLabel, ...attributes } = Astro.props;
+const messageId = partId('error-note', 'message');
+const root = rootAttributes(
+  { class: 'ui-error-note', 'data-part': 'root', 'data-ui-error-note': '' },
+  attributes,
+);
+---
+
+<div {...root}>
+  <div data-part="body">
+    <span data-part="icon" aria-hidden="true"><Fragment set:html={errorCircle20} /></span>
+    <p id={messageId} data-part="message">
+      <strong data-part="word">{errorLabel}</strong>{' '}{message}
+    </p>
+    {detail !== undefined && <p data-part="detail">{detail}</p>}
+    {buttonLabel !== undefined && <Button
+      label={buttonLabel}
+      value="retry"
+      describedBy={messageId}
+      hidden
+      ><slot name="buttonIcon"
+    /></Button>}
+  </div>
+</div>
+
+<script>
+  import { errorRetry } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => errorRetry.bindErrorNotes(document));
+</script>

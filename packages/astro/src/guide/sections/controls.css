@@ -12,13 +12,21 @@
   min-inline-size: 0;
 }
 
-.guide-control-row {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--ui-space-3);
+.guide-control-column > .ui-menu > .ui-button {
+  display: none;
 }
 
-.guide-control-ground {
-  padding: var(--ui-space-3);
-  background: var(--ui-color-surface);
+.guide-control-column > .ui-menu > [role='menu'] {
+  position: static;
+  display: block;
+}
+
+.guide-control-column > .ui-toast,
+.guide-control-column > .ui-dialog {
+  position: static;
+}
+
+.guide-control-column > .ui-dialog {
+  inline-size: auto;
+  margin: 0;
 }

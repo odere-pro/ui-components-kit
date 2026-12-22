@@ -71,16 +71,24 @@ describe('the pattern document page', () => {
       for (const index of [...order, ...order.toReversed()]) {
         const control = controls.nth(index);
         await control.focus();
-        const space = await control.evaluate((element) => {
-          const { outlineOffset, outlineWidth, outlineStyle } = getComputedStyle(element);
-          const ring = parseFloat(outlineOffset) + parseFloat(outlineWidth);
-          const own = element.getBoundingClientRect();
-          const bar = element.closest('[data-slot]').getBoundingClientRect();
-          return {
-            drawn: outlineStyle === 'solid',
-            top: own.top - ring - bar.top,
-            bottom: bar.bottom - own.bottom - ring,
+        const space = await control.evaluate(async (element) => {
+          const measure = () => {
+            const { outlineOffset, outlineWidth, outlineStyle } = getComputedStyle(element);
+            const ring = parseFloat(outlineOffset) + parseFloat(outlineWidth);
+            const own = element.getBoundingClientRect();
+            const bar = element.closest('[data-slot]').getBoundingClientRect();
+            return {
+              drawn: outlineStyle === 'solid',
+              top: own.top - ring - bar.top,
+              bottom: bar.bottom - own.bottom - ring,
+            };
           };
+          let now = measure();
+          for (let frame = 0; frame < 60 && (now.top < 0 || now.bottom < 0); frame += 1) {
+            await new Promise(requestAnimationFrame);
+            now = measure();
+          }
+          return now;
         });
         assert.ok(space.drawn, `control ${index} has a ring`);
         assert.ok(space.top >= 0 && space.bottom >= 0, `${index}: ${JSON.stringify(space)}`);

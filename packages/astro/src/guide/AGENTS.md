@@ -18,6 +18,7 @@ A page made only from the public props and the tokens shows what the library can
 - The text, the swatches and the rulers of the page itself are plain markup with tokens. If a colour or a font has no token, keep the difference. The width of a column of the page itself can be a literal, because it hides no difference of the library.
 - A part that the library does not have is `Missing`. It shows the name of the part.
 - A card in the dark or the light mode is `Card`, with `data-mode`.
+- A screen has one seal button, the main button of its `ChangePreview` (C-3). So New run is quiet, and the guide draws it in the seal.
 - Do not change a page to hide a difference of a component. The difference is the result of the test.
 
 ### Specimens
@@ -46,4 +47,5 @@ A specimen is 1 thing to compare. The folder `specimens/` has 1 list for each se
 | `Missing.astro` | The place of a part that the library does not have |
 | `guide.css` | The page style that the sections share |
 | `play.ts` | The check of each story |
+| `screens.test.ts` | The count of the seal buttons on each screen (C-3) |
 | `TODO.md` | The open items |

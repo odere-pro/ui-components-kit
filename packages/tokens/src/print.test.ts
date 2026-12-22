@@ -38,7 +38,8 @@ test('T-15 each print token has the value of its row in C-8', () => {
   }
   const colours = printPaths.filter(
     (path) =>
-      !['color.chart-context', 'color.scrim'].includes(path) && !path.startsWith('color.series.'),
+      !['color.chart-context', 'color.scrim'].includes(path) &&
+      !/^color\.(series|mesh)\./.test(path),
   );
   assert.deepEqual(covered.sort(), colours.sort());
 });
@@ -109,7 +110,12 @@ test('T-15 in print the line and the state marks have no pair, and the word is t
     const word = printPairs.filter((pair) => pair.bg === `color.agent.${state}-wash`);
     assert.deepEqual(
       word.map((pair) => [pair.fg, pair.need]),
-      [['color.text', 4.5]],
+      state === 'error' || state === 'done'
+        ? [
+            ['color.text', 4.5],
+            ['color.muted', 3],
+          ]
+        : [['color.text', 4.5]],
       state,
     );
   }

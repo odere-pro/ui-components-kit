@@ -44,6 +44,10 @@
     gap: var(--ui-space-3);
   }
 
+  .ui-inline-diff [data-ui-pending]:not([hidden]) {
+    gap: var(--ui-space-2);
+  }
+
   .ui-inline-diff > [data-ui-foot] {
     border-block-start: var(--ui-border-width) solid var(--ui-color-line);
     padding-block-start: var(--ui-space-4);

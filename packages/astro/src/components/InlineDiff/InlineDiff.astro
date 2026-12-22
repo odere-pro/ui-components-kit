@@ -10,6 +10,7 @@ import {
 } from '@odere-pro/core';
 import { checkmark16, dismiss16 } from '@odere-pro/icons';
 import Button from '../Button/Button.astro';
+import DiffCode from '../../diff/DiffCode.astro';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = InlineDiffProps & Omit<HTMLAttributes<'div'>, keyof InlineDiffProps>;
@@ -76,7 +77,7 @@ const root = rootAttributes(
         {hunk.lines.map((line) => <li data-change={line.change}>
           <span aria-hidden="true">{signs[line.change]}</span>
           {line.change !== 'same' && <span class="ui-visually-hidden">{spoken[line.change]}</span>}
-          <code>{line.text}</code>
+          <DiffCode text={line.text} />
         </li>)}
       </ol>
     </div>;

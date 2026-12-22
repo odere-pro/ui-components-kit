@@ -69,3 +69,24 @@ test('JS-1 a line above a part takes no space when it has nothing to show, also 
   );
   assert.ok(hunk?.declarations.every((line) => !line.startsWith('gap')));
 });
+
+test('A-6 a swatch is a square of 13 px with an edge, 5 px from its value, in print and forced colours too', () => {
+  for (const [name, list] of Object.entries(lists)) {
+    for (const declaration of [
+      'inline-size: var(--ui-space-4)',
+      'block-size: var(--ui-space-4)',
+      'margin-inline-end: var(--ui-space-2)',
+      'border: var(--ui-border-width) solid var(--ui-color-muted)',
+      'forced-color-adjust: none',
+      'print-color-adjust: exact',
+    ])
+      assert.ok(has(name, `${list} [data-ui-swatch]`, declaration), `${name} ${declaration}`);
+    assert.ok(has(name, `${list} [data-ui-colour]`, 'white-space: nowrap'), name);
+  }
+});
+
+test('A-5 the 2 quiet buttons of a part are 5 px apart', () => {
+  assert.ok(
+    has('inline-diff', '.ui-inline-diff [data-ui-pending]:not([hidden])', 'gap: var(--ui-space-2)'),
+  );
+});

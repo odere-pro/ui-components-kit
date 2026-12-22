@@ -4,6 +4,12 @@ export const settings = {
   'reduced-motion': { reducedMotion: 'reduce' },
 };
 
+export const openLayers = (page) =>
+  page.evaluate(() => {
+    document.querySelector('.ui-menu > [role="menu"]').showPopover();
+    document.querySelector('.ui-dialog').showModal();
+  });
+
 export const problemsOf = (page, rows) => page.evaluate((list) => window.mediaProblems(list), rows);
 
 export const uncovered = (page, rows) =>
@@ -83,7 +89,7 @@ export const addMediaTools = (page) =>
       return color;
     };
     const check = ([selector, property, wanted, state]) => {
-      const value = wanted.replace(/\b(?:Canvas|Highlight|LinkText)\w*/g, systemColour);
+      const value = wanted.replace(/\b(?:Canvas|Highlight|GrayText|LinkText)\w*/g, systemColour);
       const elements = [...document.querySelectorAll(selector)];
       const found = elements.map((element) => {
         if (state === 'focus') element.focus();

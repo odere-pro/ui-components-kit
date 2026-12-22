@@ -27,17 +27,17 @@ A story test checks the values that its author thought of. An image test needs a
 | `settings.test.ts` | Opens each story in forced colours. Puts a word of 53 letters in the free texts at 320 px. Sets the focus on a current Link                             | A text that the forced colours hide, a word that leaves its box, a line that bends |
 | `measures.test.ts` | Plants 1 fault of each sort in a page                                                                                                                   | A measure that does not find its fault                                             |
 
-| Fault                                                                      | Limit                                                                                              |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| The page scrolls sideways                                                  | 0 px                                                                                               |
-| Text is cut, or spills out of its box                                      | 1 px at the side. At the top and the bottom, the free space of the line and 2 px                   |
-| Texts are over each other                                                  | 2 px wide and 40% of the height                                                                    |
-| The contrast is too low                                                    | 4.5:1, or 3:1 for large text (WCAG 1.4.3). A disabled part and its label do not count              |
-| A control is too small                                                     | 24 px (WCAG 2.5.8). A Link in a sentence does not count. The target of a check box is its `label`  |
-| An icon has no size or is empty, an image did not load, a part has no size | 4 px for an icon, 1 px for a part. An icon is an `svg` with a `viewBox`: a bar of a chart has none |
-| A font did not load, a variable has no value                               | None                                                                                               |
-| The story shows nothing                                                    | `stories.test.ts` names the stories that are empty by design                                       |
-| The axe check of the story fails                                           | None. Storybook writes this result to its channel only                                             |
+| Fault                                                                      | Limit                                                                                                                      |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| The page scrolls sideways                                                  | 0 px                                                                                                                       |
+| Text is cut, or spills out of its box                                      | 1 px at the side. At the top and the bottom, the free space of the line and 2 px                                           |
+| Texts are over each other                                                  | 2 px wide and 40% of the height                                                                                            |
+| The contrast is too low                                                    | 4.5:1, or 3:1 for large text (WCAG 1.4.3). A disabled part, also with `aria-disabled`, and its label do not count          |
+| A control is too small                                                     | 24 px (WCAG 2.5.8). A Link in a sentence does not count. The target of a check box is its `label`                          |
+| An icon has no size or is empty, an image did not load, a part has no size | 4 px for an icon, 1 px for a part. An icon is an outer `svg` with a `viewBox`: a bar and the line of a chart are not icons |
+| A font did not load, a variable has no value                               | None                                                                                                                       |
+| The story shows nothing                                                    | `stories.test.ts` names the stories that are empty by design                                                               |
+| The axe check of the story fails                                           | None. Storybook writes this result to its channel only                                                                     |
 
 ## Files
 
@@ -57,6 +57,5 @@ A story test checks the values that its author thought of. An image test needs a
 - The forced colours measure reads texts only. It does not see a border, a focus ring or an icon.
 - The text of a pseudo-element, a placeholder and the value of a field are not read.
 - The contrast uses the ground of the parents of a text. A part behind the text that is not a parent does not count.
-- A text in a box with its own scroll, such as a wide Table, does not count as cut. A text that ends with "…" in a closed `details` does not count too, because the open entry shows all of it.
+- A text in a box with its own scroll, such as a wide Table, does not count as cut. A text that ends with "…" in a closed `details` does not count too, because the open entry shows all of it. The same is true for a text with `aria-hidden` when a part next to it holds the full text, such as the page name of the AppNav.
 - The check does not judge the look. The image test does.
-- A Button label with 1 word of more than about 36 letters is wider than a page of 320 px. `TODO.md` of the package holds this item, so the word test does not include the Button.

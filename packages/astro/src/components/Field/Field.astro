@@ -37,11 +37,11 @@ const control = {
   'aria-invalid': message === undefined ? undefined : ('true' as const),
   'aria-describedby': described === '' ? undefined : described,
 };
-const root = rootAttributes({ class: 'ui-field' }, attributes);
+const root = rootAttributes({ class: 'ui-field', 'data-part': 'root' }, attributes);
 ---
 
 <div {...root}>
-  <label for={controlId}>{label}</label>
+  <label data-part="label" for={controlId}>{label}</label>
   <div data-part="box">
     {options === undefined ? (
       <input {...control} type={type} value={value} />

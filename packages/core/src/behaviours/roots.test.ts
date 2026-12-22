@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { bindInlineDiff, bindInlineDiffs } from './diff-decisions.ts';
+import { bindEmptyState, bindEmptyStates } from './empty-start.ts';
+import { bindErrorNote, bindErrorNotes } from './error-retry.ts';
 import { bindChangePreview, bindChangePreviews } from './preview-decisions.ts';
 import { bindReviewPanel, bindReviewPanels } from './review-flow.ts';
 import { bindSummaries, bindSummary } from './summary.ts';
@@ -58,6 +60,23 @@ const cases: Record<string, Case> = {
     all: bindTaskCards,
     button: '[data-value="review"]',
     event: 'review',
+  },
+  EmptyState: {
+    html: '<div data-ui-empty-state><button data-value="start" hidden>Start</button></div>',
+    root: '[data-ui-empty-state]',
+    one: bindEmptyState,
+    all: bindEmptyStates,
+    button: '[data-value="start"]',
+    event: 'start',
+  },
+  ErrorNote: {
+    html: `<div data-ui-error-note><div data-part="body">
+      <button data-value="retry" hidden>Again</button></div></div>`,
+    root: '[data-ui-error-note]',
+    one: bindErrorNote,
+    all: bindErrorNotes,
+    button: '[data-value="retry"]',
+    event: 'retry',
   },
   WorkSummary: {
     html: '<button data-ui-summary aria-expanded="false">Steps</button>',

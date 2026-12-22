@@ -1,0 +1,100 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-dialog {
+    max-block-size: calc(100% - var(--ui-space-5) * 2);
+    padding: calc(var(--ui-space-6) - var(--ui-border-width));
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: var(--ui-border-width) solid transparent;
+    border-radius: var(--ui-radius-dialog);
+    corner-shape: squircle;
+    background: var(--ui-color-surface);
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-body-size);
+    font-weight: var(--ui-type-body-weight);
+    line-height: var(--ui-type-body-line-height);
+    letter-spacing: var(--ui-type-body-letter-spacing);
+    box-shadow: var(--ui-shadow-dialog);
+  }
+
+  .ui-dialog:modal {
+    inline-size: max(
+      var(--ui-width-dialog),
+      (100% - var(--ui-space-7) * 2 - var(--ui-space-5) * 12) / 13 * 5 + var(--ui-space-5) * 4
+    );
+    max-inline-size: none;
+    animation: ui-dialog-enter var(--ui-duration-enter) var(--ui-easing-enter);
+  }
+
+  .ui-dialog::backdrop {
+    background: var(--ui-color-scrim);
+  }
+
+  .ui-dialog > [data-part='title'] {
+    margin: 0;
+    font-size: var(--ui-type-h3-size);
+    font-weight: var(--ui-type-h3-weight);
+    line-height: var(--ui-type-h3-line-height);
+    letter-spacing: var(--ui-type-h3-letter-spacing);
+    overflow-wrap: anywhere;
+  }
+
+  .ui-dialog > [data-part='text'] {
+    max-inline-size: var(--ui-width-measure);
+    margin: 0;
+    margin-block-start: var(--ui-space-4);
+    overflow-wrap: anywhere;
+  }
+
+  .ui-dialog > [data-part='content'] {
+    display: grid;
+    gap: var(--ui-space-5);
+    min-inline-size: 0;
+    margin-block-start: var(--ui-space-5);
+  }
+
+  .ui-dialog > [data-part='content'] > :is(.ui-badge, .ui-agent-state, .ui-provenance-badge) {
+    justify-self: start;
+  }
+
+  .ui-dialog > [data-part='actions'] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--ui-space-3);
+    margin-block-start: var(--ui-space-5);
+  }
+
+  @keyframes ui-dialog-enter {
+    from {
+      opacity: 0;
+      translate: 0 var(--ui-distance-enter);
+    }
+  }
+
+  @media (width < 880px) {
+    .ui-dialog:modal {
+      inline-size: calc(100% - var(--ui-space-5) * 2);
+    }
+  }
+
+  @media screen {
+    :root:has(.ui-dialog:modal) {
+      overflow: hidden;
+    }
+  }
+
+  @media print {
+    .ui-dialog {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-dialog:modal {
+      animation: none;
+    }
+  }
+}

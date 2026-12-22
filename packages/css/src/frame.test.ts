@@ -19,15 +19,23 @@ test('L-2 no gutter is between a side column and the content', () => {
 
 test('S-1 the side ground is behind each side column, over each row of the Frame', () => {
   for (const [side, columns] of [
-    ['before', '1 / -1 / span 3'],
-    ['after', '11 / -1 / -1'],
+    ['.ui-frame::before', '1 / -1 / span 3'],
+    [".ui-frame:has(> [data-slot='right'])::after", '11 / -1 / -1'],
   ] as const) {
-    const [ground = ''] = css.split(`::${side} {`).slice(1);
+    const [ground = ''] = css.split(`${side} {`).slice(1);
     const rule = ground.slice(0, ground.indexOf('}'));
     assert.ok(rule.includes(`grid-area: 1 / ${columns};`), side);
     assert.ok(rule.includes('align-self: stretch;'), side);
     assert.ok(rule.includes('background: var(--ui-color-side);'), side);
   }
+});
+
+test('L-4 a header does not cover the focus ring of the main slot', () => {
+  const main = ".ui-frame > main:has(> [data-slot='content']):focus-visible";
+  assert.ok(declarationsOf(css, main).includes('outline: none'));
+  const ring = declarationsOf(css, `${main}::after`);
+  assert.ok(ring.includes('outline: var(--ui-focus-width) solid var(--ui-color-focus)'));
+  assert.ok(ring.includes('pointer-events: none'));
 });
 
 test('M-4 the space of the scrollbar stays reserved, also in the top bar', () => {

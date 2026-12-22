@@ -61,7 +61,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 - The token package gives the 4 parts of the type role as `type.lead.*`, and the CSS variables `--ui-type-lead-*`.
 - The global style gives greyscale smoothing to all text, the Lead included (T-2).
-- The gap above the Lead is 21 px, `space.5` (L-1: "a heading sits 21 px above its text"). The Part layout and the app screen set it. The Lead has no outer margin (Q-1).
+- The gap above the Lead is 21 px, `space.5` (L-1: "a heading sits 21 px above its text"). The Part layout sets it. On an app screen, the [PageTitle](PageTitle.md) sets 13 px, and 8 px on a phone (S-1, S-5). The Lead has no outer margin (Q-1).
 - The width of 880 px is the top bar step of the Frame. It is a number in the style, because a container query cannot read a variable (Frame Q-12).
 - The Lead sits on the page, the surface and the mesh, not in the side column (Q-3).
 - The Lead sets its own largest width with `width.measure`. A Lead in a narrower parent takes the width of the parent.
@@ -71,7 +71,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | The native element is `p`. The Lead adds no ARIA attribute and no role. It is not focusable. A screen reader reads it as a paragraph after the heading. The text reflows at 320 CSS px with no horizontal scroll, because it wraps inside `width.measure` |
-| DS-2 | The pairs are `color.muted` on `color.page`, on `color.surface` and on the mesh, where `color.mesh-spot` is the contrast reference. Light: muted on page 6.09:1, muted on surface 5.62:1, lead on the darkest spot of the mesh 3.97:1. Dark: muted on page 5.54:1, muted on surface 5.10:1, lead on the brightest spot of the mesh 3.75:1 (C-5). The page and the surface pairs pass 4.5:1 for text. The mesh pairs pass only as large text, 3:1. The Lead is 26 px on a wide screen, so it is large text, 24 px or more (C-6). On a phone it is 16 px, so on the mesh it has `color.text`: 11.52:1 light and 11.12:1 dark (Q-4). C-5 has no pair for muted on the side ground in either mode: see Q-3 |
+| DS-2 | The pairs are `color.muted` on `color.page`, on `color.surface` and on the mesh, where `color.mesh-spot` is the contrast reference. Light: muted on page 6.09:1, muted on surface 5.62:1, lead on the darkest spot of the mesh 3.97:1. Dark: muted on page 5.54:1, muted on surface 5.10:1, lead on the brightest spot of the mesh 3.75:1 (C-5). The page and the surface pairs pass 4.5:1 for text. The mesh pairs pass only as large text, 3:1. The Lead is 26 px on a wide screen, so it is large text, 24 px or more (C-6). On a phone it is 16 px, so on the mesh it has `color.text`: 11.52:1 light and 11.12:1 dark (Q-4). In the classic theme, the lead on the mesh spot has 4.43:1 light and 3.07:1 dark (C-9). C-5 has no pair for muted on the side ground in either mode: see Q-3 |
 | DS-3 | The style reads only `--ui-color-muted`, `--ui-color-text`, the `--ui-type-lead-*` and `--ui-type-body-*` variables, `--ui-font-sans` and `--ui-width-measure`. It holds no raw colour, size or font value |
 | DS-4 | The spec uses only approved terms. The fixture names keep the names of the import source, so a story has the same id in each library |
 | DS-5 | Not a control. The Lead takes no focus, so it shows no focus ring |

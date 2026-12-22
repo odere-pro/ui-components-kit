@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { countProblems, elementIdProblems, emptyText, numberProblems } from './problems.ts';
+import {
+  countProblems,
+  elementIdProblems,
+  emptyText,
+  headingLevelProblems,
+  numberProblems,
+} from './problems.ts';
 
 describe('W21-8 emptyText names each text prop that is empty', () => {
   it('gives one problem for each listed key that is empty or white space', () => {
@@ -57,5 +63,17 @@ describe('L-3 elementIdProblems names an id that no link can point at', () => {
 
   it('takes an id with no white space and no #', () => {
     expect(elementIdProblems('id', 'set-up')).toEqual([]);
+  });
+});
+
+describe('DS-1 headingLevelProblems takes the levels 2 to 6 of a title', () => {
+  it('takes no level and each level from 2 to 6', () => {
+    for (const level of [undefined, 2, 3, 4, 5, 6]) expect(headingLevelProblems(level)).toEqual([]);
+  });
+
+  it.each([1, 7, 2.5, 0, Number.NaN])('refuses the level %s', (level) => {
+    expect(headingLevelProblems(level)).toEqual([
+      `level: a title is an h2 to an h6, not an h${level}`,
+    ]);
   });
 });

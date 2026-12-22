@@ -20,7 +20,7 @@ describe('W21-4 Button renders a native button from its props', () => {
     expect(tag).toContain('type="button"');
     expect(tag).toContain('class="ui-button"');
     expect(tag).toContain('data-variant="plain"');
-    expect(html).toMatch(/>Save<\/button>/);
+    expect(html).toMatch(/><span data-part="label">Save<\/span><\/button>/);
   });
 
   it('BT-5 writes aria-describedby only from describedBy', async () => {
@@ -80,7 +80,9 @@ describe('W21-4 Button renders a native button from its props', () => {
   it('puts the icon of the slot before the label', async () => {
     const icon = '<svg aria-hidden="true" width="16" height="16"></svg>';
     const { html } = await render(button.fixtures.default, icon);
-    expect(html).toMatch(/<svg aria-hidden="true"[^>]*><\/svg>\s*Save<\/button>/);
+    expect(html).toMatch(
+      /<svg aria-hidden="true"[^>]*><\/svg>\s*<span data-part="label">Save<\/span><\/button>/,
+    );
   });
 
   it('shows the slot labelContent in place of the label text, after the icon', async () => {
@@ -106,7 +108,7 @@ describe('W21-4 Button renders a native button from its props', () => {
   it('shows the label of an icon alone when the slot has no icon, so no Button is empty', async () => {
     const { html, tag } = await render(button.fixtures.iconAlone);
     expect(tag).not.toContain('data-icon-alone');
-    expect(html).toMatch(/>Send<\/button>/);
+    expect(html).toMatch(/><span data-part="label">Send<\/span><\/button>/);
   });
 
   it('refuses the seal look on a chip and with a pressed value', async () => {

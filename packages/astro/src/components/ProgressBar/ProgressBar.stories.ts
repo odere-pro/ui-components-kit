@@ -224,6 +224,19 @@ export const DottedFull = {
   },
 };
 
+export const LongText = {
+  args: { ...fixtures.full, text: '1 234 567 of 2 345 678 records of the long import' },
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '320px';
+    const track = bar(canvasElement).getBoundingClientRect();
+    const text = valueText(canvasElement).getBoundingClientRect();
+    await expect(track.width).toBe(89);
+    await expect(text.left - track.right).toBe(8);
+    await expect(text.height).toBeGreaterThan(21);
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
+  },
+};
+
 export const DottedLong = {
   args: fixtures.dottedLong,
   tags: ['visual-narrow', 'visual-print'],

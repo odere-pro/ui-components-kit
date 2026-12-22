@@ -47,8 +47,18 @@ const k9OwnerAnswer: readonly Row[] = [
   ['dark: chart context on surface', '#7F7F7F', '#1F1F1F', 4.12, 3],
 ];
 
+const swatchEdges: Row[] = [
+  ['light: edge of a swatch on the error wash', '#5C5C5A', '#E6D4CF', 4.69, 3],
+  ['light: edge of a swatch on the done wash', '#5C5C5A', '#DBE1D6', 5.03, 3],
+  ['dark: edge of a swatch on the error wash', '#8F8F8F', '#3B2624', 4.36, 3],
+  ['dark: edge of a swatch on the done wash', '#8F8F8F', '#2D352C', 3.92, 3],
+];
+
+const isDiffWash = (state: string): boolean => state === 'error' || state === 'done';
+
 const rows: readonly (readonly [string, readonly Row[]])[] = [
   ['C-5', c5],
+  ['A-6', swatchEdges],
   ['C-4', c4],
   ['L-4', l4],
   ['K-9 owner answer 2026-12-22', k9OwnerAnswer],
@@ -247,7 +257,7 @@ describe('the pair table', () => {
         );
         assert.deepEqual(
           word.map((pair) => [pair.fg, pair.need]),
-          [['color.text', 4.5]],
+          [['color.text', 4.5], ...(isDiffWash(state) ? [['color.muted', 3]] : [])],
           state,
         );
         assert.ok(pairsByMode[mode].every((pair) => !paths(pair).includes(`color.agent.${state}`)));

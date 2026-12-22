@@ -7,6 +7,9 @@ const NOTHING = 'the story shows nothing';
 
 const emptyStories = new Set([
   'components-button--hidden',
+  'components-dialog--closes',
+  'components-toast--closes',
+  'components-toast--empty',
   'components-visuallyhidden--default',
   'components-visuallyhidden--long',
   'agent-parts-progresslog--default',

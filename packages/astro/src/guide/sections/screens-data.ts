@@ -1,4 +1,12 @@
-import type { AgentStateName, ChangePreviewProps } from '@odere-pro/core';
+import type { AgentStateName, ChangePreviewProps, ErrorNoteProps } from '@odere-pro/core';
+
+export const appPages = [
+  { label: 'Tasks', href: '#tasks', icon: 'text_bullet_list_ltr' },
+  { label: 'Runs', href: '#runs', icon: 'play', current: true },
+  { label: 'Agents', href: '#agents', icon: 'bot' },
+  { label: 'Docs', href: '#docs', icon: 'document' },
+  { label: 'Settings', href: '#settings', icon: 'settings' },
+];
 
 export const leadText = 'Four agents ran this week. One waits for your review.';
 
@@ -33,6 +41,13 @@ export const sessionStates: Record<string, AgentStateName> = {
   done: 'done',
 };
 
+export const note: ErrorNoteProps = {
+  errorLabel: 'Error.',
+  message: 'The docs move stopped at step 4 of 7.',
+  detail: 'A file with the same name exists. Nothing was written over.',
+  buttonLabel: 'Open the log',
+};
+
 export const change: ChangePreviewProps = {
   title: 'runner.ts: raise the timeout',
   lines: [
@@ -46,4 +61,9 @@ export const change: ChangePreviewProps = {
   rejectedText: 'Rejected',
   removedText: 'Removed',
   addedText: 'Added',
+  agentLine: {
+    label: 'Agent',
+    stateLabels: { 'waiting-for-input': 'waiting for input', done: 'done' },
+    time: '12.4 s',
+  },
 };

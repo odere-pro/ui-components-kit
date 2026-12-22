@@ -60,4 +60,35 @@
   .ui-inline-diff > [data-ui-hunk] > ol > li[data-change='removed'] > code {
     text-decoration-line: line-through;
   }
+
+  .ui-change-preview > ol [data-ui-colour],
+  .ui-inline-diff > [data-ui-hunk] > ol [data-ui-colour] {
+    white-space: nowrap;
+  }
+
+  .ui-change-preview > ol [data-ui-swatch],
+  .ui-inline-diff > [data-ui-hunk] > ol [data-ui-swatch] {
+    box-sizing: border-box;
+    inline-size: var(--ui-space-4);
+    block-size: var(--ui-space-4);
+    margin-inline-end: var(--ui-space-2);
+    border: var(--ui-border-width) solid var(--ui-color-muted);
+    background: var(--ui-color-page);
+    vertical-align: calc((1cap - var(--ui-space-4)) / 2);
+    shape-rendering: crispedges;
+    forced-color-adjust: none;
+    print-color-adjust: exact;
+  }
+
+  .ui-change-preview > ol [data-ui-swatch] > path,
+  .ui-inline-diff > [data-ui-hunk] > ol [data-ui-swatch] > path {
+    fill: var(--ui-color-track);
+  }
+
+  @media (forced-colors: active) {
+    .ui-change-preview > ol [data-ui-swatch],
+    .ui-inline-diff > [data-ui-hunk] > ol [data-ui-swatch] {
+      border-color: CanvasText;
+    }
+  }
 }

@@ -2,9 +2,9 @@
 import './charts.css';
 import BarChart from '../../components/BarChart/BarChart.astro';
 import Kicker from '../../components/Kicker/Kicker.astro';
+import LineChart from '../../components/LineChart/LineChart.astro';
 import Card from '../Card.astro';
 import GuideGroup from '../GuideGroup.astro';
-import Missing from '../Missing.astro';
 
 const modes = ['dark', 'light'] as const;
 const steps = [
@@ -16,6 +16,9 @@ const steps = [
   { label: 'Sat', value: 22 },
   { label: 'Sun', value: 18 },
 ];
+const latency = [12, 14, 13, 17, 16, 19, 18, 22, 21, 24, 23, 27, 26, 25, 29, 31, 30, 34].map(
+  (value, i) => ({ label: `${i + 4} Dec`, value }),
+);
 const texts = { budget: 'Runs of the day', marked: 'peak' };
 ---
 
@@ -40,8 +43,13 @@ const texts = { budget: 'Runs of the day', marked: 'peak' };
             />
           </div>
           <div class="guide-chart">
-            <Kicker text="Median latency, ms × 10" data-specimen={`kicker-line-chart-${mode}`} />
-            <Missing part="line chart" specimen={`line-chart-${mode}`} />
+            <LineChart
+              title="Median latency, ms × 10"
+              unit="ms × 10"
+              texts={{ time: 'Day', value: 'Median latency', current: 'today' }}
+              points={latency}
+              data-specimen={`line-chart-${mode}`}
+            />
           </div>
         </div>
       </Card>)}

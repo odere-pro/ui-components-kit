@@ -1,7 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { bindAppNav } from './app-nav.ts';
 import { bindCopy } from './copy.ts';
+import { bindEmptyState } from './empty-start.ts';
+import { bindErrorNote } from './error-retry.ts';
+import { bindDialog } from './dialog.ts';
 import { bindFilters } from './filters.ts';
 import { bindInlineDiff } from './diff-decisions.ts';
+import { bindMenu } from './menu.ts';
 import { bindModeSwitches, type ModeEnv } from './mode.ts';
 import { bindChangePreview } from './preview-decisions.ts';
 import { watchProgress } from './progress.ts';
@@ -9,6 +14,7 @@ import { bindReviewPanel } from './review-flow.ts';
 import { bindScrollspy } from './scrollspy.ts';
 import { bindSummaries } from './summary.ts';
 import { bindTaskCard } from './task-review.ts';
+import { bindToast } from './toast.ts';
 
 type Binder = (root: HTMLElement) => () => void;
 
@@ -25,6 +31,10 @@ const modeEnv = (): ModeEnv => ({
 });
 
 const binders: Record<string, Binder> = {
+  appNav: (root) => {
+    root.append(el('button', { 'aria-expanded': 'false', hidden: '' }));
+    return bindAppNav(root);
+  },
   mode: (root) => {
     const node = el('span', { 'data-ui-mode': '' });
     node.append(el('button'));
@@ -56,6 +66,33 @@ const binders: Record<string, Binder> = {
     root.append(el('button', { 'data-ui-summary': '' }));
     return bindSummaries(root);
   },
+  emptyStart: (root) => {
+    root.append(el('button', { 'data-value': 'start' }));
+    return bindEmptyState(root);
+  },
+  errorRetry: (root) => {
+    root.innerHTML = '<div data-part="body"><button data-value="retry"></button></div>';
+    return bindErrorNote(root);
+  },
+  dialog: (root) => {
+    root.innerHTML =
+      '<dialog id="ask"><div data-part="actions"><button data-value="dismiss"></button><button data-value="confirm"></button></div></dialog><button data-ui-dialog-open="ask"></button>';
+    return bindDialog(root.querySelector('dialog') as HTMLDialogElement);
+  },
+  menu: (root) => {
+    root.innerHTML = '<button></button><div role="menu"></div>';
+    const list = root.querySelector('[role="menu"]') as HTMLElement;
+    list.showPopover = () => undefined;
+    list.hidePopover = () => undefined;
+    const stop = bindMenu(root);
+    root.querySelector('button')?.click();
+    return stop;
+  },
+  toast: (root) => {
+    root.innerHTML =
+      '<div role="status">Link copied</div><button data-value="action"></button><button data-value="dismiss"></button>';
+    return bindToast(root);
+  },
 };
 
 describe('C-1 each DOM behaviour takes a root element and returns a cleanup function', () => {
@@ -64,8 +101,8 @@ describe('C-1 each DOM behaviour takes a root element and returns a cleanup func
     document.body.replaceChildren();
   });
 
-  it('covers the 10 DOM behaviours', () => {
-    expect(Object.keys(binders)).toHaveLength(10);
+  it('covers the 16 DOM behaviours', () => {
+    expect(Object.keys(binders)).toHaveLength(16);
   });
 
   it.each(Object.keys(binders))('%s removes each listener that it added', (name) => {
