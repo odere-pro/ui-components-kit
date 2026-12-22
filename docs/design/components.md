@@ -139,6 +139,10 @@ A dialog has one seal button for its main action and a quiet button to cancel.
 
 - A link has the text colour and an underline in the seal colour.
 - The underline is a mark, so the seal rule of [colour.md](colour.md) (C-3) holds.
+- The underline is 1 px (L-4), 3 px (`space.1`) below the text.
+- On hover, the underline changes to the strong edge of L-4 in the 150 ms fade of M-3.
 - A Link has one look. It has no quiet look.
-- The Link to the current page has a line in the strong edge at its start, 8 px from the text (L-4 of [layout.md](layout.md)).
+- The Link to the current page has a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text (L-4 of [layout.md](layout.md)).
+- A link that leaves the site shows the icon `open` (M-2) after its text: 16 px, 8 px from the text, in the text colour.
+- The target height is the line height of the type role of the text, and never under 24 px.
 - The focus ring of a Link has corners of 5 px (L-5 of [layout.md](layout.md)).

@@ -38,24 +38,27 @@ Give small pure functions that the Astro, Svelte and React versions of a compone
 | `src/contracts/charts.test.ts` | Test of C-2b: the count of 4, the fixtures and the vocabulary of the charts |
 | `src/contracts/layouts/<Name>.ts` | The contract of one layout: `DocLayout`, `Frame`, `Part` or `Section`. Props and fixtures in one file |
 | `src/contracts/layouts/layouts.test.ts` | Test of C-2c: the count of 4, the fixtures and the vocabulary of the layouts |
-| `src/contracts/agent/<Name>.ts` | The contract of one of the 9 agent parts of A-1. Props and fixtures in one file. `states.ts` holds the 4 states of A-2 and their labels |
+| `src/contracts/agent/<Name>.ts` | The contract of one of the 9 agent parts of A-1. Props and fixtures in one file. `InlineDiff.ts` also exports `inlineDiffEvents` (the 4 event names) and `inlineDiffProblems` (the props that it cannot show). `states.ts` holds the 4 states of A-2 and their labels |
+| `src/contracts/agent/InlineDiff.test.ts` | Test of the InlineDiff contract: the texts of Undo, the decision words and the status messages, the event names and `inlineDiffProblems` |
 | `src/contracts/agent/agent.test.ts` | Test of C-3: the count of 9, the 4 states and their words in the vocabulary, the agent name prop `agent` as a term of the vocabulary, the fixtures and the vocabulary (it calls `checkFixtures` and `checkVocabulary`) |
 | `src/test/contract-checks.ts` | The shared fixture check (`checkFixtures`) and vocabulary check (`checkVocabulary`). The tests of the components, the charts, the layouts and the agent parts call both. `checkVocabulary` finds each contract name in the terms of its group. It also fails on a prop name that is a "Do not use" word of a group that `vocabulary-groups.csv` checks as `name`. The agent parts are terms of the group `component`. `contracts.test.ts` keeps the component terms equal to the 19 components and the 9 agent parts. The one known gap is `ToolCallCard`, which has a spec and a term but no contract yet |
 
 ## Behaviours
 
-Each DOM behaviour returns a cleanup function. Most take a root element. `copy` takes a button, a source and a writer, and `bindProgress` returns a painter. `charts` holds only pure functions. The entry exports each one as a namespace. Each file has a test next to it, and `src/behaviours/cleanup.test.ts` tests each cleanup function.
+Each DOM behaviour returns a cleanup function. Most take a root element. `copy.bindCopy` takes a copy root and a writer, `copy` and `mode` bind each root once (`data-ui-bound`), and `bindProgress` returns a painter. `charts` holds only pure functions. The entry exports each one as a namespace. Each file has a test next to it, and `src/behaviours/cleanup.test.ts` tests each cleanup function.
 
 | File | Export | Role |
 |---|---|---|
 | `src/behaviours/charts.ts` | `charts` | The chart behaviour |
 | `src/behaviours/copy.ts` | `copy` | Copy to the clipboard |
 | `src/behaviours/csv-table.ts` | `csvTable` | Binds a CSV file to a table. `parseCsv` throws a `RangeError` with counts only for text over `MAX_CSV_CHARS`, rows over `MAX_CSV_ROWS` or cells over `MAX_CSV_CELLS`. The limits are public only as `csvTable.MAX_CSV_ROWS`, `csvTable.MAX_CSV_CELLS` and `csvTable.MAX_CSV_CHARS`. Over a limit, the behaviour shows no table. A status region shows the text of the `data-fallback` attribute of the root, or `DEFAULT_TOO_LARGE` ("This table is too large to show."). A caller of `parseCsv` still gets the `RangeError` with counts only. Empty text or no source shows no table, and the status region shows the `data-empty` attribute, or `DEFAULT_EMPTY` ("This table has no rows."). Blank lines are skipped. The caption shows the `data-caption` attribute of the root, or `DEFAULT_TABLE_NAME` ("Table"). An empty attribute gives the default |
+| `src/behaviours/diff-decisions.ts` | `diffDecisions` | Accept, Reject, Undo and "Accept all" of an `InlineDiff`. `bindInlineDiff(root)` binds one root `[data-ui-inline-diff]`; `bindInlineDiffs(scope)` binds each root once (`data-ui-bound`). Each button `[data-ui-action]` sends a cancelable `CustomEvent` that bubbles: `accept`, `reject`, `undo` with `{ id }`, or `acceptAll`. If no listener cancels it, the hunk `[data-ui-hunk]` gets its new `data-decision`. Then `[data-ui-pending]` hides, `[data-ui-decided]` (Undo) shows only for an accepted hunk, and `[data-ui-word]` shows the word. The focus moves to Undo, else to Accept of the next waiting hunk, else to the hunk. `[data-ui-status]` is cleared, then gets the message on the next frame. A held Enter or Space does not repeat. The root gives the words in `data-accepted`, `data-rejected`, `data-all-accepted` and `data-undone`. Each `[data-ui-actions]` row is `hidden` until the behaviour binds (JS-1) |
 | `src/behaviours/filters.ts` | `filters` | The filter behaviour |
-| `src/behaviours/mode.ts` | `mode` | The colour mode switch |
+| `src/behaviours/frame.ts` | none | `nextFrame`, the next animation frame, or a timeout of 0 ms with no frames. `copy` and `mode` use it |
+| `src/behaviours/mode.ts` | `mode` | The colour mode switch. A repeated key does not switch the mode again. `mode.fixtures.ts` holds the fakes of its 2 test files |
 | `src/behaviours/progress.ts` | `progress` | The progress behaviour |
 | `src/behaviours/scrollspy.ts` | `scrollspy` | Scroll spy for a table of contents |
-| `src/behaviours/index.ts` | | Exports the 7 behaviours |
+| `src/behaviours/index.ts` | | Exports the 8 behaviours |
 
 ## Coverage scope
 

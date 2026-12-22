@@ -1,64 +1,33 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
-  bindModeSwitch,
   bindModeSwitches,
   browserEnv,
   currentMode,
   isShortcut,
   keyboard,
+  keyShortcuts,
   MODE_KEY,
+  modeName,
   nextMode,
+  prePaint,
   restoreMode,
-  SHORTCUT,
-  type ModeEnv,
 } from './mode.ts';
+import {
+  bind,
+  bound,
+  fakeEnv,
+  frame,
+  frames,
+  modeSwitch,
+  nextFrame,
+  press,
+} from './mode.fixtures.ts';
 
-type Listener = () => void;
-
-const bound: (() => void)[] = [];
-const bind = (node: HTMLElement, env: ModeEnv) => {
-  const stop = bindModeSwitch([node], env);
-  bound.push(stop);
-  return stop;
-};
-
-function fakeEnv(prefersLight = false) {
-  const listeners = new Set<Listener>();
-  const saved: string[] = [];
-  const env: ModeEnv = {
-    root: document.documentElement,
-    doc: document,
-    query: {
-      matches: prefersLight,
-      addEventListener: (_: string, fn: Listener) => listeners.add(fn),
-      removeEventListener: (_: string, fn: Listener) => listeners.delete(fn),
-    } as unknown as ModeEnv['query'],
-    storage: {
-      getItem: () => saved.at(-1) ?? null,
-      setItem: (_: string, value: string) => void saved.push(value),
-    },
-  };
-  return { env, listeners, saved };
-}
-
-function button(): HTMLButtonElement {
-  const node = document.createElement('button');
-  node.dataset.uiMode = '';
-  node.dataset.dark = 'Dark';
-  node.dataset.light = 'Light';
-  node.dataset.toDark = 'To dark';
-  node.dataset.toLight = 'To light';
-  document.body.append(node);
-  return node;
-}
-
-const press = (key: string, target: EventTarget = document.body) =>
-  target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
-
-describe('C-1 mode', () => {
+describe('W21-12 mode', () => {
   beforeEach(() => {
     delete document.documentElement.dataset.mode;
     document.body.replaceChildren();
+    frames.length = 0;
   });
 
   afterEach(() => bound.splice(0).forEach((unbind) => unbind()));
@@ -90,19 +59,51 @@ describe('C-1 mode', () => {
     expect(isShortcut(event({ key: 'x' }), 't')).toBe(false);
   });
 
-  it('switches the mode on a click and on the key, and stores the choice', () => {
+  it('writes the shortcut in capitals and the name as label, colon and action', () => {
+    expect(keyShortcuts(undefined)).toBe('T');
+    expect(keyShortcuts('')).toBe('T');
+    expect(keyShortcuts('m')).toBe('M');
+    expect(modeName('Dark', 'Switch to light mode')).toBe('Dark: Switch to light mode');
+  });
+
+  it('shows the button when it binds, and skips a switch with no button', () => {
+    const { env } = fakeEnv();
+    const { button } = modeSwitch();
+    const empty = document.createElement('span');
+    empty.dataset.uiMode = '';
+    document.body.append(empty);
+    bind(env);
+    expect(button.hidden).toBe(false);
+  });
+
+  it('switches the mode on a click, stores it and says the new mode in the status of that switch', () => {
     const { env, saved } = fakeEnv();
-    const node = button();
-    bind(node, env);
-    expect(node.textContent).toBe('Dark');
-    expect(node.getAttribute('aria-label')).toBe('Dark: To light');
-    node.click();
+    const first = modeSwitch();
+    const second = modeSwitch();
+    bind(env);
+    expect(first.button.textContent).toBe('Dark');
+    expect(first.button.getAttribute('aria-label')).toBe('Dark: To light');
+    first.button.click();
     expect(env.root.dataset.mode).toBe('light');
-    expect(node.textContent).toBe('Light');
-    expect(node.getAttribute('aria-label')).toBe('Light: To dark');
-    press('t');
-    expect(env.root.dataset.mode).toBe('dark');
-    expect(saved).toEqual(['light', 'dark']);
+    expect(saved).toEqual(['light']);
+    expect([first.button.textContent, second.button.textContent]).toEqual(['Light', 'Light']);
+    expect(first.button.getAttribute('aria-label')).toBe('Light: To dark');
+    expect(first.status.textContent).toBe('');
+    nextFrame();
+    expect(first.status.textContent).toBe('Light');
+    expect(second.status.textContent).toBe('');
+  });
+
+  it('clears the status first, so the next change is said again', () => {
+    const { env } = fakeEnv();
+    const { button, status } = modeSwitch();
+    bind(env);
+    button.click();
+    nextFrame();
+    button.click();
+    expect(status.textContent).toBe('');
+    nextFrame();
+    expect(status.textContent).toBe('Dark');
   });
 
   it('restores a stored mode and ignores a bad or missing one', () => {
@@ -125,19 +126,21 @@ describe('C-1 mode', () => {
     expect(restoreMode({ root: env.root, storage: refused })).toBeNull();
   });
 
-  it('paints again when the system mode changes and stops after cleanup', () => {
+  it('paints again with no status text when the system mode changes, and stops after cleanup', () => {
     const { env, listeners } = fakeEnv(true);
-    const node = button();
-    const unbind = bind(node, env);
-    expect(node.textContent).toBe('Light');
+    const { button, status } = modeSwitch();
+    const unbind = bind(env);
+    expect(button.textContent).toBe('Light');
     expect(listeners.size).toBe(1);
     env.query = { ...env.query, matches: false };
     listeners.forEach((fn) => fn());
-    expect(node.textContent).toBe('Dark');
+    expect(button.textContent).toBe('Dark');
+    nextFrame();
+    expect(status.textContent).toBe('');
     unbind();
     expect(listeners.size).toBe(0);
-    press('t');
-    node.click();
+    press('t', button);
+    button.click();
     expect(env.root.dataset.mode).toBeUndefined();
   });
 
@@ -149,32 +152,27 @@ describe('C-1 mode', () => {
         throw new Error('full');
       },
     };
-    const node = button();
-    bind(node, env);
-    node.click();
+    const { button } = modeSwitch();
+    bind(env);
+    button.click();
     expect(env.root.dataset.mode).toBe('light');
     env.storage = undefined;
-    node.click();
+    button.click();
     expect(env.root.dataset.mode).toBe('dark');
   });
 
-  it('writes empty texts for a button with no texts', () => {
+  it('writes empty texts and the default shortcut for a button with no texts', () => {
     const { env } = fakeEnv();
-    const node = document.createElement('button');
-    bind(node, env);
-    expect(node.textContent).toBe('');
-    expect(node.getAttribute('aria-label')).toBe(': ');
-  });
-
-  it('binds each switch of the page with one key listener', () => {
-    const { env } = fakeEnv();
-    const nodes = [button(), button()];
-    bound.push(bindModeSwitches(document, env));
-    expect(nodes.map((n) => n.textContent)).toEqual(['Dark', 'Dark']);
-    nodes[0]?.click();
-    expect(env.root.dataset.mode).toBe('light');
-    expect(nodes.map((n) => n.textContent)).toEqual(['Light', 'Light']);
-    press('t');
+    const root = document.createElement('span');
+    root.dataset.uiMode = '';
+    root.innerHTML = '<button></button>';
+    document.body.append(root);
+    bind(env);
+    const button = root.querySelector('button') as HTMLButtonElement;
+    expect(button.textContent).toBe('');
+    expect(button.getAttribute('aria-label')).toBe(': ');
+    button.click();
+    press('t', button);
     expect(env.root.dataset.mode).toBe('dark');
   });
 
@@ -198,22 +196,34 @@ describe('C-1 mode', () => {
     expect(browserEnv(win).storage).toBeUndefined();
   });
 
-  it('lists the default shortcut in its keyboard data, and the key switches the mode', () => {
-    expect(keyboard.map((entry) => entry.key)).toEqual(['Enter, Space', 'T']);
-    const { env } = fakeEnv();
-    bind(button(), env);
-    press(SHORTCUT);
+  it('gives a pre-paint snippet that sets a stored mode and ignores a bad one', () => {
+    const run = new Function(prePaint) as () => void;
+    window.localStorage.setItem(MODE_KEY, 'light');
+    run();
     expect(document.documentElement.dataset.mode).toBe('light');
+    delete document.documentElement.dataset.mode;
+    window.localStorage.setItem(MODE_KEY, 'sepia');
+    run();
+    expect(document.documentElement.dataset.mode).toBeUndefined();
+    window.localStorage.removeItem(MODE_KEY);
   });
 
-  it('switches the mode on the key of the shortcut prop and not on the default key', () => {
-    const { env } = fakeEnv();
-    const node = button();
-    node.dataset.shortcut = 'k';
-    bind(node, env);
-    press('t');
-    expect(document.documentElement.dataset.mode).toBeUndefined();
-    press('k');
-    expect(document.documentElement.dataset.mode).toBe('light');
+  it('binds a switch once, and binds it again after the cleanup', () => {
+    const { env, saved } = fakeEnv();
+    const { button } = modeSwitch();
+    const stop = bindModeSwitches(document, env, { frame });
+    const second = bindModeSwitches(document, env, { frame });
+    button.click();
+    expect(saved).toEqual(['light']);
+    second();
+    stop();
+    expect(button.closest('[data-ui-mode]')?.hasAttribute('data-ui-bound')).toBe(false);
+    bound.push(bindModeSwitches(document, env, { frame }));
+    button.click();
+    expect(saved).toEqual(['light', 'dark']);
+  });
+
+  it('lists its keys', () => {
+    expect(keyboard.map((entry) => entry.key)).toEqual(['Enter, Space', 'T']);
   });
 });

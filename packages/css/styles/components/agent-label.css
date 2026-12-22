@@ -1,0 +1,32 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-agent-label {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--ui-space-3);
+    max-inline-size: 100%;
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-body-size);
+    font-weight: var(--ui-type-body-weight);
+    line-height: var(--ui-type-body-line-height);
+    letter-spacing: var(--ui-type-body-letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-agent-label > svg {
+    flex: none;
+    block-size: 1lh;
+  }
+
+  .ui-agent-label > span {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-agent-label > span:nth-of-type(2) {
+    color: var(--ui-color-muted);
+  }
+}

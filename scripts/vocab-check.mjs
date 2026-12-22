@@ -19,6 +19,8 @@ const SEPARATOR = /^[\s|:-]+$/;
 const CUSTOM_PROPERTY = /--[A-Za-z][\w-]*/g;
 const STRING = /(['"`])((?:\\.|(?!\1)[^\\])*)\1(\s*:)?/g;
 const IDENTIFIER = /[A-Za-z_$][\w$-]*/g;
+const PLATFORM_MEMBER =
+  /(?<![\w$.])(globalThis|window|document|navigator|location)(?:\??\.[A-Za-z_$][\w$]*)+/g;
 const CLASS_NAME = /\.([A-Za-z_][\w-]*)/g;
 const STYLESHEET = /\.(css|scss)$/;
 
@@ -153,6 +155,7 @@ export function checkCode(text, vocab, file = '') {
       pathHits(property, maps.path).forEach((entry) => add(number, 'path', entry));
       return ' ';
     });
+    if (!inCss) line = line.replace(PLATFORM_MEMBER, '$1');
     line = line.replace(STRING, (whole, quote, content, colon) => {
       if (colon) {
         const entry = lookup(maps.name, content);

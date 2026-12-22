@@ -10,6 +10,8 @@ export const SCOPE = ['packages/'];
 const STYLE_FILE = /\.(css|scss|astro|svelte|vue|html)$/;
 const THEME_FILE = /(^|\/)(\.storybook|themes?)\/|^packages\/tokens\//;
 const IGNORED = /(^|\/)(node_modules|dist|storybook-static)\//;
+const CLIP_BOX = /(^|\/)packages\/css\/styles\/components\/visually-hidden\.css$/;
+const ONE_PIXEL = /^[\w-]+: -?1px /;
 
 export const isTheme = (file) => THEME_FILE.test(file);
 
@@ -19,8 +21,10 @@ export function checkFiles(root, files, rules = allowedValues(root)) {
     if (!STYLE_FILE.test(file) || IGNORED.test(file)) continue;
     const text = isAbsolute(file) ? readFileSync(file, 'utf8') : readText(root, file);
     if (text === null) continue;
-    for (const item of scanStyle(styleText(file, text), rules, { theme: isTheme(file) }))
+    for (const item of scanStyle(styleText(file, text), rules, { theme: isTheme(file) })) {
+      if (CLIP_BOX.test(file) && ONE_PIXEL.test(item.message)) continue;
       if (lines === 'all' || lines.has(item.line)) findings.push({ file, ...item });
+    }
   }
   return findings;
 }

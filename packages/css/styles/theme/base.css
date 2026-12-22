@@ -10,6 +10,10 @@
   body {
     margin: 0;
   }
+
+  [hidden]:not([hidden='until-found']) {
+    display: none !important;
+  }
 }
 
 @layer base {

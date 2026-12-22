@@ -19,7 +19,7 @@ Bottom line: an agent always has a label and one of 4 states in words. Its work 
 | `ChangePreview` | Shows the planned change as a diff, with Apply and Discard. Nothing changes before Apply |
 | `ProgressLog` | A closed log under the message, apart from the conversation. Each step is one row of 34 px that opens to show its `ToolCallCard` |
 | `WorkSummary` | One closed line of counts: files read, files changed, commands and the run time. The line opens the `ProgressLog` |
-| `InlineDiff` | Shows the removed and the added lines in their place. Quiet Accept and Reject buttons for each part, and one seal button to accept all |
+| `InlineDiff` | Shows the removed and the added lines in their place. Quiet Accept and Reject buttons for each part, and one seal button to accept all. A quiet Undo puts an accepted part back, with no dialog first |
 | `ReviewPanel` | One review for each task. After the user accepts a change, no dialog asks again. A commit closes the open review |
 | `TaskCard` | Shows the task, its `AgentState`, its age, its branch and the size of its diff, with a quiet button to open the `ReviewPanel` |
 | `ProvenanceBadge` | Marks each text that an agent wrote: the sparkle icon, "Written by" and the agent name |

@@ -1,0 +1,99 @@
+---
+import '@odere-pro/css/components/button.css';
+import '@odere-pro/css/components/inline-diff.css';
+import '@odere-pro/css/components/visually-hidden.css';
+import { inlineDiffProblems, type InlineDiffProps } from '@odere-pro/core';
+
+type Props = InlineDiffProps;
+
+const problems = inlineDiffProblems(Astro.props);
+if (problems.length > 0) throw new Error(`InlineDiff: ${problems.join('; ')}`);
+
+const { file, hunks, texts } = Astro.props;
+const base = `ui-inline-diff-${crypto.randomUUID()}`;
+const signs = { same: '', added: '+', removed: '-' } as const;
+const waits = hunks.some((hunk) => hunk.decision === undefined);
+const wordOf = { accepted: texts.accepted, rejected: texts.rejected } as const;
+---
+
+<div
+  class="ui-inline-diff"
+  data-ui-inline-diff
+  data-accepted={texts.accepted}
+  data-rejected={texts.rejected}
+  data-all-accepted={texts.allAccepted}
+  data-undone={texts.undone}
+>
+  <p><code>{file}</code></p>
+  {
+    hunks.map((hunk) => {
+      const list = `${base}-${hunk.id}`;
+      const word = `${list}-word`;
+      const decided = hunk.decision !== undefined;
+      return (
+        <div data-ui-hunk data-id={hunk.id} data-decision={hunk.decision} tabindex="-1">
+          <ol id={list} role="list">
+            {hunk.lines.map((line) => (
+              <li data-change={line.change}><span>{signs[line.change]}</span><code>{line.text}</code></li>
+            ))}
+          </ol>
+          <div>
+            <span data-ui-word id={word} hidden={!decided}>{hunk.decision === undefined ? '' : wordOf[hunk.decision]}</span>
+            <div data-ui-actions hidden>
+              <div data-ui-pending hidden={decided}>
+                <button
+                  class="ui-button"
+                  type="button"
+                  data-variant="plain"
+                  data-ui-action="accept"
+                  aria-describedby={list}
+                >
+                  {texts.accept}
+                </button>
+                <button
+                  class="ui-button"
+                  type="button"
+                  data-variant="plain"
+                  data-ui-action="reject"
+                  aria-describedby={list}
+                >
+                  {texts.reject}
+                </button>
+              </div>
+              <div data-ui-decided hidden={hunk.decision !== 'accepted'}>
+                <button
+                  class="ui-button"
+                  type="button"
+                  data-variant="plain"
+                  data-ui-action="undo"
+                  aria-describedby={`${word} ${list}`}
+                >
+                  {texts.undo}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    })
+  }
+  <div data-ui-actions hidden>
+    <button
+      class="ui-button"
+      type="button"
+      data-variant="plain"
+      data-seal
+      data-ui-action="acceptAll"
+      disabled={!waits}
+    >
+      {texts.acceptAll}
+    </button>
+  </div>
+  <p class="ui-visually-hidden" role="status" data-ui-status></p>
+</div>
+
+<script>
+  import { diffDecisions } from '@odere-pro/core';
+
+  diffDecisions.bindInlineDiffs(document);
+</script>

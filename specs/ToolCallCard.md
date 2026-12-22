@@ -81,7 +81,7 @@ The component style reads only `--ui-*` variables.
 | `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The tool and the labels. [Q-4](#questions-to-the-owner) |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, M-1 | The tool, the icon, the input and the output |
 | `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The labels |
-| `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The wrench icon |
+| `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The wrench icon. No token yet (SQ-6): the icon carries its own size |
 | `color.line`, `border.width` | `--ui-color-line`, `--ui-border-width` | The line colour, 1 px | L-4 | The edge of a block, as a code block, only if Q-1 gives option A |
 | `radius.control` | `--ui-radius-control` | 8 px | L-5 | The corners of a block, as a code block, only if Q-1 gives option A |
 | `color.surface` | `--ui-color-surface` | The card ground | K-6, C-1, C-2 | The fill of the ToolCallCard, only if Q-1 gives option B |

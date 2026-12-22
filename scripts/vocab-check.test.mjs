@@ -89,6 +89,16 @@ test('VC-2 code passes a variable with the lower-case form of a PascalCase deny 
   assert.deepEqual(checkCode(lines.join('\n'), vocab), []);
 });
 
+test('VC-2 code passes a member of a platform global, and still fails a member of a library object', () => {
+  const lines = [
+    'const writer = navigator.glow;',
+    'const query = window.location.search;',
+    'copy.glow(root);',
+    'const a = copy.document.glow;',
+  ];
+  assert.deepEqual(words(checkCode(lines.join('\n'), vocab)), ['3:name:glow', '4:name:glow']);
+});
+
 test('VC-2 in CSS the check reads only custom properties and class names, not the property names of CSS', () => {
   const css = '.glow { padding: 0; }\n.card { glow: 1; color: var(--ui-glow); }\n';
   assert.deepEqual(words(checkCode(css, vocab, 'a.css')), ['1:name:glow', '2:path:glow']);

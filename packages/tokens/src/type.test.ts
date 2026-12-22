@@ -56,26 +56,37 @@ test('TYPE-1 the built CSS holds the type and font variables', () => {
   assert.match(root, /--ui-font-mono: 'Fragment Mono', monospace;/);
 });
 
-test('TYPE-2 the T-2 table follows its line-height note, except the roles the note names', () => {
-  const note =
-    /2 roles are exceptions: Code has (\d+) px, so code lines up with body text, and Display has (\d+) px/.exec(
-      type,
-    );
+test('TYPE-2 every T-2 role follows the line-height note or is an exception that the note names', () => {
+  const note = /(\d) roles are exceptions: (.+?)\n/.exec(type);
   assert.ok(note, 'the T-2 note names no exceptions');
-  const exceptions = new Map([
-    ['Code', note[1]],
-    ['Display', note[2]],
-  ]);
+  const exceptions = new Map(
+    [...note[2].matchAll(/([A-Z]\w+) has (\d+) px/g)].map(([, role, px]) => [role, px]),
+  );
+  assert.equal(exceptions.size, Number(note[1]));
+  for (const name of exceptions.keys())
+    assert.ok(
+      roles.some(([role]) => role === name),
+      `${name} is not a role of T-2`,
+    );
   for (const [role, size, lineHeight] of roles) {
-    if (exceptions.has(role)) {
-      assert.equal(lineHeight, exceptions.get(role), role);
-      continue;
-    }
-    if (Number(size) <= 16)
+    if (exceptions.has(role)) assert.equal(lineHeight, exceptions.get(role), role);
+    else if (Number(size) <= 16)
       assert.equal(Number(lineHeight), Math.round(Number(size) * 1.618), role);
-    else if (/^H[1-3]$/.test(role)) {
+    else {
+      assert.match(role, /^H[1-3]$/, `${role} is not covered by the note`);
       const ratio = Number(lineHeight) / Number(size);
       assert.ok(ratio > 1.1 && ratio < 1.2, `${role} ${ratio}`);
     }
+  }
+});
+
+test('TYPE-3 the sizes from 16 px up are golden steps, and 13 px is the one step that is not golden', () => {
+  const sizes = [...new Set(roles.map(([, size]) => Number(size)))].sort((a, b) => a - b);
+  assert.match(type, /13 px is the one step that is not golden: 16 ÷ 13 = 1\.23/);
+  assert.equal(sizes[0], 13);
+  assert.equal(sizes[1], 16);
+  for (let i = 2; i < sizes.length; i += 1) {
+    const ratio = sizes[i] / sizes[i - 1];
+    assert.ok(ratio > 1.55 && ratio < 1.7, `${sizes[i - 1]} to ${sizes[i]}: ${ratio}`);
   }
 });

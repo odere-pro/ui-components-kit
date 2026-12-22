@@ -93,7 +93,7 @@ The component style reads only `--ui-*` variables.
 | `color.focus` | `--ui-color-focus` | The focus colour | L-4, K-2 | The focus ring |
 | `focus.width`, `focus.offset` | `--ui-focus-width`, `--ui-focus-offset` | 2 px and 2 px | L-4, K-2 | The focus ring |
 | `space.4` | `--ui-space-4` | 13 px | K-7 | The gap between the state and the text: the gap between the columns of a compact row. Also the padding of a row on its inline sides, only if Q-5 gives option A. [Q-5](#questions-to-the-owner) |
-| `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The icon that shows if an entry is open. [Q-9](#questions-to-the-owner) gives its name |
+| `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The icon that shows if an entry is open. [Q-9](#questions-to-the-owner) gives its name. No token yet (SQ-6): the icon carries its own size |
 | `color.line`, `border.width` | `--ui-color-line`, `--ui-border-width` | The line colour, 1 px | L-4, K-7 | The line between the rows, only if Q-8 gives option A. The edge of an open entry, only if Q-3 gives option B |
 | `duration.working`, `easing.working` | `--ui-duration-working`, `--ui-easing-working` | 2 s, linear | M-3 | The light band of the working step |
 

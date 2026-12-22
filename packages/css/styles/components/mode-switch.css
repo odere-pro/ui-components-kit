@@ -1,0 +1,13 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-mode-switch {
+    display: inline-flex;
+  }
+
+  @media print {
+    .ui-mode-switch {
+      display: none;
+    }
+  }
+}

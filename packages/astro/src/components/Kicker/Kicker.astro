@@ -1,0 +1,12 @@
+---
+import '@odere-pro/css/components/kicker.css';
+import { emptyText, type KickerProps } from '@odere-pro/core';
+
+type Props = KickerProps;
+
+const problems = emptyText(Astro.props, ['text']);
+if (problems.length > 0) throw new Error(`Kicker: ${problems.join('; ')}`);
+const { text } = Astro.props;
+---
+
+<p class="ui-kicker">{text}</p>

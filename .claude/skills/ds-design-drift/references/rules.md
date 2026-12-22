@@ -116,7 +116,7 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 - From 16 px up, the steps are golden. Each size is about 1.618 times the size before it.
 - 13 px is the one step that is not golden: 16 ÷ 13 = 1.23.
 - No size sits between 2 steps.
-- The line height of text of 16 px or less is the size × 1.618. A heading uses about 1.15 × the size. 2 roles are exceptions: Code has 26 px, so code lines up with body text, and Display has 110 px, the same as its size.
+- The line height of text of 16 px or less is the size × 1.618. A heading uses about 1.15 × the size. 4 roles are exceptions: Code has 26 px, so code lines up with body text. Display has 110 px and Figure has 42 px, the same as their sizes. Lead has 42 px, its size × 1.618 like body text.
 - The library has 4 heading levels. H5 and H6 use the H4 style.
 - All headings use one weight and one case. No heading uses capitals.
 - H4 has the size of the body. Its weight sets it apart.
@@ -560,8 +560,12 @@ A dialog has one seal button for its main action and a quiet button to cancel.
 
 - A link has the text colour and an underline in the seal colour.
 - The underline is a mark, so the seal rule of [colour.md](../../../../docs/design/colour.md) (C-3) holds.
+- The underline is 1 px (L-4), 3 px (`space.1`) below the text.
+- On hover, the underline changes to the strong edge of L-4 in the 150 ms fade of M-3.
 - A Link has one look. It has no quiet look.
-- The Link to the current page has a line in the strong edge at its start, 8 px from the text (L-4 of [layout.md](../../../../docs/design/layout.md)).
+- The Link to the current page has a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text (L-4 of [layout.md](../../../../docs/design/layout.md)).
+- A link that leaves the site shows the icon `open` (M-2) after its text: 16 px, 8 px from the text, in the text colour.
+- The target height is the line height of the type role of the text, and never under 24 px.
 - The focus ring of a Link has corners of 5 px (L-5 of [layout.md](../../../../docs/design/layout.md)).
 
 ## A-1: Components
@@ -575,7 +579,7 @@ A dialog has one seal button for its main action and a quiet button to cancel.
 | `ChangePreview` | Shows the planned change as a diff, with Apply and Discard. Nothing changes before Apply |
 | `ProgressLog` | A closed log under the message, apart from the conversation. Each step is one row of 34 px that opens to show its `ToolCallCard` |
 | `WorkSummary` | One closed line of counts: files read, files changed, commands and the run time. The line opens the `ProgressLog` |
-| `InlineDiff` | Shows the removed and the added lines in their place. Quiet Accept and Reject buttons for each part, and one seal button to accept all |
+| `InlineDiff` | Shows the removed and the added lines in their place. Quiet Accept and Reject buttons for each part, and one seal button to accept all. A quiet Undo puts an accepted part back, with no dialog first |
 | `ReviewPanel` | One review for each task. After the user accepts a change, no dialog asks again. A commit closes the open review |
 | `TaskCard` | Shows the task, its `AgentState`, its age, its branch and the size of its diff, with a quiet button to open the `ReviewPanel` |
 | `ProvenanceBadge` | Marks each text that an agent wrote: the sparkle icon, "Written by" and the agent name |

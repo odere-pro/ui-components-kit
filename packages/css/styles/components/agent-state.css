@@ -1,0 +1,97 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-agent-state {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--ui-space-2);
+    max-inline-size: 100%;
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-agent-state > span[aria-hidden='true'] {
+    flex: none;
+    inline-size: var(--ui-space-2);
+    block-size: var(--ui-space-2);
+    margin-block: calc((1lh - var(--ui-space-2)) / 2);
+    print-color-adjust: exact;
+  }
+
+  .ui-agent-state > svg {
+    flex: none;
+    block-size: 1lh;
+  }
+
+  .ui-agent-state > span:not([aria-hidden]) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-agent-state[data-state='working'] > span[aria-hidden='true'] {
+    background: var(--ui-color-agent-working);
+  }
+
+  .ui-agent-state[data-state='waiting-for-input'] > span[aria-hidden='true'] {
+    background: var(--ui-color-agent-waiting-for-input);
+  }
+
+  .ui-agent-state[data-state='done'] > span[aria-hidden='true'] {
+    background: var(--ui-color-agent-done);
+  }
+
+  .ui-agent-state[data-state='working'] > span:last-child {
+    background-image: linear-gradient(
+      90deg,
+      var(--ui-color-text) 40%,
+      var(--ui-color-muted) 50%,
+      var(--ui-color-text) 60%
+    );
+    background-position: 0 0;
+    background-size: 300% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: ui-agent-state-band var(--ui-duration-working) var(--ui-easing-working) 1 both;
+  }
+
+  @keyframes ui-agent-state-band {
+    from {
+      background-position: 100% 0;
+    }
+
+    to {
+      background-position: 0 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ui-agent-state[data-state] > span[aria-hidden='true'] {
+      background: CanvasText;
+    }
+
+    .ui-agent-state[data-state='working'] > span:last-child {
+      background-image: none;
+      color: CanvasText;
+    }
+  }
+
+  @media print {
+    .ui-agent-state[data-state='working'] > span:last-child {
+      background-image: none;
+      color: var(--ui-color-text);
+      animation: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-agent-state[data-state='working'] > span:last-child {
+      animation: none;
+    }
+  }
+}

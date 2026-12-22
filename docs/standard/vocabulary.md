@@ -56,7 +56,7 @@ The file [vocabulary-groups.csv](vocabulary-groups.csv) lists each group, what i
 | Checked as | Where the check reads the word |
 |---|---|
 | prose | Markdown text outside code spans. Only a word with 2 or more capitals, for example a PascalCase component name |
-| name | A whole name: a Markdown code span, a cell of a `Prop` column, a code identifier, an object key, a CSS class name |
+| name | A whole name: a Markdown code span, a cell of a `Prop` column, a code identifier, an object key, a CSS class name. A member of a platform global (`navigator`, `window`, `document`, `globalThis`, `location`) is a name of the Web platform, so the check does not read it |
 | value | A whole value: a Markdown code span or a string in code |
 | path | Each part of a token path such as `color.page`, and of a custom property such as `--ui-color-page` |
 

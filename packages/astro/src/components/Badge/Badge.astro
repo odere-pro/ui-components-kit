@@ -1,0 +1,12 @@
+---
+import '@odere-pro/css/components/badge.css';
+import { emptyText, type BadgeProps } from '@odere-pro/core';
+
+type Props = BadgeProps;
+
+const problems = emptyText(Astro.props, ['label']);
+if (problems.length > 0) throw new Error(`Badge: ${problems.join('; ')}`);
+const { label, tone = 'neutral' } = Astro.props;
+---
+
+<span class="ui-badge" data-tone={tone}>{tone !== 'neutral' && <span aria-hidden="true" />}{label}</span>

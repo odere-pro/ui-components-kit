@@ -129,7 +129,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 
 The InlineDiff components in the slot:
 
-- InlineDiff A: `file: "src/report.ts"`, `texts: { accept: "Accept", reject: "Reject", acceptAll: "Accept all" }`.
+- InlineDiff A: `file: "src/report.ts"`, the `texts` of the InlineDiff fixtures (see [InlineDiff](InlineDiff.md), section "Fixtures").
 - InlineDiff A has 1 hunk: `{ id: "h1", lines: [{ change: "removed", text: "  return orders.length;" }, { change: "added", text: "  return orders.filter(isOpen).length;" }] }`.
 
 ## Questions to the owner

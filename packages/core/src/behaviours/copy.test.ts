@@ -1,95 +1,195 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { bindCopy, keyboard } from './copy.ts';
+import { bindCopy, bindCopyButtons, keyboard, type TextWriter } from './copy.ts';
 
-function setup() {
+const frames: (() => void)[] = [];
+const frame = (run: () => void): void => void frames.push(run);
+const nextFrame = (): void => frames.splice(0).forEach((run) => run());
+
+function setup(withCode = true): HTMLElement {
   document.body.replaceChildren();
-  const pre = document.createElement('pre');
-  pre.textContent = '  npm run build  ';
-  const button = document.createElement('button');
-  button.dataset.label = 'Copy';
-  button.dataset.done = 'Copied';
-  button.dataset.fallback = 'Select the text';
-  button.textContent = 'Copy';
-  document.body.append(pre, button);
-  return { pre, button };
+  frames.length = 0;
+  const root = document.createElement('div');
+  root.dataset.uiCopy = '';
+  root.innerHTML = `<button type="button" hidden data-label="Copy" data-done="Copied" data-error="Select the text" data-error-label="Error"><span data-ui-copy-label>Copy</span></button><span data-ui-copy-live aria-live="polite"><span></span></span>`;
+  if (withCode) root.insertAdjacentHTML('beforeend', '<pre>  npm run build  </pre>');
+  document.body.append(root);
+  return root;
 }
+
+const parts = (root: HTMLElement) => ({
+  button: root.querySelector('button') as HTMLButtonElement,
+  label: root.querySelector('[data-ui-copy-label]') as HTMLElement,
+  live: root.querySelector('[data-ui-copy-live] > span') as HTMLElement,
+});
 
 const flush = async () => {
   for (let i = 0; i < 10; i += 1) await Promise.resolve();
 };
 
-describe('C-1 copy', () => {
+const writer = (written: string[]): TextWriter => ({
+  writeText: async (text) => void written.push(text),
+});
+const refused: TextWriter = { writeText: () => Promise.reject(new Error('denied')) };
+
+describe('W21-11 copy', () => {
   afterEach(() => vi.useRealTimers());
 
-  it('copies the trimmed text, says so, then shows the label again', async () => {
+  it('shows the button when it binds, and leaves it hidden with no code block', () => {
+    const root = setup();
+    bindCopy(root, writer([]), { frame });
+    expect(parts(root).button.hidden).toBe(false);
+    const bare = setup(false);
+    bindCopy(bare, writer([]), { frame });
+    expect(parts(bare).button.hidden).toBe(true);
+  });
+
+  it('copies the trimmed text, says so in the label and the live region, then resets both', async () => {
     vi.useFakeTimers();
-    const { pre, button } = setup();
+    const root = setup();
+    const { button, label, live } = parts(root);
     const written: string[] = [];
-    bindCopy(button, pre, { writeText: async (text) => void written.push(text) }, 50);
+    bindCopy(root, writer(written), { resetMs: 50, frame });
     button.click();
     await flush();
     expect(written).toEqual(['npm run build']);
-    expect(button.textContent).toBe('Copied');
+    expect(label.textContent).toBe('Copied');
+    expect(button.dataset.state).toBe('done');
+    expect(live.textContent).toBe('');
+    nextFrame();
+    expect(live.textContent).toBe('Copied');
     vi.advanceTimersByTime(50);
-    expect(button.textContent).toBe('Copy');
+    expect(label.textContent).toBe('Copy');
+    expect(button.dataset.state).toBeUndefined();
+    expect(live.textContent).toBe('');
   });
 
-  it('shows the fallback text when the write is refused', async () => {
-    const { pre, button } = setup();
-    bindCopy(button, pre, { writeText: () => Promise.reject(new Error('denied')) }, 5);
+  it('shows the error text and keeps it until the next press', async () => {
+    vi.useFakeTimers();
+    const root = setup();
+    const { button, label, live } = parts(root);
+    bindCopy(root, refused, { resetMs: 5, frame });
     button.click();
     await flush();
-    expect(button.textContent).toBe('Select the text');
+    nextFrame();
+    vi.advanceTimersByTime(1000);
+    expect(label.textContent).toBe('Error: Select the text');
+    expect(button.dataset.state).toBe('error');
+    expect(live.textContent).toBe('Error: Select the text');
   });
 
-  it('shows the fallback text without a writer or when the write throws', async () => {
-    const { pre, button } = setup();
-    bindCopy(button, pre, undefined, 5);
-    button.click();
+  it('shows the error text without a writer or when the write throws', async () => {
+    const root = setup();
+    bindCopy(root, undefined, { frame });
+    parts(root).button.click();
     await flush();
-    expect(button.textContent).toBe('Select the text');
-    const other = setup();
+    expect(parts(root).label.textContent).toBe('Error: Select the text');
+    const thrown = setup();
     bindCopy(
-      other.button,
-      other.pre,
+      thrown,
       {
         writeText: () => {
-          throw new Error('not secure');
+          throw new Error('sync');
         },
       },
-      5,
+      { frame },
     );
-    other.button.click();
+    parts(thrown).button.click();
     await flush();
-    expect(other.button.textContent).toBe('Select the text');
+    expect(parts(thrown).label.textContent).toBe('Error: Select the text');
   });
 
-  it('writes empty text when the button has no texts', async () => {
-    document.body.replaceChildren();
-    const pre = document.createElement('pre');
-    const button = document.createElement('button');
-    document.body.append(pre, button);
-    const written: string[] = [];
-    bindCopy(button, pre, { writeText: async (text) => void written.push(text) }, 5);
+  it('cancels the old reset on each press, so a second result stays its full time', async () => {
+    vi.useFakeTimers();
+    const root = setup();
+    const { button, label } = parts(root);
+    bindCopy(root, writer([]), { resetMs: 50, frame });
     button.click();
     await flush();
-    expect(written).toEqual(['']);
-    expect(button.textContent).toBe('');
+    vi.advanceTimersByTime(40);
+    button.click();
+    await flush();
+    vi.advanceTimersByTime(20);
+    expect(label.textContent).toBe('Copied');
+    vi.advanceTimersByTime(30);
+    expect(label.textContent).toBe('Copy');
   });
 
-  it('stops after cleanup and clears the pending label reset', async () => {
+  it('clears the live region first, so the same result is said again', async () => {
+    const root = setup();
+    const { button, live } = parts(root);
+    bindCopy(root, writer([]), { frame });
+    button.click();
+    await flush();
+    nextFrame();
+    button.click();
+    await flush();
+    expect(live.textContent).toBe('');
+    nextFrame();
+    expect(live.textContent).toBe('Copied');
+  });
+
+  it('stops after cleanup and clears the pending reset', async () => {
     vi.useFakeTimers();
-    const { pre, button } = setup();
+    const root = setup();
+    const { button, label } = parts(root);
     const written: string[] = [];
-    const stop = bindCopy(button, pre, { writeText: async (text) => void written.push(text) }, 50);
+    const stop = bindCopy(root, writer(written), { resetMs: 50, frame });
     button.click();
     await flush();
     stop();
     vi.advanceTimersByTime(50);
-    expect(button.textContent).toBe('Copied');
+    expect(label.textContent).toBe('Copied');
     button.click();
     await flush();
     expect(written).toHaveLength(1);
+  });
+
+  it('binds each copy root under a node, and one cleanup stops them all', async () => {
+    const first = setup();
+    const second = first.cloneNode(true) as HTMLElement;
+    document.body.append(second);
+    const written: string[] = [];
+    const stop = bindCopyButtons(document.body, writer(written), { frame });
+    expect(parts(second).button.hidden).toBe(false);
+    parts(second).button.click();
+    await flush();
+    stop();
+    parts(first).button.click();
+    await flush();
+    expect(written).toEqual(['npm run build']);
+  });
+
+  it('binds a root once, and binds it again after the cleanup', async () => {
+    const root = setup();
+    const written: string[] = [];
+    const stop = bindCopy(root, writer(written), { frame });
+    const second = bindCopy(root, refused, { frame });
+    parts(root).button.click();
+    await flush();
+    expect(written).toHaveLength(1);
+    expect(parts(root).label.textContent).toBe('Copied');
+    second();
+    stop();
+    expect(root.dataset.uiBound).toBeUndefined();
+    bindCopy(root, refused, { frame });
+    parts(root).button.click();
+    await flush();
+    expect(parts(root).label.textContent).toBe('Error: Select the text');
+  });
+
+  it('shows no result for a write that ends after the cleanup', async () => {
+    const root = setup();
+    let finish = (): void => undefined;
+    const slow: TextWriter = {
+      writeText: () => new Promise<void>((resolve) => (finish = resolve)),
+    };
+    const stop = bindCopy(root, slow, { frame });
+    parts(root).button.click();
+    stop();
+    finish();
+    await flush();
+    expect(parts(root).label.textContent).toBe('Copy');
+    expect(parts(root).button.dataset.state).toBeUndefined();
   });
 
   it('lists its keys', () => {

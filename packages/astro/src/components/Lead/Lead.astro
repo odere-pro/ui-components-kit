@@ -1,0 +1,12 @@
+---
+import '@odere-pro/css/components/lead.css';
+import { emptyText, type LeadProps } from '@odere-pro/core';
+
+type Props = LeadProps;
+
+const problems = emptyText(Astro.props, ['text']);
+if (problems.length > 0) throw new Error(`Lead: ${problems.join('; ')}`);
+const { text } = Astro.props;
+---
+
+<p class="ui-lead">{text}</p>

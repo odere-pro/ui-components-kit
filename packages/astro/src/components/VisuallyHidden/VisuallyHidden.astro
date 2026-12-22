@@ -1,0 +1,10 @@
+---
+import '@odere-pro/css/components/visually-hidden.css';
+import type { VisuallyHiddenProps } from '@odere-pro/core';
+
+type Props = VisuallyHiddenProps;
+
+const { text } = Astro.props;
+---
+
+<span class="ui-visually-hidden">{text}</span>

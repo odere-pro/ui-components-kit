@@ -1,0 +1,13 @@
+---
+import '@odere-pro/css/components/agent-label.css';
+import { emptyText, type AgentLabelProps } from '@odere-pro/core';
+import { bot16 } from '@odere-pro/icons';
+
+type Props = AgentLabelProps;
+
+const problems = emptyText(Astro.props, ['agent', 'label']);
+if (problems.length > 0) throw new Error(`AgentLabel: ${problems.join('; ')}`);
+const { agent, label } = Astro.props;
+---
+
+<span class="ui-agent-label"><Fragment set:html={bot16} /><span>{agent}</span>{' '}<span>{label}</span></span>

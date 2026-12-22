@@ -116,3 +116,28 @@ test('WCAG 1.4.1 the pressed Button keeps the system colours of forced colors on
   assert.match(block, /\{\s*background: \w+;\s*color: HighlightText;/);
   assert.match(block, /> svg \{\s*color: HighlightText;/);
 });
+
+test('JS-1 the hidden attribute wins over the display of a component class', () => {
+  const base = text(join(styles, 'theme', 'base.css'));
+  const reset = base.slice(base.indexOf('@layer reset'), base.indexOf('@layer base'));
+  assert.match(reset, /\[hidden\]:not\(\[hidden='until-found'\]\) \{\s*display: none !important;/);
+});
+
+test('C-8 the seal and the ink fill of a Button keep their colours in print', () => {
+  const css = text(join(styles, 'components', 'button.css'));
+  for (const look of [
+    '.ui-button[data-seal] {',
+    ".ui-button[aria-pressed='true']:active:not(:disabled) {",
+  ]) {
+    const block = css.slice(css.indexOf(look), css.indexOf('}', css.indexOf(look)));
+    assert.match(block, /print-color-adjust: exact;/, look);
+  }
+});
+
+test('DS-6 an inline Link has a block padding that makes its box the line height of the text', () => {
+  const css = text(join(styles, 'components', 'link.css'));
+  assert.match(
+    css,
+    /\.ui-link \{\s*padding-block: calc\(\(var\(--ui-type-body-line-height\) - var\(--ui-type-body-size\)\) \/ 2\);/,
+  );
+});
