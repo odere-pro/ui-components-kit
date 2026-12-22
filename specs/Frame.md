@@ -84,7 +84,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `space.7` | `--ui-space-7` | 55 px | L-1: page margin, L-2 | The page margin of the main slot |
 | `space.5` | `--ui-space-5` | 21 px | L-1: column gutter, L-2 | The gutter between the columns |
 | `height.large` | `--ui-height-large` | 55 px | L-3, S-5 | The height of the top bar on the mobile screen, and the scroll padding at the top |
-| `type.small` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2: Small | The text of the left slot and the right slot, only if Q-8 gives option A |
+| `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2: Small | The text of the left slot and the right slot, only if Q-8 gives option A |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | All text of the slots |
 | No path: Q-1 | None | No rule | L-2, S-1 | The width of each column: 13 columns, and 3 and 10 for an app screen (Q-1) |
 | No path: Q-3 | None | No rule | L-1, L-3 | The padding and the gap inside the left slot and the right slot (Q-3) |

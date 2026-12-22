@@ -37,8 +37,9 @@ label,anatomy,The visible text of a control,caption (for a control)
 caption,anatomy,The text of a table or a figure,label (for a table)
 focus ring,anatomy,"The ring on `:focus-visible`: its colour `color.focus`, its width `focus.width` and its offset `focus.offset`",glow; outline halo
 target,anatomy,"The goal value of a chart, drawn dashed",goal line
-series,anatomy,One data line of a chart. A line of context is grey ink: `color.chart-context`,category colour
-key,anatomy,"One entry of a Legend: `s1` to `s6`, `done` or `target`",swatch
+series,anatomy,"One data line of a chart, in one of the colours `color.series.1` to `color.series.6` of C-7. A line of context is grey ink: `color.chart-context`",category colour
+key,anatomy,"One entry of a Legend: `s1` to `s6`, `context`, `measured` or `target`",swatch
+measured,anatomy,The key of a Legend and the bar of a chart for the measured value,
 agent,anatomy,The prop of AgentLabel and ProvenanceBadge that holds the name of the agent,agentName; name (for an agent)
 pressed,state,A Button that the user has turned on,active; selected; toggled
 current,state,A Link that points to the page that the user reads,active; selected
@@ -58,12 +59,14 @@ chip,variant,"The variant of a Button with the small pressable look, used in a F
 default,variant,The variant of a Link with the normal look,normal; standard
 quiet,variant,"The low-emphasis look: the quiet variant of a Link, and the quiet button of K-1 with its fill `color.fill.quiet`",muted link
 tone,variant,"The state colour of a Badge: `pass`, `fail`, `warn` or `neutral`",status colour; kind
+seal,variant,"The look of the one Button of a view that does its most important action: the seal fill of K-1. A prop of a `plain` Button, never with `pressed`",primary; call to action; accent button
+large,variant,"The size of a Button as a large control of L-3: 55 px high, `height.large`. A prop of a Button",big; touch size
 screen,size,"A width range: wide, laptop, narrow or mobile",viewport size; device
 breakpoint,size,The edge width of a screen,screen (for the edge)
 step,size,"One step of the type scale, `size.font.step-*`",font size level
 space,size,"The one spacing scale for padding, gaps and margins: `space.1` to `space.9`",margin scale; padding scale; gap scale
 radius,size,"The corner radius of L-5: `radius.small`, `radius.control`, `radius.large` or `radius.dialog`",border radius scale; corner size
-height,size,"The height of a control of L-3: `height.small`, `height.control` or `height.large`",control size
+height,size,"The height of a control of L-3: `height.small`, `height.control` or `height.large`. `height.small` is for display only",control size
 border,size,The width of each border of L-4: `border.width`,stroke width
 row,size,"The height of a table row of K-7: `size.row.comfortable` or `size.row.compact`",row height scale
 measure,size,The width of a line of text: `width.measure`,line length
@@ -82,6 +85,8 @@ theme,token-role,One full look: a set of token values,skin
 token set,token-role,"A group of token values: `primitive`, `semantic`, `light`, `dark`, `component`, or a set of the `classic` theme",token file; preset
 duration,token-role,"How long a motion of M-3 takes: `duration.hover`, `duration.enter`, `duration.menu` or `duration.working`",motion speed
 easing,token-role,"The curve of a motion of M-3: `easing.hover`, `easing.enter`, `easing.menu` or `easing.working`",timing curve
+distance,token-role,"How far a motion of M-3 moves: `distance.enter` or `distance.menu`",motion offset
+scale,token-role,The size a menu of M-3 grows from: `scale.menu`,zoom factor
 copy,behaviour,The logic that copies a code block,clipboard
 filters,behaviour,The logic that filters the rows of a table,search
 scrollspy,behaviour,The logic that marks the section in view,scroll tracker
@@ -95,3 +100,4 @@ control,concept,"An element that a user operates, such as a button, a link or a 
 path,concept,"A token path such as `color.page`, or a file path",trajectory (for a token path or a file path)
 example,concept,"A sample output of a skill. A good example follows the skill, and a bad example breaks it",evaluation case (for a sample output)
 trigger,concept,"An evaluation case that shows that a plain request loads a skill or starts an agent",scheduled task (for an evaluation case)
+filterColumns,concept,The prop of a DataTable that names the columns whose cells give the filter values of each row,tagColumns

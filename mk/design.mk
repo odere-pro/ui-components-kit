@@ -4,6 +4,8 @@ docs-check: design-refs-check
 
 check: design-check
 
+check-all: design-check-all
+
 design-check:
 	node scripts/design-check.mjs
 

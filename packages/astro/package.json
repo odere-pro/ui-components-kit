@@ -5,13 +5,15 @@
   "type": "module",
   "sideEffects": false,
   "files": [
-    "dist"
+    "dist",
+    "src/components/*/*.astro"
   ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./*.astro": "./src/components/*/*.astro"
   },
   "publishConfig": {
     "access": "public",
@@ -26,7 +28,15 @@
     "build-storybook": "storybook build --output-dir storybook-static",
     "pack-check": "publint --strict && attw --pack . --profile esm-only"
   },
+  "dependencies": {
+    "@odere-pro/core": "workspace:*",
+    "@odere-pro/css": "workspace:*"
+  },
+  "peerDependencies": {
+    "astro": "^7.0.0"
+  },
   "devDependencies": {
+    "@odere-pro/icons": "workspace:*",
     "@storybook-astro/framework": "catalog:",
     "@storybook/addon-a11y": "catalog:",
     "@storybook/addon-themes": "catalog:",

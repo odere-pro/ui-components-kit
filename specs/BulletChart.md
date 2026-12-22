@@ -91,7 +91,7 @@ The component style reads only `--ui-*` variables. Each variable is `--ui-` plus
 | No path: Q-11 | None | No rule | L-1, L-3 | The gap from the end of the scale to the number, and from the chart to its Legend |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | All text of the chart. No monospace |
 | None | `font-variant-numeric: tabular-nums` | Tabular figures | T-1, K-7 | Each number, so the digits line up |
-| `type.small` or `type.body` | `--ui-type-small-*` or `--ui-type-body-*` | Small: 13 px, line height 21 px, weight 400. Body: 16 px, line height 26 px, weight 400 | T-2, K-7 | The label and the number: see Q-8 |
+| `type.small.*` or `type.body.*` | `--ui-type-small-*` or `--ui-type-body-*` | Small: 13 px, line height 21 px, weight 400. Body: 16 px, line height 26 px, weight 400 | T-2, K-7 | The label and the number: see Q-8 |
 
 - The chart has a width to height ratio of 1.618 to 1 (K-9, L-2). A BulletChart gets taller with each row: see Q-5.
 - The chart uses no agent state colour. SQ-3 is closed (owner answer, 2026-12-22): C-7 gives the 6 series colours. Each row of the BulletChart is one value against its target, not a series. So the chart uses no series colour of C-7 (K-9).

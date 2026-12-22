@@ -26,6 +26,7 @@ Bottom line: a token change starts in `packages/tokens`, keeps the 3 layers apar
 
 ## References and examples
 
+- [docs/guides/change-a-token.md](../../../docs/guides/change-a-token.md): the steps, the modes and the checks of a token change.
 - [references/sources.md](references/sources.md): where the facts about tokens live.
 - [templates/token-change.md](templates/token-change.md): the shape of the report of a token change.
 - [examples/good-token-change.md](examples/good-token-change.md): a value change in the correct layer.

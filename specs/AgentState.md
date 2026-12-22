@@ -78,7 +78,7 @@ The component style reads only `--ui-*` variables. Each variable is `--ui-` plus
 | `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The error icon |
 | No path: [Q-3](#questions-to-the-owner) | None | 5 × 5 px | K-3, C-4 | The size of the mark |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1, A-5 | The label |
-| `type.small` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The label. [Q-4](#questions-to-the-owner) asks for the role |
+| `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The label. [Q-4](#questions-to-the-owner) asks for the role |
 | No path: [Q-7](#questions-to-the-owner) | None | Q-7 gives it | K-3, L-3 | The gap from the mark or the icon to the label |
 | `duration.working`, `easing.working` | `--ui-duration-working`, `--ui-easing-working` | 2 s, linear | M-3 | One pass of the light band |
 

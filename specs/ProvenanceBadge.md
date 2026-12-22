@@ -61,7 +61,7 @@ The component style reads only `--ui-*` variables.
 | `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2, M-1 | The words and the icon, and the name if Q-1 gives option A. See [Q-1](#questions-to-the-owner) |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The name, only if Q-1 gives option B |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | The words and the name |
-| `type.small` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The words and the name. [Q-2](#questions-to-the-owner) |
+| `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The words and the name. [Q-2](#questions-to-the-owner) |
 | `space.3` | `--ui-space-3` | 8 px | M-1, L-1 | The gap between the icon and the text |
 | No path: [Q-4](#questions-to-the-owner) | None | Q-4 gives it | K-3, L-3, M-1 | The gap between the words and the name |
 

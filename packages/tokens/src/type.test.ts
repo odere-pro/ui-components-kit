@@ -55,3 +55,27 @@ test('TYPE-1 the built CSS holds the type and font variables', () => {
   assert.match(root, /--ui-font-sans: Geist, sans-serif;/);
   assert.match(root, /--ui-font-mono: 'Fragment Mono', monospace;/);
 });
+
+test('TYPE-2 the T-2 table follows its line-height note, except the roles the note names', () => {
+  const note =
+    /2 roles are exceptions: Code has (\d+) px, so code lines up with body text, and Display has (\d+) px/.exec(
+      type,
+    );
+  assert.ok(note, 'the T-2 note names no exceptions');
+  const exceptions = new Map([
+    ['Code', note[1]],
+    ['Display', note[2]],
+  ]);
+  for (const [role, size, lineHeight] of roles) {
+    if (exceptions.has(role)) {
+      assert.equal(lineHeight, exceptions.get(role), role);
+      continue;
+    }
+    if (Number(size) <= 16)
+      assert.equal(Number(lineHeight), Math.round(Number(size) * 1.618), role);
+    else if (/^H[1-3]$/.test(role)) {
+      const ratio = Number(lineHeight) / Number(size);
+      assert.ok(ratio > 1.1 && ratio < 1.2, `${role} ${ratio}`);
+    }
+  }
+});

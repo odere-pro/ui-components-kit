@@ -78,7 +78,7 @@ The component style reads only `--ui-*` variables. The token paths come from the
 | `border.width` | `--ui-border-width` | 1 px, inside the height, colour `transparent` | L-4, K-1 | The border of the button |
 | `radius.control` | `--ui-radius-control` | 8 px, a continuous corner | L-5, K-1 | The corners of the button |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | The font of the label |
-| `type.button` | `--ui-type-button-size`, `--ui-type-button-line-height`, `--ui-type-button-weight`, `--ui-type-button-letter-spacing` | 16 px, 26 px, 450, 0 | T-2, K-1 | The label: centred, with greyscale smoothing |
+| `type.button.*` | `--ui-type-button-size`, `--ui-type-button-line-height`, `--ui-type-button-weight`, `--ui-type-button-letter-spacing` | 16 px, 26 px, 450, 0 | T-2, K-1 | The label: centred, with greyscale smoothing |
 | `color.text` | `--ui-color-text` | `#0D0D0D` light, `#F5F5F5` dark | C-1, C-2, C-5 | The colour of the label |
 | `color.fill.quiet` | `--ui-color-fill-quiet` | Ink at 7% of its ground: `#E5E4E0` light and `#272727` dark on the page | K-1, C-5, C-6 | The fill of the button |
 | `color.fill.quiet-hover` | `--ui-color-fill-quiet-hover` | Ink at 11% of its ground | K-2 | The fill on hover |

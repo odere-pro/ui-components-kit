@@ -40,3 +40,8 @@ test('T-2c the border and focus widths are the values of L-4', () => {
   assert.equal(resolve('focus.width').$value, px(focus[1]));
   assert.equal(resolve('focus.offset').$value, px(focus[2]));
 });
+
+test('SIZE-1 L-3 says that the small height is never pressable', () => {
+  assert.match(layout, /`height\.small` is for display only\. It is never pressable/);
+  assert.match(layout, /A pressable part uses `height\.control` or larger/);
+});

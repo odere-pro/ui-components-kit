@@ -4,6 +4,8 @@ import * as core from '@odere-pro/core';
 import * as css from '@odere-pro/css';
 import * as icons from '@odere-pro/icons';
 import * as tokens from '@odere-pro/tokens';
+import Button from '@odere-pro/astro/Button.astro';
+import '@odere-pro/css/theme.css';
 
 const entries = { astro, core, css, icons, tokens };
 ---
@@ -21,5 +23,6 @@ const entries = { astro, core, css, icons, tokens };
         ))
       }
     </ul>
+    <Button label="Save" seal />
   </body>
 </html>

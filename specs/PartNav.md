@@ -70,7 +70,7 @@ The style reads only `--ui-*` variables. The Link tokens are in [Link](Link.md).
 |---|---|---|---|---|
 | `size.row.compact` | `--ui-size-row-compact` | 34 px | K-7, L-3 | The height of a row, only if Q-1 gives option A |
 | `height.large` | `--ui-height-large` | 55 px | L-3, S-5 | The height of a row on the mobile screen. On a wider screen, only if Q-1 gives option B |
-| `type.small` | `--ui-type-small` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The counter. Q-2 asks for its look |
+| `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The counter. Q-2 asks for its look |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2 | The counter, only if Q-4 gives option B |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The counter, if Q-4 gives option A. The `quiet` Link takes its own colour: [SQ-2](README.md#questions-to-the-owner) |
 | `space.3` | `--ui-space-3` | 8 px | L-3, L-1 | The gap from the counter to the Link in a row of 34 px. L-3 gives 1 step in of the control |

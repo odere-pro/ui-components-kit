@@ -65,7 +65,7 @@ The style reads only `--ui-*` variables. The tokens of the columns are in [Frame
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `width.measure` | `--ui-width-measure` | 672 px or less | L-2, T-2 | The largest width of a paragraph, a list, a quote and a definition list. A heading of level 2 to 4 takes it only if Part Q-6 gives option A |
-| `type.h1` | `--ui-type-h1-*` | 68 px, line height 78 px, weight 500, letter spacing -0.02em | T-2: H1, T-3 | The title |
+| `type.h1.*` | `--ui-type-h1-*` | 68 px, line height 78 px, weight 500, letter spacing -0.02em | T-2: H1, T-3 | The title |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2: text | The title and the text |
 | `space.3` | `--ui-space-3` | 8 px | L-1: a label above its heading | The gap from the Kicker to the title. Kicker Q-2 says if the Kicker or the DocLayout sets it |
 | `space.5` | `--ui-space-5` | 21 px | L-1: a heading above its text | The gap from the title to the first text. When the first text is a Lead, Lead Q-1 says which element sets it |

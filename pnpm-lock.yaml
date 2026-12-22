@@ -315,7 +315,17 @@ importers:
         version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
 
   packages/astro:
+    dependencies:
+      '@odere-pro/core':
+        specifier: workspace:*
+        version: link:../core
+      '@odere-pro/css':
+        specifier: workspace:*
+        version: link:../css
     devDependencies:
+      '@odere-pro/icons':
+        specifier: workspace:*
+        version: link:../icons
       '@storybook-astro/framework':
         specifier: 'catalog:'
         version: 2.0.0(astro@7.5.2(@types/node@26.6.12)(@typescript-eslint/types@8.76.0)(esbuild@0.28.2)(yaml@2.9.1))(storybook@11.0.7(prettier@3.10.3)(react@19.3.1))(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))(vitest@5.1.2)
@@ -372,6 +382,10 @@ importers:
         version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
 
   packages/css:
+    dependencies:
+      '@odere-pro/tokens':
+        specifier: workspace:*
+        version: link:../tokens
     devDependencies:
       vitest:
         specifier: 'catalog:'

@@ -73,8 +73,8 @@ The component style reads only `--ui-*` variables. The build writes each variabl
 | `color.focus` | `--ui-color-focus` | Light `#BD4D00`, dark `#D96629` | L-4 | The focus ring |
 | `focus.width` | `--ui-focus-width` | 2 px | L-4, K-2 | The width of the focus ring |
 | `focus.offset` | `--ui-focus-offset` | 2 px | L-4, K-2 | The distance from the edge of the Link to the focus ring |
-| `type.body` | `--ui-type-body-*` | 16 px, line height 26 px, weight 400, letter spacing 0 | T-2 | The Link takes the type role of its text. In body text this is Body. The Link style does not set it |
-| `type.h4` | `--ui-type-h4-*` | 16 px, line height 26 px, weight 500, letter spacing 0 | T-2 | The `current` label in option A of Q-2 |
+| `type.body.*` | `--ui-type-body-*` | 16 px, line height 26 px, weight 400, letter spacing 0 | T-2 | The Link takes the type role of its text. In body text this is Body. The Link style does not set it |
+| `type.h4.*` | `--ui-type-h4-*` | 16 px, line height 26 px, weight 500, letter spacing 0 | T-2 | The `current` label in option A of Q-2 |
 | `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms, `cubic-bezier(.4, 0, .2, 1)` | M-3 | The fade of the hover change, if Q-1 gives one |
 | `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The icon "open outside", if Q-3 gives it |
 | `space.3` | `--ui-space-3` | 8 px | M-1, L-1 | The gap from the label to the icon, if Q-3 gives it |

@@ -83,8 +83,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The text of each cell |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2 | The text of each header cell: C-1 gives muted for labels |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | All text of the Table. The header cells do not use a monospace |
-| `type.body` | `--ui-type-body-*` | 16 px, line height 26 px, weight 400, letter spacing 0 | T-2, K-7 | The text of each cell, centred in the row |
-| `type.label` | `--ui-type-label-*` | 13 px, line height 21 px, weight 500, letter spacing 0.08em, uppercase | T-2, K-7 | The text of each header cell |
+| `type.body.*` | `--ui-type-body-*` | 16 px, line height 26 px, weight 400, letter spacing 0 | T-2, K-7 | The text of each cell, centred in the row |
+| `type.label.*` | `--ui-type-label-*` | 13 px, line height 21 px, weight 500, letter spacing 0.08em, uppercase | T-2, K-7 | The text of each header cell |
 | No path | None | `font-variant-numeric: tabular-nums` | T-1, K-7 | Tabular figures in each cell |
 | No path | None | Square corner, no radius | L-5, K-7 | The Table, its rows and its cells |
 | `color.focus` | `--ui-color-focus` | Light `#BD4D00`, dark `#D96629` | L-4 | The focus ring of the scroll box |
@@ -124,7 +124,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 |---|---|---|
 | Q-1 | K-7 gives 2 row sizes: comfortable 55 px is the default, compact 34 px is for logs and dense data. The import source has no prop for it. S-5 gives rows of 55 px on a phone | A: no prop. Each Table uses the comfortable row of K-7. B: add a prop with the values comfortable and compact, default comfortable. The vocabulary needs the terms first: see "Proposed terms". Say also if a compact Table changes to 55 px at 390 px (S-5) |
 | Q-2 | No rule says how a number column aligns. T-1 and K-7 give only tabular figures | A: the cells and the header cell of a number column align to the end, so the digits line up. B: each column aligns to the start. Tabular figures give each digit the same width |
-| Q-3 | No rule gives the look of the caption of a Table. K-10 gives a muted caption for a picture | A: `type.small` in `color.muted`, above the table, 8 px from the header row (K-10, L-1). B: `type.h4` in `color.text`, as the heading of the table, 21 px above it (T-2, L-1) |
+| Q-3 | No rule gives the look of the caption of a Table. K-10 gives a muted caption for a picture | A: `type.small.*` in `color.muted`, above the table, 8 px from the header row (K-10, L-1). B: `type.h4.*` in `color.text`, as the heading of the table, 21 px above it (T-2, L-1) |
 | Q-4 | K-7 gives the header text 8 px above its line. No rule gives the height of the header row or the space above its text | A: no space above. The header row is 21 px of text, 8 px and the 1 px line: 30 px. B: the header row has the row size, 55 px or 34 px, with the text 8 px above the line |
 | Q-5 | The header row stays at the top of the scroll box. A header that stays in place needs a ground, so the rows do not show under it. No rule gives it | A: the ground of the container under the Table: `color.page` on the page, `color.surface` on a card. B: no header that stays in place. Then the header row needs no ground |
 | Q-6 | K-7 gives the row height. No rule says what a long cell does | A: the text wraps, and the row size is the least height of the row. B: the text stays on one line, and the scroll box scrolls to the side |

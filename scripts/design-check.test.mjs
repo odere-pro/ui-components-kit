@@ -7,6 +7,8 @@ import { allowedValues, loadSections, nearest } from './design-rules.mjs';
 import { declarations, scanStyle, styleText } from './design-drift.mjs';
 import { checkFiles, isTheme, main, parseArgs } from './design-check.mjs';
 import { REFS_PATH, renderRefs } from './design-refs.mjs';
+import { lintText, tokenNames } from './token-lint.mjs';
+import { TOKEN_FILE } from './figma-check.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const EXAMPLES = '.claude/skills/ds-design-drift/examples';
@@ -184,4 +186,26 @@ test('DC-15 a control height off the spacing steps is a finding', () => {
     (item) => item.id,
   );
   assert.deepEqual(ids, ['L-1']);
+});
+
+test('DC-16 the skill examples and the colour principles use only exported token names', () => {
+  const names = tokenNames(JSON.parse(readFileSync(join(ROOT, TOKEN_FILE), 'utf8')));
+  const files = [
+    `${EXAMPLES}/good-button.css`,
+    `${EXAMPLES}/bad-button.css`,
+    `${EXAMPLES}/README.md`,
+    `${EXAMPLES}/good-report.md`,
+    '.claude/skills/ds-design-drift/references/migration.md',
+    'docs/design/principles/colour-and-contrast.md',
+  ];
+  for (const file of files) {
+    const text = readFileSync(join(ROOT, file), 'utf8');
+    assert.deepEqual(lintText(file, text, 'all', names), []);
+    const cited = [...text.matchAll(/`(--ui-[a-z0-9-]*[a-z0-9])`/g)].map((match) => match[1]);
+    assert.deepEqual(
+      cited.filter((name) => !names.has(name)),
+      [],
+      file,
+    );
+  }
 });

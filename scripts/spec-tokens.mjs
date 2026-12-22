@@ -78,7 +78,8 @@ export function escapeRegExp(text) {
 }
 
 function isExported(path, exported) {
-  if (!path.includes('*')) return exported.has(path);
+  if (!path.includes('*'))
+    return exported.has(path) || [...exported].some((item) => item.startsWith(`${path}.`));
   const pattern = new RegExp(`^${escapeRegExp(path).replace(/\\\*/g, '[^.]+')}$`);
   return [...exported].some((item) => pattern.test(item));
 }

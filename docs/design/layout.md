@@ -50,7 +50,10 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 - 1 step in is the gap between the parts of a component, for example an icon to its text or a text to the actions.
 - 2 steps in is the gap inside one part, for example a label to a title or a field to its help text.
 - A control is P × 2.618 (φ²) high. So a padding of 13 px gives 34 px, and 21 px gives 55 px.
+- `height.small` is for display only. It is never pressable. A pressable part uses `height.control` or larger, so it meets the target size of 24 px of WCAG 2.2.
 - The gap between fields is the gap of the container: 13 px in a card, 21 px in a dialog.
+- A component has no outer margin. The parent layout sets the gap around it.
+- A code block has a padding of 13 px, the padding P of a control.
 
 ## Borders (L-4)
 

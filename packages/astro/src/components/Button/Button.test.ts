@@ -1,0 +1,93 @@
+import { describe, expect, it } from 'vitest';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { button } from '@odere-pro/core';
+import Button from './Button.astro';
+import * as stories from './Button.stories.ts';
+
+const render = async (props: object | undefined, icon?: string) => {
+  const container = await AstroContainer.create();
+  const html = await container.renderToString(Button, {
+    props: { ...props },
+    slots: icon === undefined ? {} : { default: icon },
+  });
+  const tag = /<button[^>]*>/.exec(html)?.[0] ?? '';
+  return { html, tag };
+};
+
+describe('W21-4 Button renders a native button from its props', () => {
+  it('writes a button that never submits a form, with the label as its name', async () => {
+    const { html, tag } = await render(button.fixtures.default);
+    expect(tag).toContain('type="button"');
+    expect(tag).toContain('class="ui-button"');
+    expect(tag).toContain('data-variant="plain"');
+    expect(html).toMatch(/>Save<\/button>/);
+  });
+
+  it('writes no aria-pressed when pressed has no value', async () => {
+    const { tag } = await render(button.fixtures.default);
+    expect(tag).not.toContain('aria-pressed');
+  });
+
+  it('writes aria-pressed="false" for a chip that is not pressed', async () => {
+    const { tag } = await render(button.fixtures.chip);
+    expect(tag).toContain('aria-pressed="false"');
+    expect(tag).toContain('data-variant="chip"');
+    expect(tag).toContain('data-value="north"');
+  });
+
+  it('writes aria-pressed="true" for a pressed chip and a pressed plain toggle', async () => {
+    expect((await render(button.fixtures.pressed)).tag).toContain('aria-pressed="true"');
+    expect((await render(button.fixtures.plainPressed)).tag).toContain('aria-pressed="true"');
+  });
+
+  it('writes data-seal only for the seal look', async () => {
+    expect((await render(button.fixtures.seal)).tag).toMatch(/data-seal(="")?[\s>]/);
+    expect((await render(button.fixtures.default)).tag).not.toContain('data-seal');
+  });
+
+  it('writes data-large only for the large control', async () => {
+    expect((await render(button.fixtures.large)).tag).toMatch(/data-large(="")?[\s>]/);
+    expect((await render(button.fixtures.default)).tag).not.toContain('data-large');
+  });
+
+  it('writes the native disabled attribute only when disabled', async () => {
+    expect((await render(button.fixtures.disabled)).tag).toMatch(/\sdisabled[\s>=]/);
+    expect((await render(button.fixtures.default)).tag).not.toMatch(/\sdisabled[\s>=]/);
+  });
+
+  it('writes no style attribute and no inline handler', async () => {
+    for (const fixture of Object.values(button.fixtures)) {
+      const { tag } = await render(fixture);
+      expect(tag).not.toMatch(/\sstyle=|\son\w+=/);
+    }
+  });
+
+  it('puts the icon of the slot before the label', async () => {
+    const icon = '<svg aria-hidden="true" width="16" height="16"></svg>';
+    const { html } = await render(button.fixtures.default, icon);
+    expect(html).toMatch(/<svg aria-hidden="true"[^>]*><\/svg>\s*Save<\/button>/);
+  });
+
+  it('refuses the seal look on a chip and with a pressed value', async () => {
+    await expect(render({ label: 'North', variant: 'chip', seal: true })).rejects.toThrow(
+      /only a plain Button takes the seal look/,
+    );
+    await expect(render({ label: 'Save', seal: true, pressed: true })).rejects.toThrow(
+      /never a toggle/,
+    );
+  });
+
+  it('refuses an empty label', async () => {
+    await expect(render({ label: '' })).rejects.toThrow(/text label is empty/);
+  });
+});
+
+describe('W21-4 the stories come from the core fixtures', () => {
+  it('has one story for each fixture, with the fixture as its args', () => {
+    const named = stories as unknown as Record<string, { args?: unknown }>;
+    for (const [name, fixture] of Object.entries(button.fixtures)) {
+      const story = named[name.charAt(0).toUpperCase() + name.slice(1)];
+      expect(story?.args, name).toEqual(fixture);
+    }
+  });
+});

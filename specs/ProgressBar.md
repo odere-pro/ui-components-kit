@@ -87,8 +87,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `font.sans` | `--ui-font-sans` | Geist, with tabular figures | T-1 | The value text. Tabular figures keep the width of each digit the same while the value changes |
-| `type.small` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The value text, only if Q-5 gives option A or C |
-| `type.label` | `--ui-type-label-*` | 13 px, line height 21 px, weight 500, letter spacing 0.08em, uppercase | T-2 | The value text, only if Q-5 gives option B |
+| `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The value text, only if Q-5 gives option A or C |
+| `type.label.*` | `--ui-type-label-*` | 13 px, line height 21 px, weight 500, letter spacing 0.08em, uppercase | T-2 | The value text, only if Q-5 gives option B |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2 | The value text, only if Q-5 gives option A or B |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The value text, only if Q-5 gives option C. The filled part, only if Q-3 gives option B |
 | `color.seal` | `--ui-color-seal` | Light `#BD4D00`, dark `#D96629` | C-1, C-2, C-3, K-9 | The filled part, only if Q-3 gives option A |

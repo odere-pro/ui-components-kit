@@ -72,9 +72,9 @@ The component style reads only `--ui-*` variables.
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `font.mono` | `--ui-font-mono` | Fragment Mono | T-1 | The input. The output, as [Q-7](#questions-to-the-owner) gives |
-| `type.code` | `--ui-type-code-*` | 13 px, line height 26 px, weight 400, letter spacing 0 | T-2 | The text in the mono font |
+| `type.code.*` | `--ui-type-code-*` | 13 px, line height 26 px, weight 400, letter spacing 0 | T-2 | The text in the mono font |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | The tool and the labels |
-| `type.small` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The tool and the labels. [Q-4](#questions-to-the-owner) |
+| `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The tool and the labels. [Q-4](#questions-to-the-owner) |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, M-1 | The tool, the icon, the input and the output |
 | `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The labels |
 | `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The wrench icon |

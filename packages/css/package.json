@@ -1,17 +1,24 @@
 {
   "name": "@odere-pro/css",
   "version": "0.0.0",
-  "description": "Shared CSS of the design library: the layer order.",
+  "description": "Shared CSS of the design library: the layer order, the theme, the fonts and one style for each component.",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "files": [
-    "dist"
+    "dist",
+    "styles",
+    "fonts"
   ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./layers.css": "./styles/layers.css",
+    "./theme.css": "./styles/theme.css",
+    "./components/*.css": "./styles/components/*.css"
   },
   "publishConfig": {
     "access": "public",
@@ -22,7 +29,10 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "lint": "eslint src",
-    "pack-check": "publint --strict && attw --pack . --profile esm-only"
+    "pack-check": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./layers.css ./theme.css"
+  },
+  "dependencies": {
+    "@odere-pro/tokens": "workspace:*"
   },
   "devDependencies": {
     "vitest": "catalog:"

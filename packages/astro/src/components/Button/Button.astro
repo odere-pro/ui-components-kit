@@ -1,35 +1,22 @@
 ---
-interface Props {
-  label: string;
-  variant?: 'primary' | 'secondary';
-}
+import '@odere-pro/css/components/button.css';
+import { buttonProblems, type ButtonProps } from '@odere-pro/core';
 
-const { label, variant = 'primary' } = Astro.props;
+type Props = ButtonProps;
+
+const problems = buttonProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Button: ${problems.join('; ')}`);
+
+const { label, variant = 'plain', seal, large, pressed, disabled, value } = Astro.props;
 ---
 
-<button class="ui-button" data-variant={variant} type="button">{label}</button>
-
-<style>
-  .ui-button {
-    border: 2px solid var(--ui-color-accent);
-    border-radius: var(--ui-radius-control, 0.375rem);
-    padding: var(--ui-space-2, 0.5rem) var(--ui-space-4, 1rem);
-    font: inherit;
-    cursor: pointer;
-  }
-
-  .ui-button[data-variant='primary'] {
-    background: var(--ui-color-accent);
-    color: var(--ui-color-on-accent);
-  }
-
-  .ui-button[data-variant='secondary'] {
-    background: var(--ui-color-surface);
-    color: var(--ui-color-text);
-  }
-
-  .ui-button:focus-visible {
-    outline: 2px solid var(--ui-color-text);
-    outline-offset: 2px;
-  }
-</style>
+<button
+  class="ui-button"
+  type="button"
+  data-variant={variant}
+  data-seal={seal === true ? '' : undefined}
+  data-large={large === true ? '' : undefined}
+  data-value={value}
+  aria-pressed={pressed === undefined ? undefined : String(pressed)}
+  disabled={disabled === true}><slot />{label}</button
+>

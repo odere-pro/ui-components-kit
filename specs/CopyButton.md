@@ -88,9 +88,9 @@ The component style reads only `--ui-*` variables. The look of the button is the
 | `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The icon |
 | `radius.control` | `--ui-radius-control` | 8 px, continuous corner | L-5, K-1 | The corners of the button and of the code block |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | The label |
-| `type.button` | `--ui-type-button-*` | 16 px, line height 26 px, weight 450, letter spacing 0 | T-2, K-1 | The label, centred |
+| `type.button.*` | `--ui-type-button-*` | 16 px, line height 26 px, weight 450, letter spacing 0 | T-2, K-1 | The label, centred |
 | `font.mono` | `--ui-font-mono` | Fragment Mono | T-1 | The code text |
-| `type.code` | `--ui-type-code-*` | 13 px, line height 26 px, weight 400, letter spacing 0 | T-2 | The code text |
+| `type.code.*` | `--ui-type-code-*` | 13 px, line height 26 px, weight 400, letter spacing 0 | T-2 | The code text |
 | `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms, `cubic-bezier(.4, 0, .2, 1)` | M-3, K-2 | The fade of the fill between states |
 | No path yet | None | No rule | [Q-1](#questions-to-the-owner) | The place of the button over the code block |
 

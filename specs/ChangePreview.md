@@ -92,8 +92,8 @@ The component style reads only `--ui-*` variables.
 | `radius.large` | `--ui-radius-large` | 13 px | A-5, K-6, L-5 | The corners |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The title and the lines |
 | `font.mono` | `--ui-font-mono` | Fragment Mono | T-1, A-5 | The file name and each line |
-| `type.code` | `--ui-type-code-*` | The code role of T-2 | T-2 | The file name and each line |
-| `type.h4` | `--ui-type-h4-*` | The H4 role of T-2 | T-2 | The title. [Q-4](#questions-to-the-owner) |
+| `type.code.*` | `--ui-type-code-*` | The code role of T-2 | T-2 | The file name and each line |
+| `type.h4.*` | `--ui-type-h4-*` | The H4 role of T-2 | T-2 | The title. [Q-4](#questions-to-the-owner) |
 | `color.seal`, `color.on-seal` | `--ui-color-seal`, `--ui-color-on-seal` | The seal and the text on it | C-3, K-1, A-5 | The button Apply |
 | `color.fill.quiet` | `--ui-color-fill-quiet` | Ink at 7% of its ground | K-1 | The button Discard, and the lines if Q-2 gives option A |
 | `color.agent.done-wash`, `color.agent.error-wash` | `--ui-color-agent-done-wash` and `--ui-color-agent-error-wash` | The washes of C-4 | C-4, K-5 | The added and the removed lines, only if Q-2 gives option B |

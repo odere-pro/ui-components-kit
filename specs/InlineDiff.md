@@ -93,7 +93,7 @@ The component style reads only `--ui-*` variables.
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `font.mono` | `--ui-font-mono` | Fragment Mono | T-1, A-5 | The file name and each line |
-| `type.code` | `--ui-type-code-*` | The code role of T-2 | T-2 | The file name and each line |
+| `type.code.*` | `--ui-type-code-*` | The code role of T-2 | T-2 | The file name and each line |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The lines and the file name |
 | `color.surface` | `--ui-color-surface` | The card ground | C-1, C-2 | The ground of a hunk, only if Q-1 gives option A |
 | `color.fill.quiet` | `--ui-color-fill-quiet` | Ink at 7% of its ground | K-1 | The quiet buttons, and the removed lines if Q-2 gives option A |
