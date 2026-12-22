@@ -25,5 +25,5 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `mk/design.mk` | Targets `design-check`, `design-check-all`, `design-refs` and `design-refs-check`, and their hooks into `check` and `docs-check` |
 | `mk/core.mk` | Target `core-coverage` (added to `check-all`) |
 | `mk/release.mk` | Targets `fixture-check` (added to `check-all`), `fixture-affected` (added to `check`) and `release-dry-run` |
-| `mk/specs.mk` | Targets `spec-check` (spec check on each spec, added to `check-all`) and `spec-check-changed` (spec check on the changed `specs/` files only, added to `check`) |
+| `mk/specs.mk` | Targets `spec-check` (spec check on each spec, then `--tokens` and `--props`, added to `check-all`) and `spec-check-changed` (spec check on the changed `specs/` files only, added to `check`) |
 | `mk/tokens.mk` | Targets `figma-check`, `token-lint` and `tokens-test` (all added to `check`), and `token-lint-all` (not in `check-all`). `tokens-test` builds `packages/tokens/dist/tokens.css` and runs its test. Until `packages/tokens/tokens.json` exists, `figma-check` and `token-lint` print that the file is missing and exit 0 |

@@ -1,5 +1,5 @@
 ---
-description: "How to use and change the approved terms of the project. The terms are in vocabulary.csv: components, layouts, anatomy, states, agent states, variants, sizes, token roles and behaviours."
+description: "How to use and change the approved terms of the project. The terms are in vocabulary.csv: components, layouts, anatomy, states, agent states, variants, sizes, token roles, behaviours and concepts."
 tags: [design]
 timestamp: 2026-12-21T00:29:19Z
 ---
@@ -26,7 +26,17 @@ A finding has the same form as a finding of `ste_check` for Simplified Technical
 
 - A component or layout term is one PascalCase word, such as `DataTable`. A Figma file uses the same word.
 - A term has one row and one definition. The check fails on a term that is in the file 2 times.
-- The terms come from the refined vocabulary of the import source. The file holds no colour value, font name, size value or scale choice. The owner decides the look.
+- Most terms come from the refined vocabulary of the import source. The agent components come from rule A-1 of [the agent parts](../design/agent-parts.md).
+- The file holds no colour value, font name, size value or scale choice. The owner decides the look.
+
+## Proposed terms
+
+A spec can end with the section "Proposed terms" ([the spec index](../../specs/README.md#how-a-spec-is-made)). A proposed term is not an approved term.
+
+- A proposed term waits for the verdict of the owner. It is not in `vocabulary.csv`, and the check does not read it.
+- Use a proposed term only in the spec that proposes it, until the owner approves it.
+- After the owner approves a term, add its row to `vocabulary.csv` and run `make vocab-keep`. Then remove the row from the section "Proposed terms" of each spec.
+- If the owner rejects a term, the spec uses an approved term or a plain description.
 
 ## The columns
 

@@ -24,8 +24,8 @@ Bottom line: an AgentLabel names an agent. It shows the bot icon, the name of th
 | Part | Definition |
 |---|---|
 | icon | The bot icon at 16 px, in front of the text (A-5, M-1) |
-| name | The name of the agent, from the prop `name` |
-| role | The word "Agent", from the prop `roleLabel` |
+| name | The name of the agent, from the prop `agent` |
+| role | The word "Agent", from the prop `label` |
 
 - The AgentLabel has no slot. Each text comes from a prop.
 - [Q-1](#questions-to-the-owner) gives the order of the name and the word.
@@ -36,11 +36,11 @@ Bottom line: an AgentLabel names an agent. It shows the bot icon, the name of th
 
 | Prop | Values | Default | Definition |
 |---|---|---|---|
-| `name` | `string`, required | None | The name of the agent |
-| `roleLabel` | `string`, required | None | The word that says the writer is an agent, such as "Agent" |
+| `agent` | `string`, required | None | The name of the agent, such as "agent-2" |
+| `label` | `string`, required | None | The word that says the writer is an agent, such as "Agent" |
 
-- No contract of the core package exists yet. When it merges, the contract wins and this spec changes to match it.
-- A-1 gives the content. The prop names are proposals.
+- The prop names and the fixtures are the names of the contract of the core package.
+- A-1 gives the content.
 - The AgentLabel sends no event.
 
 ## States
@@ -72,7 +72,7 @@ The component style reads only `--ui-*` variables.
 | DS-1 | One native `span`. The icon has `aria-hidden="true"`, because the name and the word say it. The Tab key passes over it |
 | DS-2 | `color.text` on `color.surface` and on `color.page` needs 4.5:1: 16.29 and 17.66 to 1 in light mode, 15.12 and 16.44 to 1 in dark mode (C-5). `color.muted` on `color.surface`: 5.62 to 1 in light mode and 5.10 to 1 in dark mode (C-5). `color.muted` on `color.page`: 6.09 to 1 in light mode and 5.54 to 1 in dark mode (C-5) |
 | DS-3 | The style uses only the variables of the section "Tokens" |
-| DS-4 | The spec uses the terms label, slot, fixture and the 4 agent states. The terms of the anatomy follow A-1 |
+| DS-4 | The spec uses the terms label, slot, fixture and the 4 agent states. The terms of the anatomy follow A-1. The AgentLabel is not a control, so the prop `label` uses the changed definition of label in the [Proposed terms](ProgressLog.md#proposed-terms) of the ProgressLog spec |
 | DS-5 | Not a control. The AgentLabel is not in the tab order, so it has no focus ring |
 | DS-6 | Not a control. The AgentLabel has no target size |
 | DS-7 | The AgentLabel has no transition |
@@ -81,8 +81,8 @@ The component style reads only `--ui-*` variables.
 
 | Fixture | Props | What it shows |
 |---|---|---|
-| `default` | `name: "agent-2"`, `roleLabel: "Agent"` | The icon, the name and the word |
-| `long` | A name of 60 characters | A long name. [Q-3](#questions-to-the-owner) gives its look |
+| `default` | `agent: "agent-2"`, `label: "Agent"` | The icon, the name and the word |
+| `long` | `agent: "agent-for-the-weekly-report-of-the-north-store"`, `label: "Agent"` | A long name. [Q-3](#questions-to-the-owner) gives its look |
 
 ## Questions to the owner
 

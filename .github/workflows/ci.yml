@@ -61,3 +61,5 @@ jobs:
       - if: matrix.task == 'test'
         run: pnpm --filter @odere-pro/astro exec playwright install --with-deps chromium
       - run: pnpm exec turbo run ${{ matrix.task }} --affected --cache-dir=.turbo/cache
+      - if: matrix.task == 'pack-check'
+        run: make fixture-affected

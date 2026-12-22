@@ -48,7 +48,7 @@ Bottom line: a Legend shows the keys of a chart, so that the user can match each
 - No prop is renamed. `items` is a plain word. `key` and `label` are terms of the vocabulary.
 - `key` is a field of each item object only. It is never a prop of the Legend. `items` is the only way to give keys: the Legend has no slot for them.
 - The type of the field `key` takes its name from the contracts of `packages/core`. The import source names the type with a word that the vocabulary does not allow for this component.
-- SQ-3 is answered B (owner answer, 2026-12-21): a review board picks 6 series colours. So the keys `s1` to `s6` stay. Their colours wait for the owner pick from the board.
+- SQ-3 is closed (owner answer, 2026-12-22): the keys `s1` to `s6` show series 1 to 6 of C-7, in that order.
 
 ## States
 
@@ -64,7 +64,7 @@ The component style reads only these `--ui-*` variables. Each variable is `--ui-
 | `type.small` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The label, with greyscale smoothing |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2 | The label, only if Q-4 gives option A |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The label, only if Q-4 gives option B. The mark of `target`, only if Q-3 gives option A |
-| No path | None | No rule: [SQ-3](README.md#questions-to-the-owner) is answered B. The colours wait for the owner pick from the review board | K-9 | The marks of `s1` to `s6`. The token package has no series colours yet |
+| `color.series.1` to `color.series.6` | `--ui-color-series-1` to `--ui-color-series-6` | Light `#332288`, `#4C8FAF`, `#2C9686`, `#117733`, `#988730`, `#CC6677`. Dark `#615CC5`, `#88CCEE`, `#44AA99`, `#167A36`, `#DDCC77`, `#CC6677` | C-7 | The marks of `s1` to `s6`, in that order. Proposal: the token package adds the paths |
 | `color.chart-context` | `--ui-color-chart-context` | Grey ink: 45% of the text colour, in each mode | K-9 (owner answer, 2026-12-21) | The mark of a key for the bars and lines of context of a chart. Q-7 is closed |
 | `color.seal` | `--ui-color-seal` | Light `#BD4D00`, dark `#D96629` | C-1, C-2, C-3, K-9 | The mark of `done`, only if Q-1 gives option A |
 | `color.agent.done` | `--ui-color-agent-done` | `#719470` in both modes | C-4 | The mark of `done`, only if Q-1 gives option B |
@@ -83,7 +83,7 @@ The component style reads only these `--ui-*` variables. Each variable is `--ui-
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | The native `ul` element holds the Legend, with one `li` element for each key. No ARIA role, but see Q-8. The label names each key, so colour is never the only sign. The mark of `target` is also dashed. Each mark has `aria-hidden="true"`. A screen reader reads the list, the number of keys and each label. The Tab key passes over the Legend |
-| DS-2 | Test each pair in the light mode and in the dark mode. The label needs 4.5:1 on its ground, because 13 px is not large text. Muted passes: 6.09 and 5.62 to 1 light, 5.54 and 5.10 to 1 dark (C-5). `color.text` passes on `color.page` and `color.surface`: 17.66 and 16.29 to 1 light, 16.44 and 15.12 to 1 dark (C-5). Each mark is non-text and needs 3:1 on its ground. The seal passes: 4.52, 4.17, 5.02 and 4.62 to 1 (C-5). The control colour passes: 3.35 and 3.09 to 1 light, 3.46 and 3.19 to 1 dark (L-4). Grey ink at 45% (`color.chart-context`, K-9) passes: 3.05:1 on the light page, 3.01:1 on the light surface, 4.24:1 on the dark page and 4.12:1 on the dark card (owner answer, 2026-12-21, WCAG 1.4.11). C-5 has no row for the done colour of C-4 or the series colours. The test must compute them |
+| DS-2 | Test each pair in the light mode and in the dark mode. The label needs 4.5:1 on its ground, because 13 px is not large text. `color.muted` on `color.page` and on `color.surface` passes: 6.09 and 5.62 to 1 light, 5.54 and 5.10 to 1 dark (C-5). `color.text` passes on `color.page` and `color.surface`: 17.66 and 16.29 to 1 light, 16.44 and 15.12 to 1 dark (C-5). Each mark is non-text and needs 3:1 on its ground. `color.seal` on `color.page` and on `color.surface` passes: 4.52, 4.17, 5.02 and 4.62 to 1 (C-5). `color.subtle` on `color.page` and on `color.surface` passes: 3.35 and 3.09 to 1 light, 3.46 and 3.19 to 1 dark (L-4). Grey ink at 45% (`color.chart-context` on `color.page` and on `color.surface`, K-9) passes: 3.05:1 on the light page, 3.01:1 on the light surface, 4.24:1 on the dark page and 4.12:1 on the dark surface (owner answer, 2026-12-21, WCAG 1.4.11). The series colours of C-7 pass on the page and the surface: 3.01 to 11.06 to 1 light, 3.02 to 11.08 to 1 dark (C-5). C-5 has no row for the done colour of C-4. The test must compute it |
 | DS-3 | The style uses only the variables of the section "Tokens". Until Q-2, Q-5 and Q-6 give a path, do not write a raw size |
 | DS-4 | The spec uses the terms Legend, key, series, series colour, target, label, BarChart, BulletChart and Figure. The term mark, a changed definition of label and the key name `measured` are proposals. See [Proposed terms](#proposed-terms) |
 | DS-5 | Not a control. The Legend is not in the tab order, so it has no focus ring |
@@ -94,19 +94,20 @@ The component style reads only these `--ui-*` variables. Each variable is `--ui-
 
 | Fixture | Props | What it shows |
 |---|---|---|
-| `default` | `{ items: [{ key: "s1", label: "First step" }, { key: "done", label: "Measured" }] }` | One series and the measured value |
-| `series` | `{ items: [{ key: "s1", label: "First step" }, { key: "s2", label: "Second step" }, { key: "done", label: "Measured" }] }` | 2 series and the measured value |
+| `default` | `{ items: [{ key: "s1", label: "Fetch" }, { key: "done", label: "Measured" }] }` | One series and the measured value |
+| `series` | `{ items: [{ key: "s1", label: "Fetch" }, { key: "s2", label: "Render" }, { key: "done", label: "Measured" }] }` | 2 series and the measured value |
 | `target` | `{ items: [{ key: "done", label: "Value now" }, { key: "target", label: "Target" }] }` | The measured value and the dashed target |
-| `long` | 8 items: the keys `s1` to `s6`, `done` and `target`, each with the label "Item N with a long label that wraps" | Each key, and the keys that wrap to more lines |
+| `long` | 8 items: the keys `s1` to `s6`, `done` and `target`, each with the label "Entry N with a long label that wraps" | Each key, and the keys that wrap to more lines |
 
 - Check the fixture `long` at a width of 320 px. The keys wrap, and no text is cut or hidden, with no scroll in 2 directions (WCAG 1.4.10).
+- The fixture names `default`, `series`, `target` and `long` are the names of the core contract. Each label is the label of the contract fixture.
 - The fixture `long` changes the first word of the example label of the import source, because that word is not allowed for this component.
 
 ## Questions to the owner
 
 | ID | Question | Options |
 |---|---|---|
-| SQ-3 | SQ-3 is answered B (owner answer, 2026-12-21): a review board picks 6 series colours. The owner pick from the board is still open. Which colour has each mark `s1` to `s6`? | Wait for the owner pick from the board. See [README.md](README.md#questions-to-the-owner) |
+| SQ-3 | Closed. Which colour has each mark `s1` to `s6`? | Owner answer, 2026-12-22: set D, rule C-7. The mark `s1` has series 1, and so on to `s6`. See [README.md](README.md#questions-to-the-owner) |
 | Q-1 | Which colour has the mark of `done`? In the import source it is the measured value of a chart, not the agent state of C-4 | A: the seal (`color.seal`), as the one value that matters (K-9, C-3). B: the done colour of C-4 (`color.agent.done`). Then one word has 2 meanings |
 | Q-2 | No rule gives the size of the mark. No token path holds it | A: the square mark of K-3, 5 × 5 px. B: a square of 8 × 8 px, the step `space.3` of L-1. For both: square corners (L-5) and a path that the token package names |
 | Q-3 | The vocabulary says that a target is drawn dashed. No rule gives the look of its mark | A: a dashed line of 1 px (L-4) in `color.text`. B: a dashed line of 1 px in `color.subtle`, the axis colour of K-9. For both, the mark matches the target of the BarChart and the BulletChart |

@@ -16,7 +16,7 @@ Bottom line: each component, pattern and page of the library follows these princ
 | P-2 | One seal | English Red is the one colour. One seal button for each view, and the seal marks the one value that matters |
 | P-3 | Quiet by default | Every other button is quiet: ink at 7%, no visible border. A part has a fill or a border, never both |
 | P-4 | Golden ratio | Spacing, the grid, the type sizes and the padding of each component use Fibonacci steps |
-| P-5 | Two modes | Light and dark are equal. The app follows the system setting |
+| P-5 | Two modes | Light and dark are equal. The app follows the system setting. Print is a third mode: ink on white paper (C-8) |
 | P-6 | Agents in words | An agent shows its state in words. Its light shows only while it works |
 | P-7 | Plain errors | An error shows the error icon and the word, never a coloured row |
 

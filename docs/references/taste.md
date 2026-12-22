@@ -533,3 +533,72 @@ The design review of the token build asked 4 questions about the modes and one n
 
 - S-4: `data-mode` sets the mode, dark is the default, and each mode sets `color-scheme`. [screens.md](../design/screens.md) has the rule.
 - C-2, C-5: the dark role is "surface". [colour.md](../design/colour.md) has the rule.
+
+### Owner verdicts on the layout and motion token names (2026-12-22)
+
+The layout and motion tokens needed names that the vocabulary did not have.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Names by use: `radius.small`, `radius.control`, `radius.large`, `radius.dialog`; `height.small`, `height.control`, `height.large`; `border.width`, `focus.width`, `focus.offset` | like | "By use (Recommended)" |
+| Names by step: `radius.1` to `radius.4`, `height.1` to `height.3` | not picked | — |
+| A duration and an easing for each motion of M-3: `duration.*` and `easing.*` | like | "duration.* + easing.* (Recommended)" |
+| One group `motion.*` | not picked | — |
+
+- L-3, L-4, L-5 and M-3 give the values. `docs/standard/vocabulary.csv` has the names.
+
+### Board R-8: chart series colours (2026-12-22)
+
+Board R-8 showed 2 sets of 6 chart series colours, B and D. No set has 3:1 in both modes with one value for each colour.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Set D, Paul Tol "Muted": indigo, cyan, teal, green, sand, rose (`BSD-3-Clause`) | like | "Set D, Muted" |
+| Set B, Paul Tol "Bright" | dislike | Disliked |
+| One value for each mode: each colour gets a light value and a dark value of the same hue, with 3:1 on the page and the surface of its mode. Code computes each value | like | "Value per mode" |
+
+- C-7: a chart gives each series one of the 6 colours of set D, with a light value and a dark value. [colour.md](../design/colour.md) has the rule. C-5 has the 24 pairs.
+- The source values, the method and the computed values are in [colour.md](colour.md), section "Verdict of 2026-12-22".
+- Set B is under "Avoid" in [colour.md](colour.md).
+
+### Owner verdict on the component token names (2026-12-22)
+
+The specs proposed the paths of the component layer.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The spec names: `color.fill.quiet`, `color.fill.quiet-hover`, `color.fill.quiet-pressed`, `color.focus`, `color.strong`, `size.row.comfortable`, `size.row.compact` | like | "Use the spec names (Recommended)" |
+
+- K-1, K-2, K-7 and L-4 give the values. The seal hover (106% brightness), the seal pressed state (94%) and the disabled opacity (40%) stay in the component styles: no colour token can hold them.
+
+### Owner verdict on the print values (2026-12-22)
+
+Record 0018 made print a third mode. The owner gave its values.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Ink on white: white paper `#FFFFFF` for the page, the surface and the side, the light text and muted ink, the seal stays, no washes, no mesh and no glow | like | "Ink on white", confirmed in chat on 2026-12-22 |
+| Print uses the light values (C-1) and the light washes (C-4) | not picked | — |
+| State marks in ink | like | "Ink marks" |
+| State marks in their light colours | not picked | — |
+| The line and the control edge in ink | like | "Ink edges" |
+| The line and the control edge in their light greys | not picked | — |
+| The chart series keep their light values (C-7) | like | "Keep light values", 2026-12-22 |
+| The chart series in ink | not picked | — |
+| A printed card takes the line edge in ink | like | "Line edge", confirmed in chat on 2026-12-22 |
+| The selected item shows its state through the ink fill and the text, as all edges are ink | like | "Accept", confirmed in chat on 2026-12-22 |
+| C-8 names the icons: they print in ink | like | "Yes, name them", confirmed in chat on 2026-12-22 |
+
+- C-8 of `docs/design/colour.md` holds the values. C-5 holds the print pairs.
+
+### Owner verdict on the type tokens (2026-12-22)
+
+The specs proposed the paths of the fonts and the type roles.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Type tokens with the spec names and the values of T-1 and T-2 | like | "Yes, tokens, spec names", confirmed in chat on 2026-12-22 |
+| `type.<role>.size`, `.line-height`, `.weight` and `.letter-spacing` for each role; `font.sans` "Geist, sans-serif" and `font.mono` "Fragment Mono, monospace" | like | "Yes, as proposed (Recommended)" |
+| The same role tokens, with no generic font fallback | not picked | — |
+
+- T-1 and T-2 of `docs/design/type.md` give the values. `docs/standard/vocabulary.csv` has the names.

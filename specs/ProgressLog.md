@@ -11,21 +11,21 @@ Bottom line: a ProgressLog is a closed log under the message of an agent. It lis
 ## Purpose
 
 - The user reads the work of an agent apart from the conversation, and opens a step only when needed (A-1).
-- A page puts it under the message of an agent. A `WorkSummary` can open it: its prop `controls` holds the `id` of the log.
+- A page puts it under the message of an agent, under its `WorkSummary`. The page opens the log with the prop `open`.
 - The markup is `ol > li > details > summary`. Each entry is one `li` with one native `details` element.
 - The `ol` takes its name from the prop `label`, with `aria-label`.
-- The `summary` of an entry is its row. It shows the text of the step, its `AgentState` and the icon.
+- The `summary` of an entry is its row. It shows the title of the step, its `AgentState` and the icon.
 - The log is closed at the start. The prop `open` opens it. [Q-7](#questions-to-the-owner) gives what a closed log shows.
-- An entry is closed at the start. The item `open` of a step opens its entry at the start.
+- An entry is closed at the start. No prop opens an entry.
 - The user opens and closes an entry with the native `details`. The ProgressLog does not write this change back to a prop.
-- An open entry shows its detail, such as a `ToolCallCard`. [Q-1](#questions-to-the-owner) gives how the detail comes in.
-- Each row passes `state` and `stateLabel` to an `AgentState` with `live` set to `false`.
-- The page sets `live` on one `AgentState` for each task, outside any `summary`.
+- An open entry shows its detail, such as the `call` of the step in a `ToolCallCard`. [Q-1](#questions-to-the-owner) gives how the detail comes in.
+- Each row passes the `state` of its step to an `AgentState`. The `AgentState` has no role.
+- A page that must announce a change of state sets its own `role="status"`, outside any `summary` (WCAG 4.1.3).
 - The step that is working shows the light band over its words (A-2, M-3).
 - The ProgressLog writes no `style` attribute and no inline event handler.
 - Keyboard: the Tab key moves to the summary of each entry. The Enter key and the Space key open and close the entry. These are the native keys of `summary`.
 - Screen reader: the list has the name from the prop `label`. Each summary reads its text and its state in words. The native element gives the expanded state of each entry.
-- No row is a live region, because its `AgentState` has `live` set to `false`.
+- No row is a live region, because the `AgentState` has no role.
 - The ProgressLog holds no fixed text. Each text comes from a prop or a slot.
 
 ## Anatomy
@@ -46,15 +46,24 @@ Bottom line: a ProgressLog is a closed log under the message of an agent. It lis
 | Prop | Values | Default | Definition |
 |---|---|---|---|
 | `label` | `string`, required | None | The name of the log. It goes to the `aria-label` of the `ol` |
-| `id` | `string` | No value | The id of the `ol`. The prop `controls` of a `WorkSummary` holds it |
-| `steps` | A list of `{ id, text, state, stateLabel, open }` | None, required | One item for each step of the agent. `state` and `stateLabel` go to the `AgentState` of the row. `open` is a `boolean` with the default `false`: the entry is open at the start |
+| `state` | `working`, `waiting for input`, `error` or `done` | None, required | The agent state of the whole log. See Q-2 of the [AgentState](AgentState.md#questions-to-the-owner) spec |
 | `open` | `boolean` | `false` | The log is open. [Q-7](#questions-to-the-owner) gives what a closed log shows |
+| `steps` | A list of `{ id, title, state, call }` | None, required | One item for each step of the agent |
+| `steps[].id` | `string`, required | None | The id of the step |
+| `steps[].title` | `string`, required | None | The text of the step in its row |
+| `steps[].state` | `working`, `waiting for input`, `error` or `done` | None, required | The agent state of the step. It goes to the `AgentState` of the row. See Q-2 of the [AgentState](AgentState.md#questions-to-the-owner) spec |
+| `steps[].call` | `{ tool, input, output }` | No value | The tool call of the step. An open entry shows it as its detail. See [Q-1](#questions-to-the-owner) |
+| `steps[].call.tool` | `string`, required | None | The name of the tool, such as `read_file` |
+| `steps[].call.input` | `string`, required | None | The input of the tool call, such as a file path |
+| `steps[].call.output` | `string` | No value | The output of the tool call, such as "42 lines" |
 
-- No contract of the core package exists yet. When it merges, the contract wins and this spec changes to match it.
+- The props follow the contract of `packages/core`. The contract wins.
 - The prop `label` here names the log for a screen reader. See the changed definition of label in [Proposed terms](#proposed-terms).
-- The page sets the prop `open` of the log, for example after the event `toggle` of a `WorkSummary`.
-- The item `open` of a step sets the `open` attribute of its `details` at the start only.
-- The user toggle of a `details` is native. The ProgressLog does not write it back to the item `open`.
+- The link between a `WorkSummary` and the log is the job of the page. The page sets the prop `open` of the log after the event `toggle` of the WorkSummary.
+- The WorkSummary has no `aria-controls`, because no contract has a prop for the id of the log.
+- No prop opens an entry at the start.
+- The user toggle of a `details` is native. The ProgressLog does not write it back to a prop.
+- The contract has no prop for the words of a state. The `AgentState` of a row needs these words as its `label`.
 - The ProgressLog sends no event.
 
 ## States
@@ -66,9 +75,9 @@ Bottom line: a ProgressLog is a closed log under the message of an agent. It lis
 | hover | The pointer is over a row | [Q-2](#questions-to-the-owner) gives its look |
 | focus-visible | The summary has the keyboard focus | The focus ring of L-4 and K-2: 2 px in `color.focus`, 2 px outside the edge |
 
-- Each entry also has the 4 agent states, through its `AgentState` (A-2). The ProgressLog does not set a state of its own.
+- Each entry also has the 4 agent states, through its `AgentState` (A-2). The prop `state` holds the agent state of the whole log.
 - "closed" and "open" are not states of the vocabulary. They are proposals: see [Proposed terms](#proposed-terms).
-- The fixture `default` shows the log with each entry closed. The fixture `open` shows an open entry. No fixture has the name `closed`.
+- The fixture `default` shows the closed log. The fixture `open` shows the open log. No fixture has the name `closed`.
 
 ## Tokens
 
@@ -85,7 +94,7 @@ The component style reads only `--ui-*` variables.
 | `space.4` | `--ui-space-4` | 13 px | K-7 | The gap between the state and the text: the gap between the columns of a compact row. Also the padding of a row on its inline sides, only if Q-5 gives option A. [Q-5](#questions-to-the-owner) |
 | `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The icon that shows if an entry is open. [Q-9](#questions-to-the-owner) gives its name |
 | `color.line`, `border.width` | `--ui-color-line`, `--ui-border-width` | The line colour, 1 px | L-4, K-7 | The line between the rows, only if Q-8 gives option A. The edge of an open entry, only if Q-3 gives option B |
-| `motion.working` | `--ui-motion-working` | 2 s, linear | M-3 | The light band of the working step |
+| `duration.working`, `easing.working` | `--ui-duration-working`, `--ui-easing-working` | 2 s, linear | M-3 | The light band of the working step |
 
 - The log has no fill token and no border token (A-5).
 - The row of an entry has square corners, as a compact table row (K-7, L-5).
@@ -94,7 +103,7 @@ The component style reads only `--ui-*` variables.
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `ol`, `li`, `details` and `summary` elements. The `ol` has `aria-label` from the prop `label`. The `AgentState` of each row has `live` set to `false`, so no row is a live region. The `AgentState` gives each step its state in words, so colour is never the only sign (A-2). The icon has `aria-hidden="true"`. The native element gives the expanded state |
+| DS-1 | The native `ol`, `li`, `details` and `summary` elements. The `ol` has `aria-label` from the prop `label`. The `AgentState` of each row has no role, so no row is a live region. The `AgentState` gives each step its state in words, so colour is never the only sign (A-2). The icon has `aria-hidden="true"`. The native element gives the expanded state |
 | DS-2 | `color.text` on `color.page` and on `color.surface` needs 4.5:1: 17.66 and 16.29 to 1 in light mode, 16.44 and 15.12 to 1 in dark mode (C-5). The log has no fill, so the text sits on the ground of the message. The line of Q-8 is decoration only and has no contrast need (C-5). The pairs of the `AgentState` are in its spec |
 | DS-3 | The style uses only the variables of the section "Tokens" |
 | DS-4 | The spec uses the terms working, waiting for input, error, done, label, slot, hover, focus-visible, focus ring, fixture, AgentState, ToolCallCard and WorkSummary. The names `log`, `entry`, `row` and `detail` of the anatomy and the states open and closed are proposals. See [Proposed terms](#proposed-terms) |
@@ -106,14 +115,23 @@ The component style reads only `--ui-*` variables.
 
 | Fixture | Props | What it shows |
 |---|---|---|
-| `default` | `label: "Steps of the agent"`, `id: "log-1"`, `steps`: `{ id: "s1", text: "Read the file", state: "done", stateLabel: "Done" }`, `{ id: "s2", text: "Change the file", state: "done", stateLabel: "Done" }`, `{ id: "s3", text: "Run the tests", state: "working", stateLabel: "Working" }` | The log with each entry closed, and the light band on the last step |
-| `open` | The same as `default`, with `open: true` on the log and `open: true` on the step `s1` | An open entry with its detail |
-| `error` | The same as `default`, with `state: "error"` and `stateLabel: "Error"` on the step `s3` | A log whose last step failed, with its icon and word |
-| `long` | `label: "Steps of the agent"`, `steps`: `{ id: "s1", text: <a text of 3 lines>, state: "done", stateLabel: "Done" }` | A long step text. [Q-6](#questions-to-the-owner) gives its look |
-| `tool-call` | `label: "Steps of the agent"`, `steps`: `{ id: "s1", text: "Read the file", state: "done", stateLabel: "Done", open: true }`. The detail of `s1` is a `ToolCallCard` with its fixture `default` | An open entry whose detail is a `ToolCallCard`. [Q-1](#questions-to-the-owner) gives how the card comes in |
+| `default` | `label: "2 steps"`, `state: "working"`, `steps`: `{ id: "s1", title: "Read the report", state: "done", call: { tool: "read_file", input: "src/report.ts", output: "42 lines" } }`, `{ id: "s2", title: "Count the open orders", state: "working" }` | The closed log, and the light band on the last step |
+| `open` | The same as `default`, with `open: true` | The open log with each entry closed |
+| `working` | The same as `default` | The log while the agent works |
+| `waitingForInput` | `label: "2 steps"`, `state: "waiting for input"`, `open: true`, `steps`: `{ id: "s1", title: "Read the report", state: "done", call: { tool: "read_file", input: "src/report.ts", output: "42 lines" } }`, `{ id: "s2", title: "Ask which week to count", state: "waiting for input" }` | A log that waits for an answer of a person |
+| `error` | `label: "2 steps"`, `state: "error"`, `open: true`, `steps`: `{ id: "s1", title: "Read the report", state: "done", call: { tool: "read_file", input: "src/report.ts", output: "42 lines" } }`, `{ id: "s2", title: "Open the order list", state: "error", call: { tool: "read_file", input: "data/orders.csv" } }` | A log whose last step failed, with its icon and word |
+| `done` | The same as `default`, with `state: "done"` on the log and on the step `s2` | A log whose steps are all done |
+| `long` | `label: "12 steps"`, `state: "working"`, `open: true`, `steps`: 12 items `{ id: "s1", title: "Step 1 with a long title that tells what the agent does now", state: "done" }` to `s12`. The step `s12` has `state: "working"` | Many steps with long titles. [Q-6](#questions-to-the-owner) gives the look of a long title |
 
-- The step texts of the fixtures are neutral, such as "Read the file".
-- In the fixtures other than `tool-call`, the detail of an entry is a neutral line of text in a story.
+These cases are not fixtures of the core contract. A story or a test sets them.
+
+| Case | Props | Shows |
+|---|---|---|
+| `tool-call` | The same as `open`. A test clicks the summary of the entry `s1` to open it. Its detail is a `ToolCallCard` with its fixture `default` | An open entry whose detail is a `ToolCallCard`. [Q-1](#questions-to-the-owner) gives how the card comes in |
+
+- The step titles of the fixtures are neutral, such as "Read the report".
+- The fixture `waitingForInput` writes the state value as the Props table does. The contract writes `waiting-for-input`. See Q-2 of the [AgentState](AgentState.md#questions-to-the-owner) spec.
+- In a story, the detail of a step with no `call` is a neutral line of text.
 
 ## Questions to the owner
 

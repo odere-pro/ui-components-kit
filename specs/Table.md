@@ -102,7 +102,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | The native `table`, `caption`, `thead`, `tbody`, `tr`, `th` and `td`. Each header cell has `scope="col"`. The caption is the name of the table. The scroll box is a tab stop with a name, so a keyboard user can scroll it with the arrow keys. A row never shows a state with colour only (S-3, K-5) |
-| DS-2 | Test these pairs in each mode: text on the page (17.66 and 16.44 to 1) and on the surface or the card (16.29 and 15.12 to 1). Muted header text on the page (6.09 and 5.54 to 1) and on the surface or the card (5.62 and 5.10 to 1). The focus ring on the page (4.52 and 5.02 to 1) and on the surface or the card (4.17 and 4.62 to 1). The line colour is decoration, so it has no contrast need (C-5). For the scrollbar thumb, see Q-12 |
+| DS-2 | Test these pairs in each mode: `color.text` on `color.page` (17.66 and 16.44 to 1) and on `color.surface` (16.29 and 15.12 to 1). `color.muted` for the header text on `color.page` (6.09 and 5.54 to 1) and on `color.surface`, the card (5.62 and 5.10 to 1). `color.focus` on `color.page` (4.52 and 5.02 to 1) and on `color.surface`, the card (4.17 and 4.62 to 1). The line colour is decoration, so it has no contrast need (C-5). For the scrollbar thumb, see Q-12 |
 | DS-3 | The style uses only the variables of the section "Tokens". Tabular figures, the square corner and the scrollbar keywords are CSS keywords, not values |
 | DS-4 | The spec uses the terms Table, DataTable, FilterBar, caption, focus ring, focus-visible, slot, line, text, ground and space. Proposed terms are at the end |
 | DS-5 | On `:focus-visible`, the scroll box shows a 2 px outline in `color.focus` with an offset of 2 px (L-4). Do not remove the outline with no ring in its place |
@@ -113,8 +113,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 | Fixture | Props | Shows |
 |---|---|---|
-| `default` | `caption: "Results of each test"`, `head: ["Test", "Result", "Time (s)"]`, `rows: [["test-01", "Pass", "1.2"], ["test-02", "Fail", "0.9"]]`, `numeric: [2]` | A caption, a header row of 3 cells, 2 rows and one number column |
-| `long` | `caption: "Results of each test in a long set, with long values that wrap"`, `head: ["Test", "Result", "Time (s)", "Note"]`, 12 rows: `test-01` to `test-12`, `Fail` in each fourth row from the first and `Pass` in the others, a time from `0.5` to `1.6`, and the note `"A long note for test N that must wrap in a narrow column"`, `numeric: [2]` | Many rows, a long caption and a long cell. It shows the scroll box on a narrow screen. See Q-6 |
+| `default` | `caption: "Orders of each day"`, `head: ["Day", "Result", "Time (h)"]`, `rows: [["Monday", "Pass", "2.5"], ["Tuesday", "Fail", "4.0"]]`, `numeric: [2]` | A caption, a header row of 3 cells, 2 rows and one number column |
+| `long` | `caption: "Orders of each day of a long month, with long values that wrap"`, `head: ["Day", "Result", "Time (h)", "Note"]`, 12 rows: `day-01` to `day-12`, `Fail` in each fourth row from the first and `Pass` in the others, a time from `1.5` to `2.6`, and the note `"A long note for day N that must wrap in a narrow column"`, `numeric: [2]` | Many rows, a long caption and a long cell. It shows the scroll box on a narrow screen. See Q-6 |
 
 - The fixtures keep the names of the import source. The example text is neutral.
 

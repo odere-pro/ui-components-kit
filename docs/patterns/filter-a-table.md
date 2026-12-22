@@ -18,14 +18,14 @@ Bottom line: put a [FilterBar](../../specs/FilterBar.md) above a DataTable, and 
 
 | Part | Job |
 |---|---|
-| DataTable | Shows the rows. The `id` prop names the table. `filterColumns` names the columns that give the filter values |
+| DataTable | Shows the rows. The `id` prop names the table. `tagColumns` names the columns that give the filter values |
 | [FilterBar](../../specs/FilterBar.md) | Shows one chip for each value. The `target` prop holds the `id` of the table |
 | [Badge](../../specs/Badge.md) | Shows a result word in a cell, with the `badges` prop of the DataTable |
 
 ## How it works
 
 1. The build makes the table from the CSV text. The rows and the text show with no script.
-2. The DataTable writes the filter values of each row from the columns of `filterColumns`.
+2. The DataTable writes the filter values of each row from the columns of `tagColumns`.
 3. The user presses a chip. The behaviour `filters` takes each row out of view that does not hold the chip value.
 4. The FilterBar writes the count of shown rows in its live region, so a screen reader hears the result.
 

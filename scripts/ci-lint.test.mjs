@@ -36,6 +36,17 @@ test('F-7 ci.yml runs the affected checks with a turbo cache in parallel jobs', 
   assert.match(ci, /make docs-check redlines/);
 });
 
+test('R5-4 the packages job runs the fixture check of the affected packages', () => {
+  const ci = read('.github/workflows/ci.yml');
+  const packages = ci.slice(ci.indexOf('  packages:'));
+  const step = packages.indexOf('run: make fixture-affected');
+  assert.ok(step >= 0);
+  assert.ok(
+    packages.lastIndexOf("if: matrix.task == 'pack-check'", step) >
+      packages.indexOf('make install'),
+  );
+});
+
 test('F-7 nightly.yml runs make check-all on a schedule', () => {
   const nightly = read('.github/workflows/nightly.yml');
   assert.match(nightly, /schedule:/);

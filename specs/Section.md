@@ -36,7 +36,7 @@ Bottom line: a Section is the lower of the 2 levels of a long page. It sits insi
 | `id` | `string`, required | None | The `id` of the `section`. It is the target of a link |
 | `title` | `string`, required | None | The text of the title |
 
-- No prop is renamed. Each prop keeps the name of the import source.
+- The prop names are the names of the core contract.
 - The Section has no `variant` and no `tone`. It has one look.
 
 ## States
@@ -70,7 +70,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | A native `section` with an `id` and a native heading for the title. No ARIA role. The heading level is the level under the title of the Part (Part Q-1). The order has no gap. A line of text has 672 px or less. The page reflows at 320 CSS px |
-| DS-2 | `color.text` on the page 17.66:1 light and 16.44:1 dark, on the surface 16.29:1 light and 15.12:1 dark (C-5). The Section adds no other text colour |
+| DS-2 | `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, on `color.surface` 16.29:1 light and 15.12:1 dark (C-5). The Section adds no other text colour |
 | DS-3 | The style reads only the variables of the section "Tokens". It holds no raw colour, size or font value |
 | DS-4 | The spec uses the terms Section, Part, Toc, DocLayout, `scrollspy`, `current`, slot, screen, title and fixture. It uses no word of the do-not-use list |
 | DS-5 | Not a control. The Section has no focus ring |
@@ -81,13 +81,18 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 | Fixture | Props | Shows |
 |---|---|---|
-| `default` | `id: "setup"`, `title: "Set up"`, 2 paragraphs in the slot | One Section |
-| `long` | `id: "long-setup"`, `title: "Set up the tools, the data and the checks before the first run"`, 2 paragraphs in the slot | A title that wraps |
-| `pair` | 2 Sections, each as `default`, with `id` "setup" and "run" | The space between 2 Sections |
+| `default` | `id: "install"`, `title: "Install"`, 2 paragraphs in the slot | One Section |
+| `long` | `id: "long-install"`, `title: "Install the tools, the data and the checks before the first build"`, 2 paragraphs in the slot | A title that wraps |
+
+These cases are not fixtures of the core contract. A story or a test sets them.
+
+| Case | Props | Shows |
+|---|---|---|
+| `pair` | 2 Sections, each as `default`, with `id` "install" and "run" | The space between 2 Sections |
 | `narrow` | As `pair`, in a frame of 390 px | The mobile screen (S-5) |
 
 - Show each fixture on the page and on the surface, in the dark mode and the light mode.
-- The fixture names `default` and `long` are the names of the import source. `pair` and `narrow` are new.
+- The fixture names `default` and `long` are the names of the core contract. The cases `pair` and `narrow` are new.
 
 ## Questions to the owner
 

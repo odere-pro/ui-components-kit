@@ -50,7 +50,7 @@ Each change of state fades in 150 ms. A button never shrinks when you press it.
 | Text | 13 px, centred | |
 | Radius | 5 px | 1 step in |
 
-The text of a badge is ink. Only the square mark takes a state colour of [colour.md](colour.md) (C-4).
+The text of a badge is ink. Only the square mark takes a state colour of [colour.md](colour.md) (C-4). In print, the mark is ink (C-8).
 
 | Tone | Mark |
 |---|---|
@@ -87,7 +87,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 
 | Part | Value | Note |
 |---|---|---|
-| Padding P | 21 px | A fill, no border |
+| Padding P | 21 px | A fill, no border. In print, the 1 px line edge (C-8) |
 | Between blocks | 13 px | 1 step in |
 | Label, title, text | 8 px | 2 steps in |
 | Radius | 13 px | 1 step in |
@@ -100,7 +100,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Comfortable row | 55 px | The default. 54 px plus the 1 px line |
 | Compact row | 34 px | For logs and dense data. 33 px plus the 1 px line |
 | Between columns | 13 px or 21 px | P of the row size |
-| Header | A label of 13 px, 8 px above a line in the line colour | Not an ink line |
+| Header | A label of 13 px, 8 px above a line in the line colour | Not an ink line. In print, the line colour is ink (C-8) |
 | Text | 16 px, line height 26 px, centred in the row | Tabular figures for numbers and times |
 | Corners | Square | |
 
@@ -119,8 +119,9 @@ A dialog has one seal button for its main action and a quiet button to cancel.
 
 ## Charts (K-9)
 
-- Bars and lines of context are grey ink: 45% of the text colour. The grey has 3.05:1 on the light page, 3.01:1 on the light surface, 4.24:1 on the dark page and 4.12:1 on the dark surface. Each ratio is 3:1 or more.
+- Bars and lines of context are grey ink: 45% of the text colour. The grey has 3.05:1 on the light page, 3.01:1 on the light surface, 4.24:1 on the dark page, 4.12:1 on the dark surface and 3.11:1 on the print paper. Each ratio is 3:1 or more.
 - The one value that matters uses the seal, with its number as a label.
+- A chart with more than one series gives each series its colour of C-7, in the order of C-7.
 - The axis line uses the control colour. The guides use the line colour.
 - A line chart is a thin ink line with 1 px guides, and one dot in the seal colour on the current value.
 - A chart has a width to height ratio of 1.618 to 1. Chart bars are square.

@@ -6,7 +6,7 @@ timestamp: 2026-12-21T12:21:30Z
 
 # Colour
 
-Bottom line: light mode is ink diluted in rice paper, and dark mode uses deep warm-neutral tones. The seal is English Red in both modes and the one colour of the library. The 4 agent states use earth pigments. Each text pair passes 4.5:1.
+Bottom line: light mode is ink diluted in rice paper, and dark mode uses deep warm-neutral tones. The seal is English Red in both modes and the one colour of the library. The 4 agent states use earth pigments. Print is ink on white paper, and the seal is its one colour. Each text pair passes 4.5:1.
 
 ## Light mode (C-1)
 
@@ -44,12 +44,12 @@ Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, line 14% and su
 
 - The seal is a fill, the focus ring or one mark. The library has no seal text.
 - One seal button for each view, for its most important action. The seal also marks the one value that matters in a chart or a row of figures.
-- The seal has one hue in both modes: 45° in the Oklch colour space, which measures hue as the eye sees it. Light mode uses a deeper step, so a white label passes.
+- The seal has one hue in both modes: 45° in the Oklch colour space, which measures hue as the eye sees it. Light mode and print use a deeper step, so a white label passes.
 - The error colour `#AB544D` has a hue of 26°. The seal is 19° away from it, so the seal does not look like an error.
 
 ## Agent states (C-4)
 
-Each state has a colour, a wash and a word. The wash is 20% of the colour on the light page, or 24% on the dark page. The text on a wash is ink in light mode and `#F5F5F5` in dark mode. A small square in the full colour is a second cue, and the word always names the state.
+Each state has a colour, a wash and a word. The wash is 20% of the colour on the light page, or 24% on the dark page. The text on a wash is ink in light mode and `#F5F5F5` in dark mode. A small square in the full colour is a second cue, and the word always names the state. In print, the square is ink and the wash is the paper (C-8).
 
 | State | Colour | Light wash | Text on it | Dark wash | Text on it |
 |---|---|---|---|---|---|
@@ -103,8 +103,40 @@ Code computed each ratio with the formula of the Web Content Accessibility Guide
 | Light: chart context grey (45% ink) on surface | `#888785` on `#ECEBE7` | 3.01:1 | non-text 3:1 |
 | Dark: chart context grey (45% text colour) on page | `#7B7B7B` on `#171717` | 4.24:1 | non-text 3:1 |
 | Dark: chart context grey (45% text colour) on surface | `#7F7F7F` on `#1F1F1F` | 4.12:1 | non-text 3:1 |
+| Light: series 1 (indigo) on page | `#332288` on `#F5F4F0` | 11.06:1 | non-text 3:1 |
+| Light: series 1 (indigo) on surface | `#332288` on `#ECEBE7` | 10.20:1 | non-text 3:1 |
+| Light: series 2 (cyan) on page | `#4C8FAF` on `#F5F4F0` | 3.26:1 | non-text 3:1 |
+| Light: series 2 (cyan) on surface | `#4C8FAF` on `#ECEBE7` | 3.01:1 | non-text 3:1 |
+| Light: series 3 (teal) on page | `#2C9686` on `#F5F4F0` | 3.28:1 | non-text 3:1 |
+| Light: series 3 (teal) on surface | `#2C9686` on `#ECEBE7` | 3.03:1 | non-text 3:1 |
+| Light: series 4 (green) on page | `#117733` on `#F5F4F0` | 5.14:1 | non-text 3:1 |
+| Light: series 4 (green) on surface | `#117733` on `#ECEBE7` | 4.74:1 | non-text 3:1 |
+| Light: series 5 (sand) on page | `#988730` on `#F5F4F0` | 3.27:1 | non-text 3:1 |
+| Light: series 5 (sand) on surface | `#988730` on `#ECEBE7` | 3.01:1 | non-text 3:1 |
+| Light: series 6 (rose) on page | `#CC6677` on `#F5F4F0` | 3.33:1 | non-text 3:1 |
+| Light: series 6 (rose) on surface | `#CC6677` on `#ECEBE7` | 3.07:1 | non-text 3:1 |
+| Dark: series 1 (indigo) on page | `#615CC5` on `#171717` | 3.28:1 | non-text 3:1 |
+| Dark: series 1 (indigo) on surface | `#615CC5` on `#1F1F1F` | 3.02:1 | non-text 3:1 |
+| Dark: series 2 (cyan) on page | `#88CCEE` on `#171717` | 10.17:1 | non-text 3:1 |
+| Dark: series 2 (cyan) on surface | `#88CCEE` on `#1F1F1F` | 9.35:1 | non-text 3:1 |
+| Dark: series 3 (teal) on page | `#44AA99` on `#171717` | 6.36:1 | non-text 3:1 |
+| Dark: series 3 (teal) on surface | `#44AA99` on `#1F1F1F` | 5.85:1 | non-text 3:1 |
+| Dark: series 4 (green) on page | `#167A36` on `#171717` | 3.30:1 | non-text 3:1 |
+| Dark: series 4 (green) on surface | `#167A36` on `#1F1F1F` | 3.04:1 | non-text 3:1 |
+| Dark: series 5 (sand) on page | `#DDCC77` on `#171717` | 11.08:1 | non-text 3:1 |
+| Dark: series 5 (sand) on surface | `#DDCC77` on `#1F1F1F` | 10.19:1 | non-text 3:1 |
+| Dark: series 6 (rose) on page | `#CC6677` on `#171717` | 4.90:1 | non-text 3:1 |
+| Dark: series 6 (rose) on surface | `#CC6677` on `#1F1F1F` | 4.50:1 | non-text 3:1 |
+| Print: text on paper | `#0D0D0D` on `#FFFFFF` | 19.44:1 | text 4.5:1 |
+| Print: muted on paper | `#5C5C5A` on `#FFFFFF` | 6.70:1 | text 4.5:1 |
+| Print: white on seal | `#FFFFFF` on `#BD4D00` | 4.97:1 | text 4.5:1 |
+| Print: seal on paper | `#BD4D00` on `#FFFFFF` | 4.97:1 | non-text 3:1 |
+| Print: ink edge on paper | `#0D0D0D` on `#FFFFFF` | 19.44:1 | control 3:1 |
+| Print: text on B1 on paper | `#0D0D0D` on `#EEEEEE` | 16.75:1 | text 4.5:1 |
+| Print: muted icon on B1 on paper | `#5C5C5A` on `#EEEEEE` | 5.78:1 | non-text 3:1 |
+| Print: chart context grey (45% ink) on paper | `#929292` on `#FFFFFF` | 3.11:1 | non-text 3:1 |
 
-The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. It is decoration only, so it has no contrast need.
+The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. In print it is ink, 19.44:1 on the paper. It is decoration only, so it has no contrast need.
 
 ## Rules from the contrast check (C-6)
 
@@ -114,3 +146,46 @@ The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. It is 
 - The agent glow is decoration. It carries no information, so it has no contrast need. The words of the state carry the state.
 - The mesh spot is the contrast reference for text on the mesh. No component uses it as a fill.
 - The state mark of a Badge is decoration, as the agent glow. It has no contrast need on its wash. The word of the Badge carries the state and meets the text contrast.
+
+## Chart series (C-7)
+
+A chart gives each series one of 6 colours, in the order of this table. Each colour has a light value and a dark value of the same hue. Each value has 3:1 or more on the page and on the surface of its mode (C-5).
+
+| Series | Name | Light | Dark |
+|---|---|---|---|
+| 1 | indigo | `#332288` | `#615CC5` |
+| 2 | cyan | `#4C8FAF` | `#88CCEE` |
+| 3 | teal | `#2C9686` | `#44AA99` |
+| 4 | green | `#117733` | `#167A36` |
+| 5 | sand | `#988730` | `#DDCC77` |
+| 6 | rose | `#CC6677` | `#CC6677` |
+
+- A series colour is a mark, not text. The label of its key in the Legend names the series.
+- A series colour is not the seal and not an agent state colour (C-3, C-4).
+- The values come from set D of board R-8. [The colour references](../references/colour.md) give the source values and the method.
+
+## Print mode (C-8)
+
+Print is ink on white paper. The seal is the one colour that stays. Print has no washes, no mesh and no glow.
+
+| Role | Value | Use |
+|---|---|---|
+| text | `#0D0D0D` | Text and headings |
+| muted | `#5C5C5A` | Secondary text, labels, the lead |
+| subtle | `#0D0D0D` | The control edge, icons. Not for text |
+| line | `#0D0D0D` | Dividers. Decoration only |
+| surface | `#FFFFFF` | Cards and panels: the paper |
+| page | `#FFFFFF` | The paper |
+| side | `#FFFFFF` | Side columns: the paper |
+| mesh spot | `#FFFFFF` | The paper: print has no mesh |
+| seal | `#BD4D00` | The one accent. Not for text |
+| on seal | `#FFFFFF` | Text on a seal button |
+| state mark | `#0D0D0D` | The square mark of each agent state |
+| wash | `#FFFFFF` | The ground of each agent state: the paper, because print has no washes |
+
+- The paper is the ground of each print pair of C-5: the page, the surface, the side, the mesh spot and each wash.
+- The word of each agent state carries the state. The ink mark is a second cue (C-6).
+- A card takes a 1 px edge in the line colour, so it shows on the paper (K-6).
+- Icons print in ink: the subtle role.
+- A selected item shows its state through the ink fill and the text, not through its edge.
+- Each chart series keeps its light value of C-7 in print. On the paper: indigo 12.17:1, cyan 3.59:1, teal 3.61:1, green 5.66:1, sand 3.59:1 and rose 3.66:1. Each is 3:1 or more. Charts are the one exception to ink and the seal.

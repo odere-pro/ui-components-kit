@@ -36,7 +36,7 @@ A component style follows rule DS-3 of [the design standard](standard/design-sta
 ## Themes and modes
 
 - A theme is a full set of semantic values. The default theme comes from the design direction that the owner picked. [design/](design/README.md) holds its rules.
-- A mode changes the semantic values inside a theme. The modes are light, dark and print. Print has no values until the owner gives them. The owner gives each print value, as [record 0018](adr/0018-print-mode.md) says.
+- A mode changes the semantic values inside a theme. The modes are light, dark and print. The owner gave the print values, as [record 0018](adr/0018-print-mode.md) says: C-8 of [colour.md](design/colour.md) holds them. The state of print in this guide is proposed.
 - A theme and a mode together select the values. Primitive and component tokens stay the same.
 - The contrast test checks the text contrast of each theme and each mode that has values. The test is on the never-cut line.
 - The toolbar of each Storybook switches the theme and the mode.

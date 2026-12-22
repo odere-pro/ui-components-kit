@@ -24,6 +24,7 @@ Bottom line: an app screen has the navigation in 3 columns and the content in 10
 ## The mesh (S-2)
 
 - The mesh is behind the page title of an app screen only. A document, a guide or a settings page has no mesh.
+- Print has no mesh (C-8 of [colour.md](colour.md)).
 - On the mesh, small text uses the text colour, not the muted colour. [colour.md](colour.md) gives the contrast.
 
 ## What the screen does not have (S-3)
@@ -36,9 +37,10 @@ Bottom line: an app screen has the navigation in 3 columns and the content in 10
 
 - Light and dark are equal. Each screen works in both modes.
 - The app follows the system setting. The user can change it.
-- The attribute `data-mode` on the root element sets the mode: `light` or `dark`. Without it, the app follows the system setting.
+- The attribute `data-mode` on the root element sets the mode: `light`, `dark` or `print`. Without it, the app follows the system setting.
 - Dark is the default mode. If the root has no `data-mode` and the system gives no setting, the dark values apply.
-- Each mode sets the CSS property `color-scheme` to its own mode, so the parts that the browser draws follow the mode.
+- Light and dark set the CSS property `color-scheme` to their own mode, so the parts that the browser draws follow the mode. Print sets `color-scheme` to `light`.
+- When the page prints, the print values of [colour.md](colour.md) (C-8) apply, whatever `data-mode` says.
 - A picture keeps its own tones in both modes.
 - The one-letter shortcut of `ModeSwitch` works only while `ModeSwitch` has focus (WCAG 2.1.4).
 

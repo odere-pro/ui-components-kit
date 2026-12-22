@@ -42,7 +42,7 @@ const mix = (value: unknown): { target: string; alpha: number } | null => {
 const themeTokens = (theme: Theme): Map<string, Token> => {
   const out = new Map<string, Token>();
   for (const name of order) {
-    if (theme.selectedTokenSets[name] !== 'enabled') continue;
+    if (theme.selectedTokenSets[name] !== 'enabled' || name === 'component') continue;
     for (const [path, token] of flatten(sets[name])) out.set(path, token);
   }
   return out;
@@ -100,11 +100,17 @@ const stateSegments = vocabulary
   .filter((r) => r[1] === 'agent-state')
   .map((r) => r[0].replace(/ /g, '-'));
 
+const typeRoles = tableCells(read('docs/design/type.md'), '## Roles (T-2)')
+  .slice(1)
+  .map(([role]) => role.toLowerCase());
+
 const rowPaths = (definition: string): Set<string> => {
   const out = new Set<string>();
   for (const [, path] of definition.matchAll(/`([a-z][\w.<>-]*)`/g)) {
     if (path.includes('<state>'))
       for (const s of stateSegments) out.add(path.replace('<state>', s));
+    else if (path.includes('<role>'))
+      for (const role of typeRoles) out.add(path.replace('<role>', role));
     else out.add(path);
   }
   const range = /`(\w+)\.1` to `\1\.(\d+)`/.exec(definition);
@@ -123,12 +129,12 @@ test('T-2a each set is in the set order and each theme uses the primitive set as
     assert.ok(order.includes(name), name);
   assert.deepEqual(
     themes.map((t) => t.id),
-    ['light', 'dark'],
+    ['light', 'dark', 'print'],
   );
   for (const theme of themes) assert.equal(theme.selectedTokenSets.primitive, 'source', theme.id);
 });
 
-test('T-2a each semantic token resolves to a primitive in light and dark mode', () => {
+test('T-2a each semantic token resolves to a primitive in each mode', () => {
   for (const theme of themes) {
     const tokens = themeTokens(theme);
     assert.ok(tokens.size > 0, theme.id);
@@ -143,8 +149,12 @@ test('T-2a each semantic token resolves to a primitive in light and dark mode', 
   }
 });
 
-test('T-2a light and dark mode define the same semantic paths', () => {
-  assert.deepEqual([...flatten(sets.light).keys()].sort(), [...flatten(sets.dark).keys()].sort());
+test('T-2a each mode defines the same semantic paths as light mode', () => {
+  for (const mode of ['dark', 'print'])
+    assert.deepEqual(
+      [...flatten(sets.light).keys()].sort(),
+      [...flatten(sets[mode]).keys()].sort(),
+    );
 });
 
 test('T-2a each semantic path is named by exactly 1 vocabulary row (DS-4)', () => {
@@ -167,7 +177,7 @@ test('T-1b the space row names space.1 to space.9', () => {
 test('T-1b each of the 4 agent states maps to 1 path segment in each mode', () => {
   assert.equal(stateSegments.length, 4);
   assert.equal(new Set(stateSegments).size, 4);
-  for (const mode of ['light', 'dark']) {
+  for (const mode of ['light', 'dark', 'print']) {
     const agent = flatten(sets[mode]);
     for (const segment of stateSegments) {
       assert.ok(agent.has(`color.agent.${segment}`), `${mode}: ${segment}`);
@@ -214,13 +224,13 @@ test('T-2a the light side column has the confirmed surface value', () => {
   assert.equal(value('color.side'), value('color.surface'));
 });
 
-test('T-2a each theme turns on only its own mode set', () => {
+test('T-2a each theme turns on its own mode set, the semantic set and the component set', () => {
   for (const theme of themes) {
     const on = Object.entries(theme.selectedTokenSets)
       .filter(([, state]) => state === 'enabled')
       .map(([name]) => name)
       .sort();
-    assert.deepEqual(on, ['semantic', theme.id].sort(), theme.id);
+    assert.deepEqual(on, ['component', 'semantic', theme.id].sort(), theme.id);
   }
 });
 
@@ -269,7 +279,7 @@ test('T-2a the chart context grey is the K-9 share of the text colour in each mo
     read('docs/design/components.md'),
   );
   assert.ok(rule, 'K-9 gives no share');
-  for (const mode of ['light', 'dark']) {
+  for (const mode of ['light', 'dark', 'print']) {
     const tokens = flatten(sets[mode]);
     const grey = mix(tokens.get('color.chart-context')?.$value);
     assert.ok(grey, `${mode}: color.chart-context is not an rgba() mix`);

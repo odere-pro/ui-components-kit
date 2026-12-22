@@ -49,7 +49,7 @@ Bottom line: a Frame sets the 3 columns of a page: the left slot, the main slot 
 | `leftLabel` | `string`, required | None | The name of the left `aside` for a screen reader |
 | `rightLabel` | `string`, required | None | The name of the right `aside` for a screen reader |
 
-- No prop is renamed. Each prop keeps the name of the import source.
+- The prop names are the names of the core contract.
 - The Frame has no `variant` and no `tone`. It has one look.
 
 ## States
@@ -83,7 +83,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `focus.offset` | `--ui-focus-offset` | 2 px | L-4, K-2 | The space from the edge to the focus ring |
 | `space.7` | `--ui-space-7` | 55 px | L-1: page margin, L-2 | The page margin of the main slot |
 | `space.5` | `--ui-space-5` | 21 px | L-1: column gutter, L-2 | The gutter between the columns |
-| `size.control.large` | `--ui-size-control-large` | 55 px | L-3, S-5 | The height of the top bar on the mobile screen, and the scroll padding at the top |
+| `height.large` | `--ui-height-large` | 55 px | L-3, S-5 | The height of the top bar on the mobile screen, and the scroll padding at the top |
 | `type.small` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2: Small | The text of the left slot and the right slot, only if Q-8 gives option A |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | All text of the slots |
 | No path: Q-1 | None | No rule | L-2, S-1 | The width of each column: 13 columns, and 3 and 10 for an app screen (Q-1) |
@@ -98,7 +98,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | The native `aside` and `main` elements. Each `aside` has a name from its label prop and `tabindex="0"`, so the keyboard can scroll it (WCAG 2.1.1). No ARIA role. One `main` for each page. The reading order is the order of the focus: left slot, main slot, right slot. The scroll padding at the top keeps a control with the focus out from under the top bar (WCAG 2.4.11). The page reflows at 320 CSS px with no horizontal scroll (WCAG 1.4.10). A link that skips the left slot: Q-4 |
-| DS-2 | `color.text` on the page 17.66:1 light and 16.44:1 dark, on the surface 16.29:1 light and 15.12:1 dark. `color.muted` on the page 6.09:1 light and 5.54:1 dark, on the surface 5.62:1 light and 5.10:1 dark. `color.text` on the side in dark mode is 17.32:1 (C-5). `color.muted` on the side has no row in C-5, so the test must compute it: it needs 4.5:1. The focus ring on the side has no row in C-5, so the test must compute it: it needs 3:1. Q-6 gives the light side ground, which the test must also compute. Q-8 gives the text colour of the side slots |
+| DS-2 | `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, on `color.surface` 16.29:1 light and 15.12:1 dark. `color.muted` on `color.page` 6.09:1 light and 5.54:1 dark, on `color.surface` 5.62:1 light and 5.10:1 dark. `color.text` on `color.side` in dark mode is 17.32:1 (C-5). `color.muted` on `color.side` has no row in C-5, so the test must compute it: it needs 4.5:1. `color.focus` on `color.side` has no row in C-5, so the test must compute it: it needs 3:1. Q-6 gives the light side ground, which the test must also compute. Q-8 gives the text colour of the side slots |
 | DS-3 | The style reads only the variables of the section "Tokens". It holds no raw colour, size or font value. The widths and the padding wait for their paths: Q-1 and Q-3. The keywords of M-4 have no path |
 | DS-4 | The spec uses the terms Frame, DocLayout, PartNav, Toc, Link, VisuallyHidden, slot, screen, `leftLabel`, `rightLabel`, `variant`, `tone`, hover, focus-visible, focus ring and fixture. "Proposed terms" lists `gutter` |
 | DS-5 | The Frame is not a control. Each side slot takes the focus for its scroll, so it shows the focus ring on `:focus-visible` only: `color.focus`, 2 px wide, 2 px outside the edge (L-4, K-2). A control in a slot shows its own ring |
@@ -111,11 +111,16 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 |---|---|---|
 | `default` | `leftLabel: "Site"`, `rightLabel: "On this page"`. The left slot holds a list with the 5 rows "Start", "Guides", "Components", "Layouts" and "Tokens". The right slot holds a list with the 5 rows "Overview", "Set up", "Use", "Props" and "Fixtures". The main slot holds the 3 paragraphs "The first paragraph of the page.", "The second paragraph of the page." and "The third paragraph of the page." | The 3 columns |
 | `long` | `leftLabel: "All the pages of the full site"`, `rightLabel: "All the sections on this page"`, the slots as `default` | Long names of the landmarks. A screen reader reads them in full |
+
+These cases are not fixtures of the core contract. A story or a test sets them.
+
+| Case | Props | Shows |
+|---|---|---|
 | `empty` | `leftLabel` and `rightLabel` as `default`, no content in the left slot and the right slot | The columns keep their width and the main slot does not move |
 | `narrow` | As `default`, in a frame of 390 px | The mobile screen: the top bar of 55 px and the main slot under it (S-5) |
 
 - Show each fixture in the dark mode and the light mode.
-- The fixture names `default` and `long` are the names of the import source. `empty` and `narrow` are new.
+- The fixture names `default` and `long` are the names of the core contract. The cases `empty` and `narrow` are new.
 
 ## Questions to the owner
 

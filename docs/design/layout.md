@@ -57,7 +57,7 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 - Every border is 1 px. The focus ring is a 2 px outline with an offset of 2 px, so it does not move the layout.
 - The border is inside the size. A button of 34 px is 34 px with its border. In CSS the padding is P − 1 px, so the space from the edge to the text is P.
 - Every control has a border. A filled control has a transparent border, so a filled control and an outline control have the same size and the same text position.
-- A component has a fill or a visible border, not both. A card has a fill and no border.
+- A component has a fill or a visible border, not both. A card has a fill and no border. In print, a card has the line edge (C-8 of [colour.md](colour.md)).
 - A table row is 33 px plus its line of 1 px.
 
 | Edge | Light | Dark | Contrast on the page, light / dark | Use |
@@ -67,7 +67,7 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 | Strong | `#0D0D0D` | `#F5F5F5` | 17.66 / 16.44 | The selected item |
 | Focus | `#BD4D00` | `#D96629` | 4.52 / 5.02 | The focus ring |
 
-The edge of a control must have a contrast of 3:1 or more, from the Web Content Accessibility Guidelines (WCAG) 2.2, criterion 1.4.11. The control colour passes in light mode and in dark mode.
+The edge of a control must have a contrast of 3:1 or more, from the Web Content Accessibility Guidelines (WCAG) 2.2, criterion 1.4.11. The control colour passes in light mode and in dark mode. In print, the line, the control edge and the strong edge are ink `#0D0D0D`: 19.44:1 on the paper (C-8 of [colour.md](colour.md)).
 
 ## Corners (L-5)
 

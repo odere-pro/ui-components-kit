@@ -12,24 +12,25 @@ Bottom line: a ChangePreview shows a planned change of an agent as a diff, with 
 
 - The user sees what an agent plans to change, and decides before the change happens (A-1).
 - A page puts it in a message of an agent, before the work. The `InlineDiff` shows a change after the work.
-- The ChangePreview is one native `section` element with a heading. The `section` has `aria-labelledby="{id}-title"`, and the heading has the id `{id}-title`.
-- It shows the file name, the removed lines and the added lines. A sign in front of each line says if it is removed or added. Colour is never the only sign.
+- The ChangePreview is one native `section` element with an `h3` heading. The `section` has `aria-labelledby` with the id of the heading.
+- The ChangePreview makes a unique id for the heading. A parity test does not compare the id.
+- It shows the file name and the lines of the change. A sign in front of each line says if it is removed or added. Colour is never the only sign.
 - Apply is the one seal button. Discard is a quiet button (A-5, K-1). Both are `Button` components. See [Button](Button.md) and [SQ-4](README.md#questions-to-the-owner).
 - The ChangePreview does not change a file. It sends the events of the section "Props". The page does the change.
 - The ChangePreview writes no `style` attribute and no inline event handler.
 - Keyboard: Tab moves to Apply, then to Discard. Enter and Space come from the native `button`.
-- Screen reader: it reads the heading, then the lines. It reads the text of `removedLabel` or `addedLabel` once before each list of lines.
-- Apply and Discard point to the heading with `aria-describedby="{id}-title"`.
+- Screen reader: it reads the heading, then the lines. It reads the sign of each line before the text of the line.
+- Apply and Discard point to the heading with `aria-describedby`.
 - The ChangePreview holds no fixed text. Each text comes from a prop.
 
 ## Anatomy
 
 | Part | Definition |
 |---|---|
-| title | The heading of the change, from the prop `title`. Its id is `{id}-title` |
+| title | The heading of the change, from the prop `title`. See [Q-4](#questions-to-the-owner) |
 | file | The file name, in the mono font (A-5) |
-| diff line | One removed line or one added line, in the mono font (T-1, A-5) |
-| sign | The character in front of a diff line: `-` for a removed line, `+` for an added line |
+| diff line | One line of the change, in the mono font (T-1, A-5). Its `change` is `same`, `added` or `removed` |
+| sign | The character in front of a diff line: `-` for a removed line, `+` for an added line. A line with `change: "same"` has no sign text |
 | apply | The seal button that applies the change (A-5) |
 | discard | The quiet button that discards the change (A-5) |
 
@@ -38,30 +39,26 @@ Bottom line: a ChangePreview shows a planned change of an agent as a diff, with 
 
 The markup of the lines:
 
-- The removed lines come first, then the added lines. A list with no line is not rendered.
-- Before each list, a `VisuallyHidden` element holds the text of `removedLabel` or `addedLabel`. A screen reader reads it once for each list, not before each line.
-- Each list is an `ol` element. Each diff line is one `li` element.
-- In each `li`, the sign is a `span` with `aria-hidden="true"`. A `code` element holds the text of the line.
+- The lines are one `ol` element, in the order of the prop `lines`. Each diff line is one `li` element.
+- In each `li`, the sign is a `span`. A `code` element holds the text of the line.
+- The sign is not hidden from a screen reader. The contract has no prop for a text that says removed or added.
 - The Button spec has no prop for `aria-describedby`. The Button must pass it on to its native `button`.
 
 ## Props
 
 | Prop | Values | Default | Definition |
 |---|---|---|---|
-| `id` | `string`, required | None | The base of the id of the heading: `{id}-title`. The ChangePreview makes no id of its own. The page makes the value unique |
-| `title` | `string`, required | None | The heading of the change |
-| `level` | `2`, `3`, `4`, `5` or `6` | `3` | The level of the heading |
+| `title` | `string`, required | None | The heading of the change. The core contract has no `title`. See [Q-4](#questions-to-the-owner) |
 | `file` | `string`, required | None | The file name |
-| `removed` | A list of `string` | None, required | The removed lines. An empty list is allowed |
-| `added` | A list of `string` | None, required | The added lines. An empty list is allowed |
+| `lines` | A list of `{ change, text }` | None, required | The lines of the change, in their order. An empty list is allowed |
+| `lines[].change` | `same`, `added` or `removed` | None, required | The change of the line. It sets the sign |
+| `lines[].text` | `string`, required | None | The text of the line, with no sign |
 | `applyLabel` | `string`, required | None | The label of the seal button |
 | `discardLabel` | `string`, required | None | The label of the quiet button |
-| `removedLabel` | `string`, required | None | The text for a screen reader, once before the list of removed lines |
-| `addedLabel` | `string`, required | None | The text for a screen reader, once before the list of added lines |
 
-- No contract of the core package exists yet. When it merges, the contract wins and this spec changes to match it.
-- A-1 gives the content. The prop names are proposals.
-- The ChangePreview has no prop for the decision of the user. If [Q-3](#questions-to-the-owner) gives option A, the prop is `decision`, as in [InlineDiff](InlineDiff.md). Its values are `pending`, `accepted` and `rejected`.
+- The core contract of the ChangePreview gives these props. The contract wins. When it changes, this spec changes to match it.
+- The spec keeps one prop that the contract does not have: `title`. It waits on [Q-4](#questions-to-the-owner).
+- The ChangePreview has no prop for the decision of the user. If [Q-3](#questions-to-the-owner) gives option A, the prop is `decision`, as in [InlineDiff](InlineDiff.md). Its values are `accepted` and `rejected`.
 
 | Event | Payload | When |
 |---|---|---|
@@ -92,7 +89,7 @@ The component style reads only `--ui-*` variables.
 | `color.surface` | `--ui-color-surface` | The card ground | A-5, K-6, C-2 | The fill of the card |
 | `space.5` | `--ui-space-5` | 21 px | A-5, K-6, L-1 | The padding of the card |
 | `space.3`, `space.4` | `--ui-space-3`, `--ui-space-4` | 8 px, 13 px | L-1, L-3, K-1, K-6 | The gap between the buttons (K-1), and the gap between the file name, the lines and the buttons (K-6) |
-| `radius.card` | `--ui-radius-card` | 13 px | A-5, K-6, L-5 | The corners |
+| `radius.large` | `--ui-radius-large` | 13 px | A-5, K-6, L-5 | The corners |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The title and the lines |
 | `font.mono` | `--ui-font-mono` | Fragment Mono | T-1, A-5 | The file name and each line |
 | `type.code` | `--ui-type-code-*` | The code role of T-2 | T-2 | The file name and each line |
@@ -108,10 +105,10 @@ The component style reads only `--ui-*` variables.
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `section` with `aria-labelledby="{id}-title"` and a heading of the level of the prop `level`. The lines are in `ol` lists. The native `button` of the Button for each choice, with `aria-describedby="{id}-title"` (WCAG 2.4.6). The sign and the text for a screen reader say removed or added, so colour is never the only sign. The sign has `aria-hidden="true"` |
+| DS-1 | The native `section` with `aria-labelledby` and an `h3` heading. The lines are in one `ol` list. The native `button` of the Button for each choice, with `aria-describedby` that points to the heading (WCAG 2.4.6). The sign says removed or added, so colour is never the only sign. A screen reader reads the sign |
 | DS-2 | `color.text` on `color.surface`: 16.29 to 1 in light mode and 15.12 to 1 in dark mode (C-5). Text on the quiet fill on the surface or the card: 14.04 to 1 in light mode and 12.46 to 1 in dark mode (C-5). These pairs cover Discard, and the lines if Q-2 gives option A. `color.on-seal` on `color.seal`: 4.97 to 1 in light mode and 5.44 to 1 in dark mode (C-5). Ink on the washes: 13.59 to 14.58 to 1 in light mode and 11.62 to 12.94 to 1 in dark mode (C-4). The test must compute the pairs of the lines on each wash if Q-2 gives option B |
 | DS-3 | The style uses only the variables of the section "Tokens" |
-| DS-4 | The spec uses the terms label, slot, hover, focus-visible, disabled, focus ring, Button, VisuallyHidden and fixture. The terms diff line, sign, pending, accepted and rejected are proposals. See [Proposed terms](#proposed-terms) |
+| DS-4 | The spec uses the terms label, slot, hover, focus-visible, disabled, focus ring, Button and fixture. The terms diff line, sign, pending, accepted and rejected are proposals. See [Proposed terms](#proposed-terms) |
 | DS-5 | Each button shows a 2 px outline in `color.focus`, 2 px outside its edge, on `:focus-visible` (L-4, K-2). Never remove the outline |
 | DS-6 | Each button is 34 px high (L-3, K-1). This meets the 24 by 24 px of WCAG 2.2 criterion 2.5.8. The gap of 8 px keeps the targets apart (K-1) |
 | DS-7 | The ChangePreview has no transition of its own. The buttons keep the fade of 150 ms of K-2, and reduced motion stops it (M-5) |
@@ -120,11 +117,17 @@ The component style reads only `--ui-*` variables.
 
 | Fixture | Props | What it shows |
 |---|---|---|
-| `default` | `id: "change-1"`, `title: "Update the example"`, `file: "src/example.ts"`, 1 removed line, 2 added lines | A change with Apply and Discard |
-| `add-only` | The same, with no removed line | A change that only adds lines |
-| `long` | An added line of 120 characters | A long line. [Q-5](#questions-to-the-owner) gives its look |
+| `default` | `file: "src/report.ts"`, 4 lines: `same`, `removed`, `added`, `same`, `applyLabel: "Apply"`, `discardLabel: "Discard"` | A change with Apply and Discard |
+| `long` | `file: "src/reports/weekly/stores/north/a-file-with-a-long-path-that-wraps.ts"`, 12 lines of more than 80 characters, `applyLabel: "Apply the change"`, `discardLabel: "Discard the change"` | A long file name and long lines. [Q-5](#questions-to-the-owner) gives the look of a long line |
 
-- The labels of the fixtures are neutral words: "Apply", "Discard", "Removed" and "Added".
+These cases are not fixtures of the core contract. A story or a test sets them.
+
+| Case | Props | Shows |
+|---|---|---|
+| `add-only` | The props of `default`, with only lines that have `change: "added"` | A change that only adds lines |
+
+- The labels of the fixtures are neutral words: "Apply", "Discard", "Apply the change" and "Discard the change".
+- The fixtures of the contract set no `title`. A story sets it until [Q-4](#questions-to-the-owner) has an answer.
 
 ## Questions to the owner
 

@@ -19,7 +19,7 @@ Bottom line: a BulletChart shows one bullet bar for each row, so the reader can 
 - So the bar and the target of each row always fit, with free space after them.
 - The bar length is the value ÷ the end of the scale, as a part of the bar column. The target sits at the target ÷ the end of the scale.
 - A bar has a least length of 1 unit of the drawing. So a value of 0 still shows a thin bar.
-- The number of each row is the value in the format `general` of the behaviour `charts`, then a space and the unit. Example: "182.5 lines".
+- The number of each row is the value in the format `general` of the behaviour `charts`, then a space and the unit. Example: "340 KB".
 - `general` keeps 6 significant digits and drops the zeros at the end.
 - The colour of a bar does not change when the value passes its target. The reader compares the end of the bar with the target.
 - The BulletChart draws its own Legend with 2 keys: `done` with the text `texts.valueKey`, and `target` with the text `texts.targetKey`. Do not add a second Legend.
@@ -55,13 +55,13 @@ Bottom line: a BulletChart shows one bullet bar for each row, so the reader can 
 | `rows[].unit` | `string`, required | None | The unit after each number, for example "lines" or "min" |
 | `texts` | `{ scale, value, valueKey, targetKey }`, required | None | The texts of the chart. The component holds no fixed text |
 | `texts.scale` | `string`, required | None | The words before the end of the scale in the text alternative of the row, for example "Scale 0 to". Q-10 gives where the text alternative goes |
-| `texts.value` | `string`, required | None | The words before the number in the text alternative of the row, with the colon, for example "Value:" |
+| `texts.value` | `string`, required | None | The words before the number in the text alternative of the row, for example "Value now" |
 | `texts.valueKey` | `string`, required | None | The text of the key `done` in the Legend |
 | `texts.targetKey` | `string`, required | None | The text of the key `target` in the Legend |
 
 - No prop is renamed. `target` and key are terms of the vocabulary. `title`, `rows`, `value`, `unit` and `texts` are plain words.
 - `label` here names the text of a chart row, not of a control. The definition of the term needs a change: see [Proposed terms](#proposed-terms).
-- `texts.value` holds the colon. The component joins `texts.value` and the number with a space, and holds no fixed text. The import source adds the colon in the component. This spec moves it into the text.
+- The component joins `texts.value` and the number with a space. It adds no colon and holds no fixed text.
 - The import source gives no text for the target in the text alternative. See Q-10.
 
 ## States
@@ -94,7 +94,7 @@ The component style reads only `--ui-*` variables. Each variable is `--ui-` plus
 | `type.small` or `type.body` | `--ui-type-small-*` or `--ui-type-body-*` | Small: 13 px, line height 21 px, weight 400. Body: 16 px, line height 26 px, weight 400 | T-2, K-7 | The label and the number: see Q-8 |
 
 - The chart has a width to height ratio of 1.618 to 1 (K-9, L-2). A BulletChart gets taller with each row: see Q-5.
-- The chart uses no agent state colour. SQ-3 is answered B (owner answer, 2026-12-21): a review board picks 6 series colours. The chart uses no series colour until the owner picks them from the board.
+- The chart uses no agent state colour. SQ-3 is closed (owner answer, 2026-12-22): C-7 gives the 6 series colours. Each row of the BulletChart is one value against its target, not a series. So the chart uses no series colour of C-7 (K-9).
 - The import source fills the bar and the key `done` with a "done" colour. In this library `color.agent.done` is an agent state (C-4), so the spec does not use it.
 - The key `done` of the Legend has the colour of the bar. The Legend spec gives the look of each key.
 - The BulletChart has no motion token. No rule of M-3 gives it a transition.
@@ -104,7 +104,7 @@ The component style reads only `--ui-*` variables. Each variable is `--ui-` plus
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | One inline `svg` with `role="img"` and the accessible name from `title`. Each row has a text alternative: label, value with unit, target with unit. The import source gives the target no text, and `role="img"` hides the text of each row: see Q-10. Colour is never the only sign: the bar is a filled shape, the target is dashed. The one value of K-9 also shows its number. The mark of each Legend key is `aria-hidden="true"`, and a screen reader reads the label of the key ([Legend](Legend.md)). Not in the tab order |
-| DS-2 | Each bar and the target are marks: 3:1 against `color.page` and `color.surface` in each mode. Grey ink at 45% (`color.chart-context`, K-9) passes: 3.05:1 on the light page, 3.01:1 on the light surface, 4.24:1 on the dark page and 4.12:1 on the dark card (owner answer, 2026-12-21, WCAG 1.4.11). The seal passes (C-5: 4.52, 4.17, 5.02 and 4.62 to 1). A target in `color.text` passes (17.66 and 16.44 to 1). A target in `color.subtle` passes (L-4: 3.35, 3.46, 3.09 and 3.19 to 1). The label and the number need 4.5:1: `color.text` and `color.muted` pass on each ground (C-5). The chart has no track (Q-3 is closed: option C). In the light mode the 45% context bar fails 3:1 on both track options: 2.64 and 2.59 to 1 on the quiet fill, and 2.82 to 1 on a surface track |
+| DS-2 | Each bar and the target are marks: 3:1 against `color.page` and `color.surface` in each mode. Grey ink at 45% (`color.chart-context` on `color.page` and on `color.surface`, K-9) passes: 3.05:1 on the light page, 3.01:1 on the light surface, 4.24:1 on the dark page and 4.12:1 on the dark surface (owner answer, 2026-12-21, WCAG 1.4.11). `color.seal` on `color.page` and on `color.surface` passes (C-5: 4.52, 4.17, 5.02 and 4.62 to 1). A target in `color.text` on `color.page` passes (17.66 and 16.44 to 1). A target in `color.subtle` on `color.page` and on `color.surface` passes (L-4: 3.35, 3.46, 3.09 and 3.19 to 1). The label and the number need 4.5:1: `color.text` and `color.muted` on `color.page` and on `color.surface` pass (C-5). The chart has no track (Q-3 is closed: option C). In the light mode the 45% context bar fails 3:1 on both track options: 2.64 and 2.59 to 1 on `color.fill.quiet`, and 2.82 to 1 on a surface track |
 | DS-3 | The style uses only the variables of the section "Tokens". The 45% grey ink uses `--ui-color-chart-context` (K-9). Do not write a raw value for the bar thickness until Q-6 gives a path |
 | DS-4 | The spec uses the terms BulletChart, Legend, Figure, key, target, label, `done`, `charts` and fixture. The terms row, bar, axis and context are proposals, and label needs a changed definition. See [Proposed terms](#proposed-terms) |
 | DS-5 | Not a control. The BulletChart is not in the tab order, so it has no focus ring |
@@ -113,19 +113,19 @@ The component style reads only `--ui-*` variables. Each variable is `--ui-` plus
 
 ## Fixtures
 
-All fixtures use these texts: `{ scale: "Scale 0 to", value: "Value:", valueKey: "Value", targetKey: "Target" }`.
+All fixtures use these texts: `{ scale: "Scale 0 to", value: "Value now", valueKey: "Value now", targetKey: "Target" }`.
 
 | Fixture | Props | Shows |
 |---|---|---|
-| `default` | `title: "Values against their targets"`, one row `{ label: "Page size", value: 182.5, target: 300, unit: "kB" }` | One row. The number shows "182.5 kB" |
-| `two` | `title: "Values against their targets"`, the row of `default` and `{ label: "Build time", value: 3, target: 2, unit: "min" }` | 2 rows. The second value passes its target, and its bar keeps the same colour |
-| `long` | `title: "Many rows with long labels against their targets"`, 8 rows `{ label: "Item N with a long label that must wrap", value: 40 × N, target: 200, unit: "kB" }` for N from 1 to 8 | Long labels, values under and over the target, and the height of many rows. Q-9 gives the look of a long label |
+| `default` | `title: "Page weight against the budget"`, one row `{ label: "Page weight", value: 340, target: 500, unit: "KB" }` | One row. The number shows "340 KB" |
+| `overTarget` | `title: "Page weight and requests against the budget"`, the row of `default` and `{ label: "Requests", value: 48, target: 40, unit: "requests" }` | 2 rows. The second value passes its target, and its bar keeps the same colour |
+| `long` | `title: "Many rows with long labels against their budgets"`, 8 rows `{ label: "Measure N with a long label that must wrap", value: 35 × N, target: 220, unit: "KB" }` for N from 1 to 8 | Long labels, values under and over the target, and the height of many rows. Q-9 gives the look of a long label |
 
 ## Questions to the owner
 
 | ID | Question | Options |
 |---|---|---|
-| SQ-3 | SQ-3 is answered B (owner answer, 2026-12-21): a review board picks 6 series colours. The owner pick from the board is still open. Which series colours does the BulletChart get, if any? | Wait for the owner pick from the board. See [README.md](README.md#questions-to-the-owner) |
+| SQ-3 | Closed. Which series colours does the BulletChart get, if any? | Owner answer, 2026-12-22: set D, rule C-7. Each row is one value against its target, not a series, so the BulletChart gets none (K-9). See [README.md](README.md#questions-to-the-owner) |
 | Q-1 | K-9 gives the seal to the one value that matters. A BulletChart has one bar for each row. Which bar gets the seal? | A: none. Each bar is grey ink at 45% (K-9 context). B: the one row that a new prop marks gets the seal bar and its number (K-9, C-3, P-2). The prop needs a vocabulary term first |
 | Q-2 | Closed. Was the grey ink of K-9 under 3:1 as a mark (DS-2), and which token path does it use? | Owner answer, 2026-12-21: K-9 changes the grey to 45% of the text colour. It passes 3:1 (3.05, 3.01, 4.24 and 4.12 to 1). The path stays `color.chart-context`, which the token stream settled |
 | Q-3 | Closed. The import source draws a track for the scale of each row. No rule gives a track | Closed, 2026-12-22: option C, no track. An axis line at 0 in `color.subtle` and guides in `color.line` (K-9). Reason: DS-2 shows that both track options fail 3:1 for the 45% context bar in the light mode: 2.64 and 2.59 to 1 on the quiet fill of option A, and 2.82 to 1 on the surface track of option B |
