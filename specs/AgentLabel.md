@@ -25,7 +25,7 @@ Bottom line: an AgentLabel names an agent. It shows the bot icon, the name of th
 |---|---|
 | icon | The bot icon at 16 px, in front of the text (A-5, M-1) |
 | name | The name of the agent, from the prop `agent`. A long name wraps with the line height of its type role, 26 px (`type.body.*`, T-2), and the AgentLabel grows in height (Q-3) |
-| role | The word "Agent", from the prop `label` |
+| role | The word "Agent", from the prop `label`. It stays on 1 line |
 
 - The AgentLabel has no slot. Each text comes from a prop.
 - [Q-1](#questions-to-the-owner) gives the order of the name and the word.

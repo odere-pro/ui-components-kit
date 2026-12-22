@@ -27,6 +27,8 @@
   }
 
   .ui-agent-label > span:nth-of-type(2) {
+    flex: none;
     color: var(--ui-color-muted);
+    white-space: nowrap;
   }
 }

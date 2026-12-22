@@ -1,0 +1,16 @@
+---
+import '@odere-pro/css/theme.css';
+import Sample from '../components/Sample.astro';
+import { fixturesOf, names } from '../samples';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Each fixture</title>
+  </head>
+  <body>
+    <p data-probe style="transition: color 1s; animation: probe 1s">Text.</p>
+    {names.map((name) => fixturesOf(name).map((values) => <Sample name={name} values={values} />))}
+  </body>
+</html>

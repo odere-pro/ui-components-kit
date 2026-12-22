@@ -45,3 +45,17 @@ test('L-19 the staged lint fails when git cannot list the staged files', () => {
   spawnSync('git', ['-C', cwd, 'init', '-q']);
   assert.equal(run().status, 0);
 });
+
+test('M-12 a staged Astro file goes to ESLint and Prettier, and starts the type check', () => {
+  const file = 'packages/astro/src/components/Badge/Badge.astro';
+  const plan = planCommands([file, 'docs/a.png']);
+  assert.deepEqual(
+    plan.map((item) => item.tool),
+    ['eslint', 'prettier', 'turbo'],
+  );
+  assert.deepEqual(plan[0].files, [file]);
+  assert.deepEqual(plan[1].files, [file]);
+  assert.ok(plan[2].flags.includes('typecheck'));
+  assert.ok(plan[2].flags.includes('--filter=@odere-pro/astro'));
+  assert.ok(!planCommands(['packages/core/src/a.ts']).some((item) => item.tool === 'turbo'));
+});

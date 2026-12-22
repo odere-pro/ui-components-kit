@@ -12,12 +12,11 @@ const { tiles, ...attributes } = Astro.props;
 const root = rootAttributes({ class: 'ui-stat-tiles', 'data-part': 'root' }, attributes);
 ---
 
-{
-  tiles.length > 0 && (
-    <dl {...root}>
-      {tiles.map((tile) => (
-        <div data-part="tile"><dt data-part="name">{tile.name}</dt><dd data-part="value">{tile.value}</dd><dd data-part="detail">{tile.detail}</dd><dd data-part="base">{tile.base}</dd></div>
-      ))}
-    </dl>
-  )
-}
+{tiles.length > 0 && <dl {...root}>
+  {tiles.map((tile) => <div data-part="tile">
+    <dt data-part="name">{tile.name}</dt>
+    <dd data-part="value">{tile.value}</dd>
+    <dd data-part="detail">{tile.detail}</dd>
+    <dd data-part="base">{tile.base}</dd>
+  </div>)}
+</dl>}

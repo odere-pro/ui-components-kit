@@ -35,3 +35,7 @@ import Section from '@odere-pro/astro/Section.astro';
 ```
 
 Each component imports its own style. The build stops with a message when the props of a component have a problem, such as an empty label.
+
+## Page changes
+
+The components work with the Astro `ClientRouter`, after a page change and after Back. Your page needs no code for it.

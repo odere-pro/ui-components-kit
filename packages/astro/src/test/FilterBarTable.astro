@@ -5,10 +5,11 @@ import FilterBar from '../components/FilterBar/FilterBar.astro';
 
 type Props = FilterBarProps;
 
-const captions: Record<string, string> = { orders: 'Orders', 'orders-long': 'Orders of the long week' };
-const table = Object.values(dataTable.fixtures).find(
-  (fixture) => fixture.id === Astro.props.table,
-);
+const captions: Record<string, string> = {
+  orders: 'Orders',
+  'orders-long': 'Orders of the long week',
+};
+const table = Object.values(dataTable.fixtures).find((fixture) => fixture.id === Astro.props.table);
 if (!table) throw new Error(`FilterBarTable: no DataTable fixture has the id ${Astro.props.table}`);
 ---
 

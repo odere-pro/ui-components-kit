@@ -1,7 +1,8 @@
 import { mode, modeSwitch } from '@odere-pro/core';
-import { expect, userEvent, waitFor } from 'storybook/test';
+import { expect, userEvent } from 'storybook/test';
 import ModeSwitch from './ModeSwitch.astro';
-import { firstOf, tokenRgb } from '../../test/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { stopComponentScripts } from '../../test/component-scripts.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -26,6 +27,7 @@ const fakeEnv = (): mode.ModeEnv => {
 };
 
 const bound = async (root: HTMLElement) => {
+  stopComponentScripts();
   await expect(button(root).hidden).toBe(true);
   const env = fakeEnv();
   mode.bindModeSwitches(root, env, { frame: (run) => run() });
@@ -45,7 +47,7 @@ const switches = async (root: HTMLElement, key: string, light: string) => {
   await userEvent.keyboard(key);
   await expect(env.root.dataset.mode).toBe('light');
   await expect(button(root).textContent).toBe(light);
-  await waitFor(() => expect(status(root).textContent).toBe(light));
+  await expect(status(root).textContent).toBe(light);
   await expect(button(root)).toHaveFocus();
 };
 

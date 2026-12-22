@@ -1,8 +1,8 @@
 import { frame } from '@odere-pro/core';
 import { expect, userEvent } from 'storybook/test';
 import Frame from './Frame.astro';
-import { firstOf, tokenRgb } from '../../test/computed.ts';
-import { reflowsAt } from '../../test/layout.ts';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
 import StoryList from '../../test/StoryList.astro';
 import StoryText from '../../test/StoryText.astro';
 

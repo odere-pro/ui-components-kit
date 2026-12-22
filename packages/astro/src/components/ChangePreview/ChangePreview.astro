@@ -46,32 +46,28 @@ const root = rootAttributes(
 ---
 
 <section {...root}>
-  <header><h3 id={heading} tabindex="-1">{title}</h3><p><code>{file}</code></p></header>
+  <header>
+    <h3 id={heading} tabindex="-1">{title}</h3>
+    <p><code>{file}</code></p>
+  </header>
   <ol role="list">
-    {
-      lines.map((line) => (
-        <li data-change={line.change}>
-          <span aria-hidden="true">{signs[line.change]}</span>
-          {line.change !== 'same' && <span class="ui-visually-hidden">{spoken[line.change]}</span>}
-          <code>{line.text}</code>
-        </li>
-      ))
-    }
+    {lines.map((line) => <li data-change={line.change}>
+      <span aria-hidden="true">{signs[line.change]}</span>
+      {line.change !== 'same' && <span class="ui-visually-hidden">{spoken[line.change]}</span>}
+      <code>{line.text}</code>
+    </li>)}
   </ol>
-  {
-    decision === undefined && (
-      <div data-ui-actions hidden>
-        <Button label={applyLabel} value="apply" seal describedBy={heading} />
-        <Button label={discardLabel} value="discard" describedBy={heading} />
-      </div>
-    )
-  }
+  {decision === undefined && <div data-ui-actions hidden>
+    <Button label={applyLabel} value="apply" seal describedBy={heading} />
+    <Button label={discardLabel} value="discard" describedBy={heading} />
+  </div>}
   <p data-ui-word hidden={decision === undefined}>{decision && word[decision]}</p>
   <p class="ui-visually-hidden" role="status" data-ui-status></p>
 </section>
 
 <script>
   import { previewDecisions } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
 
-  previewDecisions.bindChangePreviews(document);
+  bindOnPages(() => previewDecisions.bindChangePreviews(document));
 </script>

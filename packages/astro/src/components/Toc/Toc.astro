@@ -15,18 +15,15 @@ const root = rootAttributes({ class: 'ui-toc', 'aria-label': label, 'data-toc': 
 
 <nav {...root}>
   <ul role="list">
-    {
-      items.map((item) => (
-        <li>
-          <Link href={`#${item.id}`} label={item.label} />
-        </li>
-      ))
-    }
+    {items.map((item) => <li>
+      <Link href={`#${item.id}`} label={item.label} />
+    </li>)}
   </ul>
 </nav>
 
 <script>
   import { scrollspy } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
 
-  scrollspy.bindPageScrollspy(window);
+  bindOnPages(() => scrollspy.bindPageScrollspy(window));
 </script>

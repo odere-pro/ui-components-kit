@@ -16,32 +16,35 @@ const problems = dataTableProblems(Astro.props);
 if (problems.length > 0) throw new Error(`DataTable: ${problems.join('; ')}`);
 
 const { csv, id, caption, badges = {}, filterColumns, ...attributes } = Astro.props;
-const { head, rows } = dataTableRows({ csv, caption, filterColumns });
+const { head, rows } = dataTableRows({ csv, caption, ...(filterColumns && { filterColumns }) });
 const captionId = partId('data-table', 'caption');
 const root = rootAttributes(
   { class: 'ui-table', role: 'region', tabindex: 0, 'aria-labelledby': captionId },
   attributes,
 );
-const toneOf = (text: string) => (text !== '' && Object.hasOwn(badges, text) ? badges[text] : undefined);
+const toneOf = (text: string) =>
+  text !== '' && Object.hasOwn(badges, text) ? badges[text] : undefined;
 ---
 
 <div {...root}>
   <table id={id}>
-    <caption id={captionId}>{caption}</caption>
-    <thead><tr>{head.map((text) => <th scope="col">{text}</th>)}</tr></thead>
+    <caption id={captionId}>
+      {caption}
+    </caption>
+    <thead>
+      <tr>
+        {head.map((text) => <th scope="col">{text}</th>)}
+      </tr>
+    </thead>
     <tbody>
-      {
-        rows.map(({ cells, values }) => (
-          <tr data-values={values}>
-            {head.map((_, column) => {
-              const text = cells[column] ?? '';
-              const tone = toneOf(text);
-              const content = tone ? <Badge label={text} tone={tone} /> : text;
-              return column === 0 && text !== '' ? <th scope="row">{content}</th> : <td>{content}</td>;
-            })}
-          </tr>
-        ))
-      }
+      {rows.map(({ cells, values }) => <tr data-values={values}>
+        {head.map((_, column) => {
+          const text = cells[column] ?? '';
+          const tone = toneOf(text);
+          const content = tone ? <Badge label={text} tone={tone} /> : text;
+          return column === 0 && text !== '' ? <th scope="row">{content}</th> : <td>{content}</td>;
+        })}
+      </tr>)}
     </tbody>
   </table>
 </div>

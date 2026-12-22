@@ -1,7 +1,8 @@
 import { copy, copyButton } from '@odere-pro/core';
-import { expect, userEvent, waitFor } from 'storybook/test';
+import { expect, userEvent } from 'storybook/test';
 import CopyButton from './CopyButton.astro';
-import { firstOf, tokenRgb } from '../../test/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { stopComponentScripts } from '../../test/component-scripts.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -19,8 +20,9 @@ const accepting: TextWriter = { writeText: async (text) => void written.push(tex
 const refusing: TextWriter = { writeText: () => Promise.reject(new Error('denied')) };
 
 const bound = async (root: HTMLElement, writer: TextWriter) => {
+  stopComponentScripts();
   await expect(button(root).hidden).toBe(true);
-  copy.bindCopyButtons(root, writer, { resetMs: 60000 });
+  copy.bindCopyButtons(root, writer, { resetMs: 60000, frame: (run) => run() });
   await expect(button(root).hidden).toBe(false);
   const style = getComputedStyle(button(root));
   await expect(style.minHeight).toBe('34px');
@@ -50,7 +52,7 @@ export const Default = {
   play: async ({ canvasElement }: Play) => {
     await bound(canvasElement, accepting);
     await userEvent.click(button(canvasElement));
-    await waitFor(() => expect(live(canvasElement).textContent).toBe('Copied'));
+    await expect(live(canvasElement).textContent).toBe('Copied');
     await expect(written.at(-1)).toBe('make check');
     await expect(button(canvasElement).textContent).toBe('Copied');
     await expect(shown(canvasElement)).toEqual(['none', 'block', 'none']);
@@ -71,7 +73,7 @@ export const Long = {
     await bound(canvasElement, accepting);
     canvasElement.style.inlineSize = '320px';
     await userEvent.click(button(canvasElement));
-    await waitFor(() => expect(live(canvasElement).textContent).toBe(fixtures.long?.done));
+    await expect(live(canvasElement).textContent).toBe(fixtures.long?.done);
     await expect(button(canvasElement).getBoundingClientRect().width).toBeLessThanOrEqual(320);
   },
 };
@@ -98,7 +100,7 @@ export const WriteRefused = {
   play: async ({ canvasElement }: Play) => {
     await bound(canvasElement, refusing);
     await userEvent.click(button(canvasElement));
-    await waitFor(() => expect(live(canvasElement).textContent).toBe('Error: Select the text'));
+    await expect(live(canvasElement).textContent).toBe('Error: Select the text');
     await expect(button(canvasElement).textContent).toBe('Error: Select the text');
     await expect(button(canvasElement).dataset.state).toBe('error');
     await expect(shown(canvasElement)).toEqual(['none', 'none', 'block']);
@@ -109,6 +111,7 @@ export const WriteRefused = {
 export const NoCode = {
   args: { ...fixtures.default, slots: { default: '<p>make check</p>' } },
   play: async ({ canvasElement }: Play) => {
+    stopComponentScripts();
     copy.bindCopyButtons(canvasElement, accepting);
     await expect(button(canvasElement).hidden).toBe(true);
     await expect(getComputedStyle(button(canvasElement)).display).toBe('none');

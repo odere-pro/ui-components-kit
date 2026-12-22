@@ -1,8 +1,8 @@
 import { progressLog } from '@odere-pro/core';
 import { expect, userEvent } from 'storybook/test';
 import ProgressLog from './ProgressLog.astro';
-import { firstOf, tokenRgb } from '../../test/computed.ts';
-import { mediaRuleOf, playSeconds } from '../../test/motion.ts';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { mediaRuleOf, playSeconds } from '@odere-pro/test-kit/motion.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -138,6 +138,10 @@ export const Long = {
     for (const row of rows(play.canvasElement)) {
       await expect(row.getBoundingClientRect().width).toBeLessThanOrEqual(320);
       await expect(row.getBoundingClientRect().height).toBeGreaterThan(34);
+      const state = firstOf<HTMLElement>(row, '.ui-agent-state').getBoundingClientRect();
+      const word = firstOf<HTMLElement>(row, '.ui-agent-state > span:last-child');
+      await expect(word.getBoundingClientRect().height).toBe(21);
+      await expect(state.right - word.getBoundingClientRect().right).toBeCloseTo(8, 1);
     }
   },
 };

@@ -37,6 +37,7 @@ const root = rootAttributes(
 
 <script>
   import { progress } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
 
-  progress.watchProgress(document, window);
+  bindOnPages(() => progress.watchProgress(document, window));
 </script>

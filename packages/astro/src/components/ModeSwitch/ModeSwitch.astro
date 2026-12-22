@@ -24,14 +24,19 @@ const root = rootAttributes({ class: 'ui-mode-switch', 'data-ui-mode': '' }, att
     data-to-light={toLight}
     aria-keyshortcuts={mode.keyShortcuts(shortcut)}
     aria-label={mode.modeName(dark, toLight)}
-    hidden>{dark}</button
+    hidden
+  >
+    {dark}
+  </button
   ><span role="status"><VisuallyHidden text="" /></span>
 </span>
 
 <script>
   import { mode } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
 
   const env = mode.browserEnv(window);
-  mode.restoreMode(env);
-  mode.bindModeSwitches(document, env);
+  bindOnPages(() => mode.bindModeSwitches(document, env), {
+    restore: () => mode.restoreMode(env),
+  });
 </script>

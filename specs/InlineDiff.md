@@ -35,6 +35,7 @@ Bottom line: an InlineDiff shows the lines that an agent removed and added in th
 - Screen reader after "Accept all": the status region reads `texts.allAccepted`.
 - Screen reader after Undo: the status region reads `texts.undone`. Then it reads the button Accept and the lines of the hunk.
 - The buttons are hidden until the behaviour `diffDecisions` binds, and its cleanup hides them again. After the bind, the behaviour watches the hunks. A hunk that the page adds later gets its buttons, and the seal button follows the hunks that wait. A page calls no update function.
+- In print, the buttons do not show, because a page on paper has no action. The lines and the word of each decided hunk show.
 - The InlineDiff makes a unique base for the ids inside it. A parity test does not compare the ids.
 - The InlineDiff holds no fixed text. Each text comes from a prop.
 

@@ -1,7 +1,7 @@
 import { statTiles } from '@odere-pro/core';
 import { expect } from 'storybook/test';
 import StatTiles from './StatTiles.astro';
-import { firstOf, tokenRgb } from '../../test/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
 
 type Play = { canvasElement: HTMLElement };
 

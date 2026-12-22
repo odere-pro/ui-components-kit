@@ -52,6 +52,11 @@
     overflow-wrap: anywhere;
   }
 
+  .ui-agent-state > :first-child + span {
+    flex: none;
+    white-space: nowrap;
+  }
+
   .ui-agent-state[data-state='working'] > span[aria-hidden='true'] {
     background: var(--ui-color-agent-working);
   }

@@ -69,7 +69,7 @@
 
   .ui-bar-chart [data-part='number'],
   .ui-bar-chart [data-part='label'] {
-    padding-inline: var(--ui-space-2);
+    padding-inline: var(--ui-space-1);
   }
 
   .ui-bar-chart [data-part='number'] {

@@ -4,7 +4,7 @@ PARAMS_docs.vocab := BASE
 
 docs.all: docs.standards
 
-check: docs.vocab
+test.gates: docs.vocab
 
 check-all: docs.vocab-all
 

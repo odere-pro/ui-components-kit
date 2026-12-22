@@ -1,40 +1,96 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const LINK = /!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g;
+const FENCE = /^\s*(`{3,}|~{3,})(.*)$/;
+const HEADING = /^ {0,3}#{1,6}[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$/;
+const UNDERLINE = /^ {0,3}(?:=+|-+)[ \t]*$/;
+const PARAGRAPH = /^ {0,3}(?![-*+>|#][ \t]|\|)\S/;
+const FRONT_MATTER = /^---\n[\s\S]*?\n---(?:\n|$)/;
+const CODE = /(?<!`)(`+)(?!`)(.*?)(?<!`)\1(?!`)/g;
+const OWN_ANCHOR = /<[a-z][^>]*?\s(?:id|name)="([^"]+)"/gi;
 
-export function extractLinks(text) {
-  const links = [];
-  let fenced = false;
+function textLines(text) {
+  const lines = [];
+  let fence = null;
   for (const line of text.split('\n')) {
-    if (/^\s*(```|~~~)/.test(line)) {
-      fenced = !fenced;
+    const [, marks, rest] = FENCE.exec(line) ?? [];
+    if (fence) {
+      if (marks?.startsWith(fence) && rest.trim() === '') fence = null;
       continue;
     }
-    if (fenced) continue;
-    const bare = line.replace(/`[^`]*`/g, '');
-    for (const match of bare.matchAll(LINK)) links.push(match[1]);
+    if (marks) fence = marks;
+    lines.push(marks ? '' : line);
   }
-  return links;
+  return lines;
 }
 
-function isLocal(target) {
-  return (
-    !/^[a-z][a-z0-9+.-]*:/i.test(target) && !target.startsWith('#') && !target.startsWith('//')
+const withoutCode = (line) => line.replace(CODE, '');
+
+export function extractLinks(text) {
+  return textLines(text).flatMap((line) =>
+    [...withoutCode(line).matchAll(LINK)].map((match) => match[1]),
   );
 }
 
-export function checkFile(file) {
-  const base = dirname(file);
-  const missing = [];
-  for (const link of extractLinks(readFileSync(file, 'utf8'))) {
-    if (!isLocal(link)) continue;
-    const path = decodeURI(link.split('#')[0].split('?')[0]);
-    if (path === '') continue;
-    if (!existsSync(resolve(base, path))) missing.push(link);
+function headingsOf(lines) {
+  return lines.flatMap((line, index) => {
+    const heading = HEADING.exec(line);
+    if (heading) return [heading[1]];
+    const next = lines[index + 1] ?? '';
+    return PARAGRAPH.test(line) && UNDERLINE.test(next) ? [line.trim()] : [];
+  });
+}
+
+function plainText(text) {
+  return text
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]*>/g, '')
+    .replace(/(?<![\p{L}\p{N}])_+|_+(?![\p{L}\p{N}])/gu, '');
+}
+
+function slugOf(heading) {
+  return heading
+    .split(CODE)
+    .map((part, index) => (index % 3 === 0 ? plainText(part) : part))
+    .join('')
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, '')
+    .replaceAll(' ', '-');
+}
+
+export function anchorsOf(text) {
+  const lines = textLines(text.replace(FRONT_MATTER, ''));
+  const anchors = new Set();
+  for (const slug of headingsOf(lines).map(slugOf)) {
+    let anchor = slug;
+    for (let count = 1; anchors.has(anchor); count += 1) anchor = `${slug}-${count}`;
+    anchors.add(anchor);
   }
-  return missing;
+  for (const line of lines)
+    for (const match of withoutCode(line).matchAll(OWN_ANCHOR)) anchors.add(match[1]);
+  return anchors;
+}
+
+const isLocal = (target) => !/^[a-z][a-z0-9+.-]*:/i.test(target) && !target.startsWith('//');
+
+function hasAnchor(target, anchor) {
+  const file = statSync(target).isDirectory() ? join(target, 'README.md') : target;
+  if (!file.endsWith('.md')) return true;
+  return existsSync(file) && anchorsOf(readFileSync(file, 'utf8')).has(anchor);
+}
+
+export function checkFile(file) {
+  return extractLinks(readFileSync(file, 'utf8')).filter((link) => {
+    if (!isLocal(link)) return false;
+    const [address, anchor = ''] = link.split('#');
+    const path = decodeURI(address.split('?')[0]);
+    const target = path === '' ? file : resolve(dirname(file), path);
+    if (!existsSync(target)) return true;
+    return anchor !== '' && !hasAnchor(target, decodeURIComponent(anchor));
+  });
 }
 
 function main(files) {

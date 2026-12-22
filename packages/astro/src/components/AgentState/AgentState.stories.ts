@@ -1,8 +1,8 @@
 import { agentStateContract } from '@odere-pro/core';
 import { expect } from 'storybook/test';
 import AgentState from './AgentState.astro';
-import { channelsOf, contrastOf, firstOf, tokenRgb } from '../../test/computed.ts';
-import { mediaRuleOf, playSeconds } from '../../test/motion.ts';
+import { channelsOf, contrastOf, firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { mediaRuleOf, playSeconds } from '@odere-pro/test-kit/motion.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -142,5 +142,7 @@ export const Long = {
     const rect = box(play.canvasElement).getBoundingClientRect();
     await expect(rect.width).toBeLessThanOrEqual(320);
     await expect(rect.height).toBeGreaterThan(21);
+    const [label] = texts(play.canvasElement);
+    await expect(label?.getBoundingClientRect().height).toBe(21);
   },
 };

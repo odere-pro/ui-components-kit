@@ -15,21 +15,18 @@ const root = rootAttributes({ class: 'ui-part-nav', 'aria-label': label }, attri
 
 <nav {...root}>
   <ol role="list">
-    {
-      parts.map((part) => (
-        <li data-part-link={part.number}>
-          <span aria-hidden="true">{part.number}</span>
-          <span>
-            <Link href={`#${part.id}`} label={part.label} />
-          </span>
-        </li>
-      ))
-    }
+    {parts.map((part) => <li data-part-link={part.number}>
+      <span aria-hidden="true">{part.number}</span>
+      <span>
+        <Link href={`#${part.id}`} label={part.label} />
+      </span>
+    </li>)}
   </ol>
 </nav>
 
 <script>
   import { scrollspy } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
 
-  scrollspy.bindPageScrollspy(window);
+  bindOnPages(() => scrollspy.bindPageScrollspy(window));
 </script>

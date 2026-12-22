@@ -31,38 +31,34 @@ const root = rootAttributes(
 
 <div {...root}>
   <p><code>{file}</code></p>
-  {
-    hunks.map((hunk, index) => {
-      const list = `${base}-${index}`;
-      const word = `${list}-word`;
-      const decided = hunk.decision !== undefined;
-      return (
-        <div data-ui-hunk data-id={hunk.id} data-decision={hunk.decision} tabindex="-1">
-          <ol id={list} role="list">
-            {hunk.lines.map((line) => (
-              <li data-change={line.change}>
-                <span aria-hidden="true">{signs[line.change]}</span>
-                {line.change !== 'same' && <span class="ui-visually-hidden">{spoken[line.change]}</span>}
-                <code>{line.text}</code>
-              </li>
-            ))}
-          </ol>
-          <div>
-            <span data-ui-word id={word} hidden={!decided}>{hunk.decision === undefined ? '' : wordOf[hunk.decision]}</span>
-            <div data-ui-actions hidden>
-              <div data-ui-pending hidden={decided}>
-                <Button label={texts.accept} value="accept" describedBy={list} />
-                <Button label={texts.reject} value="reject" describedBy={list} />
-              </div>
-              <div data-ui-decided hidden={!decided}>
-                <Button label={texts.undo} value="undo" describedBy={`${word} ${list}`} />
-              </div>
-            </div>
+  {hunks.map((hunk, index) => {
+    const list = `${base}-${index}`;
+    const word = `${list}-word`;
+    const decided = hunk.decision !== undefined;
+    return <div data-ui-hunk data-id={hunk.id} data-decision={hunk.decision} tabindex="-1">
+      <ol id={list} role="list">
+        {hunk.lines.map((line) => <li data-change={line.change}>
+          <span aria-hidden="true">{signs[line.change]}</span>
+          {line.change !== 'same' && <span class="ui-visually-hidden">{spoken[line.change]}</span>}
+          <code>{line.text}</code>
+        </li>)}
+      </ol>
+      <div>
+        <span data-ui-word id={word} hidden={!decided}
+          >{hunk.decision === undefined ? '' : wordOf[hunk.decision]}</span
+        >
+        <div data-ui-actions hidden>
+          <div data-ui-pending hidden={decided}>
+            <Button label={texts.accept} value="accept" describedBy={list} />
+            <Button label={texts.reject} value="reject" describedBy={list} />
+          </div>
+          <div data-ui-decided hidden={!decided}>
+            <Button label={texts.undo} value="undo" describedBy={`${word} ${list}`} />
           </div>
         </div>
-      );
-    })
-  }
+      </div>
+    </div>;
+  })}
   <div data-ui-actions hidden>
     <Button label={texts.acceptAll} value="acceptAll" seal disabled={!waits} />
   </div>
@@ -71,6 +67,7 @@ const root = rootAttributes(
 
 <script>
   import { diffDecisions } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
 
-  diffDecisions.bindInlineDiffs(document);
+  bindOnPages(() => diffDecisions.bindInlineDiffs(document));
 </script>

@@ -24,14 +24,16 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 
 | Gate | Command |
 |---|---|
-| all checks, affected only | `make check`: script tests, `docs all`, `redline all`, then `turbo run lint typecheck test --affected` |
-| all checks, each package | `make check-all`: script tests, `docs all`, `redline all`, lint, typecheck and test of each package, then `pnpm run lint` on the repo |
+| all checks, affected only | `make check`: `test gates`, `test lint`, `test affected`, then `pkg fixture-changed`. CI runs the same commands in parallel jobs |
+| repo checks | `make test gates` (part of `make check`): script tests, `docs all`, `redline all`, and the changed-line checks of the design, the specs, the tokens, the vocabulary and the skills |
+| repo lint | `make test lint` (part of `make check` and `make check-all`): ESLint, Stylelint and Prettier on the repo, also on the `.astro` files |
+| all checks, each package | `make check-all`: script tests, `docs all`, `redline all`, `test lint`, then lint, typecheck and test of each package |
 | cache proof | `make test speed`: runs turbo twice and fails on a cache miss in the second run |
 | visual regression | `make test visual`: compares each Astro story with its baseline in a Linux container (needs Docker). `make test visual-update` writes the baselines |
 | package checks | `make pkg pack`: `publint` and `attw` on the packed form of each package |
 | size budget | `make pkg size` (part of `make check-all`): `size-limit` on the bundled code, the styles, the fonts and the Astro files. `.size-limit.js` holds the budgets. `SIZE_BUDGET_BYTES` sets 1 budget for all |
 | workflow lint | `make dev ci-lint`: actionlint on `.github/workflows/` |
-| fixture app | `make pkg fixture`: packs each package, installs the tarballs in `fixtures/astro-app` outside the workspace and builds it (part of `make check-all`). `make pkg fixture-changed` runs it only when a package changed (part of `make check`) |
+| fixture app | `make pkg fixture`: packs each package, installs the tarballs in `fixtures/astro-app` outside the workspace, builds it and tests it in Chromium (part of `make check-all`). `make pkg fixture-changed` runs it only when a package changed (part of `make check`) |
 | release dry run | `make pkg dry-run`: the steps of the dry run of `release.yml` in a temp copy. It publishes nothing |
 | documents | `make docs all` |
 | standards register | `make docs standards` |
@@ -65,19 +67,20 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | `.claude/settings.json` | The plugins and the hooks of Claude Code for this repo |
 | `package.json` | The private root package: the scripts `build`, `typecheck`, `test` and `lint` run through Turborepo |
 | `pnpm-lock.yaml` | The lock file of pnpm. `make dev install` uses it with `--frozen-lockfile` |
-| `pnpm-workspace.yaml` | The workspace globs (`packages/*`) and the version catalog |
-| `turbo.json` | The Turborepo tasks (`build`, `lint`, `typecheck`, `test`, `pack-check`, `build-storybook`), their outputs and the global inputs of the cache |
+| `pnpm-workspace.yaml` | The workspace globs (`packages/*`, `test-kit`) and the version catalog |
+| `turbo.json` | The Turborepo tasks (`build`, `lint`, `typecheck`, `test`, `pack-check`, `build-storybook`), their outputs and the global inputs of the cache. `mk/AGENTS.md` tells how `--affected` selects a task |
 | `tsconfig.base.json` | The strict TypeScript settings that each package extends |
 | `.npmrc` | The pnpm settings: strict engines, exact versions, auto-installed peers |
-| `eslint.config.mjs` | ESLint for JavaScript and TypeScript, and the boundaries rule for the layer order `tokens`, `css`, `core`, then the libraries |
+| `eslint.config.mjs` | ESLint for JavaScript, TypeScript and `.astro` files, and the boundaries rule for the layer order `tokens`, `css`, `core`, `test-kit`, then the libraries |
 | `stylelint.config.mjs` | Stylelint with the standard config |
-| `.prettierrc.json` | The Prettier settings |
+| `.prettierrc.json` | The Prettier settings. `packages/astro/AGENTS.md` tells why `astroCompressHTML` is `none` |
 | `.prettierignore` | The files that Prettier does not check |
 | `.size-limit.js` | The size budget of each package |
 | `fixtures/astro-app/` | The Astro app that installs the packed tarballs. Its `AGENTS.md` tells how the check works |
 | `.changeset/` | The Changesets config and the pending changesets |
-| `.github/workflows/` | `ci.yml` (affected checks and the visual regression on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all`, `make test visual`), `release.yml` (the manual release, with a dry run by default) |
+| `.github/workflows/` | `ci.yml` (each command of `make check`, the package checks and the visual regression on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all`, `make test visual`), `release.yml` (the manual release, with a dry run by default) |
 | `packages/` | The packages `tokens`, `css`, `core`, `icons` and `astro`. Each has its own `AGENTS.md` |
+| `test-kit/` | The private package with the story checks that each library shares. It is never published |
 | `docs/design/` | The design system: one home for each design rule, in the 8 sections of the design system guide. Its `AGENTS.md` tells how to read and change a rule |
 | `docs/references/` | The research record: verdicts of the owner, sources, rejected options and `licences.md`. Its `AGENTS.md` tells how to run a review board |
 | `docs/adr/` | The architecture decision records and their index |
@@ -94,7 +97,7 @@ The red-line scripts are the one place where the rules live. 3 triggers run them
 |---|---|---|
 | Claude Code `PreToolUse` hook (`scripts/hook-redlines.mjs`) | Before each `Write`, `Edit`, `MultiEdit`, `NotebookEdit` and `Bash` call of a session, a sub-agent or the role team | RL-1: a secret in a change. RL-2: the import source in a change, a file path or a commit message. RL-4: a publish command, a tag push or a release start. DS-4: a "Do not use" word in the lines that a `Write`, `Edit` or `MultiEdit` adds |
 | Git hooks (`.githooks/`) | `pre-commit`, `commit-msg`, `pre-push` | RL-1 to RL-4 on the staged files and the message. `pre-push` refuses each tag ref, clears the local git variables, then runs `make check` |
-| `make check` in CI | Each pull request | Each check. This trigger cannot be skipped |
+| `ci.yml` in CI | Each pull request and each push to `main` | Each command of `make check`: `scripts/ci-checks.test.mjs` compares the two. This trigger cannot be skipped |
 
 - The hooks, the git hooks and the `make` targets call `node` directly. The scripts are plain JavaScript modules, so any current Node runs them. `.nvmrc` gives the Node version of the repository. If a hook cannot find `node` on `PATH`, Claude Code shows a hook error on each call. Then put Node on `PATH`. The git hooks and CI still check.
 - The hook checks only files in the repository and its worktrees that git does not ignore. A write outside them or to `tmp/` passes.

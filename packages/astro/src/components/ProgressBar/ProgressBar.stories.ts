@@ -1,7 +1,15 @@
 import { progress, progressBar } from '@odere-pro/core';
 import { expect } from 'storybook/test';
 import ProgressBar from './ProgressBar.astro';
-import { channelsOf, contrastOf, firstOf, ruleOf, tokenOf, tokenRgb } from '../../test/computed.ts';
+import {
+  channelsOf,
+  contrastOf,
+  firstOf,
+  ruleOf,
+  tokenOf,
+  tokenRgb,
+} from '@odere-pro/test-kit/computed.ts';
+import { scrollToShare } from '@odere-pro/test-kit/nav-page.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -33,6 +41,9 @@ const look = async ({ canvasElement }: Play) => {
   const barStyle = getComputedStyle(bar(canvasElement));
   await expect(barStyle.borderTopLeftRadius).toBe('0px');
   await expect(barStyle.backgroundColor).toBe(tokenOf('--ui-color-chart-context'));
+  await expect(ruleOf('.ui-progress-bar > progress::-webkit-progress-bar').backgroundColor).toBe(
+    'transparent',
+  );
   await expect(ruleOf('.ui-progress-bar > progress::-webkit-progress-value').background).toBe(
     'var(--ui-color-text)',
   );
@@ -45,15 +56,28 @@ const look = async ({ canvasElement }: Play) => {
   await expect(bar(canvasElement)).toHaveAccessibleName(label.textContent ?? '');
 };
 
-const follows = async ({ canvasElement }: Play, words: (percent: number) => string) => {
+const isAt = async (root: HTMLElement, value: number, words: string) => {
+  await expect(bar(root).value).toBe(value);
+  await expect(bar(root)).toHaveAttribute('aria-valuetext', words);
+  await expect(valueText(root).textContent).toBe(words);
+};
+
+const follows = async ({ canvasElement }: Play, steps: [number, number, string][]) => {
+  const tall = document.createElement('div');
+  tall.style.blockSize = '300vh';
+  canvasElement.append(tall);
   const stop = progress.watchProgress(canvasElement, window);
-  const root = document.documentElement;
-  const percent = progress.percentRead(window.scrollY, root.scrollHeight, window.innerHeight);
-  const element = bar(canvasElement);
-  await expect(element.value).toBe((percent * element.max) / 100);
-  await expect(element).toHaveAttribute('aria-valuetext', words(percent));
-  await expect(valueText(canvasElement).textContent).toBe(words(percent));
-  stop();
+  try {
+    for (const [share, value, words] of steps) {
+      await scrollToShare(share);
+      await isAt(canvasElement, value, words);
+    }
+  } finally {
+    stop();
+    tall.remove();
+    await scrollToShare(0);
+    progress.watchProgress(canvasElement, window)();
+  }
 };
 
 export default {
@@ -65,7 +89,11 @@ export const Default = {
   args: fixtures.default,
   play: async (play: Play) => {
     await look(play);
-    await follows(play, (percent) => `${percent}%`);
+    await follows(play, [
+      [0, 0, '0%'],
+      [0.5, 50, '50%'],
+      [1, 100, '100%'],
+    ]);
   },
 };
 
@@ -91,7 +119,10 @@ export const Long = {
   args: fixtures.long,
   play: async (play: Play) => {
     await look(play);
-    await follows(play, (percent) => `${percent}% of the long guide`);
+    await follows(play, [
+      [0.25, 2, '25% of the long guide'],
+      [1, 8, '100% of the long guide'],
+    ]);
     play.canvasElement.style.inlineSize = '240px';
     const label = firstOf<HTMLElement>(play.canvasElement, 'label');
     await expect(label.getBoundingClientRect().height).toBeGreaterThan(21);

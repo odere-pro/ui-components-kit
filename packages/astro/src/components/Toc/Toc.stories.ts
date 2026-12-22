@@ -1,17 +1,17 @@
-import { toc } from '@odere-pro/core';
+import { scrollspy, toc } from '@odere-pro/core';
 import { expect, userEvent } from 'storybook/test';
 import Toc from './Toc.astro';
-import { firstOf } from '../../test/computed.ts';
+import { firstOf } from '@odere-pro/test-kit/computed.ts';
 import {
   addParts,
   currentLine,
   focusRing,
   hoverKeepsLine,
+  isCurrent,
   leavePage,
   scrollTo,
-  waitCurrent,
-} from '../../test/nav-page.ts';
-import { mediaRuleOf } from '../../test/motion.ts';
+} from '@odere-pro/test-kit/nav-page.ts';
+import { mediaRuleOf } from '@odere-pro/test-kit/motion.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -92,14 +92,16 @@ export const Scroll = {
     const main = addParts(canvasElement, [
       { number: '1', id: 'part-1', sections: ['install', 'first-steps'] },
     ]);
+    const stop = scrollspy.bindPageScrollspy(window);
     try {
       await scrollTo('first-steps');
-      await waitCurrent(nav(canvasElement), '#first-steps');
+      await isCurrent(nav(canvasElement), '#first-steps');
       await expect(links(canvasElement)[1]).toHaveAttribute('aria-current', 'location');
       await scrollTo('install');
-      await waitCurrent(nav(canvasElement), '#install');
+      await isCurrent(nav(canvasElement), '#install');
       await expect(nav(canvasElement).hidden).toBe(false);
     } finally {
+      stop();
       leavePage(main);
     }
   },

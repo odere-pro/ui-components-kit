@@ -1,8 +1,8 @@
 import { part } from '@odere-pro/core';
 import { expect } from 'storybook/test';
 import Part from './Part.astro';
-import { firstOf, tokenRgb } from '../../test/computed.ts';
-import { gapBetween, paragraphs, reflowsAt } from '../../test/layout.ts';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/test-kit/layout.ts';
 import SectionPair from '../../test/SectionPair.astro';
 
 type Play = { canvasElement: HTMLElement };

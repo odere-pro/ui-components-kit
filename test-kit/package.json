@@ -1,0 +1,23 @@
+{
+  "name": "@odere-pro/test-kit",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The story checks that each library of the design library shares. Never published.",
+  "type": "module",
+  "exports": {
+    "./*.ts": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src"
+  },
+  "devDependencies": {
+    "storybook": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "storybook": "^11.0.0"
+  }
+}

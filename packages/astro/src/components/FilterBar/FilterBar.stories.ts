@@ -1,7 +1,8 @@
 import { filterBar, filters } from '@odere-pro/core';
-import { expect, userEvent, waitFor } from 'storybook/test';
+import { expect, userEvent } from 'storybook/test';
 import FilterBarTable from '../../test/FilterBarTable.astro';
-import { channelsOf, contrastOf, firstOf, tokenRgb } from '../../test/computed.ts';
+import { channelsOf, contrastOf, firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { settled } from '@odere-pro/test-kit/wait.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -33,15 +34,15 @@ const chipBox = async (canvas: HTMLElement) => {
   }
 };
 
-const inkFill = async (chip: HTMLElement) =>
-  waitFor(() => {
-    const style = getComputedStyle(chip);
-    expect(style.backgroundColor).toBe(tokenRgb('--ui-color-text'));
-    expect(style.color).toBe(tokenRgb('--ui-color-page'));
-    expect(
-      contrastOf(channelsOf(style.backgroundColor), channelsOf(style.color)),
-    ).toBeGreaterThanOrEqual(4.5);
-  });
+const inkFill = async (chip: HTMLElement) => {
+  await settled(chip);
+  const style = getComputedStyle(chip);
+  await expect(style.backgroundColor).toBe(tokenRgb('--ui-color-text'));
+  await expect(style.color).toBe(tokenRgb('--ui-color-page'));
+  await expect(
+    contrastOf(channelsOf(style.backgroundColor), channelsOf(style.color)),
+  ).toBeGreaterThanOrEqual(4.5);
+};
 
 export default {
   title: 'Components/FilterBar',

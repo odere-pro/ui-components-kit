@@ -1,16 +1,16 @@
 ---
-description: "The fixture Astro app: it installs the packed tarballs of the packages outside the workspace and builds."
+description: "The fixture Astro app: it installs the packed tarballs of the packages outside the workspace, builds, and tests each component in Chromium."
 tags: [fixtures, release]
 timestamp: 2026-12-21T15:45:00Z
 ---
 
 # fixtures/astro-app
 
-Bottom line: a small Astro app outside the workspace. It installs the packed tarballs of the packages, imports each entry and builds. `make pkg fixture` runs it.
+Bottom line: a small Astro app outside the workspace. It installs the packed tarballs of the packages, imports each entry and builds. Then a browser test uses each component. `make pkg fixture` runs it.
 
 ## Why
 
-A package can pass its own tests and still fail for a user: a file that is not in `files`, a wrong `exports` path, or an entry that does not load. The app sees each package as a user sees it, from the tarball that `pnpm pack` writes.
+A package can pass its own tests and still fail for a user. Examples are a file that is not in `files`, a wrong `exports` path and an entry that does not load. A component script that does not run is one more example. A story binds the behaviour itself, so it cannot find a script that does not run. The app sees each package as a user sees it, from the tarball that `pnpm pack` writes.
 
 ## How
 
@@ -18,14 +18,42 @@ A package can pass its own tests and still fail for a user: a file that is not i
 2. It copies this folder to a temp folder outside the repo, so pnpm does not see the workspace.
 3. It packs each package that `package.json` names to `tarballs/<name>.tgz` in the copy. `pnpm-workspace.yaml` overrides each `@odere-pro` package with its tarball, so a package that depends on another one also gets the tarball, not the registry version.
 4. It installs the app and loads each entry. Each entry must have an export, and each named import of `src/` must exist.
-5. It runs `astro build` and checks `dist/index.html`.
+5. It runs `astro check`, so the types of the packed components fit their use in the app. Then it runs `astro build` and checks `dist/index.html`.
+6. It installs the headless Chromium of the pinned Playwright version, if the machine does not have it.
+7. It runs `node --test` in the copy. The tests read `dist` from the disk with a Playwright route, so they need no server and no port.
 
 | Command | What it does |
 |---|---|
-| `make pkg fixture` | Packs, installs and builds. `make check-all` runs it |
+| `make pkg fixture` | Packs, installs, builds and runs the browser test. `make check-all` runs it |
 | `make pkg fixture-changed` | The same, only when `packages/`, `fixtures/`, the check or the lock file changed since `TURBO_SCM_BASE` (default `origin/main`). `make check` runs it |
 | `node scripts/fixture-check.mjs --keep` | Keeps the temp folder and prints its path |
 | `node scripts/fixture-check.mjs --verify <app>` | Runs only the export check on an installed app. Exits 2 with no path |
+
+## Pages
+
+| Page | What it shows |
+|---|---|
+| `src/pages/index.astro` | Each entry of each package, for the export check |
+| `src/pages/[visit]/[name].astro` | 2 of the same component, for each component of the package. `plain` has no router. `first` and `second` have the `ClientRouter` and a link to the other page |
+| `src/pages/media.astro` | Each fixture of each component, for the print, forced colours and reduced motion tests |
+
+`src/components/Sample.astro` imports each component by its name. `src/samples.ts` gives its fixtures. No page binds a behaviour: only the scripts of the package do.
+
+## Browser tests
+
+| File | What it proves |
+|---|---|
+| `test/scripts.test.mjs` | Each component shows from the packed package with no page error. Each component script works on 2 of the same component, with no router, after a page change and after Back. The ModeSwitch restores the saved mode |
+| `test/scripts.mjs` | One check for each component with a script. A check uses the component as a user does and reads the result |
+| `test/media.test.mjs` | The computed styles under the real print, forced colours and reduced motion settings of Chromium |
+| `test/media-rows.mjs` | The rows of the media test: selector, property, value. The mark `bare` is for a rule of a component that `theme/base.css` also covers: the test reads the row with the base rule off |
+| `test/media.mjs` | The tools in the page. They switch 1 media rule off, so that a test proves that each rule has a row |
+| `test/site.mjs` | The browser, the route to `dist` and the page changes |
+
+- `test/scripts.test.mjs` opens only as many pages at a time as the machine has cores. With each page open at the same time, a page waits for the others and passes the limit of 3000 ms. Do not make the limit longer and do not retry a test.
+- `data-mode="print"` is not the print setting: it matches another rule. Only `test/media.test.mjs` turns the real setting on.
+- A media rule with no row fails the test "each rule has a check that fails without the rule". Add a row for each new rule.
+- A component with a `<script>` and no check fails the test "each component with a script has a check".
 
 ## Rules
 
@@ -33,5 +61,6 @@ A package can pass its own tests and still fail for a user: a file that is not i
 - Add a named import only for an export that is part of the contract of a package. The check fails when the export goes.
 - A new package gets a row in `dependencies` (`file:tarballs/<name>.tgz`) and an import in `src/pages/index.astro`.
 - A new package also gets a row in `overrides` of `pnpm-workspace.yaml`. A test checks that each `@odere-pro` dependency has its override.
-- Astro is pinned to the version of the catalog in the root `pnpm-workspace.yaml`.
+- Astro, `@astrojs/check`, TypeScript and Playwright are pinned to the versions of the catalog in the root `pnpm-workspace.yaml`.
+- A new component gets an import in `src/components/Sample.astro`. The test "the samples hold each component of the package" compares the contracts of `@odere-pro/core` with the files of the package.
 - The app has no lock file, because the tarballs change on each build. pnpm resolves the dependencies of Astro again on each run, with `--prefer-offline`. `TODO.md` holds the open item.

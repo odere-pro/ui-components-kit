@@ -1,20 +1,20 @@
-.PHONY: dev.install test.affected check-all test.speed test.visual test.visual-update pkg.pack pkg.size dev.ci-lint
+.PHONY: dev.install test.affected test.lint check-all test.speed test.visual test.visual-update pkg.pack pkg.size dev.ci-lint
 
-SIZE_BUDGET_BYTES ?= 2048
+TASKS ?= lint typecheck test
+PARAMS_test.affected := TASKS
 PARAMS_pkg.size := SIZE_BUDGET_BYTES
 
 dev.install: ## Install the workspace from the lock file
 	pnpm install --frozen-lockfile
 
-check: test.affected
-
 test.affected: ## Run lint, typecheck and test of the affected packages only
-	pnpm exec turbo run lint typecheck test --affected
+	pnpm exec turbo run $(TASKS) --affected
 
-check-all: docs.all redline.all
-	node --test 'scripts/*.test.mjs'
-	pnpm exec turbo run lint typecheck test
+test.lint: ## Run ESLint, Stylelint and Prettier on the repo
 	pnpm run lint
+
+check-all: test.scripts docs.all redline.all test.lint
+	pnpm exec turbo run lint typecheck test
 
 test.speed: ## Prove a full turbo cache hit on a second run
 	node scripts/speed-check.mjs

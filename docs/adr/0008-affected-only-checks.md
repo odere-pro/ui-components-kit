@@ -18,11 +18,11 @@ A full run on each commit is slow. Slow checks make people skip them.
 
 ## Decision
 
-`turbo run --affected` runs the tasks of the changed packages and of the packages that depend on them. Unchanged work comes from the cache, locally and in CI. The pre-commit hook runs lint and format on the staged files only. The full affected run is on pre-push and in CI. A nightly run of all checks finds drift. A change to a token or to shared CSS reaches each dependent package.
+`turbo run --affected` runs the tasks of the changed packages and of the packages that depend on them. Unchanged work comes from the cache, locally and in CI. Turborepo selects a task by its inputs, so a change of a rule in `docs/` runs each package test that reads the rule. The pre-commit hook runs lint and format on the staged files only. The full affected run is on pre-push and in CI. A nightly run of all checks finds drift. A change to a token or to shared CSS reaches each dependent package.
 
 ## Consequences
 
-- The task graph must be correct, or a check is missed.
+- The task graph and the inputs of each task must be correct, or a check is missed.
 - The nightly full run is the safety net.
 - `make test speed` proves a full cache hit on a second run.
 

@@ -19,6 +19,7 @@ Give the icon sizes and the 65 icons of rule M-2 at 16 and 20 px, as tree-shakea
 | Path | Role |
 |---|---|
 | `package.json` | Name, exports and `publishConfig` (public access, provenance) |
+| `turbo.json` | The inputs of the test task, with `docs/design/icons-and-motion.md`, so a change of a rule runs the tests again |
 | `tsconfig.json` | Extends `tsconfig.base.json`. Tests are not in the type check |
 | `src/index.ts` | The public API: the icon exports and the size scale |
 | `src/index.test.ts` | Test of the size scale |

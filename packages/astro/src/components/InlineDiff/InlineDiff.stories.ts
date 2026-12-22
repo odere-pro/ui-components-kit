@@ -1,7 +1,8 @@
 import { diffDecisions, inlineDiff } from '@odere-pro/core';
-import { expect, userEvent, waitFor } from 'storybook/test';
+import { expect, userEvent } from 'storybook/test';
 import InlineDiff from './InlineDiff.astro';
-import { firstOf, tokenRgb } from '../../test/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { nextFrame } from '@odere-pro/test-kit/wait.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -13,6 +14,11 @@ const action = (root: Element, name: string, hunk?: string) =>
     `${hunk === undefined ? '' : `[data-ui-hunk][data-id="${hunk}"] `}[data-value="${name}"]`,
   );
 const status = (root: Element) => firstOf<HTMLElement>(root, '[data-ui-status]');
+
+const says = async (root: Element, text: string) => {
+  await nextFrame();
+  await expect(status(root)).toHaveTextContent(text);
+};
 
 const bound = async (root: HTMLElement) => {
   diffDecisions.bindInlineDiffs(root);
@@ -67,12 +73,12 @@ export const Default = {
     await userEvent.tab({ shift: true });
     await userEvent.keyboard('{Enter}');
     await expect(action(canvasElement, 'undo')).toHaveFocus();
-    await waitFor(() => expect(status(canvasElement)).toHaveTextContent('Accepted'));
+    await says(canvasElement, 'Accepted');
     await expect(firstOf(canvasElement, '[data-ui-word]')).toHaveTextContent('Accepted');
     await expect(action(canvasElement, 'acceptAll')).toBeDisabled();
     await userEvent.keyboard('{Enter}');
     await expect(action(canvasElement, 'accept')).toHaveFocus();
-    await waitFor(() => expect(status(canvasElement)).toHaveTextContent('Undone'));
+    await says(canvasElement, 'Undone');
     await expect(action(canvasElement, 'acceptAll')).toBeEnabled();
     await expect(canvasElement.querySelector('dialog')).toBeNull();
     await userEvent.tab();
@@ -84,7 +90,7 @@ export const Default = {
     hunk.focus();
     await expect(getComputedStyle(hunk).outlineStyle).toBe('solid');
     await expect(getComputedStyle(hunk).outlineColor).toBe(tokenRgb('--ui-color-focus'));
-    await waitFor(() => expect(status(canvasElement)).toHaveTextContent('Rejected'));
+    await says(canvasElement, 'Rejected');
   },
 };
 
@@ -108,7 +114,7 @@ export const Decided = {
     await expect(action(canvasElement, 'undo', 'h1')).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     await expect(action(canvasElement, 'accept', 'h1')).toHaveFocus();
-    await waitFor(() => expect(status(canvasElement)).toHaveTextContent('Undone'));
+    await says(canvasElement, 'Undone');
     await expect(action(canvasElement, 'acceptAll')).toBeEnabled();
   },
 };
@@ -133,11 +139,11 @@ export const Long = {
       /^Rejected Removed/,
     );
     await expect(action(canvasElement, 'undo', 'h2')).toBeVisible();
-    await waitFor(() => expect(status(canvasElement)).toHaveTextContent('Rejected'));
+    await says(canvasElement, 'Rejected');
     action(canvasElement, 'acceptAll').focus();
     await userEvent.keyboard(' ');
     await expect(action(canvasElement, 'undo', 'h1')).toHaveFocus();
-    await waitFor(() => expect(status(canvasElement)).toHaveTextContent('All changes accepted'));
+    await says(canvasElement, 'All changes accepted');
     await expect(firstOf<HTMLElement>(canvasElement, '[data-id="h2"]').dataset.decision).toBe(
       'rejected',
     );

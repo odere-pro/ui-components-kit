@@ -1,6 +1,6 @@
 .PHONY: skill.lint skill.evals
 
-check: skill.lint
+test.gates: skill.lint
 
 check-all: skill.lint
 

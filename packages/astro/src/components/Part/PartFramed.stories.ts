@@ -1,7 +1,7 @@
 import { expect } from 'storybook/test';
 import FramedPart from '../../test/FramedPart.astro';
-import { firstOf } from '../../test/computed.ts';
-import { paragraphs } from '../../test/layout.ts';
+import { firstOf } from '@odere-pro/test-kit/computed.ts';
+import { paragraphs } from '@odere-pro/test-kit/layout.ts';
 
 type Play = { canvasElement: HTMLElement };
 

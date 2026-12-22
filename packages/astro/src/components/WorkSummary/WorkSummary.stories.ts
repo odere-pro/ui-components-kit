@@ -1,8 +1,8 @@
 import { summary, workSummary } from '@odere-pro/core';
 import { expect, userEvent } from 'storybook/test';
 import WorkSummary from './WorkSummary.astro';
-import { firstOf, tokenRgb } from '../../test/computed.ts';
-import { mediaRuleOf } from '../../test/motion.ts';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { mediaRuleOf } from '@odere-pro/test-kit/motion.ts';
 
 type Play = { canvasElement: HTMLElement };
 

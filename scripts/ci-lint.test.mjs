@@ -48,11 +48,11 @@ test('F-7 the 4 workflows exist and have no lint finding', async () => {
 
 test('F-7 ci.yml runs the affected checks with a turbo cache in parallel jobs', () => {
   const ci = read('.github/workflows/ci.yml');
-  assert.match(ci, /--affected/);
+  assert.match(ci, /make test affected TASKS=/);
   assert.match(ci, /TURBO_SCM_BASE/);
   assert.match(ci, /actions\/cache@/);
   assert.match(ci, /matrix:/);
-  assert.match(ci, /make docs\.all redline\.all/);
+  assert.match(ci, /make test gates/);
 });
 
 test('R5-4 the packages job runs the fixture check of the affected packages', () => {
@@ -92,7 +92,7 @@ test('F-7 the gates job installs the workspace before the script tests', () => {
   const install = gates.indexOf('make dev install');
   assert.ok(gates.includes('pnpm/action-setup@'));
   assert.ok(install >= 0);
-  assert.ok(install < gates.indexOf("node --test 'scripts/*.test.mjs'"));
+  assert.ok(install < gates.indexOf('make test gates'));
 });
 
 test('VR-9 the visual jobs run on Arm, upload the images of a failure and get no write permission', () => {

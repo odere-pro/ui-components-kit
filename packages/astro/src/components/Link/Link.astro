@@ -24,7 +24,7 @@ const root = rootAttributes(
 ---
 
 <a {...root}
-  >{label}{outside && <Fragment set:html={open16} />}{
-    outside && <VisuallyHidden text={` ${externalHint ?? ''}`} />
-  }</a
+  >{label}{outside && <Fragment set:html={open16} />}{outside && (
+    <VisuallyHidden text={` ${externalHint ?? ''}`} />
+  )}</a
 >
