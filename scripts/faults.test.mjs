@@ -46,11 +46,15 @@ test('a name selects a fault or a layer, and an unknown name stops', () => {
     env,
   });
   assert.equal(result.status, 2);
-  assert.match(result.stderr, /Layers: core, tokens, css, render, story, page, image/);
+  assert.match(result.stderr, /Layers: core, tokens, css, render, story, measure, page, image/);
 });
 
 test('each test filter of a fault names files that exist', () => {
-  const folders = { render: 'packages/astro/src', story: 'packages/astro/src' };
+  const folders = {
+    render: 'packages/astro/src',
+    story: 'packages/astro/src',
+    measure: 'packages/astro',
+  };
   for (const { id, layer, on } of faults.filter((item) => item.on && item.layer !== 'image'))
     assert.ok(existsSync(join(ROOT, folders[layer] ?? 'fixtures/astro-app', on)), id);
 });

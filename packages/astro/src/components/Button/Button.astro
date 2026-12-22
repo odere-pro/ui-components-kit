@@ -1,5 +1,6 @@
 ---
 import '@odere-pro/css/components/button.css';
+import '@odere-pro/css/components/visually-hidden.css';
 import { buttonProblems, rootAttributes, type ButtonProps } from '@odere-pro/core';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -13,6 +14,7 @@ const {
   variant = 'plain',
   seal,
   large,
+  iconAlone,
   pressed,
   disabled,
   value,
@@ -21,6 +23,7 @@ const {
   hidden,
   ...attributes
 } = Astro.props;
+const alone = iconAlone === true && Astro.slots.has('default');
 const root = rootAttributes(
   {
     class: 'ui-button',
@@ -28,6 +31,7 @@ const root = rootAttributes(
     'data-variant': variant,
     'data-seal': seal === true ? '' : undefined,
     'data-large': large === true ? '' : undefined,
+    'data-icon-alone': alone ? '' : undefined,
     'data-value': value,
     'aria-pressed': pressed === undefined ? undefined : String(pressed),
     'aria-describedby': describedBy,
@@ -39,4 +43,10 @@ const root = rootAttributes(
 );
 ---
 
-<button {...root}><slot /><slot name="labelContent">{label}</slot></button>
+<button {...root}>
+  <slot />{alone ? (
+    <span class="ui-visually-hidden"><slot name="labelContent">{label}</slot></span>
+  ) : (
+    <slot name="labelContent">{label}</slot>
+  )}
+</button>

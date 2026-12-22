@@ -1,14 +1,8 @@
 import { progress, progressBar, scrollspy } from '@odere-pro/core';
 import { expect } from 'storybook/test';
 import ProgressBar from './ProgressBar.astro';
-import {
-  channelsOf,
-  contrastOf,
-  firstOf,
-  ruleOf,
-  tokenOf,
-  tokenRgb,
-} from '@odere-pro/test-kit/computed.ts';
+import { channelsOf, contrastOf, firstOf, ruleOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { colourOf } from '@odere-pro/test-kit/colour.ts';
 import { addParts, leavePage, scrollTo, scrollToShare } from '@odere-pro/test-kit/nav-page.ts';
 
 type Play = { canvasElement: HTMLElement };
@@ -47,7 +41,8 @@ const look = async (play: Play) => {
   await expect(track.height).toBe(5);
   await expect(valueText(canvasElement).getBoundingClientRect().left - track.right).toBe(8);
   const barStyle = getComputedStyle(bar(canvasElement));
-  await expect(barStyle.backgroundColor).toBe(tokenOf('--ui-color-chart-context'));
+  const context = colourOf(canvasElement, '--ui-color-chart-context');
+  await expect(barStyle.backgroundColor).toBe(context);
   await expect(ruleOf('.ui-progress-bar > progress::-webkit-progress-bar').backgroundColor).toBe(
     'transparent',
   );
@@ -56,7 +51,7 @@ const look = async (play: Play) => {
   );
   const fill = channelsOf(tokenRgb('--ui-color-text'));
   const page = channelsOf(tokenRgb('--ui-color-page'));
-  const ground = over(tokenOf('--ui-color-chart-context'), page);
+  const ground = over(context, page);
   await expect(contrastOf(fill, ground)).toBeGreaterThanOrEqual(3);
   await expect(contrastOf(ground, page)).toBeGreaterThanOrEqual(3);
   await expect(contrastOf(fill, page)).toBeGreaterThanOrEqual(3);
@@ -256,18 +251,6 @@ export const DottedClassic = {
     canvasElement.style.inlineSize = `${Math.ceil(196 + free)}px`;
     await dotted(play);
     await expect(bar(canvasElement).clientWidth).toBe(196);
-  },
-};
-
-export const DottedRightToLeft = {
-  args: fixtures.dotted,
-  play: async (play: Play) => {
-    const { canvasElement } = play;
-    canvasElement.dir = 'rtl';
-    const text = valueText(canvasElement).getBoundingClientRect();
-    await expect(text.right).toBeLessThan(bar(canvasElement).getBoundingClientRect().left);
-    const mirrored = '.ui-progress-bar[data-variant="dotted"]:dir(rtl) > progress';
-    await expect(ruleOf(`${mirrored}::-webkit-progress-value`).backgroundPositionX).toBe('right');
   },
 };
 

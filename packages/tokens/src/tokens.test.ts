@@ -76,6 +76,7 @@ const ruleColours = (): Set<string> => {
     '## Chart series (C-7)',
     '## Print mode (C-8)',
     '## Classic theme (C-9)',
+    '## Scrim (C-10)',
   ];
   return new Set(
     sections.flatMap((s) => tableCells(colour, s).flatMap((row) => hexes(row.join(' ')))),
@@ -197,7 +198,7 @@ test('T-1b each of the 4 agent states maps to 1 path segment in each mode', () =
   }
 });
 
-test('T-2a each primitive colour is a value of C-1, C-2, C-4 or C-7 to C-9', () => {
+test('T-2a each primitive colour is a value of C-1, C-2, C-4 or C-7 to C-10', () => {
   const allowed = ruleColours();
   for (const [path, token] of primitives) {
     if (token.$type !== 'color') continue;

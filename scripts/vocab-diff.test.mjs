@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { clearGitEnv } from './git-env.mjs';
-import { changedFiles, changedLines } from './vocab-diff.mjs';
+import { changedFiles, changedLines, parseDiff } from './vocab-diff.mjs';
 
 clearGitEnv();
 
@@ -76,4 +76,25 @@ test('M-11 changedFiles lists committed, staged, unstaged and untracked files, a
   const all = changedFiles(root, 'no-such-ref');
   assert.match(all.note, /no merge base with no-such-ref/);
   assert.ok(all.files.includes('same.md'));
+});
+
+test('VC-3 parseDiff gives the added lines of each file', () => {
+  const diff = [
+    'diff --git a/a.md b/a.md',
+    '--- a/a.md',
+    '+++ b/a.md',
+    '@@ -1,0 +2,2 @@',
+    '+x',
+    '+y',
+    '@@ -5 +7 @@',
+    '-z',
+    '+w',
+    'diff --git a/b.md b/b.md',
+    '+++ b/b.md',
+    '@@ -3 +2,0 @@',
+    '-gone',
+  ].join('\n');
+  const changed = parseDiff(diff);
+  assert.deepEqual([...changed.get('a.md')], [2, 3, 7]);
+  assert.equal(changed.has('b.md'), false);
 });

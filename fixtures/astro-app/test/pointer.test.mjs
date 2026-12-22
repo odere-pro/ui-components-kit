@@ -5,6 +5,7 @@ import { scrollTo } from './scripts.mjs';
 
 const FILL = '--ui-color-fill-quiet';
 const QUIET = '.ui-button:not([data-seal], [aria-pressed="true"])';
+const same = (selector, look) => ({ selector, rest: look, hover: look, held: look });
 const looks = {
   'a quiet Button': {
     selector: `${QUIET}:enabled`,
@@ -48,6 +49,16 @@ const looks = {
     hover: { text: '--ui-color-text' },
     held: { text: '--ui-color-text' },
   },
+  'a Field': same('.ui-field input:enabled:not([aria-invalid])', {
+    cursor: 'text',
+    edge: '--ui-color-subtle',
+  }),
+  'a disabled Field': same('.ui-field input:disabled', {
+    cursor: 'default',
+    edge: '--ui-color-subtle',
+  }),
+  'a Checkbox': same('.ui-checkbox:has(:enabled)', { cursor: 'pointer', opacity: '1' }),
+  'a disabled Checkbox': same('.ui-checkbox:has(:disabled)', { cursor: 'default', opacity: '0.4' }),
 };
 
 let browser;
@@ -58,7 +69,8 @@ after(() => browser.close());
 
 const lookOf = (target, wanted) =>
   target.evaluate((element, look) => {
-    const { backgroundColor, color, filter, textDecorationColor } = getComputedStyle(element);
+    const { backgroundColor, borderTopColor, color, cursor, filter, opacity, textDecorationColor } =
+      getComputedStyle(element);
     const probe = document.createElement('i');
     element.parentElement.append(probe);
     const colourOf = (value) => {
@@ -67,7 +79,15 @@ const lookOf = (target, wanted) =>
       probe.style.color = `var(${value})`;
       return getComputedStyle(probe).color;
     };
-    const actual = { background: backgroundColor, filter, line: textDecorationColor, text: color };
+    const actual = {
+      background: backgroundColor,
+      cursor,
+      edge: borderTopColor,
+      filter,
+      line: textDecorationColor,
+      opacity,
+      text: color,
+    };
     const pairs = Object.entries(look).map(([key, value]) => [
       key,
       actual[key],

@@ -29,6 +29,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | repo lint | `make test lint` (part of `make check` and `make check-all`): ESLint, Stylelint and Prettier on the repo, also on the `.astro` files |
 | all checks, each package | `make check-all`: script tests, `docs all`, `redline all`, `test lint`, then lint, typecheck and test of each package |
 | cache proof | `make test speed`: runs turbo twice and fails on a cache miss in the second run |
+| story measures | `make test measure`: opens each story of the static Storybook in Chromium. It fails on cut text, a page that scrolls sideways, low contrast, a missing font, a console error, or a story that depends on the story before it. `packages/astro/measure/AGENTS.md` lists each measure |
 | visual regression | `make test visual`: compares each Astro story with its baseline in a Linux container (needs Docker). `make test visual-update` writes the baselines, `make test visual-changed` lists the changed ones. `make test guide GUIDE=<path>` compares the guide stories with the design guide. It reports, and no other gate runs it |
 | package checks | `make pkg pack`: `publint` and `attw` on the packed form of each package |
 | size budget | `make pkg size` (part of `make check-all`): `size-limit` on the bundled code, the styles, the fonts and the Astro files. `.size-limit.js` holds the budgets. `SIZE_BUDGET_BYTES` sets 1 budget for all |
@@ -78,7 +79,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | `.size-limit.js` | The size budget of each package |
 | `fixtures/astro-app/` | The Astro app that installs the packed tarballs. Its `AGENTS.md` tells how the check works |
 | `.changeset/` | The Changesets config and the pending changesets |
-| `.github/workflows/` | `ci.yml` (each command of `make check`, the package checks and the visual regression on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all`, `make test visual`), `release.yml` (the manual release, with a dry run by default) |
+| `.github/workflows/` | `ci.yml` (each command of `make check`, `make test measure`, the package checks and the visual regression on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all`, `make test visual`), `release.yml` (the manual release, with a dry run by default) |
 | `packages/` | The packages `tokens`, `css`, `core`, `icons`, `markdown` and `astro`. Each has its own `AGENTS.md` |
 | `test-kit/` | The private package with the story checks that each library shares. It is never published |
 | `docs/design/` | The design system: one home for each design rule, in the 8 sections of the design system guide. Its `AGENTS.md` tells how to read and change a rule |
@@ -105,8 +106,7 @@ The red-line scripts are the one place where the rules live. 3 triggers run them
 - The hook fails closed: if it cannot read its input or load a script, it blocks the call.
 - A Claude Code session runs `git config core.hooksPath .githooks` at start. Without Claude Code, run `make dev hooks` once.
 - `pre-push` unsets each local git variable (`git rev-parse --local-env-vars`) before `make check`. Git sets them for a hook, and the tests make temporary repos that would then act on this repo.
-- `git commit --no-verify` skips the git hooks. CI does not skip.
-- A blocked call shows the red line and a count, never the secret or the term.
+- `git commit --no-verify` skips the git hooks. CI does not skip. A blocked call shows the red line and a count, never the secret or the term.
 
 ### Hooks of the plugins
 

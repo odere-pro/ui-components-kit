@@ -48,6 +48,8 @@ const missing = (id: string, part: string, guide: string) => ({
   guide,
 });
 
+const controlIn = (id: string) => `[data-specimen="anatomy-${id}"] [data-part="box"]`;
+
 const TABLE = '[data-specimen="anatomy-table-comfortable"]';
 const COMPACT = '[data-specimen="anatomy-table-compact"]';
 const [BUTTON, BADGE, FIELD, CARD, ROWS, DIALOG] = [4, 5, 6, 7, 8, 9].map(drawingOf);
@@ -73,8 +75,8 @@ export const anatomy = [
   component('button-large-first', 'Button', `${BUTTON} > div:nth-child(3) > span:nth-child(1)`),
   component('button-large-second', 'Button', `${BUTTON} > div:nth-child(3) > span:nth-child(3)`),
   component('badge-part', 'Badge', `${BADGE} > div > span`),
-  missing('field-first', 'text field', `${FIELD} > span:nth-of-type(1)`),
-  missing('field-second', 'text field', `${FIELD} > span:nth-of-type(2)`),
+  component('field-first', 'Field', `${FIELD} > span:nth-of-type(1)`, controlIn('field-first')),
+  component('field-second', 'Field', `${FIELD} > span:nth-of-type(2)`, controlIn('field-second')),
   component('card-part', 'ChangePreview', `${CARD} > div`),
   {
     id: 'anatomy-table-compact-title',

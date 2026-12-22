@@ -56,6 +56,7 @@ const kickerGap = async (root: HTMLElement, title: HTMLElement) => {
 export default {
   title: 'Layouts/DocLayout',
   component: DocLayout,
+  parameters: { layout: 'fullscreen' },
 };
 
 export const Default = {

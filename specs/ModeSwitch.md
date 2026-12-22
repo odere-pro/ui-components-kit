@@ -54,7 +54,7 @@ Bottom line: ModeSwitch is a quiet button that switches the page between the dar
 | `shortcut` | A string of one character. Optional | `"t"` | The keyboard key that switches the mode while the ModeSwitch has focus (S-4) |
 
 - No prop name breaks the vocabulary, so each name stays as in the import source.
-- The core contract names `toDark` and `toLight` in `iconAlone`. They are the text labels of the button when it shows an icon alone (M-1).
+- The core contract names `toDark` and `toLight` in `iconLabels`. They are the text labels of the button when it shows an icon alone (M-1).
 - The ModeSwitch has no `variant` prop. Its look is always the quiet button of K-1.
 - The ModeSwitch has no `disabled` prop.
 

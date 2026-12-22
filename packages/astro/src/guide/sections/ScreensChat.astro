@@ -1,5 +1,6 @@
 ---
 import ChangePreview from '../../components/ChangePreview/ChangePreview.astro';
+import ChatBubble from '../../components/ChatBubble/ChatBubble.astro';
 import ProvenanceBadge from '../../components/ProvenanceBadge/ProvenanceBadge.astro';
 import Missing from '../Missing.astro';
 import { change } from './screens-data.ts';
@@ -16,7 +17,9 @@ const id = (name: string) => `${prefix}-${name}-${mode}`;
 <div class="guide-screen-work" data-one-column={prefix === 'phone' ? '' : undefined}>
   <div class="guide-screen-chat" data-specimen={id('chat')}>
     <div class="guide-screen-turn">
-      <Missing part="chat bubble" specimen={id('chat-bubble')} />
+      <ChatBubble author="You" data-specimen={id('chat-bubble')}
+        ><p>Why did the docs move fail?</p></ChatBubble
+      >
       <div class="guide-screen-answer">
         <ProvenanceBadge label="Written by" agent="agent-2" data-specimen={id('provenance')} />
         <p class="guide-screen-reply" data-muted data-specimen={id('reply')}>

@@ -48,7 +48,8 @@
     "test": "vitest run",
     "visual": "node visual/run.ts compare",
     "visual:update": "node visual/run.ts update",
-    "lint": "eslint src .storybook visual",
+    "measure": "vitest run --config measure/vitest.config.ts",
+    "lint": "eslint src .storybook visual measure",
     "storybook": "storybook dev --port 6006",
     "build-storybook": "storybook build --output-dir storybook-static",
     "pack-check": "publint --strict && attw --pack . --profile esm-only"

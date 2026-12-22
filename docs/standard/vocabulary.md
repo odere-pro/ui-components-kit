@@ -56,13 +56,14 @@ The file [vocabulary-groups.csv](vocabulary-groups.csv) lists each group, what i
 | Checked as | Where the check reads the word |
 |---|---|
 | prose | Markdown text outside code spans. Only a word with 2 or more capitals, for example a PascalCase component name |
-| name | A whole name: a Markdown code span, a cell of a `Prop` column, a code identifier, an object key, a CSS class name. A member of a platform global (`navigator`, `window`, `document`, `globalThis`, `location`) is a name of the Web platform, so the check does not read it |
+| name | A whole name: a Markdown code span, a cell of a `Prop` column, a code identifier, an object key, a CSS class name. A member of a platform global (`navigator`, `window`, `document`, `globalThis`, `location`) is a name of the Web platform, so the check does not read it. The same is true for `forcedColors: 'active'`, the browser setting for forced colours |
 | value | A whole value: a Markdown code span or a string in code |
 | path | Each part of a token path such as `color.page`, and of a custom property such as `--ui-color-page` |
 
 - A name or a value matches when it is equal to the word with no spaces, dashes or underscores.
 - A word with a capital matches only with the same capitals. Then a variable in lower case does not match a PascalCase word.
 - A word in lower case matches each case.
+- A member of a platform object, such as `window`, is a name of the platform. So is the attribute that marks the chosen `option` of a native `select`. The check does not read them.
 - In CSS the check reads only custom properties and class names, because the property names belong to CSS.
 
 ## What the check reads

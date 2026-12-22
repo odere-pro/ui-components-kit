@@ -78,6 +78,14 @@ export const Default = {
     await expect(fileButton(canvasElement, 'src/report.test.ts')).toHaveAccessibleName(
       'src/report.test.ts Added 12 Removed 0',
     );
+    await expect(commit(canvasElement)).toBeVisible();
+  },
+};
+
+export const Commit = {
+  args: Default.args,
+  play: async ({ canvasElement }: Play) => {
+    await bound(canvasElement);
     const shown: unknown[] = [];
     canvasElement.addEventListener('showFile', (event) =>
       shown.push((event as CustomEvent).detail),

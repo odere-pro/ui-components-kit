@@ -51,6 +51,17 @@ export const Default = {
   args: { ...fixtures.default, slots: { default: code } },
   play: async ({ canvasElement }: Play) => {
     await bound(canvasElement, accepting);
+    await expect(button(canvasElement).textContent).toBe('Copy');
+    const bottom = (selector: string) =>
+      firstOf(canvasElement, selector).getBoundingClientRect().bottom;
+    await expect(bottom('.ui-copy-button')).toBe(bottom('.ui-copy-button > pre'));
+  },
+};
+
+export const Copied = {
+  args: Default.args,
+  play: async ({ canvasElement }: Play) => {
+    await bound(canvasElement, accepting);
     await userEvent.click(button(canvasElement));
     await expect(live(canvasElement).textContent).toBe('Copied');
     await expect(written.at(-1)).toBe('make check');
@@ -69,6 +80,16 @@ export const Described = {
 
 export const Long = {
   args: { ...fixtures.long, slots: { default: code } },
+  play: async ({ canvasElement }: Play) => {
+    await bound(canvasElement, accepting);
+    canvasElement.style.inlineSize = '320px';
+    await expect(button(canvasElement).textContent).toBe(fixtures.long?.label);
+    await expect(button(canvasElement).getBoundingClientRect().width).toBeLessThanOrEqual(320);
+  },
+};
+
+export const LongCopied = {
+  args: Long.args,
   play: async ({ canvasElement }: Play) => {
     await bound(canvasElement, accepting);
     canvasElement.style.inlineSize = '320px';
@@ -115,5 +136,8 @@ export const NoCode = {
     copy.bindCopyButtons(canvasElement, accepting);
     await expect(button(canvasElement).hidden).toBe(true);
     await expect(getComputedStyle(button(canvasElement)).display).toBe('none');
+    const start = (selector: string) =>
+      firstOf(canvasElement, selector).getBoundingClientRect().left;
+    await expect(start('.ui-copy-button > p')).toBe(start('.ui-copy-button'));
   },
 };

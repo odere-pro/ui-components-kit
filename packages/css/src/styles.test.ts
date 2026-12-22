@@ -118,7 +118,10 @@ test('WCAG 1.4.1 the pressed Button keeps the system colours of forced colors on
   const block = mediaBlock(text(join(styles, 'components', 'button.css')), 'forced-colors: active');
   for (const state of ['', ':hover:not(:disabled)', ':active:not(:disabled)'])
     assert.ok(block.includes(`.ui-button[aria-pressed='true']${state}`), state || 'rest');
-  assert.match(block, /\{\s*background: \w+;\s*color: HighlightText;/);
+  assert.match(
+    block,
+    /\{\s*forced-color-adjust: none;[^}]*background: \w+;\s*color: HighlightText;/,
+  );
   assert.match(block, /> svg \{\s*color: HighlightText;/);
 });
 

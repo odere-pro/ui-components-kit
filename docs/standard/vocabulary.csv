@@ -4,8 +4,11 @@ BarChart,component,"One bar for each step, with one marked bar in the seal and a
 BulletChart,component,One bullet bar for each row,GaugeChart; MeterRow
 Button,component,A button with a plain look or a chip look,Btn; Action
 Callout,component,"A short block apart from the text, with a line, an icon and a word",Admonition; NoteBox
+ChatBubble,component,One message of the user in the chat with an agent,MessageBubble; SpeechBubble
+Checkbox,component,A native check box with its label,CheckBox; TickBox
 CopyButton,component,A copy button over a code block,ClipboardButton; CopyIcon
 DataTable,component,A table that a CSV text fills,CsvTable; Grid
+Field,component,"One form field: a label, a native input or select, and the text under it",TextField; FormField
 Figure,component,An image or a drawing with a caption,Image; Picture
 FilterBar,component,Chips that filter the rows of a table,Filters; ChipBar
 Kicker,component,A short label above a heading,Eyebrow; Overline
@@ -67,14 +70,25 @@ working,agent-state,"An open state: the agent does its task and needs nothing fr
 waiting for input,agent-state,An open state: the agent has stopped and a person must answer before it goes on,blocked; paused; idle
 error,agent-state,A closed state: the agent has stopped because the task failed and it cannot go on alone. Also the result of a failed copy of a CopyButton,failed; crashed; broken
 done,agent-state,A closed state: the agent has finished the task and has no more work. Also the result of a good copy of a CopyButton,complete; finished; success
+author,anatomy,"The word that says who wrote a message, for a screen reader. A prop of a ChatBubble",
+box,anatomy,"The part of a Field that holds the control, or the native control of a Checkbox",
+chevron,anatomy,The icon that shows that a control opens,
+word,anatomy,"The text that says a state in 1 word, for example ""Invalid."" in front of a message",
+bubble,anatomy,The ground of a message in a ChatBubble,
+isNew,anatomy,The prop of a ChatBubble that says that the page added the message after the load,
+checked,state,A Checkbox that the user has turned on,
+help,anatomy,The text under the control of a Field that tells how to fill it,helper text
+message,anatomy,"The text of an error: what happened and what the user can do next. In a chat, one text of the user or of an agent",
+invalidLabel,anatomy,"The word in front of the message of an invalid Field, for example ""Invalid."" (K-4). A prop of a Field",
+options,anatomy,The entries of the native list of a Field,
 errorLabel,anatomy,"The word in front of the text of a failed copy of a CopyButton, for example ""Error"" (K-5). A prop of a CopyButton",error prefix
 describedBy,anatomy,"The `id` of each element that describes a Button. The Button writes it as `aria-describedby`. A prop of a Button",description id
 hidden,state,"The native attribute that keeps a Button off the page and out of the accessibility tree until the page or a behaviour removes it. A prop of a Button",invisible
 rowHeader,anatomy,"The prop of a Table that gives the index of the column whose cells name each row. Each of those cells is a `th` with `scope=""row""`. The default is 0",
 root,anatomy,"The outer element of a component, which holds its other parts",
 tile,anatomy,"One entry of StatTiles: a name and a value, with a detail and a base as options",
-name,anatomy,The text that tells what a value of StatTiles measures,
-value,anatomy,"The large number of one tile of StatTiles, in the type role Figure",
+name,anatomy,"The text that tells what a value of StatTiles measures. In a form, the native name of the value of a Field or a Checkbox",
+value,anatomy,"The large number of one tile of StatTiles, in the type role Figure. In a form, what a Field or a Checkbox sends",
 detail,anatomy,The text under a value of StatTiles or under the bar of a ProgressBar that explains it,
 track,anatomy,"The full length of a ProgressBar, from 0 to its maximum. In the look dotted, its empty dots have the colour `color.track`",
 filled part,anatomy,The part of the track of a ProgressBar from 0 to its value,
@@ -97,6 +111,7 @@ quiet,variant,"The low-emphasis look of the quiet button of K-1, with its fill `
 tone,variant,"The state of a Badge that sets the colour of its mark: `pass`, `fail`, `warn` or `neutral`",status colour; kind
 seal,variant,"The look of the one Button of a page, or of an open dialog, that does its most important action: the seal fill of K-1. A prop of a `plain` Button, never with `pressed`",primary; call to action; accent button
 large,variant,"The size of a Button as a large control of L-3: 55 px high, `height.large`. A prop of a Button",big; touch size
+iconAlone,variant,"The look of a Button that shows only its icon, 34 by 34 px. A screen reader reads its label. A prop of a Button",iconOnly
 screen,size,"A width range: wide, laptop, narrow or mobile. A mobile screen is also a screen with a coarse pointer, as in `@media (pointer: coarse)`",viewport size; device
 breakpoint,size,The edge width of a screen,screen (for the edge)
 step,size,"One step of a scale: a step of the type scale, `size.font.step-*`, or one column of a BarChart (a bar and its label)",font size level
@@ -109,6 +124,8 @@ measure,size,The width of a line of text: `width.measure`,line length
 ground,token-role,"The colour behind text: `color.page`, `color.surface`, `color.side` or `color.mesh-spot`",backdrop; background layer
 text,token-role,The colour of text: `color.text` or `color.muted`,foreground
 subtle,token-role,The colour of the control edge and of icons: `color.subtle`. It is not for text,faint
+shadow,token-role,"The shadow under a part that is on top of the page, of L-4: `shadow.soft` of a menu and a toast, `shadow.dialog` of a dialog",elevation; drop shadow
+scrim,token-role,The flat layer of C-10 between the page and an open dialog: `color.scrim`,backdrop colour
 line,token-role,The colour of a rule or a border: `color.line`,divider colour; stroke
 font,token-role,"The font of text: `font.sans` for all text, `font.mono` for code only",typeface stack
 type role,token-role,"One role of the type scale of T-2, with 4 values: `type.<role>.size`, `type.<role>.line-height`, `type.<role>.weight` and `type.<role>.letter-spacing`",text style; typography token

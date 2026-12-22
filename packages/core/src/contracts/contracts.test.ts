@@ -26,8 +26,8 @@ describe('C-2a contracts of the 15 components that are not charts', () => {
     expect(plainComponents.every((c) => c.group === 'component')).toBe(true);
   });
 
-  it('keeps the 4 charts, the Callout and the Markdown apart from the 15', () => {
-    expect(components).toHaveLength(21);
+  it('keeps the 4 charts and the other 5 components apart from the 15', () => {
+    expect(components).toHaveLength(24);
   });
 
   it('has one contract for each component term', () => {
@@ -48,7 +48,7 @@ describe('C-2a contracts of the 15 components that are not charts', () => {
   });
 
   describe('M-1: an icon alone has a text label', () => {
-    const withIcon = plainComponents.filter((c) => c.iconAlone !== undefined);
+    const withIcon = plainComponents.filter((c) => c.iconLabels !== undefined);
 
     it('names the components with an icon alone', () => {
       expect(withIcon.map((c) => c.name).sort()).toEqual(['Button', 'CopyButton', 'ModeSwitch']);
@@ -57,7 +57,7 @@ describe('C-2a contracts of the 15 components that are not charts', () => {
     it.each(withIcon.map((c) => [c.name, c] as const))(
       '%s: each label prop is a required string',
       (_, c) => {
-        const labels: readonly string[] = c.iconAlone ?? [];
+        const labels: readonly string[] = c.iconLabels ?? [];
         expect(labels.length).toBeGreaterThan(0);
         for (const name of labels) {
           const field: { type: string; optional: boolean } | undefined = (

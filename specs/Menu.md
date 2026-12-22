@@ -102,7 +102,7 @@ The component style reads only `--ui-*` variables.
 | `type.body.*` | `--ui-type-body-*` | 16 px on 26 px | T-2 | The label of an entry |
 | `duration.menu`, `easing.menu`, `distance.menu`, `scale.menu` | `--ui-duration-menu`, `--ui-easing-menu`, `--ui-distance-menu`, `--ui-scale-menu` | 450 ms, 6 px, 92% | M-3 | The list opens. It closes at once |
 | `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms | M-3, K-2 | The fade of the fill |
-| No path: Q-1 | None | The soft shadow | K-4 | The shadow under the list |
+| `shadow.soft` | `--ui-shadow-soft` | 8 px down, 21 px blur, 12% black | K-4, L-4 | The shadow under the list |
 | No path: Q-5 | None | The width of the list | L-3 | The list |
 
 ## Design rules
@@ -111,7 +111,7 @@ The component style reads only `--ui-*` variables.
 |---|---|
 | DS-1 | The menu button pattern: `aria-haspopup`, `aria-expanded`, `role="menu"` and `role="menuitem"` on native `button` elements, with one place in the Tab order (WCAG 2.1.1, 4.1.2). Escape closes the list and gives the focus back (WCAG 2.4.3). The focused entry is never under another part (WCAG 2.4.11) |
 | DS-2 | `color.text` on `color.surface`: 16.29 and 15.12 to 1. `color.text` on the quiet fill of the surface: 14.04 and 12.46 to 1. The muted icon on that fill: 4.84 and 4.20 to 1, and it needs 3 to 1 (C-5) |
-| DS-3 | The style uses only the variables of the section "Tokens". The shadow needs a token (Q-1) |
+| DS-3 | The style uses only the variables of the section "Tokens". |
 | DS-4 | Menu is a term of the rules (K-4, M-3). Trigger, list and entry are proposals. See [Proposed terms](#proposed-terms) |
 | DS-5 | The trigger has the ring of the Button. An entry has its 2 px ring inside its edge, so the list does not cut it (Q-3) |
 | DS-6 | The trigger and each entry are 34 px high (L-3). This meets the 24 by 24 px of WCAG 2.2 criterion 2.5.8 |
@@ -131,13 +131,13 @@ The component style reads only `--ui-*` variables.
 
 | ID | Question | Options |
 |---|---|---|
-| Q-1 | K-4 and L-4 ask for "a soft shadow". No rule and no token gives its values. The guide uses 8 px down, 21 px blur and 12% black in the card, and 8% ink in the motion sample | A: one shadow token for the Menu and the [Toast](Toast.md): 8 px, 21 px, 12% black. B: 8% ink. C: a review board, also for the shadow of the [Dialog](Dialog.md). Recommended: A, with a check of the look in dark mode |
-| Q-2 | L-3 gives a popover a padding of 21 px, and a control a padding of 13 px. The guide draws 5 px in the list and 8 px in an entry, and 8 px from the trigger to the list | A: the values of the guide, with a row for a menu in L-3. B: the values of L-3. Recommended: A, because 21 px around rows of 34 px makes the list too large |
-| Q-3 | L-4 puts the focus ring 2 px outside the edge. In the list, the padding is 5 px, so the ring of 4 px fits, but it touches the next entry | A: the ring inside the edge of the entry, as in a side slot of a frame. B: the ring outside. Recommended: A |
+| Q-1 | K-4 and L-4 ask for "a soft shadow". No rule and no token gives its values. The guide uses 8 px down, 21 px blur and 12% black in the card, and 8% ink in the motion sample | A: one shadow token for the Menu and the [Toast](Toast.md): 8 px, 21 px, 12% black. B: 8% ink. C: a review board, also for the shadow of the [Dialog](Dialog.md). Answered A, 2026-12-22 ("Accept recommended"): `shadow.soft` |
+| Q-2 | L-3 gives a popover a padding of 21 px, and a control a padding of 13 px. The guide draws 5 px in the list and 8 px in an entry, and 8 px from the trigger to the list | A: the values of the guide, with a row for a menu in L-3. B: the values of L-3. Answered A, 2026-12-22 ("Accept recommended"): the 2 rows of a menu in L-3 |
+| Q-3 | L-4 puts the focus ring 2 px outside the edge. In the list, the padding is 5 px, so the ring of 4 px fits, but it touches the next entry | A: the ring inside the edge of the entry, as in a side slot of a frame. B: the ring outside. Answered A, 2026-12-22 ("Accept recommended"): L-4 |
 | Q-4 | K-2 gives ink at 11% for the hover of a quiet button. An entry has no fill at rest. The guide uses 7% | A: 7% on hover, because the entry starts with no fill. B: 11%. Recommended: A |
 | Q-5 | No rule gives the width. The guide has 233 px in one place and 189 px in another | A: the width of the longest label, with 144 px (`space.9`) as the least width. B: a fixed width of 233 px. Recommended: A |
 | Q-6 | No rule says how an action that the user cannot undo looks in the list | A: the same look, last in the list. The page asks with a [Dialog](Dialog.md) or gives an Undo. B: the error colour on the icon. Recommended: A, because a state colour shows the state of an agent (C-4) |
-| Q-7 | A Menu often has a trigger with an icon alone. The [Button](Button.md) always shows its label | See [Composer](Composer.md) Q-1, which asks this for each component |
+| Q-7 | A Menu often has a trigger with an icon alone. The [Button](Button.md) always shows its label | See [Composer](Composer.md) Q-1. Answered A, 2026-12-22 ("Accept recommended"): the Button has the prop `iconAlone` |
 
 ## Proposed terms
 

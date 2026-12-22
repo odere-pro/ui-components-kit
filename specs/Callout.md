@@ -30,6 +30,7 @@ Bottom line: a Callout sets a short text apart from the text around it, with a l
 | slot | The content under the label |
 
 - The Callout has no fill and no corner. The line is its only edge.
+- A long word in the label or in a paragraph breaks inside the box (`overflow-wrap: anywhere`), so the page reflows at 320 CSS px (WCAG 1.4.10).
 
 ## Props
 

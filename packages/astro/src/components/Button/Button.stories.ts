@@ -246,6 +246,43 @@ export const LargeIcon = {
   },
 };
 
+const square = async ({ canvasElement }: Play, size: number, icon: number) => {
+  const root = box(canvasElement).getBoundingClientRect();
+  await expect([root.width, root.height]).toEqual([size, size]);
+  const drawing = firstOf<SVGElement>(canvasElement, 'button > svg').getBoundingClientRect();
+  await expect(drawing.width).toBe(icon);
+  await expect(drawing.x - root.x).toBe((size - icon) / 2);
+  await expect(drawing.y - root.y).toBe((size - icon) / 2);
+  const label = firstOf(canvasElement, 'button > span');
+  await expect(getComputedStyle(label).clipPath).toBe('inset(50%)');
+  await expect(box(canvasElement)).toHaveAccessibleName(label.textContent);
+};
+
+export const IconAlone = {
+  args: {
+    ...fixtures.iconAlone,
+    slots: { default: { component: StoryIcon, props: { svg: add16 } } },
+  },
+  play: (play: Play) => square(play, 34, 16),
+};
+
+export const SealIconAlone = {
+  args: { ...IconAlone.args, seal: true },
+  play: async (play: Play) => {
+    await square(play, 34, 16);
+    await seal(play);
+  },
+};
+
+export const LargeIconAlone = {
+  args: {
+    ...fixtures.large,
+    iconAlone: true,
+    slots: { default: { component: StoryIcon, props: { svg: add20 } } },
+  },
+  play: (play: Play) => square(play, 55, 20),
+};
+
 export const LabelContent = {
   args: {
     label: 'src/report.ts 4',

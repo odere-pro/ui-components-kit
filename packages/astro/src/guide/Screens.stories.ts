@@ -8,7 +8,8 @@ export default {
   title: 'Guide/Screens',
   component: GuidePage,
   tags: ['guide', 'visual-one-mode'],
-  globals: { uiTheme: 'classic' },
+  globals: { theme: 'light', uiTheme: 'classic' },
+  parameters: { layout: 'fullscreen' },
 };
 
 export const Page = {

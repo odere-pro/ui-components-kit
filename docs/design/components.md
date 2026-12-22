@@ -27,6 +27,7 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 | Text | 16 px, weight 450, centred | 16 px, weight 450, centred | Greyscale smoothing |
 | Between buttons, icon to text | 8 px | 13 px | 1 step in |
 | Radius | 8 px | 13 px | 1 step in |
+| Icon alone | 34 by 34 px | 55 by 55 px | The label is only for a screen reader (M-1) |
 
 ## Button states (K-2)
 
@@ -74,9 +75,15 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Radius | 8 px | |
 
 - Fields, selects and check boxes use the control edge.
-- An invalid field has the error edge, the error icon and the word "Invalid" in front of its help text.
-- A checked box is ink, not the seal.
-- A menu and a toast are cards with a 1 px line and a soft shadow.
+- The label of a field has the Label role in the text colour. A required field says so in its label.
+- A field has no fill, because it has a visible border (L-4).
+- An invalid field has the error edge, the error icon and the word "Invalid" in front of its message. The message sits above the help text, and the help text stays.
+- A field has no change on hover. A disabled field and a disabled check box have the look of a disabled button (K-2). The help text of a disabled field keeps its colour.
+- A field has the same height for a finger as for a mouse.
+- A check box is 16 px. L-5 of [layout.md](layout.md) gives its corners. Its row is as high as a field, with 8 px from the box to the label. The full row is the target.
+- A checked box is ink, not the seal. The check has the page colour.
+- A check box has no invalid state and no state for "some of the group".
+- A menu and a toast are cards with a 1 px line and the soft shadow of L-4.
 - An empty state has an icon, a title, a short text and one button. C-3 gives its look.
 
 ## Errors (K-5)
@@ -121,6 +128,8 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Between buttons | 8 px | The control rule |
 | Radius | 21 px | 1 step in |
 | Width | 5 columns or less | The grid |
+| Shadow | 13 px down, 34 px blur, 16% black | `shadow.dialog` of L-4. No line |
+| Behind it | The scrim | C-10 of [colour.md](colour.md) |
 
 A dialog has one seal button for its main action and a quiet button to cancel (C-3).
 

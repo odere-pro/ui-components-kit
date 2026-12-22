@@ -95,5 +95,6 @@ These external standards and practices come from the plan. Their checks are writ
 | Coverage target: 90 percent or more in `core` and `tokens` | Behaviours and the token build stay tested | `docs/design-system.md` | `make test affected` | live |
 | Size budget: the JS and CSS size of each package stays in budget | A user ships less code | `docs/design-system.md` | `make pkg size` | live |
 | Visual regression: each story matches its committed screenshot in light and dark mode | A change of the look needs a review of the image | `docs/adr/0006-self-hosted-visual-regression.md` | `make test visual` | live |
+| Each story of the static Storybook has no measured render fault, and does not depend on the story before it | A person goes from story to story in 1 page, and the story tests do not | `packages/astro/measure/AGENTS.md` | `make test measure`, run by `ci.yml` | live |
 | Test layers: each test is in the cheapest layer that can see its fault | A fault shows early, and in 1 place | `docs/guides/test-a-component.md` | `make test faults`, `node --test scripts/faults.test.mjs` | live |
 | A test is seen to fail before the change is done | A test that cannot fail proves nothing | `docs/guides/test-a-component.md` | `manual review of the change` | manual |

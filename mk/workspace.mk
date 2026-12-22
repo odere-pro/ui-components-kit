@@ -1,4 +1,4 @@
-.PHONY: dev.install test.affected test.lint check-all test.speed test.faults test.visual test.visual-update test.visual-changed test.guide pkg.pack pkg.size dev.ci-lint
+.PHONY: dev.install test.affected test.lint check-all test.speed test.faults test.measure test.visual test.visual-update test.visual-changed test.guide pkg.pack pkg.size dev.ci-lint
 
 TASKS ?= lint typecheck test
 PARAMS_test.affected := TASKS
@@ -28,6 +28,9 @@ FAULTS ?=
 
 test.faults: ## Put each known fault in a temp copy and check that a test catches it
 	FAULTS="$(FAULTS)" node scripts/faults.mjs
+
+test.measure: ## Measure each story of the static Storybook in Chromium
+	pnpm exec turbo run measure
 
 test.visual: ## Compare each story with its baseline image in a Linux container (needs Docker)
 	pnpm exec turbo run visual

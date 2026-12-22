@@ -1020,3 +1020,70 @@ The measurement found 17 more places where a rule and the design system guide di
 | DataTable | No number columns | The prop `columns` with number and code columns |
 
 - C-9 of [colour.md](../design/colour.md), K-3, K-7, K-9, K-10 and K-11 of [components.md](../design/components.md), L-2 of [layout.md](../design/layout.md), S-1 and S-5 of [screens.md](../design/screens.md), A-1, A-3 and A-5 of [agent-parts.md](../design/agent-parts.md) have the rules.
+
+### Owner verdict on pages from right to left (2026-12-22)
+
+The render check found that code and counts change their order on a page from right to left. The question was: "Must the library support right-to-left pages?"
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Pages from left to right only | like | "I do not support arabic, remove this feature" |
+| Support for pages from right to left | not picked | — |
+
+- The dotted ProgressBar loses its 2 rules for right to left, and the spec loses the line about them.
+- The styles keep the logical properties, such as `inline-start`. They work the same from left to right.
+- [design-system.md](../design-system.md#direction-of-the-page) gives the limit to the users of the library.
+
+### Owner verdicts on the Field, the Checkbox and the ChatBubble (2026-12-22)
+
+The specs of the 14 missing parts asked these questions. The owner accepted the recommended option of each one in the coordinator session.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The label of a field has the Label role in the text colour | like | "accept recommended" |
+| The label of a field has the Small role, with no change of case | not picked | — |
+| A field has no fill | like | "accept recommended" |
+| A field has a new ground colour, white in light mode and `#1F1F1F` in dark mode, as in the guide | not picked | — |
+| The message of an invalid field sits above the help text, and the help text stays | like | "accept recommended" |
+| The message takes the place of the help text | not picked | — |
+| No text area of more than one line in the first version of the Field | like | "accept recommended" |
+| A prop `rows` that renders a `textarea` | not picked | — |
+| A field has no change on hover, and the disabled look of a button | like | "accept recommended" |
+| A field has the strong edge on hover | not picked | — |
+| The page writes in the label that a field is required | like | "accept recommended" |
+| The Field adds a sign for a required field | not picked | — |
+| A field is 34 px high on each screen | like | "accept recommended" |
+| A field is 55 px high for a finger | not picked | — |
+| A check box is 16 px, with corners of 3 px | like | "accept recommended" |
+| A check box of 21 px, corners of 5 px, or square corners | not picked | — |
+| No invalid check box and no box for "some of the group" in the first version | like | "accept recommended" |
+| The invalid state of the Field on a check box | not picked | — |
+| A message of the user has the card ground at the end side | like | "accept recommended" |
+| A message with no ground, and only the author in the Label role | not picked | — |
+| A message has a padding of 5 px and 13 px and corners of 13 px, as in the guide | like | "accept recommended" |
+| A message has the values of a control: 34 px high, corners of 8 px | not picked | — |
+| A message takes 80% of the chat column or less | like | "accept recommended" |
+| A message takes 8 of 13 parts of the column | not picked | — |
+| 8 px between 2 messages of the same writer, and 21 px when the writer changes | like | "accept recommended" |
+| 8 px between all messages | not picked | — |
+| The page renders the list of messages, a native `ol` | like | "accept recommended" |
+| A component for the list, with `role="log"` | not picked | — |
+
+- K-4 of [components.md](../design/components.md), A-3 of [agent-parts.md](../design/agent-parts.md), L-3 and L-5 of [layout.md](../design/layout.md) have the rules.
+
+### Owner verdicts on the parts on top of the page (2026-12-22)
+
+The specs of the Dialog, the Menu, the Toast and the Composer asked for values that no rule gave. Each question had a recommended option. The owner answered them together.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Menu Q-1 A: 1 soft shadow for the Menu and the Toast: 8 px down, 21 px blur, 12% black | like | "Accept recommended" |
+| Menu Q-2 A: 5 px in the list, 8 px in an entry, 8 px from the button to the list | like | "Accept recommended" |
+| Menu Q-3 A: the focus ring inside the edge of an entry | like | "Accept recommended" |
+| Dialog Q-3 A: a shadow under the Dialog and no line: 13 px down, 34 px blur, 16% black | like | "Accept recommended" |
+| Dialog Q-4 A: a flat scrim with its own value in each mode | like | "Accept recommended" |
+| Composer Q-1 A: the Button shows an icon alone, in 34 by 34 px, with the label for a screen reader | like | "Accept recommended" |
+
+- L-3 and L-4 of [layout.md](../design/layout.md), K-1, K-4 and K-8 of [components.md](../design/components.md) and C-10 of [colour.md](../design/colour.md) have the rules.
+- The answer names no share for the scrim. A review board shows 3 values in each mode, and C-10 marks the 2 shares as open until the owner picks.
+- No rule and no answer names the icon alone on a large Button. The build uses the height of the large control, 55 by 55 px.

@@ -24,6 +24,7 @@ const spaceIn = (root: HTMLElement) => {
 export default {
   title: 'Components/StatTiles/In a Frame',
   component: StatTilesFramed,
+  parameters: { layout: 'fullscreen' },
 };
 
 export const Wide = {

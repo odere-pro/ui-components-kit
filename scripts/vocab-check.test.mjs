@@ -7,7 +7,6 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { loadGroups, loadVocab } from './vocab-data.mjs';
 import { checkMarkdown, checkCode, inScope } from './vocab-check.mjs';
-import { parseDiff } from './vocab-diff.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const script = join(here, 'vocab-check.mjs');
@@ -99,32 +98,44 @@ test('VC-2 code passes a member of a platform global, and still fails a member o
   assert.deepEqual(words(checkCode(lines.join('\n'), vocab)), ['3:name:glow', '4:name:glow']);
 });
 
+test('VC-2 code passes the value of the forced colours setting of the browser, and no other use of the word', () => {
+  const active = { deny: [{ word: 'active', term: 'pressed', checks: new Set(['value']) }] };
+  const lines = [
+    "newPage({ forcedColors: 'active' });",
+    "const state = 'active';",
+    "const look = { colors: 'active' };",
+  ];
+  assert.deepEqual(words(checkCode(lines.join('\n'), active)), [
+    '2:value:active',
+    '3:value:active',
+  ]);
+});
+
+test('VC-2 code passes the native attribute selected of an option, and fails the word in each other place', () => {
+  const rows = [
+    'term,group,definition,do_not_use',
+    'pressed,state,A Button that is turned on,selected',
+  ];
+  const own = loadVocab(rows.join('\n'), loadGroups(`${groupsText}state,A state,name\n`));
+  const lines = [
+    '<option value="a" selected>A</option>',
+    '<option value={a} selected={a === b}>A</option>',
+    '<option>{selected}</option>',
+    '<Button selected />',
+    'const selected = 1;',
+  ];
+  assert.deepEqual(words(checkCode(lines.join('\n'), own)), [
+    '3:name:selected',
+    '4:name:selected',
+    '5:name:selected',
+  ]);
+});
+
 test('VC-2 in CSS the check reads only custom properties and class names, not the property names of CSS', () => {
   const css = '.glow { padding: 0; }\n.card { glow: 1; color: var(--ui-glow); }\n';
   assert.deepEqual(words(checkCode(css, vocab, 'a.css')), ['1:name:glow', '2:path:glow']);
   const astro = '<div class="x">\n<style>\n  .ok { glow: 1; }\n</style>\n<p>{glow}</p>\n';
   assert.deepEqual(words(checkCode(astro, vocab, 'A.astro')), ['5:name:glow']);
-});
-
-test('VC-3 parseDiff gives the added lines of each file', () => {
-  const diff = [
-    'diff --git a/a.md b/a.md',
-    '--- a/a.md',
-    '+++ b/a.md',
-    '@@ -1,0 +2,2 @@',
-    '+x',
-    '+y',
-    '@@ -5 +7 @@',
-    '-z',
-    '+w',
-    'diff --git a/b.md b/b.md',
-    '+++ b/b.md',
-    '@@ -3 +2,0 @@',
-    '-gone',
-  ].join('\n');
-  const changed = parseDiff(diff);
-  assert.deepEqual([...changed.get('a.md')], [2, 3, 7]);
-  assert.equal(changed.has('b.md'), false);
 });
 
 function repo() {

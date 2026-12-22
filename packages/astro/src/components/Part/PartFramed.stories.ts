@@ -10,6 +10,7 @@ const titleSize = (root: HTMLElement) => getComputedStyle(firstOf(root, '.ui-par
 export default {
   title: 'Layouts/Part/In a Frame',
   component: FramedPart,
+  parameters: { layout: 'fullscreen' },
 };
 
 export const Wide = {

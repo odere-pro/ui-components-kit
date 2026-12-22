@@ -96,7 +96,7 @@ The style reads only `--ui-*` variables. Each component in the text reads its ow
 | `space.5` | `--ui-space-5` | 21 px | L-1 | Between 2 blocks, from a heading to its text, and above a heading of level 3 to 6 straight after an `h2` or `h3`. The start of a list and the check box of a numbered task |
 | `space.4` | `--ui-space-4` | 13 px | L-3, K-13 | From the line of a quote to its text. Between 2 items of a loose list |
 | `space.3` | `--ui-space-3` | 8 px | L-1 | Between 2 items of a list, and between 2 blocks in an item or a quote |
-| `radius.small` | `--ui-radius-small` | 5 px | L-5 | The corner of the check box of a task |
+| `space.1` | `--ui-space-1` | 3 px | L-5 | The corner of the check box of a task |
 | `width.measure` | `--ui-width-measure` | 672 px | L-2, T-2 | The largest width of a paragraph, a list, a quote, a Callout and the footnotes. A Table, a code block and a Figure take the full width |
 | `border.width` | `--ui-border-width` | 1 px | L-4 | The line of a quote, a divider and the edge of a check box |
 | `color.subtle` | `--ui-color-subtle` | Light `#868583`, dark `#6D6D6D` | L-4, K-4, K-13 | The line of a quote and the edge of a check box |

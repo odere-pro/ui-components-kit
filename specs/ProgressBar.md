@@ -53,7 +53,7 @@ Bottom line: a ProgressBar is a native progress bar that shows how far a task or
 
 - The ProgressBar has no slot. Each text comes from a prop.
 - The bar takes the width of its container that the value text does not use.
-- The label sits above the bar, 8 px (`space.3`) over it (Q-8).
+- The label sits above the bar, 8 px (`space.3`) over it (Q-8). A long word breaks inside the box (`overflow-wrap: anywhere`), so the page reflows at 320 CSS px (WCAG 1.4.10).
 - The root has `data-variant` with the look, also for `plain`.
 - The `detail` takes the full width under the row of the bar, 8 px (`space.3`) under that row. A long text wraps.
 - The style sets the look of the track and the filled part on the parts of the native element: `::-webkit-progress-bar`, `::-webkit-progress-value` and `::-moz-progress-bar`.
@@ -134,7 +134,6 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 - The top of the bar is 8 px under the label, on a whole pixel. The bar is not centred on the line of the value text, because then it starts on a half pixel and the dots are soft.
 - `color.track` is opaque. A browser changes some dots of a gradient with alpha by 1 level.
 - The dots are one gradient for each row, not a tile that repeats. WebKit draws a small tile soft on a screen with 2 pixels for each CSS pixel.
-- From right to left, the filled part starts at the right. The grid of its dots also starts at the right.
 - With forced colours, `dotted` has the solid bar of `plain` in the system colours, 8 px high.
 - In print, the filled part is ink with white dots.
 

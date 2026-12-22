@@ -3,6 +3,7 @@ import './anatomy.css';
 import Badge from '../../components/Badge/Badge.astro';
 import Button from '../../components/Button/Button.astro';
 import ChangePreview from '../../components/ChangePreview/ChangePreview.astro';
+import Field from '../../components/Field/Field.astro';
 import Table from '../../components/Table/Table.astro';
 import Missing from '../Missing.astro';
 import AnatomyDrawing from './AnatomyDrawing.astro';
@@ -60,9 +61,23 @@ const taskRows = [
 </AnatomyDrawing>
 
 <AnatomyDrawing name="field" title="Text field" facts={fieldFacts}>
-  <Missing part="text field" specimen="anatomy-field-first" />
-  <div class="anatomy-space"></div>
-  <Missing part="text field" specimen="anatomy-field-second" />
+  <div class="anatomy-field" data-specimen="anatomy-field-first">
+    <Field
+      label="Agent name"
+      name="anatomy-agent"
+      value="agent-2"
+      help="Letters, numbers and hyphens"
+    />
+    <span class="anatomy-band" data-at="label" aria-hidden="true"></span>
+    <span class="anatomy-padding" aria-hidden="true"></span>
+    <span class="anatomy-band" data-at="help" aria-hidden="true"></span>
+  </div>
+  <div class="anatomy-between" aria-hidden="true">13</div>
+  <div class="anatomy-field" data-specimen="anatomy-field-second">
+    <Field label="Model" name="anatomy-model" value="Default" />
+    <span class="anatomy-band" data-at="label" aria-hidden="true"></span>
+    <span class="anatomy-padding" aria-hidden="true"></span>
+  </div>
 </AnatomyDrawing>
 
 <AnatomyDrawing name="card" title="Card" facts={cardFacts}>
@@ -98,7 +113,7 @@ const taskRows = [
     captionHidden
     data-specimen="anatomy-table-compact"
   />
-  <div class="anatomy-space" data-size="table"></div>
+  <div class="anatomy-space"></div>
   <p class="guide-small" data-muted data-specimen="anatomy-table-caption">
     Comfortable rows: 55 px, 21 px between columns. The default
   </p>

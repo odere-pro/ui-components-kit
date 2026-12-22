@@ -91,10 +91,24 @@
     border-radius: var(--ui-radius-large);
   }
 
+  .ui-button[data-icon-alone] {
+    position: relative;
+    flex: none;
+    inline-size: var(--ui-height-control);
+    padding-inline: 0;
+  }
+
+  .ui-button[data-icon-alone][data-large] {
+    inline-size: var(--ui-height-large);
+  }
+
   @media (forced-colors: active) {
     .ui-button[aria-pressed='true'],
     .ui-button[aria-pressed='true']:hover:not(:disabled),
     .ui-button[aria-pressed='true']:active:not(:disabled) {
+      forced-color-adjust: none;
+      border-color: ButtonBorder;
+      outline-color: CanvasText;
       background: Highlight;
       color: HighlightText;
     }

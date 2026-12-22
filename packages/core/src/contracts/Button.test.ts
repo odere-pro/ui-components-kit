@@ -47,6 +47,18 @@ describe('W21-3 Button: the seal look, the large control and their rules', () =>
   });
 });
 
+describe('Composer Q-1 Button: iconAlone shows only the icon and keeps the label as the name', () => {
+  it('has the prop iconAlone as an optional boolean, on each kind of plain Button', () => {
+    expect(button.props.iconAlone).toEqual({ type: 'boolean', optional: true });
+    for (const props of [{}, { seal: true }, { large: true }, { pressed: true }])
+      expect(buttonProblems({ label: 'Send', iconAlone: true, ...props })).toEqual([]);
+  });
+
+  it('refuses an icon alone with no label, because a screen reader then has no name', () => {
+    expect(buttonProblems({ label: ' ', iconAlone: true })).toEqual(['label: the text is empty']);
+  });
+});
+
 describe('BT-5 Button: describedBy points at the text that describes it', () => {
   it('has the prop describedBy as an optional string, and a described fixture', () => {
     expect(button.props.describedBy).toEqual({ type: 'string', optional: true });

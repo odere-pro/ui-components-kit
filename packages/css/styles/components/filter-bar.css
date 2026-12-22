@@ -26,5 +26,6 @@
     font-weight: var(--ui-type-small-weight);
     line-height: var(--ui-type-small-line-height);
     letter-spacing: var(--ui-type-small-letter-spacing);
+    overflow-wrap: anywhere;
   }
 }

@@ -102,6 +102,9 @@
 
   @media (forced-colors: active) {
     .ui-review-panel > ul > li > .ui-button[aria-current='true'] {
+      forced-color-adjust: none;
+      border-color: ButtonBorder;
+      outline-color: CanvasText;
       background: Highlight;
       color: HighlightText;
     }

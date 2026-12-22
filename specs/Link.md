@@ -60,8 +60,10 @@ Bottom line: a Link takes the user to another page or to a place on the page, in
 |---|---|
 | hover | The pointer is on the Link. The underline fades to `color.strong` in 150 ms. (Q-1) |
 | focus-visible | The Link has the keyboard focus. The focus ring shows (L-4) |
-| current | The Link points to the page that the user reads. `aria-current="page"` is set. A 1 px line in `color.strong` shows at the start of the Link, 8 px from the text. The weight does not change (Q-2) |
+| current | The Link points to the page that the user reads. `aria-current="page"` is set. A 1 px line in `color.strong` shows at the start of the Link, 8 px from the text. The weight does not change (Q-2). The line stays straight when the Link has the focus: only the focus ring has corners of 5 px (L-5) |
 | external | The Link leaves the site. It opens a new tab, shows the `open` icon and has the VisuallyHidden text (Q-3) |
+
+- A word that is longer than the line breaks (`overflow-wrap: break-word`), so the page reflows at 320 CSS px with no horizontal scroll (WCAG 1.4.10).
 
 ## Tokens
 

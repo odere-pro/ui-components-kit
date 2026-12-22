@@ -142,6 +142,10 @@
   gap: var(--ui-space-3);
 }
 
+.guide-screen-turn:not([data-start]) {
+  gap: var(--ui-space-5);
+}
+
 .guide-screen-turn[data-start],
 .guide-screen-answer {
   align-items: start;

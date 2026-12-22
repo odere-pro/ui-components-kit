@@ -51,9 +51,9 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 | `test/scripts.test.mjs` | Each component shows from the packed package with no page error. Each component script works on 2 of the same component, with no router, after a page change and after Back. The ModeSwitch restores the saved mode |
 | `test/scripts.mjs` | One check for each component with a script. A check uses the component as a user does and reads the result |
 | `test/patterns.test.mjs` | The components work together on a real page: the current Part and Section at 1440 px and 390 px, the top bar over the text on a phone, the mode switch, and the review of 1 task from its card to the commit |
-| `test/pointer.test.mjs` | The look of a Button, a Link, a row of a ProgressLog and a WorkSummary under a real pointer, at rest, on hover and held, in both modes. The taller rows of the Toc and the PartNav for a finger |
+| `test/pointer.test.mjs` | The look of a Button, a Link, a row of a ProgressLog, a WorkSummary, a Field and a Checkbox under a real pointer, at rest, on hover and held, in both modes. The taller rows of the Toc and the PartNav for a finger |
 | `test/media.test.mjs` | The computed styles under the real print, forced colours and reduced motion settings of Chromium |
-| `test/media-rows.mjs` | The rows of the media test: selector, property, value. The mark `bare` is for a rule of a component that `theme/base.css` also covers: the test reads the row with the base rule off |
+| `test/media-rows.mjs` | The rows of the media test: selector, property, value. The mark `bare` is for a rule of a component that `theme/base.css` also covers: the test reads the row with the base rule off. The mark `focus` is for a rule of an element with the focus |
 | `test/media.mjs` | The tools in the page. They switch 1 media rule off, so that a test proves that each rule has a row |
 | `test/site.mjs` | The browser, the route to `dist` and the page changes |
 
