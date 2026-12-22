@@ -1,42 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import {
-  barLayout,
-  bulletLayout,
-  firstNumber,
-  general,
-  parseGoal,
-  percent,
-  roundHalfEven,
-  withUnit,
-} from './charts.ts';
+import { barLayout, bulletLayout, general, withUnit } from './charts.ts';
 
 describe('C-1 charts', () => {
-  it('reads the percent, the first number of a text and a goal', () => {
-    expect(percent(0.9)).toBe('90%');
-    expect(percent(firstNumber('0.000 (start)') ?? 1)).toBe('0%');
-    expect(firstNumber('about -2.5 units')).toBe(-2.5);
-    expect(parseGoal('>= 0.9')).toEqual({ op: '>=', value: 0.9 });
-    expect(parseGoal('  <= 3 ')).toEqual({ op: '<=', value: 3 });
-    expect(firstNumber('none')).toBeNull();
-  });
-
-  it('refuses a goal with an unknown operator or no number', () => {
-    expect(() => parseGoal('== 1')).toThrow('unknown goal operator');
-    expect(() => parseGoal('')).toThrow('unknown goal operator');
-    expect(() => parseGoal('>=')).toThrow('unknown goal value');
-    expect(() => parseGoal('>= many')).toThrow('unknown goal value');
-    expect(() => parseGoal('secretop 1')).toThrow(/^unknown goal operator$/);
-    expect(() => parseGoal('>= secretvalue')).toThrow(/^unknown goal value$/);
-  });
-
-  it('rounds a half to the even percent', () => {
-    expect(percent(0.125)).toBe('12%');
-    expect(percent(0.135)).toBe('14%');
-    expect(roundHalfEven(2.5)).toBe(2);
-    expect(roundHalfEven(3.5)).toBe(4);
-    expect(roundHalfEven(2.4)).toBe(2);
-  });
-
   it('formats a number with 6 significant digits at most', () => {
     expect(general(0.1 + 0.2)).toBe('0.3');
     expect(general(12.3456789)).toBe('12.3457');

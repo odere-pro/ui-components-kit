@@ -33,9 +33,10 @@ Bottom line: a contributor adds a changeset with each package change and runs th
 
 | Command | What it does |
 |---|---|
-| `make pkg dry-run` | Runs `make dev install` and `make check-all` in the checkout. Then, in a temp copy, it runs `changeset version`, the build and `make pkg pack`, and prints the report |
+| `make pkg dry-run` | Runs `make dev install`, the check of the `repository` field and `make check-all` in the checkout. Then, in a temp copy, it runs `changeset version`, the build and `make pkg pack`, and prints the report |
 | `node scripts/release-dry-run.mjs --skip-checks` | The same, without `make check-all`. Use it for a fast look at the versions and the contents |
 | `node scripts/release-dry-run.mjs --keep` | Keeps the temp copy and prints its path |
+| `node scripts/release-check.mjs` | Checks the `repository` field of each package. `--environment npm` checks that the environment has a required reviewer |
 | `make pkg fixture` | Packs each package, installs the tarballs in the fixture Astro app outside the workspace, and builds it |
 
 The dry run changes no file of the checkout. A test proves that it calls no publish command and no tag push: `node --test scripts/release-dry-run.test.mjs`.
@@ -46,24 +47,56 @@ The workflow runs only when a person starts it on `main`. The input `dry-run` is
 
 | Job | Rights | Runs when | Steps |
 |---|---|---|---|
-| `verify` | Read only. The checkout keeps no token | Each run | Install, `make check-all`, `changeset version`, the build, `make pkg pack`, then the report of the versions, the changelog and the package contents to the job summary |
-| `publish` | Write to the repo, and an OpenID Connect (OIDC) token for npm | `dry-run` is off and `verify` passed. It waits for the approval of the environment `npm` | Install with no dependency scripts, `changeset version`, the build, then a commit of the versions to `main`, the publish with provenance, the push of the new tags and one GitHub release for each tag |
+| `verify` | Read only. The checkout keeps no token | Each run | With `dry-run` off, the check of the environment `npm`. Then the install, the check of the `repository` field, `make check-all`, `changeset version`, the build, `make pkg pack`, then the report of the versions, the changelog and the package contents to the job summary |
+| `publish` | Write to the repo, and an OpenID Connect (OIDC) token for npm | `dry-run` is off and `verify` passed. It waits for the approval of the environment `npm` | Install with no dependency scripts, `changeset version`, the build, the check of the `repository` field, then a commit of the versions to `main`, the publish with provenance, the missing tags, the push of the tags and one GitHub release for each tag |
 
 The commit stages only `.changeset/`, the `package.json` and the `CHANGELOG.md` files of the packages. The tags and the release notes go out also after a partial publish.
 
 The publish uses npm trusted publishing. The `publish` job gets a short-lived OIDC token from GitHub (`id-token: write`). The repo and the workflow hold no npm token.
 
+- `changeset publish` calls pnpm. pnpm 12.14 gets the token itself and does not call the npm CLI.
+- The workflow sets `PNPM_CONFIG_PROVENANCE`. pnpm 12 does not read `NPM_CONFIG_PROVENANCE` or `publishConfig.provenance`.
+- npm refuses the provenance of a package when its `repository.url` is not this repo. `node scripts/release-check.mjs` checks that field.
+
 ## Steps of the owner
 
 Do these steps once, before the first release.
 
-1. Create the organisation `odere-pro` on npmjs.com.
-2. In the GitHub settings of the repo, add the environment `npm`. Add yourself as the required reviewer.
-3. For each package, add a trusted publisher on npmjs.com: the repository `odere-pro/design-library`, the workflow file `release.yml` and the environment `npm`.
-4. If npm does not let you add a trusted publisher to a package that does not exist yet, publish the first version of that package by hand from your own machine. Then add the trusted publisher.
+1. Choose the licence of the packages. No package has a `license` field yet.
+2. Create the organisation `odere-pro` on npmjs.com.
+3. In the GitHub settings of the repo, add the environment `npm`. Add yourself as the required reviewer.
+4. Run `node scripts/release-check.mjs --environment npm`. It must print `passed` before the first run with `dry-run` off.
 5. Let the workflow push to `main`: the branch rules of `main` must let GitHub Actions push the version commit. The commit is not signed.
+6. Publish version 0.0.0 of each package by hand, as the next section tells. npm adds a trusted publisher only to a package that exists.
+7. On npmjs.com, add a trusted publisher to each package, with the values of the table below.
+8. Start the first release in less than 2 days. npm removes a trusted publisher that publishes nothing in that time.
 
-Do these steps for each release.
+If the environment `npm` does not exist, GitHub creates it with no reviewer when the `publish` job starts. Then no person approves the publish. The `verify` job does the same check as step 4 and stops the run.
+
+| Field of the trusted publisher | Value |
+|---|---|
+| Organisation or user | `odere-pro` |
+| Repository | `design-library` |
+| Workflow filename | `release.yml`, with no path |
+| Environment name | `npm` |
+| Allowed actions | Select `npm publish`. By default, npm allows only a staged publish |
+
+npm compares each value in upper and lower case.
+
+### Publish version 0.0.0 by hand
+
+Version 0.0.0 only makes the name of each package on npm. The workflow then publishes 0.1.0 with provenance.
+
+1. Check out a clean and current `main`. Each `package.json` must have the version 0.0.0.
+2. Run `make dev install`, then `pnpm exec turbo run build`.
+3. Run `pnpm login`.
+4. Run `pnpm --recursive publish --access public --no-provenance`.
+
+Do not leave out `--no-provenance`. npm makes provenance only in a workflow, and each package asks for it in `publishConfig`.
+
+Do not use `npm publish` for this step. It keeps the range `workspace:*` in the dependencies, and then no user can install the package.
+
+## Steps for each release
 
 1. Merge each pull request of the release into `main`.
 2. Run `make pkg dry-run` and read the report.
@@ -71,4 +104,13 @@ Do these steps for each release.
 4. If the summary is correct, start a new run with `dry-run` off. Approve the `publish` job when GitHub asks.
 5. Check the new versions on npmjs.com and the provenance mark of each package.
 
-If the publish fails after the version commit, start a new run with `dry-run` off. Do not use "Re-run jobs": it checks out the old commit, and the push to `main` fails. `changeset version` finds no changeset and changes nothing. `changeset publish` publishes only the versions that npm does not have.
+## Continue a release that failed
+
+If a step after the version commit fails, start a new run with `dry-run` off. The new run does only the work that is missing.
+
+- Do not merge a pull request before the new run. The new tags point at the last commit of `main`.
+- Do not use "Re-run jobs". It checks out the old commit, and the push to `main` fails.
+- `changeset version` finds no changeset and changes nothing.
+- `changeset publish` publishes only the versions that npm does not have. It makes a tag only for a version that it publishes in the same run.
+- `changeset git-tag` makes the tag of each version that has none, on GitHub too. It runs only after a publish step that passed.
+- The last step writes the GitHub release of each current tag that has none.

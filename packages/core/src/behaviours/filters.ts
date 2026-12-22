@@ -1,3 +1,5 @@
+import { bindEach, bindOnce } from './shared/bind.ts';
+
 export const keyboard = [
   { key: 'Enter, Space', does: 'Presses the focused chip and shows its rows' },
 ];
@@ -47,36 +49,32 @@ export function bindFilters(
   return () => listeners.forEach((remove) => remove());
 }
 
-const bound = new WeakSet<HTMLElement>();
-
 export function bindFilterBar(root: HTMLElement): () => void {
-  const id = root.dataset.table ?? '';
-  const table = id === '' ? null : root.ownerDocument.getElementById(id);
-  if (bound.has(root) || !table) return () => undefined;
-  bound.add(root);
-  const rows = (): HTMLElement[] => [...table.querySelectorAll<HTMLElement>('tbody tr')];
-  const caption = (): string =>
-    table.querySelector(':scope > caption')?.textContent?.trim() ||
-    table.getAttribute('aria-label')?.trim() ||
-    id;
-  const stop = bindFilters(root, rows, caption);
-  root.hidden = false;
-  return () => {
-    stop();
-    rows().forEach((row) => {
-      row.hidden = false;
-    });
-    root
-      .querySelectorAll('[data-value]')
-      .forEach((chip, i) => chip.setAttribute('aria-pressed', String(i === 0)));
-    const count = root.querySelector('[role="status"]');
-    if (count) count.textContent = '';
-    root.hidden = true;
-    bound.delete(root);
-  };
+  return bindOnce(root, () => {
+    const id = root.dataset.table ?? '';
+    const table = id === '' ? null : root.ownerDocument.getElementById(id);
+    if (!table) return undefined;
+    const rows = (): HTMLElement[] => [...table.querySelectorAll<HTMLElement>('tbody tr')];
+    const caption = (): string =>
+      table.querySelector(':scope > caption')?.textContent?.trim() ||
+      table.getAttribute('aria-label')?.trim() ||
+      id;
+    const stop = bindFilters(root, rows, caption);
+    root.hidden = false;
+    return () => {
+      stop();
+      rows().forEach((row) => {
+        row.hidden = false;
+      });
+      root
+        .querySelectorAll('[data-value]')
+        .forEach((chip, i) => chip.setAttribute('aria-pressed', String(i === 0)));
+      const count = root.querySelector('[role="status"]');
+      if (count) count.textContent = '';
+      root.hidden = true;
+    };
+  });
 }
 
-export function bindFilterBars(page: ParentNode): () => void {
-  const stops = [...page.querySelectorAll<HTMLElement>('[data-ui-filter-bar]')].map(bindFilterBar);
-  return () => stops.forEach((stop) => stop());
-}
+export const bindFilterBars = (scope: ParentNode): (() => void) =>
+  bindEach(scope, '[data-ui-filter-bar]', bindFilterBar);

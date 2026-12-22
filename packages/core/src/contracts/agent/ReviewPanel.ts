@@ -8,6 +8,7 @@ import {
   string,
   type PropsOf,
 } from '../schema.ts';
+import { countProblems, emptyText } from '../problems.ts';
 
 export const reviewPanel = defineContract({
   name: 'ReviewPanel',
@@ -68,9 +69,13 @@ const repeated = (names: readonly string[]): string[] => [
 
 export const reviewPanelProblems = (props: ReviewPanelProps): string[] => {
   const names = props.files.map((entry) => entry.file);
-  const problems = (['task', 'commitLabel', 'closedLabel', 'addedText', 'removedText'] as const)
-    .filter((key) => props[key].trim() === '')
-    .map((key) => `${key}: the text is empty`);
+  const problems = [
+    ...emptyText(props, ['task', 'commitLabel', 'closedLabel', 'addedText', 'removedText']),
+    ...props.files.flatMap((entry, i) => [
+      ...emptyText(entry, ['file'], `files[${i}].`),
+      ...countProblems(entry, ['added', 'removed'], `files[${i}].`),
+    ]),
+  ];
   if (props.currentFile !== undefined && !names.includes(props.currentFile)) {
     problems.push(`currentFile: ${props.currentFile} is not in files`);
   }

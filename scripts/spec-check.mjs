@@ -5,6 +5,7 @@ import { loadSections, tableRows } from './design-rules.mjs';
 import { readText } from './repo.mjs';
 import { parseCsv } from './vocab-data.mjs';
 import { checkProps } from './spec-props.mjs';
+import { changedFiles, defaultBase } from './vocab-diff.mjs';
 import { TOKEN_SOURCE, checkSpecTokens, checkTokens, exportedPaths } from './spec-tokens.mjs';
 
 const SPEC_GROUPS = new Set(['component', 'layout']);
@@ -110,10 +111,22 @@ export function checkCoverage(vocab, readme, files) {
     .map((name) => `specs/${name}.md: missing, the vocabulary term "${name}" has no spec`);
 }
 
+const isSpec = (name) => name.endsWith('.md') && !name.includes('/') && !NOT_SPECS.has(name);
+
 const specFiles = (root) =>
   readdirSync(join(root, 'specs'))
-    .filter((name) => name.endsWith('.md') && !NOT_SPECS.has(name))
+    .filter(isSpec)
     .map((name) => `specs/${name}`);
+
+function runChanged(root, args) {
+  const at = args.indexOf('--base');
+  const base = at === -1 ? defaultBase(root) : (args[at + 1] ?? '');
+  const { files, note } = changedFiles(root, base);
+  if (note) console.error(`spec-check: ${note}`);
+  const specs = files.filter((file) => file.startsWith('specs/') && isSpec(file.slice(6)));
+  if (specs.length === 0) return { problems: [], label: 'no changed spec' };
+  return { problems: checkFiles(root, specs, false), label: `${specs.length} specs` };
+}
 
 function checkFiles(root, files, all) {
   const template = readText(root, 'specs/_template.md');
@@ -141,6 +154,7 @@ function checkFiles(root, files, all) {
 }
 
 export function run(root, args) {
+  if (args.includes('--changed')) return runChanged(root, args);
   const flags = args.filter((arg) => arg.startsWith('--'));
   const paths = args.filter((arg) => !arg.startsWith('--'));
   const all = flags.includes('--all');

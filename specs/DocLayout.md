@@ -15,6 +15,7 @@ Bottom line: a DocLayout is the frame of one document page: a Frame with a kicke
 - The DocLayout renders a [Frame](Frame.md). It passes the props `leftLabel` and `rightLabel` to it, and it passes the slots `left` and `right` to it.
 - Each library has the same 3 slots. Astro: the named slots `left` and `right`, and the default slot.
 - React: the props `left`, `right` and `children`. Svelte: the snippets `left`, `right` and `children`.
+- The root of the DocLayout is the root of the Frame, so it takes the other attributes ([Attributes of the root](README.md#attributes-of-the-root)).
 - Both `aside` elements of the Frame always render, also when a slot is empty.
 - The default slot sits in an `article` element. The `article` holds, in order, the Kicker when `kicker` has a value, then the title, then the slot.
 - The title is an `h1` of the role H1 (T-2, T-3). A document page has no Display title and no mesh (S-2, T-3).

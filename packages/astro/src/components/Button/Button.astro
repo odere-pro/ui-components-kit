@@ -1,25 +1,43 @@
 ---
 import '@odere-pro/css/components/button.css';
-import { buttonProblems, type ButtonProps } from '@odere-pro/core';
+import { buttonProblems, rootAttributes, type ButtonProps } from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
 
-type Props = ButtonProps;
+type Props = ButtonProps & Omit<HTMLAttributes<'button'>, keyof ButtonProps>;
 
 const problems = buttonProblems(Astro.props);
 if (problems.length > 0) throw new Error(`Button: ${problems.join('; ')}`);
 
-const { label, variant = 'plain', seal, large, pressed, disabled, value, describedBy, current, hidden } = Astro.props;
+const {
+  label,
+  variant = 'plain',
+  seal,
+  large,
+  pressed,
+  disabled,
+  value,
+  describedBy,
+  current,
+  hidden,
+  ...attributes
+} = Astro.props;
+const root = rootAttributes(
+  {
+    class: 'ui-button',
+    type: 'button',
+    'data-variant': variant,
+    'data-seal': seal === true ? '' : undefined,
+    'data-large': large === true ? '' : undefined,
+    'data-value': value,
+    'aria-pressed': pressed === undefined ? undefined : String(pressed),
+    'aria-describedby': describedBy,
+    'aria-current': current === true ? 'true' : undefined,
+    hidden: hidden === true,
+    disabled: disabled === true,
+  },
+  attributes,
+);
 ---
 
-<button
-  class="ui-button"
-  type="button"
-  data-variant={variant}
-  data-seal={seal === true ? '' : undefined}
-  data-large={large === true ? '' : undefined}
-  data-value={value}
-  aria-pressed={pressed === undefined ? undefined : String(pressed)}
-  aria-describedby={describedBy}
-  aria-current={current === true ? 'true' : undefined}
-  hidden={hidden === true}
-  disabled={disabled === true}><slot /><slot name="labelContent">{label}</slot></button
+<button {...root}><slot /><slot name="labelContent">{label}</slot></button
 >

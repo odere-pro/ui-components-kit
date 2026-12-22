@@ -117,6 +117,7 @@ export const Keyboard = {
 };
 
 export const Long = {
+  tags: ['visual-narrow'],
   args: fixtures.long,
   play: async ({ canvasElement }: Play) => {
     await bound(canvasElement);

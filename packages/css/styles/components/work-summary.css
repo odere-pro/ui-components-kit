@@ -25,4 +25,14 @@
   .ui-work-summary > button[aria-expanded='true'] > svg {
     rotate: 180deg;
   }
+
+  [data-mode='print'] .ui-work-summary > button {
+    display: none;
+  }
+
+  @media print {
+    .ui-work-summary > button {
+      display: none;
+    }
+  }
 }

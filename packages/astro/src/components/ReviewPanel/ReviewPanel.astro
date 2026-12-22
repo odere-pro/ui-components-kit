@@ -1,27 +1,46 @@
 ---
 import '@odere-pro/css/components/review-panel.css';
 import '@odere-pro/css/components/visually-hidden.css';
-import { reviewPanelProblems, type ReviewPanelProps } from '@odere-pro/core';
+import {
+  partId,
+  reviewPanelProblems,
+  rootAttributes,
+  type ReviewPanelProps,
+} from '@odere-pro/core';
 import Button from '../Button/Button.astro';
+import type { HTMLAttributes } from 'astro/types';
 
-type Props = ReviewPanelProps;
+type Props = ReviewPanelProps & Omit<HTMLAttributes<'section'>, keyof ReviewPanelProps>;
 
 const problems = reviewPanelProblems(Astro.props);
 if (problems.length > 0) throw new Error(`ReviewPanel: ${problems.join('; ')}`);
 
-const { task, files, currentFile, closed, commitLabel, closedLabel, addedText, removedText } =
-  Astro.props;
-const heading = `ui-review-panel-${crypto.randomUUID()}`;
+const {
+  task,
+  files,
+  currentFile,
+  closed,
+  commitLabel,
+  closedLabel,
+  addedText,
+  removedText,
+  ...attributes
+} = Astro.props;
+const heading = partId('review-panel', 'heading');
 const current = currentFile ?? files[0]?.file;
+const root = rootAttributes(
+  {
+    class: 'ui-review-panel',
+    'data-ui-review-panel': '',
+    'aria-labelledby': heading,
+    'data-ui-closed-label': closedLabel,
+    'data-closed': closed ? '' : undefined,
+  },
+  attributes,
+);
 ---
 
-<section
-  class="ui-review-panel"
-  data-ui-review-panel
-  aria-labelledby={heading}
-  data-ui-closed-label={closedLabel}
-  data-closed={closed ? '' : undefined}
->
+<section {...root}>
   <h3 id={heading} tabindex="-1">{task}</h3>
   <ul role="list">
     {

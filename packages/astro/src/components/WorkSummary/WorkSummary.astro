@@ -1,17 +1,26 @@
 ---
 import '@odere-pro/css/components/button.css';
 import '@odere-pro/css/components/work-summary.css';
-import { workSummaryItems, workSummaryProblems, type WorkSummaryProps } from '@odere-pro/core';
+import {
+  rootAttributes,
+  workSummaryItems,
+  workSummaryProblems,
+  type WorkSummaryProps,
+} from '@odere-pro/core';
 import { chevronDown16 } from '@odere-pro/icons';
+import type { HTMLAttributes } from 'astro/types';
 
-type Props = WorkSummaryProps;
+type Props = WorkSummaryProps & Omit<HTMLAttributes<'div'>, keyof WorkSummaryProps>;
 
 const problems = workSummaryProblems(Astro.props);
 if (problems.length > 0) throw new Error(`WorkSummary: ${problems.join('; ')}`);
-const items = workSummaryItems(Astro.props);
+const { filesRead, filesChanged, commands, duration, texts, label, open, ...attributes } =
+  Astro.props;
+const items = workSummaryItems({ filesRead, filesChanged, commands, duration, texts, label });
+const root = rootAttributes({ class: 'ui-work-summary' }, attributes);
 ---
 
-<div class="ui-work-summary">
+<div {...root}>
   {
     items.map((item, index) => (
       <>
@@ -22,8 +31,8 @@ const items = workSummaryItems(Astro.props);
   }{' '}<button
     class="ui-button"
     type="button"
-    aria-expanded={String(Astro.props.open === true)}
-    data-ui-summary><Fragment set:html={chevronDown16} />{Astro.props.label}</button
+    aria-expanded={String(open === true)}
+    data-ui-summary><Fragment set:html={chevronDown16} />{label}</button
   >
 </div>
 

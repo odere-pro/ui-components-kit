@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const url = (path) => new URL(`../${path}`, import.meta.url);
 const read = (path) => readFileSync(url(path), 'utf8');
@@ -40,14 +42,50 @@ test('F-6 make pkg pack runs the package checks and not the size budget', () => 
   assert.doesNotMatch(recipe, /size/);
 });
 
+const budgets = async (query, bytes) => {
+  if (bytes === undefined) delete process.env.SIZE_BUDGET_BYTES;
+  else process.env.SIZE_BUDGET_BYTES = bytes;
+  const { default: entries } = await import(`${url('.size-limit.js').href}?${query}`);
+  delete process.env.SIZE_BUDGET_BYTES;
+  return entries;
+};
+
 test('F-6b the size budget covers each package and reads SIZE_BUDGET_BYTES', async () => {
   assert.match(read('mk/workspace.mk'), /^pkg\.size:/m);
-  process.env.SIZE_BUDGET_BYTES = '123';
-  const { default: entries } = await import(`${url('.size-limit.js').href}?budget`);
-  delete process.env.SIZE_BUDGET_BYTES;
-  assert.deepEqual(
-    entries.map((entry) => entry.name).sort(),
-    packages.map((n) => `@odere-pro/${n}`).sort(),
-  );
+  const entries = await budgets('override', '123');
+  const covered = new Set(entries.map((entry) => entry.name.split(':')[0]));
+  assert.deepEqual([...covered].sort(), packages.map((name) => `@odere-pro/${name}`).sort());
   assert.ok(entries.every((entry) => entry.limit === '123 B'));
+});
+
+test('M-13 the size budget bundles each entry and measures the styles, the fonts and the Astro files', async () => {
+  const entries = await budgets('default');
+  const paths = entries.map((entry) => entry.path);
+  for (const name of packages)
+    assert.ok(
+      entries.some((entry) => entry.path === `packages/${name}/dist/index.js` && entry.import),
+      name,
+    );
+  for (const path of [
+    'packages/css/styles/{components,shared}/*.css',
+    'packages/css/fonts/**/*.woff2',
+    'packages/tokens/dist/tokens.css',
+    'packages/astro/src/components/*/*.astro',
+  ])
+    assert.ok(paths.includes(path), path);
+  assert.ok(entries.every((entry) => /^[1-9]\d* B$/.test(entry.limit)));
+});
+
+test('M-13 make check-all runs the size budget with the budget of each entry', () => {
+  const env = { ...process.env };
+  for (const name of ['MAKEFLAGS', 'MFLAGS', 'MAKELEVEL', 'MAKEOVERRIDES', 'SIZE_BUDGET_BYTES'])
+    delete env[name];
+  const run = (...args) =>
+    execFileSync('make', ['-n', '--no-print-directory', ...args], {
+      cwd: fileURLToPath(url('.')),
+      encoding: 'utf8',
+      env,
+    });
+  assert.match(run('check-all'), /^SIZE_BUDGET_BYTES= pnpm exec size-limit$/m);
+  assert.match(run('pkg', 'size', 'SIZE_BUDGET_BYTES=9'), /^SIZE_BUDGET_BYTES=9 pnpm/m);
 });

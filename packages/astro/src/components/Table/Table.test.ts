@@ -85,7 +85,7 @@ describe('W22-1 Table renders a native table in a scroll box with a name', () =>
       /row 1 has 2 values for 1 header cells/,
     );
     await expect(render({ caption: '', head: ['Day'], rows: [] })).rejects.toThrow(
-      /caption is empty/,
+      /caption: the text is empty/,
     );
     await expect(
       render({ caption: 'Days', head: ['Day'], rows: [], numeric: [3] }),

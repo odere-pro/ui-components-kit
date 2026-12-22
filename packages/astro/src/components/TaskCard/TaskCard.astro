@@ -1,20 +1,26 @@
 ---
 import '@odere-pro/css/components/task-card.css';
 import '@odere-pro/css/components/visually-hidden.css';
-import { taskCardProblems, type TaskCardProps } from '@odere-pro/core';
+import { partId, rootAttributes, taskCardProblems, type TaskCardProps } from '@odere-pro/core';
 import AgentState from '../AgentState/AgentState.astro';
 import Button from '../Button/Button.astro';
+import type { HTMLAttributes } from 'astro/types';
 
-type Props = TaskCardProps;
+type Props = TaskCardProps & Omit<HTMLAttributes<'article'>, keyof TaskCardProps>;
 
 const problems = taskCardProblems(Astro.props);
 if (problems.length > 0) throw new Error(`TaskCard: ${problems.join('; ')}`);
 
-const { title, state, stateLabel, age, branch, added, removed, openLabel, texts } = Astro.props;
-const heading = `ui-task-card-${crypto.randomUUID()}`;
+const { title, state, stateLabel, age, branch, added, removed, openLabel, texts, ...attributes } =
+  Astro.props;
+const heading = partId('task-card', 'heading');
+const root = rootAttributes(
+  { class: 'ui-task-card', 'data-ui-task-card': '', 'aria-labelledby': heading },
+  attributes,
+);
 ---
 
-<article class="ui-task-card" data-ui-task-card aria-labelledby={heading}
+<article {...root}
   ><header><h3 id={heading}>{title}</h3><AgentState state={state} label={stateLabel} /></header
   ><dl
     ><div><dt>{texts.age}</dt><dd>{age}</dd></div><div><dt>{texts.branch}</dt><dd>{branch}</dd></div><div

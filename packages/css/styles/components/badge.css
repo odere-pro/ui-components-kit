@@ -26,6 +26,7 @@
     flex: none;
     inline-size: var(--ui-space-2);
     block-size: var(--ui-space-2);
+    print-color-adjust: exact;
   }
 
   .ui-badge[data-tone='pass'] > span {

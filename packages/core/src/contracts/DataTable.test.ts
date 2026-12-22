@@ -22,16 +22,16 @@ describe('W22-5 DataTable: the rules that the props type cannot hold', () => {
   });
 
   it('refuses an empty caption, an empty csv and an empty id', () => {
-    expect(dataTableProblems({ ...base, caption: ' ' })).toEqual(['caption: the caption is empty']);
+    expect(dataTableProblems({ ...base, caption: ' ' })).toEqual(['caption: the text is empty']);
     expect(dataTableProblems({ ...base, csv: ' \n ' })).toEqual(['csv: the CSV text is empty']);
     expect(dataTableProblems({ ...base, id: ' ' })).toEqual([
-      'id: the id is empty; leave it out for no id',
+      'id: the id " " is not the id of an element',
     ]);
   });
 
   it('names caption and csv when a JavaScript caller leaves them out', () => {
     expect(dataTableProblems({} as typeof base)).toEqual([
-      'caption: the caption is empty',
+      'caption: the text is empty',
       'csv: the CSV text is empty',
     ]);
   });

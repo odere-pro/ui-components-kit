@@ -17,6 +17,8 @@ Bottom line: a Toc is a list of links to the sections of one part. The behaviour
 - The `nav` has the attribute `data-toc` with the value of `part`. The behaviour `scrollspy` hides a Toc whose part is not in view.
 - The behaviour `scrollspy` is in the core package. It gives the rule that finds the section in view. The script of each library calls `scrollspy.bindPageScrollspy(window)`, which binds a page once. The behaviour reads the page again at each update.
 - `scrollspy` writes `aria-current="location"` on the Link of the section in view and removes it from the other Links (Q-1). It marks the section in view only (Q-2).
+- `scrollspy` also writes the `id` of the section in view into the address of the page, as a fragment. With no section in view, it writes the `id` of the part. It replaces the address and adds no entry to the history of the browser. It keeps the `history.state` of the page router, so Back still works.
+- At the top of the page, `scrollspy` removes a fragment that it wrote. It keeps a fragment that it did not write.
 - The 3 libraries never render `aria-current` on a Link of a Toc. Only `scrollspy` writes it, after mount.
 - The `current` look of a Link comes from the attribute `aria-current`. So a Link looks `current` only after `scrollspy` writes the attribute.
 - Keyboard: Tab moves the focus to each Link in order. Enter moves the view to the section. The Toc adds no key handling.

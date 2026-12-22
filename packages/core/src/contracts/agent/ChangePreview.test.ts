@@ -32,6 +32,7 @@ describe('CP-PROBLEMS the ChangePreview refuses props that it cannot show', () =
 
   it.each([
     'title',
+    'file',
     'applyLabel',
     'discardLabel',
     'acceptedText',

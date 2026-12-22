@@ -54,7 +54,7 @@ describe('W22-L2 Legend renders a native list of keys', () => {
   it('refuses an empty list, an empty label and a label used 2 times', async () => {
     await expect(render({ items: [] })).rejects.toThrow(/Legend: items: the Legend has no key/);
     await expect(render({ items: [{ key: 's1', label: '' }] })).rejects.toThrow(
-      /items\[0\]\.label: the label is empty/,
+      /items\[0\]\.label: the text is empty/,
     );
     const twice = [
       { key: 's1', label: 'Fetch' },

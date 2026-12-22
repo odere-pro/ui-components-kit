@@ -72,10 +72,10 @@ export function bindScrollspy(root: ParentNode, win: Window): () => void {
     const id = section?.id || (shownPart === undefined ? '' : part?.id) || '';
     if (win.scrollY === 0 && shown) {
       shown = '';
-      win.history.replaceState(null, '', win.location.href.split('#')[0]);
+      win.history.replaceState(win.history.state, '', win.location.href.split('#')[0]);
     } else if (id && id !== shown && win.scrollY > 0) {
       shown = id;
-      win.history.replaceState(null, '', `#${id}`);
+      win.history.replaceState(win.history.state, '', `#${id}`);
     }
   };
   let frame = 0;

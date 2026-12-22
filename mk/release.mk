@@ -2,7 +2,9 @@
 
 check: pkg.fixture-changed
 
-check-all: pkg.fixture
+check-all: pkg.fixture pkg.size
+
+SIZE_BUDGET_BYTES ?=
 
 pkg.fixture: ## Pack each package and build the fixture app from the tarballs
 	node scripts/fixture-check.mjs

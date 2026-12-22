@@ -1,13 +1,36 @@
-import { readdirSync } from 'node:fs';
+const override = Number(process.env.SIZE_BUDGET_BYTES);
 
-const DEFAULT_BUDGET_BYTES = 2048;
-const budget = Number(process.env.SIZE_BUDGET_BYTES) || DEFAULT_BUDGET_BYTES;
-const packages = readdirSync(new URL('./packages', import.meta.url)).filter(
-  (name) => !name.startsWith('.'),
-);
-
-export default packages.map((name) => ({
-  name: `@odere-pro/${name}`,
+const code = (name, bytes, use = '*', label = 'each export') => ({
+  name: `@odere-pro/${name}: ${label}`,
   path: `packages/${name}/dist/index.js`,
-  limit: `${budget} B`,
+  import: use,
+  bytes,
+});
+
+const files = (name, label, path, bytes, options = {}) => ({
+  name: `@odere-pro/${name}: ${label}`,
+  path,
+  disablePlugins: ['@size-limit/esbuild'],
+  bytes,
+  ...options,
+});
+
+const budgets = [
+  code('tokens', 200),
+  files('tokens', 'default theme', 'packages/tokens/dist/tokens.css', 1400),
+  files('tokens', 'classic theme', 'packages/tokens/dist/classic.css', 1550),
+  code('css', 200),
+  files('css', 'theme styles', 'packages/css/styles/{*,theme/*}.css', 1350),
+  files('css', 'component styles', 'packages/css/styles/{components,shared}/*.css', 14400),
+  files('css', 'fonts', 'packages/css/fonts/**/*.woff2', 110000, { brotli: false }),
+  code('core', 15700),
+  code('icons', 13000),
+  code('icons', 400, '{ copy16 }', '1 icon'),
+  code('astro', 250),
+  files('astro', 'components', 'packages/astro/src/components/*/*.astro', 17700),
+];
+
+export default budgets.map(({ bytes, ...entry }) => ({
+  ...entry,
+  limit: `${override || bytes} B`,
 }));

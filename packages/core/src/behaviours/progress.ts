@@ -1,3 +1,5 @@
+import { rootsOf } from './shared/bind.ts';
+
 export function percentRead(y: number, height: number, view: number): number {
   const room = height - view;
   if (room <= 0) return 100;
@@ -28,8 +30,8 @@ export function bindProgress(box: HTMLElement): (percent: number) => void {
   };
 }
 
-export function watchProgress(root: ParentNode, win: Window): () => void {
-  const paints = [...root.querySelectorAll<HTMLElement>('[data-ui-progress]')].map(bindProgress);
+export function watchProgress(scope: ParentNode, win: Window): () => void {
+  const paints = rootsOf(scope, '[data-ui-progress]').map(bindProgress);
   const update = (): void => {
     const percent = percentRead(
       win.scrollY,

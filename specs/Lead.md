@@ -55,7 +55,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 - The global style gives greyscale smoothing to all text, the Lead included (T-2).
 - The gap above the Lead is 21 px, `space.5` (L-1: "a heading sits 21 px above its text"). The Part layout and the app screen set it. The Lead has no outer margin (Q-1).
 - The Lead keeps the Lead role on a phone (Q-2). It sits on the page, the surface and the mesh, not in the side column (Q-3).
-- `width.measure` is not a token yet (SQ-6). Until it is, the Lead has no largest width of its own.
+- The Lead sets its own largest width with `width.measure`. A Lead in a narrower parent takes the width of the parent.
 
 ## Design rules
 

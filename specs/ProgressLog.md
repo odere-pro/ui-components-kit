@@ -63,11 +63,12 @@ Bottom line: a ProgressLog is a closed log under the message of an agent. It lis
 - The props follow the contract of `packages/core`. The contract wins.
 - The code name of the state waiting for input is `waiting-for-input`. See Q-2 of the [AgentState](AgentState.md#questions-to-the-owner) spec.
 - The prop `label` here names the log for a screen reader. See the changed definition of label in [Proposed terms](#proposed-terms).
-- The link between a `WorkSummary` and the log is the job of the page. The page sets the prop `open` of the log after the event `summary-toggle` of the WorkSummary.
+- The link between a `WorkSummary` and the log is the job of the page. The page sets the prop `open` of the log after the event `summaryToggle` of the WorkSummary.
 - The WorkSummary has no `aria-controls`, because no contract has a prop for the id of the log.
 - No prop opens an entry at the start.
 - The user toggle of a `details` is native. The ProgressLog does not write it back to a prop.
 - The prop `stateLabels` gives the word of each state, and the prop `callLabels` the labels of the blocks. A page gives them in its own language.
+- `progressLogProblems` of the core package refuses an empty `label`, an empty word in `stateLabels` and an empty label in `callLabels`.
 - The ProgressLog sends no event.
 
 ## States

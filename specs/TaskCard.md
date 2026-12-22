@@ -74,7 +74,7 @@ Bottom line: a TaskCard is a card for one task of an agent. It shows the task, i
 |---|---|---|
 | `review` | None | The user clicks the quiet button, or presses Enter or Space on it |
 
-Astro: a DOM `CustomEvent` that bubbles. Svelte: a callback prop `on<event>`. React: a callback prop `on<Event>`.
+Each event is a DOM `CustomEvent`. Svelte and React also have a callback prop for it. See [Events](README.md#events).
 
 - The prop names and the fixtures are the names of the contract of the core package.
 - A-1 gives the content.

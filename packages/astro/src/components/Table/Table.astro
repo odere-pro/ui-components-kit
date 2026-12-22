@@ -1,18 +1,23 @@
 ---
 import '@odere-pro/css/components/table.css';
-import { partId, tableProblems, type TableProps } from '@odere-pro/core';
+import { partId, rootAttributes, tableProblems, type TableProps } from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
 
-type Props = TableProps;
+type Props = TableProps & Omit<HTMLAttributes<'div'>, keyof TableProps>;
 
 const problems = tableProblems(Astro.props);
 if (problems.length > 0) throw new Error(`Table: ${problems.join('; ')}`);
 
-const { head, rows, caption, id, numeric = [], rowHeader = 0 } = Astro.props;
+const { head, rows, caption, id, numeric = [], rowHeader = 0, ...attributes } = Astro.props;
 const captionId = partId('table', 'caption');
+const root = rootAttributes(
+  { class: 'ui-table', role: 'region', tabindex: 0, 'aria-labelledby': captionId },
+  attributes,
+);
 const num = (column: number) => (numeric.includes(column) ? '' : undefined);
 ---
 
-<div class="ui-table" role="region" tabindex="0" aria-labelledby={captionId}>
+<div {...root}>
   <table id={id}>
     <caption id={captionId}>{caption}</caption>
     <thead><tr>{head.map((text, column) => <th scope="col" data-num={num(column)}>{text}</th>)}</tr></thead>

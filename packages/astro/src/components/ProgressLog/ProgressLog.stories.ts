@@ -73,6 +73,7 @@ export default {
 export const Default = { args: fixtures.default, play: closed };
 
 export const Open = {
+  tags: ['visual-narrow', 'visual-print'],
   args: fixtures.open,
   play: async (play: Play) => {
     await working(play);

@@ -130,6 +130,7 @@ const jobs = (text) => {
 };
 const steps = (job) => job.split(/\n {6}- /).slice(1);
 const JOBS = jobs(WORKFLOW);
+const tagPush = ['git', 'push', 'origin', '"refs/tags/$tag"'].join(' ');
 const OUTWARD = /\bgit\s+(?:push|commit|tag\s+-a)\b|\bgh\s+release\b|id-token|contents: write/;
 
 test('R5-2 release.yml has a verify job and a publish job', () => {
@@ -151,7 +152,7 @@ test('R5-2 the verify job runs the steps of the dry run in the same order, then 
 
 test('R5-2 the verify job can read only, keeps no token and never publishes or pushes', () => {
   const verify = JOBS.verify;
-  assert.match(verify, /permissions:\n\s+contents: read\n/);
+  assert.match(verify, /permissions:\n\s+contents: read\n\s+actions: read\n {4}steps:/);
   assert.match(verify, /persist-credentials: false/);
   assert.doesNotMatch(verify, OUTWARD);
   assert.deepEqual(findCommands(verify), []);
@@ -184,8 +185,57 @@ test('R5-2 the tags and the release notes still go out after a partial publish',
   assert.equal(after.length, 2);
   for (const step of after) {
     assert.match(step, /if: \$\{\{ !cancelled\(\) \}\}/);
-    assert.match(step, /git tag --list '@odere-pro\/\*' --points-at HEAD/);
+    assert.match(step, /tags=\$\(node scripts\/release-dry-run\.mjs --tags\)/);
   }
+});
+
+test('L-18 the missing tags are made after a publish that passed and before the push', () => {
+  const list = steps(JOBS.publish);
+  const make = list.findIndex((step) => /changeset git-tag/.test(step));
+  const send = list.findIndex((step) => step.includes(tagPush));
+  const publish = list.findIndex((step) => findCommands(step).length > 0);
+  assert.ok(publish !== -1 && publish < make && make < send);
+  assert.doesNotMatch(list[make], /if:/);
+});
+
+test('H-5 the publish job checks the repository field before the version commit', () => {
+  const list = steps(JOBS.publish);
+  const check = list.findIndex((step) => /run: node scripts\/release-check\.mjs$/m.test(step));
+  const commit = list.findIndex((step) => step.includes('git commit'));
+  assert.ok(check !== -1 && check < commit);
+});
+
+test('H-5 the verify job checks the environment only with dry-run off', () => {
+  const step = steps(JOBS.verify).find((item) => item.includes('--environment npm'));
+  assert.match(step, /if: \$\{\{ !inputs\.dry-run \}\}/);
+});
+
+test('H-5 pnpm gets the provenance setting under the name that it reads', () => {
+  assert.match(JOBS.publish, /\bPNPM_CONFIG_PROVENANCE: 'true'/);
+  assert.doesNotMatch(JOBS.publish, /^\s+NPM_CONFIG_/m);
+});
+
+test('L-18 --tags prints the tag of each current version that git has', () => {
+  const root = fakeRepo();
+  const env = clearGitEnv({ ...process.env });
+  const git = (...args) =>
+    execFileSync('git', ['-C', root, '-c', 'user.name=t', '-c', 'user.email=t@t.t', ...args], {
+      env,
+    });
+  const tags = () => {
+    const result = spawnSync(process.execPath, [SCRIPT, '--tags'], {
+      cwd: root,
+      env,
+      encoding: 'utf8',
+    });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout;
+  };
+  git('-c', 'commit.gpgsign=false', 'commit', '-q', '-m', 'Start');
+  git('tag', '--no-sign', '@odere-pro/x@0.0.9');
+  assert.equal(tags(), '');
+  git('tag', '--no-sign', '@odere-pro/x@0.1.0');
+  assert.equal(tags(), '@odere-pro/x@0.1.0\n');
 });
 
 test('R5-2 release.yml is manual, dry by default and holds no token', () => {

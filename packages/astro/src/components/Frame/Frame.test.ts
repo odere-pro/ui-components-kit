@@ -66,10 +66,10 @@ describe('W23-2 Frame renders the 3 slots in native landmarks', () => {
 
   it('refuses an empty name of a side slot and an empty skip text', async () => {
     await expect(render({ leftLabel: '', rightLabel: 'On this page' })).rejects.toThrow(
-      /left slot has no name/,
+      /leftLabel: the text is empty/,
     );
     await expect(render({ ...frame.fixtures.default, skipLabel: ' ' })).rejects.toThrow(
-      /skip link has no text/,
+      /skipLabel: the text is empty/,
     );
   });
 });

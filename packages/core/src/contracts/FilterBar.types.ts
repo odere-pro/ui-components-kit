@@ -1,4 +1,5 @@
 import { listOf, shape, string, type Infer, type Shape } from './schema.ts';
+import { elementIdProblems, emptyText } from './problems.ts';
 
 export const filterBarProps = {
   table: string(),
@@ -10,11 +11,11 @@ export const filterBarProps = {
 export type FilterBarProps = Infer<typeof filterBarProps>;
 
 export const filterBarProblems = (props: FilterBarProps): string[] => {
-  const problems: string[] = [];
-  if (props.table.trim() === '') problems.push('table: the id of the DataTable is empty');
-  if (props.label.trim() === '') problems.push('label: the name of the group is empty');
-  if (props.count.trim() === '') problems.push('count: the text of the live region is empty');
-  else if (!props.count.includes('{caption}'))
+  const problems = [
+    ...elementIdProblems('table', props.table),
+    ...emptyText(props, ['label', 'count']),
+  ];
+  if (props.count.trim() !== '' && !props.count.includes('{caption}'))
     problems.push('count: the text has no {caption}, so 2 FilterBars on one page read the same');
   const [first] = props.filters;
   if (first === undefined) problems.push('filters: the list has no chip');

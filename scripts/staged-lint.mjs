@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { stagedFiles } from './repo.mjs';
 
 const ESLINT = /\.(mjs|cjs|js|ts|tsx|mts)$/;
 const STYLELINT = /\.css$/;
@@ -20,16 +21,16 @@ export const planCommands = (files) => {
     .filter((item) => item.files.length > 0);
 };
 
-const stagedFiles = () => {
-  const result = spawnSync('git', ['diff', '--cached', '--name-only', '--diff-filter=ACMR', '-z'], {
-    encoding: 'utf8',
-  });
-  return result.status === 0 ? result.stdout.split('\0').filter(Boolean) : [];
-};
-
 const main = () => {
+  let staged;
+  try {
+    staged = stagedFiles(process.cwd());
+  } catch (error) {
+    console.error(`staged-lint: cannot list the staged files: ${error.message}`);
+    return 1;
+  }
   let failed = false;
-  for (const { tool, flags, files } of planCommands(stagedFiles())) {
+  for (const { tool, flags, files } of planCommands(staged)) {
     const result = spawnSync('pnpm', ['exec', tool, ...flags, ...files], { stdio: 'inherit' });
     if (result.status !== 0) failed = true;
   }

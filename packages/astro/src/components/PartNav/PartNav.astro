@@ -1,17 +1,19 @@
 ---
 import '@odere-pro/css/components/part-nav.css';
-import { partNavProblems, type PartNavProps } from '@odere-pro/core';
+import { partNavProblems, rootAttributes, type PartNavProps } from '@odere-pro/core';
 import Link from '../Link/Link.astro';
+import type { HTMLAttributes } from 'astro/types';
 
-type Props = PartNavProps;
+type Props = PartNavProps & Omit<HTMLAttributes<'nav'>, keyof PartNavProps>;
 
 const problems = partNavProblems(Astro.props);
 if (problems.length > 0) throw new Error(`PartNav: ${problems.join('; ')}`);
 
-const { label, parts } = Astro.props;
+const { label, parts, ...attributes } = Astro.props;
+const root = rootAttributes({ class: 'ui-part-nav', 'aria-label': label }, attributes);
 ---
 
-<nav class="ui-part-nav" aria-label={label}>
+<nav {...root}>
   <ol role="list">
     {
       parts.map((part) => (

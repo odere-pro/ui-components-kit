@@ -15,6 +15,11 @@ import { fileURLToPath } from 'node:url';
 
 export const STEPS = [
   { name: 'Install', command: ['make', 'dev', 'install'], where: 'checkout' },
+  {
+    name: 'Check the repository field',
+    command: ['node', 'scripts/release-check.mjs'],
+    where: 'checkout',
+  },
   { name: 'All checks', command: ['make', 'check-all'], where: 'checkout', checks: true },
   {
     name: 'Version the packages',
@@ -80,6 +85,15 @@ export function releaseNotes(root, tag) {
   const pkg = at > 0 ? packages(root).find((item) => item.name === name) : undefined;
   if (pkg === undefined || version === '') throw new Error('the tag names no package of this repo');
   return changelogOf({ ...pkg, version }) ?? `No changelog entry for ${tag}.`;
+}
+
+export function currentTags(root) {
+  const existing = new Set(
+    execFileSync('git', ['-C', root, 'tag', '--list'], { encoding: 'utf8' }).split('\n'),
+  );
+  return packages(root)
+    .map((pkg) => `${pkg.name}@${pkg.version}`)
+    .filter((tag) => existing.has(tag));
 }
 
 function headVersion(root, path) {
@@ -182,6 +196,10 @@ export async function dryRun({ root, run = runCommand, skipChecks = false, keep 
 
 async function main(args) {
   const root = process.cwd();
+  if (args.includes('--tags')) {
+    for (const tag of currentTags(root)) console.log(tag);
+    return 0;
+  }
   const notes = args.indexOf('--notes');
   if (notes !== -1) {
     try {

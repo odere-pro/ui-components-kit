@@ -1,12 +1,14 @@
 ---
 import '@odere-pro/css/components/kicker.css';
-import { emptyText, type KickerProps } from '@odere-pro/core';
+import { emptyText, rootAttributes, type KickerProps } from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
 
-type Props = KickerProps;
+type Props = KickerProps & Omit<HTMLAttributes<'p'>, keyof KickerProps>;
 
 const problems = emptyText(Astro.props, ['text']);
 if (problems.length > 0) throw new Error(`Kicker: ${problems.join('; ')}`);
-const { text } = Astro.props;
+const { text, ...attributes } = Astro.props;
+const root = rootAttributes({ class: 'ui-kicker' }, attributes);
 ---
 
-<p class="ui-kicker">{text}</p>
+<p {...root}>{text}</p>

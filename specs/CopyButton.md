@@ -12,12 +12,12 @@ Bottom line: the CopyButton is a quiet button over the code block of its slot, a
 
 - The user copies a command or a piece of code with one press.
 - A page uses it around each code block that a user can copy, for example a command in a guide.
-- The button copies the text of the first `pre` element of the slot. The behaviour `copy` removes the white space at the start and at the end.
+- The button copies the text of the first `pre` element of the slot. The behaviour `copy` removes the empty lines at the start and the white space at the end. It keeps the indent of the first line, so the lines of the code stay aligned.
 - When the copy works, the label shows the text of `done`.
 - When the browser has no copy API, or refuses the write, the label shows the text of the failed copy. That text tells the user to select the text and copy it with the keyboard.
 - The label returns to the text of `label` 1500 ms after a good copy. The delay is an option of the behaviour `copy`, not a prop.
-- Each press cancels the delay of the press before it, so each result shows for its full time. The text of `error` stays until the next press (Q-6, WCAG 2.2.1).
-- If the slot holds no `pre` element, or the script does not run, the behaviour does not bind. Then the import source shows a button that does nothing (WCAG 4.1.2). So each library renders the button with the `hidden` attribute, and the behaviour removes it when it binds (Q-9). The reset layer makes `hidden` win over the `display` of a component class.
+- Each press and each result cancels the delay of the press before it, so each result shows for its full time. The text of `error` stays until the next press (Q-6, WCAG 2.2.1).
+- If the slot holds no `pre` element, or the script does not run, the behaviour does not bind. Then the import source shows a button that does nothing (WCAG 4.1.2). So each library renders the button with the `hidden` attribute, and the behaviour removes it when it binds (Q-9). The cleanup of the behaviour hides the button again and puts the first label back. The reset layer makes `hidden` win over the `display` of a component class.
 - Keyboard: Tab moves the focus to the button. Enter or Space copies the code. The focus stays on the button after the copy.
 - Screen reader: the button name is its visible label. The label changes to the result text, so the name changes with it.
 - Screen reader: the import source has no live region. The CopyButton adds a live region, from WCAG 4.1.3 in [the accessibility principles](../docs/design/principles/accessibility.md). The CopyButton writes its own `span` element with `aria-live="polite"`. At load it holds one VisuallyHidden component with an empty `text`, so the load markup is the live `span` around one empty VisuallyHidden `span`. The behaviour writes the result text into the inner `span`. VisuallyHidden has no `aria-live` of its own.

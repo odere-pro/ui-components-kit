@@ -76,10 +76,10 @@ describe('W23-4 DocLayout renders a Frame with the document in an article', () =
 
   it('refuses an empty title and an empty name of a side slot', async () => {
     await expect(render({ ...docLayout.fixtures.default, title: '' })).rejects.toThrow(
-      /title is empty/,
+      /title: the text is empty/,
     );
     await expect(render({ ...docLayout.fixtures.default, rightLabel: ' ' })).rejects.toThrow(
-      /right slot has no name/,
+      /rightLabel: the text is empty/,
     );
   });
 });

@@ -216,6 +216,26 @@ describe('IDB-5 the page can cancel an event', () => {
   });
 });
 
+describe('M-3 a hunk that the page adds after the bind', () => {
+  it('gets its buttons, and turns the seal on again', async () => {
+    const root = mount(hunk('h1', 'accepted'));
+    const events = heard(root);
+    const stop = bindInlineDiff(root);
+    expect(seal(root).disabled).toBe(true);
+    hunkOf(root, 'h1').insertAdjacentHTML('afterend', hunk('h2'));
+    const row = part(hunkOf(root, 'h2'), '[data-ui-actions]');
+    await vi.waitFor(() => expect(row.hidden).toBe(false));
+    expect(seal(root).disabled).toBe(false);
+    part(hunkOf(root, 'h2'), '[data-value="accept"]').click();
+    expect(events).toEqual([{ type: 'accept', detail: { id: 'h2' } }]);
+    hunkOf(root, 'h2').remove();
+    stop();
+    root.insertAdjacentHTML('afterbegin', hunk('h3'));
+    await new Promise((done) => setTimeout(done, 5));
+    expect(part(hunkOf(root, 'h3'), '[data-ui-actions]').hidden).toBe(true);
+  });
+});
+
 describe('IDB-6 binding and cleanup', () => {
   it('binds each InlineDiff once and stops after the cleanup', () => {
     const root = mount(hunk('h1'));

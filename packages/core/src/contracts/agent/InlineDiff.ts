@@ -1,4 +1,5 @@
 import { defineContract, listOf, oneOf, optional, shape, string, type PropsOf } from '../schema.ts';
+import { emptyText } from '../problems.ts';
 import { diffLine } from './states.ts';
 
 export const decisions = ['accepted', 'rejected'] as const;
@@ -91,14 +92,13 @@ export const inlineDiff = defineContract({
 
 export type InlineDiffProps = PropsOf<typeof inlineDiff>;
 
+const textKeys = Object.keys(texts) as (keyof InlineDiffProps['texts'])[];
+
 export const inlineDiffProblems = (props: InlineDiffProps): string[] => {
-  const problems: string[] = [];
+  const problems = emptyText(props, ['file']);
   if (props.hunks.length === 0) problems.push('hunks: the list is empty');
   const ids = props.hunks.map((hunk) => hunk.id);
   const twice = new Set(ids.filter((id, index) => ids.indexOf(id) !== index));
   for (const id of twice) problems.push(`hunks: the id ${id} is not unique`);
-  for (const [key, text] of Object.entries(props.texts)) {
-    if (text.trim() === '') problems.push(`texts.${key}: the text is empty`);
-  }
-  return problems;
+  return [...problems, ...emptyText(props.texts, textKeys, 'texts.')];
 };

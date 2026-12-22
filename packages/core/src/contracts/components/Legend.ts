@@ -1,4 +1,5 @@
 import { defineContract, listOf, oneOf, shape, string, type PropsOf } from '../schema.ts';
+import { emptyText } from '../problems.ts';
 
 export const legendKeys = [
   's1',
@@ -52,7 +53,7 @@ export const legendProblems = (props: LegendProps): string[] => {
   const seen = new Set<string>();
   return props.items.flatMap((item, i) => {
     const label = item.label.trim();
-    if (label === '') return [`items[${i}].label: the label is empty`];
+    if (label === '') return emptyText(item, ['label'], `items[${i}].`);
     if (seen.has(label)) return [`items[${i}].label: another key has the label "${label}"`];
     seen.add(label);
     return [];

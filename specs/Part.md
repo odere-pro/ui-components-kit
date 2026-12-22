@@ -52,7 +52,7 @@ Bottom line: a Part is the upper of the 2 levels of a long page. It holds a Kick
 
 - The prop names are the names of the core contract.
 - `number` holds a string, because the author can write a value such as "2a".
-- Core refuses a `level` other than 1 or 2, an empty `id` and an empty `title` (`partProblems`).
+- Core refuses a `level` other than 1 or 2, an `id` that is empty or holds white space or `#`, and an empty `title` (`partProblems`).
 
 ## States
 

@@ -11,14 +11,10 @@ describe('W23-1 FilterBar: the rules that the props type cannot hold', () => {
 
   it('refuses an empty table, label or count', () => {
     expect(filterBarProblems({ ...base, table: ' ' })).toEqual([
-      'table: the id of the DataTable is empty',
+      'table: the id " " is not the id of an element',
     ]);
-    expect(filterBarProblems({ ...base, label: '' })).toEqual([
-      'label: the name of the group is empty',
-    ]);
-    expect(filterBarProblems({ ...base, count: '' })).toEqual([
-      'count: the text of the live region is empty',
-    ]);
+    expect(filterBarProblems({ ...base, label: '' })).toEqual(['label: the text is empty']);
+    expect(filterBarProblems({ ...base, count: '' })).toEqual(['count: the text is empty']);
   });
 
   it('refuses a count that does not name the table with {caption}', () => {

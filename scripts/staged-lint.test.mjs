@@ -1,6 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { clearGitEnv } from './git-env.mjs';
 import { planCommands } from './staged-lint.mjs';
+
+clearGitEnv();
 
 test('F-4 planCommands sends each staged file to the tool that checks it', () => {
   const plan = planCommands(['a.mjs', 'b.ts', 'c.css', 'd.md', 'e.png', 'f.json']);
@@ -25,4 +33,15 @@ test('F-17 planCommands sends staged TypeScript files to ESLint', () => {
     flags: ['--no-warn-ignored'],
     files: ['a.ts', 'b.tsx', 'c.mts'],
   });
+});
+
+test('L-19 the staged lint fails when git cannot list the staged files', () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'staged-lint-'));
+  const script = fileURLToPath(new URL('./staged-lint.mjs', import.meta.url));
+  const run = () => spawnSync(process.execPath, [script], { cwd, encoding: 'utf8' });
+  const failed = run();
+  assert.equal(failed.status, 1);
+  assert.match(failed.stderr, /staged-lint: cannot list the staged files/);
+  spawnSync('git', ['-C', cwd, 'init', '-q']);
+  assert.equal(run().status, 0);
 });

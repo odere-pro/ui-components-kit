@@ -15,8 +15,8 @@ Bottom line: a WorkSummary is one line of counts: the files read, the files chan
 - The line is a summary, not a control (owner answer, 2026-12-22, [Q-10](#questions-to-the-owner)). It is a `div` of text. Only its open button is a control.
 - The open button is one native `button` element with `type="button"`. It has the look of a quiet Button (K-1): 34 px high, the quiet fill, the chevron and a visible label from the prop `label`.
 - The button sets `aria-expanded` from the prop `open`. It has no `aria-controls`, because the contract has no prop for the id of the log.
-- The WorkSummary never changes `aria-expanded` itself. A click sends the event `summary-toggle`. The name is not `toggle`, because the native `details` element has an event `toggle` that does not bubble (owner answer, 2026-12-22). The core behaviour `summary` (`bindSummaries`) sends it, so each library sends the same event.
-- The page owns the prop `open`. It sets the prop after the event `summary-toggle`, and it opens the `ProgressLog`. A page with no handler of `summary-toggle` has a button that does nothing, so the handler is required. A page that adds a WorkSummary after the first load calls `summary.bindSummaries` on the new part.
+- The WorkSummary never changes `aria-expanded` itself. A click sends the event `summaryToggle`. The name is not `toggle`, because the native `details` element has an event `toggle` that does not bubble (owner answer, 2026-12-22). The core behaviour `summary` (`bindSummaries`) sends it, so each library sends the same event.
+- The page owns the prop `open`. It sets the prop after the event `summaryToggle`, and it opens the `ProgressLog`. A page with no handler of `summaryToggle` has a button that does nothing, so the handler is required. A page that adds a WorkSummary after the first load calls `summary.bindSummaries` on the new part.
 - The name of the button is its visible label, so the name holds the visible text (WCAG 2.5.3).
 - Each item is one `span` that holds the text of one count. The items show in the order of A-1: files read, files changed, commands, then the run time.
 - A space joins the items, and a space comes before the button, so the text reads with a space between each 2 parts (WCAG 1.3.1).
@@ -24,7 +24,7 @@ Bottom line: a WorkSummary is one line of counts: the files read, the files chan
 - The run time shows the text of the prop `duration`. The page formats it.
 - A chevron icon at 16 px in the button shows if the log is open (M-1, M-2).
 - The WorkSummary writes no `style` attribute and no inline event handler.
-- Keyboard: the Tab key moves to the button. The Enter key and the Space key activate it. These are the native keys of `button`.
+- Keyboard: the Tab key moves to the button. The Enter key and the Space key activate it. These are the native keys of `button`. A held Enter or Space does not send `summaryToggle` again.
 - Screen reader: it reads the items as text, then the button: its label, the role "button" and its expanded state.
 - The WorkSummary holds no fixed text. Each text comes from a prop.
 
@@ -60,9 +60,9 @@ Bottom line: a WorkSummary is one line of counts: the files read, the files chan
 
 | Event | Payload | When |
 |---|---|---|
-| `summary-toggle` | `{ open: boolean }`: the opposite of the prop `open` | The user activates the button |
+| `summaryToggle` | `{ open: boolean }`: the opposite of the prop `open` | The user activates the button |
 
-Astro: a DOM `CustomEvent` that bubbles. Svelte: a callback prop `on<event>`. React: a callback prop `on<Event>`. For `summary-toggle`, the callback props are `onsummarytoggle` (Svelte) and `onSummaryToggle` (React).
+Each event is a DOM `CustomEvent`. Svelte and React also have a callback prop for it. See [Events](README.md#events).
 
 - The props follow the contract of `packages/core`. The contract wins. `workSummaryProblems` refuses an empty `label`.
 - The contract has no prop for the id of the `ProgressLog`. So the button has no `aria-controls`.

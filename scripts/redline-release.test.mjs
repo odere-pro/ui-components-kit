@@ -10,6 +10,7 @@ import { clearGitEnv } from './git-env.mjs';
 
 clearGitEnv();
 
+const command = (text) => text.replaceAll('_', ' ');
 const publish = ['npm', 'publish'].join(' ');
 const pnpmPublish = ['pnpm', 'publish'].join(' ');
 const tagPush = ['git', 'push', '--tags'].join(' ');
@@ -24,7 +25,7 @@ test('P0-1b RL-4 findCommands finds publish commands and tag pushes', () => {
     'yarn npm ' + 'publish',
     tagPush,
     originPush,
-    'git push --follow-' + 'tags',
+    command('git_push_--follow-tags'),
   ].join('\n');
   assert.deepEqual(findCommands(text), [2, 3, 4, 5, 6, 7, 8]);
 });
@@ -82,4 +83,117 @@ test('P0-1b RL-4 scanRepo allows a manual workflow and exempts docs', () => {
     'docs/guide.md': publish,
   });
   assert.deepEqual(scanRepo(root), []);
+});
+
+const missedOf = (texts) => texts.filter((text) => findCommands(command(text)).length === 0);
+const blockedOf = (texts) => texts.filter((text) => findCommands(command(text)).length > 0);
+
+test('H-6 RL-4 findCommands finds a publish with flags between the words', () => {
+  const missed = missedOf([
+    'pnpm_-r_publish',
+    'pnpm_--filter_@odere-pro/core_publish',
+    'pnpm_--filter=@odere-pro/core_publish_--access_public',
+    'pnpm_-C_packages/core_publish',
+    'pnpm_recursive_publish',
+    'npm_-w_@odere-pro/core_publish',
+    'npm_publ',
+    'npx_-y_npm@latest_publish',
+    '/usr/local/bin/npm_publish',
+    'yarn_publish',
+    'yarn_workspace_@odere-pro/core_publish',
+    'bun_publish',
+    'pnpm_exec_changeset_publish',
+    'npx_@changesets/cli@2_publish',
+    'npm_"publish"',
+    'cd_packages/core&&npm_publish;ls',
+    'bash_-c_"cd_core_&&_npm_publish"',
+    'x=$(npm_publish)',
+    '"release":_"pnpm_-r_publish"',
+    '\t@npm_publish',
+    'npm_>_log.txt_publish',
+  ]);
+  assert.deepEqual(missed, []);
+});
+
+test('H-6 RL-4 findCommands finds each form of a tag push', () => {
+  const missed = missedOf([
+    'git_push_origin_@odere-pro/core@0.1.0',
+    'git_push_origin_"@odere-pro/core@$VERSION"',
+    'git_push_-u_origin_v1.0.0',
+    'git_push_origin_main_v1.0.0',
+    'git_push_origin_tag_next',
+    'git_push_origin_refs/tags/next',
+    'git_push_origin_HEAD:refs/tags/next',
+    'git_push_origin_+refs/tags/*:refs/tags/*',
+    'git_push_origin_"$tag"',
+    'git_push_origin_"$(git_describe_--tags)"',
+    'git_push_origin_`git_tag_--points-at_HEAD`',
+    'git_push_--mirror',
+    'git_push_origin_main_--tags',
+    'git_-C_._push_--tags',
+    'git_-c_user.name="a_b"_push_--tags',
+    'git_--git-dir_.git_push_--tags',
+    'git_-c_push.followTags=true_push',
+    'git_push_2>&1_origin_v1.0.0',
+  ]);
+  assert.deepEqual(missed, []);
+});
+
+test('H-6 RL-4 findCommands finds a release or a tag made through gh', () => {
+  const missed = missedOf([
+    'gh_release_create_v1.0.0',
+    'gh_release_-R_odere-pro/design-library_create_v1.0.0',
+    'gh_release_new_v1.0.0',
+    'gh_workflow_run_release.yml_-f_dry-run=false',
+    'gh_workflow_run_-f_dry-run=false_.github/workflows/release.yml',
+    'gh_workflow_run_Release',
+    'gh_workflow_run_123456',
+    'gh_api_repos/o/r/git/refs_-f_ref=refs/tags/v1_-f_sha=abc',
+    'gh_api_-XPOST_/repos/o/r/git/refs_--input_body.json',
+    'gh_api_--method=POST_repos/o/r/git/tags_-f_tag=v1',
+    'gh_api_repos/o/r/releases_-f_tag_name=v1',
+    'gh_api_repos/o/r/actions/workflows/release.yml/dispatches_-f_ref=main',
+    "gh_api_graphql_-f_query='mutation_{_createRelease(input:_{})_{_id_}_}'",
+  ]);
+  assert.deepEqual(missed, []);
+});
+
+test('H-6 RL-4 findCommands reads a continued line and reports its first line', () => {
+  assert.deepEqual(findCommands(command('ls\npnpm_\\\n__--filter_core_\\\n__publish\nls')), [2]);
+  assert.deepEqual(findCommands(command('git_push_\\\r\n__origin_\\\r\n__v1.0.0')), [1]);
+});
+
+test('H-6 RL-4 findCommands passes a branch push and a command that releases nothing', () => {
+  const blocked = blockedOf([
+    'git_push',
+    'git_push_-u_origin_claude/fix-redlines-a2b68e',
+    'git_push_origin_HEAD:main_&&_git_describe_--tags',
+    'git_push_origin_HEAD:refs/heads/v2-layouts',
+    'git_push_origin_v2-layouts',
+    'git_push_origin_"$(git_branch_--show-current)"',
+    'git_push_--force-with-lease_origin_main_2>&1_|_tail_-2',
+    'git_-C_._push_git@10.0.0.1:o/r.git_main',
+    'git_fetch_--tags',
+    'git_tag_--list',
+    'git_stash_push_-m_v1.0.0',
+    'git_log_--grep_push_--tags',
+    'npm_install',
+    'npm_help_publish',
+    'pnpm_run_build_publish',
+    'pnpm_exec_changeset_version',
+    'claude_plugin_eval_out_--no-publish',
+    'gh_release_view_v1.0.0',
+    'gh_workflow_run_ci.yml_--ref_release',
+    'gh_workflow_view_release.yml',
+    'gh_api_repos/o/r/git/refs/tags',
+    'gh_api_repos/o/r/releases',
+    'gh_api_repos/o/r/git/refs_-f_ref=refs/heads/x_-f_sha=abc',
+    'gh_api_repos/o/r/actions/workflows/ci.yml/dispatches_-f_ref=main',
+    'gh_pr_create_--title_"Fix_the_release_guard"',
+  ]);
+  assert.deepEqual(blocked, []);
+});
+
+test('H-6 RL-4 the release workflow and the scripts of this repo pass the scan', () => {
+  assert.deepEqual(scanRepo(fileURLToPath(new URL('..', import.meta.url))), []);
 });

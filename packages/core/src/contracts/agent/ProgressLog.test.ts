@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fits } from '../index.ts';
-import { progressLog } from './ProgressLog.ts';
+import { progressLog, progressLogProblems } from './ProgressLog.ts';
 import { agentStates, stateLabels } from './states.ts';
 
 describe('W24-5 ProgressLog contract gives each row its words', () => {
@@ -33,5 +33,30 @@ describe('W24-5 ProgressLog contract gives each row its words', () => {
       Object.entries(progressLog.fixtures.default).filter(([key]) => key !== 'stateLabels'),
     );
     expect(fits(progressLog.props, rest)).toContain('props.stateLabels: missing');
+  });
+});
+
+describe('L-4 the ProgressLog refuses props that it cannot show', () => {
+  const base = progressLog.fixtures.default;
+
+  it('finds no problem in a fixture', () => {
+    for (const fixture of Object.values(progressLog.fixtures)) {
+      expect(progressLogProblems(fixture)).toEqual([]);
+    }
+  });
+
+  it('refuses an empty label, state word and call label', () => {
+    expect(
+      progressLogProblems({
+        ...base,
+        label: '',
+        stateLabels: { ...base.stateLabels, 'waiting-for-input': ' ' },
+        callLabels: { input: 'Input', output: '' },
+      }),
+    ).toEqual([
+      'label: the text is empty',
+      'stateLabels.waiting-for-input: the text is empty',
+      'callLabels.output: the text is empty',
+    ]);
   });
 });

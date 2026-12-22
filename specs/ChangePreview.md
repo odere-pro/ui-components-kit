@@ -89,7 +89,7 @@ After a decision ([Q-3](#questions-to-the-owner) option A):
 | `apply` | None | The user chooses Apply. The event can be cancelled |
 | `discard` | None | The user chooses Discard. The event can be cancelled |
 
-Astro: a DOM `CustomEvent` that bubbles. Svelte: a callback prop `on<event>`. React: a callback prop `on<Event>`.
+Each event is a DOM `CustomEvent`. Svelte and React also have a callback prop for it. See [Events](README.md#events).
 
 ## States
 

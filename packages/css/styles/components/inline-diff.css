@@ -1,5 +1,7 @@
 @layer reset, tokens, base, components;
 
+@import url('../shared/diff-lines.css');
+
 @layer components {
   .ui-inline-diff {
     position: relative;
@@ -30,39 +32,6 @@
     outline-offset: var(--ui-focus-offset);
   }
 
-  .ui-inline-diff > [data-ui-hunk] > ol {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .ui-inline-diff > [data-ui-hunk] > ol > li {
-    display: grid;
-    grid-template-columns: var(--ui-space-3) minmax(0, 1fr);
-    column-gap: var(--ui-space-2);
-    padding-inline: var(--ui-space-3);
-    font-family: var(--ui-font-mono);
-    font-size: var(--ui-type-code-size);
-    font-weight: var(--ui-type-code-weight);
-    line-height: var(--ui-type-code-line-height);
-    letter-spacing: var(--ui-type-code-letter-spacing);
-  }
-
-  .ui-inline-diff > [data-ui-hunk] > ol > li[data-change='added'],
-  .ui-inline-diff > [data-ui-hunk] > ol > li[data-change='removed'] {
-    background: var(--ui-color-fill-quiet);
-  }
-
-  .ui-inline-diff > [data-ui-hunk] > ol > li > code {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-
-  .ui-inline-diff > [data-ui-hunk] > ol > li[data-change='removed'] > code {
-    text-decoration-line: line-through;
-  }
-
   .ui-inline-diff > [data-ui-hunk] > div,
   .ui-inline-diff [data-ui-actions]:not([hidden]),
   .ui-inline-diff [data-ui-pending]:not([hidden]),
@@ -83,5 +52,17 @@
     font-weight: var(--ui-type-small-weight);
     line-height: var(--ui-type-small-line-height);
     letter-spacing: var(--ui-type-small-letter-spacing);
+  }
+
+  [data-mode='print'] .ui-inline-diff [data-ui-actions]:not([hidden]),
+  [data-mode='print'] .ui-inline-diff > [data-ui-hunk]:not([data-decision]) > div {
+    display: none;
+  }
+
+  @media print {
+    .ui-inline-diff [data-ui-actions]:not([hidden]),
+    .ui-inline-diff > [data-ui-hunk]:not([data-decision]) > div {
+      display: none;
+    }
   }
 }

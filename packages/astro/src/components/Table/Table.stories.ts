@@ -70,6 +70,7 @@ export const Default = {
 };
 
 export const Long = {
+  tags: ['visual-narrow'],
   args: fixtures.long,
   play: async (play: Play) => {
     await look(play);
@@ -84,6 +85,7 @@ export const Long = {
 };
 
 export const Wide = {
+  tags: ['visual-narrow', 'visual-print'],
   args: {
     caption: 'Codes of each order',
     head: ['Order', 'First code', 'Second code', 'Third code'],

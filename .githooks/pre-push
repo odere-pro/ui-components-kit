@@ -1,4 +1,12 @@
 #!/bin/sh
 set -e
+while read -r local_ref local_sha remote_ref remote_sha || [ -n "$local_ref" ]; do
+  case "$local_ref $remote_ref" in
+    refs/tags/* | *' refs/tags/'*)
+      echo 'pre-push: RL-4: a tag push starts from the release workflow only, and the owner starts it' >&2
+      exit 1
+      ;;
+  esac
+done
 unset $(git rev-parse --local-env-vars)
 make --no-print-directory check

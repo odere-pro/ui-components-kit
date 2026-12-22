@@ -1,5 +1,6 @@
 export * from './schema.ts';
 export * from './coverage.ts';
+export * from './attributes.ts';
 export * from './ids.ts';
 export * from './problems.ts';
 export * from './plain-components.ts';

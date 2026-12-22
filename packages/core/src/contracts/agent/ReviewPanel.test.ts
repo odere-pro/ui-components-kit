@@ -54,6 +54,18 @@ describe('RP-PROBLEMS the ReviewPanel refuses props that it cannot show', () => 
     expect(reviewPanelProblems(props)).toEqual(['currentFile: src/other.ts is not in files']);
   });
 
+  it('L-3 refuses an empty file name and a count that is not a whole number of 0 or more', () => {
+    const files = [
+      { file: 'src/report.ts', added: 4, removed: 1 },
+      { file: ' ', added: -1, removed: Number.NaN },
+    ];
+    expect(reviewPanelProblems({ ...base, files })).toEqual([
+      'files[1].file: the text is empty',
+      'files[1].added: the count is not a whole number of 0 or more',
+      'files[1].removed: the count is not a whole number of 0 or more',
+    ]);
+  });
+
   it('reports each file name that shows more than once', () => {
     const file = { file: 'src/report.ts', added: 1, removed: 1 };
     expect(reviewPanelProblems({ ...base, files: [file, file, file] })).toEqual([

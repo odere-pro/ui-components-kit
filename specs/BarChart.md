@@ -80,7 +80,7 @@ Bottom line: a BarChart shows the budget of each step against one target, with a
 - The core contract renames the Legend key `done` to `measured` and adds the key `context`. The BarChart drops `s1` (owner answer, 2026-12-22).
 - Core checks the props before it computes the chart (`barChartProblems`). These are rules of behaviour, not look values:
   - `steps` is an empty array: core draws no chart, and the build stops with an error that names the prop `steps`.
-  - A value in `steps`, `target` or `measured` is negative: the build stops with an error.
+  - A value in `steps`, `target` or `measured` is negative or is not a finite number: the build stops with an error.
   - `title` or the label of a step is empty: the build stops with an error.
   - `target` and each value are 0: core uses a scale of 1 unit, from 0 to 1.
 

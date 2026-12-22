@@ -16,13 +16,21 @@ describe('W22-B4 BarChart problems', () => {
     expect(
       barChartProblems({ ...bar, title: ' ', target: -1, steps: [{ label: '', value: -2 }] }),
     ).toEqual([
-      'title: the title is empty',
+      'title: the text is empty',
       'target: the value is negative',
-      'steps[0].label: the label is empty',
+      'steps[0].label: the text is empty',
       'steps[0].value: the value is negative',
     ]);
     expect(barChartProblems({ ...bar, measured: -0.5 })).toEqual([
       'measured: the value is negative',
+    ]);
+  });
+
+  it('L-3 refuses a number that is not finite', () => {
+    const steps = [{ label: 'Fetch', value: Number.NaN }];
+    expect(barChartProblems({ ...bar, target: Number.POSITIVE_INFINITY, steps })).toEqual([
+      'target: Infinity is not a finite number',
+      'steps[0].value: NaN is not a finite number',
     ]);
   });
 });
@@ -46,8 +54,8 @@ describe('W22-B5 BulletChart problems and the marked row', () => {
         rows: [{ label: ' ', value: -1, target: -2, unit: 'KB' }],
       }),
     ).toEqual([
-      'title: the title is empty',
-      'rows[0].label: the label is empty',
+      'title: the text is empty',
+      'rows[0].label: the text is empty',
       'rows[0].value: the value is negative',
       'rows[0].target: the value is negative',
     ]);
@@ -59,6 +67,16 @@ describe('W22-B5 BulletChart problems and the marked row', () => {
     ).toEqual(['marked: no row has the index 0.5']);
     expect(bulletChartProblems({ ...bullet, marked: 0 })).toEqual([
       'texts.marked: the marked row needs its text',
+    ]);
+  });
+
+  it('L-3 refuses a number that is not finite', () => {
+    const rows = [
+      { label: 'Weight', value: Number.NaN, target: Number.POSITIVE_INFINITY, unit: 'KB' },
+    ];
+    expect(bulletChartProblems({ ...bullet, rows })).toEqual([
+      'rows[0].value: NaN is not a finite number',
+      'rows[0].target: Infinity is not a finite number',
     ]);
   });
 });

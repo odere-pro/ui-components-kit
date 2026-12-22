@@ -70,7 +70,9 @@ describe('W23-3 Part renders a native section with a head and the slot', () => {
 
   it('refuses a level other than 1 or 2, an empty id and an empty title', async () => {
     await expect(render({ ...part.fixtures.default, level: 3 })).rejects.toThrow(/h1 or an h2/);
-    await expect(render({ ...part.fixtures.default, id: '' })).rejects.toThrow(/link target/);
+    await expect(render({ ...part.fixtures.default, id: '' })).rejects.toThrow(
+      /id: the id "" is not/,
+    );
     await expect(render({ ...part.fixtures.default, title: ' ' })).rejects.toThrow(/title/);
   });
 });

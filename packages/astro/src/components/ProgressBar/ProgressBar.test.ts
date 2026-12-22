@@ -57,7 +57,9 @@ describe('W22-3 ProgressBar renders a native progress with a visible label', () 
     await expect(render({ value: Number.NaN, label: 'Read', text: '1' })).rejects.toThrow(
       /value: NaN/,
     );
-    await expect(render({ value: 1, label: '', text: '1' })).rejects.toThrow(/label is empty/);
+    await expect(render({ value: 1, label: '', text: '1' })).rejects.toThrow(
+      /label: the text is empty/,
+    );
   });
 });
 

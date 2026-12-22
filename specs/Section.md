@@ -40,7 +40,7 @@ Bottom line: a Section is the lower of the 2 levels of a long page. It sits insi
 | `level` | `2` or `3` | `2` | The level of the title. The page sets `3` in a DocLayout, under a Part title of level 2. Owner answer to [Part](Part.md) Q-8: option A |
 
 - The prop names are the names of the core contract.
-- Core refuses a `level` other than 2 or 3, an empty `id` and an empty `title` (`sectionProblems`).
+- Core refuses a `level` other than 2 or 3, an `id` that is empty or holds white space or `#`, and an empty `title` (`sectionProblems`).
 - The Section has no `variant` and no `tone`. It has one look.
 
 ## States

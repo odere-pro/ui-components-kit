@@ -29,8 +29,13 @@ test('W21-1 each style file starts with the layer statement', () => {
 });
 
 test('W21-1 each rule of a component file sits in the components layer', () => {
-  for (const file of walk(join(styles, 'components'))) {
-    const body = text(file).split('\n').slice(1).join('\n').trim();
+  for (const file of ['components', 'shared'].flatMap((dir) => walk(join(styles, dir)))) {
+    const body = text(file)
+      .split('\n')
+      .slice(1)
+      .filter((line) => !line.startsWith('@import '))
+      .join('\n')
+      .trim();
     assert.match(body, /^@layer components \{[\s\S]*\}$/, relative(root, file));
   }
 });

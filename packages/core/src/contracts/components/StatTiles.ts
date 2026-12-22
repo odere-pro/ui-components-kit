@@ -1,4 +1,5 @@
 import { defineContract, listOf, shape, string, type PropsOf } from '../schema.ts';
+import { emptyText } from '../problems.ts';
 
 export const statTiles = defineContract({
   name: 'StatTiles',
@@ -37,8 +38,6 @@ export const statTiles = defineContract({
 export type StatTilesProps = PropsOf<typeof statTiles>;
 
 export const statTilesProblems = (props: StatTilesProps): string[] =>
-  props.tiles.flatMap((tile, index) =>
-    (['name', 'value', 'detail', 'base'] as const)
-      .filter((field) => tile[field].trim() === '')
-      .map((field) => `tile ${index + 1}: the ${field} is empty`),
+  props.tiles.flatMap((tile, i) =>
+    emptyText(tile, ['name', 'value', 'detail', 'base'], `tiles[${i}].`),
   );

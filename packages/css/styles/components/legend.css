@@ -32,6 +32,7 @@
     block-size: var(--ui-space-3);
     margin-block-start: calc((var(--ui-type-small-line-height) - var(--ui-space-3)) / 2);
     forced-color-adjust: none;
+    print-color-adjust: exact;
   }
 
   .ui-legend > li > [data-key='s1'] {

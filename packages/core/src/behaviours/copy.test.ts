@@ -43,7 +43,7 @@ describe('W21-11 copy', () => {
     expect(parts(bare).button.hidden).toBe(true);
   });
 
-  it('copies the trimmed text, says so in the label and the live region, then resets both', async () => {
+  it('L-7 keeps the indent of the first line, says so in the label and the live region, then resets both', async () => {
     vi.useFakeTimers();
     const root = setup();
     const { button, label, live } = parts(root);
@@ -51,7 +51,7 @@ describe('W21-11 copy', () => {
     bindCopy(root, writer(written), { resetMs: 50, frame });
     button.click();
     await flush();
-    expect(written).toEqual(['npm run build']);
+    expect(written).toEqual(['  npm run build']);
     expect(label.textContent).toBe('Copied');
     expect(button.dataset.state).toBe('done');
     expect(live.textContent).toBe('');
@@ -137,11 +137,74 @@ describe('W21-11 copy', () => {
     button.click();
     await flush();
     stop();
+    expect(button.hidden).toBe(true);
+    expect(label.textContent).toBe('Copy');
+    label.textContent = 'Other';
     vi.advanceTimersByTime(50);
-    expect(label.textContent).toBe('Copied');
+    expect(label.textContent).toBe('Other');
     button.click();
     await flush();
     expect(written).toHaveLength(1);
+  });
+
+  it('L-7 removes the empty lines around the code, and no indent', async () => {
+    const root = setup();
+    (root.querySelector('pre') as HTMLElement).textContent =
+      '\n \n    if (a) {\n      b\n    }\n\n';
+    const written: string[] = [];
+    bindCopy(root, writer(written), { frame });
+    parts(root).button.click();
+    await flush();
+    expect(written).toEqual(['    if (a) {\n      b\n    }']);
+  });
+
+  it('M-6 keeps the error text when an older good copy ends its delay', async () => {
+    vi.useFakeTimers();
+    const root = setup();
+    const { button, label } = parts(root);
+    const ends: Array<[() => void, (reason: Error) => void]> = [];
+    const slow: TextWriter = {
+      writeText: () => new Promise<void>((done, fail) => ends.push([done, fail])),
+    };
+    bindCopy(root, slow, { resetMs: 50, frame });
+    button.click();
+    button.click();
+    ends[0]?.[0]();
+    await flush();
+    ends[1]?.[1](new Error('denied'));
+    await flush();
+    vi.advanceTimersByTime(1000);
+    expect(label.textContent).toBe('Error: Select the text');
+  });
+
+  it('M-19 shows the result for 1500 ms when no option sets the delay', async () => {
+    vi.useFakeTimers();
+    const root = setup();
+    const { button, label } = parts(root);
+    bindCopy(root, writer([]), { frame });
+    button.click();
+    await flush();
+    vi.advanceTimersByTime(1499);
+    expect(label.textContent).toBe('Copied');
+    vi.advanceTimersByTime(1);
+    expect(label.textContent).toBe('Copy');
+  });
+
+  it('M-19 says no late message after the cleanup or the reset', async () => {
+    vi.useFakeTimers();
+    const root = setup();
+    const { button, live } = parts(root);
+    const stop = bindCopy(root, writer([]), { resetMs: 50, frame });
+    button.click();
+    await flush();
+    vi.advanceTimersByTime(50);
+    nextFrame();
+    expect(live.textContent).toBe('');
+    button.click();
+    await flush();
+    stop();
+    nextFrame();
+    expect(live.textContent).toBe('');
   });
 
   it('binds each copy root under a node, and one cleanup stops them all', async () => {
@@ -156,7 +219,7 @@ describe('W21-11 copy', () => {
     stop();
     parts(first).button.click();
     await flush();
-    expect(written).toEqual(['npm run build']);
+    expect(written).toEqual(['  npm run build']);
   });
 
   it('binds a root once, and binds it again after the cleanup', async () => {

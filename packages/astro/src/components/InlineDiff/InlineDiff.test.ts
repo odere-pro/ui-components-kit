@@ -43,6 +43,25 @@ describe('W24-ID-1 InlineDiff renders the lines of each hunk', () => {
   });
 });
 
+describe('M-5 InlineDiff takes a hunk header as the id of a hunk', () => {
+  it('points each button at the lines and the word, and keeps the id for the events', async () => {
+    const hunks = [
+      { ...fixtures.decided?.hunks[0], id: '@@ -1,4 +1,6 @@' },
+      { ...fixtures.default.hunks[0], id: '@@ -9,2 +11,3 @@ total' },
+    ];
+    const html = await render({ ...fixtures.default, hunks });
+    const ids = all(html, /<[^>]+\sid="[^"]*"[^>]*>/g).map((tag) => idOf(tag, 'id') ?? '');
+    expect(new Set(ids).size).toBe(4);
+    for (const id of ids) expect(id).toMatch(/^[\w-]+$/);
+    const refs = all(html, /aria-describedby="[^"]*"/g).flatMap((ref) =>
+      ref.replace(/^[^"]*"|"$/g, '').split(' '),
+    );
+    expect(refs).toHaveLength(8);
+    expect(ids).toEqual(expect.arrayContaining(refs));
+    expect(html).toContain('data-id="@@ -1,4 +1,6 @@"');
+  });
+});
+
 describe('W24-ID-2 InlineDiff renders the buttons of each hunk', () => {
   it('writes quiet native buttons that point to the lines of their hunk', async () => {
     const html = await render(fixtures.default);

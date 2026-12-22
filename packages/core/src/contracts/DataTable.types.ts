@@ -1,6 +1,7 @@
 import { csvProblems, parseCsv } from '../behaviours/csv-table.ts';
 import { filterValues } from '../behaviours/filters.ts';
 import { listOf, mapOf, oneOf, optional, string, type Infer, type Shape } from './schema.ts';
+import { elementIdProblems, emptyText } from './problems.ts';
 import { tones } from './Badge.types.ts';
 
 export const dataTableProps = {
@@ -14,10 +15,8 @@ export const dataTableProps = {
 export type DataTableProps = Infer<typeof dataTableProps>;
 
 export const dataTableProblems = (props: DataTableProps): string[] => {
-  const problems: string[] = [];
-  if ((props.caption ?? '').trim() === '') problems.push('caption: the caption is empty');
-  if (props.id !== undefined && props.id.trim() === '')
-    problems.push('id: the id is empty; leave it out for no id');
+  const problems = emptyText({ caption: props.caption ?? '' }, ['caption']);
+  if (props.id !== undefined) problems.push(...elementIdProblems('id', props.id));
   for (const problem of csvProblems(props.csv ?? '')) problems.push(`csv: ${problem}`);
   return problems;
 };

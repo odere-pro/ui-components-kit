@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fits, partId, table, tableProblems } from './index.ts';
 
 describe('W22-1 Table: a required caption and the rules of its rows', () => {
@@ -25,7 +25,7 @@ describe('W22-1 Table: a required caption and the rules of its rows', () => {
 
   it('refuses an empty caption and an empty header row', () => {
     expect(tableProblems({ caption: ' ', head: [], rows: [] })).toEqual([
-      'caption: the caption is empty',
+      'caption: the text is empty',
       'head: the header row has no cell',
     ]);
   });
@@ -67,13 +67,22 @@ describe('W22-1 partId gives a different id to each part on a page (Table Q-13)'
     expect(new Set(ids).size).toBe(50);
   });
 
+  it('M-4 gives the same ids in the same order in each build', async () => {
+    const build = async () => {
+      vi.resetModules();
+      const ids = await import('./ids.ts');
+      return [ids.partId('table', 'caption'), ids.partId('task-card', 'heading')];
+    };
+    expect(await build()).toEqual(await build());
+  });
+
   it('W22-1 takes an id for the table element and refuses an empty id', () => {
     expect(Object.keys(table.props)).toContain('id');
     expect(table.props.id.optional).toBe(true);
     const fixture = table.fixtures.default ?? { caption: '', head: [], rows: [] };
     expect(tableProblems({ ...fixture, id: 'days' })).toEqual([]);
     expect(tableProblems({ ...fixture, id: ' ' })).toEqual([
-      'id: the id is empty; leave it out for no id',
+      'id: the id " " is not the id of an element',
     ]);
   });
 });

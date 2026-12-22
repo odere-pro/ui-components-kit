@@ -77,6 +77,7 @@ export const NoKicker = {
 };
 
 export const Long = {
+  tags: ['visual-narrow'],
   args: { ...fixtures.long, slots },
   play: async (play: Play) => {
     const { root, title } = await page(play);
@@ -114,6 +115,7 @@ export const Word = {
 };
 
 export const WithParts = {
+  tags: ['visual-narrow'],
   args: {
     ...fixtures.default,
     slots: { left, right, default: { component: DocParts, props: { paragraphs } } },

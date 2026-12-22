@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { bindProgress, clampValue, fillTemplate, percentRead, watchProgress } from './progress.ts';
 
 describe('C-1 progress', () => {
@@ -49,6 +49,37 @@ describe('C-1 progress', () => {
     bar.value = 0;
     window.dispatchEvent(new Event('resize'));
     expect(bar.value).toBe(0);
+  });
+
+  it('M-19 paints 2 bars of 1 page with the part of the page that the reader passed', async () => {
+    document.body.innerHTML =
+      '<div data-ui-progress><progress max="100"></progress></div>'.repeat(2) +
+      '<div data-ui-progress><progress max="8"></progress></div>';
+    const values = () => [...document.querySelectorAll('progress')].map((bar) => bar.value);
+    const win = Object.create(window, {
+      scrollY: { value: 0, writable: true },
+      innerHeight: { value: 1000 },
+      document: { value: { documentElement: { scrollHeight: 3000 } } },
+      addEventListener: { value: window.addEventListener.bind(window) },
+      removeEventListener: { value: window.removeEventListener.bind(window) },
+      requestAnimationFrame: { value: window.requestAnimationFrame.bind(window) },
+      cancelAnimationFrame: { value: window.cancelAnimationFrame.bind(window) },
+    }) as Window & { scrollY: number };
+    const stop = watchProgress(document, win);
+    expect(values()).toEqual([0, 0, 0]);
+    win.scrollY = 500;
+    window.dispatchEvent(new Event('scroll'));
+    await vi.waitFor(() => expect(values()).toEqual([25, 25, 2]));
+    win.scrollY = 2000;
+    window.dispatchEvent(new Event('resize'));
+    expect(values()).toEqual([100, 100, 8]);
+    stop();
+  });
+
+  it('M-19 paints the bar when the scope is the ProgressBar itself', () => {
+    document.body.innerHTML = '<div data-ui-progress><progress max="100"></progress></div>';
+    watchProgress(document.body.firstElementChild as HTMLElement, window)();
+    expect(document.querySelector('progress')?.value).toBe(100);
   });
 
   it('C-42 runs no queued frame after cleanup', async () => {

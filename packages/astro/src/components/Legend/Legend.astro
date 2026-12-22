@@ -1,16 +1,18 @@
 ---
 import '@odere-pro/css/components/legend.css';
-import { legendProblems, type LegendProps } from '@odere-pro/core';
+import { legendProblems, rootAttributes, type LegendProps } from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
 
-type Props = LegendProps;
+type Props = LegendProps & Omit<HTMLAttributes<'ul'>, keyof LegendProps>;
 
 const problems = legendProblems(Astro.props);
 if (problems.length > 0) throw new Error(`Legend: ${problems.join('; ')}`);
 
-const { items } = Astro.props;
+const { items, ...attributes } = Astro.props;
+const root = rootAttributes({ class: 'ui-legend', role: 'list' }, attributes);
 ---
 
-<ul class="ui-legend" role="list">
+<ul {...root}>
   {
     items.map((item) => (
       <li><span data-key={item.key} aria-hidden="true" /><span>{item.label}</span></li>
