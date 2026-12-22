@@ -13,7 +13,7 @@ const { visit, name } = Astro.params;
 const other = visit === 'first' ? 'second' : 'first';
 const tables = name === 'FilterBar' ? pairOf('DataTable') : [];
 const sections = name === 'Toc' ? ['first', 'second'] : [];
-const parts = name === 'Toc' || name === 'PartNav' ? ['start', 'use'] : [];
+const parts = ['PartNav', 'ProgressBar', 'Toc'].includes(name) ? ['start', 'use'] : [];
 ---
 
 <html lang="en">

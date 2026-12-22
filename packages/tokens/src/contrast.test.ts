@@ -18,46 +18,7 @@ import {
   type Pair,
   type Resolve,
 } from './contrast.ts';
-
-type Row = readonly [name: string, fg: string, bg: string, ratio: number, need: number];
-
-const c5: readonly Row[] = [
-  ['light: text on page', '#0D0D0D', '#F5F4F0', 17.66, 4.5],
-  ['light: text on surface', '#0D0D0D', '#ECEBE7', 16.29, 4.5],
-  ['light: muted on page', '#5C5C5A', '#F5F4F0', 6.09, 4.5],
-  ['light: muted on surface', '#5C5C5A', '#ECEBE7', 5.62, 4.5],
-  ['light: subtle edge on page', '#868583', '#F5F4F0', 3.35, 3],
-  ['light: on-seal on seal', '#FFFFFF', '#BD4D00', 4.97, 4.5],
-  ['light: seal on page', '#BD4D00', '#F5F4F0', 4.52, 3],
-  ['light: seal on surface', '#BD4D00', '#ECEBE7', 4.17, 3],
-  ['light: text on B1 on page', '#0D0D0D', '#E5E4E0', 15.28, 4.5],
-  ['light: text on B1 on surface', '#0D0D0D', '#DCDBD8', 14.04, 4.5],
-  ['light: muted icon on B1 on surface', '#5C5C5A', '#DCDBD8', 4.84, 3],
-  ['light: title on mesh-spot', '#0D0D0D', '#D3C5B8', 11.52, 4.5],
-  ['light: lead on mesh-spot', '#5C5C5A', '#D3C5B8', 3.97, 3],
-  ['light: text on side', '#0D0D0D', '#ECEBE7', 16.29, 4.5],
-  ['light: muted on side', '#5C5C5A', '#ECEBE7', 5.62, 4.5],
-  ['light: subtle edge on side', '#868583', '#ECEBE7', 3.09, 3],
-  ['light: seal on side', '#BD4D00', '#ECEBE7', 4.17, 3],
-  ['dark: text on page', '#F5F5F5', '#171717', 16.44, 4.5],
-  ['dark: text on surface', '#F5F5F5', '#1F1F1F', 15.12, 4.5],
-  ['dark: text on side', '#F5F5F5', '#111111', 17.32, 4.5],
-  ['dark: muted on page', '#8F8F8F', '#171717', 5.54, 4.5],
-  ['dark: muted on surface', '#8F8F8F', '#1F1F1F', 5.1, 4.5],
-  ['dark: on-seal on seal', '#0D0D0D', '#D96629', 5.44, 4.5],
-  ['dark: seal on page', '#D96629', '#171717', 5.02, 3],
-  ['dark: seal on surface', '#D96629', '#1F1F1F', 4.62, 3],
-  ['dark: text on B1 on page', '#F5F5F5', '#272727', 13.7, 4.5],
-  ['dark: text on B1 on surface', '#F5F5F5', '#2E2E2E', 12.46, 4.5],
-  ['dark: muted icon on B1 on surface', '#8F8F8F', '#2E2E2E', 4.2, 3],
-  ['dark: title on mesh-spot', '#F5F5F5', '#443228', 11.12, 4.5],
-  ['dark: lead on mesh-spot', '#8F8F8F', '#443228', 3.75, 3],
-  ['dark: muted on side', '#8F8F8F', '#111111', 5.84, 4.5],
-  ['dark: subtle edge on side', '#6D6D6D', '#111111', 3.65, 3],
-  ['dark: seal on side', '#D96629', '#111111', 5.29, 3],
-  ['light: line on page', '#D5D4D0', '#F5F4F0', 1.35, 0],
-  ['dark: line on page', '#333333', '#171717', 1.42, 0],
-];
+import { c5, type Row } from './testing/contrast-rows.ts';
 
 const c4States = [
   ['working', '#5A82B3', '#D6DDE4', 14.18, '#27313C', 12.11],
@@ -98,6 +59,7 @@ const c1c2: readonly (readonly [path: string, light: string, dark: string])[] = 
   ['color.muted', '#5C5C5A', '#8F8F8F'],
   ['color.subtle', '#868583', '#6D6D6D'],
   ['color.line', '#D5D4D0', '#333333'],
+  ['color.track', '#B6B6B3', '#535353'],
   ['color.surface', '#ECEBE7', '#1F1F1F'],
   ['color.page', '#F5F4F0', '#171717'],
   ['color.side', '#ECEBE7', '#111111'],

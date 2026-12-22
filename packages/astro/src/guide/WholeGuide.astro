@@ -1,0 +1,38 @@
+---
+import './whole-guide.css';
+import Part from '../components/Part/Part.astro';
+import GuidePage from './GuidePage.astro';
+import WholeGuideNav from './WholeGuideNav.astro';
+import Agents from './sections/Agents.astro';
+import Colour from './sections/Colour.astro';
+import Components from './sections/Components.astro';
+import Icons from './sections/Icons.astro';
+import Layout from './sections/Layout.astro';
+import Principles from './sections/Principles.astro';
+import Screens from './sections/Screens.astro';
+import Type from './sections/Type.astro';
+---
+
+<div data-specimen="page">
+  <GuidePage part="wholeguide">
+    <WholeGuideNav slot="nav" />
+    <div class="guide-whole">
+      <Part
+        id="guide"
+        number="0"
+        kicker="Design library · Design system"
+        title="Ink on paper, and one field of light"
+        lead="The type, layout, colour, components, agent parts, icons, motion and screens of the library, on one page that follows its own rules."
+        data-specimen="header"
+      />
+      <Principles />
+      <Type />
+      <Layout />
+      <Colour />
+      <Components />
+      <Agents />
+      <Icons />
+      <Screens />
+    </div>
+  </GuidePage>
+</div>

@@ -266,6 +266,7 @@ const pairsFor = (mode: Mode): Pair[] => {
     b1('muted icon', 'color.muted', 3, 'surface'),
     ...on('lead', 'color.muted', 3, ['mesh-spot']),
     ...on('chart context', 'color.chart-context', 3),
+    ...on('filled part', 'color.text', 3, ['track']),
   ];
 };
 

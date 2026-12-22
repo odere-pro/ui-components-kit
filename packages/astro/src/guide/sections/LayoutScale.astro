@@ -1,0 +1,103 @@
+---
+import Kicker from '../../components/Kicker/Kicker.astro';
+import GuideGroup from '../GuideGroup.astro';
+
+const steps = [
+  ['3 px', 'hairline gaps, rarely used'],
+  ['5 px', 'badge gap and radius, field to help text'],
+  ['8 px', 'badge padding, control gap and radius, label to field'],
+  ['13 px', 'control padding, card gap inside, large radius'],
+  ['21 px', 'card padding, dialog gap, large control padding, column gutter'],
+  ['34 px', 'dialog padding, control height'],
+  ['55 px', 'between groups, page margin, large control height'],
+  ['89 px', 'between sections'],
+  ['144 px', 'above the page title'],
+];
+const columns = Array.from({ length: 13 }, (_, index) => ({
+  span: 1,
+  tone: 'side',
+  text: String(index + 1),
+}));
+const grids = [
+  { name: 'columns', label: '13 columns, gutter 21 px, margin 55 px', cells: columns },
+  {
+    name: 'golden',
+    label: 'Golden split: a side text and its content. Not for the chat',
+    cells: [
+      { span: 5, tone: 'line', text: '5 columns' },
+      { span: 8, tone: 'strong', text: '8 columns: 8 ÷ 5 = 1.6' },
+    ],
+  },
+  {
+    name: 'app',
+    label: 'App screen: navigation and content',
+    cells: [
+      { span: 3, tone: 'line', text: '3: navigation' },
+      { span: 10, tone: 'strong', text: '10: the content' },
+    ],
+  },
+  {
+    name: 'chat',
+    label: 'Chat and change: 2 equal columns',
+    cells: [
+      { span: 3, tone: 'line', text: '3: navigation' },
+      { span: 5, tone: 'line', text: '5: the chat' },
+      { span: 5, tone: 'line', text: '5: the change' },
+    ],
+  },
+];
+const squares = ['233', '144', '89', '55', '34', ''];
+const facts = [
+  ['Body text', '16 px with a 26 px line height: 16 × 1.618 = 26'],
+  ['Text width', 'At most 672 px, or about 65 characters'],
+  ['Charts', 'Width to height is 1.618 to 1'],
+  [
+    'Sections',
+    '89 px between sections. 8 px from a label to its heading, 21 px from a heading to its text',
+  ],
+];
+---
+
+<GuideGroup title="Spacing">
+  <div class="guide-facts" data-specimen="spacing-scale">
+    {steps.map(([size, use], index) => <div class="guide-step">
+      <span class="guide-label" data-muted>{`space-${String(index + 1)}`}</span>
+      <span class="guide-small" data-size>{size}</span>
+      <span data-bar>
+        <span data-step={index + 1} data-specimen={`space-${String(index + 1)}`} />
+      </span>
+      <span class="guide-small" data-muted data-use>{use}</span>
+    </div>)}
+  </div>
+</GuideGroup>
+<GuideGroup title="Grid">
+  <div class="guide-grids" data-specimen="grids">
+    {grids.map(({ name, label, cells }) => <div class="guide-grid" data-specimen={`grid-${name}`}>
+      <Kicker text={label} data-specimen={`grid-label-${name}`} />
+      <div class="guide-columns">
+        {cells.map(({ span, tone, text }, index) => <div
+          class="guide-cell"
+          data-span={span}
+          data-tone={tone}
+          data-specimen={`grid-cell-${name}-${String(index + 1)}`}
+        >
+          {text}
+        </div>)}
+      </div>
+    </div>)}
+  </div>
+  <div class="guide-golden">
+    <div>
+      <div class="guide-spiral" aria-hidden="true" data-specimen="golden-spiral">
+        {squares.map((text, index) => <div data-square={index + 1}>{text}</div>)}
+        <div data-mark data-specimen="golden-mark"></div>
+      </div>
+    </div>
+    <div class="guide-facts" data-specimen="golden-facts">
+      {facts.map(([name, text]) => <div class="guide-fact">
+        <span class="guide-label" data-muted>{name}</span>
+        <span>{text}</span>
+      </div>)}
+    </div>
+  </div>
+</GuideGroup>

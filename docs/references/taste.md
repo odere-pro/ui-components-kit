@@ -943,3 +943,21 @@ The last design reviews asked questions on A-4, S-1, C-3, L-1 and the vocabulary
 | L-1 writes the space tokens as the token files do: `space.9` | like | No words: the owner answered in the coordinator session on 2026-12-22 |
 
 - A-4 of [agent-parts.md](../design/agent-parts.md), S-1 of [screens.md](../design/screens.md), C-3 of [colour.md](../design/colour.md) and L-1 of [layout.md](../design/layout.md) have the rules. The term `aura` is in [vocabulary.csv](../standard/vocabulary.csv).
+
+### Owner verdicts on the dotted ProgressBar (2026-12-22)
+
+The owner gave a picture of a dotted bar, then saw drawings of its options and a live demo of 3 animations. For the animation, the owner showed a live bar that fills with the scroll of the page. That bar has no transition, and the text under it names the part in view.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The dotted look as a second look of the ProgressBar | like | "this type of progress bar I really like" |
+| The colour of the filled part is free, so it is ink. The green of the picture and the green of the state done need a new use of colour (C-3) | like | "color can be different" |
+| The label shows above the bar | like | "additional text above it to help with the context" |
+| The text under the bar has the Label role | like | "every thing aelse is accepted" |
+| The text under the bar as in the picture (monospace, 12 px), or in the Small role | not picked | — |
+| The empty dots are 27% ink | like | "every thing aelse is accepted" |
+| The empty dots are 45% ink | not picked | — |
+| The filled part grows with the scroll, with no transition | like | "main idea is pixelate animation", then "scroll and check" on the live bar |
+| New dots fill column by column, appear in a mixed order, or blink at the end of the bar | not picked | — |
+
+- K-12 of [components.md](../design/components.md) has the rule. C-1, C-2, C-8 and C-9 of [colour.md](../design/colour.md) have the track colour.

@@ -1,0 +1,130 @@
+---
+import Button from '../../components/Button/Button.astro';
+import Table from '../../components/Table/Table.astro';
+import GuideGroup from '../GuideGroup.astro';
+
+const paddingHead = [
+  'Component',
+  'Height',
+  'Padding P',
+  '1 step in',
+  '2 steps in',
+  'Radius',
+  'Text',
+];
+const paddingRows = [
+  ['Small control: badge, tag', '21', '8', '5', '', '5', '13'],
+  ['Control: button, field, select', '34', '13', '8', '5', '8', '16'],
+  ['Large control: touch button, list row', '55', '21', '13', '8', '13', '16'],
+  ['Card, popover', 'content', '21', '13', '8', '13', ''],
+  ['Dialog, sheet', 'content', '34', '21', '13', '21', ''],
+];
+const borders = [
+  'Every border is 1 px. Only the focus ring is 2 px, and it is an outline, so it never moves anything.',
+  'The border is inside the size: a 34 px button is 34 px with its border. In CSS the padding is P − 1, so the edge-to-text space is exactly P.',
+  'Every control has a border. A filled control has a transparent border, so filled and outline controls have the same size and the same text position.',
+  'A component has a fill or a visible border, not both. A card has a fill and no border.',
+  'A table row is 33 px plus its 1 px line: 34 px.',
+];
+const edgeRows = [
+  [
+    'Line',
+    '#E5E5E5 / #262626',
+    '1.35 / 1.42',
+    'Dividers, table rows, the line under a table header, the edge of a code block. Decoration only',
+  ],
+  [
+    'Control',
+    '#B8B8B8 / #4D4D4D',
+    '3.35 / 3.46',
+    'Fields, outline buttons, checkboxes. Passes 3:1 for a control edge, also 3.09 on the surface',
+  ],
+  ['Strong', '#171717 / #EDEDED', '17.66 / 16.44', 'The selected item'],
+  [
+    'Focus',
+    '#A84D2B / #D97757',
+    '4.52 / 5.02',
+    'A 2 px outline, 2 px outside the edge, for the keyboard',
+  ],
+];
+const buttonRows = [
+  { size: 'control', text: '34 px', labels: ['Accept change', 'Reject', 'Open the log'] },
+  { size: 'large', text: '55 px', labels: ['Accept', 'Reject'] },
+];
+const radii = [
+  ['small', '5 px', 'Badge, tag'],
+  ['control', '8 px', 'Button, field, code block'],
+  ['large', '13 px', 'Large control, card, popover'],
+  ['dialog', '21 px', 'Dialog, sheet'],
+];
+const corners = [
+  'The radius is 1 Fibonacci step below the padding P: 5, 8, 13 and 21 px. For a control this is its height ÷ 4.236 (φ³).',
+  'The corner is continuous, like iOS: the curve starts earlier and ends softer than a circle. The page uses the CSS property corner-shape: squircle. A browser without it shows a plain round corner.',
+  'Nested corners follow the iOS rule: inner radius = outer radius − padding. Here the padding is always larger than the outer radius, so an inner part keeps its own radius.',
+  'These stay square: tables and their rows, dividers, chart bars, the page, the side column and the seal mark.',
+];
+---
+
+<GuideGroup title="Padding: one rule for each component">
+  <p class="guide-text" data-specimen="padding-rule">
+    Each component has one padding P, a Fibonacci number. Each step inward is one Fibonacci step
+    smaller: the gap between blocks is 1 step in, the gap inside a block is 2 steps in. The corner
+    radius is 1 step in. A control is P × 2.618 (φ²) high, so 13 gives 34 and 21 gives 55.
+  </p>
+  <p class="guide-text" data-muted data-specimen="padding-note">
+    So the space always gets smaller toward the content, and parts that belong together sit closer
+    than parts that do not. Nothing has more padding than it needs.
+  </p>
+  <Table
+    caption="Padding of each component"
+    head={paddingHead}
+    rows={paddingRows}
+    data-specimen="padding-table"
+  />
+</GuideGroup>
+<GuideGroup title="Borders">
+  <ul class="guide-list" data-specimen="border-rules">
+    {borders.map((text) => <li>{text}</li>)}
+  </ul>
+  <Table
+    caption="Edges in the light and the dark mode"
+    head={['Edge', 'Light / dark', 'Contrast on page', 'Use']}
+    rows={edgeRows}
+    data-specimen="edge-table"
+  />
+  <div class="guide-rulers" data-specimen="button-rows">
+    {buttonRows.map(({ size, text, labels }) => <div
+      class="guide-ruler"
+      data-size={size}
+      data-specimen={`button-row-${size}`}
+    >
+      <span aria-hidden="true" data-edge="start" />
+      <span aria-hidden="true" data-edge="end" />
+      {labels.map((label, index) => (
+        <Button
+          label={label}
+          seal={index === 0}
+          large={size === 'large'}
+          data-specimen={`button-${size}-${String(index + 1)}`}
+        />
+      ))}
+      <span class="guide-small" data-seal-text>{text}</span>
+    </div>)}
+    <p class="guide-small" data-muted data-specimen="button-note">
+      The seal button and the quiet button have the same height and the same text position, because
+      each has a 1 px border. The quiet button is ink at 7% with no visible border. One seal button
+      for each view.
+    </p>
+  </div>
+</GuideGroup>
+<GuideGroup title="Corners">
+  <div class="guide-corners" data-specimen="corners">
+    {radii.map(([name, size, use]) => <div>
+      <span data-radius={name} data-specimen={`radius-${name ?? ''}`} />
+      <span class="guide-small"><span data-strong>{size}</span>{` · ${use ?? ''}`}</span>
+    </div>)}
+  </div>
+  <ul class="guide-list" data-specimen="corner-rules">
+    {corners.map((text) => <li>{text}</li>)}
+  </ul>
+</GuideGroup>

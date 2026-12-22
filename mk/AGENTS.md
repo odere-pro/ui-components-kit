@@ -36,7 +36,7 @@ A target is called as `make <group> [command] [PARAMETER=value ...]`. Its real n
 | `mk/skills.mk` | `skill.lint` (added to `test.gates` and `check-all`) and `skill.evals` (`EVAL_RUNS`, `EVAL_ARGS`) |
 | `mk/docs.mk` | `docs.standards` (added to `docs.all`), `docs.vocab` (added to `test.gates`), `docs.vocab-all` (added to `check-all`) and `docs.vocab-keep` |
 | `mk/hooks.mk` | `dev.hooks`: points git at `.githooks`. `dev.storybook`: starts the Astro Storybook |
-| `mk/workspace.mk` | `dev.install`, `test.affected` (`TASKS`, part of `check`), `test.lint` (part of `check` and `check-all`), `check-all`, `test.speed`, `test.visual`, `test.visual-update`, `pkg.pack`, `pkg.size` (`SIZE_BUDGET_BYTES`) and `dev.ci-lint` |
+| `mk/workspace.mk` | `dev.install`, `test.affected` (`TASKS`, part of `check`), `test.lint` (part of `check` and `check-all`), `check-all`, `test.speed`, `test.visual`, `test.visual-update`, `test.guide` (`GUIDE`, `SECTION`), `pkg.pack`, `pkg.size` (`SIZE_BUDGET_BYTES`) and `dev.ci-lint` |
 | `mk/design.mk` | `design.changed` (added to `test.gates`, `BASE`), `design.all` (added to `check-all`), `design.refs` and `design.refs-check` (added to `docs.all`). It sets `BASE` and `BASE_OPT`, which `docs.vocab` also uses |
 | `mk/core.mk` | `test.coverage` (added to `check-all`) |
 | `mk/release.mk` | `pkg.fixture` (added to `check-all`), `pkg.fixture-changed` (part of `check`) and `pkg.dry-run` |

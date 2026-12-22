@@ -29,7 +29,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | repo lint | `make test lint` (part of `make check` and `make check-all`): ESLint, Stylelint and Prettier on the repo, also on the `.astro` files |
 | all checks, each package | `make check-all`: script tests, `docs all`, `redline all`, `test lint`, then lint, typecheck and test of each package |
 | cache proof | `make test speed`: runs turbo twice and fails on a cache miss in the second run |
-| visual regression | `make test visual`: compares each Astro story with its baseline in a Linux container (needs Docker). `make test visual-update` writes the baselines |
+| visual regression | `make test visual`: compares each Astro story with its baseline in a Linux container (needs Docker). `make test visual-update` writes the baselines. `make test guide GUIDE=<path>` compares the guide stories with the design guide. It reports, and no other gate runs it |
 | package checks | `make pkg pack`: `publint` and `attw` on the packed form of each package |
 | size budget | `make pkg size` (part of `make check-all`): `size-limit` on the bundled code, the styles, the fonts and the Astro files. `.size-limit.js` holds the budgets. `SIZE_BUDGET_BYTES` sets 1 budget for all |
 | workflow lint | `make dev ci-lint`: actionlint on `.github/workflows/` |

@@ -47,7 +47,7 @@ export async function pixelOf(page, sample) {
 
 export const addMediaTools = (page) =>
   page.evaluate(() => {
-    const MEDIA = /print|forced-colors|prefers-reduced-motion/;
+    const MEDIA = /print|forced-colors: active|prefers-reduced-motion/;
     const STAR = '*, ::before, ::after';
     const rules = new Map();
     const collect = (list, media) => {

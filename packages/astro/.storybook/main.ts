@@ -8,6 +8,7 @@ const faultStories: Record<string, string[]> = {
 const config: StorybookConfig = {
   stories: [
     '../src/components/**/*.stories.ts',
+    '../src/guide/**/*.stories.ts',
     ...(faultStories[process.env.A11Y_FAULT ?? ''] ?? []),
   ],
   addons: ['@storybook/addon-a11y', '@storybook/addon-themes', '@storybook/addon-vitest'],

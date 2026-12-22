@@ -47,6 +47,34 @@ describe('W22-3 ProgressBar renders a native progress with a visible label', () 
     expect((await render({ value: -5, label: 'Read', text: '0%' })).bar).toContain('value="0"');
   });
 
+  it('writes the look on the root, and plain with no variant', async () => {
+    expect((await render(progressBar.fixtures.empty)).root).toContain('data-variant="plain"');
+    expect((await render(progressBar.fixtures.dotted)).root).toContain('data-variant="dotted"');
+  });
+
+  it('writes the detail 1 time as plain text, with no link from the bar', async () => {
+    const { html, bar } = await render(progressBar.fixtures.dotted);
+    expect(html.match(/Part 2 of 9/g)).toHaveLength(1);
+    expect(html).toMatch(/<\/span>\s*<p>Part 2 of 9<\/p>/);
+    expect(bar).toContain('aria-valuetext="11%"');
+    expect(bar).not.toContain('aria-describedby');
+    expect((await render(progressBar.fixtures.empty)).html).not.toContain('<p>');
+  });
+
+  it('writes the detail as it is, and its template for scrollspy', async () => {
+    const { html } = await render(progressBar.fixtures.dottedLong);
+    const line = /<p([^>]*)>([^<]*)<\/p>/.exec(html);
+    expect(line?.[2]).toBe('Part 1 of the long guide, which has 9 parts');
+    expect(line?.[1]).toContain('data-ui-counter');
+    expect(line?.[1]).toContain(
+      'data-text="Part {part} of the long guide, which has {total} parts"',
+    );
+  });
+
+  it('marks no detail for scrollspy with no detail template', async () => {
+    expect((await render(progressBar.fixtures.dotted)).html).not.toContain('data-ui-counter');
+  });
+
   it('writes no style attribute and no inline handler', async () => {
     for (const fixture of Object.values(progressBar.fixtures))
       expect((await render(fixture)).html).not.toMatch(/\sstyle=|\son\w+=/);

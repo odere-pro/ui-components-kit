@@ -1,0 +1,18 @@
+.guide-label {
+  margin: 0;
+  font-size: var(--ui-type-label-size);
+  font-weight: var(--ui-type-label-weight);
+  line-height: var(--ui-type-label-line-height);
+  letter-spacing: var(--ui-type-label-letter-spacing);
+  text-transform: uppercase;
+}
+
+.guide-list {
+  max-inline-size: calc(var(--ui-width-measure) + var(--ui-space-5));
+  margin: 0;
+  padding-inline-start: var(--ui-space-5);
+}
+
+.guide-list > li {
+  margin-block-start: var(--ui-space-3);
+}

@@ -1,0 +1,56 @@
+---
+import './charts.css';
+import BarChart from '../../components/BarChart/BarChart.astro';
+import Kicker from '../../components/Kicker/Kicker.astro';
+import Card from '../Card.astro';
+import GuideGroup from '../GuideGroup.astro';
+import Missing from '../Missing.astro';
+
+const modes = ['dark', 'light'] as const;
+const steps = [
+  { label: 'Mon', value: 42 },
+  { label: 'Tue', value: 38 },
+  { label: 'Wed', value: 51 },
+  { label: 'Thu', value: 47 },
+  { label: 'Sat', value: 22 },
+  { label: 'Sun', value: 18 },
+];
+const texts = {
+  budget: 'Runs of the day',
+  measured: 'Fri',
+  target: 'Peak',
+  measuredKey: 'Friday, the peak',
+};
+---
+
+<div data-guide-group="charts">
+  <GuideGroup title="Charts">
+    <p class="guide-text" data-specimen="text-charts">
+      Bars and lines of context are grey ink: 45% of the text colour. The seal is for the one value
+      that matters, with its number as a label. The axis line uses the control colour, the guides
+      use the line colour.
+    </p>
+    <div class="guide-cards">
+      {modes.map((mode) => <Card mode={mode}>
+        <div class="guide-charts">
+          <div class="guide-chart">
+            <Kicker text="Runs per day" data-specimen={`kicker-bar-chart-${mode}`} />
+            <BarChart
+              title="Runs per day: Friday is the peak with 64 runs"
+              steps={steps}
+              target={64}
+              measured={64}
+              unit="runs"
+              texts={texts}
+              data-specimen={`bar-chart-${mode}`}
+            />
+          </div>
+          <div class="guide-chart">
+            <Kicker text="Median latency, ms × 10" data-specimen={`kicker-line-chart-${mode}`} />
+            <Missing part="line chart" specimen={`line-chart-${mode}`} />
+          </div>
+        </div>
+      </Card>)}
+    </div>
+  </GuideGroup>
+</div>

@@ -22,6 +22,7 @@ const own: Record<string, (copy: number) => Values> = {
   FilterBar: (copy) => ({ table: `orders-${copy}` }),
   Part: (copy) => ({ id: `part-${copy}`, number: String(copy) }),
   PartNav: () => ({ parts }),
+  ProgressBar: () => ({ detail: 'Part 1', detailTemplate: 'Part {part} of {total}' }),
   Section: (copy) => ({ id: `section-${copy}` }),
   Toc: (copy) => ({
     part: String(copy),

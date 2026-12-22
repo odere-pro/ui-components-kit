@@ -74,6 +74,7 @@ const ruleColours = (): Set<string> => {
     '## Dark mode (C-2)',
     '## Agent states (C-4)',
     '## Chart series (C-7)',
+    '## Print mode (C-8)',
     '## Classic theme (C-9)',
   ];
   return new Set(
@@ -196,7 +197,7 @@ test('T-1b each of the 4 agent states maps to 1 path segment in each mode', () =
   }
 });
 
-test('T-2a each primitive colour is a value of C-1, C-2, C-4, C-7 or C-9', () => {
+test('T-2a each primitive colour is a value of C-1, C-2, C-4 or C-7 to C-9', () => {
   const allowed = ruleColours();
   for (const [path, token] of primitives) {
     if (token.$type !== 'color') continue;
@@ -257,7 +258,7 @@ test('T-2a each colour role has the value of its row in C-1 and C-2', () => {
     ['dark', '## Dark mode (C-2)'],
   ]) {
     const rows = roleRows(heading);
-    assert.equal(rows.length, 10, heading);
+    assert.equal(rows.length, 11, heading);
     for (const [role, hex] of rows)
       assert.equal(resolved(mode, `color.${role}`), hex, `${mode} ${role}`);
   }

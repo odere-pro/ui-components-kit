@@ -16,6 +16,7 @@ Give the Astro components. A page imports `@odere-pro/css/theme.css` once, then 
 | `pnpm --filter @odere-pro/astro run test` | Runs the render tests, then the story tests in Chromium in the light and the dark mode with the axe check |
 | `make test visual` | Compares each story with its baseline image in a Linux container |
 | `make test visual-update` | Writes the baseline images in the same container |
+| `make test guide GUIDE=<path>` | Compares the guide stories with the page of the design guide. [visual/guide/AGENTS.md](visual/guide/AGENTS.md) tells how |
 | `pnpm --filter @odere-pro/astro run storybook` | Starts Storybook on port 6006 |
 | `pnpm --filter @odere-pro/astro run build-storybook` | Builds the static Storybook in `storybook-static` |
 
@@ -30,7 +31,7 @@ The story tests need Chromium: `pnpm --filter @odere-pro/astro exec playwright i
 - `A11Y_MODE=light` or `dark` runs 1 mode. `A11Y_FAULT=1` adds a button with no name, `A11Y_FAULT=dark` adds low contrast in the dark mode only. Each must fail.
 - The story checks that use no Astro code are in the private package `@odere-pro/test-kit`: see [`test-kit/AGENTS.md`](../../test-kit/AGENTS.md). A story imports them by file, such as `@odere-pro/test-kit/colour.ts`.
 - `motion.ts` of the test kit reads a rule inside a media block (`mediaRuleOf`) and the play time of the animations of an element (`playSeconds`). The agent parts use it for reduced motion and the limit of 5 s (WCAG 2.2.2).
-- `nav-page.ts` of the test kit builds a page of parts and sections for the Toc and the PartNav stories, scrolls it, removes it and reads the `current` Links, the current line, the hover line and the focus ring.
+- `nav-page.ts` of the test kit builds a page of parts and sections for the Toc, the PartNav and the ProgressBar stories, scrolls it, removes it and reads the `current` Links, the current line, the hover line and the focus ring.
 - A story project is ready only after a warm-up render: see [The render server warm-up](#the-render-server-warm-up).
 - `computed.ts` of the test kit reads a token and a computed style in a story. `src/test/StoryIcon.astro` puts an icon in a slot: the slot sanitiser of Storybook drops a plain SVG string.
 - `colour.ts` of the test kit reads a token colour in the mode of an element, puts a colour with alpha on its ground, and computes its contrast. `printOn` sets the print mode on a story, because the story modes are light and dark. A chart story uses it to check each mark (3:1) and each text (4.5:1).
@@ -67,6 +68,7 @@ The story projects wait for a warm-up render, so that the first story of a file 
 | `src/test/renderServerReady.ts`, `src/test/RenderServerWarmUp.astro` | The render server warm-up and the component that imports each component |
 | `.storybook/` | `main.ts` (stories, add-ons, the Astro framework; telemetry is off), `preview.ts`, `modes.ts`, `themes.ts` and `storybook.lock` (Storybook writes it) |
 | `visual/` | The visual regression test and its baseline images |
+| `src/guide/` | The pages of the design guide, made from the components of the package, and the list of its specimens. The package does not ship it. [src/guide/AGENTS.md](src/guide/AGENTS.md) tells how |
 | `src/index.ts`, `src/index.test.ts` | The package entry and its test. It gives `rootAttributes` of core, for a page that writes its own component. The fixture check needs 1 export in each entry. A page imports each component from its own path |
 | `src/components/root-attributes.test.ts` | Renders each fixture of each component with the attributes of a page. It finds the components by their files, so a new one cannot miss it |
 | `src/components/same-build.test.ts` | Renders each component 2 times, and compares the HTML. Each id must have the form of `partId`, so a random id fails |
@@ -88,7 +90,7 @@ Each batch copies this pattern. Button is the reference: `src/components/Button/
 7. A part that sends an event, such as WorkSummary, has one `<script>`. It gives the core behaviour on `document` to `bindOnPages`. The story calls the behaviour too when the script did not bind (`data-ui-bound`).
 8. A component with a behaviour renders its part with `hidden` and a `<script>` that binds the core behaviour with `bindOnPages`. The behaviour removes `hidden` and binds each root once, so a story can stop the script and bind with a fake writer or a fake mode root. Add a check of the script to `fixtures/astro-app/test/scripts.mjs`.
 9. A story that needs other markup, such as the table of a FilterBar, uses a frame component in `src/test/`, for example `FilterBarTable.astro`. The package does not ship `src/test/`.
-10. Exception: the Toc and the PartNav render no `hidden`. Their `<script>` gives `scrollspy.bindPageScrollspy(window)` to `bindOnPages`, which binds the page once, also with many Tocs on it. Without the script, each Link still works.
+10. Exception: the Toc and the PartNav render no `hidden`. Their `<script>` gives `scrollspy.bindPageScrollspy(window)` to `bindOnPages`, which binds the page once, also with many Tocs on it. The ProgressBar does the same, but only when the page has a bar with a `detailTemplate`. Without the script, each Link still works.
 11. Add the export to the fixture app only if it is part of the contract of the package.
 
 A page with a ModeSwitch puts `<script is:inline set:html={mode.prePaint} />` in its `head`, so the stored mode is set before the first paint.

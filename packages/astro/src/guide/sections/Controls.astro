@@ -1,0 +1,66 @@
+---
+import './controls.css';
+import { add16, arrowUndo16 } from '@odere-pro/icons';
+import Button from '../../components/Button/Button.astro';
+import Kicker from '../../components/Kicker/Kicker.astro';
+import Link from '../../components/Link/Link.astro';
+import Card from '../Card.astro';
+import GuideGroup from '../GuideGroup.astro';
+import Missing from '../Missing.astro';
+
+const modes = ['dark', 'light'] as const;
+const text =
+  'Fields, selects and check boxes use the control edge. An invalid field shows the error icon and the word "Invalid". A checked box is ink, not the seal. Menus and toasts are cards with a 1 px line and a soft shadow. A dialog has one seal button.';
+const linkText = 'has the text colour and an underline in the seal. The underline is a mark.';
+const fields = [
+  ['text field', 'text-field'],
+  ['invalid text field', 'invalid-field'],
+  ['select', 'select'],
+  ['check box, on', 'check-box-on'],
+  ['check box, off', 'check-box-off'],
+] as const;
+---
+
+<div data-guide-group="controls">
+  <GuideGroup title="Controls">
+    <p class="guide-text" data-specimen="text-controls">
+      {text}{' '}<Link href="#controls" label="A link" data-specimen="link" />{' '}{linkText}
+    </p>
+    <div class="guide-cards">
+      {modes.map((mode) => <Card mode={mode} wide>
+        <div class="guide-controls">
+          <div class="guide-control-column">
+            <Kicker text="Fields" data-specimen={`kicker-fields-${mode}`} />
+            {fields.map(([part, id]) => (
+              <Missing part={part} specimen={`${id}-${mode}`} />
+            ))}
+          </div>
+          <div class="guide-control-column">
+            <Kicker text="Menu and toast" data-specimen={`kicker-menu-${mode}`} />
+            <Missing part="menu" specimen={`menu-${mode}`} />
+            <Missing part="toast" specimen={`toast-${mode}`} />
+            <div class="guide-control-row guide-control-ground">
+              <Button label="Undo" data-specimen={`button-undo-${mode}`}>
+                <Fragment set:html={arrowUndo16} />
+              </Button>
+            </div>
+          </div>
+          <div class="guide-control-column">
+            <Kicker text="Dialog and empty state" data-specimen={`kicker-dialog-${mode}`} />
+            <Missing part="dialog" specimen={`dialog-${mode}`} />
+            <div class="guide-control-row guide-control-ground">
+              <Button label="Cancel" data-specimen={`button-cancel-${mode}`} />
+              <Button label="Delete the run" seal data-specimen={`button-delete-run-${mode}`} />
+            </div>
+            <Missing part="empty state" specimen={`empty-state-${mode}`} />
+            <div>
+              <Button label="New run" seal data-specimen={`button-new-run-${mode}`}>
+                <Fragment set:html={add16} />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </Card>)}
+    </div>
+  </GuideGroup>
+</div>
