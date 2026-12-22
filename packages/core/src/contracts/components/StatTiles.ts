@@ -1,0 +1,37 @@
+import { defineContract, listOf, shape, string, type PropsOf } from '../schema.ts';
+
+export const statTiles = defineContract({
+  name: 'StatTiles',
+  group: 'component',
+  props: {
+    tiles: listOf(shape({ name: string(), value: string(), detail: string(), base: string() })),
+  },
+  fixtures: {
+    default: {
+      tiles: [
+        {
+          name: 'Orders on time',
+          value: '92%',
+          detail: 'The share of orders that arrive on the day',
+          base: 'Before: 85% · Goal: 90% or more',
+        },
+        {
+          name: 'Returns',
+          value: '3%',
+          detail: '6 of 200 orders came back',
+          base: 'Before: 5% · Goal: 4% or less',
+        },
+      ],
+    },
+    long: {
+      tiles: Array.from({ length: 6 }, (_, i) => ({
+        name: `Measure ${i + 1} with a long name that wraps`,
+        value: `${80 + i}.5%`,
+        detail: 'The share of the orders that pass each step of the full week',
+        base: 'Before: 70% · Goal: 80% or more · Last week: 78%',
+      })),
+    },
+  },
+});
+
+export type StatTilesProps = PropsOf<typeof statTiles>;

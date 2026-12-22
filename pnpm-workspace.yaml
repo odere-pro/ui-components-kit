@@ -11,6 +11,7 @@ catalog:
   '@storybook/addon-themes': 11.0.7
   '@storybook/addon-vitest': 11.0.7
   '@storybook/builder-vite': 11.0.7
+  '@tokens-studio/sd-transforms': 2.0.3
   '@types/node': 26.6.12
   '@vitest/browser': 5.1.2
   '@vitest/browser-playwright': 5.1.2
@@ -24,6 +25,7 @@ catalog:
   publint: 0.3.25
   size-limit: 14.3.0
   storybook: 11.0.7
+  style-dictionary: 5.8.1
   stylelint-config-standard: 41.1.0
   stylelint: 18.2.0
   turbo: 2.11.17

@@ -119,7 +119,7 @@ A dialog has one seal button for its main action and a quiet button to cancel.
 
 ## Charts (K-9)
 
-- Bars and lines of context are grey ink: 45% of the text colour. The grey has 3.05:1 on the light page, 3.01:1 on the light surface, 4.24:1 on the dark page and 4.12:1 on the dark card. Each ratio is 3:1 or more.
+- Bars and lines of context are grey ink: 45% of the text colour. The grey has 3.05:1 on the light page, 3.01:1 on the light surface, 4.24:1 on the dark page and 4.12:1 on the dark surface. Each ratio is 3:1 or more.
 - The one value that matters uses the seal, with its number as a label.
 - The axis line uses the control colour. The guides use the line colour.
 - A line chart is a thin ink line with 1 px guides, and one dot in the seal colour on the current value.

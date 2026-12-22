@@ -1,0 +1,46 @@
+import {
+  boolean,
+  defineContract,
+  number,
+  optional,
+  shape,
+  string,
+  type PropsOf,
+} from '../schema.ts';
+
+const texts = {
+  filesRead: '{count} files read',
+  filesChanged: '{count} files changed',
+  commands: '{count} commands',
+};
+
+export const workSummary = defineContract({
+  name: 'WorkSummary',
+  group: 'component',
+  props: {
+    filesRead: number(),
+    filesChanged: number(),
+    commands: number(),
+    duration: string(),
+    open: optional(boolean()),
+    texts: shape({ filesRead: string(), filesChanged: string(), commands: string() }),
+  },
+  fixtures: {
+    default: { filesRead: 6, filesChanged: 2, commands: 3, duration: '1 min 20 s', texts },
+    open: { filesRead: 6, filesChanged: 2, commands: 3, duration: '1 min 20 s', open: true, texts },
+    empty: { filesRead: 0, filesChanged: 0, commands: 0, duration: '2 s', texts },
+    long: {
+      filesRead: 1240,
+      filesChanged: 318,
+      commands: 96,
+      duration: '1 h 12 min 5 s',
+      texts: {
+        filesRead: '{count} files that the agent read',
+        filesChanged: '{count} files that the agent changed',
+        commands: '{count} commands that the agent ran in the terminal',
+      },
+    },
+  },
+});
+
+export type WorkSummaryProps = PropsOf<typeof workSummary>;

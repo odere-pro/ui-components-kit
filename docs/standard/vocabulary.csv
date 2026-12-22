@@ -39,6 +39,7 @@ focus ring,anatomy,The ring on `:focus-visible`,glow; outline halo
 target,anatomy,"The goal value of a chart, drawn dashed",goal line
 series,anatomy,One data line of a chart. A line of context is grey ink: `color.chart-context`,category colour
 key,anatomy,"One entry of a Legend: `s1` to `s6`, `done` or `target`",swatch
+agent,anatomy,The prop of AgentLabel and ProvenanceBadge that holds the name of the agent,agentName; name (for an agent)
 pressed,state,A Button that the user has turned on,active; selected; toggled
 current,state,A Link that points to the page that the user reads,active; selected
 external,state,A Link that leaves the site,outbound; offsite
@@ -62,7 +63,7 @@ breakpoint,size,The edge width of a screen,screen (for the edge)
 step,size,"One step of the type scale, `size.font.step-*`",font size level
 space,size,"The one spacing scale for padding, gaps and margins: `space.1` to `space.9`",margin scale; padding scale; gap scale
 measure,size,The width of a line of text: `width.measure`,line length
-ground,token-role,"The colour behind text: `color.page`, `color.surface` or `color.side`",backdrop; background layer
+ground,token-role,"The colour behind text: `color.page`, `color.surface`, `color.side` or `color.mesh-spot`",backdrop; background layer
 text,token-role,The colour of text: `color.text` or `color.muted`,foreground
 subtle,token-role,The colour of the control edge and of icons: `color.subtle`. It is not for text,faint
 line,token-role,The colour of a rule or a border: `color.line`,divider colour; stroke

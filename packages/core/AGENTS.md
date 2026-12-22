@@ -13,6 +13,7 @@ Give small pure functions that the Astro, Svelte and React versions of a compone
 | `pnpm --filter @odere-pro/core run build` | Builds `dist` with `tsc` |
 | `pnpm --filter @odere-pro/core run typecheck` | Checks the types |
 | `pnpm --filter @odere-pro/core run test` | Runs the tests with Vitest |
+| `make core-coverage` | Runs the tests with v8 coverage. Each measure must be 90 or more. The scope is in the section Coverage scope |
 
 ## Files
 
@@ -20,8 +21,49 @@ Give small pure functions that the Astro, Svelte and React versions of a compone
 |---|---|
 | `package.json` | Name, exports and `publishConfig` (public access, provenance) |
 | `tsconfig.json` | Extends `tsconfig.base.json`. Tests are not in the type check |
-| `src/index.ts` | The public API |
-| `src/index.test.ts` | Test of the public API |
+| `src/index.ts`, `src/index.test.ts` | The public API and its test |
+| `src/entry-exports.test.ts` | Test of C-4: each behaviour and each name of `contracts/`, `contracts/components/`, `contracts/layouts/` and `contracts/agent/` is exported from the entry. The fixture files are not public: they join the contracts. C-16 checks that `src/test/vocabulary.ts` is not in `contracts/` |
+| `vitest.config.ts` | The Vitest settings and the v8 coverage scope. The section Coverage scope lists what it counts |
+| `src/test/vocabulary.ts` | The reader of `vocabulary.csv` (`readTerms`) and of `vocabulary-groups.csv` (`readGroups`), for the tests only. It is under `src/test/`, which the build leaves out, so no `vocabulary.js` is in `dist` (C-16) |
+| `src/test/repo-file.ts` | `repoFile` turns a path from the repo root into an absolute path. Tests only, under `src/test/` |
+| `src/contracts/schema.ts` | The schema helpers (`string`, `number`, `boolean`, `oneOf`, `listOf`, `shape`, `mapOf`, `optional`), `defineContract`, the `Contract` type and `fits`, which lists each way a fixture does not fit its props |
+| `src/contracts/schema.test.ts` | Test of the schema helpers, `defineContract` and `fits` |
+| `src/contracts/coverage.ts` | `missingFixtures` lists each variant and state of a contract that has no fixture |
+| `src/contracts/index.ts` | Exports each contract and builds the collections: `components` (`contracts/` and `contracts/components/`: 15 plain components and 4 charts), `layouts` (`contracts/layouts/`) and `agentParts` (`contracts/agent/`) |
+| `src/contracts/<Name>.types.ts` | The props of one of the 15 components that are not charts, as a schema and its inferred type |
+| `src/contracts/<Name>.fixtures.ts` | The default fixture and the fixtures of each variant and state of that component. Each set fits its props type with `satisfies` |
+| `src/contracts/plain-components.ts` | Joins the props and the fixtures of the 15 into one contract each. `iconAlone` names the label props of a component with an icon alone (M-1) |
+| `src/contracts/contracts.test.ts` | Test of C-2a: the count of 15, the fixtures (it calls `checkFixtures`), the vocabulary and the labels of M-1 |
+| `src/contracts/components/<Name>.ts` | The contract of one chart: `BarChart`, `BulletChart`, `Legend` or `StatTiles`. Props and fixtures in one file |
+| `src/contracts/charts.test.ts` | Test of C-2b: the count of 4, the fixtures and the vocabulary of the charts |
+| `src/contracts/layouts/<Name>.ts` | The contract of one layout: `DocLayout`, `Frame`, `Part` or `Section`. Props and fixtures in one file |
+| `src/contracts/layouts/layouts.test.ts` | Test of C-2c: the count of 4, the fixtures and the vocabulary of the layouts |
+| `src/contracts/agent/<Name>.ts` | The contract of one of the 9 agent parts of A-1. Props and fixtures in one file. `states.ts` holds the 4 states of A-2 and their labels |
+| `src/contracts/agent/agent.test.ts` | Test of C-3: the count of 9, the 4 states and their words in the vocabulary, the agent name prop `agent` as a term of the vocabulary, the fixtures and the vocabulary (it calls `checkFixtures` and `checkVocabulary`) |
+| `src/test/contract-checks.ts` | The shared fixture check (`checkFixtures`) and vocabulary check (`checkVocabulary`). The tests of the components, the charts, the layouts and the agent parts call both. `checkVocabulary` finds each contract name in the terms of its group. It also fails on a prop name that is a "Do not use" word of a group that `vocabulary-groups.csv` checks as `name`. The agent parts are terms of the group `component`. `contracts.test.ts` keeps the component terms equal to the 19 components and the 9 agent parts. The one known gap is `ToolCallCard`, which has a spec and a term but no contract yet |
+
+## Behaviours
+
+Each DOM behaviour returns a cleanup function. Most take a root element. `copy` takes a button, a source and a writer, and `bindProgress` returns a painter. `charts` holds only pure functions. The entry exports each one as a namespace. Each file has a test next to it, and `src/behaviours/cleanup.test.ts` tests each cleanup function.
+
+| File | Export | Role |
+|---|---|---|
+| `src/behaviours/charts.ts` | `charts` | The chart behaviour |
+| `src/behaviours/copy.ts` | `copy` | Copy to the clipboard |
+| `src/behaviours/csv-table.ts` | `csvTable` | Binds a CSV file to a table. `parseCsv` throws a `RangeError` with counts only for text over `MAX_CSV_CHARS`, rows over `MAX_CSV_ROWS` or cells over `MAX_CSV_CELLS`. The limits are public only as `csvTable.MAX_CSV_ROWS`, `csvTable.MAX_CSV_CELLS` and `csvTable.MAX_CSV_CHARS`. Over a limit, the behaviour shows no table. A status region shows the text of the `data-fallback` attribute of the root, or `DEFAULT_TOO_LARGE` ("This table is too large to show."). A caller of `parseCsv` still gets the `RangeError` with counts only. Empty text or no source shows no table, and the status region shows the `data-empty` attribute, or `DEFAULT_EMPTY` ("This table has no rows."). Blank lines are skipped. The caption shows the `data-caption` attribute of the root, or `DEFAULT_TABLE_NAME` ("Table"). An empty attribute gives the default |
+| `src/behaviours/filters.ts` | `filters` | The filter behaviour |
+| `src/behaviours/mode.ts` | `mode` | The colour mode switch |
+| `src/behaviours/progress.ts` | `progress` | The progress behaviour |
+| `src/behaviours/scrollspy.ts` | `scrollspy` | Scroll spy for a table of contents |
+| `src/behaviours/index.ts` | | Exports the 7 behaviours |
+
+## Coverage scope
+
+`vitest.config.ts` counts `src/**/*.ts`. It leaves out only `src/**/*.test.ts`, `src/**/index.ts` and `src/test/**`. `make core-coverage` fails when a measure is under 90. The report is text only. An HTML report would write CSS files under `coverage/` that `pnpm run lint` reads.
+
+## Use in a framework
+
+Astro, SvelteKit and React import the same names, for example `import { mode, components, layouts, agentParts } from '@odere-pro/core';`.
 
 ## Rules
 

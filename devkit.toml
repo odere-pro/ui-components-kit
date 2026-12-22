@@ -13,6 +13,7 @@ full = "make check"
 [lints]
 ste_keep = [
   "accent",
+  "agent",
   "agent colour",
   "agentlabel",
   "agentstate",

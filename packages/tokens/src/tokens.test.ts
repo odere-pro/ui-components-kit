@@ -33,6 +33,12 @@ const alias = (value: unknown): string | null => {
   return match ? match[1] : null;
 };
 
+const mix = (value: unknown): { target: string; alpha: number } | null => {
+  const match =
+    typeof value === 'string' ? /^rgba\(\{([^}]+)\}, (0(?:\.\d+)?|1)\)$/.exec(value) : null;
+  return match ? { target: match[1], alpha: Number(match[2]) } : null;
+};
+
 const themeTokens = (theme: Theme): Map<string, Token> => {
   const out = new Map<string, Token>();
   for (const name of order) {
@@ -127,7 +133,7 @@ test('T-2a each semantic token resolves to a primitive in light and dark mode', 
     const tokens = themeTokens(theme);
     assert.ok(tokens.size > 0, theme.id);
     for (const [path, token] of tokens) {
-      const target = alias(token.$value);
+      const target = alias(token.$value) ?? mix(token.$value)?.target;
       assert.ok(target, `${theme.id}: ${path} is not an alias`);
       const primitive = primitives.get(target);
       assert.ok(primitive, `${theme.id}: ${path} points to ${target}, which is not a primitive`);
@@ -224,10 +230,7 @@ const resolved = (mode: string, path: string): string =>
 const roleRows = (heading: string): [string, string][] =>
   tableCells(read('docs/design/colour.md'), heading)
     .slice(1)
-    .map(([role, value]) => [
-      role === 'card' ? 'surface' : role.replace(/ /g, '-'),
-      hexes(value)[0],
-    ]);
+    .map(([role, value]) => [role.replace(/ /g, '-'), hexes(value)[0]]);
 
 test('T-2a each colour role has the value of its row in C-1 and C-2', () => {
   for (const [mode, heading] of [
@@ -235,7 +238,7 @@ test('T-2a each colour role has the value of its row in C-1 and C-2', () => {
     ['dark', '## Dark mode (C-2)'],
   ]) {
     const rows = roleRows(heading);
-    assert.equal(rows.length, 9, heading);
+    assert.equal(rows.length, 10, heading);
     for (const [role, hex] of rows)
       assert.equal(resolved(mode, `color.${role}`), hex, `${mode} ${role}`);
   }
@@ -258,5 +261,19 @@ test('T-2a each agent state has the colour and the washes of C-4', () => {
       hexes(darkWash)[0],
       `dark ${state} wash`,
     );
+  }
+});
+
+test('T-2a the chart context grey is the K-9 share of the text colour in each mode', () => {
+  const rule = /context are grey ink: (\d+)% of the text colour/.exec(
+    read('docs/design/components.md'),
+  );
+  assert.ok(rule, 'K-9 gives no share');
+  for (const mode of ['light', 'dark']) {
+    const tokens = flatten(sets[mode]);
+    const grey = mix(tokens.get('color.chart-context')?.$value);
+    assert.ok(grey, `${mode}: color.chart-context is not an rgba() mix`);
+    assert.equal(grey.target, alias(tokens.get('color.text')?.$value), mode);
+    assert.equal(grey.alpha, Number(rule[1]) / 100, mode);
   }
 });
