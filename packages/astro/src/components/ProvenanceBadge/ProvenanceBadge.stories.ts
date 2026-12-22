@@ -1,7 +1,7 @@
 import { provenanceBadge } from '@odere-pro/core';
 import { expect } from 'storybook/test';
 import ProvenanceBadge from './ProvenanceBadge.astro';
-import { firstOf, tokenRgb } from '../../test/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
 
 type Play = { canvasElement: HTMLElement };
 

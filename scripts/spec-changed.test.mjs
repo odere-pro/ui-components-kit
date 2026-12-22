@@ -73,10 +73,13 @@ test('M-11 spec changed checks each spec when there is no merge base', () => {
 });
 
 test('M-11 make spec changed passes BASE to the check', () => {
+  const env = { ...process.env };
+  for (const name of ['BASE', 'TURBO_SCM_BASE']) delete env[name];
   const make = (...args) =>
     spawnSync('make', ['--no-print-directory', '-n', 'spec.changed', ...args], {
       cwd: join(MAKE_FILE, '../..'),
       encoding: 'utf8',
+      env,
     }).stdout.trim();
   assert.equal(make(), 'node scripts/spec-check.mjs --changed');
   assert.equal(make('BASE=main'), 'node scripts/spec-check.mjs --changed --base "main"');

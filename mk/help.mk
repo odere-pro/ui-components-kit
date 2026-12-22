@@ -6,7 +6,7 @@ CMDS_dev := install hooks ci-lint storybook
 DEFAULT_dev := install
 
 TITLE_test := Run the package checks
-CMDS_test := affected speed coverage visual visual-update
+CMDS_test := affected gates scripts lint speed coverage visual visual-update
 DEFAULT_test := affected
 
 TITLE_redline := Run the red lines
@@ -37,7 +37,8 @@ TITLE_pkg := Check the packages before a release
 CMDS_pkg := pack size fixture fixture-changed dry-run
 DEFAULT_pkg := pack
 
-ABOUT_BASE := the git ref to compare with (empty: the script finds the base)
+ABOUT_BASE := the git ref to compare with, from TURBO_SCM_BASE in CI (empty: the script finds the base)
+ABOUT_TASKS := the turbo tasks to run on the affected packages
 ABOUT_EVAL_RUNS := the runs of each eval case
 ABOUT_EVAL_ARGS := more options for claude plugin eval
 ABOUT_SIZE_BUDGET_BYTES := the size budget of each package, in bytes

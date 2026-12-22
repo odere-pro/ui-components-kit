@@ -1,8 +1,8 @@
 import { docLayout } from '@odere-pro/core';
 import { expect } from 'storybook/test';
 import DocLayout from './DocLayout.astro';
-import { firstOf, tokenRgb } from '../../test/computed.ts';
-import { gapBetween, paragraphs, reflowsAt } from '../../test/layout.ts';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/test-kit/layout.ts';
 import DocParts from '../../test/DocParts.astro';
 import StoryList from '../../test/StoryList.astro';
 import StoryText from '../../test/StoryText.astro';

@@ -1,7 +1,7 @@
 import { figure } from '@odere-pro/core';
 import { expect } from 'storybook/test';
 import Figure from './Figure.astro';
-import { firstOf, tokenRgb } from '../../test/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
 import StoryIcon from '../../test/StoryIcon.astro';
 
 type Play = { canvasElement: HTMLElement };

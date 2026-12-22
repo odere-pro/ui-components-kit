@@ -1,7 +1,8 @@
 import { changePreview, previewDecisions } from '@odere-pro/core';
-import { expect, userEvent, waitFor } from 'storybook/test';
+import { expect, userEvent } from 'storybook/test';
 import ChangePreview from './ChangePreview.astro';
-import { firstOf, tokenRgb } from '../../test/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { nextFrame } from '@odere-pro/test-kit/wait.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -21,7 +22,8 @@ const decided = async (root: HTMLElement, word: string) => {
   await expect(firstOf(root, '[data-ui-word]')).toBeVisible();
   await expect(firstOf(root, '[data-ui-word]')).toHaveTextContent(word);
   await expect(firstOf(root, '[data-ui-actions]')).not.toBeVisible();
-  await waitFor(() => expect(firstOf(root, '[data-ui-status]')).toHaveTextContent(word));
+  await nextFrame();
+  await expect(firstOf(root, '[data-ui-status]')).toHaveTextContent(word);
 };
 
 const quietWord = async (root: HTMLElement) => {

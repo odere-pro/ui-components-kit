@@ -182,9 +182,14 @@ async function fullCheck(root, keep) {
       problems.push(...(await verifyApp(app)));
     }
     if (problems.length === 0) {
+      run('pnpm', ['run', 'typecheck'], app);
       run('pnpm', ['run', 'build'], app);
       if (!existsSync(join(app, 'dist', 'index.html')))
         problems.push('the fixture build wrote no dist/index.html');
+    }
+    if (problems.length === 0) {
+      run('pnpm', ['exec', 'playwright', 'install', '--only-shell', 'chromium'], app);
+      run('pnpm', ['run', 'test'], app);
     }
     return problems;
   } finally {
@@ -216,7 +221,10 @@ async function main(args) {
       return 0;
     }
   }
-  return report(await fullCheck(root, args.includes('--keep')), 'pack, install and build');
+  return report(
+    await fullCheck(root, args.includes('--keep')),
+    'pack, install, type check, build and browser test',
+  );
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

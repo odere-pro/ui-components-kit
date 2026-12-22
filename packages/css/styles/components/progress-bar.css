@@ -34,7 +34,7 @@
   }
 
   .ui-progress-bar > progress::-webkit-progress-bar {
-    background: var(--ui-color-chart-context);
+    background: transparent;
   }
 
   .ui-progress-bar > progress::-webkit-progress-value {
@@ -57,22 +57,12 @@
       background: Canvas;
     }
 
-    .ui-progress-bar > progress::-webkit-progress-bar {
-      background: Canvas;
-    }
-
     .ui-progress-bar > progress::-webkit-progress-value {
       background: CanvasText;
     }
 
     .ui-progress-bar > progress::-moz-progress-bar {
       background: CanvasText;
-    }
-  }
-
-  @media print {
-    .ui-progress-bar > progress::-webkit-progress-bar {
-      background: transparent;
     }
   }
 }

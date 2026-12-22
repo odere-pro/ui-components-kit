@@ -19,22 +19,24 @@ const num = (column: number) => (numeric.includes(column) ? '' : undefined);
 
 <div {...root}>
   <table id={id}>
-    <caption id={captionId}>{caption}</caption>
-    <thead><tr>{head.map((text, column) => <th scope="col" data-num={num(column)}>{text}</th>)}</tr></thead>
+    <caption id={captionId}>
+      {caption}
+    </caption>
+    <thead>
+      <tr>
+        {head.map((text, column) => <th scope="col" data-num={num(column)}>{text}</th>)}
+      </tr>
+    </thead>
     <tbody>
-      {
-        rows.map((row) => (
-          <tr>
-            {head.map((_, column) =>
-              column === rowHeader ? (
-                <th scope="row" data-num={num(column)}>{row[column] ?? ''}</th>
-              ) : (
-                <td data-num={num(column)}>{row[column] ?? ''}</td>
-              ),
-            )}
-          </tr>
-        ))
-      }
+      {rows.map((row) => <tr>
+        {head.map((_, column) =>
+          column === rowHeader ? (
+            <th scope="row" data-num={num(column)}>{row[column] ?? ''}</th>
+          ) : (
+            <td data-num={num(column)}>{row[column] ?? ''}</td>
+          ),
+        )}
+      </tr>)}
     </tbody>
   </table>
 </div>

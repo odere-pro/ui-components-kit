@@ -23,6 +23,7 @@ Bottom line: a WorkSummary is one line of counts: the files read, the files chan
 - Each text of the prop `texts` holds `{count}`. The WorkSummary puts the count in its place.
 - The run time shows the text of the prop `duration`. The page formats it.
 - A chevron icon at 16 px in the button shows if the log is open (M-1, M-2).
+- In print, the open button does not show, because a page on paper has no action. The items show.
 - The WorkSummary writes no `style` attribute and no inline event handler.
 - Keyboard: the Tab key moves to the button. The Enter key and the Space key activate it. These are the native keys of `button`. A held Enter or Space does not send `summaryToggle` again.
 - Screen reader: it reads the items as text, then the button: its label, the role "button" and its expanded state.

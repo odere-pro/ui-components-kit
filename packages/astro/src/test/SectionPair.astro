@@ -8,11 +8,12 @@ interface Props {
 }
 
 const { paragraphs, prefix = '', level } = Astro.props;
+const levels = level === undefined ? {} : { level };
 ---
 
-<Section id={`${prefix}install`} title="Install" level={level}
+<Section id={`${prefix}install`} title="Install" {...levels}
   >{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</Section
 >
-<Section id={`${prefix}run`} title="Run" level={level}
+<Section id={`${prefix}run`} title="Run" {...levels}
   >{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</Section
 >

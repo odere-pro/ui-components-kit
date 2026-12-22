@@ -32,14 +32,17 @@ test('C-8 the Legend key, the Badge mark and the ProgressBar keep their colours 
     assert.ok(declared(componentText(name), selector, 'print-color-adjust: exact'), name);
 });
 
-test('K-9 the track of the ProgressBar has 1 layer of grey ink in print', () => {
-  assert.ok(
-    declared(
-      mediaOf(componentText('progress-bar'), 'print'),
-      '.ui-progress-bar > progress::-webkit-progress-bar',
-      'background: transparent',
-    ),
+test('K-9 the track of the ProgressBar has 1 layer of grey ink', () => {
+  const css = componentText('progress-bar');
+  const grey = rulesOf(css).filter((rule) =>
+    rule.declarations.includes('background: var(--ui-color-chart-context)'),
   );
+  assert.deepEqual(
+    grey.map((rule) => rule.selectors),
+    [['.ui-progress-bar > progress']],
+  );
+  const bar = '.ui-progress-bar > progress::-webkit-progress-bar';
+  assert.ok(declared(css, bar, 'background: transparent'));
 });
 
 test('C-8 no part prints a button that sends an action', () => {

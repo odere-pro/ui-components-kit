@@ -21,23 +21,24 @@ const root = rootAttributes({ class: 'ui-work-summary' }, attributes);
 ---
 
 <div {...root}>
-  {
-    items.map((item, index) => (
-      <>
-        {index > 0 && ' '}
-        <span>{item}</span>
-      </>
-    ))
-  }{' '}<button
+  {items.map((item, index) => (
+    <>
+      {index > 0 && ' '}
+      <span>{item}</span>
+    </>
+  ))}{' '}<button
     class="ui-button"
     type="button"
-    aria-expanded={String(open === true)}
-    data-ui-summary><Fragment set:html={chevronDown16} />{label}</button
+    aria-expanded={open === true ? 'true' : 'false'}
+    data-ui-summary
   >
+    <Fragment set:html={chevronDown16} />{label}
+  </button>
 </div>
 
 <script>
   import { summary } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
 
-  summary.bindSummaries(document);
+  bindOnPages(() => summary.bindSummaries(document));
 </script>

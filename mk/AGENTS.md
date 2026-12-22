@@ -21,21 +21,24 @@ A target is called as `make <group> [command] [PARAMETER=value ...]`. Its real n
 - `make <group> <command> help` prints the help line, the parameters with their values and the recipe from `make -n`. It runs nothing.
 - An old flat name, an unknown command or a 4th word stops with exit 2.
 - `help`, `check` and `check-all` are top-level targets. A group command must not have one of these names.
-- `mk/release.mk` adds `pkg.size` to `check-all`. It sets an empty `SIZE_BUDGET_BYTES` before `mk/workspace.mk` is read, so each entry of `.size-limit.js` keeps its own budget.
-- A call with targets of 2 groups uses the dotted names, for example `make docs.all redline.all` in CI.
+- `mk/release.mk` adds `pkg.size` to `check-all`. It sets an empty `SIZE_BUDGET_BYTES`, so each entry of `.size-limit.js` keeps its own budget.
+- A call with targets of 2 groups uses the dotted names, for example `make redline.licences redline.release` in the `pre-commit` hook.
+- To add a check of the repo to `make check`, make it a prerequisite of `test.gates`. The `Gates` job of `ci.yml` runs `make test gates`, so CI gets the check too. If a command of `make check` is not in `ci.yml`, `scripts/ci-checks.test.mjs` fails.
+- `BASE` takes its value from `TURBO_SCM_BASE`. CI sets it to `origin/main` for a pull request, and to the commit before the push for a push to `main`.
+- `turbo run --affected` selects a task by its inputs (`affectedUsingTaskInputs` in `turbo.json`). If a package test reads a file of `docs/`, list the file in the `turbo.json` of the package. The test `scripts/docs-inputs.test.mjs` fails when a file is not in the list.
 - To add a command: add `<group>.<command>: ## <help line>` and its recipe, add the command to `CMDS_<group>` in `help.mk`, and add `PARAMS_<group>.<command>` and `ABOUT_<PARAMETER>` for each parameter.
 
 | Path | Role |
 |---|---|
 | `mk/help.mk` | `GROUPS`, `TITLE_`, `CMDS_` and `DEFAULT_` of each group, the dispatch, the help at each level and the stop for an old name |
-| `mk/gates.mk` | `check`, `docs.all` and `docs.links` |
+| `mk/gates.mk` | `check` with its 4 prerequisites, and the targets `test.gates`, `test.scripts`, `docs.all` and `docs.links` |
 | `mk/redlines.mk` | `redline.all` and one target for each red line |
-| `mk/skills.mk` | `skill.lint` (added to `check` and `check-all`) and `skill.evals` (`EVAL_RUNS`, `EVAL_ARGS`) |
-| `mk/docs.mk` | `docs.standards` (added to `docs.all`), `docs.vocab` (added to `check`), `docs.vocab-all` (added to `check-all`) and `docs.vocab-keep` |
+| `mk/skills.mk` | `skill.lint` (added to `test.gates` and `check-all`) and `skill.evals` (`EVAL_RUNS`, `EVAL_ARGS`) |
+| `mk/docs.mk` | `docs.standards` (added to `docs.all`), `docs.vocab` (added to `test.gates`), `docs.vocab-all` (added to `check-all`) and `docs.vocab-keep` |
 | `mk/hooks.mk` | `dev.hooks`: points git at `.githooks`. `dev.storybook`: starts the Astro Storybook |
-| `mk/workspace.mk` | `dev.install`, `test.affected` (added to `check`), `check-all`, `test.speed`, `test.visual`, `test.visual-update`, `pkg.pack`, `pkg.size` (`SIZE_BUDGET_BYTES`) and `dev.ci-lint` |
-| `mk/design.mk` | `design.changed` (added to `check`, `BASE`), `design.all` (added to `check-all`), `design.refs` and `design.refs-check` (added to `docs.all`). It sets `BASE` and `BASE_OPT`, which `docs.vocab` also uses |
+| `mk/workspace.mk` | `dev.install`, `test.affected` (`TASKS`, part of `check`), `test.lint` (part of `check` and `check-all`), `check-all`, `test.speed`, `test.visual`, `test.visual-update`, `pkg.pack`, `pkg.size` (`SIZE_BUDGET_BYTES`) and `dev.ci-lint` |
+| `mk/design.mk` | `design.changed` (added to `test.gates`, `BASE`), `design.all` (added to `check-all`), `design.refs` and `design.refs-check` (added to `docs.all`). It sets `BASE` and `BASE_OPT`, which `docs.vocab` also uses |
 | `mk/core.mk` | `test.coverage` (added to `check-all`) |
-| `mk/release.mk` | `pkg.fixture` (added to `check-all`), `pkg.fixture-changed` (added to `check`) and `pkg.dry-run` |
-| `mk/specs.mk` | `spec.all` (each spec, then `--tokens` and `--props`, added to `check-all`) and `spec.changed` (the `specs/` files that changed since the merge base, `BASE`, added to `check`) |
-| `mk/tokens.mk` | `token.figma`, `token.lint` and `token.test` (all added to `check`), and `token.lint-all` (not in `check-all`). `token.test` builds `packages/tokens/dist/tokens.css` and runs each test of the package, the contrast test too. Until `packages/tokens/tokens.json` exists, `token.figma` and `token.lint` print that the file is missing and exit 0 |
+| `mk/release.mk` | `pkg.fixture` (added to `check-all`), `pkg.fixture-changed` (part of `check`) and `pkg.dry-run` |
+| `mk/specs.mk` | `spec.all` (each spec, then `--tokens` and `--props`, added to `check-all`) and `spec.changed` (the `specs/` files that changed since the merge base, `BASE`, added to `test.gates`) |
+| `mk/tokens.mk` | `token.figma`, `token.lint` (`BASE`) and `token.test` (all added to `test.gates`), and `token.lint-all` (not in `check-all`). `token.test` builds `packages/tokens/dist/tokens.css` and runs each test of the package, the contrast test too. Until `packages/tokens/tokens.json` exists, `token.figma` and `token.lint` print that the file is missing and exit 0 |

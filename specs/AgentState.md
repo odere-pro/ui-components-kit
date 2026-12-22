@@ -31,7 +31,7 @@ Bottom line: an AgentState shows the state of an agent in words: working, waitin
 |---|---|
 | mark | The small square in the colour of the state, in front of the word (C-4). See [Proposed terms](#proposed-terms) |
 | icon | The error icon `error_circle` at 16 px. It shows for the state error only (A-2, K-5, M-1, M-2) |
-| label | The visible word of the state, from the prop `label` |
+| label | The visible word of the state, from the prop `label`. It stays on 1 line |
 | step | The text of the current step, from the prop `step`, such as "Reads the order list". It shows only if the prop is set. A long step wraps with the line height of its type role (T-2, [Q-10](#questions-to-the-owner)), and the AgentState grows in height (Q-5) |
 
 - The AgentState has no slot. The word comes from the prop `label`, and the step from the prop `step`.

@@ -1,8 +1,8 @@
 import { barChart } from '@odere-pro/core';
 import { expect } from 'storybook/test';
 import BarChart from './BarChart.astro';
-import { firstOf } from '../../test/computed.ts';
-import { colourOf, contrastOn, printOn } from '../../test/colour.ts';
+import { firstOf } from '@odere-pro/test-kit/computed.ts';
+import { colourOf, contrastOn, printOn } from '@odere-pro/test-kit/colour.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -11,6 +11,17 @@ const fixtures = barChart.fixtures;
 const parts = (root: HTMLElement, name: string): Element[] => [
   ...root.querySelectorAll(`[data-part="${name}"]`),
 ];
+
+const splitWords = (element: Element): string[] => {
+  const node = element.firstChild as Text;
+  return [...node.data.matchAll(/\S+/g)].flatMap((match) => {
+    const range = document.createRange();
+    range.setStart(node, match.index);
+    range.setEnd(node, match.index + match[0].length);
+    const lines = new Set([...range.getClientRects()].map((rect) => rect.top));
+    return lines.size > 1 ? [match[0]] : [];
+  });
+};
 
 const centre = (element: Element): number => {
   const rect = element.getBoundingClientRect();
@@ -51,6 +62,8 @@ const chart =
     }
     const labels = parts(root, 'label');
     await expect(labels).toHaveLength(columns.length);
+    const split = labels.flatMap(splitWords).filter((word) => word !== 'measured');
+    await expect(split).toEqual([]);
     for (const [i, label] of labels.entries()) {
       const style = getComputedStyle(label);
       await expect(style.color).toBe(colourOf(root, '--ui-color-muted'));

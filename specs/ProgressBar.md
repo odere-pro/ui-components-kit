@@ -46,6 +46,7 @@ Bottom line: a ProgressBar is a native progress bar that shows how far a task or
 - The bar takes the width of its container that the value text does not use.
 - The label sits above the bar, 8 px (`space.3`) over it (Q-8).
 - The style sets the look of the track and the filled part on the parts of the native element: `::-webkit-progress-bar`, `::-webkit-progress-value` and `::-moz-progress-bar`.
+- The `progress` element alone paints the track. `::-webkit-progress-bar` is transparent, because with 2 layers of `color.chart-context` the filled part has less than 3:1 on the track (DS-2).
 
 ## Props
 
@@ -107,7 +108,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | The native `progress` element, with no ARIA role. The visible label above the bar gives its name (Q-8, Q-12). The native element gives the role and the value. `aria-valuetext` gives the value text from `text`, because no native attribute gives it. The value text `span` has `aria-hidden="true"`, so a screen reader does not read it 2 times. The element is not a live region, so a screen reader does not hear each step of the scroll. The value text shows the value in figures, so colour is never the only sign. The import source has no bar with no value. The ProgressBar always writes `value`, so it never shows a bar with no value (Q-9). A sighted user sees the same name as a screen reader user |
-| DS-2 | The filled part and the track are marks. They need 3:1 in each mode. The filled part needs 3:1 on the track. The track needs 3:1 on the ground only if its end carries the value. `color.seal` on `color.page` 4.52 and 5.02 to 1, on `color.surface` 4.17 and 4.62 to 1 (C-5). `color.text` on `color.page` 17.66 and 16.44 to 1 (C-5). `color.line` on `color.page` 1.35 and 1.42 to 1: decoration only (L-4). C-5 has no row for `color.seal` or `color.text` on each track, or for `color.chart-context`. The test must compute them. The value text needs 4.5:1, because 13 px is not large text. The value text is `color.text` (Q-14): on `color.page` 17.66 and 16.44 to 1, on `color.surface` 16.29 and 15.12 to 1 (C-5) |
+| DS-2 | The filled part and the track are marks. They need 3:1 in each mode. The filled part needs 3:1 on the track. The track needs 3:1 on the ground only if its end carries the value. `color.seal` on `color.page` 4.52 and 5.02 to 1, on `color.surface` 4.17 and 4.62 to 1 (C-5). `color.text` on `color.page` 17.66 and 16.44 to 1 (C-5). `color.line` on `color.page` 1.35 and 1.42 to 1: decoration only (L-4). C-5 has no row for `color.text` on `color.chart-context`. On the screen in Chromium, the filled part has 2.52:1 on the track in light mode and 1.97:1 in dark mode, so it does not meet 3:1 (Q-15). In print it meets 3:1. The value text needs 4.5:1, because 13 px is not large text. The value text is `color.text` (Q-14): on `color.page` 17.66 and 16.44 to 1, on `color.surface` 16.29 and 15.12 to 1 (C-5) |
 | DS-3 | The style uses only the variables of the section "Tokens". The track uses `color.chart-context` (K-9, Q-2) |
 | DS-4 | The spec uses the terms ProgressBar, `progress`, `loading`, `working`, label, fixture, Button and `text`. The terms track, filled part and value text are proposals. See [Proposed terms](#proposed-terms) |
 | DS-5 | Not a control. The native `progress` element is not in the tab order, so it has no focus ring |
@@ -149,9 +150,10 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Q-12 | Closed. The bar takes its name from the visible label. No answer says how | Owner answer, 2026-12-22: option A. A native `label` element with `for`, and the id of the bar from `partId` of the core package |
 | Q-13 | Closed. No rule gives the colour of the visible label | Owner answer, 2026-12-22: option A. The label is `color.muted` (C-1, C-2) |
 | Q-14 | Closed. Q-5 gives the value text the Small role. No answer gives its colour | Owner answer, 2026-12-22: option B. The value text is `color.text`, because the value is the content |
+| Q-15 | Open. In Chromium, the filled part has 2.52:1 on the track in light mode and 1.97:1 in dark mode. DS-2 needs 3:1. The `progress` element and its part `::-webkit-progress-bar` each paint `color.chart-context`, which has alpha, so the 2 layers add up and the track is darker than the token | A, the recommendation: paint the track 1 time, and measure the contrast again. B: a lighter ink for the track. C: keep the look, because the value text shows the same value |
 
 - The id of the bar comes from `partId` of the core package. The function that keeps the value in range is `progress.clampValue`. The behaviour `progress` puts the template text in `aria-valuetext` too.
-- The line colour fails in print: there it is ink, so the filled part has 1:1 on the track (C-8). `color.chart-context` keeps 3:1 in each mode.
+- The line colour fails in print: there it is ink, so the filled part has 1:1 on the track (C-8). With `color.chart-context`, the filled part has 3:1 or more on the track in print. On the screen it has less (Q-15).
 - The bar is centred on the line of the value text (21 px). So the bar is 8 px under the label with no row gap.
 - The core function `progressBarProblems` refuses an empty label, an empty value text, a bad `max` and a `value` of `NaN`. The build fails with the problem.
 

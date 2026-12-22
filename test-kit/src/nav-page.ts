@@ -1,5 +1,6 @@
-import { expect, waitFor } from 'storybook/test';
+import { expect } from 'storybook/test';
 import { ruleOf, tokenRgb } from './computed.ts';
+import { nextFrame } from './wait.ts';
 
 export type PagePart = { number: string; id: string; sections: readonly string[] };
 
@@ -33,7 +34,14 @@ export const addParts = (canvas: HTMLElement, parts: readonly PagePart[]): HTMLE
 export const scrollTo = async (id: string) => {
   document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' });
   window.dispatchEvent(new Event('scroll'));
-  await new Promise((resolve) => requestAnimationFrame(resolve));
+  await nextFrame();
+};
+
+export const scrollToShare = async (share: number) => {
+  const room = document.documentElement.scrollHeight - window.innerHeight;
+  window.scrollTo({ top: share * room, behavior: 'instant' });
+  window.dispatchEvent(new Event('scroll'));
+  await nextFrame();
 };
 
 export const leavePage = (main: HTMLElement) => {
@@ -45,8 +53,8 @@ export const leavePage = (main: HTMLElement) => {
 export const currentHrefs = (root: HTMLElement) =>
   [...root.querySelectorAll('a[aria-current]')].map((a) => a.getAttribute('href'));
 
-export const waitCurrent = async (root: HTMLElement, href: string) =>
-  waitFor(() => expect(currentHrefs(root)).toEqual([href]), { timeout: 5000 });
+export const isCurrent = async (root: HTMLElement, href: string) =>
+  expect(currentHrefs(root)).toEqual([href]);
 
 export const currentLine = async (link: HTMLElement) => {
   const style = getComputedStyle(link);

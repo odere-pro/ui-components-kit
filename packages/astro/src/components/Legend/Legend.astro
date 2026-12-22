@@ -13,9 +13,7 @@ const root = rootAttributes({ class: 'ui-legend', role: 'list' }, attributes);
 ---
 
 <ul {...root}>
-  {
-    items.map((item) => (
-      <li><span data-key={item.key} aria-hidden="true" /><span>{item.label}</span></li>
-    ))
-  }
+  {items.map((item) => <li>
+    <span data-key={item.key} aria-hidden="true" /><span>{item.label}</span>
+  </li>)}
 </ul>

@@ -1,12 +1,12 @@
 .PHONY: design.changed design.all design.refs design.refs-check
 
-BASE ?=
+BASE ?= $(TURBO_SCM_BASE)
 BASE_OPT = $(if $(BASE),--base "$(BASE)")
 PARAMS_design.changed := BASE
 
 docs.all: design.refs-check
 
-check: design.changed
+test.gates: design.changed
 
 check-all: design.all
 

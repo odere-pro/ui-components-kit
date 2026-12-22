@@ -1,7 +1,7 @@
 import { taskCard, taskReview } from '@odere-pro/core';
 import { expect, userEvent } from 'storybook/test';
 import TaskCard from './TaskCard.astro';
-import { firstOf, tokenRgb } from '../../test/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
 
 type Play = { canvasElement: HTMLElement };
 

@@ -24,17 +24,16 @@ const root = rootAttributes(
 
 <div {...root}>
   <div role="group" aria-label={label}>
-    {
-      filters.map((filter, i) => (
-        <Button label={filter.label} variant="chip" value={filter.value} pressed={i === 0} />
-      ))
-    }
+    {filters.map((filter, i) => (
+      <Button label={filter.label} variant="chip" value={filter.value} pressed={i === 0} />
+    ))}
   </div>
   <p role="status"></p>
 </div>
 
 <script>
   import { filters } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
 
-  filters.bindFilterBars(document);
+  bindOnPages(() => filters.bindFilterBars(document));
 </script>

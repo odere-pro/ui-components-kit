@@ -45,8 +45,8 @@ make check
 make check-all
 ```
 
-- `make check` runs the link check, the red lines and the script tests. Then it runs lint, typecheck and test of the affected packages only: the packages that changed since `main` and the packages that depend on them.
-- `make check-all` runs the same checks on each package. Then it runs lint and the format check on the whole repo.
+- `make check` runs the document checks, the red lines, the script tests, and lint and the format check on the whole repo. Then it runs lint, typecheck and test of the affected packages only: the packages that changed since `main` and the packages that depend on them. CI runs the same checks.
+- `make check-all` runs the checks on each package and on each line.
 - `make pkg pack` checks the packed form of each package.
 
 The package tests of `@odere-pro/astro` run the stories in Chromium, in the light and the dark mode, with an accessibility check.

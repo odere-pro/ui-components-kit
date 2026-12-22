@@ -9,7 +9,7 @@ import {
   firstOf,
   ruleOf,
   tokenRgb,
-} from '../../test/computed.ts';
+} from '@odere-pro/test-kit/computed.ts';
 import StoryIcon from '../../test/StoryIcon.astro';
 
 type Play = { canvasElement: HTMLElement };

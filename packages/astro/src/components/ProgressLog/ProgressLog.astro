@@ -25,9 +25,21 @@ const root = rootAttributes(
 ---
 
 <ol {...root}>
-  {
-    steps.map((step) => (
-      <li><details><summary data-state={step.state}><Fragment set:html={chevronDown16} /><span>{step.title}</span>{' '}<AgentState state={step.state} label={stateLabels[step.state]} /></summary>{step.call && (<ToolCallCard tool={step.call.tool} state={step.state} stateLabel={stateLabels[step.state]} input={step.call.input} inputLabel={callLabels.input} output={step.call.output} outputLabel={callLabels.output} outputIsCode={step.call.outputIsCode} />)}</details></li>
-    ))
-  }
+  {steps.map((step) => <li>
+    <details>
+      <summary data-state={step.state}>
+        <Fragment set:html={chevronDown16} /><span>{step.title}</span
+        >{' '}<AgentState state={step.state} label={stateLabels[step.state]} />
+      </summary>
+      {step.call && (
+        <ToolCallCard
+          {...step.call}
+          state={step.state}
+          stateLabel={stateLabels[step.state]}
+          inputLabel={callLabels.input}
+          outputLabel={callLabels.output}
+        />
+      )}
+    </details>
+  </li>)}
 </ol>

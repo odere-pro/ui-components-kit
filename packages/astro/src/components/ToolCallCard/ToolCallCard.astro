@@ -33,19 +33,20 @@ const root = rootAttributes(
 ---
 
 <div {...root}>
-  <div><span><Fragment set:html={wrench16} /><span>{tool}</span></span><AgentState
-      state={state}
-      label={stateLabel}
-    /></div><dl>
-    <div><dt>{inputLabel}</dt><dd><pre>{input}</pre></dd></div>{
-      hasOutput && (
-        <div>
-          <dt>{outputLabel}</dt>
-          <dd>
-            <pre>{output}</pre>
-          </dd>
-        </div>
-      )
-    }
+  <div>
+    <span><Fragment set:html={wrench16} /><span>{tool}</span></span
+    ><AgentState state={state} label={stateLabel} />
+  </div>
+  <dl>
+    <div>
+      <dt>{inputLabel}</dt>
+      <dd><pre>{input}</pre></dd>
+    </div>
+    {hasOutput && <div>
+      <dt>{outputLabel}</dt>
+      <dd>
+        <pre>{output}</pre>
+      </dd>
+    </div>}
   </dl>
 </div>

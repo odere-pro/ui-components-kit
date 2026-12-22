@@ -17,11 +17,9 @@ const entries = { astro, core, css, icons, tokens };
   </head>
   <body>
     <ul>
-      {
-        Object.entries(entries).map(([name, entry]) => (
-          <li data-package={name}>{Object.keys(entry).length}</li>
-        ))
-      }
+      {Object.entries(entries).map(([name, entry]) => <li data-package={name}>
+        {Object.keys(entry).length}
+      </li>)}
     </ul>
     <Button label="Save" seal />
   </body>

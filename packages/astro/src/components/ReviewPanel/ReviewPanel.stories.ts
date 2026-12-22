@@ -1,8 +1,9 @@
 import { diffDecisions, inlineDiff, reviewFlow, reviewPanel } from '@odere-pro/core';
-import { expect, userEvent, waitFor } from 'storybook/test';
+import { expect, userEvent } from 'storybook/test';
 import InlineDiff from '../InlineDiff/InlineDiff.astro';
 import ReviewPanel from './ReviewPanel.astro';
-import { channelsOf, contrastOf, firstOf, tokenRgb } from '../../test/computed.ts';
+import { channelsOf, contrastOf, firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { nextFrame } from '@odere-pro/test-kit/wait.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -101,10 +102,9 @@ export const Default = {
     await expect(commit(canvasElement)).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     await expect(firstOf(canvasElement, 'h3')).toHaveFocus();
-    await waitFor(() =>
-      expect(firstOf(canvasElement, '.ui-review-panel > [data-ui-status]')).toHaveTextContent(
-        'Committed',
-      ),
+    await nextFrame();
+    await expect(firstOf(canvasElement, '.ui-review-panel > [data-ui-status]')).toHaveTextContent(
+      'Committed',
     );
     await expect(firstOf(canvasElement, '.ui-review-panel > [data-ui-status]')).toBeVisible();
     await expect(firstOf(canvasElement, '[data-ui-changes]')).not.toBeVisible();

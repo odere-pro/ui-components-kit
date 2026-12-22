@@ -37,6 +37,7 @@ Give the layer order, the theme and the component styles. Each style reads only 
 | `styles/shared/card.css` | The card of the ChangePreview, the ReviewPanel and the TaskCard, with its edge in print (K-6, C-8) |
 | `styles/shared/diff-lines.css` | The lines of a diff in the ChangePreview and the InlineDiff |
 | `fonts/geist/`, `fonts/fragment-mono/` | The font files and their `OFL.txt`. Rows in `docs/references/licences.md` (RL-3) |
+| `turbo.json` | The inputs of the test task, with `docs/design/icons-and-motion.md`, so a change of a rule runs the tests again |
 | `TODO.md` | The open items of the package |
 
 ## The component pattern

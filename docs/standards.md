@@ -46,7 +46,7 @@ The rules in this table have no exception. Each rule has a proof command.
 |---|---|---|---|---|
 | Scripts are plain `.mjs` modules; the hook and red-line scripts use only the Node standard library, and another check script can import a pinned workspace dev tool | No build step, and no dependency to patch in the scripts that guard the repo | `AGENTS.md` | `node --test scripts/standards-check.test.mjs` | live |
 | Each module has 300 lines or less | Small modules are easy to read and test | `AGENTS.md` | `node --test scripts/standards-check.test.mjs` | live |
-| Each package installs from its packed tarball in an Astro app outside the workspace, and the app builds | A package can pass its own tests and still fail for a user | `fixtures/astro-app/AGENTS.md` | `make pkg fixture` | live |
+| Each package installs from its packed tarball in an Astro app outside the workspace, the app builds, and each component works in Chromium | A package can pass its own tests and still fail for a user | `fixtures/astro-app/AGENTS.md` | `make pkg fixture` | live |
 | DS-4: vocabulary | One word has one meaning in a spec, a prop, a token and a Figma file, and an agent fixes only its own lines | `docs/standard/design-standard.md` | `make docs vocab`, `node --test scripts/vocab-edit.test.mjs` | live |
 | Use approved terms in prose: deny words that are lower-case or have 1 capital, and qualified deny words | A common word in another sense is correct prose, so a tool cannot judge it | `docs/standard/vocabulary.md` | `manual review of the change` | manual |
 | Code has no comments or docstrings; facts go to `AGENTS.md` | One place holds the facts, so they do not drift | `AGENTS.md` | `manual review of the change` | manual |

@@ -1,7 +1,7 @@
 import { agentLabel } from '@odere-pro/core';
 import { expect } from 'storybook/test';
 import AgentLabel from './AgentLabel.astro';
-import { firstOf, tokenRgb } from '../../test/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -53,5 +53,7 @@ export const Long = {
     const rect = box(play.canvasElement).getBoundingClientRect();
     await expect(rect.width).toBeLessThanOrEqual(320);
     await expect(rect.height).toBeGreaterThan(26);
+    const word = firstOf<HTMLElement>(play.canvasElement, '.ui-agent-label > span:last-child');
+    await expect(word.getBoundingClientRect().height).toBe(26);
   },
 };

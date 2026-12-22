@@ -25,21 +25,22 @@ const root = rootAttributes({ class: 'ui-copy-button', 'data-ui-copy': '' }, att
     data-error={error}
     data-error-label={errorLabel}
     hidden
-    ><Fragment set:html={copy16 + checkmark16 + errorCircle16} /><span data-ui-copy-label
+  >
+    <Fragment set:html={copy16 + checkmark16 + errorCircle16} /><span data-ui-copy-label
       >{label}</span
-    >{
-      named && (
-        <>
-          {' '}
-          <VisuallyHidden text={description} />
-        </>
-      )
-    }</button
+    >{named && (
+      <>
+        {' '}
+        <VisuallyHidden text={description} />
+      </>
+    )}
+  </button
   ><slot /><span data-ui-copy-live aria-live="polite"><VisuallyHidden text="" /></span>
 </div>
 
 <script>
   import { copy } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
 
-  copy.bindCopyButtons(document, navigator.clipboard);
+  bindOnPages(() => copy.bindCopyButtons(document, navigator.clipboard));
 </script>

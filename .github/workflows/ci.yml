@@ -9,11 +9,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  TURBO_SCM_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+  TURBO_SCM_BASE: ${{ github.event_name == 'pull_request' && 'origin/main' || github.event.before }}
   TURBO_TELEMETRY_DISABLED: '1'
   STORYBOOK_DISABLE_TELEMETRY: '1'
 
@@ -32,8 +32,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: make dev install
-      - run: make docs.all redline.all
-      - run: node --test 'scripts/*.test.mjs'
+      - run: make test gates
 
   packages:
     name: Packages (${{ matrix.task }})
@@ -60,7 +59,9 @@ jobs:
           restore-keys: turbo-${{ matrix.task }}-${{ runner.os }}-
       - if: matrix.task == 'test'
         run: pnpm --filter @odere-pro/astro exec playwright install --with-deps chromium
-      - run: pnpm exec turbo run ${{ matrix.task }} --affected --cache-dir=.turbo/cache
+      - run: make test affected TASKS=${{ matrix.task }}
+      - if: matrix.task == 'lint'
+        run: make test lint
       - if: matrix.task == 'pack-check'
         run: make pkg fixture-changed
 

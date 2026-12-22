@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "astro build"
+    "typecheck": "astro check --minimumFailingSeverity warning",
+    "build": "astro build",
+    "test": "node --test"
   },
   "dependencies": {
     "@odere-pro/astro": "file:tarballs/astro.tgz",
@@ -12,5 +14,10 @@
     "@odere-pro/icons": "file:tarballs/icons.tgz",
     "@odere-pro/tokens": "file:tarballs/tokens.tgz",
     "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "playwright": "1.66.1",
+    "typescript": "6.0.3"
   }
 }

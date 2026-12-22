@@ -16,7 +16,7 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 
 | Path | Role |
 |---|---|
-| `scripts/link-check.mjs` | Checks the links of each Markdown file |
+| `scripts/link-check.mjs` | Checks the links of each Markdown file: the target exists, and a Markdown target has the anchor after `#`. It makes the anchors as GitHub does. A folder link reads the anchors of its `README.md` |
 | `scripts/link-check.test.mjs` | Test of the link check |
 | `scripts/make-targets.mjs`, `scripts/make-targets.test.mjs` | Reads the targets of `Makefile` and `mk/*.mk` and the groups of `mk/help.mk`, and resolves `make <group> [command] [help]` to its target. `skill-check` and `standards-check` use it |
 | `scripts/skill-check.mjs`, `scripts/skill-check.test.mjs` | The check of the skill standard, SK-1 to SK-7 of `docs/standard/skill-standard.md`, and its test |
@@ -51,7 +51,7 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/spec-tokens.mjs` | The token parity check of `--tokens`. `TOKEN_SOURCE` is the token source that `packages/tokens/AGENTS.md` names. The exported paths are the paths of the sets that `$themes` enables, without the set name. A path of the token table of `specs/README.md` is exported or marked proposal, and a marked path is not exported. A spec path is exported or in that table. A group path, for example `type.button`, counts as exported when a token is under it. `expandRange` gives no items and 1 problem for a range of more than 100 items |
 | `scripts/speed-check.mjs` | Runs turbo twice and fails when the second run has a cache miss. `--from-file <file>` reads a saved summary |
 | `scripts/speed-check.test.mjs` | Test of the speed check |
-| `scripts/staged-lint.mjs` | Runs ESLint (`.mjs`, `.cjs`, `.js`, `.ts`, `.tsx`, `.mts`), Stylelint and Prettier on the staged files only. It fails when git cannot list them |
+| `scripts/staged-lint.mjs` | Runs ESLint (`.mjs`, `.cjs`, `.js`, `.ts`, `.tsx`, `.mts`, `.astro`), Stylelint and Prettier on the staged files only. A staged `.astro` file of `packages/astro` also starts the type check of that package. It fails when git cannot list the files |
 | `scripts/staged-lint.test.mjs` | Test of the staged lint plan |
 | `scripts/redline-staged.mjs` | RL-1 and RL-2 on the staged files, or on a commit message with `--message <file>` |
 | `scripts/redline-staged.test.mjs` | Test of the staged check |
@@ -69,13 +69,18 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/git-env.test.mjs` | Test that the temp-repo tests leave the repo of `GIT_DIR` alone, and that `pre-push` clears the local git variables |
 | `scripts/ci-lint.mjs` | Lints each workflow file with actionlint. `NEW_RUNNERS` lists the GitHub runners that this actionlint does not know |
 | `scripts/ci-lint.test.mjs` | Test of the workflow lint and of the content of the 4 workflows |
+| `scripts/ci-checks.mjs` | Reads the commands of `make check` with `make -n` and the `run` lines of a workflow, and gives the commands that the workflow does not run |
+| `scripts/ci-checks.test.mjs` | Test that `ci.yml` runs each command of `make check`, that a checkout as in CI finds the merge base, and that a push to `main` cancels no run |
+| `scripts/docs-inputs.mjs` | Finds each path of `docs/` in the code of a package that the inputs of its `test` task do not list |
+| `scripts/docs-inputs.test.mjs` | Test of the docs inputs, and of the tasks that a commit of `docs/` selects |
+| `scripts/astro-files.test.mjs` | Test of the lint, the layer rule, the format and the type check of the `.astro` files |
 | `scripts/design-rules.mjs` | Reads the rule sections of `docs/design/` by ID, and the allowed values of their tables: spacing, padding, border, corners, type, palette and motion |
 | `scripts/design-css.mjs` | Reads the CSS of a style file or of the `<style>` blocks of a component into declarations with line numbers, and finds the nearest palette colour |
 | `scripts/design-drift.mjs` | Finds each declaration value outside the rules, with the rule ID and the nearest allowed value |
 | `scripts/design-check.mjs` | The design drift check. With no path it reads the changed lines of `packages/`. `--all` reads each style file. A path reads that file. `--json` prints JSON. It allows 1 px and -1 px in the clip box of `visually-hidden.css` (DS-3) |
 | `scripts/design-check.test.mjs` | Test of the design rules, the drift check, the examples of `ds-design-drift` and its rule book |
 | `scripts/design-refs.mjs` | Writes or checks `.claude/skills/ds-design-drift/references/rules.md`, the copy of each rule section with its ID |
-| `scripts/fixture-check.mjs` | Packs each package, installs the tarballs in a temp copy of `fixtures/astro-app`, checks each entry and each named import, and builds the app. `--if-changed` skips it when no package changed since `TURBO_SCM_BASE` (default `origin/main`). `--verify <app>` runs only the export check |
+| `scripts/fixture-check.mjs` | Packs each package, installs the tarballs in a temp copy of `fixtures/astro-app`, checks each entry and each named import, checks the types with `astro check`, builds the app and runs its browser tests. `--if-changed` skips it when no package changed since `TURBO_SCM_BASE` (default `origin/main`). `--verify <app>` runs only the export check |
 | `scripts/fixture-check.test.mjs` | Test of the fixture check: a missing export fails it |
 | `scripts/release-dry-run.mjs` | The steps of the release (`STEPS`). With no option it runs the dry run in a temp copy. `--report` prints the versions, the changelog and the package contents. `--notes <tag>` prints the changelog entry of a tag. `--tags` prints the tag of each current version that git has |
 | `scripts/release-check.mjs` | Checks that the `repository` field of each package names this repo and its folder. `--environment <name>` asks GitHub, through `gh`, if the environment has a required reviewer |

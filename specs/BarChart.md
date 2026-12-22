@@ -103,7 +103,8 @@ The component style reads only `--ui-*` variables. Each variable is `--ui-` plus
 | None | None | Square, no radius | L-5, K-9 | The corners of each bar |
 | No path: Q-3, closed | None | 34 px and 21 px: constants of `BAR` in core | K-9 | The width of a bar and the gap between bars. Core draws them in the `svg`, so no style reads them |
 | `space.2`, `space.1` | `--ui-space-2`, `--ui-space-1` | 5 px and 3 px | L-1 | The dash and the gap of the target line |
-| `space.2`, `space.4` | `--ui-space-2`, `--ui-space-4` | 5 px and 13 px | L-1, L-3 | The gap from the numbers to the `svg` and from the axis to the labels (5 px), the inline padding of each number and label (5 px), and from the chart to its Legend (13 px). |
+| `space.2`, `space.4` | `--ui-space-2`, `--ui-space-4` | 5 px and 13 px | L-1, L-3 | The gap from the numbers to the `svg` and from the axis to the labels (5 px), and from the chart to its Legend (13 px). |
+| `space.1` | `--ui-space-1` | 3 px | L-1 | The inline padding of each number and label. A word wider than its column breaks. A word can also break with a hyphen at the end of a line. |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | All text of the chart. No monospace |
 | None | `font-variant-numeric: tabular-nums` | Tabular figures | T-1, K-7 | Each number, so the digits line up |
 | `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400 | T-2 | The label and the number |

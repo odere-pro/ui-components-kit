@@ -35,7 +35,7 @@ The repo had 30 flat make targets, such as `docs-check`, `redline-source` and `d
 ## Consequences
 
 - A group command must not be named `help`, `check` or `check-all`. The dispatch makes the words after the group into no-op goals, and a no-op `check` would replace the recipe of the gate. The test `MK-8` of `scripts/make-targets.test.mjs` checks this.
-- One call cannot name commands of 2 groups. The git hooks and CI call the dotted names, for example `make docs.all redline.all`.
+- One call cannot name commands of 2 groups. The git hooks call the dotted names, for example `make redline.licences redline.release`.
 - `scripts/make-targets.mjs` resolves a `make` call to its target. The skill check (SK-7) and the standards check use it, so a doc or a skill that names an old target fails.
 - `mk/AGENTS.md` tells how to add a command.
 

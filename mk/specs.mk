@@ -2,7 +2,7 @@
 
 PARAMS_spec.changed := BASE
 
-check: spec.changed
+test.gates: spec.changed
 
 check-all: spec.all
 

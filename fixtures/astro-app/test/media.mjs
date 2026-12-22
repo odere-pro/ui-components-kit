@@ -1,0 +1,106 @@
+export const settings = {
+  print: { media: 'print' },
+  'forced-colors': { forcedColors: 'active' },
+  'reduced-motion': { reducedMotion: 'reduce' },
+};
+
+export const problemsOf = (page, rows) => page.evaluate((list) => window.mediaProblems(list), rows);
+
+export const uncovered = (page, rows) =>
+  page.evaluate(
+    (list) =>
+      window
+        .mediaRules()
+        .filter((key) => !key.includes('::-webkit-progress'))
+        .filter((key) => window.without(key, () => window.mediaProblems(list)).length === 0),
+    rows,
+  );
+
+export const pseudoRules = (page) =>
+  page.evaluate(() => window.mediaRules().filter((key) => key.includes('::-webkit-progress')));
+
+export const setRule = (page, key, on) =>
+  page.evaluate(([name, value]) => window.setRule(name, value), [key, on]);
+
+export async function pixelOf(page, sample) {
+  const at = { empty: 1, full: 2 }[sample];
+  const image = await page
+    .locator('[data-sample="ProgressBar"]')
+    .nth(at)
+    .locator('progress')
+    .screenshot();
+  return page.evaluate(async (data) => {
+    const bytes = Uint8Array.from(atob(data), (letter) => letter.charCodeAt(0));
+    const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+    const context = canvas.getContext('2d');
+    context.drawImage(bitmap, 0, 0);
+    const [red, green, blue] = context.getImageData(
+      bitmap.width >> 1,
+      bitmap.height >> 1,
+      1,
+      1,
+    ).data;
+    return [red, green, blue];
+  }, image.toString('base64'));
+}
+
+export const addMediaTools = (page) =>
+  page.evaluate(() => {
+    const MEDIA = /print|forced-colors|prefers-reduced-motion/;
+    const STAR = '*, ::before, ::after';
+    const rules = new Map();
+    const collect = (list, media) => {
+      for (const rule of list) {
+        if (rule instanceof CSSMediaRule) collect(rule.cssRules, rule.conditionText);
+        else if (rule instanceof CSSStyleRule) {
+          if (!MEDIA.test(media)) continue;
+          const key = `@media ${media} | ${rule.selectorText}`;
+          rules.set(key, [...(rules.get(key) ?? []), { rule, media, text: rule.selectorText }]);
+        } else if (rule.cssRules) collect(rule.cssRules, media);
+      }
+    };
+    for (const sheet of document.styleSheets) collect(sheet.cssRules, '');
+    const applies = (key) => window.matchMedia(rules.get(key)[0].media).matches;
+    window.mediaRules = () => [...rules.keys()].filter(applies);
+    window.setRule = (key, on) => {
+      for (const { rule, text } of rules.get(key)) rule.selectorText = on ? text : '.no-element';
+    };
+    window.without = (key, run) => {
+      window.setRule(key, false);
+      try {
+        return run();
+      } finally {
+        window.setRule(key, true);
+      }
+    };
+    const systemColour = (name) => {
+      const probe = document.createElement('i');
+      probe.style.cssText = `forced-color-adjust: none; color: ${name}`;
+      document.body.append(probe);
+      const { color } = getComputedStyle(probe);
+      probe.remove();
+      return color;
+    };
+    const check = ([selector, property, wanted]) => {
+      const value = /^(?:Canvas|Highlight)/.test(wanted) ? systemColour(wanted) : wanted;
+      const elements = [...document.querySelectorAll(selector)];
+      const found = elements.map((element) => {
+        for (const move of element.getAnimations())
+          if (move instanceof CSSTransition) move.finish();
+        return getComputedStyle(element).getPropertyValue(property).trim();
+      });
+      if (found.length === 0) return [`${selector}: no element`];
+      const wrong = found.find((actual) => actual !== value);
+      return wrong === undefined ? [] : [`${selector}: ${property} is ${wrong}, not ${value}`];
+    };
+    window.mediaProblems = (list) => {
+      const stars = [...rules.keys()].filter((key) => key.endsWith(`| ${STAR}`));
+      const plain = list.filter((row) => row[3] !== 'bare').flatMap(check);
+      const states = stars.map((key) => rules.get(key)[0].rule.selectorText);
+      stars.forEach((key) => window.setRule(key, false));
+      const bare = list.filter((row) => row[3] === 'bare').flatMap(check);
+      stars.forEach((key, i) => window.setRule(key, states[i] === STAR));
+      return [...plain, ...bare];
+    };
+  });

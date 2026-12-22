@@ -20,17 +20,39 @@ const root = rootAttributes(
 );
 ---
 
-<article {...root}
-  ><header><h3 id={heading}>{title}</h3><AgentState state={state} label={stateLabel} /></header
-  ><dl
-    ><div><dt>{texts.age}</dt><dd>{age}</dd></div><div><dt>{texts.branch}</dt><dd>{branch}</dd></div><div
-      ><dt>{texts.diffSize}</dt><dd><span><span aria-hidden="true">+</span><span class="ui-visually-hidden">{texts.added} </span>{added}</span>{' '}<span><span aria-hidden="true">-</span><span class="ui-visually-hidden">{texts.removed} </span>{removed}</span></dd></div
-    ></dl
-  ><Button label={openLabel} value="review" describedBy={heading} hidden /></article
->
+<article {...root}>
+  <header>
+    <h3 id={heading}>{title}</h3>
+    <AgentState state={state} label={stateLabel} />
+  </header>
+  <dl>
+    <div>
+      <dt>{texts.age}</dt>
+      <dd>{age}</dd>
+    </div>
+    <div>
+      <dt>{texts.branch}</dt>
+      <dd>{branch}</dd>
+    </div>
+    <div>
+      <dt>{texts.diffSize}</dt>
+      <dd>
+        <span
+          ><span aria-hidden="true">+</span><span class="ui-visually-hidden">{texts.added} </span
+          >{added}</span
+        >{' '}<span
+          ><span aria-hidden="true">-</span><span class="ui-visually-hidden">{texts.removed} </span
+          >{removed}</span
+        >
+      </dd>
+    </div>
+  </dl>
+  <Button label={openLabel} value="review" describedBy={heading} hidden />
+</article>
 
 <script>
   import { taskReview } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
 
-  taskReview.bindTaskCards(document);
+  bindOnPages(() => taskReview.bindTaskCards(document));
 </script>

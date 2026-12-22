@@ -30,11 +30,9 @@ const root = rootAttributes({ class: 'ui-bar-chart', 'data-part': 'root' }, attr
 <div {...root}>
   <div data-part="plot">
     <div data-part="numbers" aria-hidden="true">
-      {
-        columns.map((column) => (
-          <span data-part="number">{charts.withUnit(column.value, unit)}</span>
-        ))
-      }
+      {columns.map((column) => <span data-part="number"
+        >{charts.withUnit(column.value, unit)}</span
+      >)}
     </div>
     <svg
       aria-hidden="true"
@@ -44,18 +42,22 @@ const root = rootAttributes({ class: 'ui-bar-chart', 'data-part': 'root' }, attr
       viewBox={`0 0 ${layout.width} ${layout.height}`}
     >
       <line data-part="axis" x1="0" x2={layout.width} y1={layout.axisY} y2={layout.axisY}></line>
-      {
-        layout.bars.map((bar) => (
-          <rect data-part="bar" x={bar.x} y={bar.y} width={bar.width} height={bar.height} />
-        ))
-      }
+      {layout.bars.map((bar) => (
+        <rect data-part="bar" x={bar.x} y={bar.y} width={bar.width} height={bar.height} />
+      ))}
       <rect
         data-part="measured"
         x={layout.measured.x}
         y={layout.measured.y}
         width={layout.measured.width}
-        height={layout.measured.height}></rect>
-      <line data-part="target" x1="0" x2={layout.width} y1={layout.targetY} y2={layout.targetY}
+        height={layout.measured.height}
+      ></rect>
+      <line
+        data-part="target"
+        x1="0"
+        x2={layout.width}
+        y1={layout.targetY}
+        y2={layout.targetY}
       ></line>
     </svg>
     <div data-part="labels" aria-hidden="true">
@@ -64,20 +66,22 @@ const root = rootAttributes({ class: 'ui-bar-chart', 'data-part': 'root' }, attr
   </div>
   <div data-part="data">
     <table>
-      <caption>{title}</caption>
+      <caption>
+        {title}
+      </caption>
       <thead>
-        <tr><td></td><th scope="col">{texts.budget}</th><th scope="col">{texts.target}</th></tr>
+        <tr>
+          <td></td>
+          <th scope="col">{texts.budget}</th>
+          <th scope="col">{texts.target}</th>
+        </tr>
       </thead>
       <tbody>
-        {
-          columns.map((column) => (
-            <tr>
-              <th scope="row">{column.label}</th>
-              <td>{charts.withUnit(column.value, unit)}</td>
-              <td>{charts.withUnit(target, unit)}</td>
-            </tr>
-          ))
-        }
+        {columns.map((column) => <tr>
+          <th scope="row">{column.label}</th>
+          <td>{charts.withUnit(column.value, unit)}</td>
+          <td>{charts.withUnit(target, unit)}</td>
+        </tr>)}
       </tbody>
     </table>
   </div>

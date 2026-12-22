@@ -20,6 +20,7 @@ Bottom line: a ReviewPanel is the one review of a task. The user reviews each ch
 - The page shows one file at a time: the slot `changes` holds one `InlineDiff`. Each `InlineDiff` keeps its seal button "Accept all". So the page has one seal button (P-2, A-5, Q-1). The user moves to another file with its file button (Q-6).
 - A commit closes the review. The user chooses the commit button, and the ReviewPanel sends the event `commit`. If the page does not refuse the event, the ReviewPanel closes. A page that must wait for its commit refuses the event, then closes the panel when the commit is done: Astro calls `closeReviewPanel` of the behaviour `reviewFlow`, and Svelte and React set the prop `closed`.
 - The commit button is a quiet button (K-1).
+- In print, the commit button does not show, because a page on paper has no action. The file buttons show, because they hold the file names and the counts of the lines.
 - A closed ReviewPanel shows the text of `closedLabel`. It does not render the slot `changes` or the commit button.
 - The ReviewPanel does not change a file. It sends 2 events of its own: `showFile` and `commit`. Each `InlineDiff` sends its events to the page.
 - The ReviewPanel writes no `style` attribute and no inline event handler.

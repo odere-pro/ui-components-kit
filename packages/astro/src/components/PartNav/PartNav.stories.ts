@@ -1,17 +1,17 @@
-import { partNav } from '@odere-pro/core';
+import { partNav, scrollspy } from '@odere-pro/core';
 import { expect, userEvent } from 'storybook/test';
 import PartNav from './PartNav.astro';
-import { firstOf, tokenRgb } from '../../test/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
 import {
   addParts,
   currentLine,
   focusRing,
   hoverKeepsLine,
+  isCurrent,
   leavePage,
   scrollTo,
-  waitCurrent,
-} from '../../test/nav-page.ts';
-import { mediaRuleOf } from '../../test/motion.ts';
+} from '@odere-pro/test-kit/nav-page.ts';
+import { mediaRuleOf } from '@odere-pro/test-kit/motion.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -106,14 +106,16 @@ export const Scroll = {
       { number: '1', id: 'start', sections: [] },
       { number: '2', id: 'use', sections: [] },
     ]);
+    const stop = scrollspy.bindPageScrollspy(window);
     try {
       await scrollTo('use');
-      await waitCurrent(nav(canvasElement), '#use');
+      await isCurrent(nav(canvasElement), '#use');
       await expect(rows(canvasElement)[1]?.hasAttribute('aria-current')).toBe(false);
       await currentLine(links(canvasElement)[1] as HTMLElement);
       await scrollTo('start');
-      await waitCurrent(nav(canvasElement), '#start');
+      await isCurrent(nav(canvasElement), '#start');
     } finally {
+      stop();
       leavePage(main);
     }
   },

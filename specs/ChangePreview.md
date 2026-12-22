@@ -22,6 +22,7 @@ Bottom line: a ChangePreview shows a planned change of an agent as a diff, with 
 - Keyboard: Tab moves to Apply, then to Discard. Enter and Space come from the native `button`. After a decision, the focus moves to the heading.
 - Screen reader: it reads the heading, then the lines. It reads the word of each changed line, from `removedText` or `addedText`, before the text of the line. It does not read the sign.
 - Apply and Discard point to the heading with `aria-describedby`.
+- In print, the 2 buttons do not show, because a page on paper has no action. The heading, the lines and the word of the decision show.
 - The ChangePreview holds no fixed text. Each text comes from a prop.
 
 ## Anatomy
