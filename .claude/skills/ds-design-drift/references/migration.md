@@ -44,16 +44,22 @@ If 2 steps are at the same distance and the component kind does not decide, ask 
 
 ## Colour roles and token names
 
-The design rules name the roles. The vocabulary of the project names the tokens. Until the tokens of phase 3 exist, use these names.
+The design rules name the roles. `packages/tokens/names.md` names the tokens. Use these names.
 
 | Job of the colour | Role (C-1, C-2) | Token name |
 |---|---|---|
 | Text and headings | text | `--ui-color-text` |
 | Secondary text, labels | muted | `--ui-color-muted` |
-| The page, a card | page, surface, card | `--ui-color-surface` |
-| The main action, the focus ring, one mark | seal | `--ui-color-accent` |
-| Text on the seal | on seal | `--ui-color-on-accent` |
-| Dividers, the control edge, the quiet fill | line, subtle | No token yet. Keep the value of the rule as the fallback and report "needs a token" |
+| The page | page | `--ui-color-page` |
+| A card or a panel | surface | `--ui-color-surface` |
+| A side column | side | `--ui-color-side` |
+| The main action, one mark | seal | `--ui-color-seal` |
+| The focus ring | focus (L-4) | `--ui-color-focus` |
+| Text on the seal | on seal | `--ui-color-on-seal` |
+| Dividers | line | `--ui-color-line` |
+| The control edge, icons | subtle | `--ui-color-subtle` |
+| The edge of the selected item | strong (L-4) | `--ui-color-strong` |
+| The quiet fill at rest, on hover and when pressed | quiet fill (K-1, K-2) | `--ui-color-fill-quiet`, `--ui-color-fill-quiet-hover`, `--ui-color-fill-quiet-pressed` |
 
 - A brand colour of the source system is not the seal. Use the seal only for the one main action of the view.
 - A red, an amber or a green of the source maps to the agent state colours of C-4 only for an agent state. Else it maps to the error colour with its icon and its word, or to ink.

@@ -602,3 +602,60 @@ The specs proposed the paths of the fonts and the type roles.
 | The same role tokens, with no generic font fallback | not picked | — |
 
 - T-1 and T-2 of `docs/design/type.md` give the values. `docs/standard/vocabulary.csv` has the names.
+
+### Owner verdict on the Button questions (2026-12-22)
+
+The spec of the Button had open questions on the seal prop, the turned-on look, the icon, the large control and a long label.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The prop `seal`, only on a `plain` Button, never with `pressed` (Q-8, Q-11, Q-13) | like | "seal, plain only (Recommended)" |
+| The label on the ink fill is `color.page`, and hover does not change the ink fill (Q-9, Q-10) | like | "Page colour, no hover (Recommended)" |
+| A `plain` toggle that is turned on gets the ink fill, as a chip (Q-12) | like | "Ink fill, as a chip (Recommended)" |
+| An icon slot and the prop `large` for the large control (Q-4, Q-5) | like | "Both" |
+| A long label wraps, and 34 px is the least height (Q-7) | like | "Wrap, 34 px least (Recommended)" |
+
+- [Button.md](../../specs/Button.md) holds each answer. K-1 and K-2 give the values.
+
+### Owner verdict on the line heights of T-2 (2026-12-22)
+
+The T-2 table and its line-height note disagreed for 2 roles.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The table wins. The note names Code (26 px) and Display (110 px) as exceptions | like | "Table wins", confirmed in chat on 2026-12-22 |
+| The note wins. Code and Display change | not picked | — |
+
+### Owner verdicts on reduced motion, the motion distances and the small height (2026-12-22)
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| One `prefers-reduced-motion` block in the tokens sets each duration to 0 s, the working band too | like | "Tokens set 0 s", confirmed in chat on 2026-12-22 |
+| Each component stops its own motion | not picked | — |
+| The rise of 10 px, the grow from 92% and the drop of 6 px of M-3 as tokens | like | "Motion tokens", confirmed in chat on 2026-12-22 |
+| Names by motion: `distance.enter`, `scale.menu`, `distance.menu` | like | "By motion (Recommended)" |
+| One motion group: `motion.rise`, `motion.grow`, `motion.drop` | not picked | — |
+| `height.small` is for display only and never pressable. A pressable part uses `height.control` or larger | like | "Never pressable", confirmed in chat on 2026-12-22 |
+
+- M-3 and M-5 of `docs/design/icons-and-motion.md` and L-3 of `docs/design/layout.md` hold the rules.
+
+### Owner verdict on the spec decision sheet (2026-12-22)
+
+The decision sheet of the specs gave a recommended option for some questions. The owner accepted each recommended option. The rows below change a design rule, a rule of the spec index or the vocabulary. The IDs are the IDs of the sheet.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| CH-2a A and CH-2b A: the target is a dashed line of 1 px in `color.text`. The dash and the gap stay open | like | No words: the owner accepted the recommended option, in the coordinator session on 2026-12-22 |
+| CH-3 A: chart labels and numbers in Small, the label muted and the number ink | like | No words: the owner accepted the recommended option, in the coordinator session on 2026-12-22 |
+| CH-5a A: BarChart labels wrap under the bars, an exception to the ratio of K-9 | like | No words: the owner accepted the recommended option, in the coordinator session on 2026-12-22 |
+| CH-8b A: the Legend key for the measured value is `measured`, so `done` keeps one meaning | like | No words: the owner accepted the recommended option, in the coordinator session on 2026-12-22 |
+| GP-4 A: a code block has a padding of 13 px | like | No words: the owner accepted the recommended option, in the coordinator session on 2026-12-22 |
+| GP-5a A: a component has no outer margin, and the parent layout sets the gap | like | No words: the owner accepted the recommended option, in the coordinator session on 2026-12-22 |
+| CT-4a: the DataTable prop `tagColumns` becomes `filterColumns` | like | "filterColumns", in the coordinator session on 2026-12-22 |
+| CT-5 A: the step bars of a BarChart stay the context grey, and the Legend gets a grey key `context` for them. K-9 does not change | like | "Grey + grey key", in the coordinator session on 2026-12-22 |
+| Sheet option RL-1 A: a fixture name that holds a "Do not use" word gets a new name, in a table of old and new names | like | No words: the owner accepted the recommended option, in the coordinator session on 2026-12-22 |
+| Sheet option RL-2 A: no event props. Core behaviours bind on data attributes, and the root passes other attributes through | like | No words: the owner accepted the recommended option, in the coordinator session on 2026-12-22 |
+| Sheet option RL-3 A: one core behaviour owns the client state. Each library renders the first markup, and core gives one script for the mode before the first paint | like | No words: the owner accepted the recommended option, in the coordinator session on 2026-12-22 |
+| Sheet option JS-1 A: a part that needs a behaviour has the `hidden` attribute until the behaviour binds | like | No words: the owner accepted the recommended option, in the coordinator session on 2026-12-22 |
+
+- K-9 of [components.md](../design/components.md) and L-3 of [layout.md](../design/layout.md) have the rules. [specs/README.md](../../specs/README.md) has the library rules. `docs/standard/vocabulary.csv` has the term `measured`.

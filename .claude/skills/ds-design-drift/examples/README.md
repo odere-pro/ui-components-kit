@@ -10,17 +10,18 @@ No finding. What makes it good:
 
 - Each value is a `--ui-*` variable, with the value of the rule as the fallback (DS-3).
 - The padding is P − 1 px, so the 1 px border sits inside the 34 px height (L-3, L-4).
-- The quiet variant is ink at 7%, 11% and 15% for rest, hover and pressed (K-1, K-2).
+- The quiet button is ink at 7%, 11% and 15% for rest, hover and pressed: `--ui-color-fill-quiet`, `-hover` and `-pressed` (K-1, K-2).
 - The focus ring is 2 px of the seal, 2 px out, on `:focus-visible` only (L-4).
+- The example has no toggle. [The Button spec](../../../../specs/Button.md) gives the look of `pressed`.
 - The motion is 150 ms on the hover curve, and it stops with reduced motion (M-3, M-5).
 
 ## bad-button.css
 
 | Line | ID | Why it breaks the rule | Fix in good-button.css |
 |---|---|---|---|
-| 2 | L-1 | 16 px is not a spacing step | `calc(var(--ui-space-4, 13px) - 1px)` |
+| 2 | L-1 | 16 px is not a spacing step | `calc(var(--ui-space-4, 13px) - var(--ui-border-width, 1px))` |
 | 2 | DS-3 | A raw size in a component style | A `--ui-space-*` variable |
-| 3 | L-4 | A 2 px border | `1px solid transparent` |
+| 3 | L-4 | A 2 px border | `var(--ui-border-width, 1px) solid transparent` |
 | 4 | L-5 | A 6 px radius | 8 px, the radius of a control |
 | 5 | T-2 | 14 px is not a type size | 16 px, the button role |
 | 6 | T-2 | Weight 600 is not a weight of a role | 450, the button role |
@@ -28,8 +29,8 @@ No finding. What makes it good:
 | 8 | M-3 | 300 ms is not a motion time | 150 ms on hover |
 | 8 | M-3 | `ease` is not a motion curve | `cubic-bezier(.4, 0, .2, 1)` |
 | 8 | M-5 | The motion has no reduced-motion rule | `@media (prefers-reduced-motion: reduce)` |
-| 12 | C-1 | `#1f4fbf` is not a colour of the palette | The seal, through `--ui-color-accent` |
-| 12 | DS-3 | A raw colour in a component style | `var(--ui-color-accent)` |
+| 12 | C-1 | `#1f4fbf` is not a colour of the palette | The seal, through `--ui-color-seal` |
+| 12 | DS-3 | A raw colour in a component style | `var(--ui-color-seal)` |
 | 17 | K-2 | The button shrinks when pressed | A change of the fill |
 
 ## bad-migrated-card.css

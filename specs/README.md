@@ -16,6 +16,10 @@ Bottom line: this folder holds one spec for each component, layout and agent par
 - The token paths come from the table [Token paths](#token-paths). When the token package merges, its semantic names win and the specs change to match them.
 - The behaviour of a component, its keyboard use and its screen reader text are bullets in the section "Purpose" and in the row DS-1.
 - A fixture keeps the name that it has in the import source, for example `default` and `long`. Then a story has the same id in each library. The example text of a fixture is neutral.
+- Exception: if the name in the import source holds a "Do not use" word of the vocabulary, the fixture gets a new name. The table [Renamed fixtures](#renamed-fixtures) gives each old name and new name.
+- A component has no event props. The core behaviours bind on data attributes. The root passes each other attribute, for example `class` and the ARIA attributes, to its element.
+- One core behaviour owns the client state of a component, for example the label, the icon and the live text of a CopyButton. Each library renders only the first markup. For the mode, core gives one script that runs before the first paint.
+- A part that works only with a core behaviour has the `hidden` attribute. The behaviour removes it when it binds. So a page never shows a control that does nothing.
 - A component holds no fixed text of its own. Each visible or spoken text comes from a prop or a slot.
 - The slot of a spec is the default slot in Astro, the `children` snippet in Svelte and the `children` prop in React. A spec uses no named slot and no render prop.
 
@@ -57,9 +61,16 @@ Bottom line: this folder holds one spec for each component, layout and agent par
 | [ToolCallCard](ToolCallCard.md) | component | 3 |
 | [WorkSummary](WorkSummary.md) | component | 3 |
 
+## Renamed fixtures
+
+| Component | Name in the import source | Name in this library | "Do not use" word |
+|---|---|---|---|
+| Figure | The "Do not use" word of the term Figure, in lower case | `withSrc` | The first "Do not use" word of the term Figure |
+| ModeSwitch | `otherKey` | `shortcut` | "Key", a "Do not use" word of the term Legend |
+
 ## Token paths
 
-The specs cite these paths. The rule gives the value. A path with no proposal mark is a semantic token that `packages/tokens/tokens.json` exports. A path marked Proposal (SQ-6) is not in the token package. [SQ-6](#questions-to-the-owner) asks the owner how these paths come into the token package. This table holds the proposal mark and the link to SQ-6, so a spec cites the path only. `node scripts/spec-check.mjs --tokens` fails when the token package exports a path that this table still marks as a proposal.
+The specs cite these paths. The rule gives the value. A path with no proposal mark is a token of the `semantic` or the `component` set that `packages/tokens/tokens.json` exports. A path marked Proposal (SQ-6) is not in the token package. [SQ-6](#questions-to-the-owner) asks the owner how these paths come into the token package. This table holds the proposal mark and the link to SQ-6, so a spec cites the path only. `node scripts/spec-check.mjs --tokens` fails when the token package exports a path that this table still marks as a proposal.
 
 ### Colour
 
@@ -73,17 +84,17 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 | `color.muted` | C-1, C-2: muted | Secondary text, labels, the lead |
 | `color.line` | L-4: line | Dividers, table rows, the edge of a code block. Decoration only |
 | `color.subtle` | C-1, C-2: subtle; L-4: control | The edge of a field, a check box or an outline button, and icons. Not for text |
-| `color.strong` | L-4: strong | The edge of the selected item. Proposal (SQ-6) |
-| `color.focus` | L-4: focus | The focus ring. Proposal (SQ-6) |
+| `color.strong` | L-4: strong | The edge of the selected item |
+| `color.focus` | L-4: focus | The focus ring |
 | `color.seal` | C-3: the seal | The fill of the seal button and the one mark. Not for text |
 | `color.on-seal` | C-1, C-2: on seal | Text on a seal button |
-| `color.fill.quiet` | K-1: the quiet fill | Ink at 7% of its ground. Proposal (SQ-6) |
-| `color.fill.quiet-hover` | K-2: quiet button, hover | Ink at 11%. Proposal (SQ-6) |
-| `color.fill.quiet-pressed` | K-2: quiet button, pressed | Ink at 15%. Proposal (SQ-6) |
+| `color.fill.quiet` | K-1: the quiet fill | Ink at 7% of its ground |
+| `color.fill.quiet-hover` | K-2: quiet button, hover | Ink at 11% |
+| `color.fill.quiet-pressed` | K-2: quiet button, pressed | Ink at 15% |
 | `color.agent.working`, `color.agent.waiting-for-input`, `color.agent.error`, `color.agent.done` | C-4 | The colour of an agent state: the square mark |
 | `color.agent.working-wash`, `color.agent.waiting-for-input-wash`, `color.agent.error-wash`, `color.agent.done-wash` | C-4 | The wash of an agent state |
 | `color.chart-context` | K-9 | Grey ink at 45% of the text colour: the bars and lines of context of a chart |
-| `color.series.1` to `color.series.6` | C-7 | The 6 chart series colours, with a light value and a dark value. Proposal: the token package adds them |
+| `color.series.1` to `color.series.6` | C-7 | The 6 chart series colours, with a light value and a dark value. Print keeps the light value (C-8) |
 
 - The token package has no tone colours. The agent colours replace them: only the square mark of a Badge takes the colour of its state (SQ-1, K-3).
 - The token package has no link colour. A Link has the text colour and an underline in the seal (SQ-2, K-11).
@@ -97,8 +108,8 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 | `height.small` | L-3, K-3 | The height of a small control: 21 px |
 | `height.control` | L-3, K-1 | The height of a control: 34 px |
 | `height.large` | L-3, K-1 | The height of a large control: 55 px |
-| `size.row.comfortable` | K-7 | A table row: 55 px. Proposal (SQ-6) |
-| `size.row.compact` | K-7 | A compact table row: 34 px. Proposal (SQ-6) |
+| `size.row.comfortable` | K-7 | A table row: 55 px |
+| `size.row.compact` | K-7 | A compact table row: 34 px |
 | `size.icon.inline` | M-1 | An icon in a control: 16 px. Proposal (SQ-6) |
 | `size.icon.alone` | M-1 | An icon alone: 20 px. Proposal (SQ-6) |
 | `width.measure` | L-2, T-2 | A line of body text: 672 px or less. Proposal (SQ-6) |
@@ -115,7 +126,7 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 |---|---|---|
 | `font.sans` | T-1 | All text |
 | `font.mono` | T-1 | Code only: file names, commands, diffs |
-| `type.display`, `type.h1`, `type.h2`, `type.h3`, `type.h4`, `type.figure`, `type.lead`, `type.body`, `type.small`, `type.label`, `type.button`, `type.code` | T-2 | One type role: size, line height, weight and letter spacing. Proposal (SQ-6) |
+| `type.display.*`, `type.h1.*`, `type.h2.*`, `type.h3.*`, `type.h4.*`, `type.figure.*`, `type.lead.*`, `type.body.*`, `type.small.*`, `type.label.*`, `type.button.*`, `type.code.*` | T-2 | One type role: `size`, `line-height`, `weight` and `letter-spacing`. The CSS variables are `--ui-type-<role>-*` |
 | `duration.hover`, `easing.hover` | M-3 | 150 ms, the fade of a fill |
 | `duration.enter`, `easing.enter` | M-3 | 200 ms, new content rises 10 px |
 | `duration.menu`, `easing.menu` | M-3 | 450 ms, a menu or a popover opens |
@@ -132,4 +143,4 @@ These questions touch more than one spec. A spec cites the ID. The owner answere
 | SQ-3 | K-9 gave grey ink at 22% for context and the seal for the one value. No rule gives the 6 series colours of the vocabulary | A: the charts use only grey ink and the seal, and the series colours leave the vocabulary. B: a review board for 6 series colours | BarChart, BulletChart, Legend | Answered B, 2026-12-21: board R-8 of [the colour references](../docs/references/colour.md). The owner picked set D on 2026-12-22, with one value for each mode. Rule C-7 gives the 6 series colours. The keys `s1` to `s6` of a Legend show series 1 to 6 of C-7 |
 | SQ-4 | K-1 has 2 kinds of button: seal and quiet. The vocabulary has the variants `plain` and `chip` | A: `plain` is the quiet button of K-1, and a new variant gives the seal button. B: a separate prop for the seal, with `plain` and `chip` kept as they are | Button, CopyButton, FilterBar | Answered B, 2026-12-21. Rule K-1: a separate prop turns on the seal look. `plain` and `chip` stay as they are |
 | SQ-5 | K-2 gives the look of a press, not of a Button in the state `pressed` (turned on). No rule gives the turned-on look of a chip | A: the strong edge of L-4, "the selected item". B: an ink fill, as the checked box of K-4 | Button, FilterBar | Answered B, 2026-12-21. Rule K-1: a chip that is turned on has an ink fill, as the checked box of K-4 |
-| SQ-6 | The token package exports the colour roles, the agent colours and the spacing scale. No path of the token package gives the focus ring colour, the strong edge, the quiet fills, the row heights, the icon sizes, the measure, the fonts or the type roles. The specs cite the proposal paths of the token table for them | A: the token package adds the proposal paths of the token table. B: the token package adds other paths, and the specs change to match them. For the focus ring, the token package gives the role to `color.seal`, and L-4 gives the focus ring the value of the seal | Each spec that cites a path marked Proposal (SQ-6) | Open |
+| SQ-6 | The token package exports the colour roles, the agent colours, the spacing scale and the fonts. It also exports the focus ring colour, the strong edge, the quiet fills, the row heights and the type roles. No path of the token package gives the icon sizes or the measure. The specs cite the proposal paths of the token table for them | A: the token package adds the proposal paths of the token table. B: the token package adds other paths, and the specs change to match them | Each spec that cites a path marked Proposal (SQ-6) | Open for the icon sizes and the measure. Option A holds for the component tokens and the type tokens: the owner verdicts of 2026-12-22 in [taste.md](../docs/references/taste.md) |

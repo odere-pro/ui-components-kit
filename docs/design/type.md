@@ -35,7 +35,7 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 | Code | 13 | 26 | 400 | 0 | Fragment Mono |
 
 - The steps are golden: each size is about 1.618 times the size before it. No size sits between 2 steps.
-- The line height of text of 16 px or less is the size × 1.618. A heading uses about 1.15 × the size.
+- The line height of text of 16 px or less is the size × 1.618. A heading uses about 1.15 × the size. 2 roles are exceptions: Code has 26 px, so code lines up with body text, and Display has 110 px, the same as its size.
 - The library has 4 heading levels. H5 and H6 use the H4 style.
 - All headings use one weight and one case. No heading uses capitals.
 - H4 has the size of the body. Its weight sets it apart.

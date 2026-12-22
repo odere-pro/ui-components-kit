@@ -30,8 +30,8 @@ The owner chose option B. Print is a third mode. The modes of the library are li
 ## Consequences
 
 - `docs/design-system.md` already lists 3 modes: light, dark and print. It links to this record.
-- `docs/design/colour.md` has no print rule yet. The owner has not given the print values. The skill `ds-design-rule` adds the print rule with its ID, and its contrast pairs, after the owner gives the values.
-- Task T-15 builds the print tokens after T-3, T-4, T-9b and the print values of the owner. T-10 checks it.
+- The owner gave the print values on 2026-12-22. The skill `ds-design-rule` added them as rule C-8 of `docs/design/colour.md`, with the print pairs in C-5.
+- The print set of `packages/tokens/tokens.json` holds the print tokens. `packages/tokens/src/print.test.ts` checks them against C-8 and C-5.
 - The contrast test must run in print mode. It is on the never-cut line.
 - The owner can change the decision later. A later record replaces this record and marks it `Superseded`.
 

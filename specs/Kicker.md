@@ -48,7 +48,7 @@ The component style reads only `--ui-*` variables. The build writes each variabl
 |---|---|---|---|---|
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2: muted, "Secondary text, labels, the lead" | The colour of the text |
 | `font.sans` | `--ui-font-sans` | Geist | T-1: "Labels use Geist, not a monospace" | The font of the text |
-| `type.label` | `--ui-type-label-*` (the token package gives the part names) | Size 13 px, line height 21 px, weight 500, letter spacing 0.08em, uppercase | T-2: role Label | The type role of the text |
+| `type.label.*` | `--ui-type-label-*` | Size 13 px, line height 21 px, weight 500, letter spacing 0.08em, uppercase | T-2: role Label | The type role of the text |
 | `space.3` | `--ui-space-3` | 8 px | L-1: "A label sits 8 px above its heading". K-6: label, title, text 8 px | The gap from the Kicker to its heading. Q-2 asks which element sets it |
 
 - The text uses greyscale smoothing (T-2).

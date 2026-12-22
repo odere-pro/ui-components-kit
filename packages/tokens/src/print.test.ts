@@ -36,7 +36,9 @@ test('T-15 each print token has the value of its row in C-8', () => {
       covered.push(path);
     }
   }
-  const colours = printPaths.filter((path) => path !== 'color.chart-context');
+  const colours = printPaths.filter(
+    (path) => path !== 'color.chart-context' && !path.startsWith('color.series.'),
+  );
   assert.deepEqual(covered.sort(), colours.sort());
 });
 

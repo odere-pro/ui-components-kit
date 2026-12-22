@@ -69,7 +69,12 @@ const hexes = (text: string): string[] =>
 
 const ruleColours = (): Set<string> => {
   const colour = read('docs/design/colour.md');
-  const sections = ['## Light mode (C-1)', '## Dark mode (C-2)', '## Agent states (C-4)'];
+  const sections = [
+    '## Light mode (C-1)',
+    '## Dark mode (C-2)',
+    '## Agent states (C-4)',
+    '## Chart series (C-7)',
+  ];
   return new Set(
     sections.flatMap((s) => tableCells(colour, s).flatMap((row) => hexes(row.join(' ')))),
   );
@@ -113,7 +118,7 @@ const rowPaths = (definition: string): Set<string> => {
       for (const role of typeRoles) out.add(path.replace('<role>', role));
     else out.add(path);
   }
-  const range = /`(\w+)\.1` to `\1\.(\d+)`/.exec(definition);
+  const range = /`([\w.]+)\.1` to `\1\.(\d+)`/.exec(definition);
   if (range) for (let i = 1; i <= Number(range[2]); i += 1) out.add(`${range[1]}.${i}`);
   return out;
 };
@@ -190,7 +195,7 @@ test('T-1b each of the 4 agent states maps to 1 path segment in each mode', () =
   }
 });
 
-test('T-2a each primitive colour is a value of C-1, C-2 or C-4', () => {
+test('T-2a each primitive colour is a value of C-1, C-2, C-4 or C-7', () => {
   const allowed = ruleColours();
   for (const [path, token] of primitives) {
     if (token.$type !== 'color') continue;

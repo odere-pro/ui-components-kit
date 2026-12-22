@@ -55,7 +55,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
-| `type.h2` or `type.h3` | `--ui-type-h2-*` or `--ui-type-h3-*` | H2: 42 px, line height 48 px, weight 500, letter spacing -0.02em. H3: 26 px, line height 30 px, weight 500, letter spacing -0.015em | T-2, T-3 | The title: see Q-1 |
+| `type.h2.*` or `type.h3.*` | `--ui-type-h2-*` or `--ui-type-h3-*` | H2: 42 px, line height 48 px, weight 500, letter spacing -0.02em. H3: 26 px, line height 30 px, weight 500, letter spacing -0.015em | T-2, T-3 | The title: see Q-1 |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2: text | The title and the text |
 | `space.5` | `--ui-space-5` | 21 px | L-1: a heading above its text | The gap from the title to the first text |
 | `space.8`, `space.7` or `space.6` | `--ui-space-8`, `--ui-space-7` or `--ui-space-6` | 89 px, 55 px or 34 px | L-1: between sections gives 89 px. 55 px and 34 px are a rule change: Q-2 | The space above a Section that follows another. It depends on Q-2 |

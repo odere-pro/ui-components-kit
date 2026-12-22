@@ -227,6 +227,21 @@ test('S3-8 a token table path that is not exported and not marked proposal fails
   );
 });
 
+test('S3-16 a group path counts as exported when the token package exports a token under it', () => {
+  const readme = `${goodIndex}\n\n| Token path | Rule | Role |\n|---|---|---|\n| \`type.body\` | T-2 | Body |\n| \`type.h1\` | T-2 | Proposal (SQ-6) |\n| \`type.h2\` | T-2 | Head |\n`;
+  const tokens = JSON.stringify({
+    type: { body: { size: { value: '16px' } }, h1: { size: { value: '68px' } } },
+    typed: { h2: { value: 'x' } },
+  });
+  const spec = specText().replace('| `color.text` |', '| `type.body`, `type.bod` |');
+  const root = repo({ 'specs/Badge.md': spec }, readme, { 'packages/tokens/tokens.json': tokens });
+  const problems = run(root, ['--tokens']).problems.join('\n');
+  assert.match(problems, /"type\.h1" is exported by packages\/tokens and still marked proposal/);
+  assert.match(problems, /"type\.h2" is not exported/);
+  assert.match(problems, /specs\/Badge\.md: the path "type\.bod" is not exported/);
+  assert.doesNotMatch(problems, /"type\.body"/);
+});
+
 test('S3-5 token helpers flatten leaves and expand ranges', () => {
   assert.deepEqual(flattenTokens({ a: { b: { value: 1 }, c: 2 }, $schema: 'x' }), ['a.b', 'a.c']);
   assert.deepEqual(pathsOfCell('`space.1` to `space.3`'), ['space.1', 'space.2', 'space.3']);

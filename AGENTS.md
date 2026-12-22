@@ -45,7 +45,7 @@ Bottom line: a library of design tokens, components and layouts for Astro, Svelt
 | RL-3 licences | `make redline-licences` |
 | RL-4 release | `make redline-release` |
 | design rules, changed lines | `make design-check` (part of `make check`): `docs/design/` values in the style files of `packages/` |
-| design rules, all files | `make design-check-all`: an audit of each style file. It fails until phase 3 brings the tokens |
+| design rules, all files | `make design-check-all` (part of `make check-all`): an audit of each style file |
 | rule book of the drift skill | `make design-refs` writes it, `make design-refs-check` (part of `docs-check`) fails when it is old |
 | git hooks on | `make hooks` |
 | install the workspace | `make install` (`pnpm install --frozen-lockfile`) |

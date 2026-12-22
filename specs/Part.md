@@ -66,7 +66,7 @@ The style reads only `--ui-*` variables. The Kicker and the Lead have their own 
 
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
-| `type.h1` or `type.h2` | `--ui-type-h1-*` or `--ui-type-h2-*` | H1: 68 px, line height 78 px, weight 500. H2: 42 px, line height 48 px, weight 500 | T-2, T-3 | The title: see Q-1 |
+| `type.h1.*` or `type.h2.*` | `--ui-type-h1-*` or `--ui-type-h2-*` | H1: 68 px, line height 78 px, weight 500. H2: 42 px, line height 48 px, weight 500 | T-2, T-3 | The title: see Q-1 |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2: text | The title and the text |
 | `color.line` | `--ui-color-line` | Light `#D5D4D0`, dark `#333333` | L-4: line | The divider above a Part. Decoration only |
 | `border.width` | `--ui-border-width` | 1 px | L-4 | The width of the divider |

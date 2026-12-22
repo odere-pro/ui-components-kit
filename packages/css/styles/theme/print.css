@@ -1,0 +1,17 @@
+@layer reset, tokens, base, components;
+
+@layer base {
+  @media print {
+    :root {
+      scroll-behavior: auto;
+      scrollbar-gutter: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

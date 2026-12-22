@@ -85,7 +85,7 @@ The component style reads only `--ui-*` variables.
 | `height.control` | `--ui-height-control` | 34 px | K-1, L-3 | The height of the line |
 | `border.width` | `--ui-border-width` | 1 px, transparent | K-1, L-4 | The border of the button, inside the 34 px |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1, A-5 | The items |
-| `type.small` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The line. [Q-5](#questions-to-the-owner) |
+| `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The line. [Q-5](#questions-to-the-owner) |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The values |
 | `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2, M-1 | The words of each item other than the value, and the icon |
 | `color.fill.quiet` | `--ui-color-fill-quiet` | Ink at 7% | K-1 | The fill at rest, only if Q-8 gives option B |

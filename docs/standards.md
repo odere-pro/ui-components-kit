@@ -76,7 +76,7 @@ These rules come from the design system guide and `docs/design/`. Some checks ar
 | Each spec has the sections of the template, rule IDs that `docs/design/` gives, DS-1 to DS-7 rows, an index row and a vocabulary term | A spec that drifts from the standard gives the 3 libraries a wrong build | `specs/README.md` | `make spec-check` | live |
 | Each component has one spec, and the 3 libraries follow it | The 3 libraries stay in parity | `docs/design-system.md` | `ds-parity-checker` agent | planned, phase 4 |
 | DS-1: accessibility check | All users can use each component | `docs/standard/design-standard.md` | `ds-a11y-reviewer` agent | planned, phase 4 |
-| DS-2: token contrast | Text stays readable in each theme and mode | `docs/standard/design-standard.md` | `contrast test` | planned, phase 3 |
+| DS-2: token contrast | Text stays readable in each theme and mode | `docs/standard/design-standard.md` | `make tokens-test` | live |
 | No colour, font, icon set or scale is the default theme before the owner picks the design direction | The owner judges the look | `docs/design-system.md` | `owner decision, see the profile` | manual |
 | DS-5: focus visible | A keyboard user must see where the focus is | `docs/standard/design-standard.md` | `ds-a11y-reviewer` agent | planned, phase 4 |
 | DS-6: target size | A user with a pointer or a finger hits a control with no error | `docs/standard/design-standard.md` | `ds-a11y-reviewer` agent | planned, phase 4 |

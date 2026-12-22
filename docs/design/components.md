@@ -125,6 +125,9 @@ A dialog has one seal button for its main action and a quiet button to cancel.
 - The axis line uses the control colour. The guides use the line colour.
 - A line chart is a thin ink line with 1 px guides, and one dot in the seal colour on the current value.
 - A chart has a width to height ratio of 1.618 to 1. Chart bars are square.
+- Exception to the ratio: the labels of a BarChart are HTML text that wraps under its bars. Each line of a label adds one line height of its type role to the height.
+- The target is a dashed line of 1 px in the text colour. The dash and the gap are open.
+- The label and the number of a chart use the Small role. The label uses the muted colour, and the number uses the text colour.
 
 ## Pictures (K-10)
 

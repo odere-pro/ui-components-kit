@@ -69,8 +69,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `radius.large` | `--ui-radius-large` | 13 px, continuous corner: `corner-shape: squircle`, a round corner of the same radius in a browser without it | L-5: picture, K-10 | The corner of the picture. The picture is clipped to the corner |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2: muted, K-10 | The colour of the caption |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | The font of the caption |
-| `type.small` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2: Small | The caption, only if Q-1 gives option A |
-| `type.body` | `--ui-type-body-*` | 16 px, line height 26 px, weight 400, letter spacing 0 | T-2: Body | The caption, only if Q-1 gives option B |
+| `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2: Small | The caption, only if Q-1 gives option A |
+| `type.body.*` | `--ui-type-body-*` | 16 px, line height 26 px, weight 400, letter spacing 0 | T-2: Body | The caption, only if Q-1 gives option B |
 | `space.2`, `space.3` or `space.4` | `--ui-space-2`, `--ui-space-3` or `--ui-space-4` | 5 px, 8 px or 13 px | L-1, L-3 | The gap from the picture to the caption. No rule gives it: see Q-2 |
 | `width.measure` | `--ui-width-measure` | 672 px or less | L-2, T-2 | The largest width of the caption, only if Q-7 gives option B |
 | `space.7` | `--ui-space-7` | 55 px | L-1: between groups | The outer gap above and under the Figure, only if Q-6 gives option A |

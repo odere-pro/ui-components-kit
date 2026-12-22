@@ -74,13 +74,13 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `color.line` | `--ui-color-line` | Light `#D5D4D0`, dark `#333333` | L-4, S-1 | The line above the row and the line under it. Decoration only |
 | `border.width` | `--ui-border-width` | 1 px | L-4 | The width of each line |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | All text of StatTiles |
-| `type.figure` | `--ui-type-figure-*` | 42 px, line height 42 px, weight 300, letter spacing -0.02em, tabular figures | T-1, T-2, S-1 | The value |
+| `type.figure.*` | `--ui-type-figure-*` | 42 px, line height 42 px, weight 300, letter spacing -0.02em, tabular figures | T-1, T-2, S-1 | The value |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The value |
-| `type.label` | `--ui-type-label-*` | 13 px, line height 21 px, weight 500, letter spacing 0.08em, uppercase | T-2 | The name |
+| `type.label.*` | `--ui-type-label-*` | 13 px, line height 21 px, weight 500, letter spacing 0.08em, uppercase | T-2 | The name |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2: "labels" | The name |
 | `space.5` | `--ui-space-5` | 21 px | L-1, L-2: the column gutter | The gap between 2 tiles in the row |
 | `color.seal` | `--ui-color-seal` | Light `#BD4D00`, dark `#D96629`. A square mark | C-3, S-1, L-5 | The seal mark, only if Q-1 gives a prop. Q-3 asks its size and place |
-| `type.body`, `type.small` | `--ui-type-body-*`, `--ui-type-small-*` | Body: 16 px, line height 26 px, weight 400. Small: 13 px, line height 21 px, weight 400 | T-2 | The detail and the base. Q-7 asks which role each part uses |
+| `type.body.*`, `type.small.*` | `--ui-type-body-*`, `--ui-type-small-*` | Body: 16 px, line height 26 px, weight 400. Small: 13 px, line height 21 px, weight 400 | T-2 | The detail and the base. Q-7 asks which role each part uses |
 | `space.3`, `space.4`, `space.5` | `--ui-space-3`, `--ui-space-4`, `--ui-space-5` | 8, 13 and 21 px | L-1, L-3 | The space from the lines to the tiles and the gaps inside a tile. Q-6 asks which steps apply |
 
 - The text uses greyscale smoothing (T-2).
@@ -147,4 +147,4 @@ The tiles of `long`:
 | seal mark | anatomy | The one mark in the seal that shows the value to act on (S-1, C-3) |
 | seal | token-role | The colour of rule C-3 for the one mark of a page: `color.seal`. Never for text |
 
-- S-1 and T-2 call the large number a figure. The vocabulary term Figure is an image or a drawing with a caption. The spec says "value" for the number, and keeps "Figure" only as the name of the T-2 role and of `type.figure`.
+- S-1 and T-2 call the large number a figure. The vocabulary term Figure is an image or a drawing with a caption. The spec says "value" for the number, and keeps "Figure" only as the name of the T-2 role and of `type.figure.*`.

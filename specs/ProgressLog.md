@@ -87,7 +87,7 @@ The component style reads only `--ui-*` variables.
 |---|---|---|---|---|
 | `size.row.compact` | `--ui-size-row-compact` | 34 px | A-1, K-7 | The minimum height of a row |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | The step text |
-| `type.body` | `--ui-type-body-*` | 16 px, line height 26 px | K-7, T-2 | The step text. [Q-4](#questions-to-the-owner) asks for the role |
+| `type.body.*` | `--ui-type-body-*` | 16 px, line height 26 px | K-7, T-2 | The step text. [Q-4](#questions-to-the-owner) asks for the role |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, M-1 | The step text and the icon |
 | `color.focus` | `--ui-color-focus` | The focus colour | L-4, K-2 | The focus ring |
 | `focus.width`, `focus.offset` | `--ui-focus-width`, `--ui-focus-offset` | 2 px and 2 px | L-4, K-2 | The focus ring |

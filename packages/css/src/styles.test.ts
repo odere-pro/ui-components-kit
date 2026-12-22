@@ -1,0 +1,118 @@
+import { test } from 'vitest';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { layerStatement } from './index.ts';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const styles = join(root, 'styles');
+
+const walk = (dir: string): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)],
+  );
+
+const cssFiles = () => walk(styles).filter((file) => file.endsWith('.css'));
+const text = (file: string) => readFileSync(file, 'utf8');
+const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
+  exports: Record<string, string | Record<string, string>>;
+  files: string[];
+  dependencies?: Record<string, string>;
+};
+
+test('W21-1 each style file starts with the layer statement', () => {
+  const files = cssFiles();
+  assert.ok(files.length > 0);
+  for (const file of files)
+    assert.equal(text(file).split('\n')[0], layerStatement(), relative(root, file));
+});
+
+test('W21-1 each rule of a component file sits in the components layer', () => {
+  for (const file of walk(join(styles, 'components'))) {
+    const body = text(file).split('\n').slice(1).join('\n').trim();
+    assert.match(body, /^@layer components \{[\s\S]*\}$/, relative(root, file));
+  }
+});
+
+test('W21-1 the theme loads the tokens into the tokens layer', () => {
+  const theme = text(join(styles, 'theme.css'));
+  assert.match(theme, /@import url\('@odere-pro\/tokens\/tokens\.css'\) layer\(tokens\);/);
+  assert.equal(pkg.dependencies?.['@odere-pro/tokens'], 'workspace:*');
+});
+
+test('W21-1 each export path of the package exists', () => {
+  for (const [key, target] of Object.entries(pkg.exports)) {
+    const path = typeof target === 'string' ? target : target.default;
+    if (path === undefined) assert.fail(`${key} has no target`);
+    if (path.startsWith('./dist/')) continue;
+    if (path.includes('*')) {
+      const dir = join(root, dirname(path));
+      assert.ok(existsSync(dir), key);
+      continue;
+    }
+    assert.ok(existsSync(join(root, path)), key);
+  }
+  assert.ok(pkg.files.includes('styles'));
+  assert.ok(pkg.files.includes('fonts'));
+});
+
+test('DS-3 a style reads only --ui-* variables and defines none', () => {
+  for (const file of cssFiles()) {
+    const css = text(file);
+    for (const match of css.matchAll(/var\(\s*(--[\w-]+)/g))
+      assert.ok(match[1]?.startsWith('--ui-'), `${relative(root, file)}: ${match[1]}`);
+    assert.doesNotMatch(css, /^\s*--[\w-]+\s*:/m, relative(root, file));
+  }
+});
+
+test('T-1 each font file of a @font-face rule exists in the package', () => {
+  const fonts = join(styles, 'theme', 'fonts.css');
+  const urls = [...text(fonts).matchAll(/url\('([^']+)'\)/g)].map((match) => match[1] ?? '');
+  assert.ok(urls.length >= 2);
+  for (const url of urls) assert.ok(existsSync(join(dirname(fonts), url)), url);
+  assert.match(text(fonts), /font-family: Geist;/);
+  assert.match(text(fonts), /font-family: 'Fragment Mono';/);
+});
+
+test('DS-3 each variable is a variable of tokens.css and has no fallback', () => {
+  const tokens = readFileSync(
+    fileURLToPath(import.meta.resolve('@odere-pro/tokens/tokens.css')),
+    'utf8',
+  );
+  const defined = new Set([...tokens.matchAll(/^\s*(--ui-[\w-]+)\s*:/gm)].map((match) => match[1]));
+  const refused: string[] = [];
+  for (const file of cssFiles())
+    for (const match of text(file).matchAll(/var\(\s*(--ui-[\w-]+)\s*(,)?/g))
+      if (!defined.has(match[1]) || match[2] !== undefined)
+        refused.push(`${relative(root, file)}: ${match[1]}`);
+  assert.deepEqual(refused, []);
+});
+
+const mediaBlock = (css: string, query: string): string => {
+  const start = css.indexOf(`@media (${query})`);
+  if (start < 0) return '';
+  let depth = 0;
+  for (let i = css.indexOf('{', start); i < css.length; i += 1) {
+    if (css[i] === '{') depth += 1;
+    if (css[i] === '}') depth -= 1;
+    if (depth === 0) return css.slice(start, i + 1);
+  }
+  return '';
+};
+
+test('M-5 each component file with a transition stops it under reduced motion', () => {
+  for (const file of cssFiles().filter((f) => f.includes(`${join('styles', 'components')}`))) {
+    const css = text(file);
+    if (!/transition/.test(css)) continue;
+    assert.match(mediaBlock(css, 'prefers-reduced-motion: reduce'), /transition: none;/, file);
+  }
+});
+
+test('WCAG 1.4.1 the pressed Button keeps the system colours of forced colors on hover and hold', () => {
+  const block = mediaBlock(text(join(styles, 'components', 'button.css')), 'forced-colors: active');
+  for (const state of ['', ':hover:not(:disabled)', ':active:not(:disabled)'])
+    assert.ok(block.includes(`.ui-button[aria-pressed='true']${state}`), state || 'rest');
+  assert.match(block, /\{\s*background: \w+;\s*color: HighlightText;/);
+  assert.match(block, /> svg \{\s*color: HighlightText;/);
+});

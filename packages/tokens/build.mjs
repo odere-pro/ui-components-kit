@@ -94,6 +94,19 @@ export const buildCss = async (file) => {
         '}',
       ].join('\n'),
     ),
+    [
+      '@media (prefers-reduced-motion: reduce) {',
+      block(
+        ':root',
+        new Map(
+          [...resolved[first].keys()]
+            .filter((name) => name.startsWith(`--${prefix}-duration-`))
+            .map((name) => [name, '0s']),
+        ),
+        '  ',
+      ),
+      '}',
+    ].join('\n'),
     ['@media print {', block(printSelector, own('print'), '  ', schemes.print), '}'].join('\n'),
   ]
     .join('\n\n')

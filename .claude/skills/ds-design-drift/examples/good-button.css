@@ -1,52 +1,54 @@
 .ui-button {
   box-sizing: border-box;
-  min-block-size: var(--ui-space-6, 34px);
-  padding-inline: calc(var(--ui-space-4, 13px) - 1px);
+  min-block-size: var(--ui-height-control, 34px);
+  padding-inline: calc(var(--ui-space-4, 13px) - var(--ui-border-width, 1px));
   gap: var(--ui-space-3, 8px);
-  border: 1px solid transparent;
+  border: var(--ui-border-width, 1px) solid transparent;
   border-radius: var(--ui-radius-control, 8px);
-  font-family: var(--ui-font-text, 'Geist'), sans-serif;
-  font-size: var(--ui-type-body, 16px);
-  font-weight: 450;
-  line-height: var(--ui-line-body, 26px);
+  font-family: var(--ui-font-sans, Geist, sans-serif);
+  font-size: var(--ui-type-button-size, 16px);
+  font-weight: var(--ui-type-button-weight, 450);
+  line-height: var(--ui-type-button-line-height, 26px);
   cursor: pointer;
-  transition: background-color 150ms cubic-bezier(.4, 0, .2, 1), filter 150ms cubic-bezier(.4, 0, .2, 1);
-}
-
-.ui-button[data-variant='primary'] {
-  background: var(--ui-color-accent);
-  color: var(--ui-color-on-accent);
-}
-
-.ui-button[data-variant='quiet'] {
-  background: color-mix(in oklab, var(--ui-color-text) 7%, transparent);
-  color: var(--ui-color-text);
-}
-
-.ui-button[data-variant='primary']:hover {
-  filter: brightness(1.06);
-}
-
-.ui-button[data-variant='quiet']:hover {
-  background: color-mix(in oklab, var(--ui-color-text) 11%, transparent);
-}
-
-.ui-button[data-variant='primary']:active {
-  filter: brightness(0.94);
-}
-
-.ui-button[data-variant='quiet']:active {
-  background: color-mix(in oklab, var(--ui-color-text) 15%, transparent);
+  transition:
+    background-color var(--ui-duration-hover, 150ms) var(--ui-easing-hover, cubic-bezier(.4, 0, .2, 1)),
+    filter var(--ui-duration-hover, 150ms) var(--ui-easing-hover, cubic-bezier(.4, 0, .2, 1));
 }
 
 .ui-button:focus-visible {
-  outline: 2px solid var(--ui-color-accent);
-  outline-offset: 2px;
+  outline: var(--ui-focus-width, 2px) solid var(--ui-color-focus);
+  outline-offset: var(--ui-focus-offset, 2px);
 }
 
 .ui-button:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+.ui-button[data-seal] {
+  background: var(--ui-color-seal);
+  color: var(--ui-color-on-seal);
+}
+
+.ui-button:not([data-seal]) {
+  background: var(--ui-color-fill-quiet);
+  color: var(--ui-color-text);
+}
+
+.ui-button[data-seal]:hover {
+  filter: brightness(1.06);
+}
+
+.ui-button:not([data-seal]):hover {
+  background: var(--ui-color-fill-quiet-hover);
+}
+
+.ui-button[data-seal]:active {
+  filter: brightness(0.94);
+}
+
+.ui-button:not([data-seal]):active {
+  background: var(--ui-color-fill-quiet-pressed);
 }
 
 @media (prefers-reduced-motion: reduce) {

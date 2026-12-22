@@ -74,7 +74,7 @@ The style reads only `--ui-*` variables. The chip tokens are in [Button](Button.
 | `space.3` | `--ui-space-3` | 8 px | L-3, K-1 | The gap between chips, in a line and between lines |
 | `height.control` | `--ui-height-control` | 34 px, with the border | L-3, K-1. Open: [Button Q-2](Button.md#questions-to-the-owner) | The height of a chip. It follows Button Q-2. Q-2 asks about the mobile screen |
 | `height.large` | `--ui-height-large` | 55 px | L-3, K-1 | The height of a chip on the mobile screen, only if Q-2 gives option B |
-| `type.small` | `--ui-type-small` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The text of the live region, only if Q-1 gives option A |
+| `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The text of the live region, only if Q-1 gives option A |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2 | The text of the live region, only if Q-1 gives option A |
 | `color.focus` | `--ui-color-focus` | Light `#BD4D00`, dark `#D96629` | L-4, K-2 | The focus ring of a chip |
 | `focus.width` | `--ui-focus-width` | 2 px | L-4, K-2 | The width of the focus ring |

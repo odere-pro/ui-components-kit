@@ -47,11 +47,11 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Token path | `--ui-*` variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2: muted | The colour of the text. C-1 and C-2 name the lead as a use of muted |
-| `type.lead` | `--ui-type-lead-*` | Size 26 px, line height 42 px, weight 300, letter spacing 0 | T-2: Lead, T-3, S-1 | The type role of the text |
+| `type.lead.*` | `--ui-type-lead-*` | Size 26 px, line height 42 px, weight 300, letter spacing 0 | T-2: Lead, T-3, S-1 | The type role of the text |
 | `font.sans` | `--ui-font-sans` | Geist, variable, weights 100 to 900 | T-1 | The font of the text |
 | `width.measure` | `--ui-width-measure` | 672 px or less | L-2, S-1 | The largest width of the Lead |
 
-- The token package names the 4 parts of a type role. Until then, the spec cites the path `type.lead`.
+- The token package gives the 4 parts of the type role as `type.lead.*`, and the CSS variables `--ui-type-lead-*`.
 - The global style gives greyscale smoothing to all text, the Lead included (T-2).
 - The gap above the Lead is 21 px, `space.5` (L-1: "a heading sits 21 px above its text"). Q-1 asks which component sets it.
 

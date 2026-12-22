@@ -115,3 +115,12 @@ Bottom line: this table is the contract for the other packages. A test checks th
 | `type.code.line-height` | The line height of the Code role: 26 px. T-2 |
 | `type.code.weight` | The weight of the Code role: 400. T-2 |
 | `type.code.letter-spacing` | The letter spacing of the Code role: 0. T-2 |
+| `color.series.1` | Chart series 1, indigo: a mark, not text. C-7 |
+| `color.series.2` | Chart series 2, cyan: a mark, not text. C-7 |
+| `color.series.3` | Chart series 3, teal: a mark, not text. C-7 |
+| `color.series.4` | Chart series 4, green: a mark, not text. C-7 |
+| `color.series.5` | Chart series 5, sand: a mark, not text. C-7 |
+| `color.series.6` | Chart series 6, rose: a mark, not text. C-7 |
+| `distance.enter` | How far new content rises: 10 px. M-3 |
+| `distance.menu` | How much lower a menu starts: 6 px. M-3 |
+| `scale.menu` | The size a menu grows from: 0.92. M-3 |

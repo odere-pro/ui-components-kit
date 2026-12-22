@@ -59,7 +59,7 @@ The component style reads only `--ui-*` variables.
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, M-1 | The name, and the icon (M-1: the icon takes the colour of its text) |
 | `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The word, only if Q-2 gives option A |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | The name and the word |
-| `type.body` | `--ui-type-body-*` | 16 px, line height 26 px | A-5, T-2 | The name and the word |
+| `type.body.*` | `--ui-type-body-*` | 16 px, line height 26 px | A-5, T-2 | The name and the word |
 | `space.3` | `--ui-space-3` | 8 px | M-1, L-1 | The gap between the icon and the text |
 
 - The AgentLabel has no fill, no border and no motion token.

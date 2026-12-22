@@ -1,10 +1,8 @@
-import Button from '../components/Button/Button.astro';
+import NamelessButton from './NamelessButton.astro';
 
 export default {
   title: 'A11y fault/Any mode',
-  component: Button,
+  component: NamelessButton,
 };
 
-export const ButtonWithNoName = {
-  args: { label: '' },
-};
+export const ButtonWithNoName = {};

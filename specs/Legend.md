@@ -61,10 +61,10 @@ The component style reads only these `--ui-*` variables. Each variable is `--ui-
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | The label. A label does not use a monospace |
-| `type.small` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The label, with greyscale smoothing |
+| `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The label, with greyscale smoothing |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2 | The label, only if Q-4 gives option A |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The label, only if Q-4 gives option B. The mark of `target`, only if Q-3 gives option A |
-| `color.series.1` to `color.series.6` | `--ui-color-series-1` to `--ui-color-series-6` | Light `#332288`, `#4C8FAF`, `#2C9686`, `#117733`, `#988730`, `#CC6677`. Dark `#615CC5`, `#88CCEE`, `#44AA99`, `#167A36`, `#DDCC77`, `#CC6677` | C-7 | The marks of `s1` to `s6`, in that order. Proposal: the token package adds the paths |
+| `color.series.1` to `color.series.6` | `--ui-color-series-1` to `--ui-color-series-6` | Light `#332288`, `#4C8FAF`, `#2C9686`, `#117733`, `#988730`, `#CC6677`. Dark `#615CC5`, `#88CCEE`, `#44AA99`, `#167A36`, `#DDCC77`, `#CC6677` | C-7 | The marks of `s1` to `s6`, in that order. Print keeps the light value (C-8) |
 | `color.chart-context` | `--ui-color-chart-context` | Grey ink: 45% of the text colour, in each mode | K-9 (owner answer, 2026-12-21) | The mark of a key for the bars and lines of context of a chart. Q-7 is closed |
 | `color.seal` | `--ui-color-seal` | Light `#BD4D00`, dark `#D96629` | C-1, C-2, C-3, K-9 | The mark of `done`, only if Q-1 gives option A |
 | `color.agent.done` | `--ui-color-agent-done` | `#719470` in both modes | C-4 | The mark of `done`, only if Q-1 gives option B |

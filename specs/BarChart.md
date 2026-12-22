@@ -96,7 +96,7 @@ The component style reads only `--ui-*` variables. Each variable is `--ui-` plus
 | No path: Q-7 | None | No rule | L-1, L-3 | The gap from a bar to its number and its label, and from the chart to its Legend |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | All text of the chart. No monospace |
 | None | `font-variant-numeric: tabular-nums` | Tabular figures | T-1, K-7 | Each number, so the digits line up |
-| `type.small` or `type.body` | `--ui-type-small-*` or `--ui-type-body-*` | Small: 13 px, line height 21 px, weight 400. Body: 16 px, line height 26 px, weight 400 | T-2, K-7 | The label and the number: see Q-6 |
+| `type.small.*` or `type.body.*` | `--ui-type-small-*` or `--ui-type-body-*` | Small: 13 px, line height 21 px, weight 400. Body: 16 px, line height 26 px, weight 400 | T-2, K-7 | The label and the number: see Q-6 |
 
 - The chart has a width to height ratio of 1.618 to 1 (K-9, L-2).
 - The chart uses no agent state colour. It has one series, so it uses no series colour of C-7 (K-9).

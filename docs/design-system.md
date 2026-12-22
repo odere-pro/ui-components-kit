@@ -36,7 +36,7 @@ A component style follows rule DS-3 of [the design standard](standard/design-sta
 ## Themes and modes
 
 - A theme is a full set of semantic values. The default theme comes from the design direction that the owner picked. [design/](design/README.md) holds its rules.
-- A mode changes the semantic values inside a theme. The modes are light, dark and print. The owner gave the print values, as [record 0018](adr/0018-print-mode.md) says: C-8 of [colour.md](design/colour.md) holds them. The state of print in this guide is proposed.
+- A mode changes the semantic values inside a theme. The modes are light, dark and print. The owner gave the print values, as [record 0018](adr/0018-print-mode.md) says: C-8 of [colour.md](design/colour.md) holds them. Each of the 3 modes is live.
 - A theme and a mode together select the values. Primitive and component tokens stay the same.
 - The contrast test checks the text contrast of each theme and each mode that has values. The test is on the never-cut line.
 - The toolbar of each Storybook switches the theme and the mode.
@@ -79,7 +79,7 @@ Parity means that the 3 libraries give the same result for the same story id.
 ## Extend the system
 
 - Add a component: write the spec, then follow the steps in "From a spec to 3 libraries".
-- Change a token: edit the token file, rebuild, then run the contrast test and the token lint.
+- Change a token: follow [guides/change-a-token.md](guides/change-a-token.md).
 - Add a theme: add the semantic values for each mode. The contrast test must pass.
 - Use only approved terms in names. The vocabulary lint fails on a term that is not approved.
 - Run `make check` before each commit.

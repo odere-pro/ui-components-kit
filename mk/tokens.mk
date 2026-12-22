@@ -13,4 +13,4 @@ token-lint-all:
 
 tokens-test:
 	pnpm --filter @odere-pro/tokens run build
-	pnpm --filter @odere-pro/tokens exec vitest run src/build.test.ts
+	pnpm --filter @odere-pro/tokens exec vitest run

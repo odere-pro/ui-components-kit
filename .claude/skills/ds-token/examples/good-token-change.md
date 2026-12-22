@@ -7,11 +7,11 @@ timestamp: 2026-12-21T12:54:24Z
 # Good example: a value change in the correct layer
 
 ````markdown
-Token: color.accent (semantic)
-Change: points to the primitive red.600 in place of red.500
-Why: the owner chose the darker accent in docs/references/direction.md
+Token: color.seal (light set)
+Change: points to the primitive palette.english-red.deep in place of palette.english-red.base
+Why: the owner chose the deeper seal for light mode, so a white label passes (C-3, docs/references/taste.md)
 Packages that changed: @odere-pro/tokens
-Changeset: .changeset/darker-accent.md
+Changeset: .changeset/deeper-seal.md
 
 | Command | Exit code |
 |---|---|

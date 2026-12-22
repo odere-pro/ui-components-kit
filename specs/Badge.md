@@ -57,7 +57,7 @@ The component style reads only these `--ui-*` variables. Each variable is `--ui-
 | None | None | Square, no radius | K-3 | The corners of the mark |
 | `radius.small` | `--ui-radius-small` | 5 px | K-3, L-5 | The corners of the Badge, with the continuous corner of L-5 |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | The label. A label does not use a monospace |
-| `type.small` or `type.label` | `--ui-type-small-*` or `--ui-type-label-*` | 13 px, line height 21 px. Weight, letter spacing and case: [Q-1](#questions-to-the-owner) | T-2, K-3 | The label |
+| `type.small.*` or `type.label.*` | `--ui-type-small-*` or `--ui-type-label-*` | 13 px, line height 21 px. Weight, letter spacing and case: [Q-1](#questions-to-the-owner) | T-2, K-3 | The label |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | K-3, C-1, C-2 | The label of the tones `pass`, `fail` and `warn`: ink |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | K-3, C-1, C-2 | The label of the tone `neutral`: muted ink |
 | `color.agent.done` | `--ui-color-agent-done` | `#719470` | K-3, C-4 | The mark of the tone `pass` |

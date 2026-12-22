@@ -92,7 +92,7 @@ The component style reads only `--ui-*` variables.
 | `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The text of `closedLabel` |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | The title and the closed text |
 | `font.mono` | `--ui-font-mono` | Fragment Mono | T-1 | The file names of the files list |
-| `type.h4`, `type.small` | `--ui-type-h4-*`, `--ui-type-small-*` | The roles of T-2 | T-2 | The title and the closed text. [Q-3](#questions-to-the-owner) |
+| `type.h4.*`, `type.small.*` | `--ui-type-h4-*`, `--ui-type-small-*` | The roles of T-2 | T-2 | The title and the closed text. [Q-3](#questions-to-the-owner) |
 
 - The card has no border (A-5, K-6). The ReviewPanel has no motion token.
 

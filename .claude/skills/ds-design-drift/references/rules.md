@@ -111,7 +111,7 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 | Code | 13 | 26 | 400 | 0 | Fragment Mono |
 
 - The steps are golden: each size is about 1.618 times the size before it. No size sits between 2 steps.
-- The line height of text of 16 px or less is the size × 1.618. A heading uses about 1.15 × the size.
+- The line height of text of 16 px or less is the size × 1.618. A heading uses about 1.15 × the size. 2 roles are exceptions: Code has 26 px, so code lines up with body text, and Display has 110 px, the same as its size.
 - The library has 4 heading levels. H5 and H6 use the H4 style.
 - All headings use one weight and one case. No heading uses capitals.
 - H4 has the size of the body. Its weight sets it apart.
@@ -166,7 +166,10 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 - 1 step in is the gap between the parts of a component, for example an icon to its text or a text to the actions.
 - 2 steps in is the gap inside one part, for example a label to a title or a field to its help text.
 - A control is P × 2.618 (φ²) high. So a padding of 13 px gives 34 px, and 21 px gives 55 px.
+- `height.small` is for display only. It is never pressable. A pressable part uses `height.control` or larger, so it meets the target size of 24 px of WCAG 2.2.
 - The gap between fields is the gap of the container: 13 px in a card, 21 px in a dialog.
+- A component has no outer margin. The parent layout sets the gap around it.
+- A code block has a padding of 13 px, the padding P of a control.
 
 ## L-4: Borders
 
@@ -498,6 +501,9 @@ A dialog has one seal button for its main action and a quiet button to cancel.
 - The axis line uses the control colour. The guides use the line colour.
 - A line chart is a thin ink line with 1 px guides, and one dot in the seal colour on the current value.
 - A chart has a width to height ratio of 1.618 to 1. Chart bars are square.
+- Exception to the ratio: the labels of a BarChart are HTML text that wraps under its bars. Each line of a label adds one line height of its type role to the height.
+- The target is a dashed line of 1 px in the text colour. The dash and the gap are open.
+- The label and the number of a chart use the Small role. The label uses the muted colour, and the number uses the text colour.
 
 ## K-10: Pictures
 
@@ -601,6 +607,8 @@ The set has no 16 px drawing of share and terminal. At 16 px, share uses `share_
 | Scroll to a target | The view scrolls smoothly | `scroll-behavior: smooth` |
 | Page change | The new page replaces the old one at once | No transition |
 
+- New content rises `distance.enter`. A menu grows from `scale.menu` and starts `distance.menu` lower.
+
 ## M-4: Scrollbar
 
 - A thin thumb in the line colour, on a clear track: `scrollbar-width: thin`.
@@ -615,6 +623,7 @@ When the system asks for less motion, these rules apply:
 - Smooth scroll becomes an instant jump.
 - Working text stays still in ink, and the state word still shows "working".
 - The agent glow stands still.
+- The tokens set each duration to 0 s, the working band too, in one `prefers-reduced-motion` block.
 
 ## S-1: The app screen
 

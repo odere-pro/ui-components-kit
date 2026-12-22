@@ -1,62 +1,60 @@
 # @odere-pro/astro
 
-Bottom line: the Astro library of the design library. It sits on the top layer and may import `tokens`, `css` and `core`. Storybook 11 is its workbench.
+Bottom line: the Astro library of the design library. It sits on the top layer and may import `tokens`, `css`, `core` and `icons`. Each component is an `.astro` file that the package ships as source. Storybook 11 is its workbench.
 
 ## Job
 
-Give the Astro components. Now it gives the class name helper that the components share and 1 sample component, `Button`, that proves the workbench and the story tests.
+Give the Astro components. A page imports `@odere-pro/css/theme.css` once, then each component from `@odere-pro/astro/<Name>.astro`. Each component imports its own style from `@odere-pro/css`.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `pnpm --filter @odere-pro/astro run build` | Builds `dist` with `tsc` from `tsconfig.build.json` |
+| `pnpm --filter @odere-pro/astro run build` | Builds `dist` (the helper entry) with `tsc` from `tsconfig.build.json` |
 | `pnpm --filter @odere-pro/astro run typecheck` | Checks the types of `src`, `.storybook` and `vitest.config.ts` |
 | `pnpm --filter @odere-pro/astro run lint` | Runs ESLint on `src` and `.storybook` |
-| `pnpm --filter @odere-pro/astro run test` | Runs the unit tests and the story tests in Chromium, in the light and the dark mode, with the axe check |
+| `pnpm --filter @odere-pro/astro run test` | Runs the render tests, then the story tests in Chromium in the light and the dark mode with the axe check |
 | `pnpm --filter @odere-pro/astro run storybook` | Starts Storybook on port 6006 |
 | `pnpm --filter @odere-pro/astro run build-storybook` | Builds the static Storybook in `storybook-static` |
 
-The story tests need Chromium for Playwright. Install it once with `pnpm --filter @odere-pro/astro exec playwright install chromium`.
+The story tests need Chromium: `pnpm --filter @odere-pro/astro exec playwright install chromium`.
 
-## Story tests and the accessibility check
+## Tests
 
-- Vitest runs 3 projects: `unit` (Node), `stories-light` and `stories-dark` (Chromium).
-- `.storybook/preview.ts` sets `a11y.test` to `error`, so an axe violation fails the test.
-- The `data-mode` attribute on the root element selects the mode. The Storybook toolbar switches it.
-
-| Variable | Value | Effect |
-|---|---|---|
-| `A11Y_MODE` | `light` or `dark` | Runs the story tests in 1 mode only |
-| `A11Y_FAULT` | `1` | Adds a story with a button that has no name. Axe fails it in each mode |
-| `A11Y_FAULT` | `dark` | Adds a story with low contrast in the dark mode only. Axe fails it in the dark mode |
-
-The fault stories in `src/a11y-fault/` prove that the check fails a test. Storybook loads them only when `A11Y_FAULT` is set.
+- Vitest runs 3 projects. `unit` (Node) renders each component with the Astro container API (`astro/container`), through the Vite config of `getViteConfig`. `stories-light` and `stories-dark` (Chromium) run each story, its `play` checks and axe.
+- `.storybook/preview.ts` loads `@odere-pro/css/theme.css`, sets `a11y.test` to `error` and starts in the dark mode (S-4).
+- `A11Y_MODE=light` or `dark` runs 1 mode. `A11Y_FAULT=1` adds a button with no name, `A11Y_FAULT=dark` adds low contrast in the dark mode only. Each must fail.
+- `src/test/computed.ts` reads a token and a computed style in a story. `src/test/StoryIcon.astro` puts an icon in a slot: the slot sanitiser of Storybook drops a plain SVG string.
 
 ## Files
 
 | Path | Role |
 |---|---|
-| `package.json` | Name, exports, scripts and `publishConfig` (public access, provenance) |
+| `package.json` | Exports `.` (the helper) and `./*.astro` (`src/components/*/*.astro`). `files` ships only the `.astro` files of the components |
 | `tsconfig.json` | The type check of each source file. No output |
 | `tsconfig.build.json` | The build of `src/index.ts` to `dist` |
 | `vitest.config.ts` | The 3 test projects |
-| `.storybook/main.ts` | Stories, add-ons and the Astro framework. Telemetry is off |
-| `.storybook/preview.ts` | The mode toolbar, the start mode and the axe setting |
-| `.storybook/preview.css` | Stand-in `--ui-*` values for the light and the dark mode, until the tokens package gives them |
-| `.storybook/modes.ts` | The list of modes |
-| `.storybook/storybook.lock` | The first Storybook version that ran here. Storybook writes it |
-| `src/index.ts` | The public API |
-| `src/index.test.ts` | Test of the public API |
+| `.storybook/` | `main.ts` (stories, add-ons, the Astro framework; telemetry is off), `preview.ts`, `modes.ts` and `storybook.lock` (Storybook writes it) |
+| `src/index.ts`, `src/index.test.ts` | The class name helper and its test |
 | `src/env.d.ts` | The types of Astro files for `tsc` |
-| `src/components/Button/` | The sample component and its stories |
-| `src/a11y-fault/` | The fault stories and the contrast probe |
+| `src/components/<Name>/` | One component: `<Name>.astro`, `<Name>.stories.ts`, `<Name>.test.ts` |
+| `src/a11y-fault/` | The fault stories that prove the axe check fails |
+
+## The component pattern
+
+Each batch copies this pattern. Button is the reference: `src/components/Button/`.
+
+1. Read the spec and the contract `<name>` in `@odere-pro/core`. Write the style first: see `packages/css/AGENTS.md`.
+2. Write `<Name>.test.ts` first and see it fail. It renders each fixture of `<name>.fixtures` with the container API and checks the markup: the native element, each ARIA attribute, each data attribute, no `style` and no inline handler.
+3. Write `<Name>.astro`. `type Props` is the props type of core. Line 1 of the frontmatter imports `@odere-pro/css/components/<name>.css`. If core gives a problems function, such as `buttonProblems`, throw its problems.
+4. Write `<Name>.stories.ts`: one story for each fixture, with the fixture as its `args`. The export name is the fixture name in PascalCase. A unit test checks the match. Each story has a `play` check of the computed size, colour or state.
+5. A slot is the default slot. An icon in a slot is an SVG of `@odere-pro/icons` with `aria-hidden="true"`, so the label stays the name (M-1). A story fills the slot with `{ component: StoryIcon, props: { svg } }`.
+6. Add the export to the fixture app only if it is part of the contract of the package.
 
 ## Rules
 
-- No runtime dependency outside the workspace.
-- Each component style uses only `--ui-*` variables.
-- Layer order: tokens, css, core, then the libraries. A package imports only from its own layer or below.
+- No runtime dependency outside the workspace. `astro` is a peer dependency.
+- A component has no `<style>` block. Its style lives in `packages/css`.
+- An axe violation fails the test. Do not turn the check off for a story.
 - Static Storybook builds have no live controls. Write 1 story for each variant.
-- No agent publishes this package (RL-4).
-- No comments or docstrings in code.
+- No agent publishes this package (RL-4). No comments or docstrings in code.

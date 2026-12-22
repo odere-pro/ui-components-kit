@@ -95,7 +95,7 @@ The component style reads only `--ui-*` variables.
 | `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The age, the branch and the diff size. [Q-2](#questions-to-the-owner) |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | The title and the age |
 | `font.mono` | `--ui-font-mono` | Fragment Mono | T-1, A-5 | The branch name, only if Q-3 gives option A |
-| `type.h4`, `type.small` | `--ui-type-h4-*`, `--ui-type-small-*` | The roles of T-2 | T-2 | The title and the facts. [Q-4](#questions-to-the-owner) |
+| `type.h4.*`, `type.small.*` | `--ui-type-h4-*`, `--ui-type-small-*` | The roles of T-2 | T-2 | The title and the facts. [Q-4](#questions-to-the-owner) |
 
 - The card has no border (A-5, K-6).
 - The card has no motion token. No rule of M-3 gives it a transition.

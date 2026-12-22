@@ -41,5 +41,5 @@ Bottom line: code cannot check these rules. Answer each question with yes or no 
 | L-2 | Does the app screen use 3 + 10 columns, and the chat and the change 2 equal columns? |
 | S-3 | Is there no glass, no bento tile and no coloured row? |
 | S-5 | At 390 px, does the navigation become a top bar of 55 px, with the chat above the change? |
-| K-9 | Is a chart grey ink with the seal on one value only, at 1.618 to 1? |
+| K-9 | Is a chart grey ink with the seal on one value only, at 1.618 to 1 or with the BarChart label exception? |
 | K-10 | Does a picture keep its tones, in a 1 px frame with corners of 13 px? |

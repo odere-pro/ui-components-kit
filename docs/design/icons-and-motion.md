@@ -47,6 +47,8 @@ The set has no 16 px drawing of share and terminal. At 16 px, share uses `share_
 | Scroll to a target | The view scrolls smoothly | `scroll-behavior: smooth` |
 | Page change | The new page replaces the old one at once | No transition |
 
+- New content rises `distance.enter`. A menu grows from `scale.menu` and starts `distance.menu` lower.
+
 ## Scrollbar (M-4)
 
 - A thin thumb in the line colour, on a clear track: `scrollbar-width: thin`.
@@ -61,3 +63,4 @@ When the system asks for less motion, these rules apply:
 - Smooth scroll becomes an instant jump.
 - Working text stays still in ink, and the state word still shows "working".
 - The agent glow stands still.
+- The tokens set each duration to 0 s, the working band too, in one `prefers-reduced-motion` block.
