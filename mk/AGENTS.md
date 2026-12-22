@@ -1,29 +1,40 @@
 ---
-description: "The make files of the design-library repo: the targets that each file holds."
+description: "The make files of the design-library repo: the groups, the help and the targets that each file holds."
 tags: [agents, make]
 timestamp: 2026-12-21T09:00:00Z
 ---
 
 # mk
 
-**Bottom line:** each file of this folder, with its targets. `Makefile` includes each file.
+**Bottom line:** `mk/help.mk` holds the groups and the help, and each other file of this folder holds the targets of one area. `Makefile` includes `help.mk` first, then each other file.
 
 ## Why
 
-The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
+The root `AGENTS.md` has a limit of 120 lines. This table moved here from it. ADR 0019 records the group form.
 
 ## How
 
+A target is called as `make <group> [command] [PARAMETER=value ...]`. Its real name is `<group>.<command>`.
+
+- `make` and `make help` list the groups, with the default command of each group.
+- `make <group>` runs the default command of the group. `make <group> help` lists its commands and parameters.
+- `make <group> <command> help` prints the help line, the parameters with their values and the recipe from `make -n`. It runs nothing.
+- An old flat name, an unknown command or a 4th word stops with exit 2.
+- `help`, `check` and `check-all` are top-level targets. A group command must not have one of these names.
+- A call with targets of 2 groups uses the dotted names, for example `make docs.all redline.all` in CI.
+- To add a command: add `<group>.<command>: ## <help line>` and its recipe, add the command to `CMDS_<group>` in `help.mk`, and add `PARAMS_<group>.<command>` and `ABOUT_<PARAMETER>` for each parameter.
+
 | Path | Role |
 |---|---|
-| `mk/gates.mk` | Targets `check` and `docs-check` |
-| `mk/redlines.mk` | Targets `redlines` and one target for each red line |
-| `mk/skills.mk` | Targets `skill-check` (added to `check` and `check-all`) and `skill-evals` |
-| `mk/docs.mk` | The make targets of the standards register and the vocabulary, and their hooks into `docs-check`, `check` and `check-all` |
-| `mk/hooks.mk` | Target `hooks`: points git at `.githooks` |
-| `mk/workspace.mk` | Targets `install`, `affected` (added to `check`), `check-all`, `speed-check`, `pack-check`, `size-check` and `ci-lint` |
-| `mk/design.mk` | Targets `design-check`, `design-check-all`, `design-refs` and `design-refs-check`, and their hooks into `check`, `check-all` and `docs-check` |
-| `mk/core.mk` | Target `core-coverage` (added to `check-all`) |
-| `mk/release.mk` | Targets `fixture-check` (added to `check-all`), `fixture-affected` (added to `check`) and `release-dry-run` |
-| `mk/specs.mk` | Targets `spec-check` (spec check on each spec, then `--tokens` and `--props`, added to `check-all`) and `spec-check-changed` (spec check on the changed `specs/` files only, added to `check`) |
-| `mk/tokens.mk` | Targets `figma-check`, `token-lint` and `tokens-test` (all added to `check`), and `token-lint-all` (not in `check-all`). `tokens-test` builds `packages/tokens/dist/tokens.css` and runs each test of the package, the contrast test too. Until `packages/tokens/tokens.json` exists, `figma-check` and `token-lint` print that the file is missing and exit 0 |
+| `mk/help.mk` | `GROUPS`, `TITLE_`, `CMDS_` and `DEFAULT_` of each group, the dispatch, the help at each level and the stop for an old name |
+| `mk/gates.mk` | `check`, `docs.all` and `docs.links` |
+| `mk/redlines.mk` | `redline.all` and one target for each red line |
+| `mk/skills.mk` | `skill.lint` (added to `check` and `check-all`) and `skill.evals` (`EVAL_RUNS`, `EVAL_ARGS`) |
+| `mk/docs.mk` | `docs.standards` (added to `docs.all`), `docs.vocab` (added to `check`), `docs.vocab-all` (added to `check-all`) and `docs.vocab-keep` |
+| `mk/hooks.mk` | `dev.hooks`: points git at `.githooks`. `dev.storybook`: starts the Astro Storybook |
+| `mk/workspace.mk` | `dev.install`, `test.affected` (added to `check`), `check-all`, `test.speed`, `pkg.pack`, `pkg.size` (`SIZE_BUDGET_BYTES`, default 2048) and `dev.ci-lint` |
+| `mk/design.mk` | `design.changed` (added to `check`, `BASE`), `design.all`, `design.refs` and `design.refs-check` (added to `docs.all`). It sets `BASE` and `BASE_OPT`, which `docs.vocab` also uses |
+| `mk/core.mk` | `test.coverage` (added to `check-all`) |
+| `mk/release.mk` | `pkg.fixture` (added to `check-all`), `pkg.fixture-changed` (added to `check`) and `pkg.dry-run` |
+| `mk/specs.mk` | `spec.all` (each spec, then `--tokens` and `--props`, added to `check-all`) and `spec.changed` (the changed `specs/` files only, added to `check`) |
+| `mk/tokens.mk` | `token.figma`, `token.lint` and `token.test` (all added to `check`), and `token.lint-all` (not in `check-all`). `token.test` builds `packages/tokens/dist/tokens.css` and runs each test of the package, the contrast test too. Until `packages/tokens/tokens.json` exists, `token.figma` and `token.lint` print that the file is missing and exit 0 |

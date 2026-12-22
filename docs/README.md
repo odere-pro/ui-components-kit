@@ -6,7 +6,7 @@ timestamp: 2026-12-20T20:40:00Z
 
 # Guides
 
-Bottom line: this folder is the one place to read about the design system and the rules of the project. Each guide is a Markdown file in Simplified Technical English. This index lists each guide. A guide with the state "planned" has no file yet. The author adds its link when the file exists, because `make docs-check` fails on a broken link.
+Bottom line: this folder is the one place to read about the design system and the rules of the project. Each guide is a Markdown file in Simplified Technical English. This index lists each guide. A guide with the state "planned" has no file yet. The author adds its link when the file exists, because `make docs all` fails on a broken link.
 
 ## Guides
 
@@ -35,5 +35,5 @@ The plan, the team profile and the task files are local working files in `tmp/pl
 ## Rules for a guide
 
 - Each guide starts with front matter: a description, tags and a timestamp.
-- This index lists each guide. `make docs-check` checks each link.
+- This index lists each guide. `make docs all` checks each link.
 - A guide never names the import source. Write "the import source".

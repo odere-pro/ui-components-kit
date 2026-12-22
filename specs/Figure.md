@@ -12,9 +12,11 @@ Bottom line: a Figure shows one picture or one drawing in a native `figure` elem
 
 - A Figure shows a picture, a diagram or a chart in the text of a page, with the same border and caption each time.
 - A document page uses it for a diagram or a picture. A page puts a BarChart or a BulletChart in a Figure to give the chart a caption.
-- When `src` has a value, the Figure renders an `img` element with `src` and `alt`. It does not render the slot.
+- When `src` has a value, the Figure renders an `img` element with `src` and `alt`. It does not render the slot. Q-8 gives the check of `alt` in this case.
+- `alt` can be an empty string for a decorative picture (Q-5). Then a screen reader skips the picture and reads only the caption.
 - When `src` has no value, the Figure renders the slot. The slot holds a drawing, for example an inline SVG or a chart.
-- In the slot case, the import source does not write `alt` anywhere. The prop is required but has no effect. See Q-4.
+- In the slot case, the drawing gives its own name, for example an SVG `title` or the title of a chart. `alt` is optional and the Figure does not write it (Q-4).
+- The Figure has no outer gap. The parent layout sets the gap around it (L-3, Q-6).
 - When `caption` has a value, the Figure renders a `figcaption` after the picture. When `caption` has no value, it renders no `figcaption`.
 - The `figcaption` has an `id`. The `figure` has `aria-labelledby` with that id, so the caption is the name of the figure in each browser and screen reader.
 - The id comes from one helper of the core package. The Astro, Svelte and React libraries call the same helper, so each library writes the id in the same way. The helper gives a different id to each Figure on a page. The Figure has no prop for the id.
@@ -41,12 +43,13 @@ Bottom line: a Figure shows one picture or one drawing in a native `figure` elem
 
 | Prop | Values | Default | Definition |
 |---|---|---|---|
-| `alt` | `string`, required | None | The alt text of the picture for a screen reader. In the slot case it has no effect: see Q-4. Q-5 asks if an empty string is allowed |
+| `alt` | `string` | No value | The alt text of the picture for a screen reader. Give it when `src` has a value: see Q-4 and Q-8. An empty string marks a decorative picture (Q-5). In the slot case it is optional and has no effect |
 | `src` | `string` | No value | The address of the picture. With no value, the Figure renders the slot |
 | `caption` | `string` | No value | The text under the picture. With no value, the Figure renders no `figcaption` |
 
 - Each prop keeps the name of the import source. `alt` and `src` are the native attribute names. `caption` is an approved term. No prop has a new name.
 - The Figure has no `variant` and no `tone`. It has one look.
+- The core contract makes `alt` optional in the slot case only (owner answer to Q-4, 2026-12-22). [Q-8](#questions-to-the-owner) asks how core checks `alt` when `src` has a value.
 
 ## States
 
@@ -73,17 +76,17 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `type.body.*` | `--ui-type-body-*` | 16 px, line height 26 px, weight 400, letter spacing 0 | T-2: Body | The caption, only if Q-1 gives option B |
 | `space.2`, `space.3` or `space.4` | `--ui-space-2`, `--ui-space-3` or `--ui-space-4` | 5 px, 8 px or 13 px | L-1, L-3 | The gap from the picture to the caption. No rule gives it: see Q-2 |
 | `width.measure` | `--ui-width-measure` | 672 px or less | L-2, T-2 | The largest width of the caption, only if Q-7 gives option B |
-| `space.7` | `--ui-space-7` | 55 px | L-1: between groups | The outer gap above and under the Figure, only if Q-6 gives option A |
 
 - The caption uses greyscale smoothing (T-2).
 - The Figure never uses `color.seal`. C-3 says that the library has no seal text.
 - The Figure has no motion token. It has no transition.
+- The Figure has no outer space token. The parent layout sets the gap (L-3, Q-6).
 
 ## Design rules
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `figure` and `figcaption` elements and a native `img`. No ARIA role. The `img` gets the alt text of `alt`. The `figcaption` names the figure: the `figure` has `aria-labelledby` with the id of the `figcaption`, so the name is the same in each browser and screen reader. The id comes from one helper of the core package that the 3 libraries share. For a drawing in the slot, the drawing must give its own accessible name until Q-4 has an answer. An empty alt for a decorative picture waits for Q-5: the import source does not say. A chart in the slot keeps 1.618 to 1 (L-2, K-9). Not focusable, no keyboard use |
+| DS-1 | The native `figure` and `figcaption` elements and a native `img`. No ARIA role. The `img` gets the alt text of `alt`. The `figcaption` names the figure: the `figure` has `aria-labelledby` with the id of the `figcaption`, so the name is the same in each browser and screen reader. The id comes from one helper of the core package that the 3 libraries share. A drawing in the slot gives its own accessible name, a native first choice (Q-4). The Figure puts no ARIA on it. An empty `alt` marks a decorative picture, and a screen reader skips it (Q-5). A chart in the slot keeps 1.618 to 1 (L-2, K-9). Not focusable, no keyboard use |
 | DS-2 | The caption: `color.muted` on `color.page` 6.09:1 light and 5.54:1 dark, on `color.surface` 5.62:1 light and 5.10:1 dark (C-5). The need is 4.5:1, because the caption is not large text with either role of Q-1. The border uses the line colour: 1.35:1 light and 1.42:1 dark. It is decoration only, so it has no contrast need (L-4, C-5) |
 | DS-3 | The style reads only the variables of the section "Tokens". It holds no raw colour, size or font value |
 | DS-4 | The spec uses the terms Figure, slot, caption, BarChart, BulletChart, `variant`, `tone` and fixture. It writes "border" for the frame of K-10, because Frame is a layout term |
@@ -104,13 +107,14 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Case | Props | Shows |
 |---|---|---|
 | `withSrc` | The same props as `default` | The `img` element: the test reads its `src` and its `alt` |
-| `drawing` | `alt: "A path in 3 steps"`, `caption: "Figure 3: the 3 steps."`, slot: an inline SVG with its own title | The slot case with no `src`. With no `src`, the `alt` has no effect, and the SVG title gives the name: see [Q-4](#questions-to-the-owner). The border of the drawing is [Q-3](#questions-to-the-owner) |
+| `drawing` | `caption: "Figure 3: the 3 steps."`, slot: an inline SVG with its own title | The slot case with no `src` and no `alt`. The SVG title gives the name ([Q-4](#questions-to-the-owner)). The border of the drawing is [Q-3](#questions-to-the-owner) |
+| `decorative` | `src`: the same grey SVG, `alt: ""`, `caption: "Figure 4: a decorative picture."` | An empty `alt`. A screen reader skips the picture and reads the caption ([Q-5](#questions-to-the-owner)) |
 
 - The fixture names are the names of the core contract.
 - The import source calls the case `withSrc` by a word of the "Do not use" list. This spec renames it.
-- The case `drawing` is new. The import source and the core contract have no fixture for the slot case.
+- The cases `drawing` and `decorative` are new. The import source and the core contract have no fixture for them.
 - Show each fixture on the page and on the surface, in the dark mode and the light mode.
-- In `default`, `long`, `withSrc` and `drawing`, a test reads `aria-labelledby` on the `figure` and finds the `figcaption` with that id. In `noCaption`, the `figure` has no `aria-labelledby`.
+- In `default`, `long`, `withSrc`, `drawing` and `decorative`, a test reads `aria-labelledby` on the `figure` and finds the `figcaption` with that id. In `noCaption`, the `figure` has no `aria-labelledby`.
 
 ## Questions to the owner
 
@@ -119,7 +123,8 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-1 | K-10 says that the caption is muted. No rule gives its type role | A: Small of T-2, 13 px, line height 21 px. B: Body of T-2, 16 px, line height 26 px. Both pass 4.5:1 in muted on the page and the surface (C-5) |
 | Q-2 | No rule gives the gap from the picture to the caption | A: 5 px, `space.2`, as a field to its help text (L-1, K-4). B: 8 px, `space.3`, 2 steps in of a card (L-3, K-6). C: 13 px, `space.4`, 1 step in of a card (L-3, K-6) |
 | Q-3 | K-10 and L-5 give the border and the 13 px corner to a picture. No rule says if a drawing in the slot, for example a chart, gets them | A: yes. Each picture and each drawing gets the same border and corner. B: only the `img` from `src` gets them. A drawing in the slot has no border and square corners, as the chart bars of L-5 |
-| Q-4 | In the slot case the import source does not write `alt`, but the prop stays required | A: the drawing gives its own name, for example an SVG `title` or the title of a chart. Then `alt` becomes optional in the slot case. B: the Figure puts the alt text on the drawing with ARIA. DS-1 puts a native element first, so A comes first |
-| Q-5 | The import source does not say if `alt` can be an empty string for a decorative picture | A: allow `alt: ""`. Then a screen reader skips the picture and reads only the caption. B: do not allow it. A test fails on an empty `alt` |
-| Q-6 | The import source gives the Figure an outer gap above and under it. No rule gives it | A: 55 px, `space.7`, "between groups" (L-1). B: no outer gap. The parent layout sets the gap, as for the Kicker and the Lead |
+| Q-4 | Closed. In the slot case the import source does not write `alt`, but the prop stays required | Owner answer, 2026-12-22: option A. The drawing gives its own name, for example an SVG `title` or the title of a chart. `alt` is optional in the slot case (DS-1, native first) |
+| Q-5 | Closed. The import source does not say if `alt` can be an empty string for a decorative picture | Owner answer, 2026-12-22: option A. `alt: ""` is allowed. A screen reader skips the picture and reads only the caption |
+| Q-6 | Closed. The import source gives the Figure an outer gap above and under it. No rule gives it | Owner answer, 2026-12-22: option B. The Figure has no outer gap. The parent layout sets the gap (L-3) |
 | Q-7 | No rule gives the width of the picture and the caption | A: the picture and the caption fill the width of the container, and the picture keeps its ratio. B: as A, but the caption is no wider than `width.measure`, 672 px (L-2, T-2) |
+| Q-8 | `alt` is optional in the core contract, but a picture from `src` needs it. No answer says how core checks it | A: core checks the props, and the build stops with an error that names the prop `alt` when `src` has a value and `alt` has none. B: the build passes, and the accessibility check of the stories fails an `img` with no `alt` |

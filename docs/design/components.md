@@ -6,7 +6,7 @@ timestamp: 2026-12-21T12:21:30Z
 
 # Components
 
-Bottom line: each component follows the padding rule of [layout.md](layout.md). One seal button for each view does the most important action. Every other button is quiet. An error shows its icon and its word.
+Bottom line: each component follows the padding rule of [layout.md](layout.md). One seal button for each page does the most important action. Every other button is quiet. An error shows its icon and its word.
 
 ## Buttons (K-1)
 
@@ -14,11 +14,11 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 
 | Kind | Fill | Border | Use |
 |---|---|---|---|
-| Seal | The seal | Transparent | The most important action of the view. One for each view |
+| Seal | The seal | Transparent | The most important action of the page. One for each page |
 | Quiet | Ink at 7% of its background: the quiet fill | Transparent | Every other action. A muted icon |
 
 - A separate prop turns on the seal look. The variants `plain` and `chip` stay as they are.
-- A chip that is turned on has an ink fill, as the checked box of K-4.
+- A chip or a `plain` Button that is turned on has an ink fill, as the checked box of K-4. Its label has the page colour.
 
 | Part | Control | Large control | Note |
 |---|---|---|---|
@@ -139,3 +139,6 @@ A dialog has one seal button for its main action and a quiet button to cancel.
 
 - A link has the text colour and an underline in the seal colour.
 - The underline is a mark, so the seal rule of [colour.md](colour.md) (C-3) holds.
+- A Link has one look. It has no quiet look.
+- The Link to the current page has a line in the strong edge at its start, 8 px from the text (L-4 of [layout.md](layout.md)).
+- The focus ring of a Link has corners of 5 px (L-5 of [layout.md](layout.md)).

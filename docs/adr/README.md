@@ -30,6 +30,7 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0016](0016-ink-and-light-direction.md) | Use the direction One field of light from board R-7 | Accepted |
 | [0017](0017-design-docs-follow-the-guide.md) | Keep the design rules in the order of the guide | Accepted |
 | [0018](0018-print-mode.md) | Make print a third mode with its own values (option B) | Accepted |
+| [0019](0019-make-groups-and-commands.md) | Call each make target as a group and a command | Accepted |
 
 ## Rules for a record
 
@@ -37,6 +38,6 @@ Bottom line: this folder holds one record for each decision of the project. Read
 - Each record has the same 4 sections as [record 0001](0001-three-native-implementations.md).
 - A new record takes the next number. An old record is never deleted: a new record replaces it and marks the old record as `Superseded`.
 - A record never names the import source. Write "the import source".
-- This index lists each record. `make docs-check` checks each link.
+- This index lists each record. `make docs all` checks each link.
 
 Back to the [guides](../README.md).

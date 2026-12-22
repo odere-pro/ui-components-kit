@@ -39,7 +39,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - name: Install
-        run: make install
+        run: make dev install
       - name: Install Chromium for the story tests
         run: pnpm --filter @odere-pro/astro exec playwright install --with-deps chromium
       - name: All checks
@@ -49,7 +49,7 @@ jobs:
       - name: Build
         run: pnpm exec turbo run build
       - name: Pack check
-        run: make pack-check
+        run: make pkg pack
       - name: Report the versions, the changelog and the package contents
         run: node scripts/release-dry-run.mjs --report
 

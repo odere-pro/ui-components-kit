@@ -33,15 +33,15 @@ test('F-6 each package checks its packed form with publint and attw', () => {
   }
 });
 
-test('F-6 make pack-check runs the package checks and not the size budget', () => {
+test('F-6 make pkg pack runs the package checks and not the size budget', () => {
   const make = read('mk/workspace.mk');
-  const recipe = make.split(/^pack-check:/m)[1].split(/^\S/m)[0];
+  const recipe = make.split(/^pkg\.pack:/m)[1].split(/^\S/m)[0];
   assert.match(recipe, /turbo run pack-check/);
   assert.doesNotMatch(recipe, /size/);
 });
 
 test('F-6b the size budget covers each package and reads SIZE_BUDGET_BYTES', async () => {
-  assert.match(read('mk/workspace.mk'), /^size-check:/m);
+  assert.match(read('mk/workspace.mk'), /^pkg\.size:/m);
   process.env.SIZE_BUDGET_BYTES = '123';
   const { default: entries } = await import(`${url('.size-limit.js').href}?budget`);
   delete process.env.SIZE_BUDGET_BYTES;

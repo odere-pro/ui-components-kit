@@ -12,7 +12,7 @@ timestamp: 2026-12-21T12:21:30Z
 
 - A rule needs a reason that a reader can find. The record keeps the verdict, the date, the words of the owner and the source.
 - A rejected option stays under "Avoid", so nobody shows it to the owner again.
-- RL-3 reads [licences.md](licences.md). A third-party asset with no row fails `make redline-licences`.
+- RL-3 reads [licences.md](licences.md). A third-party asset with no row fails `make redline licences`.
 
 ## How
 

@@ -17,21 +17,22 @@ Bottom line: StatTiles shows the main values of a page in one row between 2 line
 - The page formats each value before it gives the value to StatTiles. StatTiles does not change the text.
 - StatTiles holds no logic and no fixed text. Each text comes from the prop `tiles`.
 - StatTiles writes no style attribute and no inline handler.
-- The import source renders a `div` for the row, one `div` for each tile and one `p` for each text. Q-4 asks if a native list is better.
+- StatTiles renders a description list: one `dl` for the row and one `div` for each tile. The name is in a `dt`. The value, the detail and the base are each in a `dd` (Q-4).
+- A long name, value or text wraps with the line height of its type role (T-2). The tile grows in height (Q-8).
 - StatTiles is not a control. It takes no keyboard focus and has no keyboard use. If a tile links to a page, DS-5 and DS-6 apply to the link.
-- Screen reader: it reads each tile in source order: the name, the value, the detail and the base.
+- Screen reader: it reads a description list. For each tile in source order, it reads the name as the term, then the value, the detail and the base.
 - S-1 gives one seal mark on the value to act on. The import source has no prop for it: see Q-1.
 
 ## Anatomy
 
 | Part | `data-part` | Definition |
 |---|---|---|
-| root | `root` | The outer element. It holds the row of tiles and draws the 2 lines (S-1) |
-| tile | `tile` | One entry of the row: a name, a value, a detail and a base |
-| name | `name` | The text that tells what the value measures, from the field `name` |
-| value | `value` | The large number, from the field `value` |
-| detail | `detail` | The text under the value that explains it, from the field `detail` |
-| base | `base` | The text that puts the value in context, from the field `base` |
+| root | `root` | The `dl` element. It holds the row of tiles and draws the 2 lines (S-1) |
+| tile | `tile` | One `div` in the `dl`: a name, a value, a detail and a base |
+| name | `name` | A `dt`: the text that tells what the value measures, from the field `name` |
+| value | `value` | A `dd`: the large number, from the field `value` |
+| detail | `detail` | A `dd`: the text under the value that explains it, from the field `detail` |
+| base | `base` | A `dd`: the text that puts the value in context, from the field `base` |
 | seal mark | None until Q-1 gives a prop | The one mark in the seal (C-3) on the value to act on (S-1). Only if Q-1 gives a prop |
 
 - Each part has the attribute `data-part` with the name of the column `data-part`. The name is the same in the 3 libraries. A test and a story find a part by this name.
@@ -92,7 +93,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The import source renders `div` and `p`, with no ARIA attribute. Q-4 asks about a native list. A screen reader reads the name, the value, the detail and the base of each tile in order. StatTiles takes no focus and has no keyboard use. The seal mark must not use colour as its only sign. A text from a prop must also name the marked value: see Q-1 |
+| DS-1 | The native `dl`, with one `div` for each tile, the name in `dt` and the value, the detail and the base in `dd` (Q-4). No ARIA attribute. A long text wraps, so no text is cut at 320 px (WCAG 1.4.10, Q-8). A screen reader reads the name, the value, the detail and the base of each tile in order. StatTiles takes no focus and has no keyboard use. The seal mark must not use colour as its only sign. A text from a prop must also name the marked value: see Q-1 |
 | DS-2 | Test these pairs in each mode. `color.text` on `color.page`: 17.66 and 16.44 to 1. On `color.surface`: 16.29 and 15.12 to 1. On the mesh: 11.52 to 1 on the darkest spot in the light mode, and 11.12 to 1 on the brightest spot in the dark mode (C-5). `color.muted` on `color.page`: 6.09 and 5.54 to 1. On `color.surface`: 5.62 and 5.10 to 1. The seal mark, 3:1 needed: on `color.page` 4.52 and 5.02 to 1, on `color.surface` 4.17 and 4.62 to 1 (C-5). The line colour is decoration and has no need (C-5) |
 | DS-3 | The style uses only the variables of the section "Tokens" |
 | DS-4 | The spec uses the terms StatTiles, Kicker, line, text, mode, screen, breakpoint and fixture. It also uses the seal, the name of rule C-3 and of `color.seal`. The seal and the anatomy terms are proposals: see "Proposed terms". The term StatTiles is open: see Q-2 |
@@ -105,7 +106,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Fixture | Props | Shows |
 |---|---|---|
 | `default` | 2 tiles. Tile 1: `name: "First measure"`, `value: "95%"`, `detail: "The share of items that pass"`, `base: "Before: 0%, Goal: 95% or more"`. Tile 2: `name: "Second measure"`, `value: "4%"`, `detail: "1 of 25 items failed"`, `base: "Before: 0%, Goal: 10% or less"` | A short row: each text of a tile, and the base next to the value |
-| `long` | 6 tiles: see the table "The tiles of `long`" | Long names and texts that wrap, and more tiles than one row holds on a narrow screen: see Q-5 and Q-8 |
+| `long` | 6 tiles: see the table "The tiles of `long`" | Long names and texts that wrap, so the tiles grow in height (Q-8), and more tiles than one row holds on a narrow screen: see Q-5 |
 
 The tiles of `long`:
 
@@ -127,11 +128,11 @@ The tiles of `long`:
 | Q-1 | S-1 gives one seal mark on the value to act on. The import source has no prop for it. How does the page choose the marked tile? | A: a field on the tile object marks it, and a text field gives the words for a screen reader. The vocabulary needs a term for the field first. B: a prop on StatTiles gives the place of the marked tile, and a text prop gives the words for a screen reader. C: no prop. StatTiles has no seal mark, and S-1 applies only to a page that adds one |
 | Q-2 | S-3 says "No bento tiles". The vocabulary term is StatTiles, "Large value tiles". Does the component keep the name? | A: keep the term StatTiles. The look follows S-1, with no tile look. B: the owner proposes a change of the vocabulary row, and each spec, story and contract follows it |
 | Q-3 | No rule gives the size and the place of the seal mark. L-5 keeps it square | A: a 5 by 5 px square in front of the value, as the mark of K-3. B: a 5 by 5 px square in front of the name, as the mark of K-3. C: the part of the top line above the marked tile in the seal, 1 px (L-4) |
-| Q-4 | DS-1 puts a native element first. The import source uses `div` and `p` | A: keep `div` and `p`, as the import source. B: a description list: `dl`, one `div` for each tile, the name in `dt`, and the value, the detail and the base in `dd`. C: a list: `ul`, one `li` for each tile |
+| Q-4 | Closed. DS-1 puts a native element first. The import source uses `div` and `p` | Owner answer, 2026-12-22: option B. A description list: `dl`, one `div` for each tile, the name in `dt`, and the value, the detail and the base in `dd` |
 | Q-5 | S-1 gives one row, and S-5 gives 2 columns at 390 px. No rule gives the columns on the other screens, or what happens when the tiles do not fit | A: one equal column for each tile on wide screens, and 2 columns under a breakpoint. More tiles wrap to a new row. B: each tile takes a fixed count of the 10 content columns of L-2. More tiles wrap to a new row. For both options: does a line of S-1 sit between 2 rows, or only above and under the full block? |
 | Q-6 | No rule gives the space from the 2 lines to the tiles, or the gaps inside a tile | A: the card steps of L-3 with no fill: 21 px from each line, 13 px between the parts of a tile, 8 px from the name to the value (L-1, K-6). B: the control steps of L-3: 13 px from each line, 8 px between the parts, 5 px inside a part |
 | Q-7 | No rule gives the type role of the detail and the base | A: the detail in Body and `color.text`, the base in Small and `color.muted` (T-2, C-1). B: the detail and the base both in Small, the detail in `color.text` and the base in `color.muted` |
-| Q-8 | T-2 gives the value 42 px. No rule says what a long value does in a narrow column | A: the value stays on one line, and the column gets wider. Then fewer tiles sit in one row. B: the value wraps, with the line height of 42 px |
+| Q-8 | Closed. T-2 gives the value 42 px. No rule says what a long value does in a narrow column | Owner answer, 2026-12-22: option B. A long name, value or text wraps with the line height of its type role (T-2): 42 px for the value (`type.figure`). The tile grows in height |
 | Q-9 | `tiles` can be an empty array. The sources of this spec do not show what the import source renders for it | A: nothing, with no root element. B: the root with no tiles, so the 2 lines of S-1 show with nothing between them |
 
 ## Proposed terms

@@ -229,7 +229,7 @@ test('VC-5 the check fails when devkit.toml does not keep each term, and --write
   assert.equal(result.status, 1);
   assert.match(
     result.stderr,
-    /devkit\.toml \[lints\] ste_keep is out of date: run make vocab-keep/,
+    /devkit\.toml \[lints\] ste_keep is out of date: run make docs vocab-keep/,
   );
   assert.equal(run(root, '--write-keep').status, 0);
   assert.match(readFileSync(join(root, 'devkit.toml'), 'utf8'), /"tone",/);

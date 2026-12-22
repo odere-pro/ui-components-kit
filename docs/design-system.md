@@ -36,6 +36,7 @@ A component style follows rule DS-3 of [the design standard](standard/design-sta
 ## Themes and modes
 
 - A theme is a full set of semantic values. The default theme comes from the design direction that the owner picked. [design/](design/README.md) holds its rules.
+- The second theme is classic. C-9 of [colour.md](design/colour.md) and T-1 of [type.md](design/type.md) give its values. Each theme has its own token CSS file: `tokens.css` for the default theme and `classic.css` for classic.
 - A mode changes the semantic values inside a theme. The modes are light, dark and print. The owner gave the print values, as [record 0018](adr/0018-print-mode.md) says: C-8 of [colour.md](design/colour.md) holds them. Each of the 3 modes is live.
 - A theme and a mode together select the values. Primitive and component tokens stay the same.
 - The contrast test checks the text contrast of each theme and each mode that has values. The test is on the never-cut line.
@@ -71,9 +72,9 @@ Parity means that the 3 libraries give the same result for the same story id.
 ## Use the system
 
 1. Pick the package of your framework: `@odere-pro/astro`, `@odere-pro/svelte` or `@odere-pro/react`.
-2. Install it. Import the CSS of the theme once, at the root of the app.
+2. Install it. Import the CSS of the theme once, at the root of the app: `@odere-pro/css/theme.css`. For the classic theme, import `@odere-pro/tokens/classic.css` after it, outside any cascade layer. Its blocks have the same selectors as `tokens.css`, and unlayered rules win over the `tokens` layer.
 3. Import a component and pass the props that its spec lists.
-4. Set the theme and the mode on the root element of the page.
+4. Set the mode on the root element of the page.
 5. Use `--ui-*` variables for your own styles. Do not use raw values.
 
 ## Extend the system

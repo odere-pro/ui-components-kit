@@ -189,7 +189,7 @@ const valueAt = (tree: unknown, path: string): unknown => {
 
 const themeSetsKey = 'selectedTokenSets';
 
-const tokenSets = (file: Tree, mode: Mode): unknown[] => {
+const tokenSets = (file: Tree, mode: string): unknown[] => {
   const themes = Array.isArray(file.$themes) ? (file.$themes as unknown[]) : [];
   const theme = themes.find((entry) => isTree(entry) && entry.id === mode);
   const setState = isTree(theme) ? theme[themeSetsKey] : undefined;
@@ -204,7 +204,7 @@ const tokenSets = (file: Tree, mode: Mode): unknown[] => {
     .map((name) => file[name]);
 };
 
-export const tokenResolver = (file: Tree, mode: Mode): Resolve => {
+export const tokenResolver = (file: Tree, mode: string): Resolve => {
   const sets = tokenSets(file, mode);
   const resolve = (path: string, seen: readonly string[]): string => {
     if (seen.includes(path)) {

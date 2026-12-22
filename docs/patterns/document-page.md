@@ -43,7 +43,7 @@ Bottom line: build a document, a guide or a settings page with a [DocLayout](../
 ## Don't
 
 - Don't add a Display title or a mesh to a document page (S-2, T-3).
-- Don't set the heading level of a Part or a Section by hand. DocLayout Q-1, Part Q-1 and Section Q-1 decide it.
+- Don't set the heading level of a Part or a Section by hand. The closed rows DocLayout Q-1, Part Q-1 and Section Q-1 give it, and Part Q-8 asks how the level reaches them.
 - Don't use the seal for text, such as a link or a heading. The library has no seal text (C-3).
 - Don't write a `style` attribute on the page. The style reads only `--ui-*` variables.
 - Don't repeat the text of the Kicker in the title.
@@ -53,6 +53,6 @@ Bottom line: build a document, a guide or a settings page with a [DocLayout](../
 
 The specs list the questions for the owner. This pattern waits on them and makes no choice.
 
-- The heading levels of a Part and a Section inside a DocLayout: Q-1 in the DocLayout, Part and Section specs.
+- How the heading level reaches a Part and a Section: Q-8 in the Part spec.
 - The size of the title on a phone and the space above it: Q-2 and Q-3 in the same spec.
 - The look of a link: SQ-2 in [the spec index](../../specs/README.md#questions-to-the-owner).

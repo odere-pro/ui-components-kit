@@ -20,7 +20,10 @@ Bottom line: a Table is a native data table that shows the rows of its props, wi
 - The Table holds no fixed text. The caption, the header cells and the cells come from the props.
 - Narrow screen: the Table is never wider than its container. When the columns need more width, the Table scrolls to the side in its own box. The page does not scroll to the side.
 - This is the one exception to WCAG 1.4.10 Reflow at 320 px: only a Table can scroll in its own box ([accessibility.md](../docs/design/principles/accessibility.md)).
-- The scroll box holds no control, so it is a tab stop: `tabindex="0"`. Its name is the caption. See Q-8 and Q-9.
+- The scroll box is a box around the native table. It has `role="region"`, `tabindex="0"` and `aria-labelledby` with the id of the caption (Q-9). Q-13 gives where the id comes from.
+- The scroll box holds no control, so it is the tab stop of the scroll. The table stays a native table.
+- The caption is required (Q-8). So the table and the scroll box always have a name.
+- The Table sets no outer space. The parent layout sets the gap around it (L-3, Q-10).
 - Keyboard: Tab moves the focus to the scroll box. The Left and Right arrow keys then scroll it. The browser gives these keys.
 - Screen reader: it reads the caption as the name of the table, and the count of rows and columns. It reads the column name with each cell.
 - The header row stays at the top of the scroll box when the user scrolls the rows. See Q-5 for its ground.
@@ -29,8 +32,8 @@ Bottom line: a Table is a native data table that shows the rows of its props, wi
 
 | Part | Definition |
 |---|---|
-| scroll box | The box that holds the table. It scrolls to the side when the table is wider than the container. It is the one tab stop |
-| caption | The text of the table, from the prop `caption`. It is also the name of the table and of the scroll box |
+| scroll box | The box that holds the table, with `role="region"`, `tabindex="0"` and `aria-labelledby` to the caption. It scrolls to the side when the table is wider than the container. It is the one tab stop |
+| caption | The text of the table, from the required prop `caption`. It is also the name of the table and of the scroll box. It has the `id` that the scroll box points to |
 | header row | One row of header cells, one for each item of `head`. A line in the line colour is under it (K-7, L-4) |
 | header cell | A `th` with `scope="col"`. Its text uses the type role Label, 8 px above the line (K-7, T-2) |
 | row | One `tr` for each item of `rows`. It has a 1 px line under it, inside the row size (L-4, K-7) |
@@ -48,12 +51,13 @@ Bottom line: a Table is a native data table that shows the rows of its props, wi
 |---|---|---|---|
 | `head` | `string[]`, required | None | The text of each header cell, from left to right |
 | `rows` | `string[][]`, required | None | The values of each row. Each inner list has one value for each header cell, or fewer. See the bullets under this table |
-| `caption` | `string` | No value | The text of the caption. It is also the accessible name of the table. See Q-8 |
+| `caption` | `string`, required | None | The text of the caption. It is also the accessible name of the table and of the scroll box. See Q-8 |
 | `numeric` | `number[]` | `[]` | The indexes of the number columns. The first column has the index 0 |
 
 - A row with fewer values than header cells renders an empty `td` for each missing value. Then each row has one cell for each header cell.
 - A row with more values than header cells is an error. The component reports the error and renders no extra cell.
 - Each prop name is an approved term or a plain word. No prop has a new name.
+- The core contract makes `caption` required (owner answer to Q-8, 2026-12-22).
 - The import source has no prop for the row size. K-7 gives 2 row sizes: see Q-1.
 - The import source has no row header: the first cell of a row is a `td`. This spec adds none.
 
@@ -95,13 +99,14 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 - The style sets the height of each row from the row size. The 1 px line is inside that height (L-4).
 - All text uses greyscale smoothing (T-2).
-- The caption, the header row height, the ground of the header row and the outer space have no rule: see Q-3 to Q-5 and Q-10.
+- The caption, the header row height and the ground of the header row have no rule: see Q-3 to Q-5.
+- The Table has no outer space token. The parent layout sets the gap (L-3, Q-10).
 
 ## Design rules
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `table`, `caption`, `thead`, `tbody`, `tr`, `th` and `td`. Each header cell has `scope="col"`. The caption is the name of the table. The scroll box is a tab stop with a name, so a keyboard user can scroll it with the arrow keys. A row never shows a state with colour only (S-3, K-5) |
+| DS-1 | The native `table`, `caption`, `thead`, `tbody`, `tr`, `th` and `td`. Each header cell has `scope="col"`. The caption is required, and it is the name of the table. The scroll box around the table has `role="region"`, `tabindex="0"` and `aria-labelledby` to the caption. It is a tab stop with a name, so a keyboard user can scroll it with the arrow keys. The table stays a native table. A row never shows a state with colour only (S-3, K-5) |
 | DS-2 | Test these pairs in each mode: `color.text` on `color.page` (17.66 and 16.44 to 1) and on `color.surface` (16.29 and 15.12 to 1). `color.muted` for the header text on `color.page` (6.09 and 5.54 to 1) and on `color.surface`, the card (5.62 and 5.10 to 1). `color.focus` on `color.page` (4.52 and 5.02 to 1) and on `color.surface`, the card (4.17 and 4.62 to 1). The line colour is decoration, so it has no contrast need (C-5). For the scrollbar thumb, see Q-12 |
 | DS-3 | The style uses only the variables of the section "Tokens". Tabular figures, the square corner and the scrollbar keywords are CSS keywords, not values |
 | DS-4 | The spec uses the terms Table, DataTable, FilterBar, caption, focus ring, focus-visible, slot, line, text, ground and space. Proposed terms are at the end |
@@ -129,11 +134,12 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Q-5 | The header row stays at the top of the scroll box. A header that stays in place needs a ground, so the rows do not show under it. No rule gives it | A: the ground of the container under the Table: `color.page` on the page, `color.surface` on a card. B: no header that stays in place. Then the header row needs no ground |
 | Q-6 | K-7 gives the row height. No rule says what a long cell does | A: the text wraps, and the row size is the least height of the row. B: the text stays on one line, and the scroll box scrolls to the side |
 | Q-7 | K-7 gives the space between columns. No rule gives a space at the start of the first column or at the end of the last column | A: no space at the outer edges. The text of the first column aligns with the caption and the text of the page. B: P of the row size at each outer edge too: 21 px or 13 px (L-3) |
-| Q-8 | `caption` is optional in the import source. Without a caption, the table and the scroll box have no name (DS-1) | A: make `caption` required. B: keep it optional, and add a prop for a name that only a screen reader reads, with VisuallyHidden |
-| Q-9 | The import source puts the tab stop and the scroll on the `table` itself. A table that a style turns into a block can lose its table role in some browsers | A: keep the tab stop on the `table`, with the caption as its name. B: a box around the native table with `role="region"`, `tabindex="0"` and `aria-labelledby` to the caption. The table stays a native table |
-| Q-10 | No rule gives the space around a Table. The import source sets one | A: the Table sets no outer space. The container gives it, as the space between blocks (L-1). B: `space.7`, 55 px, between groups (L-1) |
+| Q-8 | Closed. `caption` is optional in the import source. Without a caption, the table and the scroll box have no name (DS-1) | Owner answer, 2026-12-22: option A. `caption` is required. The core contract follows |
+| Q-9 | Closed. The import source puts the tab stop and the scroll on the `table` itself. A table that a style turns into a block can lose its table role in some browsers | Owner answer, 2026-12-22: option B. A box around the native table with `role="region"`, `tabindex="0"` and `aria-labelledby` to the caption is the tab stop of the scroll. The table stays a native table |
+| Q-10 | Closed. No rule gives the space around a Table. The import source sets one | Owner answer, 2026-12-22: option A. The Table has no outer space. The parent layout sets the gap (L-3) |
 | Q-11 | S-3 and K-5 say that a row with an error shows the error icon and the word "Error". A cell of the import source holds text only | A: a cell holds text only. A page that must show an error writes the word "Error" in the cell, or uses a DataTable. B: a cell can hold the error icon `error_circle` at 16 px, 8 px before its text (M-1, M-2) |
 | Q-12 | M-4 gives the thumb under the pointer as light `#868583` and dark `#8F8F8F`. The light value is `color.subtle`, but the dark value is `color.muted`, not `color.subtle` (`#6D6D6D`). The thumb in the line colour also has 1.35 and 1.42 to 1, under the 3:1 of DS-2 for a part of a control | A: the token package adds one path for the thumb under the pointer, with the 2 values of M-4. B: change M-4 so that both modes use `color.subtle`. In both options, say if the thin thumb needs 3:1. The arrow keys also scroll the box |
+| Q-13 | The `aria-labelledby` of the scroll box needs an `id` on the caption. No answer says where the id comes from | A: one helper of the core package gives the id, as for the caption of a [Figure](Figure.md). The 3 libraries call the same helper. B: a new prop gives the id. The prop needs a vocabulary term first |
 
 ## Proposed terms
 

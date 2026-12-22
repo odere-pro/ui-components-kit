@@ -24,11 +24,12 @@ Bottom line: an AgentLabel names an agent. It shows the bot icon, the name of th
 | Part | Definition |
 |---|---|
 | icon | The bot icon at 16 px, in front of the text (A-5, M-1) |
-| name | The name of the agent, from the prop `agent` |
+| name | The name of the agent, from the prop `agent`. A long name wraps with the line height of its type role, 26 px (`type.body.*`, T-2), and the AgentLabel grows in height (Q-3) |
 | role | The word "Agent", from the prop `label` |
 
 - The AgentLabel has no slot. Each text comes from a prop.
 - [Q-1](#questions-to-the-owner) gives the order of the name and the word.
+- [Q-5](#questions-to-the-owner) asks where the icon sits next to a name that wraps.
 - Markup: the root `span` holds, in order, the icon, then one `span` for each text part.
 - The space between the parts is a CSS gap only. No text node sits between the parts.
 
@@ -45,7 +46,7 @@ Bottom line: an AgentLabel names an agent. It shows the bot icon, the name of th
 
 ## States
 
-- The AgentLabel has no state. It always shows the icon, the name and the word in one row (A-1, A-5).
+- The AgentLabel has no state. It always shows the icon, the name and the word (A-1, A-5). A long name wraps, and the AgentLabel grows in height (Q-3).
 - The AgentLabel has none of the control states `hover`, `focus-visible`, `pressed` or `disabled`.
 - The 4 agent states do not apply. The page shows the `AgentState` of the task.
 
@@ -82,7 +83,7 @@ The component style reads only `--ui-*` variables.
 | Fixture | Props | What it shows |
 |---|---|---|
 | `default` | `agent: "agent-2"`, `label: "Agent"` | The icon, the name and the word |
-| `long` | `agent: "agent-for-the-weekly-report-of-the-north-store"`, `label: "Agent"` | A long name. [Q-3](#questions-to-the-owner) gives its look |
+| `long` | `agent: "agent-for-the-weekly-report-of-the-north-store"`, `label: "Agent"` | A long name. It wraps, and the AgentLabel grows in height (Q-3) |
 
 ## Questions to the owner
 
@@ -90,8 +91,9 @@ The component style reads only `--ui-*` variables.
 |---|---|---|
 | Q-1 | A-1 lists the name, the word and the icon. No rule gives their order | A: the icon, the name, then the word. B: the icon, the word, then the name |
 | Q-2 | No rule gives the colour of the word "Agent" | A: the word in `color.muted`, the name in `color.text`. B: both in `color.text` |
-| Q-3 | No rule says what a long name does | A: the name stays on one line and ends with an ellipsis. This option needs a way to read the full text. B: the name wraps |
+| Q-3 | Closed. No rule says what a long name does | Owner answer, 2026-12-22: option B. The name wraps with the line height of its type role (T-2), and the AgentLabel grows in height |
 | Q-4 | M-1 gives 8 px from the icon to the text. No rule gives the gap between the name and the word | A: one CSS gap of 8 px (`space.3`) between all parts (M-1). B: 8 px from the icon to the text, and 5 px (`space.2`) between the name and the word, 2 steps in of a control (L-3) |
+| Q-5 | Q-3 lets a long name wrap. No rule says where the icon sits next to text of more than one line | A: the icon lines up with the first line of the text. B: the icon is centred on the height of the text, as the text of a table row (K-7) |
 
 ## Proposed terms
 

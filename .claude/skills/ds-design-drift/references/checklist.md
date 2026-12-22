@@ -6,7 +6,7 @@ Bottom line: code cannot check these rules. Answer each question with yes or no 
 
 | ID | Question |
 |---|---|
-| P-2, K-1 | Does the view have one seal button or fewer? |
+| P-2, K-1 | Does the page have one seal button or fewer? |
 | P-3, L-4 | Does each part have a fill or a visible border, not both? |
 | L-3 | Is the padding one Fibonacci step, and is each gap inside one step smaller? |
 | L-3 | Is a control 34 px high, or 55 px for a large control, with its border inside the size? |

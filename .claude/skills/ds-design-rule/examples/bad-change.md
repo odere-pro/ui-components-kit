@@ -14,7 +14,7 @@ A developer writes: "Our cards look too round. Make the card radius 10 px everyw
 | 10 px is not a Fibonacci step | P-4: the golden ratio | Offer only values of the scale. A new step is a question for the owner |
 | The agent wrote "Card radius: 10 px" in `components.md` and in `layout.md` | One home for each rule | Change L-5 only. K-6 links to it |
 | The agent changed the ID of the corner section to L-6 | Never renumber an ID | Keep L-5 |
-| The agent did not run `make design-refs` | Step 9 | The test of the rule book fails in `make check`, and the drift skill reads an old rule |
+| The agent did not run `make design refs` | Step 9 | The test of the rule book fails in `make check`, and the drift skill reads an old rule |
 | The agent edited the card style in `packages/` in the same change | Step 9: do not fix components here | List the drift. The skill `ds-design-drift` fixes it in its own change |
 
 ## The right answer

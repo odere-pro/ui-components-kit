@@ -24,7 +24,7 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 | `space-8` | 89 | Between sections |
 | `space-9` | 144 | Above the page title |
 
-- A label sits 8 px above its heading. A heading sits 21 px above its text.
+- On a page, a label sits 8 px above its heading, and a heading sits 21 px above its text. In a card or a dialog, K-6 and K-8 of [components.md](components.md) give the space.
 
 ## Grid (L-2)
 
@@ -60,8 +60,8 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 - Every border is 1 px. The focus ring is a 2 px outline with an offset of 2 px, so it does not move the layout.
 - The border is inside the size. A button of 34 px is 34 px with its border. In CSS the padding is P − 1 px, so the space from the edge to the text is P.
 - Every control has a border. A filled control has a transparent border, so a filled control and an outline control have the same size and the same text position.
-- A component has a fill or a visible border, not both. A card has a fill and no border. In print, a card has the line edge (C-8 of [colour.md](colour.md)).
-- A table row is 33 px plus its line of 1 px.
+- A component has a fill or a visible border, not both. A card has a fill and no border. A menu and a toast are the exception: a fill, a 1 px line and a soft shadow (K-4 of [components.md](components.md)). In print, a card has the line edge (C-8 of [colour.md](colour.md)).
+- The line of a table row is inside the row height. K-7 of [components.md](components.md) gives the row heights.
 
 | Edge | Light | Dark | Contrast on the page, light / dark | Use |
 |---|---|---|---|---|
@@ -76,7 +76,7 @@ The edge of a control must have a contrast of 3:1 or more, from the Web Content 
 
 | Radius (px) | Use |
 |---|---|
-| 5 | Badge, tag |
+| 5 | Badge, tag, the focus ring of a Link |
 | 8 | Button, field, select, code block |
 | 13 | Large control, card, popover, picture |
 | 21 | Dialog, sheet |

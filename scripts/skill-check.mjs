@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { repoFiles } from './eval-scaffold.mjs';
+import { makeModel, makeProblems as unknownGoals } from './make-targets.mjs';
 
 export const SKILLS = '.claude/skills';
 export const AGENTS = '.claude/agents';
@@ -16,7 +17,7 @@ const GRADER_TYPES = new Set([
   'baseline',
 ]);
 const MATCH = /^(not_contains|count:\d+)$/;
-const MAKE = /`make ([a-z][a-z0-9-]*)/g;
+const MAKE = /`make ([a-z][^`\n]*)`/g;
 const MAX_DESCRIPTION = 1024;
 
 const read = (path) => (existsSync(path) ? readFileSync(path, 'utf8') : '');
@@ -150,27 +151,10 @@ const casesFor = (cases, tool, name, test) =>
       test(item) && item.graders.some((grader) => names(grader, tool, name) && !forbids(grader)),
   );
 
-function makeTargets(root) {
-  const files = [
-    join(root, 'Makefile'),
-    ...list(join(root, 'mk'))
-      .filter((file) => file.endsWith('.mk'))
-      .map((file) => join(root, 'mk', file)),
-  ];
-  const targets = new Set();
-  for (const file of files)
-    for (const line of read(file).split('\n')) {
-      const match = /^([a-zA-Z0-9_ -]+?)\s*:(?!=)/.exec(line);
-      if (match) match[1].split(/\s+/).forEach((target) => targets.add(target));
-    }
-  return targets;
-}
-
 function makeProblems(where, text, targets) {
   return [...text.matchAll(MAKE)]
-    .map((match) => match[1])
-    .filter((target) => !targets.has(target))
-    .map((target) => `${where}: SK-7 make ${target} is not a target`);
+    .flatMap((match) => unknownGoals(match[1], targets))
+    .map((goal) => `${where}: SK-7 make ${goal} is not a target`);
 }
 
 function skillProblems(root, name, cases, targets) {
@@ -232,7 +216,7 @@ function agentProblems(root, file, cases, targets) {
 
 export function check(root) {
   const cases = readCases(root);
-  const targets = makeTargets(root);
+  const targets = makeModel(root);
   const skills = list(join(root, SKILLS)).filter((name) =>
     existsSync(join(root, SKILLS, name, 'SKILL.md')),
   );

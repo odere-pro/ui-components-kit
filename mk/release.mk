@@ -1,16 +1,14 @@
-.PHONY: fixture-check fixture-affected
+.PHONY: pkg.fixture pkg.fixture-changed pkg.dry-run
 
-check: fixture-affected
+check: pkg.fixture-changed
 
-check-all: fixture-check
+check-all: pkg.fixture
 
-fixture-check:
+pkg.fixture: ## Pack each package and build the fixture app from the tarballs
 	node scripts/fixture-check.mjs
 
-fixture-affected:
+pkg.fixture-changed: ## Run pkg fixture only when a package changed
 	node scripts/fixture-check.mjs --if-changed
 
-.PHONY: release-dry-run
-
-release-dry-run:
+pkg.dry-run: ## Run the steps of the release dry run in a temp copy; it publishes nothing
 	node scripts/release-dry-run.mjs

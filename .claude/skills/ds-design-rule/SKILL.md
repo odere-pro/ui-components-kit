@@ -31,7 +31,7 @@ The rules as they are now: [../ds-design-drift/references/rules.md](../ds-design
 6. If a colour changed, compute each pair in code with [references/contrast.md](references/contrast.md). Update the contrast table of C-5.
 7. If a font, an icon set or a data set entered, add its row to `docs/references/licences.md`.
 8. Put each rejected option under "Avoid" in its record file in `docs/references/`.
-9. Run `make design-refs`, then `make design-check-all`. List the components that now drift. Do not fix them in this skill.
+9. Run `make design refs`, then `make design all`. List the components that now drift. Do not fix them in this skill.
 10. Update the design system guide with [references/guide.md](references/guide.md). Give the owner the new version.
 11. Run the Simplified Technical English (STE) check on the changed lines, then `make check`.
 12. Write the summary in the form of [templates/rule-change.md](templates/rule-change.md).

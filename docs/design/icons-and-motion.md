@@ -42,8 +42,8 @@ The set has no 16 px drawing of share and terminal. At 16 px, share uses `share_
 | Hover | The fill of a row or a button fades in and out | 150 ms, `cubic-bezier(.4, 0, .2, 1)` |
 | New content | A new message rises 10 px as it fades in | 200 ms, `cubic-bezier(.165, .84, .44, 1)` |
 | Menus and popovers | The menu grows from 92% and 6 px lower, with a small overshoot. It closes at once | 450 ms, `cubic-bezier(.34, 1.3, .64, 1)` |
-| Working text | A light band moves across the words of the current step. No spinner | 2 s for each pass, linear |
-| Agent glow | See [agent-parts.md](agent-parts.md) | 8 s turn, 3 s halo, 450 ms fade |
+| Working text | A light band moves once across the words of each new step. No spinner | 2 s, linear |
+| Agent glow | See [agent-parts.md](agent-parts.md) | 8 s turn that stops after 5 s, 3 s halo, 450 ms fade |
 | Scroll to a target | The view scrolls smoothly | `scroll-behavior: smooth` |
 | Page change | The new page replaces the old one at once | No transition |
 
@@ -52,7 +52,7 @@ The set has no 16 px drawing of share and terminal. At 16 px, share uses `share_
 ## Scrollbar (M-4)
 
 - A thin thumb in the line colour, on a clear track: `scrollbar-width: thin`.
-- It turns to the subtle ink while you point at it: light `#D5D4D0` to `#868583`, dark `#333333` to `#8F8F8F`.
+- It turns to the subtle ink while you point at it: light `#D5D4D0` to `#868583`, dark `#333333` to `#6D6D6D`.
 - The space for it stays reserved: `scrollbar-gutter: stable`.
 
 ## Reduced motion (M-5)

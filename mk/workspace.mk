@@ -1,27 +1,30 @@
-.PHONY: install affected check-all speed-check pack-check size-check ci-lint
+.PHONY: dev.install test.affected check-all test.speed pkg.pack pkg.size dev.ci-lint
 
-install:
+SIZE_BUDGET_BYTES ?= 2048
+PARAMS_pkg.size := SIZE_BUDGET_BYTES
+
+dev.install: ## Install the workspace from the lock file
 	pnpm install --frozen-lockfile
 
-check: affected
+check: test.affected
 
-affected:
+test.affected: ## Run lint, typecheck and test of the affected packages only
 	pnpm exec turbo run lint typecheck test --affected
 
-check-all: docs-check redlines
+check-all: docs.all redline.all
 	node --test 'scripts/*.test.mjs'
 	pnpm exec turbo run lint typecheck test
 	pnpm run lint
 
-speed-check:
+test.speed: ## Prove a full turbo cache hit on a second run
 	node scripts/speed-check.mjs
 
-pack-check:
+pkg.pack: ## Run publint and attw on the packed form of each package
 	pnpm exec turbo run pack-check
 
-size-check:
+pkg.size: ## Check the size budget of each package
 	pnpm exec turbo run build
-	pnpm exec size-limit
+	SIZE_BUDGET_BYTES=$(SIZE_BUDGET_BYTES) pnpm exec size-limit
 
-ci-lint:
+dev.ci-lint: ## Lint the workflow files with actionlint
 	node scripts/ci-lint.mjs

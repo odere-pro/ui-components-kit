@@ -10,7 +10,7 @@ Bottom line: <the new rule in one sentence>. The owner gave the verdict on <YYYY
 | Verdict | `docs/references/taste.md`, section "<title>" |
 | Contrast | <each new pair with its ratio and need, or "no colour changed"> |
 | Licence | <the new row of `licences.md`, or "no new asset"> |
-| Rule book | `make design-refs`: <done> |
-| Drift | `make design-check-all`: <N> findings in <files>, left for a later change |
+| Rule book | `make design refs`: <done> |
+| Drift | `make design all`: <N> findings in <files>, left for a later change |
 | Guide | Version <version>, section <N> |
 | Checks | `make check`: exit <code> |

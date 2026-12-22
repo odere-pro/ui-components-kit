@@ -33,10 +33,10 @@ The owner starts each release from a manual workflow.
 You need Node 26 and pnpm. Run this command from the repo root:
 
 ```bash
-make install
+make dev install
 ```
 
-`make install` runs `pnpm install --frozen-lockfile`. It installs each package of the workspace from the lock file.
+`make dev install` runs `pnpm install --frozen-lockfile`. It installs each package of the workspace from the lock file.
 
 ## Checks
 
@@ -47,7 +47,7 @@ make check-all
 
 - `make check` runs the link check, the red lines and the script tests. Then it runs lint, typecheck and test of the affected packages only: the packages that changed since `main` and the packages that depend on them.
 - `make check-all` runs the same checks on each package. Then it runs lint and the format check on the whole repo.
-- `make pack-check` checks the packed form of each package.
+- `make pkg pack` checks the packed form of each package.
 
 The package tests of `@odere-pro/astro` run the stories in Chromium, in the light and the dark mode, with an accessibility check.
 

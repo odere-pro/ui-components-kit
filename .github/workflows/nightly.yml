@@ -24,7 +24,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: make install
+      - run: make dev install
       - run: pnpm --filter @odere-pro/astro exec playwright install --with-deps chromium
       - run: make check-all
-      - run: make pack-check
+      - run: make pkg pack

@@ -35,7 +35,7 @@ export function renderRefs(root) {
   const out = [
     '# Design rules',
     '',
-    `Bottom line: this file is a copy of each rule of \`docs/design/\`, made by \`node scripts/design-refs.mjs\`. Do not edit it. Change the rule in its home, then run \`make design-refs\`.`,
+    `Bottom line: this file is a copy of each rule of \`docs/design/\`, made by \`node scripts/design-refs.mjs\`. Do not edit it. Change the rule in its home, then run \`make design refs\`.`,
     '',
     'Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break of the rule. "manual" means that a person or an agent checks it with [checklist.md](checklist.md).',
     '',
@@ -72,7 +72,7 @@ export function main(argv, root = process.cwd()) {
     return 0;
   }
   process.stderr.write(
-    `design-refs: ${REFS_PATH} is not the copy of docs/design. Run make design-refs\n`,
+    `design-refs: ${REFS_PATH} is not the copy of docs/design. Run make design refs\n`,
   );
   return 1;
 }

@@ -22,7 +22,7 @@ Steps:
    - States: each state of the spec is there, and one state looks different from the other.
    - Hierarchy, spacing and alignment follow the padding rule (L-3).
    - Type: size, weight and line length fit the role of the text (T-2, T-3).
-   - Colour: the roles are correct in light mode, dark mode and print mode (C-1 to C-8).
+   - Colour: the roles are correct in light mode, dark mode and print mode, in each theme (C-1 to C-9).
    - Interaction: the focus is visible, the target is large enough, motion stops with reduced motion.
    - Words: each name is an approved term of the vocabulary.
    - The result does not look like a default template. Name the choice that makes it specific to this system, or report that there is none.

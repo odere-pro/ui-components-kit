@@ -25,18 +25,18 @@ Bottom line: a contributor adds a changeset with each package change and runs th
 
 ## Run the dry run
 
-`make release-dry-run` runs the steps of the dry run of `release.yml` on the local checkout. It publishes nothing and pushes no tag.
+`make pkg dry-run` runs the steps of the dry run of `release.yml` on the local checkout. It publishes nothing and pushes no tag.
 
-1. Run `make release-dry-run`. It runs `make check-all` first, so it takes as long as that check and about 10 s more.
+1. Run `make pkg dry-run`. It runs `make check-all` first, so it takes as long as that check and about 10 s more.
 2. Read the report: the next version of each package, its changelog entry and the files of its tarball.
 3. If the report shows a wrong version, a missing changelog line or a wrong file, fix the changeset or the `files` field of the package. Then run the dry run again.
 
 | Command | What it does |
 |---|---|
-| `make release-dry-run` | Runs `make install` and `make check-all` in the checkout. Then, in a temp copy, it runs `changeset version`, the build and `make pack-check`, and prints the report |
+| `make pkg dry-run` | Runs `make dev install` and `make check-all` in the checkout. Then, in a temp copy, it runs `changeset version`, the build and `make pkg pack`, and prints the report |
 | `node scripts/release-dry-run.mjs --skip-checks` | The same, without `make check-all`. Use it for a fast look at the versions and the contents |
 | `node scripts/release-dry-run.mjs --keep` | Keeps the temp copy and prints its path |
-| `make fixture-check` | Packs each package, installs the tarballs in the fixture Astro app outside the workspace, and builds it |
+| `make pkg fixture` | Packs each package, installs the tarballs in the fixture Astro app outside the workspace, and builds it |
 
 The dry run changes no file of the checkout. A test proves that it calls no publish command and no tag push: `node --test scripts/release-dry-run.test.mjs`.
 
@@ -46,7 +46,7 @@ The workflow runs only when a person starts it on `main`. The input `dry-run` is
 
 | Job | Rights | Runs when | Steps |
 |---|---|---|---|
-| `verify` | Read only. The checkout keeps no token | Each run | Install, `make check-all`, `changeset version`, the build, `make pack-check`, then the report of the versions, the changelog and the package contents to the job summary |
+| `verify` | Read only. The checkout keeps no token | Each run | Install, `make check-all`, `changeset version`, the build, `make pkg pack`, then the report of the versions, the changelog and the package contents to the job summary |
 | `publish` | Write to the repo, and an OpenID Connect (OIDC) token for npm | `dry-run` is off and `verify` passed. It waits for the approval of the environment `npm` | Install with no dependency scripts, `changeset version`, the build, then a commit of the versions to `main`, the publish with provenance, the push of the new tags and one GitHub release for each tag |
 
 The commit stages only `.changeset/`, the `package.json` and the `CHANGELOG.md` files of the packages. The tags and the release notes go out also after a partial publish.
@@ -66,7 +66,7 @@ Do these steps once, before the first release.
 Do these steps for each release.
 
 1. Merge each pull request of the release into `main`.
-2. Run `make release-dry-run` and read the report.
+2. Run `make pkg dry-run` and read the report.
 3. On GitHub, open Actions, then Release, then Run workflow. Keep `dry-run` on. Read the job summary.
 4. If the summary is correct, start a new run with `dry-run` off. Approve the `publish` job when GitHub asks.
 5. Check the new versions on npmjs.com and the provenance mark of each package.

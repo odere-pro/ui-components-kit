@@ -65,7 +65,7 @@ Code cannot see these. The checklist finds them.
 
 | Bad | ID | Good |
 |---|---|---|
-| A view with 2 seal buttons: Save and Publish | P-2, K-1 | One seal button for the main action. The other action is quiet |
+| A page with 2 seal buttons: Save and Publish | P-2, K-1 | One seal button for the main action. The other action is quiet |
 | A card with a fill and a border | P-3 | A fill and no border |
 | A row with a red wash for an error | P-7, K-5 | The error icon and the word "Error", no wash |
 | A spinner with no word while an agent works | A-2 | The word "working", with the light band on the words of the step |

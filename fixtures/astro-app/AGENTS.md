@@ -6,7 +6,7 @@ timestamp: 2026-12-21T15:45:00Z
 
 # fixtures/astro-app
 
-Bottom line: a small Astro app outside the workspace. It installs the packed tarballs of the packages, imports each entry and builds. `make fixture-check` runs it.
+Bottom line: a small Astro app outside the workspace. It installs the packed tarballs of the packages, imports each entry and builds. `make pkg fixture` runs it.
 
 ## Why
 
@@ -22,8 +22,8 @@ A package can pass its own tests and still fail for a user: a file that is not i
 
 | Command | What it does |
 |---|---|
-| `make fixture-check` | Packs, installs and builds. `make check-all` runs it |
-| `make fixture-affected` | The same, only when `packages/`, `fixtures/`, the check or the lock file changed since `TURBO_SCM_BASE` (default `origin/main`). `make check` runs it |
+| `make pkg fixture` | Packs, installs and builds. `make check-all` runs it |
+| `make pkg fixture-changed` | The same, only when `packages/`, `fixtures/`, the check or the lock file changed since `TURBO_SCM_BASE` (default `origin/main`). `make check` runs it |
 | `node scripts/fixture-check.mjs --keep` | Keeps the temp folder and prints its path |
 | `node scripts/fixture-check.mjs --verify <app>` | Runs only the export check on an installed app. Exits 2 with no path |
 

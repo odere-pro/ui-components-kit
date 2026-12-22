@@ -13,7 +13,7 @@ Bottom line: read `docs/standard/vocabulary.csv` before you name anything, and u
 2. Find the term for your meaning. Use it with the same spelling in a spec, a prop, a token path and a guide.
 3. Never use a word of the `do_not_use` column for the same meaning.
 4. If no term fits, add a row first, in the shape of [templates/new-term.md](templates/new-term.md).
-5. Run `make vocab-check` and fix each finding in your own lines.
+5. Run `make docs vocab` and fix each finding in your own lines.
 6. When you also use the `ste` skill, follow "Work with the STE skill" in `docs/standard/vocabulary.md`.
 
 ## Limits

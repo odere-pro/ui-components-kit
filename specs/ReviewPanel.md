@@ -16,7 +16,9 @@ Bottom line: a ReviewPanel is the one review of a task. The user reviews each ch
 - The ReviewPanel makes a unique id for the heading. A parity test does not compare the id.
 - It lists the changed files of the task. Each file shows its name, the count of added lines and the count of removed lines.
 - The changes are `InlineDiff` components in the slot `changes`. After the user accepts a change, the page asks nothing more. The ReviewPanel opens no `dialog`.
+- The page shows one file at a time: the slot `changes` holds one `InlineDiff`. Each `InlineDiff` keeps its seal button "Accept all". So the view has one seal button (P-2, A-5, Q-1). [Q-6](#questions-to-the-owner) asks how the user moves to another file.
 - A commit closes the review. The user chooses the commit button, and the ReviewPanel sends the event `commit`. The page does the commit and sets the prop `closed`.
+- The commit button is a quiet button (K-1).
 - A closed ReviewPanel shows the text of `closedLabel`. It does not render the slot `changes` or the commit button.
 - The ReviewPanel does not change a file. It sends one event of its own: `commit`. Each `InlineDiff` sends its events to the page.
 - The ReviewPanel writes no `style` attribute and no inline event handler.
@@ -31,10 +33,10 @@ Bottom line: a ReviewPanel is the one review of a task. The user reviews each ch
 
 | Part | Definition |
 |---|---|
-| title | The heading of the review, from the prop `task` |
+| title | The heading of the review, from the prop `task`. A long title wraps with the line height of its type role (T-2, Q-3), and the ReviewPanel grows in height (Q-4) |
 | files | The list of the changed files, from the prop `files`. Each file name is in the mono font (T-1) |
-| changes | The slot with the `InlineDiff` of each changed file |
-| commit | The `Button` that commits the changes, with the prop `commitLabel`. Its look waits on [Q-1](#questions-to-the-owner) |
+| changes | The slot with the `InlineDiff` of one changed file at a time (Q-1) |
+| commit | The quiet `Button` that commits the changes, with the prop `commitLabel` (K-1) |
 | closed text | The text that replaces the changes after the commit, from the prop `closedLabel`. It is in the element with `role="status"` |
 
 - The padding is 21 px and the corners are 13 px (A-5, K-6).
@@ -53,8 +55,8 @@ Bottom line: a ReviewPanel is the one review of a task. The user reviews each ch
 | `files[].added` | `number`, required | None | The count of added lines in the file |
 | `files[].removed` | `number`, required | None | The count of removed lines in the file |
 | `closed` | `boolean` | `false` | A commit closed the review |
-| `commitLabel` | `string`, required | None | The label of the commit button. Its look waits on [Q-1](#questions-to-the-owner) |
-| `closedLabel` | `string`, required | None | The text that fills the `role="status"` element when `closed` is `true`. The core contract has no `closedLabel`. See [Q-3](#questions-to-the-owner) |
+| `commitLabel` | `string`, required | None | The label of the quiet commit button |
+| `closedLabel` | `string`, required | None | The text that fills the `role="status"` element when `closed` is `true`. The core contract adds it. See [Q-5](#questions-to-the-owner) |
 
 | Event | Payload | When |
 |---|---|---|
@@ -63,7 +65,7 @@ Bottom line: a ReviewPanel is the one review of a task. The user reviews each ch
 Astro: a DOM `CustomEvent` that bubbles. Svelte: a callback prop `on<event>`. React: a callback prop `on<Event>`.
 
 - The core contract of the ReviewPanel gives these props. The contract wins. When it changes, this spec changes to match it.
-- The spec keeps one prop that the contract does not have: `closedLabel`. It waits on [Q-3](#questions-to-the-owner).
+- The core contract adds `closedLabel` (owner answer to Q-5, 2026-12-22).
 - In React, `changes` is also a prop. See the section "Anatomy".
 
 ## States
@@ -86,7 +88,8 @@ The component style reads only `--ui-*` variables.
 |---|---|---|---|---|
 | `color.surface` | `--ui-color-surface` | The card ground | A-5, K-6, C-2 | The fill of the card |
 | `space.5` | `--ui-space-5` | 21 px | A-5, K-6, L-1 | The padding of the card |
-| `space.4` | `--ui-space-4` | 13 px | K-6, L-1 | The gap between the changes. K-6 gives 13 px, 1 step in |
+| `space.4` | `--ui-space-4` | 13 px | K-6, L-1 | The gap between the changes. K-6 gives 13 px, 1 step in. [Q-7](#questions-to-the-owner) asks for the gap between the blocks |
+| `color.fill.quiet` | `--ui-color-fill-quiet` | Ink at 7% of its ground | K-1 | The commit button, a quiet Button (Q-1) |
 | `radius.large` | `--ui-radius-large` | 13 px | A-5, K-6, L-5 | The corners |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The title |
 | `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The text of `closedLabel` |
@@ -101,7 +104,7 @@ The component style reads only `--ui-*` variables.
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | The native `section` with `aria-labelledby` and an `h3` heading. The heading has `tabindex="-1"`. The files are a `ul` list. The commit button is the native `button` of the Button. The panel has no ARIA role of its own. The element with `role="status"` is always rendered, and the closed text fills it. The ReviewPanel opens no `dialog`, so it never traps the focus |
-| DS-2 | `color.text` on `color.surface`: 16.29 to 1 in light mode and 15.12 to 1 in dark mode (C-5). `color.muted` on `color.surface`: 5.62 to 1 in light mode and 5.10 to 1 in dark mode (C-5). The text needs 4.5:1. The pairs of the `InlineDiff` are in its spec |
+| DS-2 | `color.text` on `color.surface`: 16.29 to 1 in light mode and 15.12 to 1 in dark mode (C-5). `color.muted` on `color.surface`: 5.62 to 1 in light mode and 5.10 to 1 in dark mode (C-5). Text on the quiet fill on the surface, for the commit button: 14.04 to 1 in light mode and 12.46 to 1 in dark mode (C-5). The text needs 4.5:1. The pairs of the `InlineDiff` are in its spec |
 | DS-3 | The style uses only the variables of the section "Tokens" |
 | DS-4 | The spec uses the terms label, slot, fixture and the names of the other specs. The names `changes`, `files`, `commit` and `closed text` of the anatomy are not new terms: they name a slot and the parts of this component. The states open and closed are proposals. See [Proposed terms](#proposed-terms) |
 | DS-5 | Not a control. The panel has no focus ring. The buttons inside it show their own ring (L-4, K-2) |
@@ -112,33 +115,34 @@ The component style reads only `--ui-*` variables.
 
 | Fixture | Props | What it shows |
 |---|---|---|
-| `default` | `task: "Count only the open orders"`, `files`: `src/report.ts` (4 added, 1 removed) and `src/report.test.ts` (12 added, 0 removed), `commitLabel: "Commit"`. The slot `changes` holds InlineDiff A, then InlineDiff B | An open review of 2 files |
+| `default` | `task: "Count only the open orders"`, `files`: `src/report.ts` (4 added, 1 removed) and `src/report.test.ts` (12 added, 0 removed), `commitLabel: "Commit"`. The slot `changes` holds InlineDiff A | An open review of 2 files. The slot shows the first file only (Q-1) |
 | `closed` | `task: "Count only the open orders"`, `files`: `src/report.ts` (4 added, 1 removed), `closed: true`, `commitLabel: "Commit"`. The slot `changes` holds InlineDiff A. The ReviewPanel does not render it | A review after the commit |
-| `long` | `task: "Count only the open orders of each store and write the totals into the weekly report"`, 10 files with long names, `commitLabel: "Commit the changes"`. The slot `changes` holds InlineDiff A, then InlineDiff B | A long title and a long list of files. [Q-4](#questions-to-the-owner) gives the look of the long title |
+| `long` | `task: "Count only the open orders of each store and write the totals into the weekly report"`, 10 files with long names, `commitLabel: "Commit the changes"`. The slot `changes` holds InlineDiff A | A long title and a long list of files. The title wraps, and the panel grows in height (Q-4) |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
 | Case | Props | Shows |
 |---|---|---|
-| `single` | The props of `default`. The slot `changes` holds InlineDiff A only | An open review of one file |
+| `single` | The props of `default`, with `files`: `src/report.ts` (4 added, 1 removed) only. The slot `changes` holds InlineDiff A | An open review of one file |
 
-- Each story sets `closedLabel: "Committed"` until [Q-3](#questions-to-the-owner) has an answer.
+- Each story sets `closedLabel: "Committed"` until the core contract adds it (Q-5).
 
 The InlineDiff components in the slot:
 
 - InlineDiff A: `file: "src/report.ts"`, `texts: { accept: "Accept", reject: "Reject", acceptAll: "Accept all" }`.
 - InlineDiff A has 1 hunk: `{ id: "h1", lines: [{ change: "removed", text: "  return orders.length;" }, { change: "added", text: "  return orders.filter(isOpen).length;" }] }`.
-- InlineDiff B: the props of InlineDiff A, with `file: "src/report.test.ts"`.
-- InlineDiff B has 1 hunk: `{ id: "h1", lines: [{ change: "added", text: "  expect(total(orders)).toBe(2);" }] }`.
 
 ## Questions to the owner
 
 | ID | Question | Options |
 |---|---|---|
-| Q-1 | A-5 gives one seal button for the most important button. Each `InlineDiff` has its own seal button "Accept all". A ReviewPanel with 2 files has 2 | A: the ReviewPanel has one seal button that accepts all changes, and each `InlineDiff` keeps quiet buttons only. This option changes A-1 and A-5. It needs a new `InlineDiff` prop that removes its seal button. B: each `InlineDiff` keeps its seal button, and the page shows one file at a time |
+| Q-1 | Closed. A-5 gives one seal button for the most important button. Each `InlineDiff` has its own seal button "Accept all". A ReviewPanel with 2 files has 2 | Owner answer, 2026-12-22: option B. Each `InlineDiff` keeps its seal button, and the page shows one file at a time. The commit button is quiet (K-1) |
 | Q-2 | A-1 does not say where the ReviewPanel opens from the quiet button of the `TaskCard` | A: it replaces the list of tasks in the main column. B: it opens under its `TaskCard` |
 | Q-3 | No rule gives the type role of the title and the closed text | A: H4 for the title, Small for the closed text. B: Body for both |
-| Q-4 | No rule says what a long title does | A: the title wraps. B: the title ends with an ellipsis. It needs a way to read the full text |
+| Q-4 | Closed. No rule says what a long title does | Owner answer, 2026-12-22: option A. The title wraps with the line height of its type role (T-2), and the ReviewPanel grows in height |
+| Q-5 | Closed. The core contract has no `closedLabel`. Does the spec keep the prop? | Owner answer, 2026-12-22: the spec keeps `closedLabel`, and the core contract adds it |
+| Q-6 | Q-1 shows one file at a time. No rule says how the user moves to another file | A: the page shows the next file when each hunk of the file in view has a decision. The ReviewPanel needs no new prop. B: each file of the files list is a quiet Button (K-1) that sends an event with its file. The core contract adds the event |
+| Q-7 | No rule gives the gap between the heading, the files, the changes and the commit button | A: 13 px (`space.4`), between blocks of a card (K-6). B: 21 px (`space.5`), the padding of a card (K-6) |
 
 ## Proposed terms
 

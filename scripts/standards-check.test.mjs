@@ -9,10 +9,21 @@ import { checkRules, checkIndex, checkRepo, checkLiveRows } from './standards-ch
 const here = dirname(fileURLToPath(import.meta.url));
 const liveTable = (check, state = 'live') =>
   ['| Rule | Check | State |', '|---|---|---|', `| R | ${check} | ${state} |`].join('\n');
-const env = { targets: new Set(['check']), fileExists: (file) => file === 'scripts/a.test.mjs' };
+const env = {
+  make: {
+    targets: new Set(['check', 'docs.vocab']),
+    groups: new Map([['docs', { commands: new Set(['vocab']), fallback: 'vocab' }]]),
+  },
+  fileExists: (file) => file === 'scripts/a.test.mjs',
+};
 
 test('S-3b a live row with a make target of the Makefile passes', () => {
   assert.deepEqual(checkLiveRows(liveTable('`make check`'), env), []);
+});
+
+test('S-3b a live row with a group and a command passes', () => {
+  assert.deepEqual(checkLiveRows(liveTable('`make docs vocab`'), env), []);
+  assert.equal(checkLiveRows(liveTable('`make docs nope`'), env).length, 1);
 });
 
 test('S-3b a live row with a node --test file that exists passes', () => {
@@ -81,7 +92,7 @@ test('S-3b a hook or red-line script imports node modules only, and another scri
 const table = (rows) => ['| Rule | Why | Check |', '|---|---|---|', ...rows].join('\n');
 
 test('S-2 a rule row with a command passes', () => {
-  assert.deepEqual(checkRules(table(['| R1 | why | `make redlines` |'])), []);
+  assert.deepEqual(checkRules(table(['| R1 | why | `make redline all` |'])), []);
 });
 
 test('S-2 a rule row with an empty check fails', () => {

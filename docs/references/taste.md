@@ -659,3 +659,74 @@ The decision sheet of the specs gave a recommended option for some questions. Th
 | Sheet option JS-1 A: a part that needs a behaviour has the `hidden` attribute until the behaviour binds | like | No words: the owner accepted the recommended option, in the coordinator session on 2026-12-22 |
 
 - K-9 of [components.md](../design/components.md) and L-3 of [layout.md](../design/layout.md) have the rules. [specs/README.md](../../specs/README.md) has the library rules. `docs/standard/vocabulary.csv` has the term `measured`.
+
+### Owner verdicts on the classic theme (2026-12-22)
+
+Classic keeps the look of the import source. The owner saw a review board and the design system guide drawn in the classic colours.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Build classic in wave 1 | like | "Run a review board", then "Build classic" |
+| Cut classic from wave 1 | not picked | — |
+| The mapping of the source colours to the roles of C-9 | like | "Like it", after the classic copy of the guide |
+| The faint grey of the source as the subtle role, under 3:1 | not picked | — |
+| The muted grey as the subtle role | like | "Muted grey" |
+| Default values for the mesh spot, the chart context and the 4 washes | like | "Default values" |
+| Classic print in the light colours of the source | not picked | — |
+| Classic print as ink on white (C-8) | like | "Ink on white (C-8)" |
+| Colours only | not picked | — |
+| The fonts of the source too | like | "Fonts too" |
+
+| The classic seal and error hues as an exception to C-3 | like | "Classic exception" |
+| Series 1 and 4 near the state colours as an exception to C-7 | like | "Classic exception" |
+| The classic Button at weight 500 | like | "Classic Button 500" |
+| A classic card with no edge, as in the default theme | like | "Accept it" |
+
+- C-9 of `docs/design/colour.md` and T-1 of `docs/design/type.md` hold the rules.
+
+### Owner verdicts on the Link, the ModeSwitch and the ink fill (2026-12-22)
+
+The specs of Button, Link and ModeSwitch had questions that the rules did not answer. The owner chose one set of answers for the 3 components.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The current Link has a line in the strong edge at its start, 8 px from the text | like | No words: the owner chose the set in the coordinator session on 2026-12-22 |
+| A Link has no quiet look | like | No words: the owner chose the set in the coordinator session on 2026-12-22 |
+| The focus ring of a Link has corners of 5 px | like | No words: the owner chose the set in the coordinator session on 2026-12-22 |
+| No hover change on the ink fill of a Button | like | No words: the owner chose the set in the coordinator session on 2026-12-22 |
+| A brightness change on the ink fill on hover | not picked | — |
+| The ModeSwitch shows words only and is 34 px on each screen | like | No words: the owner chose the set in the coordinator session on 2026-12-22 |
+| The large control for `ModeSwitch` and the chips of `FilterBar` on a phone | not picked | — |
+| A fade of 150 ms when the mode changes | not picked | — |
+
+- K-11 of [components.md](../design/components.md) and L-5 of [layout.md](../design/layout.md) have the rules.
+
+### Owner verdicts on the design audit questions (2026-12-22)
+
+The design audit found rules that disagreed with each other or with WCAG 2.2. The owner took the recommended option of each question.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The `neutral` Badge has no mark and muted text | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
+| The files of `docs/design/` win, and the design system guide follows them | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
+| Text on a wash or on the quiet fill always has the text colour | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
+| The text colour only where the muted colour fails | not picked | — |
+| The seal never sits on the mesh. The mesh holds only the page title and the lead | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
+| A darker mesh spot, so the seal passes on the mesh | not picked | — |
+| The working band moves once for each step, and the turn of the agent glow stops after 5 s (WCAG 2.2.2) | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
+| A pause control near the composer | not picked | — |
+| One seal button for each page. A page shows one `InlineDiff` at a time | like | No words: the owner chose this option, in the coordinator session on 2026-12-22 |
+| The hover thumb of the scrollbar has the subtle colour: `#868583` light, `#6D6D6D` dark | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
+| The wording of L-1, L-4, C-3, S-3, A-1, A-4 and T-2 names each exception | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
+
+- The owner approved the 9 names of the agent components on 2026-12-21. A-1 of [agent-parts.md](../design/agent-parts.md) lists them.
+- These rules hold the answers:
+
+| File | Rules |
+|---|---|
+| [colour.md](../design/colour.md) | C-3, C-6 |
+| [layout.md](../design/layout.md) | L-1, L-4 |
+| [icons-and-motion.md](../design/icons-and-motion.md) | M-3, M-4 |
+| [screens.md](../design/screens.md) | S-2, S-3 |
+| [agent-parts.md](../design/agent-parts.md) | A-1, A-4, A-5 |
+| [type.md](../design/type.md) | T-2 |

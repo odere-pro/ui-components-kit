@@ -12,7 +12,8 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./tokens.css": "./dist/tokens.css"
+    "./tokens.css": "./dist/tokens.css",
+    "./classic.css": "./dist/classic.css"
   },
   "publishConfig": {
     "access": "public",
@@ -23,7 +24,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "lint": "eslint src",
-    "pack-check": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./tokens.css"
+    "pack-check": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./tokens.css ./classic.css"
   },
   "devDependencies": {
     "@tokens-studio/sd-transforms": "catalog:",

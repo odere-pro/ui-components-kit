@@ -1,19 +1,21 @@
-.PHONY: standards-check vocab-check vocab-check-all vocab-keep
+.PHONY: docs.standards docs.vocab docs.vocab-all docs.vocab-keep
 
-docs-check: standards-check
+PARAMS_docs.vocab := BASE
 
-check: vocab-check
+docs.all: docs.standards
 
-check-all: vocab-check-all
+check: docs.vocab
 
-standards-check:
+check-all: docs.vocab-all
+
+docs.standards: ## Check the standards register
 	node scripts/standards-check.mjs
 
-vocab-check:
-	node scripts/vocab-check.mjs
+docs.vocab: ## Check the vocabulary on the changed lines
+	node scripts/vocab-check.mjs $(BASE_OPT)
 
-vocab-check-all:
+docs.vocab-all: ## Check the vocabulary on each line
 	node scripts/vocab-check.mjs --all
 
-vocab-keep:
+docs.vocab-keep: ## Write the STE keep list in devkit.toml again
 	node scripts/vocab-check.mjs --write-keep

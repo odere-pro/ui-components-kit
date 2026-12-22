@@ -24,6 +24,6 @@ A full run on each commit is slow. Slow checks make people skip them.
 
 - The task graph must be correct, or a check is missed.
 - The nightly full run is the safety net.
-- `make speed-check` proves a full cache hit on a second run.
+- `make test speed` proves a full cache hit on a second run.
 
 Back to the [index of the records](README.md).

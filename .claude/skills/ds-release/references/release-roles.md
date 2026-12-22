@@ -12,6 +12,6 @@ Bottom line: an agent prepares and checks. The owner releases. Red line RL-4 in 
 |---|---|---|
 | Add a changeset | Yes | Yes |
 | Read the next versions | Yes | Yes |
-| Run `make pack-check`, `make size-check` and `make redline-release` | Yes | Yes |
+| Run `make pkg pack`, `make pkg size` and `make redline release` | Yes | Yes |
 | Bump the versions and write the changelogs | No | The manual release workflow |
 | Publish a package or push a tag | No | The manual release workflow, started by the owner |

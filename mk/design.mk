@@ -1,19 +1,21 @@
-.PHONY: design-check design-check-all design-refs design-refs-check
+.PHONY: design.changed design.all design.refs design.refs-check
 
-docs-check: design-refs-check
+BASE ?=
+BASE_OPT = $(if $(BASE),--base "$(BASE)")
+PARAMS_design.changed := BASE
 
-check: design-check
+docs.all: design.refs-check
 
-check-all: design-check-all
+check: design.changed
 
-design-check:
-	node scripts/design-check.mjs
+design.changed: ## Check the changed lines of the style files against the design rules
+	node scripts/design-check.mjs $(BASE_OPT)
 
-design-check-all:
+design.all: ## Check each style file against the design rules
 	node scripts/design-check.mjs --all
 
-design-refs:
+design.refs: ## Write the rule book of the drift skill again
 	node scripts/design-refs.mjs --write
 
-design-refs-check:
+design.refs-check: ## Fail when the rule book of the drift skill is old
 	node scripts/design-refs.mjs

@@ -17,9 +17,9 @@ Bottom line: an agent prepares the release and checks it. Agents never publish a
 ## Check before a release
 
 1. Run `pnpm exec changeset status` and read the next versions.
-2. Run `make pack-check`. It runs `publint` and `attw` on the packed form of each package.
-3. Run `make size-check`. It fails when a package is over its size budget.
-4. Run `make redline-release`. It fails on a publish command or a tag push outside a manual workflow.
+2. Run `make pkg pack`. It runs `publint` and `attw` on the packed form of each package.
+3. Run `make pkg size`. It fails when a package is over its size budget.
+4. Run `make redline release`. It fails on a publish command or a tag push outside a manual workflow.
 5. Report the versions and each exit code to the owner.
 
 ## Rules

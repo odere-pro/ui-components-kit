@@ -57,8 +57,8 @@ test('F-2 style and format config files exist', () => {
   assert.match(read('.prettierignore'), /pnpm-lock\.yaml/);
 });
 
-test('F-1 make install target exists', () => {
-  assert.match(read('mk/workspace.mk'), /^install:/m);
+test('F-1 make dev install target exists', () => {
+  assert.match(read('mk/workspace.mk'), /^dev\.install:/m);
 });
 
 test('F-16 ESLint parses TypeScript in a package with no fatal message', async () => {

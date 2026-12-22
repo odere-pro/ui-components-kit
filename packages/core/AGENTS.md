@@ -13,7 +13,7 @@ Give small pure functions that the Astro, Svelte and React versions of a compone
 | `pnpm --filter @odere-pro/core run build` | Builds `dist` with `tsc` |
 | `pnpm --filter @odere-pro/core run typecheck` | Checks the types |
 | `pnpm --filter @odere-pro/core run test` | Runs the tests with Vitest |
-| `make core-coverage` | Runs the tests with v8 coverage. Each measure must be 90 or more. The scope is in the section Coverage scope |
+| `make test coverage` | Runs the tests with v8 coverage. Each measure must be 90 or more. The scope is in the section Coverage scope |
 
 ## Files
 
@@ -59,7 +59,7 @@ Each DOM behaviour returns a cleanup function. Most take a root element. `copy` 
 
 ## Coverage scope
 
-`vitest.config.ts` counts `src/**/*.ts`. It leaves out only `src/**/*.test.ts`, `src/**/index.ts` and `src/test/**`. `make core-coverage` fails when a measure is under 90. The report is text only. An HTML report would write CSS files under `coverage/` that `pnpm run lint` reads.
+`vitest.config.ts` counts `src/**/*.ts`. It leaves out only `src/**/*.test.ts`, `src/**/index.ts` and `src/test/**`. `make test coverage` fails when a measure is under 90. The report is text only. An HTML report would write CSS files under `coverage/` that `pnpm run lint` reads.
 
 ## Use in a framework
 
