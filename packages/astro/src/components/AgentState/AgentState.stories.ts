@@ -13,7 +13,7 @@ const texts = (root: HTMLElement) => [
   ...box(root).querySelectorAll<HTMLSpanElement>(':scope > span:not([aria-hidden])'),
 ];
 
-const look = async ({ canvasElement }: Play) => {
+const look = async ({ canvasElement }: Play, wash?: string) => {
   const root = box(canvasElement);
   const style = getComputedStyle(root);
   await expect(style.fontFamily).toMatch(/^Geist\b/);
@@ -21,7 +21,11 @@ const look = async ({ canvasElement }: Play) => {
   await expect(style.fontWeight).toBe('400');
   await expect(style.lineHeight).toBe('21px');
   await expect(style.columnGap).toBe('5px');
-  await expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  await expect(style.backgroundColor).toBe(wash ? tokenRgb(wash) : 'rgba(0, 0, 0, 0)');
+  await expect(style.paddingLeft).toBe(wash ? '8px' : '0px');
+  await expect(style.paddingRight).toBe(wash ? '8px' : '0px');
+  await expect(style.paddingTop).toBe('0px');
+  await expect(style.borderTopLeftRadius).toBe(wash ? '5px' : '0px');
   await expect(style.borderTopWidth).toBe('0px');
   await expect(root).not.toHaveAttribute('role');
   await expect(root).not.toHaveAttribute('aria-live');
@@ -29,7 +33,7 @@ const look = async ({ canvasElement }: Play) => {
 };
 
 const marked = (token: string) => async (play: Play) => {
-  await look(play);
+  await look(play, `${token}-wash`);
   const mark = firstOf<HTMLSpanElement>(play.canvasElement, '.ui-agent-state > span');
   const style = getComputedStyle(mark);
   await expect(mark).toHaveAttribute('aria-hidden', 'true');

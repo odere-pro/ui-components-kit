@@ -48,20 +48,20 @@ describe('W24-ID-2 InlineDiff renders the buttons of each hunk', () => {
     const html = await render(fixtures.default);
     const list = idOf(/<ol id="[^"]+" role="list">/.exec(html)?.[0] ?? '', 'id');
     for (const action of ['accept', 'reject']) {
-      const tag = new RegExp(`<button[^>]*data-ui-action="${action}"[^>]*>`).exec(html)?.[0] ?? '';
+      const tag = new RegExp(`<button[^>]*data-value="${action}"[^>]*>`).exec(html)?.[0] ?? '';
       expect(tag).toContain('class="ui-button"');
       expect(tag).toContain('type="button"');
       expect(tag).toContain('data-variant="plain"');
       expect(tag).not.toContain('data-seal');
       expect(idOf(tag, 'aria-describedby')).toBe(list);
     }
-    expect(html).toMatch(/data-ui-action="accept"[^>]*>Accept<\/button>/);
-    expect(html).toMatch(/data-ui-action="reject"[^>]*>Reject<\/button>/);
+    expect(html).toMatch(/data-value="accept"[^>]*>Accept<\/button>/);
+    expect(html).toMatch(/data-value="reject"[^>]*>Reject<\/button>/);
   });
 
   it('writes Undo after the word of the decision, described by the word and the lines', async () => {
     const html = await render(fixtures.decided);
-    const undo = all(html, /<button[^>]*data-ui-action="undo"[^>]*>/g);
+    const undo = all(html, /<button[^>]*data-value="undo"[^>]*>/g);
     expect(undo).toHaveLength(2);
     const words = all(html, /<span data-ui-word id="[^"]+">[^<]*<\/span>/g);
     expect(words.map((w) => w.replace(/<[^>]+>/g, ''))).toEqual(['Accepted', 'Rejected']);
@@ -103,7 +103,7 @@ describe('W24-ID-3 InlineDiff has one seal button and one status region', () => 
     const open = await render(fixtures.default);
     const seal = all(open, /<button[^>]*data-seal[^>]*>/g);
     expect(seal).toHaveLength(1);
-    expect(seal[0]).toContain('data-ui-action="acceptAll"');
+    expect(seal[0]).toContain('data-value="acceptAll"');
     expect(seal[0]).not.toMatch(/\sdisabled/);
     const done = await render(fixtures.decided);
     expect(/<button[^>]*data-seal[^>]*>/.exec(done)?.[0]).toMatch(/\sdisabled/);

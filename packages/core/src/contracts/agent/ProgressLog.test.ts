@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest';
+import { fits } from '../index.ts';
+import { progressLog } from './ProgressLog.ts';
+import { agentStates, stateLabels } from './states.ts';
+
+describe('W24-5 ProgressLog contract gives each row its words', () => {
+  it('has the required prop stateLabels, with one word for each of the 4 agent states', () => {
+    const field = progressLog.props.stateLabels;
+    expect(field.optional).toBe(false);
+    expect(Object.keys(field.fields)).toEqual([...agentStates]);
+  });
+
+  it('has the required prop callLabels, with the labels of the input and the output', () => {
+    const field = progressLog.props.callLabels;
+    expect(field.optional).toBe(false);
+    expect(Object.keys(field.fields)).toEqual(['input', 'output']);
+  });
+
+  it('lets a call say that its output is code', () => {
+    const call = progressLog.props.steps.of.fields.call;
+    expect(call.fields.outputIsCode).toEqual({ type: 'boolean', optional: true });
+  });
+
+  it('gives each fixture the state words of the vocabulary and the call labels', () => {
+    for (const fixture of Object.values(progressLog.fixtures)) {
+      expect(fixture.stateLabels).toEqual(stateLabels);
+      expect(fixture.callLabels).toEqual({ input: 'Input', output: 'Output' });
+    }
+  });
+
+  it('refuses a log with no state words', () => {
+    const rest = Object.fromEntries(
+      Object.entries(progressLog.fixtures.default).filter(([key]) => key !== 'stateLabels'),
+    );
+    expect(fits(progressLog.props, rest)).toContain('props.stateLabels: missing');
+  });
+});

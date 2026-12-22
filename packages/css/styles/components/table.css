@@ -4,12 +4,7 @@
   .ui-table {
     max-inline-size: 100%;
     overflow-x: auto;
-    scrollbar-color: var(--ui-color-line) transparent;
     scrollbar-width: thin;
-  }
-
-  .ui-table:hover {
-    scrollbar-color: var(--ui-color-subtle) transparent;
   }
 
   .ui-table:focus-visible {

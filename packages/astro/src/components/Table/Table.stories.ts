@@ -97,9 +97,10 @@ export const Wide = {
     await expect(getComputedStyle(scroll).overflowX).toBe('auto');
     await expect(getComputedStyle(scroll).scrollbarWidth).toBe('thin');
     await expect(getComputedStyle(scroll).scrollbarGutter).toBe('auto');
-    await expect(ruleOf('.ui-table:hover').scrollbarColor).toBe(
-      'var(--ui-color-subtle) transparent',
+    await expect(getComputedStyle(scroll).scrollbarColor).toBe(
+      `${tokenRgb('--ui-color-line')} rgba(0, 0, 0, 0)`,
     );
+    await expect(() => ruleOf('.ui-table:hover')).toThrow('no rule for .ui-table:hover');
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
     await userEvent.tab();
     await expect(scroll).toHaveFocus();

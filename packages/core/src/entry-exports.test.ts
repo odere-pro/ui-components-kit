@@ -50,7 +50,7 @@ test('C-15 the entry exports the layouts collection', () => {
 
 test('C-15 the entry exports the agentParts collection', () => {
   assert.equal(Array.isArray(entry.agentParts), true);
-  assert.equal(entry.agentParts.length, 9);
+  assert.equal(entry.agentParts.length, 10);
 });
 
 test('C-29 the CSV limits export at csvTable and not at the top level', () => {

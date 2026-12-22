@@ -1,0 +1,66 @@
+---
+import '@odere-pro/css/components/review-panel.css';
+import '@odere-pro/css/components/visually-hidden.css';
+import { reviewPanelProblems, type ReviewPanelProps } from '@odere-pro/core';
+import Button from '../Button/Button.astro';
+
+type Props = ReviewPanelProps;
+
+const problems = reviewPanelProblems(Astro.props);
+if (problems.length > 0) throw new Error(`ReviewPanel: ${problems.join('; ')}`);
+
+const { task, files, currentFile, closed, commitLabel, closedLabel, addedText, removedText } =
+  Astro.props;
+const heading = `ui-review-panel-${crypto.randomUUID()}`;
+const current = currentFile ?? files[0]?.file;
+---
+
+<section
+  class="ui-review-panel"
+  data-ui-review-panel
+  aria-labelledby={heading}
+  data-ui-closed-label={closedLabel}
+  data-closed={closed ? '' : undefined}
+>
+  <h3 id={heading} tabindex="-1">{task}</h3>
+  <ul role="list">
+    {
+      files.map((entry) => (
+        <li>
+          {!closed && (
+            <Button
+              label={`${entry.file} ${addedText} ${entry.added} ${removedText} ${entry.removed}`}
+              value={entry.file}
+              current={entry.file === current}
+              hidden
+            >
+              <Fragment slot="labelContent"><code>{entry.file}</code>{' '}<span><span aria-hidden="true">+</span><span class="ui-visually-hidden">{addedText} </span>{entry.added}</span>{' '}<span><span aria-hidden="true">-</span><span class="ui-visually-hidden">{removedText} </span>{entry.removed}</span></Fragment>
+            </Button>
+          )}
+          <span data-ui-file-text><code>{entry.file}</code>{' '}<span><span aria-hidden="true">+</span><span class="ui-visually-hidden">{addedText} </span>{entry.added}</span>{' '}<span><span aria-hidden="true">-</span><span class="ui-visually-hidden">{removedText} </span>{entry.removed}</span></span>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    !closed && (
+      <div data-ui-changes>
+        <slot name="changes" />
+      </div>
+    )
+  }
+  {
+    !closed && (
+      <div data-ui-actions hidden>
+        <Button label={commitLabel} value="commit" />
+      </div>
+    )
+  }
+  <p role="status" data-ui-status>{closed ? closedLabel : ''}</p>
+</section>
+
+<script>
+  import { reviewFlow } from '@odere-pro/core';
+
+  reviewFlow.bindReviewPanels(document);
+</script>

@@ -1,37 +1,16 @@
 ---
-import type { FilterBarProps } from '@odere-pro/core';
+import { dataTable, type FilterBarProps } from '@odere-pro/core';
+import DataTable from '../components/DataTable/DataTable.astro';
 import FilterBar from '../components/FilterBar/FilterBar.astro';
 
 type Props = FilterBarProps;
 
-const tables: Record<string, { caption: string; rows: string[] }> = {
-  orders: { caption: 'Orders', rows: ['Pass late', 'Fail', 'Pass'] },
-  'orders-long': {
-    caption: 'Orders of the long week',
-    rows: Array.from(
-      { length: 12 },
-      (_, i) => `${i % 3 === 0 ? 'Fail' : 'Pass'} group-${(i % 8) + 1}`,
-    ),
-  },
-};
-
-const table = tables[Astro.props.table] ?? { caption: 'Orders', rows: [] };
+const captions: Record<string, string> = { orders: 'Orders', 'orders-long': 'Orders of the long week' };
+const table = Object.values(dataTable.fixtures).find(
+  (fixture) => fixture.id === Astro.props.table,
+);
+if (!table) throw new Error(`FilterBarTable: no DataTable fixture has the id ${Astro.props.table}`);
 ---
 
 <FilterBar {...Astro.props} />
-<table id={Astro.props.table}>
-  <caption>{table.caption}</caption>
-  <thead>
-    <tr><th scope="col">Order</th><th scope="col">Values</th></tr>
-  </thead>
-  <tbody>
-    {
-      table.rows.map((values, i) => (
-        <tr data-values={values}>
-          <td>order-{i + 1}</td>
-          <td>{values}</td>
-        </tr>
-      ))
-    }
-  </tbody>
-</table>
+<DataTable {...table} caption={captions[Astro.props.table] ?? table.caption} />

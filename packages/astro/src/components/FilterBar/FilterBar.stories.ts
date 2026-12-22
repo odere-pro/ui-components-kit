@@ -1,4 +1,4 @@
-import { filterBar } from '@odere-pro/core';
+import { filterBar, filters } from '@odere-pro/core';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import FilterBarTable from '../../test/FilterBarTable.astro';
 import { channelsOf, contrastOf, firstOf, tokenRgb } from '../../test/computed.ts';
@@ -18,7 +18,8 @@ const pressed = (canvas: HTMLElement) =>
   chips(canvas).map((chip) => chip.getAttribute('aria-pressed'));
 
 const bound = async (canvas: HTMLElement) => {
-  await waitFor(() => expect(root(canvas).hidden).toBe(false), { timeout: 5000 });
+  filters.bindFilterBars(canvas);
+  await expect(root(canvas).hidden).toBe(false);
 };
 
 const chipBox = async (canvas: HTMLElement) => {

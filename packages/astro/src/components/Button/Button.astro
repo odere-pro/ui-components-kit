@@ -21,5 +21,5 @@ const { label, variant = 'plain', seal, large, pressed, disabled, value, describ
   aria-describedby={describedBy}
   aria-current={current === true ? 'true' : undefined}
   hidden={hidden === true}
-  disabled={disabled === true}><slot />{label}</button
+  disabled={disabled === true}><slot /><slot name="labelContent">{label}</slot></button
 >

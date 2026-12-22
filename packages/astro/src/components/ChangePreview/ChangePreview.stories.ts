@@ -1,0 +1,152 @@
+import { changePreview, previewDecisions } from '@odere-pro/core';
+import { expect, userEvent, waitFor } from 'storybook/test';
+import ChangePreview from './ChangePreview.astro';
+import { firstOf, tokenRgb } from '../../test/computed.ts';
+
+type Play = { canvasElement: HTMLElement };
+
+const fixtures = changePreview.fixtures;
+
+const action = (root: Element, name: string) =>
+  firstOf<HTMLButtonElement>(root, `[data-value="${name}"]`);
+
+const bound = async (root: HTMLElement) => {
+  previewDecisions.bindChangePreviews(root);
+  await expect(firstOf<HTMLElement>(root, '[data-ui-actions]').hidden).toBe(false);
+};
+
+const decided = async (root: HTMLElement, word: string) => {
+  await expect(firstOf(root, 'h3')).toHaveFocus();
+  await expect(firstOf(root, 'h3')).toHaveTextContent('Count only the open orders');
+  await expect(firstOf(root, '[data-ui-word]')).toBeVisible();
+  await expect(firstOf(root, '[data-ui-word]')).toHaveTextContent(word);
+  await expect(firstOf(root, '[data-ui-actions]')).not.toBeVisible();
+  await waitFor(() => expect(firstOf(root, '[data-ui-status]')).toHaveTextContent(word));
+};
+
+const quietWord = async (root: HTMLElement) => {
+  const word = getComputedStyle(firstOf(root, '[data-ui-word]'));
+  await expect(word.color).toBe(tokenRgb('--ui-color-muted'));
+  await expect(word.fontSize).toBe('13px');
+  await expect(word.lineHeight).toBe('21px');
+};
+
+const look = async (root: HTMLElement) => {
+  const card = getComputedStyle(firstOf(root, '.ui-change-preview'));
+  await expect(card.backgroundColor).toBe(tokenRgb('--ui-color-surface'));
+  await expect(card.paddingLeft).toBe('21px');
+  await expect(card.borderTopLeftRadius).toBe('13px');
+  await expect(card.borderTopWidth).toBe('0px');
+  const heading = getComputedStyle(firstOf(root, 'h3'));
+  await expect(heading.fontSize).toBe('16px');
+  await expect(heading.fontWeight).toBe('500');
+  await expect(heading.lineHeight).toBe('26px');
+  await expect(heading.marginTop).toBe('0px');
+  await expect(getComputedStyle(firstOf(root, 'header')).rowGap).toBe('8px');
+  const line = getComputedStyle(firstOf(root, 'li[data-change="removed"]'));
+  await expect(line.fontFamily).toMatch(/^"?Fragment Mono/);
+  await expect(line.fontSize).toBe('13px');
+  await expect(line.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+  const same = getComputedStyle(firstOf(root, 'li[data-change="same"]'));
+  await expect(same.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  const removed = getComputedStyle(firstOf(root, 'li[data-change="removed"] > code'));
+  await expect(removed.textDecorationLine).toBe('line-through');
+  const apply = getComputedStyle(action(root, 'apply'));
+  await expect(apply.backgroundColor).toBe(tokenRgb('--ui-color-seal'));
+  await expect(apply.color).toBe(tokenRgb('--ui-color-on-seal'));
+  await expect(apply.minHeight).toBe('34px');
+  await expect(getComputedStyle(action(root, 'discard')).color).toBe(tokenRgb('--ui-color-text'));
+  const target = action(root, 'discard').getBoundingClientRect();
+  await expect(target.width).toBeGreaterThanOrEqual(24);
+  await expect(target.height).toBeGreaterThanOrEqual(34);
+  await expect(getComputedStyle(firstOf(root, '[data-ui-actions]')).columnGap).toBe('8px');
+};
+
+export default {
+  title: 'Agent parts/ChangePreview',
+  component: ChangePreview,
+};
+
+export const Default = {
+  args: fixtures.default,
+  play: async ({ canvasElement }: Play) => {
+    await bound(canvasElement);
+    await look(canvasElement);
+    const section = firstOf(canvasElement, 'section');
+    await expect(section).toHaveAccessibleName('Count only the open orders');
+    await expect(action(canvasElement, 'apply')).toHaveAccessibleDescription(
+      'Count only the open orders',
+    );
+    await expect(firstOf(canvasElement, 'li[data-change="added"]')).toHaveTextContent(/^\+Added/);
+    const heard: string[] = [];
+    for (const type of ['apply', 'discard']) {
+      canvasElement.addEventListener(type, () => heard.push(type));
+    }
+    await userEvent.tab();
+    await expect(action(canvasElement, 'apply')).toHaveFocus();
+    await userEvent.tab();
+    await expect(action(canvasElement, 'discard')).toHaveFocus();
+    await userEvent.keyboard(' ');
+    await expect(heard).toEqual(['discard']);
+    await decided(canvasElement, 'Discarded');
+    await quietWord(canvasElement);
+    await expect(canvasElement.querySelectorAll('li')).toHaveLength(4);
+  },
+};
+
+export const Long = {
+  args: fixtures.long,
+  play: async ({ canvasElement }: Play) => {
+    await bound(canvasElement);
+    canvasElement.style.inlineSize = '320px';
+    const card = firstOf(canvasElement, '.ui-change-preview');
+    await expect(card.getBoundingClientRect().width).toBeLessThanOrEqual(320);
+    await expect(card.scrollWidth).toBeLessThanOrEqual(card.clientWidth);
+    const line = firstOf(canvasElement, 'li');
+    await expect(line.getBoundingClientRect().height).toBeGreaterThan(26);
+  },
+};
+
+export const AddOnly = {
+  args: {
+    ...fixtures.default,
+    lines: (fixtures.default?.lines ?? []).map((line) => ({ ...line, change: 'added' as const })),
+  },
+  play: async ({ canvasElement }: Play) => {
+    await bound(canvasElement);
+    await expect(canvasElement.querySelectorAll('li[data-change="added"]')).toHaveLength(4);
+    await expect(canvasElement.querySelectorAll('.ui-button[data-seal]')).toHaveLength(1);
+    canvasElement.addEventListener('apply', (event) => event.preventDefault(), { once: true });
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    await expect(action(canvasElement, 'apply')).toHaveFocus();
+    await expect(firstOf(canvasElement, '[data-ui-word]')).not.toBeVisible();
+    await userEvent.keyboard('{Enter}');
+    await decided(canvasElement, 'Applied');
+  },
+};
+
+const decidedStory =
+  (word: string) =>
+  async ({ canvasElement }: Play) => {
+    previewDecisions.bindChangePreviews(canvasElement);
+    await expect(canvasElement.querySelector('button')).toBeNull();
+    await expect(firstOf(canvasElement, '[data-ui-word]')).toHaveTextContent(word);
+    await quietWord(canvasElement);
+    const card = firstOf(canvasElement, '.ui-change-preview');
+    await expect(getComputedStyle(card).borderTopWidth).toBe('0px');
+    canvasElement.dataset.mode = 'print';
+    await expect(getComputedStyle(card).borderTopWidth).toBe('1px');
+    await expect(getComputedStyle(card).paddingLeft).toBe('20px');
+    delete canvasElement.dataset.mode;
+  };
+
+export const Accepted = {
+  args: fixtures.accepted,
+  play: decidedStory('Applied'),
+};
+
+export const Rejected = {
+  args: fixtures.rejected,
+  play: decidedStory('Discarded'),
+};

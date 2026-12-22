@@ -7,9 +7,9 @@ export const dataTableFixtures = {
     caption: 'Each order',
     csv: 'id,result,tags\norder-1,Pass,late\norder-2,Fail,\norder-3,Pass,',
     badges: { Pass: 'pass', Fail: 'fail' },
-    tagColumns: ['result', 'tags'],
+    filterColumns: ['result', 'tags'],
   },
-  plain: { csv: 'city,people\nNorth town,1200\nSouth town,800' },
+  plain: { caption: 'People of each town', csv: 'city,people\nNorth town,1200\nSouth town,800' },
   long: {
     id: 'orders-long',
     caption: 'Each order of a long week, with long values that wrap',
@@ -22,6 +22,6 @@ export const dataTableFixtures = {
       ),
     ].join('\n'),
     badges: { Pass: 'pass', Fail: 'fail' },
-    tagColumns: ['result', 'tags'],
+    filterColumns: ['result', 'tags'],
   },
 } satisfies Fixtures<DataTableProps>;

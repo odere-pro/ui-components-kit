@@ -1,5 +1,5 @@
 ---
-description: "The spec of the Button: a native button that never submits a form, with the variants plain and chip, the props seal and large, an icon slot and an optional pressed state."
+description: "The spec of the Button: a native button that never submits a form, with the variants plain and chip, the props seal and large, an icon slot, a slot for rich label content and an optional pressed state."
 tags: [spec, component]
 timestamp: 2026-12-21T14:00:00Z
 ---
@@ -29,11 +29,16 @@ Bottom line: a Button is a native button with a text label that runs one task on
 
 | Part | Definition |
 |---|---|
-| label | The visible text of the Button, from the prop `label`. It is also the accessible name |
+| label | The visible text of the Button, from the prop `label`. It is also the accessible name. If the slot `labelContent` is filled, both come from the slot |
+| label content | An optional slot `labelContent` that shows in place of the text of `label`, for a label with more than one text style. For example, a file name in the mono font and its counts |
 | icon | An optional icon in the default slot, before the label (Q-5). 16 px in the control and 20 px in the large control (M-1). It has `aria-hidden="true"`, so the label stays the name |
 | focus ring | The 2 px ring on `:focus-visible`, 2 px outside the edge (L-4, K-2) |
 
 - The icon is muted on a quiet button (M-1). On the seal fill it is `color.on-seal`, and on the ink fill it is `color.page`.
+- The slot `labelContent` has one form in each library. Astro: the named slot `labelContent`. Svelte: the snippet `labelContent`. React: the prop `labelContent`, a React node. It does not have the name `label`, because a snippet or a React prop with that name would replace the prop `label`.
+- The slot `labelContent` holds text only: `span` and `code` elements. It holds no link, no button and no other control, because a control in a `button` is not valid HTML.
+- With the slot `labelContent`, the accessible name comes from the content, and the Button does not write `label` in the markup. `label` is then the plain text of the same name: the same words, in the same order. It stays required, so each Button has its name as one text in the code.
+- A visually hidden word of the content is a word of the name. A sign with `aria-hidden="true"` is not. The story of the part that fills the slot checks the accessible name.
 - A label that does not fit wraps to the next line. 34 px is the least height (Q-7).
 - The box of the Button has a fill and a 1 px border inside its size. A filled Button has a transparent border (L-4).
 
@@ -135,6 +140,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 - The fixture names are the names of the core contract. The fixture `pressed` uses the term `pressed`.
 - The stories add the icon slot to the fixtures `default` and `large`.
+- The story `LabelContent` fills the slot `labelContent` and checks the accessible name. A Button with no `labelContent` shows the text of `label`.
 - The tests check the 3 values of `pressed` in each library: `default` writes no `aria-pressed`, `chip` writes `aria-pressed="false"` and `pressed` writes `aria-pressed="true"`.
 - The tests check `describedBy`: `described` writes `aria-describedby="change-1"`, `default` writes no `aria-describedby`, and an empty `describedBy` is a problem.
 - The tests check `current` and `hidden`: `current` writes `aria-current="true"`, `hidden` writes `hidden`, `default` writes neither, and `current` with `pressed` or `seal` is a problem.

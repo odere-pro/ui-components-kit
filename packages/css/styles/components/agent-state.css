@@ -16,6 +16,24 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  .ui-agent-state:not([data-state='error']) {
+    padding-inline: var(--ui-space-3);
+    border-radius: var(--ui-radius-small);
+    corner-shape: squircle;
+  }
+
+  .ui-agent-state[data-state='working'] {
+    background: var(--ui-color-agent-working-wash);
+  }
+
+  .ui-agent-state[data-state='waiting-for-input'] {
+    background: var(--ui-color-agent-waiting-for-input-wash);
+  }
+
+  .ui-agent-state[data-state='done'] {
+    background: var(--ui-color-agent-done-wash);
+  }
+
   .ui-agent-state > span[aria-hidden='true'] {
     flex: none;
     inline-size: var(--ui-space-2);

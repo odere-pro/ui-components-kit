@@ -13,7 +13,7 @@ const hunksOf = (root: HTMLElement): HTMLElement[] =>
   );
 
 const buttonOf = (scope: Element, action: InlineDiffAction): HTMLButtonElement | null =>
-  scope.querySelector<HTMLButtonElement>(`button[data-ui-action="${action}"]`);
+  scope.querySelector<HTMLButtonElement>(`button[data-value="${action}"]`);
 
 const show = (hunk: HTMLElement, decision: Decision | undefined, word: string): void => {
   if (decision === undefined) delete hunk.dataset.decision;
@@ -83,10 +83,10 @@ export function bindInlineDiff(root: HTMLElement): () => void {
   };
   const onClick = (event: Event): void => {
     const button = (event.target as Element | null)?.closest<HTMLButtonElement>(
-      'button[data-ui-action]',
+      'button[data-value]',
     );
     if (!button || button.closest('[data-ui-inline-diff]') !== root) return;
-    const action = button.dataset.uiAction as InlineDiffAction;
+    const action = button.dataset.value as InlineDiffAction;
     if (action === 'acceptAll') return acceptAll();
     const hunk = button.closest<HTMLElement>('[data-ui-hunk]');
     if (!hunk || !send(action, hunk.dataset.id)) return;

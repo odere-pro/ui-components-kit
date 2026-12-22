@@ -15,8 +15,12 @@ export const reviewPanel = defineContract({
   props: {
     task: string(),
     files: listOf(shape({ file: string(), added: number(), removed: number() })),
+    currentFile: optional(string()),
     closed: optional(boolean()),
     commitLabel: string(),
+    closedLabel: string(),
+    addedText: string(),
+    removedText: string(),
   },
   fixtures: {
     default: {
@@ -26,12 +30,18 @@ export const reviewPanel = defineContract({
         { file: 'src/report.test.ts', added: 12, removed: 0 },
       ],
       commitLabel: 'Commit',
+      closedLabel: 'Committed',
+      addedText: 'Added',
+      removedText: 'Removed',
     },
     closed: {
       task: 'Count only the open orders',
       files: [{ file: 'src/report.ts', added: 4, removed: 1 }],
       closed: true,
       commitLabel: 'Commit',
+      closedLabel: 'Committed',
+      addedText: 'Added',
+      removedText: 'Removed',
     },
     long: {
       task: 'Count only the open orders of each store and write the totals into the weekly report',
@@ -41,8 +51,28 @@ export const reviewPanel = defineContract({
         removed: i,
       })),
       commitLabel: 'Commit the changes',
+      closedLabel: 'Committed',
+      addedText: 'Added',
+      removedText: 'Removed',
     },
   },
 });
 
 export type ReviewPanelProps = PropsOf<typeof reviewPanel>;
+
+export const reviewPanelEvents = ['showFile', 'commit'] as const;
+
+const repeated = (names: readonly string[]): string[] => [
+  ...new Set(names.filter((name, i) => names.indexOf(name) !== i)),
+];
+
+export const reviewPanelProblems = (props: ReviewPanelProps): string[] => {
+  const names = props.files.map((entry) => entry.file);
+  const problems = (['task', 'commitLabel', 'closedLabel', 'addedText', 'removedText'] as const)
+    .filter((key) => props[key].trim() === '')
+    .map((key) => `${key}: the text is empty`);
+  if (props.currentFile !== undefined && !names.includes(props.currentFile)) {
+    problems.push(`currentFile: ${props.currentFile} is not in files`);
+  }
+  return [...problems, ...repeated(names).map((name) => `files: ${name} shows more than once`)];
+};

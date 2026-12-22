@@ -6,7 +6,7 @@ timestamp: 2026-12-21T20:49:02Z
 
 # ChangePreview
 
-Bottom line: a ChangePreview shows a planned change of an agent as a diff, with a seal button Apply and a quiet button Discard. Nothing changes before the user chooses Apply.
+Bottom line: a ChangePreview shows a planned change of an agent as a diff, with a seal button Apply and a quiet button Discard. Nothing changes before the user chooses Apply. After the decision, the buttons go and a word tells the decision.
 
 ## Purpose
 
@@ -15,12 +15,12 @@ Bottom line: a ChangePreview shows a planned change of an agent as a diff, with 
 - The ChangePreview is one native `section` element with an `h3` heading. The `section` has `aria-labelledby` with the id of the heading.
 - The ChangePreview makes a unique id for the heading. A parity test does not compare the id.
 - It shows the file name and the lines of the change. A sign in front of each line says if it is removed or added. A line through the text of a removed line is a second cue. Colour is never the only sign.
-- Apply is the one seal button. Discard is a quiet button (A-5, K-1). Both are `Button` components. See [Button](Button.md) and [SQ-4](README.md#questions-to-the-owner).
-- A page with a ChangePreview and an `InlineDiff` shows only one of them. So the view has one seal button (P-2, A-5). See [InlineDiff](InlineDiff.md) Q-5.
+- Apply is the one seal button. Discard is a quiet button (A-5, K-1). Each is a [Button](Button.md). Its `value` is the action that the behaviour `previewDecisions` reads as `data-value`: `apply` or `discard`. See [SQ-4](README.md#questions-to-the-owner).
+- A page shows one ChangePreview at a time. A page with a ChangePreview and an `InlineDiff` shows only one of them. So the page has one seal button (P-2, A-5, owner answer 2026-12-22). See [InlineDiff](InlineDiff.md) Q-5.
 - The ChangePreview does not change a file. It sends the events of the section "Props". The page does the change.
 - The ChangePreview writes no `style` attribute and no inline event handler.
-- Keyboard: Tab moves to Apply, then to Discard. Enter and Space come from the native `button`.
-- Screen reader: it reads the heading, then the lines. It reads the sign of each line before the text of the line.
+- Keyboard: Tab moves to Apply, then to Discard. Enter and Space come from the native `button`. After a decision, the focus moves to the heading.
+- Screen reader: it reads the heading, then the lines. It reads the word of each changed line, from `removedText` or `addedText`, before the text of the line. It does not read the sign.
 - Apply and Discard point to the heading with `aria-describedby`.
 - The ChangePreview holds no fixed text. Each text comes from a prop.
 
@@ -28,43 +28,66 @@ Bottom line: a ChangePreview shows a planned change of an agent as a diff, with 
 
 | Part | Definition |
 |---|---|
-| title | The heading of the change, from the prop `title`. [Q-4](#questions-to-the-owner) asks for its type role |
+| title | The heading of the change, from the prop `title`, in H4 of T-2 (Q-4) |
 | file | The file name, in the mono font (A-5) |
+| header | The group of the title and the file name, 8 px apart (K-6) |
 | diff line | One line of the change, in the mono font (T-1, A-5). Its `change` is `same`, `added` or `removed`. A removed line and an added line have the quiet fill of K-1. The text of a removed line has a line through it. A long line wraps (Q-2, Q-5) |
 | sign | The character in front of a diff line: `-` for a removed line, `+` for an added line. A line with `change: "same"` has no sign text |
 | apply | The seal button that applies the change (A-5) |
 | discard | The quiet button that discards the change (A-5) |
+| word of the decision | The word after a decision, from `acceptedText` or `rejectedText`. Small role, `color.muted` (Q-3) |
+| status region | The visually hidden region with `role="status"` that reads one message after each decision |
 
-- The ChangePreview has no slot. Each text comes from a prop. [Q-1](#questions-to-the-owner) asks if the diff may be a slot.
-- The card has a padding of 21 px, corners of 13 px, a fill and no border (A-5, K-6).
+- The ChangePreview has no slot. Each text comes from a prop. It draws its own lines ([Q-1](#questions-to-the-owner)).
+- The card has a padding of 21 px, corners of 13 px, a fill and no border (A-5, K-6). In print, the surface is the paper, so the card has a 1 px edge in `color.line` inside its size (C-8, K-6, L-4).
 
 The markup of the lines:
 
 - The lines are one `ol` element, in the order of the prop `lines`. Each diff line is one `li` element.
-- In each `li`, the sign is a `span`. A `code` element holds the text of the line.
-- The sign is not hidden from a screen reader. The contract has no prop for a text that says removed or added.
-- The Button spec has no prop for `aria-describedby`. The Button must pass it on to its native `button`.
+- In each `li`, the sign is a `span` with `aria-hidden="true"`. In a removed or an added line, a visually hidden `span` holds the word of `removedText` or `addedText` (InlineDiff ID-Q8 A). A `code` element holds the text of the line.
+- Apply and Discard give the id of the heading to the Button with the prop `describedBy`.
+- The heading has `tabindex="-1"`, so the behaviour can move the focus to it after a decision. Tab does not stop on it.
+- The list `ol` has `role="list"`, because Safari removes the list role from a list with no list marks. The role keeps the list for a screen reader.
+- The buttons are hidden until the behaviour `previewDecisions` of core binds (JS-1). With no script, the card shows the change and no button. JS-1 accepts this gap.
+- The page can refuse a decision. Astro: the page calls `preventDefault()` on the event. A held Enter or Space does not send the event again.
+
+After a decision ([Q-3](#questions-to-the-owner) option A):
+
+1. The behaviour sends the event. If the page refuses it, nothing changes and the focus stays on the button.
+2. The behaviour sets `data-decision` on the card to `accepted` or `rejected`, and hides the buttons.
+3. The word of the decision shows. The title does not change, so the heading keeps its name.
+4. The focus moves to the heading.
+5. The status region reads the word of the decision once. It is in the card from the start, and it is empty until the decision.
+
+- A card with a `decision` renders the word and no button.
+- Colour alone never shows the decision. A word shows it.
+- If a page removes the card, the page moves the focus to the next control and reads its own message.
 
 ## Props
 
 | Prop | Values | Default | Definition |
 |---|---|---|---|
-| `title` | `string`, required | None | The heading of the change. The core contract adds it. See [Q-6](#questions-to-the-owner) |
+| `title` | `string`, required | None | The heading of the change. See [Q-6](#questions-to-the-owner) |
 | `file` | `string`, required | None | The file name |
 | `lines` | A list of `{ change, text }` | None, required | The lines of the change, in their order. An empty list is allowed |
 | `lines[].change` | `same`, `added` or `removed` | None, required | The change of the line. It sets the sign |
 | `lines[].text` | `string`, required | None | The text of the line, with no sign |
 | `applyLabel` | `string`, required | None | The label of the seal button |
 | `discardLabel` | `string`, required | None | The label of the quiet button |
+| `decision` | `accepted` or `rejected`, optional | None: the card waits | The decision of the user. A card with a decision shows its word and no button |
+| `acceptedText` | `string`, required | None | The word after Apply, such as "Applied". The status region reads it |
+| `rejectedText` | `string`, required | None | The word after Discard, such as "Discarded". The status region reads it |
+| `removedText` | `string`, required | None | The visually hidden word of a removed line, such as "Removed" |
+| `addedText` | `string`, required | None | The visually hidden word of an added line, such as "Added" |
 
 - The core contract of the ChangePreview gives these props. The contract wins. When it changes, this spec changes to match it.
-- The core contract adds `title` (owner answer to Q-6, 2026-12-22).
-- The ChangePreview has no prop for the decision of the user. If [Q-3](#questions-to-the-owner) gives option A, the prop is `decision`, as in [InlineDiff](InlineDiff.md). Its values are `accepted` and `rejected`.
+- The core contract has `title` (owner answer to Q-6, 2026-12-22). It gives the names of the 2 events in `changePreviewEvents`, and `changePreviewProblems` lists each empty text prop.
+- The values of `decision` are the `decisions` of the [InlineDiff](InlineDiff.md) contract.
 
 | Event | Payload | When |
 |---|---|---|
-| `apply` | None | The user chooses Apply |
-| `discard` | None | The user chooses Discard |
+| `apply` | None | The user chooses Apply. The event can be cancelled |
+| `discard` | None | The user chooses Discard. The event can be cancelled |
 
 Astro: a DOM `CustomEvent` that bubbles. Svelte: a callback prop `on<event>`. React: a callback prop `on<Event>`.
 
@@ -72,14 +95,15 @@ Astro: a DOM `CustomEvent` that bubbles. Svelte: a callback prop `on<event>`. Re
 
 | State | When it applies | Look and rule |
 |---|---|---|
-| pending | Always, until the page changes the card | Both buttons show (A-1, A-5) |
+| pending | The card has no `decision` | Both buttons show (A-1, A-5) |
+| accepted | The user chose Apply, or `decision` is `accepted` | No button. The word of `acceptedText` shows (A-1, DS-1) |
+| rejected | The user chose Discard, or `decision` is `rejected` | No button. The word of `rejectedText` shows (A-1, DS-1) |
 | hover | The pointer is over a button | The hover of the Button (K-2) |
 | focus-visible | A button has the keyboard focus | The focus ring of the Button (L-4, K-2) |
 | disabled | Only if the owner adds the prop to the Button | 40% opacity, no pointer (K-2). See [Button](Button.md) Q-3 |
 
 - The 4 agent states do not apply. The page shows the `AgentState` of the task.
-- [Q-3](#questions-to-the-owner) asks what the card shows after Apply or Discard.
-- The states pending, accepted and rejected are proposals. See [Proposed terms](#proposed-terms).
+- The terms pending, accepted and rejected are approved terms of the InlineDiff (owner answer 2026-12-22).
 
 ## Tokens
 
@@ -89,28 +113,33 @@ The component style reads only `--ui-*` variables.
 |---|---|---|---|---|
 | `color.surface` | `--ui-color-surface` | The card ground | A-5, K-6, C-2 | The fill of the card |
 | `space.5` | `--ui-space-5` | 21 px | A-5, K-6, L-1 | The padding of the card |
-| `space.3`, `space.4` | `--ui-space-3`, `--ui-space-4` | 8 px, 13 px | L-1, L-3, K-1, K-6 | The gap between the buttons (K-1), and the gap between the file name, the lines and the buttons (K-6) |
+| `space.3`, `space.4` | `--ui-space-3`, `--ui-space-4` | 8 px, 13 px | L-1, L-3, K-1, K-6 | 8 px: the gap between the buttons (K-1), between the title and the file name (K-6), the width of the sign and the side padding of a line. 13 px: the gap between the header, the lines, the buttons and the word (K-6) |
+| `space.2` | `--ui-space-2` | 5 px | L-3 | The gap between the sign and the text of a diff line |
 | `radius.large` | `--ui-radius-large` | 13 px | A-5, K-6, L-5 | The corners |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The title, the lines and the line through a removed text |
 | `font.mono` | `--ui-font-mono` | Fragment Mono | T-1, A-5 | The file name and each line |
 | `type.code.*` | `--ui-type-code-*` | The code role of T-2 | T-2 | The file name and each line |
-| `type.h4.*` | `--ui-type-h4-*` | The H4 role of T-2 | T-2 | The title. [Q-4](#questions-to-the-owner) |
+| `type.h4.*` | `--ui-type-h4-*` | The H4 role of T-2 | T-2 | The title (Q-4) |
+| `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | The title, the word of the decision and the buttons |
+| `color.muted`, `type.small.*` | `--ui-color-muted`, `--ui-type-small-*` | The muted ink, the Small role of T-2 | C-1, C-2, T-2 | The word of the decision |
+| `focus.width`, `focus.offset`, `color.focus` | `--ui-focus-width`, `--ui-focus-offset`, `--ui-color-focus` | 2 px, 2 px, the focus colour | L-4, K-2 | The focus ring of the heading when the behaviour moves the focus to it |
+| `border.width`, `color.line` | `--ui-border-width`, `--ui-color-line` | 1 px, ink in print | C-8, K-6, L-4 | The edge of the card in print |
 | `color.seal`, `color.on-seal` | `--ui-color-seal`, `--ui-color-on-seal` | The seal and the text on it | C-3, K-1, A-5 | The button Apply |
 | `color.fill.quiet` | `--ui-color-fill-quiet` | Ink at 7% of its ground | K-1 | The button Discard, and the removed and the added lines (Q-2) |
 
 - A same line has no fill of its own. The removed and the added lines have the same fill. The sign and the line through tell them apart (Q-2).
-- The card has no border (A-5, K-6). The ChangePreview has no motion token. The buttons keep the fade of K-2.
+- The card has no border on the screen (A-5, K-6). In print it has a 1 px edge (C-8). The ChangePreview has no motion token. The buttons keep the fade of K-2.
 - The seal button is for the one most important button (A-5). It is not a state colour.
 
 ## Design rules
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `section` with `aria-labelledby` and an `h3` heading. The lines are in one `ol` list. The native `button` of the Button for each choice, with `aria-describedby` that points to the heading (WCAG 2.4.6). The sign and the line through a removed text say removed or added, so colour is never the only sign. A screen reader reads the sign. It does not read the line through |
-| DS-2 | `color.text` on `color.surface`: 16.29 to 1 in light mode and 15.12 to 1 in dark mode (C-5). Text on the quiet fill on the surface or the card: 14.04 to 1 in light mode and 12.46 to 1 in dark mode (C-5). These pairs cover Discard and the removed and the added lines. `color.on-seal` on `color.seal`: 4.97 to 1 in light mode and 5.44 to 1 in dark mode (C-5) |
+| DS-1 | The native `section` with `aria-labelledby` and an `h3` heading. The lines are in one `ol` list. The native `button` of the Button for each choice, with `aria-describedby` that points to the heading (WCAG 2.4.6). The sign and the line through a removed text say removed or added, so colour is never the only sign. A screen reader reads the hidden word of each changed line, not the sign. The status region reads the decision (WCAG 4.1.3) |
+| DS-2 | `color.text` on `color.surface`: 16.29 to 1 in light mode and 15.12 to 1 in dark mode (C-5). Text on the quiet fill on the surface or the card: 14.04 to 1 in light mode and 12.46 to 1 in dark mode (C-5). These pairs cover Discard and the removed and the added lines. `color.on-seal` on `color.seal`: 4.97 to 1 in light mode and 5.44 to 1 in dark mode (C-5). `color.muted`, for the word of the decision, on `color.surface`: 5.62 to 1 in light mode and 5.10 to 1 in dark mode (C-5) |
 | DS-3 | The style uses only the variables of the section "Tokens" |
-| DS-4 | The spec uses the terms label, slot, hover, focus-visible, disabled, focus ring, Button and fixture. The terms diff line, sign, pending, accepted and rejected are proposals. See [Proposed terms](#proposed-terms) |
-| DS-5 | Each button shows a 2 px outline in `color.focus`, 2 px outside its edge, on `:focus-visible` (L-4, K-2). Never remove the outline |
+| DS-4 | The spec uses the terms label, slot, hover, focus-visible, disabled, focus ring, Button and fixture. The terms diff line, sign, pending, accepted, rejected, word of the decision and status region are terms of the InlineDiff that the owner approved (2026-12-22) |
+| DS-5 | Each button and the heading show a 2 px outline in `color.focus`, 2 px outside the edge, on `:focus-visible` (L-4, K-2). Never remove the outline |
 | DS-6 | Each button is 34 px high (L-3, K-1). This meets the 24 by 24 px of WCAG 2.2 criterion 2.5.8. The gap of 8 px keeps the targets apart (K-1) |
 | DS-7 | The ChangePreview has no transition of its own. The buttons keep the fade of 150 ms of K-2, and reduced motion stops it (M-5) |
 
@@ -120,6 +149,8 @@ The component style reads only `--ui-*` variables.
 |---|---|---|
 | `default` | `file: "src/report.ts"`, 4 lines: `same`, `removed`, `added`, `same`, `applyLabel: "Apply"`, `discardLabel: "Discard"` | A change with Apply and Discard |
 | `long` | `file: "src/reports/weekly/stores/north/a-file-with-a-long-path-that-wraps.ts"`, 12 lines of more than 80 characters, `applyLabel: "Apply the change"`, `discardLabel: "Discard the change"` | A long file name and long lines. A long line wraps (Q-5) |
+| `accepted` | 2 lines, `decision: "accepted"` | The word "Applied" and no button |
+| `rejected` | 2 lines, `decision: "rejected"` | The word "Discarded" and no button |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
@@ -127,26 +158,16 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 |---|---|---|
 | `add-only` | The props of `default`, with only lines that have `change: "added"` | A change that only adds lines |
 
-- The labels of the fixtures are neutral words: "Apply", "Discard", "Apply the change" and "Discard the change".
-- The fixtures of the contract set no `title`. A story sets it until the core contract adds it (Q-6).
+- The labels of the fixtures are neutral words: "Apply", "Discard", "Apply the change" and "Discard the change". Each fixture has the words "Applied", "Discarded", "Removed" and "Added".
+- Each fixture of the contract sets a `title`: "Count only the open orders", and a long title in `long`.
 
 ## Questions to the owner
 
 | ID | Question | Options |
 |---|---|---|
-| Q-1 | A-1 says the ChangePreview shows a diff. The `InlineDiff` also shows a diff, with its own seal button | A: the ChangePreview draws its own lines from the props above. B: it has a slot `diff` for an `InlineDiff` with no seal button of its own |
+| Q-1 | Closed. A-1 says the ChangePreview shows a diff. The `InlineDiff` also shows a diff, with its own seal button | Owner answer, 2026-12-22: option A. The ChangePreview draws its own lines from its props |
 | Q-2 | Closed. No rule gives the colour of a removed line and an added line. K-5 says a row with an error has no wash. See [InlineDiff](InlineDiff.md) Q-2 | Owner answer, 2026-12-22: option A. The removed and the added lines both have the quiet fill of K-1 (`color.fill.quiet`). The sign and a line through the removed text tell them apart |
-| Q-3 | A-1 does not say what the card shows after Apply or Discard. Each option needs 2 things. The focus moves to the card heading. One message is read | A: the buttons go and a word shows, from a prop. B: the page removes the card |
-| Q-4 | No rule gives the type role of the title in a card | A: H4 of T-2. B: Body of T-2 |
+| Q-3 | Closed. A-1 does not say what the card shows after Apply or Discard | Owner answer, 2026-12-22: option A. The buttons go and a word shows, from a prop. The focus moves to the heading, and a status region reads the word |
+| Q-4 | Closed. No rule gives the type role of the title in a card | Owner answer, 2026-12-22: option A. The title is H4 of T-2 (`type.h4.*`) |
 | Q-5 | Closed. No rule says what a long line does | Owner answer, 2026-12-22: option A. The line wraps |
 | Q-6 | Closed. The core contract has no `title`. Does the spec keep the prop? | Owner answer, 2026-12-22: the spec keeps `title`, and the core contract adds it |
-
-## Proposed terms
-
-The terms diff line and sign are proposals of [InlineDiff](InlineDiff.md). The ChangePreview shares these state terms with it:
-
-| Term | Group | Definition |
-|---|---|---|
-| pending | state | A hunk or a planned change that waits for the decision of the user |
-| accepted | state | A hunk that the user accepted, or a planned change that the user applied |
-| rejected | state | A hunk that the user rejected, or a planned change that the user discarded |

@@ -245,3 +245,15 @@ export const LargeIcon = {
     await expect(box(canvasElement)).toHaveAccessibleName('Save');
   },
 };
+
+export const LabelContent = {
+  args: {
+    label: 'src/report.ts 4',
+    slots: { labelContent: '<code>src/report.ts</code> <span>4</span>' },
+  },
+  play: async (play: Play) => {
+    await quiet(play);
+    await expect(box(play.canvasElement)).toHaveAccessibleName('src/report.ts 4');
+    await expect(getComputedStyle(box(play.canvasElement)).columnGap).toBe('8px');
+  },
+};

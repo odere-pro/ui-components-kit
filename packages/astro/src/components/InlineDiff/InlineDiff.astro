@@ -1,8 +1,8 @@
 ---
-import '@odere-pro/css/components/button.css';
 import '@odere-pro/css/components/inline-diff.css';
 import '@odere-pro/css/components/visually-hidden.css';
 import { inlineDiffProblems, type InlineDiffProps } from '@odere-pro/core';
+import Button from '../Button/Button.astro';
 
 type Props = InlineDiffProps;
 
@@ -46,35 +46,11 @@ const spoken = { same: '', added: texts.added, removed: texts.removed } as const
             <span data-ui-word id={word} hidden={!decided}>{hunk.decision === undefined ? '' : wordOf[hunk.decision]}</span>
             <div data-ui-actions hidden>
               <div data-ui-pending hidden={decided}>
-                <button
-                  class="ui-button"
-                  type="button"
-                  data-variant="plain"
-                  data-ui-action="accept"
-                  aria-describedby={list}
-                >
-                  {texts.accept}
-                </button>
-                <button
-                  class="ui-button"
-                  type="button"
-                  data-variant="plain"
-                  data-ui-action="reject"
-                  aria-describedby={list}
-                >
-                  {texts.reject}
-                </button>
+                <Button label={texts.accept} value="accept" describedBy={list} />
+                <Button label={texts.reject} value="reject" describedBy={list} />
               </div>
               <div data-ui-decided hidden={!decided}>
-                <button
-                  class="ui-button"
-                  type="button"
-                  data-variant="plain"
-                  data-ui-action="undo"
-                  aria-describedby={`${word} ${list}`}
-                >
-                  {texts.undo}
-                </button>
+                <Button label={texts.undo} value="undo" describedBy={`${word} ${list}`} />
               </div>
             </div>
           </div>
@@ -83,16 +59,7 @@ const spoken = { same: '', added: texts.added, removed: texts.removed } as const
     })
   }
   <div data-ui-actions hidden>
-    <button
-      class="ui-button"
-      type="button"
-      data-variant="plain"
-      data-seal
-      data-ui-action="acceptAll"
-      disabled={!waits}
-    >
-      {texts.acceptAll}
-    </button>
+    <Button label={texts.acceptAll} value="acceptAll" seal disabled={!waits} />
   </div>
   <p class="ui-visually-hidden" role="status" data-ui-status></p>
 </div>

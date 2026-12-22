@@ -5,6 +5,12 @@ export const keyboard = [
 export const shows = (values: string, filter: string): boolean =>
   filter === '' || values.split(/\s+/).includes(filter);
 
+export const filterValues = (cells: readonly string[]): string =>
+  cells
+    .flatMap((cell) => cell.split(/\s+/))
+    .filter((part) => part !== '')
+    .join(' ');
+
 export const countText = (template: string, shown: number, total: number, caption = ''): string =>
   template
     .replace('{shown}', () => String(shown))

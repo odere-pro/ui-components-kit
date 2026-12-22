@@ -1,0 +1,30 @@
+---
+import '@odere-pro/css/components/task-card.css';
+import '@odere-pro/css/components/visually-hidden.css';
+import { taskCardProblems, type TaskCardProps } from '@odere-pro/core';
+import AgentState from '../AgentState/AgentState.astro';
+import Button from '../Button/Button.astro';
+
+type Props = TaskCardProps;
+
+const problems = taskCardProblems(Astro.props);
+if (problems.length > 0) throw new Error(`TaskCard: ${problems.join('; ')}`);
+
+const { title, state, stateLabel, age, branch, added, removed, openLabel, texts } = Astro.props;
+const heading = `ui-task-card-${crypto.randomUUID()}`;
+---
+
+<article class="ui-task-card" data-ui-task-card aria-labelledby={heading}
+  ><header><h3 id={heading}>{title}</h3><AgentState state={state} label={stateLabel} /></header
+  ><dl
+    ><div><dt>{texts.age}</dt><dd>{age}</dd></div><div><dt>{texts.branch}</dt><dd>{branch}</dd></div><div
+      ><dt>{texts.diffSize}</dt><dd><span><span aria-hidden="true">+</span><span class="ui-visually-hidden">{texts.added} </span>{added}</span>{' '}<span><span aria-hidden="true">-</span><span class="ui-visually-hidden">{texts.removed} </span>{removed}</span></dd></div
+    ></dl
+  ><Button label={openLabel} value="review" describedBy={heading} hidden /></article
+>
+
+<script>
+  import { taskReview } from '@odere-pro/core';
+
+  taskReview.bindTaskCards(document);
+</script>

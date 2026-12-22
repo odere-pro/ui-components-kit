@@ -8,11 +8,11 @@ const hunk = (id: string, decision?: 'accepted' | 'rejected', undo = true): stri
       <span data-ui-word${decision ? '' : ' hidden'}>${decision === 'accepted' ? 'Accepted' : decision === 'rejected' ? 'Rejected' : ''}</span>
       <div data-ui-actions hidden>
         <div data-ui-pending${decision ? ' hidden' : ''}>
-          <button type="button" data-ui-action="accept">Accept</button>
-          <button type="button" data-ui-action="reject">Reject</button>
+          <button type="button" data-value="accept">Accept</button>
+          <button type="button" data-value="reject">Reject</button>
         </div>
         <div data-ui-decided${decision ? '' : ' hidden'}>
-          ${undo ? '<button type="button" data-ui-action="undo">Undo</button>' : ''}
+          ${undo ? '<button type="button" data-value="undo">Undo</button>' : ''}
         </div>
       </div>
     </div>
@@ -24,7 +24,7 @@ const mount = (...hunks: string[]): HTMLElement => {
       data-all-accepted="All changes accepted" data-undone="Undone">
       ${hunks.join('')}
       <div data-ui-actions hidden>
-        <button type="button" data-ui-action="acceptAll">Accept all</button>
+        <button type="button" data-value="acceptAll">Accept all</button>
       </div>
       <p role="status" data-ui-status></p>
     </div>`;
@@ -38,10 +38,10 @@ const part = (root: Element, selector: string): HTMLElement => {
 };
 
 const hunkOf = (root: Element, id: string) => part(root, `[data-ui-hunk][data-id="${id}"]`);
-const press = (root: Element, action: string) => part(root, `[data-ui-action="${action}"]`).click();
+const press = (root: Element, action: string) => part(root, `[data-value="${action}"]`).click();
 const status = (root: Element) => part(root, '[data-ui-status]').textContent;
 const says = (root: Element, text: string) => vi.waitFor(() => expect(status(root)).toBe(text));
-const seal = (root: Element) => part(root, '[data-ui-action="acceptAll"]') as HTMLButtonElement;
+const seal = (root: Element) => part(root, '[data-value="acceptAll"]') as HTMLButtonElement;
 
 const heard = (root: Element) => {
   const events: { type: string; detail: unknown }[] = [];
@@ -77,7 +77,7 @@ describe('IDB-2 Accept and Reject', () => {
     const root = mount(hunk('h1'), hunk('h2'));
     const events = heard(root);
     bindInlineDiff(root);
-    part(hunkOf(root, 'h1'), '[data-ui-action="accept"]').click();
+    part(hunkOf(root, 'h1'), '[data-value="accept"]').click();
     expect(events).toEqual([{ type: 'accept', detail: { id: 'h1' } }]);
     const h1 = hunkOf(root, 'h1');
     expect(h1.dataset.decision).toBe('accepted');
@@ -85,7 +85,7 @@ describe('IDB-2 Accept and Reject', () => {
     expect(part(h1, '[data-ui-decided]').hidden).toBe(false);
     expect(part(h1, '[data-ui-word]').textContent).toBe('Accepted');
     expect(part(h1, '[data-ui-word]').hidden).toBe(false);
-    expect(document.activeElement).toBe(part(h1, '[data-ui-action="undo"]'));
+    expect(document.activeElement).toBe(part(h1, '[data-value="undo"]'));
     await says(root, 'Accepted');
     expect(seal(root).disabled).toBe(false);
   });
@@ -99,7 +99,7 @@ describe('IDB-2 Accept and Reject', () => {
     expect(hunkOf(root, 'h1').dataset.decision).toBe('rejected');
     expect(part(hunkOf(root, 'h1'), '[data-ui-decided]').hidden).toBe(false);
     expect(part(hunkOf(root, 'h1'), '[data-ui-word]').textContent).toBe('Rejected');
-    expect(document.activeElement).toBe(part(hunkOf(root, 'h1'), '[data-ui-action="undo"]'));
+    expect(document.activeElement).toBe(part(hunkOf(root, 'h1'), '[data-value="undo"]'));
     await says(root, 'Rejected');
     expect(seal(root).disabled).toBe(true);
   });
@@ -112,7 +112,7 @@ describe('IDB-3 Undo puts a hunk back with no dialog (owner answer ID-Q7 A)', ()
     expect(part(hunkOf(root, 'h1'), '[data-ui-decided]').hidden).toBe(false);
     press(root, 'undo');
     expect(hunkOf(root, 'h1').dataset.decision).toBeUndefined();
-    expect(document.activeElement).toBe(part(hunkOf(root, 'h1'), '[data-ui-action="accept"]'));
+    expect(document.activeElement).toBe(part(hunkOf(root, 'h1'), '[data-value="accept"]'));
     await says(root, 'Undone');
   });
 
@@ -127,7 +127,7 @@ describe('IDB-3 Undo puts a hunk back with no dialog (owner answer ID-Q7 A)', ()
     expect(part(h1, '[data-ui-pending]').hidden).toBe(false);
     expect(part(h1, '[data-ui-decided]').hidden).toBe(true);
     expect(part(h1, '[data-ui-word]').hidden).toBe(true);
-    expect(document.activeElement).toBe(part(h1, '[data-ui-action="accept"]'));
+    expect(document.activeElement).toBe(part(h1, '[data-value="accept"]'));
     await says(root, 'Undone');
     expect(seal(root).disabled).toBe(false);
     expect(document.querySelector('dialog')).toBeNull();
@@ -144,7 +144,7 @@ describe('IDB-4 Accept all', () => {
     expect(hunkOf(root, 'h1').dataset.decision).toBe('rejected');
     expect(hunkOf(root, 'h2').dataset.decision).toBe('accepted');
     expect(hunkOf(root, 'h3').dataset.decision).toBe('accepted');
-    expect(document.activeElement).toBe(part(hunkOf(root, 'h2'), '[data-ui-action="undo"]'));
+    expect(document.activeElement).toBe(part(hunkOf(root, 'h2'), '[data-value="undo"]'));
     await says(root, 'All changes accepted');
     expect(seal(root).disabled).toBe(true);
   });
@@ -154,9 +154,9 @@ describe('IDB-7 each decision is read, also the same word twice', () => {
   it('clears the status region before it reads the next message', async () => {
     const root = mount(hunk('h1'), hunk('h2'));
     bindInlineDiff(root);
-    part(hunkOf(root, 'h1'), '[data-ui-action="accept"]').click();
+    part(hunkOf(root, 'h1'), '[data-value="accept"]').click();
     await says(root, 'Accepted');
-    part(hunkOf(root, 'h2'), '[data-ui-action="accept"]').click();
+    part(hunkOf(root, 'h2'), '[data-value="accept"]').click();
     expect(status(root)).toBe('');
     await says(root, 'Accepted');
   });
@@ -166,7 +166,7 @@ describe('IDB-8 a held key does not repeat a decision', () => {
   it('stops the repeat of Enter and Space, and keeps the first press', () => {
     const root = mount(hunk('h1'));
     bindInlineDiff(root);
-    const button = part(root, '[data-ui-action="accept"]');
+    const button = part(root, '[data-value="accept"]');
     for (const [key, repeat] of [
       ['Enter', true],
       [' ', true],
@@ -183,9 +183,9 @@ describe('IDB-9 the focus has a target when a hunk has no Undo', () => {
   it('moves the focus to Accept of the next waiting hunk, then to the hunk', () => {
     const root = mount(hunk('h1', undefined, false), hunk('h2', undefined, false));
     bindInlineDiff(root);
-    part(hunkOf(root, 'h1'), '[data-ui-action="reject"]').click();
-    expect(document.activeElement).toBe(part(hunkOf(root, 'h2'), '[data-ui-action="accept"]'));
-    part(hunkOf(root, 'h2'), '[data-ui-action="reject"]').click();
+    part(hunkOf(root, 'h1'), '[data-value="reject"]').click();
+    expect(document.activeElement).toBe(part(hunkOf(root, 'h2'), '[data-value="accept"]'));
+    part(hunkOf(root, 'h2'), '[data-value="reject"]').click();
     expect(document.activeElement).toBe(hunkOf(root, 'h2'));
   });
 

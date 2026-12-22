@@ -85,6 +85,7 @@ labels,anatomy,"The row of the labels of a BarChart, under the `svg`",
 rows,anatomy,"The grid of a BulletChart that holds the label, the `svg` and the number of each row",
 data,anatomy,"The part of a chart that holds its VisuallyHidden table",
 marked,anatomy,"The prop of a BulletChart that gives the index of the one row in the seal, and its text `texts.marked`",
+outputIsCode,anatomy,"The prop of a ToolCallCard that says if its output is code. Code is in the mono font, other text in the sans font",
 variant,variant,"A named look of one component, for example `plain` or `chip` of a Button",kind; flavour; type (for a look)
 plain,variant,The variant of a Button with no chip look,basic; flat
 chip,variant,"The variant of a Button with the small pressable look, used in a FilterBar",pill; tag; pill button
@@ -123,8 +124,11 @@ copy,behaviour,The logic that copies a code block,clipboard
 filters,behaviour,The logic that filters the rows of a table,search
 scrollspy,behaviour,The logic that marks the section in view,scroll tracker
 csv-table,behaviour,The logic that builds a table from CSV,table parser
+preview-decisions,behaviour,The logic of Apply and Discard of a ChangePreview,confirm handler
 progress,behaviour,The logic of a progress bar,loader
 diff-decisions,behaviour,"The logic of Accept, Reject, Undo and Accept all of an InlineDiff",approvals
+review-flow,behaviour,The logic of the file buttons and the commit button of a ReviewPanel,
+task-review,behaviour,The logic of the review button of a TaskCard,
 charts,behaviour,"The logic of the charts: `percent` rounds half to even, `general` formats a number",graph helpers
 fixture,behaviour,A named set of example props,mock; sample
 check,concept,"A command that fails when a rule breaks: a make target, a git hook or a test",evaluation (for a code check)

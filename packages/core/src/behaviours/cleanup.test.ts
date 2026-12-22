@@ -4,8 +4,12 @@ import { bindCsvTable } from './csv-table.ts';
 import { bindFilters } from './filters.ts';
 import { bindInlineDiff } from './diff-decisions.ts';
 import { bindModeSwitches, type ModeEnv } from './mode.ts';
+import { bindChangePreview } from './preview-decisions.ts';
 import { watchProgress } from './progress.ts';
+import { bindReviewPanel } from './review-flow.ts';
 import { bindScrollspy } from './scrollspy.ts';
+import { bindSummaries } from './summary.ts';
+import { bindTaskCard } from './task-review.ts';
 
 type Binder = (root: HTMLElement) => () => void;
 
@@ -38,10 +42,20 @@ const binders: Record<string, Binder> = {
     return bindFilters(root, [el('tr')]);
   },
   scrollspy: (root) => bindScrollspy(root, window),
+  taskReview: (root) => {
+    root.innerHTML = '<button data-value="review" hidden></button>';
+    return bindTaskCard(root);
+  },
+  previewDecisions: (root) => bindChangePreview(root),
   diffDecisions: (root) => bindInlineDiff(root),
+  reviewFlow: (root) => bindReviewPanel(root),
   progress: (root) => {
     root.append(el('div', { 'data-ui-progress': '' }));
     return watchProgress(root, window);
+  },
+  summary: (root) => {
+    root.append(el('button', { 'data-ui-summary': '' }));
+    return bindSummaries(root);
   },
   csvTable: (root) => {
     const source = el('pre', { 'data-csv': '' });
@@ -57,8 +71,8 @@ describe('C-1 each DOM behaviour takes a root element and returns a cleanup func
     document.body.replaceChildren();
   });
 
-  it('covers the 7 DOM behaviours', () => {
-    expect(Object.keys(binders)).toHaveLength(7);
+  it('covers the 11 DOM behaviours', () => {
+    expect(Object.keys(binders)).toHaveLength(11);
   });
 
   it.each(Object.keys(binders))('%s removes each listener that it added', (name) => {

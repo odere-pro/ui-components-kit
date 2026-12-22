@@ -66,4 +66,14 @@ describe('W22-1 partId gives a different id to each part on a page (Table Q-13)'
     const ids = Array.from({ length: 50 }, () => partId('figure', 'caption'));
     expect(new Set(ids).size).toBe(50);
   });
+
+  it('W22-1 takes an id for the table element and refuses an empty id', () => {
+    expect(Object.keys(table.props)).toContain('id');
+    expect(table.props.id.optional).toBe(true);
+    const fixture = table.fixtures.default ?? { caption: '', head: [], rows: [] };
+    expect(tableProblems({ ...fixture, id: 'days' })).toEqual([]);
+    expect(tableProblems({ ...fixture, id: ' ' })).toEqual([
+      'id: the id is empty; leave it out for no id',
+    ]);
+  });
 });
