@@ -73,7 +73,9 @@ root,anatomy,"The outer element of a component, which holds its other parts",
 tile,anatomy,"One entry of StatTiles: a name, a value, a detail and a base",
 name,anatomy,The text that tells what a value of StatTiles measures,
 value,anatomy,"The large number of one tile of StatTiles, in the type role Figure",
-detail,anatomy,The text under a value of StatTiles that explains it,
+detail,anatomy,The text under a value of StatTiles or under the bar of a ProgressBar that explains it,
+track,anatomy,"The full length of a ProgressBar, from 0 to its maximum. In the look dotted, its empty dots have the colour `color.track`",
+filled part,anatomy,The part of the track of a ProgressBar from 0 to its value,
 base,anatomy,"The text of a tile of StatTiles that puts the value in context: the value before, the goal or both",
 mark,anatomy,"The small shape in front of a label, in the colour of the tone of a Badge or of the key of a Legend",
 bar,anatomy,"The square mark of a value in a BarChart or a BulletChart. Its length gives the value",
@@ -87,7 +89,8 @@ data,anatomy,"The part of a chart that holds its VisuallyHidden table",
 marked,anatomy,"The prop of a BulletChart that gives the index of the one row in the seal, and its text `texts.marked`",
 outputIsCode,anatomy,"The prop of a ToolCallCard that says if its output is code. Code is in the mono font, other text in the sans font",
 variant,variant,"A named look of one component, for example `plain` or `chip` of a Button",kind; flavour; type (for a look)
-plain,variant,The variant of a Button with no chip look,basic; flat
+plain,variant,"The variant of a Button with no chip look, or of a ProgressBar with a solid bar",basic; flat
+dotted,variant,The variant of a ProgressBar with a grid of dots in its track and in its filled part,
 chip,variant,"The variant of a Button with the small pressable look, used in a FilterBar",pill; tag; pill button
 quiet,variant,"The low-emphasis look of the quiet button of K-1, with its fill `color.fill.quiet`",muted link
 tone,variant,"The state of a Badge that sets the colour of its mark: `pass`, `fail`, `warn` or `neutral`",status colour; kind

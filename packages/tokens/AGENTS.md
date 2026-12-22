@@ -45,6 +45,7 @@ Run `pnpm --filter @odere-pro/tokens run <script>`: `build` runs `build.mjs`, th
 | `src/tokens.test.ts` | Test of `tokens.json` against the rules and the vocabulary, in each mode |
 | `src/contrast.ts` | The contrast ratio of WCAG 2.2, the token pairs of each mode and their targets of DS-2 |
 | `src/contrast.test.ts` | The contrast test: each pair of each mode meets DS-2, and the light and dark pairs match C-5 |
+| `src/testing/contrast-rows.ts` | The rows of C-5 for the contrast test |
 | `src/build.test.ts` | Test of the CSS: one variable for each semantic token, the prefix, the mode blocks, the `:root` block, the resolved values and the written file |
 | `names.md` | The names table: each semantic path and its role |
 | `src/names.test.ts` | Test that the table of `names.md` equals the semantic paths of `tokens.json` |

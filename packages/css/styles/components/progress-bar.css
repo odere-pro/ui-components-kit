@@ -50,6 +50,91 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .ui-progress-bar > p {
+    grid-column: 1 / -1;
+    margin: var(--ui-space-3) 0 0;
+    color: var(--ui-color-muted);
+    font-size: var(--ui-type-label-size);
+    font-weight: var(--ui-type-label-weight);
+    line-height: var(--ui-type-label-line-height);
+    letter-spacing: var(--ui-type-label-letter-spacing);
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-progress-bar[data-variant='dotted'] {
+    align-content: start;
+    align-items: start;
+  }
+
+  .ui-progress-bar[data-variant='dotted'] > progress {
+    inline-size: round(down, 100%, calc(var(--ui-space-3) / 2));
+    block-size: var(--ui-space-3);
+    margin-block-start: var(--ui-space-3);
+  }
+
+  .ui-progress-bar[data-variant='dotted']:dir(rtl) > progress::-webkit-progress-value {
+    background-position: right;
+  }
+
+  .ui-progress-bar[data-variant='dotted']:dir(rtl) > progress::-moz-progress-bar {
+    background-position: right;
+  }
+
+  @media (forced-colors: none) {
+    .ui-progress-bar[data-variant='dotted'] > progress {
+      background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 calc(var(--ui-space-3) / 8),
+            var(--ui-color-track) 0 calc(var(--ui-space-3) * 3 / 8),
+            transparent 0 calc(var(--ui-space-3) / 2)
+          )
+          0 calc(var(--ui-space-3) / 8) / 100% calc(var(--ui-space-3) / 4) no-repeat,
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 calc(var(--ui-space-3) / 8),
+            var(--ui-color-track) 0 calc(var(--ui-space-3) * 3 / 8),
+            transparent 0 calc(var(--ui-space-3) / 2)
+          )
+          0 calc(var(--ui-space-3) * 5 / 8) / 100% calc(var(--ui-space-3) / 4) no-repeat;
+    }
+
+    .ui-progress-bar[data-variant='dotted'] > progress::-webkit-progress-value {
+      background-color: var(--ui-color-text);
+      background-image:
+        repeating-linear-gradient(
+          var(--ui-color-text) 0 calc(var(--ui-space-3) / 8),
+          transparent 0 calc(var(--ui-space-3) * 3 / 8),
+          var(--ui-color-text) 0 calc(var(--ui-space-3) / 2)
+        ),
+        repeating-linear-gradient(
+          90deg,
+          var(--ui-color-text) 0 calc(var(--ui-space-3) / 8),
+          var(--ui-color-page) 0 calc(var(--ui-space-3) * 3 / 8),
+          var(--ui-color-text) 0 calc(var(--ui-space-3) / 2)
+        );
+      background-size: round(up, 100%, calc(var(--ui-space-3) / 2)) 100%;
+    }
+
+    .ui-progress-bar[data-variant='dotted'] > progress::-moz-progress-bar {
+      background-color: var(--ui-color-text);
+      background-image:
+        repeating-linear-gradient(
+          var(--ui-color-text) 0 calc(var(--ui-space-3) / 8),
+          transparent 0 calc(var(--ui-space-3) * 3 / 8),
+          var(--ui-color-text) 0 calc(var(--ui-space-3) / 2)
+        ),
+        repeating-linear-gradient(
+          90deg,
+          var(--ui-color-text) 0 calc(var(--ui-space-3) / 8),
+          var(--ui-color-page) 0 calc(var(--ui-space-3) * 3 / 8),
+          var(--ui-color-text) 0 calc(var(--ui-space-3) / 2)
+        );
+      background-size: round(up, 100%, calc(var(--ui-space-3) / 2)) 100%;
+    }
+  }
+
   @media (forced-colors: active) {
     .ui-progress-bar > progress {
       forced-color-adjust: none;

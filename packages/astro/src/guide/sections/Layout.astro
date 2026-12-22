@@ -1,0 +1,16 @@
+---
+import './layout-colour.css';
+import './layout.css';
+import GuideSection from '../GuideSection.astro';
+import LayoutEdges from './LayoutEdges.astro';
+import LayoutScale from './LayoutScale.astro';
+---
+
+<GuideSection
+  name="layout"
+  title="Layout"
+  intro="Each value is a Fibonacci number, so each step is about 1.618 times the step before it."
+>
+  <LayoutScale />
+  <LayoutEdges />
+</GuideSection>

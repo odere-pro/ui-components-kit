@@ -1,0 +1,130 @@
+---
+import InlineDiff from '../../components/InlineDiff/InlineDiff.astro';
+import Kicker from '../../components/Kicker/Kicker.astro';
+import ProgressLog from '../../components/ProgressLog/ProgressLog.astro';
+import TaskCard from '../../components/TaskCard/TaskCard.astro';
+import WorkSummary from '../../components/WorkSummary/WorkSummary.astro';
+import Missing from '../Missing.astro';
+
+interface Props {
+  mode: 'dark' | 'light';
+}
+
+const { mode } = Astro.props;
+
+const callOf = (words: string) => {
+  const [tool = '', ...input] = words.split(' ');
+  return { tool, input: input.join(' ') };
+};
+
+const steps = [
+  {
+    id: 's1',
+    title: 'Read the folder',
+    state: 'done' as const,
+    call: callOf('read docs/'),
+  },
+  {
+    id: 's2',
+    title: 'Moved 3 files',
+    state: 'done' as const,
+    call: callOf('terminal git mv'),
+  },
+  {
+    id: 's3',
+    title: 'Moving guides/write-a-spec.md',
+    state: 'working' as const,
+    call: callOf('terminal git mv'),
+  },
+];
+const stateLabels = {
+  working: 'working',
+  'waiting-for-input': 'waiting for input',
+  error: 'error',
+  done: 'done',
+};
+const hunks = [
+  {
+    id: 'h1',
+    lines: [
+      { change: 'same' as const, text: '## Write a spec' },
+      { change: 'removed' as const, text: 'See docs/write-a-spec.md.' },
+      { change: 'added' as const, text: 'See guides/write-a-spec.md.' },
+    ],
+  },
+];
+const diffTexts = {
+  accept: 'Accept',
+  reject: 'Reject',
+  acceptAll: 'Accept all',
+  undo: 'Undo',
+  accepted: 'Accepted',
+  rejected: 'Rejected',
+  allAccepted: 'All changes accepted',
+  undone: 'Undone',
+  removed: 'Removed',
+  added: 'Added',
+};
+const taskTexts = {
+  age: 'Age',
+  branch: 'Branch',
+  diffSize: 'Diff size',
+  added: 'Added',
+  removed: 'Removed',
+};
+---
+
+<div class="guide-agents-columns">
+  <div class="guide-agents-column">
+    <Kicker text="ProgressLog" data-specimen={`kicker-progress-log-${mode}`} />
+    <div data-specimen={`progress-log-${mode}`}>
+      <WorkSummary
+        filesRead={4}
+        filesChanged={3}
+        commands={2}
+        duration="34 s"
+        label="Steps"
+        open
+        texts={{
+          filesRead: '{count} read',
+          filesChanged: '{count} changed',
+          commands: '{count} commands',
+        }}
+        data-specimen={`progress-log-summary-${mode}`}
+      />
+      <ProgressLog
+        label="3 steps"
+        state="working"
+        open
+        steps={steps}
+        stateLabels={stateLabels}
+        callLabels={{ input: 'Input', output: 'Output' }}
+      />
+    </div>
+  </div>
+  <div class="guide-agents-column">
+    <Kicker text="InlineDiff" data-specimen={`kicker-inline-diff-${mode}`} />
+    <InlineDiff
+      file="README.md:14"
+      hunks={hunks}
+      texts={diffTexts}
+      data-specimen={`inline-diff-${mode}`}
+    />
+    <Missing part="the count of reviewed parts" specimen={`inline-diff-count-${mode}`} />
+  </div>
+  <div class="guide-agents-column">
+    <Kicker text="TaskCard" data-specimen={`kicker-task-card-${mode}`} />
+    <TaskCard
+      title="Fix the flaky link check"
+      state="waiting-for-input"
+      stateLabel="waiting for input"
+      age="14 min"
+      branch="agent/flaky"
+      added={42}
+      removed={8}
+      openLabel="Open the review"
+      texts={taskTexts}
+      data-specimen={`task-card-${mode}`}
+    />
+  </div>
+</div>

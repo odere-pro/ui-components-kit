@@ -45,6 +45,26 @@ test('K-9 the track of the ProgressBar has 1 layer of grey ink', () => {
   assert.ok(declared(css, bar, 'background: transparent'));
 });
 
+const DOTTED = ".ui-progress-bar[data-variant='dotted'] > progress";
+
+test('K-9 the dotted ProgressBar draws its dots only when the system does not force the colours', () => {
+  const dots = rulesOf(componentText('progress-bar')).filter((rule) =>
+    rule.declarations.some((line) => line.includes('repeating-linear-gradient')),
+  );
+  const screen = rulesOf(mediaOf(componentText('progress-bar'), '(forced-colors: none)'));
+  assert.ok(dots.length > 0);
+  assert.deepEqual(dots, screen);
+  const drawn = dots.flatMap((rule) => rule.selectors);
+  for (const part of ['', '::-webkit-progress-value', '::-moz-progress-bar'])
+    assert.ok(drawn.includes(`${DOTTED}${part}`), part);
+});
+
+test('K-9 the dotted ProgressBar has whole dots only: its width is a multiple of the grid', () => {
+  const css = componentText('progress-bar');
+  assert.ok(declared(css, DOTTED, 'inline-size: round(down, 100%, calc(var(--ui-space-3) / 2))'));
+  assert.ok(declared(css, DOTTED, 'block-size: var(--ui-space-3)'));
+});
+
 test('C-8 no part prints a button that sends an action', () => {
   for (const [name, selector] of [
     ['change-preview', '.ui-change-preview > [data-ui-actions]:not([hidden])'],

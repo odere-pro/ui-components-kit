@@ -20,7 +20,7 @@ The 3 libraries must prove the same look and behaviour, so they use the same che
 | `src/computed.ts` | A token and a computed style |
 | `src/layout.ts` | The story text, the gap between 2 boxes and the reflow check at a width |
 | `src/motion.ts` | A rule inside a media block, and the play time of the animations of an element |
-| `src/nav-page.ts` | A page of parts and sections for the Toc and the PartNav stories, with its scroll steps and link checks |
+| `src/nav-page.ts` | A page of parts and sections for the Toc, the PartNav and the ProgressBar stories, with its scroll steps and link checks |
 | `src/wait.ts` | `nextFrame` waits for 1 animation frame. `settled` waits until the animations of an element end |
 
 A library adds `"@odere-pro/test-kit": "workspace:*"` to its `devDependencies`. A story imports a file by its name, such as `@odere-pro/test-kit/colour.ts`.

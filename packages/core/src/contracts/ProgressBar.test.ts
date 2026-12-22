@@ -22,6 +22,31 @@ describe('W22-3 ProgressBar: the props that the build refuses', () => {
     ]);
   });
 
+  it('refuses a detail with no words, and accepts a bar with no detail', () => {
+    const base = { value: 1, label: 'Read', text: '1%' };
+    expect(progressBarProblems({ ...base, detail: ' ' })).toEqual(['detail: the text is empty']);
+    expect(progressBarProblems(base)).toEqual([]);
+  });
+
+  it('refuses a detail template with no words or with no detail to start from', () => {
+    const base = { value: 1, label: 'Read', text: '1%', template: '{percent}%' };
+    expect(progressBarProblems({ ...base, detail: 'Part 1 of 9', detailTemplate: '' })).toEqual([
+      'detailTemplate: the text is empty',
+    ]);
+    expect(progressBarProblems({ ...base, detailTemplate: 'Part {part} of {total}' })).toEqual([
+      'detailTemplate: there is no detail to show before the script runs',
+    ]);
+  });
+
+  it('has the looks plain and dotted, and plain is the look with no variant', () => {
+    expect(progressBar.props.variant).toEqual({
+      type: 'enum',
+      values: ['plain', 'dotted'],
+      fallback: 'plain',
+      optional: true,
+    });
+  });
+
   it('accepts a value out of range, because the component keeps it in range', () => {
     expect(progressBarProblems({ value: 140, label: 'Read', text: '100%' })).toEqual([]);
   });

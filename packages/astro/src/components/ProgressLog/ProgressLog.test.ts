@@ -51,6 +51,17 @@ describe('W24-5 ProgressLog renders a closed log of the steps', () => {
     expect(html).toContain('<pre>data/orders.csv</pre>');
   });
 
+  it('gives each ToolCallCard the state of its own step, not the state of the log', async () => {
+    const html = await render(fixtures.open);
+    const steps = [...html.matchAll(/<details>[\s\S]*?<\/details>/g)].map((step) =>
+      [...step[0].matchAll(/class="ui-agent-state" data-state="([^"]+)"/g)].map((m) => m[1]),
+    );
+    expect(steps).toEqual([
+      ['done', 'done'],
+      ['working', 'working'],
+    ]);
+  });
+
   it('writes no ToolCallCard for a step with no call', async () => {
     const html = await render(fixtures.default);
     expect(html.match(/class="ui-tool-call-card"/g)).toHaveLength(1);

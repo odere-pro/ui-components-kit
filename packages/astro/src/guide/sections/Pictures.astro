@@ -1,0 +1,29 @@
+---
+import Figure from '../../components/Figure/Figure.astro';
+import landscape from '../assets/landscape.svg?raw';
+import Card from '../Card.astro';
+import GuideGroup from '../GuideGroup.astro';
+
+const modes = ['dark', 'light'] as const;
+const src = `data:image/svg+xml,${encodeURIComponent(landscape)}`;
+---
+
+<div data-guide-group="pictures">
+  <GuideGroup title="Pictures">
+    <p class="guide-text" data-specimen="text-pictures">
+      Pictures look made by people: natural light, grain, small faults. A picture keeps its own
+      tones in both modes, in a 1 px frame of the line colour with 13 px corners and a muted
+      caption.
+    </p>
+    <div class="guide-cards">
+      {modes.map((mode) => <Card mode={mode}>
+        <Figure
+          src={src}
+          alt="A hill landscape in ink tones with grain"
+          caption="The hills above the old road, late in the day. Picture: sample."
+          data-specimen={`figure-${mode}`}
+        />
+      </Card>)}
+    </div>
+  </GuideGroup>
+</div>

@@ -1,0 +1,37 @@
+---
+import ChangePreview from '../../components/ChangePreview/ChangePreview.astro';
+import ProvenanceBadge from '../../components/ProvenanceBadge/ProvenanceBadge.astro';
+import Missing from '../Missing.astro';
+import { change } from './screens-data.ts';
+
+interface Props {
+  prefix: 'screen' | 'phone';
+  mode: 'dark' | 'light';
+}
+
+const { prefix, mode } = Astro.props;
+const id = (name: string) => `${prefix}-${name}-${mode}`;
+---
+
+<div class="guide-screen-work" data-one-column={prefix === 'phone' ? '' : undefined}>
+  <div class="guide-screen-chat" data-specimen={id('chat')}>
+    <div class="guide-screen-turn">
+      <Missing part="chat bubble" specimen={id('chat-bubble')} />
+      <div class="guide-screen-answer">
+        <ProvenanceBadge label="Written by" agent="agent-2" data-specimen={id('provenance')} />
+        <p class="guide-screen-reply" data-muted data-specimen={id('reply')}>
+          The new folder already had a file with the same name. I stopped before I wrote over it.
+          Choose a new name, or let me merge the two files.
+        </p>
+      </div>
+    </div>
+    <div class="guide-screen-turn" data-start>
+      <Missing part="working text" specimen={id('working-text')} />
+      <Missing part="composer with the agent aura" specimen={id('composer')} />
+    </div>
+  </div>
+  <div>
+    <ChangePreview {...change} data-specimen={id('change-preview')} />
+    <Missing part="state line of a change" specimen={id('change-state')} />
+  </div>
+</div>

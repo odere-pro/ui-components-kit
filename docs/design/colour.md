@@ -16,6 +16,7 @@ Bottom line: light mode is ink diluted in rice paper, and dark mode uses deep wa
 | muted | `#5C5C5A` | Secondary text, labels, the lead |
 | subtle | `#868583` | The control edge, icons. Not for text |
 | line | `#D5D4D0` | Dividers. Decoration only |
+| track | `#B6B6B3` | The empty dots of a ProgressBar. Decoration only (K-12) |
 | surface | `#ECEBE7` | Cards and panels: one step darker than the page |
 | page | `#F5F4F0` | Rice paper |
 | side | `#ECEBE7` | Side columns. The same value as the surface |
@@ -23,7 +24,7 @@ Bottom line: light mode is ink diluted in rice paper, and dark mode uses deep wa
 | seal | `#BD4D00` | The one accent. Not for text |
 | on seal | `#FFFFFF` | Text on a seal button |
 
-Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, line 14% and surface 4%.
+Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, track 27%, line 14% and surface 4%.
 
 ## Dark mode (C-2)
 
@@ -34,6 +35,7 @@ Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, line 14% and su
 | page | `#171717` | The page |
 | surface | `#1F1F1F` | Cards and panels |
 | line | `#333333` | Dividers. Decoration only |
+| track | `#535353` | The empty dots of a ProgressBar. Decoration only (K-12) |
 | subtle | `#6D6D6D` | The control edge, icons. Not for text |
 | muted | `#8F8F8F` | Secondary text, labels, the lead |
 | text | `#F5F5F5` | Text and headings |
@@ -106,6 +108,8 @@ Code computed each ratio with the formula of the Web Content Accessibility Guide
 | Light: chart context grey (45% ink) on surface | `#888785` on `#ECEBE7` | 3.01:1 | non-text 3:1 |
 | Dark: chart context grey (45% text colour) on page | `#7B7B7B` on `#171717` | 4.24:1 | non-text 3:1 |
 | Dark: chart context grey (45% text colour) on surface | `#7F7F7F` on `#1F1F1F` | 4.12:1 | non-text 3:1 |
+| Light: text on track (filled part of a ProgressBar) | `#0D0D0D` on `#B6B6B3` | 9.56:1 | non-text 3:1 |
+| Dark: text on track (filled part of a ProgressBar) | `#F5F5F5` on `#535353` | 7.06:1 | non-text 3:1 |
 | Light: series 1 (indigo) on page | `#332288` on `#F5F4F0` | 11.06:1 | non-text 3:1 |
 | Light: series 1 (indigo) on surface | `#332288` on `#ECEBE7` | 10.20:1 | non-text 3:1 |
 | Light: series 2 (cyan) on page | `#4C8FAF` on `#F5F4F0` | 3.26:1 | non-text 3:1 |
@@ -150,8 +154,11 @@ Code computed each ratio with the formula of the Web Content Accessibility Guide
 | Print: text on B1 on paper | `#0D0D0D` on `#EEEEEE` | 16.75:1 | text 4.5:1 |
 | Print: muted icon on B1 on paper | `#5C5C5A` on `#EEEEEE` | 5.78:1 | non-text 3:1 |
 | Print: chart context grey (45% ink) on paper | `#929292` on `#FFFFFF` | 3.11:1 | non-text 3:1 |
+| Print: text on track (filled part of a ProgressBar) | `#0D0D0D` on `#929292` | 6.25:1 | non-text 3:1 |
 
 The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. In print it is ink, 19.44:1 on the paper. It is decoration only, so it has no contrast need.
+
+The track colour has 1.85:1 on the light page, 2.33:1 on the dark page and 3.11:1 on the paper. It is decoration only: the filled part and the text next to the bar give the value, so it has no contrast need.
 
 ## Rules from the contrast check (C-6)
 
@@ -192,6 +199,7 @@ Print is ink on white paper. The seal is the one colour that stays. Print has no
 | muted | `#5C5C5A` | Secondary text, labels, the lead |
 | subtle | `#0D0D0D` | The control edge, icons. Not for text |
 | line | `#0D0D0D` | Dividers. Decoration only |
+| track | `#929292` | The empty dots of a ProgressBar. Decoration only (K-12) |
 | surface | `#FFFFFF` | Cards and panels: the paper |
 | page | `#FFFFFF` | The paper |
 | side | `#FFFFFF` | Side columns: the paper |
@@ -218,6 +226,7 @@ Classic is the second theme of the library. It changes the colour roles of this 
 | surface | `#FFFFFF` | `#171717` |
 | side | `#F3F3F2` | `#1F1F1F` |
 | line | `#E5E5E5` | `#262626` |
+| track | `#BDBDBC` | `#4D4D4D` |
 | text | `#171717` | `#EDEDED` |
 | muted | `#5F5F5F` | `#8A8A8A` |
 | subtle | `#5F5F5F` | `#8A8A8A` |

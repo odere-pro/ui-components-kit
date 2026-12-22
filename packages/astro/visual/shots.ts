@@ -13,8 +13,11 @@ const NARROW = 390;
 
 export const NARROW_TAG = 'visual-narrow';
 export const PRINT_TAG = 'visual-print';
+export const ONE_MODE_TAG = 'visual-one-mode';
+export const NONE_TAG = 'visual-none';
 
 export const shotsOf = (storyId: string, mode: Mode, tags: readonly string[] = []): Shot[] => {
+  if (tags.includes(NONE_TAG) || (tags.includes(ONE_MODE_TAG) && mode === 'dark')) return [];
   const name = storyId.replace('--', '__');
   const isDefault = storyId.endsWith('--default');
   const shots: Shot[] = [{ path: `${mode}/${name}`, width: WIDE }];

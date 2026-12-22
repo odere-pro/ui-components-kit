@@ -23,6 +23,7 @@ Bottom line: this table is the contract for the other packages. A test checks th
 | `color.line` | Dividers. Decoration only |
 | `color.seal` | The one accent: a fill, the focus ring or one mark. Not for text |
 | `color.on-seal` | Text on a seal fill |
+| `color.track` | The dots of the track of a dotted ProgressBar |
 | `color.agent.working` | The colour of the state working |
 | `color.agent.working-wash` | The wash of the state working |
 | `color.agent.waiting-for-input` | The colour of the state waiting for input |

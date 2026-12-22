@@ -146,3 +146,10 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 - A link that leaves the site shows the icon `open` (M-2) after its text: 16 px, 8 px from the text, in the text colour.
 - The target height is the line height of the type role of the text, and never under 24 px.
 - The focus ring of a Link has corners of 5 px (L-5 of [layout.md](layout.md)).
+
+## ProgressBar (K-12)
+
+- The label shows above the bar and gives the context. A text under the bar can add more, in the Label role (T-2) and the muted colour.
+- The look `dotted` has 2 rows of square dots. A dot is 2 px, and the next dot starts 4 px after it. The bar is 8 px high (`space.3`).
+- The empty dots have the track colour (C-1). The filled part is solid in the text colour, and its dots have the page colour.
+- The filled part changes with the value at once, with no transition. On a page that scrolls, it grows with the scroll. The text under the bar can then name the part in view.

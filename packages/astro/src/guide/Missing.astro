@@ -1,0 +1,10 @@
+---
+interface Props {
+  part: string;
+  specimen?: string;
+}
+
+const { part, specimen } = Astro.props;
+---
+
+<p class="guide-missing" data-specimen={specimen}>Not in the library: {part}</p>

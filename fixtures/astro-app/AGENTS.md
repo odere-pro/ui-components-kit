@@ -36,6 +36,8 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 | `src/pages/index.astro` | Each entry of each package, for the export check |
 | `src/pages/[visit]/[name].astro` | 2 of the same component, for each component of the package. `plain` has no router. `first` and `second` have the `ClientRouter` and a link to the other page |
 | `src/pages/media.astro` | Each fixture of each component, for the print, forced colours and reduced motion tests |
+| `src/pages/pattern/document.astro` | The pattern `docs/patterns/document-page.md`: 1 DocLayout with a PartNav, 2 Tocs, 2 Parts and 4 Sections |
+| `src/pages/pattern/agent-tasks.astro` | The pattern `docs/patterns/agent-task-view.md`: 2 TaskCards, 2 ReviewPanels, a WorkSummary and a ProgressLog. Its script opens a ReviewPanel and the log, because that is the job of the page |
 
 `src/components/Sample.astro` imports each component by its name. `src/samples.ts` gives its fixtures. No page binds a behaviour: only the scripts of the package do.
 
@@ -45,12 +47,16 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 |---|---|
 | `test/scripts.test.mjs` | Each component shows from the packed package with no page error. Each component script works on 2 of the same component, with no router, after a page change and after Back. The ModeSwitch restores the saved mode |
 | `test/scripts.mjs` | One check for each component with a script. A check uses the component as a user does and reads the result |
+| `test/patterns.test.mjs` | The components work together on a real page: the current Part and Section at 1440 px and 390 px, the top bar over the text on a phone, the mode switch, and the review of 1 task from its card to the commit |
+| `test/pointer.test.mjs` | The look of a Button and a Link under a real pointer, at rest, on hover and held, in both modes. The taller rows of the Toc and the PartNav for a finger |
 | `test/media.test.mjs` | The computed styles under the real print, forced colours and reduced motion settings of Chromium |
 | `test/media-rows.mjs` | The rows of the media test: selector, property, value. The mark `bare` is for a rule of a component that `theme/base.css` also covers: the test reads the row with the base rule off |
 | `test/media.mjs` | The tools in the page. They switch 1 media rule off, so that a test proves that each rule has a row |
 | `test/site.mjs` | The browser, the route to `dist` and the page changes |
 
 - `test/scripts.test.mjs` opens only as many pages at a time as the machine has cores. With each page open at the same time, a page waits for the others and passes the limit of 3000 ms. Do not make the limit longer and do not retry a test.
+- A story sends simulated events, and they do not turn on `:hover` or `:active`. Only a Playwright pointer does, so a test of these states goes to `test/pointer.test.mjs`.
+- A fault between 2 components does not show in the tests of 1 component. A test of a composition goes to a page in `src/pages/pattern/` and to `test/patterns.test.mjs`.
 - `data-mode="print"` is not the print setting: it matches another rule. Only `test/media.test.mjs` turns the real setting on.
 - A media rule with no row fails the test "each rule has a check that fails without the rule". Add a row for each new rule.
 - A component with a `<script>` and no check fails the test "each component with a script has a check".

@@ -1,0 +1,62 @@
+---
+import './screens.css';
+import { arrowDownload16, add16, textBulletListLtr16 } from '@odere-pro/icons';
+import Button from '../../components/Button/Button.astro';
+import DataTable from '../../components/DataTable/DataTable.astro';
+import Frame from '../../components/Frame/Frame.astro';
+import Kicker from '../../components/Kicker/Kicker.astro';
+import Lead from '../../components/Lead/Lead.astro';
+import StatTiles from '../../components/StatTiles/StatTiles.astro';
+import Missing from '../Missing.astro';
+import ScreensChat from './ScreensChat.astro';
+import { leadText, sessions, stateTones, tiles } from './screens-data.ts';
+
+interface Props {
+  mode: 'dark' | 'light';
+}
+
+const { mode } = Astro.props;
+const id = (name: string) => `screen-${name}-${mode}`;
+const destinations = 'tasks runs agents docs settings'.split(' ');
+---
+
+<div class="guide-screen" data-mode={mode} data-specimen={`screen-${mode}`}>
+  <Frame leftLabel="Design library" rightLabel="More about the runs">
+    <Fragment slot="left">
+      <Kicker text="Design library" data-specimen={id('nav-title')} />
+      {destinations.map((name) => (
+        <Missing part={`navigation row, ${name}`} specimen={id(`nav-${name}`)} />
+      ))}
+    </Fragment>
+    <div class="guide-screen-content">
+      <div class="guide-screen-title" data-specimen={id('title')}>
+        <div class="guide-screen-mesh" data-specimen={id('mesh')}><Missing part="page mesh" /></div>
+        <Kicker text="Runs · 21 Dec" data-specimen={id('kicker')} />
+        <h3 class="guide-screen-display" data-specimen={id('display')}>Agent runs</h3>
+        <Lead text={leadText} data-specimen={id('lead')} />
+        <div class="guide-screen-actions">
+          <Button label="New run" seal data-specimen={id('new-run')}
+            ><Fragment set:html={add16}
+          /></Button>
+          <Button label="Export" data-specimen={id('export')}
+            ><Fragment set:html={arrowDownload16}
+          /></Button>
+        </div>
+      </div>
+      <StatTiles tiles={tiles} data-specimen={id('stat-tiles')} />
+      <DataTable
+        caption="Sessions"
+        csv={sessions}
+        badges={stateTones}
+        data-specimen={id('sessions')}
+      />
+      <div class="guide-screen-note" data-specimen={id('error-note')}>
+        <Missing part="error note" />
+        <Button label="Open the log" data-specimen={id('open-log')}
+          ><Fragment set:html={textBulletListLtr16}
+        /></Button>
+      </div>
+      <ScreensChat prefix="screen" mode={mode} />
+    </div>
+  </Frame>
+</div>

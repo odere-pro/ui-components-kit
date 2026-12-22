@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NARROW_TAG, PRINT_TAG, shotsOf } from './shots.ts';
+import { NARROW_TAG, NONE_TAG, ONE_MODE_TAG, PRINT_TAG, shotsOf } from './shots.ts';
 
 const paths = (storyId: string, mode: 'light' | 'dark', tags: string[] = []) =>
   shotsOf(storyId, mode, tags).map(({ path }) => path);
@@ -36,5 +36,12 @@ describe('the screenshots of a story', () => {
       'light/components-table__long',
     ]);
     expect(paths('components-table--default', 'dark', [NARROW_TAG, PRINT_TAG])).toHaveLength(4);
+  });
+
+  it('VR-12 takes a story that sets its own mode 1 time, and a story with no image never', () => {
+    expect(paths('guide-type--page', 'light', [ONE_MODE_TAG])).toEqual(['light/guide-type__page']);
+    expect(paths('guide-type--page', 'dark', [ONE_MODE_TAG])).toEqual([]);
+    expect(paths('guide-whole-guide--page', 'light', [NONE_TAG])).toEqual([]);
+    expect(paths('guide-whole-guide--page', 'dark', [NONE_TAG])).toEqual([]);
   });
 });

@@ -31,6 +31,8 @@ A new story has no baseline, so it fails until step 4 and has only an `-actual` 
 
 A story with long content can need more images. Add `tags: ['visual-narrow']` for 390 px or `tags: ['visual-print']` for print.
 
+A story that sets its own mode looks the same in light and dark. Add `tags: ['visual-one-mode']` for the `light` image only. The story of the whole guide has `visual-none`, because each of its sections has its own image.
+
 ### Why each run gives the same image
 
 - **State.** `setup.ts` takes the screenshot after the `play` checks. Vitest finishes each transition and animation, and hides the caret.
@@ -49,13 +51,16 @@ The threshold is 0 pixels. If a run differs with no change of the code, find the
 |---|---|
 | `Dockerfile` | The Node image, the browser, the packages and the build of the packages that Astro uses |
 | `fonts.conf` | The system font of the container |
-| `run.ts` | Builds the image, runs Vitest in it and copies the baselines or `out/` back. The modes are `compare` and `update` |
+| `run.ts` | Runs Vitest in the container and copies the baselines or `out/` back. The modes are `compare` and `update` |
+| `container.ts` | Builds the image, makes and removes the container, and copies files in and out |
 | `failureImages.ts` | Puts the baseline next to the new image of each failed story |
 | `vitest.config.ts` | The projects `visual-light` and `visual-dark`, the threshold and the image paths |
 | `setup.ts` | Takes the screenshots of a story after its test |
-| `shots.ts` | The images of each story, with the 2 tags |
+| `storyPage.ts` | Loads the fonts and makes the page as large as the story |
+| `shots.ts` | The images of each story, with the 4 tags |
 | `fixedHeight.ts` | Changes the window height units to pixels |
 | `baselineReporter.ts` | Fails the run if a baseline has no story or a story has no baseline |
+| `guide/` | The comparison of the guide stories with the design guide. [guide/AGENTS.md](guide/AGENTS.md) tells how |
 | `baselines/` | The committed images |
 | `out/` | The images of a failed run. Git ignores it |
 

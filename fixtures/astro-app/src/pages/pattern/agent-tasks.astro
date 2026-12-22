@@ -1,0 +1,60 @@
+---
+import '@odere-pro/css/theme.css';
+import {
+  changePreview,
+  inlineDiff,
+  progressLog,
+  reviewPanel,
+  taskCard,
+  workSummary,
+} from '@odere-pro/core';
+import ChangePreview from '@odere-pro/astro/ChangePreview.astro';
+import InlineDiff from '@odere-pro/astro/InlineDiff.astro';
+import ProgressLog from '@odere-pro/astro/ProgressLog.astro';
+import ReviewPanel from '@odere-pro/astro/ReviewPanel.astro';
+import TaskCard from '@odere-pro/astro/TaskCard.astro';
+import WorkSummary from '@odere-pro/astro/WorkSummary.astro';
+
+const tasks = ['orders', 'report'];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>The agent task view</title>
+  </head>
+  <body>
+    <main>
+      <h1>Tasks</h1>
+      {tasks.map((task) => (
+        <TaskCard {...taskCard.fixtures.default} title={`Task ${task}`} data-task={task} />
+      ))}
+      {tasks.map((task) => <ReviewPanel
+        {...reviewPanel.fixtures.default}
+        task={`Review ${task}`}
+        id={`review-${task}`}
+        hidden
+      >
+        <Fragment slot="changes">
+          <InlineDiff {...inlineDiff.fixtures.default} />
+          <ChangePreview {...changePreview.fixtures.default} />
+        </Fragment>
+      </ReviewPanel>)}
+      <WorkSummary {...workSummary.fixtures.default} />
+      <ProgressLog {...progressLog.fixtures.open} id="log" open={false} />
+    </main>
+    <script>
+      document.addEventListener('review', ({ target }) => {
+        const { task } = (target as HTMLElement).dataset;
+        const panel = document.getElementById(`review-${task}`) as HTMLElement;
+        panel.hidden = false;
+      });
+      document.addEventListener('summaryToggle', (event) => {
+        const { open } = (event as CustomEvent<{ open: boolean }>).detail;
+        (event.target as HTMLElement).setAttribute('aria-expanded', String(open));
+        (document.getElementById('log') as HTMLElement).hidden = !open;
+      });
+    </script>
+  </body>
+</html>

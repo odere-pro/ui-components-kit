@@ -1,0 +1,31 @@
+---
+import Part from '../../components/Part/Part.astro';
+import Card from '../Card.astro';
+import Missing from '../Missing.astro';
+
+interface Props {
+  mode: 'dark' | 'light';
+}
+
+const { mode } = Astro.props;
+---
+
+<Card mode={mode} wide>
+  <div class="guide-stack">
+    <Missing part="page title over the mesh" specimen={`app-title-${mode}`} />
+    <div class="guide-type-document" data-specimen={`document-title-${mode}`}>
+      <Part
+        id={`document-${mode}`}
+        number="1"
+        kicker="Document · H1"
+        title="Why the seal is the only colour"
+        data-specimen={`document-part-${mode}`}
+      >
+        <p>
+          A record, a guide or a settings page has no mesh. Its title is H1, and its headings go
+          down from there.
+        </p>
+      </Part>
+    </div>
+  </div>
+</Card>

@@ -135,6 +135,14 @@ describe('W22-3 progress keeps the value in range and gives the value text', () 
     expect(bar.getAttribute('aria-valuetext')).toBe('50% of the guide');
   });
 
+  it('leaves the detail under the bar as the page wrote it', () => {
+    const box = document.createElement('div');
+    box.innerHTML =
+      '<progress max="100"></progress><span data-ui-progress-text></span><p>Part 2 of 9</p>';
+    bindProgress(box)(50);
+    expect(box.querySelector('p')?.textContent).toBe('Part 2 of 9');
+  });
+
   it('changes only the first {percent} of the template', () => {
     expect(fillTemplate('{percent}% and {percent}', 7)).toBe('7% and {percent}');
   });

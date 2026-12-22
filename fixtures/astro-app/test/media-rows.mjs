@@ -4,6 +4,7 @@ const cards = '.ui-change-preview, .ui-review-panel, .ui-task-card';
 const pressed = '.ui-button[aria-pressed="true"]';
 const current = '.ui-review-panel > ul > li > .ui-button[aria-current="true"]';
 const bar = '.ui-progress-bar > progress';
+const dottedBar = '.ui-progress-bar[data-variant="dotted"] > progress';
 
 const hidden = [
   '.ui-change-preview > [data-ui-actions]:not([hidden])',
@@ -63,6 +64,7 @@ export const rows = {
     ['.ui-legend [data-key="target"]', 'border-top-color', 'CanvasText'],
     [bar, 'outline-style', 'solid'],
     [bar, 'background-color', 'Canvas'],
+    [dottedBar, 'background-image', 'none'],
     [title, 'background-image', 'none'],
     [title, 'animation-name', 'none'],
     [title, 'color', 'CanvasText'],

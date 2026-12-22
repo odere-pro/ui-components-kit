@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 
 const frame = (page) => page.evaluate(() => new Promise((done) => requestAnimationFrame(done)));
 
-const scrollTo = async (page, target) => {
+export const scrollTo = async (page, target) => {
   await page.evaluate((to) => {
     const top =
       typeof to === 'number'
@@ -23,7 +23,7 @@ const heard = async (root, type, act) => {
   return root.evaluate((element) => element.heard);
 };
 
-const currentOf = (root) =>
+export const currentOf = (root) =>
   root.evaluate((element) =>
     [...element.querySelectorAll('[aria-current]')].map((link) => link.getAttribute('href')),
   );
@@ -79,6 +79,13 @@ export const checks = {
     ]) {
       await scrollTo(page, share);
       assert.equal(await text(), words);
+    }
+    for (const [part, words] of [
+      ['use', 'Part 2 of 2'],
+      ['start', 'Part 1 of 2'],
+    ]) {
+      await scrollTo(page, part);
+      assert.equal(await root.locator('p').textContent(), words);
     }
   },
   async ReviewPanel(root) {
