@@ -21,7 +21,7 @@ Bottom line: StatTiles shows the main values of a page in one row between 2 line
 - A long name, value or text wraps with the line height of its type role (T-2). The tile grows in height (Q-8).
 - StatTiles is not a control. It takes no keyboard focus and has no keyboard use. If a tile links to a page, DS-5 and DS-6 apply to the link.
 - Screen reader: it reads a description list. For each tile in source order, it reads the name as the term, then the value, the detail and the base.
-- S-1 gives one seal mark on the value to act on. StatTiles has no seal mark: the page keeps its one seal elsewhere (Q-1).
+- StatTiles has no seal mark (S-1): the page keeps its one seal button elsewhere (Q-1).
 
 ## Anatomy
 
@@ -79,19 +79,20 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `type.label.*` | `--ui-type-label-*` | 13 px, line height 21 px, weight 500, letter spacing 0.08em, uppercase | T-2 | The name (Q-10) |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2: "labels" | The name. The base (Q-7) |
 | `space.5` | `--ui-space-5` | 21 px | L-1, L-2: the column gutter | The gap between 2 tiles in the row |
+| `space.9` | `--ui-space-9` | 144 px | L-1, S-1 | The least width of a tile in the row of one line (Q-5) |
 | `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The detail and the base (Q-7) |
 | `space.3`, `space.4`, `space.5` | `--ui-space-3`, `--ui-space-4`, `--ui-space-5` | 8, 13 and 21 px | L-1, L-3 | 21 px from each line to the tiles, 13 px between the parts of a tile, 8 px from the name to the value (Q-6) |
 
 - The text uses greyscale smoothing (T-2).
 - The value never uses `color.seal`. C-3 says that the library has no seal text.
 - StatTiles never sits on the mesh. S-2 says that the mesh holds only the page title and the lead.
-- The row is one row on wide screens and has 2 even columns at 390 px (S-5, Q-5).
+- The row is one row while each tile keeps its least width of 144 px (`space.9`). On a narrower screen it has 2 even columns, also at 390 px (S-5, Q-5).
 
 ## Design rules
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `dl`, with one `div` for each tile, the name in `dt` and the value, the detail and the base in `dd` (Q-4). No ARIA attribute. A long text wraps, so no text is cut at 320 px (WCAG 1.4.10, Q-8). A screen reader reads the name, the value, the detail and the base of each tile in order. StatTiles takes no focus and has no keyboard use. The seal mark must not use colour as its only sign. A text from a prop must also name the marked value: see Q-1 |
+| DS-1 | The native `dl`, with one `div` for each tile, the name in `dt` and the value, the detail and the base in `dd` (Q-4). No ARIA attribute. A long text wraps, so no text is cut at 320 px (WCAG 1.4.10, Q-8). A screen reader reads the name, the value, the detail and the base of each tile in order. StatTiles takes no focus and has no keyboard use. StatTiles has no seal mark, so colour is never a sign (S-1, Q-1) |
 | DS-2 | Test these pairs in each mode. `color.text` on `color.page`: 17.66 and 16.44 to 1. On `color.surface`: 16.29 and 15.12 to 1. `color.muted` on `color.page`: 6.09 and 5.54 to 1. On `color.surface`: 5.62 and 5.10 to 1. The line colour is decoration and has no need (C-5) |
 | DS-3 | The style uses only the variables of the section "Tokens" |
 | DS-4 | The spec uses the terms StatTiles, Kicker, line, text, mode, screen, breakpoint and fixture. It also uses the anatomy terms root, tile, name, value, detail and base of the vocabulary. It names `color.seal` only to say that StatTiles does not use it. The term StatTiles stays (Q-2) |
@@ -122,18 +123,18 @@ The tiles of `long`:
 
 | ID | Question | Options |
 |---|---|---|
-| Q-1 | Closed. S-1 gives one seal mark on the value to act on. The import source has no prop for it. How does the page choose the marked tile? | Owner answer, 2026-12-22: option C. StatTiles has no seal mark. The page keeps its one seal elsewhere, so no new term is needed |
+| Q-1 | Closed. S-1 gives one seal mark on the value to act on. The import source has no prop for it. How does the page choose the marked tile? | Owner answer, 2026-12-22: option C. StatTiles has no seal mark. The page keeps its one seal elsewhere, so no new term is needed. S-1 now says "The figures have no seal mark" |
 | Q-2 | Closed. S-3 says "No bento tiles". The vocabulary term is StatTiles, "Large value tiles". Does the component keep the name? | Owner answer, 2026-12-22: option A. Keep the term StatTiles. The look follows S-1, with no tile look |
 | Q-3 | Closed by Q-1. No rule gives the size and the place of the seal mark. L-5 keeps it square | The owner answer to Q-1 is option C, 2026-12-22. StatTiles has no seal mark, so no size or place is needed |
 | Q-4 | Closed. DS-1 puts a native element first. The import source uses `div` and `p` | Owner answer, 2026-12-22: option B. A description list: `dl`, one `div` for each tile, the name in `dt`, and the value, the detail and the base in `dd` |
-| Q-5 | Closed. S-1 gives one row, and S-5 gives 2 columns at 390 px. No rule gives the columns on the other screens, or what happens when the tiles do not fit | Owner answer, 2026-12-22: option A, with the lines only above and under the whole block. One row on wide screens and 2 even columns at 390 px. No mixed-size grid |
+| Q-5 | Closed. S-1 gives one row, and S-5 gives 2 columns at 390 px. No rule gives the columns on the other screens, or what happens when the tiles do not fit | Owner answer, 2026-12-22: option A, with the lines only above and under the whole block. One row on wide screens and 2 even columns at 390 px. No mixed-size grid. Between the 2, the row wraps to fit: one row while each tile keeps its least width, then 2 even columns |
 | Q-6 | Closed. No rule gives the space from the 2 lines to the tiles, or the gaps inside a tile | Owner answer, 2026-12-22: option A. The card steps of L-3 with no fill: 21 px from each line, 13 px between the parts of a tile, 8 px from the name to the value |
 | Q-7 | Closed. No rule gives the type role of the detail and the base | Owner answer, 2026-12-22: option B. The detail and the base are both Small of T-2 (`type.small.*`). The detail is in `color.text`, and the base is in `color.muted` |
 | Q-8 | Closed. T-2 gives the value 42 px. No rule says what a long value does in a narrow column | Owner answer, 2026-12-22: option B. A long name, value or text wraps with the line height of its type role (T-2): 42 px for the value (`type.figure`). The tile grows in height |
 | Q-9 | Closed. `tiles` can be an empty array. The sources of this spec do not show what the import source renders for it | Owner answer, 2026-12-22: option A. An empty `tiles` array renders nothing, with no root element |
 | Q-10 | Closed. Q-7 gives the roles of the detail and the base. No rule and no answer gives the role of the name | Owner answer, 2026-12-22: option A. The name is Label of T-2, uppercase, in `color.muted` |
 
-- The library has no breakpoint token. Each column is at least the smaller of 144 px (`space.9`) and half the row less the gap. The row fits as many equal columns as it holds and wraps the rest. This gives one row of 6 tiles at 1000 px and 2 even columns at 390 px, 320 px and 280 px. The 2 lines of S-1 are only above and under the whole block.
+- S-1 gives one row, or 2 even columns on a narrow screen. The library has no breakpoint token. For each count of 2 to 8 tiles, the style computes the width of one row: 144 px (`space.9`) for each tile and 21 px (`space.5`) for each gap. At that width or more, the tiles are one row. Under it, they are 2 even columns. With 1 tile, the tile fills the row. With more than 8 tiles, the row always has 2 even columns. This gives one row of 6 tiles at 1000 px, and 2 even columns at 960 px, 390 px, 320 px and 280 px. The 2 lines of S-1 are only above and under the whole block.
 - The core function `statTilesProblems` refuses a tile with an empty name, value, detail or base, and names the tile. So no `dd` is empty. The build fails with the problem.
 
 ## Proposed terms

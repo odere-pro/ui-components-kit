@@ -16,7 +16,7 @@ Bottom line: an AgentState shows the state of an agent in words: working, waitin
 - The AgentState is one native `span` element. It shows the text of the prop `label` and the text of the prop `step`, each in its own `span`. The prop `state` sets the mark and the data attribute `data-state`.
 - The agent sets the state to working when the task arrives, before it starts the work (A-1).
 - The 2 open states are working and waiting for input. The 2 closed states are error and done. See [vocabulary.md](../docs/standard/vocabulary.md).
-- While the state is working, a light band moves across the step text, or across the label if `step` is not set (A-2, M-3). The band is a style on `data-state="working"`, with no extra element. [Q-8](#questions-to-the-owner) asks for its colours and its stop.
+- While the state is working, a light band moves across the step text, or across the label if `step` is not set (A-2, M-3). The band is a style on `data-state="working"`, with no extra element. The band moves once for each new step, 2 s, linear, with no loop ([Q-8](#questions-to-the-owner), OQ-15).
 - The state error shows the error icon at 16 px in front of the word (A-2, K-5, M-1).
 - The AgentState writes no `style` attribute and no inline event handler.
 - The AgentState is not a control. It has no keyboard use, and the Tab key passes over it.
@@ -36,14 +36,14 @@ Bottom line: an AgentState shows the state of an agent in words: working, waitin
 
 - The AgentState has no slot. The word comes from the prop `label`, and the step from the prop `step`.
 - The order is the mark, then the label, then the step. In the state error, the icon comes before the label (A-2, K-5).
-- [Q-6](#questions-to-the-owner) asks if the mark also shows in the state error.
-- [Q-9](#questions-to-the-owner) asks where the mark or the icon sits next to a step that wraps.
+- The state error shows the icon and no mark ([Q-6](#questions-to-the-owner)).
+- The mark or the icon lines up with the first line of a step that wraps ([Q-9](#questions-to-the-owner)).
 - Markup: the root `span` holds the mark, a `span` for the label, then a `span` for the step. The mark is a child `span` with `aria-hidden="true"`.
 - One space character sits between the label and the step, so the 2 texts stay apart in a copy, with no style and for a screen reader (WCAG 1.3.1). The visible space is the CSS gap.
 - In print and in forced colours, the band stops and the text is plain ink. In print the mark keeps its colour (`print-color-adjust: exact`).
 - In the state error, the icon has `aria-hidden="true"`.
 - The light band is a style on `data-state="working"` of the root `span`. It goes on the `span` of the step if `step` is set, else on the `span` of the label. It adds no element.
-- The wash is the second cue of A-2. See [Q-1](#questions-to-the-owner) for its place.
+- The wash is the second cue of A-2. It is the ground of the AgentState in the states working, waiting for input and done ([Q-1](#questions-to-the-owner)). The AgentState then has a padding of 8 px (`space.3`) on its inline sides and corners of 5 px (`radius.small`), the steps of a small control of L-3. A `TaskCard` shows the wash through its AgentState.
 
 ## Props
 
@@ -61,10 +61,10 @@ Bottom line: an AgentState shows the state of an agent in words: working, waitin
 
 | State | When it applies | Look and rule |
 |---|---|---|
-| working | The agent does its task and needs nothing from a person | The mark in `color.agent.working`. The light band moves across the step text if `step` is set, else across the label, 2 s a pass, linear (A-2, M-3). Reduced motion keeps the step text and the label still in ink (M-5). [Q-8](#questions-to-the-owner) asks for the colours and the stop of the band |
-| waiting for input | `state` is `waiting-for-input`. The agent has stopped and a person must answer | The mark in `color.agent.waiting-for-input` (C-4) |
-| error | The task failed and the agent cannot go on alone | The error icon and the word (A-2, K-5). [Q-6](#questions-to-the-owner) asks if the mark in `color.agent.error` also shows. No wash (A-2, K-5) |
-| done | The agent has finished the task | The mark in `color.agent.done` (C-4) |
+| working | The agent does its task and needs nothing from a person | The mark in `color.agent.working` on the wash `color.agent.working-wash` (C-4). The light band moves across the step text if `step` is set, else across the label, 2 s a pass, linear (A-2, M-3). Reduced motion keeps the step text and the label still in ink (M-5). The band moves once for each new step, with no loop, from `color.text` to `color.muted` and back ([Q-8](#questions-to-the-owner), OQ-15) |
+| waiting for input | `state` is `waiting-for-input`. The agent has stopped and a person must answer | The mark in `color.agent.waiting-for-input` on the wash `color.agent.waiting-for-input-wash` (C-4) |
+| error | The task failed and the agent cannot go on alone | The error icon and the word (A-2, K-5). No mark ([Q-6](#questions-to-the-owner)). No wash (A-2, K-5) |
+| done | The agent has finished the task | The mark in `color.agent.done` on the wash `color.agent.done-wash` (C-4) |
 
 - The 4 agent states are the 4 states of this component. The AgentState has none of the control states `hover`, `focus-visible`, `pressed` or `disabled`.
 - A component that waits for data is `loading`, not `working` (vocabulary).
@@ -76,12 +76,14 @@ The component style reads only `--ui-*` variables. Each variable is `--ui-` plus
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `color.agent.working`, `color.agent.waiting-for-input`, `color.agent.error`, `color.agent.done` | `--ui-color-agent-working` and the 3 others | Colour of the state in each mode | C-4 | The mark |
-| `color.agent.working-wash`, `color.agent.waiting-for-input-wash`, `color.agent.done-wash` | `--ui-color-agent-working-wash` and the 2 others | 20% of the colour in light mode, 24% in dark mode | C-4 | The wash, only if Q-1 gives option A or B |
+| `color.agent.working-wash`, `color.agent.waiting-for-input-wash`, `color.agent.done-wash` | `--ui-color-agent-working-wash` and the 2 others | 20% of the colour in light mode, 24% in dark mode | C-4 | The ground of the AgentState in the states working, waiting for input and done (Q-1) |
+| `space.3` | `--ui-space-3` | 8 px | L-3 | The padding of the AgentState on its inline sides, when it has a wash |
+| `radius.small` | `--ui-radius-small` | 5 px | L-3, L-5 | The corners of the wash |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, C-4 | The label, and the icon of the state error |
 | `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The error icon. No token yet (SQ-6): the icon carries its own size |
 | No path: [Q-3](#questions-to-the-owner) | None | 5 × 5 px | K-3, C-4 | The size of the mark |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1, A-5 | The label |
-| `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The label. [Q-4](#questions-to-the-owner) asks for the role |
+| `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The label and the step (Q-4) |
 | `space.2` | `--ui-space-2` | 5 px | K-3, L-3 | The gap from the mark or the icon to the label: the mark to word gap of a Badge (Q-7) |
 | `duration.working`, `easing.working` | `--ui-duration-working`, `--ui-easing-working` | 2 s, linear | M-3 | One pass of the light band |
 
@@ -93,7 +95,7 @@ The component style reads only `--ui-*` variables. Each variable is `--ui-` plus
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | One native `span` with no role. The label and the step are each in their own `span`, so a screen reader reads them apart. The label names the state in words, so colour is never the only sign (A-2). The mark and the error icon have `aria-hidden="true"`. The label says "error", so the icon needs no name. The Tab key passes over it |
-| DS-2 | The label needs 4.5:1, because 13 px is not large text. `color.text` on each wash: 13.59 to 14.58 to 1 in light mode and 11.62 to 12.94 to 1 in dark mode (C-4). `color.text` on `color.page` and on `color.surface`: 17.66 and 16.29 to 1 in light mode, 16.44 and 15.12 to 1 in dark mode (C-5). Each mark needs 3:1 on its ground. C-5 has no row for the 4 agent colours on the page, the surface or the wash. The test must compute them. The test also computes the text pair under the light band, at its lightest point, when Q-8 gives the colours. The glow is decoration and has no need (C-6) |
+| DS-2 | The label needs 4.5:1, because 13 px is not large text. `color.text` on each wash: 13.59 to 14.58 to 1 in light mode and 11.62 to 12.94 to 1 in dark mode (C-4). `color.text` on `color.page` and on `color.surface`: 17.66 and 16.29 to 1 in light mode, 16.44 and 15.12 to 1 in dark mode (C-5). The mark is decoration, as the mark of a Badge (C-6, [Q-11](#questions-to-the-owner)), so it has no contrast need. With 3:1, some marks would fail: done on the light surface 2.85:1, the light marks on their washes 2.55 to 3.58:1, and error on its dark wash 2.76:1. At the lightest point of the light band, `color.muted` has 5.10:1 or more on the page and the surface, and 3.92 to 4.36:1 on a dark wash (Q-8). The agent aura is decoration and has no need (C-6) |
 | DS-3 | The style uses only the variables of the section "Tokens". Until Q-3 gives a path, do not write a raw px value for the mark |
 | DS-4 | The spec uses the terms working, waiting for input, error, done, label, fixture and loading. The term mark is a proposal. See [Proposed terms](#proposed-terms) |
 | DS-5 | Not a control. The AgentState is not in the tab order, so it has no focus ring |
@@ -117,18 +119,19 @@ The component style reads only `--ui-*` variables. Each variable is `--ui-` plus
 
 | ID | Question | Options |
 |---|---|---|
-| Q-1 | A-2 gives the wash as a second cue, and K-5 says a row with an error has no wash. No rule says if the wash sits on the AgentState or on its row | A: the wash is the ground of the AgentState, in the 3 states other than error. B: the wash is the ground of the row that holds the AgentState, such as a `TaskCard`. C: no wash, and the mark alone is the second cue. This option changes A-2 and C-4 |
+| Q-1 | Closed. A-2 gives the wash as a second cue, and K-5 says a row with an error has no wash. No rule says if the wash sits on the AgentState or on its row | Owner answer, 2026-12-22, round 3: option A. The wash is the ground of the AgentState, in the 3 states other than error. This also closes TaskCard Q-1: a TaskCard shows the wash through its AgentState |
 | Q-2 | Closed. The vocabulary term `waiting for input` has spaces. A prop value and a data attribute need a code name | Owner answer, 2026-12-22: option A. The code name is `waiting-for-input`, the spelling of the core contract. The vocabulary term keeps its words |
-| Q-3 | C-4 gives a small square and no size. K-3 gives 5 × 5 px for the Badge | A: the size of the Badge mark, 5 px (`space.2`). B: a separate path that the token package names |
-| Q-4 | No rule gives the type role of the label | A: Small of T-2. B: Label of T-2, uppercase |
+| Q-3 | Closed. C-4 gives a small square and no size. K-3 gives 5 × 5 px for the Badge | Owner answer, 2026-12-22: option A. The size of the Badge mark, 5 px (`space.2`) |
+| Q-4 | Closed. No rule gives the type role of the label | Owner answer, 2026-12-22: option A (TY-1). Small of T-2 |
 | Q-5 | Closed. No rule says what a long step does | Owner answer, 2026-12-22: option B. The step wraps with the line height of its type role (T-2), and the AgentState grows in height |
-| Q-6 | A-2 and K-5 give the state error its icon and its word. C-4 gives each state a square mark. No rule says if the error shows both | A: the icon only. B: the icon and the mark |
+| Q-6 | Closed. A-2 and K-5 give the state error its icon and its word. C-4 gives each state a square mark. No rule says if the error shows both | Owner answer, 2026-12-22: option A. The icon only |
 | Q-7 | Closed. L-1 gives only the scale. No rule gives the gap from the mark or the icon to the label of an AgentState | Owner answer, 2026-12-22: option A. 5 px (`space.2`), the mark to word gap of a Badge (K-3), 1 step in of a small control (L-3) |
-| Q-8 | The light band runs while the agent works, often more than 5 s, with no pause (WCAG 2.2.2). No rule gives its colours or the text pair at its lightest point | A: the band runs one pass each time the step text changes. B: a page control stops it. With A or B, the owner also gives the colours of the band. Partly answered. Owner answer, 2026-12-22 (OQ-15): option A, one pass for each step. The colours of the band stay open. The build dips to `color.muted`, which has 3.92 to 4.36:1 on a dark wash (C-6), so the owner must also say if an AgentState sits on a wash |
-| Q-9 | Q-5 lets a long step wrap. No rule says where the mark or the icon sits next to text of more than one line | A: the mark or the icon lines up with the first line of the text. B: the mark or the icon is centred on the height of the text, as the text of a table row (K-7) |
-| Q-10 | The step has no colour, type role, gap or DS-2 pair. Q-4 asks only for the type role of the label | A: the look of the label: the same colour and role, 5 px (`space.2`) after the label, 2 steps in (L-3). B: secondary words: muted in Small, 8 px (`space.3`) after the label, 1 step in (L-3) |
+| Q-8 | Closed. The light band runs while the agent works, often more than 5 s, with no pause (WCAG 2.2.2). No rule gives its colours or the text pair at its lightest point | Owner answer, 2026-12-22: option A (OQ-15): the band moves once for each new step, 2 s, linear, with no loop. The band goes from `color.text` to `color.muted` and back to `color.text`. On a dark wash, `color.muted` has 3.92 to 4.36:1 (C-6) at the lightest point of the pass |
+| Q-9 | Closed. Q-5 lets a long step wrap. No rule says where the mark or the icon sits next to text of more than one line | Owner answer, 2026-12-22: option A. The mark or the icon lines up with the first line of the text |
+| Q-10 | Closed. The step has no colour, type role, gap or DS-2 pair. Q-4 gives the type role of the label only | Owner answer, 2026-12-22: option A. The look of the label: the same colour and role, 5 px (`space.2`) after the label |
+| Q-11 | Closed. C-6 makes the state mark of a Badge decoration, because the word carries the state. No rule says if the mark of an AgentState is decoration too | Owner answer, 2026-12-22: option A. The mark is decoration, as the Badge mark (C-6). It has no contrast need |
 
-- The Astro build of wave 2 uses option B of Q-1 (the AgentState draws no wash), option A of Q-3, Q-6, Q-9, Q-10 and Q-11, and one pass of the band from `color.text` to `color.muted` and back (Q-8). The coordinator has the questions. An answer changes only the style file.
+- Each question of this spec has an owner answer. The Astro build follows them.
 
 ## Proposed terms
 

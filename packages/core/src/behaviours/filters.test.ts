@@ -4,6 +4,7 @@ import {
   bindFilterBars,
   bindFilters,
   countText,
+  filterValues,
   keyboard,
   shows,
 } from './filters.ts';
@@ -267,5 +268,12 @@ describe('C-1 bindFilterBar finds its table by its id and shows the FilterBar', 
     expect(shown(first.rows)).toBe(3);
     stop();
     expect([first.root.hidden, second.root.hidden]).toEqual([true, true]);
+  });
+});
+
+describe('W22-5 filter values of a DataTable row', () => {
+  it('splits each cell on spaces, drops the empty parts and joins with one space', () => {
+    expect(filterValues(['Pass', ' late  early ', ''])).toBe('Pass late early');
+    expect(filterValues([])).toBe('');
   });
 });

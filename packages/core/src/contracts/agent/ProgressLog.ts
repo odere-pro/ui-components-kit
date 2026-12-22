@@ -7,9 +7,11 @@ import {
   string,
   type PropsOf,
 } from '../schema.ts';
-import { agentState } from './states.ts';
+import { agentState, stateLabels } from './states.ts';
 
 const call = { tool: 'read_file', input: 'src/report.ts', output: '42 lines' };
+
+const words = { stateLabels, callLabels: { input: 'Input', output: 'Output' } };
 
 export const progressLog = defineContract({
   name: 'ProgressLog',
@@ -23,12 +25,27 @@ export const progressLog = defineContract({
         id: string(),
         title: string(),
         state: agentState(),
-        call: optional(shape({ tool: string(), input: string(), output: optional(string()) })),
+        call: optional(
+          shape({
+            tool: string(),
+            input: string(),
+            output: optional(string()),
+            outputIsCode: optional(boolean()),
+          }),
+        ),
       }),
     ),
+    stateLabels: shape({
+      working: string(),
+      'waiting-for-input': string(),
+      error: string(),
+      done: string(),
+    }),
+    callLabels: shape({ input: string(), output: string() }),
   },
   fixtures: {
     default: {
+      ...words,
       label: '2 steps',
       state: 'working',
       steps: [
@@ -37,15 +54,22 @@ export const progressLog = defineContract({
       ],
     },
     open: {
+      ...words,
       label: '2 steps',
       state: 'working',
       open: true,
       steps: [
         { id: 's1', title: 'Read the report', state: 'done', call },
-        { id: 's2', title: 'Count the open orders', state: 'working' },
+        {
+          id: 's2',
+          title: 'Count the open orders',
+          state: 'working',
+          call: { tool: 'count_rows', input: 'data/orders.csv' },
+        },
       ],
     },
     working: {
+      ...words,
       label: '2 steps',
       state: 'working',
       steps: [
@@ -54,6 +78,7 @@ export const progressLog = defineContract({
       ],
     },
     waitingForInput: {
+      ...words,
       label: '2 steps',
       state: 'waiting-for-input',
       open: true,
@@ -63,6 +88,7 @@ export const progressLog = defineContract({
       ],
     },
     error: {
+      ...words,
       label: '2 steps',
       state: 'error',
       open: true,
@@ -77,6 +103,7 @@ export const progressLog = defineContract({
       ],
     },
     done: {
+      ...words,
       label: '2 steps',
       state: 'done',
       steps: [
@@ -85,6 +112,7 @@ export const progressLog = defineContract({
       ],
     },
     long: {
+      ...words,
       label: '12 steps',
       state: 'working',
       open: true,

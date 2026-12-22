@@ -1,0 +1,118 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-progress-log {
+    margin: 0;
+    padding: 0;
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-body-size);
+    font-weight: var(--ui-type-body-weight);
+    line-height: var(--ui-type-body-line-height);
+    letter-spacing: var(--ui-type-body-letter-spacing);
+    list-style: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-progress-log[hidden] {
+    display: none;
+  }
+
+  .ui-progress-log > li {
+    margin: 0;
+  }
+
+  .ui-progress-log summary {
+    display: flex;
+    align-items: baseline;
+    gap: var(--ui-space-3);
+    min-block-size: var(--ui-size-row-compact);
+    padding-block: calc((var(--ui-size-row-compact) - 1lh) / 2);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .ui-progress-log summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ui-progress-log summary:focus-visible {
+    outline: var(--ui-focus-width) solid var(--ui-color-focus);
+    outline-offset: var(--ui-focus-offset);
+  }
+
+  .ui-progress-log summary > svg {
+    flex: none;
+    align-self: flex-start;
+    block-size: 1lh;
+  }
+
+  .ui-progress-log details[open] > summary > svg {
+    rotate: 180deg;
+  }
+
+  .ui-progress-log summary > span:first-of-type {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-progress-log summary[data-state='working'] > span:first-of-type {
+    background-image: linear-gradient(
+      90deg,
+      var(--ui-color-text) 40%,
+      var(--ui-color-muted) 50%,
+      var(--ui-color-text) 60%
+    );
+    background-position: 0 0;
+    background-size: 300% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: ui-progress-log-band var(--ui-duration-working) var(--ui-easing-working) 1 both;
+  }
+
+  .ui-progress-log summary > .ui-agent-state {
+    margin-inline-start: calc(var(--ui-space-4) - var(--ui-space-3));
+  }
+
+  .ui-progress-log .ui-agent-state[data-state='working'] > span:last-child {
+    background-image: none;
+    color: var(--ui-color-text);
+    animation: none;
+  }
+
+  .ui-progress-log details > .ui-tool-call-card {
+    padding-block-end: var(--ui-space-4);
+    padding-inline-start: var(--ui-space-5);
+  }
+
+  @keyframes ui-progress-log-band {
+    from {
+      background-position: 100% 0;
+    }
+
+    to {
+      background-position: 0 0;
+    }
+  }
+
+  @media print, (forced-colors: active) {
+    .ui-progress-log summary[data-state='working'] > span:first-of-type {
+      background-image: none;
+      color: var(--ui-color-text);
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ui-progress-log summary[data-state='working'] > span:first-of-type {
+      color: CanvasText;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-progress-log summary[data-state='working'] > span:first-of-type {
+      animation: none;
+    }
+  }
+}

@@ -1,0 +1,80 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-tool-call-card {
+    display: grid;
+    gap: var(--ui-space-4);
+    min-inline-size: 0;
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-tool-call-card > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--ui-space-4);
+  }
+
+  .ui-tool-call-card > div > span:first-child {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--ui-space-3);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-tool-call-card > div > span:first-child > svg {
+    flex: none;
+    block-size: 1lh;
+  }
+
+  .ui-tool-call-card > dl {
+    display: grid;
+    gap: var(--ui-space-4);
+    margin: 0;
+  }
+
+  .ui-tool-call-card > dl > div {
+    display: grid;
+    gap: var(--ui-space-2);
+    padding: calc(var(--ui-space-4) - var(--ui-border-width));
+    border: var(--ui-border-width) solid var(--ui-color-line);
+    border-radius: var(--ui-radius-control);
+    corner-shape: squircle;
+  }
+
+  .ui-tool-call-card dt {
+    color: var(--ui-color-muted);
+  }
+
+  .ui-tool-call-card dd {
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  .ui-tool-call-card pre {
+    margin: 0;
+    font-family: var(--ui-font-mono);
+    font-size: var(--ui-type-code-size);
+    font-weight: var(--ui-type-code-weight);
+    line-height: var(--ui-type-code-line-height);
+    letter-spacing: var(--ui-type-code-letter-spacing);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-tool-call-card:not([data-output-is-code]) > dl > div + div pre {
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+  }
+}

@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'vitest';
+import { fits } from '../schema.ts';
+import { changePreview, changePreviewEvents, changePreviewProblems } from './ChangePreview.ts';
+
+const base = changePreview.fixtures.default;
+
+describe('CP-TITLE the ChangePreview contract has a title (owner answer CT-2d A)', () => {
+  it('requires the title', () => {
+    expect(changePreview.props.title).toEqual({ type: 'string', optional: false });
+    const rest: Record<string, unknown> = { ...base };
+    delete rest.title;
+    expect(fits(changePreview.props, rest)).toContain('props.title: missing');
+  });
+
+  it('gives each fixture a title', () => {
+    for (const fixture of Object.values(changePreview.fixtures)) {
+      expect(fixture.title.trim()).not.toBe('');
+    }
+  });
+
+  it('names the 2 events', () => {
+    expect(changePreviewEvents).toEqual(['apply', 'discard']);
+  });
+});
+
+describe('CP-PROBLEMS the ChangePreview refuses props that it cannot show', () => {
+  it('finds no problem in a fixture', () => {
+    for (const fixture of Object.values(changePreview.fixtures)) {
+      expect(changePreviewProblems(fixture)).toEqual([]);
+    }
+  });
+
+  it.each([
+    'title',
+    'applyLabel',
+    'discardLabel',
+    'acceptedText',
+    'rejectedText',
+    'removedText',
+    'addedText',
+  ] as const)('refuses an empty %s', (key) => {
+    expect(changePreviewProblems({ ...base, [key]: ' ' })).toEqual([`${key}: the text is empty`]);
+  });
+
+  it('allows an empty list of lines', () => {
+    expect(changePreviewProblems({ ...base, lines: [] })).toEqual([]);
+  });
+});
+
+describe('CP-DECISION the ChangePreview shows the decision (owner answer CP-Q3 A)', () => {
+  it('takes an optional decision of accepted or rejected', () => {
+    expect(changePreview.props.decision).toMatchObject({
+      type: 'enum',
+      values: ['accepted', 'rejected'],
+      optional: true,
+    });
+    expect(fits(changePreview.props, { ...base, decision: 'pending' })).not.toEqual([]);
+  });
+
+  it('requires a word for each decision and each changed line', () => {
+    for (const key of ['acceptedText', 'rejectedText', 'removedText', 'addedText'] as const) {
+      const rest: Record<string, unknown> = { ...base };
+      delete rest[key];
+      expect(fits(changePreview.props, rest)).toContain(`props.${key}: missing`);
+    }
+  });
+
+  it.each(['accepted', 'rejected'] as const)('has a fixture %s', (decision) => {
+    expect(changePreview.fixtures[decision]?.decision).toBe(decision);
+    expect(fits(changePreview.props, changePreview.fixtures[decision])).toEqual([]);
+  });
+});

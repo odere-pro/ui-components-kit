@@ -30,14 +30,9 @@ describe('C-2a contracts of the 15 components that are not charts', () => {
     expect(components).toHaveLength(19);
   });
 
-  it('has one contract for each component term, except ToolCallCard, which has no contract yet', () => {
+  it('has one contract for each component term', () => {
     const names = [...components, ...agentParts].map((c) => c.name);
-    expect(names.sort()).toEqual(
-      termsOf('component')
-        .filter((t) => t !== 'ToolCallCard')
-        .sort(),
-    );
-    expect(termsOf('component')).toContain('ToolCallCard');
+    expect(names.sort()).toEqual(termsOf('component').sort());
   });
 
   it('has one contract for each layout of the vocabulary', () => {

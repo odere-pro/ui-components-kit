@@ -1,4 +1,4 @@
-import { defineContract, number, string, type PropsOf } from '../schema.ts';
+import { defineContract, number, shape, string, type PropsOf } from '../schema.ts';
 import { agentState, stateLabels } from './states.ts';
 
 const card = {
@@ -8,6 +8,13 @@ const card = {
   added: 16,
   removed: 1,
   openLabel: 'Open the review',
+  texts: {
+    age: 'Age',
+    branch: 'Branch',
+    diffSize: 'Diff size',
+    added: 'Added',
+    removed: 'Removed',
+  },
 };
 
 export const taskCard = defineContract({
@@ -22,6 +29,13 @@ export const taskCard = defineContract({
     added: number(),
     removed: number(),
     openLabel: string(),
+    texts: shape({
+      age: string(),
+      branch: string(),
+      diffSize: string(),
+      added: string(),
+      removed: string(),
+    }),
   },
   fixtures: {
     default: { ...card, state: 'working', stateLabel: stateLabels.working },
@@ -46,3 +60,18 @@ export const taskCard = defineContract({
 });
 
 export type TaskCardProps = PropsOf<typeof taskCard>;
+
+export const taskCardEvents = ['review'] as const;
+
+const textKeys = ['title', 'stateLabel', 'age', 'branch', 'openLabel'] as const;
+const countKeys = ['added', 'removed'] as const;
+
+export const taskCardProblems = (props: TaskCardProps): string[] => [
+  ...textKeys.filter((key) => props[key].trim() === '').map((key) => `${key}: the text is empty`),
+  ...(Object.keys(props.texts) as (keyof TaskCardProps['texts'])[])
+    .filter((key) => props.texts[key].trim() === '')
+    .map((key) => `texts.${key}: the text is empty`),
+  ...countKeys
+    .filter((key) => !Number.isInteger(props[key]) || props[key] < 0)
+    .map((key) => `${key}: the count is not a whole number of 0 or more`),
+];

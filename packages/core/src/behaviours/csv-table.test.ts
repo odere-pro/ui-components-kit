@@ -6,6 +6,7 @@ import {
   MAX_CSV_CELLS,
   MAX_CSV_ROWS,
   bindCsvTable,
+  csvProblems,
   parseCsv,
   sortRows,
   toRecords,
@@ -256,5 +257,15 @@ describe('C-1 csv-table', () => {
     ]);
     expect(toRecords([])).toEqual([]);
     expect(toRecords([['id']])).toEqual([]);
+  });
+
+  it('W22-5 reports a CSV over the limit with counts only, and keeps a blank line in the count', () => {
+    expect(csvProblems(tooLarge)).toEqual([`rows ${MAX_CSV_ROWS + 1} max ${MAX_CSV_ROWS}`]);
+    expect(csvProblems('a,b\n\n1')).toEqual(['line 3 has 1 values for 2 header cells']);
+    expect(csvProblems('a,b\n1,2')).toEqual([]);
+    expect(csvProblems('"a,b\nc\n1,2,3')).toEqual([
+      'line 1 has a quote with no end',
+      'line 3 has 3 values for 1 header cells',
+    ]);
   });
 });

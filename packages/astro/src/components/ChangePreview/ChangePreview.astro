@@ -1,0 +1,66 @@
+---
+import '@odere-pro/css/components/visually-hidden.css';
+import '@odere-pro/css/components/change-preview.css';
+import { changePreviewProblems, type ChangePreviewProps } from '@odere-pro/core';
+import Button from '../Button/Button.astro';
+
+type Props = ChangePreviewProps;
+
+const problems = changePreviewProblems(Astro.props);
+if (problems.length > 0) throw new Error(`ChangePreview: ${problems.join('; ')}`);
+
+const {
+  title,
+  file,
+  lines,
+  applyLabel,
+  discardLabel,
+  decision,
+  acceptedText,
+  rejectedText,
+  removedText,
+  addedText,
+} = Astro.props;
+const heading = `ui-change-preview-${crypto.randomUUID()}`;
+const signs = { same: '', added: '+', removed: '-' } as const;
+const spoken = { same: '', added: addedText, removed: removedText } as const;
+const word = { accepted: acceptedText, rejected: rejectedText };
+---
+
+<section
+  class="ui-change-preview"
+  data-ui-change-preview
+  aria-labelledby={heading}
+  data-ui-accepted={acceptedText}
+  data-ui-rejected={rejectedText}
+  data-decision={decision}
+>
+  <header><h3 id={heading} tabindex="-1">{title}</h3><p><code>{file}</code></p></header>
+  <ol role="list">
+    {
+      lines.map((line) => (
+        <li data-change={line.change}>
+          <span aria-hidden="true">{signs[line.change]}</span>
+          {line.change !== 'same' && <span class="ui-visually-hidden">{spoken[line.change]}</span>}
+          <code>{line.text}</code>
+        </li>
+      ))
+    }
+  </ol>
+  {
+    decision === undefined && (
+      <div data-ui-actions hidden>
+        <Button label={applyLabel} value="apply" seal describedBy={heading} />
+        <Button label={discardLabel} value="discard" describedBy={heading} />
+      </div>
+    )
+  }
+  <p data-ui-word hidden={decision === undefined}>{decision && word[decision]}</p>
+  <p class="ui-visually-hidden" role="status" data-ui-status></p>
+</section>
+
+<script>
+  import { previewDecisions } from '@odere-pro/core';
+
+  previewDecisions.bindChangePreviews(document);
+</script>

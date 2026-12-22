@@ -54,6 +54,7 @@ Bottom line: a Table is a native data table that shows the rows of its props, wi
 | `head` | `string[]`, required | None | The text of each header cell, from left to right |
 | `rows` | `string[][]`, required | None | The values of each row. Each inner list has one value for each header cell, or fewer. See the bullets under this table |
 | `caption` | `string`, required | None | The text of the caption. It is also the accessible name of the table and of the scroll box. See Q-8 |
+| `id` | `string` | No value | The id of the `table` element. A [FilterBar](FilterBar.md) finds the table with it, by its prop `table`. With no value, the `table` element has no `id` attribute. An empty `id` fails the build |
 | `numeric` | `number[]` | `[]` | The indexes of the number columns. The first column has the index 0 |
 | `rowHeader` | `number` | `0` | The index of the column whose cells name each row. Each of those cells is a `th` with `scope="row"` (Q-14) |
 
@@ -70,7 +71,7 @@ Bottom line: a Table is a native data table that shows the rows of its props, wi
 |---|---|---|
 | focus-visible | The scroll box has the keyboard focus | A 2 px ring in the focus colour, 2 px outside the edge. The layout does not move (L-4) |
 
-- When the columns are wider than the container, the scroll box scrolls to the side. The scrollbar is a thin thumb in the line colour on a clear track (M-4). See Q-12.
+- When the columns are wider than the container, the scroll box scrolls to the side. The scrollbar is a thin thumb in the line colour on a clear track (M-4, Q-12). The base style gives these colours to each scroll area, so the Table style sets only the thin width.
 - A row is not a control, so a row has no hover look. The hover fade of M-3 is for a row that the user can operate.
 - A row never shows a state with colour. A row with an error has no wash (S-3, K-5, P-7).
 
@@ -98,7 +99,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `color.focus` | `--ui-color-focus` | Light `#BD4D00`, dark `#D96629` | L-4 | The focus ring of the scroll box |
 | `focus.width` | `--ui-focus-width` | 2 px | L-4 | The width of the focus ring |
 | `focus.offset` | `--ui-focus-offset` | 2 px | L-4 | The space from the edge to the focus ring |
-| `color.subtle` | `--ui-color-subtle` | Light `#868583`, dark `#6D6D6D` | M-4 | The scrollbar thumb under the pointer, in both modes (Q-12) |
+| `color.subtle` | `--ui-color-subtle` | Light `#868583`, dark `#6D6D6D` | M-4 | The scrollbar thumb under the pointer, in both modes (Q-12). The base style sets it for each scroll area |
 | No path | None | `scrollbar-width: thin` | M-4 | The scrollbar of the scroll box. It reserves no gutter (Q-12) |
 
 - The style sets the height of each row from the row size. The 1 px line is inside that height (L-4).
@@ -147,7 +148,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Q-14 | Closed. The first cell of a row is a `td` in the import source. A screen reader that moves down a column reads no row name (WCAG 1.3.1) | Owner answer, 2026-12-22: option A. The prop `rowHeader` gives the column whose cells name each row, default 0. Each of those cells is a `th` with `scope="row"` and the look of a cell |
 | Q-15 | Closed. The scroll box cuts the wide columns on paper. No rule covers print | Owner answer, 2026-12-22: option A. In print the scroll box shows each column, with no scroll |
 
-- The core function `tableProblems` refuses an empty caption, an empty header row, a row with more values than header cells and a number column that is not the index of a header cell. The build fails with the problem.
+- The core function `tableProblems` refuses an empty caption, an empty `id`, an empty header row, a row with more values than header cells and a number column that is not the index of a header cell. The build fails with the problem.
 
 ## Proposed terms
 

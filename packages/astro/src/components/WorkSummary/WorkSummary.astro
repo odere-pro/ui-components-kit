@@ -1,0 +1,34 @@
+---
+import '@odere-pro/css/components/button.css';
+import '@odere-pro/css/components/work-summary.css';
+import { workSummaryItems, workSummaryProblems, type WorkSummaryProps } from '@odere-pro/core';
+import { chevronDown16 } from '@odere-pro/icons';
+
+type Props = WorkSummaryProps;
+
+const problems = workSummaryProblems(Astro.props);
+if (problems.length > 0) throw new Error(`WorkSummary: ${problems.join('; ')}`);
+const items = workSummaryItems(Astro.props);
+---
+
+<div class="ui-work-summary">
+  {
+    items.map((item, index) => (
+      <>
+        {index > 0 && ' '}
+        <span>{item}</span>
+      </>
+    ))
+  }{' '}<button
+    class="ui-button"
+    type="button"
+    aria-expanded={String(Astro.props.open === true)}
+    data-ui-summary><Fragment set:html={chevronDown16} />{Astro.props.label}</button
+  >
+</div>
+
+<script>
+  import { summary } from '@odere-pro/core';
+
+  summary.bindSummaries(document);
+</script>

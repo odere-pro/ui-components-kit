@@ -30,7 +30,7 @@ Bottom line: a ProvenanceBadge marks a text that an agent wrote. It shows the sp
 | name | The name of the agent, from the prop `agent`. A long name wraps with the line height of its type role (T-2, Q-2), and the ProvenanceBadge grows in height (Q-3) |
 
 - The ProvenanceBadge has no slot. Each text comes from a prop.
-- [Q-5](#questions-to-the-owner) asks where the icon sits next to a name that wraps.
+- The icon lines up with the first line of a name that wraps ([Q-5](#questions-to-the-owner)).
 - Markup: the root `span` holds, in order, the icon, a `span` for the prefix and a `span` for the name.
 - The visible space between the parts is a CSS gap. One space character sits between the 2 text spans, so the words stay apart in a copy, with no style and for a screen reader (WCAG 1.3.1). The flex layout does not show the space.
 - The muted text of A-3 is not a part of the ProvenanceBadge. The page puts it under the badge.
@@ -59,10 +59,10 @@ The component style reads only `--ui-*` variables.
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The sparkle icon. No token yet (SQ-6): the icon carries its own size |
-| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2, M-1 | The words and the icon, and the name if Q-1 gives option A. See [Q-1](#questions-to-the-owner) |
+| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2, M-1 | The words and the icon ([Q-1](#questions-to-the-owner)) |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The name, only if Q-1 gives option B |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | The words and the name |
-| `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The words and the name. [Q-2](#questions-to-the-owner) |
+| `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The words and the name (Q-2) |
 | `space.3` | `--ui-space-3` | 8 px | M-1, L-1 | The gap between the icon and the text |
 | No path: [Q-4](#questions-to-the-owner) | None | Q-4 gives it | K-3, L-3, M-1 | The gap between the words and the name |
 
@@ -91,13 +91,13 @@ The component style reads only `--ui-*` variables.
 
 | ID | Question | Options |
 |---|---|---|
-| Q-1 | A-3 gives muted ink to the text under the badge. No rule gives the colour of the badge | A: all in `color.muted`. B: the name in `color.text`, the words and the icon in `color.muted` |
-| Q-2 | No rule gives the type role of the badge | A: Small of T-2. B: Label of T-2, uppercase |
+| Q-1 | Closed. A-3 gives muted ink to the text under the badge. No rule gives the colour of the badge | Owner answer, 2026-12-22: option B. The name in `color.text`, the words and the icon in `color.muted` |
+| Q-2 | Closed. No rule gives the type role of the badge | Owner answer, 2026-12-22: option A (TY-1). Small of T-2 |
 | Q-3 | Closed. No rule says what a long name does | Owner answer, 2026-12-22: option B. The name wraps with the line height of its type role (T-2), and the ProvenanceBadge grows in height |
-| Q-4 | L-1 gives only the scale. No rule gives the gap between the words and the name | A: one CSS gap of 8 px (`space.3`) between all parts, the icon to text gap (M-1). B: 8 px from the icon to the text, and 5 px (`space.2`) between the words and the name, 1 step in of a small control (K-3, L-3) |
-| Q-5 | Q-3 lets a long name wrap. No rule says where the icon sits next to text of more than one line | A: the icon lines up with the first line of the text. B: the icon is centred on the height of the text, as the text of a table row (K-7) |
+| Q-4 | Closed. L-1 gives only the scale. No rule gives the gap between the words and the name | Owner answer, 2026-12-22: option A. One CSS gap of 8 px (`space.3`) between all parts (M-1) |
+| Q-5 | Closed. Q-3 lets a long name wrap. No rule says where the icon sits next to text of more than one line | Owner answer, 2026-12-22: option A. The icon lines up with the first line of the text |
 
-- The Astro build of wave 2 uses option B of Q-1 and option A of Q-4 and Q-5 until the owner answers. The coordinator has the 3 questions. An answer changes only the style file.
+- Each question of this spec has an owner answer. The Astro build follows them.
 
 ## Proposed terms
 

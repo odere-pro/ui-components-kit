@@ -83,6 +83,18 @@ describe('W21-4 Button renders a native button from its props', () => {
     expect(html).toMatch(/<svg aria-hidden="true"[^>]*><\/svg>\s*Save<\/button>/);
   });
 
+  it('shows the slot labelContent in place of the label text, after the icon', async () => {
+    const icon = '<svg aria-hidden="true" width="16" height="16"></svg>';
+    const content = '<code>src/report.ts</code> <span>4</span>';
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(Button, {
+      props: { label: 'src/report.ts 4' },
+      slots: { default: icon, labelContent: content },
+    });
+    const inner = />(<svg[\s\S]*)<\/button>/.exec(html)?.[1];
+    expect(inner).toBe(`${icon}${content}`);
+  });
+
   it('refuses the seal look on a chip and with a pressed value', async () => {
     await expect(render({ label: 'North', variant: 'chip', seal: true })).rejects.toThrow(
       /only a plain Button takes the seal look/,

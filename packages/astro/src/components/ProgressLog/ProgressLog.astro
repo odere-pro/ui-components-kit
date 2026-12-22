@@ -1,0 +1,27 @@
+---
+import '@odere-pro/css/components/progress-log.css';
+import { emptyText, type ProgressLogProps } from '@odere-pro/core';
+import { chevronDown16 } from '@odere-pro/icons';
+import AgentState from '../AgentState/AgentState.astro';
+import ToolCallCard from '../ToolCallCard/ToolCallCard.astro';
+
+type Props = ProgressLogProps;
+
+const { label, state, open, steps, stateLabels, callLabels } = Astro.props;
+const problems = [
+  ...emptyText(Astro.props, ['label']),
+  ...emptyText(stateLabels, ['working', 'waiting-for-input', 'error', 'done']).map(
+    (problem) => `stateLabels.${problem}`,
+  ),
+  ...emptyText(callLabels, ['input', 'output']).map((problem) => `callLabels.${problem}`),
+];
+if (problems.length > 0) throw new Error(`ProgressLog: ${problems.join('; ')}`);
+---
+
+<ol class="ui-progress-log" role="list" aria-label={label} data-state={state} hidden={open !== true}>
+  {
+    steps.map((step) => (
+      <li><details><summary data-state={step.state}><Fragment set:html={chevronDown16} /><span>{step.title}</span>{' '}<AgentState state={step.state} label={stateLabels[step.state]} /></summary>{step.call && (<ToolCallCard tool={step.call.tool} state={step.state} stateLabel={stateLabels[step.state]} input={step.call.input} inputLabel={callLabels.input} output={step.call.output} outputLabel={callLabels.output} outputIsCode={step.call.outputIsCode} />)}</details></li>
+    ))
+  }
+</ol>

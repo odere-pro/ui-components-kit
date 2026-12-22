@@ -69,6 +69,12 @@ describe('W22-1 Table renders a native table in a scroll box with a name', () =>
     expect(html).toMatch(/<tr><td data-num(="")?>2\.5<\/td><th scope="row">Monday<\/th><\/tr>/);
   });
 
+  it('writes the id on the table element, and no id attribute with no id', async () => {
+    const withId = await render({ ...table.fixtures.default, id: 'days' });
+    expect(/<table[^>]*>/.exec(withId)?.[0]).toBe('<table id="days">');
+    expect(/<table[^>]*>/.exec(await render(table.fixtures.default))?.[0]).toBe('<table>');
+  });
+
   it('writes no style attribute and no inline handler', async () => {
     for (const fixture of Object.values(table.fixtures))
       expect(await render(fixture)).not.toMatch(/\sstyle=|\son\w+=/);

@@ -8,6 +8,7 @@ export * from './InlineDiff.ts';
 export * from './ReviewPanel.ts';
 export * from './TaskCard.ts';
 export * from './ProvenanceBadge.ts';
+export * from './ToolCallCard.ts';
 
 import { agentLabel } from './AgentLabel.ts';
 import { agentStateContract } from './AgentState.ts';
@@ -18,6 +19,7 @@ import { inlineDiff } from './InlineDiff.ts';
 import { reviewPanel } from './ReviewPanel.ts';
 import { taskCard } from './TaskCard.ts';
 import { provenanceBadge } from './ProvenanceBadge.ts';
+import { toolCallCard } from './ToolCallCard.ts';
 
 export const agentParts = [
   agentLabel,
@@ -29,4 +31,5 @@ export const agentParts = [
   reviewPanel,
   taskCard,
   provenanceBadge,
+  toolCallCard,
 ] as const;

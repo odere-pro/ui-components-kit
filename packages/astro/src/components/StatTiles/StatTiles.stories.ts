@@ -73,6 +73,12 @@ export const Long = {
     const { canvasElement } = play;
     canvasElement.style.inlineSize = '1000px';
     await expect(rowsOf(canvasElement)).toBe(1);
+    canvasElement.style.inlineSize = '960px';
+    await expect(rowsOf(canvasElement)).toBe(3);
+    canvasElement.style.inlineSize = '800px';
+    await expect(rowsOf(canvasElement)).toBe(3);
+    canvasElement.style.inlineSize = '600px';
+    await expect(rowsOf(canvasElement)).toBe(3);
     canvasElement.style.inlineSize = '390px';
     await expect(rowsOf(canvasElement)).toBe(3);
     canvasElement.style.inlineSize = '280px';

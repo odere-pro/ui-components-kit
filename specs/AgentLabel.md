@@ -29,7 +29,7 @@ Bottom line: an AgentLabel names an agent. It shows the bot icon, the name of th
 
 - The AgentLabel has no slot. Each text comes from a prop.
 - [Q-1](#questions-to-the-owner) gives the order of the name and the word.
-- [Q-5](#questions-to-the-owner) asks where the icon sits next to a name that wraps.
+- The icon lines up with the first line of a name that wraps ([Q-5](#questions-to-the-owner)).
 - Markup: the root `span` holds, in order, the icon, then one `span` for each text part.
 - The visible space between the parts is a CSS gap. One space character sits between the 2 text spans, so the words stay apart in a copy, with no style and for a screen reader (WCAG 1.3.1). The flex layout does not show the space.
 
@@ -58,7 +58,7 @@ The component style reads only `--ui-*` variables.
 |---|---|---|---|---|
 | `size.icon.inline` | `--ui-size-icon-inline` | 16 px | A-5, M-1 | The bot icon. No token yet (SQ-6): the icon carries its own size |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, M-1 | The name, and the icon (M-1: the icon takes the colour of its text) |
-| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The word, only if Q-2 gives option A |
+| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The word "Agent" (Q-2) |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | The name and the word |
 | `type.body.*` | `--ui-type-body-*` | 16 px, line height 26 px | A-5, T-2 | The name and the word |
 | `space.3` | `--ui-space-3` | 8 px | M-1, L-1 | The gap between the icon and the text |
@@ -89,13 +89,13 @@ The component style reads only `--ui-*` variables.
 
 | ID | Question | Options |
 |---|---|---|
-| Q-1 | A-1 lists the name, the word and the icon. No rule gives their order | A: the icon, the name, then the word. B: the icon, the word, then the name |
-| Q-2 | No rule gives the colour of the word "Agent" | A: the word in `color.muted`, the name in `color.text`. B: both in `color.text` |
+| Q-1 | Closed. A-1 lists the name, the word and the icon. No rule gives their order | Owner answer, 2026-12-22: option A. The icon, the name, then the word |
+| Q-2 | Closed. No rule gives the colour of the word "Agent" | Owner answer, 2026-12-22: option A (TY-5a). The word in `color.muted`, the name in `color.text` |
 | Q-3 | Closed. No rule says what a long name does | Owner answer, 2026-12-22: option B. The name wraps with the line height of its type role (T-2), and the AgentLabel grows in height |
-| Q-4 | M-1 gives 8 px from the icon to the text. No rule gives the gap between the name and the word | A: one CSS gap of 8 px (`space.3`) between all parts (M-1). B: 8 px from the icon to the text, and 5 px (`space.2`) between the name and the word, 2 steps in of a control (L-3) |
-| Q-5 | Q-3 lets a long name wrap. No rule says where the icon sits next to text of more than one line | A: the icon lines up with the first line of the text. B: the icon is centred on the height of the text, as the text of a table row (K-7) |
+| Q-4 | Closed. M-1 gives 8 px from the icon to the text. No rule gives the gap between the name and the word | Owner answer, 2026-12-22: option A. One CSS gap of 8 px (`space.3`) between all parts (M-1) |
+| Q-5 | Closed. Q-3 lets a long name wrap. No rule says where the icon sits next to text of more than one line | Owner answer, 2026-12-22: option A. The icon lines up with the first line of the text |
 
-- The Astro build of wave 2 uses option A of Q-1, Q-4 and Q-5 until the owner answers. The coordinator has the 3 questions. An answer to Q-4 or Q-5 changes only the style file. An answer to Q-1 also changes the markup and its tests.
+- Each question of this spec has an owner answer. The Astro build follows them.
 
 ## Proposed terms
 

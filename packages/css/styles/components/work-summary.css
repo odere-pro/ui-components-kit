@@ -1,0 +1,28 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-work-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-space-3);
+    margin: 0;
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-work-summary > span {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-work-summary > button[aria-expanded='true'] > svg {
+    rotate: 180deg;
+  }
+}

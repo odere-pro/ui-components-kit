@@ -15,7 +15,7 @@ Bottom line: an InlineDiff shows the lines that an agent removed and added in th
 - The InlineDiff shows the file name, then each hunk. A hunk holds the lines of one change. A-1 calls a hunk a "part".
 - Each pending hunk has 2 quiet buttons: Accept and Reject (A-1, A-5, K-1). The InlineDiff has one seal button, "Accept all" (A-5, K-1).
 - Each decided hunk, accepted or rejected, has a quiet button Undo (A-1, K-1, Q-7). Undo puts the hunk back: the hunk waits for the user again. No dialog asks first. This is the example of the principle "Prefer undo to a warning" (owner answer, 2026-12-22).
-- The buttons are native `button` elements with the look of the Button (class `ui-button`). See [Button](Button.md) and [SQ-4](README.md#questions-to-the-owner).
+- Each button is a [Button](Button.md). Its `value` is the action that the behaviour `diffDecisions` reads as `data-value`: `accept`, `reject`, `undo` or `acceptAll`. See [SQ-4](README.md#questions-to-the-owner).
 - The InlineDiff does not change a file. It sends the events of the section "Props". The page does the change.
 - A sign in front of each line says if it is removed or added. A line through the text of a removed line is a second cue. Colour is never the only sign.
 - A page shows one InlineDiff at a time. A page with an InlineDiff and a `ChangePreview` shows only one of them. So the page has one seal button (P-2, A-5, Q-5, owner answer 2026-12-22).
@@ -62,7 +62,7 @@ The markup of a hunk:
 - In each `li`, the sign is a `span` with `aria-hidden="true"`. In a removed or an added line, a visually hidden `span` holds `texts.removed` or `texts.added` (Q-8). A `code` element holds the text of the line.
 - Accept and Reject come after the list. Each has `aria-describedby` with the id of the `ol` of its hunk.
 - The word of the decision and Undo come after the list of a decided hunk. The word is a `span` with an id. Undo has `aria-describedby` with the id of the word, then the id of the `ol` of its hunk. A screen reader reads the decision, then the lines that Undo puts back (WCAG 2.4.6, 4.1.2).
-- The Button spec has no prop for `aria-describedby`. Until the Button passes it on, the InlineDiff writes a native `button` with the look of the Button. The owner accepts this (2026-12-22).
+- Accept, Reject and Undo give these ids to the Button with the prop `describedBy`.
 
 ## Props
 

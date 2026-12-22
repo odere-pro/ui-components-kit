@@ -10,7 +10,7 @@ const fixtures = inlineDiff.fixtures;
 const action = (root: Element, name: string, hunk?: string) =>
   firstOf<HTMLButtonElement>(
     root,
-    `${hunk === undefined ? '' : `[data-ui-hunk][data-id="${hunk}"] `}[data-ui-action="${name}"]`,
+    `${hunk === undefined ? '' : `[data-ui-hunk][data-id="${hunk}"] `}[data-value="${name}"]`,
   );
 const status = (root: Element) => firstOf<HTMLElement>(root, '[data-ui-status]');
 
@@ -41,7 +41,7 @@ const look = async (root: HTMLElement) => {
   const seal = getComputedStyle(action(root, 'acceptAll'));
   await expect(seal.backgroundColor).toBe(tokenRgb('--ui-color-seal'));
   await expect(seal.color).toBe(tokenRgb('--ui-color-on-seal'));
-  const quiet = getComputedStyle(firstOf(root, '[data-ui-action="accept"]'));
+  const quiet = getComputedStyle(firstOf(root, '[data-value="accept"]'));
   await expect(quiet.minHeight).toBe('34px');
   await expect(getComputedStyle(firstOf(root, '[data-ui-pending]')).columnGap).toBe('8px');
   await expect(root.querySelectorAll('.ui-button[data-seal]')).toHaveLength(1);
