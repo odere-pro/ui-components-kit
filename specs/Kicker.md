@@ -52,14 +52,14 @@ The component style reads only `--ui-*` variables. The build writes each variabl
 | `space.3` | `--ui-space-3` | 8 px | L-1: "A label sits 8 px above its heading". K-6: label, title, text 8 px | The gap from the Kicker to its heading. Q-2 asks which element sets it |
 
 - The text uses greyscale smoothing (T-2).
-- The Kicker never uses `color.accent`. C-3 says that the library has no seal text.
+- The Kicker never uses `color.seal`. C-3 says that the library has no seal text.
 
 ## Design rules
 
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | The native element is `p`. The Kicker adds no ARIA attribute. The uppercase comes from a CSS transform, so a screen reader reads the source text. The Kicker takes no focus and has no keyboard use. The reading order puts the Kicker before its heading. Q-1 asks whether the Kicker and its heading are linked |
-| DS-2 | The pair `color.muted` on `color.bg`: 6.09:1 light, 5.54:1 dark (C-5). The pair `color.muted` on `color.surface`: 5.62:1 light, 5.10:1 dark (C-5). The need is 4.5:1, because 13 px is not large text. On the mesh, C-6 and S-2 give `color.text`, not `color.muted`. See Q-3 |
+| DS-2 | The pair `color.muted` on `color.page`: 6.09:1 light, 5.54:1 dark (C-5). The pair `color.muted` on `color.surface`: 5.62:1 light, 5.10:1 dark (C-5). The need is 4.5:1, because 13 px is not large text. On the mesh, C-6 and S-2 give `color.text`, not `color.muted`. See Q-3 |
 | DS-3 | The style reads only `--ui-color-muted`, `--ui-font-sans`, the `--ui-type-label-*` variables and `--ui-space-3` |
 | DS-4 | The spec uses the approved terms. The anatomy part "root" is a proposal. See "Proposed terms" |
 | DS-5 | Not a control. The Kicker has no focus ring |

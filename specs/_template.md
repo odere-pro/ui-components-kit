@@ -42,7 +42,7 @@ The component style reads only `--ui-*` variables. List the token paths here.
 |---|---|
 | `color.text` | The colour of the text |
 | `color.line` | The colour of the border |
-| `gap.*` | The fine space inside the component |
+| `space.*` | The space inside and around the component, from the one spacing scale |
 
 ## Design rules
 
@@ -61,3 +61,7 @@ State how the component meets each rule of the design standard guide.
 ## Fixtures
 
 List each fixture: a named set of props for the stories and the tests.
+
+## Questions to the owner
+
+List each value that no rule of `docs/design/` gives, with 2 or 3 options from the rules. Write "None." if the rules give each value.

@@ -17,6 +17,9 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 | Seal | The seal | Transparent | The most important action of the view. One for each view |
 | Quiet | Ink at 7% of its background: the quiet fill | Transparent | Every other action. A muted icon |
 
+- A separate prop turns on the seal look. The variants `plain` and `chip` stay as they are.
+- A chip that is turned on has an ink fill, as the checked box of K-4.
+
 | Part | Control | Large control | Note |
 |---|---|---|---|
 | Height | 34 px | 55 px | P × φ² |
@@ -46,6 +49,15 @@ Each change of state fades in 150 ms. A button never shrinks when you press it.
 | Mark to word | 5 px | 1 step in |
 | Text | 13 px, centred | |
 | Radius | 5 px | 1 step in |
+
+The text of a badge is ink. Only the square mark takes a state colour of [colour.md](colour.md) (C-4).
+
+| Tone | Mark |
+|---|---|
+| pass | The colour of the state done |
+| fail | The colour of the state error |
+| warn | The colour of the state waiting for input |
+| neutral | No mark. The text is muted ink |
 
 ## Fields and controls (K-4)
 
@@ -107,7 +119,7 @@ A dialog has one seal button for its main action and a quiet button to cancel.
 
 ## Charts (K-9)
 
-- Bars and lines of context are grey ink: 22% of the text colour.
+- Bars and lines of context are grey ink: 45% of the text colour. The grey has 3.05:1 on the light page, 3.01:1 on the light surface, 4.24:1 on the dark page and 4.12:1 on the dark card. Each ratio is 3:1 or more.
 - The one value that matters uses the seal, with its number as a label.
 - The axis line uses the control colour. The guides use the line colour.
 - A line chart is a thin ink line with 1 px guides, and one dot in the seal colour on the current value.
@@ -118,3 +130,8 @@ A dialog has one seal button for its main action and a quiet button to cancel.
 - A picture looks made by people: natural light, grain and small faults. It is not a glossy stock picture.
 - A picture keeps its own tones in both modes.
 - A 1 px frame in the line colour, corners of 13 px and a muted caption go with it.
+
+## Link (K-11)
+
+- A link has the text colour and an underline in the seal colour.
+- The underline is a mark, so the seal rule of [colour.md](colour.md) (C-3) holds.

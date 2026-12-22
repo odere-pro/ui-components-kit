@@ -1,0 +1,25 @@
+---
+description: "The index of the UX patterns and the rules for a pattern."
+tags: [readme, patterns]
+timestamp: 2026-12-21T21:00:00Z
+---
+
+# Patterns
+
+Bottom line: a pattern shows how to join components and layouts for one task of the user. Each pattern has a `## Do` list and a `## Don't` list. A pattern makes no look choice: the specs and `docs/design/` give each value.
+
+## Index
+
+| Pattern | Use it to | Specs it joins |
+|---|---|---|
+| [filter-a-table.md](filter-a-table.md) | Let the user show the rows of one value of a large table | FilterBar, DataTable, Badge |
+| [document-page.md](document-page.md) | Build a document, a guide or a settings page | DocLayout, Frame, Part, Section, Kicker, PartNav, Toc |
+| [agent-task-view.md](agent-task-view.md) | Let a person see the tasks of an agent and review each change once | TaskCard, AgentState, ReviewPanel, InlineDiff, ProgressLog, WorkSummary |
+
+## Rules for a pattern
+
+- The file name is the task of the user, in lower case with hyphens.
+- The pattern uses the terms of [the vocabulary](../standard/vocabulary.md) and links each spec it uses.
+- The pattern has exactly one heading `## Do` and one heading `## Don't`.
+- A choice that no rule gives is an open question of a spec. The pattern points to it and makes no choice.
+- The pattern never names the import source.

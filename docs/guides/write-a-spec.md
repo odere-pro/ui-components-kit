@@ -12,7 +12,7 @@ Bottom line: copy [the spec template](../../specs/_template.md) to a new file in
 
 1. Copy `specs/_template.md` to `specs/<ComponentName>.md`. The name is a term of [the vocabulary](../standard/vocabulary.md).
 2. Write the bottom line: the purpose of the component in one sentence.
-3. Fill the sections: purpose, anatomy, props, states, tokens, design rules and fixtures.
+3. Fill the sections: purpose, anatomy, props, states, tokens, design rules, fixtures and questions to the owner.
 4. List the token paths. The component style reads only `--ui-*` variables.
 5. In the design rules table, state how the component meets each rule of [the design standard](../standard/design-standard.md).
 6. Run `make vocab-check`. Fix each term that it flags with the term that the finding gives.

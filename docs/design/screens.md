@@ -37,6 +37,7 @@ Bottom line: an app screen has the navigation in 3 columns and the content in 10
 - Light and dark are equal. Each screen works in both modes.
 - The app follows the system setting. The user can change it.
 - A picture keeps its own tones in both modes.
+- The one-letter shortcut of `ModeSwitch` works only while `ModeSwitch` has focus (WCAG 2.1.4).
 
 ## The screen on a phone (S-5)
 

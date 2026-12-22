@@ -37,6 +37,7 @@ Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break 
 | K-8 | Dialog | [components.md](../../../../docs/design/components.md) | manual |
 | K-9 | Charts | [components.md](../../../../docs/design/components.md) | manual |
 | K-10 | Pictures | [components.md](../../../../docs/design/components.md) | manual |
+| K-11 | Link | [components.md](../../../../docs/design/components.md) | manual |
 | A-1 | Components | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | A-2 | Agent states | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | A-3 | AI text | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
@@ -278,6 +279,10 @@ Code computed each ratio with the formula of the Web Content Accessibility Guide
 | Dark: muted icon on B1 on the card | `#8F8F8F` on `#2E2E2E` | 4.20:1 | non-text 3:1 |
 | Dark: title on the brightest spot of the mesh | `#F5F5F5` on `#443228` | 11.12:1 | text 4.5:1 |
 | Dark: lead on the brightest spot of the mesh | `#8F8F8F` on `#443228` | 3.75:1 | large text 3:1 |
+| Light: chart context grey (45% ink) on page | `#8D8C8A` on `#F5F4F0` | 3.05:1 | non-text 3:1 |
+| Light: chart context grey (45% ink) on surface | `#888785` on `#ECEBE7` | 3.01:1 | non-text 3:1 |
+| Dark: chart context grey (45% text colour) on page | `#7B7B7B` on `#171717` | 4.24:1 | non-text 3:1 |
+| Dark: chart context grey (45% text colour) on card | `#7F7F7F` on `#1F1F1F` | 4.12:1 | non-text 3:1 |
 
 The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. It is decoration only, so it has no contrast need.
 
@@ -297,6 +302,9 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 |---|---|---|---|
 | Seal | The seal | Transparent | The most important action of the view. One for each view |
 | Quiet | Ink at 7% of its background: the quiet fill | Transparent | Every other action. A muted icon |
+
+- A separate prop turns on the seal look. The variants `plain` and `chip` stay as they are.
+- A chip that is turned on has an ink fill, as the checked box of K-4.
 
 | Part | Control | Large control | Note |
 |---|---|---|---|
@@ -327,6 +335,15 @@ Each change of state fades in 150 ms. A button never shrinks when you press it.
 | Mark to word | 5 px | 1 step in |
 | Text | 13 px, centred | |
 | Radius | 5 px | 1 step in |
+
+The text of a badge is ink. Only the square mark takes a state colour of [colour.md](../../../../docs/design/colour.md) (C-4).
+
+| Tone | Mark |
+|---|---|
+| pass | The colour of the state done |
+| fail | The colour of the state error |
+| warn | The colour of the state waiting for input |
+| neutral | No mark. The text is muted ink |
 
 ## K-4: Fields and controls
 
@@ -388,7 +405,7 @@ A dialog has one seal button for its main action and a quiet button to cancel.
 
 ## K-9: Charts
 
-- Bars and lines of context are grey ink: 22% of the text colour.
+- Bars and lines of context are grey ink: 45% of the text colour. The grey has 3.05:1 on the light page, 3.01:1 on the light surface, 4.24:1 on the dark page and 4.12:1 on the dark card. Each ratio is 3:1 or more.
 - The one value that matters uses the seal, with its number as a label.
 - The axis line uses the control colour. The guides use the line colour.
 - A line chart is a thin ink line with 1 px guides, and one dot in the seal colour on the current value.
@@ -399,6 +416,11 @@ A dialog has one seal button for its main action and a quiet button to cancel.
 - A picture looks made by people: natural light, grain and small faults. It is not a glossy stock picture.
 - A picture keeps its own tones in both modes.
 - A 1 px frame in the line colour, corners of 13 px and a muted caption go with it.
+
+## K-11: Link
+
+- A link has the text colour and an underline in the seal colour.
+- The underline is a mark, so the seal rule of [colour.md](../../../../docs/design/colour.md) (C-3) holds.
 
 ## A-1: Components
 
@@ -533,6 +555,7 @@ When the system asks for less motion, these rules apply:
 - Light and dark are equal. Each screen works in both modes.
 - The app follows the system setting. The user can change it.
 - A picture keeps its own tones in both modes.
+- The one-letter shortcut of `ModeSwitch` works only while `ModeSwitch` has focus (WCAG 2.1.4).
 
 ## S-5: The screen on a phone
 
