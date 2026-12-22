@@ -55,6 +55,13 @@ waiting for input,agent-state,An open state: the agent has stopped and a person 
 error,agent-state,A closed state: the agent has stopped because the task failed and it cannot go on alone. Also the result of a failed copy of a CopyButton,failed; crashed; broken
 done,agent-state,A closed state: the agent has finished the task and has no more work. Also the result of a good copy of a CopyButton,complete; finished; success
 errorLabel,anatomy,"The word in front of the text of a failed copy of a CopyButton, for example ""Error"" (K-5). A prop of a CopyButton",error prefix
+rowHeader,anatomy,"The prop of a Table that gives the index of the column whose cells name each row. Each of those cells is a `th` with `scope=""row""`. The default is 0",
+root,anatomy,"The outer element of a component, which holds its other parts",
+tile,anatomy,"One entry of StatTiles: a name, a value, a detail and a base",
+name,anatomy,The text that tells what a value of StatTiles measures,
+value,anatomy,"The large number of one tile of StatTiles, in the type role Figure",
+detail,anatomy,The text under a value of StatTiles that explains it,
+base,anatomy,"The text of a tile of StatTiles that puts the value in context: the value before, the goal or both",
 variant,variant,"A named look of one component, for example `plain` or `chip` of a Button",kind; flavour; type (for a look)
 plain,variant,The variant of a Button with no chip look,basic; flat
 chip,variant,"The variant of a Button with the small pressable look, used in a FilterBar",pill; tag; pill button

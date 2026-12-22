@@ -4,7 +4,7 @@ Bottom line: the Astro library of the design library. It sits on the top layer a
 
 ## Job
 
-Give the Astro components. A page imports `@odere-pro/css/theme.css` once, then each component from `@odere-pro/astro/<Name>.astro`. Each component imports its own style from `@odere-pro/css`.
+Give the Astro components. A page imports `@odere-pro/css/theme.css` once, then each component from `@odere-pro/astro/<Name>.astro`. The Frame imports the theme itself, so a page that uses it needs no theme import. Each component imports its own style from `@odere-pro/css`.
 
 ## Commands
 
@@ -26,6 +26,10 @@ The story tests need Chromium: `pnpm --filter @odere-pro/astro exec playwright i
 - `A11Y_MODE=light` or `dark` runs 1 mode. `A11Y_FAULT=1` adds a button with no name, `A11Y_FAULT=dark` adds low contrast in the dark mode only. Each must fail.
 - `src/test/motion.ts` reads a rule inside a media block (`mediaRuleOf`) and the play time of the animations of an element (`playSeconds`). The agent parts use it for reduced motion and the limit of 5 s (WCAG 2.2.2).
 - `src/test/computed.ts` reads a token and a computed style in a story. `src/test/StoryIcon.astro` puts an icon in a slot: the slot sanitiser of Storybook drops a plain SVG string.
+- `src/test/StoryText.astro` puts paragraphs in the slot of a layout. `src/test/layout.ts` gives the story text, the gap between 2 boxes and the reflow check at a width. `src/test/SectionPair.astro` renders 2 Sections for the cases of the Section spec. `src/test/StoryList.astro` puts a list in a side slot of the Frame.
+- A play check of a layout sets the width of the story root (`canvasElement`). The Frame is a size container, so its columns follow that width and not the 414 px viewport of the test browser.
+- A play check never follows a link to `#id`: the test page then leaves, and the browser connection closes.
+- A case of a spec that is not a core fixture, such as `empty` or `narrow`, is a story after the fixture stories. If the case needs other markup, such as 2 Sections, its story goes in `<Name>Cases.stories.ts`, with a helper of `src/test/` as its component.
 
 ## Files
 
@@ -38,7 +42,7 @@ The story tests need Chromium: `pnpm --filter @odere-pro/astro exec playwright i
 | `.storybook/` | `main.ts` (stories, add-ons, the Astro framework; telemetry is off), `preview.ts`, `modes.ts` and `storybook.lock` (Storybook writes it) |
 | `src/index.ts`, `src/index.test.ts` | The class name helper and its test |
 | `src/env.d.ts` | The types of Astro files for `tsc` |
-| `src/components/<Name>/` | One component: `<Name>.astro`, `<Name>.stories.ts`, `<Name>.test.ts` |
+| `src/components/<Name>/` | One component or one layout (Section, Part, Frame, DocLayout): `<Name>.astro`, `<Name>.stories.ts`, `<Name>.test.ts`. A page imports a layout as `@odere-pro/astro/<Name>.astro`, as a component |
 | `TODO.md` | The open items of the package |
 | `src/a11y-fault/` | The fault stories that prove the axe check fails |
 
@@ -54,6 +58,7 @@ Each batch copies this pattern. Button is the reference: `src/components/Button/
 6. A fixed icon of a part with no slot, such as the bot icon of AgentLabel, comes from `@odere-pro/icons` in the component, with `set:html`. `block-size: 1lh` in the style keeps it on the first line of a text that wraps.
 7. Add the export to the fixture app only if it is part of the contract of the package.
 8. A component with a behaviour renders its part with `hidden` and a `<script>` that binds the core behaviour. The behaviour removes `hidden` and binds each root once, so a story can bind first with a fake writer or a fake mode root.
+9. A story that needs other markup, such as the table of a FilterBar, uses a frame component in `src/test/`, for example `FilterBarTable.astro`. The package does not ship `src/test/`.
 
 A page with a ModeSwitch puts `<script is:inline set:html={mode.prePaint} />` in its `head`, so the stored mode is set before the first paint.
 

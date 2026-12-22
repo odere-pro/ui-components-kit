@@ -27,11 +27,11 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 | H1 | 68 | 78 | 500 | -0.02em | The title of a document, a guide or a settings page |
 | H2 | 42 | 48 | 500 | -0.02em | |
 | H3 | 26 | 30 | 500 | -0.015em | |
-| H4 | 16 | 26 | 500 | 0 | Also H5 and H6 |
+| H4 | 16 | 26 | 500 | 0 | Also H5 and H6. The title of a card |
 | Figure | 42 | 42 | 300 | -0.02em | Tabular figures |
 | Lead | 26 | 42 | 300 | 0 | The muted colour. Larger and lighter than the body |
 | Body | 16 | 26 | 400 | 0 | A line has 672 px or less |
-| Small | 13 | 21 | 400 | 0 | |
+| Small | 13 | 21 | 400 | 0 | Short status text, such as the word of a state or a badge, with no change of case. The small text of a card, such as its facts. A caption, in the muted colour |
 | Label | 13 | 21 | 500 | 0.08em | Uppercase |
 | Button | 16 | 26 | 450 | 0 | The label of each button |
 | Code | 13 | 26 | 400 | 0 | Fragment Mono |

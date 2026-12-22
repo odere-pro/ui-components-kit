@@ -58,6 +58,7 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 ## Borders (L-4)
 
 - Every border is 1 px. The focus ring is a 2 px outline with an offset of 2 px, so it does not move the layout.
+- A side slot of a frame touches the edge of the viewport. Its focus ring is inside its edge, from 2 px to 4 px in, so the viewport cannot cut it.
 - The border is inside the size. A button of 34 px is 34 px with its border. In CSS the padding is P − 1 px, so the space from the edge to the text is P.
 - Every control has a border. A filled control has a transparent border, so a filled control and an outline control have the same size and the same text position.
 - A component has a fill or a visible border, not both. A card has a fill and no border. A menu and a toast are the exception: a fill, a 1 px line and a soft shadow (K-4 of [components.md](components.md)). In print, a card has the line edge (C-8 of [colour.md](colour.md)).

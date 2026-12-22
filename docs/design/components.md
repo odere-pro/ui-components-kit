@@ -14,7 +14,7 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 
 | Kind | Fill | Border | Use |
 |---|---|---|---|
-| Seal | The seal | Transparent | The most important action of the page. One for each page |
+| Seal | The seal | Transparent | The most important action of the page. C-3 gives how many |
 | Quiet | Ink at 7% of its background: the quiet fill | Transparent | Every other action. A muted icon |
 
 - A separate prop turns on the seal look. The variants `plain` and `chip` stay as they are.
@@ -75,7 +75,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - An invalid field has the error edge, the error icon and the word "Invalid" in front of its help text.
 - A checked box is ink, not the seal.
 - A menu and a toast are cards with a 1 px line and a soft shadow.
-- An empty state has an icon, a title, a short text and one seal button.
+- An empty state has an icon, a title, a short text and one button. C-3 gives its look.
 
 ## Errors (K-5)
 
@@ -115,7 +115,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Radius | 21 px | 1 step in |
 | Width | 5 columns or less | The grid |
 
-A dialog has one seal button for its main action and a quiet button to cancel.
+A dialog has one seal button for its main action and a quiet button to cancel (C-3).
 
 ## Charts (K-9)
 

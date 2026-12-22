@@ -1,0 +1,27 @@
+---
+import '@odere-pro/css/components/progress-bar.css';
+import { partId, progress, progressBarProblems, type ProgressBarProps } from '@odere-pro/core';
+
+type Props = ProgressBarProps;
+
+const problems = progressBarProblems(Astro.props);
+if (problems.length > 0) throw new Error(`ProgressBar: ${problems.join('; ')}`);
+
+const { value, label, text, max = 100, template } = Astro.props;
+const scroll = template !== undefined;
+const shown = scroll ? 0 : progress.clampValue(value, max);
+const words = scroll ? progress.fillTemplate(template, 0) : text;
+const barId = partId('progress-bar', 'bar');
+---
+
+<div class="ui-progress-bar" data-ui-progress={scroll ? '' : undefined} data-text={template}>
+  <label for={barId}>{label}</label>
+  <progress id={barId} value={shown} max={max} aria-valuetext={words}></progress>
+  <span aria-hidden="true" data-ui-progress-text>{words}</span>
+</div>
+
+<script>
+  import { progress } from '@odere-pro/core';
+
+  progress.watchProgress(document, window);
+</script>

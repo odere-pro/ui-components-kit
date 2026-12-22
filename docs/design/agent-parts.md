@@ -44,7 +44,7 @@ The glow shows around the composer only, while an agent works. It stops when the
 |---|---|
 | Colours | The seal and the working blue `#5A82B3` |
 | Edge | A 1 px line around the composer. The 2 colours make one turn in 8 s, linear. The motion stops after 5 s. The line turns as one layer, so the motion stays smooth |
-| Halo | A blurred band of the 2 colours under the composer. Its opacity goes from 14% to 30% and back in 3 s, ease in and out. It does not turn |
+| Halo | A blurred band of the 2 colours under the composer. Its opacity goes from 14% to 30% and back in 3 s, ease in and out. It does not turn. It pulses for 5 s, then it stays still at 14% while the agent works |
 | Start and stop | It fades in and out in 450 ms, `cubic-bezier(.165, .84, .44, 1)` |
 | Text | The line "agent-2 is writing a reply" sits above the composer, with the light band of the working text |
 | Reduced motion | The edge and the halo stand still. The fade and the light band stop |

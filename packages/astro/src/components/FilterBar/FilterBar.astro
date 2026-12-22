@@ -1,0 +1,29 @@
+---
+import '@odere-pro/css/components/filter-bar.css';
+import { filterBarProblems, type FilterBarProps } from '@odere-pro/core';
+import Button from '../Button/Button.astro';
+
+type Props = FilterBarProps;
+
+const problems = filterBarProblems(Astro.props);
+if (problems.length > 0) throw new Error(`FilterBar: ${problems.join('; ')}`);
+
+const { table, label, count, filters } = Astro.props;
+---
+
+<div class="ui-filter-bar" data-ui-filter-bar data-table={table} data-count={count} hidden>
+  <div role="group" aria-label={label}>
+    {
+      filters.map((filter, i) => (
+        <Button label={filter.label} variant="chip" value={filter.value} pressed={i === 0} />
+      ))
+    }
+  </div>
+  <p role="status"></p>
+</div>
+
+<script>
+  import { filters } from '@odere-pro/core';
+
+  filters.bindFilterBars(document);
+</script>

@@ -1,0 +1,12 @@
+---
+import Section from '../components/Section/Section.astro';
+
+interface Props {
+  paragraphs: string[];
+}
+
+const { paragraphs } = Astro.props;
+---
+
+<Section id="install" title="Install">{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</Section>
+<Section id="run" title="Run">{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</Section>

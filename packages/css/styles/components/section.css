@@ -1,0 +1,40 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-section {
+    margin: 0;
+    padding: 0;
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+  }
+
+  .ui-section + .ui-section {
+    margin-block-start: var(--ui-space-8);
+  }
+
+  .ui-section > :is(h2, h3) {
+    margin-block: 0 var(--ui-space-5);
+    color: var(--ui-color-text);
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-section > h2 {
+    font-size: var(--ui-type-h2-size);
+    font-weight: var(--ui-type-h2-weight);
+    line-height: var(--ui-type-h2-line-height);
+    letter-spacing: var(--ui-type-h2-letter-spacing);
+  }
+
+  .ui-section > h3 {
+    font-size: var(--ui-type-h3-size);
+    font-weight: var(--ui-type-h3-weight);
+    line-height: var(--ui-type-h3-line-height);
+    letter-spacing: var(--ui-type-h3-letter-spacing);
+  }
+
+  .ui-section > :is(p, ul, ol, blockquote, dl) {
+    max-inline-size: var(--ui-width-measure);
+  }
+}

@@ -1,0 +1,14 @@
+---
+import '@odere-pro/css/components/section.css';
+import { sectionProblems, type SectionProps } from '@odere-pro/core';
+
+type Props = SectionProps;
+
+const problems = sectionProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Section: ${problems.join('; ')}`);
+
+const { id, title, level = 2 } = Astro.props;
+const Title = level === 3 ? 'h3' : 'h2';
+---
+
+<section class="ui-section" id={id} data-section><Title>{title}</Title><slot /></section>

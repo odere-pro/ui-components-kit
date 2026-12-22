@@ -48,6 +48,7 @@ Bottom line: this table is the contract for the other packages. A test checks th
 | `height.control` | 34 px. Button, field, select. L-3 |
 | `height.large` | 55 px. Touch button, list row. L-3 |
 | `border.width` | 1 px. Each border. L-4 |
+| `width.measure` | 672 px. The largest width of a line of body text. L-2, T-2 |
 | `focus.width` | 2 px. The outline of the focus ring. L-4 |
 | `focus.offset` | 2 px. The offset of the focus ring. L-4 |
 | `duration.hover` | 150 ms. The hover fade. M-3 |

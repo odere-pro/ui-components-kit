@@ -31,7 +31,7 @@ Bottom line: an app screen has the navigation in 3 columns and the content in 10
 ## What the screen does not have (S-3)
 
 - No glass: no panel blurs the content behind it.
-- No bento tiles: no grid of tiles in mixed sizes. `StatTiles` sit in one row.
+- No bento tiles: no grid of tiles in mixed sizes.
 - No coloured rows: a row with an error shows its icon and its word.
 
 ## Modes (S-4)
@@ -51,6 +51,7 @@ Bottom line: an app screen has the navigation in 3 columns and the content in 10
 |---|---|
 | Navigation | A top bar of 55 px |
 | Page title | 42 px in weight 300 |
-| Figures | 2 columns |
+| Document title | The H1 of a document takes the size and the line height of H2: 42 px on 48 px |
+| `StatTiles` | 2 even columns |
 | Chat and change | The chat sits above the change |
 | Rows | 55 px |

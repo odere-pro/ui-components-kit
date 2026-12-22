@@ -1,0 +1,107 @@
+import { table } from '@odere-pro/core';
+import { expect, userEvent } from 'storybook/test';
+import Table from './Table.astro';
+import { firstOf, ruleOf, tokenRgb } from '../../test/computed.ts';
+
+type Play = { canvasElement: HTMLElement };
+
+const fixtures = table.fixtures;
+const box = (root: HTMLElement) => firstOf<HTMLDivElement>(root, '.ui-table');
+const heightOf = (element: Element) => element.getBoundingClientRect().height;
+
+const look = async ({ canvasElement }: Play) => {
+  const caption = firstOf<HTMLElement>(canvasElement, 'caption');
+  const head = firstOf<HTMLElement>(canvasElement, 'thead tr');
+  const header = getComputedStyle(firstOf(canvasElement, 'th'));
+  const cell = getComputedStyle(firstOf(canvasElement, 'tbody th'));
+  const captionStyle = getComputedStyle(caption);
+  await expect(captionStyle.fontSize).toBe('13px');
+  await expect(captionStyle.lineHeight).toBe('21px');
+  await expect(captionStyle.color).toBe(tokenRgb('--ui-color-muted'));
+  await expect(captionStyle.paddingBottom).toBe('8px');
+  await expect(head.getBoundingClientRect().top).toBe(caption.getBoundingClientRect().bottom);
+  await expect(heightOf(caption)).toBe(29);
+  await expect(header.fontSize).toBe('13px');
+  await expect(header.fontWeight).toBe('500');
+  await expect(header.textTransform).toBe('uppercase');
+  await expect(header.color).toBe(tokenRgb('--ui-color-muted'));
+  await expect(header.paddingBottom).toBe('8px');
+  await expect(header.borderBottomWidth).toBe('1px');
+  await expect(header.borderBottomColor).toBe(tokenRgb('--ui-color-line'));
+  await expect(heightOf(head)).toBe(30);
+  await expect(cell.fontSize).toBe('16px');
+  await expect(cell.lineHeight).toBe('26px');
+  await expect(cell.color).toBe(tokenRgb('--ui-color-text'));
+  await expect(cell.fontVariantNumeric).toBe('tabular-nums');
+  await expect(cell.borderBottomColor).toBe(tokenRgb('--ui-color-line'));
+  await expect(cell.fontWeight).toBe('400');
+  await expect(cell.textAlign).toBe('start');
+  await expect(cell.paddingLeft).toBe('0px');
+  await expect(getComputedStyle(firstOf(canvasElement, 'tbody th + td')).paddingLeft).toBe('21px');
+  await expect(getComputedStyle(firstOf(canvasElement, 'thead th + th')).paddingLeft).toBe('21px');
+  await expect(firstOf(canvasElement, 'tbody th')).toHaveAttribute('scope', 'row');
+  await expect(getComputedStyle(box(canvasElement)).borderTopLeftRadius).toBe('0px');
+};
+
+export default {
+  title: 'Components/Table',
+  component: Table,
+};
+
+export const Default = {
+  args: fixtures.default,
+  play: async (play: Play) => {
+    await look(play);
+    const { canvasElement } = play;
+    await expect(heightOf(firstOf(canvasElement, 'tbody tr'))).toBe(55);
+    await expect(ruleOf('.ui-table').overflowX).toBe('auto');
+    await expect(getComputedStyle(firstOf(canvasElement, 'th[data-num]')).textAlign).toBe('end');
+    await expect(getComputedStyle(firstOf(canvasElement, 'td[data-num]')).textAlign).toBe('end');
+    await expect(box(canvasElement)).toHaveAccessibleName('Orders of each day');
+    await expect(firstOf(canvasElement, 'table')).toHaveAccessibleName('Orders of each day');
+    await userEvent.tab();
+    await expect(box(canvasElement)).toHaveFocus();
+    const ring = getComputedStyle(box(canvasElement));
+    await expect(ring.outlineStyle).toBe('solid');
+    await expect(ring.outlineWidth).toBe('2px');
+    await expect(ring.outlineOffset).toBe('2px');
+    await expect(ring.outlineColor).toBe(tokenRgb('--ui-color-focus'));
+  },
+};
+
+export const Long = {
+  args: fixtures.long,
+  play: async (play: Play) => {
+    await look(play);
+    const { canvasElement } = play;
+    canvasElement.style.inlineSize = '320px';
+    await expect(box(canvasElement).getBoundingClientRect().width).toBeLessThanOrEqual(320);
+    const rows = [...canvasElement.querySelectorAll('tbody tr')];
+    for (const row of rows) await expect(heightOf(row)).toBeGreaterThanOrEqual(55);
+    await expect(heightOf(rows[0] ?? canvasElement)).toBeGreaterThan(55);
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
+  },
+};
+
+export const Wide = {
+  args: {
+    caption: 'Codes of each order',
+    head: ['Order', 'First code', 'Second code', 'Third code'],
+    rows: [['order-1', 'A1B2C3D4E5F6G7H8', 'I9J8K7L6M5N4O3P2', 'Q1R2S3T4U5V6W7X8']],
+  },
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '320px';
+    const scroll = box(canvasElement);
+    await expect(scroll.getBoundingClientRect().width).toBeLessThanOrEqual(320);
+    await expect(scroll.scrollWidth).toBeGreaterThan(scroll.clientWidth);
+    await expect(getComputedStyle(scroll).overflowX).toBe('auto');
+    await expect(getComputedStyle(scroll).scrollbarWidth).toBe('thin');
+    await expect(getComputedStyle(scroll).scrollbarGutter).toBe('auto');
+    await expect(ruleOf('.ui-table:hover').scrollbarColor).toBe(
+      'var(--ui-color-subtle) transparent',
+    );
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
+    await userEvent.tab();
+    await expect(scroll).toHaveFocus();
+  },
+};

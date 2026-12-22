@@ -1,0 +1,30 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-3);
+    margin: 0;
+  }
+
+  .ui-filter-bar[hidden] {
+    display: none;
+  }
+
+  .ui-filter-bar > [role='group'] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ui-space-3);
+  }
+
+  .ui-filter-bar > [role='status'] {
+    margin: 0;
+    color: var(--ui-color-muted);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+  }
+}

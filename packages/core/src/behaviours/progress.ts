@@ -4,13 +4,27 @@ export function percentRead(y: number, height: number, view: number): number {
   return Math.max(0, Math.min(100, Math.round((100 * y) / room)));
 }
 
+export function clampValue(value: number, max: number): number {
+  if (!(max > 0)) throw new RangeError(`max: ${max} is not above 0`);
+  if (Number.isNaN(value)) throw new RangeError('value: NaN is not a number');
+  return Math.min(max, Math.max(0, value));
+}
+
+export function fillTemplate(template: string, percent: number): string {
+  return template.replace('{percent}', String(percent));
+}
+
 export function bindProgress(box: HTMLElement): (percent: number) => void {
   const bar = box.querySelector('progress');
   const out = box.querySelector('[data-ui-progress-text]');
-  const text = box.dataset.text ?? '{percent}';
+  const template = box.dataset.text ?? '{percent}';
   return (percent) => {
-    if (bar) bar.value = (percent * bar.max) / 100;
-    if (out) out.textContent = text.replace('{percent}', String(percent));
+    const text = fillTemplate(template, percent);
+    if (bar) {
+      bar.value = clampValue((percent * bar.max) / 100, bar.max);
+      bar.setAttribute('aria-valuetext', text);
+    }
+    if (out) out.textContent = text;
   };
 }
 

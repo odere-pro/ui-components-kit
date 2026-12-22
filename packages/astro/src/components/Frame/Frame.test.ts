@@ -1,0 +1,88 @@
+import { describe, expect, it } from 'vitest';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { frame } from '@odere-pro/core';
+import Frame from './Frame.astro';
+import * as stories from './Frame.stories.ts';
+
+const slots = {
+  left: '<ul><li>Start</li></ul>',
+  default: '<p>The first paragraph of the page.</p>',
+  right: '<ul><li>Overview</li></ul>',
+};
+
+const render = async (props: object | undefined, filled: Record<string, string> = slots) => {
+  const container = await AstroContainer.create();
+  const html = await container.renderToString(Frame, { props: { ...props }, slots: filled });
+  return { html, tags: html.match(/<(aside|main|a)\b[^>]*>/g) ?? [] };
+};
+
+describe('W23-2 Frame renders the 3 slots in native landmarks', () => {
+  it('writes the left aside, the main and the right aside, in that order', async () => {
+    const { html } = await render(frame.fixtures.default);
+    expect(html).toMatch(
+      /<div class="ui-frame">\s*<aside[^>]*>\s*<ul><li>Start<\/li><\/ul>\s*<\/aside>\s*<main[^>]*>\s*<p>The first paragraph of the page\.<\/p>\s*<\/main>\s*<aside[^>]*>\s*<ul><li>Overview<\/li><\/ul>\s*<\/aside>/,
+    );
+  });
+
+  it('names each aside from its label prop, and lets the keyboard reach it', async () => {
+    const { tags } = await render(frame.fixtures.long);
+    const [left, , right] = tags;
+    expect(left).toContain('aria-label="All the pages of the full site"');
+    expect(right).toContain('aria-label="All the sections on this page"');
+    for (const aside of [left, right]) expect(aside).toContain('tabindex="0"');
+    expect(left).toContain('data-slot="left"');
+    expect(right).toContain('data-slot="right"');
+  });
+
+  it('writes one main, with no role and no label of its own', async () => {
+    const { html, tags } = await render(frame.fixtures.default);
+    expect(html.match(/<main\b/g)).toHaveLength(1);
+    expect(tags[1]).not.toMatch(/\srole=|aria-label/);
+  });
+
+  it('writes both asides also when the side slots are empty', async () => {
+    const { html } = await render(frame.fixtures.default, { default: '<p>Text.</p>' });
+    expect(html.match(/<aside\b/g)).toHaveLength(2);
+  });
+
+  it('writes no skip link without skipLabel', async () => {
+    const { html } = await render(frame.fixtures.default);
+    expect(html).not.toMatch(/<a\b/);
+  });
+
+  it('writes the skip link to the main slot first, when skipLabel has a value', async () => {
+    const { html, tags } = await render(frame.fixtures.skipLink);
+    expect(tags[0]).toMatch(/^<a\b[^>]*href="#main"/);
+    expect(html).toContain('>Skip to the content</a>');
+    expect(tags.find((tag) => tag.startsWith('<main'))).toContain('id="main"');
+  });
+
+  it('writes no style attribute and no inline handler', async () => {
+    for (const fixture of Object.values(frame.fixtures)) {
+      const { html } = await render(fixture);
+      expect(html).not.toMatch(/\sstyle=|\son\w+=/);
+    }
+  });
+
+  it('refuses an empty name of a side slot and an empty skip text', async () => {
+    await expect(render({ leftLabel: '', rightLabel: 'On this page' })).rejects.toThrow(
+      /left slot has no name/,
+    );
+    await expect(render({ ...frame.fixtures.default, skipLabel: ' ' })).rejects.toThrow(
+      /skip link has no text/,
+    );
+  });
+});
+
+describe('W23-2 the Frame stories come from the core fixtures', () => {
+  it('has one story for each fixture, with the fixture in its args', () => {
+    const named = stories as unknown as Record<string, { args?: Record<string, unknown> }>;
+    for (const [name, fixture] of Object.entries(frame.fixtures)) {
+      const story = named[name.charAt(0).toUpperCase() + name.slice(1)];
+      expect(story?.args, name).toMatchObject(fixture);
+      expect(Object.keys(story?.args ?? {}).sort(), name).toEqual(
+        [...Object.keys(fixture), 'slots'].sort(),
+      );
+    }
+  });
+});

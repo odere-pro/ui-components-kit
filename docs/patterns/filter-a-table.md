@@ -6,7 +6,7 @@ timestamp: 2026-12-21T21:00:00Z
 
 # Pattern: filter a table
 
-Bottom line: put a [FilterBar](../../specs/FilterBar.md) above a DataTable, and set the `target` of the FilterBar to the `id` of the DataTable. The user then shows the rows of one value with one press.
+Bottom line: put a [FilterBar](../../specs/FilterBar.md) above a DataTable, and set the prop `table` of the FilterBar to the `id` of the DataTable. The user then shows the rows of one value with one press.
 
 ## When to use it
 
@@ -19,7 +19,7 @@ Bottom line: put a [FilterBar](../../specs/FilterBar.md) above a DataTable, and 
 | Part | Job |
 |---|---|
 | DataTable | Shows the rows. The `id` prop names the table. `tagColumns` names the columns that give the filter values |
-| [FilterBar](../../specs/FilterBar.md) | Shows one chip for each value. The `target` prop holds the `id` of the table |
+| [FilterBar](../../specs/FilterBar.md) | Shows one chip for each value. The `table` prop holds the `id` of the table |
 | [Badge](../../specs/Badge.md) | Shows a result word in a cell, with the `badges` prop of the DataTable |
 
 ## How it works
@@ -40,7 +40,7 @@ Bottom line: put a [FilterBar](../../specs/FilterBar.md) above a DataTable, and 
 
 ## Don't
 
-- Don't give two tables the same `id`. The `target` prop then finds the wrong table.
+- Don't give two tables the same `id`. The `table` prop then finds the wrong table.
 - Don't add a second control that filters the same table. One FilterBar is enough.
 - Don't colour a whole row for a result. The Badge word carries it (S-3, K-5).
 - Don't build the table in a script. The text and the data must show with no JavaScript.

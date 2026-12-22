@@ -141,3 +141,11 @@ test('DS-6 an inline Link has a block padding that makes its box the line height
     /\.ui-link \{\s*padding-block: calc\(\(var\(--ui-type-body-line-height\) - var\(--ui-type-body-size\)\) \/ 2\);/,
   );
 });
+
+test('W22-1 a Table shows each column in print, with no scroll box', () => {
+  const css = text(join(styles, 'components', 'table.css'));
+  assert.match(
+    css.slice(css.indexOf('@media print')),
+    /^@media print \{\s*\.ui-table \{\s*overflow: visible;\s*\}/,
+  );
+});

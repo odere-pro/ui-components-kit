@@ -660,6 +660,20 @@ The decision sheet of the specs gave a recommended option for some questions. Th
 
 - K-9 of [components.md](../design/components.md) and L-3 of [layout.md](../design/layout.md) have the rules. [specs/README.md](../../specs/README.md) has the library rules. `docs/standard/vocabulary.csv` has the term `measured`.
 
+### Owner verdict on the shared looks of the spec decision sheet (2026-12-22)
+
+The decision sheet of the specs asked for the type roles and the colours of text with no rule. The owner chose the options below. The IDs are the IDs of the sheet.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| TY-1 A: Small, weight 400, no letter spacing, with no change of case, for short status text | like | No words: the owner chose this option, in the coordinator session on 2026-12-22 |
+| TY-2 A: H4 for the title of a card | like | No words: the owner chose this option, in the coordinator session on 2026-12-22 |
+| TY-4a A and TY-4b A: a caption in Small and `color.muted`. A table caption is above the table, 8 px from the header row | like | No words: the owner chose this option, in the coordinator session on 2026-12-22 |
+
+- T-2 of [type.md](../design/type.md) has the rule.
+- The rejected options are under "Avoid" in [type.md](type.md).
+- TY-3b, TY-4c, TY-4d and TY-5a change one spec each, not a rule.
+
 ### Owner verdict on the questions of the wave 2 controls (2026-12-22)
 
 The build session of the controls showed the open questions of the Badge, the Link, the Kicker, the Lead, VisuallyHidden, the CopyButton and the ModeSwitch, with one recommended pick each.
@@ -802,3 +816,43 @@ The design audit found that 16 ÷ 13 = 1.23, not 1.618.
 | Name 13 px as the one small step below 16 px. No size changes | like | "Name 13 px as exception" |
 
 - The rule text of T-2 says it as "13 px is the one step that is not golden". The T-2 note also names Figure and Lead with their line heights. This follows the verdict "Table wins" of 2026-12-22.
+
+### Owner verdicts on the principles that the library does not follow (2026-12-22)
+
+Some principle examples now say the opposite of their principle, because a design rule chose another value.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Keep the text of the principle, and mark it "Rejected" with the ID of the rule that says why | like | "Mark rejected" |
+| Write the principle again in the words of the rule | not picked | — |
+
+- The folder rule is in [principles/README.md](../design/principles/README.md).
+
+### Owner verdicts on the last design audit questions (2026-12-22)
+
+The design audit found places where 2 rules disagreed, or where a rule broke WCAG 2.2.2.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Keep "few heading levels". Mark "small steps" rejected in part, with T-2 | like | No words: the owner answered in the coordinator session on 2026-12-22 |
+| One seal button for each page, plus one in an open dialog. The dialog is a surface of its own | like | No words: the owner answered in the coordinator session on 2026-12-22 |
+| An empty state uses a quiet button when the page has a seal button | like | No words: the owner answered in the coordinator session on 2026-12-22 |
+| `StatTiles` sit in one row on a wide screen and in 2 even columns at 390 px. S-3 forbids only a grid of mixed sizes | like | No words: the owner answered in the coordinator session on 2026-12-22 |
+| The halo of the agent glow pulses for 5 s, then stays still while the agent works | like | No words: the owner answered in the coordinator session on 2026-12-22 |
+| The send button of the composer in the guide is a quiet button (K-1) | like | No words: the owner answered in the coordinator session on 2026-12-22 |
+
+- [principles/type-and-space.md](../design/principles/type-and-space.md), C-3 of [colour.md](../design/colour.md), K-4 and K-8 of [components.md](../design/components.md), S-3 and S-5 of [screens.md](../design/screens.md), A-4 of [agent-parts.md](../design/agent-parts.md) and M-3 of [icons-and-motion.md](../design/icons-and-motion.md) have the rules.
+- The quiet send button applies to the design system guide only. No rule changed for it.
+
+### Owner verdict on the questions of the wave 2 layouts (2026-12-22)
+
+The specs of the Section, the Part, the Frame and the DocLayout had open questions, each with a recommended option. The owner took the recommended option of each question.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The focus ring of a side slot sits inside its edge, from 2 px to 4 px in | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
+| The frame keeps 4 px of clear space between each side slot and the viewport | not picked | — |
+| The H1 of a document takes 42 px, the H2 size, on a phone | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
+| The H1 of a document keeps 68 px on a phone | not picked | — |
+
+- L-4 of [layout.md](../design/layout.md) and S-5 of [screens.md](../design/screens.md) have the rules.

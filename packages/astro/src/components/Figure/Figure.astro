@@ -1,0 +1,17 @@
+---
+import '@odere-pro/css/components/figure.css';
+import { figureProblems, partId, type FigureProps } from '@odere-pro/core';
+
+type Props = FigureProps;
+
+const problems = figureProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Figure: ${problems.join('; ')}`);
+
+const { src, alt, caption } = Astro.props;
+const captionId = caption === undefined ? undefined : partId('figure', 'caption');
+---
+
+<figure class="ui-figure" aria-labelledby={captionId}>
+  {src === undefined ? <slot /> : <img src={src} alt={alt} />}
+  {caption !== undefined && <figcaption id={captionId}>{caption}</figcaption>}
+</figure>

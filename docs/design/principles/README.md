@@ -42,6 +42,7 @@ Each principle has a summary in our own words, one source and one example in a c
 - Give one example of the principle in a component of this library.
 - A component name in an example is a proposal. The component list of the standard is the authority.
 - A principle does not choose a colour, a font or a scale. The other sections of [the design system](../README.md) hold those values.
+- A principle that the library does not follow keeps its text. Its example starts with "Rejected" and the ID of the rule that says why. "Rejected in part" names the part.
 - An example shows how a principle can apply. If an example gives another value than a section of the design system, the section is correct. For example, the space steps are Fibonacci numbers, not an 8 px base.
 
 ## What the research could not verify

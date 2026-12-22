@@ -35,3 +35,10 @@ export const statTiles = defineContract({
 });
 
 export type StatTilesProps = PropsOf<typeof statTiles>;
+
+export const statTilesProblems = (props: StatTilesProps): string[] =>
+  props.tiles.flatMap((tile, index) =>
+    (['name', 'value', 'detail', 'base'] as const)
+      .filter((field) => tile[field].trim() === '')
+      .map((field) => `tile ${index + 1}: the ${field} is empty`),
+  );
