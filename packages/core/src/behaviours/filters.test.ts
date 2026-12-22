@@ -8,9 +8,14 @@ import {
   shows,
 } from './filters.ts';
 
-function table(id: string, values: readonly string[]) {
+function table(id: string, values: readonly string[], caption?: string) {
   const node = document.createElement('table');
   node.id = id;
+  if (caption !== undefined) {
+    const title = document.createElement('caption');
+    title.textContent = caption;
+    node.append(title);
+  }
   const head = document.createElement('thead');
   head.append(document.createElement('tr'));
   const body = document.createElement('tbody');
@@ -64,6 +69,9 @@ describe('C-1 filters', () => {
     expect(shows('a b', 'c')).toBe(false);
     expect(shows('', 'c')).toBe(false);
     expect(countText('{shown} of {total}', 2, 5)).toBe('2 of 5');
+    expect(countText('{shown} of {total} rows in {caption}', 2, 5, 'Each order')).toBe(
+      '2 of 5 rows in Each order',
+    );
   });
 
   it('shows all rows first and marks the first chip as pressed', () => {
@@ -203,6 +211,48 @@ describe('C-1 bindFilterBar finds its table by its id and shows the FilterBar', 
     stop();
     expect(buttons.map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false']);
     expect(status.textContent).toBe('');
+  });
+
+  it('W23-1 names the caption of its table in the count, so 2 FilterBars read differently', () => {
+    const first = filterBar('orders');
+    const second = filterBar('others');
+    for (const bar of [first, second])
+      bar.root.dataset.count = '{shown} of {total} rows in {caption}';
+    document.body.append(
+      first.root,
+      table('orders', ['Pass', 'Fail'], '  Each order  '),
+      second.root,
+      table('others', ['Fail'], 'Each refund'),
+    );
+    bindFilterBars(document);
+    expect(first.status.textContent).toBe('2 of 2 rows in Each order');
+    expect(second.status.textContent).toBe('1 of 1 rows in Each refund');
+    first.buttons[2]?.click();
+    expect(first.status.textContent).toBe('1 of 2 rows in Each order');
+  });
+
+  it('W23-1 names a table with no caption by its aria-label, else by its id', () => {
+    const labelled = filterBar('orders');
+    const bare = filterBar('refunds');
+    for (const bar of [labelled, bare])
+      bar.root.dataset.count = '{shown} of {total} rows in {caption}';
+    const orders = table('orders', ['Pass']);
+    orders.setAttribute('aria-label', 'Orders');
+    document.body.append(labelled.root, orders, bare.root, table('refunds', ['Fail']));
+    bindFilterBars(document);
+    expect(labelled.status.textContent).toBe('1 of 1 rows in Orders');
+    expect(bare.status.textContent).toBe('1 of 1 rows in refunds');
+  });
+
+  it('W23-1 reads the caption again at each press, and keeps a $ in it as text', () => {
+    const { root, buttons, status } = filterBar('orders');
+    root.dataset.count = '{shown} of {total} rows in {caption}';
+    const orders = table('orders', ['Pass', 'Fail'], 'Orders');
+    document.body.append(root, orders);
+    bindFilterBar(root);
+    orders.caption!.textContent = "Orders in $& and $'";
+    buttons[2]?.click();
+    expect(status.textContent).toBe("1 of 2 rows in Orders in $& and $'");
   });
 
   it('binds each FilterBar of a page', () => {

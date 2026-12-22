@@ -1,0 +1,33 @@
+---
+import '@odere-pro/css/components/part-nav.css';
+import { partNavProblems, type PartNavProps } from '@odere-pro/core';
+import Link from '../Link/Link.astro';
+
+type Props = PartNavProps;
+
+const problems = partNavProblems(Astro.props);
+if (problems.length > 0) throw new Error(`PartNav: ${problems.join('; ')}`);
+
+const { label, parts } = Astro.props;
+---
+
+<nav class="ui-part-nav" aria-label={label}>
+  <ol role="list">
+    {
+      parts.map((part) => (
+        <li data-part-link={part.number}>
+          <span aria-hidden="true">{part.number}</span>
+          <span>
+            <Link href={`#${part.id}`} label={part.label} />
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script>
+  import { scrollspy } from '@odere-pro/core';
+
+  scrollspy.bindPageScrollspy(window);
+</script>

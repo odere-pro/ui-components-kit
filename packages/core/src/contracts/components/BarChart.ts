@@ -69,3 +69,22 @@ export const barChart = defineContract({
 });
 
 export type BarChartProps = PropsOf<typeof barChart>;
+
+const negative = (name: string, value: number): string[] =>
+  value < 0 ? [`${name}: the value is negative`] : [];
+
+const empty = (name: string, text: string): string[] =>
+  text.trim() === '' ? [`${name}: the ${name.split('.').pop() ?? name} is empty`] : [];
+
+export const barChartProblems = (props: BarChartProps): string[] => {
+  if (props.steps.length === 0) return ['steps: the chart has no step'];
+  return [
+    ...empty('title', props.title),
+    ...negative('target', props.target),
+    ...negative('measured', props.measured),
+    ...props.steps.flatMap((step, i) => [
+      ...empty(`steps[${i}].label`, step.label),
+      ...negative(`steps[${i}].value`, step.value),
+    ]),
+  ];
+};

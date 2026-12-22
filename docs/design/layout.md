@@ -14,15 +14,15 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 
 | Token | Value (px) | Use |
 |---|---|---|
-| `space-1` | 3 | Hairline gaps, rarely used |
-| `space-2` | 5 | The gap and the radius of a badge, a field to its help text |
-| `space-3` | 8 | The padding of a badge, the gap and the radius of a control, a label to its field |
-| `space-4` | 13 | The padding of a control, the gap inside a card, a large radius |
-| `space-5` | 21 | The padding of a card, the gap of a dialog, the column gutter |
-| `space-6` | 34 | The padding of a dialog, the height of a control |
-| `space-7` | 55 | Between groups, the page margin, the height of a large control |
-| `space-8` | 89 | Between sections |
-| `space-9` | 144 | Above the page title |
+| `space.1` | 3 | Hairline gaps, rarely used |
+| `space.2` | 5 | The gap and the radius of a badge, a field to its help text |
+| `space.3` | 8 | The padding of a badge, the gap and the radius of a control, a label to its field |
+| `space.4` | 13 | The padding of a control, the gap inside a card, a large radius |
+| `space.5` | 21 | The padding of a card, the gap of a dialog, the column gutter |
+| `space.6` | 34 | The padding of a dialog, the height of a control |
+| `space.7` | 55 | Between groups, the page margin, the height of a large control |
+| `space.8` | 89 | Between sections |
+| `space.9` | 144 | Above the page title |
 
 - On a page, a label sits 8 px above its heading, and a heading sits 21 px above its text. In a card or a dialog, K-6 and K-8 of [components.md](components.md) give the space.
 
@@ -41,7 +41,7 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 
 | Component | Height (px) | Padding P (px) | 1 step in (px) | 2 steps in (px) | Radius (px) | Text (px) |
 |---|---|---|---|---|---|---|
-| Small control: badge, tag | 21 | 8 | 5 | | 5 | 13 |
+| Small label, for display only | 21 | 8 | 5 | | 5 | 13 |
 | Control: button, field, select | 34 | 13 | 8 | 5 | 8 | 16 |
 | Large control: touch button, list row | 55 | 21 | 13 | 8 | 13 | 16 |
 | Card, popover | content | 21 | 13 | 8 | 13 | |

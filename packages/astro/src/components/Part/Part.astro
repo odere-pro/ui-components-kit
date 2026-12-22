@@ -1,0 +1,23 @@
+---
+import '@odere-pro/css/components/part.css';
+import { partProblems, type PartProps } from '@odere-pro/core';
+import Kicker from '../Kicker/Kicker.astro';
+import Lead from '../Lead/Lead.astro';
+
+type Props = PartProps;
+
+const problems = partProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Part: ${problems.join('; ')}`);
+
+const { id, number, kicker, title, lead, level = 1 } = Astro.props;
+const Title = level === 2 ? 'h2' : 'h1';
+---
+
+<section class="ui-part" id={id} data-part={number}>
+  <header>
+    {kicker.trim() !== '' && <Kicker text={kicker} />}
+    <Title>{title}</Title>
+    {lead !== undefined && lead.trim() !== '' && <Lead text={lead} />}
+  </header>
+  <slot />
+</section>

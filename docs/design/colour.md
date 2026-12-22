@@ -44,7 +44,7 @@ Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, line 14% and su
 
 - The seal is a fill, the focus ring or one mark. The library has no seal text.
 - The underline of a Link is a seal mark (K-11).
-- One seal button for each page, for its most important action. An open dialog can have one more seal button. An empty state uses a quiet button when the page has a seal button. The seal also marks the one value that matters in a chart or a row of figures.
+- One seal button for each page, for its most important action. An open dialog can have one more seal button. An empty state uses a quiet button when the page has a seal button. The seal also marks the one value that matters in a chart.
 - The seal has one hue in both modes: 45° in the Oklch colour space, which measures hue as the eye sees it. Light mode and print use a deeper step, so a white label passes.
 - The error colour `#AB544D` has a hue of 26°. The seal is 19° away from it, so the seal does not look like an error.
 
@@ -130,6 +130,18 @@ Code computed each ratio with the formula of the Web Content Accessibility Guide
 | Dark: series 5 (sand) on surface | `#DDCC77` on `#1F1F1F` | 10.19:1 | non-text 3:1 |
 | Dark: series 6 (rose) on page | `#CC6677` on `#171717` | 4.90:1 | non-text 3:1 |
 | Dark: series 6 (rose) on surface | `#CC6677` on `#1F1F1F` | 4.50:1 | non-text 3:1 |
+| Light: series 1 (indigo) on side | `#332288` on `#ECEBE7` | 10.20:1 | non-text 3:1 |
+| Light: series 2 (cyan) on side | `#4C8FAF` on `#ECEBE7` | 3.01:1 | non-text 3:1 |
+| Light: series 3 (teal) on side | `#2C9686` on `#ECEBE7` | 3.03:1 | non-text 3:1 |
+| Light: series 4 (green) on side | `#117733` on `#ECEBE7` | 4.74:1 | non-text 3:1 |
+| Light: series 5 (sand) on side | `#988730` on `#ECEBE7` | 3.01:1 | non-text 3:1 |
+| Light: series 6 (rose) on side | `#CC6677` on `#ECEBE7` | 3.07:1 | non-text 3:1 |
+| Dark: series 1 (indigo) on side | `#615CC5` on `#111111` | 3.46:1 | non-text 3:1 |
+| Dark: series 2 (cyan) on side | `#88CCEE` on `#111111` | 10.72:1 | non-text 3:1 |
+| Dark: series 3 (teal) on side | `#44AA99` on `#111111` | 6.70:1 | non-text 3:1 |
+| Dark: series 4 (green) on side | `#167A36` on `#111111` | 3.48:1 | non-text 3:1 |
+| Dark: series 5 (sand) on side | `#DDCC77` on `#111111` | 11.67:1 | non-text 3:1 |
+| Dark: series 6 (rose) on side | `#CC6677` on `#111111` | 5.16:1 | non-text 3:1 |
 | Print: text on paper | `#0D0D0D` on `#FFFFFF` | 19.44:1 | text 4.5:1 |
 | Print: muted on paper | `#5C5C5A` on `#FFFFFF` | 6.70:1 | text 4.5:1 |
 | Print: white on seal | `#FFFFFF` on `#BD4D00` | 4.97:1 | text 4.5:1 |
@@ -146,16 +158,16 @@ The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. In pri
 - On the mesh, small text uses the text colour, not the muted colour. The muted lead passes only as large text: 24 px or more.
 - The subtle grey is for the control edge and icons, not for text.
 - The fill of B1 is ink at 7% on its background, so it works on the page and on a card.
-- The agent glow is decoration. It carries no information, so it has no contrast need. The words of the state carry the state.
+- The agent aura is decoration. It carries no information, so it has no contrast need. The words of the state carry the state.
 - The mesh spot is the contrast reference for text on the mesh. No component uses it as a fill.
-- The state mark of a Badge is decoration, as the agent glow. It has no contrast need on its ground. The word of the Badge carries the state and meets the text contrast.
+- The state mark of a Badge is decoration, as the agent aura. It has no contrast need on its ground. The word of the Badge carries the state and meets the text contrast.
 - Text on the quiet fill always has the text colour, not the muted colour. C-4 gives the text on a wash.
 - In dark mode, muted text has 3.92:1 to 4.36:1 on a wash and 4.20:1 on the quiet fill of the surface. Each is under 4.5:1.
 - An icon on the quiet fill is muted, not subtle (K-1, M-1). The subtle grey on the quiet fill has less than 3:1.
 
 ## Chart series (C-7)
 
-A chart gives each series one of 6 colours, in the order of this table. Each colour has a light value and a dark value of the same hue. Each value has 3:1 or more on the page and on the surface of its mode (C-5).
+A chart gives each series one of 6 colours, in the order of this table. Each colour has a light value and a dark value of the same hue. Each value has 3:1 or more on the page, the surface and the side of its mode (C-5).
 
 | Series | Name | Light | Dark |
 |---|---|---|---|
@@ -167,12 +179,12 @@ A chart gives each series one of 6 colours, in the order of this table. Each col
 | 6 | rose | `#CC6677` | `#CC6677` |
 
 - A series colour is a mark, not text. The label of its key in the Legend names the series.
-- A series colour is not the seal and not an agent state colour (C-3, C-4).
+- A series colour is not the seal and not an agent state colour (C-3, C-4). A series can be near the hue of a state colour: sand and waiting for input, rose and error, green and done. The Legend label names the series, so the colour shows no state.
 - The values come from set D of board R-8. [The colour references](../references/colour.md) give the source values and the method.
 
 ## Print mode (C-8)
 
-Print is ink on white paper. The seal is the one colour that stays. Print has no washes, no mesh and no glow.
+Print is ink on white paper. The seal is the one colour that stays. Print has no washes, no mesh and no agent aura.
 
 | Role | Value | Use |
 |---|---|---|

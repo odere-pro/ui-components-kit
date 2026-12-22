@@ -29,13 +29,8 @@
     overflow-y: auto;
     background: var(--ui-color-side);
     color: var(--ui-color-text);
-    scrollbar-color: var(--ui-color-line) transparent;
     scrollbar-gutter: stable;
     scrollbar-width: thin;
-  }
-
-  .ui-frame > aside:hover {
-    scrollbar-color: var(--ui-color-subtle) transparent;
   }
 
   .ui-frame > aside:focus-visible {

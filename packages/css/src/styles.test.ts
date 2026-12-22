@@ -149,3 +149,23 @@ test('W22-1 a Table shows each column in print, with no scroll box', () => {
     /^@media print \{\s*\.ui-table \{\s*overflow: visible;\s*\}/,
   );
 });
+
+test('M-4 the thumb is the line colour at rest and the subtle colour while the pointer is on the scroll area', () => {
+  const rule = readFileSync(join(root, '..', '..', 'docs/design/icons-and-motion.md'), 'utf8');
+  assert.match(
+    rule,
+    /With a pointer that can hover, it turns to the subtle ink while you point at the scroll area/,
+  );
+  const base = text(join(styles, 'theme', 'base.css'));
+  assert.match(
+    base,
+    /\n {2}\* \{\n {4}scrollbar-color: var\(--ui-color-line\) transparent;\n {4}scrollbar-width: thin;\n {2}\}/,
+  );
+  assert.match(
+    base,
+    /\n {2}@media \(hover: hover\) \{\n {4}\*:hover \{\n {6}scrollbar-color: var\(--ui-color-subtle\) transparent;\n {4}\}\n {2}\}/,
+  );
+  assert.equal(base.match(/scrollbar-color:/g)?.length, 2);
+  assert.equal(base.match(/scrollbar-width:/g)?.length, 1);
+  assert.equal(base.match(/:hover/g)?.length, 1);
+});

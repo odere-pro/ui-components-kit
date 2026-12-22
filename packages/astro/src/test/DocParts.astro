@@ -1,0 +1,14 @@
+---
+import { part } from '@odere-pro/core';
+import Part from '../components/Part/Part.astro';
+import SectionPair from './SectionPair.astro';
+
+interface Props {
+  paragraphs: string[];
+}
+
+const { paragraphs } = Astro.props;
+const fixture = part.fixtures.inDocLayout ?? part.fixtures.default;
+---
+
+<Part {...fixture}><SectionPair paragraphs={paragraphs} level={3} /></Part>

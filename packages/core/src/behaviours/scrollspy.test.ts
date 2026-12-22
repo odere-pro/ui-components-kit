@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { bindScrollspy, lastAbove, spyState } from './scrollspy.ts';
+import { bindPageScrollspy, bindScrollspy, inView, lastAbove, spyState } from './scrollspy.ts';
 
-const rect = (top: number) => () => ({ top }) as DOMRect;
+const rect = (top: number) => () => ({ top, bottom: top + 1000 }) as DOMRect;
 
 function page() {
   document.body.replaceChildren();
@@ -18,16 +18,15 @@ function page() {
     toc.append(a);
     nav.append(toc);
     const part = document.createElement('section');
+    part.className = 'ui-part';
     part.dataset.part = n;
     part.id = `p${n}`;
     const section = document.createElement('section');
     section.dataset.section = '';
     section.id = `s${n}`;
     part.append(section);
-    if (n === '2') {
-      part.getBoundingClientRect = rect(5000);
-      section.getBoundingClientRect = rect(5000);
-    }
+    part.getBoundingClientRect = rect(n === '2' ? 5000 : 0);
+    section.getBoundingClientRect = rect(n === '2' ? 5000 : 0);
     main.append(part);
   }
   const counter = document.createElement('p');
@@ -104,6 +103,45 @@ describe('C-1 scrollspy', () => {
     expect(window.location.hash).toBe('#p1');
   });
 
+  it('W23-3 clears the address it wrote when the page is back at the top', () => {
+    page();
+    document.getElementById('s1')!.getBoundingClientRect = rect(-100);
+    document.getElementById('p1')!.getBoundingClientRect = rect(-100);
+    Object.defineProperty(window, 'scrollY', { value: 50, configurable: true });
+    const stop = bindScrollspy(document, window);
+    expect(window.location.hash).toBe('#s1');
+    Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+    window.dispatchEvent(new Event('resize'));
+    expect(window.location.hash).toBe('');
+    stop();
+  });
+
+  it('W23-3 keeps an address that it did not write at the top of the page', () => {
+    page();
+    window.history.replaceState(null, '', '#s2');
+    const stop = bindScrollspy(document, window);
+    expect(window.location.hash).toBe('#s2');
+    stop();
+  });
+
+  it('W23-3 counts only a Part, not the data-part of a chart or of StatTiles', () => {
+    page();
+    const chart = document.createElement('div');
+    chart.dataset.part = '7';
+    chart.getBoundingClientRect = rect(-100);
+    document.getElementById('p1')!.append(chart);
+    const tiles = document.createElement('dl');
+    tiles.dataset.part = 'root';
+    tiles.getBoundingClientRect = rect(-100);
+    document.querySelector('main')!.append(tiles);
+    document.getElementById('p1')!.getBoundingClientRect = rect(-100);
+    bindScrollspy(document, window)();
+    expect(document.querySelector('[data-ui-counter]')?.textContent).toBe('Part 1 of 2');
+    expect(document.querySelector('[data-part-link="1"]')?.getAttribute('aria-current')).toBe(
+      'location',
+    );
+  });
+
   it('does nothing on a page with no parts', () => {
     document.body.replaceChildren();
     const counter = document.createElement('p');
@@ -135,5 +173,106 @@ describe('C-1 scrollspy', () => {
     await new Promise((resolve) => requestAnimationFrame(resolve));
     expect(counter.textContent).toBe('cleared');
     expect(nav).toBeTruthy();
+  });
+
+  it('W23-3 marks the link inside a row that holds data-part-link, not the row', () => {
+    page();
+    const list = document.createElement('ol');
+    const rows = ['1', '2'].map((n) => {
+      const row = document.createElement('li');
+      row.dataset.partLink = n;
+      const a = document.createElement('a');
+      a.href = `#p${n}`;
+      row.append(a);
+      list.append(row);
+      return row;
+    });
+    document.body.prepend(list);
+    const stop = bindScrollspy(document, window);
+    expect(rows.map((row) => row.hasAttribute('aria-current'))).toEqual([false, false]);
+    expect(rows.map((row) => row.querySelector('a')?.getAttribute('aria-current'))).toEqual([
+      'location',
+      null,
+    ]);
+    stop();
+  });
+
+  it('W23-3 binds a page once, however many components ask, and again after cleanup', () => {
+    page();
+    const real = window.addEventListener.bind(window);
+    let added = 0;
+    window.addEventListener = ((...args: Parameters<typeof real>) => {
+      added += 1;
+      real(...args);
+    }) as typeof window.addEventListener;
+    try {
+      const stop = bindPageScrollspy(window);
+      const count = added;
+      expect(count).toBeGreaterThan(0);
+      bindPageScrollspy(window)();
+      expect(added).toBe(count);
+      stop();
+      bindPageScrollspy(window)();
+      expect(added).toBe(count * 2);
+    } finally {
+      window.addEventListener = real;
+    }
+  });
+
+  it('W23-3 reads the page again at each update, so a list added after the bind is marked', () => {
+    document.body.replaceChildren();
+    const stop = bindScrollspy(document, window);
+    const nav = page();
+    window.dispatchEvent(new Event('resize'));
+    expect(nav.querySelector('[data-part-link="1"]')?.getAttribute('aria-current')).toBe(
+      'location',
+    );
+    stop();
+  });
+
+  it('W23-3 calls a part in view only while the line is between its top and its bottom', () => {
+    expect(inView({ top: 10, bottom: 500 }, 240)).toBe(true);
+    expect(inView({ top: 300, bottom: 900 }, 240)).toBe(false);
+    expect(inView({ top: -900, bottom: 100 }, 240)).toBe(false);
+  });
+
+  it('W23-3 marks no Link before the first part starts, and keeps the Toc of the first part', () => {
+    const nav = page();
+    document.getElementById('p1')!.getBoundingClientRect = () =>
+      ({ top: 600, bottom: 1200 }) as DOMRect;
+    const stop = bindScrollspy(document, window);
+    expect(nav.querySelectorAll('[aria-current]')).toHaveLength(0);
+    const tocs = [...nav.querySelectorAll<HTMLElement>('[data-toc]')];
+    expect(tocs.map((t) => t.hidden)).toEqual([false, true]);
+    stop();
+  });
+
+  it('W23-3 marks no Link after the last part ends', () => {
+    const nav = page();
+    for (const id of ['p1', 's1'])
+      document.getElementById(id)!.getBoundingClientRect = () =>
+        ({ top: -3000, bottom: -2000 }) as DOMRect;
+    for (const id of ['p2', 's2'])
+      document.getElementById(id)!.getBoundingClientRect = () =>
+        ({ top: -1000, bottom: 10 }) as DOMRect;
+    const stop = bindScrollspy(document, window);
+    expect(nav.querySelectorAll('[aria-current]')).toHaveLength(0);
+    stop();
+  });
+
+  it('W23-3 keeps a Toc shown while it holds the focus, and hides it after the focus leaves', async () => {
+    const nav = page();
+    const stop = bindScrollspy(document, window);
+    const second = nav.querySelector<HTMLElement>('[data-toc="2"]')!;
+    second.hidden = false;
+    const link = second.querySelector('a')!;
+    link.focus();
+    window.dispatchEvent(new Event('resize'));
+    expect(second.hidden).toBe(false);
+    link.blur();
+    document.body.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    expect(second.hidden).toBe(true);
+    stop();
   });
 });

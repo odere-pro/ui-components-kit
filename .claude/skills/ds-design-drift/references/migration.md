@@ -23,7 +23,7 @@ The check prints the nearest step for each value. 2 rules come before the neares
 |---|---|
 | Padding of a button, a field or a select | The row "Control" of L-3: its height, P, gaps and radius |
 | Padding of a large control or a list row | The row "Large control" of L-3 |
-| Padding of a badge | The row "Small control" of L-3 |
+| Padding of a badge | K-3 |
 | Padding of a card or a popover | The row "Card, popover" of L-3 |
 | Padding of a dialog or a sheet | The row "Dialog, sheet" of L-3 |
 | A pill radius (9999 px or 50% on a control) | The radius of the component kind. The library has no pill |

@@ -38,3 +38,4 @@ out/
 .turbo/
 storybook-static/
 .astro/
+/tmp

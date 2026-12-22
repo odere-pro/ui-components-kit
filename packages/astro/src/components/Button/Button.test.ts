@@ -23,6 +23,21 @@ describe('W21-4 Button renders a native button from its props', () => {
     expect(html).toMatch(/>Save<\/button>/);
   });
 
+  it('BT-5 writes aria-describedby only from describedBy', async () => {
+    expect((await render(button.fixtures.described)).tag).toContain('aria-describedby="change-1"');
+    expect((await render(button.fixtures.default)).tag).not.toContain('aria-describedby');
+    await expect(render({ label: 'Accept', describedBy: '' })).rejects.toThrow(/describedBy/);
+  });
+
+  it('BT-6 writes aria-current only from current, and hidden only from hidden', async () => {
+    expect((await render(button.fixtures.current)).tag).toContain('aria-current="true"');
+    expect((await render(button.fixtures.hidden)).tag).toMatch(/\shidden[\s>]/);
+    const plain = (await render(button.fixtures.default)).tag;
+    expect(plain).not.toContain('aria-current');
+    expect(plain).not.toMatch(/\shidden[\s>]/);
+    await expect(render({ label: 'Pin', current: true, pressed: true })).rejects.toThrow(/current/);
+  });
+
   it('writes no aria-pressed when pressed has no value', async () => {
     const { tag } = await render(button.fixtures.default);
     expect(tag).not.toContain('aria-pressed');

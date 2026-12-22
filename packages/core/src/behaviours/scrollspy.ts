@@ -11,6 +11,9 @@ export function lastAbove(tops: readonly number[], line: number): number {
   return found;
 }
 
+export const inView = (box: { top: number; bottom: number }, line: number): boolean =>
+  box.top <= line && box.bottom > line;
+
 export function spyState(parts: readonly PartBox[], line: number): SpyState {
   const part = lastAbove(
     parts.map((box) => box.top),
@@ -22,34 +25,43 @@ export function spyState(parts: readonly PartBox[], line: number): SpyState {
   return { part, section };
 }
 
+const linkOf = (node: Element): Element =>
+  node instanceof HTMLAnchorElement ? node : (node.querySelector('a') ?? node);
+
 const mark = (node: Element, on: boolean): void => {
   if (on) node.setAttribute('aria-current', 'location');
   else node.removeAttribute('aria-current');
 };
 
 export function bindScrollspy(root: ParentNode, win: Window): () => void {
-  const parts = [...root.querySelectorAll<HTMLElement>('main [data-part]')];
-  const links = [...root.querySelectorAll<HTMLElement>('[data-part-link]')];
-  const tocs = [...root.querySelectorAll<HTMLElement>('[data-toc]')];
-  const tocLinks = [...root.querySelectorAll<HTMLElement>('[data-toc] a')];
-  const counters = [...root.querySelectorAll<HTMLElement>('[data-ui-counter]')];
-  const sectionsOf = parts.map((part) => [
-    ...part.querySelectorAll<HTMLElement>(':scope > [data-section]'),
-  ]);
+  const all = (selector: string): HTMLElement[] => [
+    ...root.querySelectorAll<HTMLElement>(selector),
+  ];
   const top = (node: Element): number => node.getBoundingClientRect().top;
+  const focused = (node: Element): boolean => node.contains(node.ownerDocument.activeElement);
   let shown = '';
   const update = (): void => {
+    const parts = all('main .ui-part[data-part]');
     if (!parts.length) return;
+    const links = all('[data-part-link]');
+    const tocs = all('[data-toc]');
+    const tocLinks = all('[data-toc] a');
+    const counters = all('[data-ui-counter]');
+    const sectionsOf = parts.map((part) => [
+      ...part.querySelectorAll<HTMLElement>(':scope > [data-section]'),
+    ]);
+    const line = win.innerHeight * LINE_SHARE;
     const state = spyState(
       parts.map((part, i) => ({ top: top(part), sections: (sectionsOf[i] ?? []).map(top) })),
-      win.innerHeight * LINE_SHARE,
+      line,
     );
     const part = parts[state.part];
     const number = part?.dataset.part ?? '';
-    const section = sectionsOf[state.part]?.[state.section];
-    links.forEach((link) => mark(link, link.dataset.partLink === number));
+    const shownPart = part && inView(part.getBoundingClientRect(), line) ? number : undefined;
+    const section = shownPart === undefined ? undefined : sectionsOf[state.part]?.[state.section];
+    links.forEach((link) => mark(linkOf(link), link.dataset.partLink === shownPart));
     tocs.forEach((toc) => {
-      toc.hidden = toc.dataset.toc !== number;
+      toc.hidden = toc.dataset.toc !== number && !focused(toc);
     });
     tocLinks.forEach((a) => mark(a, !!section && a.getAttribute('href') === `#${section.id}`));
     counters.forEach((counter) => {
@@ -57,8 +69,11 @@ export function bindScrollspy(root: ParentNode, win: Window): () => void {
         .replace('{part}', number)
         .replace('{total}', String(parts.length));
     });
-    const id = section?.id || part?.id || '';
-    if (id && id !== shown && win.scrollY > 0) {
+    const id = section?.id || (shownPart === undefined ? '' : part?.id) || '';
+    if (win.scrollY === 0 && shown) {
+      shown = '';
+      win.history.replaceState(null, '', win.location.href.split('#')[0]);
+    } else if (id && id !== shown && win.scrollY > 0) {
       shown = id;
       win.history.replaceState(null, '', `#${id}`);
     }
@@ -74,11 +89,26 @@ export function bindScrollspy(root: ParentNode, win: Window): () => void {
   win.addEventListener('scroll', onScroll, { passive: true });
   win.addEventListener('resize', update);
   win.addEventListener('hashchange', update);
+  win.addEventListener('focusout', onScroll);
   update();
   return () => {
     win.cancelAnimationFrame(frame);
     win.removeEventListener('scroll', onScroll);
     win.removeEventListener('resize', update);
     win.removeEventListener('hashchange', update);
+    win.removeEventListener('focusout', onScroll);
+  };
+}
+
+const boundPages = new WeakSet<Document>();
+
+export function bindPageScrollspy(win: Window): () => void {
+  const page = win.document;
+  if (boundPages.has(page)) return () => undefined;
+  boundPages.add(page);
+  const stop = bindScrollspy(page, win);
+  return () => {
+    stop();
+    boundPages.delete(page);
   };
 }

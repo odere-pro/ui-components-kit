@@ -13,7 +13,7 @@ Bottom line: a Part is the upper of the 2 levels of a long page. It holds a Kick
 - The Part splits a long page into units that a reader can name, jump to and count.
 - A DocLayout holds each Part in its default slot ([DocLayout](DocLayout.md)). A Part holds each Section of the part ([Section](Section.md)).
 - The Part renders a `section` element with an `id` from the prop `id`. A PartNav and a Toc use the `id` as a link target ([PartNav](PartNav.md), [Toc](Toc.md)).
-- The `section` also carries the prop `number` in the data attribute `data-number`. The reader sees the number only if the author writes it in `kicker`.
+- The `section` also carries the prop `number` in the data attribute `data-part`. The behaviour `scrollspy` finds each Part by `main .ui-part[data-part]`, so the class `ui-part` and `data-part` stay on the `section`. It marks the PartNav link with the same number. The reader sees the number only if the author writes it in `kicker`.
 - The head of the Part has, in order, the Kicker with the text of `kicker`, the title, and the Lead with the text of `lead` when `lead` has a value.
 - The Kicker renders as [Kicker](Kicker.md) gives, and the Lead renders as [Lead](Lead.md) gives.
 - The title of a Part in a DocLayout is an `h2` of the role H2. The title of a Part alone is an `h1` of the role H1 (Q-1, T-2, T-3).
@@ -48,7 +48,7 @@ Bottom line: a Part is the upper of the 2 levels of a long page. It holds a Kick
 | `kicker` | `string`, required | None | The text of the Kicker. With an empty string, no Kicker renders |
 | `title` | `string`, required | None | The text of the title |
 | `lead` | `string` | No value | The text of the Lead. With no value or an empty string, no Lead renders |
-| `level` | `1` or `2` | `1` | The level of the title. The page sets `2` in a DocLayout. Provisional answer to Q-8 option A, until the owner answers |
+| `level` | `1` or `2` | `1` | The level of the title. The page sets `2` in a DocLayout. Owner answer to Q-8: option A |
 
 - The prop names are the names of the core contract.
 - `number` holds a string, because the author can write a value such as "2a".
@@ -77,7 +77,7 @@ The style reads only `--ui-*` variables. The Kicker and the Lead have their own 
 | `border.width` | `--ui-border-width` | 1 px | L-4 | The width of the divider |
 | `space.3` | `--ui-space-3` | 8 px | L-1: a label above its heading | The gap from the Kicker to the title. Kicker Q-2 says if the Kicker or the Part sets it |
 | `space.5` | `--ui-space-5` | 21 px | L-1: a heading above its text | The gap from the title to the Lead. Lead Q-1 says if the Lead or the Part sets it |
-| No path: Q-7 | None | No rule | L-1 | The gap from the head to the first Section (Q-7) |
+| `space.6` | `--ui-space-6` | 34 px | L-1 | The gap from the head to the first Section. Q-7 option B |
 | `space.7` or `space.8` | `--ui-space-7` or `--ui-space-8` | 55 px or 89 px | L-1: between groups, between sections | The space above the divider: see Q-2 |
 | `space.6` or `space.7` | `--ui-space-6` or `--ui-space-7` | 34 px or 55 px | No rule: Q-2 | The space under the divider. It depends on Q-2 |
 | `width.measure` | `--ui-width-measure` | 672 px or less | L-2, T-2 | The largest width of a paragraph, a list, a quote and a definition list. A heading takes it only if Q-6 gives option A |
@@ -85,6 +85,20 @@ The style reads only `--ui-*` variables. The Kicker and the Lead have their own 
 
 - The Part has no fill and a divider only (L-4). Its corners are square (L-5: the page and the dividers).
 - The Part never uses `color.seal` (C-3). It has no motion token and no transition.
+
+### Values of the answers
+
+The owner took the recommended option of each question on 2026-12-22. This table gives the value that each answer sets.
+
+| Question | Value |
+|---|---|
+| Q-2 | Options A and D: 89 px (`space.8`) above the divider and 55 px (`space.7`) under it. The divider is the top border of the Part |
+| Q-3 | Option B: in a Frame, the `h1` title takes the H2 size, 42 px, on the top bar step of the Frame (Frame Q-2: a Frame narrower than 880 px). A Part outside a Frame keeps the H1 size |
+| Q-4 | Option B: no forced page break. The title does not end a printed page |
+| Q-5 | Option A: no region name |
+| Q-6 | Option B: a heading takes the width of the slot. The Lead takes the measure, as body text |
+| Q-7 | Option B: 34 px (`space.6`) from the head to the first Section |
+| Q-8 | Option A: the prop `level` |
 
 ## Design rules
 
@@ -123,13 +137,13 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | ID | Question | Options |
 |---|---|---|
 | Q-1 | Closed. The import source sets the title of a Part as an `h1`. A DocLayout also has an `h1`. Each answer needs a prop or a context that passes the heading level to the Part and the Section | Owner answer, 2026-12-22: option A. The page has one `h1`. In a DocLayout, the title is an `h2` of the role H2 (`type.h2.*`, 42 px). A Part alone keeps an `h1` of the role H1 (`type.h1.*`, 68 px, T-3). The Section follows with the next level (T-2, WCAG 1.3.1). Q-8 asks how the level reaches the Part |
-| Q-2 | L-1 gives 89 px "between sections" and 55 px "between groups". The import source gives a Part 55 px above its divider and 34 px under it, and a Section 34 px above the next Section. A Part would then sit closer to the next Part than a Section does. No rule gives the space under the divider | The gap between Sections is closed: 89 px (`space.8`, [Section](Section.md) Q-2). Above the divider: A: 89 px (`space.8`). B: 55 px (`space.7`), the value of the import source. Under the divider, with A or B: C: 34 px (`space.6`), as the import source. D: 55 px (`space.7`), as "between groups" (L-1) |
-| Q-3 | A title of 68 px or 42 px is large for a phone. S-5 gives 42 px to the title of an app screen only | A: the title keeps its role at 390 px. B: the title takes 42 px (H2) at 390 px |
-| Q-4 | The import source starts each Part on a new page in print. No rule of `docs/design/` gives print | A: break before each Part, as the import source. B: no forced break |
-| Q-5 | The `section` is a region for a screen reader only if it has a name | A: no name. The title names it by the heading. B: the `section` takes `aria-labelledby` with the id of the title |
-| Q-6 | L-2 and T-2 give the measure of 672 px to body text only. No rule says if a heading of level 1 to 4 takes it. Does a heading take the measure? | A: yes, as the text: 672 px or less (`width.measure`). B: no. A heading takes the width of the main slot |
-| Q-7 | No rule gives the gap from the head of a Part to its first Section. L-1 "a heading sits 21 px above its text" does not cover a head and a Section | A: 21 px (`space.5`, L-1). B: 34 px (`space.6`, L-1) |
-| Q-8 | Q-1 gives the heading level by place: an `h2` in a DocLayout, an `h1` alone. How does the level reach the Part and the Section? This also gives the level of a Section in a DocLayout with no Part, so that no level is skipped (T-3) | A: a prop for the level. The page sets it on each Part and each Section. B: a context that the DocLayout sets. The Part and the Section read it, and with no context the Part has an `h1`. Provisional, 2026-12-22: option A, the prop `level` on the Part and the Section, until the owner answers |
+| Q-2 | Closed. L-1 gives 89 px "between sections" and 55 px "between groups". The import source gives a Part 55 px above its divider and 34 px under it, and a Section 34 px above the next Section. A Part would then sit closer to the next Part than a Section does. No rule gives the space under the divider | Owner answer, 2026-12-22: options A and D. 89 px (`space.8`) above the divider and 55 px (`space.7`) under it |
+| Q-3 | Closed. A title of 68 px or 42 px is large for a phone. S-5 gives 42 px to the title of an app screen only | Owner answer, 2026-12-22: option B. In a Frame, the title takes 42 px (H2) on the top bar step (S-5) |
+| Q-4 | Closed. The import source starts each Part on a new page in print. C-8 gives the print colours only. No rule gives a page break | Owner answer, 2026-12-22: option B. No forced break |
+| Q-5 | Closed. The `section` is a region for a screen reader only if it has a name | Owner answer, 2026-12-22: option A. No name: the title names the section by the heading |
+| Q-6 | Closed. L-2 and T-2 give the measure of 672 px to body text only. No rule says if a heading of level 1 to 4 takes it. Does a heading take the measure? | Owner answer, 2026-12-22: option B. A heading takes the width of the slot |
+| Q-7 | Closed. No rule gives the gap from the head of a Part to its first Section. L-1 "a heading sits 21 px above its text" does not cover a head and a Section | Owner answer, 2026-12-22: option B. 34 px (`space.6`) |
+| Q-8 | Closed. Q-1 gives the heading level by place: an `h2` in a DocLayout, an `h1` alone. How does the level reach the Part and the Section? This also gives the level of a Section in a DocLayout with no Part, so that no level is skipped (T-3) | Owner answer, 2026-12-22: option A. The prop `level` on the Part and the Section |
 
 ## Proposed terms
 

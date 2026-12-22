@@ -792,6 +792,11 @@ The design audit found rules that disagreed with each other or with WCAG 2.2. Th
 | A pause control near the composer | not picked | — |
 | One seal button for each page. A page shows one `InlineDiff` at a time | like | No words: the owner chose this option, in the coordinator session on 2026-12-22 |
 | The `InlineDiff` is the example of "Prefer undo to a warning": an accepted hunk can be put back with Undo, with no dialog first | like | "InlineDiff: an accepted hunk can be put back with Undo", in the coordinator session on 2026-12-22 |
+| A rejected hunk of the `InlineDiff` also has Undo: the same control for the same kind of mistake | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
+| Only an accepted hunk has Undo | not picked | — |
+| The terms of the `InlineDiff` join the vocabulary: hunk, diff line, sign, undo, word of the decision, status region, pending, accepted, rejected, and the new state decided | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
+| Rename the data attributes of the `InlineDiff` with approved words only | not picked | — |
+| A part writes a native `button` with the class `ui-button` until the `Button` passes `aria-describedby` on | like | "Rendering a native button with class ui-button is fine", in the coordinator session on 2026-12-22 |
 | The hover thumb of the scrollbar has the subtle colour: `#868583` light, `#6D6D6D` dark | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
 | The wording of L-1, L-4, C-3, S-3, A-1, A-4 and T-2 names each exception | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
 
@@ -816,6 +821,20 @@ The design audit found that 16 ÷ 13 = 1.23, not 1.618.
 | Name 13 px as the one small step below 16 px. No size changes | like | "Name 13 px as exception" |
 
 - The rule text of T-2 says it as "13 px is the one step that is not golden". The T-2 note also names Figure and Lead with their line heights. This follows the verdict "Table wins" of 2026-12-22.
+
+### Owner answers on the open items of the controls (2026-12-22)
+
+The coordinator session showed the owner the open items of the controls PR, with a recommended pick each.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The Badge is 23 px: the Small line of 21 px and the 1 px border, and K-3 changes | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
+| A line height of 19 px inside the border, so that the Badge is 21 px | not picked | — |
+| The ModeSwitch status says only the new mode, and the CopyButton says each result in its live region and in the button name, as the specs say | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
+| The state mark of a Badge stays decoration, with no token change (A11Y-3 (a)) | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
+| One seal button for each page, plus one inside an open dialog | like | No words: the owner gave it with the audit answers, in the coordinator session on 2026-12-22 |
+
+- K-3 of [components.md](../design/components.md) has the height of the Badge. C-3 of [colour.md](../design/colour.md) gives the seal buttons of a page and of an open dialog.
 
 ### Owner verdicts on the principles that the library does not follow (2026-12-22)
 
@@ -856,3 +875,71 @@ The specs of the Section, the Part, the Frame and the DocLayout had open questio
 | The H1 of a document keeps 68 px on a phone | not picked | — |
 
 - L-4 of [layout.md](../design/layout.md) and S-5 of [screens.md](../design/screens.md) have the rules.
+
+### Owner answer on the small row of L-3 (2026-12-22)
+
+The design review found that the small row of L-3 named only "tag", a "Do not use" word for the Badge, and that no component reads `height.small`.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Keep the row for display only, and call it "small label" | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
+| Remove the row and the token `height.small` | not picked | — |
+| Keep the row as it is | not picked | — |
+
+- L-3 of [layout.md](../design/layout.md) has the row.
+
+### Owner verdicts on the series review (2026-12-22)
+
+The series review asked 2 questions. The owner chose these options in the coordinator session.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Accept the series hues near the state colours, because the Legend label names each series | like | "Accept" |
+| Set a minimum hue distance between a series and a state colour | not picked | — |
+| Add the ratios of each series on the side to C-5, and check them in the test | like | "Add the rows" |
+| Leave the side out of C-5 | not picked | — |
+
+- C-5 and C-7 of [colour.md](../design/colour.md) have the rules.
+
+### Owner verdict on the hover of the scrollbar (2026-12-22)
+
+Standard CSS cannot colour the thumb only while the pointer is on it once `scrollbar-color` is set. The owner chose an option in the coordinator session.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| A: the scrollbar turns to the subtle colour while the pointer is on the scroll area | like | "option A" |
+| B: no hover, the thumb stays in the line colour | not picked | — |
+| C: `::-webkit-scrollbar` styles, with a hover on the thumb in WebKit and Chromium only | not picked | — |
+
+- M-4 of [icons-and-motion.md](../design/icons-and-motion.md) has the rule.
+
+### Owner verdicts on the questions of the scrollbar review (2026-12-22)
+
+The design review of the scrollbar asked 3 questions. The owner accepted the recommended options in the coordinator session.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| 1 A: the Frame and the Table do not repeat the thumb colours of `base.css` | like | "Accept recommended" |
+| 1 B: each component keeps its own thumb colours | not picked | — |
+| 2 B: the hover colour applies only with a pointer that can hover, `@media (hover: hover)` | like | "Accept recommended" |
+| 2 A: the hover colour on each screen, also after a tap on a touch screen | not picked | — |
+| 3 A: the thin thumb at rest needs no 3:1, because the browser draws it and the arrow keys scroll the box | like | "Accept recommended" |
+| 3 B: the thumb is `color.subtle` at rest too | not picked | — |
+
+- M-4 of [icons-and-motion.md](../design/icons-and-motion.md) has the rule. Q-12 of `specs/Table.md` has answer 3 A.
+
+### Owner verdicts on the agent aura, the still pulse, the StatTiles and the space tokens (2026-12-22)
+
+The last design reviews asked questions on A-4, S-1, C-3, L-1 and the vocabulary.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The pulse stays still at 14% after 5 s | like | "yes" |
+| Between a phone and a wide screen, `StatTiles` stay in one row while each tile keeps its least width, then take 2 even columns | like | No words: the owner answered in the coordinator session on 2026-12-22 |
+| Name the turning line and the pulse of an agent "aura" (agent aura). "glow" stays a "Do not use" word | like | No words: the owner answered in the coordinator session on 2026-12-22 |
+| The least width of a tile is 144 px (`space.9`) | like | No words: the owner accepted the 144 px proposal of the StatTiles spec in the coordinator session on 2026-12-22 |
+| Under reduced motion, the pulse stands still at 14% | like | No words: the owner answered in the coordinator session on 2026-12-22 |
+| `StatTiles` have no seal mark. So C-3 gives the seal to the one value of a chart only, not to a row of figures | like | No words: the owner answered in the coordinator session on 2026-12-22 |
+| L-1 writes the space tokens as the token files do: `space.9` | like | No words: the owner answered in the coordinator session on 2026-12-22 |
+
+- A-4 of [agent-parts.md](../design/agent-parts.md), S-1 of [screens.md](../design/screens.md), C-3 of [colour.md](../design/colour.md) and L-1 of [layout.md](../design/layout.md) have the rules. The term `aura` is in [vocabulary.csv](../standard/vocabulary.csv).

@@ -1,0 +1,36 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-part-nav > ol {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-part-nav > ol > li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--ui-space-3);
+    min-block-size: var(--ui-size-row-compact);
+    align-content: center;
+  }
+
+  .ui-part-nav > ol > li > [aria-hidden='true'] {
+    color: var(--ui-color-muted);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+  }
+
+  @media (pointer: coarse) {
+    .ui-part-nav > ol > li {
+      gap: var(--ui-space-4);
+      min-block-size: var(--ui-height-large);
+    }
+  }
+}

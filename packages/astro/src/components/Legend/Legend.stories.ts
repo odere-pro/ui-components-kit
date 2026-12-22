@@ -1,7 +1,8 @@
 import { legend } from '@odere-pro/core';
 import { expect } from 'storybook/test';
 import Legend from './Legend.astro';
-import { channelsOf, contrastOf, firstOf } from '../../test/computed.ts';
+import { firstOf } from '../../test/computed.ts';
+import { colourOf, contrastOn, printOn } from '../../test/colour.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -18,23 +19,6 @@ const fills: Record<string, string> = {
   measured: '--ui-color-seal',
 };
 
-const colourOf = (root: HTMLElement, name: string): string => {
-  const probe = document.createElement('i');
-  probe.style.color = `var(${name})`;
-  root.append(probe);
-  const colour = getComputedStyle(probe).color;
-  probe.remove();
-  return colour;
-};
-
-const alphaOf = (colour: string): number => Number(/,\s*([\d.]+)\)$/.exec(colour)?.[1] ?? 1);
-
-const solid = (colour: string, ground: string): number[] => {
-  const alpha = colour.startsWith('rgba') ? alphaOf(colour) : 1;
-  const top = channelsOf(colour);
-  return channelsOf(ground).map((value, i) => (top[i] ?? 0) * alpha + value * (1 - alpha));
-};
-
 const marks = (root: HTMLElement) => [...root.querySelectorAll<HTMLElement>('[data-key]')];
 
 const keys = async ({ canvasElement }: Play) => {
@@ -49,7 +33,7 @@ const keys = async ({ canvasElement }: Play) => {
   await expect(style.columnGap).toBe('8px');
   await expect(style.rowGap).toBe('8px');
   const page = colourOf(canvasElement, '--ui-color-page');
-  await expect(contrastOf(solid(style.color, page), channelsOf(page))).toBeGreaterThanOrEqual(4.5);
+  await expect(contrastOn(style.color, page)).toBeGreaterThanOrEqual(4.5);
   for (const mark of marks(canvasElement)) {
     const key = mark.dataset.key ?? '';
     const box = getComputedStyle(mark);
@@ -61,13 +45,11 @@ const keys = async ({ canvasElement }: Play) => {
       await expect(box.borderTopStyle).toBe('dashed');
       await expect(box.borderTopWidth).toBe('1px');
       await expect(box.borderTopColor).toBe(colourOf(canvasElement, '--ui-color-text'));
-      const ink = solid(box.borderTopColor, page);
-      await expect(contrastOf(ink, channelsOf(page))).toBeGreaterThanOrEqual(3);
+      await expect(contrastOn(box.borderTopColor, page)).toBeGreaterThanOrEqual(3);
     } else {
       await expect(box.blockSize).toBe('8px');
       await expect(box.backgroundColor).toBe(colourOf(canvasElement, fills[key] ?? ''));
-      const fill = solid(box.backgroundColor, page);
-      await expect(contrastOf(fill, channelsOf(page))).toBeGreaterThanOrEqual(3);
+      await expect(contrastOn(box.backgroundColor, page)).toBeGreaterThanOrEqual(3);
     }
     const gap = mark.nextElementSibling?.getBoundingClientRect().left ?? 0;
     await expect(Math.round(gap - mark.getBoundingClientRect().right)).toBe(5);
@@ -99,8 +81,7 @@ export const Long = { args: fixtures.long, play: reflow };
 export const Print = {
   args: fixtures.long,
   play: async (play: Play) => {
-    play.canvasElement.dataset.mode = 'print';
-    play.canvasElement.style.background = 'var(--ui-color-page)';
+    printOn(play.canvasElement);
     await reflow(play);
     const first = firstOf<HTMLElement>(play.canvasElement, '[data-key="s1"]');
     await expect(getComputedStyle(first).backgroundColor).toBe('rgb(51, 34, 136)');

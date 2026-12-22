@@ -90,7 +90,68 @@ export const Default = {
   },
 };
 
+export const Classic = {
+  args: fixtures.seal,
+  globals: { uiTheme: 'classic' },
+  play: async ({ canvasElement }: Play) => {
+    const style = getComputedStyle(box(canvasElement));
+    await expect(style.fontWeight).toBe('500');
+    await expect(style.fontFamily).toMatch(/^system-ui\b/);
+    const classicSeal = { light: 'rgb(168, 77, 43)', dark: 'rgb(217, 119, 87)' };
+    const mode = document.documentElement.dataset.mode === 'light' ? 'light' : 'dark';
+    await expect(style.backgroundColor).toBe(classicSeal[mode]);
+  },
+};
+
 export const Plain = { args: fixtures.plain, play: quiet };
+
+export const Described = {
+  args: fixtures.described,
+  play: async (play: Play) => {
+    await quiet(play);
+    play.canvasElement.querySelector('#change-1')?.remove();
+    const note = document.createElement('p');
+    note.id = 'change-1';
+    note.textContent = 'Change 1 of 3';
+    play.canvasElement.append(note);
+    await expect(box(play.canvasElement)).toHaveAccessibleDescription('Change 1 of 3');
+    await userEvent.tab();
+    await expect(box(play.canvasElement)).toHaveFocus();
+  },
+};
+
+export const Current = {
+  args: fixtures.current,
+  play: async (play: Play) => {
+    await quiet(play);
+    const button = box(play.canvasElement);
+    await expect(button).toHaveAttribute('aria-current', 'true');
+    const look = () => {
+      const style = getComputedStyle(button);
+      return [style.backgroundColor, style.borderTopColor, style.color, style.fontWeight];
+    };
+    const current = look();
+    button.removeAttribute('aria-current');
+    const plain = look();
+    button.setAttribute('aria-current', 'true');
+    await expect(current).toEqual(plain);
+    await expect(box(play.canvasElement)).not.toHaveAttribute('aria-pressed');
+  },
+};
+
+export const Hidden = {
+  args: fixtures.hidden,
+  play: async ({ canvasElement }: Play) => {
+    await expect(getComputedStyle(box(canvasElement)).display).toBe('none');
+    await expect(box(canvasElement)).not.toBeVisible();
+    await userEvent.tab();
+    await expect(box(canvasElement)).not.toHaveFocus();
+    box(canvasElement).hidden = false;
+    await userEvent.tab();
+    await expect(box(canvasElement)).toHaveFocus();
+    box(canvasElement).hidden = true;
+  },
+};
 
 export const Seal = {
   args: fixtures.seal,

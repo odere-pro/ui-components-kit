@@ -33,7 +33,7 @@ A target is called as `make <group> [command] [PARAMETER=value ...]`. Its real n
 | `mk/docs.mk` | `docs.standards` (added to `docs.all`), `docs.vocab` (added to `check`), `docs.vocab-all` (added to `check-all`) and `docs.vocab-keep` |
 | `mk/hooks.mk` | `dev.hooks`: points git at `.githooks`. `dev.storybook`: starts the Astro Storybook |
 | `mk/workspace.mk` | `dev.install`, `test.affected` (added to `check`), `check-all`, `test.speed`, `pkg.pack`, `pkg.size` (`SIZE_BUDGET_BYTES`, default 2048) and `dev.ci-lint` |
-| `mk/design.mk` | `design.changed` (added to `check`, `BASE`), `design.all`, `design.refs` and `design.refs-check` (added to `docs.all`). It sets `BASE` and `BASE_OPT`, which `docs.vocab` also uses |
+| `mk/design.mk` | `design.changed` (added to `check`, `BASE`), `design.all` (added to `check-all`), `design.refs` and `design.refs-check` (added to `docs.all`). It sets `BASE` and `BASE_OPT`, which `docs.vocab` also uses |
 | `mk/core.mk` | `test.coverage` (added to `check-all`) |
 | `mk/release.mk` | `pkg.fixture` (added to `check-all`), `pkg.fixture-changed` (added to `check`) and `pkg.dry-run` |
 | `mk/specs.mk` | `spec.all` (each spec, then `--tokens` and `--props`, added to `check-all`) and `spec.changed` (the changed `specs/` files only, added to `check`) |

@@ -20,7 +20,7 @@ Bottom line: a Frame sets the 3 columns of a page: the left slot, the main slot 
 - The `aside` of each side slot can scroll on its own, so it has `tabindex="0"`. Then a keyboard user can scroll it (WCAG 2.1.1). It keeps its name from its label prop.
 - On the top bar step, each element in the main slot and the right slot has a scroll margin at the top. It is the height of the top bar: 55 px (S-5, L-3).
 - Then a control with the focus or the target of a link to an `id` is not under the top bar (WCAG 2.4.11).
-- Each scroll area of the Frame has the thin scrollbar of M-4. The section "Tokens" gives its values.
+- Each scroll area of the Frame has the thin scrollbar of M-4. The base layer of the theme gives each scroll area its thumb colours. The Frame sets only the width and the gutter.
 - A slot with no content renders no content. The column keeps its width, so the main slot does not move.
 - In print, the import source hides the 2 slots. See Q-7.
 - The Frame writes no `style` attribute and no inline event handler.
@@ -73,8 +73,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `color.page` | `--ui-color-page` | Light `#F5F4F0`, dark `#171717` | C-1, C-2: page | The ground of the main slot |
 | `color.side` | `--ui-color-side` | Light `#ECEBE7`, the value of the surface. Dark `#111111` | C-1, C-2: side, S-1 | The ground of the left slot and the right slot (Q-6) |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2: text | The text of the main slot |
-| `color.line` | `--ui-color-line` | Light `#D5D4D0`, dark `#333333` | M-4, L-4: line | The thumb of the scrollbar at rest. It is decoration: the cut content also shows that the slot scrolls |
-| `color.subtle` | `--ui-color-subtle` | Light `#868583`, dark `#6D6D6D` | M-4, owner answer OQ-17 | The thumb of the scrollbar under the pointer |
+| `color.line` | `--ui-color-line` | Light `#D5D4D0`, dark `#333333` | M-4, L-4: line | The thumb of the scrollbar at rest. The base layer of the theme sets it, not the Frame. It is decoration: the cut content also shows that the slot scrolls |
+| `color.subtle` | `--ui-color-subtle` | Light `#868583`, dark `#6D6D6D` | M-4, owner answer OQ-17 | The thumb of the scrollbar under the pointer. The base layer of the theme sets it, not the Frame |
 | No path | None | `scrollbar-width: thin` | M-4 | The thin scrollbar of each scroll area |
 | No path | None | A clear track | M-4 | The track of the scrollbar |
 | No path | None | `scrollbar-gutter: stable` | M-4 | The space for the scrollbar stays reserved |

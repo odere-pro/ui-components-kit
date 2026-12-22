@@ -6,7 +6,7 @@ Bottom line: code cannot check these rules. Answer each question with yes or no 
 
 | ID | Question |
 |---|---|
-| P-2, K-1 | Does the page have one seal button or fewer? |
+| P-2, K-1 | Does the page have one seal button or fewer, plus one in an open dialog (C-3)? |
 | P-3, L-4 | Does each part have a fill or a visible border, not both? |
 | L-3 | Is the padding one Fibonacci step, and is each gap inside one step smaller? |
 | L-3 | Is a control 34 px high, or 55 px for a large control, with its border inside the size? |
@@ -29,7 +29,7 @@ Bottom line: code cannot check these rules. Answer each question with yes or no 
 | C-4, A-2 | Does each agent state show its word, with the wash and the square as a second cue only? |
 | A-2 | Is there no spinner alone as a state? |
 | A-3 | Is text that an agent wrote muted ink under a `ProvenanceBadge`? |
-| A-4 | Does the agent glow show only around the composer, only while an agent works? |
+| A-4 | Does the agent aura show only around the composer, only while an agent works? |
 | A-5 | Is `ProgressLog` free of fill and border, with rows of 34 px? |
 
 ## Pages and screens

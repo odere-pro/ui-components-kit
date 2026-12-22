@@ -13,7 +13,7 @@ Bottom line: each component, pattern and page of the library follows these princ
 | ID | Principle | Rule |
 |---|---|---|
 | P-1 | Ink on paper | Warm greys made of ink diluted in paper. Most of the page stays empty, so the content leads |
-| P-2 | One seal | English Red is the one colour. One seal button for each page, and the seal marks the one value that matters |
+| P-2 | One seal | English Red is the one colour. One seal button for each page, plus one in an open dialog (C-3), and the seal marks the one value that matters |
 | P-3 | Quiet by default | Every other button is quiet: ink at 7%, no visible border. A part has a fill or a border, never both |
 | P-4 | Golden ratio | Spacing, the grid, the type sizes and the padding of each component use Fibonacci steps |
 | P-5 | Two modes | Light and dark are equal. The app follows the system setting. Print is a third mode: ink on white paper (C-8) |

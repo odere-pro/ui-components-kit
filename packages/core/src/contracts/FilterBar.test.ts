@@ -21,6 +21,12 @@ describe('W23-1 FilterBar: the rules that the props type cannot hold', () => {
     ]);
   });
 
+  it('refuses a count that does not name the table with {caption}', () => {
+    expect(filterBarProblems({ ...base, count: '{shown} of {total} rows' })).toEqual([
+      'count: the text has no {caption}, so 2 FilterBars on one page read the same',
+    ]);
+  });
+
   it('refuses a list with no chip', () => {
     expect(filterBarProblems({ ...base, filters: [] })).toEqual(['filters: the list has no chip']);
   });

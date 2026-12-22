@@ -1,0 +1,90 @@
+---
+import '@odere-pro/css/components/bullet-chart.css';
+import { bulletChartProblems, charts, type BulletChartProps } from '@odere-pro/core';
+import Legend from '../Legend/Legend.astro';
+
+type Props = BulletChartProps;
+
+const problems = bulletChartProblems(Astro.props);
+if (problems.length > 0) throw new Error(`BulletChart: ${problems.join('; ')}`);
+
+const { title, rows, marked, texts } = Astro.props;
+const layout = charts.bulletLayout(rows);
+const lines = rows.map((row, i) => {
+  const value = charts.withUnit(row.value, row.unit);
+  const isMarked = i === marked;
+  return {
+    ...row,
+    isMarked,
+    shape: layout.rows[i],
+    number: isMarked ? `${value} ${texts.marked ?? ''}` : value,
+    target: charts.withUnit(row.target, row.unit),
+    end: charts.withUnit(layout.rows[i]?.end ?? 1, row.unit),
+  };
+});
+const keys = [
+  { key: 'context' as const, label: texts.valueKey },
+  ...(marked === undefined ? [] : [{ key: 'measured' as const, label: texts.marked ?? '' }]),
+  { key: 'target' as const, label: texts.targetKey },
+];
+---
+
+<div class="ui-bullet-chart" data-part="root">
+  <div data-part="rows">
+    {
+      lines.map((line) => (
+        <>
+          <span data-part="label" aria-hidden="true">{line.label}</span>
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            viewBox={`0 0 ${layout.span} ${layout.height}`}
+            preserveAspectRatio="none"
+          >
+            <line data-part="axis" x1="0" x2="0" y1="0" y2={layout.height} />
+            <rect
+              data-part="bar"
+              data-marked={line.isMarked ? '' : undefined}
+              x="0"
+              y={layout.bar.y}
+              width={line.shape?.barWidth}
+              height={layout.bar.height}
+            />
+            <line
+              data-part="target"
+              x1={line.shape?.targetX}
+              x2={line.shape?.targetX}
+              y1={layout.target.y1}
+              y2={layout.target.y2}
+            />
+          </svg>
+          <span data-part="number" aria-hidden="true">{line.number}</span>
+        </>
+      ))
+    }
+  </div>
+  <div data-part="data">
+    <table>
+      <caption>{title}</caption>
+      <thead>
+        <tr>
+          <td></td><th scope="col">{texts.value}</th><th scope="col">{texts.targetKey}</th><th
+            scope="col">{texts.scale}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          lines.map((line) => (
+            <tr>
+              <th scope="row">{line.label}</th>
+              <td>{line.number}</td>
+              <td>{line.target}</td>
+              <td>{line.end}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <Legend items={keys} />
+</div>

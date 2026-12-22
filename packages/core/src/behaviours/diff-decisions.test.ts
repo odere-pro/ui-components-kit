@@ -4,14 +4,14 @@ import { bindInlineDiff, bindInlineDiffs } from './diff-decisions.ts';
 const hunk = (id: string, decision?: 'accepted' | 'rejected', undo = true): string => `
   <div data-ui-hunk data-id="${id}" tabindex="-1"${decision ? ` data-decision="${decision}"` : ''}>
     <ol id="d-${id}" role="list"><li><span>+</span><code>line ${id}</code></li></ol>
-    <div data-ui-row>
+    <div>
       <span data-ui-word${decision ? '' : ' hidden'}>${decision === 'accepted' ? 'Accepted' : decision === 'rejected' ? 'Rejected' : ''}</span>
       <div data-ui-actions hidden>
         <div data-ui-pending${decision ? ' hidden' : ''}>
           <button type="button" data-ui-action="accept">Accept</button>
           <button type="button" data-ui-action="reject">Reject</button>
         </div>
-        <div data-ui-decided${decision === 'accepted' ? '' : ' hidden'}>
+        <div data-ui-decided${decision ? '' : ' hidden'}>
           ${undo ? '<button type="button" data-ui-action="undo">Undo</button>' : ''}
         </div>
       </div>
@@ -90,22 +90,32 @@ describe('IDB-2 Accept and Reject', () => {
     expect(seal(root).disabled).toBe(false);
   });
 
-  it('sends reject, shows the word Rejected and turns the seal off at the last hunk', async () => {
+  it('sends reject, shows the word Rejected and Undo, and turns the seal off at the last hunk', async () => {
     const root = mount(hunk('h1'));
     const events = heard(root);
     bindInlineDiff(root);
     press(root, 'reject');
     expect(events).toEqual([{ type: 'reject', detail: { id: 'h1' } }]);
     expect(hunkOf(root, 'h1').dataset.decision).toBe('rejected');
-    expect(part(hunkOf(root, 'h1'), '[data-ui-decided]').hidden).toBe(true);
+    expect(part(hunkOf(root, 'h1'), '[data-ui-decided]').hidden).toBe(false);
     expect(part(hunkOf(root, 'h1'), '[data-ui-word]').textContent).toBe('Rejected');
-    expect(document.activeElement).toBe(hunkOf(root, 'h1'));
+    expect(document.activeElement).toBe(part(hunkOf(root, 'h1'), '[data-ui-action="undo"]'));
     await says(root, 'Rejected');
     expect(seal(root).disabled).toBe(true);
   });
 });
 
-describe('IDB-3 Undo puts a hunk back with no dialog', () => {
+describe('IDB-3 Undo puts a hunk back with no dialog (owner answer ID-Q7 A)', () => {
+  it('puts back a rejected hunk', async () => {
+    const root = mount(hunk('h1', 'rejected'));
+    bindInlineDiff(root);
+    expect(part(hunkOf(root, 'h1'), '[data-ui-decided]').hidden).toBe(false);
+    press(root, 'undo');
+    expect(hunkOf(root, 'h1').dataset.decision).toBeUndefined();
+    expect(document.activeElement).toBe(part(hunkOf(root, 'h1'), '[data-ui-action="accept"]'));
+    await says(root, 'Undone');
+  });
+
   it('sends undo with the id, shows Accept and Reject, moves the focus to Accept', async () => {
     const root = mount(hunk('h1', 'accepted'));
     const events = heard(root);

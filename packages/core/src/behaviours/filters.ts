@@ -5,12 +5,19 @@ export const keyboard = [
 export const shows = (values: string, filter: string): boolean =>
   filter === '' || values.split(/\s+/).includes(filter);
 
-export const countText = (template: string, shown: number, total: number): string =>
-  template.replace('{shown}', String(shown)).replace('{total}', String(total));
+export const countText = (template: string, shown: number, total: number, caption = ''): string =>
+  template
+    .replace('{shown}', () => String(shown))
+    .replace('{total}', () => String(total))
+    .replace('{caption}', () => caption);
 
 type Rows = readonly HTMLElement[] | (() => readonly HTMLElement[]);
 
-export function bindFilters(bar: HTMLElement, rowsOf: Rows): () => void {
+export function bindFilters(
+  bar: HTMLElement,
+  rowsOf: Rows,
+  captionOf = (): string => '',
+): () => void {
   const buttons = [...bar.querySelectorAll<HTMLElement>('[data-value]')];
   const count = bar.querySelector('[role="status"]');
   const apply = (pressed: HTMLElement): void => {
@@ -22,7 +29,8 @@ export function bindFilters(bar: HTMLElement, rowsOf: Rows): () => void {
       row.hidden = !shows(row.dataset.values ?? '', filter);
       shown += row.hidden ? 0 : 1;
     }
-    if (count) count.textContent = countText(bar.dataset.count ?? '', shown, rows.length);
+    if (count)
+      count.textContent = countText(bar.dataset.count ?? '', shown, rows.length, captionOf());
   };
   const listeners = buttons.map((button) => {
     const onClick = (): void => apply(button);
@@ -41,7 +49,11 @@ export function bindFilterBar(root: HTMLElement): () => void {
   if (bound.has(root) || !table) return () => undefined;
   bound.add(root);
   const rows = (): HTMLElement[] => [...table.querySelectorAll<HTMLElement>('tbody tr')];
-  const stop = bindFilters(root, rows);
+  const caption = (): string =>
+    table.querySelector(':scope > caption')?.textContent?.trim() ||
+    table.getAttribute('aria-label')?.trim() ||
+    id;
+  const stop = bindFilters(root, rows, caption);
   root.hidden = false;
   return () => {
     stop();

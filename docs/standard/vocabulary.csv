@@ -36,13 +36,20 @@ slot,anatomy,A place in a layout or a component for content,hole; outlet
 label,anatomy,The visible text of a control,caption (for a control)
 caption,anatomy,The text of a table or a figure,label (for a table)
 focus ring,anatomy,"The ring on `:focus-visible`: its colour `color.focus`, its width `focus.width` and its offset `focus.offset`",glow; outline halo
+aura,anatomy,The agent aura: the turning line and the pulse around the composer while an agent works (A-4),glow (for an agent); halo (for an agent)
 target,anatomy,"The goal value of a chart, drawn dashed",goal line
-series,anatomy,"One data line of a chart, in one of the colours `color.series.1` to `color.series.6` of C-7. A line of context is grey ink: `color.chart-context`",category colour
+series,anatomy,"One data line of a chart, in one of the colours `color.series.1` to `color.series.6` of C-7. A line of context is grey ink: see context",category colour
 key,anatomy,"One entry of a Legend: `s1` to `s6`, `context`, `measured` or `target`",swatch
 measured,anatomy,The key of a Legend and the bar of a chart for the measured value,
 agent,anatomy,The prop of AgentLabel and ProvenanceBadge that holds the name of the agent,agentName; name (for an agent)
+hunk,anatomy,"One group of changed lines of an InlineDiff, with its own Accept and Reject. A-1 calls it a part",
+diff line,anatomy,"One removed line, one added line or one same line of an InlineDiff or a ChangePreview",
+sign,anatomy,The character in front of a diff line that says if the line is removed or added. A same line has no sign text,
+undo,anatomy,"The quiet button of a hunk with a decision that puts the hunk back, with no dialog first. Also the name of its text prop and of its event",
+word of the decision,anatomy,"The text that says accepted or rejected, in a hunk or a ChangePreview with a decision",
+status region,anatomy,The visually hidden region with `role="status"` that reads one message after each decision,
 pressed,state,A Button that the user has turned on,active; selected; toggled
-current,state,A Link that points to the page that the user reads,active; selected
+current,state,"A Link that points to the page or the place in the page that the user reads, or a Button of the item that the user sees now in a list of buttons",active; selected
 external,state,A Link that leaves the site,outbound; offsite
 externalHint,anatomy,"The text that a screen reader reads after the label of an external Link, in a VisuallyHidden component. A prop of a Link, required when `external` is true",new window text
 focus-visible,state,"A control that has the keyboard focus, with the focus ring on",focused (for the ring)
@@ -50,11 +57,17 @@ hover,state,A control under the pointer,mouse-over; rollover
 disabled,state,A control that the user cannot use now. It stays visible,inactive; greyed out
 invalid,state,A field whose value fails its rule. The label or a message says why,error state; wrong
 loading,state,A component that waits for its data and shows that it waits,spinning; fetching
+pending,state,A hunk or a planned change that waits for the decision of the user,
+accepted,state,"A hunk that the user accepted, or a planned change that the user applied",
+rejected,state,"A hunk that the user rejected, or a planned change that the user discarded",
+decided,state,"A hunk with a decision, accepted or rejected. It shows the word of the decision and Undo",
 working,agent-state,"An open state: the agent does its task and needs nothing from a person. A component that waits for data is `loading`, not `working`",busy; running
 waiting for input,agent-state,An open state: the agent has stopped and a person must answer before it goes on,blocked; paused; idle
 error,agent-state,A closed state: the agent has stopped because the task failed and it cannot go on alone. Also the result of a failed copy of a CopyButton,failed; crashed; broken
 done,agent-state,A closed state: the agent has finished the task and has no more work. Also the result of a good copy of a CopyButton,complete; finished; success
 errorLabel,anatomy,"The word in front of the text of a failed copy of a CopyButton, for example ""Error"" (K-5). A prop of a CopyButton",error prefix
+describedBy,anatomy,"The `id` of each element that describes a Button. The Button writes it as `aria-describedby`. A prop of a Button",description id
+hidden,state,"The native attribute that keeps a Button off the page and out of the accessibility tree until the page or a behaviour removes it. A prop of a Button",invisible
 rowHeader,anatomy,"The prop of a Table that gives the index of the column whose cells name each row. Each of those cells is a `th` with `scope=""row""`. The default is 0",
 root,anatomy,"The outer element of a component, which holds its other parts",
 tile,anatomy,"One entry of StatTiles: a name, a value, a detail and a base",
@@ -62,21 +75,31 @@ name,anatomy,The text that tells what a value of StatTiles measures,
 value,anatomy,"The large number of one tile of StatTiles, in the type role Figure",
 detail,anatomy,The text under a value of StatTiles that explains it,
 base,anatomy,"The text of a tile of StatTiles that puts the value in context: the value before, the goal or both",
+mark,anatomy,"The small shape in front of a label, in the colour of the tone of a Badge or of the key of a Legend",
+bar,anatomy,"The square mark of a value in a BarChart or a BulletChart. Its length gives the value",
+axis,anatomy,"The base line at 0 of the scale of a BarChart or of one row of a BulletChart",
+plot,anatomy,"The part of a BarChart that holds the numbers, the `svg` and the labels, as wide as the `svg`",
+numbers,anatomy,"The row of the numbers of a BarChart, above the `svg`",
+number,anatomy,"The value and the unit of a step of a BarChart or of a row of a BulletChart, as text",
+labels,anatomy,"The row of the labels of a BarChart, under the `svg`",
+rows,anatomy,"The grid of a BulletChart that holds the label, the `svg` and the number of each row",
+data,anatomy,"The part of a chart that holds its VisuallyHidden table",
+marked,anatomy,"The prop of a BulletChart that gives the index of the one row in the seal, and its text `texts.marked`",
 variant,variant,"A named look of one component, for example `plain` or `chip` of a Button",kind; flavour; type (for a look)
 plain,variant,The variant of a Button with no chip look,basic; flat
 chip,variant,"The variant of a Button with the small pressable look, used in a FilterBar",pill; tag; pill button
 quiet,variant,"The low-emphasis look of the quiet button of K-1, with its fill `color.fill.quiet`",muted link
 tone,variant,"The state of a Badge that sets the colour of its mark: `pass`, `fail`, `warn` or `neutral`",status colour; kind
-seal,variant,"The look of the one Button of a page that does its most important action: the seal fill of K-1. A prop of a `plain` Button, never with `pressed`",primary; call to action; accent button
+seal,variant,"The look of the one Button of a page, or of an open dialog, that does its most important action: the seal fill of K-1. A prop of a `plain` Button, never with `pressed`",primary; call to action; accent button
 large,variant,"The size of a Button as a large control of L-3: 55 px high, `height.large`. A prop of a Button",big; touch size
-screen,size,"A width range: wide, laptop, narrow or mobile",viewport size; device
+screen,size,"A width range: wide, laptop, narrow or mobile. A mobile screen is also a screen with a coarse pointer, as in `@media (pointer: coarse)`",viewport size; device
 breakpoint,size,The edge width of a screen,screen (for the edge)
-step,size,"One step of the type scale, `size.font.step-*`",font size level
+step,size,"One step of a scale: a step of the type scale, `size.font.step-*`, or one column of a BarChart (a bar, a number and a label)",font size level
 space,size,"The one spacing scale for padding, gaps and margins: `space.1` to `space.9`",margin scale; padding scale; gap scale
 radius,size,"The corner radius of L-5: `radius.small`, `radius.control`, `radius.large` or `radius.dialog`",border radius scale; corner size
 height,size,"The height of a control of L-3: `height.small`, `height.control` or `height.large`. `height.small` is for display only",control size
 border,size,The width of each border of L-4: `border.width`,stroke width
-row,size,"The height of a table row of K-7: `size.row.comfortable` or `size.row.compact`",row height scale
+row,size,"One line of a table or of a BulletChart. `size.row.comfortable` and `size.row.compact` of K-7 give its height",row height scale
 measure,size,The width of a line of text: `width.measure`,line length
 ground,token-role,"The colour behind text: `color.page`, `color.surface`, `color.side` or `color.mesh-spot`",backdrop; background layer
 text,token-role,The colour of text: `color.text` or `color.muted`,foreground
@@ -95,6 +118,7 @@ duration,token-role,"How long a motion of M-3 takes: `duration.hover`, `duration
 easing,token-role,"The curve of a motion of M-3: `easing.hover`, `easing.enter`, `easing.menu` or `easing.working`",timing curve
 distance,token-role,"How far a motion of M-3 moves: `distance.enter` or `distance.menu`",motion offset
 scale,token-role,The size a menu of M-3 grows from: `scale.menu`,zoom factor
+context,token-role,"Grey ink at 45% of the text colour: `color.chart-context`. It is for the bars and lines of a chart that are not the one value in the seal",
 copy,behaviour,The logic that copies a code block,clipboard
 filters,behaviour,The logic that filters the rows of a table,search
 scrollspy,behaviour,The logic that marks the section in view,scroll tracker

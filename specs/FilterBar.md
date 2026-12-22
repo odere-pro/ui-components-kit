@@ -23,13 +23,13 @@ Bottom line: a FilterBar is a group of chips. The user presses one chip, and the
 - A row shows when the chip value is empty, or when one of the values in its `data-values` is the chip value.
 - The FilterBar holds no logic. The behaviour `filters` holds the logic. The script of each library calls `filters.bindFilterBars(document)`. It binds each root once.
 - The behaviour finds the table by the `id` in `data-table` and reads each `tbody tr`. If no table has that `id`, the FilterBar stays `hidden`.
-- The build refuses props that break a rule of `filterBarProblems` in the core package: an empty `table`, `label` or `count`, no chip, a first chip with a value that is not "", 2 chips with the same value, or a value with a space.
+- The build refuses props that break a rule of `filterBarProblems` in the core package: an empty `table`, `label` or `count`, a `count` with no `{caption}`, no chip, a first chip with a value that is not "", 2 chips with the same value, or a value with a space.
 - Exactly one chip is pressed at a time. A press on the chip that is already pressed changes nothing. The user cannot clear all chips. So the chips are a single choice (WCAG 1.3.1).
 - The `aria-label` of the group names the single choice, for example "Filter".
 - Keyboard: Tab moves the focus to the first chip, then to each next chip. Enter and Space press a chip. The native `button` gives these keys. The focus stays on the chip after a press.
 - Screen reader: the group has a name. Each chip reads its label and "pressed" or "not pressed". After each press, a live region says the count of shown rows.
 - The live region is a `p` with `role="status"`. It is the next element after the `div` with `role="group"`, so it is not in the group.
-- The server render writes the live region empty. When it binds and after each press, the behaviour `filters` writes the text of `count`. It puts the number of shown rows in place of `{shown}` and the number of rows in place of `{total}`, for example "3 of 5 orders". It shows under the chips (Q-1).
+- The server render writes the live region empty. When it binds and after each press, the behaviour `filters` writes the text of `count`. It puts the number of shown rows in place of `{shown}`, the number of rows in place of `{total}` and the text of the `caption` of the table in place of `{caption}`, for example "3 of 5 rows in Orders". So 2 FilterBars on one page read differently (Q-5). A table with no `caption` gives its `aria-label`, and a table with neither gives its `id`. The behaviour reads the caption again at each press. It shows under the chips (Q-1).
 - The FilterBar holds no fixed text. Each text comes from a prop.
 - The FilterBar writes no `style` attribute and no inline event handler.
 - Without the script, the FilterBar stays `hidden` and the DataTable shows each row. So no chip shows that does nothing (Q-4, WCAG 4.1.2).
@@ -52,7 +52,7 @@ Bottom line: a FilterBar is a group of chips. The user presses one chip, and the
 |---|---|---|---|
 | `table` | `string`, required | None | The `id` of the DataTable that the behaviour `filters` reads. The name was `target`, which the vocabulary keeps for the goal line of a chart (DS-4) |
 | `label` | `string`, required | None | The name of the group for a screen reader. It names the single choice |
-| `count` | `string`, required | None | The text of the live region. `{shown}` is the number of shown rows and `{total}` is the number of rows. It shows under the chips (Q-1) |
+| `count` | `string`, required | None | The text of the live region. `{shown}` is the number of shown rows, `{total}` is the number of rows and `{caption}` is the caption of the table. `{caption}` is required (Q-5). It shows under the chips (Q-1) |
 | `filters` | A list of `{ value: string, label: string }`. Required | None | One entry for each chip. The first entry has the value "" and shows all rows |
 
 - The prop names are the names of the core contract (see [the spec index](README.md#how-a-spec-is-made)).
@@ -104,8 +104,8 @@ The style reads only `--ui-*` variables. The chip tokens are in [Button](Button.
 
 | Fixture | Props | What it shows |
 |---|---|---|
-| `default` | `table`: "orders", `label`: "Filter", `count`: "{shown} of {total} orders", `filters`: All "", Pass "Pass", Fail "Fail" | 3 chips. The chip All is pressed |
-| `long` | `table`: "orders-long", `label`: "Filter the orders of the long week", `count`: "{shown} of {total} orders in the long week", 9 `filters`: "All the orders" "", then "Group 1 with a long label" "group-1" to "Group 8 with a long label" "group-8" | The chips wrap to more lines. Each label has 3 words or more |
+| `default` | `table`: "orders", `label`: "Filter", `count`: "{shown} of {total} rows in {caption}", `filters`: All "", Pass "Pass", Fail "Fail" | 3 chips. The chip All is pressed |
+| `long` | `table`: "orders-long", `label`: "Filter the orders of the long week", `count`: "{shown} of {total} rows in {caption}", 9 `filters`: "All the orders" "", then "Group 1 with a long label" "group-1" to "Group 8 with a long label" "group-8" | The chips wrap to more lines. Each label has 3 words or more |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
@@ -130,6 +130,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-2 | Closed. S-5 gives rows of 55 px on a phone. No rule gives the chip height there. L-3 gives the large control for a touch button | Owner answer, 2026-12-22: option A. The chip is 34 px on each screen (`height.control`) |
 | Q-3 | No rule gives the space between a FilterBar and its table. L-1 says only that a heading sits 21 px above its text. Which value does the parent layout use for the gap? | Who sets the gap: owner answer, 2026-12-22: the FilterBar has no outer margin. The parent layout sets the gap to its table (L-3). The value is open. A: 21 px (`space.5`). B: 13 px (`space.4`), the gap inside a card |
 | Q-4 | Closed. Without the script, the chips do nothing | Owner answer, 2026-12-22: option A. The FilterBar has the attribute `hidden` until the behaviour `filters` binds. The behaviour removes `hidden` when it binds (WCAG 4.1.2) |
+| Q-5 | Closed. A screen reader hears the same count from 2 FilterBars on one page, so the user cannot tell which table changed | Owner answer, 2026-12-22 (DataTable accessibility review): the count names its table. The text of `count` holds `{caption}`, and the behaviour `filters` writes the caption of the table there, for example "{shown} of {total} rows in {caption}" |
 
 ## Proposed terms
 

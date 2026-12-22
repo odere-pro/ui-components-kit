@@ -12,4 +12,7 @@ export const buttonFixtures = {
   plainPressed: { label: 'Pin', pressed: true },
   disabled: { label: 'Save', disabled: true },
   long: { label: 'Save the full text of the note and go back to the list of notes' },
+  described: { label: 'Accept', describedBy: 'change-1' },
+  current: { label: 'Button.astro', current: true },
+  hidden: { label: 'Save', hidden: true },
 } satisfies Fixtures<ButtonProps>;

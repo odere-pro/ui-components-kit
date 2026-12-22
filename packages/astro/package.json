@@ -37,6 +37,7 @@
     "astro": "^7.0.0"
   },
   "devDependencies": {
+    "@odere-pro/tokens": "workspace:*",
     "@storybook-astro/framework": "catalog:",
     "@storybook/addon-a11y": "catalog:",
     "@storybook/addon-themes": "catalog:",

@@ -17,6 +17,17 @@
 }
 
 @layer base {
+  * {
+    scrollbar-color: var(--ui-color-line) transparent;
+    scrollbar-width: thin;
+  }
+
+  @media (hover: hover) {
+    *:hover {
+      scrollbar-color: var(--ui-color-subtle) transparent;
+    }
+  }
+
   :root {
     background: var(--ui-color-page);
     color: var(--ui-color-text);
@@ -28,9 +39,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
-    scrollbar-color: var(--ui-color-line) transparent;
     scrollbar-gutter: stable;
-    scrollbar-width: thin;
   }
 
   @media (prefers-reduced-motion: reduce) {

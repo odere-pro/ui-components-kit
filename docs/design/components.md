@@ -6,7 +6,7 @@ timestamp: 2026-12-21T12:21:30Z
 
 # Components
 
-Bottom line: each component follows the padding rule of [layout.md](layout.md). One seal button for each page does the most important action. Every other button is quiet. An error shows its icon and its word.
+Bottom line: each component follows the padding rule of [layout.md](layout.md). One seal button for each page does the most important action, and an open dialog has one more (C-3). Every other button is quiet. An error shows its icon and its word.
 
 ## Buttons (K-1)
 
@@ -43,7 +43,7 @@ Each change of state fades in 150 ms. A button never shrinks when you press it.
 
 | Part | Value | Note |
 |---|---|---|
-| Height | 21 px | P × φ² |
+| Height | 23 px | The Small line of 21 px (T-2), plus the 1 px border above and below |
 | Padding P | 8 px | In CSS 7 px, plus the 1 px border |
 | Mark | 5 × 5 px, square | The colour of the state |
 | Mark to word | 5 px | 1 step in |

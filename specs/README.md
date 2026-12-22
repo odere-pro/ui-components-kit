@@ -105,7 +105,7 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 | Token path | Rule | Value |
 |---|---|---|
 | `space.1` to `space.9` | L-1 | 3, 5, 8, 13, 21, 34, 55, 89 and 144 px |
-| `height.small` | L-3, K-3 | The height of a small control: 21 px |
+| `height.small` | L-3 | The height of a small label, for display only: 21 px |
 | `height.control` | L-3, K-1 | The height of a control: 34 px |
 | `height.large` | L-3, K-1 | The height of a large control: 55 px |
 | `size.row.comfortable` | K-7 | A table row: 55 px |

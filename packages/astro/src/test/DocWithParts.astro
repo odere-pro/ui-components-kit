@@ -1,0 +1,7 @@
+---
+import { docLayout } from '@odere-pro/core';
+import DocLayout from '../components/DocLayout/DocLayout.astro';
+import DocParts from './DocParts.astro';
+---
+
+<DocLayout {...docLayout.fixtures.default}><DocParts paragraphs={['Text.']} /></DocLayout>

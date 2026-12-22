@@ -34,7 +34,7 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 - Keyboard: the `table` element has `tabindex="0"` ([Q-10](#questions-to-the-owner)). Tab moves the focus to it. Then the arrow keys scroll a wide table in its own box. No cell is a control.
 - Screen reader: it reads a table, with the caption as its name. It reads the header cell of each column with each cell. A Badge cell reads the label only.
 - Screen reader: a row with the attribute `hidden` leaves the accessibility tree. The screen reader does not read it, and the row count that it reads drops.
-- Screen reader: the DataTable gives no live region. The FilterBar writes the count of shown rows in its live region. The focus stays on the chip.
+- Screen reader: the DataTable gives no live region. The FilterBar writes the count of shown rows and the caption of the table in its live region. The focus stays on the chip.
 
 ## Anatomy
 
@@ -90,7 +90,7 @@ The style reads only `--ui-*` variables. The DataTable has the look of the Table
 | `size.row.comfortable` | `--ui-size-row-comfortable` | 55 px: 54 px plus the 1 px line | K-7, L-4 | The row, if [Q-4](#questions-to-the-owner) gives option A |
 | `size.row.compact` | `--ui-size-row-compact` | 34 px: 33 px plus the 1 px line | K-7, L-4 | The row, if [Q-4](#questions-to-the-owner) gives option B |
 
-- The Badge is 21 px high (K-3). It fits in a row of 55 px or 34 px, centred as the text of the row (K-7).
+- The Badge is 23 px high (K-3). It fits in a row of 55 px or 34 px, centred as the text of the row (K-7).
 - The DataTable adds no motion token. A row that the filter takes out goes at once.
 
 ## Design rules
