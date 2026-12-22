@@ -23,7 +23,9 @@ A story test checks computed values. It does not see a part that moves, breaks o
 5. Look at each changed image in `baselines/`. A baseline with a fault keeps the fault.
 6. Commit the images with the change.
 
-A new story has no baseline, so it fails until step 4 and has only an `-actual` image. A removed story leaves its baseline, and the run names it and fails. In CI, the artifact `visual-differences` holds the images of `out/`.
+A new story has no baseline, so it fails until step 4 and has only an `-actual` image. A removed story leaves its baseline, and the run names it and fails. A wrong baseline passes, so the CI job lists each changed baseline in its summary, before and after. `make test visual-changed` prints the same list. In CI, the artifact `visual-differences` holds the images of `out/`.
+
+[docs/guides/test-a-component.md](../../../docs/guides/test-a-component.md) tells which fault needs an image, and how to make an image that shows it.
 
 ### Names
 
@@ -36,7 +38,7 @@ A story that sets its own mode looks the same in light and dark. Add `tags: ['vi
 ### Why each run gives the same image
 
 - **State.** `setup.ts` takes the screenshot after the `play` checks. Vitest finishes each transition and animation, and hides the caret.
-- **Fonts.** The setup loads each font face before the screenshot. The classic theme uses a system font. The container thus keeps only the Liberation fonts and checks their checksum. In `fonts.conf`, `system-ui` and `sans-serif` are Liberation Sans. The value `monospace` is Liberation Mono. If the image build fails at that step, set the new checksum and update the baselines.
+- **Fonts.** The setup loads each font face before the screenshot. A character that Geist and Fragment Mono do not have comes from the system font. The container thus keeps only the Liberation fonts and checks their checksum. In `fonts.conf`, `system-ui` and `sans-serif` are Liberation Sans. The value `monospace` is Liberation Mono. If the image build fails at that step, set the new checksum and update the baselines.
 - **Clock.** `Date` has a fixed value during a story.
 - **Size.** The page is 1200 px wide. If a story is wider or taller, the browser window grows to hold it. The variants `narrow-dark` and `print` remove the width that `play` sets.
 - **Window height.** A value in `vh` grows with the window. `fixHeights` uses its value in a window of 900 px.

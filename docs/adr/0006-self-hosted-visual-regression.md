@@ -27,7 +27,7 @@ The baselines come from Linux and are committed. A test compares each story in e
 - **Coverage.** Each story has an image in light mode and in dark mode. The story `Default` of each component has 4 more images. They show the classic theme in light mode and in dark mode, the print mode, and a screen of 390 px in dark mode.
 - **A tag adds more images.** Some looks show only with long content. The story tag `visual-narrow` adds the screen of 390 px, and `visual-print` adds print.
 - **Print has 1 image, not 1 for each mode.** Print has its own values (C-8). On 2026-12-22 the print images of all 178 stories were the same from the light mode and from the dark mode.
-- **One system font.** The classic theme uses the font of the system (T-1). The container keeps only the Liberation fonts, and the build fails if their checksum changes. No image of the default theme uses a system font.
+- **One system font.** Both themes use the fonts of the library (T-1). A character that they do not have comes from the font of the system. The container keeps only the Liberation fonts, and the build fails if their checksum changes.
 - **The threshold is 0 pixels.** Repeated runs give the same bytes, so a tolerance can only hide a change.
 - **A story with no baseline fails, and a baseline with no story fails.** A failed CI job uploads the baseline, the new image and the difference image.
 - **No workflow writes to the repo.** A developer runs `make test visual-update`, looks at the images and commits them.

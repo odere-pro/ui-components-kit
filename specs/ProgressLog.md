@@ -96,7 +96,7 @@ The component style reads only `--ui-*` variables.
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, M-1 | The step text and the icon |
 | `color.focus` | `--ui-color-focus` | The focus colour | L-4, K-2 | The focus ring |
 | `focus.width`, `focus.offset` | `--ui-focus-width`, `--ui-focus-offset` | 2 px and 2 px | L-4, K-2 | The focus ring |
-| `space.3` | `--ui-space-3` | 8 px | M-1, L-3 | The gap between the icon and the step text: an icon sits 1 step in from its text |
+| `space.3` | `--ui-space-3` | 8 px | M-1, L-3 | The gap between the icon and the step text: an icon sits 1 step in from its text. The space above the detail of an open entry (Q-12) |
 | `space.4` | `--ui-space-4` | 13 px | K-7 | The gap between the step text and the state: the gap between the columns of a compact row. A row has no padding on its inline sides ([Q-5](#questions-to-the-owner)) |
 | `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The icon that shows if an entry is open. [Q-9](#questions-to-the-owner) gives its name. No token yet (SQ-6): the icon carries its own size |
 | `space.5` | `--ui-space-5` | 21 px | L-1 | The indent of the detail of an open entry (Q-3) |
@@ -154,6 +154,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-9 | Closed. The tokens give an icon that shows if an entry is open, but no rule gives its name or its open look | Owner answer, 2026-12-22: option A. `chevron_down` (M-2), turned 180 degrees when the entry is open |
 | Q-10 | Closed. Q-7 hides a closed log. The core contract fixtures `working` and `done` have no `open`, so they show nothing | Owner answer, 2026-12-22: option B. The fixtures stay closed, and a test checks the attribute `hidden` |
 | Q-11 | Closed. Q-3 A indents the detail by 21 px (`space.5`). The step text starts 24 px in: the icon of 16 px and the gap of 8 px. 24 px is not a step of L-1 | Owner answer, 2026-12-22: option A. 21 px (`space.5`), a step of L-1 |
+| Q-12 | Closed. The detail started at the edge of its row, so the focus ring of the row was drawn over the first line of the `ToolCallCard`. The ring ends 4 px under the row (L-4). No rule gives the space above the detail | Owner answer, 2026-12-22: 8 px (`space.3`) above the detail |
 
 - Each question of this spec has an owner answer. The Astro build follows them.
 

@@ -435,6 +435,9 @@ importers:
       '@tokens-studio/sd-transforms':
         specifier: 'catalog:'
         version: 2.0.3(style-dictionary@5.8.1)
+      '@vitest/coverage-v8':
+        specifier: 5.1.2
+        version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
       style-dictionary:
         specifier: 'catalog:'
         version: 5.8.1
@@ -444,6 +447,12 @@ importers:
 
   test-kit:
     devDependencies:
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(playwright@1.66.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))(vitest@5.1.2)
+      playwright:
+        specifier: 'catalog:'
+        version: 1.66.1
       storybook:
         specifier: 'catalog:'
         version: 11.0.7(prettier@3.10.3)(react@19.3.1)

@@ -1,5 +1,5 @@
 ---
-description: "The fixture Astro app: it installs the packed tarballs of the packages outside the workspace, builds, and tests each component in Chromium."
+description: "The fixture Astro app: it installs the packed tarballs of the packages outside the workspace, builds, and tests each component in Chromium and WebKit."
 tags: [fixtures, release]
 timestamp: 2026-12-21T15:45:00Z
 ---
@@ -19,13 +19,14 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 3. It packs each package that `package.json` names to `tarballs/<name>.tgz` in the copy. `pnpm-workspace.yaml` overrides each `@odere-pro` package with its tarball, so a package that depends on another one also gets the tarball, not the registry version.
 4. It installs the app and loads each entry. Each entry must have an export, and each named import of `src/` must exist.
 5. It runs `astro check`, so the types of the packed components fit their use in the app. Then it runs `astro build` and checks `dist/index.html`.
-6. It installs the headless Chromium of the pinned Playwright version, if the machine does not have it.
-7. It runs `node --test` in the copy. The tests read `dist` from the disk with a Playwright route, so they need no server and no port.
+6. It installs each browser of `FIXTURE_BROWSERS` (`chromium` by default) for the pinned Playwright version, if the machine does not have it.
+7. It runs `node --test` in the copy, 1 time for each browser. `FIXTURE_BROWSER` tells `test/site.mjs` which one. The tests read `dist` from the disk with a Playwright route, so they need no server and no port.
 
 | Command | What it does |
 |---|---|
 | `make pkg fixture` | Packs, installs, builds and runs the browser test. `make check-all` runs it |
 | `make pkg fixture-changed` | The same, only when `packages/`, `fixtures/`, the check or the lock file changed since `TURBO_SCM_BASE` (default `origin/main`). `make check` runs it |
+| `make pkg fixture-webkit` | The same as `make pkg fixture`, with the tests in WebKit, the engine of Safari. The first run downloads WebKit |
 | `node scripts/fixture-check.mjs --keep` | Keeps the temp folder and prints its path |
 | `node scripts/fixture-check.mjs --verify <app>` | Runs only the export check on an installed app. Exits 2 with no path |
 
@@ -43,6 +44,8 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 
 ## Browser tests
 
+[docs/guides/test-a-component.md](../../docs/guides/test-a-component.md) tells which layer a test goes to, and how to prove it.
+
 | File | What it proves |
 |---|---|
 | `test/scripts.test.mjs` | Each component shows from the packed package with no page error. Each component script works on 2 of the same component, with no router, after a page change and after Back. The ModeSwitch restores the saved mode |
@@ -57,6 +60,8 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 - `test/scripts.test.mjs` opens only as many pages at a time as the machine has cores. With each page open at the same time, a page waits for the others and passes the limit of 3000 ms. Do not make the limit longer and do not retry a test.
 - A story sends simulated events, and they do not turn on `:hover` or `:active`. Only a Playwright pointer does, so a test of these states goes to `test/pointer.test.mjs`.
 - A fault between 2 components does not show in the tests of 1 component. A test of a composition goes to a page in `src/pages/pattern/` and to `test/patterns.test.mjs`.
+- CI and the nightly run set `FIXTURE_BROWSERS=chromium,webkit`. `make check` on a machine uses only Chromium, so nobody must download WebKit for a commit.
+- WebKit has no forced colours. The test "each part has its value" of that setting has the only skip, and the skip names the reason. Do not skip a test for another cause.
 - `data-mode="print"` is not the print setting: it matches another rule. Only `test/media.test.mjs` turns the real setting on.
 - A media rule with no row fails the test "each rule has a check that fails without the rule". Add a row for each new rule.
 - A component with a `<script>` and no check fails the test "each component with a script has a check".

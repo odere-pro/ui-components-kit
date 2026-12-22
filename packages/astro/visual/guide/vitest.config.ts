@@ -3,13 +3,13 @@ import { defineConfig } from 'vitest/config';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import { renderServerReady } from '../../src/test/renderServerReady.ts';
-import { compareGuide, type Measure, type Target } from './compareGuide.ts';
+import { compareGuide, type Target } from './compareGuide.ts';
 
 const pathOf = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
 
 declare module 'vitest/browser' {
   interface BrowserCommands {
-    compareGuide: (measure: Measure, targets: Target[]) => Promise<void>;
+    compareGuide: (targets: Target[]) => Promise<void>;
   }
 }
 

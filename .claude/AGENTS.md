@@ -28,3 +28,13 @@ The plugins of the marketplace `agentic-dev-kit` (`.claude/settings.json`) add t
 | A "Do not use" word of the vocabulary in a change | project hook (DS-4) |
 
 No plugin hook checks secret-shaped values, the import source, a release command or the vocabulary of DS-4, so the project hook does. A secret in a `Bash` command is left to `gateway-guard` and to the git hooks.
+
+## How the plugins find the rules of this repo
+
+The rules stay in this repo, so no plugin holds a copy.
+
+| Plugin | What it reads |
+|---|---|
+| `house-rules` | `python3 -m devkit_context for <path>` gives the folder `AGENTS.md` and the guides in `docs/guides/` for that path |
+| `storybook-kit` | The `[storybook]` table of `devkit.toml`, each `AGENTS.md`, and each skill of `.claude/skills/` whose description names stories or Storybook. A project rule wins over the plugin |
+| `team-build` | The gates of the local file `tmp/plan/PROFILE.md`, then the skills of this folder |

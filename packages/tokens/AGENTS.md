@@ -13,12 +13,11 @@ Give each design token its name and its value. The token source is `packages/tok
 | Set | Layer | What it holds |
 |---|---|---|
 | `primitive` | primitive | The raw values: the palette of C-1, C-2 and C-4, the dimensions of L-1, L-4 and T-2, the times (`time.*`) and the curves (`curve.*`) of M-3, the weights (`weight.*`), the letter spacings (`tracking.*`) and the fonts (`typeface.*`) of T-1 and T-2. A style never reads a primitive |
-| `semantic` | semantic | The tokens that no mode changes: the spacing steps, radius, height, border, focus, duration, easing, the fonts (`font.*`) and the type roles (`type.*`) |
+| `semantic` | semantic | The tokens that no mode changes: the spacing steps, radius, height, border, focus, duration, easing, the fonts (`font.*`) and the type roles (`type.*`). Both themes use it, so classic has the same fonts (T-1) |
 | `light` | semantic | The colour roles in light mode (C-1, C-4, C-7) |
 | `dark` | semantic | The colour roles in dark mode (C-2, C-4, C-7) |
 | `component` | component | The tokens of K-1, K-2, K-7 and L-4: the quiet fills, the focus and strong colours, the row heights. Each points to a semantic token |
 | `print` | semantic | The colour roles in print mode (C-8): ink on white paper. The classic theme uses it too |
-| `classic` | semantic | The fonts and the Button weight of the classic theme (T-1) |
 | `classic-light` | semantic | The colour roles of the classic theme in light mode (C-9) |
 | `classic-dark` | semantic | The colour roles of the classic theme in dark mode (C-9) |
 
@@ -30,7 +29,7 @@ Each semantic token is an alias of one primitive. Each of the 6 themes in `$them
 
 ## Commands
 
-Run `pnpm --filter @odere-pro/tokens run <script>`: `build` runs `build.mjs`, then `tsc`, `typecheck` checks the types, `test` runs Vitest and needs `dist/tokens.css`, so run `build` first. Turbo does this for you. `make token test` runs both. To add or change a token, follow [docs/guides/change-a-token.md](../../docs/guides/change-a-token.md).
+Run `pnpm --filter @odere-pro/tokens run <script>`: `build` runs `build.mjs`, then `tsc`, `typecheck` checks the types, `test` runs Vitest with coverage and needs `dist/tokens.css`, so run `build` first. Turbo does this for you. `make token test` runs both. To add or change a token, follow [docs/guides/change-a-token.md](../../docs/guides/change-a-token.md).
 
 ## Files
 
@@ -40,11 +39,12 @@ Run `pnpm --filter @odere-pro/tokens run <script>`: `build` runs `build.mjs`, th
 | `build.mjs` | The token build: `tokens.json` to `dist/tokens.css` (the default theme) and `dist/classic.css` (classic). Both files have the same blocks and variables |
 | `package.json` | Name, exports and `publishConfig` (public access, provenance) |
 | `tsconfig.json` | Extends `tsconfig.base.json`. Tests and `src/testing` are not in the build |
+| `vitest.config.ts` | The coverage limit: 90 % of the lines, functions, branches and statements of `build.mjs` and `src/` together. The tests and `src/testing/` do not count |
 | `src/index.ts` | The public API |
 | `src/index.test.ts` | Test of the public API |
 | `src/tokens.test.ts` | Test of `tokens.json` against the rules and the vocabulary, in each mode |
 | `src/contrast.ts` | The contrast ratio of WCAG 2.2, the token pairs of each mode and their targets of DS-2 |
-| `src/contrast.test.ts` | The contrast test: each pair of each mode meets DS-2, and the light and dark pairs match C-5 |
+| `src/contrast.test.ts` | The contrast test: each pair of each mode meets DS-2, and the light and dark pairs match C-5. It fails if `tokens.json` is missing |
 | `src/testing/contrast-rows.ts` | The rows of C-5 for the contrast test |
 | `src/build.test.ts` | Test of the CSS: one variable for each semantic token, the prefix, the mode blocks, the `:root` block, the resolved values and the written file |
 | `names.md` | The names table: each semantic path and its role |

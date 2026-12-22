@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import * as playwright from 'playwright';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const ORIGIN = 'http://localhost';
@@ -25,7 +25,9 @@ async function serve(route) {
   }
 }
 
-export const openBrowser = () => chromium.launch();
+export const browserName = process.env.FIXTURE_BROWSER || 'chromium';
+
+export const openBrowser = () => playwright[browserName].launch();
 
 export async function openPage(browser, path, { media, ...options } = {}) {
   const context = await browser.newContext(options);

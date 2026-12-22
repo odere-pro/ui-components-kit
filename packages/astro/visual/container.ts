@@ -14,9 +14,12 @@ const versionOf = (text: string, pattern: RegExp, name: string): string => {
   return version;
 };
 
+export const imageTag = (packageDir: string): string =>
+  `design-library-visual:${createHash('sha256').update(packageDir).digest('hex').slice(0, 12)}`;
+
 export const containerOf = ({ root, packageDir, env = process.env }: Place) => {
   const folder = relative(root, packageDir);
-  const image = `design-library-visual:${createHash('sha256').update(packageDir).digest('hex').slice(0, 12)}`;
+  const image = imageTag(packageDir);
   const name = `design-library-visual-${randomUUID()}`;
   const environment = { ...env, COPYFILE_DISABLE: '1' };
 

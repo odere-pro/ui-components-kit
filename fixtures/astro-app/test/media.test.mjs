@@ -1,6 +1,6 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { openBrowser, openPage } from './site.mjs';
+import { browserName, openBrowser, openPage } from './site.mjs';
 import {
   addMediaTools,
   pixelOf,
@@ -11,6 +11,8 @@ import {
   uncovered,
 } from './media.mjs';
 import { pixels, rows } from './media-rows.mjs';
+
+const unsupported = { webkit: { 'forced-colors': 'WebKit has no forced colours' } };
 
 let browser;
 before(async () => {
@@ -39,7 +41,7 @@ for (const [name, setting] of Object.entries(settings))
       await screen.context().close();
     });
 
-    test('each part has its value', async () => {
+    test('each part has its value', { skip: unsupported[browserName]?.[name] }, async () => {
       assert.deepEqual(await problemsOf(page, rows[name]), []);
       for (const [sample, colour] of pixels[name])
         assert.deepEqual(await pixelOf(page, sample), colour, `ProgressBar ${sample}`);

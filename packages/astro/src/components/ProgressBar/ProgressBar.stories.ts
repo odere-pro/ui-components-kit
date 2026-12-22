@@ -270,3 +270,13 @@ export const DottedRightToLeft = {
     await expect(ruleOf(`${mirrored}::-webkit-progress-value`).backgroundPositionX).toBe('right');
   },
 };
+
+export const Half = {
+  args: { ...fixtures.full, value: 50, text: '50%' },
+  tags: ['visual-narrow', 'visual-print'],
+  play: async (play: Play) => {
+    await look(play);
+    await isAt(play.canvasElement, 50, '50%');
+    await expect(bar(play.canvasElement).position).toBe(0.5);
+  },
+};

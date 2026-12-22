@@ -6,7 +6,7 @@ timestamp: 2026-12-21T12:21:30Z
 
 # Type
 
-Bottom line: Geist sets all text, and Fragment Mono sets code only. The classic theme uses a system sans and JetBrains Mono. The sizes use 6 steps only: 13, 16, 26, 42, 68 and 110 px. Headings have 4 levels, one weight and no capitals.
+Bottom line: Geist sets all text, and Fragment Mono sets code only. The classic theme uses the same fonts. The sizes use 6 steps only: 13, 16, 26, 42, 68 and 110 px. Headings have 4 levels, one weight and no capitals.
 
 ## Fonts (T-1)
 
@@ -17,7 +17,7 @@ Bottom line: Geist sets all text, and Fragment Mono sets code only. The classic 
 
 Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. Labels use Geist, not a monospace.
 
-- The classic theme (C-9) changes the fonts. All text: `system-ui`, `-apple-system`, `Segoe UI`, `Roboto`, `sans-serif`. Code: `JetBrains Mono`, `ui-monospace`, `SF Mono`, `Menlo`, `Consolas`, `monospace`. JetBrains Mono uses `OFL-1.1`. The classic Button uses weight 500, because a static system font has no weight 450.
+- The classic theme (C-9) uses the same fonts, roles and weights.
 
 ## Roles (T-2)
 

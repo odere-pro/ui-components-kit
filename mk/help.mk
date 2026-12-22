@@ -6,7 +6,7 @@ CMDS_dev := install hooks ci-lint storybook
 DEFAULT_dev := install
 
 TITLE_test := Run the package checks
-CMDS_test := affected gates scripts lint speed coverage visual visual-update guide
+CMDS_test := affected gates scripts lint speed coverage faults visual visual-update visual-changed guide
 DEFAULT_test := affected
 
 TITLE_redline := Run the red lines
@@ -34,11 +34,12 @@ CMDS_skill := lint evals
 DEFAULT_skill := lint
 
 TITLE_pkg := Check the packages before a release
-CMDS_pkg := pack size fixture fixture-changed dry-run
+CMDS_pkg := pack size fixture fixture-changed fixture-webkit dry-run
 DEFAULT_pkg := pack
 
 ABOUT_BASE := the git ref to compare with, from TURBO_SCM_BASE in CI (empty: the script finds the base)
 ABOUT_TASKS := the turbo tasks to run on the affected packages
+ABOUT_FAULTS := the faults to run, by id or by layer, with commas (empty: each fault that needs no Docker)
 ABOUT_GUIDE := the path of the HTML page of the design guide
 ABOUT_SECTION := 1 section of the guide, such as colour (empty: each section)
 ABOUT_EVAL_RUNS := the runs of each eval case

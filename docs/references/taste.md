@@ -961,3 +961,16 @@ The owner gave a picture of a dotted bar, then saw drawings of its options and a
 | New dots fill column by column, appear in a mixed order, or blink at the end of the bar | not picked | — |
 
 - K-12 of [components.md](../design/components.md) has the rule. C-1, C-2, C-8 and C-9 of [colour.md](../design/colour.md) have the track colour.
+
+### Owner verdict on the fonts of the classic theme (2026-12-22)
+
+The first measurement of the design system guide showed that no component of classic matches it with the system font. The question was: "Should the classic theme use the guide's fonts, Geist and Fragment Mono?"
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Classic has Geist and Fragment Mono | like | "Use guide fonts" |
+| Classic keeps the system font and JetBrains Mono | not picked | — |
+
+- This verdict replaces "The fonts of the source too" and "The classic Button at weight 500" of the section "Owner verdicts on the classic theme (2026-12-22)".
+- The classic Button takes weight 450 again (T-2), as the guide shows. Weight 500 was there because a static system font has no weight 450. The question did not name the weight, so the owner can still ask for 500.
+- T-1 of [type.md](../design/type.md) and C-9 of [colour.md](../design/colour.md) have the rules.

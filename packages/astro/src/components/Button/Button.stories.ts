@@ -95,8 +95,8 @@ export const Classic = {
   globals: { uiTheme: 'classic' },
   play: async ({ canvasElement }: Play) => {
     const style = getComputedStyle(box(canvasElement));
-    await expect(style.fontWeight).toBe('500');
-    await expect(style.fontFamily).toMatch(/^system-ui\b/);
+    await expect(style.fontWeight).toBe('450');
+    await expect(style.fontFamily).toMatch(/^Geist\b/);
     const classicSeal = { light: 'rgb(168, 77, 43)', dark: 'rgb(217, 119, 87)' };
     const mode = document.documentElement.dataset.mode === 'light' ? 'light' : 'dark';
     await expect(style.backgroundColor).toBe(classicSeal[mode]);

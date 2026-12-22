@@ -29,21 +29,21 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | repo lint | `make test lint` (part of `make check` and `make check-all`): ESLint, Stylelint and Prettier on the repo, also on the `.astro` files |
 | all checks, each package | `make check-all`: script tests, `docs all`, `redline all`, `test lint`, then lint, typecheck and test of each package |
 | cache proof | `make test speed`: runs turbo twice and fails on a cache miss in the second run |
-| visual regression | `make test visual`: compares each Astro story with its baseline in a Linux container (needs Docker). `make test visual-update` writes the baselines. `make test guide GUIDE=<path>` compares the guide stories with the design guide. It reports, and no other gate runs it |
+| visual regression | `make test visual`: compares each Astro story with its baseline in a Linux container (needs Docker). `make test visual-update` writes the baselines, `make test visual-changed` lists the changed ones. `make test guide GUIDE=<path>` compares the guide stories with the design guide. It reports, and no other gate runs it |
 | package checks | `make pkg pack`: `publint` and `attw` on the packed form of each package |
 | size budget | `make pkg size` (part of `make check-all`): `size-limit` on the bundled code, the styles, the fonts and the Astro files. `.size-limit.js` holds the budgets. `SIZE_BUDGET_BYTES` sets 1 budget for all |
+| known faults | `make test faults`: puts each known fault in a temp copy and fails when no test finds it. `docs/guides/test-a-component.md` tells which test goes where |
 | workflow lint | `make dev ci-lint`: actionlint on `.github/workflows/` |
-| fixture app | `make pkg fixture`: packs each package, installs the tarballs in `fixtures/astro-app` outside the workspace, builds it and tests it in Chromium (part of `make check-all`). `make pkg fixture-changed` runs it only when a package changed (part of `make check`) |
+| fixture app | `make pkg fixture`: packs each package, installs the tarballs in `fixtures/astro-app` outside the workspace, builds it and tests it in Chromium (part of `make check-all`). `make pkg fixture-webkit` tests it in WebKit, and CI uses both. `make pkg fixture-changed` runs it only when a package changed (part of `make check`) |
 | release dry run | `make pkg dry-run`: the steps of the dry run of `release.yml` in a temp copy. It publishes nothing |
 | documents | `make docs all` |
 | standards register | `make docs standards` |
 | skill standard | `make skill lint` (part of `make check`) |
 | skill evals, with a model | `make skill evals` |
 | vocabulary, changed lines | `make docs vocab` (part of `make check`) |
-| vocabulary, all lines | `make docs vocab-all` (part of `make check-all`) |
+| vocabulary, all lines, and the STE keep list | `make docs vocab-all` (part of `make check-all`). `make docs vocab-keep` writes the list to `devkit.toml` |
 | specs, changed files | `make spec changed` (part of `make check`) |
 | specs, each spec, coverage, tokens and props | `make spec all` (part of `make check-all`) |
-| STE keep list | `make docs vocab-keep` |
 | all red lines | `make redline all` |
 | RL-1 secrets | `make redline secrets` |
 | RL-2 import source | `make redline source` |

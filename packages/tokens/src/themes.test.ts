@@ -74,31 +74,16 @@ test('C-9 each pair of the classic theme meets DS-2 in each mode', () => {
   for (const mode of modes) checkPairs(tokenResolver(file, `classic-${mode}`), pairsByMode[mode]);
 });
 
-test('T-1 the classic fonts are the stacks of the T-1 classic note', () => {
-  const type = read('docs/design/type.md');
-  const stack = (label: string): string[] => {
-    const found = new RegExp(`${label}: ((?:\`[^\`]+\`(?:, )?)+)\\.`, 'i').exec(type);
-    assert.ok(found, `T-1 has no classic ${label}`);
-    return [...found[1].matchAll(/`([^`]+)`/g)].map(([, name]) => name);
-  };
-  const fonts = (file.classic as { font: Record<string, { $value: string }> }).font;
-  const primitive = (ref: string): unknown =>
-    ref
-      .slice(1, -1)
-      .split('.')
-      .reduce<unknown>((node, key) => (node as Record<string, unknown>)[key], file.primitive);
-  assert.deepEqual((primitive(fonts.sans.$value) as { $value: unknown }).$value, stack('all text'));
-  assert.deepEqual((primitive(fonts.mono.$value) as { $value: unknown }).$value, stack('code'));
-  const quote = (name: string): string => (name.includes(' ') ? `'${name}'` : name);
-  const classic = readFileSync(classicCssPath, 'utf8');
-  for (const [role, label] of [
-    ['sans', 'all text'],
-    ['mono', 'code'],
-  ])
-    assert.ok(classic.includes(`--ui-font-${role}: ${stack(label).map(quote).join(', ')};`), role);
-  assert.match(type, /The classic Button uses weight 500/);
-  assert.match(classic, /--ui-type-button-weight: 500;/);
-  assert.match(readFileSync(cssPath, 'utf8'), /--ui-type-button-weight: 450;/);
+test('T-1 the classic theme has the fonts and the type roles of the default theme', () => {
+  const typeLines = (path: string): string[] =>
+    readFileSync(path, 'utf8')
+      .split('\n')
+      .filter((line) => /--ui-(font|type)-/.test(line));
+  const own = typeLines(cssPath);
+  assert.ok(own.some((line) => line.includes('--ui-font-sans: Geist, sans-serif;')));
+  assert.ok(own.some((line) => line.includes("--ui-font-mono: 'Fragment Mono', monospace;")));
+  assert.ok(own.some((line) => line.includes('--ui-type-button-weight: 450;')));
+  assert.deepEqual(typeLines(classicCssPath), own);
 });
 
 test('T-5 the build writes one CSS file for each theme, with the same variables', async () => {

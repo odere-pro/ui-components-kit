@@ -31,6 +31,8 @@ Bottom line: build a document, a guide or a settings page with a [DocLayout](../
 3. The default slot holds the text, or one Part for each topic.
 4. The Frame names each landmark with the two labels, so a screen reader finds them.
 
+The page `fixtures/astro-app/src/pages/pattern/document.astro` is this pattern, and `make pkg fixture` tests it.
+
 ## Do
 
 - Let the DocLayout write the `h1` from `title` (T-3).

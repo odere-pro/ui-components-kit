@@ -29,9 +29,9 @@ export const runGuide = ({ guide, section, out, specimens: all, log, ...place }:
     container.copyIn(guide, 'visual/guide/guide.html');
     const status = container.start();
     if (container.copyOut('visual/guide/out/.', out) !== 0) return status === 0 ? 1 : status;
-    const { same, markdown, lines } = reportOf(out, expected);
+    const { same, markdown, summary } = reportOf(out, expected);
     writeFileSync(join(out, 'report.md'), markdown);
-    lines.forEach(log);
+    log(summary);
     log(`images and the table: ${out}`);
     if (status !== 0) return status;
     return same ? 0 : 1;

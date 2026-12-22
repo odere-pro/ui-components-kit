@@ -145,3 +145,30 @@ export const Long = {
     }
   },
 };
+
+export const OpenStep = {
+  args: fixtures.open,
+  play: async (play: Play) => {
+    const [first] = rows(play.canvasElement);
+    await userEvent.click(first as HTMLElement);
+    const entries = [...log(play.canvasElement).querySelectorAll('details')];
+    await expect(entries.map(({ open }) => open)).toEqual([true, false]);
+    const card = firstOf<HTMLElement>(entries[0] as HTMLElement, ':scope > .ui-tool-call-card');
+    await expect(card).toBeVisible();
+    await expect(card).toHaveAccessibleName('read_file');
+    await expect(firstOf(card, '.ui-agent-state')).toHaveTextContent('Done');
+    await expect(card).toHaveTextContent('src/report.ts');
+    await expect(card).toHaveTextContent('42 lines');
+    const style = getComputedStyle(card);
+    await expect(style.paddingLeft).toBe('21px');
+    await expect(style.paddingTop).toBe('8px');
+    await expect(style.paddingBottom).toBe('13px');
+    await expect(first).toHaveFocus();
+    const row = (first as HTMLElement).getBoundingClientRect();
+    const ring = getComputedStyle(first as HTMLElement);
+    const ringEnd = row.bottom + parseFloat(ring.outlineOffset) + parseFloat(ring.outlineWidth);
+    await expect(ringEnd - row.bottom).toBe(4);
+    for (const element of card.querySelectorAll('*'))
+      await expect(element.getBoundingClientRect().top).toBeGreaterThanOrEqual(ringEnd);
+  },
+};

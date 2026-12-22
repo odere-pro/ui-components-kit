@@ -22,4 +22,5 @@ Bottom line: a pattern shows how to join components and layouts for one task of 
 - The pattern uses the terms of [the vocabulary](../standard/vocabulary.md) and links each spec it uses.
 - The pattern has exactly one heading `## Do` and one heading `## Don't`.
 - A choice that no rule gives is an open question of a spec. The pattern points to it and makes no choice.
+- A pattern that joins components on a page names its test. [Test a component](../guides/test-a-component.md) tells where it goes.
 - The pattern never names the import source.
