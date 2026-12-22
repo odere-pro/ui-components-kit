@@ -17,6 +17,7 @@
     "@arethetypeswrong/cli": "catalog:",
     "@changesets/cli": "catalog:",
     "@eslint/js": "catalog:",
+    "@size-limit/esbuild": "catalog:",
     "@size-limit/file": "catalog:",
     "actionlint": "catalog:",
     "eslint": "catalog:",

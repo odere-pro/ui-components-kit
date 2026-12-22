@@ -1,34 +1,39 @@
 ---
 import '@odere-pro/css/components/inline-diff.css';
 import '@odere-pro/css/components/visually-hidden.css';
-import { inlineDiffProblems, type InlineDiffProps } from '@odere-pro/core';
+import { inlineDiffProblems, partId, rootAttributes, type InlineDiffProps } from '@odere-pro/core';
 import Button from '../Button/Button.astro';
+import type { HTMLAttributes } from 'astro/types';
 
-type Props = InlineDiffProps;
+type Props = InlineDiffProps & Omit<HTMLAttributes<'div'>, keyof InlineDiffProps>;
 
 const problems = inlineDiffProblems(Astro.props);
 if (problems.length > 0) throw new Error(`InlineDiff: ${problems.join('; ')}`);
 
-const { file, hunks, texts } = Astro.props;
-const base = `ui-inline-diff-${crypto.randomUUID()}`;
+const { file, hunks, texts, ...attributes } = Astro.props;
+const base = partId('inline-diff', 'hunk');
 const signs = { same: '', added: '+', removed: '-' } as const;
 const waits = hunks.some((hunk) => hunk.decision === undefined);
 const wordOf = { accepted: texts.accepted, rejected: texts.rejected } as const;
 const spoken = { same: '', added: texts.added, removed: texts.removed } as const;
+const root = rootAttributes(
+  {
+    class: 'ui-inline-diff',
+    'data-ui-inline-diff': '',
+    'data-accepted': texts.accepted,
+    'data-rejected': texts.rejected,
+    'data-all-accepted': texts.allAccepted,
+    'data-undone': texts.undone,
+  },
+  attributes,
+);
 ---
 
-<div
-  class="ui-inline-diff"
-  data-ui-inline-diff
-  data-accepted={texts.accepted}
-  data-rejected={texts.rejected}
-  data-all-accepted={texts.allAccepted}
-  data-undone={texts.undone}
->
+<div {...root}>
   <p><code>{file}</code></p>
   {
-    hunks.map((hunk) => {
-      const list = `${base}-${hunk.id}`;
+    hunks.map((hunk, index) => {
+      const list = `${base}-${index}`;
       const word = `${list}-word`;
       const decided = hunk.decision !== undefined;
       return (

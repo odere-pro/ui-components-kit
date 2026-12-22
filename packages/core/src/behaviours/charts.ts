@@ -2,9 +2,7 @@ export const BAR = { width: 34, gap: 21, least: 3, ratio: 1.618 } as const;
 export const BULLET = { span: 100, height: 34, bar: 8, target: 21, least: 1 } as const;
 
 const HEADROOM = 1.25;
-const NUMBER = /-?\d+(?:\.\d+)?/;
 
-export type Goal = { op: '<=' | '>='; value: number };
 export type Bar = { x: number; y: number; width: number; height: number };
 export type BarLayout = {
   end: number;
@@ -35,27 +33,6 @@ export const scaleEnd = (values: number[]): number => {
 export const general = (value: number): string => String(Number(value.toPrecision(6)));
 
 export const withUnit = (value: number, unit: string): string => `${general(value)} ${unit}`;
-
-export function roundHalfEven(value: number): number {
-  const down = Math.floor(value);
-  if (value - down !== 0.5) return Math.round(value);
-  return down % 2 === 0 ? down : down + 1;
-}
-
-export const percent = (value: number): string => `${roundHalfEven(value * 100)}%`;
-
-export function firstNumber(text: string): number | null {
-  const found = NUMBER.exec(text);
-  return found ? Number(found[0]) : null;
-}
-
-export function parseGoal(target: string): Goal {
-  const [op = '', value = ''] = target.trim().split(/\s+/);
-  if (op !== '<=' && op !== '>=') throw new Error('unknown goal operator');
-  const number = Number(value);
-  if (value === '' || !Number.isFinite(number)) throw new Error('unknown goal value');
-  return { op, value: number };
-}
 
 export function barLayout(values: number[], target: number, measured: number): BarLayout {
   const column = BAR.width + BAR.gap;

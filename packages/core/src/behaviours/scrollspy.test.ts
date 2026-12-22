@@ -116,6 +116,22 @@ describe('C-1 scrollspy', () => {
     stop();
   });
 
+  it('H-1 keeps the state of the page router when it writes and clears the address', () => {
+    page();
+    window.history.replaceState({ index: 3 }, '', '#');
+    document.getElementById('s1')!.getBoundingClientRect = rect(-100);
+    document.getElementById('p1')!.getBoundingClientRect = rect(-100);
+    Object.defineProperty(window, 'scrollY', { value: 50, configurable: true });
+    const stop = bindScrollspy(document, window);
+    expect(window.location.hash).toBe('#s1');
+    expect(window.history.state).toEqual({ index: 3 });
+    Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+    window.dispatchEvent(new Event('resize'));
+    expect(window.location.hash).toBe('');
+    expect(window.history.state).toEqual({ index: 3 });
+    stop();
+  });
+
   it('W23-3 keeps an address that it did not write at the top of the page', () => {
     page();
     window.history.replaceState(null, '', '#s2');

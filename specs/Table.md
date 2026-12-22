@@ -148,7 +148,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Q-14 | Closed. The first cell of a row is a `td` in the import source. A screen reader that moves down a column reads no row name (WCAG 1.3.1) | Owner answer, 2026-12-22: option A. The prop `rowHeader` gives the column whose cells name each row, default 0. Each of those cells is a `th` with `scope="row"` and the look of a cell |
 | Q-15 | Closed. The scroll box cuts the wide columns on paper. No rule covers print | Owner answer, 2026-12-22: option A. In print the scroll box shows each column, with no scroll |
 
-- The core function `tableProblems` refuses an empty caption, an empty `id`, an empty header row, a row with more values than header cells and a number column that is not the index of a header cell. The build fails with the problem.
+- The core function `tableProblems` refuses an empty caption, an `id` that is empty or holds white space or `#`, an empty header row, a row with more values than header cells and a number column that is not the index of a header cell. The build fails with the problem.
 
 ## Proposed terms
 

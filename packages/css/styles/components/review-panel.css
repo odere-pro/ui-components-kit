@@ -1,17 +1,10 @@
 @layer reset, tokens, base, components;
 
+@import url('../shared/card.css');
+
 @layer components {
   .ui-review-panel {
     position: relative;
-    display: grid;
-    gap: var(--ui-space-4);
-    min-inline-size: 0;
-    padding: var(--ui-space-5);
-    border-radius: var(--ui-radius-large);
-    corner-shape: squircle;
-    background: var(--ui-color-surface);
-    color: var(--ui-color-text);
-    font-family: var(--ui-font-sans);
   }
 
   .ui-review-panel > h3 {
@@ -97,15 +90,13 @@
     position: absolute;
   }
 
-  [data-mode='print'] .ui-review-panel {
-    padding: calc(var(--ui-space-5) - var(--ui-border-width));
-    border: var(--ui-border-width) solid var(--ui-color-line);
+  [data-mode='print'] .ui-review-panel > [data-ui-actions]:not([hidden]) {
+    display: none;
   }
 
   @media print {
-    .ui-review-panel {
-      padding: calc(var(--ui-space-5) - var(--ui-border-width));
-      border: var(--ui-border-width) solid var(--ui-color-line);
+    .ui-review-panel > [data-ui-actions]:not([hidden]) {
+      display: none;
     }
   }
 

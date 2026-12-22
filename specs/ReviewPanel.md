@@ -74,10 +74,10 @@ Bottom line: a ReviewPanel is the one review of a task. The user reviews each ch
 | `showFile` | `{ file }` | The user chooses a file button. The event can be cancelled |
 | `commit` | None | The user chooses the commit button. The event can be cancelled |
 
-Astro: a DOM `CustomEvent` that bubbles. Svelte: a callback prop `on<event>`. React: a callback prop `on<Event>`.
+Each event is a DOM `CustomEvent`. Svelte and React also have a callback prop for it. See [Events](README.md#events).
 
 - The core contract of the ReviewPanel gives these props. The contract wins. When it changes, this spec changes to match it.
-- The core contract has `closedLabel` (owner answer to Q-5, 2026-12-22) and `currentFile` (Q-6). It gives the names of the 2 events in `reviewPanelEvents`, and `reviewPanelProblems` lists an empty text, a `currentFile` that is not in `files`, and a file name that shows more than once.
+- The core contract has `closedLabel` (owner answer to Q-5, 2026-12-22) and `currentFile` (Q-6). It gives the names of the 2 events in `reviewPanelEvents`, and `reviewPanelProblems` lists an empty text, a `currentFile` that is not in `files`, and a file name that is empty or shows more than once. It also lists a count that is not a whole number of 0 or more.
 - In React, `changes` is also a prop. See the section "Anatomy".
 
 ## States

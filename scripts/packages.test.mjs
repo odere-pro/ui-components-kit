@@ -17,6 +17,28 @@ for (const name of names) {
     assert.ok(!pkg.scripts || !/publish/.test(Object.values(pkg.scripts).join(' ')));
   });
 
+  test(`H-5 ${name} names its repository, its home page and its issues`, () => {
+    const pkg = manifest(name);
+    const home = 'https://github.com/odere-pro/design-library';
+    assert.deepEqual(pkg.repository, {
+      type: 'git',
+      url: `git+${home}.git`,
+      directory: `packages/${name}`,
+    });
+    assert.equal(pkg.homepage, `${home}/tree/main/packages/${name}#readme`);
+    assert.deepEqual(pkg.bugs, { url: `${home}/issues` });
+  });
+
+  test(`L-12 ${name} has keywords, engines and a README with the install step`, () => {
+    const pkg = manifest(name);
+    assert.ok(pkg.keywords.length > 0);
+    assert.match(pkg.engines.node, /^>=\d+$/);
+    const readme = readFileSync(url(`packages/${name}/README.md`), 'utf8');
+    assert.ok(readme.startsWith(`# ${pkg.name}\n`));
+    assert.match(readme, new RegExp(`npm install .*${pkg.name}`));
+    assert.match(readme, new RegExp(`(?:from|import) '${pkg.name}`));
+  });
+
   test(`F-3 ${name} has no runtime dependency outside the workspace`, () => {
     const dependencies = manifest(name).dependencies ?? {};
     for (const [dependency, range] of Object.entries(dependencies)) {

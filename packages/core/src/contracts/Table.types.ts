@@ -1,4 +1,5 @@
 import { listOf, number, optional, string, type Infer, type Shape } from './schema.ts';
+import { elementIdProblems, emptyText } from './problems.ts';
 
 export const tableProps = {
   head: listOf(string()),
@@ -12,11 +13,9 @@ export const tableProps = {
 export type TableProps = Infer<typeof tableProps>;
 
 export const tableProblems = (props: TableProps): string[] => {
-  const problems: string[] = [];
+  const problems = emptyText(props, ['caption']);
   const width = props.head.length;
-  if (props.caption.trim() === '') problems.push('caption: the caption is empty');
-  if (props.id !== undefined && props.id.trim() === '')
-    problems.push('id: the id is empty; leave it out for no id');
+  if (props.id !== undefined) problems.push(...elementIdProblems('id', props.id));
   if (width === 0) problems.push('head: the header row has no cell');
   props.rows.forEach((row, index) => {
     if (row.length > width)

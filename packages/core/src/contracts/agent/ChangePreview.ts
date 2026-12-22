@@ -1,4 +1,5 @@
 import { defineContract, listOf, oneOf, optional, string, type PropsOf } from '../schema.ts';
+import { emptyText } from '../problems.ts';
 import { decisions } from './InlineDiff.ts';
 import { diffChanges, diffLine } from './states.ts';
 
@@ -81,16 +82,13 @@ export type ChangePreviewProps = PropsOf<typeof changePreview>;
 export const changePreviewEvents = ['apply', 'discard'] as const;
 
 export const changePreviewProblems = (props: ChangePreviewProps): string[] =>
-  (
-    [
-      'title',
-      'applyLabel',
-      'discardLabel',
-      'acceptedText',
-      'rejectedText',
-      'removedText',
-      'addedText',
-    ] as const
-  )
-    .filter((key) => props[key].trim() === '')
-    .map((key) => `${key}: the text is empty`);
+  emptyText(props, [
+    'title',
+    'file',
+    'applyLabel',
+    'discardLabel',
+    'acceptedText',
+    'rejectedText',
+    'removedText',
+    'addedText',
+  ]);

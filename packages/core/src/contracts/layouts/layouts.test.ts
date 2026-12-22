@@ -49,10 +49,16 @@ describe('W23-1 the heading level of a Section and a Part', () => {
 
   it('refuses an empty id and an empty title', () => {
     expect(sectionProblems({ id: ' ', title: '' })).toEqual([
-      'id: the link target is empty',
-      'title: the title is empty',
+      'id: the id " " is not the id of an element',
+      'title: the text is empty',
     ]);
     expect(partProblems({ ...part.fixtures.noLead, id: '', title: ' ' })).toHaveLength(2);
+  });
+
+  it('L-3 refuses an id with white space, because no link can point at it', () => {
+    const problem = ['id: the id "set up" is not the id of an element'];
+    expect(sectionProblems({ id: 'set up', title: 'Set up' })).toEqual(problem);
+    expect(partProblems({ ...part.fixtures.noLead, id: 'set up' })).toEqual(problem);
   });
 });
 
@@ -60,9 +66,9 @@ describe('W23-2 the names of the Frame', () => {
   it('takes each fixture, and refuses an empty name or skip text', () => {
     for (const fixture of Object.values(frame.fixtures)) expect(frameProblems(fixture)).toEqual([]);
     expect(frameProblems({ leftLabel: ' ', rightLabel: '', skipLabel: '' })).toEqual([
-      'leftLabel: the left slot has no name',
-      'rightLabel: the right slot has no name',
-      'skipLabel: the skip link has no text',
+      'leftLabel: the text is empty',
+      'rightLabel: the text is empty',
+      'skipLabel: the text is empty',
     ]);
   });
 });
@@ -74,9 +80,9 @@ describe('W23-4 the props of the DocLayout', () => {
     expect(
       docLayoutProblems({ title: ' ', leftLabel: '', rightLabel: 'R', skipLabel: '' }),
     ).toEqual([
-      'title: the title is empty',
-      'leftLabel: the left slot has no name',
-      'skipLabel: the skip link has no text',
+      'title: the text is empty',
+      'leftLabel: the text is empty',
+      'skipLabel: the text is empty',
     ]);
   });
 });

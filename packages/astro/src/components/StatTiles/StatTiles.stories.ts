@@ -67,6 +67,7 @@ export const Default = {
 };
 
 export const Long = {
+  tags: ['visual-narrow'],
   args: fixtures.long,
   play: async (play: Play) => {
     await look(play);

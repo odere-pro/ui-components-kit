@@ -1,28 +1,40 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { addedText, decide } from './hook-redlines.mjs';
+import { clearGitEnv } from './git-env.mjs';
+import { addedText, decide } from './hook-rules.mjs';
 import { hashTerm } from './redline-source.mjs';
+
+clearGitEnv();
 
 const ROOT = '/work/repo';
 const HASHES = new Set([hashTerm('zorp quux')]);
+const HASH_LINE = `${hashTerm('zorp quux')}\n`;
 const notIgnored = () => false;
 const SCRIPT = fileURLToPath(new URL('./hook-redlines.mjs', import.meta.url));
 const token = ['ghp', '_', 'a'.repeat(36)].join('');
 const publish = ['npm', 'publish'].join(' ');
 
-function run(event, hashes) {
+function run(event, { hashes = HASH_LINE, project, script = SCRIPT } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'hook-redlines-'));
   const file = join(dir, 'hashes');
   writeFileSync(file, hashes);
-  return spawnSync(process.execPath, [SCRIPT], {
+  return spawnSync(process.execPath, [script], {
     input: typeof event === 'string' ? event : JSON.stringify(event),
     encoding: 'utf8',
-    env: { ...process.env, CLAUDE_PROJECT_DIR: dir, REDLINE_HASHES: file },
+    env: { ...process.env, CLAUDE_PROJECT_DIR: project ?? dir, REDLINE_HASHES: file },
   });
 }
 
@@ -172,19 +184,115 @@ test('HOOK-7 a secret in a command is left to the gateway-guard plugin and the g
 });
 
 test('HOOK-8 main exits 2 with the reason on stderr for a blocked call', () => {
-  const result = run({ tool_name: 'Bash', tool_input: { command: publish } }, '');
+  const result = run({ tool_name: 'Bash', tool_input: { command: publish } });
   assert.equal(result.status, 2);
   assert.match(result.stderr, /RL-4/);
 });
 
 test('HOOK-8 main exits 0 for an allowed call', () => {
-  const result = run({ tool_name: 'Bash', tool_input: { command: 'ls' } }, '');
+  const result = run({ tool_name: 'Bash', tool_input: { command: 'ls' } });
   assert.equal(result.status, 0);
   assert.equal(result.stderr, '');
 });
 
 test('HOOK-9 main fails closed on input it cannot read', () => {
-  const result = run('not json', '');
+  const result = run('not json');
   assert.equal(result.status, 2);
   assert.match(result.stderr, /failed closed/);
+});
+
+test('M-16 the hook fails closed when the hash file has no hash', () => {
+  const result = run({ tool_name: 'Bash', tool_input: { command: 'ls' } }, { hashes: '# none\n' });
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /failed closed: the hash file has no hash/);
+});
+
+function repoWithWorktree() {
+  const base = mkdtempSync(join(tmpdir(), 'hook-worktree-'));
+  const main = join(base, 'main');
+  const git = (dir, ...args) =>
+    spawnSync(
+      'git',
+      [
+        '-C',
+        dir,
+        '-c',
+        'user.name=t',
+        '-c',
+        'user.email=t@t.t',
+        '-c',
+        'commit.gpgsign=false',
+        ...args,
+      ],
+      { encoding: 'utf8' },
+    );
+  mkdirSync(main);
+  git(main, 'init', '-q');
+  writeFileSync(join(main, '.gitignore'), '.claude/worktrees/\ntmp/\n');
+  git(main, 'add', '.');
+  git(main, 'commit', '-q', '-m', 'start');
+  const inside = join(main, '.claude/worktrees/a');
+  const outside = join(base, 'b');
+  for (const tree of [inside, outside])
+    assert.equal(git(main, 'worktree', 'add', '-q', tree).status, 0);
+  const other = join(base, 'other');
+  mkdirSync(other);
+  git(other, 'init', '-q');
+  return { base, main, inside, outside, other };
+}
+
+const write = (file_path) => ({
+  tool_name: 'Write',
+  tool_input: { file_path, content: `const t = '${token}'` },
+});
+
+test('M-15 the hook checks a file of each worktree of the project', () => {
+  const { main, inside, outside } = repoWithWorktree();
+  for (const root of [main, inside, outside])
+    for (const file of ['a.ts', 'new/folder/a.ts']) {
+      const result = run(write(join(root, file)), { project: main });
+      assert.equal(result.status, 2, join(root, file));
+      assert.match(result.stderr, new RegExp(`RL-1: the change to ${file} `));
+    }
+  assert.equal(run(write('a.ts'), { project: main }).status, 2);
+});
+
+test('M-15 an ignored path of a worktree and a file of another repo pass', () => {
+  const { base, main, inside, other } = repoWithWorktree();
+  for (const file of [
+    join(inside, 'tmp/a.ts'),
+    join(main, 'tmp/a.ts'),
+    join(other, 'a.ts'),
+    join(base, 'a.ts'),
+  ])
+    assert.equal(run(write(file), { project: main }).status, 0, file);
+});
+
+test('L-17 the hook blocks when one of its imports is missing or broken', () => {
+  const from = dirname(SCRIPT);
+  const names = readdirSync(from).filter((name) => /\.mjs$/.test(name) && !/\.test\./.test(name));
+  const event = { tool_name: 'Bash', tool_input: { command: 'ls' } };
+  const copy = () => {
+    const dir = mkdtempSync(join(tmpdir(), 'hook-imports-'));
+    for (const name of names) copyFileSync(join(from, name), join(dir, name));
+    return { dir, script: join(dir, 'hook-redlines.mjs') };
+  };
+  const whole = copy();
+  assert.equal(run(event, { script: whole.script }).status, 0);
+  for (const name of ['hook-rules.mjs', 'redline-release.mjs', 'repo.mjs']) {
+    const { dir, script } = copy();
+    rmSync(join(dir, name));
+    const missing = run(event, { script });
+    assert.equal(missing.status, 2, `${name} missing`);
+    assert.match(missing.stderr, /failed closed/);
+    writeFileSync(join(dir, name), 'export const = 1;\n');
+    assert.equal(run(event, { script }).status, 2, `${name} broken`);
+  }
+});
+
+test('L-17 the hook runs when its path goes through a symbolic link', () => {
+  const link = join(mkdtempSync(join(tmpdir(), 'hook-link-')), 'scripts');
+  symlinkSync(dirname(SCRIPT), link);
+  const event = { tool_name: 'Bash', tool_input: { command: publish } };
+  assert.equal(run(event, { script: join(link, 'hook-redlines.mjs') }).status, 2);
 });

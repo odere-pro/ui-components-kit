@@ -7,7 +7,7 @@ import {
   string,
   type PropsOf,
 } from '../schema.ts';
-import { emptyText } from '../problems.ts';
+import { countProblems, emptyText } from '../problems.ts';
 
 const texts = {
   filesRead: '{count} files read',
@@ -67,11 +67,9 @@ export const workSummaryItems = (props: WorkSummaryProps): string[] => [
 
 export const workSummaryProblems = (props: WorkSummaryProps): string[] => [
   ...emptyText(props, ['duration', 'label']),
-  ...emptyText(props.texts, [...countKeys]).map((problem) => `texts.${problem}`),
+  ...emptyText(props.texts, countKeys, 'texts.'),
   ...countKeys
     .filter((key) => !props.texts[key].includes('{count}'))
     .map((key) => `texts.${key}: the text has no {count}`),
-  ...countKeys
-    .filter((key) => !Number.isInteger(props[key]) || props[key] < 0)
-    .map((key) => `${key}: the count is not a whole number of 0 or more`),
+  ...countProblems(props, countKeys),
 ];

@@ -66,7 +66,7 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 
 - The prop gives the filter values only, not a Badge. The `badges` object acts on each body cell of each column.
 - The core contract makes `caption` required, and its fixture `plain` has a caption (owner answer to Q-6, 2026-12-22).
-- The core function `dataTableProblems` refuses an empty caption, an empty `id`, an empty CSV text, a header cell with no text and a bad CSV, and names the line or the header cell. The build fails with the problem. `dataTableRows` gives the header row and the cells and filter values of each body row.
+- The core function `dataTableProblems` refuses an empty caption, an `id` that is empty or holds white space or `#`, an empty CSV text, a header cell with no text and a bad CSV, and names the line or the header cell. The build fails with the problem. `dataTableRows` gives the header row and the cells and filter values of each body row.
 - The core contract names the prop `filterColumns` (owner answer to Q-9, 2026-12-22).
 
 ## States

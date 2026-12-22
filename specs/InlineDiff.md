@@ -34,6 +34,7 @@ Bottom line: an InlineDiff shows the lines that an agent removed and added in th
 - Screen reader after Accept or Reject: the status region reads the word of the decision, `texts.accepted` or `texts.rejected`. Then it reads the button that has the focus: Undo, its word of the decision and the lines of the hunk.
 - Screen reader after "Accept all": the status region reads `texts.allAccepted`.
 - Screen reader after Undo: the status region reads `texts.undone`. Then it reads the button Accept and the lines of the hunk.
+- The buttons are hidden until the behaviour `diffDecisions` binds, and its cleanup hides them again. After the bind, the behaviour watches the hunks. A hunk that the page adds later gets its buttons, and the seal button follows the hunks that wait. A page calls no update function.
 - The InlineDiff makes a unique base for the ids inside it. A parity test does not compare the ids.
 - The InlineDiff holds no fixed text. Each text comes from a prop.
 
@@ -70,7 +71,7 @@ The markup of a hunk:
 |---|---|---|---|
 | `file` | `string`, required | None | The file name |
 | `hunks` | A list of `{ id, lines, decision }` | None, required | The hunks of the change, in their order |
-| `hunks[].id` | `string`, required | None | The id of the hunk. It is unique in the InlineDiff |
+| `hunks[].id` | `string`, required | None | The id of the hunk. It is unique in the InlineDiff, and it can be a hunk header such as `@@ -1,4 +1,6 @@`: no id in the HTML uses it |
 | `hunks[].lines` | A list of `{ change, text }`, required | None | The lines of the hunk, in their order |
 | `hunks[].lines[].change` | `same`, `added` or `removed`, required | None | The change of the line. It sets the sign |
 | `hunks[].lines[].text` | `string`, required | None | The text of the line, with no sign |
@@ -88,7 +89,7 @@ The markup of a hunk:
 | `texts.added` | `string`, required | None | The visually hidden word of an added line (Q-8) |
 
 - The core contract of the InlineDiff gives these props. The contract wins. When it changes, this spec changes to match it.
-- The core contract gives the names of the 4 events in `inlineDiffEvents`, and `inlineDiffProblems` lists the props that the InlineDiff cannot show: no hunk, 2 hunks with one `id`, or an empty text.
+- The core contract gives the names of the 4 events in `inlineDiffEvents`, and `inlineDiffProblems` lists the props that the InlineDiff cannot show: no hunk, 2 hunks with one `id`, an empty `file`, or an empty text.
 - The values of `decision` are the approved terms accepted and rejected. [Q-4](#questions-to-the-owner) gives their look.
 
 | Event | Payload | When |
@@ -98,7 +99,7 @@ The markup of a hunk:
 | `acceptAll` | None | The user chooses "Accept all" |
 | `undo` | `{ id }` of the hunk | The user chooses Undo of a decided hunk. The hunk waits again, and the page removes the `decision` of the hunk |
 
-Astro: a DOM `CustomEvent` that bubbles. Svelte: a callback prop `on<event>`. React: a callback prop `on<Event>`.
+Each event is a DOM `CustomEvent`. Svelte and React also have a callback prop for it. See [Events](README.md#events).
 
 ## States
 

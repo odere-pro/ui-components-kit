@@ -1,18 +1,8 @@
 @layer reset, tokens, base, components;
 
-@layer components {
-  .ui-task-card {
-    display: grid;
-    gap: var(--ui-space-4);
-    min-inline-size: 0;
-    padding: var(--ui-space-5);
-    border-radius: var(--ui-radius-large);
-    corner-shape: squircle;
-    background: var(--ui-color-surface);
-    color: var(--ui-color-text);
-    font-family: var(--ui-font-sans);
-  }
+@import url('../shared/card.css');
 
+@layer components {
   .ui-task-card > header {
     display: flex;
     flex-wrap: wrap;
@@ -62,21 +52,11 @@
     justify-self: start;
   }
 
-  [data-mode='print'] .ui-task-card {
-    padding: calc(var(--ui-space-5) - var(--ui-border-width));
-    border: var(--ui-border-width) solid var(--ui-color-line);
-  }
-
   [data-mode='print'] .ui-task-card > .ui-button {
     display: none;
   }
 
   @media print {
-    .ui-task-card {
-      padding: calc(var(--ui-space-5) - var(--ui-border-width));
-      border: var(--ui-border-width) solid var(--ui-color-line);
-    }
-
     .ui-task-card > .ui-button {
       display: none;
     }

@@ -2,7 +2,26 @@
   "name": "@odere-pro/tokens",
   "version": "0.0.0",
   "description": "Design tokens of the design library: the --ui- variable names.",
+  "keywords": [
+    "design-tokens",
+    "design-system",
+    "css-variables",
+    "dtcg",
+    "theme"
+  ],
+  "homepage": "https://github.com/odere-pro/design-library/tree/main/packages/tokens#readme",
+  "bugs": {
+    "url": "https://github.com/odere-pro/design-library/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/odere-pro/design-library.git",
+    "directory": "packages/tokens"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "sideEffects": false,
   "files": [
     "dist"

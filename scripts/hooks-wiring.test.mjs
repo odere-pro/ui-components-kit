@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -40,4 +42,40 @@ test('HOOK-14the Claude Code settings run the red-line hook before each edit and
   assert.equal(entry.hooks[0].command, 'node "$CLAUDE_PROJECT_DIR/scripts/hook-redlines.mjs"');
   const start = JSON.stringify(settings.hooks.SessionStart);
   assert.match(start, /core\.hooksPath \.githooks/);
+});
+
+const SHA = 'a'.repeat(40);
+
+function prePush(input) {
+  const bin = mkdtempSync(join(tmpdir(), 'pre-push-'));
+  writeFileSync(join(bin, 'make'), '#!/bin/sh\necho checks ran\n', { mode: 0o755 });
+  return spawnSync('sh', [join(ROOT, '.githooks/pre-push'), 'origin', 'url'], {
+    cwd: ROOT,
+    input,
+    encoding: 'utf8',
+    env: { ...process.env, PATH: `${bin}:${process.env.PATH}` },
+  });
+}
+
+test('H-6 RL-4 pre-push refuses each tag ref before the checks run', () => {
+  const branch = `refs/heads/a ${SHA} refs/heads/a ${SHA}\n`;
+  const inputs = [
+    `refs/tags/@odere-pro/core@0.1.0 ${SHA} refs/tags/@odere-pro/core@0.1.0 ${SHA}\n`,
+    `${branch}HEAD ${SHA} refs/tags/next ${SHA}\n`,
+    `(delete) ${SHA} refs/tags/next ${SHA}`,
+  ];
+  for (const input of inputs) {
+    const result = prePush(input);
+    assert.equal(result.status, 1, input);
+    assert.match(result.stderr, /RL-4/);
+    assert.doesNotMatch(result.stdout, /checks ran/);
+  }
+});
+
+test('H-6 RL-4 pre-push runs the checks for a branch and for an empty push', () => {
+  for (const input of [`refs/heads/a ${SHA} refs/heads/a ${SHA}\n`, '']) {
+    const result = prePush(input);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /checks ran/);
+  }
 });

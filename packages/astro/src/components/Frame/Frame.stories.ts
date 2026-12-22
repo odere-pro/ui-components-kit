@@ -90,6 +90,7 @@ export const Default = {
 };
 
 export const Long = {
+  tags: ['visual-narrow'],
   args: { ...fixtures.long, slots },
   play: async (play: Play) => {
     await wide(play);

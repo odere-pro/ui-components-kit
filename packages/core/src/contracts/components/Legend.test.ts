@@ -24,7 +24,7 @@ describe('W22-L1 Legend keys and problems', () => {
   it('refuses an empty list, an empty label and a label used 2 times', () => {
     expect(legendProblems({ items: [] })).toEqual(['items: the Legend has no key']);
     expect(legendProblems({ items: [{ key: 's1', label: ' ' }] })).toEqual([
-      'items[0].label: the label is empty',
+      'items[0].label: the text is empty',
     ]);
     expect(
       legendProblems({

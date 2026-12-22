@@ -37,7 +37,7 @@ describe('W21-3 Button: the seal look, the large control and their rules', () =>
   });
 
   it('refuses an empty label (M-1: an icon alone needs a text label)', () => {
-    expect(buttonProblems({ label: ' ' })).toEqual(['label: the text label is empty']);
+    expect(buttonProblems({ label: ' ' })).toEqual(['label: the text is empty']);
   });
 
   it('gives each problem when more than one rule breaks', () => {

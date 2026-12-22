@@ -2,6 +2,7 @@
 
 @layer components {
   .ui-lead {
+    max-inline-size: var(--ui-width-measure);
     margin: 0;
     color: var(--ui-color-muted);
     font-family: var(--ui-font-sans);

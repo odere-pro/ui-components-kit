@@ -1,15 +1,39 @@
 export const emptyText = <P extends object>(
   props: P,
   keys: readonly (keyof P & string)[],
+  path = '',
 ): string[] =>
   keys
     .filter((key) => {
       const value: unknown = props[key];
       return typeof value === 'string' && value.trim() === '';
     })
-    .map((key) => `${key}: the text is empty`);
+    .map((key) => `${path}${key}: the text is empty`);
+
+export const numberProblems = <K extends string>(
+  props: Readonly<Record<K, number>>,
+  keys: readonly K[],
+  path = '',
+): string[] =>
+  keys.flatMap((key) => {
+    const value = props[key];
+    if (!Number.isFinite(value)) return [`${path}${key}: ${value} is not a finite number`];
+    return value < 0 ? [`${path}${key}: the value is negative`] : [];
+  });
+
+export const countProblems = <K extends string>(
+  props: Readonly<Record<K, number>>,
+  keys: readonly K[],
+  path = '',
+): string[] =>
+  keys
+    .filter((key) => !Number.isInteger(props[key]) || props[key] < 0)
+    .map((key) => `${path}${key}: the count is not a whole number of 0 or more`);
 
 const ELEMENT_ID = /^[^\s#]+$/;
+
+export const elementIdProblems = (prop: string, id: string): string[] =>
+  ELEMENT_ID.test(id) ? [] : [`${prop}: the id "${id}" is not the id of an element`];
 
 export const linkListProblems = (
   prop: string,
@@ -24,8 +48,7 @@ export const linkListProblems = (
     seen.add(id);
   }
   for (const entry of entries) {
-    if (!ELEMENT_ID.test(entry.id))
-      problems.push(`${prop}: the id "${entry.id}" is not the id of an element`);
+    problems.push(...elementIdProblems(prop, entry.id));
     if (entry.label.trim() === '') problems.push(`${prop}: the label of "${entry.id}" is empty`);
   }
   return problems;

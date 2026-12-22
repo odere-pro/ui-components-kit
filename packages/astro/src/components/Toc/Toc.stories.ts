@@ -46,6 +46,7 @@ export const Default = {
 };
 
 export const Long = {
+  tags: ['visual-narrow'],
   args: fixtures.long,
   play: async ({ canvasElement }: Play) => {
     canvasElement.style.inlineSize = '240px';

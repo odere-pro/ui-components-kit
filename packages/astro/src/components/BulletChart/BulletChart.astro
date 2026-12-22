@@ -1,14 +1,20 @@
 ---
 import '@odere-pro/css/components/bullet-chart.css';
-import { bulletChartProblems, charts, type BulletChartProps } from '@odere-pro/core';
+import {
+  bulletChartProblems,
+  charts,
+  rootAttributes,
+  type BulletChartProps,
+} from '@odere-pro/core';
 import Legend from '../Legend/Legend.astro';
+import type { HTMLAttributes } from 'astro/types';
 
-type Props = BulletChartProps;
+type Props = BulletChartProps & Omit<HTMLAttributes<'div'>, keyof BulletChartProps>;
 
 const problems = bulletChartProblems(Astro.props);
 if (problems.length > 0) throw new Error(`BulletChart: ${problems.join('; ')}`);
 
-const { title, rows, marked, texts } = Astro.props;
+const { title, rows, marked, texts, ...attributes } = Astro.props;
 const layout = charts.bulletLayout(rows);
 const lines = rows.map((row, i) => {
   const value = charts.withUnit(row.value, row.unit);
@@ -27,9 +33,10 @@ const keys = [
   ...(marked === undefined ? [] : [{ key: 'measured' as const, label: texts.marked ?? '' }]),
   { key: 'target' as const, label: texts.targetKey },
 ];
+const root = rootAttributes({ class: 'ui-bullet-chart', 'data-part': 'root' }, attributes);
 ---
 
-<div class="ui-bullet-chart" data-part="root">
+<div {...root}>
   <div data-part="rows">
     {
       lines.map((line) => (

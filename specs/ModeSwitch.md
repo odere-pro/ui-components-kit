@@ -19,16 +19,17 @@ Bottom line: ModeSwitch is a quiet button that switches the page between the dar
 - `aria-keyshortcuts` gives the shortcut in capitals. The component writes it with one function of the core package, so each library writes the same value.
 - The component writes the `aria-label` with one function of the core package: the label, the separator `: ` (a colon and one space) and the action text.
 - The shortcut does nothing when Alt, Control or Meta is down. Shift does not stop it, because the behaviour compares the keyboard key in lower case.
-- The behaviour writes the new mode to a data attribute of the page root. It also writes the mode to the local storage of the browser.
+- The behaviour writes the new mode to a data attribute of the page root. It also writes the mode to the local storage of the browser, under the key `odere-pro-mode` (`mode.MODE_KEY`). The prefix keeps the key apart from the keys of other scripts on the page.
 - A stored mode wins over the system setting. With no stored mode, the label follows a change of the system setting at once.
 - If the storage refuses the write, the switch still works. Then the next visit does not keep the choice.
-- A page can hold more than one ModeSwitch. Each carries the attribute `data-ui-mode`. One behaviour binds all of them, so all show the same mode.
+- A page can hold more than one ModeSwitch. Each carries the attribute `data-ui-mode`. `mode.bindModeSwitch` binds one root, for a component that binds itself. `mode.bindModeSwitches` binds each root of a page.
+- Each ModeSwitch watches the attribute `data-mode` of the page root. So all show the same mode, also when separate calls bind them or the page sets the attribute. Only the ModeSwitch that the user operates says the new mode.
 - Each ModeSwitch listens for its own shortcut, on its own button. The behaviour reads the shortcut from the `aria-keyshortcuts` attribute of that button, in lower case.
 - Before the first paint, the page sets the stored mode on the page root. Else the page shows the dark mode for a short time.
 - The built button shows the `dark` label and its screen reader name, with the `hidden` attribute. The behaviour removes `hidden` and sets the label of the current mode when it binds. Without the script, the button does not show (Q-6).
 - After a change of mode, a polite status region says the label of the new mode. The behaviour clears it first, so each change is said. A change of the system setting is not said (Q-7).
 - The core package gives one pre-paint snippet, `mode.prePaint`. A page puts it in an inline script in its `head`. Only the behaviour sets the label (Q-8).
-- Each ModeSwitch binds once. A second bind does nothing until the cleanup of the first.
+- Each ModeSwitch binds once. A second bind does nothing until the cleanup of the first. The cleanup hides the button again.
 - The ModeSwitch does not show in print.
 - A page puts the ModeSwitch in a slot of the Frame, for example in the navigation column.
 

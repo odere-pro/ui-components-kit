@@ -1,17 +1,28 @@
 ---
 import '@odere-pro/css/components/filter-bar.css';
-import { filterBarProblems, type FilterBarProps } from '@odere-pro/core';
+import { filterBarProblems, rootAttributes, type FilterBarProps } from '@odere-pro/core';
 import Button from '../Button/Button.astro';
+import type { HTMLAttributes } from 'astro/types';
 
-type Props = FilterBarProps;
+type Props = FilterBarProps & Omit<HTMLAttributes<'div'>, keyof FilterBarProps>;
 
 const problems = filterBarProblems(Astro.props);
 if (problems.length > 0) throw new Error(`FilterBar: ${problems.join('; ')}`);
 
-const { table, label, count, filters } = Astro.props;
+const { table, label, count, filters, ...attributes } = Astro.props;
+const root = rootAttributes(
+  {
+    class: 'ui-filter-bar',
+    'data-ui-filter-bar': '',
+    'data-table': table,
+    'data-count': count,
+    hidden: true,
+  },
+  attributes,
+);
 ---
 
-<div class="ui-filter-bar" data-ui-filter-bar data-table={table} data-count={count} hidden>
+<div {...root}>
   <div role="group" aria-label={label}>
     {
       filters.map((filter, i) => (

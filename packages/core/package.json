@@ -2,7 +2,26 @@
   "name": "@odere-pro/core",
   "version": "0.0.0",
   "description": "Framework-free logic of the design library components.",
+  "keywords": [
+    "design-system",
+    "components",
+    "behaviours",
+    "accessibility",
+    "framework-free"
+  ],
+  "homepage": "https://github.com/odere-pro/design-library/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/odere-pro/design-library/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/odere-pro/design-library.git",
+    "directory": "packages/core"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "sideEffects": false,
   "files": [
     "dist"

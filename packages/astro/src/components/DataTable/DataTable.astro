@@ -1,20 +1,31 @@
 ---
 import '@odere-pro/css/components/table.css';
-import { dataTableProblems, dataTableRows, partId, type DataTableProps } from '@odere-pro/core';
+import {
+  dataTableProblems,
+  dataTableRows,
+  partId,
+  rootAttributes,
+  type DataTableProps,
+} from '@odere-pro/core';
 import Badge from '../Badge/Badge.astro';
+import type { HTMLAttributes } from 'astro/types';
 
-type Props = DataTableProps;
+type Props = DataTableProps & Omit<HTMLAttributes<'div'>, keyof DataTableProps>;
 
 const problems = dataTableProblems(Astro.props);
 if (problems.length > 0) throw new Error(`DataTable: ${problems.join('; ')}`);
 
-const { id, caption, badges = {} } = Astro.props;
-const { head, rows } = dataTableRows(Astro.props);
+const { csv, id, caption, badges = {}, filterColumns, ...attributes } = Astro.props;
+const { head, rows } = dataTableRows({ csv, caption, filterColumns });
 const captionId = partId('data-table', 'caption');
+const root = rootAttributes(
+  { class: 'ui-table', role: 'region', tabindex: 0, 'aria-labelledby': captionId },
+  attributes,
+);
 const toneOf = (text: string) => (text !== '' && Object.hasOwn(badges, text) ? badges[text] : undefined);
 ---
 
-<div class="ui-table" role="region" tabindex="0" aria-labelledby={captionId}>
+<div {...root}>
   <table id={id}>
     <caption id={captionId}>{caption}</caption>
     <thead><tr>{head.map((text) => <th scope="col">{text}</th>)}</tr></thead>

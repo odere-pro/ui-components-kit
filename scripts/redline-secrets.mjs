@@ -2,13 +2,25 @@ import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readText, trackedFiles } from './repo.mjs';
 
+const KEY = String.raw`[\w.-]*(?:api[_-]?key|secret|token|password|passwd)[\w-]*`;
+const VALUE = String.raw`["']?(?=[^\s"']*\d)(?=[^\s"']*[A-Za-z])[A-Za-z0-9_\-+/=.]{16,}["']?`;
+
 const PATTERNS = [
   ['private-key', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
   ['npm-token', /\bnpm_[A-Za-z0-9]{36}\b/],
   ['github-token', /\bgh[pousr]_[A-Za-z0-9]{36,}\b/],
   ['github-token', /\bgithub_pat_[A-Za-z0-9_]{22,}\b/],
+  ['gitlab-token', /\bglpat-[A-Za-z0-9_-]{20,}/],
+  ['anthropic-key', /\bsk-ant-[A-Za-z0-9_-]{20,}/],
+  ['langsmith-key', /\blsv2_[A-Za-z0-9_]{20,}/],
+  ['npm-auth-token', /_authToken\s*=\s*["']?[A-Za-z0-9_\-+/=.]{8,}/],
   ['aws-key-id', /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/],
   ['assignment', /(?:api[_-]?key|secret|token)["']?\s*[:=]\s*["'][A-Za-z0-9_\-+/=.]{16,}["']/i],
+  [
+    'line-value',
+    new RegExp(`^\\s*(?:-\\s+)?["']?${KEY}["']?\\s*[:=]\\s*${VALUE}\\s*(?:#.*)?$`, 'i'),
+  ],
+  ['shell-value', new RegExp(`[\\s;&|"'(\`]${KEY}=${VALUE}(?=$|[\\s;&|"')\`])`, 'i')],
 ];
 
 export function scanText(text) {

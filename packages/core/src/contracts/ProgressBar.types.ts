@@ -1,4 +1,5 @@
 import { number, optional, string, type Infer, type Shape } from './schema.ts';
+import { emptyText } from './problems.ts';
 
 export const progressBarProps = {
   value: number(),
@@ -11,10 +12,8 @@ export const progressBarProps = {
 export type ProgressBarProps = Infer<typeof progressBarProps>;
 
 export const progressBarProblems = (props: ProgressBarProps): string[] => {
-  const problems: string[] = [];
+  const problems = emptyText(props, ['label', 'text']);
   const max = props.max ?? 100;
-  if (props.label.trim() === '') problems.push('label: the label is empty');
-  if (props.text.trim() === '') problems.push('text: the value text is empty');
   if (!(max > 0)) problems.push(`max: ${max} is not above 0`);
   if (Number.isNaN(props.value)) problems.push('value: NaN is not a number');
   return problems;

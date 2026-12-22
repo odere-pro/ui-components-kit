@@ -73,6 +73,7 @@ export const Plain = {
 };
 
 export const Long = {
+  tags: ['visual-narrow', 'visual-print'],
   args: fixtures.long,
   play: async ({ canvasElement }: Play) => {
     await tableLook(canvasElement);

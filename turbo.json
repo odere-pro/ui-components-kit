@@ -17,6 +17,10 @@
     "test": {
       "dependsOn": ["^build"]
     },
+    "visual": {
+      "dependsOn": ["^build"],
+      "passThroughEnv": ["DOCKER_*"]
+    },
     "lint": {},
     "pack-check": {
       "dependsOn": ["build"]

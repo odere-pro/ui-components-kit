@@ -23,7 +23,7 @@ Bottom line: a FilterBar is a group of chips. The user presses one chip, and the
 - A row shows when the chip value is empty, or when one of the values in its `data-values` is the chip value.
 - The FilterBar holds no logic. The behaviour `filters` holds the logic. The script of each library calls `filters.bindFilterBars(document)`. It binds each root once.
 - The behaviour finds the table by the `id` in `data-table` and reads each `tbody tr`. If no table has that `id`, the FilterBar stays `hidden`.
-- The build refuses props that break a rule of `filterBarProblems` in the core package: an empty `table`, `label` or `count`, a `count` with no `{caption}`, no chip, a first chip with a value that is not "", 2 chips with the same value, or a value with a space.
+- The build refuses props that break a rule of `filterBarProblems` in the core package: a `table` that is not the id of an element, an empty `label` or `count`, a `count` with no `{caption}`, no chip, a first chip with a value that is not "", 2 chips with the same value, or a value with a space.
 - Exactly one chip is pressed at a time. A press on the chip that is already pressed changes nothing. The user cannot clear all chips. So the chips are a single choice (WCAG 1.3.1).
 - The `aria-label` of the group names the single choice, for example "Filter".
 - Keyboard: Tab moves the focus to the first chip, then to each next chip. Enter and Space press a chip. The native `button` gives these keys. The focus stays on the chip after a press.

@@ -1,4 +1,9 @@
-import { parseCsv, toRecords } from '../behaviours/csv-table.ts';
+import { parseCsv } from '../behaviours/csv-table.ts';
+
+export function toRecords(rows: string[][]): Record<string, string>[] {
+  const [head = [], ...data] = rows;
+  return data.map((row) => Object.fromEntries(head.map((name, i) => [name, row[i] ?? ''])));
+}
 
 export type Term = { term: string; group: string; definition: string; do_not_use: string };
 

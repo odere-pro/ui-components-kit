@@ -1,4 +1,4 @@
-.PHONY: dev.install test.affected check-all test.speed pkg.pack pkg.size dev.ci-lint
+.PHONY: dev.install test.affected check-all test.speed test.visual test.visual-update pkg.pack pkg.size dev.ci-lint
 
 SIZE_BUDGET_BYTES ?= 2048
 PARAMS_pkg.size := SIZE_BUDGET_BYTES
@@ -18,6 +18,12 @@ check-all: docs.all redline.all
 
 test.speed: ## Prove a full turbo cache hit on a second run
 	node scripts/speed-check.mjs
+
+test.visual: ## Compare each story with its baseline image in a Linux container (needs Docker)
+	pnpm exec turbo run visual
+
+test.visual-update: ## Write the baseline images again in the same Linux container (needs Docker)
+	pnpm --recursive --workspace-concurrency=1 run visual:update
 
 pkg.pack: ## Run publint and attw on the packed form of each package
 	pnpm exec turbo run pack-check

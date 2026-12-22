@@ -13,7 +13,13 @@ export const workflowFiles = (root = ROOT) =>
         .map((name) => `${DIR}/${name}`)
     : [];
 
-export const lintWorkflow = async (text, path) => (await createLinter())(text, path);
+const NEW_RUNNERS = ['ubuntu-24.04-arm'];
+
+const isNewRunner = ({ kind, message }) =>
+  kind === 'runner-label' && NEW_RUNNERS.some((label) => message.includes(`label "${label}" is`));
+
+export const lintWorkflow = async (text, path) =>
+  (await createLinter())(text, path).filter((finding) => !isNewRunner(finding));
 
 const main = async () => {
   const files = workflowFiles();

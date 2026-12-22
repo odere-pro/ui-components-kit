@@ -72,7 +72,7 @@ Bottom line: a BulletChart shows one bullet bar for each row, so the reader can 
 - `label` here names the text of a chart row, not of a control. The definition of the term needs a change: see [Proposed terms](#proposed-terms).
 - The core contract adds `marked` and `texts.marked` (owner answer to Q-1, 2026-12-22), and the fixture `marked`.
 - The core contract renames the Legend key `done` to `measured` (owner answer, 2026-12-22).
-- Core checks the props before it draws the chart (`bulletChartProblems`). The build stops with an error when `rows` is empty, a value or a target is negative, `title` or a label is empty, `marked` is not an index of `rows`, or `marked` has a value and `texts.marked` has none.
+- Core checks the props before it draws the chart (`bulletChartProblems`). The build stops with an error when `rows` is empty, a value or a target is negative or is not a finite number, `title` or a label is empty, `marked` is not an index of `rows`, or `marked` has a value and `texts.marked` has none.
 
 ## States
 

@@ -7,6 +7,7 @@ import {
   string,
   type PropsOf,
 } from '../schema.ts';
+import { emptyText, numberProblems } from '../problems.ts';
 
 const texts = {
   scale: 'Scale 0 to',
@@ -68,20 +69,13 @@ export const bulletChart = defineContract({
 
 export type BulletChartProps = PropsOf<typeof bulletChart>;
 
-const negative = (name: string, value: number): string[] =>
-  value < 0 ? [`${name}: the value is negative`] : [];
-
-const empty = (name: string, text: string): string[] =>
-  text.trim() === '' ? [`${name}: the ${name.split('.').pop() ?? name} is empty`] : [];
-
 export const bulletChartProblems = (props: BulletChartProps): string[] => {
   if (props.rows.length === 0) return ['rows: the chart has no row'];
   const problems = [
-    ...empty('title', props.title),
+    ...emptyText(props, ['title']),
     ...props.rows.flatMap((row, i) => [
-      ...empty(`rows[${i}].label`, row.label),
-      ...negative(`rows[${i}].value`, row.value),
-      ...negative(`rows[${i}].target`, row.target),
+      ...emptyText(row, ['label'], `rows[${i}].`),
+      ...numberProblems(row, ['value', 'target'], `rows[${i}].`),
     ]),
   ];
   const { marked } = props;

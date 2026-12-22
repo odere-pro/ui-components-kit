@@ -1,16 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { copyFileSync, mkdtempSync, realpathSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { normalise, hashTerm, parseHashes, lineHits, scanRepo } from './redline-source.mjs';
 import { clearGitEnv } from './git-env.mjs';
 
 clearGitEnv();
 
 function repo(files, message) {
-  const root = mkdtempSync(join(tmpdir(), 'redline-source-'));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'redline-source-')));
   const git = (...args) =>
     execFileSync('git', [
       '-C',
@@ -75,4 +76,33 @@ test('P0-1b RL-2 scanRepo passes a clean repo and skips binary files and the has
 test('P0-1b RL-2 scanRepo skips the hashes file by path', () => {
   const root = repo({ 'scripts-hashes.txt': 'zorp' }, 'clean message');
   assert.deepEqual(scanRepo(root, new Set([hashTerm('zorp')]), 'scripts-hashes.txt'), []);
+});
+
+test('M-16 RL-2 parseHashes refuses a file with no hash', () => {
+  assert.throws(() => parseHashes(''), /no hash/);
+  assert.throws(() => parseHashes('# only a comment\n\n'), /no hash/);
+});
+
+test('M-16 RL-2 parseHashes refuses a line that is not a hash and does not print it', () => {
+  const text = `# header\n${hashTerm('zorp')}\nzorp quux\n`;
+  assert.throws(() => parseHashes(text), /^Error: line 3 of the hash file is not a SHA-256 hash$/);
+  assert.throws(() => parseHashes(hashTerm('zorp').slice(1)), /line 1/);
+});
+
+test('M-16 RL-2 the command fails when the hash file holds only a comment', () => {
+  const root = repo({ 'a.md': 'clean' }, 'clean message');
+  const from = fileURLToPath(new URL('.', import.meta.url));
+  for (const name of ['redline-source.mjs', 'repo.mjs'])
+    copyFileSync(join(from, name), join(root, name));
+  const run = (hashes) => {
+    writeFileSync(join(root, 'redline-source.hashes'), hashes);
+    return spawnSync(process.execPath, [join(root, 'redline-source.mjs')], {
+      cwd: root,
+      encoding: 'utf8',
+    });
+  };
+  assert.equal(run(`${hashTerm('zorp')}\n`).status, 0);
+  const empty = run('# only a comment\n');
+  assert.equal(empty.status, 1);
+  assert.match(empty.stderr, /redline-source: the hash file has no hash/);
 });

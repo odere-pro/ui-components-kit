@@ -28,6 +28,7 @@ jobs:
     timeout-minutes: 40
     permissions:
       contents: read
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -38,8 +39,15 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
+      - name: Check that the environment npm has a reviewer
+        if: ${{ !inputs.dry-run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release-check.mjs --environment npm
       - name: Install
         run: make dev install
+      - name: Check the repository field
+        run: node scripts/release-check.mjs
       - name: Install Chromium for the story tests
         run: pnpm --filter @odere-pro/astro exec playwright install --with-deps chromium
       - name: All checks
@@ -78,6 +86,8 @@ jobs:
         run: pnpm exec changeset version --allow-no-changes
       - name: Build
         run: pnpm exec turbo run build
+      - name: Check the repository field before the commit
+        run: node scripts/release-check.mjs
       - name: Commit the versions
         run: |
           git config user.name "$GITHUB_ACTOR"
@@ -87,12 +97,15 @@ jobs:
           git push origin HEAD:main
       - name: Publish with provenance
         env:
-          NPM_CONFIG_PROVENANCE: 'true'
+          PNPM_CONFIG_PROVENANCE: 'true'
         run: pnpm exec changeset publish
+      - name: Make the missing tags
+        run: pnpm exec changeset git-tag
       - name: Push the new tags
         if: ${{ !cancelled() }}
         run: |
-          for tag in $(git tag --list '@odere-pro/*' --points-at HEAD); do
+          tags=$(node scripts/release-dry-run.mjs --tags)
+          for tag in $tags; do
             git push origin "refs/tags/$tag"
           done
       - name: Write the release notes
@@ -100,8 +113,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for tag in $(git tag --list '@odere-pro/*' --points-at HEAD); do
+          tags=$(node scripts/release-dry-run.mjs --tags)
+          for tag in $tags; do
             node scripts/release-dry-run.mjs --notes "$tag" > "$RUNNER_TEMP/notes.md"
             gh release view "$tag" > /dev/null 2>&1 ||
-              gh release create "$tag" --title "$tag" --notes-file "$RUNNER_TEMP/notes.md"
+              gh release create "$tag" --verify-tag --title "$tag" --notes-file "$RUNNER_TEMP/notes.md"
           done

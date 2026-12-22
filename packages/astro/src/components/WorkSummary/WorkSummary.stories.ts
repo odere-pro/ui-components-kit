@@ -46,7 +46,7 @@ const toggles = async ({ canvasElement }: Play, open: boolean) => {
   const button = box(canvasElement);
   if (!button.hasAttribute('data-ui-bound')) summary.bindSummaries(canvasElement);
   const seen: unknown[] = [];
-  canvasElement.addEventListener('summary-toggle', (event) =>
+  canvasElement.addEventListener('summaryToggle', (event) =>
     seen.push((event as CustomEvent<{ open: boolean }>).detail),
   );
   const before = button.getAttribute('aria-expanded');

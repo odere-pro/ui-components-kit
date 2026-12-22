@@ -14,6 +14,25 @@ test('F-7 ci-lint finds a fault in a broken workflow', async () => {
   assert.ok(findings.length >= 1);
 });
 
+const jobOn = (runner) =>
+  [
+    'on: push',
+    'jobs:',
+    '  build:',
+    `    runs-on: ${runner}`,
+    '    steps:',
+    '      - run: echo hi',
+    '',
+  ].join('\n');
+
+test('VR-9 ci-lint knows the Arm runner and still finds an unknown runner', async () => {
+  assert.deepEqual(await lintWorkflow(jobOn('ubuntu-24.04-arm'), 'arm.yml'), []);
+  for (const runner of ['ubuntu-24.04-armx', 'no-such-runner']) {
+    const [finding] = await lintWorkflow(jobOn(runner), 'unknown.yml');
+    assert.equal(finding?.kind, 'runner-label', runner);
+  }
+});
+
 test('F-7 the 4 workflows exist and have no lint finding', async () => {
   const files = workflowFiles();
   assert.deepEqual(files.map((file) => file.split('/').pop()).sort(), [
@@ -74,4 +93,19 @@ test('F-7 the gates job installs the workspace before the script tests', () => {
   assert.ok(gates.includes('pnpm/action-setup@'));
   assert.ok(install >= 0);
   assert.ok(install < gates.indexOf("node --test 'scripts/*.test.mjs'"));
+});
+
+test('VR-9 the visual jobs run on Arm, upload the images of a failure and get no write permission', () => {
+  for (const [name, command] of [
+    ['ci.yml', 'turbo run visual --affected'],
+    ['nightly.yml', 'make test visual'],
+  ]) {
+    const workflow = read(`.github/workflows/${name}`);
+    const visual = workflow.slice(workflow.indexOf('  visual:'));
+    assert.match(visual, /runs-on: ubuntu-24\.04-arm/, name);
+    assert.ok(visual.includes(command), name);
+    assert.match(visual, /if: failure\(\)[\s\S]*actions\/upload-artifact@/, name);
+    assert.match(visual, /path: packages\/\*\/visual\/out/, name);
+    assert.doesNotMatch(workflow, /: write/, name);
+  }
 });

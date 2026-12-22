@@ -12,6 +12,10 @@ const TEMP_REPO_TESTS = [
   'scripts/redline-secrets.test.mjs',
   'scripts/redline-source.test.mjs',
   'scripts/redline-staged.test.mjs',
+  'scripts/hook-redlines.test.mjs',
+  'scripts/spec-changed.test.mjs',
+  'scripts/staged-lint.test.mjs',
+  'scripts/vocab-diff.test.mjs',
 ];
 
 test('HOOK-ENV the temp-repo tests leave the repo of GIT_DIR alone, as in a git hook', () => {

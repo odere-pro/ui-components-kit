@@ -1,5 +1,7 @@
 import type { reviewPanelEvents } from '../contracts/agent/ReviewPanel.ts';
-import { nextFrame } from './frame.ts';
+import { bindEach, bindOnce } from './shared/bind.ts';
+import { stopHeldKey } from './shared/held-key.ts';
+import { dropMessage, say } from './shared/status.ts';
 
 export type ReviewPanelAction = (typeof reviewPanelEvents)[number];
 
@@ -21,23 +23,22 @@ const showAll = (root: HTMLElement, part: keyof typeof parts, shown: boolean): v
   for (const element of allOf(root, part)) element.hidden = !shown;
 };
 
+const showControls = (root: HTMLElement, shown: boolean): void => {
+  showAll(root, 'file', shown);
+  showAll(root, 'fileText', !shown);
+  showAll(root, 'actions', shown);
+};
+
 const send = (root: HTMLElement, action: ReviewPanelAction, detail?: object): boolean =>
   root.dispatchEvent(new CustomEvent(action, { bubbles: true, cancelable: true, detail }));
 
 export function closeReviewPanel(root: HTMLElement): void {
   const hadFocus = root.contains(document.activeElement);
   root.dataset.closed = '';
-  showAll(root, 'file', false);
-  showAll(root, 'fileText', true);
+  showControls(root, false);
   showAll(root, 'changes', false);
-  showAll(root, 'actions', false);
   if (hadFocus) allOf(root, 'heading')[0]?.focus();
-  const status = allOf(root, 'status')[0];
-  if (!status) return;
-  status.textContent = '';
-  nextFrame(() => {
-    status.textContent = root.dataset.uiClosedLabel ?? '';
-  });
+  say(allOf(root, 'status')[0], root.dataset.uiClosedLabel ?? '');
 }
 
 const ownButton = (
@@ -56,39 +57,27 @@ const showFile = (root: HTMLElement, button: HTMLElement): void => {
 };
 
 export function bindReviewPanel(root: HTMLElement): () => void {
-  const onKey = (event: KeyboardEvent): void => {
-    if (!event.repeat || (event.key !== 'Enter' && event.key !== ' ')) return;
-    const own = ownButton(root, 'file', event.target) ?? ownButton(root, 'commit', event.target);
-    if (own) event.preventDefault();
-  };
-  const onClick = (event: Event): void => {
-    const file = ownButton(root, 'file', event.target);
-    if (file) return showFile(root, file);
-    if (ownButton(root, 'commit', event.target) && send(root, 'commit')) closeReviewPanel(root);
-  };
-  root.addEventListener('click', onClick);
-  root.addEventListener('keydown', onKey);
-  if (root.dataset.closed === undefined) {
-    showAll(root, 'file', true);
-    showAll(root, 'fileText', false);
-    showAll(root, 'actions', true);
-  }
-  return () => {
-    root.removeEventListener('click', onClick);
-    root.removeEventListener('keydown', onKey);
-  };
+  return bindOnce(root, () => {
+    const onKey = (event: KeyboardEvent): void => {
+      const own = ownButton(root, 'file', event.target) ?? ownButton(root, 'commit', event.target);
+      if (own) stopHeldKey(event);
+    };
+    const onClick = (event: Event): void => {
+      const file = ownButton(root, 'file', event.target);
+      if (file) return showFile(root, file);
+      if (ownButton(root, 'commit', event.target) && send(root, 'commit')) closeReviewPanel(root);
+    };
+    root.addEventListener('click', onClick);
+    root.addEventListener('keydown', onKey);
+    if (root.dataset.closed === undefined) showControls(root, true);
+    return () => {
+      dropMessage(allOf(root, 'status')[0]);
+      root.removeEventListener('click', onClick);
+      root.removeEventListener('keydown', onKey);
+      showControls(root, false);
+    };
+  });
 }
 
-export function bindReviewPanels(scope: ParentNode): () => void {
-  const stops = [...scope.querySelectorAll<HTMLElement>('[data-ui-review-panel]')]
-    .filter((root) => root.dataset.uiBound === undefined)
-    .map((root) => {
-      root.dataset.uiBound = '';
-      const stop = bindReviewPanel(root);
-      return () => {
-        delete root.dataset.uiBound;
-        stop();
-      };
-    });
-  return () => stops.forEach((stop) => stop());
-}
+export const bindReviewPanels = (scope: ParentNode): (() => void) =>
+  bindEach(scope, '[data-ui-review-panel]', bindReviewPanel);

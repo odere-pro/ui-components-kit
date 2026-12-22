@@ -20,6 +20,7 @@ Bottom line: a PartNav is a list of links to the parts of a long page. Each row 
 - The `ol` has `role="list"`, so Safari keeps the list role when the list style is `none`.
 - The counter has the colour `color.muted`, also on the side ground of the side column (Q-4, C-5).
 - The contract has no prop that marks the current part. Each row has the attribute `data-part-link` with the number of its part. The behaviour `scrollspy` finds each Part by `main .ui-part[data-part]`, so the `data-part` of a chart or of StatTiles does not count. It writes `aria-current="location"` on the Link of the part in view (Q-5). The script of each library calls `scrollspy.bindPageScrollspy(window)`, which binds a page once.
+- `scrollspy` also writes the `id` of the section or the part in view into the address of the page. The [Toc](Toc.md) spec gives the rule.
 - A `current` Link shows a 1 px line in `color.strong` at its start, 8 px from the text ([Link](Link.md) Q-2).
 - The build refuses props that break a rule of `partNavProblems` in the core package: an empty `label`, no part, an `id` or a `number` that 2 parts share, an `id` with a space or `#`, and an empty `number` or `label`.
 - Keyboard: Tab moves the focus to each Link in order. Enter follows the Link. The counter takes no focus.

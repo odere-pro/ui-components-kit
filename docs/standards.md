@@ -23,8 +23,8 @@ The rules in this table have no exception. Each rule has a proof command.
 |---|---|---|---|---|
 | RL-1: no tracked file holds a secret, a token or the content of `.env` | A leaked key in a public repo cannot be undone | `AGENTS.md` | `make redline secrets` | live |
 | RL-2: no tracked file and no commit message names the import source | The repo must stand alone | `CLAUDE.md` | `make redline source` | live |
-| RL-3: each third-party font, icon set and data set has an open licence and a row in the licence register | A user must be free to ship the package | `AGENTS.md` | `make redline licences` | live |
-| RL-4: no agent publishes a package or pushes a tag | A release is an owner decision | `AGENTS.md` | `make redline release` | live |
+| RL-3: each third-party font, icon set and data set has a row in the licence register, with a licence of the list of open licences | A user must be free to ship the package | `AGENTS.md` | `make redline licences` | live |
+| RL-4: no agent publishes a package, pushes a tag or starts a release | A release is an owner decision | `AGENTS.md` | `make redline release` | live |
 | The release dry run calls no publish command and no tag push, and `release.yml` gates each publish step on the input `dry-run` | The owner reads the report before a release, and a dry run cannot release | `docs/guides/release.md` | `node --test scripts/release-dry-run.test.mjs` | live |
 
 ## Process rules
@@ -94,4 +94,5 @@ These external standards and practices come from the plan. Their checks are writ
 | Semver with Changesets: each package change has a changeset and a version | A user knows the size of each change before an update | `docs/design-system.md` | `changeset status` | planned, phase 5 |
 | Coverage target: 90 percent or more in `core` and `tokens` | Behaviours and the token build stay tested | `docs/design-system.md` | `vitest coverage threshold` | planned, phase 3 |
 | Size budget: the JS and CSS size of each package stays in budget | A user ships less code | `docs/design-system.md` | `size-limit` | planned, phase 4 |
+| Visual regression: each story matches its committed screenshot in light and dark mode | A change of the look needs a review of the image | `docs/adr/0006-self-hosted-visual-regression.md` | `make test visual` | live |
 | Test layers: static, unit, component, visual, parity, pack and budget each prove one thing | A fault shows in the cheapest layer | `docs/design-system.md` | `make check` | planned, phase 1 |

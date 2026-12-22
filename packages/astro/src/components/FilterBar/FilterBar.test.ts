@@ -71,7 +71,7 @@ describe('W23-1 FilterBar renders a hidden group of chips and a live region', ()
       render({ ...fixtures.default, filters: [{ value: 'Pass', label: 'Pass' }] }),
     ).rejects.toThrow(/no chip shows all rows/);
     await expect(render({ ...fixtures.default, table: '' })).rejects.toThrow(
-      /id of the DataTable is empty/,
+      /table: the id "[^"]*" is not the id of an element/,
     );
   });
 });

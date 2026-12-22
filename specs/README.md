@@ -17,11 +17,43 @@ Bottom line: this folder holds one spec for each component, layout and agent par
 - The behaviour of a component, its keyboard use and its screen reader text are bullets in the section "Purpose" and in the row DS-1.
 - A fixture keeps the name that it has in the import source, for example `default` and `long`. Then a story has the same id in each library. The example text of a fixture is neutral.
 - Exception: if the name in the import source holds a "Do not use" word of the vocabulary, the fixture gets a new name. The table [Renamed fixtures](#renamed-fixtures) gives each old name and new name.
-- A component has no event props. The core behaviours bind on data attributes. The root passes each other attribute, for example `class` and the ARIA attributes, to its element.
+- The core behaviours bind on data attributes. The section [Events](#events) tells how a component tells the page of an action.
+- The root takes each attribute that is not a prop. See [Attributes of the root](#attributes-of-the-root).
+- An id that a component makes is the same in each build. See [Ids](#ids).
 - One core behaviour owns the client state of a component, for example the label, the icon and the live text of a CopyButton. Each library renders only the first markup. For the mode, core gives one script that runs before the first paint.
-- A part that works only with a core behaviour has the `hidden` attribute. The behaviour removes it when it binds. So a page never shows a control that does nothing.
+- A part that works only with a core behaviour has the `hidden` attribute. The behaviour removes it when it binds. So a page never shows a control that does nothing. Exception: the button of the [WorkSummary](WorkSummary.md) shows with no script, because the page owns `open` and must handle the event of the button.
 - A component holds no fixed text of its own. Each visible or spoken text comes from a prop or a slot.
 - The slot of a spec is the default slot in Astro, the `children` snippet in Svelte and the `children` prop in React. A spec uses no render prop. A spec that needs a named slot gives its form in each library, as the Button, the Frame, the DocLayout and the ReviewPanel do.
+
+## Attributes of the root
+
+Each component passes each attribute that is not a prop to its root element, for example `id`, `class`, `data-*` and `aria-*`. `rootAttributes(own, page)` of the core package gives the result, so each library has the same order of precedence:
+
+1. A name that is a prop is a prop. It never goes to the root as another attribute. For example, the `id` of a Table goes to its `table` element.
+2. `class` joins: first the class of the component, then the class of the page. In React, the name is `className`.
+3. If the component sets an attribute, the value of the component wins. So the page cannot remove a `data-ui-*` binding or the `type` of a Button. A value of `false` is also a set value.
+4. If the component gives no value, the value of the page goes to the root. For example, a Link that is not external takes `rel` from the page.
+
+- A component that renders another component as its root passes the attributes to it. The root of a [DocLayout](DocLayout.md) is the root of its Frame.
+- A component with no root element, such as StatTiles with no tile, writes no attribute.
+
+## Events
+
+The DOM `CustomEvent` that a core behaviour sends is the one source of events. It bubbles, and the page listens to it in each library.
+
+- A component has no event props. Exception: the ChangePreview, the InlineDiff, the ReviewPanel, the TaskCard and the WorkSummary have callback props in Svelte and React.
+- Svelte: the callback prop is `on<event>`, for example `onshowFile`. React: it is `on<Event>`, for example `onShowFile`. Astro has no callback prop.
+- The library listens to the `CustomEvent` on the root and calls the callback prop with it. It sends no second event. So the page reads `detail`, and calls `preventDefault()` on an event that can be cancelled.
+- The name of an event is in camelCase, for example `acceptAll`.
+
+## Ids
+
+A component that points at one of its parts, for example with `aria-labelledby`, makes the id of that part. `partId` of the core package gives it.
+
+- Astro calls `partId` with no key: a counter makes the id. So 2 builds of the same source give the same HTML.
+- Svelte gives the key of `$props.id()`, and React gives the key of `useId()`. So the server and the browser write the same id.
+- Do not use a random id. Do not use a counter in Svelte or React.
+- Do not put a text of the page in an id. The parts of a list take their index, because a text such as `@@ -1,4 +1,6 @@` holds white space and breaks an ARIA reference.
 
 ## Index
 

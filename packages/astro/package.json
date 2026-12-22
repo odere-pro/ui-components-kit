@@ -2,7 +2,27 @@
   "name": "@odere-pro/astro",
   "version": "0.0.0",
   "description": "Astro components of the design library.",
+  "keywords": [
+    "astro",
+    "astro-component",
+    "withastro",
+    "design-system",
+    "ui",
+    "components"
+  ],
+  "homepage": "https://github.com/odere-pro/design-library/tree/main/packages/astro#readme",
+  "bugs": {
+    "url": "https://github.com/odere-pro/design-library/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/odere-pro/design-library.git",
+    "directory": "packages/astro"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "sideEffects": false,
   "files": [
     "dist",
@@ -23,7 +43,9 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "lint": "eslint src .storybook",
+    "visual": "node visual/run.ts compare",
+    "visual:update": "node visual/run.ts update",
+    "lint": "eslint src .storybook visual",
     "storybook": "storybook dev --port 6006",
     "build-storybook": "storybook build --output-dir storybook-static",
     "pack-check": "publint --strict && attw --pack . --profile esm-only"

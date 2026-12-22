@@ -1,4 +1,5 @@
 import { optional, string, type Infer, type Shape } from './schema.ts';
+import { emptyText } from './problems.ts';
 
 export const figureProps = {
   alt: optional(string()),
@@ -12,7 +13,5 @@ export const figureProblems = (props: FigureProps): string[] => {
   const problems: string[] = [];
   if (props.src !== undefined && props.alt === undefined)
     problems.push('alt: a picture from src needs alt text, or "" for a decorative picture');
-  if (props.caption?.trim() === '')
-    problems.push('caption: the caption is empty; leave it out for no caption');
-  return problems;
+  return [...problems, ...emptyText(props, ['caption'])];
 };

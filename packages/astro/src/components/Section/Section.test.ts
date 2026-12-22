@@ -51,8 +51,10 @@ describe('W23-1 Section renders a native section with a title and the slot', () 
 
   it('refuses a level other than 2 or 3, an empty id and an empty title', async () => {
     await expect(render({ id: 'a', title: 'A', level: 1 })).rejects.toThrow(/h2 or an h3/);
-    await expect(render({ id: '', title: 'A' })).rejects.toThrow(/link target is empty/);
-    await expect(render({ id: 'a', title: ' ' })).rejects.toThrow(/title is empty/);
+    await expect(render({ id: '', title: 'A' })).rejects.toThrow(
+      /id: the id "" is not the id of an element/,
+    );
+    await expect(render({ id: 'a', title: ' ' })).rejects.toThrow(/title: the text is empty/);
   });
 });
 

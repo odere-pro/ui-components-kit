@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { readText, trackedFiles } from './repo.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
+const HASH = /^[0-9a-f]{64}$/;
 const HASHES_FILE = 'scripts/redline-source.hashes';
 
 export function normalise(term) {
@@ -18,10 +19,14 @@ export function hashTerm(term) {
 
 export function parseHashes(text) {
   const set = new Set();
-  for (const raw of text.split('\n')) {
+  text.split('\n').forEach((raw, index) => {
     const line = raw.trim().toLowerCase();
-    if (line !== '' && !line.startsWith('#')) set.add(line);
-  }
+    if (line === '' || line.startsWith('#')) return;
+    if (!HASH.test(line))
+      throw new Error(`line ${index + 1} of the hash file is not a SHA-256 hash`);
+    set.add(line);
+  });
+  if (set.size === 0) throw new Error('the hash file has no hash');
   return set;
 }
 
@@ -97,5 +102,10 @@ function main(args) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  process.exit(main(process.argv.slice(2)));
+  try {
+    process.exitCode = main(process.argv.slice(2));
+  } catch (error) {
+    console.error(`redline-source: ${error.message}`);
+    process.exitCode = 1;
+  }
 }

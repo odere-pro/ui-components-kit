@@ -1,4 +1,5 @@
 import { defineContract, optional, string, type PropsOf } from '../schema.ts';
+import { emptyText } from '../problems.ts';
 
 export const frame = defineContract({
   name: 'Frame',
@@ -16,10 +17,5 @@ export const frame = defineContract({
 
 export type FrameProps = PropsOf<typeof frame>;
 
-export const frameProblems = (props: FrameProps): string[] => {
-  const problems: string[] = [];
-  if (props.leftLabel.trim() === '') problems.push('leftLabel: the left slot has no name');
-  if (props.rightLabel.trim() === '') problems.push('rightLabel: the right slot has no name');
-  if (props.skipLabel?.trim() === '') problems.push('skipLabel: the skip link has no text');
-  return problems;
-};
+export const frameProblems = (props: FrameProps): string[] =>
+  emptyText(props, ['leftLabel', 'rightLabel', 'skipLabel']);

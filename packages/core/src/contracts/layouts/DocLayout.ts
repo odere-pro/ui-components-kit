@@ -1,4 +1,5 @@
 import { defineContract, optional, string, type PropsOf } from '../schema.ts';
+import { emptyText } from '../problems.ts';
 
 export const docLayout = defineContract({
   name: 'DocLayout',
@@ -36,11 +37,5 @@ export const docLayout = defineContract({
 
 export type DocLayoutProps = PropsOf<typeof docLayout>;
 
-export const docLayoutProblems = (props: DocLayoutProps): string[] => {
-  const problems: string[] = [];
-  if (props.title.trim() === '') problems.push('title: the title is empty');
-  if (props.leftLabel.trim() === '') problems.push('leftLabel: the left slot has no name');
-  if (props.rightLabel.trim() === '') problems.push('rightLabel: the right slot has no name');
-  if (props.skipLabel?.trim() === '') problems.push('skipLabel: the skip link has no text');
-  return problems;
-};
+export const docLayoutProblems = (props: DocLayoutProps): string[] =>
+  emptyText(props, ['title', 'leftLabel', 'rightLabel', 'skipLabel']);

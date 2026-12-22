@@ -1,8 +1,10 @@
-import { nextFrame } from './frame.ts';
+import { bindEach, bindOnce } from './shared/bind.ts';
+import { stopHeldKey } from './shared/held-key.ts';
+import { dropMessage, say } from './shared/status.ts';
 
 export type Mode = 'dark' | 'light';
 
-export const MODE_KEY = 'mode';
+export const MODE_KEY = 'odere-pro-mode';
 
 export const SHORTCUT = 't';
 
@@ -68,82 +70,58 @@ function store(env: ModeEnv, mode: Mode): void {
 
 export type ModeOptions = { frame?: (run: () => void) => void };
 
-type Part = {
-  node: HTMLElement;
-  button: HTMLButtonElement;
-  status: HTMLElement | null;
-  onKey: (e: KeyboardEvent) => void;
-};
-
-export function bindModeSwitches(
-  root: ParentNode,
+export function bindModeSwitch(
+  root: HTMLElement,
   env: ModeEnv,
-  { frame = nextFrame }: ModeOptions = {},
+  { frame }: ModeOptions = {},
 ): () => void {
-  const mode = (): Mode => currentMode(env.root, env.query.matches);
-  const parts: Part[] = [];
-  const paint = (): void => {
-    const dark = mode() === 'dark';
-    parts.forEach(({ button }) => {
-      const data = button.dataset;
+  return bindOnce(root, () => {
+    const button = root.querySelector<HTMLButtonElement>('button');
+    if (!button) return undefined;
+    const data = button.dataset;
+    const status = root.querySelector<HTMLElement>('[role="status"] > span');
+    const shortcut = keyShortcuts(button.getAttribute('aria-keyshortcuts') ?? undefined);
+    const mode = (): Mode => currentMode(env.root, env.query.matches);
+    const paint = (): void => {
+      const dark = mode() === 'dark';
       const shown = (dark ? data.dark : data.light) ?? '';
       button.textContent = shown;
       button.setAttribute('aria-label', modeName(shown, (dark ? data.toLight : data.toDark) ?? ''));
-    });
-  };
-  const toggle = (part: Part): void => {
-    const next = nextMode(mode());
-    env.root.dataset.mode = next;
-    store(env, next);
-    paint();
-    const { status } = part;
-    if (!status) return;
-    status.textContent = '';
-    frame(() => {
-      status.textContent = part.button.dataset[next] ?? '';
-    });
-  };
-  root.querySelectorAll<HTMLElement>('[data-ui-mode]').forEach((node) => {
-    const button = node.querySelector<HTMLButtonElement>('button');
-    if (!button || node.dataset.uiBound !== undefined) return;
-    node.dataset.uiBound = '';
-    const shortcut = keyShortcuts(
-      button.getAttribute('aria-keyshortcuts') ?? undefined,
-    ).toLowerCase();
-    const part: Part = {
-      node,
-      button,
-      status: node.querySelector<HTMLElement>('[role="status"] > span'),
-      onKey: (event) => {
-        if (event.repeat) {
-          if (event.key === 'Enter' || event.key === ' ') event.preventDefault();
-          return;
-        }
-        if (isShortcut(event, shortcut)) toggle(part);
-      },
     };
-    parts.push(part);
-  });
-  const onClick = (event: Event): void => {
-    const part = parts.find(({ button }) => button === event.currentTarget);
-    if (part) toggle(part);
-  };
-  parts.forEach(({ button, onKey }) => {
-    button.addEventListener('click', onClick);
+    const toggle = (): void => {
+      const next = nextMode(mode());
+      env.root.dataset.mode = next;
+      store(env, next);
+      paint();
+      say(status, data[next] ?? '', frame);
+    };
+    const onKey = (event: KeyboardEvent): void => {
+      stopHeldKey(event);
+      if (!event.repeat && isShortcut(event, shortcut)) toggle();
+    };
+    const pageMode = new MutationObserver(paint);
+    pageMode.observe(env.root, { attributes: true, attributeFilter: ['data-mode'] });
+    env.query.addEventListener('change', paint);
+    button.addEventListener('click', toggle);
     button.addEventListener('keydown', onKey);
+    paint();
     button.hidden = false;
-  });
-  env.query.addEventListener('change', paint);
-  paint();
-  return () => {
-    parts.forEach(({ node, button, onKey }) => {
-      button.removeEventListener('click', onClick);
+    return () => {
+      pageMode.disconnect();
+      dropMessage(status);
+      env.query.removeEventListener('change', paint);
+      button.removeEventListener('click', toggle);
       button.removeEventListener('keydown', onKey);
-      delete node.dataset.uiBound;
-    });
-    env.query.removeEventListener('change', paint);
-  };
+      button.hidden = true;
+    };
+  });
 }
+
+export const bindModeSwitches = (
+  scope: ParentNode,
+  env: ModeEnv,
+  options: ModeOptions = {},
+): (() => void) => bindEach(scope, '[data-ui-mode]', (root) => bindModeSwitch(root, env, options));
 
 function safeStorage(win: Window): Storage | undefined {
   try {

@@ -39,7 +39,7 @@ describe('W22-4 StatTiles renders a description list of tiles', () => {
   it('refuses a tile with an empty name or value', async () => {
     await expect(
       render({ tiles: [{ name: ' ', value: '', detail: 'd', base: 'b' }] }),
-    ).rejects.toThrow(/tile 1: the name is empty; tile 1: the value is empty/);
+    ).rejects.toThrow(/tiles\[0\]\.name: the text is empty; tiles\[0\]\.value: the text is empty/);
   });
 });
 

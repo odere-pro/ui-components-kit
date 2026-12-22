@@ -1,0 +1,77 @@
+import { test } from 'vitest';
+import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
+import { basename } from 'node:path';
+import { components, componentText, mediaOf, rulesOf } from './test/read.ts';
+
+const MARK = /^var\(--ui-color-(series-\d|agent-(?!.*wash).+|chart-context|seal|text)\)$/;
+const names = () => readdirSync(components).map((file) => basename(file, '.css'));
+
+const declared = (css: string, selector: string, declaration: string): boolean =>
+  rulesOf(css).some(
+    (rule) => rule.selectors.includes(selector) && rule.declarations.includes(declaration),
+  );
+
+test('C-8 each component that fills a mark prints it when the browser prints no backgrounds', () => {
+  const marked = names().filter((name) =>
+    rulesOf(componentText(name)).some((rule) =>
+      rule.declarations.some((line) => MARK.test(line.replace(/^background: /, ''))),
+    ),
+  );
+  for (const name of ['badge', 'legend', 'progress-bar', 'agent-state', 'button'])
+    assert.ok(marked.includes(name), name);
+  for (const name of marked) assert.match(componentText(name), /print-color-adjust: exact;/, name);
+});
+
+test('C-8 the Legend key, the Badge mark and the ProgressBar keep their colours in print', () => {
+  for (const [name, selector] of [
+    ['legend', '.ui-legend > li > [data-key]'],
+    ['badge', '.ui-badge > span'],
+    ['progress-bar', '.ui-progress-bar > progress'],
+  ] as const)
+    assert.ok(declared(componentText(name), selector, 'print-color-adjust: exact'), name);
+});
+
+test('K-9 the track of the ProgressBar has 1 layer of grey ink in print', () => {
+  assert.ok(
+    declared(
+      mediaOf(componentText('progress-bar'), 'print'),
+      '.ui-progress-bar > progress::-webkit-progress-bar',
+      'background: transparent',
+    ),
+  );
+});
+
+test('C-8 no part prints a button that sends an action', () => {
+  for (const [name, selector] of [
+    ['change-preview', '.ui-change-preview > [data-ui-actions]:not([hidden])'],
+    ['inline-diff', '.ui-inline-diff [data-ui-actions]:not([hidden])'],
+    ['review-panel', '.ui-review-panel > [data-ui-actions]:not([hidden])'],
+    ['task-card', '.ui-task-card > .ui-button'],
+    ['work-summary', '.ui-work-summary > button'],
+  ] as const) {
+    const css = componentText(name);
+    assert.ok(declared(mediaOf(css, 'print'), selector, 'display: none'), name);
+    assert.ok(declared(css, `[data-mode='print'] ${selector}`, 'display: none'), name);
+  }
+  for (const [name, selector] of [
+    ['copy-button', '.ui-copy-button > button'],
+    ['mode-switch', '.ui-mode-switch'],
+  ] as const)
+    assert.ok(declared(mediaOf(componentText(name), 'print'), selector, 'display: none'), name);
+});
+
+test('C-8 the ReviewPanel prints its file buttons, because they hold the names and the counts', () => {
+  const hidden = rulesOf(componentText('review-panel')).filter((rule) =>
+    rule.declarations.includes('display: none'),
+  );
+  assert.ok(hidden.length > 0);
+  for (const rule of hidden)
+    for (const selector of rule.selectors) assert.doesNotMatch(selector, /> ul|\.ui-button/);
+});
+
+test('L-2 the Lead is as wide as the measure at most', () => {
+  assert.ok(
+    declared(componentText('lead'), '.ui-lead', 'max-inline-size: var(--ui-width-measure)'),
+  );
+});

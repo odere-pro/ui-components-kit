@@ -10,10 +10,12 @@ Give the Astro components. A page imports `@odere-pro/css/theme.css` once, then 
 
 | Command | What it does |
 |---|---|
-| `pnpm --filter @odere-pro/astro run build` | Builds `dist` (the helper entry) with `tsc` from `tsconfig.build.json` |
-| `pnpm --filter @odere-pro/astro run typecheck` | Checks the types of `src`, `.storybook` and `vitest.config.ts` |
-| `pnpm --filter @odere-pro/astro run lint` | Runs ESLint on `src` and `.storybook` |
+| `pnpm --filter @odere-pro/astro run build` | Builds `dist` (the package entry) with `tsc` from `tsconfig.build.json` |
+| `pnpm --filter @odere-pro/astro run typecheck` | Checks the types of `src`, `.storybook`, `visual` and `vitest.config.ts` |
+| `pnpm --filter @odere-pro/astro run lint` | Runs ESLint on `src`, `.storybook` and `visual` |
 | `pnpm --filter @odere-pro/astro run test` | Runs the render tests, then the story tests in Chromium in the light and the dark mode with the axe check |
+| `make test visual` | Compares each story with its baseline image in a Linux container |
+| `make test visual-update` | Writes the baseline images in the same container |
 | `pnpm --filter @odere-pro/astro run storybook` | Starts Storybook on port 6006 |
 | `pnpm --filter @odere-pro/astro run build-storybook` | Builds the static Storybook in `storybook-static` |
 
@@ -24,6 +26,7 @@ The story tests need Chromium: `pnpm --filter @odere-pro/astro exec playwright i
 - Vitest runs 3 projects. `unit` (Node) renders each component with the Astro container API (`astro/container`), through the Vite config of `getViteConfig`. `stories-light` and `stories-dark` (Chromium) run each story, its `play` checks and axe.
 - `.storybook/preview.ts` loads `@odere-pro/css/theme.css`, sets `a11y.test` to `error` and starts in the dark mode (S-4).
 - The toolbar has 2 switches: the mode (light, dark) and the theme (default, classic). For classic, the global `uiTheme` adds `@odere-pro/tokens/classic.css` as a style outside any layer, as an app does (C-9). A story can set `globals: { uiTheme: 'classic' }`: the Button story `Classic` does.
+- The visual regression test is in `visual/`: a new story needs a baseline image. [visual/AGENTS.md](visual/AGENTS.md) tells how to make it.
 - `A11Y_MODE=light` or `dark` runs 1 mode. `A11Y_FAULT=1` adds a button with no name, `A11Y_FAULT=dark` adds low contrast in the dark mode only. Each must fail.
 - `src/test/motion.ts` reads a rule inside a media block (`mediaRuleOf`) and the play time of the animations of an element (`playSeconds`). The agent parts use it for reduced motion and the limit of 5 s (WCAG 2.2.2).
 - `src/test/nav-page.ts` builds a page of parts and sections for the Toc and the PartNav stories, scrolls it, removes it and reads the `current` Links, the current line, the hover line and the focus ring.
@@ -51,13 +54,16 @@ The story projects wait for a warm-up render, so that the first story of a file 
 
 | Path | Role |
 |---|---|
-| `package.json` | Exports `.` (the helper) and `./*.astro` (`src/components/*/*.astro`). `files` ships only the `.astro` files of the components |
+| `package.json` | Exports `.` (the package entry) and `./*.astro` (`src/components/*/*.astro`). `files` ships only the `.astro` files of the components |
 | `tsconfig.json` | The type check of each source file. No output |
 | `tsconfig.build.json` | The build of `src/index.ts` to `dist` |
 | `vitest.config.ts` | The 3 test projects. Each story project adds the render server warm-up |
 | `src/test/renderServerReady.ts`, `src/test/RenderServerWarmUp.astro` | The render server warm-up and the component that imports each component |
 | `.storybook/` | `main.ts` (stories, add-ons, the Astro framework; telemetry is off), `preview.ts`, `modes.ts`, `themes.ts` and `storybook.lock` (Storybook writes it) |
-| `src/index.ts`, `src/index.test.ts` | The class name helper and its test |
+| `visual/` | The visual regression test and its baseline images |
+| `src/index.ts`, `src/index.test.ts` | The package entry and its test. It gives `rootAttributes` of core, for a page that writes its own component. The fixture check needs 1 export in each entry. A page imports each component from its own path |
+| `src/components/root-attributes.test.ts` | Renders each fixture of each component with the attributes of a page. It finds the components by their files, so a new one cannot miss it |
+| `src/components/same-build.test.ts` | Renders each component 2 times, and compares the HTML. Each id must have the form of `partId`, so a random id fails |
 | `src/env.d.ts` | The types of Astro files for `tsc` |
 | `src/components/<Name>/` | One component or one layout (Section, Part, Frame, DocLayout): `<Name>.astro`, `<Name>.stories.ts`, `<Name>.test.ts`. A page imports a layout as `@odere-pro/astro/<Name>.astro`, as a component |
 | `TODO.md` | The open items of the package |
@@ -69,7 +75,7 @@ Each batch copies this pattern. Button is the reference: `src/components/Button/
 
 1. Read the spec and the contract `<name>` in `@odere-pro/core`. Write the style first: see `packages/css/AGENTS.md`.
 2. Write `<Name>.test.ts` first and see it fail. It renders each fixture of `<name>.fixtures` with the container API and checks the markup: the native element, each ARIA attribute, each data attribute, no `style` and no inline handler.
-3. Write `<Name>.astro`. `type Props` is the props type of core. The frontmatter imports `@odere-pro/css/components/<name>.css`, after the style of each component that it reuses, such as `button.css`. If core gives a problems function, such as `buttonProblems`, throw its problems.
+3. Write `<Name>.astro`. `type Props` is the props type of core and the `HTMLAttributes` of the root element. Take each prop from `Astro.props` and put the rest in `attributes`. Give the attributes of the root to `rootAttributes` of core, and write `{...root}` on the root ([the rule](../../specs/README.md#attributes-of-the-root)). An id comes from `partId`, never from a random value. The frontmatter imports `@odere-pro/css/components/<name>.css`, after the style of each component that it reuses, such as `button.css`. If core gives a problems function, such as `buttonProblems`, throw its problems.
 4. Write `<Name>.stories.ts`: one story for each fixture, with the fixture as its `args`. The export name is the fixture name in PascalCase. A unit test checks the match. Each story has a `play` check of the computed size, colour or state.
 5. A slot is the default slot. An icon in a slot is an SVG of `@odere-pro/icons` with `aria-hidden="true"`, so the label stays the name (M-1). A story fills the slot with `{ component: StoryIcon, props: { svg } }`.
 6. A fixed icon of a part with no slot, such as the bot icon of AgentLabel, comes from `@odere-pro/icons` in the component, with `set:html`. `block-size: 1lh` in the style keeps it on the first line of a text that wraps.

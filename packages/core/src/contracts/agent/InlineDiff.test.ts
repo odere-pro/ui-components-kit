@@ -79,6 +79,15 @@ describe('ID-PROBLEMS the InlineDiff refuses props that it cannot show', () => {
     expect(inlineDiffProblems(props)).toEqual(['texts.undo: the text is empty']);
   });
 
+  it('L-3 refuses an empty file name', () => {
+    expect(inlineDiffProblems({ ...base, file: ' ' })).toEqual(['file: the text is empty']);
+  });
+
+  it('M-5 takes a hunk header as an id', () => {
+    const hunks = base.hunks.map((hunk) => ({ ...hunk, id: '@@ -1,4 +1,6 @@' }));
+    expect(inlineDiffProblems({ ...base, hunks })).toEqual([]);
+  });
+
   it('refuses an empty list of hunks', () => {
     expect(inlineDiffProblems({ ...base, hunks: [] })).toEqual(['hunks: the list is empty']);
   });

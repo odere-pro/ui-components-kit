@@ -16,8 +16,8 @@ describe('W22-3 ProgressBar: the props that the build refuses', () => {
 
   it('refuses a value of NaN, an empty label and an empty value text', () => {
     expect(progressBarProblems({ value: Number.NaN, label: ' ', text: '' })).toEqual([
-      'label: the label is empty',
-      'text: the value text is empty',
+      'label: the text is empty',
+      'text: the text is empty',
       'value: NaN is not a number',
     ]);
   });

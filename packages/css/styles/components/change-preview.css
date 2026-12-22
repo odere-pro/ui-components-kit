@@ -1,17 +1,11 @@
 @layer reset, tokens, base, components;
 
+@import url('../shared/card.css');
+@import url('../shared/diff-lines.css');
+
 @layer components {
   .ui-change-preview {
     position: relative;
-    display: grid;
-    gap: var(--ui-space-4);
-    min-inline-size: 0;
-    padding: var(--ui-space-5);
-    border-radius: var(--ui-radius-large);
-    corner-shape: squircle;
-    background: var(--ui-color-surface);
-    color: var(--ui-color-text);
-    font-family: var(--ui-font-sans);
   }
 
   .ui-change-preview > header {
@@ -38,39 +32,6 @@
     overflow-wrap: anywhere;
   }
 
-  .ui-change-preview > ol {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .ui-change-preview > ol > li {
-    display: grid;
-    grid-template-columns: var(--ui-space-3) minmax(0, 1fr);
-    column-gap: var(--ui-space-2);
-    padding-inline: var(--ui-space-3);
-    font-family: var(--ui-font-mono);
-    font-size: var(--ui-type-code-size);
-    font-weight: var(--ui-type-code-weight);
-    line-height: var(--ui-type-code-line-height);
-    letter-spacing: var(--ui-type-code-letter-spacing);
-  }
-
-  .ui-change-preview > ol > li[data-change='added'],
-  .ui-change-preview > ol > li[data-change='removed'] {
-    background: var(--ui-color-fill-quiet);
-  }
-
-  .ui-change-preview > ol > li > code {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-
-  .ui-change-preview > ol > li[data-change='removed'] > code {
-    text-decoration-line: line-through;
-  }
-
   .ui-change-preview > [data-ui-actions]:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
@@ -91,15 +52,13 @@
     display: none;
   }
 
-  [data-mode='print'] .ui-change-preview {
-    padding: calc(var(--ui-space-5) - var(--ui-border-width));
-    border: var(--ui-border-width) solid var(--ui-color-line);
+  [data-mode='print'] .ui-change-preview > [data-ui-actions]:not([hidden]) {
+    display: none;
   }
 
   @media print {
-    .ui-change-preview {
-      padding: calc(var(--ui-space-5) - var(--ui-border-width));
-      border: var(--ui-border-width) solid var(--ui-color-line);
+    .ui-change-preview > [data-ui-actions]:not([hidden]) {
+      display: none;
     }
   }
 }

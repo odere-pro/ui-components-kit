@@ -102,7 +102,7 @@ describe('W22-5 DataTable renders the CSV text as a Table at build time', () => 
       render({ caption: 'Uneven rows', csv: 'name,result\nitem-1\nitem-2,Pass,extra' }),
     ).rejects.toThrow(/DataTable: csv: line 2 has 1 values for 2 header cells/);
     await expect(render({ caption: 'x', csv: '' })).rejects.toThrow(/csv: the CSV text is empty/);
-    await expect(render({ caption: '', csv: 'a' })).rejects.toThrow(/caption is empty/);
+    await expect(render({ caption: '', csv: 'a' })).rejects.toThrow(/caption: the text is empty/);
   });
 });
 

@@ -1,14 +1,15 @@
 ---
 import '@odere-pro/css/components/bar-chart.css';
-import { barChartProblems, charts, type BarChartProps } from '@odere-pro/core';
+import { barChartProblems, charts, rootAttributes, type BarChartProps } from '@odere-pro/core';
 import Legend from '../Legend/Legend.astro';
+import type { HTMLAttributes } from 'astro/types';
 
-type Props = BarChartProps;
+type Props = BarChartProps & Omit<HTMLAttributes<'div'>, keyof BarChartProps>;
 
 const problems = barChartProblems(Astro.props);
 if (problems.length > 0) throw new Error(`BarChart: ${problems.join('; ')}`);
 
-const { title, steps, target, measured, unit, texts } = Astro.props;
+const { title, steps, target, measured, unit, texts, ...attributes } = Astro.props;
 const layout = charts.barLayout(
   steps.map((step) => step.value),
   target,
@@ -23,9 +24,10 @@ const keys = [
   { key: 'measured' as const, label: texts.measuredKey },
   { key: 'target' as const, label: texts.target },
 ];
+const root = rootAttributes({ class: 'ui-bar-chart', 'data-part': 'root' }, attributes);
 ---
 
-<div class="ui-bar-chart" data-part="root">
+<div {...root}>
   <div data-part="plot">
     <div data-part="numbers" aria-hidden="true">
       {

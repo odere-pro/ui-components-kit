@@ -105,7 +105,7 @@ describe('W21-4 Button renders a native button from its props', () => {
   });
 
   it('refuses an empty label', async () => {
-    await expect(render({ label: '' })).rejects.toThrow(/text label is empty/);
+    await expect(render({ label: '' })).rejects.toThrow(/label: the text is empty/);
   });
 });
 

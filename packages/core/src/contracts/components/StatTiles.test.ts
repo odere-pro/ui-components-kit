@@ -23,10 +23,10 @@ describe('W22-4 StatTiles: the tiles that the build refuses', () => {
         ],
       }),
     ).toEqual([
-      'tile 2: the name is empty',
-      'tile 3: the value is empty',
-      'tile 4: the detail is empty',
-      'tile 4: the base is empty',
+      'tiles[1].name: the text is empty',
+      'tiles[2].value: the text is empty',
+      'tiles[3].detail: the text is empty',
+      'tiles[3].base: the text is empty',
     ]);
   });
 });

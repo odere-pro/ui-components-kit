@@ -2,7 +2,26 @@
   "name": "@odere-pro/css",
   "version": "0.0.0",
   "description": "Shared CSS of the design library: the layer order, the theme, the fonts and one style for each component.",
+  "keywords": [
+    "css",
+    "design-system",
+    "cascade-layers",
+    "theme",
+    "components"
+  ],
+  "homepage": "https://github.com/odere-pro/design-library/tree/main/packages/css#readme",
+  "bugs": {
+    "url": "https://github.com/odere-pro/design-library/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/odere-pro/design-library.git",
+    "directory": "packages/css"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "sideEffects": [
     "**/*.css"
   ],

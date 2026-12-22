@@ -1,16 +1,18 @@
 ---
 import '@odere-pro/css/components/agent-state.css';
-import { emptyText, type AgentStateProps } from '@odere-pro/core';
+import { emptyText, rootAttributes, type AgentStateProps } from '@odere-pro/core';
 import { errorCircle16 } from '@odere-pro/icons';
+import type { HTMLAttributes } from 'astro/types';
 
-type Props = AgentStateProps;
+type Props = AgentStateProps & Omit<HTMLAttributes<'span'>, keyof AgentStateProps>;
 
 const problems = emptyText(Astro.props, ['label', 'step']);
 if (problems.length > 0) throw new Error(`AgentState: ${problems.join('; ')}`);
-const { state, label, step } = Astro.props;
+const { state, label, step, ...attributes } = Astro.props;
+const root = rootAttributes({ class: 'ui-agent-state', 'data-state': state }, attributes);
 ---
 
-<span class="ui-agent-state" data-state={state}
+<span {...root}
   >{state === 'error' ? <Fragment set:html={errorCircle16} /> : <span aria-hidden="true" />}<span
     >{label}</span
   >{step !== undefined && <>{' '}<span>{step}</span></>}</span

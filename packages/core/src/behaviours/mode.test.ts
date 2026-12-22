@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   bindModeSwitches,
   browserEnv,
@@ -76,7 +76,7 @@ describe('W21-12 mode', () => {
     expect(button.hidden).toBe(false);
   });
 
-  it('switches the mode on a click, stores it and says the new mode in the status of that switch', () => {
+  it('switches the mode on a click, stores it and says the new mode in the status of that switch', async () => {
     const { env, saved } = fakeEnv();
     const first = modeSwitch();
     const second = modeSwitch();
@@ -86,7 +86,8 @@ describe('W21-12 mode', () => {
     first.button.click();
     expect(env.root.dataset.mode).toBe('light');
     expect(saved).toEqual(['light']);
-    expect([first.button.textContent, second.button.textContent]).toEqual(['Light', 'Light']);
+    expect(first.button.textContent).toBe('Light');
+    await vi.waitFor(() => expect(second.button.textContent).toBe('Light'));
     expect(first.button.getAttribute('aria-label')).toBe('Light: To dark');
     expect(first.status.textContent).toBe('');
     nextFrame();

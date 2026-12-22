@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { bindCopy } from './copy.ts';
-import { bindCsvTable } from './csv-table.ts';
 import { bindFilters } from './filters.ts';
 import { bindInlineDiff } from './diff-decisions.ts';
 import { bindModeSwitches, type ModeEnv } from './mode.ts';
@@ -57,12 +56,6 @@ const binders: Record<string, Binder> = {
     root.append(el('button', { 'data-ui-summary': '' }));
     return bindSummaries(root);
   },
-  csvTable: (root) => {
-    const source = el('pre', { 'data-csv': '' });
-    source.textContent = 'a,b\n1,2\n3,4';
-    root.append(source);
-    return bindCsvTable(root);
-  },
 };
 
 describe('C-1 each DOM behaviour takes a root element and returns a cleanup function', () => {
@@ -71,15 +64,18 @@ describe('C-1 each DOM behaviour takes a root element and returns a cleanup func
     document.body.replaceChildren();
   });
 
-  it('covers the 11 DOM behaviours', () => {
-    expect(Object.keys(binders)).toHaveLength(11);
+  it('covers the 10 DOM behaviours', () => {
+    expect(Object.keys(binders)).toHaveLength(10);
   });
 
   it.each(Object.keys(binders))('%s removes each listener that it added', (name) => {
-    const live = new Map<string, number>();
-    const calls = { added: 0, removed: 0 };
-    const key = (target: unknown, type: string, listener: unknown): string =>
-      `${Object.prototype.toString.call(target)}|${type}|${String(listener)}`;
+    type Entry = { target: EventTarget; type: string; listener: unknown };
+    const live: Entry[] = [];
+    let added = 0;
+    const at = (target: EventTarget, type: string, listener: unknown): number =>
+      live.findIndex(
+        (entry) => entry.target === target && entry.type === type && entry.listener === listener,
+      );
     const owners = new Set<object>();
     for (const target of [document.createElement('div'), document, window, new EventTarget()]) {
       let proto: object | null = target;
@@ -93,9 +89,8 @@ describe('C-1 each DOM behaviour takes a root element and returns a cleanup func
         type: string,
         listener: EventListenerOrEventListenerObject | null,
       ) {
-        const k = key(this, type, listener);
-        calls.added += 1;
-        live.set(k, (live.get(k) ?? 0) + 1);
+        added += 1;
+        if (at(this, type, listener) < 0) live.push({ target: this, type, listener });
       }),
     );
     [...owners].forEach((owner) =>
@@ -104,18 +99,17 @@ describe('C-1 each DOM behaviour takes a root element and returns a cleanup func
         type: string,
         listener: EventListenerOrEventListenerObject | null,
       ) {
-        const k = key(this, type, listener);
-        calls.removed += 1;
-        live.set(k, (live.get(k) ?? 0) - 1);
+        const index = at(this, type, listener);
+        if (index >= 0) live.splice(index, 1);
       }),
     );
     const root = el('div');
     document.body.append(root);
     const cleanup = binders[name]?.(root);
     expect(typeof cleanup).toBe('function');
-    expect(calls.added).toBeGreaterThan(0);
+    expect(added).toBeGreaterThan(0);
+    expect(live.length).toBeGreaterThan(0);
     cleanup?.();
-    expect(calls.removed).toBe(calls.added);
-    expect([...live.values()].every((open) => open === 0)).toBe(true);
+    expect(live.map(({ type }) => type)).toEqual([]);
   });
 });

@@ -1,7 +1,9 @@
 @layer reset, tokens, base, components;
 
 @layer components {
-  .ui-visually-hidden {
+  .ui-visually-hidden,
+  .ui-bar-chart > [data-part='data'],
+  .ui-bullet-chart > [data-part='data'] {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;

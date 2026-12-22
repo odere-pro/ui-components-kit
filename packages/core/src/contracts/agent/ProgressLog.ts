@@ -7,7 +7,8 @@ import {
   string,
   type PropsOf,
 } from '../schema.ts';
-import { agentState, stateLabels } from './states.ts';
+import { emptyText } from '../problems.ts';
+import { agentState, agentStates, stateLabels } from './states.ts';
 
 const call = { tool: 'read_file', input: 'src/report.ts', output: '42 lines' };
 
@@ -126,3 +127,9 @@ export const progressLog = defineContract({
 });
 
 export type ProgressLogProps = PropsOf<typeof progressLog>;
+
+export const progressLogProblems = (props: ProgressLogProps): string[] => [
+  ...emptyText(props, ['label']),
+  ...emptyText(props.stateLabels, agentStates, 'stateLabels.'),
+  ...emptyText(props.callLabels, ['input', 'output'], 'callLabels.'),
+];

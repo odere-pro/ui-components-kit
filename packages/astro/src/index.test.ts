@@ -1,8 +1,9 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { componentClass } from './index.ts';
+import * as core from '@odere-pro/core';
+import * as entry from './index.ts';
 
-test('F-3 componentClass builds the base and the variant class', () => {
-  assert.equal(componentClass('button'), 'ui-button');
-  assert.equal(componentClass('button', 'chip'), 'ui-button ui-button--chip');
+test('L-5 the entry gives only rootAttributes, the function of core', () => {
+  assert.deepEqual(Object.keys(entry), ['rootAttributes']);
+  assert.equal(entry.rootAttributes, core.rootAttributes);
 });

@@ -23,7 +23,7 @@ describe('W22-2 Figure: alt with a picture, no alt check with a drawing', () => 
 
   it('refuses an empty caption, because it would name the figure with nothing', () => {
     expect(figureProblems({ src: 'a.png', alt: 'A', caption: ' ' })).toEqual([
-      'caption: the caption is empty; leave it out for no caption',
+      'caption: the text is empty',
     ]);
   });
 
