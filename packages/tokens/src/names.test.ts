@@ -11,6 +11,7 @@ const file = JSON.parse(readFileSync(join(packageDir, 'tokens.json'), 'utf8')) a
   Node
 >;
 const guide = readFileSync(join(packageDir, 'AGENTS.md'), 'utf8');
+const table = readFileSync(join(packageDir, 'names.md'), 'utf8');
 
 const paths = (node: Node, prefix = ''): string[] =>
   Object.entries(node).flatMap(([key, child]) => {
@@ -26,18 +27,18 @@ const semanticPaths = (): string[] => {
 };
 
 const tablePaths = (): string[] => {
-  const start = guide.indexOf('## Names');
-  assert.ok(start >= 0, 'AGENTS.md has no section Names');
-  const end = guide.indexOf('\n## ', start + 1);
-  return guide
-    .slice(start, end)
+  const start = table.indexOf('## Names');
+  assert.ok(start >= 0, 'names.md has no section Names');
+  const end = table.indexOf('\n## ', start + 1);
+  return table
+    .slice(start, end < 0 ? undefined : end)
     .split('\n')
     .map((line) => /^\| `([^`]+)` \|/.exec(line)?.[1])
     .filter((path): path is string => path !== undefined)
     .sort();
 };
 
-test('T-7a the names table of AGENTS.md equals the semantic paths of tokens.json', () => {
+test('T-7a the names table of names.md equals the semantic paths of tokens.json', () => {
   const table = tablePaths();
   assert.ok(table.length > 0);
   assert.deepEqual(table, semanticPaths());

@@ -49,7 +49,7 @@ The component style reads only these `--ui-*` variables. Each variable is `--ui-
 
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
-| `size.control.small` | `--ui-size-control-small` | 21 px | K-3, L-3 | The height of the Badge, with its border |
+| `height.small` | `--ui-height-small` | 21 px | K-3, L-3 | The height of the Badge, with its border |
 | `space.3` | `--ui-space-3` | 8 px | K-3, L-1, L-3 | Padding P at the start and at the end |
 | `border.width` | `--ui-border-width` | 1 px | L-4, K-3 | The border, inside the height. In CSS the padding is `--ui-space-3` minus `--ui-border-width`: 7 px |
 | `space.2` | `--ui-space-2` | 5 px | K-3, L-1, L-3 | The gap from the mark to the label: 1 step in |
@@ -62,7 +62,7 @@ The component style reads only these `--ui-*` variables. Each variable is `--ui-
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | K-3, C-1, C-2 | The label of the tone `neutral`: muted ink |
 | `color.agent.done` | `--ui-color-agent-done` | `#719470` | K-3, C-4 | The mark of the tone `pass` |
 | `color.agent.error` | `--ui-color-agent-error` | `#AB544D` | K-3, C-4 | The mark of the tone `fail` |
-| `color.agent.waiting` | `--ui-color-agent-waiting` | `#8B835B` | K-3, C-4 | The mark of the tone `warn` |
+| `color.agent.waiting-for-input` | `--ui-color-agent-waiting-for-input` | `#8B835B` | K-3, C-4 | The mark of the tone `warn` |
 | No path: [Q-2](#questions-to-the-owner) | None | No rule | L-4 | The fill or the visible border of the Badge |
 
 - The height sets the block size of the Badge: P × φ² = 21 px (K-3, L-3). Padding P is the inline padding.
@@ -76,7 +76,7 @@ The component style reads only these `--ui-*` variables. Each variable is `--ui-
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | The native `span` element holds the Badge, with no role. The word of the label carries the tone, so colour is never the only sign (C-4). The screen reader reads the label only. If the mark is an element, it has `aria-hidden="true"`. The Tab key passes over the Badge |
-| DS-2 | Test each tone in the light mode and in the dark mode. The label on the Badge ground needs 4.5:1, because 13 px is not large text. With no fill, the ground is `color.page` or `color.surface`: `color.text` 17.66, 16.29, 16.44 and 15.12 to 1, `color.muted` 6.09, 5.62, 5.54 and 5.10 to 1 (C-5). The fill of Q-2 needs its own pairs. The mark is decoration, as the agent glow, so it has no contrast need (C-6). The word of the label carries the tone and meets the text contrast (C-6). A visible border in `color.line` is decoration, so it has no need (L-4, C-5) |
+| DS-2 | Test each tone in the light mode and in the dark mode. The label on the Badge ground needs 4.5:1, because 13 px is not large text. With no fill, the pairs are `color.text` on `color.page` and on `color.surface`: 17.66, 16.29, 16.44 and 15.12 to 1, and `color.muted` on `color.page` and on `color.surface`: 6.09, 5.62, 5.54 and 5.10 to 1 (C-5). The fill of Q-2 needs its own pairs. The mark is decoration, as the agent glow, so it has no contrast need (C-6). The word of the label carries the tone and meets the text contrast (C-6). A visible border in `color.line` is decoration, so it has no need (L-4, C-5) |
 | DS-3 | The style uses only the variables of the section "Tokens". Until Q-5 gives a path, do not write a raw 5 px for the mark |
 | DS-4 | The spec uses the terms of the vocabulary. The term `mark` is a proposal, and the definition of `label` needs a change. See [Proposed terms](#proposed-terms) |
 | DS-5 | Not a control. The Badge is not in the tab order, so it has no focus ring |
@@ -87,14 +87,14 @@ The component style reads only these `--ui-*` variables. Each variable is `--ui-
 
 | Fixture | Props | What it shows |
 |---|---|---|
-| `default` | `{ label: "Pass", tone: "pass" }` | The first story. It has the same props as `pass`: `default` is an alias, so that each library has the story id `default` |
+| `default` | `{ label: "Draft" }` | The first story: the default tone `neutral`, with no `tone` prop. No mark, and the label in muted ink |
 | `pass` | `{ label: "Pass", tone: "pass" }` | The tone `pass`: the mark in the colour of the state done |
 | `fail` | `{ label: "Fail", tone: "fail" }` | The tone `fail`: the mark in the colour of the state error |
 | `warn` | `{ label: "Review", tone: "warn" }` | The tone `warn`: the mark in the colour of the state waiting for input |
-| `neutral` | `{ label: "Skip" }` | The default tone `neutral`, with no `tone` prop: no mark, and the label in muted ink |
-| `long` | `{ label: "Review by a second person before the next run", tone: "warn" }` | A long label. [Q-3](#questions-to-the-owner) gives its look |
+| `neutral` | `{ label: "Draft", tone: "neutral" }` | The tone `neutral` as a prop: no mark, and the label in muted ink |
+| `long` | `{ label: "Review by a second person before the next release", tone: "warn" }` | A long label. [Q-3](#questions-to-the-owner) gives its look |
 
-- The fixture names are the names of the import source, so a story has the same id in each library.
+- The fixture names are the names of the core contract, so a story has the same id in each library.
 - The import source writes the labels in capitals. These fixtures write them in sentence case. If Q-1 picks the Label role, the style sets the uppercase.
 
 ## Questions to the owner
@@ -103,7 +103,7 @@ The component style reads only these `--ui-*` variables. Each variable is `--ui-
 |---|---|---|
 | SQ-1 | Which colour does each tone give, to the mark and to the text? Does the tone `neutral` show a mark? | Answered B, 2026-12-21: rule K-3. The text is ink. Only the square mark takes the colour of the state: `pass` done, `fail` error, `warn` waiting for input. `neutral` has no mark, and its text is muted ink. This answer also closes the old Q-6 (a mark for `neutral`). See [SQ-1](README.md#questions-to-the-owner) |
 | Q-1 | K-3 gives text of 13 px. T-2 has 2 roles of 13 px, and K-3 does not say which | A: Small, weight 400, letter spacing 0, the case of the prop. B: Label, weight 500, letter spacing 0.08em, uppercase from the style |
-| Q-2 | L-4 gives a fill or a visible border, not both. No rule says which for a Badge | A: the quiet fill of K-1 (`color.fill.quiet`) and a transparent border. Then the muted label of `neutral` is 4.20:1 on the fill on the dark card (C-5), under the 4.5:1 of DS-2. B: no fill, and a visible border in the line colour of L-4 (`color.line`) |
+| Q-2 | L-4 gives a fill or a visible border, not both. No rule says which for a Badge | A: the quiet fill of K-1 (`color.fill.quiet`) and a transparent border. Then the muted label of `neutral` is 4.20:1 on the fill on the dark surface (C-5), under the 4.5:1 of DS-2. B: no fill, and a visible border in the line colour of L-4 (`color.line`) |
 | Q-3 | K-3 gives a height of 21 px. No rule says what a long label does | A: the label stays on one line, and the Badge grows in width only. At 320 px a long label can then overflow (WCAG 1.4.10). B: the label wraps with the line height of 21 px of T-2, and the Badge grows in height |
 | Q-4 | K-3 gives a square mark. The principle of colour and contrast says that a Badge has an icon and a word | Closed with K-3, 2026-12-21: the 5 × 5 px square mark. The rule gives the value, so no owner answer is needed. The example of the principle goes to the skill `ds-design-rule` |
 | Q-5 | K-3 gives a mark of 5 × 5 px. The token paths of the specs give no path for it | A: `space.2` of L-1, 5 px. B: a separate path that the token package names |

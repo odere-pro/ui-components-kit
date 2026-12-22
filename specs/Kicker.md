@@ -71,7 +71,12 @@ The component style reads only `--ui-*` variables. The build writes each variabl
 | Fixture | Props | Shows |
 |---|---|---|
 | `default` | `text: "Part 1"` | One short line above a heading |
-| `long` | `text: "Part 12: a long label that wraps onto a second line on a narrow screen"` | The text wraps. The line height of 21 px holds (T-2) |
+| `long` | `text: "Part 12 of the reference of the full guide"` | In a frame of 390 px, the mobile screen of S-5, the text wraps. The line height of 21 px holds (T-2) |
+
+These cases are not fixtures of the core contract. A story or a test sets them.
+
+| Case | Props | Shows |
+|---|---|---|
 | `sentenceCase` | `text: "Getting started"` | The source text is in sentence case. The screen shows capitals, and the accessible text stays in sentence case |
 
 ## Questions to the owner

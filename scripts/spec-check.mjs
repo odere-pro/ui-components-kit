@@ -5,7 +5,7 @@ import { loadSections, tableRows } from './design-rules.mjs';
 import { readText } from './repo.mjs';
 import { parseCsv } from './vocab-data.mjs';
 import { checkProps } from './spec-props.mjs';
-import { TOKEN_SOURCE, checkTokens, exportedPaths } from './spec-tokens.mjs';
+import { TOKEN_SOURCE, checkSpecTokens, checkTokens, exportedPaths } from './spec-tokens.mjs';
 
 const SPEC_GROUPS = new Set(['component', 'layout']);
 const NOT_SPECS = new Set(['README.md', '_template.md']);
@@ -151,7 +151,11 @@ export function run(root, args) {
     const exported = exportedPaths(root);
     if (exported === null)
       return { problems: [`${TOKEN_SOURCE}: missing or not JSON`], label: 'tokens' };
-    return { problems: checkTokens(readme, exported), label: 'tokens' };
+    const specs = files.flatMap((file) => {
+      const text = readText(root, file);
+      return text === null ? [`${file}: missing`] : checkSpecTokens(file, text, readme, exported);
+    });
+    return { problems: [...checkTokens(readme, exported), ...specs], label: 'tokens' };
   }
   if (flags.includes('--props')) return { problems: checkProps(root, files), label: 'props' };
   const scoped = all || paths.length === 0 ? specFiles(root) : files;

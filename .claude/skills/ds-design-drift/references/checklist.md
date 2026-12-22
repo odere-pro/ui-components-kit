@@ -13,6 +13,7 @@ Bottom line: code cannot check these rules. Answer each question with yes or no 
 | L-4 | Is the focus ring the seal colour, 2 px wide, 2 px out, on `:focus-visible` only? |
 | C-3 | Is the seal only a fill, the focus ring or one mark, and never text? |
 | C-6 | Is the subtle grey only on the control edge and icons, never on text? |
+| C-7 | Does each chart series use its colour of C-7, the light value in light mode and the dark value in dark mode? |
 | K-2 | Do hover, pressed, focus and disabled match the table of button states? |
 | M-1 | Is each icon from the set, 16 px in a control or 20 px alone, in the colour of its text? |
 | M-1 | Does an icon alone have a text label for a screen reader? |

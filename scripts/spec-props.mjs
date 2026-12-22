@@ -1,66 +1,128 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { createRequire } from 'node:module';
+import { basename, join, resolve } from 'node:path';
 import { tableRows } from './design-rules.mjs';
-import { escapeRegExp } from './spec-tokens.mjs';
 
-export const CONTRACT_DIR = 'packages/core/src/contracts';
-const OPEN = new Set(['{', '(', '[']);
-const CLOSE = new Set(['}', ')', ']']);
-const MEMBER = /(?:^|[;,\n{])\s*(?:readonly\s+)?([A-Za-z_$][\w$]*)\??\s*:/g;
+export const CONTRACT_INDEX = 'packages/core/src/contracts/index.ts';
+const NAME = /^[A-Za-z_$][\w$]*$/;
+const QUESTION = /\bS?Q-\d+\b/;
+const KIND = {
+  string: /\bstring\b/i,
+  number: /\bnumber\b/i,
+  boolean: /\bboolean\b/i,
+  list: /\blist\b|\barray\b|\[\]/i,
+  shape: /\{/,
+  map: /\brecord\b|\bobject\b|\bmap\b/i,
+};
 
-function bodyOf(source, name) {
-  const head = new RegExp(
-    `(?:interface\\s+${escapeRegExp(name)}Props\\b[^{]*|type\\s+${escapeRegExp(name)}Props\\s*=\\s*)\\{`,
-  ).exec(source);
-  if (!head) return null;
-  let depth = 0;
-  let top = '';
-  for (let i = head.index + head[0].length - 1; i < source.length; i += 1) {
-    const char = source[i];
-    if (CLOSE.has(char)) depth -= 1;
-    if (depth === 0 && char !== '{') break;
-    if (depth === 1) top += char;
-    if (OPEN.has(char)) depth += 1;
+const isContract = (value) =>
+  value !== null &&
+  typeof value === 'object' &&
+  typeof value.name === 'string' &&
+  typeof value.props === 'object' &&
+  typeof value.fixtures === 'object';
+
+export function contractsOf(module) {
+  const found = new Map();
+  for (const value of Object.values(module)) {
+    for (const item of Array.isArray(value) ? value : [value]) {
+      if (isContract(item)) found.set(item.name, item);
+    }
   }
-  return top;
+  return found;
 }
 
-export function contractProps(source, name) {
-  const body = bodyOf(source, name);
-  if (body === null) return null;
-  return new Set([...body.matchAll(MEMBER)].map((match) => match[1]));
+function loadContracts(root) {
+  const path = resolve(root, CONTRACT_INDEX);
+  if (!existsSync(path)) return { contracts: new Map() };
+  try {
+    return { contracts: contractsOf(createRequire(path)(path)) };
+  } catch (error) {
+    return { error: `${CONTRACT_INDEX}: does not load: ${error.message.split('\n')[0]}` };
+  }
 }
 
-export function specProps(text) {
+function sectionRows(text, heading, column) {
   const lines = text.split('\n');
-  const start = lines.findIndex((line) => /^## Props\s*$/.test(line));
-  if (start < 0) return new Set();
+  const start = lines.findIndex((line) => line.trim() === `## ${heading}`);
+  if (start < 0) return [];
   const rest = lines.slice(start + 1);
   const end = rest.findIndex((line) => line.startsWith('## '));
-  const rows = tableRows(end < 0 ? rest : rest.slice(0, end)).filter((row) => 'Prop' in row);
-  return new Set(
-    rows
-      .map((row) => row.Prop.replace(/`/g, '').trim())
-      .filter((name) => /^[A-Za-z_$][\w$-]*$/.test(name)),
+  return tableRows(end < 0 ? rest : rest.slice(0, end)).filter((row) => column in row);
+}
+
+const codeName = (cell) => cell.replace(/`/g, '').trim();
+
+export function specProps(text) {
+  return new Map(
+    sectionRows(text, 'Props', 'Prop')
+      .map((row) => [codeName(row.Prop), row])
+      .filter(([name]) => NAME.test(name)),
   );
 }
 
-export function compareProps(file, spec, contract) {
-  const extra = [...spec].filter((name) => !contract.has(name));
-  const missing = [...contract].filter((name) => !spec.has(name));
+export function specFixtures(text) {
+  return sectionRows(text, 'Fixtures', 'Fixture')
+    .map((row) => codeName(row.Fixture))
+    .filter((name) => name !== '');
+}
+
+function differences(file, what, spec, contract) {
   return [
-    ...extra.map((name) => `${file}: the prop "${name}" is not in the contract`),
-    ...missing.map((name) => `${file}: the contract prop "${name}" is missing from the spec`),
+    ...spec
+      .filter((name) => !contract.includes(name))
+      .map((name) => `${file}: the ${what} "${name}" is not in the contract`),
+    ...contract
+      .filter((name) => !spec.includes(name))
+      .map((name) => `${file}: the contract ${what} "${name}" is missing from the spec`),
+  ];
+}
+
+function fieldProblems(file, name, field, row) {
+  const values = row.Values ?? '';
+  const words = Object.values(row).slice(1).join(' ');
+  const say = (text) => `${file}: the prop "${name}" ${text}`;
+  const problems = [];
+  const required = /\brequired\b/i.test(words);
+  if (field.type !== 'enum' && !KIND[field.type]?.test(values))
+    problems.push(say(`is ${field.type} in the contract, and the Values cell does not say so`));
+  if (!field.optional && !required) problems.push(say('is required in the contract'));
+  if (field.optional && required) problems.push(say('is optional in the contract'));
+  if (field.type === 'enum') {
+    for (const value of field.values) {
+      if (!values.includes(`\`${value}\``))
+        problems.push(say(`does not list the value "${value}"`));
+    }
+  }
+  if (field.fallback !== undefined && !(row.Default ?? '').includes(`\`${field.fallback}\``))
+    problems.push(say(`has the default "${field.fallback}" in the contract`));
+  return problems;
+}
+
+export function compareContract(file, text, contract) {
+  const all = specProps(text);
+  const rows = new Map([...all].filter(([, row]) => !QUESTION.test(Object.values(row).join(' '))));
+  const names = Object.keys(contract.props);
+  return [
+    ...differences(
+      file,
+      'prop',
+      [...rows.keys()],
+      names.filter((name) => !all.has(name) || rows.has(name)),
+    ),
+    ...names
+      .filter((name) => rows.has(name))
+      .flatMap((name) => fieldProblems(file, name, contract.props[name], rows.get(name))),
+    ...differences(file, 'fixture', specFixtures(text), Object.keys(contract.fixtures)),
   ];
 }
 
 export function checkProps(root, files) {
+  const { contracts, error } = loadContracts(root);
+  if (error) return [error];
   return files.flatMap((file) => {
-    const name = basename(file, '.md');
-    const path = join(root, CONTRACT_DIR, `${name}.ts`);
-    if (!existsSync(path)) return [];
-    const contract = contractProps(readFileSync(path, 'utf8'), name);
-    if (contract === null) return [`${CONTRACT_DIR}/${name}.ts: no type ${name}Props`];
-    return compareProps(file, specProps(readFileSync(join(root, file), 'utf8')), contract);
+    const contract = contracts.get(basename(file, '.md'));
+    if (!contract) return [];
+    return compareContract(file, readFileSync(join(root, file), 'utf8'), contract);
   });
 }

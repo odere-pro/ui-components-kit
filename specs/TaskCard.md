@@ -12,9 +12,9 @@ Bottom line: a TaskCard is a card for one task of an agent. It shows the task, i
 
 - The user sees each task of an agent and its state in a list, and opens its review (A-1).
 - A page uses it in a list of tasks, with one TaskCard for each task.
-- The TaskCard is one native `article` element with a heading for the title.
-- It holds an `AgentState` with the state of the task (A-2). The TaskCard sets `live` to true on it.
-- The page sets no other `live` AgentState for the same task.
+- The TaskCard is one native `article` element with an `h3` heading for the title.
+- It holds an `AgentState` with the state of the task (A-2). The TaskCard passes `state` and `stateLabel` to it.
+- The TaskCard sets no live region. A page that must announce a change of state sets its own `role="status"`, as the [AgentState](AgentState.md) spec says (WCAG 4.1.3).
 - The quiet button opens the `ReviewPanel` of the task. It is a `Button` ([Button](Button.md)). The TaskCard sends the event `review`. The page opens the panel.
 - The quiet button has `aria-describedby` with the id of the heading, so a screen reader reads the task with the button (WCAG 2.4.6).
 - The TaskCard makes a unique id for the heading.
@@ -23,19 +23,20 @@ Bottom line: a TaskCard is a card for one task of an agent. It shows the task, i
 - The TaskCard writes no `style` attribute and no inline event handler.
 - Keyboard: the Tab key moves to the quiet button only. The card is not a control.
 - Screen reader: it reads the heading, the state in words, the age, the branch, the size of the diff, and the button.
-- The age, the branch and the diff size are a `dl` list. Each `dt` comes from a label prop, and each `dd` from its value prop (WCAG 1.3.1).
+- The age, the branch and the diff size are a `dl` list. Each `dd` comes from its value props (WCAG 1.3.1).
+- The contract has no prop for the `dt` text of a fact. See [Q-7](#questions-to-the-owner).
 - The TaskCard holds no fixed text. Each text comes from a prop.
 
 ## Anatomy
 
 | Part | Definition |
 |---|---|
-| title | The heading of the task, from the prop `title` |
+| title | The `h3` heading of the task, from the prop `title` |
 | state | The `AgentState` of the task |
-| age | The age of the task, from the prop `age`, with the `dt` from the prop `ageLabel` |
-| branch | The branch name, from the prop `branch`, with the `dt` from the prop `branchLabel` |
-| diff size | The size of the diff, from the prop `diffSize`, with the `dt` from the prop `diffSizeLabel` |
-| review | The quiet button that opens the `ReviewPanel`, with the prop `reviewLabel` |
+| age | The age of the task, from the prop `age` |
+| branch | The branch name, from the prop `branch` |
+| diff size | The size of the diff, from the props `added` and `removed` |
+| review | The quiet button that opens the `ReviewPanel`, with the label from the prop `openLabel` |
 
 - The TaskCard has no slot. Each text comes from a prop.
 - The age, the branch and the diff size are one `dl`, in this order. Each fact is a `dt` and a `dd`.
@@ -48,16 +49,13 @@ Bottom line: a TaskCard is a card for one task of an agent. It shows the task, i
 | Prop | Values | Default | Definition |
 |---|---|---|---|
 | `title` | `string`, required | None | The task |
-| `level` | `2`, `3`, `4`, `5` or `6` | `3` | The level of the heading |
-| `state` | `working`, `waiting for input`, `error` or `done` | None, required | The agent state. It goes to the `AgentState` |
+| `state` | `working`, `waiting for input`, `error` or `done` | None, required | The agent state. It goes to the `AgentState`. See [AgentState](AgentState.md) Q-2. |
 | `stateLabel` | `string`, required | None | The word of the state. It goes to the `AgentState` |
-| `age` | `string`, required | None | The age of the task, such as "5 min ago". The page formats it |
-| `ageLabel` | `string`, required | None | The `dt` text of the age, such as "Age" |
-| `branch` | `string`, required | None | The branch name |
-| `branchLabel` | `string`, required | None | The `dt` text of the branch, such as "Branch" |
-| `diffSize` | `string`, required | None | The size of the diff, such as "12 files". The page formats it |
-| `diffSizeLabel` | `string`, required | None | The `dt` text of the diff size, such as "Diff size" |
-| `reviewLabel` | `string`, required | None | The label of the quiet button |
+| `age` | `string`, required | None | The age of the task, such as "4 min". The page formats it |
+| `branch` | `string`, required | None | The branch name, such as "open-orders" |
+| `added` | `number`, required | None | The count of lines that the diff adds, such as 16 |
+| `removed` | `number`, required | None | The count of lines that the diff removes, such as 1 |
+| `openLabel` | `string`, required | None | The label of the quiet button, such as "Open the review" |
 
 | Event | Payload | When |
 |---|---|---|
@@ -65,8 +63,9 @@ Bottom line: a TaskCard is a card for one task of an agent. It shows the task, i
 
 Astro: a DOM `CustomEvent` that bubbles. Svelte: a callback prop `on<event>`. React: a callback prop `on<Event>`.
 
-- No contract of the core package exists yet. When it merges, the contract wins and this spec changes to match it.
-- A-1 gives the content. The prop names are proposals.
+- The prop names and the fixtures are the names of the contract of the core package.
+- A-1 gives the content.
+- The contract writes the state value `waiting-for-input`. See [AgentState](AgentState.md) Q-2.
 
 ## States
 
@@ -87,11 +86,11 @@ The component style reads only `--ui-*` variables.
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `color.surface` | `--ui-color-surface` | The card ground | A-5, K-6, C-2 | The fill of the card. If Q-1 gives option B, only in the state error |
-| `color.agent.working-wash`, `color.agent.waiting-wash`, `color.agent.done-wash` | `--ui-color-agent-working-wash` and the 2 others | 20% of the colour in light mode, 24% in dark mode | C-4 | The fill of the card in the 3 states other than error, only if Q-1 gives option B |
+| `color.agent.working-wash`, `color.agent.waiting-for-input-wash`, `color.agent.done-wash` | `--ui-color-agent-working-wash` and the 2 others | 20% of the colour in light mode, 24% in dark mode | C-4 | The fill of the card in the 3 states other than error, only if Q-1 gives option B |
 | `space.5` | `--ui-space-5` | 21 px | A-5, K-6, L-1 | The padding of the card, and the gap between cards |
 | `space.4` | `--ui-space-4` | 13 px | K-6, L-1 | The gap between blocks |
 | `space.3` | `--ui-space-3` | 8 px | K-6, L-1 | The gap between the label, the title and the text |
-| `radius.card` | `--ui-radius-card` | 13 px | A-5, K-6, L-5 | The corners |
+| `radius.large` | `--ui-radius-large` | 13 px | A-5, K-6, L-5 | The corners |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The title |
 | `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The age, the branch and the diff size. [Q-2](#questions-to-the-owner) |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | The title and the age |
@@ -105,7 +104,7 @@ The component style reads only `--ui-*` variables.
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `article` with a heading of the level of the prop `level`. The `AgentState` gives the state in words, so colour is never the only sign. The facts are a `dl` with a `dt` and a `dd` for each fact (WCAG 1.3.1). The native `button` of the Button opens the review. It has `aria-describedby` with the id of the heading (WCAG 2.4.6). The card is not a control and has no ARIA role of its own |
+| DS-1 | The native `article` with an `h3` heading for the title. The `AgentState` gives the state in words, so colour is never the only sign. The facts are a `dl` with a `dt` and a `dd` for each fact (WCAG 1.3.1). The contract has no prop for the `dt` text (Q-7). The native `button` of the Button opens the review. It has `aria-describedby` with the id of the heading (WCAG 2.4.6). The card is not a control and has no ARIA role of its own |
 | DS-2 | `color.text` on `color.surface`: 16.29 to 1 in light mode and 15.12 to 1 in dark mode (C-5). `color.muted` on `color.surface`: 5.62 to 1 in light mode and 5.10 to 1 in dark mode (C-5). The text needs 4.5:1. If Q-1 gives option B, `color.text` on each wash: 13.59 to 14.58 to 1 in light mode and 11.62 to 12.94 to 1 in dark mode (C-4). Then the test must compute `color.muted` on each wash. The pairs of the `AgentState` and the quiet button are in their specs |
 | DS-3 | The style uses only the variables of the section "Tokens" |
 | DS-4 | The spec uses the terms working, waiting for input, error, done, label, slot, hover, focus-visible, pressed, disabled, Button and fixture. The names of the anatomy follow A-1 |
@@ -117,11 +116,14 @@ The component style reads only `--ui-*` variables.
 
 | Fixture | Props | What it shows |
 |---|---|---|
-| `default` | `{ title: "Update the example", level: 3, state: "working", stateLabel: "Working", age: "5 min ago", ageLabel: "Age", branch: "feature/example", branchLabel: "Branch", diffSize: "3 files", diffSizeLabel: "Diff size", reviewLabel: "Review" }` | A working task |
-| `waiting` | `{ title: "Update the example", level: 3, state: "waiting for input", stateLabel: "Waiting for input", age: "5 min ago", ageLabel: "Age", branch: "feature/example", branchLabel: "Branch", diffSize: "3 files", diffSizeLabel: "Diff size", reviewLabel: "Review" }` | A task that needs the user |
-| `error` | `{ title: "Update the example", level: 3, state: "error", stateLabel: "Error", age: "5 min ago", ageLabel: "Age", branch: "feature/example", branchLabel: "Branch", diffSize: "3 files", diffSizeLabel: "Diff size", reviewLabel: "Review" }` | A failed task, with no wash |
-| `done` | `{ title: "Update the example", level: 3, state: "done", stateLabel: "Done", age: "5 min ago", ageLabel: "Age", branch: "feature/example", branchLabel: "Branch", diffSize: "3 files", diffSizeLabel: "Diff size", reviewLabel: "Review" }` | A finished task |
-| `long` | `{ title: "Update the example page, its tests and its fixtures, so that each story shows the new state words and the new facts of each task in the list", level: 3, state: "working", stateLabel: "Working", age: "5 min ago", ageLabel: "Age", branch: "feature/update-the-example-with-a-long-branch-name-for-tests", branchLabel: "Branch", diffSize: "3 files", diffSizeLabel: "Diff size", reviewLabel: "Review" }` | A long title and a branch of 60 characters. [Q-5](#questions-to-the-owner) gives their look |
+| `default` | `{ title: "Count only the open orders", state: "working", stateLabel: "Working", age: "4 min", branch: "open-orders", added: 16, removed: 1, openLabel: "Open the review" }` | A working task |
+| `working` | `{ title: "Count only the open orders", state: "working", stateLabel: "Working", age: "4 min", branch: "open-orders", added: 16, removed: 1, openLabel: "Open the review" }` | A working task |
+| `waitingForInput` | `{ title: "Count only the open orders", state: "waiting for input", stateLabel: "Waiting for input", age: "4 min", branch: "open-orders", added: 16, removed: 1, openLabel: "Open the review" }` | A task that needs the user |
+| `error` | `{ title: "Count only the open orders", state: "error", stateLabel: "Error", age: "4 min", branch: "open-orders", added: 16, removed: 1, openLabel: "Open the review" }` | A failed task, with no wash |
+| `done` | `{ title: "Count only the open orders", state: "done", stateLabel: "Done", age: "4 min", branch: "open-orders", added: 16, removed: 1, openLabel: "Open the review" }` | A finished task |
+| `long` | `{ title: "Count only the open orders of each store and write the totals into the weekly report", state: "working", stateLabel: "Working", age: "4 min", branch: "a-branch-with-a-long-name-for-the-weekly-report-of-each-store", added: 1240, removed: 318, openLabel: "Open the review" }` | A long title, a long branch and large diff counts. [Q-5](#questions-to-the-owner) gives their look |
+
+- The fixture `waitingForInput` writes the state value as the Props table does. The contract writes `waiting-for-input`. See [AgentState](AgentState.md) Q-2.
 
 ## Questions to the owner
 

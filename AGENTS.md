@@ -37,7 +37,7 @@ Bottom line: a library of design tokens, components and layouts for Astro, Svelt
 | vocabulary, changed lines | `make vocab-check` (part of `make check`) |
 | vocabulary, all lines | `make vocab-check-all` (part of `make check-all`) |
 | specs, changed files | `make spec-check-changed` (part of `make check`) |
-| specs, each spec and coverage | `make spec-check` (part of `make check-all`) |
+| specs, each spec, coverage, tokens and props | `make spec-check` (part of `make check-all`) |
 | STE keep list | `make vocab-keep` |
 | all red lines | `make redlines` |
 | RL-1 secrets | `make redline-secrets` |

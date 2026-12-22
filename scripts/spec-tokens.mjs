@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tableRows } from './design-rules.mjs';
 
-export const TOKEN_SOURCE = 'packages/tokens/src/tokens.json';
+export const TOKEN_SOURCE = 'packages/tokens/tokens.json';
 const LEAF_KEYS = ['$value', 'value'];
 export const MAX_RANGE = 100;
 const BACKTICK = /`([^`]+)`/g;
@@ -16,9 +16,25 @@ export function flattenTokens(node, prefix = []) {
   );
 }
 
+function enabledSets(source) {
+  const themes = Array.isArray(source.$themes) ? source.$themes : [];
+  const sets = themes.flatMap((theme) =>
+    Object.entries(theme.selectedTokenSets ?? {})
+      .filter(([, status]) => status === 'enabled')
+      .map(([name]) => name),
+  );
+  return [...new Set(sets)].filter((name) => name in source);
+}
+
+export function exportedTokens(source) {
+  const sets = enabledSets(source);
+  if (sets.length === 0) return new Set(flattenTokens(source));
+  return new Set(sets.flatMap((name) => flattenTokens(source[name])));
+}
+
 export function exportedPaths(root) {
   try {
-    return new Set(flattenTokens(JSON.parse(readFileSync(join(root, TOKEN_SOURCE), 'utf8'))));
+    return exportedTokens(JSON.parse(readFileSync(join(root, TOKEN_SOURCE), 'utf8')));
   } catch {
     return null;
   }
@@ -68,7 +84,39 @@ function isExported(path, exported) {
 }
 
 export function checkTokens(readme, exported) {
-  return [...oversizedRanges(readme), ...exportedProblems(readme, exported)];
+  return [
+    ...oversizedRanges(readme),
+    ...exportedProblems(readme, exported),
+    ...unmarkedProblems(readme, exported),
+  ];
+}
+
+const tokenCells = (text) =>
+  tableRows(text.split('\n'))
+    .filter((row) => 'Token path' in row)
+    .map((row) => row['Token path']);
+
+function unmarkedProblems(readme, exported) {
+  const marked = new Set(proposalCells(readme));
+  return tokenCells(readme)
+    .filter((cell) => !marked.has(cell))
+    .flatMap(pathsOfCell)
+    .filter((path) => !isExported(path, exported))
+    .map(
+      (path) =>
+        `specs/README.md: the path "${path}" is not exported by packages/tokens and not marked proposal`,
+    );
+}
+
+export function checkSpecTokens(file, text, readme, exported) {
+  const listed = new Set(tokenCells(readme).flatMap(pathsOfCell));
+  return tokenCells(text)
+    .flatMap(pathsOfCell)
+    .filter((path) => !isExported(path, exported) && !listed.has(path))
+    .map(
+      (path) =>
+        `${file}: the path "${path}" is not exported by packages/tokens and not in the token table of specs/README.md`,
+    );
 }
 
 function exportedProblems(readme, exported) {

@@ -1,0 +1,42 @@
+import { test } from 'vitest';
+import assert from 'node:assert/strict';
+import { group, read, resolve, section, tableRows } from './testing/rules.js';
+
+const layout = read('docs/design/layout.md');
+const px = (value: string): string => `${value}px`;
+
+test('T-2c each radius token is the radius of its L-5 row', () => {
+  const rows = tableRows(layout, '## Corners (L-5)');
+  const names = ['small', 'control', 'large', 'dialog'];
+  assert.equal(rows.length, names.length);
+  assert.deepEqual(group('radius').sort(), names.map((n) => `radius.${n}`).sort());
+  names.forEach((name, i) => assert.equal(resolve(`radius.${name}`).$value, px(rows[i][0]), name));
+});
+
+test('T-2c each height token is the height of its L-3 control row', () => {
+  const rows = tableRows(layout, '## The padding rule of components (L-3)');
+  const names = ['small', 'control', 'large'];
+  assert.deepEqual(group('height').sort(), names.map((n) => `height.${n}`).sort());
+  names.forEach((name, i) => {
+    assert.match(rows[i][1], /^\d+$/, `${name} has no fixed height in L-3`);
+    assert.equal(resolve(`height.${name}`).$value, px(rows[i][1]), name);
+  });
+});
+
+test('T-2c the radius of each L-3 row equals the L-5 radius of the same size', () => {
+  const rows = tableRows(layout, '## The padding rule of components (L-3)');
+  const radii = new Set(group('radius').map((path) => resolve(path).$value));
+  for (const row of rows) assert.ok(radii.has(px(row[5])), `${row[0]}: ${row[5]} px`);
+});
+
+test('T-2c the border and focus widths are the values of L-4', () => {
+  const rule = section(layout, '## Borders (L-4)');
+  const border = /Every border is (\d+) px/.exec(rule);
+  const focus = /focus ring is a (\d+) px outline with an offset of (\d+) px/.exec(rule);
+  assert.ok(border && focus, 'L-4 gives no width');
+  assert.deepEqual(group('border'), ['border.width']);
+  assert.deepEqual(group('focus').sort(), ['focus.offset', 'focus.width']);
+  assert.equal(resolve('border.width').$value, px(border[1]));
+  assert.equal(resolve('focus.width').$value, px(focus[1]));
+  assert.equal(resolve('focus.offset').$value, px(focus[2]));
+});

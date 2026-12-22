@@ -1,7 +1,7 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildCss, cssPath, modes, readTokens, tokenPaths } from '../build.mjs';
+import { buildCss, cssPath, modes, readTokens, systemModes, tokenPaths } from '../build.mjs';
 
 type File = Record<string, unknown> & {
   $metadata: { tokenSetOrder: string[] };
@@ -51,8 +51,8 @@ test('T-3 each variable has the --ui- prefix and no primitive is written', () =>
   for (const path of primitivePaths) assert.ok(!names.includes(cssName(path)), path);
 });
 
-test('T-3 each mode has a data-mode block and a prefers-color-scheme block with equal values', () => {
-  for (const mode of modes) {
+test('T-3 light and dark have a data-mode block and a prefers-color-scheme block with equal values', () => {
+  for (const mode of systemModes) {
     const attribute = blockBody(`[data-mode='${mode}']`);
     const media = blockBody(`@media (prefers-color-scheme: ${mode})`);
     const system = blockBody(':root:not([data-mode])', media);
@@ -71,6 +71,8 @@ test('T-3 the build resolves each alias to its primitive value', () => {
   assert.equal(light.get('--ui-color-page'), '#f5f4f0');
   assert.equal(dark.get('--ui-color-page'), '#171717');
   assert.equal(light.get('--ui-space-4'), '13px');
+  assert.equal(light.get('--ui-duration-hover'), '0.15s');
+  assert.equal(light.get('--ui-easing-working'), 'cubic-bezier(0, 0, 1, 1)');
   for (const [, value] of [...light, ...dark]) assert.doesNotMatch(value, /\{|\}/);
 });
 
@@ -118,7 +120,13 @@ test('T3-2 with no data-mode and no system preference the dark values apply', ()
 
 test('T3-3 each mode block sets the CSS color-scheme of its mode', () => {
   for (const mode of modes) {
-    assert.match(blockBody(`[data-mode='${mode}']`), new RegExp(`color-scheme: ${mode};`), mode);
+    assert.match(
+      blockBody(`[data-mode='${mode}']`),
+      new RegExp(`color-scheme: ${mode === 'print' ? 'light' : mode};`),
+      mode,
+    );
+  }
+  for (const mode of systemModes) {
     const media = blockBody(`@media (prefers-color-scheme: ${mode})`);
     assert.match(media, new RegExp(`color-scheme: ${mode};`), mode);
   }

@@ -8,7 +8,10 @@ register(StyleDictionary);
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const prefix = 'ui';
-export const modes = ['light', 'dark'];
+export const modes = ['light', 'dark', 'print'];
+export const systemModes = ['light', 'dark'];
+export const schemes = { light: 'light', dark: 'dark', print: 'light' };
+export const printSelector = ':root:not([data-mode]), [data-mode]';
 export const defaultMode = 'dark';
 
 const isToken = (node) => typeof node === 'object' && node !== null && '$value' in node;
@@ -82,15 +85,16 @@ export const buildCss = async (file) => {
   const own = (mode) => new Map([...resolved[mode]].filter(([name]) => !shared.has(name)));
   return [
     block(':root', shared),
-    ...modes.map((mode) => block(`[data-mode='${mode}']`, own(mode), '', mode)),
+    ...modes.map((mode) => block(`[data-mode='${mode}']`, own(mode), '', schemes[mode])),
     block(':root:not([data-mode])', own(defaultMode), '', defaultMode),
-    ...modes.map((mode) =>
+    ...systemModes.map((mode) =>
       [
         `@media (prefers-color-scheme: ${mode}) {`,
         block(':root:not([data-mode])', own(mode), '  ', mode),
         '}',
       ].join('\n'),
     ),
+    ['@media print {', block(printSelector, own('print'), '  ', schemes.print), '}'].join('\n'),
   ]
     .join('\n\n')
     .concat('\n');

@@ -47,7 +47,7 @@ Bottom line: a Part is the upper of the 2 levels of a long page. It holds a Kick
 | `title` | `string`, required | None | The text of the title |
 | `lead` | `string` | No value | The text of the Lead. With no value or an empty string, no Lead renders |
 
-- No prop is renamed. Each prop keeps the name of the import source.
+- The prop names are the names of the core contract.
 - `number` holds a string, because the author can write a value such as "2a".
 
 ## States
@@ -86,7 +86,7 @@ The style reads only `--ui-*` variables. The Kicker and the Lead have their own 
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | A native `section` with an `id`, a native `header`, and a heading for the title. No ARIA role. The level of the heading is Q-1. The heading order has no gap: a Section has the next level. A line of text has 672 px or less. The page reflows at 320 CSS px |
-| DS-2 | `color.text` on the page 17.66:1 light and 16.44:1 dark, on the surface 16.29:1 light and 15.12:1 dark. The Lead uses `color.muted`: 6.09:1 light and 5.54:1 dark on the page, 5.62:1 light and 5.10:1 dark on the surface (C-5). The divider is decoration only (L-4, C-5) |
+| DS-2 | `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, on `color.surface` 16.29:1 light and 15.12:1 dark. The Lead: `color.muted` on `color.page` 6.09:1 light and 5.54:1 dark, on `color.surface` 5.62:1 light and 5.10:1 dark (C-5). The divider: `color.line` on `color.page` and on `color.surface` is decoration only (L-4, C-5) |
 | DS-3 | The style reads only the variables of the section "Tokens" and those of the Kicker and the Lead. It holds no raw colour, size or font value |
 | DS-4 | The spec uses the terms Part, Section, DocLayout, PartNav, Toc, Kicker, Lead, slot, screen, `current` and fixture. It writes "title" for the heading of a Part. "Proposed terms" lists head and divider |
 | DS-5 | Not a control. The Part has no focus ring |
@@ -97,14 +97,19 @@ The style reads only `--ui-*` variables. The Kicker and the Lead have their own 
 
 | Fixture | Props | Shows |
 |---|---|---|
-| `default` | `id: "overview"`, `number: "1"`, `kicker: "Part 1"`, `title: "Overview"`, `lead: "What the part shows."`, 2 Sections in the slot | The head and 2 Sections |
-| `long` | `id: "long-overview"`, `number: "20"`, `kicker: "Part 20 of the reference"`, `title: "A part with a long title that must wrap onto more than one line"`, `lead: "One long sentence that tells the reader what the part shows and why each section is important."`, 2 Sections in the slot | A title and a Lead that wrap |
-| `plain` | As `default`, with no `lead` | No Lead. The title is followed by the first Section |
-| `pair` | 2 Parts, each as `default`, with `id` "overview" and "details" and `number` "1" and "2" | The divider and the space between the 2 Parts |
+| `default` | `id: "start"`, `number: "1"`, `kicker: "Part 1"`, `title: "Start"`, `lead: "What the part shows."`, 2 Sections in the slot | The head and 2 Sections |
+| `noLead` | `id: "use"`, `number: "2"`, `kicker: "Part 2"`, `title: "Use it"`, no `lead`, 2 Sections in the slot | No Lead. The title is followed by the first Section |
+| `long` | `id: "long-start"`, `number: "12"`, `kicker: "Part 12 of the reference"`, `title: "A part with a long title that must wrap onto more than one line"`, `lead: "One long sentence that tells the reader what the part shows and why each section is important."`, 2 Sections in the slot | A title and a Lead that wrap |
+
+These cases are not fixtures of the core contract. A story or a test sets them.
+
+| Case | Props | Shows |
+|---|---|---|
+| `pair` | 2 Parts: `default`, then `noLead` | The divider and the space between the 2 Parts |
 | `narrow` | As `pair`, in a frame of 390 px | The mobile screen (S-5) |
 
 - Show each fixture on the page and on the surface, in the dark mode and the light mode.
-- The fixture names `default` and `long` are the names of the import source. `plain`, `pair` and `narrow` are new. The fixture name `plain` is not the variant `plain` of a Button.
+- The fixture names `default`, `noLead` and `long` are the names of the core contract. The cases `pair` and `narrow` are new.
 
 ## Questions to the owner
 

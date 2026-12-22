@@ -17,7 +17,7 @@ The [design system guide](https://claude.ai/artifact/AmejiAwMbup7QHmDYDz2Lp) dra
 | 1 | [principles/](principles/README.md) | The 7 principles of the library, and the UX and UI principles in 8 areas, each with a source |
 | 2 | [type.md](type.md) | The fonts, the type roles, the page title and H1 |
 | 3 | [layout.md](layout.md) | Spacing, the grid, the padding rule of components, borders and corners |
-| 4 | [colour.md](colour.md) | The palettes of both modes, the seal, the agent state colours and the contrast of each pair |
+| 4 | [colour.md](colour.md) | The palettes of the 3 modes, the seal, the agent state colours and the contrast of each pair |
 | 5 | [components.md](components.md) | The specs of the core components, button states, controls, tables, charts and pictures |
 | 6 | [agent-parts.md](agent-parts.md) | The agent components, the agent states, AI text and the agent glow |
 | 7 | [icons-and-motion.md](icons-and-motion.md) | The icon set, its sizes and names, and the motion tokens |

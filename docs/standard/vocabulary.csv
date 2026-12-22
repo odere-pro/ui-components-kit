@@ -35,7 +35,7 @@ DocLayout,layout,The frame of one document page,PageTemplate; ArticleLayout
 slot,anatomy,A place in a layout or a component for content,hole; outlet
 label,anatomy,The visible text of a control,caption (for a control)
 caption,anatomy,The text of a table or a figure,label (for a table)
-focus ring,anatomy,The ring on `:focus-visible`,glow; outline halo
+focus ring,anatomy,"The ring on `:focus-visible`: its colour `color.focus`, its width `focus.width` and its offset `focus.offset`",glow; outline halo
 target,anatomy,"The goal value of a chart, drawn dashed",goal line
 series,anatomy,One data line of a chart. A line of context is grey ink: `color.chart-context`,category colour
 key,anatomy,"One entry of a Legend: `s1` to `s6`, `done` or `target`",swatch
@@ -56,22 +56,32 @@ variant,variant,"A named look of one component: `plain`, `chip`, `default` or `q
 plain,variant,The variant of a Button with no chip look,basic; flat
 chip,variant,"The variant of a Button with the small pressable look, used in a FilterBar",pill; tag; pill button
 default,variant,The variant of a Link with the normal look,normal; standard
-quiet,variant,The variant of a Link with the low-emphasis look,muted link
+quiet,variant,"The low-emphasis look: the quiet variant of a Link, and the quiet button of K-1 with its fill `color.fill.quiet`",muted link
 tone,variant,"The state colour of a Badge: `pass`, `fail`, `warn` or `neutral`",status colour; kind
 screen,size,"A width range: wide, laptop, narrow or mobile",viewport size; device
 breakpoint,size,The edge width of a screen,screen (for the edge)
 step,size,"One step of the type scale, `size.font.step-*`",font size level
 space,size,"The one spacing scale for padding, gaps and margins: `space.1` to `space.9`",margin scale; padding scale; gap scale
+radius,size,"The corner radius of L-5: `radius.small`, `radius.control`, `radius.large` or `radius.dialog`",border radius scale; corner size
+height,size,"The height of a control of L-3: `height.small`, `height.control` or `height.large`",control size
+border,size,The width of each border of L-4: `border.width`,stroke width
+row,size,"The height of a table row of K-7: `size.row.comfortable` or `size.row.compact`",row height scale
 measure,size,The width of a line of text: `width.measure`,line length
 ground,token-role,"The colour behind text: `color.page`, `color.surface`, `color.side` or `color.mesh-spot`",backdrop; background layer
 text,token-role,The colour of text: `color.text` or `color.muted`,foreground
 subtle,token-role,The colour of the control edge and of icons: `color.subtle`. It is not for text,faint
 line,token-role,The colour of a rule or a border: `color.line`,divider colour; stroke
+font,token-role,"The font of text: `font.sans` for all text, `font.mono` for code only",typeface stack
+type role,token-role,"One role of the type scale of T-2, with 4 values: `type.<role>.size`, `type.<role>.line-height`, `type.<role>.weight` and `type.<role>.letter-spacing`",text style; typography token
+fill,token-role,"The fill of a quiet control of K-1 and K-2: `color.fill.quiet`, `color.fill.quiet-hover` or `color.fill.quiet-pressed`",background fill; fill colour
+strong,token-role,The colour of the strong edge of L-4 around the selected item: `color.strong`,selection edge
 agent colour,token-role,The colour of an agent state and its wash: `color.agent.<state>` and `color.agent.<state>-wash`,status colour; tone colour
 accent,token-role,"The seal, the one accent colour: `color.seal`, and the text on it: `color.on-seal`. It is not for text",brand colour; highlight
 mode,token-role,"The state of the page colours: light, dark or print",theme (for dark or light); colour scheme
 theme,token-role,One full look: a set of token values,skin
 token set,token-role,"A group of token values: `primitive`, `semantic`, `light`, `dark`, `component`, or a set of the `classic` theme",token file; preset
+duration,token-role,"How long a motion of M-3 takes: `duration.hover`, `duration.enter`, `duration.menu` or `duration.working`",motion speed
+easing,token-role,"The curve of a motion of M-3: `easing.hover`, `easing.enter`, `easing.menu` or `easing.working`",timing curve
 copy,behaviour,The logic that copies a code block,clipboard
 filters,behaviour,The logic that filters the rows of a table,search
 scrollspy,behaviour,The logic that marks the section in view,scroll tracker

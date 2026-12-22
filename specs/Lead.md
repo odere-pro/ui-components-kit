@@ -32,7 +32,7 @@ Bottom line: the Lead shows the opening sentence of a part, under its heading, i
 
 | Prop | Values | Type | Default | Definition |
 |---|---|---|---|---|
-| `text` | One sentence of plain text | `string` | None. The prop is required | The opening sentence of the part |
+| `text` | `string`: one sentence of plain text | `string` | None. The prop is required | The opening sentence of the part |
 
 - The prop name is the name of the import source. It breaks no term of the vocabulary.
 
@@ -60,7 +60,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | The native element is `p`. The Lead adds no ARIA attribute and no role. It is not focusable. A screen reader reads it as a paragraph after the heading. The text reflows at 320 CSS px with no horizontal scroll, because it wraps inside `width.measure` |
-| DS-2 | The pairs are `color.muted` on each ground. Light: muted on page 6.09:1, muted on surface 5.62:1, lead on the darkest spot of the mesh 3.97:1. Dark: muted on page 5.54:1, muted on card 5.10:1, lead on the brightest spot of the mesh 3.75:1 (C-5). The page and the surface pairs pass 4.5:1 for text. The mesh pairs pass only as large text, 3:1. The Lead is 26 px, so it is large text, 24 px or more (C-6). C-5 has no pair for muted on the side ground in either mode: see Q-3 |
+| DS-2 | The pairs are `color.muted` on `color.page`, on `color.surface` and on the mesh, where `color.mesh-spot` is the contrast reference. Light: muted on page 6.09:1, muted on surface 5.62:1, lead on the darkest spot of the mesh 3.97:1. Dark: muted on page 5.54:1, muted on surface 5.10:1, lead on the brightest spot of the mesh 3.75:1 (C-5). The page and the surface pairs pass 4.5:1 for text. The mesh pairs pass only as large text, 3:1. The Lead is 26 px, so it is large text, 24 px or more (C-6). C-5 has no pair for muted on the side ground in either mode: see Q-3 |
 | DS-3 | The style reads only `--ui-color-muted`, the `--ui-type-lead-*` variables, `--ui-font-sans` and `--ui-width-measure`. It holds no raw colour, size or font value |
 | DS-4 | The spec uses only approved terms. The fixture names keep the names of the import source, so a story has the same id in each library |
 | DS-5 | Not a control. The Lead takes no focus, so it shows no focus ring |
@@ -71,8 +71,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 | Fixture | Props | What it shows |
 |---|---|---|
-| `default` | `text`: "This part shows how to set up the tokens of a new page." | One line of text |
-| `long` | `text`: "This part shows how to set up the tokens of a new page, why each token has one home, and what to check after each section of the part." | The text wraps on more than one line inside `width.measure` |
+| `default` | `text`: "One sentence that tells the reader what the part shows." | One line of text |
+| `long` | `text`: "One long sentence that tells the reader what the part shows, why the part is important, and what the reader can do after each section of the part." | The text wraps on more than one line inside `width.measure` |
 
 - Show each fixture on the page and on the surface, in the dark mode and the light mode.
 - Show the fixture `default` under a Display title on the mesh, in both modes (S-1, C-5).

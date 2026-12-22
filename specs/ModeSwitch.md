@@ -50,6 +50,7 @@ Bottom line: ModeSwitch is a quiet button that switches the page between the dar
 | `shortcut` | A string of one character. Optional | `"t"` | The keyboard key that switches the mode while the ModeSwitch has focus (S-4) |
 
 - No prop name breaks the vocabulary, so each name stays as in the import source.
+- The core contract names `toDark` and `toLight` in `iconAlone`. They are the text labels of the button when it shows an icon alone (M-1).
 - The ModeSwitch has no `variant` prop. Its look is always the quiet button of K-1.
 - The ModeSwitch has no `disabled` prop.
 
@@ -72,7 +73,7 @@ The component style reads only `--ui-*` variables. The token paths come from the
 
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
-| `size.control.medium` | `--ui-size-control-medium` | 34 px, with the border | L-3, K-1 | The height of the button |
+| `height.control` | `--ui-height-control` | 34 px, with the border | L-3, K-1 | The height of the button |
 | `space.4` | `--ui-space-4` | 13 px | L-1, L-3, K-1 | The padding P on each side of the label. In CSS it is P − 1 px, plus the border (L-4) |
 | `border.width` | `--ui-border-width` | 1 px, inside the height, colour `transparent` | L-4, K-1 | The border of the button |
 | `radius.control` | `--ui-radius-control` | 8 px, a continuous corner | L-5, K-1 | The corners of the button |
@@ -85,7 +86,7 @@ The component style reads only `--ui-*` variables. The token paths come from the
 | `color.focus` | `--ui-color-focus` | `#BD4D00` light, `#D96629` dark | L-4, K-2 | The colour of the focus ring |
 | `focus.width` | `--ui-focus-width` | 2 px | L-4, K-2 | The width of the focus ring |
 | `focus.offset` | `--ui-focus-offset` | 2 px | L-4, K-2 | The space between the edge and the focus ring |
-| `motion.hover` | `--ui-motion-hover` | 150 ms, `cubic-bezier(.4, 0, .2, 1)` | M-3, K-2 | The fade of the fill |
+| `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms, `cubic-bezier(.4, 0, .2, 1)` | M-3, K-2 | The fade of the fill |
 | `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The icon, only if Q-2 gives one |
 | `space.3` | `--ui-space-3` | 8 px | L-3, K-1, M-1 | The gap from the icon to the label, only if Q-2 gives an icon |
 | `color.muted` | `--ui-color-muted` | `#5C5C5A` light, `#8F8F8F` dark | K-1, M-1, C-1, C-2 | The colour of the icon, only if Q-2 gives one. Not for the label |
@@ -97,7 +98,7 @@ The component style reads only `--ui-*` variables. The token paths come from the
 | DS-1 | A native `<button type="button">` with no ARIA role. The `aria-label` starts with the visible label, so it meets WCAG 2.5.3 Label in Name. `aria-keyshortcuts` names the shortcut. Tab reaches the button, and Enter or Space switches the mode. The label names the mode, so colour is not the only sign. The one-character shortcut works only while the ModeSwitch has focus (S-4), so it meets WCAG 2.1.4 Character Key Shortcuts. A change of mode changes the name of the button with no announcement: see Q-7 |
 | DS-2 | C-5 gives these pairs. `color.text` on `color.fill.quiet` on `color.page`: 15.28:1 light, 13.70:1 dark. On `color.surface`: 14.04:1 light, 12.46:1 dark. `color.muted` icon on `color.fill.quiet` on `color.surface`: 4.84:1 light, 4.20:1 dark. `color.focus` on `color.page`: 4.52:1 light, 5.02:1 dark (L-4). C-5 does not give `color.text` on `color.fill.quiet-hover` and `color.fill.quiet-pressed`. The DS-2 test must compute them in each mode |
 | DS-3 | The style reads only the `--ui-*` variables of the table "Tokens". The border colour is the keyword `transparent` of K-1, not a colour value |
-| DS-4 | The spec uses only approved terms. "Proposed terms" lists 3 missing terms. The import source stores the mode under a word that the vocabulary does not allow for dark or light: see Q-5. Option B of Q-5 is an exception to the vocabulary that only the owner can give |
+| DS-4 | The spec uses only approved terms. "Proposed terms" lists 3 missing terms. The import source stores the mode under a word that the vocabulary does not allow for dark or light. Q-5 is answered: the root attribute is `data-mode` (S-4) |
 | DS-5 | The focus ring shows on `:focus-visible` only: `color.focus`, 2 px wide, 2 px outside the edge (L-4, K-2). It is an outline, so it does not move the layout |
 | DS-6 | The button is 34 px high and 26 px wide or more: 2 × 13 px of padding P plus the label. It meets the target of 24 by 24 px of WCAG 2.5.8. Q-3 asks about the large control on a phone |
 | DS-7 | The one transition is the fade of the fill, 150 ms (M-3). Reduced motion stops it (M-5). No rule gives a transition for the change of the page colours: see Q-4 |
@@ -107,10 +108,10 @@ The component style reads only `--ui-*` variables. The token paths come from the
 | Fixture | Props | Use |
 |---|---|---|
 | `default` | `dark` "Dark", `light` "Light", `toDark` "Switch to dark mode", `toLight` "Switch to light mode" | The default shortcut `t` |
-| `otherShortcut` | `dark` "Dark", `light` "Light", `toDark` "Use dark", `toLight` "Use light", `shortcut` "m" | Another shortcut |
+| `shortcut` | `dark` "Dark", `light` "Light", `toDark` "Use dark", `toLight` "Use light", `shortcut` "m" | Another shortcut |
 | `long` | `dark` "Use the dark mode", `light` "Use the light mode", `toDark` "Switch the full site to the dark mode", `toLight` "Switch the full site to the light mode" | A long label |
 
-- `otherShortcut` was `otherKey` in the import source. The vocabulary gives "key" another meaning: an entry of a Legend.
+- The fixture `shortcut` was `otherKey` in the import source. The vocabulary gives "key" another meaning: an entry of a Legend.
 - The labels of the import source start with a glyph character. The fixtures leave it out until the answer to Q-2.
 - The tests also set these conditions, which are not props. They are test conditions only, with no story, so they have no story id:
   - The system setting is dark, and no mode is stored.

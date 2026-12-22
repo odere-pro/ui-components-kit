@@ -17,7 +17,7 @@ Bottom line: a ProvenanceBadge marks a text that an agent wrote. It shows the sp
 - The ProvenanceBadge writes no `style` attribute and no inline event handler.
 - Keyboard: the Tab key passes over it.
 - Screen reader: it reads the words and the name as plain text. The icon is decoration and has no text.
-- The page links the text that the agent wrote to the badge with `aria-describedby` and the prop `id` (WCAG 1.3.1).
+- The page links the text that the agent wrote to the badge with `aria-describedby` (WCAG 1.3.1). The contract has no `id` prop, so the page puts the id on an element that holds only the badge.
 - The ProvenanceBadge holds no fixed text. The words and the name come from props.
 - It is not a Badge. A Badge shows a tone. The ProvenanceBadge shows no tone and no state.
 
@@ -26,8 +26,8 @@ Bottom line: a ProvenanceBadge marks a text that an agent wrote. It shows the sp
 | Part | Definition |
 |---|---|
 | icon | The sparkle icon at 16 px, in front of the text (A-1, M-1) |
-| prefix | The words "Written by", from the prop `prefixLabel`. See [Proposed terms](#proposed-terms) |
-| name | The name of the agent, from the prop `name` |
+| prefix | The words "Written by", from the prop `label`. See [Proposed terms](#proposed-terms) |
+| name | The name of the agent, from the prop `agent` |
 
 - The ProvenanceBadge has no slot. Each text comes from a prop.
 - Markup: the root `span` holds, in order, the icon, a `span` for the prefix and a `span` for the name.
@@ -38,13 +38,12 @@ Bottom line: a ProvenanceBadge marks a text that an agent wrote. It shows the sp
 
 | Prop | Values | Default | Definition |
 |---|---|---|---|
-| `prefixLabel` | `string`, required | None | The words before the name, such as "Written by" |
-| `name` | `string`, required | None | The name of the agent that wrote the text |
-| `id` | `string` | None | The id of the root `span`. The page puts it in the `aria-describedby` of the text that the agent wrote |
+| `label` | `string`, required | None | The words before the name, such as "Written by" |
+| `agent` | `string`, required | None | The name of the agent that wrote the text, such as "agent-2" |
 
 - The ProvenanceBadge sends no event.
-- No contract of the core package exists yet. When it merges, the contract wins and this spec changes to match it.
-- A-1 gives the content. The prop names are proposals.
+- The prop names and the fixtures are the names of the contract of the core package.
+- A-1 gives the content.
 
 ## States
 
@@ -72,10 +71,10 @@ The component style reads only `--ui-*` variables.
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | One native `span`. The icon has `aria-hidden="true"`, because the words say it. The words and the name are text, so the origin never depends on colour. The page links the agent text to the badge with `aria-describedby` and the prop `id` (WCAG 1.3.1). The Tab key passes over it |
+| DS-1 | One native `span`. The icon has `aria-hidden="true"`, because the words say it. The words and the name are text, so the origin never depends on colour. The page links the agent text to the badge with `aria-describedby` and an id on an element that holds only the badge (WCAG 1.3.1). The Tab key passes over it |
 | DS-2 | The text needs 4.5:1, because 13 px is not large text. `color.muted` on `color.surface`: 5.62 to 1 in light mode and 5.10 to 1 in dark mode (C-5). `color.muted` on `color.page`: 6.09 to 1 in light mode and 5.54 to 1 in dark mode (C-5). If Q-1 gives option B, `color.text` on `color.page` and on `color.surface`: 17.66 and 16.29 to 1 in light mode, 16.44 and 15.12 to 1 in dark mode (C-5) |
 | DS-3 | The style uses only the variables of the section "Tokens". Until Q-4 gives the gap, do not write a raw px value for it |
-| DS-4 | The spec uses the terms label, slot, fixture and Badge. The anatomy part prefix is a proposal. See [Proposed terms](#proposed-terms) |
+| DS-4 | The spec uses the terms label, slot, fixture and Badge. The anatomy part prefix is a proposal. See [Proposed terms](#proposed-terms). The ProvenanceBadge is not a control, so the prop `label` uses the changed definition of label in the [Proposed terms](ProgressLog.md#proposed-terms) of the ProgressLog spec |
 | DS-5 | Not a control. The ProvenanceBadge is not in the tab order, so it has no focus ring |
 | DS-6 | Not a control. The ProvenanceBadge has no target size |
 | DS-7 | The ProvenanceBadge has no transition |
@@ -84,8 +83,8 @@ The component style reads only `--ui-*` variables.
 
 | Fixture | Props | What it shows |
 |---|---|---|
-| `default` | `prefixLabel: "Written by"`, `name: "agent-2"` | The icon, the words and the name |
-| `long` | A name of 60 characters | A long name. [Q-3](#questions-to-the-owner) gives its look |
+| `default` | `label: "Written by"`, `agent: "agent-2"` | The icon, the words and the name |
+| `long` | `label: "Written by"`, `agent: "agent-for-the-weekly-report-of-the-north-store"` | A long name. [Q-3](#questions-to-the-owner) gives its look |
 
 ## Questions to the owner
 

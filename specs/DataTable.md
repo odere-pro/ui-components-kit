@@ -25,8 +25,8 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 - The cell holds the output of [Badge.md](Badge.md) for the same props: `label` is the cell text and `tone` is the value of the key. The DataTable adds no look of its own to the Badge.
 - Owner answer to [SQ-1](README.md#questions-to-the-owner) (Oleksandr Derechei, 2026-12-21): the text of the Badge is ink. Only the square mark of K-3 takes the colour of an agent state of C-4: `pass` is done, `fail` is error and `warn` is waiting for input. `neutral` is muted ink with no mark.
 - The DataTable writes the attribute `data-values` on each body row: the filter values of the row. See [Q-1](#questions-to-the-owner) for the name.
-- To make the filter values, the DataTable reads the cells of the columns that `filterColumns` names. It splits each cell on spaces, drops the empty parts and joins the parts with one space.
-- A name in `filterColumns` that is not in the header row is dropped. With no `filterColumns`, the attribute is empty.
+- To make the filter values, the DataTable reads the cells of the columns that `tagColumns` names. It splits each cell on spaces, drops the empty parts and joins the parts with one space.
+- A name in `tagColumns` that is not in the header row is dropped. With no `tagColumns`, the attribute is empty.
 - A cell text with a space gives 2 filter values. So a chip value cannot hold a space.
 - When the prop `id` has a value, the DataTable writes it as the `id` of the `table` element. With no value, the `id` attribute is absent. The FilterBar finds the table by its prop `target`, which has the same value.
 - The behaviour `filters` reads `data-values` on each `tbody tr`. A row shows when the chip value is empty, or when its filter values hold the chip value. Each other row gets the HTML attribute `hidden`.
@@ -58,10 +58,10 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 | `id` | `string` | No value | The id of the `table` element. A FilterBar finds the table with it. With no value, the `table` element has no `id` attribute. The DataTable never writes an empty `id` |
 | `caption` | `string` | No value | The text of the table. See [Q-6](#questions-to-the-owner) |
 | `badges` | `Record<string, Tone>`: a plain object from a cell text to a `tone` (`pass`, `fail`, `warn` or `neutral`). Not a `Map` | An empty object, `{}` | The cell texts that show as a Badge, with the tone of each |
-| `filterColumns` | A list of `string`: the names of header cells | An empty list | The columns that give the filter values of each row |
+| `tagColumns` | A list of `string`: the names of header cells | An empty list | The columns that give the filter values of each row |
 
-- `filterColumns` replaces the prop name of the import source. That name holds the word "tag", which the vocabulary does not allow: use Badge or chip.
-- The name is not `badgeColumns`. In the import source this prop gives the filter values only. The `badges` object acts on each body cell of each column.
+- `tagColumns` is the prop name of the core contract. The name holds the word "tag", which the vocabulary does not allow for a Badge or a chip.
+- The prop gives the filter values only, not a Badge. The `badges` object acts on each body cell of each column.
 
 ## States
 
@@ -84,7 +84,7 @@ The style reads only `--ui-*` variables. The DataTable has the look of the Table
 |---|---|---|---|---|
 | Each token of [Table.md](Table.md) | As in [Table.md](Table.md) | As in [Table.md](Table.md) | K-7, L-4, L-5, T-1, T-2 | The table, the caption, the header row, the rows, the focus ring and the scroll box |
 | Each token of [Badge.md](Badge.md) | As in [Badge.md](Badge.md) | As in [Badge.md](Badge.md) | K-3, L-3, L-5 | The Badge in a cell |
-| `color.agent.done`, `color.agent.error`, `color.agent.waiting` | `--ui-color-agent-done`, `--ui-color-agent-error`, `--ui-color-agent-waiting` | `#719470` for `pass`, `#AB544D` for `fail`, `#8B835B` for `warn`. `neutral` has no mark. The owner answer to [SQ-1](README.md#questions-to-the-owner) | C-4, K-3 | The square mark of a Badge in a cell only. The text of the Badge is ink: see [Badge.md](Badge.md) |
+| `color.agent.done`, `color.agent.error`, `color.agent.waiting-for-input` | `--ui-color-agent-done`, `--ui-color-agent-error`, `--ui-color-agent-waiting-for-input` | `#719470` for `pass`, `#AB544D` for `fail`, `#8B835B` for `warn`. `neutral` has no mark. The owner answer to [SQ-1](README.md#questions-to-the-owner) | C-4, K-3 | The square mark of a Badge in a cell only. The text of the Badge is ink: see [Badge.md](Badge.md) |
 | `size.row.comfortable` | `--ui-size-row-comfortable` | 55 px: 54 px plus the 1 px line | K-7, L-4 | The row, if [Q-4](#questions-to-the-owner) gives option A |
 | `size.row.compact` | `--ui-size-row-compact` | 34 px: 33 px plus the 1 px line | K-7, L-4 | The row, if [Q-4](#questions-to-the-owner) gives option B |
 
@@ -96,9 +96,9 @@ The style reads only `--ui-*` variables. The DataTable has the look of the Table
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | The native `table`, `caption`, `thead`, `tbody`, `th` and `td` elements, with `scope="col"` on each header cell. No ARIA role. `tabindex="0"` lets the keyboard scroll a wide table. The caption is the name: see Q-6. A row out has the HTML attribute `hidden`, so a screen reader skips it. The FilterBar live region tells the count. The Badge word carries the tone, so colour is never the only sign |
-| DS-2 | The pairs of [Table.md](Table.md) and of [Badge.md](Badge.md), in each mode. Test the Badge on the ground of the row and of the scroll box. The text of the Badge is ink and needs 4.5:1. The square mark in the colour of C-4 needs 3:1 (SQ-1 answer) |
+| DS-2 | The pairs of [Table.md](Table.md) and of [Badge.md](Badge.md), in each mode. Test the Badge on the ground of the row and of the scroll box. The text of the Badge is ink (`color.text` on `color.page` and on `color.surface`) and needs 4.5:1. The square mark in the colour of C-4 needs 3:1 (SQ-1 answer) |
 | DS-3 | The style uses only the variables of [Table.md](Table.md), [Badge.md](Badge.md) and the section "Tokens" |
-| DS-4 | The spec uses the terms DataTable, Table, Badge, FilterBar, chip, `tone`, caption, focus ring, `csv-table` and `filters`. It renames one prop. "Proposed terms" lists the missing terms |
+| DS-4 | The spec uses the terms DataTable, Table, Badge, FilterBar, chip, `tone`, caption, focus ring, `csv-table` and `filters`. The prop name `tagColumns` of the core contract holds a "Do not use" word: see "Props". "Proposed terms" lists the missing terms |
 | DS-5 | The `table` element shows the focus ring of [Table.md](Table.md) on `:focus-visible`: 2 px in `color.focus`, 2 px outside the edge (L-4, K-2) |
 | DS-6 | The DataTable has no pointer target of its own. The `table` element is a keyboard stop, larger than 24 by 24 px. The chips are in the FilterBar |
 | DS-7 | The DataTable has no transition. A row goes out at once, so reduced motion (M-5) has nothing to stop |
@@ -107,15 +107,21 @@ The style reads only `--ui-*` variables. The DataTable has the look of the Table
 
 | Fixture | Props | Shows |
 |---|---|---|
-| `default` | `id: "results"`, `caption: "Each result"`, `csv: "name,result,group\nitem-1,Pass,slow\nitem-2,Fail,\nitem-3,Pass,"`, `badges: { Pass: "pass", Fail: "fail" }`, `filterColumns: ["result", "group"]` | 3 rows with a Badge in the column `result`. The first row has `data-values="Pass slow"` |
-| `long` | `id: "results-long"`, `caption: "Each result of a long batch, with long cells that wrap"`, a `csv` with the header `name,result,group,note` and 12 rows, the same `badges` and `filterColumns` | 12 rows. The result is `Fail` for rows 1, 4, 7 and 10. The group is `group-1` to `group-8`. The note is "A long note for item N that wraps in a narrow column". See Q-8 |
+| `default` | `id: "orders"`, `caption: "Each order"`, `csv: "id,result,tags\norder-1,Pass,late\norder-2,Fail,\norder-3,Pass,"`, `badges: { Pass: "pass", Fail: "fail" }`, `tagColumns: ["result", "tags"]` | 3 rows with a Badge in the column `result`. The first row has `data-values="Pass late"` |
+| `plain` | `csv: "city,people\nNorth town,1200\nSouth town,800"` | 2 rows with no Badge, no `id` and no caption. With no caption, the focusable table has no name: [Q-6](#questions-to-the-owner) |
+| `long` | `id: "orders-long"`, `caption: "Each order of a long week, with long values that wrap"`, a `csv` with the header `id,result,tags,note` and 12 rows, the same `badges` and `tagColumns` | 12 rows. The result is `Fail` for rows 1, 4, 7 and 10. The column `tags` holds `group-1` to `group-8`. The note is "A long note for order N that must wrap in a narrow column". See Q-8 |
+
+These cases are not fixtures of the core contract. A story or a test sets them.
+
+| Case | Props | Shows |
+|---|---|---|
 | `quoted` | `caption: "Quoted cells"`, `csv: "name,note\nitem-1,\"one, two\"\nitem-2,\"say \"\"yes\"\"\""` | A comma inside quotes, and a doubled quote |
 | `headerOnly` | `caption: "No result yet"`, `csv: "name,result"` | A header row and no body row: Q-3 |
 | `unevenRows` | `caption: "Uneven rows"`, `csv: "name,result\nitem-1\nitem-2,Pass,extra"` | A short row and a long row: Q-2 |
 
-- `default` and `long` keep the names of the import source. The import source writes the labels in capitals. These fixtures use sentence case, as [Badge.md](Badge.md) does.
-- `quoted`, `headerOnly` and `unevenRows` are new in this spec. They test the behaviour `csv-table` and the questions Q-2 and Q-3.
-- `quoted`, `headerOnly` and `unevenRows` give no `id`. Their `table` element has no `id` attribute. A test checks that the attribute is absent, not empty.
+- The fixture names are the names of the core contract. The Badge labels use sentence case, as [Badge.md](Badge.md) does.
+- The cases `quoted`, `headerOnly` and `unevenRows` test the behaviour `csv-table` and the questions Q-2 and Q-3.
+- The fixture `plain` and the 3 cases give no `id`. Their `table` element has no `id` attribute. A test checks that the attribute is absent, not empty.
 - No fixture has an empty `csv`, because an empty text fails the build. A test checks the build error.
 
 ## Questions to the owner
@@ -128,7 +134,7 @@ The style reads only `--ui-*` variables. The DataTable has the look of the Table
 | Q-3 | No rule gives the look of a DataTable with no body row, at build time or after a filter. K-4 gives an empty state: an icon, a title, a short text and one seal button | A: the empty state of K-4 under the header row. Each text comes from a prop. The seal button shows all rows again. B: the empty state of K-4 with no button, because the view has its one seal elsewhere (P-2, C-3). C: no empty state. The count of the FilterBar tells the result |
 | Q-4 | K-7 gives 2 row sizes. A DataTable holds a large data file | A: the comfortable row of 55 px, the default of K-7. B: the compact row of 34 px, "for logs and dense data" (K-7). C: a prop with the 2 sizes, if [Table.md](Table.md) adds one |
 | Q-5 | The Table has number columns. The DataTable of the import source has none. K-7 asks for tabular figures for numbers | A: add a prop `numeric` with the names of the number columns. They align to the end, as in [Table.md](Table.md). B: no number columns. Tabular figures on each cell (T-1, K-7) still line up digits |
-| Q-6 | The import source makes `caption` optional. With no caption, the focusable table has no name (DS-1) | A: make `caption` required. B: keep it optional, and the accessibility check of the stories fails a table with no caption |
+| Q-6 | The import source makes `caption` optional. With no caption, the focusable table has no name (DS-1) | A: make `caption` required. B: keep it optional, and the accessibility check of the stories fails a table with no caption. C: keep it optional, as the core contract does. The contract fixture `plain` has no caption, so its table has no name |
 | Q-7 | A carriage return stays at the end of the last cell of each row | A: the behaviour `csv-table` removes it. B: the page gives line feeds only, and the spec says so |
 | Q-8 | No rule says what a long cell does in a row of K-7 | A: the cell wraps, and the row grows past its size. B: the cell stays on one line, and the table scrolls in its own box (the reflow row of the accessibility principles). Follow [Table.md](Table.md) if it gives the answer |
 

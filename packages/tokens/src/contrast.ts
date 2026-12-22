@@ -1,6 +1,6 @@
 export type Need = 4.5 | 3;
 
-export type Mode = 'light' | 'dark';
+export type Mode = 'light' | 'dark' | 'print';
 
 export interface Mix {
   readonly ink: string;
@@ -273,7 +273,10 @@ export const lightPairs: readonly Pair[] = pairsFor('light');
 
 export const darkPairs: readonly Pair[] = pairsFor('dark');
 
+export const printPairs: readonly Pair[] = pairsFor('print');
+
 export const pairsByMode: Readonly<Record<Mode, readonly Pair[]>> = {
   light: lightPairs,
   dark: darkPairs,
+  print: printPairs,
 };

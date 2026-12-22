@@ -82,7 +82,7 @@ The component style reads only `--ui-*` variables.
 | `radius.control` | `--ui-radius-control` | 8 px | L-5 | The corners of a block, as a code block, only if Q-1 gives option A |
 | `color.surface` | `--ui-color-surface` | The card ground | K-6, C-1, C-2 | The fill of the ToolCallCard, only if Q-1 gives option B |
 | `space.5` | `--ui-space-5` | 21 px | K-6, L-1 | The padding of the ToolCallCard, only if Q-1 gives option B |
-| `radius.card` | `--ui-radius-card` | 13 px | K-6, L-5 | The corners of the ToolCallCard, only if Q-1 gives option B |
+| `radius.large` | `--ui-radius-large` | 13 px | K-6, L-5 | The corners of the ToolCallCard, only if Q-1 gives option B |
 | No path: [Q-5](#questions-to-the-owner) | None | Open: Q-5 | K-6, L-3 | The gap between the parts |
 | No path: [Q-6](#questions-to-the-owner) | None | Open: Q-6 | L-3 | The padding of a block |
 | `color.focus` | `--ui-color-focus` | The focus colour | L-4, K-2 | The focus ring of a block that scrolls, only if Q-3 gives option B |

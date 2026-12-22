@@ -27,6 +27,8 @@ Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break 
 | C-4 | Agent states | [colour.md](../../../../docs/design/colour.md) | manual |
 | C-5 | Contrast | [colour.md](../../../../docs/design/colour.md) | manual |
 | C-6 | Rules from the contrast check | [colour.md](../../../../docs/design/colour.md) | manual |
+| C-7 | Chart series | [colour.md](../../../../docs/design/colour.md) | manual |
+| C-8 | Print mode | [colour.md](../../../../docs/design/colour.md) | manual |
 | K-1 | Buttons | [components.md](../../../../docs/design/components.md) | manual |
 | K-2 | Button states | [components.md](../../../../docs/design/components.md) | auto: no shrink when pressed |
 | K-3 | Badge | [components.md](../../../../docs/design/components.md) | manual |
@@ -72,7 +74,7 @@ Spacing, the grid, the type sizes and the padding of each component use Fibonacc
 
 ## P-5: Two modes
 
-Light and dark are equal. The app follows the system setting
+Light and dark are equal. The app follows the system setting. Print is a third mode: ink on white paper (C-8)
 
 ## P-6: Agents in words
 
@@ -171,7 +173,7 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 - Every border is 1 px. The focus ring is a 2 px outline with an offset of 2 px, so it does not move the layout.
 - The border is inside the size. A button of 34 px is 34 px with its border. In CSS the padding is P − 1 px, so the space from the edge to the text is P.
 - Every control has a border. A filled control has a transparent border, so a filled control and an outline control have the same size and the same text position.
-- A component has a fill or a visible border, not both. A card has a fill and no border.
+- A component has a fill or a visible border, not both. A card has a fill and no border. In print, a card has the line edge (C-8 of [colour.md](../../../../docs/design/colour.md)).
 - A table row is 33 px plus its line of 1 px.
 
 | Edge | Light | Dark | Contrast on the page, light / dark | Use |
@@ -181,7 +183,7 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 | Strong | `#0D0D0D` | `#F5F5F5` | 17.66 / 16.44 | The selected item |
 | Focus | `#BD4D00` | `#D96629` | 4.52 / 5.02 | The focus ring |
 
-The edge of a control must have a contrast of 3:1 or more, from the Web Content Accessibility Guidelines (WCAG) 2.2, criterion 1.4.11. The control colour passes in light mode and in dark mode.
+The edge of a control must have a contrast of 3:1 or more, from the Web Content Accessibility Guidelines (WCAG) 2.2, criterion 1.4.11. The control colour passes in light mode and in dark mode. In print, the line, the control edge and the strong edge are ink `#0D0D0D`: 19.44:1 on the paper (C-8 of [colour.md](../../../../docs/design/colour.md)).
 
 ## L-5: Corners
 
@@ -233,12 +235,12 @@ Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, line 14% and su
 
 - The seal is a fill, the focus ring or one mark. The library has no seal text.
 - One seal button for each view, for its most important action. The seal also marks the one value that matters in a chart or a row of figures.
-- The seal has one hue in both modes: 45° in the Oklch colour space, which measures hue as the eye sees it. Light mode uses a deeper step, so a white label passes.
+- The seal has one hue in both modes: 45° in the Oklch colour space, which measures hue as the eye sees it. Light mode and print use a deeper step, so a white label passes.
 - The error colour `#AB544D` has a hue of 26°. The seal is 19° away from it, so the seal does not look like an error.
 
 ## C-4: Agent states
 
-Each state has a colour, a wash and a word. The wash is 20% of the colour on the light page, or 24% on the dark page. The text on a wash is ink in light mode and `#F5F5F5` in dark mode. A small square in the full colour is a second cue, and the word always names the state.
+Each state has a colour, a wash and a word. The wash is 20% of the colour on the light page, or 24% on the dark page. The text on a wash is ink in light mode and `#F5F5F5` in dark mode. A small square in the full colour is a second cue, and the word always names the state. In print, the square is ink and the wash is the paper (C-8).
 
 | State | Colour | Light wash | Text on it | Dark wash | Text on it |
 |---|---|---|---|---|---|
@@ -292,8 +294,40 @@ Code computed each ratio with the formula of the Web Content Accessibility Guide
 | Light: chart context grey (45% ink) on surface | `#888785` on `#ECEBE7` | 3.01:1 | non-text 3:1 |
 | Dark: chart context grey (45% text colour) on page | `#7B7B7B` on `#171717` | 4.24:1 | non-text 3:1 |
 | Dark: chart context grey (45% text colour) on surface | `#7F7F7F` on `#1F1F1F` | 4.12:1 | non-text 3:1 |
+| Light: series 1 (indigo) on page | `#332288` on `#F5F4F0` | 11.06:1 | non-text 3:1 |
+| Light: series 1 (indigo) on surface | `#332288` on `#ECEBE7` | 10.20:1 | non-text 3:1 |
+| Light: series 2 (cyan) on page | `#4C8FAF` on `#F5F4F0` | 3.26:1 | non-text 3:1 |
+| Light: series 2 (cyan) on surface | `#4C8FAF` on `#ECEBE7` | 3.01:1 | non-text 3:1 |
+| Light: series 3 (teal) on page | `#2C9686` on `#F5F4F0` | 3.28:1 | non-text 3:1 |
+| Light: series 3 (teal) on surface | `#2C9686` on `#ECEBE7` | 3.03:1 | non-text 3:1 |
+| Light: series 4 (green) on page | `#117733` on `#F5F4F0` | 5.14:1 | non-text 3:1 |
+| Light: series 4 (green) on surface | `#117733` on `#ECEBE7` | 4.74:1 | non-text 3:1 |
+| Light: series 5 (sand) on page | `#988730` on `#F5F4F0` | 3.27:1 | non-text 3:1 |
+| Light: series 5 (sand) on surface | `#988730` on `#ECEBE7` | 3.01:1 | non-text 3:1 |
+| Light: series 6 (rose) on page | `#CC6677` on `#F5F4F0` | 3.33:1 | non-text 3:1 |
+| Light: series 6 (rose) on surface | `#CC6677` on `#ECEBE7` | 3.07:1 | non-text 3:1 |
+| Dark: series 1 (indigo) on page | `#615CC5` on `#171717` | 3.28:1 | non-text 3:1 |
+| Dark: series 1 (indigo) on surface | `#615CC5` on `#1F1F1F` | 3.02:1 | non-text 3:1 |
+| Dark: series 2 (cyan) on page | `#88CCEE` on `#171717` | 10.17:1 | non-text 3:1 |
+| Dark: series 2 (cyan) on surface | `#88CCEE` on `#1F1F1F` | 9.35:1 | non-text 3:1 |
+| Dark: series 3 (teal) on page | `#44AA99` on `#171717` | 6.36:1 | non-text 3:1 |
+| Dark: series 3 (teal) on surface | `#44AA99` on `#1F1F1F` | 5.85:1 | non-text 3:1 |
+| Dark: series 4 (green) on page | `#167A36` on `#171717` | 3.30:1 | non-text 3:1 |
+| Dark: series 4 (green) on surface | `#167A36` on `#1F1F1F` | 3.04:1 | non-text 3:1 |
+| Dark: series 5 (sand) on page | `#DDCC77` on `#171717` | 11.08:1 | non-text 3:1 |
+| Dark: series 5 (sand) on surface | `#DDCC77` on `#1F1F1F` | 10.19:1 | non-text 3:1 |
+| Dark: series 6 (rose) on page | `#CC6677` on `#171717` | 4.90:1 | non-text 3:1 |
+| Dark: series 6 (rose) on surface | `#CC6677` on `#1F1F1F` | 4.50:1 | non-text 3:1 |
+| Print: text on paper | `#0D0D0D` on `#FFFFFF` | 19.44:1 | text 4.5:1 |
+| Print: muted on paper | `#5C5C5A` on `#FFFFFF` | 6.70:1 | text 4.5:1 |
+| Print: white on seal | `#FFFFFF` on `#BD4D00` | 4.97:1 | text 4.5:1 |
+| Print: seal on paper | `#BD4D00` on `#FFFFFF` | 4.97:1 | non-text 3:1 |
+| Print: ink edge on paper | `#0D0D0D` on `#FFFFFF` | 19.44:1 | control 3:1 |
+| Print: text on B1 on paper | `#0D0D0D` on `#EEEEEE` | 16.75:1 | text 4.5:1 |
+| Print: muted icon on B1 on paper | `#5C5C5A` on `#EEEEEE` | 5.78:1 | non-text 3:1 |
+| Print: chart context grey (45% ink) on paper | `#929292` on `#FFFFFF` | 3.11:1 | non-text 3:1 |
 
-The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. It is decoration only, so it has no contrast need.
+The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. In print it is ink, 19.44:1 on the paper. It is decoration only, so it has no contrast need.
 
 ## C-6: Rules from the contrast check
 
@@ -303,6 +337,49 @@ The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. It is 
 - The agent glow is decoration. It carries no information, so it has no contrast need. The words of the state carry the state.
 - The mesh spot is the contrast reference for text on the mesh. No component uses it as a fill.
 - The state mark of a Badge is decoration, as the agent glow. It has no contrast need on its wash. The word of the Badge carries the state and meets the text contrast.
+
+## C-7: Chart series
+
+A chart gives each series one of 6 colours, in the order of this table. Each colour has a light value and a dark value of the same hue. Each value has 3:1 or more on the page and on the surface of its mode (C-5).
+
+| Series | Name | Light | Dark |
+|---|---|---|---|
+| 1 | indigo | `#332288` | `#615CC5` |
+| 2 | cyan | `#4C8FAF` | `#88CCEE` |
+| 3 | teal | `#2C9686` | `#44AA99` |
+| 4 | green | `#117733` | `#167A36` |
+| 5 | sand | `#988730` | `#DDCC77` |
+| 6 | rose | `#CC6677` | `#CC6677` |
+
+- A series colour is a mark, not text. The label of its key in the Legend names the series.
+- A series colour is not the seal and not an agent state colour (C-3, C-4).
+- The values come from set D of board R-8. [The colour references](../../../../docs/references/colour.md) give the source values and the method.
+
+## C-8: Print mode
+
+Print is ink on white paper. The seal is the one colour that stays. Print has no washes, no mesh and no glow.
+
+| Role | Value | Use |
+|---|---|---|
+| text | `#0D0D0D` | Text and headings |
+| muted | `#5C5C5A` | Secondary text, labels, the lead |
+| subtle | `#0D0D0D` | The control edge, icons. Not for text |
+| line | `#0D0D0D` | Dividers. Decoration only |
+| surface | `#FFFFFF` | Cards and panels: the paper |
+| page | `#FFFFFF` | The paper |
+| side | `#FFFFFF` | Side columns: the paper |
+| mesh spot | `#FFFFFF` | The paper: print has no mesh |
+| seal | `#BD4D00` | The one accent. Not for text |
+| on seal | `#FFFFFF` | Text on a seal button |
+| state mark | `#0D0D0D` | The square mark of each agent state |
+| wash | `#FFFFFF` | The ground of each agent state: the paper, because print has no washes |
+
+- The paper is the ground of each print pair of C-5: the page, the surface, the side, the mesh spot and each wash.
+- The word of each agent state carries the state. The ink mark is a second cue (C-6).
+- A card takes a 1 px edge in the line colour, so it shows on the paper (K-6).
+- Icons print in ink: the subtle role.
+- A selected item shows its state through the ink fill and the text, not through its edge.
+- Each chart series keeps its light value of C-7 in print. On the paper: indigo 12.17:1, cyan 3.59:1, teal 3.61:1, green 5.66:1, sand 3.59:1 and rose 3.66:1. Each is 3:1 or more. Charts are the one exception to ink and the seal.
 
 ## K-1: Buttons
 
@@ -346,7 +423,7 @@ Each change of state fades in 150 ms. A button never shrinks when you press it.
 | Text | 13 px, centred | |
 | Radius | 5 px | 1 step in |
 
-The text of a badge is ink. Only the square mark takes a state colour of [colour.md](../../../../docs/design/colour.md) (C-4).
+The text of a badge is ink. Only the square mark takes a state colour of [colour.md](../../../../docs/design/colour.md) (C-4). In print, the mark is ink (C-8).
 
 | Tone | Mark |
 |---|---|
@@ -383,7 +460,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 
 | Part | Value | Note |
 |---|---|---|
-| Padding P | 21 px | A fill, no border |
+| Padding P | 21 px | A fill, no border. In print, the 1 px line edge (C-8) |
 | Between blocks | 13 px | 1 step in |
 | Label, title, text | 8 px | 2 steps in |
 | Radius | 13 px | 1 step in |
@@ -396,7 +473,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Comfortable row | 55 px | The default. 54 px plus the 1 px line |
 | Compact row | 34 px | For logs and dense data. 33 px plus the 1 px line |
 | Between columns | 13 px or 21 px | P of the row size |
-| Header | A label of 13 px, 8 px above a line in the line colour | Not an ink line |
+| Header | A label of 13 px, 8 px above a line in the line colour | Not an ink line. In print, the line colour is ink (C-8) |
 | Text | 16 px, line height 26 px, centred in the row | Tabular figures for numbers and times |
 | Corners | Square | |
 
@@ -415,8 +492,9 @@ A dialog has one seal button for its main action and a quiet button to cancel.
 
 ## K-9: Charts
 
-- Bars and lines of context are grey ink: 45% of the text colour. The grey has 3.05:1 on the light page, 3.01:1 on the light surface, 4.24:1 on the dark page and 4.12:1 on the dark surface. Each ratio is 3:1 or more.
+- Bars and lines of context are grey ink: 45% of the text colour. The grey has 3.05:1 on the light page, 3.01:1 on the light surface, 4.24:1 on the dark page, 4.12:1 on the dark surface and 3.11:1 on the print paper. Each ratio is 3:1 or more.
 - The one value that matters uses the seal, with its number as a label.
+- A chart with more than one series gives each series its colour of C-7, in the order of C-7.
 - The axis line uses the control colour. The guides use the line colour.
 - A line chart is a thin ink line with 1 px guides, and one dot in the seal colour on the current value.
 - A chart has a width to height ratio of 1.618 to 1. Chart bars are square.
@@ -451,7 +529,7 @@ The owner approved the 9 names on 2026-12-21. `docs/standard/vocabulary.csv` lis
 ## A-2: Agent states
 
 - The 4 states are working, waiting for input, error and done. The vocabulary of the library defines the 4 words.
-- The state is always a word. A wash and a small square in the colour of the state are a second cue. [colour.md](../../../../docs/design/colour.md) gives the colours.
+- The state is always a word. A wash and a small square in the colour of the state are a second cue. [colour.md](../../../../docs/design/colour.md) gives the colours. In print, the square is ink and there is no wash (C-8).
 - A spinner alone is not a state. While an agent works, a light band moves across the words of its step: see the motion of [icons-and-motion.md](../../../../docs/design/icons-and-motion.md).
 - An error shows its icon and the word "Error". A row with an error has no wash.
 
@@ -473,7 +551,7 @@ The glow shows around the composer only, while an agent writes. It stops when th
 | Text | The line "agent-2 is writing a reply" sits above the composer, with the light band of the working text |
 | Reduced motion | The edge and the halo stand still. The fade and the light band stop |
 
-The glow is decoration. The words of the state carry the state.
+The glow is decoration. The words of the state carry the state. The glow does not show in print (C-8 of [colour.md](../../../../docs/design/colour.md)).
 
 ## A-5: The look of each part
 
@@ -554,6 +632,7 @@ When the system asks for less motion, these rules apply:
 ## S-2: The mesh
 
 - The mesh is behind the page title of an app screen only. A document, a guide or a settings page has no mesh.
+- Print has no mesh (C-8 of [colour.md](../../../../docs/design/colour.md)).
 - On the mesh, small text uses the text colour, not the muted colour. [colour.md](../../../../docs/design/colour.md) gives the contrast.
 
 ## S-3: What the screen does not have
@@ -566,9 +645,10 @@ When the system asks for less motion, these rules apply:
 
 - Light and dark are equal. Each screen works in both modes.
 - The app follows the system setting. The user can change it.
-- The attribute `data-mode` on the root element sets the mode: `light` or `dark`. Without it, the app follows the system setting.
+- The attribute `data-mode` on the root element sets the mode: `light`, `dark` or `print`. Without it, the app follows the system setting.
 - Dark is the default mode. If the root has no `data-mode` and the system gives no setting, the dark values apply.
-- Each mode sets the CSS property `color-scheme` to its own mode, so the parts that the browser draws follow the mode.
+- Light and dark set the CSS property `color-scheme` to their own mode, so the parts that the browser draws follow the mode. Print sets `color-scheme` to `light`.
+- When the page prints, the print values of [colour.md](../../../../docs/design/colour.md) (C-8) apply, whatever `data-mode` says.
 - A picture keeps its own tones in both modes.
 - The one-letter shortcut of `ModeSwitch` works only while `ModeSwitch` has focus (WCAG 2.1.4).
 

@@ -6,7 +6,7 @@ timestamp: 2026-12-20T21:50:00Z
 
 # Colour and contrast
 
-Bottom line: each text pair must pass the Web Content Accessibility Guidelines (WCAG) 2.2, level AA, in light mode and in dark mode. Name colours by role, keep one accent for one job, and never use colour as the only cue.
+Bottom line: each text pair must pass the Web Content Accessibility Guidelines (WCAG) 2.2, level AA, in light mode, in dark mode and in print. Name colours by role, keep one accent for one job, and never use colour as the only cue.
 
 | Principle | Source | Example in a component |
 |---|---|---|

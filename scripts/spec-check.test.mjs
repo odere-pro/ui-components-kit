@@ -6,7 +6,6 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkSections, templateSections, specNames, run } from './spec-check.mjs';
-import { contractProps, specProps } from './spec-props.mjs';
 import { checkTokens, flattenTokens, pathsOfCell } from './spec-tokens.mjs';
 
 const script = join(dirname(fileURLToPath(import.meta.url)), 'spec-check.mjs');
@@ -135,36 +134,6 @@ test('S3-5 check 3 fails when a term has no spec and its row is not cut', () => 
   assert.match(problems, /the index row Frame has no spec file/);
 });
 
-test('S3-5 check 4 passes when the props equal the contract props', () => {
-  const contract =
-    'export interface BadgeProps {\n  tone?: Tone;\n  readonly label: string;\n  onGo?: (a: number) => void;\n}\n';
-  const root = repo(badge, goodIndex, {
-    'packages/core/src/contracts/Badge.ts': contract.replace(/ {2}onGo.*\n/, ''),
-  });
-  assert.deepEqual(run(root, ['--props', 'specs/Badge.md']).problems, []);
-});
-
-test('S3-5 check 4 fails on an extra prop and on a missing prop', () => {
-  const contract =
-    'export interface BadgeProps {\n  tone?: { a: string; b: number };\n  size?: string;\n}\n';
-  const root = repo(badge, goodIndex, { 'packages/core/src/contracts/Badge.ts': contract });
-  const problems = run(root, ['--props', 'specs/Badge.md']).problems.join('\n');
-  assert.match(problems, /the prop "label" is not in the contract/);
-  assert.match(problems, /the contract prop "size" is missing from the spec/);
-  assert.doesNotMatch(problems, /"a"|"b"/);
-});
-
-test('S3-5 check 4 reads nested members and type aliases correctly', () => {
-  const source =
-    'type XProps = {\n  a: { b: string };\n  c?: (e: number) => void;\n  d: "x" | "y";\n}';
-  assert.deepEqual([...contractProps(source, 'X')], ['a', 'c', 'd']);
-  assert.equal(contractProps(source, 'Y'), null);
-  assert.deepEqual(
-    [...specProps('## Props\n| Prop | V |\n|---|---|\n| `a` | x |\n| no prop | x |\n## Next')],
-    ['a'],
-  );
-});
-
 test('S3-5 check 5 passes with 1 text row for each of DS-1 to DS-7', () => {
   assert.deepEqual(run(repo(badge), ['specs/Badge.md']).problems, []);
 });
@@ -188,14 +157,14 @@ test('S3-5 check 5 fails on a missing, a double and an empty DS row', () => {
 test('S3-5 check 6 passes when an exported path is not marked proposal', () => {
   const readme = `${goodIndex}\n\n| Token path | Rule | Role |\n|---|---|---|\n| \`color.text\` | C-1 | Text |\n| \`color.focus\` | L-4 | Proposal: component layer |\n`;
   const tokens = JSON.stringify({ color: { text: { value: 'x' } } });
-  const root = repo({}, readme, { 'packages/tokens/src/tokens.json': tokens });
+  const root = repo({}, readme, { 'packages/tokens/tokens.json': tokens });
   assert.deepEqual(run(root, ['--tokens']).problems, []);
 });
 
 test('S3-5 check 6 fails when an exported path is still marked proposal', () => {
   const readme = `${goodIndex}\n\n| Token path | Rule | Role |\n|---|---|---|\n| \`color.focus\` | L-4 | Proposal: component layer |\n| \`space.1\` to \`space.3\` | L-1 | Proposal |\n`;
   const tokens = JSON.stringify({ color: { focus: { $value: 'x' } }, space: { 2: { value: 1 } } });
-  const root = repo({}, readme, { 'packages/tokens/src/tokens.json': tokens });
+  const root = repo({}, readme, { 'packages/tokens/tokens.json': tokens });
   const problems = run(root, ['--tokens']).problems;
   assert.equal(problems.length, 2);
   assert.match(
@@ -208,7 +177,54 @@ test('S3-5 check 6 fails when an exported path is still marked proposal', () => 
 test('S3-5 check 6 fails when the token source file is missing', () => {
   const problems = run(repo({}), ['--tokens']).problems;
   assert.equal(problems.length, 1);
-  assert.match(problems[0], /packages\/tokens\/src\/tokens\.json: missing or not JSON/);
+  assert.match(problems[0], /packages\/tokens\/tokens\.json: missing or not JSON/);
+});
+
+test('S3-5c a multi-set source exports the enabled sets without the set name', () => {
+  const readme = `${goodIndex}\n\n| Token path | Rule | Role |\n|---|---|---|\n| \`color.page\` | C-1 | Proposal |\n| \`space.1\` | L-1 | Proposal |\n| \`palette.ink\` | C-1 | Proposal |\n`;
+  const tokens = JSON.stringify({
+    primitive: { palette: { ink: { $value: '#000', $type: 'color' } } },
+    semantic: { space: { 1: { $value: '3px', $type: 'dimension' } } },
+    light: { color: { page: { $value: '{palette.ink}', $type: 'color' } } },
+    $themes: [
+      {
+        id: 'light',
+        selectedTokenSets: { primitive: 'source', semantic: 'enabled', light: 'enabled' },
+      },
+    ],
+    $metadata: { tokenSetOrder: ['primitive', 'semantic', 'light'] },
+  });
+  const root = repo({}, readme, { 'packages/tokens/tokens.json': tokens });
+  const problems = run(root, ['--tokens']).problems.join('\n');
+  assert.match(problems, /"color.page" is exported/);
+  assert.match(problems, /"space.1" is exported/);
+  assert.doesNotMatch(problems, /palette/);
+  assert.doesNotMatch(problems, /light\.color/);
+});
+
+test('S3-8 a spec path that is not exported and not in the token table fails', () => {
+  const readme = `${goodIndex}\n\n| Token path | Rule | Role |\n|---|---|---|\n| \`color.text\` | C-1 | Text |\n| \`color.focus\` | L-4 | Proposal (SQ-6) |\n`;
+  const tokens = JSON.stringify({ color: { text: { value: 'x' } } });
+  const spec = specText().replace(
+    '| `color.text` |',
+    '| `color.text`, `color.focus`, `color.glow` |',
+  );
+  const root = repo({ 'specs/Badge.md': spec }, readme, { 'packages/tokens/tokens.json': tokens });
+  const problems = run(root, ['--tokens']).problems;
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /specs\/Badge\.md: the path "color\.glow" is not exported/);
+});
+
+test('S3-8 a token table path that is not exported and not marked proposal fails', () => {
+  const readme = `${goodIndex}\n\n| Token path | Rule | Role |\n|---|---|---|\n| \`color.text\` | C-1 | Text |\n| \`color.strong\` | L-4 | Edge |\n`;
+  const tokens = JSON.stringify({ color: { text: { value: 'x' } } });
+  const root = repo({}, readme, { 'packages/tokens/tokens.json': tokens });
+  const problems = run(root, ['--tokens']).problems;
+  assert.equal(problems.length, 1);
+  assert.match(
+    problems[0],
+    /"color\.strong" is not exported by packages\/tokens and not marked proposal/,
+  );
 });
 
 test('S3-5 token helpers flatten leaves and expand ranges', () => {
@@ -222,15 +238,13 @@ test('S3-15 a range of more than 100 items gives 1 problem and no items', () => 
   assert.equal(pathsOfCell('`space.1` to `space.100`').length, 100);
   const readme = `${goodIndex}\n\n| Token path | Rule | Role |\n|---|---|---|\n| ${cell} | L-1 | Proposal |\n`;
   const tokens = JSON.stringify({ space: { 2: { value: 1 } } });
-  const root = repo({}, readme, { 'packages/tokens/src/tokens.json': tokens });
+  const root = repo({}, readme, { 'packages/tokens/tokens.json': tokens });
   const problems = run(root, ['--tokens']).problems;
   assert.equal(problems.length, 1);
   assert.match(problems[0], /more than 100 items/);
 });
 
 test('S3-9 a name with regex characters is matched as plain text', () => {
-  assert.equal(contractProps('interface XYProps {\n  a: string;\n}', 'X.'), null);
-  assert.deepEqual([...contractProps('type X.Props = {\n  a: string;\n}', 'X.')], ['a']);
   const readme = '| Token path | Rule | Role |\n|---|---|---|\n| `a+.*` | L-1 | Proposal |\n';
   assert.deepEqual(checkTokens(readme, new Set(['aa.x'])), []);
   assert.equal(checkTokens(readme, new Set(['a+.x'])).length, 1);

@@ -66,7 +66,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 |---|---|---|---|---|
 | `color.line` | `--ui-color-line` | Light `#D5D4D0`, dark `#333333` | L-4: line, K-10 | The colour of the border. Decoration only |
 | `border.width` | `--ui-border-width` | 1 px, inside the size | L-4, K-10 | The width of the border |
-| `radius.card` | `--ui-radius-card` | 13 px, continuous corner: `corner-shape: squircle`, a round corner of the same radius in a browser without it | L-5: picture, K-10 | The corner of the picture. The picture is clipped to the corner |
+| `radius.large` | `--ui-radius-large` | 13 px, continuous corner: `corner-shape: squircle`, a round corner of the same radius in a browser without it | L-5: picture, K-10 | The corner of the picture. The picture is clipped to the corner |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2: muted, K-10 | The colour of the caption |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | The font of the caption |
 | `type.small` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2: Small | The caption, only if Q-1 gives option A |
@@ -95,17 +95,22 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 | Fixture | Props | Shows |
 |---|---|---|
-| `default` | `src`: a grey SVG of 160 by 80 px as a data address, `alt: "A path from a start point to an end point in 3 steps"`, `caption: "Figure 1: the 3 steps."` | A picture with its border and a caption |
-| `withSrc` | The same props as `default` | The `img` element: the test reads its `src` and its `alt` |
-| `plain` | `src`: the same grey SVG, `alt: "A drawing of 3 steps with no caption"` | No `figcaption` |
-| `long` | `src`: the same grey SVG, `alt: "A drawing of the path of one item through each step of a check, from start to end"`, `caption: "Figure 2: the path of one item. The item goes through each step in order, and each step writes its result before the next step starts."` | A long caption that wraps on more than one line |
-| `drawing` | `alt: "A path in 3 steps"`, `caption: "Figure 3: the 3 steps."`, slot: an inline SVG with its own title | The slot case with no `src`: see Q-3 and Q-4 |
+| `default` | `src`: a grey SVG of 160 by 80 px as a data address, `alt: "The steps of one order"`, `caption: "Figure 1: the steps."` | A picture with its border and a caption |
+| `noCaption` | `src`: the same grey SVG, `alt: "A drawing with no caption"` | No `figcaption` |
+| `long` | `src`: the same grey SVG, `alt: "A drawing of the steps of one order from the cart to the door"`, `caption: "Figure 2: the steps of one order. The order goes through each step in turn, and each step writes its result before the next step starts."` | A long caption that wraps on more than one line |
 
-- The import source calls the fixture `withSrc` by a word of the "Do not use" list. This spec renames it.
-- The fixture `drawing` is new. The import source has no fixture for the slot case.
-- The fixture name `plain` is not the variant `plain` of a Button. It keeps the name of the import source, so a story has the same id in each library.
+These cases are not fixtures of the core contract. A story or a test sets them.
+
+| Case | Props | Shows |
+|---|---|---|
+| `withSrc` | The same props as `default` | The `img` element: the test reads its `src` and its `alt` |
+| `drawing` | `alt: "A path in 3 steps"`, `caption: "Figure 3: the 3 steps."`, slot: an inline SVG with its own title | The slot case with no `src`. With no `src`, the `alt` has no effect, and the SVG title gives the name: see [Q-4](#questions-to-the-owner). The border of the drawing is [Q-3](#questions-to-the-owner) |
+
+- The fixture names are the names of the core contract.
+- The import source calls the case `withSrc` by a word of the "Do not use" list. This spec renames it.
+- The case `drawing` is new. The import source and the core contract have no fixture for the slot case.
 - Show each fixture on the page and on the surface, in the dark mode and the light mode.
-- In `default`, `withSrc`, `long` and `drawing`, a test reads `aria-labelledby` on the `figure` and finds the `figcaption` with that id. In `plain`, the `figure` has no `aria-labelledby`.
+- In `default`, `long`, `withSrc` and `drawing`, a test reads `aria-labelledby` on the `figure` and finds the `figcaption` with that id. In `noCaption`, the `figure` has no `aria-labelledby`.
 
 ## Questions to the owner
 

@@ -93,11 +93,11 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The value text, only if Q-5 gives option C. The filled part, only if Q-3 gives option B |
 | `color.seal` | `--ui-color-seal` | Light `#BD4D00`, dark `#D96629` | C-1, C-2, C-3, K-9 | The filled part, only if Q-3 gives option A |
 | `color.line` | `--ui-color-line` | Light `#D5D4D0`, dark `#333333` | L-4 | The track, only if Q-2 gives option A |
-| No path | None | Grey ink: 22% of the text colour | K-9 | The track, only if Q-2 gives option B |
+| `color.chart-context` | `--ui-color-chart-context` | Grey ink: 45% of the text colour | K-9 | The track, only if Q-2 gives option B |
 | `space.1`, `space.2` or `space.3` | `--ui-space-1`, `--ui-space-2` or `--ui-space-3` | 3 px, 5 px or 8 px | L-1 | The height of the bar: see Q-1 |
 | `space.3` or `space.4` | `--ui-space-3` or `--ui-space-4` | 8 px or 13 px | L-1, L-3 | The gap from the bar to the value text: see Q-6 |
 | None | None | Square, no radius | L-5, K-9 | The corners of the track and the filled part. Q-4 is closed |
-| `motion.hover` | `--ui-motion-hover` | 150 ms, `cubic-bezier(.4, 0, .2, 1)` | M-3 | A change of the value, only if Q-7 gives option B |
+| `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms, `cubic-bezier(.4, 0, .2, 1)` | M-3 | A change of the value, only if Q-7 gives option B |
 
 - The bar has no border. L-4 gives a border to each control, and the ProgressBar is not a control.
 - The corners are square (L-5). A radius of 5 px on a bar of 3, 5 or 8 px (each height of Q-1) is a pill, and L-5 rejects a pill radius.
@@ -108,8 +108,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | The native `progress` element, with no ARIA role. `aria-label` gives the name from `label`. The native element gives the role and the value. `aria-valuetext` gives the value text from `text`, because no native attribute gives it. The value text `span` has `aria-hidden="true"`, so a screen reader does not read it 2 times. The element is not a live region, so a screen reader does not hear each step of the scroll. The value text shows the value in figures, so colour is never the only sign. The import source has no bar with no value. A native `progress` with no `value` attribute is a bar with no value: see Q-9. A sighted user sees no label: see Q-8 |
-| DS-2 | The filled part and the track are marks. They need 3:1 in each mode. The filled part needs 3:1 on the track. The track needs 3:1 on the ground only if its end carries the value. Seal on the page 4.52 and 5.02 to 1, on the surface 4.17 and 4.62 to 1 (C-5). Ink on the page 17.66 and 16.44 to 1 (C-5). Line on the page 1.35 and 1.42 to 1: decoration only (L-4). C-5 has no row for the seal or ink on each track, or for ink at 22%. The test must compute them. The value text needs 4.5:1, because 13 px is not large text. Muted on the page 6.09 and 5.54 to 1, on the surface 5.62 and 5.10 to 1 (C-5) |
-| DS-3 | The style uses only the variables of the section "Tokens". Grey ink at 22% has no token path yet: see Q-2. Until a path exists, do not write a raw colour |
+| DS-2 | The filled part and the track are marks. They need 3:1 in each mode. The filled part needs 3:1 on the track. The track needs 3:1 on the ground only if its end carries the value. `color.seal` on `color.page` 4.52 and 5.02 to 1, on `color.surface` 4.17 and 4.62 to 1 (C-5). `color.text` on `color.page` 17.66 and 16.44 to 1 (C-5). `color.line` on `color.page` 1.35 and 1.42 to 1: decoration only (L-4). C-5 has no row for `color.seal` or `color.text` on each track, or for `color.chart-context`. The test must compute them. The value text needs 4.5:1, because 13 px is not large text. `color.muted` on `color.page` 6.09 and 5.54 to 1, on `color.surface` 5.62 and 5.10 to 1 (C-5) |
+| DS-3 | The style uses only the variables of the section "Tokens". The track of option B of Q-2 uses `color.chart-context` (K-9) |
 | DS-4 | The spec uses the terms ProgressBar, `progress`, `loading`, `working`, label, fixture, Button and `text`. The terms track, filled part and value text are proposals. See [Proposed terms](#proposed-terms) |
 | DS-5 | Not a control. The native `progress` element is not in the tab order, so it has no focus ring |
 | DS-6 | Not a control. The ProgressBar has no target size |
@@ -119,23 +119,25 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 | Fixture | Props | Shows |
 |---|---|---|
-| `default` | `value: 40`, `label: "Read so far"`, `text: "40%"`, `template: "{percent}%"` | A bar that follows the scroll of the page |
+| `default` | `value: 30`, `label: "Read so far"`, `text: "30%"`, `template: "{percent}%"` | A bar that follows the scroll of the page |
+| `empty` | `value: 0`, `label: "Read so far"`, `text: "0%"` | An empty bar with no template. No behaviour runs on it |
 | `full` | `value: 100`, `label: "Read so far"`, `text: "100%"` | A full bar with no template. No behaviour runs on it |
-| `long` | `value: 7`, `max: 9`, `label: "Parts of the long document that you read so far"`, `text: "78% of the long document"`, `template: "{percent}% of the long document"` | A long label and a long value text, with `max` other than 100 |
+| `long` | `value: 5`, `max: 8`, `label: "Parts of the long guide that you read so far"`, `text: "63% of the long guide"`, `template: "{percent}% of the long guide"` | A long label and a long value text, with `max` other than 100 |
 
-- The fixture names are the names of the import source, so a story has the same id in each library.
+- The fixture names are the names of the core contract, so a story has the same id in each library.
 - `default` and `long` show a value between 0 and `max` when the behaviour runs: the filled part is `value` ÷ `max` of the track (K-9). With no script, they show 0.
+- `empty` shows `value` 0: the track has no filled part (K-9).
 - `full` shows `value` equal to `max`: the filled part fills the track (K-9).
 - In a story, the behaviour replaces the value and the text of `default` and `long` on load. The story then shows the percent read of the story page.
-- A test with no script reads the start values of a bar with a `template`. For `default`: `value="0"`, `max="100"`, the value text "0%" and `aria-valuetext="0%"`. For `long`: `value="0"`, `max="9"` and the value text "0% of the long document".
-- A test reads `aria-valuetext="100%"` on `full`.
+- A test with no script reads the start values of a bar with a `template`. For `default`: `value="0"`, `max="100"`, the value text "0%" and `aria-valuetext="0%"`. For `long`: `value="0"`, `max="8"` and the value text "0% of the long guide".
+- A test reads `aria-valuetext="0%"` on `empty` and `aria-valuetext="100%"` on `full`.
 
 ## Questions to the owner
 
 | ID | Question | Options |
 |---|---|---|
 | Q-1 | No rule gives the height of the bar | A: `space.1`, 3 px, the hairline step of L-1. B: `space.2`, 5 px, the size of the mark of K-3. C: `space.3`, 8 px of L-1 |
-| Q-2 | No rule gives the colour of the track | A: `color.line` of L-4. It is decoration only, so the value text carries the value (DS-2). B: grey ink at 22% of the text colour, as a bar of context in K-9. The token package needs a path for it. `color.subtle` is not an option: C-6 keeps it for the control edge and icons, and a ProgressBar is not a control |
+| Q-2 | No rule gives the colour of the track | A: `color.line` of L-4. It is decoration only, so the value text carries the value (DS-2). B: grey ink at 45% of the text colour, as a bar of context in K-9: `color.chart-context`. `color.subtle` is not an option: C-6 keeps it for the control edge and icons, and a ProgressBar is not a control |
 | Q-3 | Is the filled part the one value that matters (K-9), and so the seal? P-2 and C-3 give one seal button for each view, and the seal marks the one value that matters | A: `color.seal`, the seal of C-3. B: `color.text`, ink, as the checked box of K-4 |
 | Q-4 | Closed by L-5. L-5 keeps chart bars square, and a radius of 5 px is a pill at each height of Q-1, which L-5 rejects | The corners are square (L-5). No option is open |
 | Q-5 | No rule gives the type role and the colour of the value text | A: Small of T-2, in `color.muted`. B: Label of T-2, uppercase, in `color.muted`. C: Small of T-2, in `color.text` |

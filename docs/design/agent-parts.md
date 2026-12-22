@@ -27,7 +27,7 @@ The owner approved the 9 names on 2026-12-21. `docs/standard/vocabulary.csv` lis
 ## Agent states (A-2)
 
 - The 4 states are working, waiting for input, error and done. The vocabulary of the library defines the 4 words.
-- The state is always a word. A wash and a small square in the colour of the state are a second cue. [colour.md](colour.md) gives the colours.
+- The state is always a word. A wash and a small square in the colour of the state are a second cue. [colour.md](colour.md) gives the colours. In print, the square is ink and there is no wash (C-8).
 - A spinner alone is not a state. While an agent works, a light band moves across the words of its step: see the motion of [icons-and-motion.md](icons-and-motion.md).
 - An error shows its icon and the word "Error". A row with an error has no wash.
 
@@ -49,7 +49,7 @@ The glow shows around the composer only, while an agent writes. It stops when th
 | Text | The line "agent-2 is writing a reply" sits above the composer, with the light band of the working text |
 | Reduced motion | The edge and the halo stand still. The fade and the light band stop |
 
-The glow is decoration. The words of the state carry the state.
+The glow is decoration. The words of the state carry the state. The glow does not show in print (C-8 of [colour.md](colour.md)).
 
 ## The look of each part (A-5)
 

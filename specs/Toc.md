@@ -40,10 +40,11 @@ Bottom line: a Toc is a list of links to the sections of one part. The behaviour
 
 | Prop | Values | Default | Definition |
 |---|---|---|---|
+| `part` | `string`, required | None | The number of the part whose sections the Toc lists, such as "1" |
 | `label` | `string`, required | None | The name of the `nav` for a screen reader |
-| `items` | A list of `{ href: string, label: string }`. Required | None | One entry for each section. The `href` starts with `#` and holds the `id` of the section |
+| `items` | A list of `{ id: string, label: string }`. Required | None | One entry for each section. `id` is the `id` of the section. The `href` of the Link is `#` and the `id` |
 
-- The prop names are proposals. When the contracts of the core package merge, the contract wins (see [the spec index](README.md#how-a-spec-is-made)).
+- The props follow the contract of `packages/core`. The contract wins (see [the spec index](README.md#how-a-spec-is-made)).
 - The Toc has no `current` prop, and it gives no `current` prop to a Link. The behaviour `scrollspy` writes `aria-current`.
 - The Toc has no `variant` prop. Its look is the `quiet` Link in a list.
 
@@ -65,7 +66,7 @@ The style reads only `--ui-*` variables. The Link tokens are in [Link](Link.md).
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `size.row.compact` | `--ui-size-row-compact` | 34 px | K-7, L-3 | The height of a row, only if Q-4 gives option A |
-| `size.control.large` | `--ui-size-control-large` | 55 px | L-3, S-5 | The height of a row on the mobile screen. On a wider screen, only if Q-4 gives option B |
+| `height.large` | `--ui-height-large` | 55 px | L-3, S-5 | The height of a row on the mobile screen. On a wider screen, only if Q-4 gives option B |
 | `color.focus` | `--ui-color-focus` | Light `#BD4D00`, dark `#D96629` | L-4, K-2 | The focus ring of a Link |
 | `focus.width` | `--ui-focus-width` | 2 px | L-4, K-2 | The width of the focus ring |
 | `focus.offset` | `--ui-focus-offset` | 2 px | L-4, K-2 | The space from the edge to the focus ring |
@@ -76,7 +77,7 @@ The style reads only `--ui-*` variables. The Link tokens are in [Link](Link.md).
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | A `nav` with a name holds a `ul` of native `a` elements. Tab and Enter come from the native element. Only `scrollspy` writes `aria-current`, after mount. The `current` Link needs a visible sign that is not colour alone (Link Q-2). The attribute value of `aria-current` is Q-1. A Toc with no script still works. The list wraps at 320 CSS px with no horizontal scroll |
-| DS-2 | The Link takes its pairs from [Link](Link.md): `color.text` on the page 17.66:1 light and 16.44:1 dark, and on the surface 16.29:1 light and 15.12:1 dark. `color.muted` on the page 6.09:1 light and 5.54:1 dark, and on the surface 5.62:1 light and 5.10:1 dark (C-5). The focus ring on the page is 4.52:1 light and 5.02:1 dark (L-4, C-5). The focus ring on the surface is 4.17:1 light and 4.62:1 dark (C-5). The Toc adds no colour of its own |
+| DS-2 | The Link takes its pairs from [Link](Link.md): `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, and on `color.surface` 16.29:1 light and 15.12:1 dark. `color.muted` on `color.page` 6.09:1 light and 5.54:1 dark, and on `color.surface` 5.62:1 light and 5.10:1 dark (C-5). `color.focus` on `color.page` is 4.52:1 light and 5.02:1 dark (L-4, C-5). `color.focus` on `color.surface` is 4.17:1 light and 4.62:1 dark (C-5). The Toc adds no colour of its own |
 | DS-3 | The style reads only the `--ui-*` variables of the table "Tokens" and of the Link. It holds no raw colour, size or font value. The space on the mobile screen has no path yet: Q-3 |
 | DS-4 | The spec uses the terms Toc, PartNav, Frame, Link, `quiet`, `current`, `scrollspy`, label, slot, focus ring, hover, focus-visible and screen. The terms nav, list and row are proposals. See [Proposed terms](#proposed-terms). It uses no word of the do-not-use list |
 | DS-5 | A Link shows the ring on `:focus-visible` only: `color.focus`, 2 px wide, 2 px outside the edge (L-4, K-2). The ring is an outline, so the rows do not move |
@@ -87,13 +88,18 @@ The style reads only `--ui-*` variables. The Link tokens are in [Link](Link.md).
 
 | Fixture | Props | What it shows |
 |---|---|---|
-| `default` | `label`: "Sections", `items`: 4 entries with `href` "#section-1" to "#section-4" and short labels | 4 rows. No row is `current` |
-| `current` | As `default`. The story writes `aria-current` on the second Link as a fixed value. The value follows Q-1 | The state `current` on one row |
-| `long` | As `default`, with one label of 12 words | A label that wraps to a second line |
+| `default` | `part`: "1", `label`: "On this part", `items`: `{ id: "install", label: "Install" }`, `{ id: "first-steps", label: "First steps" }` | 2 rows. No row is `current` |
+| `long` | `part`: "1", `label`: "All the sections of this part", `items`: 12 entries from `{ id: "long-section-1", label: "Section 1 with a long title that wraps" }` to `long-section-12` | Many rows, with labels that wrap to a second line |
+
+These cases are not fixtures of the core contract. A story or a test sets them.
+
+| Case | Props | Shows |
+|---|---|---|
+| `current` | As `default`. After mount, the story calls `setAttribute` on the `a` element of the second Link to write `aria-current`. `scrollspy` uses the same DOM step. The value follows Q-1 | The state `current` on one row |
 | `narrow` | As `current`, in a frame of 390 px | The mobile screen of S-5: rows of 55 px |
 
 - Show each fixture on the page and on the surface, in the dark mode and the light mode.
-- A story shows `hover` and `focus-visible` with the fixture `current`.
+- A story shows `hover` and `focus-visible` with the case `current`.
 - A test scrolls each section into view and checks that one Link is `current`.
 
 ## Questions to the owner
