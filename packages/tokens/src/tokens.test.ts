@@ -237,10 +237,8 @@ test('T-2a each theme turns on its own mode set, the semantic set and the compon
       .filter(([, state]) => state === 'enabled')
       .map(([name]) => name)
       .sort();
-    const own = theme.id.startsWith('classic')
-      ? ['classic', theme.id.replace(/^classic-print$/, 'print')]
-      : [theme.id];
-    assert.deepEqual(on, ['component', 'semantic', ...own].sort(), theme.id);
+    const own = theme.id.replace(/^classic-print$/, 'print');
+    assert.deepEqual(on, ['component', 'semantic', own].sort(), theme.id);
   }
 });
 

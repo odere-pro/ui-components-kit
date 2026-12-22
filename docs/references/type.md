@@ -40,6 +40,8 @@ The owner liked Source Serif 4 on board R-3. The one-family rule of 2026-12-21 r
 
 The owner liked Geist Mono on board R-3 too. On 2026-12-21 the owner chose Fragment Mono for code, so Geist Mono leaves the library.
 
+The classic theme had the font of the system and JetBrains Mono at first. On 2026-12-22 the owner chose Geist and Fragment Mono for classic too, so both leave the library.
+
 The owner gave no reasons for these verdicts.
 
 The owner did not choose these roles on the spec decision sheet of 2026-12-22:

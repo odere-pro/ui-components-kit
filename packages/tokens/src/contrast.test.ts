@@ -1,6 +1,6 @@
 import { describe, test } from 'vitest';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   ContrastError,
@@ -184,7 +184,7 @@ describe('tokenResolver reads the DTCG and Tokens Studio sets of a mode', () => 
 
 const tokensPath = join(import.meta.dirname, '..', 'tokens.json');
 
-describe.skipIf(!existsSync(tokensPath))('each pair of tokens.json passes', () => {
+describe('each pair of tokens.json passes', () => {
   for (const mode of ['light', 'dark'] as const) {
     test(mode, () => {
       const file = JSON.parse(readFileSync(tokensPath, 'utf8')) as Record<string, unknown>;

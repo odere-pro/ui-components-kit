@@ -18,6 +18,7 @@ Check:
 - Target size: 24 by 24 CSS pixels or more.
 - Motion: the reduced-motion form is there.
 - State changes reach a screen reader.
+- Each state that a user can cause (hover, held, focus, disabled) has a test that reads the result, in the layer that `docs/guides/test-a-component.md` gives. A test that reads only the text of a CSS rule is a `should`.
 
 Rules:
 

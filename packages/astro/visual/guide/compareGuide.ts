@@ -8,9 +8,8 @@ import { drawReference, guideFonts } from './referencePage.ts';
 import type { Specimen } from '../../src/guide/specimens/specimen.ts';
 
 export type Target = Specimen;
-export type Measure = 'shipped' | 'guide-fonts';
 export type Result = Pick<Target, 'id' | 'section' | 'drawnBy' | 'part'> &
-  Omit<Difference, 'images'> & { measure: Measure };
+  Omit<Difference, 'images'>;
 
 const forcedStates = { hover: 'hover', pressed: 'hover:active', focus: 'focus-visible' };
 
@@ -63,15 +62,14 @@ const pagesOf = (context: BrowserContext, guidePath: string) => {
 };
 
 export const compareGuide =
-  (guidePath: string, out: string): BrowserCommand<[Measure, Target[]]> =>
-  async ({ page, context, frame }, measure, targets) => {
+  (guidePath: string, out: string): BrowserCommand<[Target[]]> =>
+  async ({ page, context, frame }, targets) => {
     const { guide, bench, expected } = await pagesOf(context, guidePath);
     await page.bringToFront();
     const story = await frame();
     const hiding = await story.addStyleTag({ content: HIDE_ASIDE });
     const session = await context.newCDPSession(page);
-    const folder = join(out, measure);
-    mkdirSync(folder, { recursive: true });
+    mkdirSync(out, { recursive: true });
     try {
       for (const target of targets) {
         const margin = target.state === 'focus' ? RING : (target.outside ?? 0);
@@ -82,10 +80,10 @@ export const compareGuide =
         const actual = await imageOf(story.locator(target.story), margin).finally(free);
         const { images, ...difference } = await compareImages(bench, drawn, actual);
         const { id, section, drawnBy, part } = target;
-        const result: Result = { id, section, drawnBy, part, measure, ...difference };
-        writeFileSync(join(folder, `${id}.json`), JSON.stringify(result));
+        const result: Result = { id, section, drawnBy, part, ...difference };
+        writeFileSync(join(out, `${id}.json`), JSON.stringify(result));
         if (images !== undefined)
-          writeFileSync(join(folder, `${id}.png`), Buffer.from(images, 'base64'));
+          writeFileSync(join(out, `${id}.png`), Buffer.from(images, 'base64'));
       }
     } finally {
       await hiding.evaluate((style) => {

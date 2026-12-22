@@ -33,6 +33,8 @@ Bottom line: show each task of an agent as a [TaskCard](../../specs/TaskCard.md)
 4. The ReviewPanel shows one InlineDiff for each changed file. The user accepts each change once.
 5. A commit sets `closed`. The ReviewPanel shows its closed text and a screen reader hears it once.
 
+The page `fixtures/astro-app/src/pages/pattern/agent-tasks.astro` is this pattern, and `make pkg fixture` tests it.
+
 ## Do
 
 - Show the state in words. A mark or a wash alone is never the only sign (A-2, C-4, DS-1).

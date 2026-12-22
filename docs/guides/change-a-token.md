@@ -21,7 +21,7 @@ The library has 2 themes. Each theme has the 3 modes below and its own CSS file.
 | Theme | Sets in `tokens.json` | CSS file | Rule |
 |---|---|---|---|
 | default | `semantic`, `light`, `dark`, `print` | `dist/tokens.css` | C-1, C-2, C-4, C-7, C-8 |
-| classic | `semantic`, `classic`, `classic-light`, `classic-dark`, `print` | `dist/classic.css` | C-9, T-1 |
+| classic | `semantic`, `classic-light`, `classic-dark`, `print` | `dist/classic.css` | C-9 |
 
 - If you change a colour role that C-9 lists, edit `classic-light` or `classic-dark` and its row in C-9.
 - If you change a role that C-9 does not list, edit the default set and the same path in `classic-light` and `classic-dark`. A test fails when they differ.

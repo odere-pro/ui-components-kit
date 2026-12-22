@@ -46,7 +46,7 @@ The rules in this table have no exception. Each rule has a proof command.
 |---|---|---|---|---|
 | Scripts are plain `.mjs` modules; the hook and red-line scripts use only the Node standard library, and another check script can import a pinned workspace dev tool | No build step, and no dependency to patch in the scripts that guard the repo | `AGENTS.md` | `node --test scripts/standards-check.test.mjs` | live |
 | Each module has 300 lines or less | Small modules are easy to read and test | `AGENTS.md` | `node --test scripts/standards-check.test.mjs` | live |
-| Each package installs from its packed tarball in an Astro app outside the workspace, the app builds, and each component works in Chromium | A package can pass its own tests and still fail for a user | `fixtures/astro-app/AGENTS.md` | `make pkg fixture` | live |
+| Each package installs from its packed tarball in an Astro app outside the workspace, the app builds, and each component works in Chromium and WebKit | A package can pass its own tests and still fail for a user | `fixtures/astro-app/AGENTS.md` | `make pkg fixture` | live |
 | DS-4: vocabulary | One word has one meaning in a spec, a prop, a token and a Figma file, and an agent fixes only its own lines | `docs/standard/design-standard.md` | `make docs vocab`, `node --test scripts/vocab-edit.test.mjs` | live |
 | Use approved terms in prose: deny words that are lower-case or have 1 capital, and qualified deny words | A common word in another sense is correct prose, so a tool cannot judge it | `docs/standard/vocabulary.md` | `manual review of the change` | manual |
 | Code has no comments or docstrings; facts go to `AGENTS.md` | One place holds the facts, so they do not drift | `AGENTS.md` | `manual review of the change` | manual |
@@ -88,11 +88,12 @@ These external standards and practices come from the plan. Their checks are writ
 
 | Rule | Why | Source | Check | State |
 |---|---|---|---|---|
-| WCAG 2.2 AA: each component meets level AA | All users can use each component | `docs/design-system.md` | `axe test in each story` | planned, phase 4 |
+| WCAG 2.2 AA: each component meets level AA | All users can use each component | `docs/design-system.md` | `make test affected` runs axe on each story, in light and dark | live |
 | WAI-ARIA Authoring Practices: each widget follows the pattern of its role | Keyboard and screen reader users get the expected behaviour | `docs/design-system.md` | `ds-a11y-reviewer` agent | planned, phase 4 |
 | DTCG token format: `tokens.json` stays in the DTCG and Tokens Studio multi-set form that Figma tools import | A design tool and the build read the same file | `docs/design-system.md` | `make token figma` | live |
 | Semver with Changesets: each package change has a changeset and a version | A user knows the size of each change before an update | `docs/design-system.md` | `changeset status` | planned, phase 5 |
-| Coverage target: 90 percent or more in `core` and `tokens` | Behaviours and the token build stay tested | `docs/design-system.md` | `vitest coverage threshold` | planned, phase 3 |
-| Size budget: the JS and CSS size of each package stays in budget | A user ships less code | `docs/design-system.md` | `size-limit` | planned, phase 4 |
+| Coverage target: 90 percent or more in `core` and `tokens` | Behaviours and the token build stay tested | `docs/design-system.md` | `make test affected` | live |
+| Size budget: the JS and CSS size of each package stays in budget | A user ships less code | `docs/design-system.md` | `make pkg size` | live |
 | Visual regression: each story matches its committed screenshot in light and dark mode | A change of the look needs a review of the image | `docs/adr/0006-self-hosted-visual-regression.md` | `make test visual` | live |
-| Test layers: static, unit, component, visual, parity, pack and budget each prove one thing | A fault shows in the cheapest layer | `docs/design-system.md` | `make check` | planned, phase 1 |
+| Test layers: each test is in the cheapest layer that can see its fault | A fault shows early, and in 1 place | `docs/guides/test-a-component.md` | `make test faults`, `node --test scripts/faults.test.mjs` | live |
+| A test is seen to fail before the change is done | A test that cannot fail proves nothing | `docs/guides/test-a-component.md` | `manual review of the change` | manual |

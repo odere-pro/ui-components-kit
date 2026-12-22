@@ -218,7 +218,7 @@ Print is ink on white paper. The seal is the one colour that stays. Print has no
 
 ## Classic theme (C-9)
 
-Classic is the second theme of the library. It changes the colour roles of this table and the fonts (T-1). A role that this table does not list keeps its value of the default theme: the mesh spot, the chart context and the 4 washes. In print, classic uses C-8.
+Classic is the second theme of the library. It changes the colour roles of this table only. Its fonts are those of T-1. A role that this table does not list keeps its value of the default theme: the mesh spot, the chart context and the 4 washes. In print, classic uses C-8.
 
 | Role | Light | Dark |
 |---|---|---|

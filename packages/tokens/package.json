@@ -41,12 +41,13 @@
   "scripts": {
     "build": "node build.mjs && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --coverage",
     "lint": "eslint src",
     "pack-check": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./tokens.css ./classic.css"
   },
   "devDependencies": {
     "@tokens-studio/sd-transforms": "catalog:",
+    "@vitest/coverage-v8": "5.1.2",
     "style-dictionary": "catalog:",
     "vitest": "catalog:"
   }

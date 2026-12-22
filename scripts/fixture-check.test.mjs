@@ -5,7 +5,13 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { changedFiles, importedNames, touchesPackages, verifyApp } from './fixture-check.mjs';
+import {
+  browsersOf,
+  changedFiles,
+  importedNames,
+  touchesPackages,
+  verifyApp,
+} from './fixture-check.mjs';
 import { clearGitEnv } from './git-env.mjs';
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'fixture-check.mjs');
@@ -78,6 +84,21 @@ test('R5-1 importedNames reads default, mixed, side-effect and re-export forms, 
     '@odere-pro/w': [],
     '@odere-pro/css': [],
   });
+});
+
+test('the browser tests run in Chromium, and in each browser of FIXTURE_BROWSERS', () => {
+  assert.deepEqual(browsersOf(undefined), ['chromium']);
+  assert.deepEqual(browsersOf(''), ['chromium']);
+  assert.deepEqual(browsersOf('chromium, webkit,webkit'), ['chromium', 'webkit']);
+  assert.throws(() => browsersOf('chromium,netscape'), /no browser "netscape"/);
+  assert.throws(() => browsersOf('webkit,'), /no browser ""/);
+});
+
+test('an unknown browser in FIXTURE_BROWSERS exits 2 before the build', () => {
+  const env = { ...process.env, FIXTURE_BROWSERS: 'netscape' };
+  const result = spawnSync(process.execPath, [SCRIPT], { encoding: 'utf8', env });
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /FIXTURE_BROWSERS: no browser "netscape", use chromium or webkit/);
 });
 
 test('R5-1 a missing name in a mixed import fails the check', () => {

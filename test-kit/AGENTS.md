@@ -22,11 +22,23 @@ The 3 libraries must prove the same look and behaviour, so they use the same che
 | `src/motion.ts` | A rule inside a media block, and the play time of the animations of an element |
 | `src/nav-page.ts` | A page of parts and sections for the Toc, the PartNav and the ProgressBar stories, with its scroll steps and link checks |
 | `src/wait.ts` | `nextFrame` waits for 1 animation frame. `settled` waits until the animations of an element end |
+| `src/<name>.test.ts` | The test of each helper file, with a case that passes and a case that must fail |
+| `src/testing/page.ts` | The page of a test: `clearPage`, `addStyle` and `addHtml`. Only the tests use it |
+| `vitest.config.ts` | Runs the tests in Chromium |
 
 A library adds `"@odere-pro/test-kit": "workspace:*"` to its `devDependencies`. A story imports a file by its name, such as `@odere-pro/test-kit/colour.ts`.
 
+## Tests
+
+Run `pnpm --filter @odere-pro/test-kit run test`. It needs the Chromium of the Astro package: see [`packages/astro/AGENTS.md`](../packages/astro/AGENTS.md).
+
+- The tests run in a real browser. The helpers read boxes, scroll positions, media blocks, animations and the focus. A simulated page has no layout, so a test there checks only its own fake values.
+- A helper that always passes hides a defect in each library. So each check, such as `reflowsAt` or `focusRing`, has a test for each fault that it must find.
+- A test never waits for a time. It holds a frame, or it ends a long animation itself.
+
 ## Rules
 
+- [docs/guides/test-a-component.md](../docs/guides/test-a-component.md) tells which layer a test goes to, and how to prove it.
 - The layer is between `core` and the libraries. The boundaries rule of `eslint.config.mjs` holds the order. A helper never imports a library.
 - Only stories and tests import this package. Shipped code never does.
 - A helper waits for a cause: a frame, an event or the end of an animation. It never waits for a time.

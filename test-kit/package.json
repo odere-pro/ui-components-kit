@@ -13,6 +13,8 @@
     "lint": "eslint src"
   },
   "devDependencies": {
+    "@vitest/browser-playwright": "catalog:",
+    "playwright": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

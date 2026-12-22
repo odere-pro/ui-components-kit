@@ -19,6 +19,8 @@ Spec: specs/<name>.md
 | astro | packages/astro/src/components/<Name>/<Name>.astro |
 
 Stories: <count>, 1 for each fixture and each variant
+Tests: <layer, and the fault that the test finds, for each>
+Pattern page: <the page in fixtures/astro-app/src/pages/pattern/, or "in no pattern">
 Checks: <command and exit code for each>
 Reviews: <agent and verdict for each>
 Open: <each open question, or "none">

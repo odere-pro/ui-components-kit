@@ -16,22 +16,15 @@ The owner chose one design guide as the reference of the look. The test asks one
 
 ### Compare
 
+The guide stories show the classic theme, as an app gets it.
+
 1. Get the HTML page of the guide. It is not in the repo.
 2. Run `make test guide GUIDE=<path>`. For 1 section, add its name, such as `SECTION=colour`.
-3. Read the summary in the output. It has 1 line for each measurement.
+3. Read the summary in the output.
 4. Read the table in `out/<section>/report.md`. Without `SECTION`, the folder is `out/all`.
-5. Look at the images in `out/<section>/<measurement>/`. Each image holds the guide, the story and the different pixels, from left to right.
+5. Look at the images in `out/<section>/`. Each image holds the guide, the story and the different pixels, from left to right.
 
 The command stops with exit 1 if a pixel differs or if a specimen was not measured. Do not add a tolerance, a mask or a waiver. A difference stays in the report until the library or the guide changes.
-
-### Measurements
-
-| Name          | What it draws                                                                                           |
-| ------------- | ------------------------------------------------------------------------------------------------------- |
-| `shipped`     | The classic theme, as an app gets it                                                                    |
-| `guide-fonts` | The classic theme with the fonts and the button weight of the default theme. The guide uses these fonts |
-
-The second measurement shows the differences that stay when the fonts are the same.
 
 ### What it counts
 
@@ -62,12 +55,11 @@ The second measurement shows the differences that stay when the fonts are the sa
 | ------------------ | ---------------------------------------------------------------------------------------------- |
 | `run.ts`           | Puts the guide in the container, runs Vitest in it and copies the results out                  |
 | `vitest.config.ts` | The project `guide`: only the stories with the tag `guide`                                     |
-| `setup.ts`         | Measures the specimens of a story after its test, 2 times                                      |
-| `guideFonts.ts`    | The style of the measurement `guide-fonts`                                                     |
+| `setup.ts`         | Measures the specimens of a story after its test                                               |
 | `referencePage.ts` | Draws the page of the guide: fills its template, adds the fonts and removes its click handlers |
 | `specimenImage.ts` | Takes the image of 1 specimen                                                                  |
 | `compareGuide.ts`  | The browser command: takes the 2 images of each specimen and writes the result                 |
 | `compareImages.ts` | Counts the different pixels and draws the image with the 3 parts                               |
 | `report.ts`        | The summary and the table                                                                      |
-| `pages.test.ts`    | Proves in Chromium that the images are counted right and that the guide page is filled          |
+| `pages.test.ts`    | Proves in Chromium that the images are counted right and that the guide page is filled         |
 | `out/`             | The results. Git ignores it                                                                    |

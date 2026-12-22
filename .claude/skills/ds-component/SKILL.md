@@ -13,7 +13,7 @@ Bottom line: the spec is the source. Write or read the spec first, then the styl
 2. Write the style as 1 CSS file in `packages/css`, with the class `.ui-<name>`. Use only `--ui-*` variables. Then run `node scripts/design-check.mjs <style file>`, and fix each finding with the skill `ds-design-drift`.
 3. Write the contract in `packages/core`: the prop types and the named fixtures.
 4. Write the component in the library folder: `components/<Name>/<Name>.astro` (later `.svelte` and `.tsx`).
-5. Write 1 story for each fixture and each variant in `<Name>.stories.ts`. Static Storybook builds have no live controls.
+5. Write 1 story for each fixture and each variant in `<Name>.stories.ts`. Static Storybook builds have no live controls. For the other tests, use the skill `ds-test`: it picks the layer. If the component is part of a pattern in `docs/patterns/`, put it on the test page of that pattern.
 6. Run `pnpm --filter @odere-pro/astro run test`. The story tests run in the light and the dark mode with the axe check.
 7. Run the skill `ds-verify` for the rest of the checks.
 8. Ask the agents `ds-a11y-reviewer` and `ds-design-reviewer` for a review. After a change in 1 library, ask `ds-parity-checker`.

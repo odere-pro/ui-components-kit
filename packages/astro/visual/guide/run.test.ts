@@ -7,18 +7,17 @@ import { inSection } from '../../src/guide/specimens/specimen.ts';
 import { runGuide } from './run.ts';
 
 const FAKE_DOCKER = `#!/usr/bin/env node
-const { appendFileSync, mkdirSync, readFileSync, writeFileSync } = require('node:fs');
+const { appendFileSync, readFileSync, writeFileSync } = require('node:fs');
 const { join } = require('node:path');
 const [command, ...args] = process.argv.slice(2);
 appendFileSync(process.env.FAKE_LOG, command + ' ' + args.join(' ') + '\\n');
 if (command === 'build') readFileSync(0);
 if (command === 'start') process.exit(Number(process.env.FAKE_STATUS));
 if (command === 'cp' && args[0].endsWith('/out/.'))
-  for (const measure of ['shipped', 'guide-fonts']) {
-    mkdirSync(join(args[1], measure), { recursive: true });
-    const result = { pixels: Number(process.env.FAKE_PIXELS), strongest: 1, guide: [1, 1], story: [1, 1] };
-    writeFileSync(join(args[1], measure, 'a.json'), JSON.stringify(result));
-  }
+  writeFileSync(
+    join(args[1], 'a.json'),
+    JSON.stringify({ pixels: Number(process.env.FAKE_PIXELS), strongest: 1, guide: [1, 1], story: [1, 1] }),
+  );
 `;
 
 const clean = Object.fromEntries(
@@ -71,7 +70,7 @@ describe('the comparison with the guide', () => {
   it('GC-1 passes only when no pixel differs', () => {
     expect(start({ pixels: 0 })).toBe(0);
     expect(start({ pixels: 1 })).toBe(1);
-    expect(lines.join('\n')).toContain('shipped: 0 specimens match, 1 differ');
+    expect(lines.join('\n')).toContain('0 specimens match, 1 differ');
     expect(readFileSync(join(dir, 'out/report.md'), 'utf8')).toContain('| a | token | text | 1 |');
   });
 

@@ -20,6 +20,7 @@ const CHANGE =
   /^(?:packages|fixtures)\/|^scripts\/fixture-check\.mjs$|^pnpm-(?:lock|workspace)\.yaml$/;
 const MODULE =
   /(?:^|[\s;])(import|export)\s+(type\s+)?([^;'"]*?)\s*from\s+['"](@odere-pro\/[\w.-]+)(\/[^'"]*)?['"]|(?:^|[\s;])import\s+['"](@odere-pro\/[\w.-]+)(?:\/[^'"]*)?['"]/g;
+const BROWSERS = ['chromium', 'webkit'];
 const SKIP = new Set(['node_modules', 'dist', '.astro', 'tarballs']);
 
 function clauseNames(kind, clause) {
@@ -46,6 +47,14 @@ export function importedNames(source) {
     names.set(name, set);
   }
   return names;
+}
+
+export function browsersOf(value) {
+  const names = (value || BROWSERS[0]).split(',').map((name) => name.trim());
+  const unknown = names.filter((name) => !BROWSERS.includes(name));
+  if (unknown.length > 0)
+    throw new Error(`no browser "${unknown.join(', ')}", use ${BROWSERS.join(' or ')}`);
+  return [...new Set(names)];
 }
 
 export const touchesPackages = (files) => files.some((file) => CHANGE.test(file));
@@ -127,11 +136,11 @@ export function changedFiles(root, base) {
   }
 }
 
-const run = (command, args, cwd) =>
+const run = (command, args, cwd, env = {}) =>
   execFileSync(command, args, {
     cwd,
     stdio: 'inherit',
-    env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' },
+    env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', ...env },
   });
 
 function workspacePackages(root) {
@@ -167,7 +176,14 @@ function packInto(root, app) {
   return problems;
 }
 
-async function fullCheck(root, keep) {
+function testIn(browser, app) {
+  const system = browser === 'webkit' && process.env.CI ? ['--with-deps'] : [];
+  run('pnpm', ['exec', 'playwright', 'install', ...system, '--only-shell', browser], app);
+  console.log(`fixture-check: the browser tests in ${browser}`);
+  run('pnpm', ['run', 'test'], app, { FIXTURE_BROWSER: browser });
+}
+
+async function fullCheck(root, keep, browsers) {
   const work = mkdtempSync(join(tmpdir(), 'fixture-check-'));
   const app = join(work, 'app');
   try {
@@ -187,10 +203,7 @@ async function fullCheck(root, keep) {
       if (!existsSync(join(app, 'dist', 'index.html')))
         problems.push('the fixture build wrote no dist/index.html');
     }
-    if (problems.length === 0) {
-      run('pnpm', ['exec', 'playwright', 'install', '--only-shell', 'chromium'], app);
-      run('pnpm', ['run', 'test'], app);
-    }
+    if (problems.length === 0) for (const browser of browsers) testIn(browser, app);
     return problems;
   } finally {
     if (keep) console.log(`fixture-check: kept ${work}`);
@@ -214,6 +227,13 @@ async function main(args) {
     }
     return report(await verifyApp(args[verify + 1]), 'the export check');
   }
+  let browsers;
+  try {
+    browsers = browsersOf(process.env.FIXTURE_BROWSERS);
+  } catch (error) {
+    console.error(`fixture-check: FIXTURE_BROWSERS: ${error.message}`);
+    return 2;
+  }
   if (args.includes('--if-changed')) {
     const files = changedFiles(root, process.env.TURBO_SCM_BASE || 'origin/main');
     if (files !== null && !touchesPackages(files)) {
@@ -222,8 +242,8 @@ async function main(args) {
     }
   }
   return report(
-    await fullCheck(root, args.includes('--keep')),
-    'pack, install, type check, build and browser test',
+    await fullCheck(root, args.includes('--keep'), browsers),
+    `pack, install, type check, build and browser test in ${browsers.join(' and ')}`,
   );
 }
 

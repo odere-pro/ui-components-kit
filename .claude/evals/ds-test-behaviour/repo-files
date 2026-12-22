@@ -1,0 +1,7 @@
+docs/guides/test-a-component.md
+docs/patterns/README.md
+fixtures/astro-app/AGENTS.md
+fixtures/astro-app/test/site.mjs
+fixtures/astro-app/src/pages/media.astro
+packages/astro/AGENTS.md
+packages/css/styles/components/button.css

@@ -1,15 +1,13 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Specimen } from '../../src/guide/specimens/specimen.ts';
-import type { Measure, Result } from './compareGuide.ts';
-
-export const measures: readonly Measure[] = ['shipped', 'guide-fonts'];
+import type { Result } from './compareGuide.ts';
 
 type Row = { specimen: Specimen; result: Result | undefined };
 
-const rowsOf = (out: string, specimens: readonly Specimen[], measure: Measure): Row[] =>
+const rowsOf = (out: string, specimens: readonly Specimen[]): Row[] =>
   specimens.map((specimen) => {
-    const path = join(out, measure, `${specimen.id}.json`);
+    const path = join(out, `${specimen.id}.json`);
     const result = existsSync(path)
       ? (JSON.parse(readFileSync(path, 'utf8')) as Result)
       : undefined;
@@ -46,33 +44,28 @@ const line = ({ specimen: { id, drawnBy, part }, result }: Row) => {
 };
 
 export const reportOf = (out: string, specimens: readonly Specimen[]) => {
-  const all = measures.map((measure) => {
-    const rows = rowsOf(out, specimens, measure);
-    const sum = summaryOf(rows);
-    const count = [
-      `${String(sum.match)} specimens match`,
-      `${String(sum.differ)} differ (${String(sum.missing)} of them are not in the library)`,
-      `${String(sum.pixels)} pixels differ in the specimens`,
-      `${String(sum.sectionPixels)} pixels differ in the sections`,
-      `${String(sum.notMeasured)} not measured`,
-    ].join(', ');
-    return {
-      line: `${measure}: ${count}.`,
-      same: rows.length > 0 && rows.every(({ result }) => result?.pixels === 0),
-      markdown: [
-        `## ${measure}`,
-        `${count}.`,
-        [
-          '| Specimen | Drawn by | Part | Different pixels | Strongest step of 255 | Guide size | Story size |',
-          '|---|---|---|---|---|---|---|',
-          ...rows.map(line),
-        ].join('\n'),
-      ].join('\n\n'),
-    };
-  });
+  const rows = rowsOf(out, specimens);
+  const sum = summaryOf(rows);
+  const count = [
+    `${String(sum.match)} specimens match`,
+    `${String(sum.differ)} differ (${String(sum.missing)} of them are not in the library)`,
+    `${String(sum.pixels)} pixels differ in the specimens`,
+    `${String(sum.sectionPixels)} pixels differ in the sections`,
+    `${String(sum.notMeasured)} not measured`,
+  ].join(', ');
   return {
-    same: all.every(({ same }) => same),
-    markdown: `# Comparison with the guide\n\n${all.map(({ markdown }) => markdown).join('\n\n')}\n`,
-    lines: all.map((measure) => measure.line),
+    same: rows.length > 0 && rows.every(({ result }) => result?.pixels === 0),
+    summary: `${count}.`,
+    markdown: [
+      '# Comparison with the guide',
+      `${count}.`,
+      [
+        '| Specimen | Drawn by | Part | Different pixels | Strongest step of 255 | Guide size | Story size |',
+        '|---|---|---|---|---|---|---|',
+        ...rows.map(line),
+      ].join('\n'),
+    ]
+      .join('\n\n')
+      .concat('\n'),
   };
 };

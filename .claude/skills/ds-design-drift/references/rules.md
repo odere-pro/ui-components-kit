@@ -95,7 +95,7 @@ An error shows the error icon and the word, never a coloured row
 
 Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. Labels use Geist, not a monospace.
 
-- The classic theme (C-9) changes the fonts. All text: `system-ui`, `-apple-system`, `Segoe UI`, `Roboto`, `sans-serif`. Code: `JetBrains Mono`, `ui-monospace`, `SF Mono`, `Menlo`, `Consolas`, `monospace`. JetBrains Mono uses `OFL-1.1`. The classic Button uses weight 500, because a static system font has no weight 450.
+- The classic theme (C-9) uses the same fonts, roles and weights.
 
 ## T-2: Roles
 
@@ -419,7 +419,7 @@ Print is ink on white paper. The seal is the one colour that stays. Print has no
 
 ## C-9: Classic theme
 
-Classic is the second theme of the library. It changes the colour roles of this table and the fonts (T-1). A role that this table does not list keeps its value of the default theme: the mesh spot, the chart context and the 4 washes. In print, classic uses C-8.
+Classic is the second theme of the library. It changes the colour roles of this table only. Its fonts are those of T-1. A role that this table does not list keeps its value of the default theme: the mesh spot, the chart context and the 4 washes. In print, classic uses C-8.
 
 | Role | Light | Dark |
 |---|---|---|

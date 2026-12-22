@@ -31,6 +31,7 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0017](0017-design-docs-follow-the-guide.md) | Keep the design rules in the order of the guide | Accepted |
 | [0018](0018-print-mode.md) | Make print a third mode with its own values (option B) | Accepted |
 | [0019](0019-make-groups-and-commands.md) | Call each make target as a group and a command | Accepted |
+| [0020](0020-test-layers-and-known-faults.md) | Test in 7 layers, and prove the tests with known faults | Accepted |
 
 ## Rules for a record
 
