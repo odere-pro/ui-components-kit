@@ -20,7 +20,7 @@ describe('W23-1 FilterBar renders a hidden group of chips and a live region', ()
     const { root } = await render(fixtures.default);
     expect(root).toMatch(/\sdata-ui-filter-bar[\s=>]/);
     expect(root).toContain('data-table="orders"');
-    expect(root).toContain('data-count="{shown} of {total} orders"');
+    expect(root).toContain('data-count="{shown} of {total} rows in {caption}"');
     expect(root).toMatch(/\shidden[\s=>]/);
   });
 

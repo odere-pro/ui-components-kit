@@ -16,10 +16,10 @@ Bottom line: an app screen has the navigation in 3 columns and the content in 10
 | Page title | The Display role of [type.md](type.md): Geist 300 at 110 px, once on the screen |
 | Behind the title | An ink mesh with grain. It fades into the page, with no hard boundary |
 | Lead | Geist 300 at 26 px in the muted colour, 672 px wide or less |
-| Figures | One line of figures in Geist 300 at 42 px, between 2 lines in the line colour. One seal mark on the figure to act on |
+| `StatTiles` | One line of figures in Geist 300 at 42 px, between 2 lines in the line colour. The figures have no seal mark. The figures stay in one row while each tile keeps its least width of 144 px (`space.9`). On a narrower screen, they take 2 even columns |
 | Rows | 55 px. 34 px for compact rows, such as a row of `ProgressLog` |
 | Chat and change | 2 equal columns. The chat steers, and the change shows the work: a document, a diff or a result |
-| Composer | Under the chat. The agent glow of [agent-parts.md](agent-parts.md) shows around it while an agent works |
+| Composer | Under the chat. The agent aura of [agent-parts.md](agent-parts.md) shows around it while an agent works |
 
 ## The mesh (S-2)
 

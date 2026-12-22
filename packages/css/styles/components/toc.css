@@ -1,0 +1,22 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-toc > ul {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-toc > ul > li {
+    min-block-size: var(--ui-size-row-compact);
+    align-content: center;
+  }
+
+  @media (pointer: coarse) {
+    .ui-toc > ul > li {
+      min-block-size: var(--ui-height-large);
+    }
+  }
+}

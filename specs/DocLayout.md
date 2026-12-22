@@ -48,8 +48,10 @@ Bottom line: a DocLayout is the frame of one document page: a Frame with a kicke
 | `kicker` | `string` | No value | The text of the Kicker above the title. With no value, no Kicker renders |
 | `leftLabel` | `string`, required | None | The name of the left slot. The DocLayout passes it to the Frame |
 | `rightLabel` | `string`, required | None | The name of the right slot. The DocLayout passes it to the Frame |
+| `skipLabel` | `string` | No value | The text of the skip link. The DocLayout passes it to the Frame. Owner answer to Frame Q-4: option A |
 
 - The prop names are the names of the core contract.
+- Core refuses an empty `title`, `leftLabel`, `rightLabel` and `skipLabel` (`docLayoutProblems`).
 - The import source has no prop for the skip link of Q-4 in the [Frame](Frame.md). If the owner chooses option A there, the DocLayout passes `skipLabel` to the Frame.
 
 ## States
@@ -73,10 +75,20 @@ The style reads only `--ui-*` variables. The tokens of the columns are in [Frame
 | `space.5` | `--ui-space-5` | 21 px | L-1: a heading above its text | The gap from the title to the first text. When the first text is a Lead, Lead Q-1 says which element sets it |
 | `space.9` or `space.7` | `--ui-space-9` or `--ui-space-7` | 144 px or 55 px | No rule: Q-3. 55 px is the page margin (L-1) | The space above the title. It depends on Q-3 |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | The title and the text |
-| No path: Q-2 | None | No rule | T-2, S-5 | The size of the title on the mobile screen |
+| `type.h2.*` | `--ui-type-h2-*` | 42 px, line height 48 px | T-2: H2, S-5 | The size of the title on the top bar step of the Frame. Q-2 option B |
 
 - The title uses greyscale smoothing (T-2).
 - The DocLayout never uses `color.seal` (C-3). It has no motion token and no transition.
+
+### Values of the answers
+
+The owner took the recommended option of each question on 2026-12-22. This table gives the value that each answer sets.
+
+| Question | Value |
+|---|---|
+| Q-2 | Option B: the title takes the H2 size, 42 px, on the top bar step of the Frame (Frame Q-2: a Frame narrower than 880 px) |
+| Q-3 | Option B: 55 px, the padding of the main slot of the Frame. The DocLayout adds no space above the title. On the top bar step the main slot has 21 px (Frame Q-11) |
+| Part Q-8 | Option A: the page sets `level` 2 on each Part and `level` 3 on each Section in the slot |
 
 ## Design rules
 
@@ -84,7 +96,7 @@ The style reads only `--ui-*` variables. The tokens of the columns are in [Frame
 |---|---|
 | DS-1 | The native `article` and `h1` elements. The page has one `h1`. A Part title is an `h2` and a Section title is an `h3` (Q-1), so the headings go down from the `h1` with no gap (T-3, WCAG 1.3.1). Part Q-8 asks how the level reaches them. The landmarks come from the [Frame](Frame.md). No ARIA role. A line of text has 672 px or less. The title and each heading wrap a long word (`overflow-wrap: anywhere`), so the page reflows at 320 CSS px (WCAG 1.4.10) |
 | DS-2 | `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, on `color.surface` 16.29:1 light and 15.12:1 dark (C-5). The title is large text, so it passes 3:1 as well. The DocLayout adds no other text colour |
-| DS-3 | The style reads only the variables of the section "Tokens" and those of the Frame. It holds no raw colour, size or font value. The size on the mobile screen waits for its path: Q-2 |
+| DS-3 | The style reads only the variables of the section "Tokens" and those of the Frame. It holds no raw colour, size or font value. The size on the top bar step reads `type.h2.*` (Q-2 option B) |
 | DS-4 | The spec uses the terms DocLayout, Frame, Part, Section, Kicker, Lead, slot, screen, `leftLabel`, `rightLabel`, `kicker`, `title` and fixture |
 | DS-5 | Not a control. The DocLayout has no focus ring |
 | DS-6 | Not a control. The DocLayout has no target size |
@@ -97,6 +109,7 @@ The style reads only `--ui-*` variables. The tokens of the columns are in [Frame
 | `default` | `title: "A guide"`, `kicker: "Guides"`, `leftLabel: "Guides"`, `rightLabel: "On this page"`, 3 paragraphs in the slot, a short list in each side slot | The Kicker, the title and the 3 columns |
 | `noKicker` | `title: "A guide"`, `leftLabel: "Guides"`, `rightLabel: "On this page"`, no `kicker`, slots as `default` | No Kicker. The title is the first part of the `article` |
 | `long` | `title: "A guide with a long title that must wrap onto more than one line"`, `kicker: "The reference guides of the library"`, `leftLabel: "All the guides of the site"`, `rightLabel: "All the sections on this page"`, slots as `default` | A title and a Kicker that wrap |
+| `skipLink` | As `default`, with `skipLabel: "Skip to the content"` | The skip link of the Frame |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
@@ -104,14 +117,17 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 |---|---|---|
 | `narrow` | As `default`, in a frame of 390 px | The mobile screen: the top bar of 55 px and the title of Q-2 (S-5) |
 | `word` | As `default`, with `title: "Internationalisationconfigurationreference"`, in a frame of 320 px | The title wraps inside the long word. The page has no horizontal scroll (WCAG 1.4.10) |
+| `withParts` | As `default`, with the Part fixture `inDocLayout` and 2 Sections of level 3 in the slot | The headings go down from the `h1` with no gap: `h1`, `h2`, `h3`, `h3` |
 
 - Show each fixture in the dark mode and the light mode.
-- The fixture names `default`, `noKicker` and `long` are the names of the core contract. The cases `narrow` and `word` are new.
+- The fixture names `default`, `noKicker`, `long` and `skipLink` are the names of the core contract. The cases `narrow`, `word` and `withParts` are new.
 
 ## Questions to the owner
 
 | ID | Question | Options |
 |---|---|---|
 | Q-1 | Closed. The title is an `h1`. A Part also has a title that the import source sets as an `h1`. One page then has more than one `h1` | Owner answer, 2026-12-22: option A. The page has one `h1`. In a DocLayout, a Part title is an `h2` of the role H2 (`type.h2.*`), and a Section title is an `h3` of the role H3 (`type.h3.*`) (T-2, T-3, WCAG 1.3.1). A Part alone keeps its `h1` (T-3). [Part](Part.md) Q-8 asks how the level reaches the Part and the Section |
-| Q-2 | S-5 gives 42 px for the page title of an app screen. A document title of 68 px does not fit a phone well. No size lies between 42 and 68 (T-2) | A: the title keeps 68 px (H1). B: the title takes 42 px (H2), as S-5 |
-| Q-3 | No rule gives the space above an H1. L-1 gives 144 px "above the page title", but T-3 and S-1 give the page title to an app screen. L-1 gives 55 px for the page margin. The import source gives a margin of 55 px | A: 144 px (`space.9`) from the top of the main slot to the title. B: 55 px (`space.7`), the page margin of the Frame (L-1) |
+| Q-2 | Closed. S-5 gives 42 px for the page title of an app screen. A document title of 68 px does not fit a phone well. No size lies between 42 and 68 (T-2) | Owner answer, 2026-12-22: option B. The title takes 42 px (H2) on the top bar step of the Frame (S-5) |
+| Q-3 | Closed. No rule gives the space above an H1. L-1 gives 144 px "above the page title", but T-3 and S-1 give the page title to an app screen. L-1 gives 55 px for the page margin. The import source gives a margin of 55 px | Owner answer, 2026-12-22: option B. 55 px, the padding of the main slot of the Frame |
+| Q-4 | Closed. On the top bar step the title takes 42 px (Q-2), the size of a Part title of level 2. The 2 levels then differ by the tag alone | Owner answer, 2026-12-22: option A. Keep the 2 sizes. The other options were: B, the Part title takes H3 (26 px) on that step. C, the title keeps H1 on that step |
+| Q-5 | Closed. No rule gives the gap from the title to the Kicker of the first Part. L-1 gives 21 px for a heading above its text | Owner answer, 2026-12-22: option A. 21 px (`space.5`). The other options were: B, 55 px (`space.7`). C, 89 px (`space.8`) |

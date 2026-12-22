@@ -12,7 +12,7 @@ Bottom line: a Button is a native button with a text label that runs one task on
 
 - A Button runs one task on the page when the user activates it. It is `type="button"`, so it never submits a form.
 - The variant `plain` is a single button, for example the button of a CopyButton. The variant `chip` is one chip of a FilterBar.
-- The prop `seal` turns on the seal look (K-1). One seal button for each page does the most important action. Every other Button is quiet (K-1).
+- The prop `seal` turns on the seal look (K-1). One seal button for each page does the most important action. An open dialog has one more seal button for its main action (C-3). Every other Button is quiet (K-1).
 - Only a `plain` Button takes `seal`, and a seal Button takes no `pressed` value (Q-11, Q-13). The core contract refuses the other cases, and a Button with an empty label.
 - The prop `large` makes the large control of K-1 and L-3.
 - When `pressed` has a value, the Button is a toggle. It writes `aria-pressed="true"` or `aria-pressed="false"`.
@@ -48,7 +48,12 @@ Bottom line: a Button is a native button with a text label that runs one task on
 | `pressed` | `boolean` | No value | Sets `aria-pressed`. Use it only for a toggle |
 | `value` | `string` | No value | Sets `data-value`, for a behaviour that reads the value |
 | `disabled` | `boolean` | No value | Sets the native `disabled` attribute (Q-3) |
+| `describedBy` | `string` | No value | Sets `aria-describedby`: the `id` of each element that describes the Button, with a space between 2 ids. A screen reader reads that text after the name (DS-1) |
+| `current` | `boolean` | No value | Sets `aria-current="true"`: the Button of the item that the user sees now, in a list of buttons. The look does not change: the part that holds the list gives the look. Never with `pressed` and never on a seal Button (BT-6) |
+| `hidden` | `boolean` | No value | Sets the native `hidden` attribute. The Button is not on the page and not in the accessibility tree until the page or a behaviour removes the attribute (BT-6) |
 
+- The import source has no `current` and no `hidden` on its Button. Both write a native attribute, so a part can compose a Button in a list of items.
+- The import source has no `describedBy`. It writes the native attribute `aria-describedby`, so a part that composes a Button can point at its own text.
 - `label`, `variant`, `pressed` and `value` keep their import source names. Each is an approved term or a plain word.
 - The import source has no prop for the seal look. K-1 adds it, with the name `seal` (Q-8).
 - The core contract adds the prop `disabled`, with the native attribute (Q-3). The import source has no prop for it.
@@ -102,10 +107,10 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `<button type="button">`. No ARIA role. `aria-pressed` only for a toggle. Tab, Enter and Space come from the native element. The label is the accessible name. The pressed look is a change of lightness, not of hue. The ink fill against the quiet fill is 15.28:1 light and 13.70:1 dark on the page (C-5). So colour is not its only sign, and `aria-pressed` gives the state to a screen reader. The icon has `aria-hidden="true"`. With `disabled`, the native `disabled` attribute removes the Button from the tab order. A screen reader reads it as unavailable |
+| DS-1 | The native `<button type="button">`. No ARIA role. `aria-pressed` only for a toggle. `aria-describedby` only from `describedBy`. `aria-current="true"` only from `current`, and never with `aria-pressed`: a current item is not a toggle. `hidden` removes the Button from the page and from the tab order: the rule `[hidden]` in `@layer reset` of `packages/css/styles/theme/base.css` sets `display: none !important`, which wins over the `inline-flex` of the Button. The page that uses the Button puts an element with each `id` on the page: the contract cannot see the page, so the story of the part checks the description. Tab, Enter and Space come from the native element. The label is the accessible name. The pressed look is a change of lightness, not of hue. The ink fill against the quiet fill is 15.28:1 light and 13.70:1 dark on the page (C-5). So colour is not its only sign, and `aria-pressed` gives the state to a screen reader. The icon has `aria-hidden="true"`. With `disabled`, the native `disabled` attribute removes the Button from the tab order. A screen reader reads it as unavailable |
 | DS-2 | Test these pairs in each mode: `color.text` on `color.fill.quiet` (C-5: 15.28, 14.04, 13.70 and 12.46 to 1), the label on the seal (`color.on-seal` on `color.seal`: 4.97 and 5.44 to 1), `color.focus` on `color.page` and on `color.surface` (4.52, 4.17, 5.02 and 4.62 to 1). The label on the ink fill is `color.page` on `color.text`: 17.66:1 light and 16.44:1 dark (C-5, Q-9). C-5 has no row for text on ink at 11% and 15% or for the seal at 106% and 94%. The test must compute them. Code computed the light seal at 106% (`#C85200`) with a white label at 4.50:1, at the limit of 4.5:1 |
 | DS-3 | The style uses only the variables of the section "Tokens". The brightness of K-2 and the 40% opacity are raw values in the style, as the owner chose (Q-6) |
-| DS-4 | The spec uses the terms Button, `plain`, `chip`, `pressed`, label, focus ring, CopyButton, FilterBar and `filters`. 1 term is missing: see "Proposed terms" |
+| DS-4 | The spec uses the terms Button, `plain`, `chip`, `pressed`, `current`, `hidden`, label, focus ring, CopyButton, FilterBar and `filters`. 1 term is missing: see "Proposed terms" |
 | DS-5 | On `:focus-visible`, a 2 px outline in `color.focus` with an offset of 2 px (L-4, K-2). Do not remove the outline with no ring in its place |
 | DS-6 | The target size is 34 px high, or 55 px with `large` (L-3). The width is the label plus 13 px on each side, or 21 px with `large`. This meets the 24 by 24 px of WCAG 2.2 criterion 2.5.8. A Button with the native `disabled` attribute keeps the same size, but the user cannot activate it |
 | DS-7 | Reduced motion stops the 150 ms fade of the fill (M-5). The Button has no other motion, because it never shrinks (K-2) |
@@ -124,10 +129,15 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `plainPressed` | `label: "Pin"`, `pressed: true` | A `plain` toggle that is pressed: the ink fill (Q-12) |
 | `disabled` | `label: "Save"`, `disabled: true` | The state `disabled` |
 | `long` | `label: "Save the full text of the note and go back to the list of notes"` | A long label that wraps, at least 34 px high (Q-7) |
+| `described` | `label: "Accept"`, `describedBy: "change-1"` | A Button that a text with the `id` `change-1` describes: `aria-describedby="change-1"` |
+| `current` | `label: "Button.astro"`, `current: true` | The Button of the file that the user sees now: `aria-current="true"` |
+| `hidden` | `label: "Save"`, `hidden: true` | A Button that a behaviour shows later: the native `hidden` attribute |
 
 - The fixture names are the names of the core contract. The fixture `pressed` uses the term `pressed`.
 - The stories add the icon slot to the fixtures `default` and `large`.
 - The tests check the 3 values of `pressed` in each library: `default` writes no `aria-pressed`, `chip` writes `aria-pressed="false"` and `pressed` writes `aria-pressed="true"`.
+- The tests check `describedBy`: `described` writes `aria-describedby="change-1"`, `default` writes no `aria-describedby`, and an empty `describedBy` is a problem.
+- The tests check `current` and `hidden`: `current` writes `aria-current="true"`, `hidden` writes `hidden`, `default` writes neither, and `current` with `pressed` or `seal` is a problem.
 
 ## Questions to the owner
 

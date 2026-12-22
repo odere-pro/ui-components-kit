@@ -1,44 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
+  barLayout,
   bulletLayout,
   firstNumber,
   general,
   parseGoal,
   percent,
   roundHalfEven,
-  stackLayout,
+  withUnit,
 } from './charts.ts';
 
 describe('C-1 charts', () => {
-  it('sums the segments and places the target and the measured value', () => {
-    const layout = stackLayout([1, 3], 4, 3.5);
-    expect(general(layout.total)).toBe('4');
-    expect(layout.target).toBe(4);
-    expect(layout.measured).toBe(3.5);
-    expect(layout.segments.map((s) => s.x)).toEqual(['280.0', '373.2']);
-    expect(layout.segments[1]?.w).toBe('277.5');
-    expect(layout.targetX).toBe('652.7');
-    expect(layout.totalX).toBe('660.7');
-    expect(layout.measuredW).toBe('326.1');
-    expect(layout.measuredTextX).toBe('612.1');
-  });
-
-  it('keeps the bars and the measured value inside the chart when they pass the target', () => {
-    const layout = stackLayout([2, 2, 2], 4, 7);
-    const right = 760 - 70;
-    expect(Number(layout.measuredW) + 280).toBeLessThanOrEqual(right);
-    const last = layout.segments[2];
-    expect(Number(last?.x) + Number(last?.w)).toBeLessThanOrEqual(right);
-  });
-
-  it('gives an empty layout for no steps and a zero target', () => {
-    const layout = stackLayout([], 0, 0);
-    expect(layout.segments).toEqual([]);
-    expect(layout.total).toBe(0);
-    expect(layout.targetX).toBe('280.0');
-    expect(layout.measuredW).toBe('1.0');
-  });
-
   it('reads the percent, the first number of a text and a goal', () => {
     expect(percent(0.9)).toBe('90%');
     expect(percent(firstNumber('0.000 (start)') ?? 1)).toBe('0%');
@@ -70,21 +42,62 @@ describe('C-1 charts', () => {
     expect(general(12.3456789)).toBe('12.3457');
   });
 
-  it('gives each row a track, a value bar and one target mark', () => {
-    const { rows, height } = bulletLayout([
-      { value: 120, target: 200 },
-      { value: 6, target: 4 },
-    ]);
-    expect(rows).toHaveLength(2);
-    expect(rows[0]).toMatchObject({ y: 8, trackW: '410.0', targetX: '608.0', valueW: '196.8' });
-    expect(rows[1]?.y).toBe(42);
-    expect(rows[1]?.valueW).toBe('328.0');
-    expect(height).toBe(76);
+  it('W22-B1 gives one bar for each step and the measured bar, on one scale', () => {
+    const layout = barLayout([0.4, 1.1], 2, 1.6);
+    expect(layout.end).toBe(2.5);
+    expect(layout.width).toBe(165);
+    expect(layout.plot).toBe(100.98);
+    expect(layout.axisY).toBe(100.98);
+    expect(layout.height).toBe(101.98);
+    expect(layout.width / layout.height).toBeCloseTo(1.618, 3);
+    expect(layout.bars.map((bar) => bar.x)).toEqual([10.5, 65.5]);
+    expect(layout.bars[0]).toEqual({ x: 10.5, y: 84.82, width: 34, height: 16.16 });
+    expect(layout.measured.x).toBe(120.5);
+    expect(layout.measured.height).toBe(64.63);
+    expect(layout.targetY).toBe(20.2);
   });
 
-  it('keeps a bar at 1 unit wide or more, also for an empty row', () => {
-    expect(bulletLayout([{ value: 0, target: 1 }]).rows[0]?.valueW).toBe('1.0');
-    expect(bulletLayout([{ value: 0, target: 0 }]).rows[0]?.trackW).toBe('1.0');
-    expect(bulletLayout([])).toEqual({ rows: [], height: 8 });
+  it('W22-B1 keeps a bar of 0 at the least height, and a scale of 1 when each value is 0', () => {
+    const layout = barLayout([0], 0, 0);
+    expect(layout.end).toBe(1);
+    expect(layout.bars[0]?.height).toBe(3);
+    expect(layout.measured.height).toBe(3);
+    expect(layout.targetY).toBe(layout.axisY);
+  });
+
+  it('W22-B1 keeps each bar and the target under the top of the plot', () => {
+    const layout = barLayout([2, 9, 4], 7, 3);
+    for (const bar of [...layout.bars, layout.measured]) {
+      expect(bar.y).toBeGreaterThanOrEqual(layout.axisY - layout.plot);
+    }
+    expect(layout.targetY).toBeGreaterThan(layout.axisY - layout.plot);
+  });
+
+  it('W22-B2 gives each bullet row its own scale, a bar and a target', () => {
+    const layout = bulletLayout([
+      { value: 340, target: 500 },
+      { value: 48, target: 40 },
+    ]);
+    expect(layout.span).toBe(100);
+    expect(layout.height).toBe(34);
+    expect(layout.bar).toEqual({ y: 13, height: 8 });
+    expect(layout.target).toEqual({ y1: 6.5, y2: 27.5 });
+    expect(layout.rows[0]).toEqual({ end: 625, barWidth: 54.4, targetX: 80 });
+    expect(layout.rows[1]).toEqual({ end: 60, barWidth: 80, targetX: 66.67 });
+  });
+
+  it('W22-B2 keeps a bullet bar of 0 at 1 unit, and a scale of 1 for an empty row', () => {
+    expect(bulletLayout([{ value: 0, target: 4 }]).rows[0]?.barWidth).toBe(1);
+    expect(bulletLayout([{ value: 0, target: 0 }]).rows[0]).toEqual({
+      end: 1,
+      barWidth: 1,
+      targetX: 0,
+    });
+    expect(bulletLayout([]).rows).toEqual([]);
+  });
+
+  it('W22-B3 writes a number with its unit in the general format', () => {
+    expect(withUnit(0.3 * 6, 's')).toBe('1.8 s');
+    expect(withUnit(340, 'KB')).toBe('340 KB');
   });
 });

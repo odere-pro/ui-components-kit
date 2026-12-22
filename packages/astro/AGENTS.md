@@ -4,7 +4,7 @@ Bottom line: the Astro library of the design library. It sits on the top layer a
 
 ## Job
 
-Give the Astro components. A page imports `@odere-pro/css/theme.css` once, then each component from `@odere-pro/astro/<Name>.astro`. The Frame imports the theme itself, so a page that uses it needs no theme import. Each component imports its own style from `@odere-pro/css`.
+Give the Astro components. A page imports `@odere-pro/css/theme.css` once, then each component from `@odere-pro/astro/<Name>.astro`. The Frame and the DocLayout import the theme, so a page that uses one needs no theme import. Each component imports its own style from `@odere-pro/css`.
 
 ## Commands
 
@@ -23,13 +23,16 @@ The story tests need Chromium: `pnpm --filter @odere-pro/astro exec playwright i
 
 - Vitest runs 3 projects. `unit` (Node) renders each component with the Astro container API (`astro/container`), through the Vite config of `getViteConfig`. `stories-light` and `stories-dark` (Chromium) run each story, its `play` checks and axe.
 - `.storybook/preview.ts` loads `@odere-pro/css/theme.css`, sets `a11y.test` to `error` and starts in the dark mode (S-4).
+- The toolbar has 2 switches: the mode (light, dark) and the theme (default, classic). For classic, the global `uiTheme` adds `@odere-pro/tokens/classic.css` as a style outside any layer, as an app does (C-9). A story can set `globals: { uiTheme: 'classic' }`: the Button story `Classic` does.
 - `A11Y_MODE=light` or `dark` runs 1 mode. `A11Y_FAULT=1` adds a button with no name, `A11Y_FAULT=dark` adds low contrast in the dark mode only. Each must fail.
 - `src/test/motion.ts` reads a rule inside a media block (`mediaRuleOf`) and the play time of the animations of an element (`playSeconds`). The agent parts use it for reduced motion and the limit of 5 s (WCAG 2.2.2).
+- `src/test/nav-page.ts` builds a page of parts and sections for the Toc and the PartNav stories, scrolls it, removes it and reads the `current` Links, the current line, the hover line and the focus ring.
 - `src/test/computed.ts` reads a token and a computed style in a story. `src/test/StoryIcon.astro` puts an icon in a slot: the slot sanitiser of Storybook drops a plain SVG string.
-- `src/test/StoryText.astro` puts paragraphs in the slot of a layout. `src/test/layout.ts` gives the story text, the gap between 2 boxes and the reflow check at a width. `src/test/SectionPair.astro` renders 2 Sections for the cases of the Section spec. `src/test/StoryList.astro` puts a list in a side slot of the Frame.
+- `src/test/colour.ts` reads a token colour in the mode of an element, puts a colour with alpha on its ground, and computes its contrast. `printOn` sets the print mode on a story, because the story modes are light and dark. A chart story uses it to check each mark (3:1) and each text (4.5:1).
+- `src/test/StoryText.astro` puts paragraphs in the slot of a layout. `src/test/layout.ts` gives the story text, the gap between 2 boxes and the reflow check at a width. `src/test/SectionPair.astro` renders 2 Sections, with a prefix for their ids and a level. `src/test/PartPair.astro` renders 2 Parts for the cases of the Part spec. `src/test/FramedPart.astro` puts a Part in a Frame, and `src/test/DocParts.astro` gives a Part of level 2 with 2 Sections of level 3, and `src/test/DocWithParts.astro` puts it in a DocLayout for the render test. `src/test/StoryList.astro` puts a list in a side slot of the Frame.
 - A play check of a layout sets the width of the story root (`canvasElement`). The Frame is a size container, so its columns follow that width and not the 414 px viewport of the test browser.
 - A play check never follows a link to `#id`: the test page then leaves, and the browser connection closes.
-- A case of a spec that is not a core fixture, such as `empty` or `narrow`, is a story after the fixture stories. If the case needs other markup, such as 2 Sections, its story goes in `<Name>Cases.stories.ts`, with a helper of `src/test/` as its component.
+- A case of a spec that is not a core fixture, such as `empty` or `narrow`, is a story after the fixture stories. If the case needs other markup, such as 2 Sections, its story goes in `<Name>Cases.stories.ts`, with a helper of `src/test/` as its component. A second helper gets its own file, such as `PartFramed.stories.ts` for a Part in a Frame.
 
 ## Files
 
@@ -39,7 +42,7 @@ The story tests need Chromium: `pnpm --filter @odere-pro/astro exec playwright i
 | `tsconfig.json` | The type check of each source file. No output |
 | `tsconfig.build.json` | The build of `src/index.ts` to `dist` |
 | `vitest.config.ts` | The 3 test projects |
-| `.storybook/` | `main.ts` (stories, add-ons, the Astro framework; telemetry is off), `preview.ts`, `modes.ts` and `storybook.lock` (Storybook writes it) |
+| `.storybook/` | `main.ts` (stories, add-ons, the Astro framework; telemetry is off), `preview.ts`, `modes.ts`, `themes.ts` and `storybook.lock` (Storybook writes it) |
 | `src/index.ts`, `src/index.test.ts` | The class name helper and its test |
 | `src/env.d.ts` | The types of Astro files for `tsc` |
 | `src/components/<Name>/` | One component or one layout (Section, Part, Frame, DocLayout): `<Name>.astro`, `<Name>.stories.ts`, `<Name>.test.ts`. A page imports a layout as `@odere-pro/astro/<Name>.astro`, as a component |
@@ -59,13 +62,14 @@ Each batch copies this pattern. Button is the reference: `src/components/Button/
 7. Add the export to the fixture app only if it is part of the contract of the package.
 8. A component with a behaviour renders its part with `hidden` and a `<script>` that binds the core behaviour. The behaviour removes `hidden` and binds each root once, so a story can bind first with a fake writer or a fake mode root.
 9. A story that needs other markup, such as the table of a FilterBar, uses a frame component in `src/test/`, for example `FilterBarTable.astro`. The package does not ship `src/test/`.
+10. Exception: the Toc and the PartNav render no `hidden`. Their `<script>` calls `scrollspy.bindPageScrollspy(window)`, which binds the page once, also with many Tocs on it. Without the script, each Link still works.
 
 A page with a ModeSwitch puts `<script is:inline set:html={mode.prePaint} />` in its `head`, so the stored mode is set before the first paint.
 
 ## Agent parts
 
 - A part with a behaviour of core renders the first markup only. Its `<script>` binds the behaviour, and each story binds it in its `play` (JS-1). The `InlineDiff` binds `diffDecisions`, and `packages/core/AGENTS.md` gives its data attributes.
-- A part whose buttons need `aria-describedby` writes a native `button` with the class `ui-button` and imports `button.css`, because the Button passes no other attribute on. The `InlineDiff` does this for Accept, Reject, Undo and "Accept all".
+- A part whose buttons need `aria-describedby`, `aria-current` or `hidden` uses the Button with the prop `describedBy` (BT-5), `current` or `hidden` (BT-6). The `InlineDiff` still writes native `button.ui-button` elements for Accept, Reject, Undo and "Accept all": `TODO.md` has the item.
 
 ## Rules
 

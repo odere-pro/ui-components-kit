@@ -12,6 +12,8 @@ const texts = {
   rejected: 'Rejected',
   allAccepted: 'All changes accepted',
   undone: 'Undone',
+  removed: 'Removed',
+  added: 'Added',
 };
 
 export const inlineDiffEvents = ['accept', 'reject', 'acceptAll', 'undo'] as const;
@@ -33,6 +35,8 @@ export const inlineDiff = defineContract({
       rejected: string(),
       allAccepted: string(),
       undone: string(),
+      removed: string(),
+      added: string(),
     }),
   },
   fixtures: {

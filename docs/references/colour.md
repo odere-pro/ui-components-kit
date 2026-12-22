@@ -28,6 +28,7 @@ The owner can open each combination in the [palette picker](https://claude.ai/ar
 
 | Specimen | Reason |
 |---|---|
+| A seal mark on a figure of `StatTiles` | The owner chose no seal mark on 2026-12-22. The page keeps its one seal button elsewhere |
 | Light greys from the picker tokens, and neutral greys | The owner disliked them on board R-4. Neutral greys look cool on the warm paper |
 | Dark seals `#E2583D` and `#F15A30` | The owner disliked them on board R-4 |
 | Light seal `#C23B22` | Board R-7: the owner said that it looked like danger and like a different colour from the dark seal |

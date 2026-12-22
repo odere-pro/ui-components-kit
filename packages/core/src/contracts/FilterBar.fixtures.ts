@@ -5,7 +5,7 @@ export const filterBarFixtures = {
   default: {
     table: 'orders',
     label: 'Filter',
-    count: '{shown} of {total} orders',
+    count: '{shown} of {total} rows in {caption}',
     filters: [
       { value: '', label: 'All' },
       { value: 'Pass', label: 'Pass' },
@@ -15,7 +15,7 @@ export const filterBarFixtures = {
   long: {
     table: 'orders-long',
     label: 'Filter the orders of the long week',
-    count: '{shown} of {total} orders in the long week',
+    count: '{shown} of {total} rows in {caption}',
     filters: [
       { value: '', label: 'All the orders' },
       ...Array.from({ length: 8 }, (_, i) => ({

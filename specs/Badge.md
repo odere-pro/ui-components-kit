@@ -49,7 +49,6 @@ The component style reads only these `--ui-*` variables. Each variable is `--ui-
 
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
-| `height.small` | `--ui-height-small` | 21 px | K-3, L-3 | The height of the Badge, with its border |
 | `space.3` | `--ui-space-3` | 8 px | K-3, L-1, L-3 | Padding P at the start and at the end |
 | `border.width` | `--ui-border-width` | 1 px | L-4, K-3 | The border, inside the height. In CSS the padding is `--ui-space-3` minus `--ui-border-width`: 7 px |
 | `space.2` | `--ui-space-2` | 5 px | K-3, L-1, L-3 | The gap from the mark to the label: 1 step in |
@@ -65,7 +64,7 @@ The component style reads only these `--ui-*` variables. Each variable is `--ui-
 | `color.agent.waiting-for-input` | `--ui-color-agent-waiting-for-input` | `#8B835B` | K-3, C-4 | The mark of the tone `warn` |
 | `color.line` | `--ui-color-line` | Light `#D5D4D0`, dark `#333333` | L-4 | The visible border of the Badge. The Badge has no fill (Q-2) |
 
-- The height sets the block size of the Badge: P × φ² = 21 px (K-3, L-3). Padding P is the inline padding.
+- The Badge sets no height. The Small line of 21 px and the 1 px border above and below give 23 px for one line (K-3). Padding P is the inline padding.
 - The label is centred in the Badge (K-3).
 - The border is always there (L-4, K-3). If the Badge has a fill, the border is transparent (L-4).
 - The tone `neutral` has no mark, so its label starts at the padding P.
@@ -76,11 +75,11 @@ The component style reads only these `--ui-*` variables. Each variable is `--ui-
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | The native `span` element holds the Badge, with no role. The word of the label carries the tone, so colour is never the only sign (C-4). The screen reader reads the label only. The mark is an empty `span` with `aria-hidden="true"` (Q-7). The Tab key passes over the Badge |
-| DS-2 | Test each tone in the light mode and in the dark mode. The label on the Badge ground needs 4.5:1, because 13 px is not large text. With no fill, the pairs are `color.text` on `color.page` and on `color.surface`: 17.66, 16.29, 16.44 and 15.12 to 1, and `color.muted` on `color.page` and on `color.surface`: 6.09, 5.62, 5.54 and 5.10 to 1 (C-5). The mark is decoration, as the agent glow, so it has no contrast need (C-6). The word of the label carries the tone and meets the text contrast (C-6). A visible border in `color.line` is decoration, so it has no need (L-4, C-5) |
+| DS-2 | Test each tone in the light mode and in the dark mode. The label on the Badge ground needs 4.5:1, because 13 px is not large text. With no fill, the pairs are `color.text` on `color.page` and on `color.surface`: 17.66, 16.29, 16.44 and 15.12 to 1, and `color.muted` on `color.page` and on `color.surface`: 6.09, 5.62, 5.54 and 5.10 to 1 (C-5). The mark is decoration, as the agent aura, so it has no contrast need (C-6). The word of the label carries the tone and meets the text contrast (C-6). A visible border in `color.line` is decoration, so it has no need (L-4, C-5) |
 | DS-3 | The style uses only the variables of the section "Tokens". The mark reads `space.2` for its size (Q-5) |
 | DS-4 | The spec uses the terms of the vocabulary. The term `mark` is a proposal, and the definition of `label` needs a change. See [Proposed terms](#proposed-terms) |
 | DS-5 | Not a control. The Badge is not in the tab order, so it has no focus ring |
-| DS-6 | Not a control. The Badge has no target size. L-3 lists the Badge in the row of the small control for its sizes only |
+| DS-6 | Not a control. The Badge has no target size. K-3 gives its sizes |
 | DS-7 | The Badge has no transition and no animation, so reduced motion (M-5) has nothing to stop |
 
 ## Fixtures
@@ -92,7 +91,7 @@ The component style reads only these `--ui-*` variables. Each variable is `--ui-
 | `fail` | `{ label: "Fail", tone: "fail" }` | The tone `fail`: the mark in the colour of the state error |
 | `warn` | `{ label: "Review", tone: "warn" }` | The tone `warn`: the mark in the colour of the state waiting for input |
 | `neutral` | `{ label: "Draft", tone: "neutral" }` | The tone `neutral` as a prop: no mark, and the label in muted ink |
-| `long` | `{ label: "Review by a second person before the next release", tone: "warn" }` | A long label that wraps, at least 21 px high (Q-3) |
+| `long` | `{ label: "Review by a second person before the next release", tone: "warn" }` | A long label that wraps, more than 23 px high (Q-3) |
 
 - The fixture names are the names of the core contract, so a story has the same id in each library.
 - The import source writes the labels in capitals. These fixtures write them in sentence case, and the Small role keeps the case of the prop (Q-1).
@@ -104,11 +103,12 @@ The component style reads only these `--ui-*` variables. Each variable is `--ui-
 | SQ-1 | Which colour does each tone give, to the mark and to the text? Does the tone `neutral` show a mark? | Answered B, 2026-12-21: rule K-3. The text is ink. Only the square mark takes the colour of the state: `pass` done, `fail` error, `warn` waiting for input. `neutral` has no mark, and its text is muted ink. This answer also closes the old Q-6 (a mark for `neutral`). See [SQ-1](README.md#questions-to-the-owner) |
 | Q-1 | K-3 gives text of 13 px. T-2 has 2 roles of 13 px, and K-3 does not say which | A: Small, weight 400, letter spacing 0, the case of the prop. B: Label, weight 500, letter spacing 0.08em, uppercase from the style. Answered A, 2026-12-22: the Small role |
 | Q-2 | L-4 gives a fill or a visible border, not both. No rule says which for a Badge | A: the quiet fill of K-1 (`color.fill.quiet`) and a transparent border. Then the muted label of `neutral` is 4.20:1 on the fill on the dark surface (C-5), under the 4.5:1 of DS-2. B: no fill, and a visible border in the line colour of L-4 (`color.line`). Answered B, 2026-12-22: no fill, a 1 px border in `color.line` |
-| Q-3 | K-3 gives a height of 21 px. No rule says what a long label does | A: the label stays on one line, and the Badge grows in width only. At 320 px a long label can then overflow (WCAG 1.4.10). B: the label wraps with the line height of 21 px of T-2, and the Badge grows in height. Answered B, 2026-12-22: the label wraps, and 21 px is the least height |
+| Q-3 | K-3 gives a height of 21 px. No rule says what a long label does | A: the label stays on one line, and the Badge grows in width only. At 320 px a long label can then overflow (WCAG 1.4.10). B: the label wraps with the line height of 21 px of T-2, and the Badge grows in height. Answered B, 2026-12-22: the label wraps, and 21 px is the least height. Q-9 changed the height to 23 px |
 | Q-4 | K-3 gives a square mark. The principle of colour and contrast says that a Badge has an icon and a word | Closed with K-3, 2026-12-21: the 5 × 5 px square mark. The rule gives the value, so no owner answer is needed. The example of the principle goes to the skill `ds-design-rule` |
 | Q-5 | K-3 gives a mark of 5 × 5 px. The token paths of the specs give no path for it | A: `space.2` of L-1, 5 px. B: a separate path that the token package names. Answered A, 2026-12-22: `space.2` |
 | Q-7 | No rule says how the mark is drawn. Each library must make the same markup | A: an empty `span` element with `aria-hidden="true"` in front of the label. B: a pseudo-element of the style only, with no element in the markup. Answered A, 2026-12-22: an empty `span` with `aria-hidden="true"` |
-| Q-8 | The `done` mark (`color.agent.done`, C-4) is 2.85:1 on the light surface, under the 3:1 of DS-2 | Answered (a), 2026-12-22: rule C-6. The state mark of a Badge is decoration, as the agent glow. The word carries the state |
+| Q-8 | The `done` mark (`color.agent.done`, C-4) is 2.85:1 on the light surface, under the 3:1 of DS-2 | Answered (a), 2026-12-22: rule C-6. The state mark of a Badge is decoration, as the agent aura. The word carries the state |
+| Q-9 | K-3 gave a height of 21 px. The Small line of 21 px and the 1 px border give 23 px | A: keep 23 px and change K-3. B: a line height of 19 px inside the border, so the Badge is 21 px. Answered A, 2026-12-22: 23 px, and K-3 has the new height |
 
 ## Proposed terms
 

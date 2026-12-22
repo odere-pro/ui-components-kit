@@ -46,3 +46,43 @@ describe('W21-3 Button: the seal look, the large control and their rules', () =>
     );
   });
 });
+
+describe('BT-5 Button: describedBy points at the text that describes it', () => {
+  it('has the prop describedBy as an optional string, and a described fixture', () => {
+    expect(button.props.describedBy).toEqual({ type: 'string', optional: true });
+    expect(button.fixtures.described).toEqual({ label: 'Accept', describedBy: 'change-1' });
+    expect(fits(button.props, button.fixtures.described)).toEqual([]);
+    expect(buttonProblems(button.fixtures.described)).toEqual([]);
+  });
+
+  it('refuses an empty describedBy, because it points at no element', () => {
+    expect(buttonProblems({ label: 'Accept', describedBy: ' ' })).toEqual([
+      'describedBy: give the id of one element or more',
+    ]);
+  });
+});
+
+describe('BT-6 Button: current marks the item that the user sees, hidden keeps it off the page', () => {
+  it('has the props current and hidden as optional booleans, with a fixture for each', () => {
+    expect(button.props.current).toEqual({ type: 'boolean', optional: true });
+    expect(button.props.hidden).toEqual({ type: 'boolean', optional: true });
+    expect(button.fixtures.current).toEqual({ label: 'Button.astro', current: true });
+    expect(button.fixtures.hidden).toEqual({ label: 'Save', hidden: true });
+    for (const name of ['current', 'hidden'] as const) {
+      expect(fits(button.props, button.fixtures[name])).toEqual([]);
+      expect(buttonProblems(button.fixtures[name])).toEqual([]);
+    }
+  });
+
+  it('refuses current on a seal Button, because the seal Button is never an item in a list', () => {
+    expect(buttonProblems({ label: 'Commit', current: true, seal: true })).toEqual([
+      'current: a current Button is an item in a list, never the seal Button',
+    ]);
+  });
+
+  it('refuses current with a pressed value, because a current item is not a toggle', () => {
+    expect(buttonProblems({ label: 'Pin', current: true, pressed: false })).toEqual([
+      'current: a current Button is not a toggle, so it takes no pressed value',
+    ]);
+  });
+});

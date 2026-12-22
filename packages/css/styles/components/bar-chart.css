@@ -1,0 +1,111 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-bar-chart {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ui-space-4);
+    max-inline-size: 100%;
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-bar-chart > [data-part='plot'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-2);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+
+  .ui-bar-chart svg {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .ui-bar-chart [data-part='axis'] {
+    stroke: var(--ui-color-subtle);
+    stroke-width: var(--ui-border-width);
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ui-bar-chart [data-part='bar'] {
+    fill: var(--ui-color-chart-context);
+  }
+
+  .ui-bar-chart [data-part='measured'] {
+    fill: var(--ui-color-seal);
+  }
+
+  .ui-bar-chart [data-part='target'] {
+    stroke: var(--ui-color-text);
+    stroke-width: var(--ui-border-width);
+    stroke-dasharray: var(--ui-space-2) var(--ui-space-1);
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ui-bar-chart [data-part='numbers'],
+  .ui-bar-chart [data-part='labels'] {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    contain: inline-size;
+    text-align: center;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .ui-bar-chart [data-part='number'],
+  .ui-bar-chart [data-part='label'] {
+    padding-inline: var(--ui-space-2);
+  }
+
+  .ui-bar-chart [data-part='number'] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-bar-chart [data-part='numbers'] {
+    align-items: end;
+  }
+
+  .ui-bar-chart [data-part='labels'] {
+    color: var(--ui-color-muted);
+  }
+
+  .ui-bar-chart > [data-part='data'] {
+    position: absolute;
+    inline-size: var(--ui-border-width);
+    block-size: var(--ui-border-width);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
+  }
+
+  @media (forced-colors: active) {
+    .ui-bar-chart [data-part='bar'] {
+      fill: CanvasText;
+    }
+
+    .ui-bar-chart [data-part='measured'] {
+      fill: Highlight;
+    }
+
+    .ui-bar-chart [data-part='axis'],
+    .ui-bar-chart [data-part='target'] {
+      stroke: CanvasText;
+    }
+  }
+}

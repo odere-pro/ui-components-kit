@@ -1,12 +1,12 @@
 ---
-description: "The agent parts of the library: the agent components, the 4 agent states in words, AI text, the agent glow and the look of each part."
+description: "The agent parts of the library: the agent components, the 4 agent states in words, AI text, the agent aura and the look of each part."
 tags: [design, agentic-ui, components]
 timestamp: 2026-12-21T12:21:30Z
 ---
 
 # Agent parts
 
-Bottom line: an agent always has a label and one of 4 states in words. Its work log stays apart from the conversation, and the user reviews each change once. The agent glow shows only while an agent works.
+Bottom line: an agent always has a label and one of 4 states in words. Its work log stays apart from the conversation, and the user reviews each change once. The agent aura shows only while an agent works.
 
 ## Components (A-1)
 
@@ -19,7 +19,7 @@ Bottom line: an agent always has a label and one of 4 states in words. Its work 
 | `ChangePreview` | Shows the planned change as a diff, with Apply and Discard. Nothing changes before Apply |
 | `ProgressLog` | A closed log under the message, apart from the conversation. Each step is one row of 34 px that opens to show its `ToolCallCard` |
 | `WorkSummary` | One closed line of counts: files read, files changed, commands and the run time. The line opens the `ProgressLog` |
-| `InlineDiff` | Shows the removed and the added lines in their place. Quiet Accept and Reject buttons for each part, and one seal button to accept all. A quiet Undo puts an accepted part back, with no dialog first |
+| `InlineDiff` | Shows the removed and the added lines in their place. Quiet Accept and Reject buttons for each part, and one seal button to accept all. A quiet Undo puts an accepted or a rejected part back, with no dialog first |
 | `ReviewPanel` | One review for each task. After the user accepts a change, no dialog asks again. A commit closes the open review |
 | `TaskCard` | Shows the task, its `AgentState`, its age, its branch and the size of its diff, with a quiet button to open the `ReviewPanel` |
 | `ProvenanceBadge` | Marks each text that an agent wrote: the sparkle icon, "Written by" and the agent name |
@@ -36,20 +36,20 @@ Bottom line: an agent always has a label and one of 4 states in words. Its work 
 - Text that an agent wrote is muted ink, under a `ProvenanceBadge`.
 - The user can see at a glance which words are the user's own.
 
-## Agent glow (A-4)
+## Agent aura (A-4)
 
-The glow shows around the composer only, while an agent works. It stops when the agent stops.
+The aura shows around the composer only, while an agent works. It stops when the agent stops.
 
 | Part | Rule |
 |---|---|
 | Colours | The seal and the working blue `#5A82B3` |
 | Edge | A 1 px line around the composer. The 2 colours make one turn in 8 s, linear. The motion stops after 5 s. The line turns as one layer, so the motion stays smooth |
-| Halo | A blurred band of the 2 colours under the composer. Its opacity goes from 14% to 30% and back in 3 s, ease in and out. It does not turn. It pulses for 5 s, then it stays still at 14% while the agent works |
+| Pulse | A blurred band of the 2 colours under the composer. Its opacity goes from 14% to 30% and back in 3 s, ease in and out. It does not turn. It pulses for 5 s, then it stays still at 14% while the agent works |
 | Start and stop | It fades in and out in 450 ms, `cubic-bezier(.165, .84, .44, 1)` |
 | Text | The line "agent-2 is writing a reply" sits above the composer, with the light band of the working text |
-| Reduced motion | The edge and the halo stand still. The fade and the light band stop |
+| Reduced motion | The edge stands still. The pulse stands still at 14%. The fade and the light band stop |
 
-The glow is decoration. The words of the state carry the state. The glow does not show in print (C-8 of [colour.md](colour.md)).
+The aura is decoration. The words of the state carry the state. The aura does not show in print (C-8 of [colour.md](colour.md)).
 
 ## The look of each part (A-5)
 

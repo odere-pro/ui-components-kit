@@ -22,7 +22,7 @@ const show = (hunk: HTMLElement, decision: Decision | undefined, word: string): 
   const decided = hunk.querySelector<HTMLElement>('[data-ui-decided]');
   const label = hunk.querySelector<HTMLElement>('[data-ui-word]');
   if (pending) pending.hidden = decision !== undefined;
-  if (decided) decided.hidden = decision !== 'accepted';
+  if (decided) decided.hidden = decision === undefined;
   if (label) {
     label.textContent = word;
     label.hidden = decision === undefined;
@@ -32,7 +32,7 @@ const show = (hunk: HTMLElement, decision: Decision | undefined, word: string): 
 const waiting = (hunk: HTMLElement): boolean => hunk.dataset.decision === undefined;
 
 const undoOf = (hunk: HTMLElement): HTMLButtonElement | null =>
-  hunk.dataset.decision === 'accepted' ? buttonOf(hunk, 'undo') : null;
+  waiting(hunk) ? null : buttonOf(hunk, 'undo');
 
 const onKey = (event: KeyboardEvent): void => {
   if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault();

@@ -78,8 +78,10 @@ export const Default = {
     await userEvent.tab();
     await expect(action(canvasElement, 'reject')).toHaveFocus();
     await userEvent.keyboard('{Enter}');
+    await expect(action(canvasElement, 'undo')).toHaveFocus();
+    await expect(action(canvasElement, 'undo')).toBeVisible();
     const hunk = firstOf<HTMLElement>(canvasElement, '[data-ui-hunk]');
-    await expect(hunk).toHaveFocus();
+    hunk.focus();
     await expect(getComputedStyle(hunk).outlineStyle).toBe('solid');
     await expect(getComputedStyle(hunk).outlineColor).toBe(tokenRgb('--ui-color-focus'));
     await waitFor(() => expect(status(canvasElement)).toHaveTextContent('Rejected'));
@@ -91,13 +93,16 @@ export const Decided = {
   play: async ({ canvasElement }: Play) => {
     await bound(canvasElement);
     await expect(action(canvasElement, 'acceptAll')).toBeDisabled();
-    await expect(action(canvasElement, 'undo', 'h2')).not.toBeVisible();
+    await expect(action(canvasElement, 'undo', 'h2')).toBeVisible();
     await expect(firstOf(canvasElement, '[data-id="h2"] [data-ui-word]')).toBeVisible();
     const word = getComputedStyle(firstOf(canvasElement, '[data-ui-word]'));
     await expect(word.color).toBe(tokenRgb('--ui-color-muted'));
     await expect(word.fontSize).toBe('13px');
     await expect(action(canvasElement, 'undo', 'h1')).toHaveAccessibleDescription(
-      'Accepted + import { isOpen } from "./orders";',
+      'Accepted Added import { isOpen } from "./orders";',
+    );
+    await expect(action(canvasElement, 'undo', 'h2')).toHaveAccessibleDescription(
+      'Rejected Removed const limit = 10;',
     );
     await userEvent.tab();
     await expect(action(canvasElement, 'undo', 'h1')).toHaveFocus();
@@ -121,9 +126,13 @@ export const Long = {
     }
     const line = firstOf(canvasElement, 'li[data-change="added"]');
     await expect(line.getBoundingClientRect().height).toBeGreaterThan(26);
-    await userEvent.click(action(canvasElement, 'reject', 'h2'));
-    await expect(action(canvasElement, 'accept', 'h3')).toHaveFocus();
-    await expect(action(canvasElement, 'undo', 'h2')).not.toBeVisible();
+    action(canvasElement, 'reject', 'h2').focus();
+    await userEvent.keyboard('{Enter}');
+    await expect(action(canvasElement, 'undo', 'h2')).toHaveFocus();
+    await expect(action(canvasElement, 'undo', 'h2')).toHaveAccessibleDescription(
+      /^Rejected Removed/,
+    );
+    await expect(action(canvasElement, 'undo', 'h2')).toBeVisible();
     await waitFor(() => expect(status(canvasElement)).toHaveTextContent('Rejected'));
     action(canvasElement, 'acceptAll').focus();
     await userEvent.keyboard(' ');

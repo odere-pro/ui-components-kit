@@ -8,6 +8,7 @@ export const docLayout = defineContract({
     leftLabel: string(),
     rightLabel: string(),
     kicker: optional(string()),
+    skipLabel: optional(string()),
   },
   fixtures: {
     default: {
@@ -23,7 +24,23 @@ export const docLayout = defineContract({
       leftLabel: 'All the guides of the site',
       rightLabel: 'All the sections on this page',
     },
+    skipLink: {
+      title: 'A guide',
+      kicker: 'Guides',
+      leftLabel: 'Guides',
+      rightLabel: 'On this page',
+      skipLabel: 'Skip to the content',
+    },
   },
 });
 
 export type DocLayoutProps = PropsOf<typeof docLayout>;
+
+export const docLayoutProblems = (props: DocLayoutProps): string[] => {
+  const problems: string[] = [];
+  if (props.title.trim() === '') problems.push('title: the title is empty');
+  if (props.leftLabel.trim() === '') problems.push('leftLabel: the left slot has no name');
+  if (props.rightLabel.trim() === '') problems.push('rightLabel: the right slot has no name');
+  if (props.skipLabel?.trim() === '') problems.push('skipLabel: the skip link has no text');
+  return problems;
+};

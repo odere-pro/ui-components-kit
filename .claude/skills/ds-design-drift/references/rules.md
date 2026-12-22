@@ -44,7 +44,7 @@ Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break 
 | A-1 | Components | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | A-2 | Agent states | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | A-3 | AI text | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
-| A-4 | Agent glow | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
+| A-4 | Agent aura | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | A-5 | The look of each part | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | M-1 | Icons | [icons-and-motion.md](../../../../docs/design/icons-and-motion.md) | manual |
 | M-2 | The 65 icon names | [icons-and-motion.md](../../../../docs/design/icons-and-motion.md) | manual |
@@ -63,7 +63,7 @@ Warm greys made of ink diluted in paper. Most of the page stays empty, so the co
 
 ## P-2: One seal
 
-English Red is the one colour. One seal button for each page, and the seal marks the one value that matters
+English Red is the one colour. One seal button for each page, plus one in an open dialog (C-3), and the seal marks the one value that matters
 
 ## P-3: Quiet by default
 
@@ -135,15 +135,15 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 
 | Token | Value (px) | Use |
 |---|---|---|
-| `space-1` | 3 | Hairline gaps, rarely used |
-| `space-2` | 5 | The gap and the radius of a badge, a field to its help text |
-| `space-3` | 8 | The padding of a badge, the gap and the radius of a control, a label to its field |
-| `space-4` | 13 | The padding of a control, the gap inside a card, a large radius |
-| `space-5` | 21 | The padding of a card, the gap of a dialog, the column gutter |
-| `space-6` | 34 | The padding of a dialog, the height of a control |
-| `space-7` | 55 | Between groups, the page margin, the height of a large control |
-| `space-8` | 89 | Between sections |
-| `space-9` | 144 | Above the page title |
+| `space.1` | 3 | Hairline gaps, rarely used |
+| `space.2` | 5 | The gap and the radius of a badge, a field to its help text |
+| `space.3` | 8 | The padding of a badge, the gap and the radius of a control, a label to its field |
+| `space.4` | 13 | The padding of a control, the gap inside a card, a large radius |
+| `space.5` | 21 | The padding of a card, the gap of a dialog, the column gutter |
+| `space.6` | 34 | The padding of a dialog, the height of a control |
+| `space.7` | 55 | Between groups, the page margin, the height of a large control |
+| `space.8` | 89 | Between sections |
+| `space.9` | 144 | Above the page title |
 
 - On a page, a label sits 8 px above its heading, and a heading sits 21 px above its text. In a card or a dialog, K-6 and K-8 of [components.md](../../../../docs/design/components.md) give the space.
 
@@ -162,7 +162,7 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 
 | Component | Height (px) | Padding P (px) | 1 step in (px) | 2 steps in (px) | Radius (px) | Text (px) |
 |---|---|---|---|---|---|---|
-| Small control: badge, tag | 21 | 8 | 5 | | 5 | 13 |
+| Small label, for display only | 21 | 8 | 5 | | 5 | 13 |
 | Control: button, field, select | 34 | 13 | 8 | 5 | 8 | 16 |
 | Large control: touch button, list row | 55 | 21 | 13 | 8 | 13 | 16 |
 | Card, popover | content | 21 | 13 | 8 | 13 | |
@@ -244,7 +244,7 @@ Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, line 14% and su
 
 - The seal is a fill, the focus ring or one mark. The library has no seal text.
 - The underline of a Link is a seal mark (K-11).
-- One seal button for each page, for its most important action. An open dialog can have one more seal button. An empty state uses a quiet button when the page has a seal button. The seal also marks the one value that matters in a chart or a row of figures.
+- One seal button for each page, for its most important action. An open dialog can have one more seal button. An empty state uses a quiet button when the page has a seal button. The seal also marks the one value that matters in a chart.
 - The seal has one hue in both modes: 45° in the Oklch colour space, which measures hue as the eye sees it. Light mode and print use a deeper step, so a white label passes.
 - The error colour `#AB544D` has a hue of 26°. The seal is 19° away from it, so the seal does not look like an error.
 
@@ -330,6 +330,18 @@ Code computed each ratio with the formula of the Web Content Accessibility Guide
 | Dark: series 5 (sand) on surface | `#DDCC77` on `#1F1F1F` | 10.19:1 | non-text 3:1 |
 | Dark: series 6 (rose) on page | `#CC6677` on `#171717` | 4.90:1 | non-text 3:1 |
 | Dark: series 6 (rose) on surface | `#CC6677` on `#1F1F1F` | 4.50:1 | non-text 3:1 |
+| Light: series 1 (indigo) on side | `#332288` on `#ECEBE7` | 10.20:1 | non-text 3:1 |
+| Light: series 2 (cyan) on side | `#4C8FAF` on `#ECEBE7` | 3.01:1 | non-text 3:1 |
+| Light: series 3 (teal) on side | `#2C9686` on `#ECEBE7` | 3.03:1 | non-text 3:1 |
+| Light: series 4 (green) on side | `#117733` on `#ECEBE7` | 4.74:1 | non-text 3:1 |
+| Light: series 5 (sand) on side | `#988730` on `#ECEBE7` | 3.01:1 | non-text 3:1 |
+| Light: series 6 (rose) on side | `#CC6677` on `#ECEBE7` | 3.07:1 | non-text 3:1 |
+| Dark: series 1 (indigo) on side | `#615CC5` on `#111111` | 3.46:1 | non-text 3:1 |
+| Dark: series 2 (cyan) on side | `#88CCEE` on `#111111` | 10.72:1 | non-text 3:1 |
+| Dark: series 3 (teal) on side | `#44AA99` on `#111111` | 6.70:1 | non-text 3:1 |
+| Dark: series 4 (green) on side | `#167A36` on `#111111` | 3.48:1 | non-text 3:1 |
+| Dark: series 5 (sand) on side | `#DDCC77` on `#111111` | 11.67:1 | non-text 3:1 |
+| Dark: series 6 (rose) on side | `#CC6677` on `#111111` | 5.16:1 | non-text 3:1 |
 | Print: text on paper | `#0D0D0D` on `#FFFFFF` | 19.44:1 | text 4.5:1 |
 | Print: muted on paper | `#5C5C5A` on `#FFFFFF` | 6.70:1 | text 4.5:1 |
 | Print: white on seal | `#FFFFFF` on `#BD4D00` | 4.97:1 | text 4.5:1 |
@@ -346,16 +358,16 @@ The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. In pri
 - On the mesh, small text uses the text colour, not the muted colour. The muted lead passes only as large text: 24 px or more.
 - The subtle grey is for the control edge and icons, not for text.
 - The fill of B1 is ink at 7% on its background, so it works on the page and on a card.
-- The agent glow is decoration. It carries no information, so it has no contrast need. The words of the state carry the state.
+- The agent aura is decoration. It carries no information, so it has no contrast need. The words of the state carry the state.
 - The mesh spot is the contrast reference for text on the mesh. No component uses it as a fill.
-- The state mark of a Badge is decoration, as the agent glow. It has no contrast need on its ground. The word of the Badge carries the state and meets the text contrast.
+- The state mark of a Badge is decoration, as the agent aura. It has no contrast need on its ground. The word of the Badge carries the state and meets the text contrast.
 - Text on the quiet fill always has the text colour, not the muted colour. C-4 gives the text on a wash.
 - In dark mode, muted text has 3.92:1 to 4.36:1 on a wash and 4.20:1 on the quiet fill of the surface. Each is under 4.5:1.
 - An icon on the quiet fill is muted, not subtle (K-1, M-1). The subtle grey on the quiet fill has less than 3:1.
 
 ## C-7: Chart series
 
-A chart gives each series one of 6 colours, in the order of this table. Each colour has a light value and a dark value of the same hue. Each value has 3:1 or more on the page and on the surface of its mode (C-5).
+A chart gives each series one of 6 colours, in the order of this table. Each colour has a light value and a dark value of the same hue. Each value has 3:1 or more on the page, the surface and the side of its mode (C-5).
 
 | Series | Name | Light | Dark |
 |---|---|---|---|
@@ -367,12 +379,12 @@ A chart gives each series one of 6 colours, in the order of this table. Each col
 | 6 | rose | `#CC6677` | `#CC6677` |
 
 - A series colour is a mark, not text. The label of its key in the Legend names the series.
-- A series colour is not the seal and not an agent state colour (C-3, C-4).
+- A series colour is not the seal and not an agent state colour (C-3, C-4). A series can be near the hue of a state colour: sand and waiting for input, rose and error, green and done. The Legend label names the series, so the colour shows no state.
 - The values come from set D of board R-8. [The colour references](../../../../docs/references/colour.md) give the source values and the method.
 
 ## C-8: Print mode
 
-Print is ink on white paper. The seal is the one colour that stays. Print has no washes, no mesh and no glow.
+Print is ink on white paper. The seal is the one colour that stays. Print has no washes, no mesh and no agent aura.
 
 | Role | Value | Use |
 |---|---|---|
@@ -465,7 +477,7 @@ Each change of state fades in 150 ms. A button never shrinks when you press it.
 
 | Part | Value | Note |
 |---|---|---|
-| Height | 21 px | P × φ² |
+| Height | 23 px | The Small line of 21 px (T-2), plus the 1 px border above and below |
 | Padding P | 8 px | In CSS 7 px, plus the 1 px border |
 | Mark | 5 × 5 px, square | The colour of the state |
 | Mark to word | 5 px | 1 step in |
@@ -580,7 +592,7 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 | `ChangePreview` | Shows the planned change as a diff, with Apply and Discard. Nothing changes before Apply |
 | `ProgressLog` | A closed log under the message, apart from the conversation. Each step is one row of 34 px that opens to show its `ToolCallCard` |
 | `WorkSummary` | One closed line of counts: files read, files changed, commands and the run time. The line opens the `ProgressLog` |
-| `InlineDiff` | Shows the removed and the added lines in their place. Quiet Accept and Reject buttons for each part, and one seal button to accept all. A quiet Undo puts an accepted part back, with no dialog first |
+| `InlineDiff` | Shows the removed and the added lines in their place. Quiet Accept and Reject buttons for each part, and one seal button to accept all. A quiet Undo puts an accepted or a rejected part back, with no dialog first |
 | `ReviewPanel` | One review for each task. After the user accepts a change, no dialog asks again. A commit closes the open review |
 | `TaskCard` | Shows the task, its `AgentState`, its age, its branch and the size of its diff, with a quiet button to open the `ReviewPanel` |
 | `ProvenanceBadge` | Marks each text that an agent wrote: the sparkle icon, "Written by" and the agent name |
@@ -597,20 +609,20 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 - Text that an agent wrote is muted ink, under a `ProvenanceBadge`.
 - The user can see at a glance which words are the user's own.
 
-## A-4: Agent glow
+## A-4: Agent aura
 
-The glow shows around the composer only, while an agent works. It stops when the agent stops.
+The aura shows around the composer only, while an agent works. It stops when the agent stops.
 
 | Part | Rule |
 |---|---|
 | Colours | The seal and the working blue `#5A82B3` |
 | Edge | A 1 px line around the composer. The 2 colours make one turn in 8 s, linear. The motion stops after 5 s. The line turns as one layer, so the motion stays smooth |
-| Halo | A blurred band of the 2 colours under the composer. Its opacity goes from 14% to 30% and back in 3 s, ease in and out. It does not turn. It pulses for 5 s, then it stays still at 14% while the agent works |
+| Pulse | A blurred band of the 2 colours under the composer. Its opacity goes from 14% to 30% and back in 3 s, ease in and out. It does not turn. It pulses for 5 s, then it stays still at 14% while the agent works |
 | Start and stop | It fades in and out in 450 ms, `cubic-bezier(.165, .84, .44, 1)` |
 | Text | The line "agent-2 is writing a reply" sits above the composer, with the light band of the working text |
-| Reduced motion | The edge and the halo stand still. The fade and the light band stop |
+| Reduced motion | The edge stands still. The pulse stands still at 14%. The fade and the light band stop |
 
-The glow is decoration. The words of the state carry the state. The glow does not show in print (C-8 of [colour.md](../../../../docs/design/colour.md)).
+The aura is decoration. The words of the state carry the state. The aura does not show in print (C-8 of [colour.md](../../../../docs/design/colour.md)).
 
 ## A-5: The look of each part
 
@@ -657,7 +669,7 @@ The set has no 16 px drawing of share and terminal. At 16 px, share uses `share_
 | New content | A new message rises 10 px as it fades in | 200 ms, `cubic-bezier(.165, .84, .44, 1)` |
 | Menus and popovers | The menu grows from 92% and 6 px lower, with a small overshoot. It closes at once | 450 ms, `cubic-bezier(.34, 1.3, .64, 1)` |
 | Working text | A light band moves once across the words of each new step. No spinner | 2 s, linear |
-| Agent glow | See [agent-parts.md](../../../../docs/design/agent-parts.md) | 8 s turn that stops after 5 s, 3 s halo pulse for 5 s, 450 ms fade |
+| Agent aura | See [agent-parts.md](../../../../docs/design/agent-parts.md) | 8 s turn that stops after 5 s, 3 s pulse for 5 s, 450 ms fade |
 | Scroll to a target | The view scrolls smoothly | `scroll-behavior: smooth` |
 | Page change | The new page replaces the old one at once | No transition |
 
@@ -666,7 +678,7 @@ The set has no 16 px drawing of share and terminal. At 16 px, share uses `share_
 ## M-4: Scrollbar
 
 - A thin thumb in the line colour, on a clear track: `scrollbar-width: thin`.
-- It turns to the subtle ink while you point at it: light `#D5D4D0` to `#868583`, dark `#333333` to `#6D6D6D`.
+- With a pointer that can hover, it turns to the subtle ink while you point at the scroll area: light `#D5D4D0` to `#868583`, dark `#333333` to `#6D6D6D`.
 - The space for it stays reserved: `scrollbar-gutter: stable`.
 
 ## M-5: Reduced motion
@@ -676,7 +688,7 @@ When the system asks for less motion, these rules apply:
 - Transitions and animations stop.
 - Smooth scroll becomes an instant jump.
 - Working text stays still in ink, and the state word still shows "working".
-- The agent glow stands still.
+- The agent aura stands still (A-4 of [agent-parts.md](../../../../docs/design/agent-parts.md)).
 - The tokens set each duration to 0 s, the working band too, in one `prefers-reduced-motion` block.
 
 ## S-1: The app screen
@@ -687,10 +699,10 @@ When the system asks for less motion, these rules apply:
 | Page title | The Display role of [type.md](../../../../docs/design/type.md): Geist 300 at 110 px, once on the screen |
 | Behind the title | An ink mesh with grain. It fades into the page, with no hard boundary |
 | Lead | Geist 300 at 26 px in the muted colour, 672 px wide or less |
-| Figures | One line of figures in Geist 300 at 42 px, between 2 lines in the line colour. One seal mark on the figure to act on |
+| `StatTiles` | One line of figures in Geist 300 at 42 px, between 2 lines in the line colour. The figures have no seal mark. The figures stay in one row while each tile keeps its least width of 144 px (`space.9`). On a narrower screen, they take 2 even columns |
 | Rows | 55 px. 34 px for compact rows, such as a row of `ProgressLog` |
 | Chat and change | 2 equal columns. The chat steers, and the change shows the work: a document, a diff or a result |
-| Composer | Under the chat. The agent glow of [agent-parts.md](../../../../docs/design/agent-parts.md) shows around it while an agent works |
+| Composer | Under the chat. The agent aura of [agent-parts.md](../../../../docs/design/agent-parts.md) shows around it while an agent works |
 
 ## S-2: The mesh
 

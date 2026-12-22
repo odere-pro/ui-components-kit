@@ -5,9 +5,9 @@ import FilterBar from '../components/FilterBar/FilterBar.astro';
 type Props = FilterBarProps;
 
 const tables: Record<string, { caption: string; rows: string[] }> = {
-  orders: { caption: 'Each order', rows: ['Pass late', 'Fail', 'Pass'] },
+  orders: { caption: 'Orders', rows: ['Pass late', 'Fail', 'Pass'] },
   'orders-long': {
-    caption: 'Each order of a long week',
+    caption: 'Orders of the long week',
     rows: Array.from(
       { length: 12 },
       (_, i) => `${i % 3 === 0 ? 'Fail' : 'Pass'} group-${(i % 8) + 1}`,
@@ -15,7 +15,7 @@ const tables: Record<string, { caption: string; rows: string[] }> = {
   },
 };
 
-const table = tables[Astro.props.table] ?? { caption: 'Each order', rows: [] };
+const table = tables[Astro.props.table] ?? { caption: 'Orders', rows: [] };
 ---
 
 <FilterBar {...Astro.props} />

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { layouts } from '../index.ts';
-import { docLayout } from './DocLayout.ts';
+import { docLayout, docLayoutProblems } from './DocLayout.ts';
 import { frame, frameProblems } from './Frame.ts';
 import { part, partProblems } from './Part.ts';
 import { section, sectionProblems } from './Section.ts';
@@ -62,6 +62,20 @@ describe('W23-2 the names of the Frame', () => {
     expect(frameProblems({ leftLabel: ' ', rightLabel: '', skipLabel: '' })).toEqual([
       'leftLabel: the left slot has no name',
       'rightLabel: the right slot has no name',
+      'skipLabel: the skip link has no text',
+    ]);
+  });
+});
+
+describe('W23-4 the props of the DocLayout', () => {
+  it('takes each fixture, and refuses an empty title, name or skip text', () => {
+    for (const fixture of Object.values(docLayout.fixtures))
+      expect(docLayoutProblems(fixture)).toEqual([]);
+    expect(
+      docLayoutProblems({ title: ' ', leftLabel: '', rightLabel: 'R', skipLabel: '' }),
+    ).toEqual([
+      'title: the title is empty',
+      'leftLabel: the left slot has no name',
       'skipLabel: the skip link has no text',
     ]);
   });

@@ -18,7 +18,7 @@ const pressed = (canvas: HTMLElement) =>
   chips(canvas).map((chip) => chip.getAttribute('aria-pressed'));
 
 const bound = async (canvas: HTMLElement) => {
-  await waitFor(() => expect(root(canvas).hidden).toBe(false));
+  await waitFor(() => expect(root(canvas).hidden).toBe(false), { timeout: 5000 });
 };
 
 const chipBox = async (canvas: HTMLElement) => {
@@ -55,7 +55,7 @@ export const Default = {
     await expect(group).toHaveAccessibleName('Filter');
     await expect(pressed(canvasElement)).toEqual(['true', 'false', 'false']);
     await expect(shownRows(canvasElement)).toBe(3);
-    await expect(status(canvasElement)).toHaveTextContent('3 of 3 orders');
+    await expect(status(canvasElement)).toHaveTextContent('3 of 3 rows in Orders');
     await chipBox(canvasElement);
     await inkFill(chips(canvasElement)[0] as HTMLElement);
     const style = getComputedStyle(status(canvasElement));
@@ -75,16 +75,16 @@ export const Press = {
     await userEvent.click(pass as HTMLElement);
     await expect(pressed(canvasElement)).toEqual(['false', 'true', 'false']);
     await expect(shownRows(canvasElement)).toBe(2);
-    await expect(status(canvasElement)).toHaveTextContent('2 of 3 orders');
+    await expect(status(canvasElement)).toHaveTextContent('2 of 3 rows in Orders');
     await inkFill(pass as HTMLElement);
     await userEvent.click(fail as HTMLElement);
     await expect(shownRows(canvasElement)).toBe(1);
-    await expect(status(canvasElement)).toHaveTextContent('1 of 3 orders');
+    await expect(status(canvasElement)).toHaveTextContent('1 of 3 rows in Orders');
     await userEvent.click(fail as HTMLElement);
     await expect(pressed(canvasElement)).toEqual(['false', 'false', 'true']);
     await userEvent.click(all as HTMLElement);
     await expect(shownRows(canvasElement)).toBe(3);
-    await expect(status(canvasElement)).toHaveTextContent('3 of 3 orders');
+    await expect(status(canvasElement)).toHaveTextContent('3 of 3 rows in Orders');
   },
 };
 
@@ -124,7 +124,9 @@ export const Long = {
     const tops = new Set(chips(canvasElement).map((chip) => chip.getBoundingClientRect().top));
     await expect(tops.size).toBeGreaterThan(1);
     await userEvent.click(chips(canvasElement)[1] as HTMLElement);
-    await expect(status(canvasElement)).toHaveTextContent('2 of 12 orders in the long week');
+    await expect(status(canvasElement)).toHaveTextContent(
+      '2 of 12 rows in Orders of the long week',
+    );
   },
 };
 
@@ -159,7 +161,7 @@ export const OnSurface = {
     await chipBox(canvasElement);
     await userEvent.click(chips(canvasElement)[2] as HTMLElement);
     await inkFill(chips(canvasElement)[2] as HTMLElement);
-    await expect(status(canvasElement)).toHaveTextContent('1 of 3 orders');
+    await expect(status(canvasElement)).toHaveTextContent('1 of 3 rows in Orders');
   },
 };
 

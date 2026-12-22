@@ -21,13 +21,13 @@ describe('W24-ID-1 InlineDiff renders the lines of each hunk', () => {
     expect(all(html, /<ol id="[^"]+" role="list">/g)).toHaveLength(6);
   });
 
-  it('writes a sign span and a code element for each line, in order', async () => {
+  it('writes a hidden sign, a word for a screen reader and the code of each line (ID-Q8 A)', async () => {
     const html = await render(fixtures.default);
     expect(html).toContain(
-      '<li data-change="removed"><span>-</span><code>  return orders.length;</code></li>',
+      '<li data-change="removed"><span aria-hidden="true">-</span><span class="ui-visually-hidden">Removed</span><code>  return orders.length;</code></li>',
     );
     expect(html).toContain(
-      '<li data-change="added"><span>+</span><code>  return orders.filter(isOpen).length;</code></li>',
+      '<li data-change="added"><span aria-hidden="true">+</span><span class="ui-visually-hidden">Added</span><code>  return orders.filter(isOpen).length;</code></li>',
     );
     expect(html.indexOf('data-change="removed"')).toBeLessThan(html.indexOf('data-change="added"'));
   });
@@ -79,14 +79,14 @@ describe('W24-ID-2 InlineDiff renders the buttons of each hunk', () => {
     }
   });
 
-  it('shows the pending group or the decided group of a hunk, never both', async () => {
+  it('shows the pending group or the decided group of a hunk, never both (ID-Q7 A)', async () => {
     const pending = await render(fixtures.default);
     expect(pending).toMatch(/<div data-ui-pending>/);
     expect(pending).toMatch(/<div data-ui-decided hidden>/);
     const decided = await render(fixtures.decided);
     expect(all(decided, /<div data-ui-pending hidden>/g)).toHaveLength(2);
-    expect(all(decided, /<div data-ui-decided>/g)).toHaveLength(1);
-    expect(all(decided, /<div data-ui-decided hidden>/g)).toHaveLength(1);
+    expect(all(decided, /<div data-ui-decided>/g)).toHaveLength(2);
+    expect(all(decided, /<div data-ui-decided hidden>/g)).toHaveLength(0);
     expect(all(decided, /data-decision="(accepted|rejected)"/g)).toHaveLength(2);
   });
 

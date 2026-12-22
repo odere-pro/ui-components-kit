@@ -9,7 +9,7 @@ Bottom line: each kind of rule has one home and one ID range. A change of a rule
 | A spacing step, the grid, the padding rule, a border, a corner | `docs/design/layout.md` | L-1 to L-5 | The drift check (L-1, L-4, L-5), the specs of the components (K-*) |
 | A colour, the seal, a state colour, a contrast pair | `docs/design/colour.md` | C-1 to C-9 | The drift check (C-1, C-2, C-8), the contrast table (C-5), the theme in `packages/` |
 | A component look or a button state | `docs/design/components.md` | K-1 to K-11 | The spec in `specs/`, the stories |
-| An agent part, an agent state, the glow | `docs/design/agent-parts.md` | A-1 to A-5 | The state colours (C-4) |
+| An agent part, an agent state, the agent aura | `docs/design/agent-parts.md` | A-1 to A-5 | The state colours (C-4) |
 | An icon, a motion time or curve, the scrollbar | `docs/design/icons-and-motion.md` | M-1 to M-5 | The drift check (M-3, M-5), `licences.md` for a new set |
 | A screen, the mesh, the modes, the phone | `docs/design/screens.md` | S-1 to S-5 | The guide part 8 |
 

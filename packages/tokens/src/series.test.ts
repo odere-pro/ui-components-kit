@@ -29,19 +29,25 @@ test('C-7 each series token has its light and dark value, and print keeps the li
   }
 });
 
-test('C-5 each series has its ratio on the page and on the surface of its mode, 3:1 or more', () => {
+test('C-5 each series has its ratio on the page, the surface and the side of its mode, 3:1 or more', () => {
   const rows = tableRows(colour, '## Contrast (C-5)').filter(([pair]) => / series \d/.test(pair));
-  assert.equal(rows.length, series.length * 2 * 2);
-  for (const [pair, , ratio] of rows) {
-    const found = /^(Light|Dark): series (\d) \(\w+\) on (page|surface)$/.exec(pair);
+  assert.equal(rows.length, series.length * 3 * 2);
+  assert.match(colour, /3:1 or more on the page, the surface and the side of its mode/);
+  const keys = new Set<string>();
+  for (const [pair, colours, ratio] of rows) {
+    const found = /^(Light|Dark): series (\d) \(\w+\) on (page|surface|side)$/.exec(pair);
     assert.ok(found, pair);
     const mode = found[1].toLowerCase() as 'light' | 'dark';
     const fg = value(mode, `color.series.${found[2]}`);
     const bg = value(mode, `color.${found[3]}`);
+    const cells = [...colours.matchAll(/`(#[0-9A-F]{6})`/gi)].map(([cell]) => hex(cell));
+    assert.deepEqual(cells, [fg, bg], pair);
+    keys.add(`${found[1]} ${found[2]} ${found[3]}`);
     const computed = Math.round(contrastRatio(fg, bg) * 100) / 100;
     assert.equal(computed, Number.parseFloat(ratio), pair);
     assert.ok(computed >= 3, pair);
   }
+  assert.equal(keys.size, series.length * 3 * 2);
   for (const [index] of series)
     assert.ok(
       contrastRatio(value('print', `color.series.${index}`), value('print', 'color.page')) >= 3,

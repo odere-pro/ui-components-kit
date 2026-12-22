@@ -7,7 +7,7 @@ type Props = ButtonProps;
 const problems = buttonProblems(Astro.props);
 if (problems.length > 0) throw new Error(`Button: ${problems.join('; ')}`);
 
-const { label, variant = 'plain', seal, large, pressed, disabled, value } = Astro.props;
+const { label, variant = 'plain', seal, large, pressed, disabled, value, describedBy, current, hidden } = Astro.props;
 ---
 
 <button
@@ -18,5 +18,8 @@ const { label, variant = 'plain', seal, large, pressed, disabled, value } = Astr
   data-large={large === true ? '' : undefined}
   data-value={value}
   aria-pressed={pressed === undefined ? undefined : String(pressed)}
+  aria-describedby={describedBy}
+  aria-current={current === true ? 'true' : undefined}
+  hidden={hidden === true}
   disabled={disabled === true}><slot />{label}</button
 >

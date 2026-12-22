@@ -26,7 +26,8 @@
     corner-shape: squircle;
   }
 
-  .ui-link[aria-current='page'] {
+  .ui-link[aria-current='page'],
+  .ui-link[aria-current='location'] {
     padding-inline-start: var(--ui-space-3);
     border-inline-start: var(--ui-border-width) solid var(--ui-color-strong);
   }

@@ -1,0 +1,98 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-bullet-chart {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-4);
+    max-inline-size: 100%;
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-bullet-chart > [data-part='rows'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) fit-content(25%);
+    align-items: start;
+  }
+
+  .ui-bullet-chart [data-part='label'],
+  .ui-bullet-chart [data-part='number'] {
+    padding-block: calc((var(--ui-size-row-compact) - var(--ui-type-small-line-height)) / 2);
+  }
+
+  .ui-bullet-chart [data-part='label'] {
+    padding-inline-end: var(--ui-space-4);
+    color: var(--ui-color-muted);
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .ui-bullet-chart [data-part='number'] {
+    padding-inline-start: var(--ui-space-2);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: break-word;
+  }
+
+  .ui-bullet-chart svg {
+    display: block;
+    inline-size: 100%;
+    block-size: var(--ui-size-row-compact);
+    overflow: visible;
+  }
+
+  .ui-bullet-chart [data-part='axis'] {
+    stroke: var(--ui-color-subtle);
+    stroke-width: var(--ui-border-width);
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ui-bullet-chart [data-part='bar'] {
+    fill: var(--ui-color-chart-context);
+  }
+
+  .ui-bullet-chart [data-part='bar'][data-marked] {
+    fill: var(--ui-color-seal);
+  }
+
+  .ui-bullet-chart [data-part='target'] {
+    stroke: var(--ui-color-text);
+    stroke-width: var(--ui-border-width);
+    stroke-dasharray: var(--ui-space-2) var(--ui-space-1);
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ui-bullet-chart > [data-part='data'] {
+    position: absolute;
+    inline-size: var(--ui-border-width);
+    block-size: var(--ui-border-width);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
+  }
+
+  @media (forced-colors: active) {
+    .ui-bullet-chart [data-part='bar'] {
+      fill: CanvasText;
+    }
+
+    .ui-bullet-chart [data-part='bar'][data-marked] {
+      fill: Highlight;
+    }
+
+    .ui-bullet-chart [data-part='axis'],
+    .ui-bullet-chart [data-part='target'] {
+      stroke: CanvasText;
+    }
+  }
+}

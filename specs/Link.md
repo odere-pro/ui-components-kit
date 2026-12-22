@@ -15,6 +15,7 @@ Bottom line: a Link takes the user to another page or to a place on the page, in
 - The Link is a native `a` element with the `href` and the text of `label`.
 - The label has the text colour, and the underline has the seal colour (K-11).
 - When `current` is true, the Link sets `aria-current="page"`. A screen reader then says that the link points to the current page. The Link stays in the tab order.
+- In a Toc or a PartNav, the behaviour `scrollspy` writes `aria-current="location"` on the Link of the part or section in view. The Link gives the same `current` look to `page` and `location`.
 - When `external` is true, the Link sets `target="_blank"` and `rel="noopener"`. The address opens in a new tab.
 - When `external` is true, the Link adds the text of the prop `externalHint` after the label, for example "(opens in a new tab)". The text is the output of a VisuallyHidden component ([VisuallyHidden](VisuallyHidden.md)), inside the `a` element, after the label. The text starts with one space, so no visible space follows the icon. A screen reader reads it as part of the link name. The text does not show.
 - The VisuallyHidden output and the space before it render only when `external` is true and `externalHint` is not empty. Else the Link renders neither of them. With `external` false, the Link ignores `externalHint`.

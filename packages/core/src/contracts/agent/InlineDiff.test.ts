@@ -9,6 +9,25 @@ import {
 
 const base = inlineDiff.fixtures.default;
 
+describe('ID-SPOKEN the InlineDiff contract gives a word for each changed line (owner answer ID-Q8 A)', () => {
+  it.each(['removed', 'added'])('requires the text %s in texts', (key) => {
+    const texts: Record<string, string> = { ...base.texts };
+    delete texts[key];
+    expect(fits(inlineDiff.props, { ...base, texts })).toContain(`props.texts.${key}: missing`);
+  });
+
+  it('gives each fixture the words Removed and Added', () => {
+    for (const fixture of Object.values(inlineDiff.fixtures)) {
+      expect(fixture.texts).toMatchObject({ removed: 'Removed', added: 'Added' });
+    }
+  });
+
+  it('refuses an empty word', () => {
+    const props: InlineDiffProps = { ...base, texts: { ...base.texts, added: '' } };
+    expect(inlineDiffProblems(props)).toEqual(['texts.added: the text is empty']);
+  });
+});
+
 describe('ID-UNDO the InlineDiff contract gives Undo', () => {
   it.each(['undo', 'accepted', 'rejected', 'allAccepted', 'undone'])(
     'requires the text %s in texts',

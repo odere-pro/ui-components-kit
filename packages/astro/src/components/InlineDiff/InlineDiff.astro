@@ -14,6 +14,7 @@ const base = `ui-inline-diff-${crypto.randomUUID()}`;
 const signs = { same: '', added: '+', removed: '-' } as const;
 const waits = hunks.some((hunk) => hunk.decision === undefined);
 const wordOf = { accepted: texts.accepted, rejected: texts.rejected } as const;
+const spoken = { same: '', added: texts.added, removed: texts.removed } as const;
 ---
 
 <div
@@ -34,7 +35,11 @@ const wordOf = { accepted: texts.accepted, rejected: texts.rejected } as const;
         <div data-ui-hunk data-id={hunk.id} data-decision={hunk.decision} tabindex="-1">
           <ol id={list} role="list">
             {hunk.lines.map((line) => (
-              <li data-change={line.change}><span>{signs[line.change]}</span><code>{line.text}</code></li>
+              <li data-change={line.change}>
+                <span aria-hidden="true">{signs[line.change]}</span>
+                {line.change !== 'same' && <span class="ui-visually-hidden">{spoken[line.change]}</span>}
+                <code>{line.text}</code>
+              </li>
             ))}
           </ol>
           <div>
@@ -60,7 +65,7 @@ const wordOf = { accepted: texts.accepted, rejected: texts.rejected } as const;
                   {texts.reject}
                 </button>
               </div>
-              <div data-ui-decided hidden={hunk.decision !== 'accepted'}>
+              <div data-ui-decided hidden={!decided}>
                 <button
                   class="ui-button"
                   type="button"

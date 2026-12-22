@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -80,4 +81,15 @@ test('MK-8 each group of this repo names its default among its commands', () => 
       assert.equal(['help', 'check', 'check-all'].includes(command), false, `${name} ${command}`);
     }
   }
+});
+
+test('MK-9 check-all runs the full form of each repo check', () => {
+  const plan = execFileSync('make', ['-n', 'check-all'], { cwd: here, encoding: 'utf8' });
+  for (const command of [
+    'node scripts/design-check.mjs --all',
+    'node scripts/vocab-check.mjs --all',
+    'node scripts/spec-check.mjs --all',
+    'node scripts/fixture-check.mjs',
+  ])
+    assert.ok(plan.includes(command), command);
 });

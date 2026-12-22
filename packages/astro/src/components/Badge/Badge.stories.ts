@@ -10,7 +10,6 @@ const box = (root: HTMLElement) => firstOf<HTMLSpanElement>(root, '.ui-badge');
 
 const shape = async ({ canvasElement }: Play) => {
   const style = getComputedStyle(box(canvasElement));
-  await expect(style.minHeight).toBe('21px');
   await expect(style.borderTopLeftRadius).toBe('5px');
   await expect(style.borderTopWidth).toBe('1px');
   await expect(style.borderTopColor).toBe(tokenRgb('--ui-color-line'));
@@ -21,7 +20,9 @@ const shape = async ({ canvasElement }: Play) => {
   await expect(style.fontWeight).toBe('400');
   await expect(style.lineHeight).toBe('21px');
   await expect(style.fontFamily).toMatch(/^Geist\b/);
-  await expect(box(canvasElement).getBoundingClientRect().height).toBeGreaterThanOrEqual(21);
+  const { height } = box(canvasElement).getBoundingClientRect();
+  await expect(height).toBeGreaterThanOrEqual(23);
+  await expect((height - 2) % 21).toBe(0);
 };
 
 const marked = (token: string) => async (play: Play) => {
@@ -64,6 +65,6 @@ export const Long = {
     play.canvasElement.style.inlineSize = '320px';
     const rect = box(play.canvasElement).getBoundingClientRect();
     await expect(rect.width).toBeLessThanOrEqual(320);
-    await expect(rect.height).toBeGreaterThan(21);
+    await expect(rect.height).toBeGreaterThan(23);
   },
 };

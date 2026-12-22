@@ -27,7 +27,7 @@ Bottom line: put a [FilterBar](../../specs/FilterBar.md) above a DataTable, and 
 1. The build makes the table from the CSV text. The rows and the text show with no script.
 2. The DataTable writes the filter values of each row from the columns of `tagColumns`.
 3. The user presses a chip. The behaviour `filters` takes each row out of view that does not hold the chip value.
-4. The FilterBar writes the count of shown rows in its live region, so a screen reader hears the result.
+4. The FilterBar writes the count of shown rows and the caption of the table in its live region, so a screen reader hears the result and the table that changed.
 
 ## Do
 
