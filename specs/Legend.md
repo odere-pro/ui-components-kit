@@ -12,12 +12,12 @@ Bottom line: a Legend shows the keys of a chart, so that the user can match each
 
 - A Legend gives one key for each series of a chart, for the bars of context, for the measured value and for the target. Each key has a mark and a label.
 - The user matches each colour or dash of the chart to its label. The label names each key, so colour is never the only sign.
-- BarChart and BulletChart show their own Legend. A page uses a Legend alone only for a chart that has no Legend of its own. Do not add a second Legend.
+- BarChart (with a target) and BulletChart show their own Legend. A page uses a Legend alone only for a chart that has no Legend of its own. Do not add a second Legend.
 - To give the chart and its Legend a caption, put them in a Figure.
 - The Legend shows the keys in the order of the prop `items`. When the keys do not fit on one line, they wrap to the next line.
-- The key `measured` is the measured value of a chart: the measured bar of a BarChart. [BulletChart](BulletChart.md) Q-14 asks which keys a BulletChart shows. Its mark is the seal, `color.seal` (K-9, C-3).
+- The key `measured` is the measured value of a chart: the marked bar of a BarChart. [BulletChart](BulletChart.md) Q-14 asks which keys a BulletChart shows. Its mark is the seal, `color.seal` (K-9, C-3).
 - The key `measured` takes the place of the key `done` of the import source. So `done` keeps one meaning: the agent state of C-4.
-- The key `context` is the grey key of the bars of context of a chart, for example the bars of the steps of a BarChart. Its mark is `color.chart-context` (K-9).
+- The key `context` is the grey key of the bars of context of a chart, for example the bars of a BarChart that are not the marked bar. Its mark is `color.chart-context` (K-9).
 - The key `target` is the target of the chart. The vocabulary says that a target is drawn dashed, so its mark is a dashed line of 1 px in `color.text` (Q-3).
 - The Legend writes the attribute `data-key` with the key on each mark. It writes no style attribute and no inline event handler.
 - The import source writes one paragraph with one inline element for each key. This spec uses a native list, because the keys are a set of entries.

@@ -224,14 +224,14 @@ Classic is the second theme of the library. It changes the colour roles of this 
 |---|---|---|
 | page | `#FAFAF9` | `#121212` |
 | surface | `#FFFFFF` | `#171717` |
-| side | `#F3F3F2` | `#1F1F1F` |
+| side | `#FFFFFF` | `#1F1F1F` |
 | line | `#E5E5E5` | `#262626` |
 | track | `#BDBDBC` | `#4D4D4D` |
 | text | `#171717` | `#EDEDED` |
 | muted | `#5F5F5F` | `#8A8A8A` |
 | subtle | `#5F5F5F` | `#8A8A8A` |
 | seal | `#A84D2B` | `#D97757` |
-| on seal | `#FFFFFF` | `#121212` |
+| on seal | `#FFFFFF` | `#171717` |
 | working | `#2459D6` | `#7AA7FF` |
 | waiting for input | `#8A6400` | `#D9B45A` |
 | error | `#C23A32` | `#E5675F` |
@@ -244,6 +244,7 @@ Classic is the second theme of the library. It changes the colour roles of this 
 | series 6 | `#5B6570` | `#9AA3AD` |
 
 - The subtle role uses the muted grey, so each edge has 3:1 or more.
+- The chart context keeps its default value: 45% of the classic text has 2.91:1 on the light page, under the 3:1 of a mark.
 - The contrast test checks each pair of C-5 on the classic values, in each mode.
 - A component token follows its source role (K-1, L-4). So in classic the focus ring and the strong edge follow the classic seal and text, and the quiet fills follow the classic text.
 - Classic is an exception to C-3: its seal has a hue of about 40°, and the seal and the error are about 13° apart.

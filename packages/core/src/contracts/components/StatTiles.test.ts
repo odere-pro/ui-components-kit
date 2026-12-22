@@ -11,6 +11,11 @@ describe('W22-4 StatTiles: the tiles that the build refuses', () => {
     expect(statTilesProblems({ tiles: [] })).toEqual([]);
   });
 
+  it('S-1 accepts a tile with a name and a value only', () => {
+    expect(statTiles.fixtures.short.tiles[0]).toEqual({ name: 'Runs', value: '2,140' });
+    expect(statTilesProblems({ tiles: [{ name: 'n', value: '1', base: 'b' }] })).toEqual([]);
+  });
+
   it('refuses a tile with an empty text and names the tile, so no dd is empty', () => {
     const good = { name: 'n', value: '1', detail: 'd', base: 'b' };
     expect(

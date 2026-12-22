@@ -43,12 +43,14 @@ Each change of state fades in 150 ms. A button never shrinks when you press it.
 
 | Part | Value | Note |
 |---|---|---|
-| Height | 23 px | The Small line of 21 px (T-2), plus the 1 px border above and below |
+| Height | 21 px | The Small label of L-3: a line of 19 px, plus the 1 px border above and below |
 | Padding P | 8 px | In CSS 7 px, plus the 1 px border |
 | Mark | 5 × 5 px, square | The colour of the state |
 | Mark to word | 5 px | 1 step in |
 | Text | 13 px, centred | |
 | Radius | 5 px | 1 step in |
+
+An `AgentState` has the size and the mark of a badge, a wash and no border. Its padding is 7 px.
 
 The text of a badge is ink. Only the square mark takes a state colour of [colour.md](colour.md) (C-4). In print, the mark is ink (C-8).
 
@@ -103,6 +105,11 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Header | A label of 13 px, 8 px above a line in the line colour | Not an ink line. In print, the line colour is ink (C-8) |
 | Text | 16 px, line height 26 px, centred in the row | Tabular figures for numbers and times |
 | Corners | Square | |
+| First cell | Weight 500 in a compact row, weight 400 in a comfortable row | It is the header of its row |
+
+- The caption is the name of the table. If a title directly above says the same, the caption is for screen readers only.
+- A cell with a number or a time sits at the end side. In a DataTable, a cell of the kind number is muted, and a cell of the kind code uses the Code role in the muted colour.
+- A cell with the state of an agent shows an `AgentState`.
 
 ## Dialog (K-8)
 
@@ -125,6 +132,8 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 - The axis line uses the control colour. The guides use the line colour.
 - A line chart is a thin ink line with 1 px guides, and one dot in the seal colour on the current value.
 - A chart has a width to height ratio of 1.618 to 1. Chart bars are square.
+- The bars of a BarChart share its width, with a gap of 8 px (`space.3`) between them. A label has no padding at its sides.
+- A BarChart marks one value. Only the marked bar has a number, directly above it. A target and its Legend are an option.
 - Exception to the ratio: the labels of a BarChart are HTML text that wraps under its bars. Each line of a label adds one line height of its type role to the height.
 - The target is a dashed line of 1 px in the text colour. The dash and the gap are open.
 - The label and the number of a chart use the Small role. The label uses the muted colour, and the number uses the text colour.
@@ -134,6 +143,7 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 - A picture looks made by people: natural light, grain and small faults. It is not a glossy stock picture.
 - A picture keeps its own tones in both modes.
 - A 1 px frame in the line colour, corners of 13 px and a muted caption go with it.
+- The caption sits 13 px (`space.4`) below the picture.
 
 ## Link (K-11)
 
@@ -142,6 +152,7 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 - The underline is 1 px (L-4), 3 px (`space.1`) below the text.
 - On hover, the underline changes to the strong edge of L-4 in the 150 ms fade of M-3.
 - A Link has one look. It has no quiet look.
+- Exception: a link of the `PartNav` has the Label role in the muted colour and no underline, because its list shows that it is a link. On hover, it has the text colour.
 - The Link to the current page has a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text (L-4 of [layout.md](layout.md)).
 - A link that leaves the site shows the icon `open` (M-2) after its text: 16 px, 8 px from the text, in the text colour.
 - The target height is the line height of the type role of the text, and never under 24 px.
@@ -153,3 +164,11 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 - The look `dotted` has 2 rows of square dots. A dot is 2 px, and the next dot starts 4 px after it. The bar is 8 px high (`space.3`).
 - The empty dots have the track colour (C-1). The filled part is solid in the text colour, and its dots have the page colour.
 - The filled part changes with the value at once, with no transition. On a page that scrolls, it grows with the scroll. The text under the bar can then name the part in view.
+
+## Quotes and callouts (K-13)
+
+- A quote has a 1 px line at its start, 13 px (`space.4`) from the line to the text.
+- A callout has the same line, and an icon and its word above its text. The icon is 16 px, 8 px (`space.3`) from the word.
+- A callout has no colour of its own, so its word and its icon carry the meaning.
+- Open: the grey of the line (Q-2) and the type style of the word (Q-3) in `specs/Callout.md`. Until the owner answers, the line has the control colour of L-4 and the word is H4.
+- The icons are those of M-2: info, check, warning, error and help.

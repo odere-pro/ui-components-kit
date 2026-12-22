@@ -2,6 +2,7 @@
 
 @layer components {
   .ui-table {
+    position: relative;
     max-inline-size: 100%;
     overflow-x: auto;
     scrollbar-width: thin;
@@ -35,6 +36,10 @@
     text-align: start;
   }
 
+  .ui-table caption[data-hidden] {
+    padding: 0;
+  }
+
   .ui-table thead th,
   .ui-table tbody > tr > * {
     padding: 0;
@@ -53,6 +58,11 @@
     vertical-align: bottom;
   }
 
+  .ui-table thead th code {
+    letter-spacing: var(--ui-type-code-letter-spacing);
+    text-transform: none;
+  }
+
   .ui-table tbody > tr > * {
     block-size: var(--ui-size-row-comfortable);
     padding-block: var(--ui-space-4);
@@ -64,13 +74,46 @@
     vertical-align: middle;
   }
 
-  .ui-table thead tr > * + *,
-  .ui-table tbody tr > * + * {
-    padding-inline-start: var(--ui-space-5);
+  .ui-table[data-compact] tbody > tr > * {
+    block-size: var(--ui-size-row-compact);
+    padding-block: 0;
   }
 
-  .ui-table [data-num] {
+  .ui-table[data-compact] tbody > tr > th {
+    font-weight: var(--ui-type-h4-weight);
+  }
+
+  .ui-table tbody > tr > * > .ui-agent-state {
+    vertical-align: middle;
+  }
+
+  .ui-table tbody > tr > * > .ui-badge {
+    overflow-wrap: normal;
+  }
+
+  .ui-table tr > :not(:last-child) {
+    padding-inline-end: var(--ui-space-5);
+  }
+
+  .ui-table[data-compact] tr > :not(:last-child) {
+    padding-inline-end: var(--ui-space-4);
+  }
+
+  .ui-table [data-num],
+  .ui-table [data-column='number'] {
     text-align: end;
+  }
+
+  .ui-table tbody > tr > [data-column] {
+    color: var(--ui-color-muted);
+  }
+
+  .ui-table tbody > tr > [data-column='code'] {
+    font-family: var(--ui-font-mono);
+    font-size: var(--ui-type-code-size);
+    font-weight: var(--ui-type-code-weight);
+    line-height: var(--ui-type-code-line-height);
+    letter-spacing: var(--ui-type-code-letter-spacing);
   }
 
   @media print {

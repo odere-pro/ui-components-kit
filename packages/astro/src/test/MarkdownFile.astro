@@ -1,0 +1,67 @@
+---
+import './markdown/file.css';
+import { markdown } from '@odere-pro/core';
+import { parseMarkdown, type AddressUse } from '@odere-pro/markdown';
+import CopyButton from '../components/CopyButton/CopyButton.astro';
+import DocLayout from '../components/DocLayout/DocLayout.astro';
+import Kicker from '../components/Kicker/Kicker.astro';
+import Link from '../components/Link/Link.astro';
+import Markdown from '../components/Markdown/Markdown.astro';
+import Table from '../components/Table/Table.astro';
+import Toc from '../components/Toc/Toc.astro';
+import { foundIn } from './markdown/found.ts';
+import complex from './markdown/complex.md?raw';
+import medium from './markdown/medium.md?raw';
+import orderPath from './markdown/order-path.svg?url&no-inline';
+import simple from './markdown/simple.md?raw';
+
+interface Props {
+  file: 'simple' | 'medium' | 'complex';
+}
+
+const { file } = Astro.props;
+const files = { simple, medium, complex };
+const text = files[file];
+const { texts } = markdown.fixtures.default;
+
+const storyOf = (name: string) => `?id=components-markdown-files--${name}&viewMode=story`;
+const resolve = (address: string, use: AddressUse) =>
+  use === 'figure' ? orderPath : storyOf(address.replace('.md', ''));
+
+const tree = parseMarkdown(text, { resolve });
+const items = tree.headings.filter((heading) => heading.level === 2);
+const kicker = /^kicker: (.+)$/m.exec(tree.frontMatter)?.[1];
+---
+
+<div class="markdown-file-steps">
+  <div>
+    <Kicker text={`1. The file ${file}.md`} />
+    <CopyButton {...texts.copy} description={`${file}.md`}
+      ><pre tabindex="0"><code>{text}</code></pre></CopyButton
+    >
+  </div>
+  <div>
+    <Kicker text="2. What the parser found" />
+    <Table
+      caption="Each part of the file and what draws it"
+      head={['Part', 'Drawn by', 'Count']}
+      rows={foundIn(tree)}
+      numeric={[2]}
+    />
+  </div>
+</div>
+<div class="markdown-file-page"><Kicker text="3. The page" /></div>
+<DocLayout
+  title={tree.title}
+  leftLabel="Files"
+  rightLabel="On this page"
+  {...(kicker === undefined ? {} : { kicker })}
+>
+  <div slot="left" class="markdown-file-links">
+    <Link href={storyOf('simple')} label="Notes of the week" current={file === 'simple'} />
+    <Link href={storyOf('medium')} label="Runbook" current={file === 'medium'} />
+    <Link href={storyOf('complex')} label="Design record" current={file === 'complex'} />
+  </div>
+  {items.length > 0 && <Toc slot="right" part="1" label="On this page" items={items} />}
+  <Markdown tree={tree} texts={texts} part="1" omitTitle />
+</DocLayout>

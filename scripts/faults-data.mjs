@@ -52,8 +52,8 @@ export const faults = [
     on: 'components/BarChart/',
     fault: 'The hidden table of the BarChart gives the value as the target',
     file: component('BarChart'),
-    find: '<td>{charts.withUnit(target, unit)}</td>',
-    replace: '<td>{charts.withUnit(column.value, unit)}</td>',
+    find: '{goal && <td>{goal.number}</td>}',
+    replace: '{goal && <td>{column.number}</td>}',
   },
   {
     id: 'link-rel',
@@ -160,8 +160,8 @@ export const faults = [
     on: PATTERNS,
     fault: 'In a DocLayout, the Toc and the PartNav never mark the place of the reader',
     file: behaviour('scrollspy'),
-    find: "all('main .ui-part[data-part]')",
-    replace: "all('main > .ui-part[data-part]')",
+    find: "all('main :is(.ui-part, .ui-markdown)[data-part]')",
+    replace: "all('main > :is(.ui-part, .ui-markdown)[data-part]')",
   },
   {
     id: 'top-bar',
@@ -205,8 +205,8 @@ export const faults = [
     on: 'barchart',
     fault: 'The Legend of the BarChart swaps the names of 2 marks',
     file: component('BarChart'),
-    find: "{ key: 'context' as const, label: texts.budget },\n  { key: 'measured' as const, label: texts.measuredKey }",
+    find: "{ key: 'context' as const, label: texts.budget },\n          { key: 'measured' as const, label: texts.measuredKey ?? '' }",
     replace:
-      "{ key: 'context' as const, label: texts.measuredKey },\n  { key: 'measured' as const, label: texts.budget }",
+      "{ key: 'context' as const, label: texts.measuredKey ?? '' },\n          { key: 'measured' as const, label: texts.budget }",
   },
 ];

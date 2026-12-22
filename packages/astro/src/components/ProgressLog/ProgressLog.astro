@@ -1,8 +1,13 @@
 ---
 import '@odere-pro/css/components/progress-log.css';
-import { progressLogProblems, rootAttributes, type ProgressLogProps } from '@odere-pro/core';
-import { chevronDown16 } from '@odere-pro/icons';
-import AgentState from '../AgentState/AgentState.astro';
+import '@odere-pro/css/components/visually-hidden.css';
+import {
+  progressLogProblems,
+  rootAttributes,
+  type AgentStateName,
+  type ProgressLogProps,
+} from '@odere-pro/core';
+import { bot16, checkmark16, errorCircle16, questionCircle16 } from '@odere-pro/icons';
 import ToolCallCard from '../ToolCallCard/ToolCallCard.astro';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -11,6 +16,16 @@ type Props = ProgressLogProps & Omit<HTMLAttributes<'ol'>, keyof ProgressLogProp
 const problems = progressLogProblems(Astro.props);
 if (problems.length > 0) throw new Error(`ProgressLog: ${problems.join('; ')}`);
 
+const icons: Record<AgentStateName, string> = {
+  working: bot16,
+  'waiting-for-input': questionCircle16,
+  error: errorCircle16,
+  done: checkmark16,
+};
+const wordOf = (name: AgentStateName) =>
+  name === 'error' || name === 'waiting-for-input'
+    ? { 'data-part': 'state' }
+    : { class: 'ui-visually-hidden' };
 const { label, state, open, steps, stateLabels, callLabels, ...attributes } = Astro.props;
 const root = rootAttributes(
   {
@@ -28,8 +43,14 @@ const root = rootAttributes(
   {steps.map((step) => <li>
     <details>
       <summary data-state={step.state}>
-        <Fragment set:html={chevronDown16} /><span>{step.title}</span
-        >{' '}<AgentState state={step.state} label={stateLabels[step.state]} />
+        <Fragment set:html={icons[step.state]} /><span {...wordOf(step.state)}
+          >{stateLabels[step.state]}</span
+        >{' '}<span data-part="title">{step.title}</span
+        >{step.command !== undefined && (
+          <>{' '}<code data-part="command">{step.command}</code></>
+        )}{step.duration !== undefined && (
+          <>{' '}<span data-part="duration">{step.duration}</span></>
+        )}
       </summary>
       {step.call && (
         <ToolCallCard

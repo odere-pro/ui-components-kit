@@ -1,5 +1,12 @@
 ---
-import.meta.glob(['../components/*/*.astro', './*.astro', '!./RenderServerWarmUp.astro'], {
-  eager: true,
-});
+import.meta.glob(
+  [
+    '../components/*/*.astro',
+    '../guide/**/*.astro',
+    '../markdown/*.astro',
+    './*.astro',
+    '!./RenderServerWarmUp.astro',
+  ],
+  { eager: true },
+);
 ---

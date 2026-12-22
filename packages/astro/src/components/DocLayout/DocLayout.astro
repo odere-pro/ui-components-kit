@@ -11,10 +11,13 @@ const problems = docLayoutProblems(Astro.props);
 if (problems.length > 0) throw new Error(`DocLayout: ${problems.join('; ')}`);
 
 const { title, kicker, leftLabel, rightLabel, skipLabel, ...attributes } = Astro.props;
-const skip = skipLabel === undefined ? {} : { skipLabel };
+const labels = {
+  ...(rightLabel === undefined ? {} : { rightLabel }),
+  ...(skipLabel === undefined ? {} : { skipLabel }),
+};
 ---
 
-<Frame leftLabel={leftLabel} rightLabel={rightLabel} {...skip} {...attributes}>
+<Frame leftLabel={leftLabel} {...labels} {...attributes}>
   <slot name="left" slot="left" />
   <article class="ui-doc-layout">
     {kicker !== undefined && kicker.trim() !== '' && <Kicker text={kicker} />}

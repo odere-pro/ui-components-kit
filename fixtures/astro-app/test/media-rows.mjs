@@ -1,5 +1,5 @@
 const band = '.ui-agent-state[data-state="working"] > span:last-child';
-const title = '.ui-progress-log summary[data-state="working"] > span:first-of-type';
+const title = '.ui-progress-log summary[data-state="working"] > [data-part="title"]';
 const cards = '.ui-change-preview, .ui-review-panel, .ui-task-card';
 const pressed = '.ui-button[aria-pressed="true"]';
 const current = '.ui-review-panel > ul > li > .ui-button[aria-current="true"]';
@@ -12,11 +12,10 @@ const hidden = [
   '.ui-frame > a',
   '.ui-frame > aside',
   '.ui-inline-diff [data-ui-actions]:not([hidden])',
-  '.ui-inline-diff > [data-ui-hunk]:not([data-decision]) > div',
   '.ui-mode-switch',
   '.ui-review-panel > [data-ui-actions]:not([hidden])',
   '.ui-task-card > .ui-button',
-  '.ui-work-summary > button',
+  '.ui-work-summary > svg',
 ];
 
 export const rows = {
@@ -29,6 +28,8 @@ export const rows = {
     ['.ui-frame', 'min-height', '0px'],
     ['.ui-frame > main', 'padding-left', '0px'],
     ['.ui-part > header > :is(h1, h2)', 'break-after', 'avoid'],
+    ['.ui-callout > p:first-child', 'break-after', 'avoid'],
+    ['.ui-markdown :is(h1, h2, h3, h4, h5, h6)', 'break-after', 'avoid'],
     ['.ui-table', 'overflow-x', 'visible'],
     [band, 'background-image', 'none'],
     [band, 'color', 'rgb(13, 13, 13)'],
@@ -36,6 +37,8 @@ export const rows = {
     [title, 'background-image', 'none'],
     [title, 'color', 'rgb(13, 13, 13)'],
     [title, 'animation-name', 'none', 'bare'],
+    ['.ui-progress-log summary > [data-part="title"]', 'white-space', 'normal'],
+    ['.ui-progress-log summary > [data-part="command"]', 'white-space', 'normal'],
     [':root', 'scroll-behavior', 'auto'],
     [':root', 'scrollbar-gutter', 'auto'],
     [':root', 'background-color', 'rgb(255, 255, 255)'],
@@ -48,9 +51,9 @@ export const rows = {
     [`${band}:not(summary *)`, 'color', 'CanvasText'],
     [`[data-sample]${band}`, '-webkit-text-fill-color', 'CanvasText'],
     ['.ui-badge > span', 'background-color', 'CanvasText'],
-    ['.ui-bar-chart [data-part="bar"]', 'fill', 'CanvasText'],
-    ['.ui-bar-chart [data-part="measured"]', 'fill', 'Highlight'],
-    ['.ui-bar-chart [data-part="axis"]', 'stroke', 'CanvasText'],
+    ['.ui-bar-chart [data-part="bar"]:not([data-marked])', 'fill', 'CanvasText'],
+    ['.ui-bar-chart [data-part="bar"][data-marked]', 'fill', 'Highlight'],
+    ['.ui-bar-chart [data-part="plot"]', 'border-bottom-color', 'CanvasText'],
     ['.ui-bar-chart [data-part="target"]', 'stroke', 'CanvasText'],
     ['.ui-bullet-chart [data-part="bar"]:not([data-marked])', 'fill', 'CanvasText'],
     ['.ui-bullet-chart [data-part="bar"][data-marked]', 'fill', 'Highlight'],
@@ -78,8 +81,12 @@ export const rows = {
     ['[data-probe]', 'animation-name', 'none'],
     ['.ui-link', 'transition-property', 'none', 'bare'],
     ['.ui-button', 'transition-property', 'none', 'bare'],
+    ['.ui-progress-log summary', 'transition-property', 'none', 'bare'],
+    ['.ui-work-summary', 'transition-property', 'none', 'bare'],
     [band, 'animation-name', 'none', 'bare'],
     [title, 'animation-name', 'none', 'bare'],
+    [title, 'background-image', 'none'],
+    [title, 'color', 'rgb(13, 13, 13)'],
   ],
 };
 

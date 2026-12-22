@@ -1,14 +1,12 @@
-import type { ChangePreviewProps } from '@odere-pro/core';
+import type { AgentStateName, ChangePreviewProps } from '@odere-pro/core';
 
 export const leadText = 'Four agents ran this week. One waits for your review.';
 
-const base = 'Sample data';
-
 export const tiles = [
-  { name: 'Runs', value: '2,140', detail: 'This week', base },
-  { name: 'Median', value: '1.2 s', detail: 'This week', base },
-  { name: 'Errors', value: '1', detail: 'This week', base },
-  { name: 'Agents', value: '4', detail: 'This week', base },
+  { name: 'Runs', value: '2,140' },
+  { name: 'Median', value: '1.2 s' },
+  { name: 'Errors', value: '1' },
+  { name: 'Agents', value: '4' },
 ];
 
 export const sessions = [
@@ -27,17 +25,16 @@ export const phoneSessions = [
   'Update the icon set,done,1 d',
 ].join('\n');
 
-export const stateTones = {
-  working: 'neutral',
-  waiting: 'warn',
-  'waiting for input': 'warn',
-  error: 'fail',
-  done: 'pass',
-} as const;
+export const sessionStates: Record<string, AgentStateName> = {
+  working: 'working',
+  waiting: 'waiting-for-input',
+  'waiting for input': 'waiting-for-input',
+  error: 'error',
+  done: 'done',
+};
 
 export const change: ChangePreviewProps = {
   title: 'runner.ts: raise the timeout',
-  file: 'runner.ts',
   lines: [
     { change: 'same', text: 'const limit = 20' },
     { change: 'removed', text: 'const timeout = 30' },

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { changePreview } from '@odere-pro/core';
+import { checkmark16 } from '@odere-pro/icons';
 import ChangePreview from './ChangePreview.astro';
 import * as stories from './ChangePreview.stories.ts';
 
@@ -45,11 +46,16 @@ describe('W24-CP-1 ChangePreview is a section named by its heading', () => {
   it('gives each changed line a hidden word for a screen reader and hides the sign (ID-Q8 A)', async () => {
     const html = await render(fixtures.default);
     expect(html).toContain(
-      '<li data-change="removed"><span aria-hidden="true">-</span><span class="ui-visually-hidden">Removed</span><code>  return orders.length;</code></li>',
+      '<li data-change="removed"><span aria-hidden="true">- </span><span class="ui-visually-hidden">Removed</span><code>  return orders.length;</code></li>',
     );
     expect(html).toContain(
-      '<li data-change="added"><span aria-hidden="true">+</span><span class="ui-visually-hidden">Added</span><code>  return orders.filter(isOpen).length;</code></li>',
+      '<li data-change="added"><span aria-hidden="true">+ </span><span class="ui-visually-hidden">Added</span><code>  return orders.filter(isOpen).length;</code></li>',
     );
+  });
+
+  it('writes only the heading when the change has no file name', async () => {
+    const props = { ...fixtures.default, file: undefined };
+    expect(await render(props)).toMatch(/<header><h3[^>]*>[^<]*<\/h3><\/header>/);
   });
 
   it('writes an empty list when the change has no line', async () => {
@@ -73,7 +79,7 @@ describe('W24-CP-2 ChangePreview has Apply as its one seal button and Discard as
     expect(discard).not.toContain('data-seal');
     expect(html.match(/data-seal/g)).toHaveLength(1);
     expect(html).toMatch(/<div data-ui-actions hidden>/);
-    expect(html).toMatch(/>Apply<\/button>/);
+    expect(html).toContain(`>${checkmark16}Apply</button>`);
     expect(html).toMatch(/>Discard<\/button>/);
   });
 

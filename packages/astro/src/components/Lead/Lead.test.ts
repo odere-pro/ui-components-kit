@@ -17,6 +17,11 @@ describe('W21-10 Lead renders one p with its text', () => {
     );
   });
 
+  it('C-6 marks a Lead on the mesh, and no other Lead', async () => {
+    expect(await render(lead.fixtures.onMesh)).toContain('<p class="ui-lead" data-on-mesh>');
+    expect(await render({ ...lead.fixtures.onMesh, onMesh: false })).not.toContain('data-on-mesh');
+  });
+
   it('refuses an empty text', async () => {
     await expect(render({ text: ' ' })).rejects.toThrow(/text: the text is empty/);
   });

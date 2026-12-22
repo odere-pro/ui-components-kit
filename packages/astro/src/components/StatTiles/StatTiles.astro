@@ -16,7 +16,7 @@ const root = rootAttributes({ class: 'ui-stat-tiles', 'data-part': 'root' }, att
   {tiles.map((tile) => <div data-part="tile">
     <dt data-part="name">{tile.name}</dt>
     <dd data-part="value">{tile.value}</dd>
-    <dd data-part="detail">{tile.detail}</dd>
-    <dd data-part="base">{tile.base}</dd>
+    {tile.detail !== undefined && <dd data-part="detail">{tile.detail}</dd>}
+    {tile.base !== undefined && <dd data-part="base">{tile.base}</dd>}
   </div>)}
 </dl>}

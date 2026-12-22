@@ -24,6 +24,16 @@ test('colourOf reads the token in the mode of the element and leaves no element'
   expect(light.childElementCount + dark.childElementCount).toBe(0);
 });
 
+test('colourOf refuses a token that does not exist, and a token that is not a colour', () => {
+  addStyle(':root { color: #328; --ui-space-3: 8px; }');
+  const root = addHtml('');
+  root.dataset.mode = 'light';
+  expect(() => colourOf(root, '--ui-color-pgae')).toThrow('no token "--ui-color-pgae"');
+  expect(() => colourOf(root, '')).toThrow('no token ""');
+  expect(() => colourOf(root, '--ui-space-3')).toThrow('"--ui-space-3" is not a colour: 8px');
+  expect(root.childElementCount).toBe(0);
+});
+
 test('solid puts a colour with alpha on its ground, and keeps an opaque colour', () => {
   expect(solid('rgba(0, 0, 0, 0.2)', white)).toEqual([204, 204, 204]);
   expect(solid('rgba(200, 100, 50, 0)', white)).toEqual([255, 255, 255]);

@@ -25,7 +25,7 @@ export const workSummary = defineContract({
     filesChanged: number(),
     commands: number(),
     duration: string(),
-    label: string(),
+    label: optional(string()),
     open: optional(boolean()),
     texts: shape({ filesRead: string(), filesChanged: string(), commands: string() }),
   },
@@ -40,7 +40,7 @@ export const workSummary = defineContract({
       open: true,
       texts,
     },
-    empty: { filesRead: 0, filesChanged: 0, commands: 0, duration: '2 s', label, texts },
+    empty: { filesRead: 0, filesChanged: 0, commands: 0, duration: '2 s', texts },
     long: {
       filesRead: 1240,
       filesChanged: 318,
@@ -61,8 +61,8 @@ export type WorkSummaryProps = PropsOf<typeof workSummary>;
 const countKeys = ['filesRead', 'filesChanged', 'commands'] as const;
 
 export const workSummaryItems = (props: WorkSummaryProps): string[] => [
-  ...countKeys.map((key) => props.texts[key].replaceAll('{count}', String(props[key]))),
   props.duration,
+  ...countKeys.map((key) => props.texts[key].replaceAll('{count}', String(props[key]))),
 ];
 
 export const workSummaryProblems = (props: WorkSummaryProps): string[] => [

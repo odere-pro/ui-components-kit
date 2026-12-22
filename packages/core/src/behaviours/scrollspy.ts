@@ -41,7 +41,7 @@ export function bindScrollspy(root: ParentNode, win: Window): () => void {
   const focused = (node: Element): boolean => node.contains(node.ownerDocument.activeElement);
   let shown = '';
   const update = (): void => {
-    const parts = all('main .ui-part[data-part]');
+    const parts = all('main :is(.ui-part, .ui-markdown)[data-part]');
     if (!parts.length) return;
     const links = all('[data-part-link]');
     const tocs = all('[data-toc]');

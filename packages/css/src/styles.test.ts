@@ -155,6 +155,29 @@ test('W22-1 a Table shows each column in print, with no scroll box', () => {
   );
 });
 
+test('K-7 a compact row has 13 px between columns and a row header of weight 500', () => {
+  const css = text(join(styles, 'components', 'table.css'));
+  assert.match(
+    css,
+    /\.ui-table\[data-compact\] tbody > tr > \* \{\s*block-size: var\(--ui-size-row-compact\);\s*padding-block: 0;\s*\}/,
+  );
+  assert.match(
+    css,
+    /\.ui-table\[data-compact\] tbody > tr > th \{\s*font-weight: var\(--ui-type-h4-weight\);\s*\}/,
+  );
+  assert.match(
+    css,
+    /\.ui-table\[data-compact\] tr > :not\(:last-child\) \{\s*padding-inline-end: var\(--ui-space-4\);\s*\}/,
+  );
+});
+
+test('K-3 a Badge with 1 line is 21 px high: a line of 19 px and the 2 borders', () => {
+  assert.match(
+    text(join(styles, 'components', 'badge.css')),
+    /line-height: calc\(var\(--ui-type-small-line-height\) - 2 \* var\(--ui-border-width\)\);/,
+  );
+});
+
 test('M-4 the thumb is the line colour at rest and the subtle colour while the pointer is on the scroll area', () => {
   const rule = readFileSync(join(root, '..', '..', 'docs/design/icons-and-motion.md'), 'utf8');
   assert.match(

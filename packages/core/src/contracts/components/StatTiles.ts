@@ -1,11 +1,18 @@
-import { defineContract, listOf, shape, string, type PropsOf } from '../schema.ts';
+import { defineContract, listOf, optional, shape, string, type PropsOf } from '../schema.ts';
 import { emptyText } from '../problems.ts';
 
 export const statTiles = defineContract({
   name: 'StatTiles',
   group: 'component',
   props: {
-    tiles: listOf(shape({ name: string(), value: string(), detail: string(), base: string() })),
+    tiles: listOf(
+      shape({
+        name: string(),
+        value: string(),
+        detail: optional(string()),
+        base: optional(string()),
+      }),
+    ),
   },
   fixtures: {
     default: {
@@ -31,6 +38,14 @@ export const statTiles = defineContract({
         detail: 'The share of the orders that pass each step of the full week',
         base: 'Before: 70% · Goal: 80% or more · Last week: 78%',
       })),
+    },
+    short: {
+      tiles: [
+        { name: 'Runs', value: '2,140' },
+        { name: 'Median', value: '1.2 s' },
+        { name: 'Errors', value: '1' },
+        { name: 'Agents', value: '4' },
+      ],
     },
   },
 });

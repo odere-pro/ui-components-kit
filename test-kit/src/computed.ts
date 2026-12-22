@@ -1,4 +1,7 @@
+const HEX = /^#(?:[\da-f]{3}|[\da-f]{6})$/i;
+
 export const rgbOf = (hex: string): string => {
+  if (!HEX.test(hex.trim())) throw new Error(`"${hex}" is not a hex colour`);
   const clean = hex.trim().replace('#', '');
   const value = Number.parseInt(
     clean.length === 3 ? [...clean].map((c) => c + c).join('') : clean,
@@ -7,8 +10,11 @@ export const rgbOf = (hex: string): string => {
   return `rgb(${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255})`;
 };
 
-export const tokenOf = (name: string, element: Element = document.documentElement): string =>
-  getComputedStyle(element).getPropertyValue(name).trim();
+export const tokenOf = (name: string, element: Element = document.documentElement): string => {
+  const value = getComputedStyle(element).getPropertyValue(name).trim();
+  if (value === '') throw new Error(`no token "${name}" on the element`);
+  return value;
+};
 
 export const tokenRgb = (name: string): string => rgbOf(tokenOf(name));
 

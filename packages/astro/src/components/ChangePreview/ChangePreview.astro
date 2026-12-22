@@ -7,6 +7,7 @@ import {
   rootAttributes,
   type ChangePreviewProps,
 } from '@odere-pro/core';
+import { checkmark16 } from '@odere-pro/icons';
 import Button from '../Button/Button.astro';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -29,7 +30,7 @@ const {
   ...attributes
 } = Astro.props;
 const heading = partId('change-preview', 'heading');
-const signs = { same: '', added: '+', removed: '-' } as const;
+const signs = { same: '', added: '+ ', removed: '- ' } as const;
 const spoken = { same: '', added: addedText, removed: removedText } as const;
 const word = { accepted: acceptedText, rejected: rejectedText };
 const root = rootAttributes(
@@ -48,7 +49,7 @@ const root = rootAttributes(
 <section {...root}>
   <header>
     <h3 id={heading} tabindex="-1">{title}</h3>
-    <p><code>{file}</code></p>
+    {file !== undefined && <p><code>{file}</code></p>}
   </header>
   <ol role="list">
     {lines.map((line) => <li data-change={line.change}>
@@ -58,7 +59,9 @@ const root = rootAttributes(
     </li>)}
   </ol>
   {decision === undefined && <div data-ui-actions hidden>
-    <Button label={applyLabel} value="apply" seal describedBy={heading} />
+    <Button label={applyLabel} value="apply" seal describedBy={heading}
+      ><Fragment set:html={checkmark16}
+    /></Button>
     <Button label={discardLabel} value="discard" describedBy={heading} />
   </div>}
   <p data-ui-word hidden={decision === undefined}>{decision && word[decision]}</p>

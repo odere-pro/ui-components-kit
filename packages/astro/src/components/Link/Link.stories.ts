@@ -84,3 +84,15 @@ export const Long = {
     await expect(rects.length).toBeGreaterThan(1);
   },
 };
+
+export const LabelContent = {
+  args: {
+    href: '#part-1',
+    label: 'Read the make check part',
+    slots: { labelContent: 'Read the <code>make check</code> part' },
+  },
+  play: async (play: Play) => {
+    await underlined(play);
+    await expect(anchor(play.canvasElement)).toHaveAccessibleName('Read the make check part');
+  },
+};

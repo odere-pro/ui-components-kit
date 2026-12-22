@@ -92,3 +92,40 @@ describe('ID-PROBLEMS the InlineDiff refuses props that it cannot show', () => {
     expect(inlineDiffProblems({ ...base, hunks: [] })).toEqual(['hunks: the list is empty']);
   });
 });
+
+describe('ID-COUNT the InlineDiff counts the reviewed parts (A-5)', () => {
+  it('takes a text for the count and the parts that the user reviewed before', () => {
+    expect(inlineDiff.props.reviewedBefore).toMatchObject({ type: 'number', optional: true });
+    expect(inlineDiff.props.texts).toMatchObject({
+      fields: { count: { type: 'string', optional: true } },
+    });
+    const count = '{reviewed} of {total} parts reviewed';
+    for (const fixture of Object.values(inlineDiff.fixtures)) {
+      expect(fixture.texts).toMatchObject({ count });
+    }
+    expect(inlineDiff.fixtures.reviewedBefore?.reviewedBefore).toBe(2);
+  });
+
+  it.each(['reviewed', 'total'])('refuses a count with no place for {%s}', (key) => {
+    const count = '{reviewed} of {total}'.replace(`{${key}}`, '3');
+    expect(inlineDiffProblems({ ...base, texts: { ...base.texts, count } })).toEqual([
+      `texts.count: the text has no {${key}}`,
+    ]);
+  });
+
+  it('refuses an empty count and a number of parts that is not whole', () => {
+    expect(inlineDiffProblems({ ...base, texts: { ...base.texts, count: ' ' } })).toContain(
+      'texts.count: the text is empty',
+    );
+    expect(inlineDiffProblems({ ...base, reviewedBefore: 1.5 })).toEqual([
+      'reviewedBefore: the count is not a whole number of 0 or more',
+    ]);
+  });
+
+  it('works with no count', () => {
+    const texts = { ...base.texts };
+    delete texts.count;
+    expect(fits(inlineDiff.props, { ...base, texts })).toEqual([]);
+    expect(inlineDiffProblems({ ...base, texts })).toEqual([]);
+  });
+});

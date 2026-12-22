@@ -1,0 +1,56 @@
+---
+import '@odere-pro/css/components/markdown.css';
+import { markdownProblems, rootAttributes, type MarkdownProps } from '@odere-pro/core';
+import { parseMarkdown, type MarkdownOptions, type MarkdownTree } from '@odere-pro/markdown';
+import type { HTMLAttributes } from 'astro/types';
+import Link from '../Link/Link.astro';
+import Blocks from '../../markdown/Blocks.astro';
+import { sourceProblems, withoutTitle, type MarkdownComponents } from '../../markdown/draw.ts';
+
+type Own = MarkdownProps & {
+  tree?: MarkdownTree;
+  resolve?: MarkdownOptions['resolve'];
+  components?: MarkdownComponents;
+};
+type Props = Own & Omit<HTMLAttributes<'div'>, keyof Own>;
+
+const {
+  text,
+  tree,
+  texts,
+  part,
+  omitTitle,
+  idPrefix,
+  figureHosts,
+  resolve,
+  components = {},
+  ...attributes
+} = Astro.props;
+const problems = [
+  ...markdownProblems({ texts, part, idPrefix } as MarkdownProps),
+  ...sourceProblems({ text, tree, idPrefix, figureHosts, resolve }),
+];
+if (problems.length > 0) throw new Error(`Markdown: ${problems.join('; ')}`);
+
+const read = tree ?? parseMarkdown(text ?? '', { idPrefix, figureHosts, resolve });
+const context = { texts, components };
+const root = rootAttributes({ class: 'ui-markdown', 'data-part': part }, attributes);
+---
+
+<div {...root}>
+  <Blocks nodes={omitTitle === true ? withoutTitle(read) : read.children} context={context} />{read
+    .notes.length > 0 && <section aria-label={texts.footnotes}>
+    <ol>
+      {read.notes.map((note) => <li id={note.id}>
+        <Blocks nodes={note.children} context={context} />
+        <p>
+          {note.back.map((id, index) => <Fragment
+            >{index > 0 && ' '}<Link
+              href={`#${id}`}
+              label={index === 0 ? texts.back : `${texts.back} ${index + 1}`}
+          /></Fragment>)}
+        </p>
+      </li>)}
+    </ol>
+  </section>}
+</div>

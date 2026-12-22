@@ -6,13 +6,14 @@ timestamp: 2026-12-21T12:21:30Z
 
 # Screens
 
-Bottom line: an app screen has the navigation in 3 columns and the content in 10. One page title in Geist 300 sits over a soft ink mesh, and the chat and the change sit in 2 equal columns. Both modes are first-class, and the app follows the system.
+Bottom line: an app screen has the navigation in 3 of 13 parts and the content in 10. One page title in Geist 300 sits over a soft ink mesh, and the chat and the change sit in 2 equal columns. Both modes are first-class, and the app follows the system.
 
 ## The app screen (S-1)
 
 | Part | Rule |
 |---|---|
-| Columns | The navigation takes 3 of 13 columns, and the content takes 10. The side column uses the side colour (C-1, C-2 of [colour.md](colour.md)) |
+| Columns | The navigation takes 3 of 13 parts, and the content takes 10, with no gutter (L-2 of [layout.md](layout.md)). The side column uses the side colour (C-1, C-2 of [colour.md](colour.md)) over the full height of the page. A second side column is an option |
+| Padding | The side column has 34 px above and below, and 13 px at its sides. The content has 34 px above, 55 px at its sides and 89 px below |
 | Page title | The Display role of [type.md](type.md): Geist 300 at 110 px, once on the screen |
 | Behind the title | An ink mesh with grain. It fades into the page, with no hard boundary |
 | Lead | Geist 300 at 26 px in the muted colour, 672 px wide or less |
@@ -52,6 +53,7 @@ Bottom line: an app screen has the navigation in 3 columns and the content in 10
 | Navigation | A top bar of 55 px |
 | Page title | 42 px in weight 300 |
 | Document title | The H1 of a document takes the size and the line height of H2: 42 px on 48 px |
-| `StatTiles` | 2 even columns |
+| Lead | 16 px on 26 px in weight 400 |
+| `StatTiles` | 2 even columns. Each tile has 13 px above and below, and 5 px from the name to the figure |
 | Chat and change | The chat sits above the change |
 | Rows | 55 px |

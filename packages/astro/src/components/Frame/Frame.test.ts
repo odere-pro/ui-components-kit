@@ -40,9 +40,22 @@ describe('W23-2 Frame renders the 3 slots in native landmarks', () => {
     expect(tags[1]).not.toMatch(/\srole=|aria-label/);
   });
 
-  it('writes both asides also when the side slots are empty', async () => {
-    const { html } = await render(frame.fixtures.default, { default: '<p>Text.</p>' });
-    expect(html.match(/<aside\b/g)).toHaveLength(2);
+  it('S-1 writes no right aside when the right slot has no content', async () => {
+    const text = '<p>Text.</p>';
+    for (const filled of [{ default: text }, { default: text, right: ' \n ' }]) {
+      const { html, tags } = await render(frame.fixtures.default, filled);
+      expect(html.match(/<aside\b/g)).toHaveLength(1);
+      expect(tags[0]).toContain('data-slot="left"');
+    }
+  });
+
+  it('S-1 takes no rightLabel for a page with 1 side slot, and asks for it with 2', async () => {
+    const { right, ...one } = slots;
+    const { html } = await render(frame.fixtures.leftOnly, one);
+    expect(html.match(/<aside\b/g)).toHaveLength(1);
+    await expect(render(frame.fixtures.leftOnly, { ...one, right })).rejects.toThrow(
+      /rightLabel: a right slot with content needs a name/,
+    );
   });
 
   it('writes no skip link without skipLabel', async () => {
@@ -58,8 +71,9 @@ describe('W23-2 Frame renders the 3 slots in native landmarks', () => {
   });
 
   it('writes no style attribute and no inline handler', async () => {
+    const { right, ...one } = slots;
     for (const fixture of Object.values(frame.fixtures)) {
-      const { html } = await render(fixture);
+      const { html } = await render(fixture, 'rightLabel' in fixture ? { ...one, right } : one);
       expect(html).not.toMatch(/\sstyle=|\son\w+=/);
     }
   });

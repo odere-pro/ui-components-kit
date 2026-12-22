@@ -1,7 +1,14 @@
 ---
 import '@odere-pro/css/components/task-card.css';
 import '@odere-pro/css/components/visually-hidden.css';
-import { partId, rootAttributes, taskCardProblems, type TaskCardProps } from '@odere-pro/core';
+import {
+  partId,
+  rootAttributes,
+  taskCardFiles,
+  taskCardProblems,
+  type TaskCardProps,
+} from '@odere-pro/core';
+import { branch16, chevronRight16, document16 } from '@odere-pro/icons';
 import AgentState from '../AgentState/AgentState.astro';
 import Button from '../Button/Button.astro';
 import type { HTMLAttributes } from 'astro/types';
@@ -11,8 +18,20 @@ type Props = TaskCardProps & Omit<HTMLAttributes<'article'>, keyof TaskCardProps
 const problems = taskCardProblems(Astro.props);
 if (problems.length > 0) throw new Error(`TaskCard: ${problems.join('; ')}`);
 
-const { title, state, stateLabel, age, branch, added, removed, openLabel, texts, ...attributes } =
-  Astro.props;
+const {
+  title,
+  state,
+  stateLabel,
+  age,
+  branch,
+  added,
+  removed,
+  filesChanged,
+  openLabel,
+  texts,
+  ...attributes
+} = Astro.props;
+const files = taskCardFiles({ filesChanged, texts });
 const heading = partId('task-card', 'heading');
 const root = rootAttributes(
   { class: 'ui-task-card', 'data-ui-task-card': '', 'aria-labelledby': heading },
@@ -22,32 +41,31 @@ const root = rootAttributes(
 
 <article {...root}>
   <header>
-    <h3 id={heading}>{title}</h3>
-    <AgentState state={state} label={stateLabel} />
+    <AgentState state={state} label={stateLabel} />{' '}<span
+      ><span class="ui-visually-hidden">{texts.age} </span>{age}</span
+    >
   </header>
+  <h3 id={heading}>{title}</h3>
   <dl>
     <div>
-      <dt>{texts.age}</dt>
-      <dd>{age}</dd>
+      <dt class="ui-visually-hidden">{texts.branch}</dt>
+      <dd><Fragment set:html={branch16} /><code>{branch}</code></dd>
     </div>
     <div>
-      <dt>{texts.branch}</dt>
-      <dd>{branch}</dd>
-    </div>
-    <div>
-      <dt>{texts.diffSize}</dt>
+      <dt class="ui-visually-hidden">{texts.diffSize}</dt>
       <dd>
-        <span
+        <Fragment set:html={document16} /><span
           ><span aria-hidden="true">+</span><span class="ui-visually-hidden">{texts.added} </span
-          >{added}</span
-        >{' '}<span
-          ><span aria-hidden="true">-</span><span class="ui-visually-hidden">{texts.removed} </span
-          >{removed}</span
+          >{added}{' '}<span aria-hidden="true">−</span
+          ><span class="ui-visually-hidden">{texts.removed} </span
+          >{removed}{files !== undefined && ` ${files}`}</span
         >
       </dd>
     </div>
   </dl>
-  <Button label={openLabel} value="review" describedBy={heading} hidden />
+  <Button label={openLabel} value="review" describedBy={heading} hidden
+    ><Fragment set:html={chevronRight16}
+  /></Button>
 </article>
 
 <script>

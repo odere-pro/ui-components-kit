@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 
-const layers = ['tokens', 'css', 'core', 'testing', 'library'];
+const layers = ['tokens', 'css', 'core', 'markdown', 'testing', 'library'];
 
 const allowedFrom = (layer) => layers.slice(0, layers.indexOf(layer));
 
@@ -46,6 +46,7 @@ export default [
         { type: 'tokens', pattern: 'packages/tokens/**' },
         { type: 'css', pattern: 'packages/css/**' },
         { type: 'core', pattern: 'packages/core/**' },
+        { type: 'markdown', pattern: 'packages/markdown/**' },
         { type: 'testing', pattern: 'test-kit/**' },
         { type: 'library', pattern: 'packages/{astro,svelte,react,icons}/**' },
       ],

@@ -12,6 +12,4 @@ const { label, agent, ...attributes } = Astro.props;
 const root = rootAttributes({ class: 'ui-provenance-badge' }, attributes);
 ---
 
-<span {...root}
-  ><Fragment set:html={sparkle16} /><span>{label}</span>{' '}<span>{agent}</span></span
->
+<span {...root}><Fragment set:html={sparkle16} /><span>{label} {agent}</span></span>

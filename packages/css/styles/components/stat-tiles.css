@@ -143,6 +143,7 @@
     line-height: var(--ui-type-label-line-height);
     letter-spacing: var(--ui-type-label-letter-spacing);
     text-transform: uppercase;
+    overflow-wrap: anywhere;
   }
 
   .ui-stat-tiles dd {
@@ -174,5 +175,20 @@
 
   .ui-stat-tiles [data-part='base'] {
     color: var(--ui-color-muted);
+  }
+
+  @container ui-frame (width < 880px) {
+    .ui-stat-tiles {
+      row-gap: 0;
+      padding-block: 0;
+    }
+
+    .ui-stat-tiles > [data-part='tile'] {
+      padding-block: var(--ui-space-4);
+    }
+
+    .ui-stat-tiles [data-part='name'] {
+      margin-block-end: var(--ui-space-2);
+    }
   }
 }

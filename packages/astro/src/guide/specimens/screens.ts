@@ -90,9 +90,8 @@ const appParts = (mode: 'dark' | 'light', guide: string) => {
     {
       id: id('sessions-caption'),
       drawnBy: 'component' as const,
-      part: 'DataTable',
+      part: 'Kicker',
       guide: `${table} > p`,
-      story: `${part('sessions')} caption`,
     },
     {
       id: id('sessions-head'),
@@ -111,9 +110,9 @@ const appParts = (mode: 'dark' | 'light', guide: string) => {
     ...states.map((name, index) => ({
       id: id(`state-${name}`),
       drawnBy: 'component' as const,
-      part: 'Badge',
+      part: 'AgentState',
       guide: `${table} tbody tr:nth-child(${String(index + 1)}) > td:nth-child(2) > span`,
-      story: `${part('sessions')} tbody tr:nth-child(${String(index + 1)}) .ui-badge`,
+      story: `${part('sessions')} tbody tr:nth-child(${String(index + 1)}) .ui-agent-state`,
     })),
     {
       id: id('error-note'),

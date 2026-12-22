@@ -66,6 +66,19 @@ export const Default = {
   },
 };
 
+export const Short = {
+  args: fixtures.short,
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '1000px';
+    await expect(rowsOf(canvasElement)).toBe(1);
+    await expect(box(part(canvasElement, 'root')).height).toBe(115);
+    await expect(getComputedStyle(part(canvasElement, 'value')).fontVariantNumeric).toBe(
+      'tabular-nums',
+    );
+    await expect(canvasElement.querySelectorAll("[data-part='detail']")).toHaveLength(0);
+  },
+};
+
 export const Long = {
   tags: ['visual-narrow'],
   args: fixtures.long,

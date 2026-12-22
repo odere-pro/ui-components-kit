@@ -1,13 +1,15 @@
-import { listOf, number, optional, string, type Infer, type Shape } from './schema.ts';
+import { boolean, listOf, number, optional, string, type Infer, type Shape } from './schema.ts';
 import { elementIdProblems, emptyText } from './problems.ts';
 
 export const tableProps = {
   head: listOf(string()),
   rows: listOf(listOf(string())),
   caption: string(),
+  captionHidden: optional(boolean()),
   id: optional(string()),
   numeric: optional(listOf(number())),
   rowHeader: optional(number()),
+  compact: optional(boolean()),
 } satisfies Shape;
 
 export type TableProps = Infer<typeof tableProps>;

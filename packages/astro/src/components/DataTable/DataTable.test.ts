@@ -71,6 +71,42 @@ describe('W22-5 DataTable renders the CSV text as a Table at build time', () => 
     expect(exact).not.toContain('ui-badge');
   });
 
+  it('shows an AgentState when the whole cell text is a key of agentStates (DataTable Q-13)', async () => {
+    const html = await render(dataTable.fixtures.agentStates);
+    expect(html).toContain(
+      '<span class="ui-agent-state" data-state="waiting-for-input"><span aria-hidden="true"></span><span>waiting for input</span></span></td>',
+    );
+    for (const state of ['working', 'error', 'done'])
+      expect(html).toContain(`data-state="${state}"`);
+    expect(html).not.toContain('ui-badge');
+  });
+
+  it('writes the kind of a column on its header cell and its cells (DataTable Q-5)', async () => {
+    const html = await render({
+      caption: 'x',
+      csv: 'Session,State,Branch,Age\nA,done,agent/a,2 min',
+      columns: { State: 'text', Branch: 'code', Age: 'number' },
+    });
+    expect(html).toContain('<th scope="col">State</th>');
+    expect(html).toContain('<th scope="col" data-column="code">Branch</th>');
+    expect(html).toContain('<th scope="col" data-column="number">Age</th>');
+    expect(html).toContain('<td>done</td>');
+    expect(html).toContain('<td data-column="code">agent/a</td>');
+    expect(html).toContain('<td data-column="number">2 min</td>');
+  });
+
+  it('writes data-compact and hides the caption as the Table does', async () => {
+    const compact = await render(dataTable.fixtures.compact);
+    expect(compact).toMatch(/<div class="ui-table" data-compact[ =]/);
+    expect(compact).not.toContain('ui-visually-hidden');
+    const hidden = await render(dataTable.fixtures.captionHidden);
+    expect(hidden).toMatch(/<caption id="[^"]+" data-hidden>/);
+    expect(hidden).toContain(
+      '<span class="ui-visually-hidden">People of each town</span></caption>',
+    );
+    expect(await render(dataTable.fixtures.default)).not.toMatch(/data-compact|data-hidden/);
+  });
+
   it('keeps a comma and a doubled quote inside quotes', async () => {
     const html = await render({
       caption: 'Quoted cells',

@@ -17,7 +17,7 @@ The 3 libraries must prove the same look and behaviour, so they use the same che
 | File | What it gives |
 |---|---|
 | `src/colour.ts` | A token colour in the mode of an element, a colour with alpha on its ground, and the contrast of 2 colours |
-| `src/computed.ts` | A token and a computed style |
+| `src/computed.ts` | A token and a computed style. `tokenOf`, `tokenRgb` and `colourOf` throw on a token that does not exist, or that is not a colour |
 | `src/layout.ts` | The story text, the gap between 2 boxes and the reflow check at a width |
 | `src/motion.ts` | A rule inside a media block, and the play time of the animations of an element |
 | `src/nav-page.ts` | A page of parts and sections for the Toc, the PartNav and the ProgressBar stories, with its scroll steps and link checks |

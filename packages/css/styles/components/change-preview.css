@@ -8,6 +8,10 @@
     position: relative;
   }
 
+  .ui-change-preview > ol {
+    background: var(--ui-color-page);
+  }
+
   .ui-change-preview > header {
     display: grid;
     gap: var(--ui-space-3);

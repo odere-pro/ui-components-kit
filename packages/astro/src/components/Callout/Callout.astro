@@ -1,0 +1,30 @@
+---
+import '@odere-pro/css/components/callout.css';
+import { calloutProblems, partId, rootAttributes, type CalloutProps } from '@odere-pro/core';
+import { checkmark16, errorCircle16, info16, questionCircle16, warning16 } from '@odere-pro/icons';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = CalloutProps & Omit<HTMLAttributes<'div'>, keyof CalloutProps>;
+
+const problems = calloutProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Callout: ${problems.join('; ')}`);
+
+const { label, icon = 'info', ...attributes } = Astro.props;
+const drawings = {
+  info: info16,
+  check: checkmark16,
+  warning: warning16,
+  error: errorCircle16,
+  help: questionCircle16,
+};
+const labelId = partId('callout', 'label');
+const root = rootAttributes(
+  { class: 'ui-callout', role: 'note', 'aria-labelledby': labelId },
+  attributes,
+);
+---
+
+<div {...root}>
+  <p><Fragment set:html={drawings[icon]} /><span id={labelId}>{label}</span></p>
+  <slot />
+</div>

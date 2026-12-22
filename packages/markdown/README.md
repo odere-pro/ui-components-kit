@@ -1,0 +1,31 @@
+# @odere-pro/markdown
+
+Reads Markdown into a safe tree of plain data. The `Markdown` component of `@odere-pro/astro` draws the tree with the components of the design library.
+
+## Install
+
+```bash
+npm install @odere-pro/markdown
+```
+
+## Use
+
+```js
+import { parseMarkdown } from '@odere-pro/markdown';
+
+const tree = parseMarkdown('# Guide\n\nRead [the rules](rules.md).', {
+  resolve: (address) => address.replace(/\.md$/, ''),
+});
+
+console.log(tree.title, tree.headings, tree.children);
+```
+
+It reads GitHub Flavored Markdown: tables, task lists, footnotes, callouts such as `> [!NOTE]`, and front matter.
+
+| Option | What it does |
+|---|---|
+| `idPrefix` | Goes before each id, so 2 texts can be on 1 page |
+| `resolve(address, use)` | Changes a relative address of a link or a picture |
+| `figureHosts` | The other sites that a picture can come from. With no list, a picture of another site is a link |
+
+The tree holds no HTML. A link with an address such as `javascript:` is its text only.

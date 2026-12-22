@@ -42,6 +42,7 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 - The line height of text of 16 px or less is the size × 1.618. A heading uses about 1.15 × the size. 4 roles are exceptions: Code has 26 px, so code lines up with body text. Display has 110 px and Figure has 42 px, the same as their sizes. Lead has 42 px, its size × 1.618 like body text.
 - The library has 4 heading levels. H5 and H6 use the H4 style.
 - All headings use one weight and one case. No heading uses capitals.
+- Strong text has weight 500 in each component.
 - H4 has the size of the body. Its weight sets it apart.
 - All text uses greyscale smoothing: `-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoothing: grayscale`. Then light text on a dark fill does not look bold.
 - Geist is a variable font, so the weight 450 needs no extra file.

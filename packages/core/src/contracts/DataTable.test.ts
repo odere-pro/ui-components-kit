@@ -16,7 +16,11 @@ describe('W22-5 DataTable: the rules that the props type cannot hold', () => {
       'id',
       'caption',
       'badges',
+      'agentStates',
+      'columns',
       'filterColumns',
+      'compact',
+      'captionHidden',
     ]);
     expect(dataTable.props.caption.optional).toBe(false);
   });
@@ -45,6 +49,26 @@ describe('W22-5 DataTable: the rules that the props type cannot hold', () => {
       'csv: line 2 has a quote with no end',
       'csv: line 3 has a quote with no end',
     ]);
+  });
+
+  it('has 3 kinds of a column: text, number and code (DataTable Q-5)', () => {
+    expect(dataTable.props.columns).toEqual({
+      type: 'map',
+      of: { type: 'enum', values: ['text', 'number', 'code'], optional: false },
+      optional: true,
+    });
+  });
+
+  it('refuses a name in columns that is not a header cell', () => {
+    expect(
+      dataTableProblems({ ...base, columns: { tags: 'code', Tags: 'code', age: 'number' } }),
+    ).toEqual(['columns: "Tags" is not a header cell', 'columns: "age" is not a header cell']);
+  });
+
+  it('refuses a cell text that is a Badge and an AgentState', () => {
+    expect(
+      dataTableProblems({ ...base, agentStates: { Pass: 'done', working: 'working' } }),
+    ).toEqual(['agentStates: "Pass" is a key of badges too']);
   });
 
   it('refuses a header cell with no text, so no th is empty', () => {

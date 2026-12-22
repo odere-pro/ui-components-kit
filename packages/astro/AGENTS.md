@@ -1,6 +1,6 @@
 # @odere-pro/astro
 
-Bottom line: the Astro library of the design library. It sits on the top layer and may import `tokens`, `css`, `core` and `icons`. Each component is an `.astro` file that the package ships as source. Storybook 11 is its workbench.
+Bottom line: the Astro library of the design library. It sits on the top layer and may import `tokens`, `css`, `core`, `icons` and `markdown`. Each component is an `.astro` file that the package ships as source. Storybook 11 is its workbench.
 
 ## Job
 
@@ -34,9 +34,10 @@ The story tests need Chromium: `pnpm --filter @odere-pro/astro exec playwright i
 - `motion.ts` of the test kit reads a rule inside a media block (`mediaRuleOf`) and the play time of the animations of an element (`playSeconds`). The agent parts use it for reduced motion and the limit of 5 s (WCAG 2.2.2).
 - `nav-page.ts` of the test kit builds a page of parts and sections for the Toc, the PartNav and the ProgressBar stories, scrolls it, removes it and reads the `current` Links, the current line, the hover line and the focus ring.
 - A story project is ready only after a warm-up render: see [The render server warm-up](#the-render-server-warm-up).
+- `src/test/baseline.ts` gives the baseline of the first line of a text, to check that 2 texts sit on 1 line.
 - `computed.ts` of the test kit reads a token and a computed style in a story. `src/test/StoryIcon.astro` puts an icon in a slot: the slot sanitiser of Storybook drops a plain SVG string.
 - `colour.ts` of the test kit reads a token colour in the mode of an element, puts a colour with alpha on its ground, and computes its contrast. `printOn` sets the print mode on a story, because the story modes are light and dark. A chart story uses it to check each mark (3:1) and each text (4.5:1).
-- `src/test/StoryText.astro` puts paragraphs in the slot of a layout. `layout.ts` of the test kit gives the story text, the gap between 2 boxes and the reflow check at a width. `src/test/SectionPair.astro` renders 2 Sections, with a prefix for their ids and a level. `src/test/PartPair.astro` renders 2 Parts for the cases of the Part spec. `src/test/FramedPart.astro` puts a Part in a Frame, and `src/test/DocParts.astro` gives a Part of level 2 with 2 Sections of level 3, and `src/test/DocWithParts.astro` puts it in a DocLayout for the render test. `src/test/StoryList.astro` puts a list in a side slot of the Frame. `src/test/StatTilesCounts.astro` renders one StatTiles for each count of tiles, so 1 image shows the rows of each count.
+- `src/test/StoryText.astro` puts paragraphs in the slot of a layout. `layout.ts` of the test kit gives the story text, the gap between 2 boxes and the reflow check at a width. `src/test/SectionPair.astro` renders 2 Sections, with a prefix for their ids and a level. `src/test/PartPair.astro` renders 2 Parts for the cases of the Part spec. `src/test/FramedPart.astro` puts a Part in a Frame, `src/test/StatTilesFramed.astro` puts StatTiles in a Frame, and `src/test/DocParts.astro` gives a Part of level 2 with 2 Sections of level 3, and `src/test/DocWithParts.astro` puts it in a DocLayout for the render test. `src/test/StoryList.astro` puts a list in a side slot of the Frame, and `src/test/StoryBar.astro` puts 2 texts in its top bar. `src/test/FramedLeads.astro` puts Leads in a Frame. `src/test/StatTilesCounts.astro` renders one StatTiles for each count of tiles, so 1 image shows the rows of each count.
 - The script of a component also runs in a story, at a time that the story does not control. `stopComponentScripts()` of `src/test/component-scripts.ts` stops its bind. The CopyButton and the ModeSwitch stories call it first, then bind with a fake writer or a fake mode root. So the result does not depend on who binds first.
 - A story proves the behaviour, not the `<script>`. `fixtures/astro-app/` proves the script, and the real print, forced colours and reduced motion settings.
 - A play check waits for a cause: 1 frame (`nextFrame`) or the end of a transition (`settled`), never for a time.
@@ -50,7 +51,7 @@ The story projects wait for a warm-up render, so that the first story of a file 
 
 - The browser asks the Astro render server of `@storybook-astro/framework` for each story. The browser waits 5000 ms for the answer. The renderer sets this limit, and a story cannot change it.
 - The render server compiles a component at its first render. Without the warm-up, under the load of 3 runs at a time, the first renders took 8.7 s to 9.8 s. Then the first story of a file failed with "Unable to reach Astro rendering server", and a rerun passed.
-- `src/test/RenderServerWarmUp.astro` imports each component with `import.meta.glob`. One render of it compiles each component, its style and `@odere-pro/core`.
+- `src/test/RenderServerWarmUp.astro` imports each component, each file of the design guide and each file of `src/markdown/` with `import.meta.glob`. One render of it compiles each of these files, its style and `@odere-pro/core`. `src/test/warm-up-files.test.ts` fails when an Astro file is not in it (RS-2). Without the guide files, the first render of the whole guide held the server for more than 5000 ms, and 4 stories failed.
 - The plugin `render-server-ready:listen` keeps the render listener of the framework. The plugin `render-server-ready:wait` sends the warm-up render to it and holds the Vitest server until the answer comes. The framework starts one render server for each story project, so each story project does its own warm-up.
 - Put `renderServerReady(...)` after `storybookTest(...)` in `plugins`. If no render listener is on the server, or if the warm-up render fails, the run stops with an error. The plugin finds a failed render by the text `Error rendering Astro component`, which the render server of the framework writes. After an update of `@storybook-astro/framework`, make sure that this text is the same.
 - Do not make the time limit longer and do not retry a story. A slow first story is a render server that is not warm.
@@ -60,8 +61,11 @@ The story projects wait for a warm-up render, so that the first story of a file 
 
 | Path | Role |
 |---|---|
-| `package.json` | Exports `.` (the package entry) and `./*.astro` (`src/components/*/*.astro`). `files` ships the `.astro` files of the components and `src/page-binds.ts` |
+| `package.json` | Exports `.` (the package entry) and `./*.astro` (`src/components/*/*.astro`). `files` ships the `.astro` files of the components, `src/markdown/` and `src/page-binds.ts` |
 | `src/page-binds.ts`, `src/page-binds.test.ts` | `bindOnPages`: binds a behaviour on each page. See [Pages with the ClientRouter](#pages-with-the-clientrouter) |
+| `src/markdown/Blocks.astro`, `src/markdown/Inlines.astro` | Draw the tree of `@odere-pro/markdown` for the Markdown component. Each calls itself for the nodes inside a node. They are not components of the library, so they are not in `src/components/`. Keep a tag and its content on 1 line where white space would show |
+| `src/markdown/draw.ts` | The type of the prop `components`, the name of a table and the check of `text` and `tree` |
+| `src/test/MarkdownFile.astro`, `src/test/markdown/` | The stories `Components/Markdown/Files`: 3 sample files, the table of what the parser found (`found.ts`) and the page. The link check reads the samples too |
 | `src/test/component-scripts.ts` | Stops the binds of the component scripts in a story |
 | `tsconfig.json` | The type check of each source file. No output |
 | `tsconfig.build.json` | The build of `src/index.ts` to `dist` |

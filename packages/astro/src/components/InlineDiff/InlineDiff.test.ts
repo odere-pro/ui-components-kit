@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { inlineDiff } from '@odere-pro/core';
+import { checkmark16, dismiss16 } from '@odere-pro/icons';
 import InlineDiff from './InlineDiff.astro';
 import * as stories from './InlineDiff.stories.ts';
 
@@ -24,10 +25,10 @@ describe('W24-ID-1 InlineDiff renders the lines of each hunk', () => {
   it('writes a hidden sign, a word for a screen reader and the code of each line (ID-Q8 A)', async () => {
     const html = await render(fixtures.default);
     expect(html).toContain(
-      '<li data-change="removed"><span aria-hidden="true">-</span><span class="ui-visually-hidden">Removed</span><code>  return orders.length;</code></li>',
+      '<li data-change="removed"><span aria-hidden="true">- </span><span class="ui-visually-hidden">Removed</span><code>  return orders.length;</code></li>',
     );
     expect(html).toContain(
-      '<li data-change="added"><span aria-hidden="true">+</span><span class="ui-visually-hidden">Added</span><code>  return orders.filter(isOpen).length;</code></li>',
+      '<li data-change="added"><span aria-hidden="true">+ </span><span class="ui-visually-hidden">Added</span><code>  return orders.filter(isOpen).length;</code></li>',
     );
     expect(html.indexOf('data-change="removed"')).toBeLessThan(html.indexOf('data-change="added"'));
   });
@@ -74,8 +75,9 @@ describe('W24-ID-2 InlineDiff renders the buttons of each hunk', () => {
       expect(tag).not.toContain('data-seal');
       expect(idOf(tag, 'aria-describedby')).toBe(list);
     }
-    expect(html).toMatch(/data-value="accept"[^>]*>Accept<\/button>/);
-    expect(html).toMatch(/data-value="reject"[^>]*>Reject<\/button>/);
+    expect(html).toContain(`>${checkmark16}Accept</button>`);
+    expect(html).toContain(`>${dismiss16}Reject</button>`);
+    expect(html).toContain(`>${checkmark16}Accept all</button>`);
   });
 
   it('writes Undo after the word of the decision, described by the word and the lines', async () => {
@@ -149,6 +151,48 @@ describe('W24-ID-3 InlineDiff has one seal button and one status region', () => 
     await expect(render({ ...fixtures.default, hunks: [] })).rejects.toThrow(
       /InlineDiff: hunks: the list is empty/,
     );
+  });
+});
+
+describe('ID-LINE the buttons of a part sit in a line above its lines (A-5)', () => {
+  it('writes the file name 1 time, in the line of the first part', async () => {
+    const html = await render(fixtures.long);
+    const parts = html.split('<div data-ui-hunk').slice(1);
+    expect(parts.map((part) => part.includes('<p><code>'))).toEqual([
+      true,
+      ...Array.from({ length: 5 }, () => false),
+    ]);
+    for (const part of parts) {
+      expect(part.indexOf('data-value="accept"')).toBeGreaterThan(0);
+      expect(part.indexOf('data-value="accept"')).toBeLessThan(part.indexOf('<ol'));
+    }
+  });
+
+  it('writes the count of the reviewed parts before Accept all, outside a live region', async () => {
+    const counts = await Promise.all(
+      Object.values(fixtures).map(
+        async (fixture) => /<span data-ui-count>([^<]*)<\/span>/.exec(await render(fixture))?.[1],
+      ),
+    );
+    expect(counts).toEqual([
+      '0 of 1 parts reviewed',
+      '2 of 2 parts reviewed',
+      '2 of 3 parts reviewed',
+      '0 of 6 parts reviewed',
+    ]);
+    const html = await render(fixtures.reviewedBefore);
+    expect(html.indexOf('data-ui-count>')).toBeLessThan(html.indexOf('data-value="acceptAll"'));
+    const root = /<div class="ui-inline-diff"[^>]*>/.exec(html)?.[0] ?? '';
+    expect(root).toContain('data-count="{reviewed} of {total} parts reviewed"');
+    expect(root).toContain('data-reviewed-before="2"');
+  });
+
+  it('writes no count when the page gives no text for it', async () => {
+    const texts = { ...fixtures.default.texts };
+    delete texts.count;
+    const html = await render({ ...fixtures.default, texts });
+    expect(html).not.toMatch(/data-ui-count|data-ui-foot|data-count|data-reviewed-before/);
+    expect(html).toContain('data-value="acceptAll"');
   });
 });
 

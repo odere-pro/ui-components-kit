@@ -4,7 +4,6 @@ import Kicker from '../../components/Kicker/Kicker.astro';
 import ProgressLog from '../../components/ProgressLog/ProgressLog.astro';
 import TaskCard from '../../components/TaskCard/TaskCard.astro';
 import WorkSummary from '../../components/WorkSummary/WorkSummary.astro';
-import Missing from '../Missing.astro';
 
 interface Props {
   mode: 'dark' | 'light';
@@ -12,30 +11,22 @@ interface Props {
 
 const { mode } = Astro.props;
 
-const callOf = (words: string) => {
-  const [tool = '', ...input] = words.split(' ');
-  return { tool, input: input.join(' ') };
+const stepOf = <S extends 'done' | 'working'>(
+  id: string,
+  title: string,
+  state: S,
+  duration: string,
+  words: string,
+) => {
+  const [tool = '', ...rest] = words.split(' ');
+  const input = rest.join(' ');
+  return { id, title, state, duration, command: input, call: { tool, input } };
 };
 
 const steps = [
-  {
-    id: 's1',
-    title: 'Read the folder',
-    state: 'done' as const,
-    call: callOf('read docs/'),
-  },
-  {
-    id: 's2',
-    title: 'Moved 3 files',
-    state: 'done' as const,
-    call: callOf('terminal git mv'),
-  },
-  {
-    id: 's3',
-    title: 'Moving guides/write-a-spec.md',
-    state: 'working' as const,
-    call: callOf('terminal git mv'),
-  },
+  stepOf('s1', 'Read the folder', 'done', '0:04', 'read docs/'),
+  stepOf('s2', 'Moved 3 files', 'done', '0:21', 'terminal git mv'),
+  stepOf('s3', 'Moving guides/write-a-spec.md', 'working', '0:09', 'terminal git mv'),
 ];
 const stateLabels = {
   working: 'working',
@@ -64,6 +55,7 @@ const diffTexts = {
   undone: 'Undone',
   removed: 'Removed',
   added: 'Added',
+  count: '{reviewed} of {total} parts reviewed',
 };
 const taskTexts = {
   age: 'Age',
@@ -71,6 +63,7 @@ const taskTexts = {
   diffSize: 'Diff size',
   added: 'Added',
   removed: 'Removed',
+  filesChanged: 'in {count} files',
 };
 ---
 
@@ -107,10 +100,10 @@ const taskTexts = {
     <InlineDiff
       file="README.md:14"
       hunks={hunks}
+      reviewedBefore={2}
       texts={diffTexts}
       data-specimen={`inline-diff-${mode}`}
     />
-    <Missing part="the count of reviewed parts" specimen={`inline-diff-count-${mode}`} />
   </div>
   <div class="guide-agents-column">
     <Kicker text="TaskCard" data-specimen={`kicker-task-card-${mode}`} />
@@ -122,6 +115,7 @@ const taskTexts = {
       branch="agent/flaky"
       added={42}
       removed={8}
+      filesChanged={3}
       openLabel="Open the review"
       texts={taskTexts}
       data-specimen={`task-card-${mode}`}

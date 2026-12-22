@@ -12,4 +12,17 @@
     letter-spacing: var(--ui-type-lead-letter-spacing);
     overflow-wrap: anywhere;
   }
+
+  @container ui-frame (width < 880px) {
+    .ui-lead {
+      font-size: var(--ui-type-body-size);
+      font-weight: var(--ui-type-body-weight);
+      line-height: var(--ui-type-body-line-height);
+      letter-spacing: var(--ui-type-body-letter-spacing);
+    }
+
+    .ui-lead[data-on-mesh] {
+      color: var(--ui-color-text);
+    }
+  }
 }

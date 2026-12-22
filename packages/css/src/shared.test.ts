@@ -56,25 +56,51 @@ test('L-2 the card, the diff lines and the hidden text have 1 copy at most', () 
 });
 
 const band = (name: string, selector: string) => {
+  const reduced = (css: string) =>
+    rulesOf(blockOf(css, '@media (prefers-reduced-motion: reduce)')).find((rule) =>
+      rule.selectors.includes(selector),
+    );
   const css = componentText(name).replaceAll(`ui-${name}-band`, 'band');
   const rest = rulesOf(css).find(
     (rule) => rule.selectors.includes(selector) && rule.declarations.length > 3,
   );
   return {
-    rest: rest?.declarations,
+    colours: rest?.declarations.find((line) => line.startsWith('background-image: ')),
+    rest: rest?.declarations.filter((line) => !line.startsWith('background-image: ')),
     frames: blockOf(css, '@keyframes band'),
-    reduced: rulesOf(blockOf(css, '@media (prefers-reduced-motion: reduce)'))[0]?.declarations,
+    reduced: reduced(css)?.declarations,
   };
 };
 
-test('L-2 the 2 copies of the working band are the same', () => {
+const bandOf = (from: string, to: string, edges: string) => {
+  const [start, end] = edges.split(' ');
+  return `background-image: linear-gradient( 90deg, var(--ui-color-${from}) ${start}, var(--ui-color-${to}) 50%, var(--ui-color-${from}) ${end} )`;
+};
+
+test('L-2 the 2 copies of the working band move in the same way', () => {
   const state = band('agent-state', ".ui-agent-state[data-state='working'] > span:last-child");
   const log = band(
     'progress-log',
-    ".ui-progress-log summary[data-state='working'] > span:first-of-type",
+    ".ui-progress-log summary[data-state='working'] > [data-part='title']",
   );
   assert.ok(state.rest?.includes('background-clip: text'));
   assert.ok(state.frames.includes('background-position'));
+  assert.deepEqual(log.rest, state.rest);
+  assert.equal(log.frames, state.frames);
+});
+
+test('M-5 the working title is muted with an ink band, and still in ink with reduced motion', () => {
+  const state = band('agent-state', ".ui-agent-state[data-state='working'] > span:last-child");
+  const log = band(
+    'progress-log',
+    ".ui-progress-log summary[data-state='working'] > [data-part='title']",
+  );
+  assert.equal(state.colours, bandOf('text', 'muted', '40% 60%'));
   assert.deepEqual(state.reduced, ['animation: none']);
-  assert.deepEqual(log, state);
+  assert.equal(log.colours, bandOf('muted', 'text', '35% 65%'));
+  assert.deepEqual(log.reduced, [
+    'background-image: none',
+    'color: var(--ui-color-text)',
+    'animation: none',
+  ]);
 });

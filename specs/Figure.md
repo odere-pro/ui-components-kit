@@ -73,9 +73,10 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2: muted, K-10 | The colour of the caption |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | The font of the caption |
 | `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2: Small | The caption (Q-1) |
-| `space.3` | `--ui-space-3` | 8 px | L-1, L-3 | The gap from the picture to the caption (Q-2) |
+| `space.4` | `--ui-space-4` | 13 px | K-10, L-1 | The gap from the picture to the caption (Q-2) |
 
 - The caption uses greyscale smoothing (T-2).
+- A long word in the caption wraps, so the page reflows at 320 CSS px with no horizontal scroll (WCAG 1.4.10).
 - The Figure never uses `color.seal`. C-3 says that the library has no seal text.
 - The Figure has no motion token. It has no transition.
 - The Figure has no outer space token. The parent layout sets the gap (L-3, Q-6).
@@ -119,7 +120,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | ID | Question | Options |
 |---|---|---|
 | Q-1 | Closed. K-10 says that the caption is muted. No rule gives its type role | Owner answer, 2026-12-22: option A. The caption is Small of T-2 (`type.small.*`), 13 px, line height 21 px, in the muted colour of K-10 |
-| Q-2 | Closed. No rule gives the gap from the picture to the caption | Owner answer, 2026-12-22: option B. The gap from the picture to the caption is 8 px, `space.3` |
+| Q-2 | Closed. No rule gives the gap from the picture to the caption | Owner answer, 2026-12-22: the gap from the picture to the caption is 13 px, `space.4` (K-10) |
 | Q-3 | Closed. K-10 and L-5 give the border and the 13 px corner to a picture. No rule says if a drawing in the slot, for example a chart, gets them | Owner answer, 2026-12-22: option B. Only the `img` from `src` gets the border and the corner. A drawing in the slot has no border and square corners |
 | Q-4 | Closed. In the slot case the import source does not write `alt`, but the prop stays required | Owner answer, 2026-12-22: option A. The drawing gives its own name, for example an SVG `title` or the title of a chart. `alt` is optional in the slot case (DS-1, native first) |
 | Q-5 | Closed. The import source does not say if `alt` can be an empty string for a decorative picture | Owner answer, 2026-12-22: option A. `alt: ""` is allowed. A screen reader skips the picture and reads only the caption |

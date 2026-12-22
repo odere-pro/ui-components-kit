@@ -11,7 +11,9 @@ Bottom line: a Link takes the user to another page or to a place on the page, in
 ## Purpose
 
 - A Link takes the user to the address of its `href`.
-- The Link has one look, in a line of text and in a list of links, for example in a PartNav or a Toc. The variant `quiet` went (Q-8).
+- The slot `labelContent` shows in place of the text of `label`, for a label with code or strong text. `label` then holds the same words as one plain text. The slot holds no control. It has one form in each library. Astro: the named slot. Svelte: the snippet. React: the prop, a React node.
+- The Link has one look, in a line of text and in a list of links, for example in a Toc. The variant `quiet` went (Q-8).
+- Exception: a Link of the [PartNav](PartNav.md) has the Label role, the muted colour and no underline (K-11). The style of the PartNav sets it.
 - The Link is a native `a` element with the `href` and the text of `label`.
 - The label has the text colour, and the underline has the seal colour (K-11).
 - When `current` is true, the Link sets `aria-current="page"`. A screen reader then says that the link points to the current page. The Link stays in the tab order.
@@ -31,6 +33,7 @@ Bottom line: a Link takes the user to another page or to a place on the page, in
 | Part | Definition |
 |---|---|
 | label | The visible text of the Link, from the prop `label` |
+| label content | An optional slot `labelContent` that shows in place of the text of `label` |
 | underline | The line under the label, in the seal colour (K-11). Proposed term, see "Proposed terms" |
 | VisuallyHidden | The new tab text for a screen reader, from the prop `externalHint`. Only when `external` is true |
 | icon | The icon `open` (M-2) after the label of an external Link: 16 px, 8 px from the label, in the text colour, with `aria-hidden="true"` (Q-3). Proposed term |

@@ -4,7 +4,7 @@
   .ui-figure {
     display: flex;
     flex-direction: column;
-    gap: var(--ui-space-3);
+    gap: var(--ui-space-4);
     margin: 0;
   }
 
@@ -25,6 +25,7 @@
     font-weight: var(--ui-type-small-weight);
     line-height: var(--ui-type-small-line-height);
     letter-spacing: var(--ui-type-small-letter-spacing);
+    overflow-wrap: anywhere;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

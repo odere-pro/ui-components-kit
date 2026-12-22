@@ -2,7 +2,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
-const names = ['tokens', 'css', 'core', 'icons', 'astro'];
+const names = ['tokens', 'css', 'core', 'icons', 'markdown', 'astro'];
+const outside = {
+  markdown: [
+    'github-slugger',
+    'mdast-util-from-markdown',
+    'mdast-util-gfm',
+    'micromark-extension-gfm',
+  ],
+};
 const url = (path) => new URL(`../${path}`, import.meta.url);
 const manifest = (name) => JSON.parse(readFileSync(url(`packages/${name}/package.json`), 'utf8'));
 
@@ -39,9 +47,14 @@ for (const name of names) {
     assert.match(readme, new RegExp(`(?:from|import) '${pkg.name}`));
   });
 
-  test(`F-3 ${name} has no runtime dependency outside the workspace`, () => {
+  test(`F-3 ${name} has no runtime dependency outside the workspace but those of a decision record`, () => {
     const dependencies = manifest(name).dependencies ?? {};
+    const allowed = outside[name] ?? [];
     for (const [dependency, range] of Object.entries(dependencies)) {
+      if (allowed.includes(dependency)) {
+        assert.match(range, /^\d+\.\d+\.\d+$/);
+        continue;
+      }
       assert.ok(dependency.startsWith('@odere-pro/'), dependency);
       assert.match(range, /^workspace:/);
     }

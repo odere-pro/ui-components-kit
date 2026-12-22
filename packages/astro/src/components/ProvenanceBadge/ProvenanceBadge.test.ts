@@ -10,9 +10,9 @@ const render = async (props: object | undefined) => {
 };
 
 describe('W24-3 ProvenanceBadge renders the sparkle icon, the words and the name', () => {
-  it('writes one span with the icon, then the words, then the name, with one space between the texts', async () => {
+  it('writes one span with the icon, then the words and the name in one text', async () => {
     expect(await render(provenanceBadge.fixtures.default)).toMatch(
-      /^<span class="ui-provenance-badge"><svg aria-hidden="true"[^>]*>[\s\S]*?<\/svg><span>Written by<\/span> <span>agent-2<\/span><\/span>$/,
+      /^<span class="ui-provenance-badge"><svg aria-hidden="true"[^>]*>[\s\S]*?<\/svg><span>Written by agent-2<\/span><\/span>$/,
     );
   });
 

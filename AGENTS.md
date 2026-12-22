@@ -71,7 +71,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | `turbo.json` | The Turborepo tasks (`build`, `lint`, `typecheck`, `test`, `pack-check`, `build-storybook`), their outputs and the global inputs of the cache. `mk/AGENTS.md` tells how `--affected` selects a task |
 | `tsconfig.base.json` | The strict TypeScript settings that each package extends |
 | `.npmrc` | The pnpm settings: strict engines, exact versions, auto-installed peers |
-| `eslint.config.mjs` | ESLint for JavaScript, TypeScript and `.astro` files, and the boundaries rule for the layer order `tokens`, `css`, `core`, `test-kit`, then the libraries |
+| `eslint.config.mjs` | ESLint for JavaScript, TypeScript and `.astro` files, and the boundaries rule for the layer order `tokens`, `css`, `core`, `markdown`, `test-kit`, then the libraries |
 | `stylelint.config.mjs` | Stylelint with the standard config |
 | `.prettierrc.json` | The Prettier settings. `packages/astro/AGENTS.md` tells why `astroCompressHTML` is `none` |
 | `.prettierignore` | The files that Prettier does not check |
@@ -79,7 +79,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | `fixtures/astro-app/` | The Astro app that installs the packed tarballs. Its `AGENTS.md` tells how the check works |
 | `.changeset/` | The Changesets config and the pending changesets |
 | `.github/workflows/` | `ci.yml` (each command of `make check`, the package checks and the visual regression on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all`, `make test visual`), `release.yml` (the manual release, with a dry run by default) |
-| `packages/` | The packages `tokens`, `css`, `core`, `icons` and `astro`. Each has its own `AGENTS.md` |
+| `packages/` | The packages `tokens`, `css`, `core`, `icons`, `markdown` and `astro`. Each has its own `AGENTS.md` |
 | `test-kit/` | The private package with the story checks that each library shares. It is never published |
 | `docs/design/` | The design system: one home for each design rule, in the 8 sections of the design system guide. Its `AGENTS.md` tells how to read and change a rule |
 | `docs/references/` | The research record: verdicts of the owner, sources, rejected options and `licences.md`. Its `AGENTS.md` tells how to run a review board |

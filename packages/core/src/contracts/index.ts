@@ -21,7 +21,9 @@ export * from './Toc.types.ts';
 export * from './VisuallyHidden.types.ts';
 export * from './components/BarChart.ts';
 export * from './components/BulletChart.ts';
+export * from './components/Callout.ts';
 export * from './components/Legend.ts';
+export * from './components/Markdown.ts';
 export * from './components/StatTiles.ts';
 export * from './layouts/Frame.ts';
 export * from './layouts/Part.ts';
@@ -32,13 +34,23 @@ export * from './agent/index.ts';
 import { plainComponents } from './plain-components.ts';
 import { barChart } from './components/BarChart.ts';
 import { bulletChart } from './components/BulletChart.ts';
+import { callout } from './components/Callout.ts';
 import { legend } from './components/Legend.ts';
+import { markdown } from './components/Markdown.ts';
 import { statTiles } from './components/StatTiles.ts';
 import { frame } from './layouts/Frame.ts';
 import { part } from './layouts/Part.ts';
 import { section } from './layouts/Section.ts';
 import { docLayout } from './layouts/DocLayout.ts';
 
-export const components = [...plainComponents, barChart, bulletChart, legend, statTiles] as const;
+export const components = [
+  ...plainComponents,
+  barChart,
+  bulletChart,
+  callout,
+  legend,
+  markdown,
+  statTiles,
+] as const;
 
 export const layouts = [frame, part, section, docLayout] as const;

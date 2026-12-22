@@ -11,7 +11,7 @@ Bottom line: an AgentState shows the state of an agent in words: working, waitin
 ## Purpose
 
 - The user sees at a glance what the agent does and if it needs the user (A-1, A-2).
-- A page uses it in a `TaskCard`, in a `ProgressLog` row and next to the name of an agent.
+- A page uses it in a `TaskCard`, in a `ToolCallCard` and next to the name of an agent. A row of a `ProgressLog` shows the state as an icon and a word of its own (A-5).
 - The word always names the state. A spinner alone is not a state (A-2).
 - The AgentState is one native `span` element. It shows the text of the prop `label` and the text of the prop `step`, each in its own `span`. The prop `state` sets the mark and the data attribute `data-state`.
 - The agent sets the state to working when the task arrives, before it starts the work (A-1).
@@ -43,7 +43,7 @@ Bottom line: an AgentState shows the state of an agent in words: working, waitin
 - In print and in forced colours, the band stops and the text is plain ink. In print the mark keeps its colour (`print-color-adjust: exact`).
 - In the state error, the icon has `aria-hidden="true"`.
 - The light band is a style on `data-state="working"` of the root `span`. It goes on the `span` of the step if `step` is set, else on the `span` of the label. It adds no element.
-- The wash is the second cue of A-2. It is the ground of the AgentState in the states working, waiting for input and done ([Q-1](#questions-to-the-owner)). The AgentState then has a padding of 8 px (`space.3`) on its inline sides and corners of 5 px (`radius.small`), the steps of a small control of L-3. A `TaskCard` shows the wash through its AgentState.
+- The wash is the second cue of A-2. It is the ground of the AgentState in the states working, waiting for input and done ([Q-1](#questions-to-the-owner)). The AgentState then has a padding of 7 px on its inline sides (K-3) and corners of 5 px (`radius.small`, L-3). A `TaskCard` shows the wash through its AgentState.
 
 ## Props
 
@@ -77,7 +77,7 @@ The component style reads only `--ui-*` variables. Each variable is `--ui-` plus
 |---|---|---|---|---|
 | `color.agent.working`, `color.agent.waiting-for-input`, `color.agent.error`, `color.agent.done` | `--ui-color-agent-working` and the 3 others | Colour of the state in each mode | C-4 | The mark |
 | `color.agent.working-wash`, `color.agent.waiting-for-input-wash`, `color.agent.done-wash` | `--ui-color-agent-working-wash` and the 2 others | 20% of the colour in light mode, 24% in dark mode | C-4 | The ground of the AgentState in the states working, waiting for input and done (Q-1) |
-| `space.3` | `--ui-space-3` | 8 px | L-3 | The padding of the AgentState on its inline sides, when it has a wash |
+| `space.3`, `border.width` | `--ui-space-3`, `--ui-border-width` | 7 px: 8 px less 1 px | K-3 | The padding of the AgentState on its inline sides, when it has a wash |
 | `radius.small` | `--ui-radius-small` | 5 px | L-3, L-5 | The corners of the wash |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, C-4 | The label, and the icon of the state error |
 | `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The error icon. No token yet (SQ-6): the icon carries its own size |
@@ -130,6 +130,7 @@ The component style reads only `--ui-*` variables. Each variable is `--ui-` plus
 | Q-9 | Closed. Q-5 lets a long step wrap. No rule says where the mark or the icon sits next to text of more than one line | Owner answer, 2026-12-22: option A. The mark or the icon lines up with the first line of the text |
 | Q-10 | Closed. The step has no colour, type role, gap or DS-2 pair. Q-4 gives the type role of the label only | Owner answer, 2026-12-22: option A. The look of the label: the same colour and role, 5 px (`space.2`) after the label |
 | Q-11 | Closed. C-6 makes the state mark of a Badge decoration, because the word carries the state. No rule says if the mark of an AgentState is decoration too | Owner answer, 2026-12-22: option A. The mark is decoration, as the Badge mark (C-6). It has no contrast need |
+| Q-12 | Closed. K-3 gave a Badge a padding of 8 px: 7 px and its 1 px border. The AgentState has no border, so 8 px made it 2 px wider than in the design guide | Owner answer, 2026-12-22 (K-3): 7 px, with no border |
 
 - Each question of this spec has an owner answer. The Astro build follows them.
 

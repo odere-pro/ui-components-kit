@@ -21,6 +21,12 @@ describe('W24-5 ProgressLog contract gives each row its words', () => {
     expect(call.fields.outputIsCode).toEqual({ type: 'boolean', optional: true });
   });
 
+  it('lets a step give its command and its run time, for the row of A-5', () => {
+    const { fields } = progressLog.props.steps.of;
+    expect(fields.command).toEqual({ type: 'string', optional: true });
+    expect(fields.duration).toEqual({ type: 'string', optional: true });
+  });
+
   it('gives each fixture the state words of the vocabulary and the call labels', () => {
     for (const fixture of Object.values(progressLog.fixtures)) {
       expect(fixture.stateLabels).toEqual(stateLabels);
@@ -43,6 +49,17 @@ describe('L-4 the ProgressLog refuses props that it cannot show', () => {
     for (const fixture of Object.values(progressLog.fixtures)) {
       expect(progressLogProblems(fixture)).toEqual([]);
     }
+  });
+
+  it('refuses an empty command and an empty run time of a step', () => {
+    const steps = [
+      { id: 's1', title: 'Read the report', state: 'done' as const, command: ' ' },
+      { id: 's2', title: 'Count the open orders', state: 'working' as const, duration: '' },
+    ];
+    expect(progressLogProblems({ ...base, steps })).toEqual([
+      'steps.0.command: the text is empty',
+      'steps.1.duration: the text is empty',
+    ]);
   });
 
   it('refuses an empty label, state word and call label', () => {

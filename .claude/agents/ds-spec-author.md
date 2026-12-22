@@ -20,6 +20,7 @@ Rules:
 - Never name the import source. Write "the import source".
 - Take each size, colour, corner, type role and motion from a rule of `docs/design/`, and cite its ID. `.claude/skills/ds-design-drift/references/rules.md` lists each ID.
 - If no rule gives a value, list it as an open question for the owner. Do not choose a look.
+- If the component has a contract in `packages/core/src/contracts/`, copy the values of its fixtures. Do not invent an example text. If the contract is wrong, list it as an open question.
 - Write the spec only. Do not change code, styles or stories.
 
 Answer with the path of the spec and a list of open questions, in 30 lines or less.

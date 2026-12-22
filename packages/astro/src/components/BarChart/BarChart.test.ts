@@ -4,7 +4,7 @@ import { barChart, charts } from '@odere-pro/core';
 import BarChart from './BarChart.astro';
 import * as stories from './BarChart.stories.ts';
 
-const fixture = barChart.fixtures.default;
+const { default: fixture, marked } = barChart.fixtures;
 
 const render = async (props: object | undefined) => {
   const container = await AstroContainer.create();
@@ -14,45 +14,28 @@ const render = async (props: object | undefined) => {
 const all = (html: string, pattern: RegExp): string[] =>
   [...html.matchAll(pattern)].map((m) => m[1] ?? '');
 
-describe('W22-B6 BarChart renders one hidden SVG with the core layout', () => {
-  it('writes one svg, hidden from a screen reader, with no role', async () => {
+describe('K-9 BarChart draws the budget chart', () => {
+  it('writes one step for each bar, with the bar as an svg in percent of the plot', async () => {
     const html = await render(fixture);
-    expect(html.match(/<svg/g)).toHaveLength(1);
-    const svg = /<svg[^>]*>/.exec(html)?.[0] ?? '';
-    expect(svg).toContain('aria-hidden="true"');
-    expect(svg).not.toContain('role=');
-    expect(svg).toContain('viewBox="0 0 165 101.98"');
-  });
-
-  it('writes the numbers as HTML, then the svg parts in order: axis, bars, measured bar, target', async () => {
-    const html = await render(fixture);
-    expect(html).toMatch(/<div data-part="numbers" aria-hidden="true">/);
-    expect(all(html, /data-part="(axis|bar|measured|target|number)"/g)).toEqual([
-      'number',
-      'number',
-      'number',
-      'axis',
-      'bar',
-      'bar',
-      'measured',
-      'target',
-    ]);
-    expect(html).not.toContain('<text');
-  });
-
-  it('places each bar and the target where core puts them', async () => {
-    const html = await render(fixture);
-    const layout = charts.barLayout([0.4, 1.1], 2, 1.6);
-    const bar = layout.bars[0];
-    expect(html).toContain(
-      `<rect data-part="bar" x="${bar?.x}" y="${bar?.y}" width="${bar?.width}" height="${bar?.height}"`,
+    const { heights } = charts.barLayout([0.4, 1.1, 1.6], 2, 2);
+    expect(html).toMatch(/<div data-part="plot" aria-hidden="true">/);
+    expect(html.match(/<div data-part="step">/g)).toHaveLength(3);
+    expect(all(html, /<svg data-part="bar"[^>]* height="(\d+%)"/g)).toEqual(
+      heights.map((height) => `${height}%`),
     );
-    expect(html).toContain(`y1="${layout.targetY}" y2="${layout.targetY}"`);
+    expect(html).not.toMatch(/role="img"|<text/);
   });
 
-  it('writes each number in the general format with the unit', async () => {
+  it('marks the measured bar and gives a number to this bar only, before the bar', async () => {
     const html = await render(fixture);
-    expect(all(html, /data-part="number"[^>]*>([^<]*)</g)).toEqual(['0.4 s', '1.1 s', '1.6 s']);
+    expect(html.match(/data-marked/g)).toHaveLength(1);
+    expect(html).toMatch(/<span data-part="number">1.6 s<\/span><svg data-part="bar" data-marked/);
+    expect(html.match(/data-part="number"/g)).toHaveLength(1);
+  });
+
+  it('places the target on the scale of the bars', async () => {
+    const html = await render(fixture);
+    expect(html).toMatch(/<line data-part="target" x1="0" x2="100%" y1="22%" y2="22%"/);
   });
 
   it('writes the labels as HTML, then the label of the measured bar', async () => {
@@ -72,6 +55,7 @@ describe('W22-B6 BarChart renders one hidden SVG with the core layout', () => {
       '<tr><td></td><th scope="col">Budget of each step</th><th scope="col">Target</th></tr>',
     );
     expect(all(html, /<th scope="row">([^<]*)</g)).toEqual(['Fetch', 'Render', 'Render, measured']);
+    expect(html).toContain('<th scope="row">Fetch</th><td>0.4 s</td><td>2 s</td>');
     expect(html).toContain('<th scope="row">Render, measured</th><td>1.6 s</td><td>2 s</td>');
   });
 
@@ -82,6 +66,46 @@ describe('W22-B6 BarChart renders one hidden SVG with the core layout', () => {
     expect(html).toContain('<span>Measured</span>');
   });
 
+  it('draws a budget chart with no target: no line, no Legend and no target column', async () => {
+    const { target, ...rest } = fixture;
+    const html = await render(rest);
+    expect(target).toBe(2);
+    expect(html).not.toMatch(/data-part="target"|ui-legend|2 s/);
+    expect(html).toContain('<tr><td></td><th scope="col">Budget of each step</th></tr>');
+  });
+});
+
+describe('K-9 BarChart draws a chart of values with any one marked bar', () => {
+  it('marks the step and gives it the only number, with its text', async () => {
+    const html = await render(marked);
+    expect(html.match(/<div data-part="step">/g)).toHaveLength(7);
+    expect(all(html, /<svg data-part="bar"( data-marked)?/g)[4]).toBe(' data-marked');
+    expect(html.match(/data-marked/g)).toHaveLength(1);
+    expect(all(html, /data-part="number"[^>]*>([^<]*)</g)).toEqual(['64 peak']);
+  });
+
+  it('has no target and no Legend, and the table keeps each number', async () => {
+    const html = await render(marked);
+    expect(html).not.toMatch(/data-part="target"|ui-legend/);
+    expect(all(html, /<td>([^<]+)</g)).toEqual(['42', '38', '51', '47', '64 peak', '22', '18']);
+  });
+
+  it('shows the target and the Legend as an option, and lifts the number over the line', async () => {
+    const html = await render({
+      ...marked,
+      target: 66,
+      unit: 'runs',
+      texts: { ...marked?.texts, target: 'Limit', measuredKey: 'Friday, the peak' },
+    });
+    expect(all(html, /data-key="([\w-]+)"/g)).toEqual(['context', 'measured', 'target']);
+    expect(html).toMatch(
+      /64 runs peak<\/span><svg width="100%" height="2%"[^>]*><\/svg><svg data-part="bar" data-marked/,
+    );
+    expect(html).toContain('<th scope="row">Fri</th><td>64 runs peak</td><td>66 runs</td>');
+  });
+});
+
+describe('W22-B6 BarChart is safe to build', () => {
   it('writes no style attribute and no inline handler', async () => {
     for (const props of Object.values(barChart.fixtures)) {
       expect(await render(props)).not.toMatch(/\sstyle=|\son\w+=/);

@@ -76,6 +76,23 @@ describe('C-1 scrollspy', () => {
     expect(tocs.map((t) => t.hidden)).toEqual([false, false]);
   });
 
+  it('marks the heading in view of a Markdown text with a part', () => {
+    page();
+    const text = document.createElement('div');
+    text.className = 'ui-markdown';
+    text.dataset.part = '1';
+    text.getBoundingClientRect = rect(0);
+    const heading = document.createElement('h2');
+    heading.id = 's1';
+    heading.dataset.section = '';
+    heading.getBoundingClientRect = rect(0);
+    text.append(heading);
+    document.querySelector('main')?.replaceChildren(text);
+    const stop = bindScrollspy(document, window);
+    expect(document.querySelector('[data-toc] a[aria-current]')?.getAttribute('href')).toBe('#s1');
+    stop();
+  });
+
   it('marks the section in view and writes it into the address once', async () => {
     const nav = page();
     document.getElementById('s1')!.getBoundingClientRect = rect(-100);

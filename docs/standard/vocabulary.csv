@@ -1,8 +1,9 @@
 term,group,definition,do_not_use
 Badge,component,"A short state label: a word, and a square mark in the colour of its tone",Tag; Pill; Status
-BarChart,component,"Step budgets against a target, with a measured bar",Histogram; ColumnChart
+BarChart,component,"One bar for each step, with one marked bar in the seal and a target as an option",Histogram; ColumnChart
 BulletChart,component,One bullet bar for each row,GaugeChart; MeterRow
 Button,component,A button with a plain look or a chip look,Btn; Action
+Callout,component,"A short block apart from the text, with a line, an icon and a word",Admonition; NoteBox
 CopyButton,component,A copy button over a code block,ClipboardButton; CopyIcon
 DataTable,component,A table that a CSV text fills,CsvTable; Grid
 Figure,component,An image or a drawing with a caption,Image; Picture
@@ -11,6 +12,7 @@ Kicker,component,A short label above a heading,Eyebrow; Overline
 Lead,component,The opening sentence of a part,Intro; Standfirst
 Legend,component,The keys of a chart,Key; ChartKey
 Link,component,"A link in the text colour, with an underline in the seal colour (K-11)",Anchor; Hyperlink
+Markdown,component,A Markdown text that the components of the library draw,MarkdownRenderer; MarkdownView
 ModeSwitch,component,The button that switches between the dark mode and the light mode,ThemeToggle; ThemeSwitch
 PartNav,component,"The links to the parts, with a counter",Sidebar; PageNav
 ProgressBar,component,A native progress bar,Meter; Loader
@@ -28,7 +30,7 @@ WorkSummary,component,One closed line of the counts of the work of an agent,RunS
 ToolCallCard,component,One tool call of an agent with its input and its output,ToolBlock; CallCard
 ChangePreview,component,A planned change of an agent as a diff with Apply and Discard,PatchPreview; PlanPreview
 ReviewPanel,component,The one review of a task where the user accepts each change once,ApprovalDialog; ChangeReview
-Frame,layout,"The 3 columns of a page: the left slot, the main slot and the right slot. It loads the global theme",Shell; PageLayout
+Frame,layout,"The columns of a page: the left slot, the main slot and an optional right slot. It loads the global theme",Shell; PageLayout
 Part,layout,"The upper of the 2 levels of a long page, with a kicker, a heading and a lead",Chapter; Block
 Section,layout,"The lower of the 2 levels of a long page, inside a part",Subsection; Chapter
 DocLayout,layout,The frame of one document page,PageTemplate; ArticleLayout
@@ -70,7 +72,7 @@ describedBy,anatomy,"The `id` of each element that describes a Button. The Butto
 hidden,state,"The native attribute that keeps a Button off the page and out of the accessibility tree until the page or a behaviour removes it. A prop of a Button",invisible
 rowHeader,anatomy,"The prop of a Table that gives the index of the column whose cells name each row. Each of those cells is a `th` with `scope=""row""`. The default is 0",
 root,anatomy,"The outer element of a component, which holds its other parts",
-tile,anatomy,"One entry of StatTiles: a name, a value, a detail and a base",
+tile,anatomy,"One entry of StatTiles: a name and a value, with a detail and a base as options",
 name,anatomy,The text that tells what a value of StatTiles measures,
 value,anatomy,"The large number of one tile of StatTiles, in the type role Figure",
 detail,anatomy,The text under a value of StatTiles or under the bar of a ProgressBar that explains it,
@@ -80,13 +82,12 @@ base,anatomy,"The text of a tile of StatTiles that puts the value in context: th
 mark,anatomy,"The small shape in front of a label, in the colour of the tone of a Badge or of the key of a Legend",
 bar,anatomy,"The square mark of a value in a BarChart or a BulletChart. Its length gives the value",
 axis,anatomy,"The base line at 0 of the scale of a BarChart or of one row of a BulletChart",
-plot,anatomy,"The part of a BarChart that holds the numbers, the `svg` and the labels, as wide as the `svg`",
-numbers,anatomy,"The row of the numbers of a BarChart, above the `svg`",
-number,anatomy,"The value and the unit of a step of a BarChart or of a row of a BulletChart, as text",
-labels,anatomy,"The row of the labels of a BarChart, under the `svg`",
+plot,anatomy,"The part of a BarChart that holds the bars, the number and the target, over the axis",
+number,anatomy,"The value and the unit of the marked bar of a BarChart or of a row of a BulletChart, as text",
+labels,anatomy,"The row of the labels of a BarChart, under the axis",
 rows,anatomy,"The grid of a BulletChart that holds the label, the `svg` and the number of each row",
 data,anatomy,"The part of a chart that holds its VisuallyHidden table",
-marked,anatomy,"The prop of a BulletChart that gives the index of the one row in the seal, and its text `texts.marked`",
+marked,anatomy,"The prop that gives the index of the one step of a BarChart or the one row of a BulletChart in the seal, and its text `texts.marked`",
 outputIsCode,anatomy,"The prop of a ToolCallCard that says if its output is code. Code is in the mono font, other text in the sans font",
 variant,variant,"A named look of one component, for example `plain` or `chip` of a Button",kind; flavour; type (for a look)
 plain,variant,"The variant of a Button with no chip look, or of a ProgressBar with a solid bar",basic; flat
@@ -98,7 +99,7 @@ seal,variant,"The look of the one Button of a page, or of an open dialog, that d
 large,variant,"The size of a Button as a large control of L-3: 55 px high, `height.large`. A prop of a Button",big; touch size
 screen,size,"A width range: wide, laptop, narrow or mobile. A mobile screen is also a screen with a coarse pointer, as in `@media (pointer: coarse)`",viewport size; device
 breakpoint,size,The edge width of a screen,screen (for the edge)
-step,size,"One step of a scale: a step of the type scale, `size.font.step-*`, or one column of a BarChart (a bar, a number and a label)",font size level
+step,size,"One step of a scale: a step of the type scale, `size.font.step-*`, or one column of a BarChart (a bar and its label)",font size level
 space,size,"The one spacing scale for padding, gaps and margins: `space.1` to `space.9`",margin scale; padding scale; gap scale
 radius,size,"The corner radius of L-5: `radius.small`, `radius.control`, `radius.large` or `radius.dialog`",border radius scale; corner size
 height,size,"The height of a control of L-3: `height.small`, `height.control` or `height.large`. `height.small` is for display only",control size
@@ -140,4 +141,8 @@ control,concept,"An element that a user operates, such as a button, a link or a 
 path,concept,"A token path such as `color.page`, or a file path",trajectory (for a token path or a file path)
 example,concept,"A sample output of a skill. A good example follows the skill, and a bad example breaks it",evaluation case (for a sample output)
 trigger,concept,"An evaluation case that shows that a plain request loads a skill or starts an agent",scheduled task (for an evaluation case)
+columns,concept,"The prop of a DataTable that gives the kind of a column: `text`, `number` or `code`",
+agentStates,concept,The prop of a DataTable that maps a cell text to an agent state. The cell then shows an AgentState,
+captionHidden,concept,The prop of a Table and of a DataTable that hides the caption from view and keeps it for a screen reader,
+compact,concept,The prop of a Table and of a DataTable that gives the compact row of K-7,dense (for a row)
 filterColumns,concept,The prop of a DataTable that names the columns whose cells give the filter values of each row,tagColumns

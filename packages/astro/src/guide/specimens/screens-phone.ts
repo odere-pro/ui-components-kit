@@ -72,9 +72,9 @@ export const screenPhone = (mode: 'dark' | 'light') => {
     ...states.map((name, index) => ({
       id: id(`state-${name}`),
       drawnBy: 'component' as const,
-      part: 'Badge',
+      part: 'AgentState',
       guide: `${rows} > div:nth-child(${String(index + 3)}) > span:nth-child(2)`,
-      story: `${sessions} tbody tr:nth-child(${String(index + 1)}) .ui-badge`,
+      story: `${sessions} tbody tr:nth-child(${String(index + 1)}) .ui-agent-state`,
     })),
     {
       id: id('error-note'),

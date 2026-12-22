@@ -15,7 +15,7 @@ export const changePreview = defineContract({
   group: 'component',
   props: {
     title: string(),
-    file: string(),
+    file: optional(string()),
     lines: listOf(diffLine()),
     applyLabel: string(),
     discardLabel: string(),

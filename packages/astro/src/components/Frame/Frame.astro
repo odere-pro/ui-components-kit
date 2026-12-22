@@ -6,7 +6,8 @@ import type { HTMLAttributes } from 'astro/types';
 
 type Props = FrameProps & Omit<HTMLAttributes<'div'>, keyof FrameProps>;
 
-const problems = frameProblems(Astro.props);
+const right = Astro.slots.has('right') ? (await Astro.slots.render('right')).trim() : '';
+const problems = frameProblems(Astro.props, right !== '');
 if (problems.length > 0) throw new Error(`Frame: ${problems.join('; ')}`);
 
 const { leftLabel, rightLabel, skipLabel, ...attributes } = Astro.props;
@@ -17,5 +18,7 @@ const root = rootAttributes({ class: 'ui-frame' }, attributes);
   {skipLabel !== undefined && <a href="#main">{skipLabel}</a>}
   <aside aria-label={leftLabel} tabindex="0" data-slot="left"><slot name="left" /></aside>
   <main id="main" tabindex="-1"><slot /></main>
-  <aside aria-label={rightLabel} tabindex="0" data-slot="right"><slot name="right" /></aside>
+  {right !== '' && <aside aria-label={rightLabel} tabindex="0" data-slot="right">
+    <Fragment set:html={right} />
+  </aside>}
 </div>

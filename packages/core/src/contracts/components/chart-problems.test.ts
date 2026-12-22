@@ -26,6 +26,42 @@ describe('W22-B4 BarChart problems', () => {
     ]);
   });
 
+  it('K-9 has a fixture marked: any one step, with no target, no measured value and no unit', () => {
+    const { marked, steps, texts } = barChart.fixtures.marked;
+    expect(steps[marked]).toEqual({ label: 'Fri', value: 64 });
+    expect(steps.length - 1).toBeGreaterThan(marked);
+    expect(texts).toEqual({ budget: 'Runs of the day', marked: 'peak' });
+    expect(Object.keys(barChart.fixtures.marked)).toEqual(['title', 'steps', 'marked', 'texts']);
+  });
+
+  it('K-9 refuses a chart with no marked bar, 2 marked bars or a bad index', () => {
+    const { measured, ...rest } = bar;
+    expect(measured).toBe(1.6);
+    expect(barChartProblems(rest)).toEqual(['marked: the chart has no marked bar']);
+    expect(barChartProblems({ ...bar, marked: 0 })).toEqual([
+      'marked: the measured bar is the marked bar',
+    ]);
+    for (const marked of [-1, 0.5, 2])
+      expect(barChartProblems({ ...rest, marked })).toEqual([
+        `marked: no step has the index ${marked}`,
+      ]);
+  });
+
+  it('K-9 refuses a form without its texts', () => {
+    const texts = { budget: 'Budget of each step' };
+    expect(barChartProblems({ ...bar, texts })).toEqual([
+      'texts.measured: the text is empty',
+      'texts.target: the text is empty',
+      'texts.measuredKey: the text is empty',
+    ]);
+    expect(
+      barChartProblems({ ...barChart.fixtures.marked, texts: { budget: 'Runs', marked: ' ' } }),
+    ).toEqual(['texts.marked: the text is empty']);
+    expect(barChartProblems({ ...barChart.fixtures.marked, texts: { budget: ' ' } })).toEqual([
+      'texts.budget: the text is empty',
+    ]);
+  });
+
   it('L-3 refuses a number that is not finite', () => {
     const steps = [{ label: 'Fetch', value: Number.NaN }];
     expect(barChartProblems({ ...bar, target: Number.POSITIVE_INFINITY, steps })).toEqual([

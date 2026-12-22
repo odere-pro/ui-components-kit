@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { taskCard } from '@odere-pro/core';
+import { branch16, chevronRight16, document16 } from '@odere-pro/icons';
 import TaskCard from './TaskCard.astro';
 import * as stories from './TaskCard.stories.ts';
 
@@ -33,11 +34,11 @@ describe('W24-TC-1 TaskCard is an article named by its heading', () => {
   });
 });
 
-describe('W24-TC-2 the parts come in the order of A-1 (Q-6 A)', () => {
-  it('writes the header with the title and the AgentState, then the facts, then the button', async () => {
+describe('W24-TC-2 the parts come in the order of A-5, the order of the look', () => {
+  it('writes the state and the age, then the title, then the facts, then the button', async () => {
     const html = await render(fixtures.default);
     expect(html).toMatch(
-      /<article[^>]*><header><h3[^>]*>[^<]*<\/h3><span class="ui-agent-state" data-state="working">[\s\S]*<\/span><\/header><dl>[\s\S]*<\/dl><button[^>]*>Open the review<\/button><\/article>/,
+      /<article[^>]*><header><span class="ui-agent-state" data-state="working">[\s\S]*<\/span> <span><span class="ui-visually-hidden">Age <\/span>4 min<\/span><\/header><h3[^>]*>[^<]*<\/h3><dl>[\s\S]*<\/dl><button[^>]*>[\s\S]*Open the review<\/button><\/article>/,
     );
   });
 
@@ -51,25 +52,39 @@ describe('W24-TC-2 the parts come in the order of A-1 (Q-6 A)', () => {
   );
 });
 
-describe('W24-TC-3 the facts are a dl with a visible dt for each fact (Q-7 A)', () => {
-  it('writes the age, the branch and the diff size in this order', async () => {
+const size = (files: string) =>
+  `<dt class="ui-visually-hidden">Diff size</dt><dd>${document16}<span><span aria-hidden="true">+</span><span class="ui-visually-hidden">Added </span>16 <span aria-hidden="true">\u2212</span><span class="ui-visually-hidden">Removed </span>1${files}</span></dd>`;
+
+describe('W24-TC-3 the facts are a dl with an icon and a hidden dt for each fact (A-5)', () => {
+  it('writes the branch as code, then the diff size with the number of files', async () => {
     const html = await render(fixtures.default);
-    expect(all(html, /<dt>([^<]*)<\/dt>/g)).toEqual(['Age', 'Branch', 'Diff size']);
-    expect(html).toContain('<div><dt>Age</dt><dd>4 min</dd></div>');
-    expect(html).toContain('<div><dt>Branch</dt><dd>open-orders</dd></div>');
+    expect(all(html, /<dt[^>]*>([^<]*)<\/dt>/g)).toEqual(['Branch', 'Diff size']);
     expect(html).toContain(
-      '<div><dt>Diff size</dt><dd><span><span aria-hidden="true">+</span><span class="ui-visually-hidden">Added </span>16</span> <span><span aria-hidden="true">-</span><span class="ui-visually-hidden">Removed </span>1</span></dd></div>',
+      `<dt class="ui-visually-hidden">Branch</dt><dd>${branch16}<code>open-orders</code></dd>`,
     );
+    expect(html).toContain(size(' in 2 files'));
   });
 
-  it('takes the dt texts from the prop texts', async () => {
+  it('writes no number of files when it is not set', async () => {
+    expect(await render(fixtures.done)).toContain(size(''));
+  });
+
+  it('takes the hidden words from the prop texts', async () => {
     const html = await render({
       ...fixtures.default,
-      texts: { age: 'Alter', branch: 'Zweig', diffSize: 'Umfang', added: 'Neu', removed: 'Weg' },
+      texts: {
+        age: 'Alter',
+        branch: 'Zweig',
+        diffSize: 'Umfang',
+        added: 'Neu',
+        removed: 'Weg',
+        filesChanged: 'in {count} Dateien',
+      },
     });
-    expect(all(html, /<dt>([^<]*)<\/dt>/g)).toEqual(['Alter', 'Zweig', 'Umfang']);
-    expect(html).toContain('<span class="ui-visually-hidden">Neu </span>16');
-    expect(html).toContain('<span class="ui-visually-hidden">Weg </span>1');
+    expect(all(html, /<dt[^>]*>([^<]*)<\/dt>/g)).toEqual(['Zweig', 'Umfang']);
+    for (const word of ['Alter', 'Neu', 'Weg'])
+      expect(html).toContain(`<span class="ui-visually-hidden">${word} </span>`);
+    expect(html).toContain('1 in 2 Dateien</span>');
   });
 });
 
@@ -86,6 +101,7 @@ describe('W24-TC-4 the review button is quiet, hidden until bound, and names its
     expect(button).not.toContain('data-seal');
     expect(attr(button, 'aria-describedby')).toBe(attr(heading, 'id'));
     expect(all(html, /<button([^>]*)>/g)).toHaveLength(1);
+    expect(html).toContain(`${chevronRight16}Open the review</button>`);
   });
 });
 
@@ -104,6 +120,11 @@ describe('W24-TC-5 the card is no control and no live region', () => {
     await expect(
       render({ ...fixtures.default, texts: { ...fixtures.default.texts, branch: '' } }),
     ).rejects.toThrow(/texts.branch: the text is empty/);
+    const { filesChanged, ...texts } = fixtures.default?.texts ?? {};
+    expect(filesChanged).toBeDefined();
+    await expect(render({ ...fixtures.default, texts })).rejects.toThrow(
+      /texts.filesChanged: the text has no \{count\}/,
+    );
     await expect(render({ ...fixtures.default, added: -2 })).rejects.toThrow(/added: the count/);
   });
 });
