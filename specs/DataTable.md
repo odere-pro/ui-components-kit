@@ -28,7 +28,7 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 - To make the filter values, the DataTable reads the cells of the columns that `filterColumns` names. It splits each cell on spaces, drops the empty parts and joins the parts with one space.
 - A name in `filterColumns` that is not in the header row is dropped. With no `filterColumns`, the attribute is empty.
 - A cell text with a space gives 2 filter values. So a chip value cannot hold a space.
-- When the prop `id` has a value, the DataTable writes it as the `id` of the `table` element. With no value, the `id` attribute is absent. The FilterBar finds the table by its prop `target`, which has the same value.
+- When the prop `id` has a value, the DataTable writes it as the `id` of the `table` element. With no value, the `id` attribute is absent. The FilterBar finds the table by its prop `table`, which has the same value.
 - The behaviour `filters` reads `data-values` on each `tbody tr`. A row shows when the chip value is empty, or when its filter values hold the chip value. Each other row gets the HTML attribute `hidden`.
 - The DataTable writes no style attribute and no inline handler. It holds no fixed text: each text comes from a prop or from the CSV text.
 - Keyboard: the `table` element has `tabindex="0"` ([Q-10](#questions-to-the-owner)). Tab moves the focus to it. Then the arrow keys scroll a wide table in its own box. No cell is a control.

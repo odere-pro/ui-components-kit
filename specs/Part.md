@@ -48,9 +48,11 @@ Bottom line: a Part is the upper of the 2 levels of a long page. It holds a Kick
 | `kicker` | `string`, required | None | The text of the Kicker. With an empty string, no Kicker renders |
 | `title` | `string`, required | None | The text of the title |
 | `lead` | `string` | No value | The text of the Lead. With no value or an empty string, no Lead renders |
+| `level` | `1` or `2` | `1` | The level of the title. The page sets `2` in a DocLayout. Provisional answer to Q-8 option A, until the owner answers |
 
 - The prop names are the names of the core contract.
 - `number` holds a string, because the author can write a value such as "2a".
+- Core refuses a `level` other than 1 or 2, an empty `id` and an empty `title` (`partProblems`).
 
 ## States
 
@@ -103,6 +105,7 @@ The style reads only `--ui-*` variables. The Kicker and the Lead have their own 
 | `default` | `id: "start"`, `number: "1"`, `kicker: "Part 1"`, `title: "Start"`, `lead: "What the part shows."`, 2 Sections in the slot | The head and 2 Sections |
 | `noLead` | `id: "use"`, `number: "2"`, `kicker: "Part 2"`, `title: "Use it"`, no `lead`, 2 Sections in the slot | No Lead. The title is followed by the first Section |
 | `long` | `id: "long-start"`, `number: "12"`, `kicker: "Part 12 of the reference"`, `title: "A part with a long title that must wrap onto more than one line"`, `lead: "One long sentence that tells the reader what the part shows and why each section is important."`, 2 Sections in the slot | A title and a Lead that wrap |
+| `inDocLayout` | `id: "set-up"`, `number: "3"`, `kicker: "Part 3"`, `title: "Set up"`, `lead: "What the part sets up."`, `level: 2`, 2 Sections of level 3 in the slot | The `h2` title of the role H2, as in a DocLayout |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
@@ -112,8 +115,8 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `narrow` | As `pair`, in a frame of 390 px | The mobile screen (S-5) |
 
 - Show each fixture on the page and on the surface, in the dark mode and the light mode.
-- The fixtures show a Part alone, so the title is an `h1` (Q-1). A case for the `h2` title in a DocLayout waits for Q-8.
-- The fixture names `default`, `noLead` and `long` are the names of the core contract. The cases `pair` and `narrow` are new.
+- The fixtures `default`, `noLead` and `long` show a Part alone, so the title is an `h1` (Q-1). The fixture `inDocLayout` shows the `h2` title of a Part in a DocLayout.
+- The fixture names `default`, `noLead`, `long` and `inDocLayout` are the names of the core contract. The cases `pair` and `narrow` are new.
 
 ## Questions to the owner
 
@@ -126,7 +129,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-5 | The `section` is a region for a screen reader only if it has a name | A: no name. The title names it by the heading. B: the `section` takes `aria-labelledby` with the id of the title |
 | Q-6 | L-2 and T-2 give the measure of 672 px to body text only. No rule says if a heading of level 1 to 4 takes it. Does a heading take the measure? | A: yes, as the text: 672 px or less (`width.measure`). B: no. A heading takes the width of the main slot |
 | Q-7 | No rule gives the gap from the head of a Part to its first Section. L-1 "a heading sits 21 px above its text" does not cover a head and a Section | A: 21 px (`space.5`, L-1). B: 34 px (`space.6`, L-1) |
-| Q-8 | Q-1 gives the heading level by place: an `h2` in a DocLayout, an `h1` alone. How does the level reach the Part and the Section? This also gives the level of a Section in a DocLayout with no Part, so that no level is skipped (T-3) | A: a prop for the level. The page sets it on each Part and each Section. B: a context that the DocLayout sets. The Part and the Section read it, and with no context the Part has an `h1` |
+| Q-8 | Q-1 gives the heading level by place: an `h2` in a DocLayout, an `h1` alone. How does the level reach the Part and the Section? This also gives the level of a Section in a DocLayout with no Part, so that no level is skipped (T-3) | A: a prop for the level. The page sets it on each Part and each Section. B: a context that the DocLayout sets. The Part and the Section read it, and with no context the Part has an `h1`. Provisional, 2026-12-22: option A, the prop `level` on the Part and the Section, until the owner answers |
 
 ## Proposed terms
 

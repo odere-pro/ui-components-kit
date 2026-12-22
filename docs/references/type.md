@@ -42,6 +42,12 @@ The owner liked Geist Mono on board R-3 too. On 2026-12-21 the owner chose Fragm
 
 The owner gave no reasons for these verdicts.
 
+The owner did not choose these roles on the spec decision sheet of 2026-12-22:
+
+- The Label role, uppercase, for short status text. The owner chose Small.
+- The Body role for the title of a card. The owner chose H4.
+- The Body role for a picture caption, and H4 in the text colour for a table caption. The owner chose Small in the muted colour.
+
 ## Licence check
 
 Each liked font uses the Open Font License 1.1 (`OFL-1.1`). The licence file in each source repository was read on 2026-12-20. No liked font has a Reserved Font Name.

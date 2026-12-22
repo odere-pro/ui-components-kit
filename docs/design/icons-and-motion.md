@@ -43,7 +43,7 @@ The set has no 16 px drawing of share and terminal. At 16 px, share uses `share_
 | New content | A new message rises 10 px as it fades in | 200 ms, `cubic-bezier(.165, .84, .44, 1)` |
 | Menus and popovers | The menu grows from 92% and 6 px lower, with a small overshoot. It closes at once | 450 ms, `cubic-bezier(.34, 1.3, .64, 1)` |
 | Working text | A light band moves once across the words of each new step. No spinner | 2 s, linear |
-| Agent glow | See [agent-parts.md](agent-parts.md) | 8 s turn that stops after 5 s, 3 s halo, 450 ms fade |
+| Agent glow | See [agent-parts.md](agent-parts.md) | 8 s turn that stops after 5 s, 3 s halo pulse for 5 s, 450 ms fade |
 | Scroll to a target | The view scrolls smoothly | `scroll-behavior: smooth` |
 | Page change | The new page replaces the old one at once | No transition |
 

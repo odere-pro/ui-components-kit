@@ -1,32 +1,64 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { bindFilters, countText, keyboard, shows } from './filters.ts';
+import {
+  bindFilterBar,
+  bindFilterBars,
+  bindFilters,
+  countText,
+  keyboard,
+  shows,
+} from './filters.ts';
+
+function table(id: string, values: readonly string[]) {
+  const node = document.createElement('table');
+  node.id = id;
+  const head = document.createElement('thead');
+  head.append(document.createElement('tr'));
+  const body = document.createElement('tbody');
+  for (const value of values) {
+    const row = document.createElement('tr');
+    row.dataset.values = value;
+    body.append(row);
+  }
+  node.append(head, body);
+  return node;
+}
+
+function filterBar(table: string) {
+  const root = document.createElement('div');
+  root.dataset.uiFilterBar = '';
+  root.dataset.table = table;
+  root.dataset.count = '{shown} of {total} orders';
+  root.hidden = true;
+  const group = document.createElement('div');
+  group.setAttribute('role', 'group');
+  const buttons = ['', 'Pass', 'Fail'].map((value, i) => {
+    const button = document.createElement('button');
+    button.dataset.value = value;
+    button.setAttribute('aria-pressed', String(i === 0));
+    group.append(button);
+    return button;
+  });
+  const status = document.createElement('p');
+  status.setAttribute('role', 'status');
+  root.append(group, status);
+  return { root, buttons, status };
+}
 
 function page() {
   document.body.replaceChildren();
-  const bar = document.createElement('div');
-  bar.dataset.count = '{shown} of {total} rows';
-  const buttons = ['', 'north', 'late'].map((value) => {
-    const button = document.createElement('button');
-    button.dataset.value = value;
-    bar.append(button);
-    return button;
-  });
-  const count = document.createElement('output');
-  bar.append(count);
-  const table = document.createElement('table');
-  for (const tags of ['north late', 'south', 'north']) {
-    const row = document.createElement('tr');
-    row.dataset.tags = tags;
-    table.append(row);
-  }
-  document.body.append(bar, table);
-  return { bar, buttons, count, rows: [...table.querySelectorAll('tr')] };
+  const bar = filterBar('orders');
+  const orders = table('orders', ['Pass late', 'Fail', 'Pass']);
+  document.body.append(bar.root, orders);
+  const rows = [...orders.querySelectorAll<HTMLElement>('tbody tr')];
+  return { ...bar, rows };
 }
+
+const shown = (rows: readonly HTMLElement[]) => rows.filter((row) => !row.hidden).length;
 
 describe('C-1 filters', () => {
   beforeEach(() => document.body.replaceChildren());
 
-  it('shows a row when the filter is empty or one of its tags', () => {
+  it('shows a row when the filter is empty or one of its values', () => {
     expect(shows('a b', '')).toBe(true);
     expect(shows('a  b', 'b')).toBe(true);
     expect(shows('a b', 'c')).toBe(false);
@@ -35,28 +67,40 @@ describe('C-1 filters', () => {
   });
 
   it('shows all rows first and marks the first chip as pressed', () => {
-    const { bar, buttons, count, rows } = page();
-    bindFilters(bar, rows);
+    const { root, buttons, status, rows } = page();
+    bindFilters(root, rows);
     expect(buttons.map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false']);
-    expect(rows.every((row) => !row.hidden)).toBe(true);
-    expect(count.textContent).toBe('3 of 3 rows');
+    expect(shown(rows)).toBe(3);
+    expect(status.textContent).toBe('3 of 3 orders');
   });
 
-  it('hides the rows without the tag of the pressed chip', () => {
-    const { bar, buttons, count, rows } = page();
-    bindFilters(bar, rows);
+  it('hides the rows whose data-values do not hold the value of the pressed chip', () => {
+    const { root, buttons, status, rows } = page();
+    bindFilters(root, rows);
+    buttons[1]?.click();
+    expect(rows.map((row) => row.hidden)).toEqual([false, true, false]);
+    expect(status.textContent).toBe('2 of 3 orders');
     buttons[2]?.click();
-    expect(rows.map((row) => row.hidden)).toEqual([false, true, true]);
-    expect(buttons[2]?.getAttribute('aria-pressed')).toBe('true');
-    expect(count.textContent).toBe('1 of 3 rows');
+    expect(rows.map((row) => row.hidden)).toEqual([true, false, true]);
+    expect(buttons.map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true']);
+    expect(status.textContent).toBe('1 of 3 orders');
+  });
+
+  it('changes nothing when the pressed chip is pressed again', () => {
+    const { root, buttons, rows } = page();
+    bindFilters(root, rows);
+    buttons[1]?.click();
+    buttons[1]?.click();
+    expect(buttons.map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'false']);
+    expect(shown(rows)).toBe(2);
   });
 
   it('stops after cleanup', () => {
-    const { bar, buttons, rows } = page();
-    const stop = bindFilters(bar, rows);
+    const { root, buttons, rows } = page();
+    const stop = bindFilters(root, rows);
     stop();
     buttons[2]?.click();
-    expect(rows.every((row) => !row.hidden)).toBe(true);
+    expect(shown(rows)).toBe(3);
   });
 
   it('works without a count, without a value and without chips', () => {
@@ -70,5 +114,108 @@ describe('C-1 filters', () => {
     bindFilters(document.createElement('div'), [row])();
     expect(row.hidden).toBe(false);
     expect(keyboard).toHaveLength(1);
+  });
+});
+
+describe('C-1 bindFilterBar finds its table by its id and shows the FilterBar', () => {
+  beforeEach(() => document.body.replaceChildren());
+
+  it('removes hidden from the root and reads the body rows of its table', () => {
+    const { root, buttons, rows } = page();
+    bindFilterBar(root);
+    expect(root.hidden).toBe(false);
+    buttons[1]?.click();
+    expect(shown(rows)).toBe(2);
+  });
+
+  it('keeps the FilterBar hidden when no table has its id', () => {
+    document.body.replaceChildren();
+    const { root, buttons } = filterBar('missing');
+    document.body.append(root);
+    bindFilterBar(root)();
+    expect(root.hidden).toBe(true);
+    expect(buttons[0]?.getAttribute('aria-pressed')).toBe('true');
+    const empty = filterBar('');
+    document.body.append(empty.root);
+    bindFilterBar(empty.root);
+    expect(empty.root.hidden).toBe(true);
+    const none = filterBar('orders');
+    delete none.root.dataset.table;
+    document.body.append(none.root, table('orders', ['Pass']));
+    bindFilterBar(none.root);
+    expect(none.root.hidden).toBe(true);
+  });
+
+  it('binds a root once, so a second bind adds no second listener', () => {
+    const { root, buttons, status, rows } = page();
+    bindFilterBar(root);
+    bindFilterBar(root);
+    buttons[2]?.click();
+    expect(shown(rows)).toBe(1);
+    expect(status.textContent).toBe('1 of 3 orders');
+  });
+
+  it('hides the FilterBar and shows each row again after cleanup', () => {
+    const { root, buttons, rows } = page();
+    const stop = bindFilterBar(root);
+    buttons[2]?.click();
+    stop();
+    expect(root.hidden).toBe(true);
+    expect(shown(rows)).toBe(3);
+    bindFilterBar(root);
+    expect(root.hidden).toBe(false);
+  });
+
+  it('writes the count while the root is still hidden, so the page load says nothing', () => {
+    const { root, status } = page();
+    const seen: boolean[] = [];
+    const write = Object.getOwnPropertyDescriptor(Node.prototype, 'textContent');
+    Object.defineProperty(status, 'textContent', {
+      set(text: string) {
+        seen.push(root.hidden);
+        write?.set?.call(this, text);
+      },
+      get() {
+        return write?.get?.call(this) as string;
+      },
+    });
+    bindFilterBar(root);
+    expect(seen[0]).toBe(true);
+    expect(root.hidden).toBe(false);
+  });
+
+  it('reads the rows again at each press, so rows that the table adds later are filtered', () => {
+    const { root, buttons, status } = page();
+    bindFilterBar(root);
+    const body = document.querySelector('#orders tbody');
+    const late = document.createElement('tr');
+    late.dataset.values = 'Fail';
+    body?.append(late);
+    buttons[2]?.click();
+    expect(late.hidden).toBe(false);
+    expect(status.textContent).toBe('2 of 4 orders');
+  });
+
+  it('puts the first chip back and clears the count after cleanup', () => {
+    const { root, buttons, status } = page();
+    const stop = bindFilterBar(root);
+    buttons[2]?.click();
+    stop();
+    expect(buttons.map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false']);
+    expect(status.textContent).toBe('');
+  });
+
+  it('binds each FilterBar of a page', () => {
+    const first = page();
+    const second = filterBar('others');
+    const others = table('others', ['Fail', 'Pass']);
+    document.body.append(second.root, others);
+    const stop = bindFilterBars(document);
+    expect([first.root.hidden, second.root.hidden]).toEqual([false, false]);
+    second.buttons[2]?.click();
+    expect(shown([...others.querySelectorAll<HTMLElement>('tbody tr')])).toBe(1);
+    expect(shown(first.rows)).toBe(3);
+    stop();
+    expect([first.root.hidden, second.root.hidden]).toEqual([true, true]);
   });
 });

@@ -2,21 +2,24 @@ export const keyboard = [
   { key: 'Enter, Space', does: 'Presses the focused chip and shows its rows' },
 ];
 
-export const shows = (tags: string, filter: string): boolean =>
-  filter === '' || tags.split(/\s+/).includes(filter);
+export const shows = (values: string, filter: string): boolean =>
+  filter === '' || values.split(/\s+/).includes(filter);
 
 export const countText = (template: string, shown: number, total: number): string =>
   template.replace('{shown}', String(shown)).replace('{total}', String(total));
 
-export function bindFilters(bar: HTMLElement, rows: readonly HTMLElement[]): () => void {
+type Rows = readonly HTMLElement[] | (() => readonly HTMLElement[]);
+
+export function bindFilters(bar: HTMLElement, rowsOf: Rows): () => void {
   const buttons = [...bar.querySelectorAll<HTMLElement>('[data-value]')];
-  const count = bar.querySelector('output');
+  const count = bar.querySelector('[role="status"]');
   const apply = (pressed: HTMLElement): void => {
+    const rows = typeof rowsOf === 'function' ? rowsOf() : rowsOf;
     const filter = pressed.dataset.value ?? '';
     buttons.forEach((button) => button.setAttribute('aria-pressed', String(button === pressed)));
     let shown = 0;
     for (const row of rows) {
-      row.hidden = !shows(row.dataset.tags ?? '', filter);
+      row.hidden = !shows(row.dataset.values ?? '', filter);
       shown += row.hidden ? 0 : 1;
     }
     if (count) count.textContent = countText(bar.dataset.count ?? '', shown, rows.length);
@@ -28,4 +31,34 @@ export function bindFilters(bar: HTMLElement, rows: readonly HTMLElement[]): () 
   });
   if (buttons[0]) apply(buttons[0]);
   return () => listeners.forEach((remove) => remove());
+}
+
+const bound = new WeakSet<HTMLElement>();
+
+export function bindFilterBar(root: HTMLElement): () => void {
+  const id = root.dataset.table ?? '';
+  const table = id === '' ? null : root.ownerDocument.getElementById(id);
+  if (bound.has(root) || !table) return () => undefined;
+  bound.add(root);
+  const rows = (): HTMLElement[] => [...table.querySelectorAll<HTMLElement>('tbody tr')];
+  const stop = bindFilters(root, rows);
+  root.hidden = false;
+  return () => {
+    stop();
+    rows().forEach((row) => {
+      row.hidden = false;
+    });
+    root
+      .querySelectorAll('[data-value]')
+      .forEach((chip, i) => chip.setAttribute('aria-pressed', String(i === 0)));
+    const count = root.querySelector('[role="status"]');
+    if (count) count.textContent = '';
+    root.hidden = true;
+    bound.delete(root);
+  };
+}
+
+export function bindFilterBars(page: ParentNode): () => void {
+  const stops = [...page.querySelectorAll<HTMLElement>('[data-ui-filter-bar]')].map(bindFilterBar);
+  return () => stops.forEach((stop) => stop());
 }

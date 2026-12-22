@@ -3,7 +3,7 @@ import type { FilterBarProps } from './FilterBar.types.ts';
 
 export const filterBarFixtures = {
   default: {
-    target: 'orders',
+    table: 'orders',
     label: 'Filter',
     count: '{shown} of {total} orders',
     filters: [
@@ -13,7 +13,7 @@ export const filterBarFixtures = {
     ],
   },
   long: {
-    target: 'orders-long',
+    table: 'orders-long',
     label: 'Filter the orders of the long week',
     count: '{shown} of {total} orders in the long week',
     filters: [

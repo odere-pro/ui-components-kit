@@ -12,7 +12,7 @@ Bottom line: a Section is the lower of the 2 levels of a long page. It sits insi
 
 - The Section splits a Part into topics that a reader can name and jump to.
 - A Part holds each Section ([Part](Part.md)). A Toc lists the Sections of one Part ([Toc](Toc.md)).
-- The Section renders a `section` element with an `id` from the prop `id`. A Toc uses the `id` as a link target, and the behaviour `scrollspy` marks the Section in view.
+- The Section renders a `section` element with an `id` from the prop `id` and the data attribute `data-section`. A Toc uses the `id` as a link target. The behaviour `scrollspy` finds each Section by `data-section` as a direct child of its Part, and marks the Section in view.
 - The `section` holds, in order, the title with the text of `title`, then the slot.
 - The title has the level under the title of the Part (Q-1, T-3). In a DocLayout, the title is an `h3` of the role H3. Under a Part alone, it is an `h2` of the role H2.
 - [Part](Part.md) Q-8 asks how the level reaches the Section.
@@ -37,8 +37,10 @@ Bottom line: a Section is the lower of the 2 levels of a long page. It sits insi
 |---|---|---|---|
 | `id` | `string`, required | None | The `id` of the `section`. It is the target of a link |
 | `title` | `string`, required | None | The text of the title |
+| `level` | `2` or `3` | `2` | The level of the title. The page sets `3` in a DocLayout, under a Part title of level 2. Owner answer to [Part](Part.md) Q-8: option A |
 
 - The prop names are the names of the core contract.
+- Core refuses a `level` other than 2 or 3, an empty `id` and an empty `title` (`sectionProblems`).
 - The Section has no `variant` and no `tone`. It has one look.
 
 ## States
@@ -86,6 +88,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 |---|---|---|
 | `default` | `id: "install"`, `title: "Install"`, 2 paragraphs in the slot | One Section |
 | `long` | `id: "long-install"`, `title: "Install the tools, the data and the checks before the first build"`, 2 paragraphs in the slot | A title that wraps |
+| `inDocLayout` | `id: "run"`, `title: "Run"`, `level: 3`, 2 paragraphs in the slot | The `h3` title of the role H3, as in a DocLayout |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
@@ -95,7 +98,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `narrow` | As `pair`, in a frame of 390 px | The mobile screen (S-5). The space between the 2 Sections stays 89 px |
 
 - Show each fixture on the page and on the surface, in the dark mode and the light mode.
-- The fixture names `default` and `long` are the names of the core contract. The cases `pair` and `narrow` are new.
+- The fixture names `default`, `long` and `inDocLayout` are the names of the core contract. The cases `pair` and `narrow` are new.
 
 ## Questions to the owner
 
@@ -103,4 +106,4 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 |---|---|---|
 | Q-1 | Closed. The import source sets the title of a Section as an `h2`. A Part in a DocLayout can use `h2` for its own title (Part Q-1) | Owner answer, 2026-12-22: option A. The title is an `h2` of the role H2 (`type.h2.*`, 42 px) when the Part title is an `h1`. It is an `h3` of the role H3 (`type.h3.*`, 26 px) when the Part title is an `h2`, as in a DocLayout (T-2, T-3, WCAG 1.3.1). [Part](Part.md) Q-8 asks how the level reaches the Section |
 | Q-2 | Closed. L-1 gives 89 px "between sections". The import source gives 34 px. See Part Q-2. A phone has no rule (S-5). Options B, C and D give less than 89 px, so they break L-1 and are a rule change | Owner answer, 2026-12-22: option A. 89 px (`space.8`) above a Section that follows another, on each screen (L-1) |
-| Q-3 | The `section` is a region for a screen reader only if it has a name | A: no name. The title names it by the heading. B: the `section` takes `aria-labelledby` with the id of the title. The id of the title is `{id}-title`, from the prop `id`. The Section makes no generated id |
+| Q-3 | Closed. The `section` is a region for a screen reader only if it has a name | Owner answer, 2026-12-22: option A. No name: the title names the section by the heading |

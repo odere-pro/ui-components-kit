@@ -45,3 +45,11 @@ test('SIZE-1 L-3 says that the small height is never pressable', () => {
   assert.match(layout, /`height\.small` is for display only\. It is never pressable/);
   assert.match(layout, /A pressable part uses `height\.control` or larger/);
 });
+
+test('W23-1 the measure token is the largest line of body text of L-2', () => {
+  const rule = section(layout, '## Grid (L-2)');
+  const measure = /A line of body text has (\d+) px or less/.exec(rule);
+  assert.ok(measure, 'L-2 gives no measure');
+  assert.deepEqual(group('width'), ['width.measure']);
+  assert.equal(resolve('width.measure').$value, px(measure[1]));
+});

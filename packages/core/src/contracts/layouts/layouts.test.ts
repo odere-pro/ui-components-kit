@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { layouts } from '../index.ts';
 import { docLayout } from './DocLayout.ts';
-import { frame } from './Frame.ts';
-import { part } from './Part.ts';
-import { section } from './Section.ts';
+import { frame, frameProblems } from './Frame.ts';
+import { part, partProblems } from './Part.ts';
+import { section, sectionProblems } from './Section.ts';
 import { checkFixtures, checkVocabulary } from '../../test/contract-checks.ts';
 
 const layoutContracts = [docLayout, frame, part, section] as const;
@@ -26,5 +26,43 @@ describe('C-2c contracts of the 4 layouts', () => {
 
   describe('vocabulary', () => {
     checkVocabulary(layoutContracts);
+  });
+});
+
+describe('W23-1 the heading level of a Section and a Part', () => {
+  it('takes h2 and h3 for a Section, and refuses other levels', () => {
+    expect(sectionProblems(section.fixtures.default)).toEqual([]);
+    expect(sectionProblems(section.fixtures.inDocLayout)).toEqual([]);
+    expect(sectionProblems({ id: 'a', title: 'A', level: 1 })).toEqual([
+      'level: a Section title is an h2 or an h3, not an h1',
+    ]);
+    expect(sectionProblems({ id: 'a', title: 'A', level: 4 })).toHaveLength(1);
+  });
+
+  it('takes h1 and h2 for a Part, and refuses other levels', () => {
+    expect(partProblems(part.fixtures.default)).toEqual([]);
+    expect(partProblems(part.fixtures.inDocLayout)).toEqual([]);
+    expect(partProblems({ ...part.fixtures.noLead, level: 3 })).toEqual([
+      'level: a Part title is an h1 or an h2, not an h3',
+    ]);
+  });
+
+  it('refuses an empty id and an empty title', () => {
+    expect(sectionProblems({ id: ' ', title: '' })).toEqual([
+      'id: the link target is empty',
+      'title: the title is empty',
+    ]);
+    expect(partProblems({ ...part.fixtures.noLead, id: '', title: ' ' })).toHaveLength(2);
+  });
+});
+
+describe('W23-2 the names of the Frame', () => {
+  it('takes each fixture, and refuses an empty name or skip text', () => {
+    for (const fixture of Object.values(frame.fixtures)) expect(frameProblems(fixture)).toEqual([]);
+    expect(frameProblems({ leftLabel: ' ', rightLabel: '', skipLabel: '' })).toEqual([
+      'leftLabel: the left slot has no name',
+      'rightLabel: the right slot has no name',
+      'skipLabel: the skip link has no text',
+    ]);
   });
 });

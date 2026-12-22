@@ -44,7 +44,7 @@ Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, line 14% and su
 
 - The seal is a fill, the focus ring or one mark. The library has no seal text.
 - The underline of a Link is a seal mark (K-11).
-- One seal button for each page, for its most important action. The seal also marks the one value that matters in a chart or a row of figures.
+- One seal button for each page, for its most important action. An open dialog can have one more seal button. An empty state uses a quiet button when the page has a seal button. The seal also marks the one value that matters in a chart or a row of figures.
 - The seal has one hue in both modes: 45° in the Oklch colour space, which measures hue as the eye sees it. Light mode and print use a deeper step, so a white label passes.
 - The error colour `#AB544D` has a hue of 26°. The seal is 19° away from it, so the seal does not look like an error.
 

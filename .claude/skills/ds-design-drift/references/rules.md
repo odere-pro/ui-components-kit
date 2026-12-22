@@ -104,11 +104,11 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 | H1 | 68 | 78 | 500 | -0.02em | The title of a document, a guide or a settings page |
 | H2 | 42 | 48 | 500 | -0.02em | |
 | H3 | 26 | 30 | 500 | -0.015em | |
-| H4 | 16 | 26 | 500 | 0 | Also H5 and H6 |
+| H4 | 16 | 26 | 500 | 0 | Also H5 and H6. The title of a card |
 | Figure | 42 | 42 | 300 | -0.02em | Tabular figures |
 | Lead | 26 | 42 | 300 | 0 | The muted colour. Larger and lighter than the body |
 | Body | 16 | 26 | 400 | 0 | A line has 672 px or less |
-| Small | 13 | 21 | 400 | 0 | |
+| Small | 13 | 21 | 400 | 0 | Short status text, such as the word of a state or a badge, with no change of case. The small text of a card, such as its facts. A caption, in the muted colour |
 | Label | 13 | 21 | 500 | 0.08em | Uppercase |
 | Button | 16 | 26 | 450 | 0 | The label of each button |
 | Code | 13 | 26 | 400 | 0 | Fragment Mono |
@@ -179,6 +179,7 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 ## L-4: Borders
 
 - Every border is 1 px. The focus ring is a 2 px outline with an offset of 2 px, so it does not move the layout.
+- A side slot of a frame touches the edge of the viewport. Its focus ring is inside its edge, from 2 px to 4 px in, so the viewport cannot cut it.
 - The border is inside the size. A button of 34 px is 34 px with its border. In CSS the padding is P − 1 px, so the space from the edge to the text is P.
 - Every control has a border. A filled control has a transparent border, so a filled control and an outline control have the same size and the same text position.
 - A component has a fill or a visible border, not both. A card has a fill and no border. A menu and a toast are the exception: a fill, a 1 px line and a soft shadow (K-4 of [components.md](../../../../docs/design/components.md)). In print, a card has the line edge (C-8 of [colour.md](../../../../docs/design/colour.md)).
@@ -243,7 +244,7 @@ Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, line 14% and su
 
 - The seal is a fill, the focus ring or one mark. The library has no seal text.
 - The underline of a Link is a seal mark (K-11).
-- One seal button for each page, for its most important action. The seal also marks the one value that matters in a chart or a row of figures.
+- One seal button for each page, for its most important action. An open dialog can have one more seal button. An empty state uses a quiet button when the page has a seal button. The seal also marks the one value that matters in a chart or a row of figures.
 - The seal has one hue in both modes: 45° in the Oklch colour space, which measures hue as the eye sees it. Light mode and print use a deeper step, so a white label passes.
 - The error colour `#AB544D` has a hue of 26°. The seal is 19° away from it, so the seal does not look like an error.
 
@@ -435,7 +436,7 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 
 | Kind | Fill | Border | Use |
 |---|---|---|---|
-| Seal | The seal | Transparent | The most important action of the page. One for each page |
+| Seal | The seal | Transparent | The most important action of the page. C-3 gives how many |
 | Quiet | Ink at 7% of its background: the quiet fill | Transparent | Every other action. A muted icon |
 
 - A separate prop turns on the seal look. The variants `plain` and `chip` stay as they are.
@@ -496,7 +497,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - An invalid field has the error edge, the error icon and the word "Invalid" in front of its help text.
 - A checked box is ink, not the seal.
 - A menu and a toast are cards with a 1 px line and a soft shadow.
-- An empty state has an icon, a title, a short text and one seal button.
+- An empty state has an icon, a title, a short text and one button. C-3 gives its look.
 
 ## K-5: Errors
 
@@ -536,7 +537,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Radius | 21 px | 1 step in |
 | Width | 5 columns or less | The grid |
 
-A dialog has one seal button for its main action and a quiet button to cancel.
+A dialog has one seal button for its main action and a quiet button to cancel (C-3).
 
 ## K-9: Charts
 
@@ -604,7 +605,7 @@ The glow shows around the composer only, while an agent works. It stops when the
 |---|---|
 | Colours | The seal and the working blue `#5A82B3` |
 | Edge | A 1 px line around the composer. The 2 colours make one turn in 8 s, linear. The motion stops after 5 s. The line turns as one layer, so the motion stays smooth |
-| Halo | A blurred band of the 2 colours under the composer. Its opacity goes from 14% to 30% and back in 3 s, ease in and out. It does not turn |
+| Halo | A blurred band of the 2 colours under the composer. Its opacity goes from 14% to 30% and back in 3 s, ease in and out. It does not turn. It pulses for 5 s, then it stays still at 14% while the agent works |
 | Start and stop | It fades in and out in 450 ms, `cubic-bezier(.165, .84, .44, 1)` |
 | Text | The line "agent-2 is writing a reply" sits above the composer, with the light band of the working text |
 | Reduced motion | The edge and the halo stand still. The fade and the light band stop |
@@ -656,7 +657,7 @@ The set has no 16 px drawing of share and terminal. At 16 px, share uses `share_
 | New content | A new message rises 10 px as it fades in | 200 ms, `cubic-bezier(.165, .84, .44, 1)` |
 | Menus and popovers | The menu grows from 92% and 6 px lower, with a small overshoot. It closes at once | 450 ms, `cubic-bezier(.34, 1.3, .64, 1)` |
 | Working text | A light band moves once across the words of each new step. No spinner | 2 s, linear |
-| Agent glow | See [agent-parts.md](../../../../docs/design/agent-parts.md) | 8 s turn that stops after 5 s, 3 s halo, 450 ms fade |
+| Agent glow | See [agent-parts.md](../../../../docs/design/agent-parts.md) | 8 s turn that stops after 5 s, 3 s halo pulse for 5 s, 450 ms fade |
 | Scroll to a target | The view scrolls smoothly | `scroll-behavior: smooth` |
 | Page change | The new page replaces the old one at once | No transition |
 
@@ -701,7 +702,7 @@ When the system asks for less motion, these rules apply:
 ## S-3: What the screen does not have
 
 - No glass: no panel blurs the content behind it.
-- No bento tiles: no grid of tiles in mixed sizes. `StatTiles` sit in one row.
+- No bento tiles: no grid of tiles in mixed sizes.
 - No coloured rows: a row with an error shows its icon and its word.
 
 ## S-4: Modes
@@ -721,6 +722,7 @@ When the system asks for less motion, these rules apply:
 |---|---|
 | Navigation | A top bar of 55 px |
 | Page title | 42 px in weight 300 |
-| Figures | 2 columns |
+| Document title | The H1 of a document takes the size and the line height of H2: 42 px on 48 px |
+| `StatTiles` | 2 even columns |
 | Chat and change | The chat sits above the change |
 | Rows | 55 px |
