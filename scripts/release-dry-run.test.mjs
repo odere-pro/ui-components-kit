@@ -120,7 +120,7 @@ test('R5-3 --skip-checks leaves out the check step only', async () => {
   await quiet(() => dryRun({ root: fakeRepo(), run, skipChecks: true }));
   const lines = calls.map((call) => call.line);
   assert.equal(lines.includes('make check-all'), false);
-  assert.equal(lines.includes('make pack-check'), true);
+  assert.equal(lines.includes('make pkg pack'), true);
 });
 
 const jobs = (text) => {

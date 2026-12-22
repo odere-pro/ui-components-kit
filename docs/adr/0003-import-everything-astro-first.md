@@ -18,7 +18,7 @@ The import source holds tokens, theme styles, components, layouts, behaviours, g
 
 ## Decision
 
-The import takes the design system, the components and the vocabulary. It does not take the workbench, the command line tool or the site code of the import source. Astro goes first because the import source is an Astro project. This repo never names the import source in a tracked file or a commit message. `make redline-source` enforces this.
+The import takes the design system, the components and the vocabulary. It does not take the workbench, the command line tool or the site code of the import source. Astro goes first because the import source is an Astro project. This repo never names the import source in a tracked file or a commit message. `make redline source` enforces this.
 
 ## Consequences
 

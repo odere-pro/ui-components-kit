@@ -18,13 +18,13 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 |---|---|
 | `scripts/link-check.mjs` | Checks the links of each Markdown file |
 | `scripts/link-check.test.mjs` | Test of the link check |
-| `scripts/skill-check.mjs` | The check of the skill standard: SK-1 to SK-7 of `docs/standard/skill-standard.md` |
-| `scripts/skill-check.test.mjs` | Test of the skill check |
+| `scripts/make-targets.mjs`, `scripts/make-targets.test.mjs` | Reads the targets of `Makefile` and `mk/*.mk` and the groups of `mk/help.mk`, and resolves `make <group> [command] [help]` to its target. `skill-check` and `standards-check` use it |
+| `scripts/skill-check.mjs`, `scripts/skill-check.test.mjs` | The check of the skill standard, SK-1 to SK-7 of `docs/standard/skill-standard.md`, and its test |
 | `scripts/eval-scaffold.mjs` | Sets up the fixture repository of an eval case: `fixture/`, `repo-files`, a first commit, then `change/` |
 | `scripts/eval-scaffold.test.mjs` | Test of the eval scaffold |
 | `scripts/eval-plugin.mjs` | Copies the skills, the agents and the cases into `out/eval-plugin/` with a plugin manifest, for `claude plugin eval` |
 | `scripts/eval-plugin.test.mjs` | Test of the eval plugin copy |
-| `scripts/standards-check.mjs` | Checks that each rule row of `docs/standards.md` names a command or a check, that each live row names a `make` target of `Makefile` or `mk/*.mk` or an existing `node --test` file, and the index of `docs/README.md`: it walks `docs/` and its subfolders, and it fails on a Markdown file with no link row, on a row of an existing file that is not a link, and on a row of an existing file that says planned. A link row to the `README.md` of a subfolder covers each file of that subfolder. A folder row can say planned |
+| `scripts/standards-check.mjs` | Checks that each rule row of `docs/standards.md` names a command or a check, that each live row names a `make` target or a `make <group> <command>` of `Makefile` or `mk/*.mk` or an existing `node --test` file, and the index of `docs/README.md`: it walks `docs/` and its subfolders, and it fails on a Markdown file with no link row, on a row of an existing file that is not a link, and on a row of an existing file that says planned. A link row to the `README.md` of a subfolder covers each file of that subfolder. A folder row can say planned |
 | `scripts/standards-check.test.mjs` | Test of the standards check |
 | `scripts/vocab-check.mjs` | The vocabulary check (DS-4). `docs/standard/vocabulary.md` tells how it works |
 | `scripts/vocab-check.test.mjs` | Test of the vocabulary check, with temp repos for the changed-line scope |
@@ -60,7 +60,7 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/workspace.test.mjs` | Test of the workspace files |
 | `scripts/boundaries.test.mjs` | Test of the boundaries rule, from the repo root and from a package folder |
 | `scripts/packages.test.mjs` | Test of the package rules: scope, `publishConfig`, exports, no outside runtime dependency, Vitest |
-| `scripts/release.test.mjs` | Test of Changesets, `pack-check`, the size budget and the rule that no script publishes |
+| `scripts/release.test.mjs` | Test of Changesets, `make pkg pack`, the size budget and the rule that no script publishes |
 | `scripts/git-env.mjs` | Clears the `GIT_*` variables, so a test that makes a temp repo never acts on the repo of a git hook |
 | `scripts/git-env.test.mjs` | Test that the temp-repo tests leave the repo of `GIT_DIR` alone, and that `pre-push` clears the local git variables |
 | `scripts/ci-lint.mjs` | Lints each workflow file with actionlint |

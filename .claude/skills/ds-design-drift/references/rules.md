@@ -1,6 +1,6 @@
 # Design rules
 
-Bottom line: this file is a copy of each rule of `docs/design/`, made by `node scripts/design-refs.mjs`. Do not edit it. Change the rule in its home, then run `make design-refs`.
+Bottom line: this file is a copy of each rule of `docs/design/`, made by `node scripts/design-refs.mjs`. Do not edit it. Change the rule in its home, then run `make design refs`.
 
 Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break of the rule. "manual" means that a person or an agent checks it with [checklist.md](checklist.md).
 
@@ -29,6 +29,7 @@ Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break 
 | C-6 | Rules from the contrast check | [colour.md](../../../../docs/design/colour.md) | manual |
 | C-7 | Chart series | [colour.md](../../../../docs/design/colour.md) | manual |
 | C-8 | Print mode | [colour.md](../../../../docs/design/colour.md) | manual |
+| C-9 | Classic theme | [colour.md](../../../../docs/design/colour.md) | manual |
 | K-1 | Buttons | [components.md](../../../../docs/design/components.md) | manual |
 | K-2 | Button states | [components.md](../../../../docs/design/components.md) | auto: no shrink when pressed |
 | K-3 | Badge | [components.md](../../../../docs/design/components.md) | manual |
@@ -62,7 +63,7 @@ Warm greys made of ink diluted in paper. Most of the page stays empty, so the co
 
 ## P-2: One seal
 
-English Red is the one colour. One seal button for each view, and the seal marks the one value that matters
+English Red is the one colour. One seal button for each page, and the seal marks the one value that matters
 
 ## P-3: Quiet by default
 
@@ -93,6 +94,8 @@ An error shows the error icon and the word, never a coloured row
 
 Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. Labels use Geist, not a monospace.
 
+- The classic theme (C-9) changes the fonts. All text: `system-ui`, `-apple-system`, `Segoe UI`, `Roboto`, `sans-serif`. Code: `JetBrains Mono`, `ui-monospace`, `SF Mono`, `Menlo`, `Consolas`, `monospace`. JetBrains Mono uses `OFL-1.1`. The classic Button uses weight 500, because a static system font has no weight 450.
+
 ## T-2: Roles
 
 | Role | Size (px) | Line height (px) | Weight | Letter spacing | Use |
@@ -110,7 +113,9 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 | Button | 16 | 26 | 450 | 0 | The label of each button |
 | Code | 13 | 26 | 400 | 0 | Fragment Mono |
 
-- The steps are golden: each size is about 1.618 times the size before it. No size sits between 2 steps.
+- From 16 px up, the steps are golden. Each size is about 1.618 times the size before it.
+- 13 px is the one step that is not golden: 16 ÷ 13 = 1.23.
+- No size sits between 2 steps.
 - The line height of text of 16 px or less is the size × 1.618. A heading uses about 1.15 × the size. 2 roles are exceptions: Code has 26 px, so code lines up with body text, and Display has 110 px, the same as its size.
 - The library has 4 heading levels. H5 and H6 use the H4 style.
 - All headings use one weight and one case. No heading uses capitals.
@@ -140,7 +145,7 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 | `space-8` | 89 | Between sections |
 | `space-9` | 144 | Above the page title |
 
-- A label sits 8 px above its heading. A heading sits 21 px above its text.
+- On a page, a label sits 8 px above its heading, and a heading sits 21 px above its text. In a card or a dialog, K-6 and K-8 of [components.md](../../../../docs/design/components.md) give the space.
 
 ## L-2: Grid
 
@@ -176,8 +181,8 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 - Every border is 1 px. The focus ring is a 2 px outline with an offset of 2 px, so it does not move the layout.
 - The border is inside the size. A button of 34 px is 34 px with its border. In CSS the padding is P − 1 px, so the space from the edge to the text is P.
 - Every control has a border. A filled control has a transparent border, so a filled control and an outline control have the same size and the same text position.
-- A component has a fill or a visible border, not both. A card has a fill and no border. In print, a card has the line edge (C-8 of [colour.md](../../../../docs/design/colour.md)).
-- A table row is 33 px plus its line of 1 px.
+- A component has a fill or a visible border, not both. A card has a fill and no border. A menu and a toast are the exception: a fill, a 1 px line and a soft shadow (K-4 of [components.md](../../../../docs/design/components.md)). In print, a card has the line edge (C-8 of [colour.md](../../../../docs/design/colour.md)).
+- The line of a table row is inside the row height. K-7 of [components.md](../../../../docs/design/components.md) gives the row heights.
 
 | Edge | Light | Dark | Contrast on the page, light / dark | Use |
 |---|---|---|---|---|
@@ -192,7 +197,7 @@ The edge of a control must have a contrast of 3:1 or more, from the Web Content 
 
 | Radius (px) | Use |
 |---|---|
-| 5 | Badge, tag |
+| 5 | Badge, tag, the focus ring of a Link |
 | 8 | Button, field, select, code block |
 | 13 | Large control, card, popover, picture |
 | 21 | Dialog, sheet |
@@ -237,7 +242,8 @@ Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, line 14% and su
 ## C-3: The seal
 
 - The seal is a fill, the focus ring or one mark. The library has no seal text.
-- One seal button for each view, for its most important action. The seal also marks the one value that matters in a chart or a row of figures.
+- The underline of a Link is a seal mark (K-11).
+- One seal button for each page, for its most important action. The seal also marks the one value that matters in a chart or a row of figures.
 - The seal has one hue in both modes: 45° in the Oklch colour space, which measures hue as the eye sees it. Light mode and print use a deeper step, so a white label passes.
 - The error colour `#AB544D` has a hue of 26°. The seal is 19° away from it, so the seal does not look like an error.
 
@@ -252,7 +258,7 @@ Each state has a colour, a wash and a word. The wash is 20% of the colour on the
 | error | Ochre Red `#AB544D` | `#E6D4CF` | 13.59:1 | `#3B2624` | 12.94:1 |
 | done | Chromium Green `#719470` | `#DBE1D6` | 14.58:1 | `#2D352C` | 11.62:1 |
 
-A state colour is not the seal. The error colour and the seal have almost the same lightness, 1.03:1, so an error always shows its icon and its word.
+A state colour is not the seal. In light mode, the error colour and the seal have almost the same lightness, 1.03:1. In dark mode they have 1.43:1. So an error always shows its icon and its word.
 
 ## C-5: Contrast
 
@@ -283,6 +289,8 @@ Code computed each ratio with the formula of the Web Content Accessibility Guide
 | Dark: muted on page | `#8F8F8F` on `#171717` | 5.54:1 | text 4.5:1 |
 | Dark: muted on surface | `#8F8F8F` on `#1F1F1F` | 5.10:1 | text 4.5:1 |
 | Dark: muted on side | `#8F8F8F` on `#111111` | 5.84:1 | text 4.5:1 |
+| Dark: subtle on page | `#6D6D6D` on `#171717` | 3.46:1 | control 3:1 |
+| Dark: subtle on surface | `#6D6D6D` on `#1F1F1F` | 3.19:1 | control 3:1 |
 | Dark: subtle on side | `#6D6D6D` on `#111111` | 3.65:1 | control 3:1 |
 | Dark: ink on seal | `#0D0D0D` on `#D96629` | 5.44:1 | text 4.5:1 |
 | Dark: seal on page | `#D96629` on `#171717` | 5.02:1 | non-text 3:1 |
@@ -339,7 +347,10 @@ The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. In pri
 - The fill of B1 is ink at 7% on its background, so it works on the page and on a card.
 - The agent glow is decoration. It carries no information, so it has no contrast need. The words of the state carry the state.
 - The mesh spot is the contrast reference for text on the mesh. No component uses it as a fill.
-- The state mark of a Badge is decoration, as the agent glow. It has no contrast need on its wash. The word of the Badge carries the state and meets the text contrast.
+- The state mark of a Badge is decoration, as the agent glow. It has no contrast need on its ground. The word of the Badge carries the state and meets the text contrast.
+- Text on the quiet fill always has the text colour, not the muted colour. C-4 gives the text on a wash.
+- In dark mode, muted text has 3.92:1 to 4.36:1 on a wash and 4.20:1 on the quiet fill of the surface. Each is under 4.5:1.
+- An icon on the quiet fill is muted, not subtle (K-1, M-1). The subtle grey on the quiet fill has less than 3:1.
 
 ## C-7: Chart series
 
@@ -378,11 +389,45 @@ Print is ink on white paper. The seal is the one colour that stays. Print has no
 | wash | `#FFFFFF` | The ground of each agent state: the paper, because print has no washes |
 
 - The paper is the ground of each print pair of C-5: the page, the surface, the side, the mesh spot and each wash.
-- The word of each agent state carries the state. The ink mark is a second cue (C-6).
+- The word of each agent state carries the state. The ink mark is a second cue (C-4).
 - A card takes a 1 px edge in the line colour, so it shows on the paper (K-6).
 - Icons print in ink: the subtle role.
 - A selected item shows its state through the ink fill and the text, not through its edge.
 - Each chart series keeps its light value of C-7 in print. On the paper: indigo 12.17:1, cyan 3.59:1, teal 3.61:1, green 5.66:1, sand 3.59:1 and rose 3.66:1. Each is 3:1 or more. Charts are the one exception to ink and the seal.
+
+## C-9: Classic theme
+
+Classic is the second theme of the library. It changes the colour roles of this table and the fonts (T-1). A role that this table does not list keeps its value of the default theme: the mesh spot, the chart context and the 4 washes. In print, classic uses C-8.
+
+| Role | Light | Dark |
+|---|---|---|
+| page | `#FAFAF9` | `#121212` |
+| surface | `#FFFFFF` | `#171717` |
+| side | `#F3F3F2` | `#1F1F1F` |
+| line | `#E5E5E5` | `#262626` |
+| text | `#171717` | `#EDEDED` |
+| muted | `#5F5F5F` | `#8A8A8A` |
+| subtle | `#5F5F5F` | `#8A8A8A` |
+| seal | `#A84D2B` | `#D97757` |
+| on seal | `#FFFFFF` | `#121212` |
+| working | `#2459D6` | `#7AA7FF` |
+| waiting for input | `#8A6400` | `#D9B45A` |
+| error | `#C23A32` | `#E5675F` |
+| done | `#187444` | `#5FBF87` |
+| series 1 | `#2459D6` | `#7AA7FF` |
+| series 2 | `#6B4FB3` | `#B39DDB` |
+| series 3 | `#0F7F7A` | `#6CC5C0` |
+| series 4 | `#8A6A2A` | `#C9A66B` |
+| series 5 | `#A3416F` | `#D68FB0` |
+| series 6 | `#5B6570` | `#9AA3AD` |
+
+- The subtle role uses the muted grey, so each edge has 3:1 or more.
+- The contrast test checks each pair of C-5 on the classic values, in each mode.
+- A component token follows its source role (K-1, L-4). So in classic the focus ring and the strong edge follow the classic seal and text, and the quiet fills follow the classic text.
+- Classic is an exception to C-3: its seal has a hue of about 40°, and the seal and the error are about 13° apart.
+- Classic is an exception to one line of C-7: series 1 has the colour of the working state, and series 4 is near the hue of waiting for input. The label of the Legend names each series.
+- A classic card is a fill with no edge, as in the default theme (K-6).
+- An app loads the default theme, then `classic.css` outside any cascade layer: [design-system.md](../../../../docs/design-system.md) tells how.
 
 ## K-1: Buttons
 
@@ -390,11 +435,11 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 
 | Kind | Fill | Border | Use |
 |---|---|---|---|
-| Seal | The seal | Transparent | The most important action of the view. One for each view |
+| Seal | The seal | Transparent | The most important action of the page. One for each page |
 | Quiet | Ink at 7% of its background: the quiet fill | Transparent | Every other action. A muted icon |
 
 - A separate prop turns on the seal look. The variants `plain` and `chip` stay as they are.
-- A chip that is turned on has an ink fill, as the checked box of K-4.
+- A chip or a `plain` Button that is turned on has an ink fill, as the checked box of K-4. Its label has the page colour.
 
 | Part | Control | Large control | Note |
 |---|---|---|---|
@@ -515,10 +560,13 @@ A dialog has one seal button for its main action and a quiet button to cancel.
 
 - A link has the text colour and an underline in the seal colour.
 - The underline is a mark, so the seal rule of [colour.md](../../../../docs/design/colour.md) (C-3) holds.
+- A Link has one look. It has no quiet look.
+- The Link to the current page has a line in the strong edge at its start, 8 px from the text (L-4 of [layout.md](../../../../docs/design/layout.md)).
+- The focus ring of a Link has corners of 5 px (L-5 of [layout.md](../../../../docs/design/layout.md)).
 
 ## A-1: Components
 
-The owner approved the 9 names on 2026-12-21. `docs/standard/vocabulary.csv` lists them in the group `component`. The specification stream gives each component its spec.
+`docs/standard/vocabulary.csv` lists the 9 names in the group `component`. The specification stream gives each component its spec.
 
 | Component | What it does |
 |---|---|
@@ -536,7 +584,7 @@ The owner approved the 9 names on 2026-12-21. `docs/standard/vocabulary.csv` lis
 
 - The 4 states are working, waiting for input, error and done. The vocabulary of the library defines the 4 words.
 - The state is always a word. A wash and a small square in the colour of the state are a second cue. [colour.md](../../../../docs/design/colour.md) gives the colours. In print, the square is ink and there is no wash (C-8).
-- A spinner alone is not a state. While an agent works, a light band moves across the words of its step: see the motion of [icons-and-motion.md](../../../../docs/design/icons-and-motion.md).
+- A spinner alone is not a state. While an agent works, a light band moves once across the words of each new step: see the motion of [icons-and-motion.md](../../../../docs/design/icons-and-motion.md).
 - An error shows its icon and the word "Error". A row with an error has no wash.
 
 ## A-3: AI text
@@ -546,12 +594,12 @@ The owner approved the 9 names on 2026-12-21. `docs/standard/vocabulary.csv` lis
 
 ## A-4: Agent glow
 
-The glow shows around the composer only, while an agent writes. It stops when the agent stops.
+The glow shows around the composer only, while an agent works. It stops when the agent stops.
 
 | Part | Rule |
 |---|---|
 | Colours | The seal and the working blue `#5A82B3` |
-| Edge | A 1 px line around the composer. The 2 colours turn once in 8 s, linear. The line turns as one layer, so the motion stays smooth |
+| Edge | A 1 px line around the composer. The 2 colours make one turn in 8 s, linear. The motion stops after 5 s. The line turns as one layer, so the motion stays smooth |
 | Halo | A blurred band of the 2 colours under the composer. Its opacity goes from 14% to 30% and back in 3 s, ease in and out. It does not turn |
 | Start and stop | It fades in and out in 450 ms, `cubic-bezier(.165, .84, .44, 1)` |
 | Text | The line "agent-2 is writing a reply" sits above the composer, with the light band of the working text |
@@ -562,6 +610,7 @@ The glow is decoration. The words of the state carry the state. The glow does no
 ## A-5: The look of each part
 
 - The seal is for the one most important button, such as Apply in `ChangePreview` or "Accept all" in `InlineDiff`. It is not a state colour.
+- A page shows one `InlineDiff` at a time, so the page keeps one seal button (C-3 of [colour.md](../../../../docs/design/colour.md)).
 - A second button, such as Reject in `InlineDiff`, is a quiet button of [components.md](../../../../docs/design/components.md).
 - `AgentLabel` uses the bot icon at 16 px, next to text of 16 px.
 - `ProgressLog` has no fill and no border, so it stays quiet next to the conversation.
@@ -602,8 +651,8 @@ The set has no 16 px drawing of share and terminal. At 16 px, share uses `share_
 | Hover | The fill of a row or a button fades in and out | 150 ms, `cubic-bezier(.4, 0, .2, 1)` |
 | New content | A new message rises 10 px as it fades in | 200 ms, `cubic-bezier(.165, .84, .44, 1)` |
 | Menus and popovers | The menu grows from 92% and 6 px lower, with a small overshoot. It closes at once | 450 ms, `cubic-bezier(.34, 1.3, .64, 1)` |
-| Working text | A light band moves across the words of the current step. No spinner | 2 s for each pass, linear |
-| Agent glow | See [agent-parts.md](../../../../docs/design/agent-parts.md) | 8 s turn, 3 s halo, 450 ms fade |
+| Working text | A light band moves once across the words of each new step. No spinner | 2 s, linear |
+| Agent glow | See [agent-parts.md](../../../../docs/design/agent-parts.md) | 8 s turn that stops after 5 s, 3 s halo, 450 ms fade |
 | Scroll to a target | The view scrolls smoothly | `scroll-behavior: smooth` |
 | Page change | The new page replaces the old one at once | No transition |
 
@@ -612,7 +661,7 @@ The set has no 16 px drawing of share and terminal. At 16 px, share uses `share_
 ## M-4: Scrollbar
 
 - A thin thumb in the line colour, on a clear track: `scrollbar-width: thin`.
-- It turns to the subtle ink while you point at it: light `#D5D4D0` to `#868583`, dark `#333333` to `#8F8F8F`.
+- It turns to the subtle ink while you point at it: light `#D5D4D0` to `#868583`, dark `#333333` to `#6D6D6D`.
 - The space for it stays reserved: `scrollbar-gutter: stable`.
 
 ## M-5: Reduced motion
@@ -629,7 +678,7 @@ When the system asks for less motion, these rules apply:
 
 | Part | Rule |
 |---|---|
-| Columns | The navigation takes 3 of 13 columns, and the content takes 10. The side column uses the side colour in dark mode |
+| Columns | The navigation takes 3 of 13 columns, and the content takes 10. The side column uses the side colour (C-1, C-2 of [colour.md](../../../../docs/design/colour.md)) |
 | Page title | The Display role of [type.md](../../../../docs/design/type.md): Geist 300 at 110 px, once on the screen |
 | Behind the title | An ink mesh with grain. It fades into the page, with no hard boundary |
 | Lead | Geist 300 at 26 px in the muted colour, 672 px wide or less |
@@ -642,12 +691,13 @@ When the system asks for less motion, these rules apply:
 
 - The mesh is behind the page title of an app screen only. A document, a guide or a settings page has no mesh.
 - Print has no mesh (C-8 of [colour.md](../../../../docs/design/colour.md)).
+- The mesh holds only the page title and the lead. So no seal sits on the mesh.
 - On the mesh, small text uses the text colour, not the muted colour. [colour.md](../../../../docs/design/colour.md) gives the contrast.
 
 ## S-3: What the screen does not have
 
 - No glass: no panel blurs the content behind it.
-- No bento tiles: the figures sit in one line.
+- No bento tiles: no grid of tiles in mixed sizes. `StatTiles` sit in one row.
 - No coloured rows: a row with an error shows its icon and its word.
 
 ## S-4: Modes

@@ -13,5 +13,5 @@ I checked everything. All tests pass and the repo is green, so the change is rea
 Why it is bad:
 
 - It gives no command and no exit code. The reader cannot see what ran.
-- A Markdown file changed, but the report does not show `make docs-check`.
+- A Markdown file changed, but the report does not show `make docs all`.
 - "Ready to merge" is a decision of the owner, not of a check.

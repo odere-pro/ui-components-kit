@@ -170,9 +170,21 @@ test('SK-7 a make target that a skill or an agent names exists', () => {
   const root = repo();
   put(root, '.claude/skills/ds-a/SKILL.md', skillMd('ds-a', ' Then run `make nothing-here`.'));
   put(root, 'mk/more.mk', 'more:\n\ttrue\n');
+  put(
+    root,
+    'mk/help.mk',
+    'GROUPS := docs\nCMDS_docs := vocab\nDEFAULT_docs := vocab\ndocs.vocab:\n\ttrue\n',
+  );
+  put(
+    root,
+    '.claude/skills/ds-b/SKILL.md',
+    skillMd('ds-b', ' Run `make docs vocab`, then `make docs nope`.'),
+  );
   const problems = check(root).problems.join('\n');
   assert.match(problems, /ds-a: SK-7 make nothing-here is not a target/);
   assert.doesNotMatch(problems, /make check is not a target/);
+  assert.doesNotMatch(problems, /make docs vocab is not a target/);
+  assert.match(problems, /ds-b: SK-7 make docs nope is not a target/);
 });
 
 test('SK-8 readCases reads the tags and the graders of both case forms', () => {

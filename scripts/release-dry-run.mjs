@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const STEPS = [
-  { name: 'Install', command: ['make', 'install'], where: 'checkout' },
+  { name: 'Install', command: ['make', 'dev', 'install'], where: 'checkout' },
   { name: 'All checks', command: ['make', 'check-all'], where: 'checkout', checks: true },
   {
     name: 'Version the packages',
@@ -22,7 +22,7 @@ export const STEPS = [
     where: 'copy',
   },
   { name: 'Build', command: ['pnpm', 'exec', 'turbo', 'run', 'build'], where: 'copy' },
-  { name: 'Pack check', command: ['make', 'pack-check'], where: 'copy' },
+  { name: 'Pack check', command: ['make', 'pkg', 'pack'], where: 'copy' },
 ];
 
 const COPY_INSTALL = ['pnpm', 'install', '--frozen-lockfile', '--prefer-offline'];

@@ -35,6 +35,8 @@ The owner can open each combination in the [palette picker](https://claude.ai/ar
 | Washes from No. 137 and No. 152, and pale washes from No. 223 and No. 188 | The owner disliked them on board R-4 |
 | Dark mode on `#0D0D0D` or on `#131414` | The owner disliked them on board R-4 |
 | Set B of board R-8, Paul Tol "Bright": `#4477AA`, `#EE6677`, `#228833`, `#CCBB44`, `#66CCEE`, `#AA3377` | The owner disliked it on board R-8 |
+| Muted text on a wash or on the quiet fill | In dark mode it has less than 4.5:1. On 2026-12-22 the owner chose the text colour |
+| A seal on the mesh, or a darker mesh spot for a seal | On 2026-12-22 the owner kept the seal off the mesh |
 
 The owner gave no reasons, except where this file says so.
 

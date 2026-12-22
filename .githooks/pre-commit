@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
 node scripts/redline-staged.mjs
-make --no-print-directory -s redline-licences redline-release
+make --no-print-directory -s redline.licences redline.release
 node scripts/staged-lint.mjs
 node scripts/vocab-check.mjs --staged

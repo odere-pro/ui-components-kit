@@ -22,7 +22,7 @@ test('F-4 pre-commit runs each red-line check before lint and format', () => {
   const at = (text) => lines.findIndex((line) => line.includes(text));
   const lint = at('scripts/staged-lint.mjs');
   assert.ok(lint >= 0, 'staged lint call');
-  for (const text of ['scripts/redline-staged.mjs', 'redline-licences', 'redline-release']) {
+  for (const text of ['scripts/redline-staged.mjs', 'redline.licences', 'redline.release']) {
     assert.ok(at(text) >= 0, text);
     assert.ok(at(text) < lint, `${text} before lint`);
   }

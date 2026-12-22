@@ -20,48 +20,50 @@ Bottom line: a library of design tokens, components and layouts for Astro, Svelt
 
 ## Gates
 
+Each target is a command in a group: `make <group> [command]`. `make help` lists the groups, `make <group>` runs the default command of the group, and `make <group> <command> help` shows what a command runs. `mk/help.mk` holds the groups.
+
 | Gate | Command |
 |---|---|
-| all checks, affected only | `make check`: script tests, `docs-check`, `redlines`, then `turbo run lint typecheck test --affected` |
-| all checks, each package | `make check-all`: script tests, `docs-check`, `redlines`, lint, typecheck and test of each package, then `pnpm run lint` on the repo |
-| cache proof | `make speed-check`: runs turbo twice and fails on a cache miss in the second run |
-| package checks | `make pack-check`: `publint` and `attw` on the packed form of each package |
-| size budget | `make size-check`: `size-limit` on each package. `SIZE_BUDGET_BYTES` sets the budget (default 2048) |
-| workflow lint | `make ci-lint`: actionlint on `.github/workflows/` |
-| fixture app | `make fixture-check`: packs each package, installs the tarballs in `fixtures/astro-app` outside the workspace and builds it (part of `make check-all`). `make fixture-affected` runs it only when a package changed (part of `make check`) |
-| release dry run | `make release-dry-run`: the steps of the dry run of `release.yml` in a temp copy. It publishes nothing |
-| documents | `make docs-check` |
-| standards register | `make standards-check` |
-| skill standard | `make skill-check` (part of `make check`) |
-| skill evals, with a model | `make skill-evals` |
-| vocabulary, changed lines | `make vocab-check` (part of `make check`) |
-| vocabulary, all lines | `make vocab-check-all` (part of `make check-all`) |
-| specs, changed files | `make spec-check-changed` (part of `make check`) |
-| specs, each spec, coverage, tokens and props | `make spec-check` (part of `make check-all`) |
-| STE keep list | `make vocab-keep` |
-| all red lines | `make redlines` |
-| RL-1 secrets | `make redline-secrets` |
-| RL-2 import source | `make redline-source` |
-| RL-3 licences | `make redline-licences` |
-| RL-4 release | `make redline-release` |
-| design rules, changed lines | `make design-check` (part of `make check`): `docs/design/` values in the style files of `packages/` |
-| design rules, all files | `make design-check-all` (part of `make check-all`): an audit of each style file |
-| rule book of the drift skill | `make design-refs` writes it, `make design-refs-check` (part of `docs-check`) fails when it is old |
-| git hooks on | `make hooks` |
-| install the workspace | `make install` (`pnpm install --frozen-lockfile`) |
+| all checks, affected only | `make check`: script tests, `docs all`, `redline all`, then `turbo run lint typecheck test --affected` |
+| all checks, each package | `make check-all`: script tests, `docs all`, `redline all`, lint, typecheck and test of each package, then `pnpm run lint` on the repo |
+| cache proof | `make test speed`: runs turbo twice and fails on a cache miss in the second run |
+| package checks | `make pkg pack`: `publint` and `attw` on the packed form of each package |
+| size budget | `make pkg size`: `size-limit` on each package. `SIZE_BUDGET_BYTES` sets the budget (default 2048) |
+| workflow lint | `make dev ci-lint`: actionlint on `.github/workflows/` |
+| fixture app | `make pkg fixture`: packs each package, installs the tarballs in `fixtures/astro-app` outside the workspace and builds it (part of `make check-all`). `make pkg fixture-changed` runs it only when a package changed (part of `make check`) |
+| release dry run | `make pkg dry-run`: the steps of the dry run of `release.yml` in a temp copy. It publishes nothing |
+| documents | `make docs all` |
+| standards register | `make docs standards` |
+| skill standard | `make skill lint` (part of `make check`) |
+| skill evals, with a model | `make skill evals` |
+| vocabulary, changed lines | `make docs vocab` (part of `make check`) |
+| vocabulary, all lines | `make docs vocab-all` (part of `make check-all`) |
+| specs, changed files | `make spec changed` (part of `make check`) |
+| specs, each spec, coverage, tokens and props | `make spec all` (part of `make check-all`) |
+| STE keep list | `make docs vocab-keep` |
+| all red lines | `make redline all` |
+| RL-1 secrets | `make redline secrets` |
+| RL-2 import source | `make redline source` |
+| RL-3 licences | `make redline licences` |
+| RL-4 release | `make redline release` |
+| design rules, changed lines | `make design changed` (part of `make check`): `docs/design/` values in the style files of `packages/` |
+| design rules, all files | `make design all` (part of `make check-all`): an audit of each style file |
+| rule book of the drift skill | `make design refs` writes it, `make design refs-check` (part of `make docs all`) fails when it is old |
+| git hooks on | `make dev hooks` |
+| install the workspace | `make dev install` (`pnpm install --frozen-lockfile`) |
 
 ## Files
 
 | Path | Role |
 |---|---|
-| `Makefile` | Shared targets and the line `-include mk/*.mk` |
-| `mk/` | The make targets, one file for each group: `gates`, `redlines`, `skills`, `docs`, `hooks`, `workspace`, `design`. `mk/AGENTS.md` lists them |
+| `Makefile` | Sets `help` as the default goal, then includes `mk/help.mk` and each other `mk/*.mk` |
+| `mk/` | The make targets: `help.mk` holds the groups and the help, and each other file holds the targets of one area. `mk/AGENTS.md` lists them |
 | `scripts/` | The check scripts, the red-line scripts, the hook scripts and their tests. `scripts/AGENTS.md` lists each file |
 | `.nvmrc` | The Node version of the repo |
 | `.githooks/` | The git hooks: `pre-commit`, `commit-msg`, `pre-push` |
 | `.claude/settings.json` | The plugins and the hooks of Claude Code for this repo |
 | `package.json` | The private root package: the scripts `build`, `typecheck`, `test` and `lint` run through Turborepo |
-| `pnpm-lock.yaml` | The lock file of pnpm. `make install` uses it with `--frozen-lockfile` |
+| `pnpm-lock.yaml` | The lock file of pnpm. `make dev install` uses it with `--frozen-lockfile` |
 | `pnpm-workspace.yaml` | The workspace globs (`packages/*`) and the version catalog |
 | `turbo.json` | The Turborepo tasks (`build`, `lint`, `typecheck`, `test`, `pack-check`, `build-storybook`), their outputs and the global inputs of the cache |
 | `tsconfig.base.json` | The strict TypeScript settings that each package extends |
@@ -97,7 +99,7 @@ The red-line scripts are the one place where the rules live. 3 triggers run them
 - The hook checks only files in the repository that git does not ignore. A write outside the repository or to `tmp/` passes.
 - The hook checks a `Bash` command for RL-2 only when it is a `git commit`, `git tag` or `git notes` command. Then a command can still read the import source.
 - The hook fails closed: if it cannot read its input, it blocks the call.
-- A Claude Code session runs `git config core.hooksPath .githooks` at start. Without Claude Code, run `make hooks` once.
+- A Claude Code session runs `git config core.hooksPath .githooks` at start. Without Claude Code, run `make dev hooks` once.
 - `pre-push` unsets each local git variable (`git rev-parse --local-env-vars`) before `make check`. Git sets them for a hook, and the tests make temporary repos that would then act on this repo.
 - `git commit --no-verify` skips the git hooks. CI does not skip.
 - A blocked call shows the red line and a count, never the secret or the term.

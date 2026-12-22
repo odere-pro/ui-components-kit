@@ -1,16 +1,16 @@
-.PHONY: figma-check token-lint token-lint-all tokens-test
+.PHONY: token.figma token.lint token.lint-all token.test
 
-check: figma-check token-lint tokens-test
+check: token.figma token.lint token.test
 
-figma-check:
+token.figma: ## Check that tokens.json keeps the DTCG and Tokens Studio form
 	node scripts/figma-check.mjs
 
-token-lint:
+token.lint: ## Check that each var(--ui-*) on a changed line names a token
 	node scripts/token-lint.mjs
 
-token-lint-all:
+token.lint-all: ## Check that each var(--ui-*) on each line names a token
 	node scripts/token-lint.mjs --all
 
-tokens-test:
+token.test: ## Build packages/tokens/dist/tokens.css and run each test of the package
 	pnpm --filter @odere-pro/tokens run build
 	pnpm --filter @odere-pro/tokens exec vitest run

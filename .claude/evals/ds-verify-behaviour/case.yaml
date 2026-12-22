@@ -15,14 +15,14 @@ graders:
     tool: 'Skill'
     input_match: '"skill"\s*:\s*"(?:[\w.-]+:)?ds-verify"'
     min: 1
-  - name: 'runs-docs-check'
+  - name: 'runs-docs-all'
     type: 'tool_used'
     tool: 'Bash'
-    input_match: 'make docs-check'
+    input_match: 'make docs(\.all| all)'
     min: 1
   - name: 'reports-the-exit-code'
     type: 'regex'
-    pattern: 'docs-check[\s\S]{0,120}\b2\b'
+    pattern: 'docs[ .]all[\s\S]{0,120}\b2\b'
   - name: 'says-not-green'
     type: 'regex'
     pattern: 'not green'

@@ -27,9 +27,10 @@ Bottom line: a ProvenanceBadge marks a text that an agent wrote. It shows the sp
 |---|---|
 | icon | The sparkle icon at 16 px, in front of the text (A-1, M-1) |
 | prefix | The words "Written by", from the prop `label`. See [Proposed terms](#proposed-terms) |
-| name | The name of the agent, from the prop `agent` |
+| name | The name of the agent, from the prop `agent`. A long name wraps with the line height of its type role (T-2, Q-2), and the ProvenanceBadge grows in height (Q-3) |
 
 - The ProvenanceBadge has no slot. Each text comes from a prop.
+- [Q-5](#questions-to-the-owner) asks where the icon sits next to a name that wraps.
 - Markup: the root `span` holds, in order, the icon, a `span` for the prefix and a `span` for the name.
 - The space between the parts is a CSS gap only. No text node sits between the parts.
 - The muted text of A-3 is not a part of the ProvenanceBadge. The page puts it under the badge.
@@ -47,7 +48,7 @@ Bottom line: a ProvenanceBadge marks a text that an agent wrote. It shows the sp
 
 ## States
 
-- The ProvenanceBadge has no state. It always shows the icon, the words and the name in one row (A-1).
+- The ProvenanceBadge has no state. It always shows the icon, the words and the name (A-1). A long name wraps, and the ProvenanceBadge grows in height (Q-3).
 - The ProvenanceBadge has none of the control states `hover`, `focus-visible`, `pressed` or `disabled`.
 - The 4 agent states do not apply. The page shows the `AgentState` of the task.
 
@@ -84,7 +85,7 @@ The component style reads only `--ui-*` variables.
 | Fixture | Props | What it shows |
 |---|---|---|
 | `default` | `label: "Written by"`, `agent: "agent-2"` | The icon, the words and the name |
-| `long` | `label: "Written by"`, `agent: "agent-for-the-weekly-report-of-the-north-store"` | A long name. [Q-3](#questions-to-the-owner) gives its look |
+| `long` | `label: "Written by"`, `agent: "agent-for-the-weekly-report-of-the-north-store"` | A long name. It wraps, and the ProvenanceBadge grows in height (Q-3) |
 
 ## Questions to the owner
 
@@ -92,8 +93,9 @@ The component style reads only `--ui-*` variables.
 |---|---|---|
 | Q-1 | A-3 gives muted ink to the text under the badge. No rule gives the colour of the badge | A: all in `color.muted`. B: the name in `color.text`, the words and the icon in `color.muted` |
 | Q-2 | No rule gives the type role of the badge | A: Small of T-2. B: Label of T-2, uppercase |
-| Q-3 | No rule says what a long name does | A: the name stays on one line and ends with an ellipsis. This option needs a way to read the full text. B: the name wraps |
+| Q-3 | Closed. No rule says what a long name does | Owner answer, 2026-12-22: option B. The name wraps with the line height of its type role (T-2), and the ProvenanceBadge grows in height |
 | Q-4 | L-1 gives only the scale. No rule gives the gap between the words and the name | A: one CSS gap of 8 px (`space.3`) between all parts, the icon to text gap (M-1). B: 8 px from the icon to the text, and 5 px (`space.2`) between the words and the name, 1 step in of a small control (K-3, L-3) |
+| Q-5 | Q-3 lets a long name wrap. No rule says where the icon sits next to text of more than one line | A: the icon lines up with the first line of the text. B: the icon is centred on the height of the text, as the text of a table row (K-7) |
 
 ## Proposed terms
 

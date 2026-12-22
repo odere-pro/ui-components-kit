@@ -60,7 +60,7 @@ Bottom line: a Frame sets the 3 columns of a page: the left slot, the main slot 
 | focus-visible | A side slot has the keyboard focus | The focus ring: `color.focus`, 2 px wide, 2 px outside the edge (L-4, K-2) |
 | wide screen | The screen has room for 3 columns | The left slot, the main slot and the right slot show. Q-1 gives the widths (L-2, S-1) |
 | mobile screen | The screen is 390 px wide | S-5: the left slot becomes a top bar of 55 px, and the main slot follows under it. The scroll padding at the top is 55 px. The right slot leaves its column: Q-2 gives the width where it goes |
-| dark mode and light mode | The mode of the page changes | The grounds and the text take the colour of each mode (C-1, C-2, S-4). The side colour exists in dark mode only: see Q-6 |
+| dark mode and light mode | The mode of the page changes | The grounds and the text take the colour of each mode (C-1, C-2, S-4). The side slots have the side ground `color.side` in each mode (Q-6) |
 
 ## Tokens
 
@@ -68,9 +68,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
-| `color.page` | `--ui-color-page` | Light `#F5F4F0`, dark `#171717` | C-1, C-2: page | The ground of the main slot. In light mode, also the ground of the side slots, only if Q-6 gives option A |
-| `color.surface` | `--ui-color-surface` | Light `#ECEBE7`, dark `#1F1F1F` | C-1: surface, C-2: card | The ground of the side slots in light mode, only if Q-6 gives option B |
-| `color.side` | `--ui-color-side` | Dark `#111111`. Light: no value, see Q-6 | C-2: side, S-1 | The ground of the left slot and the right slot |
+| `color.page` | `--ui-color-page` | Light `#F5F4F0`, dark `#171717` | C-1, C-2: page | The ground of the main slot |
+| `color.side` | `--ui-color-side` | Light `#ECEBE7`, the value of the surface. Dark `#111111` | C-1, C-2: side, S-1 | The ground of the left slot and the right slot (Q-6) |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2: muted | The text of the left slot and the right slot, only if Q-8 gives option A |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2: text | The text of the main slot |
 | `color.line` | `--ui-color-line` | Light `#D5D4D0`, dark `#333333` | M-4, L-4: line | The thumb of the scrollbar |
@@ -98,7 +97,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | The native `aside` and `main` elements. Each `aside` has a name from its label prop and `tabindex="0"`, so the keyboard can scroll it (WCAG 2.1.1). No ARIA role. One `main` for each page. The reading order is the order of the focus: left slot, main slot, right slot. The scroll padding at the top keeps a control with the focus out from under the top bar (WCAG 2.4.11). The page reflows at 320 CSS px with no horizontal scroll (WCAG 1.4.10). A link that skips the left slot: Q-4 |
-| DS-2 | `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, on `color.surface` 16.29:1 light and 15.12:1 dark. `color.muted` on `color.page` 6.09:1 light and 5.54:1 dark, on `color.surface` 5.62:1 light and 5.10:1 dark. `color.text` on `color.side` in dark mode is 17.32:1 (C-5). `color.muted` on `color.side` has no row in C-5, so the test must compute it: it needs 4.5:1. `color.focus` on `color.side` has no row in C-5, so the test must compute it: it needs 3:1. Q-6 gives the light side ground, which the test must also compute. Q-8 gives the text colour of the side slots |
+| DS-2 | `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, on `color.surface` 16.29:1 light and 15.12:1 dark. `color.muted` on `color.page` 6.09:1 light and 5.54:1 dark, on `color.surface` 5.62:1 light and 5.10:1 dark. The side slots have `color.side` (Q-6). `color.text` on `color.side` is 16.29:1 light and 17.32:1 dark (C-5). `color.muted` on `color.side` is 5.62:1 light and 5.84:1 dark (C-5). `color.focus` has the values of the seal (L-4), so the pair "seal on side" of C-5 gives it: 4.17:1 light and 5.29:1 dark. Q-8 gives the text colour of the side slots |
 | DS-3 | The style reads only the variables of the section "Tokens". It holds no raw colour, size or font value. The widths and the padding wait for their paths: Q-1 and Q-3. The keywords of M-4 have no path |
 | DS-4 | The spec uses the terms Frame, DocLayout, PartNav, Toc, Link, VisuallyHidden, slot, screen, `leftLabel`, `rightLabel`, `variant`, `tone`, hover, focus-visible, focus ring and fixture. "Proposed terms" lists `gutter` |
 | DS-5 | The Frame is not a control. Each side slot takes the focus for its scroll, so it shows the focus ring on `:focus-visible` only: `color.focus`, 2 px wide, 2 px outside the edge (L-4, K-2). A control in a slot shows its own ring |
@@ -131,7 +130,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-3 | No rule gives the padding and the gap inside the left slot and the right slot | A: padding of a card, 21 px (`space.5`), gap 13 px (`space.4`, L-3). B: padding of the page margin, 55 px (`space.7`), gap 34 px (`space.6`, one step in, L-3) |
 | Q-4 | A keyboard user passes the left slot on each page before the main slot (WCAG 2.4.1) | A: the Frame gets a prop `skipLabel` and renders a Link to the main slot. The own style of the Link keeps it out of view until it has the focus. The Link is not in a VisuallyHidden, because a VisuallyHidden never holds content that takes the focus. B: the page adds the link, and the Frame adds none. Option B needs a test that fails when the page has no skip link |
 | Q-5 | L-4 says a part has a fill or a visible border, not both. No rule says what separates the left slot from the main slot | A: the fill alone: the side ground against the main ground. B: a divider of 1 px in `color.line` (L-4), and no fill difference |
-| Q-6 | C-1 has no side colour in light mode. The main slot uses `color.page` (C-1, C-2), so this question is about the side column only | Light side: A `color.page`. B `color.surface` |
+| Q-6 | Closed. C-1 has no side colour in light mode. The main slot uses `color.page` (C-1, C-2), so this question is about the side column only | Owner answer, 2026-12-22: option B. The left slot and the right slot have the side ground `color.side` in each mode. Its light value is `#ECEBE7`, the value of the surface (C-1: side). Its dark value is `#111111` (C-2: side) |
 | Q-7 | The import source hides the left slot and the right slot in print. No rule of `docs/design/` gives print | A: hide both slots in print, as the import source, and remove the padding of the main slot. B: print the slots too, in the muted text, with no sticky place. Then a print rule comes first |
 | Q-8 | No rule gives the type role and the text colour of the left slot and the right slot. T-2 gives the Small role no use | A: the Small role (T-2) in `color.muted`. B: the content of each slot sets its own type |
 

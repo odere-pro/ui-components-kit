@@ -33,17 +33,17 @@ test('F-7 ci.yml runs the affected checks with a turbo cache in parallel jobs', 
   assert.match(ci, /TURBO_SCM_BASE/);
   assert.match(ci, /actions\/cache@/);
   assert.match(ci, /matrix:/);
-  assert.match(ci, /make docs-check redlines/);
+  assert.match(ci, /make docs\.all redline\.all/);
 });
 
 test('R5-4 the packages job runs the fixture check of the affected packages', () => {
   const ci = read('.github/workflows/ci.yml');
   const packages = ci.slice(ci.indexOf('  packages:'));
-  const step = packages.indexOf('run: make fixture-affected');
+  const step = packages.indexOf('run: make pkg fixture-changed');
   assert.ok(step >= 0);
   assert.ok(
     packages.lastIndexOf("if: matrix.task == 'pack-check'", step) >
-      packages.indexOf('make install'),
+      packages.indexOf('make dev install'),
   );
 });
 
@@ -70,7 +70,7 @@ test('F-7 each action is pinned to a full commit', () => {
 test('F-7 the gates job installs the workspace before the script tests', () => {
   const ci = read('.github/workflows/ci.yml');
   const gates = ci.slice(ci.indexOf('  gates:'), ci.indexOf('  packages:'));
-  const install = gates.indexOf('make install');
+  const install = gates.indexOf('make dev install');
   assert.ok(gates.includes('pnpm/action-setup@'));
   assert.ok(install >= 0);
   assert.ok(install < gates.indexOf("node --test 'scripts/*.test.mjs'"));

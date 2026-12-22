@@ -61,5 +61,5 @@ The design rules name the roles. `packages/tokens/names.md` names the tokens. Us
 | The edge of the selected item | strong (L-4) | `--ui-color-strong` |
 | The quiet fill at rest, on hover and when pressed | quiet fill (K-1, K-2) | `--ui-color-fill-quiet`, `--ui-color-fill-quiet-hover`, `--ui-color-fill-quiet-pressed` |
 
-- A brand colour of the source system is not the seal. Use the seal only for the one main action of the view.
+- A brand colour of the source system is not the seal. Use the seal only for the one main action of the page.
 - A red, an amber or a green of the source maps to the agent state colours of C-4 only for an agent state. Else it maps to the error colour with its icon and its word, or to ink.

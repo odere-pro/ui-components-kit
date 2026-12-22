@@ -34,7 +34,7 @@ Bottom line: 13 findings, 13 fixed, 0 left, 0 questions to the owner. The button
 
 | ID | Question | Answer |
 |---|---|---|
-| P-2, K-1 | Does the view have one seal button only? | Yes |
+| P-2, K-1 | Does the page have one seal button only? | Yes |
 | K-2 | Do hover and pressed change the fill only? | Yes, after fix 13 |
 | P-3 | Does the part have a fill or a border, not both? | Yes: the border is transparent |
 

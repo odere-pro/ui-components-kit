@@ -74,6 +74,7 @@ const ruleColours = (): Set<string> => {
     '## Dark mode (C-2)',
     '## Agent states (C-4)',
     '## Chart series (C-7)',
+    '## Classic theme (C-9)',
   ];
   return new Set(
     sections.flatMap((s) => tableCells(colour, s).flatMap((row) => hexes(row.join(' ')))),
@@ -134,7 +135,7 @@ test('T-2a each set is in the set order and each theme uses the primitive set as
     assert.ok(order.includes(name), name);
   assert.deepEqual(
     themes.map((t) => t.id),
-    ['light', 'dark', 'print'],
+    ['light', 'dark', 'print', 'classic-light', 'classic-dark', 'classic-print'],
   );
   for (const theme of themes) assert.equal(theme.selectedTokenSets.primitive, 'source', theme.id);
 });
@@ -195,7 +196,7 @@ test('T-1b each of the 4 agent states maps to 1 path segment in each mode', () =
   }
 });
 
-test('T-2a each primitive colour is a value of C-1, C-2, C-4 or C-7', () => {
+test('T-2a each primitive colour is a value of C-1, C-2, C-4, C-7 or C-9', () => {
   const allowed = ruleColours();
   for (const [path, token] of primitives) {
     if (token.$type !== 'color') continue;
@@ -235,7 +236,10 @@ test('T-2a each theme turns on its own mode set, the semantic set and the compon
       .filter(([, state]) => state === 'enabled')
       .map(([name]) => name)
       .sort();
-    assert.deepEqual(on, ['component', 'semantic', theme.id].sort(), theme.id);
+    const own = theme.id.startsWith('classic')
+      ? ['classic', theme.id.replace(/^classic-print$/, 'print')]
+      : [theme.id];
+    assert.deepEqual(on, ['component', 'semantic', ...own].sort(), theme.id);
   }
 });
 

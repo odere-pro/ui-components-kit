@@ -1,6 +1,6 @@
-.PHONY: core-coverage
+.PHONY: test.coverage
 
-core-coverage:
+test.coverage: ## Run the core tests with the coverage gate
 	pnpm --filter @odere-pro/core exec vitest run --coverage
 
-check-all: core-coverage
+check-all: test.coverage

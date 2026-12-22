@@ -10,11 +10,11 @@ Bottom line: find each row that a changed file matches, and run each command of 
 
 | The change touches | Run |
 |---|---|
-| Any file | `make check` (affected packages only, plus the script tests, `docs-check` and `redlines`) |
-| A package in `packages/` | `make check`, then `make pack-check` |
+| Any file | `make check` (affected packages only, plus the script tests, `make docs all` and `make redline all`) |
+| A package in `packages/` | `make check`, then `make pkg pack` |
 | A component, a story or a style in `packages/astro` | `pnpm --filter @odere-pro/astro run test` and `pnpm --filter @odere-pro/astro run build-storybook` |
-| A workflow in `.github/workflows/` | `make ci-lint` and `make redline-release` |
-| `turbo.json`, `pnpm-workspace.yaml` or a package script | `make check-all` and `make speed-check` |
-| A Markdown file | `make docs-check` |
-| A skill, an agent or an eval case in `.claude/` | `make skill-check` |
-| Before a pull request | `make check-all`, `make redlines`, `make speed-check` and `make pack-check` |
+| A workflow in `.github/workflows/` | `make dev ci-lint` and `make redline release` |
+| `turbo.json`, `pnpm-workspace.yaml` or a package script | `make check-all` and `make test speed` |
+| A Markdown file | `make docs all` |
+| A skill, an agent or an eval case in `.claude/` | `make skill lint` |
+| Before a pull request | `make check-all`, `make redline all`, `make test speed` and `make pkg pack` |

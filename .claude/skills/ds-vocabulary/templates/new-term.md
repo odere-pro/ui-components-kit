@@ -15,4 +15,4 @@ Add 1 row to `docs/standard/vocabulary.csv`. Replace each field in angle bracket
 1. Take the group from `docs/standard/vocabulary-groups.csv`.
 2. Write a component or a layout term as 1 PascalCase word.
 3. Put a qualifier in brackets after a word that is wrong only for one meaning.
-4. Run `make vocab-keep`, then `make vocab-check`.
+4. Run `make docs vocab-keep`, then `make docs vocab`.

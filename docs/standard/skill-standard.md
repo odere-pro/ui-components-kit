@@ -6,7 +6,7 @@ timestamp: 2026-12-21T12:54:24Z
 
 # Skill standard
 
-Bottom line: each skill has a reference, a template, a good example, a bad example and evaluation cases. Each agent has evaluation cases. `make skill-check` checks the layout in each `make check`. `make skill-evals` runs the evaluation cases with a model when you ask for it.
+Bottom line: each skill has a reference, a template, a good example, a bad example and evaluation cases. Each agent has evaluation cases. `make skill lint` checks the layout in each `make check`. `make skill evals` runs the evaluation cases with a model when you ask for it.
 
 ## What a skill holds
 
@@ -54,11 +54,11 @@ The cases are in `.claude/evals/`, 1 folder for each case, in the format of `cla
 
 | Command | What it does | Cost |
 |---|---|---|
-| `make skill-check` | Checks the rules SK-1 to SK-7. `make check` and `make check-all` run it | None |
-| `make skill-evals` | Runs each case 3 times with `claude plugin eval` | Model use on your account |
-| `make skill-evals EVAL_RUNS=1 EVAL_ARGS="--case ds-verify-*"` | Runs the cases of 1 skill once | Model use on your account |
+| `make skill lint` | Checks the rules SK-1 to SK-7. `make check` and `make check-all` run it | None |
+| `make skill evals` | Runs each case 3 times with `claude plugin eval` | Model use on your account |
+| `make skill evals EVAL_RUNS=1 EVAL_ARGS="--case ds-verify-*"` | Runs the cases of 1 skill once | Model use on your account |
 
-Run `make skill-evals` after a change to a skill, an agent or a case. It first copies `skills/`, `agents/` and `evals/` into `out/eval-plugin/` with a plugin manifest, because `claude plugin eval` loads skills only from a plugin. The results go to `out/eval-plugin/evals/results/`, which git ignores.
+Run `make skill evals` after a change to a skill, an agent or a case. It first copies `skills/`, `agents/` and `evals/` into `out/eval-plugin/` with a plugin manifest, because `claude plugin eval` loads skills only from a plugin. The results go to `out/eval-plugin/evals/results/`, which git ignores.
 
 ## Work with the skill standard of house-rules
 

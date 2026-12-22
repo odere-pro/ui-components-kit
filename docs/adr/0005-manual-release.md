@@ -18,7 +18,7 @@ The first publish is an owner decision. An automatic publish on a tag can releas
 
 ## Decision
 
-The workflow `release.yml` runs on a manual trigger. It versions with Changesets, writes the changelogs, publishes with provenance and tags. No agent publishes a package or pushes a tag. `make redline-release` enforces this. A later change can move the trigger to a tag push.
+The workflow `release.yml` runs on a manual trigger. It versions with Changesets, writes the changelogs, publishes with provenance and tags. No agent publishes a package or pushes a tag. `make redline release` enforces this. A later change can move the trigger to a tag push.
 
 ## Consequences
 

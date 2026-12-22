@@ -6,7 +6,7 @@ timestamp: 2026-12-21T12:21:30Z
 
 # Type
 
-Bottom line: Geist sets all text, and Fragment Mono sets code only. The sizes use golden steps only: 13, 16, 26, 42, 68 and 110 px. Headings have 4 levels, one weight and no capitals.
+Bottom line: Geist sets all text, and Fragment Mono sets code only. The classic theme uses a system sans and JetBrains Mono. The sizes use 6 steps only: 13, 16, 26, 42, 68 and 110 px. Headings have 4 levels, one weight and no capitals.
 
 ## Fonts (T-1)
 
@@ -16,6 +16,8 @@ Bottom line: Geist sets all text, and Fragment Mono sets code only. The sizes us
 | Code only: file names, commands, diffs | Fragment Mono | 400 | It joins `=>` and `!=` into symbols in code |
 
 Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. Labels use Geist, not a monospace.
+
+- The classic theme (C-9) changes the fonts. All text: `system-ui`, `-apple-system`, `Segoe UI`, `Roboto`, `sans-serif`. Code: `JetBrains Mono`, `ui-monospace`, `SF Mono`, `Menlo`, `Consolas`, `monospace`. JetBrains Mono uses `OFL-1.1`. The classic Button uses weight 500, because a static system font has no weight 450.
 
 ## Roles (T-2)
 
@@ -34,7 +36,9 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 | Button | 16 | 26 | 450 | 0 | The label of each button |
 | Code | 13 | 26 | 400 | 0 | Fragment Mono |
 
-- The steps are golden: each size is about 1.618 times the size before it. No size sits between 2 steps.
+- From 16 px up, the steps are golden. Each size is about 1.618 times the size before it.
+- 13 px is the one step that is not golden: 16 ÷ 13 = 1.23.
+- No size sits between 2 steps.
 - The line height of text of 16 px or less is the size × 1.618. A heading uses about 1.15 × the size. 2 roles are exceptions: Code has 26 px, so code lines up with body text, and Display has 110 px, the same as its size.
 - The library has 4 heading levels. H5 and H6 use the H4 style.
 - All headings use one weight and one case. No heading uses capitals.

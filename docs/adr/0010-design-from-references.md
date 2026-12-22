@@ -18,7 +18,7 @@ A default look from a generator is generic. The owner wants a look that is chose
 
 ## Decision
 
-Research comes before the tokens are restructured. Phase 2 adds the folder docs/principles. It holds the principles in our own words, with sources. Phase 2 also adds the folder docs/references. It holds the reference library: design systems, product UIs, fonts, icon sets and colour combinations. Fonts, icon sets and data sets need an open licence, recorded in the licences file of that folder. `make redline-licences` enforces this. No colour, font, icon set or scale becomes the default theme before the owner picks a direction.
+Research comes before the tokens are restructured. Phase 2 adds the folder docs/principles. It holds the principles in our own words, with sources. Phase 2 also adds the folder docs/references. It holds the reference library: design systems, product UIs, fonts, icon sets and colour combinations. Fonts, icon sets and data sets need an open licence, recorded in the licences file of that folder. `make redline licences` enforces this. No colour, font, icon set or scale becomes the default theme before the owner picks a direction.
 
 ## Consequences
 

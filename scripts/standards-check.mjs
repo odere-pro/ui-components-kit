@@ -2,6 +2,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readText } from './repo.mjs';
+import { makeModel, makeProblems } from './make-targets.mjs';
 
 const cells = (line) =>
   line
@@ -36,11 +37,13 @@ export function checkRules(text) {
 }
 
 function liveCheckProblem(command, env) {
-  const make = /^make (\S+)$/.exec(command);
-  if (make)
-    return env.targets.has(make[1])
-      ? null
-      : `make target "${make[1]}" is not in Makefile or mk/*.mk`;
+  const make = /^make ([a-z].*)$/.exec(command);
+  if (make) {
+    const unknown = makeProblems(make[1], env.make);
+    return unknown.length
+      ? `make target "${unknown.join(', ')}" is not in Makefile or mk/*.mk`
+      : null;
+  }
   const node = /^node --test (\S+)$/.exec(command);
   if (node) return env.fileExists(node[1]) ? null : `test file "${node[1]}" does not exist`;
   return `check "${command}" is not a make target or a node --test file`;
@@ -69,22 +72,6 @@ export function checkLiveRows(text, env) {
     if (problem) problems.push(`docs/standards.md:${i + 1}: live row "${row[0]}": ${problem}`);
   }
   return problems;
-}
-
-function makeTargets(root) {
-  const files = ['Makefile'];
-  try {
-    for (const name of readdirSync(join(root, 'mk')))
-      if (name.endsWith('.mk')) files.push(`mk/${name}`);
-  } catch {
-    return new Set();
-  }
-  const targets = new Set();
-  for (const file of files) {
-    for (const match of (readText(root, file) ?? '').matchAll(/^([A-Za-z0-9_.-]+)\s*:(?!=)/gm))
-      targets.add(match[1]);
-  }
-  return targets;
 }
 
 function indexRows(readme) {
@@ -152,7 +139,7 @@ export function checkRepo(root) {
   const standards = readText(root, 'docs/standards.md');
   if (standards !== null) {
     problems.push(...checkRules(standards));
-    const env = { targets: makeTargets(root), fileExists: (file) => existsSync(join(root, file)) };
+    const env = { make: makeModel(root), fileExists: (file) => existsSync(join(root, file)) };
     problems.push(...checkLiveRows(standards, env));
   }
   return problems;

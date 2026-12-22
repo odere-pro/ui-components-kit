@@ -198,7 +198,7 @@ function keepCheck(root, vocab) {
   const keep = readKeep(toml);
   const want = keepList(vocab);
   if (keep && keep.join('\n') === want.join('\n')) return [];
-  return ['devkit.toml [lints] ste_keep is out of date: run make vocab-keep'];
+  return ['devkit.toml [lints] ste_keep is out of date: run make docs vocab-keep'];
 }
 
 export function readVocab(root) {

@@ -16,7 +16,9 @@ Bottom line: an InlineDiff shows the lines that an agent removed and added in th
 - Each hunk has 2 quiet buttons: Accept and Reject (A-1, A-5, K-1). The InlineDiff has one seal button, "Accept all" (A-5, K-1).
 - The buttons are `Button` components. See [Button](Button.md) and [SQ-4](README.md#questions-to-the-owner).
 - The InlineDiff does not change a file. It sends the events of the section "Props". The page does the change.
-- A sign in front of each line says if it is removed or added. Colour is never the only sign.
+- A sign in front of each line says if it is removed or added. A line through the text of a removed line is a second cue. Colour is never the only sign.
+- A page with an InlineDiff and a `ChangePreview` shows only one of them. So the view has one seal button (P-2, A-5, Q-5).
+- A `ReviewPanel` shows one InlineDiff at a time, and each InlineDiff keeps its seal button. See [ReviewPanel](ReviewPanel.md) Q-1.
 - The InlineDiff writes no `style` attribute and no inline event handler.
 - Keyboard: Tab moves through the buttons in the order of the hunks. Enter and Space come from the native `button`.
 - Screen reader: it reads the sign of each line before the text of the line.
@@ -29,7 +31,7 @@ Bottom line: an InlineDiff shows the lines that an agent removed and added in th
 |---|---|
 | file | The file name, in the mono font (A-5) |
 | hunk | One group of changed lines, with its own Accept and Reject. See [Proposed terms](#proposed-terms) |
-| diff line | One line of a hunk, in the mono font (T-1, A-5). Its `change` is `same`, `added` or `removed`. See [Proposed terms](#proposed-terms) |
+| diff line | One line of a hunk, in the mono font (T-1, A-5). Its `change` is `same`, `added` or `removed`. A removed line and an added line have the quiet fill of K-1. The text of a removed line has a line through it. A long line wraps (Q-2, Q-3). See [Proposed terms](#proposed-terms) |
 | sign | The character in front of a diff line: `-` for a removed line, `+` for an added line. A line with `change: "same"` has no sign text. See [Proposed terms](#proposed-terms) |
 | accept | The quiet button of a hunk that accepts it |
 | reject | The quiet button of a hunk that rejects it |
@@ -94,18 +96,18 @@ The component style reads only `--ui-*` variables.
 |---|---|---|---|---|
 | `font.mono` | `--ui-font-mono` | Fragment Mono | T-1, A-5 | The file name and each line |
 | `type.code.*` | `--ui-type-code-*` | The code role of T-2 | T-2 | The file name and each line |
-| `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The lines and the file name |
+| `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The lines, the line through a removed text, and the file name |
 | `color.surface` | `--ui-color-surface` | The card ground | C-1, C-2 | The ground of a hunk, only if Q-1 gives option A |
-| `color.fill.quiet` | `--ui-color-fill-quiet` | Ink at 7% of its ground | K-1 | The quiet buttons, and the removed lines if Q-2 gives option A |
+| `color.fill.quiet` | `--ui-color-fill-quiet` | Ink at 7% of its ground | K-1 | The quiet buttons, and the removed and the added lines (Q-2) |
 | `color.seal`, `color.on-seal` | `--ui-color-seal`, `--ui-color-on-seal` | The seal and the text on it | C-3, K-1, A-5 | The button "Accept all" |
-| `color.agent.done-wash`, `color.agent.error-wash` | `--ui-color-agent-done-wash` and `--ui-color-agent-error-wash` | The washes of C-4 | C-4, K-5 | The added and the removed lines, only if Q-2 gives option B |
 | `radius.large` | `--ui-radius-large` | 13 px | L-5, K-6 | The corners of a hunk, only if Q-1 gives option A |
 | `space.5` | `--ui-space-5` | 21 px | L-3, K-6 | The padding of a hunk, only if Q-1 gives option A |
 | `radius.control` | `--ui-radius-control` | 8 px | L-5 | The corners of a hunk, only if Q-1 gives option B. L-5 gives 8 px to a code block |
 | `color.line` | `--ui-color-line` | The line colour | L-4 | The edge of a hunk, only if Q-1 gives option B |
+| `space.4` | `--ui-space-4` | 13 px | L-3 | The padding of a hunk, only if Q-1 gives option B: the padding of a code block, the padding P of a control (Q-6) |
 | `space.3` | `--ui-space-3` | 8 px | L-1, K-1 | The gap between the buttons |
 
-- With option B of Q-1, no rule gives the padding of a hunk. See [Q-6](#questions-to-the-owner).
+- A same line has no fill of its own. The removed and the added lines have the same fill. The sign and the line through tell them apart (Q-2).
 - The InlineDiff has no motion token. No rule of M-3 gives it a transition.
 - The seal button is for the one most important button (A-5). It is not a state colour.
 
@@ -113,8 +115,8 @@ The component style reads only `--ui-*` variables.
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `button` of the Button for each choice. Each hunk is a `div` with no ARIA role. Accept and Reject point to the lines of their hunk with `aria-describedby` (WCAG 2.4.6). The lines are in `ol` lists. The sign says removed or added, so colour is never the only sign. A screen reader reads the sign |
-| DS-2 | `color.text` on `color.surface` and on `color.page`: 16.29 and 17.66 to 1 in light mode, 15.12 and 16.44 to 1 in dark mode (C-5). Text on the quiet fill: 15.28 and 14.04 to 1 in light mode, 13.70 and 12.46 to 1 in dark mode (C-5). `color.on-seal` on `color.seal`: 4.97 to 1 in light mode and 5.44 to 1 in dark mode (C-5). Ink on the washes: 13.59 to 14.58 to 1 in light mode and 11.62 to 12.94 to 1 in dark mode (C-4). The test must compute the pairs of the lines on each wash if Q-2 gives option B |
+| DS-1 | The native `button` of the Button for each choice. Each hunk is a `div` with no ARIA role. Accept and Reject point to the lines of their hunk with `aria-describedby` (WCAG 2.4.6). The lines are in `ol` lists. The sign and the line through a removed text say removed or added, so colour is never the only sign. A screen reader reads the sign. It does not read the line through |
+| DS-2 | `color.text` on `color.surface` and on `color.page`: 16.29 and 17.66 to 1 in light mode, 15.12 and 16.44 to 1 in dark mode (C-5). Text on the quiet fill: 15.28 and 14.04 to 1 in light mode, 13.70 and 12.46 to 1 in dark mode (C-5). These pairs cover the quiet buttons and the removed and the added lines. `color.on-seal` on `color.seal`: 4.97 to 1 in light mode and 5.44 to 1 in dark mode (C-5) |
 | DS-3 | The style uses only the variables of the section "Tokens" |
 | DS-4 | The spec uses the terms label, hover, focus-visible, disabled, focus ring, Button and fixture. The terms hunk, diff line, sign, pending, accepted and rejected are proposals. See [Proposed terms](#proposed-terms) |
 | DS-5 | Each button shows a 2 px outline in `color.focus`, 2 px outside its edge, on `:focus-visible` (L-4, K-2). Never remove the outline |
@@ -127,7 +129,7 @@ The component style reads only `--ui-*` variables.
 |---|---|---|
 | `default` | `file: "src/report.ts"`, 1 hunk `h1` with no `decision` and 2 lines: `removed`, `added` | A diff with one hunk, 2 quiet buttons and one seal button |
 | `decided` | `file: "src/report.ts"`, hunk `h1` with 1 `added` line and `decision: "accepted"`, hunk `h2` with 1 `removed` line and `decision: "rejected"` | A hunk after Accept and a hunk after Reject. [Q-4](#questions-to-the-owner) |
-| `long` | `file: "src/reports/weekly/stores/north/a-file-with-a-long-path-that-wraps.ts"`, 6 hunks `h1` to `h6` with no `decision`, each with a `removed` line and an `added` line | A long file name and many hunks. [Q-3](#questions-to-the-owner) gives the look of a long line |
+| `long` | `file: "src/reports/weekly/stores/north/a-file-with-a-long-path-that-wraps.ts"`, 6 hunks `h1` to `h6` with no `decision`, each with a `removed` line and an `added` line | A long file name and many hunks. A long line wraps (Q-3) |
 
 - Each fixture has `texts: { accept: "Accept", reject: "Reject", acceptAll: "Accept all" }`.
 
@@ -136,11 +138,11 @@ The component style reads only `--ui-*` variables.
 | ID | Question | Options |
 |---|---|---|
 | Q-1 | No rule gives the ground or the edge of a hunk | A: the surface ground of a card, no border (K-6). B: no fill and a 1 px line in `color.line`, as a code block (L-4) |
-| Q-2 | No rule gives the colour of a removed line and an added line. K-5 says a row with an error has no wash | A: the quiet fill of K-1 for both, the sign and a line through the removed text tell them apart. B: the wash of `done` for the added lines and the wash of `error` for the removed lines. This breaks K-5 for the removed lines. This option changes K-5 and C-4 |
-| Q-3 | No rule says what a long line does | A: the line wraps. B: the hunk scrolls along its inline axis. The scroll area needs `tabindex="0"`, a name and the focus ring |
+| Q-2 | Closed. No rule gives the colour of a removed line and an added line. K-5 says a row with an error has no wash | Owner answer, 2026-12-22: option A. The removed and the added lines both have the quiet fill of K-1 (`color.fill.quiet`). The sign and a line through the removed text tell them apart |
+| Q-3 | Closed. No rule says what a long line does | Owner answer, 2026-12-22: option A. The line wraps |
 | Q-4 | A-1 does not say what a hunk shows after Accept or Reject. Each option needs 2 things. The focus moves to the next hunk. One message is read through a live region (`role="status"`) that is in the DOM from the start | A: the hunk shows the buttons as disabled, with the word of the decision from a prop. B: the hunk collapses to one line with the word. C: the page removes the hunk |
-| Q-5 | A-5 gives one seal button for the most important button. A page with an InlineDiff and a `ChangePreview` has 2 | A: the page shows only one of them. B: "Accept all" is a quiet button when a seal button is in view (P-2). This option changes A-1 and A-5 |
-| Q-6 | No rule gives the padding of a code block. Option B of Q-1 needs it | A: 13 px, the padding P of a control (L-3). B: 8 px, 2 steps in of a card (L-3, K-6) |
+| Q-5 | Closed. A-5 gives one seal button for the most important button. A page with an InlineDiff and a `ChangePreview` has 2 | Owner answer, 2026-12-22: option A. The page shows only one of them, so it has one seal button (P-2, A-5) |
+| Q-6 | Closed. No rule gives the padding of a code block. Option B of Q-1 needs it | Owner answer, 2026-12-22: option A. 13 px (`space.4`), the padding P of a control (L-3) |
 
 ## Proposed terms
 

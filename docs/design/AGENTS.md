@@ -25,7 +25,7 @@ timestamp: 2026-12-21T12:21:30Z
 | An agent component | [agent-parts.md](agent-parts.md), then [components.md](components.md) |
 | A page or a screen | [screens.md](screens.md), then [type.md](type.md) for the page title |
 | A review of a change | [principles/](principles/README.md), then the section of the change |
-| A component that drifts, or one from another design system | The skill `ds-design-drift`. It runs `make design-check` and reads the rule book of the skill |
+| A component that drifts, or one from another design system | The skill `ds-design-drift`. It runs `make design changed` and reads the rule book of the skill |
 
 ### Change a rule
 
@@ -36,8 +36,8 @@ The skill `ds-design-rule` runs these steps.
 3. Change the rule in its one home in this folder. Keep its ID. Do not copy it to a second file.
 4. If a colour changes, compute each pair in code with the formula of the Web Content Accessibility Guidelines (WCAG) 2.2. Update the contrast table of [colour.md](colour.md).
 5. If a third-party asset enters, add its row to [../references/licences.md](../references/licences.md).
-6. Run `make design-refs`. It writes the rule book of `ds-design-drift` again from this folder.
-7. Run `make design-check-all` and list the components that now drift. Fix them in a separate change.
+6. Run `make design refs`. It writes the rule book of `ds-design-drift` again from this folder.
+7. Run `make design all` and list the components that now drift. Fix them in a separate change.
 8. Update the design system guide to match the files, and tell the owner the new version.
 9. Run `make check`.
 

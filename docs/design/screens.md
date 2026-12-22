@@ -12,7 +12,7 @@ Bottom line: an app screen has the navigation in 3 columns and the content in 10
 
 | Part | Rule |
 |---|---|
-| Columns | The navigation takes 3 of 13 columns, and the content takes 10. The side column uses the side colour in dark mode |
+| Columns | The navigation takes 3 of 13 columns, and the content takes 10. The side column uses the side colour (C-1, C-2 of [colour.md](colour.md)) |
 | Page title | The Display role of [type.md](type.md): Geist 300 at 110 px, once on the screen |
 | Behind the title | An ink mesh with grain. It fades into the page, with no hard boundary |
 | Lead | Geist 300 at 26 px in the muted colour, 672 px wide or less |
@@ -25,12 +25,13 @@ Bottom line: an app screen has the navigation in 3 columns and the content in 10
 
 - The mesh is behind the page title of an app screen only. A document, a guide or a settings page has no mesh.
 - Print has no mesh (C-8 of [colour.md](colour.md)).
+- The mesh holds only the page title and the lead. So no seal sits on the mesh.
 - On the mesh, small text uses the text colour, not the muted colour. [colour.md](colour.md) gives the contrast.
 
 ## What the screen does not have (S-3)
 
 - No glass: no panel blurs the content behind it.
-- No bento tiles: the figures sit in one line.
+- No bento tiles: no grid of tiles in mixed sizes. `StatTiles` sit in one row.
 - No coloured rows: a row with an error shows its icon and its word.
 
 ## Modes (S-4)

@@ -19,19 +19,19 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 - The first row is the header row. Each of its cells is a header cell with `scope="col"`. The other rows go into `tbody`.
 - The import source has no number columns in the DataTable. Each cell aligns to the start. See [Q-5](#questions-to-the-owner).
 - A CSV text that is empty after the trim is an error. The build fails with a message that names the prop `csv`. The DataTable never renders an empty `th`.
-- The behaviour finds no other error. A row with fewer or more cells than the header row shows as it is. An open quote with no end runs to the end of its line. See [Q-2](#questions-to-the-owner) and [Q-3](#questions-to-the-owner).
+- A bad CSV fails the build with a message that names the line ([Q-2](#questions-to-the-owner)). A bad CSV has a row with fewer or more cells than the header row, or a quote with no end. A page never shows a bad table.
 - A line end of carriage return and line feed leaves a carriage return at the end of the last cell of each row. See [Q-7](#questions-to-the-owner).
 - When the whole text of a body cell is a key of `badges`, the cell shows a [Badge](Badge.md). The label is the cell text, and the tone is the value of the key. The match is exact and case-sensitive.
 - The cell holds the output of [Badge.md](Badge.md) for the same props: `label` is the cell text and `tone` is the value of the key. The DataTable adds no look of its own to the Badge.
 - Owner answer to [SQ-1](README.md#questions-to-the-owner) (Oleksandr Derechei, 2026-12-21): the text of the Badge is ink. Only the square mark of K-3 takes the colour of an agent state of C-4: `pass` is done, `fail` is error and `warn` is waiting for input. `neutral` is muted ink with no mark.
-- The DataTable writes the attribute `data-values` on each body row: the filter values of the row. See [Q-1](#questions-to-the-owner) for the name.
-- To make the filter values, the DataTable reads the cells of the columns that `tagColumns` names. It splits each cell on spaces, drops the empty parts and joins the parts with one space.
-- A name in `tagColumns` that is not in the header row is dropped. With no `tagColumns`, the attribute is empty.
+- The DataTable writes the attribute `data-values` on each body row: the filter values of the row. The name matches `data-value` on each chip ([Q-1](#questions-to-the-owner)).
+- To make the filter values, the DataTable reads the cells of the columns that `filterColumns` names. It splits each cell on spaces, drops the empty parts and joins the parts with one space.
+- A name in `filterColumns` that is not in the header row is dropped. With no `filterColumns`, the attribute is empty.
 - A cell text with a space gives 2 filter values. So a chip value cannot hold a space.
 - When the prop `id` has a value, the DataTable writes it as the `id` of the `table` element. With no value, the `id` attribute is absent. The FilterBar finds the table by its prop `target`, which has the same value.
 - The behaviour `filters` reads `data-values` on each `tbody tr`. A row shows when the chip value is empty, or when its filter values hold the chip value. Each other row gets the HTML attribute `hidden`.
 - The DataTable writes no style attribute and no inline handler. It holds no fixed text: each text comes from a prop or from the CSV text.
-- Keyboard: the `table` element has `tabindex="0"`. Tab moves the focus to it. Then the arrow keys scroll a wide table in its own box. No cell is a control.
+- Keyboard: the `table` element has `tabindex="0"` ([Q-10](#questions-to-the-owner)). Tab moves the focus to it. Then the arrow keys scroll a wide table in its own box. No cell is a control.
 - Screen reader: it reads a table, with the caption as its name. It reads the header cell of each column with each cell. A Badge cell reads the label only.
 - Screen reader: a row with the attribute `hidden` leaves the accessibility tree. The screen reader does not read it, and the row count that it reads drops.
 - Screen reader: the DataTable gives no live region. The FilterBar writes the count of shown rows in its live region. The focus stays on the chip.
@@ -56,12 +56,14 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 |---|---|---|---|
 | `csv` | `string`, required | None | The CSV text. The first line is the header row. An empty text fails the build |
 | `id` | `string` | No value | The id of the `table` element. A FilterBar finds the table with it. With no value, the `table` element has no `id` attribute. The DataTable never writes an empty `id` |
-| `caption` | `string` | No value | The text of the table. See [Q-6](#questions-to-the-owner) |
+| `caption` | `string`, required | None | The text of the table. It is the accessible name of the table. See [Q-6](#questions-to-the-owner) |
 | `badges` | `Record<string, Tone>`: a plain object from a cell text to a `tone` (`pass`, `fail`, `warn` or `neutral`). Not a `Map` | An empty object, `{}` | The cell texts that show as a Badge, with the tone of each |
-| `tagColumns` | A list of `string`: the names of header cells | An empty list | The columns that give the filter values of each row |
+| `filterColumns` | A list of `string`: the names of header cells. See [Q-9](#questions-to-the-owner) | An empty list | The columns that give the filter values of each row |
+| `tagColumns` | The name of `filterColumns` in the core contract until the contract renames it. See [Q-9](#questions-to-the-owner) | None | Not a prop of this spec. Do not write it in a library |
 
-- `tagColumns` is the prop name of the core contract. The name holds the word "tag", which the vocabulary does not allow for a Badge or a chip.
 - The prop gives the filter values only, not a Badge. The `badges` object acts on each body cell of each column.
+- The core contract makes `caption` required (owner answer to Q-6, 2026-12-22). The contract fixture `plain` gets a caption.
+- The core contract renames the prop `tagColumns` to `filterColumns` (owner answer to Q-9, 2026-12-22). The contract still has `tagColumns`.
 
 ## States
 
@@ -70,7 +72,7 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 | focus-visible | The `table` element has the keyboard focus | The focus ring of [Table.md](Table.md) (L-4, K-2) |
 | row out | The behaviour `filters` sets `hidden` on the row | The row is not drawn. It has no transition (M-3 gives none) |
 | empty | The CSV text has no body row, or the filter shows no row | No rule gives it here: see [Q-3](#questions-to-the-owner) |
-| bad CSV | A row has another count of cells than the header row, or a quote has no end | The import source shows it as it is: see [Q-2](#questions-to-the-owner) |
+| bad CSV | A row has another count of cells than the header row, or a quote has no end | No look. The build fails with a message that names the line ([Q-2](#questions-to-the-owner)) |
 
 - A row that the filter shows has the look of a row of [Table.md](Table.md) (K-7). It is not a state.
 - The terms "row out", "empty" and "bad CSV" are not in the vocabulary. See "Proposed terms".
@@ -95,10 +97,10 @@ The style reads only `--ui-*` variables. The DataTable has the look of the Table
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `table`, `caption`, `thead`, `tbody`, `th` and `td` elements, with `scope="col"` on each header cell. No ARIA role. `tabindex="0"` lets the keyboard scroll a wide table. The caption is the name: see Q-6. A row out has the HTML attribute `hidden`, so a screen reader skips it. The FilterBar live region tells the count. The Badge word carries the tone, so colour is never the only sign |
+| DS-1 | The native `table`, `caption`, `thead`, `tbody`, `th` and `td` elements, with `scope="col"` on each header cell. No ARIA role. `tabindex="0"` lets the keyboard scroll a wide table. The caption is required, so the table always has a name (Q-6). A row out has the HTML attribute `hidden`, so a screen reader skips it. The FilterBar live region tells the count. The Badge word carries the tone, so colour is never the only sign |
 | DS-2 | The pairs of [Table.md](Table.md) and of [Badge.md](Badge.md), in each mode. Test the Badge on the ground of the row and of the scroll box. The text of the Badge is ink (`color.text` on `color.page` and on `color.surface`) and needs 4.5:1. The square mark in the colour of C-4 needs 3:1 (SQ-1 answer) |
 | DS-3 | The style uses only the variables of [Table.md](Table.md), [Badge.md](Badge.md) and the section "Tokens" |
-| DS-4 | The spec uses the terms DataTable, Table, Badge, FilterBar, chip, `tone`, caption, focus ring, `csv-table` and `filters`. The prop name `tagColumns` of the core contract holds a "Do not use" word: see "Props". "Proposed terms" lists the missing terms |
+| DS-4 | The spec uses the terms DataTable, Table, Badge, FilterBar, chip, `tone`, caption, focus ring, `csv-table` and `filters`. The prop `filterColumns`, a term of the vocabulary, takes the place of the contract name, which holds a "Do not use" word (Q-9). "Proposed terms" lists the missing terms |
 | DS-5 | The `table` element shows the focus ring of [Table.md](Table.md) on `:focus-visible`: 2 px in `color.focus`, 2 px outside the edge (L-4, K-2) |
 | DS-6 | The DataTable has no pointer target of its own. The `table` element is a keyboard stop, larger than 24 by 24 px. The chips are in the FilterBar |
 | DS-7 | The DataTable has no transition. A row goes out at once, so reduced motion (M-5) has nothing to stop |
@@ -107,9 +109,9 @@ The style reads only `--ui-*` variables. The DataTable has the look of the Table
 
 | Fixture | Props | Shows |
 |---|---|---|
-| `default` | `id: "orders"`, `caption: "Each order"`, `csv: "id,result,tags\norder-1,Pass,late\norder-2,Fail,\norder-3,Pass,"`, `badges: { Pass: "pass", Fail: "fail" }`, `tagColumns: ["result", "tags"]` | 3 rows with a Badge in the column `result`. The first row has `data-values="Pass late"` |
-| `plain` | `csv: "city,people\nNorth town,1200\nSouth town,800"` | 2 rows with no Badge, no `id` and no caption. With no caption, the focusable table has no name: [Q-6](#questions-to-the-owner) |
-| `long` | `id: "orders-long"`, `caption: "Each order of a long week, with long values that wrap"`, a `csv` with the header `id,result,tags,note` and 12 rows, the same `badges` and `tagColumns` | 12 rows. The result is `Fail` for rows 1, 4, 7 and 10. The column `tags` holds `group-1` to `group-8`. The note is "A long note for order N that must wrap in a narrow column". See Q-8 |
+| `default` | `id: "orders"`, `caption: "Each order"`, `csv: "id,result,tags\norder-1,Pass,late\norder-2,Fail,\norder-3,Pass,"`, `badges: { Pass: "pass", Fail: "fail" }`, `filterColumns: ["result", "tags"]` | 3 rows with a Badge in the column `result`. The first row has `data-values="Pass late"` |
+| `plain` | `caption: "People of each town"`, `csv: "city,people\nNorth town,1200\nSouth town,800"` | 2 rows with no Badge and no `id`. The caption names the table ([Q-6](#questions-to-the-owner)) |
+| `long` | `id: "orders-long"`, `caption: "Each order of a long week, with long values that wrap"`, a `csv` with the header `id,result,tags,note` and 12 rows, the same `badges` and `filterColumns` | 12 rows. The result is `Fail` for rows 1, 4, 7 and 10. The column `tags` holds `group-1` to `group-8`. The note is "A long note for order N that must wrap in a narrow column". See Q-8 |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
@@ -117,9 +119,10 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 |---|---|---|
 | `quoted` | `caption: "Quoted cells"`, `csv: "name,note\nitem-1,\"one, two\"\nitem-2,\"say \"\"yes\"\"\""` | A comma inside quotes, and a doubled quote |
 | `headerOnly` | `caption: "No result yet"`, `csv: "name,result"` | A header row and no body row: Q-3 |
-| `unevenRows` | `caption: "Uneven rows"`, `csv: "name,result\nitem-1\nitem-2,Pass,extra"` | A short row and a long row: Q-2 |
+| `unevenRows` | `caption: "Uneven rows"`, `csv: "name,result\nitem-1\nitem-2,Pass,extra"` | A short row and a long row. The build fails with a message that names line 2 (Q-2). A test checks the build error. It is not a story |
 
 - The fixture names are the names of the core contract. The Badge labels use sentence case, as [Badge.md](Badge.md) does.
+- The contract fixture `plain` has no caption yet. The core contract gives it the caption of this table (owner answer to Q-6, 2026-12-22).
 - The cases `quoted`, `headerOnly` and `unevenRows` test the behaviour `csv-table` and the questions Q-2 and Q-3.
 - The fixture `plain` and the 3 cases give no `id`. Their `table` element has no `id` attribute. A test checks that the attribute is absent, not empty.
 - No fixture has an empty `csv`, because an empty text fails the build. A test checks the build error.
@@ -129,14 +132,16 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | ID | Question | Options |
 |---|---|---|
 | SQ-1 | Closed. Owner answer (Oleksandr Derechei, 2026-12-21): the Badge in a cell follows [Badge.md](Badge.md). The text is ink. Only the square mark of K-3 takes the colour of C-4: `pass` is done, `fail` is error, `warn` is waiting for input, and `neutral` is muted ink with no mark | Option B of [README.md](README.md#questions-to-the-owner) |
-| Q-1 | The import source writes the filter values in an attribute whose name holds the word "tag". The vocabulary does not allow it. The FilterBar spec must read the same name | A: `data-values`, to match `data-value` on each chip. B: keep the name of the import source, and add an exception to the vocabulary |
-| Q-2 | The behaviour finds no bad CSV. K-5 gives the look of an error | A: the build fails with a message that names the line, so a page never shows a bad table. B: the DataTable shows the error of K-5 in place of the table: the `error_circle` icon (M-2), the word from a prop, and the message from a prop. C: the DataTable shows each row, and a bad row shows the error icon and the word, with no wash (K-5, S-3) |
+| Q-1 | Closed. The import source writes the filter values in an attribute whose name holds the word "tag". The vocabulary does not allow it. The FilterBar spec must read the same name | Owner answer, 2026-12-22: option A. The attribute is `data-values`, to match `data-value` on each chip |
+| Q-2 | Closed. The behaviour finds no bad CSV. K-5 gives the look of an error | Owner answer, 2026-12-22: option A. A bad CSV fails the build with a message that names the line, so a page never shows a bad table |
 | Q-3 | No rule gives the look of a DataTable with no body row, at build time or after a filter. K-4 gives an empty state: an icon, a title, a short text and one seal button | A: the empty state of K-4 under the header row. Each text comes from a prop. The seal button shows all rows again. B: the empty state of K-4 with no button, because the view has its one seal elsewhere (P-2, C-3). C: no empty state. The count of the FilterBar tells the result |
 | Q-4 | K-7 gives 2 row sizes. A DataTable holds a large data file | A: the comfortable row of 55 px, the default of K-7. B: the compact row of 34 px, "for logs and dense data" (K-7). C: a prop with the 2 sizes, if [Table.md](Table.md) adds one |
 | Q-5 | The Table has number columns. The DataTable of the import source has none. K-7 asks for tabular figures for numbers | A: add a prop `numeric` with the names of the number columns. They align to the end, as in [Table.md](Table.md). B: no number columns. Tabular figures on each cell (T-1, K-7) still line up digits |
-| Q-6 | The import source makes `caption` optional. With no caption, the focusable table has no name (DS-1) | A: make `caption` required. B: keep it optional, and the accessibility check of the stories fails a table with no caption. C: keep it optional, as the core contract does. The contract fixture `plain` has no caption, so its table has no name |
+| Q-6 | Closed. The import source makes `caption` optional. With no caption, the focusable table has no name (DS-1) | Owner answer, 2026-12-22: option A. `caption` is required. The core contract follows, and its fixture `plain` gets a caption |
 | Q-7 | A carriage return stays at the end of the last cell of each row | A: the behaviour `csv-table` removes it. B: the page gives line feeds only, and the spec says so |
 | Q-8 | No rule says what a long cell does in a row of K-7 | A: the cell wraps, and the row grows past its size. B: the cell stays on one line, and the table scrolls in its own box (the reflow row of the accessibility principles). Follow [Table.md](Table.md) if it gives the answer |
+| Q-9 | Closed. The core contract names the prop of the filter columns with the word "tag", which the vocabulary does not allow for a chip | Owner answer, 2026-12-22: the prop is `filterColumns`. The core contract follows |
+| Q-10 | [Table](Table.md) Q-9 puts the tab stop and the focus ring on a scroll box with `role="region"` around the table. This spec still puts them on the `table` element, and it takes the parts of Table.md | A: the DataTable follows the Table: the tab stop is on the scroll box, and the `table` has no `tabindex`. B: the DataTable keeps the tab stop on the `table`, and it does not take the scroll box of Table.md |
 
 ## Proposed terms
 

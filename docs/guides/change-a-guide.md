@@ -16,7 +16,7 @@ Bottom line: edit the guide, keep its front matter, update its row in [the index
 4. Use only the terms of [the vocabulary](../standard/vocabulary.md).
 5. Add or update one row for the guide in `docs/README.md`. Write a link and the state "written". Replace a row. Do not add a second one.
 6. Update the row of the rule in [the register](../standards.md) if the guide changes a rule or its check.
-7. Run `make docs-check`, `make standards-check` and `make check`.
+7. Run `make docs all`, `make docs standards` and `make check`.
 
 ## Limits
 

@@ -43,7 +43,7 @@ Each batch copies this pattern. Button is the reference: `styles/components/butt
 3. The root class is `.ui-<name>`. A part of the component is a child selector, such as `.ui-button > svg`.
 4. A variant is `[data-variant='<value>']`. A boolean prop is a data attribute with no value, such as `[data-seal]`.
 5. A state uses its native or ARIA selector: `:disabled`, `:focus-visible`, `[aria-pressed='true']`, `[aria-current='page']`. Never a state class.
-6. Read only the `--ui-*` variables of `tokens.css`, with no fallback. If a rule value has no token, add the token first with the skill `ds-token`. A test and `make token-lint` refuse any other variable.
+6. Read only the `--ui-*` variables of `tokens.css`, with no fallback. If a rule value has no token, add the token first with the skill `ds-token`. A test and `make token lint` refuse any other variable.
 7. A fill of a rule reads its component token, for example the quiet fill `var(--ui-color-fill-quiet)` (K-1).
 8. The focus ring is `var(--ui-focus-width)` solid `var(--ui-color-focus)` with `var(--ui-focus-offset)` (L-4).
 9. Each transition stops in `@media (prefers-reduced-motion: reduce)` (M-5).

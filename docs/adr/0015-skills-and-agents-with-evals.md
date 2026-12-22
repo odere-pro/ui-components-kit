@@ -21,7 +21,7 @@ The 6 skills and 5 agents had only their main file. No test showed that a reques
 - Each skill will hold `references/`, `templates/` and `examples/` with a good and a bad example. [skill-standard.md](../standard/skill-standard.md) tells what each holds.
 - The evaluation cases will be in `.claude/evals/`, in the format of `claude plugin eval`, with a trigger, a no-trigger and a behaviour case for each skill.
 - A behaviour case will copy live files of the repository through `repo-files`, not copies of them.
-- `make skill-check` will check the layout in each `make check`. `make skill-evals` will run the cases only when a person asks, because each run uses a model.
+- `make skill lint` will check the layout in each `make check`. `make skill evals` will run the cases only when a person asks, because each run uses a model.
 
 ## Consequences
 

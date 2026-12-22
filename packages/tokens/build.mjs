@@ -13,6 +13,10 @@ export const systemModes = ['light', 'dark'];
 export const schemes = { light: 'light', dark: 'dark', print: 'light' };
 export const printSelector = ':root:not([data-mode]), [data-mode]';
 export const defaultMode = 'dark';
+export const themes = {
+  default: { light: 'light', dark: 'dark', print: 'print' },
+  classic: { light: 'classic-light', dark: 'classic-dark', print: 'classic-print' },
+};
 
 const isToken = (node) => typeof node === 'object' && node !== null && '$value' in node;
 
@@ -72,9 +76,9 @@ const block = (selector, vars, indent = '', scheme = '') =>
     `${indent}}`,
   ].join('\n');
 
-export const buildCss = async (file) => {
+export const buildCss = async (file, theme = themes.default) => {
   const resolved = Object.fromEntries(
-    await Promise.all(modes.map(async (mode) => [mode, await resolveTheme(file, mode)])),
+    await Promise.all(modes.map(async (mode) => [mode, await resolveTheme(file, theme[mode])])),
   );
   const [first, ...rest] = modes;
   const shared = new Map(
@@ -117,8 +121,11 @@ export const readTokens = () => JSON.parse(readFileSync(join(here, 'tokens.json'
 
 export const cssPath = join(here, 'dist', 'tokens.css');
 
+export const classicCssPath = join(here, 'dist', 'classic.css');
+
 if (realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
-  const css = await buildCss(readTokens());
+  const file = readTokens();
   mkdirSync(dirname(cssPath), { recursive: true });
-  writeFileSync(cssPath, css);
+  writeFileSync(cssPath, await buildCss(file, themes.default));
+  writeFileSync(classicCssPath, await buildCss(file, themes.classic));
 }

@@ -16,6 +16,7 @@ Bottom line: a PartNav is a list of links to the parts of a long page. Each row 
 - Each row holds a counter and a Link with the variant `quiet` ([Link](Link.md)). The Link takes the label of its item. Its `href` is `#` and the `id` of the item.
 - The contract gives the number of each part in `parts[].number`, and the text `counter`. Q-2 asks what the counter shows.
 - The counter is a `span` with `aria-hidden="true"`. The `ol` already tells a screen reader the place of each row.
+- The counter has the colour `color.muted`, also on the side ground of the side column (Q-4, C-5).
 - The contract has no prop that marks the current part. The PartNav has no behaviour, and no script changes `current`.
 - A `current` Link sets `aria-current="page"`, and Q-2 of the Link gives its visible sign.
 - A Link of a PartNav points to a part of the same page. Q-5 asks if `aria-current="page"` is the correct value for it.
@@ -71,8 +72,7 @@ The style reads only `--ui-*` variables. The Link tokens are in [Link](Link.md).
 | `size.row.compact` | `--ui-size-row-compact` | 34 px | K-7, L-3 | The height of a row, only if Q-1 gives option A |
 | `height.large` | `--ui-height-large` | 55 px | L-3, S-5 | The height of a row on the mobile screen. On a wider screen, only if Q-1 gives option B |
 | `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The counter. Q-2 asks for its look |
-| `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2 | The counter, only if Q-4 gives option B |
-| `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The counter, if Q-4 gives option A. The `quiet` Link takes its own colour: [SQ-2](README.md#questions-to-the-owner) |
+| `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2: muted, C-5: muted on side | The counter, also in the side column (Q-4) |
 | `space.3` | `--ui-space-3` | 8 px | L-3, L-1 | The gap from the counter to the Link in a row of 34 px. L-3 gives 1 step in of the control |
 | `space.4` | `--ui-space-4` | 13 px | L-3, L-1 | The gap from the counter to the Link in a row of 55 px. L-3 gives 1 step in of the large control |
 | `color.focus` | `--ui-color-focus` | Light `#BD4D00`, dark `#D96629` | L-4, K-2 | The focus ring of a Link |
@@ -80,13 +80,14 @@ The style reads only `--ui-*` variables. The Link tokens are in [Link](Link.md).
 | `focus.offset` | `--ui-focus-offset` | 2 px | L-4, K-2 | The space from the edge to the focus ring |
 
 - The PartNav sets no ground. The Frame owns the ground of the side column, `color.side` ([Frame](Frame.md)).
+- The `quiet` Link takes its own colour: [SQ-2](README.md#questions-to-the-owner).
 
 ## Design rules
 
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | A `nav` with a name holds an `ol` of native `a` elements. The `ol` gives the place of each row, so the counter is `aria-hidden`. The contract has no prop that marks the current part, and the PartNav has no behaviour. The `current` Link sets `aria-current="page"`, and its visible sign is not colour alone (Link Q-2). Q-5 asks if a link to a part of the same page keeps that value (WCAG 4.1.2). Tab and Enter come from the native element. The list wraps at 320 CSS px with no horizontal scroll |
-| DS-2 | The Link takes its pairs from [Link](Link.md): `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, and on `color.surface` 16.29:1 light and 15.12:1 dark (C-5). In dark mode, `color.text` on `color.side` is 17.32:1 (C-5). `color.muted` for the counter on `color.page` is 6.09:1 light and 5.54:1 dark (C-5). `color.focus` on `color.page` is 4.52:1 light and 5.02:1 dark, and on `color.surface` 4.17:1 light and 4.62:1 dark (L-4, C-5). C-5 has no pair for `color.focus` on `color.side`, and no pair for `color.muted` on `color.side`. The DS-2 test must compute both pairs. `color.muted` on `color.side` is also Q-4 |
+| DS-2 | The Link takes its pairs from [Link](Link.md): `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, and on `color.surface` 16.29:1 light and 15.12:1 dark (C-5). `color.text` on `color.side` is 16.29:1 light and 17.32:1 dark (C-5). `color.muted` for the counter on `color.page` is 6.09:1 light and 5.54:1 dark, and on `color.side` 5.62:1 light and 5.84:1 dark (C-5, Q-4). `color.focus` on `color.page` is 4.52:1 light and 5.02:1 dark, and on `color.surface` 4.17:1 light and 4.62:1 dark (L-4, C-5). `color.focus` has the values of the seal (L-4), so the pair "seal on side" of C-5 gives it on `color.side`: 4.17:1 light and 5.29:1 dark |
 | DS-3 | The style reads only the `--ui-*` variables of the table "Tokens" and of the Link. It holds no raw colour, size or font value |
 | DS-4 | The spec uses the terms PartNav, Toc, Frame, Link, `quiet`, `current`, label, slot, focus ring, hover, focus-visible and screen. The terms nav, list and row are proposals. See [Proposed terms](#proposed-terms). It uses no word of the do-not-use list |
 | DS-5 | A Link shows the ring on `:focus-visible` only: `color.focus`, 2 px wide, 2 px outside the edge (L-4, K-2). The counter is not a control and shows no ring |
@@ -107,7 +108,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `current` | As `default`. The story makes the second Link `current` | The state `current` on one row |
 | `narrow` | As `current`, in a frame of 390 px | The mobile screen of S-5: rows of 55 px |
 
-- Show each fixture on the page and on the surface, in the dark mode and the light mode. Also show it on the side ground in dark mode.
+- Show each fixture on the page and on the surface, in the dark mode and the light mode. Also show it on the side ground, in the dark mode and the light mode.
 - A story shows `hover` and `focus-visible` with the case `current`.
 
 ## Questions to the owner
@@ -118,7 +119,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-1 | No rule gives the row height of a PartNav on a wide screen. S-5 gives 55 px on a phone | A: 34 px, the compact row of K-7 and the height of a control. B: 55 px, the list row of L-3, as on a phone |
 | Q-2 | What does the counter show, and how does it look? | A: only the number of the part, from `parts[].number`, in the Small role (T-2). B: the text of the template `counter`, with `parts[].number` for `{part}` and the count of `parts` for `{total}`. In both options, no rule gives the form, for example "1" or "01" |
 | Q-3 | S-5 turns the navigation into a top bar of 55 px. No rule says where the list of parts goes | A: the list leaves the bar and sits at the start of the content, with rows of 55 px. B: the bar has a button that opens the list in a menu: a card with a soft shadow (K-4), opening in 450 ms (M-3). Option B needs a native `button` with a name from a prop, and `aria-expanded`. Esc closes the menu, and the focus goes back to the button. The opening is in DS-7, so reduced motion stops it (M-5) |
-| Q-4 | C-5 has no pair for muted text on the side ground of dark mode (C-2). Can the counter sit in the side column? | A: the counter uses `color.text` on the side ground, 17.32:1. B: the counter uses `color.muted`. Compute the pair in code and add its row to C-5 with the skill `ds-design-rule` |
+| Q-4 | Closed. C-5 has no pair for muted text on the side ground of dark mode (C-2). Can the counter sit in the side column? | Owner answer, 2026-12-22: option B. The counter in the side column uses `color.muted` (C-1, C-2: muted). C-5 gives the pair "muted on side": 5.62:1 light and 5.84:1 dark |
 | Q-5 | The Link sets `aria-current="page"` for `current`. A Link of a PartNav points to a part of the same page, not to another page. Toc Q-1 asks the same for a section | A: keep `aria-current="page"`. B: `aria-current="true"` for a link in the same page |
 
 ## Proposed terms

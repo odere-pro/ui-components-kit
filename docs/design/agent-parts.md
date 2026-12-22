@@ -10,7 +10,7 @@ Bottom line: an agent always has a label and one of 4 states in words. Its work 
 
 ## Components (A-1)
 
-The owner approved the 9 names on 2026-12-21. `docs/standard/vocabulary.csv` lists them in the group `component`. The specification stream gives each component its spec.
+`docs/standard/vocabulary.csv` lists the 9 names in the group `component`. The specification stream gives each component its spec.
 
 | Component | What it does |
 |---|---|
@@ -28,7 +28,7 @@ The owner approved the 9 names on 2026-12-21. `docs/standard/vocabulary.csv` lis
 
 - The 4 states are working, waiting for input, error and done. The vocabulary of the library defines the 4 words.
 - The state is always a word. A wash and a small square in the colour of the state are a second cue. [colour.md](colour.md) gives the colours. In print, the square is ink and there is no wash (C-8).
-- A spinner alone is not a state. While an agent works, a light band moves across the words of its step: see the motion of [icons-and-motion.md](icons-and-motion.md).
+- A spinner alone is not a state. While an agent works, a light band moves once across the words of each new step: see the motion of [icons-and-motion.md](icons-and-motion.md).
 - An error shows its icon and the word "Error". A row with an error has no wash.
 
 ## AI text (A-3)
@@ -38,12 +38,12 @@ The owner approved the 9 names on 2026-12-21. `docs/standard/vocabulary.csv` lis
 
 ## Agent glow (A-4)
 
-The glow shows around the composer only, while an agent writes. It stops when the agent stops.
+The glow shows around the composer only, while an agent works. It stops when the agent stops.
 
 | Part | Rule |
 |---|---|
 | Colours | The seal and the working blue `#5A82B3` |
-| Edge | A 1 px line around the composer. The 2 colours turn once in 8 s, linear. The line turns as one layer, so the motion stays smooth |
+| Edge | A 1 px line around the composer. The 2 colours make one turn in 8 s, linear. The motion stops after 5 s. The line turns as one layer, so the motion stays smooth |
 | Halo | A blurred band of the 2 colours under the composer. Its opacity goes from 14% to 30% and back in 3 s, ease in and out. It does not turn |
 | Start and stop | It fades in and out in 450 ms, `cubic-bezier(.165, .84, .44, 1)` |
 | Text | The line "agent-2 is writing a reply" sits above the composer, with the light band of the working text |
@@ -54,6 +54,7 @@ The glow is decoration. The words of the state carry the state. The glow does no
 ## The look of each part (A-5)
 
 - The seal is for the one most important button, such as Apply in `ChangePreview` or "Accept all" in `InlineDiff`. It is not a state colour.
+- A page shows one `InlineDiff` at a time, so the page keeps one seal button (C-3 of [colour.md](colour.md)).
 - A second button, such as Reject in `InlineDiff`, is a quiet button of [components.md](components.md).
 - `AgentLabel` uses the bot icon at 16 px, next to text of 16 px.
 - `ProgressLog` has no fill and no border, so it stays quiet next to the conversation.

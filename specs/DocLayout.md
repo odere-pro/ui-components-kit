@@ -18,6 +18,8 @@ Bottom line: a DocLayout is the frame of one document page: a Frame with a kicke
 - Both `aside` elements of the Frame always render, also when a slot is empty.
 - The default slot sits in an `article` element. The `article` holds, in order, the Kicker when `kicker` has a value, then the title, then the slot.
 - The title is an `h1` of the role H1 (T-2, T-3). A document page has no Display title and no mesh (S-2, T-3).
+- The page has one `h1`. In a DocLayout, the title of a Part is an `h2` of the role H2, and the title of a Section is an `h3` of the role H3 (Q-1, T-2, T-3).
+- [Part](Part.md) Q-8 asks how the level of the heading reaches the Part and the Section.
 - A paragraph, a list, a quote and a definition list in the `article` has a width of 672 px or less (L-2, T-2).
 - The title has no such limit. L-2 and T-2 give the measure to body text only. Part Q-6 asks if a heading takes it ([Part](Part.md)).
 - The title and each heading wrap a long word with `overflow-wrap: anywhere`. Then the page reflows at 320 CSS px with no horizontal scroll (WCAG 1.4.10).
@@ -80,7 +82,7 @@ The style reads only `--ui-*` variables. The tokens of the columns are in [Frame
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `article` and `h1` elements. The page has one `h1`. The level of the heading of a Part and of a Section depends on Q-1. The landmarks come from the [Frame](Frame.md). No ARIA role. A line of text has 672 px or less. The title and each heading wrap a long word (`overflow-wrap: anywhere`), so the page reflows at 320 CSS px (WCAG 1.4.10) |
+| DS-1 | The native `article` and `h1` elements. The page has one `h1`. A Part title is an `h2` and a Section title is an `h3` (Q-1), so the headings go down from the `h1` with no gap (T-3, WCAG 1.3.1). Part Q-8 asks how the level reaches them. The landmarks come from the [Frame](Frame.md). No ARIA role. A line of text has 672 px or less. The title and each heading wrap a long word (`overflow-wrap: anywhere`), so the page reflows at 320 CSS px (WCAG 1.4.10) |
 | DS-2 | `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, on `color.surface` 16.29:1 light and 15.12:1 dark (C-5). The title is large text, so it passes 3:1 as well. The DocLayout adds no other text colour |
 | DS-3 | The style reads only the variables of the section "Tokens" and those of the Frame. It holds no raw colour, size or font value. The size on the mobile screen waits for its path: Q-2 |
 | DS-4 | The spec uses the terms DocLayout, Frame, Part, Section, Kicker, Lead, slot, screen, `leftLabel`, `rightLabel`, `kicker`, `title` and fixture |
@@ -110,6 +112,6 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 
 | ID | Question | Options |
 |---|---|---|
-| Q-1 | The title is an `h1`. A Part also has a title that the import source sets as an `h1`. One page then has more than one `h1` | A: the DocLayout keeps one `h1`, and a Part inside it sets an `h2` and a Section an `h3`. The type roles keep their steps (T-2). B: keep the `h1` of the import source in the Part, and use the DocLayout for a short page only. A page with 2 Parts then has 2 `h1`. That breaks T-3: "its headings go down from there" |
+| Q-1 | Closed. The title is an `h1`. A Part also has a title that the import source sets as an `h1`. One page then has more than one `h1` | Owner answer, 2026-12-22: option A. The page has one `h1`. In a DocLayout, a Part title is an `h2` of the role H2 (`type.h2.*`), and a Section title is an `h3` of the role H3 (`type.h3.*`) (T-2, T-3, WCAG 1.3.1). A Part alone keeps its `h1` (T-3). [Part](Part.md) Q-8 asks how the level reaches the Part and the Section |
 | Q-2 | S-5 gives 42 px for the page title of an app screen. A document title of 68 px does not fit a phone well. No size lies between 42 and 68 (T-2) | A: the title keeps 68 px (H1). B: the title takes 42 px (H2), as S-5 |
 | Q-3 | No rule gives the space above an H1. L-1 gives 144 px "above the page title", but T-3 and S-1 give the page title to an app screen. L-1 gives 55 px for the page margin. The import source gives a margin of 55 px | A: 144 px (`space.9`) from the top of the main slot to the title. B: 55 px (`space.7`), the page margin of the Frame (L-1) |

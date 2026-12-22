@@ -6,7 +6,7 @@ timestamp: 2026-12-21T12:21:30Z
 
 # Colour
 
-Bottom line: light mode is ink diluted in rice paper, and dark mode uses deep warm-neutral tones. The seal is English Red in both modes and the one colour of the library. The 4 agent states use earth pigments. Print is ink on white paper, and the seal is its one colour. Each text pair passes 4.5:1.
+Bottom line: light mode is ink diluted in rice paper, and dark mode uses deep warm-neutral tones. The seal is English Red in both modes and the one colour of the library. The 4 agent states use earth pigments. Print is ink on white paper, and the seal is its one colour. The classic theme gives a second set of values (C-9). Each text pair passes 4.5:1.
 
 ## Light mode (C-1)
 
@@ -43,7 +43,8 @@ Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, line 14% and su
 ## The seal (C-3)
 
 - The seal is a fill, the focus ring or one mark. The library has no seal text.
-- One seal button for each view, for its most important action. The seal also marks the one value that matters in a chart or a row of figures.
+- The underline of a Link is a seal mark (K-11).
+- One seal button for each page, for its most important action. The seal also marks the one value that matters in a chart or a row of figures.
 - The seal has one hue in both modes: 45° in the Oklch colour space, which measures hue as the eye sees it. Light mode and print use a deeper step, so a white label passes.
 - The error colour `#AB544D` has a hue of 26°. The seal is 19° away from it, so the seal does not look like an error.
 
@@ -58,7 +59,7 @@ Each state has a colour, a wash and a word. The wash is 20% of the colour on the
 | error | Ochre Red `#AB544D` | `#E6D4CF` | 13.59:1 | `#3B2624` | 12.94:1 |
 | done | Chromium Green `#719470` | `#DBE1D6` | 14.58:1 | `#2D352C` | 11.62:1 |
 
-A state colour is not the seal. The error colour and the seal have almost the same lightness, 1.03:1, so an error always shows its icon and its word.
+A state colour is not the seal. In light mode, the error colour and the seal have almost the same lightness, 1.03:1. In dark mode they have 1.43:1. So an error always shows its icon and its word.
 
 ## Contrast (C-5)
 
@@ -89,6 +90,8 @@ Code computed each ratio with the formula of the Web Content Accessibility Guide
 | Dark: muted on page | `#8F8F8F` on `#171717` | 5.54:1 | text 4.5:1 |
 | Dark: muted on surface | `#8F8F8F` on `#1F1F1F` | 5.10:1 | text 4.5:1 |
 | Dark: muted on side | `#8F8F8F` on `#111111` | 5.84:1 | text 4.5:1 |
+| Dark: subtle on page | `#6D6D6D` on `#171717` | 3.46:1 | control 3:1 |
+| Dark: subtle on surface | `#6D6D6D` on `#1F1F1F` | 3.19:1 | control 3:1 |
 | Dark: subtle on side | `#6D6D6D` on `#111111` | 3.65:1 | control 3:1 |
 | Dark: ink on seal | `#0D0D0D` on `#D96629` | 5.44:1 | text 4.5:1 |
 | Dark: seal on page | `#D96629` on `#171717` | 5.02:1 | non-text 3:1 |
@@ -145,7 +148,10 @@ The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. In pri
 - The fill of B1 is ink at 7% on its background, so it works on the page and on a card.
 - The agent glow is decoration. It carries no information, so it has no contrast need. The words of the state carry the state.
 - The mesh spot is the contrast reference for text on the mesh. No component uses it as a fill.
-- The state mark of a Badge is decoration, as the agent glow. It has no contrast need on its wash. The word of the Badge carries the state and meets the text contrast.
+- The state mark of a Badge is decoration, as the agent glow. It has no contrast need on its ground. The word of the Badge carries the state and meets the text contrast.
+- Text on the quiet fill always has the text colour, not the muted colour. C-4 gives the text on a wash.
+- In dark mode, muted text has 3.92:1 to 4.36:1 on a wash and 4.20:1 on the quiet fill of the surface. Each is under 4.5:1.
+- An icon on the quiet fill is muted, not subtle (K-1, M-1). The subtle grey on the quiet fill has less than 3:1.
 
 ## Chart series (C-7)
 
@@ -184,8 +190,42 @@ Print is ink on white paper. The seal is the one colour that stays. Print has no
 | wash | `#FFFFFF` | The ground of each agent state: the paper, because print has no washes |
 
 - The paper is the ground of each print pair of C-5: the page, the surface, the side, the mesh spot and each wash.
-- The word of each agent state carries the state. The ink mark is a second cue (C-6).
+- The word of each agent state carries the state. The ink mark is a second cue (C-4).
 - A card takes a 1 px edge in the line colour, so it shows on the paper (K-6).
 - Icons print in ink: the subtle role.
 - A selected item shows its state through the ink fill and the text, not through its edge.
 - Each chart series keeps its light value of C-7 in print. On the paper: indigo 12.17:1, cyan 3.59:1, teal 3.61:1, green 5.66:1, sand 3.59:1 and rose 3.66:1. Each is 3:1 or more. Charts are the one exception to ink and the seal.
+
+## Classic theme (C-9)
+
+Classic is the second theme of the library. It changes the colour roles of this table and the fonts (T-1). A role that this table does not list keeps its value of the default theme: the mesh spot, the chart context and the 4 washes. In print, classic uses C-8.
+
+| Role | Light | Dark |
+|---|---|---|
+| page | `#FAFAF9` | `#121212` |
+| surface | `#FFFFFF` | `#171717` |
+| side | `#F3F3F2` | `#1F1F1F` |
+| line | `#E5E5E5` | `#262626` |
+| text | `#171717` | `#EDEDED` |
+| muted | `#5F5F5F` | `#8A8A8A` |
+| subtle | `#5F5F5F` | `#8A8A8A` |
+| seal | `#A84D2B` | `#D97757` |
+| on seal | `#FFFFFF` | `#121212` |
+| working | `#2459D6` | `#7AA7FF` |
+| waiting for input | `#8A6400` | `#D9B45A` |
+| error | `#C23A32` | `#E5675F` |
+| done | `#187444` | `#5FBF87` |
+| series 1 | `#2459D6` | `#7AA7FF` |
+| series 2 | `#6B4FB3` | `#B39DDB` |
+| series 3 | `#0F7F7A` | `#6CC5C0` |
+| series 4 | `#8A6A2A` | `#C9A66B` |
+| series 5 | `#A3416F` | `#D68FB0` |
+| series 6 | `#5B6570` | `#9AA3AD` |
+
+- The subtle role uses the muted grey, so each edge has 3:1 or more.
+- The contrast test checks each pair of C-5 on the classic values, in each mode.
+- A component token follows its source role (K-1, L-4). So in classic the focus ring and the strong edge follow the classic seal and text, and the quiet fills follow the classic text.
+- Classic is an exception to C-3: its seal has a hue of about 40°, and the seal and the error are about 13° apart.
+- Classic is an exception to one line of C-7: series 1 has the colour of the working state, and series 4 is near the hue of waiting for input. The label of the Legend names each series.
+- A classic card is a fill with no edge, as in the default theme (K-6).
+- An app loads the default theme, then `classic.css` outside any cascade layer: [design-system.md](../design-system.md) tells how.

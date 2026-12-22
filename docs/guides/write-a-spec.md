@@ -6,7 +6,7 @@ timestamp: 2026-12-21T01:00:00Z
 
 # Write a spec
 
-Bottom line: copy [the spec template](../../specs/_template.md) to a new file in `specs/`, fill each section, and run `make vocab-check`. A spec gives no colour, font or scale value.
+Bottom line: copy [the spec template](../../specs/_template.md) to a new file in `specs/`, fill each section, and run `make docs vocab`. A spec gives no colour, font or scale value.
 
 ## Steps
 
@@ -15,7 +15,7 @@ Bottom line: copy [the spec template](../../specs/_template.md) to a new file in
 3. Fill the sections: purpose, anatomy, props, states, tokens, design rules, fixtures and questions to the owner.
 4. List the token paths. The component style reads only `--ui-*` variables.
 5. In the design rules table, state how the component meets each rule of [the design standard](../standard/design-standard.md).
-6. Run `make vocab-check`. Fix each term that it flags with the term that the finding gives.
+6. Run `make docs vocab`. Fix each term that it flags with the term that the finding gives.
 7. Run `make check`.
 
 ## Design rules

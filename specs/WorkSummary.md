@@ -33,12 +33,12 @@ Bottom line: a WorkSummary is one closed line of counts: the files read, the fil
 |---|---|
 | summary | The one line: all items on one line, with no wrap. [Q-3](#questions-to-the-owner) |
 | item | One `span` with the text of one count, such as "6 files read", or the run time |
-| value | The count that the WorkSummary puts in place of `{count}`, or the run time, in its own `span` in the item, in the sans font (T-1, A-5). [Q-1](#questions-to-the-owner) |
+| value | The count that the WorkSummary puts in place of `{count}`, or the run time, in its own `span` in the item. All text of the WorkSummary is in the sans font (T-1, A-5, Q-1) |
 | icon | The chevron icon `chevron_down` at 16 px. It shows if the log is open |
 
 - The WorkSummary has no slot. Each text comes from a prop.
 - The line is 34 px high (K-1, L-3). Its 1 px border is transparent (K-1, L-4).
-- [Q-8](#questions-to-the-owner) gives the fill of the line at rest.
+- At rest, the line has the quiet fill of K-1: ink at 7% (Q-8).
 
 ## Props
 
@@ -49,7 +49,7 @@ Bottom line: a WorkSummary is one closed line of counts: the files read, the fil
 | `commands` | `number`, required | None | The count of the commands that the agent ran |
 | `duration` | `string`, required | None | The run time of the agent, such as "1 min 20 s". The page formats it |
 | `open` | `boolean` | `false` | The `ProgressLog` under the line is open. The page sets it. It sets `aria-expanded` |
-| `texts` | `{ filesRead, filesChanged, commands }`, required | None | The text of each count. Each text holds the words and the place of the count, so the gap between them is a space of the text. See [Q-6](#questions-to-the-owner) |
+| `texts` | `{ filesRead, filesChanged, commands }`, required | None | The text of each count. Each text holds the words and the place of the count, so the gap between them is a space of the text. See [Q-6](#questions-to-the-owner) and [Q-9](#questions-to-the-owner) |
 | `texts.filesRead` | `string`, required | None | The text of the files read, such as "{count} files read". `{count}` takes the value of `filesRead` |
 | `texts.filesChanged` | `string`, required | None | The text of the files changed, such as "{count} files changed". `{count}` takes the value of `filesChanged` |
 | `texts.commands` | `string`, required | None | The text of the commands, such as "{count} commands". `{count}` takes the value of `commands` |
@@ -62,6 +62,7 @@ Astro: a DOM `CustomEvent` that bubbles. Svelte: a callback prop `on<event>`. Re
 
 - The props follow the contract of `packages/core`. The contract wins.
 - The contract has no prop for the id of the `ProgressLog`. So the button has no `aria-controls`.
+- Q-6 gives a gap of 5 px between the words and the value of an item. Each text of `texts` holds both, with a space of the text between them. [Q-9](#questions-to-the-owner) asks if an item keeps one text, or gets a separate text and value.
 
 ## States
 
@@ -84,28 +85,28 @@ The component style reads only `--ui-*` variables.
 |---|---|---|---|---|
 | `height.control` | `--ui-height-control` | 34 px | K-1, L-3 | The height of the line |
 | `border.width` | `--ui-border-width` | 1 px, transparent | K-1, L-4 | The border of the button, inside the 34 px |
-| `font.sans` | `--ui-font-sans` | The one font for all text | T-1, A-5 | The items |
+| `font.sans` | `--ui-font-sans` | The one font for all text | T-1, A-5 | All text: the words and the value of each item (Q-1) |
 | `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The line. [Q-5](#questions-to-the-owner) |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The values |
 | `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2, M-1 | The words of each item other than the value, and the icon |
-| `color.fill.quiet` | `--ui-color-fill-quiet` | Ink at 7% | K-1 | The fill at rest, only if Q-8 gives option B |
+| `color.fill.quiet` | `--ui-color-fill-quiet` | Ink at 7% | K-1 | The fill of the line at rest (Q-8) |
 | `color.focus` | `--ui-color-focus` | The focus colour | L-4, K-2 | The focus ring |
 | `focus.width`, `focus.offset` | `--ui-focus-width`, `--ui-focus-offset` | 2 px and 2 px | L-4, K-2 | The focus ring |
 | `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The chevron icon |
 | `space.3` | `--ui-space-3` | 8 px | K-1, M-1 | The gap between the icon and the text |
-| No path: [Q-6](#questions-to-the-owner) | None | Open: Q-6 | L-3, K-1 | The gap between the words and the value of an item |
+| `space.2` | `--ui-space-2` | 5 px | L-3 | The gap between the words and the value of an item: 2 steps in of a control (Q-6) |
 | No path: [Q-7](#questions-to-the-owner) | None | Open: Q-7 | K-1, K-6 | The gap between the items |
 | `color.fill.quiet-hover` | `--ui-color-fill-quiet-hover` | Ink at 11% | K-2 | The hover fill, only if Q-2 gives option B |
 | `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms | M-3 | The fade of the hover fill, only if Q-2 gives option B |
 
-- [Q-8](#questions-to-the-owner) gives the fill at rest. The line has no visible border: its border is transparent (K-1, L-4).
+- The line has the quiet fill at rest (Q-8). It has no visible border: its border is transparent (K-1, L-4).
 
 ## Design rules
 
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | One native `button` with `type="button"` and `aria-expanded`. It has no `aria-controls`, because the contract has no prop for the id of the log. Its name comes from its content: the text of each item, with a space between each 2 items. So the name holds the visible text (WCAG 2.5.3). The counts and the run time are text, so colour is never the only sign. The chevron icon has `aria-hidden="true"`, because the native expanded state says it |
-| DS-2 | `color.text` on `color.page` and on `color.surface` needs 4.5:1, because 13 px is not large text: 17.66 and 16.29 to 1 in light mode, 16.44 and 15.12 to 1 in dark mode (C-5). `color.muted` on `color.page`: 6.09 to 1 in light mode and 5.54 to 1 in dark mode (C-5). `color.muted` on `color.surface`: 5.62 to 1 in light mode and 5.10 to 1 in dark mode (C-5). If Q-8 gives option B, `color.text` on the quiet fill: 15.28 and 14.04 to 1 in light mode, 13.70 and 12.46 to 1 in dark mode (C-5, B1). The test must compute `color.muted` on the quiet fill, and both inks on the hover fill if Q-2 gives option B |
+| DS-2 | `color.text` on `color.page` and on `color.surface` needs 4.5:1, because 13 px is not large text: 17.66 and 16.29 to 1 in light mode, 16.44 and 15.12 to 1 in dark mode (C-5). `color.muted` on `color.page`: 6.09 to 1 in light mode and 5.54 to 1 in dark mode (C-5). `color.muted` on `color.surface`: 5.62 to 1 in light mode and 5.10 to 1 in dark mode (C-5). The line has the quiet fill (Q-8). `color.text` on the quiet fill: 15.28 and 14.04 to 1 in light mode, 13.70 and 12.46 to 1 in dark mode (C-5, B1). The test must compute `color.muted` on the quiet fill, and both inks on the hover fill if Q-2 gives option B |
 | DS-3 | The style uses only the variables of the section "Tokens" |
 | DS-4 | The spec uses the terms label, slot, hover, focus-visible, focus ring, fixture and ProgressLog. The names `summary`, `item` and `value` of the anatomy and the states open and closed are proposals. See [Proposed terms](#proposed-terms) |
 | DS-5 | On `:focus-visible` the button shows a 2 px outline in `color.focus`, 2 px outside its edge (L-4, K-2). Never remove the outline |
@@ -127,14 +128,15 @@ The component style reads only `--ui-*` variables.
 
 | ID | Question | Options |
 |---|---|---|
-| Q-1 | A-5 names mono for file names, commands and code. A count is none of these | A: the values in mono, the labels in the sans font. This option changes A-5. B: all text in the sans font |
-| Q-2 | No rule gives the fill of the line at rest: see Q-8. M-3 fades the fill of a row or a button on hover. K-2 gives the hover of a quiet button, but no rule gives the hover of a button with no fill | A: no hover look. B: the quiet fill of K-2 (`color.fill.quiet-hover`), 150 ms |
+| Q-1 | Closed. A-5 names mono for file names, commands and code. A count is none of these | Owner answer, 2026-12-22: option B. All text of the WorkSummary is in the sans font (`font.sans`, T-1) |
+| Q-2 | Q-8 gives the line at rest the quiet fill of K-1. M-3 fades the fill of a row or a button on hover. No rule says if the line takes the hover of a quiet button (K-2) | A: no hover look. B: the quiet fill of K-2 (`color.fill.quiet-hover`), 150 ms |
 | Q-3 | No rule says what a line does when it is wider than its parent | A: the line wraps to 2 rows and the row height grows. This option changes A-1. B: the items end with an ellipsis, one line. It needs a way to read the full text (WCAG 1.4.10) |
 | Q-4 | No rule gives the open look of the icon | A: the chevron turns 180 degrees. B: the icon changes to `chevron_right` |
 | Q-5 | No rule gives the type role of the line | A: Small of T-2. B: Body of T-2, 16 px |
-| Q-6 | No rule gives the gap between the label and the value of an item | A: 5 px (`space.2`), 2 steps in of a control (L-3). B: 8 px (`space.3`), 1 step in of a control, as icon to text (L-3, K-1) |
+| Q-6 | Closed. No rule gives the gap between the label and the value of an item | Owner answer, 2026-12-22: option A. 5 px (`space.2`), 2 steps in of a control (L-3). [Q-9](#questions-to-the-owner) asks the contract question |
 | Q-7 | No rule gives the gap between the items | A: 8 px (`space.3`), as the gap between buttons (K-1). B: 13 px (`space.4`), as the gap between blocks of a card (K-6) |
-| Q-8 | A-5 gives no fill rule for a WorkSummary. K-1 gives the quiet fill to each button other than the seal button | A: no fill at rest. This option changes K-1. B: the quiet fill of K-1 (`color.fill.quiet`), ink at 7% |
+| Q-8 | Closed. A-5 gives no fill rule for a WorkSummary. K-1 gives the quiet fill to each button other than the seal button | Owner answer, 2026-12-22: option B. The line at rest has the quiet fill of K-1 (`color.fill.quiet`), ink at 7% |
+| Q-9 | The contract puts each count and its words in one text, so an item has no label part and no value part. Q-6 gives a gap between them | A: follow the contract: one text for each item. The gap of Q-6 is a space of the text, and the value part goes. B: 2 texts, a label and a value, with the gap of Q-6. The contract changes |
 
 ## Proposed terms
 
