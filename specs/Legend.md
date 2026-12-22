@@ -1,0 +1,125 @@
+---
+description: "The spec of the Legend: the keys of a chart, each with a mark and a label, in a native list. It is text, not a control."
+tags: [spec, component]
+timestamp: 2026-12-21T15:00:00Z
+---
+
+# Legend
+
+Bottom line: a Legend shows the keys of a chart, so that the user can match each mark of the chart to its name.
+
+## Purpose
+
+- A Legend gives one key for each series of a chart, for the measured value and for the target. Each key has a mark and a label.
+- The user matches each colour or dash of the chart to its label. The label names each key, so colour is never the only sign.
+- BarChart and BulletChart show their own Legend. A page uses a Legend alone only for a chart that has no Legend of its own. Do not add a second Legend.
+- To give the chart and its Legend a caption, put them in a Figure.
+- The Legend shows the keys in the order of the prop `items`. When the keys do not fit on one line, they wrap to the next line.
+- The key `done` is the measured value of a chart. In the import source, it is the measured bar of a BarChart and the value now of a BulletChart.
+- The key `done` is not the agent state `done` of C-4. See Q-1 and "Proposed terms".
+- The key `target` is the target of the chart. The vocabulary says that a target is drawn dashed, so its mark is dashed. See Q-3.
+- The Legend writes the attribute `data-key` with the key on each mark. It writes no style attribute and no inline event handler.
+- The import source writes one paragraph with one inline element for each key. This spec uses a native list, because the keys are a set of entries.
+- The Legend is not a control. It has no keyboard use, and the Tab key passes over it.
+- Screen reader: it reads a list and the number of keys, then the label of each key. The mark has `aria-hidden="true"`, so the screen reader does not read it.
+
+## Anatomy
+
+| Part | Definition |
+|---|---|
+| list | The native `ul` element that holds the keys. It is the root of the Legend |
+| key | One `li` element: one mark, then one label |
+| mark | The small shape in front of the label, in the colour of the key: a `span` with `aria-hidden="true"` and the attribute `data-key`. See [Proposed terms](#proposed-terms) |
+| label | The visible text of the key, from the field `label` of the item |
+
+- The Legend has no slot. Each text comes from the prop `items`.
+- The Legend holds no fixed text of its own.
+- The Legend has no fill, no border and no corner. No rule gives it a box.
+- A dashed look of a mark is CSS only. The Legend draws no SVG, so it has no SVG gradient and no generated `id`.
+
+## Props
+
+| Prop | Values | Default | Definition |
+|---|---|---|---|
+| `items` | An array of item objects `{ key, label }`, required | None | The keys of the Legend, in their order. It is the only way to give keys |
+| `items[].key` | `s1`, `s2`, `s3`, `s4`, `s5`, `s6`, `done` or `target` | None, required | A field of each item object: a series, the measured value or the target |
+| `items[].label` | `string`, required | None | A field of each item object: the name of the key |
+
+- No prop is renamed. `items` is a plain word. `key` and `label` are terms of the vocabulary.
+- `key` is a field of each item object only. It is never a prop of the Legend. `items` is the only way to give keys: the Legend has no slot for them.
+- The type of the field `key` takes its name from the contracts of `packages/core`. The import source names the type with a word that the vocabulary does not allow for this component.
+- SQ-3 is answered B (owner answer, 2026-12-21): a review board picks 6 series colours. So the keys `s1` to `s6` stay. Their colours wait for the owner pick from the board.
+
+## States
+
+The Legend has none of the states of the vocabulary. It is not a control, so it has no `hover`, `focus-visible`, `pressed` or `disabled` state. The key is a prop, not a state.
+
+## Tokens
+
+The component style reads only these `--ui-*` variables. Each variable is `--ui-` plus the token path, with a hyphen for each dot.
+
+| Token path | Variable | Value | Rule | Use |
+|---|---|---|---|---|
+| `font.sans` | `--ui-font-sans` | Geist | T-1 | The label. A label does not use a monospace |
+| `type.small` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2 | The label, with greyscale smoothing |
+| `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2 | The label, only if Q-4 gives option A |
+| `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The label, only if Q-4 gives option B. The mark of `target`, only if Q-3 gives option A |
+| No path | None | No rule: [SQ-3](README.md#questions-to-the-owner) is answered B. The colours wait for the owner pick from the review board | K-9 | The marks of `s1` to `s6`. The token package has no series colours yet |
+| `color.chart-context` | `--ui-color-chart-context` | Grey ink: 45% of the text colour, in each mode | K-9 (owner answer, 2026-12-21) | The mark of a key for the bars and lines of context of a chart. Q-7 is closed |
+| `color.seal` | `--ui-color-seal` | Light `#BD4D00`, dark `#D96629` | C-1, C-2, C-3, K-9 | The mark of `done`, only if Q-1 gives option A |
+| `color.agent.done` | `--ui-color-agent-done` | `#719470` in both modes | C-4 | The mark of `done`, only if Q-1 gives option B |
+| `color.subtle` | `--ui-color-subtle` | Light `#868583`, dark `#6D6D6D` | L-4, K-9 | The mark of `target`, only if Q-3 gives option B |
+| `border.width` | `--ui-border-width` | 1 px | L-4 | The width of the dashed mark of `target`. See Q-3 |
+| No path: [Q-2](#questions-to-the-owner) | None | 5 × 5 px or 8 × 8 px | K-3 or L-1 | The size of the mark |
+| None | None | Square, no radius | L-5, K-3 | The corners of the mark. L-5 keeps chart bars and the seal mark square |
+| `space.2` | `--ui-space-2` | 5 px | K-3, L-1 | The gap from the mark to the label |
+| No path: [Q-5](#questions-to-the-owner) | None | 8, 13 or 21 px | L-1 | The gap between the keys, on one line and between lines |
+| No path: [Q-6](#questions-to-the-owner) | None | None or 13 px | L-3, K-6 | The space between the chart and the Legend |
+
+- The Legend has no motion token. No rule of M-3 gives it a transition.
+
+## Design rules
+
+| ID | How the component meets the rule |
+|---|---|
+| DS-1 | The native `ul` element holds the Legend, with one `li` element for each key. No ARIA role, but see Q-8. The label names each key, so colour is never the only sign. The mark of `target` is also dashed. Each mark has `aria-hidden="true"`. A screen reader reads the list, the number of keys and each label. The Tab key passes over the Legend |
+| DS-2 | Test each pair in the light mode and in the dark mode. The label needs 4.5:1 on its ground, because 13 px is not large text. Muted passes: 6.09 and 5.62 to 1 light, 5.54 and 5.10 to 1 dark (C-5). `color.text` passes on `color.page` and `color.surface`: 17.66 and 16.29 to 1 light, 16.44 and 15.12 to 1 dark (C-5). Each mark is non-text and needs 3:1 on its ground. The seal passes: 4.52, 4.17, 5.02 and 4.62 to 1 (C-5). The control colour passes: 3.35 and 3.09 to 1 light, 3.46 and 3.19 to 1 dark (L-4). Grey ink at 45% (`color.chart-context`, K-9) passes: 3.05:1 on the light page, 3.01:1 on the light surface, 4.24:1 on the dark page and 4.12:1 on the dark card (owner answer, 2026-12-21, WCAG 1.4.11). C-5 has no row for the done colour of C-4 or the series colours. The test must compute them |
+| DS-3 | The style uses only the variables of the section "Tokens". Until Q-2, Q-5 and Q-6 give a path, do not write a raw size |
+| DS-4 | The spec uses the terms Legend, key, series, series colour, target, label, BarChart, BulletChart and Figure. The term mark, a changed definition of label and the key name `measured` are proposals. See [Proposed terms](#proposed-terms) |
+| DS-5 | Not a control. The Legend is not in the tab order, so it has no focus ring |
+| DS-6 | Not a control. The Legend has no target size |
+| DS-7 | The Legend has no transition and no animation, so reduced motion (M-5) has nothing to stop |
+
+## Fixtures
+
+| Fixture | Props | What it shows |
+|---|---|---|
+| `default` | `{ items: [{ key: "s1", label: "First step" }, { key: "done", label: "Measured" }] }` | One series and the measured value |
+| `series` | `{ items: [{ key: "s1", label: "First step" }, { key: "s2", label: "Second step" }, { key: "done", label: "Measured" }] }` | 2 series and the measured value |
+| `target` | `{ items: [{ key: "done", label: "Value now" }, { key: "target", label: "Target" }] }` | The measured value and the dashed target |
+| `long` | 8 items: the keys `s1` to `s6`, `done` and `target`, each with the label "Item N with a long label that wraps" | Each key, and the keys that wrap to more lines |
+
+- Check the fixture `long` at a width of 320 px. The keys wrap, and no text is cut or hidden, with no scroll in 2 directions (WCAG 1.4.10).
+- The fixture `long` changes the first word of the example label of the import source, because that word is not allowed for this component.
+
+## Questions to the owner
+
+| ID | Question | Options |
+|---|---|---|
+| SQ-3 | SQ-3 is answered B (owner answer, 2026-12-21): a review board picks 6 series colours. The owner pick from the board is still open. Which colour has each mark `s1` to `s6`? | Wait for the owner pick from the board. See [README.md](README.md#questions-to-the-owner) |
+| Q-1 | Which colour has the mark of `done`? In the import source it is the measured value of a chart, not the agent state of C-4 | A: the seal (`color.seal`), as the one value that matters (K-9, C-3). B: the done colour of C-4 (`color.agent.done`). Then one word has 2 meanings |
+| Q-2 | No rule gives the size of the mark. No token path holds it | A: the square mark of K-3, 5 × 5 px. B: a square of 8 × 8 px, the step `space.3` of L-1. For both: square corners (L-5) and a path that the token package names |
+| Q-3 | The vocabulary says that a target is drawn dashed. No rule gives the look of its mark | A: a dashed line of 1 px (L-4) in `color.text`. B: a dashed line of 1 px in `color.subtle`, the axis colour of K-9. For both, the mark matches the target of the BarChart and the BulletChart |
+| Q-4 | No rule says which text colour the label has | A: `color.muted`, the colour of secondary text and labels (C-1, C-2). B: `color.text` |
+| Q-5 | No rule gives the gap between the keys | A: 8 px, `space.3`, as between buttons (K-1). B: 13 px, `space.4`, as between blocks in a card (K-6). C: 21 px, `space.5`, the column gutter (L-1, L-2) |
+| Q-6 | No rule gives the space between the chart and the Legend | A: none in the Legend. The container gives the gap, as for fields (L-3). B: 13 px, `space.4`, as between blocks (K-6) |
+| Q-7 | Closed. Was the grey ink of K-9 for context under the 3:1 of DS-2? This touches BarChart and BulletChart too | Owner answer, 2026-12-21: K-9 changes the grey to 45% of the text colour. The context marks use the 45% grey, `color.chart-context`. It passes 3:1 (3.05, 3.01, 4.24 and 4.12 to 1) |
+| Q-8 | Some screen readers drop the list role of a `ul` with no bullets | A: the `ul` alone, and the accessibility check tests the list role. B: add `role="list"` to the `ul`, as an exception to the native-first rule of DS-1 |
+
+## Proposed terms
+
+| Term | Group | Definition |
+|---|---|---|
+| mark | anatomy | The small shape in front of a label, in the colour of the tone of a Badge or of the key of a Legend. The Badge spec also proposes it |
+| label (changed definition) | anatomy | The visible text of a control, of a Badge or of a key of a Legend |
+| measured | anatomy | The key of a Legend for the measured value of a chart. If approved, it takes the place of `done` in the definition of key, so that `done` keeps one meaning: the agent state |

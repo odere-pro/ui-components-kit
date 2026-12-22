@@ -456,6 +456,30 @@ Part 8 of the [design overview](https://claude.ai/artifact/AmejiAwMbup7QHmDYDz2L
 - No question of the research stream stays open.
 
 
+### Spec questions and accessibility answers (2026-12-21)
+
+The owner answered 5 spec questions and 2 accessibility questions in the coordinator session of 2026-12-21. The owner chose option B in each of the 5 spec questions. The answers are recorded from the owner answers of that day.
+
+| Question | Option that the owner chose | Option not chosen |
+|---|---|---|
+| SQ-1: Badge tone colours | B: text in ink, and the square mark of K-3 takes the C-4 state colour | A: the state colour on more than the square mark |
+| SQ-2: Link look | B: text colour, underline in the seal. The underline is a mark, so C-3 holds | A: underline in the control colour |
+| SQ-3: Chart series colours | B: a review board for 6 series colours. The pick is open | A: grey ink and the seal only |
+| SQ-4: Button kinds | B: a separate prop for the seal. `plain` and `chip` stay | A: a new variant for the seal |
+| SQ-5: Chip turned-on look | B: an ink fill, as the checked box of K-4 | A: the strong edge of L-4 |
+
+| Question | Answer of the owner |
+|---|---|
+| A11Y-1: ModeSwitch one-letter shortcut (WCAG 2.1.4) | The letter works only while ModeSwitch has focus |
+| A11Y-2: chart context grey (WCAG 1.4.11) | Darken the grey to 3:1 in light and dark. K-9 changes its value |
+
+- K-1: a separate prop turns on the seal look, and a chip that is turned on has an ink fill. [components.md](../design/components.md) has the rule.
+- K-3: the badge text is ink and only the square mark takes a state colour. [components.md](../design/components.md) has the rule.
+- K-11: a link has the text colour and an underline in the seal. [components.md](../design/components.md) has the rule.
+- S-4: the one-letter shortcut of ModeSwitch works only on focus. [screens.md](../design/screens.md) has the rule.
+- K-9: the context grey is 45% of the text colour, the lightest whole share with 3:1 or more on the page and the surface in both modes. Code computed the share. [components.md](../design/components.md) has the rule, and [colour.md](../design/colour.md) has the 4 pairs.
+- SQ-3 stays open until the owner picks a set on a review board.
+
 ### Owner verdicts on the token contract (2026-12-22)
 
 The token work showed 2 open values: the colour of the light side column, and the state mark of a Badge on its own wash.

@@ -16,12 +16,14 @@ Bottom line: the CopyButton is a quiet button over the code block of its slot, a
 - When the copy works, the label shows the text of `done`.
 - When the browser has no copy API, or refuses the write, the label shows the text of `error`. That text tells the user to select the text and copy it with the keyboard.
 - The label returns to the text of `label` 1500 ms after the result. The import source gives this delay as a parameter of the behaviour `copy`, not as a prop.
-- A second press starts a second delay. The first delay still ends at its own time and resets the label.
-- If the slot holds no `pre` element, the behaviour does not bind, and the button does nothing.
+- A second press starts a second delay. The first delay still ends at its own time and resets the label. A change of this timing is [Q-6](#questions-to-the-owner).
+- If the slot holds no `pre` element, or the script does not run, the behaviour does not bind. Then the import source shows a button that does nothing (WCAG 4.1.2). What the button does before the behaviour binds is [Q-9](#questions-to-the-owner). In option A, each library renders the button with the `hidden` attribute, and the behaviour removes it when it binds.
 - Keyboard: Tab moves the focus to the button. Enter or Space copies the code. The focus stays on the button after the copy.
 - Screen reader: the button name is its visible label. The label changes to the result text, so the name changes with it.
-- Screen reader: the import source has no live region. The CopyButton adds a VisuallyHidden live region with `aria-live="polite"`, from WCAG 4.1.3 in [the accessibility principles](../docs/design/principles/accessibility.md).
+- Screen reader: the import source has no live region. The CopyButton adds a live region, from WCAG 4.1.3 in [the accessibility principles](../docs/design/principles/accessibility.md). The CopyButton writes its own `span` element with `aria-live="polite"`. At load it holds one VisuallyHidden component with an empty `text`, so the load markup is the live `span` around one empty VisuallyHidden `span`. The behaviour writes the result text into the inner `span`. VisuallyHidden has no `aria-live` of its own.
+- On each result, the behaviour clears the live region, then sets the result text on the next frame. So a second press with the same result is announced again.
 - The live region gets the result text at the same time as the label. It clears when the label resets, so the reset is not announced.
+- Who owns the label, the icon and the live text after the first render is [Q-8](#questions-to-the-owner).
 - The button does not show in print. The code block shows.
 
 ## Anatomy
@@ -33,7 +35,7 @@ Bottom line: the CopyButton is a quiet button over the code block of its slot, a
 | button | A native `button` element with `type="button"`, over the code block. Its place is [Q-1](#questions-to-the-owner) |
 | icon | The `copy` icon before the label. After a good copy, the `checkmark` icon (M-2). The icon has `aria-hidden="true"` |
 | label | The visible text of the button: the text of `label`, `done` or `error` |
-| live region | A VisuallyHidden element with `aria-live="polite"` that holds the result text |
+| live region | A `span` element with `aria-live="polite"` that the CopyButton writes. It holds a VisuallyHidden component with the result text |
 | focus ring | The ring of the button on `:focus-visible` |
 
 ## Props
@@ -46,7 +48,7 @@ Bottom line: the CopyButton is a quiet button over the code block of its slot, a
 
 - `error` replaces the prop name of the import source. The vocabulary lists that name as a "Do not use" word for `error`.
 - `done` and `error` are the 2 closed agent states of the vocabulary. Here they name the result of one copy. See [Q-4](#questions-to-the-owner).
-- The CopyButton has no `variant` prop. It always has the look of the quiet button of K-1 (P-2, P-3). [SQ-4](README.md#questions-to-the-owner) decides the name of that look in [the Button spec](Button.md).
+- The CopyButton has no `variant` prop. It always has the look of the quiet button of K-1 (P-2, P-3). [SQ-4](README.md#questions-to-the-owner) is answered (2026-12-21, K-1): the seal look is a separate prop of [the Button](Button.md), and the CopyButton never turns it on.
 
 ## States
 
@@ -80,14 +82,14 @@ The component style reads only `--ui-*` variables. The look of the button is the
 | `focus.offset` | `--ui-focus-offset` | 2 px, outside the edge | L-4, K-2 | The offset of the focus ring |
 | `size.control.medium` | `--ui-size-control-medium` | 34 px | L-3, K-1 | The height of the button |
 | `space.4` | `--ui-space-4` | 13 px | L-3, K-1, L-4 | Padding P of the button. In CSS, P minus `--ui-border-width` |
-| `space.4` | `--ui-space-4` | 13 px | L-5, L-3 | Padding P of the code block. No rule states it: L-5 puts the radius 1 step below P, and the code block radius is 8 px. See Q-5 |
+| No path: [Q-5](#questions-to-the-owner) | None | No rule: [Q-5](#questions-to-the-owner) | L-5, L-3 | Padding P of the code block |
 | `space.3` | `--ui-space-3` | 8 px | K-1, M-1 | The gap from the icon to the label |
 | `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The icon |
 | `radius.control` | `--ui-radius-control` | 8 px, continuous corner | L-5, K-1 | The corners of the button and of the code block |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | The label |
-| `type.button` | `--ui-type-button` | 16 px, line height 26 px, weight 450, letter spacing 0 | T-2, K-1 | The label, centred |
+| `type.button` | `--ui-type-button-*` | 16 px, line height 26 px, weight 450, letter spacing 0 | T-2, K-1 | The label, centred |
 | `font.mono` | `--ui-font-mono` | Fragment Mono | T-1 | The code text |
-| `type.code` | `--ui-type-code` | 13 px, line height 26 px, weight 400, letter spacing 0 | T-2 | The code text |
+| `type.code` | `--ui-type-code-*` | 13 px, line height 26 px, weight 400, letter spacing 0 | T-2 | The code text |
 | `motion.hover` | `--ui-motion-hover` | 150 ms, `cubic-bezier(.4, 0, .2, 1)` | M-3, K-2 | The fade of the fill between states |
 | No path yet | None | No rule | [Q-1](#questions-to-the-owner) | The place of the button over the code block |
 
@@ -95,7 +97,7 @@ The component style reads only `--ui-*` variables. The look of the button is the
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | A native `button` element with `type="button"`. Tab reaches it, and Enter or Space copies. The visible label is the name. The icon has `aria-hidden="true"`. A VisuallyHidden live region with `aria-live="polite"` reads the result. The focus stays on the button. Text and icon show the result, not colour |
+| DS-1 | A native `button` element with `type="button"`. Tab reaches it, and Enter or Space copies. The visible label is the name. The icon has `aria-hidden="true"`. A `span` with `aria-live="polite"` around a VisuallyHidden component reads the result. Before the behaviour binds, the button does nothing: Q-9 (WCAG 4.1.2). The focus stays on the button. Text and icon show the result, not colour |
 | DS-2 | Test these pairs in each mode. Text on the quiet fill on the page and on the surface: 15.28 and 14.04 light, 13.70 and 12.46 dark (C-5). Muted icon on the quiet fill on the surface: 4.84 light, 4.20 dark (C-5). The hover fill and the press fill have no row in C-5: test text and icon on them. The focus ring on the page and the surface (C-5). The code text on the page and the surface (C-5). The line edge is decoration only (L-4) |
 | DS-3 | The style uses only the `--ui-*` variables of the section "Tokens". The CSS padding is a `calc()` of 2 variables |
 | DS-4 | The spec uses the approved terms. It renames one prop of the import source. "Proposed terms" lists the missing terms |
@@ -111,13 +113,15 @@ The component style reads only `--ui-*` variables. The look of the button is the
 
 | Fixture | `label` | `done` | `error` | Slot |
 |---|---|---|---|---|
-| `default` | Copy | Copied | Select the text | A `pre` with the command `make check` |
-| `long` | Copy the command | The command is copied | Select the text of the command and copy it with the keyboard | A `pre` with the command `make check` |
-| `wideCode` | Copy | Copied | Select the text | A `pre` with one line wider than the code block. It tests [Q-1](#questions-to-the-owner) and [Q-3](#questions-to-the-owner) |
-| `writeRefused` | Copy | Copied | Select the text | A `pre` with the command `make check`. The test makes the write fail, so the label shows the text of `error` |
-| `noCode` | Copy | Copied | Select the text | Text with no `pre`. The behaviour does not bind |
+| `default` | Copy | Copied | Copy failed. Select the text | A `pre` element with the text `make check` |
+| `long` | Copy the command | The command is copied | The copy failed. Select the text of the command and copy it with the keyboard | A `pre` element with the text `make check` |
+| `wideCode` | Copy | Copied | Copy failed. Select the text | A `pre` element with the text `node scripts/spec-check.mjs specs/Badge.md specs/Button.md specs/CopyButton.md specs/Kicker.md specs/Lead.md specs/Link.md`: one line wider than the code block. It tests [Q-1](#questions-to-the-owner) and [Q-3](#questions-to-the-owner) |
+| `writeRefused` | Copy | Copied | Copy failed. Select the text | A `pre` element with the text `make check`. The test makes the write fail, so the label shows the text of `error` |
+| `noCode` | Copy | Copied | Copy failed. Select the text | A `p` element with the text `make check`, and no `pre`. The behaviour does not bind. Q-9 gives what the button shows |
 
 - `default` and `long` keep the fixture names of the import source, so a story has the same id in each library.
+- The text of `error` says what happened and what to do next (K-5).
+- The column "Slot" gives a tree of elements, not an HTML string. Each story builds that tree in the syntax of its library, with the same elements and the same text, and passes it as the slot: the default slot in Astro, the `children` snippet in Svelte and the `children` prop in React.
 
 ## Questions to the owner
 
@@ -125,11 +129,15 @@ The component style reads only `--ui-*` variables. The look of the button is the
 |---|---|---|
 | Q-1 | No rule gives the place of the button over the code block: the corner and the offset | A: top right corner, 8 px (`space.3`) inside the edge, 1 step in of the control row of L-3. B: top right corner, 13 px (`space.4`) inside the edge, the padding P of the code block (L-3), so the button aligns with the code. C: a row above the code block, at the right, 8 px (`space.3`) above the edge (L-1), so the button never covers code |
 | Q-2 | K-5 and P-7 ask for the error icon and the word "Error" before an error message. Does this apply to the result `error` of a copy? | A: yes, the label shows the `error_circle` icon (M-2) and the word "Error" before the text of `error`. B: no, the label shows the `copy` icon and the text of `error` only, because that text tells the user what to do next (K-5) |
-| Q-3 | No rule gives the overflow of a long line of code. The reflow row of the accessibility principles lets only a Table scroll in its own box | A: the code block wraps its lines, as the reflow row asks. B: the code block scrolls in its own box, and the reflow row adds the code block as a second exception |
+| Q-3 | No rule gives the overflow of a long line of code. The reflow row of the accessibility principles lets only a Table scroll in its own box | A: the code block wraps its lines, as the reflow row asks. B: the code block scrolls in its own box, and the reflow row adds the code block as a second exception. Then the box needs `tabindex="0"`, a role and a name, so that a keyboard user can scroll it (WCAG 2.1.1) |
 | Q-4 | The props `done` and `error` use the 2 closed agent states of the vocabulary for the result of one copy | A: keep `done` and `error`, and add the copy result to the 2 definitions. B: add 2 new terms for the copy result to the vocabulary, then rename the 2 props |
 | Q-5 | No rule states the padding of a code block. L-5 gives its radius, 8 px, and puts the radius 1 step below P | A: 13 px (`space.4`), from the L-5 step. B: the theme style of the code block sets it, and the CopyButton does not |
+| Q-6 | The label resets 1500 ms after a result, and an old delay can reset the label of a second press early. The error text then goes before the user can act on it (WCAG 2.2.1) | A: each press cancels the old delay, and the error text stays until the next action. B: keep the timing of the import source |
+| Q-7 | A page with more than one CopyButton has more than one button with the name of `label` (WCAG 2.4.6) | A: an optional prop for a longer name or a description of the code. B: no prop. The page gives each `label` its own text |
+| Q-8 | No rule says if the label, the icon and the live text come from the state of the framework or from the behaviour | A: the behaviour owns them, and each library renders the first markup only. B: each library keeps them in its own state |
+| Q-9 | Before the behaviour binds, or with no `pre` in the slot, the button does nothing (WCAG 4.1.2). [ModeSwitch](ModeSwitch.md) Q-6 asks the same | A: each library renders the button with the `hidden` attribute, and the behaviour removes it when it binds. B: the button shows, as in the import source |
 
-- [SQ-4](README.md#questions-to-the-owner) also applies: it decides the name of the quiet look of the button.
+- [SQ-4](README.md#questions-to-the-owner) is answered (2026-12-21, K-1). The CopyButton has the quiet look, so it needs no prop for it.
 
 ## Proposed terms
 

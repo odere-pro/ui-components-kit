@@ -11,7 +11,7 @@ Bottom line: VisuallyHidden keeps a text for a screen reader and does not show i
 ## Purpose
 
 - It gives a screen reader words that the page does not show.
-- The library uses it for the text "Opens in a new tab" of a Link in the state `external`.
+- The library uses it for the new tab text of a Link in the state `external`. That text comes from the prop `externalText` of the Link.
 - The library uses it for the text label of an icon alone, which M-1 requires.
 - It renders one `span` element. The `span` holds the value of `text`.
 - A screen reader reads the text in the reading order of the page. In a control, the text is part of the name of the control.
@@ -19,6 +19,8 @@ Bottom line: VisuallyHidden keeps a text for a screen reader and does not show i
 - Never put a control or other content that can take the focus in it. The prop `text` is a string, so it cannot hold a control.
 - The import source has no variant that shows on focus. This spec has none.
 - The technique is behaviour, not a look: absolute position, a box of 1 px by 1 px, a negative margin of the same size, no padding, no border, `clip-path: inset(50%)`, `overflow` that clips the content, and no wrap.
+- Each library takes the class name and the CSS of the technique from the CSS package only. No library writes the CSS itself. The CSS package does not have the class yet. Its contract will name it, and then this spec gives the exact markup of each fixture.
+- The component has no `id`, no `aria-live` and no `class` prop. A live region wraps it: the parent writes its own `span` with `aria-live` and puts the VisuallyHidden output inside. CopyButton uses this pattern.
 - No wrap keeps the words apart for a screen reader in the small box.
 - The 1 px box is the size of the clip box. It is not a design value. DS-3 still applies, see Q-1.
 - Do not hide the text with `display: none` or with `aria-hidden`. These remove it from the screen reader too.
@@ -55,7 +57,7 @@ The style reads no `--ui-*` variable. The component shows no colour, type role, 
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native element is `span`. It adds no ARIA attribute, because a screen reader reads a `span` with no help. It never holds a control or content that takes the focus. The text "Opens in a new tab" tells a screen reader user about a Link in the state `external`. The text label of an icon alone meets M-1. The check reads that a screen reader gets the text and that the page does not show it |
+| DS-1 | The native element is `span`. It adds no ARIA attribute, because a screen reader reads a `span` with no help. It never holds a control or content that takes the focus. The new tab text, from the prop `externalText` of a Link, tells a screen reader user about a Link in the state `external`. The text label of an icon alone meets M-1. The check reads that a screen reader gets the text and that the page does not show it |
 | DS-2 | Not applicable. The text never shows, so it has no token pair to test |
 | DS-3 | The style has no colour, type role, size or corner value. The 1 px clip box and its negative margin are the one raw size. Q-1 asks if the style can keep them or must read a token |
 | DS-4 | The spec uses the approved terms VisuallyHidden, Link, `external`, `focus-visible`, `hover`, `disabled`, label and fixture. "Proposed terms" lists the one missing term |
@@ -67,8 +69,8 @@ The style reads no `--ui-*` variable. The component shows no colour, type role, 
 
 | Fixture | Props | Note |
 |---|---|---|
-| `default` | `text: "Opens in a new tab"` | The text of a Link in the state `external` |
-| `long` | `text: "Opens in a new tab. The new tab shows the full text of the document."` | A text of 2 sentences. It proves that no wrap keeps the words apart |
+| `default` | `text: "(opens in a new tab)"` | The new tab text of a Link in the state `external`, as in the fixture `external` of [the Link spec](Link.md) |
+| `long` | `text: "(opens in a new tab) The new tab shows the full text of the document."` | A text of 2 sentences. It proves that no wrap keeps the words apart |
 
 - Each fixture renders no style attribute and no inline event handler.
 

@@ -23,7 +23,7 @@ Bottom line: this folder is the one place to read about the design system and th
 | [design/](design/README.md) | The design system: principles, type, layout, colour, components, agent parts, icons and motion, and screens. The one home of each design rule | written, phase 2 |
 | [design/principles/](design/principles/README.md) | The principles of the look, and the UX and UI principles in 8 areas, each with a source | written, phase 2 |
 | [references/](references/README.md) | The research record: the verdicts of the owner, the sources, the rejected options and the licences | written, phase 2 |
-| `patterns/` | UX patterns that use the components, with do and do not | planned, phase 4 |
+| [patterns/](patterns/README.md) | UX patterns that use the components, with do and do not: filter a table, document page, agent task view | written, phase 3 |
 | `guides/` | How to add a component, change a token, add a theme, test and use a library | planned, phases 1 to 5 |
 | [`adr/`](adr/README.md) | The architecture decision records | written, phase 1 |
 

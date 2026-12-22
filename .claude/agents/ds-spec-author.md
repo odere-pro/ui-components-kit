@@ -9,7 +9,7 @@ You write the spec of one component of the design library.
 
 Read first: the design standard and the vocabulary in `docs/standard/`, and the rules in `docs/design/`. Start at `docs/design/AGENTS.md`. Then read the specs of the components that this one uses.
 
-Write the spec in `specs/<Name>.md`, where `<Name>` is the PascalCase term of the vocabulary, unless the request gives another path. Copy `specs/_template.md` and fill each of its sections, in its order. The template is the one list of the sections. After the section "Fixtures", add the section "Questions to the owner". `specs/README.md` tells how a spec is made.
+Write the spec in `specs/<Name>.md`, where `<Name>` is the PascalCase term of the vocabulary, unless the request gives another path. Copy `specs/_template.md` and fill each of its sections, in its order. The template is the one list of the sections. `specs/README.md` tells how a spec is made.
 
 In the section of the tokens, give each token path with its value and the rule ID of `docs/design/` that gives the value, for example L-3 or K-3. Take the token paths from `specs/README.md`.
 

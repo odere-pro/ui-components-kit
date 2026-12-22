@@ -41,6 +41,14 @@ A component style follows rule DS-3 of [the design standard](standard/design-sta
 - The contrast test checks the text contrast of each theme and each mode that has values. The test is on the never-cut line.
 - The toolbar of each Storybook switches the theme and the mode.
 
+## Design rules and the guide
+
+- [design/](design/README.md) is the one home of each design rule. Each rule has an ID, for example K-3 for the Badge.
+- A spec cites the rule ID and gives its value. A value that no rule gives is a question to the owner in the spec, not a choice of the spec.
+- When the owner answers a question, the rule goes into `design/` first. Then each spec that cites it changes to match.
+- The design system guide draws each rule of `design/` on one page, in dark mode and in light mode. [design/README.md](design/README.md) tells where it is. If the guide and a file disagree, the file is correct.
+- After each rule change, the guide changes too. Step 8 of [design/AGENTS.md](design/AGENTS.md) gives the step.
+
 ## From a spec to 3 libraries
 
 1. Write the spec in `specs/`, with the words of the project vocabulary.

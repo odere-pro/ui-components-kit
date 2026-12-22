@@ -41,6 +41,10 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/redline-licences.test.mjs` | Test of RL-3 |
 | `scripts/redline-release.mjs` | RL-4: finds publish commands and tag pushes outside a manual workflow |
 | `scripts/redline-release.test.mjs` | Test of RL-4 |
+| `scripts/spec-check.mjs` | The spec check: sections, rule IDs, index rows, coverage, DS rows, props and token parity. `--all` checks each spec and the coverage of the vocabulary |
+| `scripts/spec-check.test.mjs` | Test of the spec check, with temp folders only |
+| `scripts/spec-props.mjs` | Reads the props of a spec for the spec check |
+| `scripts/spec-tokens.mjs` | Reads the token paths of a spec for the token parity check. `expandRange` gives no items and 1 problem for a range of more than 100 items |
 | `scripts/speed-check.mjs` | Runs turbo twice and fails when the second run has a cache miss. `--from-file <file>` reads a saved summary |
 | `scripts/speed-check.test.mjs` | Test of the speed check |
 | `scripts/staged-lint.mjs` | Runs ESLint (`.mjs`, `.cjs`, `.js`, `.ts`, `.tsx`, `.mts`), Stylelint and Prettier on the staged files only |

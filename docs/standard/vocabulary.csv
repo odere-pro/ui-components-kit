@@ -18,6 +18,16 @@ StatTiles,component,Large value tiles,Cards; Metrics
 Table,component,A data table with a caption and number columns,SimpleTable; Grid
 Toc,component,The links to the sections of one part,Contents; SectionNav
 VisuallyHidden,component,Text for a screen reader only,SrOnly; Hidden
+AgentState,component,One of the 4 agent states shown in words with a mark,StatusBadge; AgentStatus
+ProgressLog,component,A closed log of the steps of an agent,ActivityFeed; StepList
+InlineDiff,component,The removed and added lines of a change in their place,DiffView; PatchView
+TaskCard,component,A card for one task of an agent,JobCard; TicketCard
+AgentLabel,component,The bot icon and the name of an agent with a word for its role,AgentName; BotTag
+ProvenanceBadge,component,A label above a text that an agent wrote,AuthorTag; AiBadge
+WorkSummary,component,One closed line of the counts of the work of an agent,RunStats; ActivitySummary
+ToolCallCard,component,One tool call of an agent with its input and its output,ToolBlock; CallCard
+ChangePreview,component,A planned change of an agent as a diff with Apply and Discard,PatchPreview; PlanPreview
+ReviewPanel,component,The one review of a task where the user accepts each change once,ApprovalDialog; ChangeReview
 Frame,layout,"The 3 columns of a page: the left slot, the main slot and the right slot. It loads the global theme",Shell; PageLayout
 Part,layout,"The upper of the 2 levels of a long page, with a kicker, a heading and a lead",Chapter; Block
 Section,layout,"The lower of the 2 levels of a long page, inside a part",Subsection; Chapter

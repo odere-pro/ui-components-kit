@@ -90,6 +90,10 @@ Code computed each ratio with the formula of the Web Content Accessibility Guide
 | Dark: muted icon on B1 on the card | `#8F8F8F` on `#2E2E2E` | 4.20:1 | non-text 3:1 |
 | Dark: title on the brightest spot of the mesh | `#F5F5F5` on `#443228` | 11.12:1 | text 4.5:1 |
 | Dark: lead on the brightest spot of the mesh | `#8F8F8F` on `#443228` | 3.75:1 | large text 3:1 |
+| Light: chart context grey (45% ink) on page | `#8D8C8A` on `#F5F4F0` | 3.05:1 | non-text 3:1 |
+| Light: chart context grey (45% ink) on surface | `#888785` on `#ECEBE7` | 3.01:1 | non-text 3:1 |
+| Dark: chart context grey (45% text colour) on page | `#7B7B7B` on `#171717` | 4.24:1 | non-text 3:1 |
+| Dark: chart context grey (45% text colour) on card | `#7F7F7F` on `#1F1F1F` | 4.12:1 | non-text 3:1 |
 
 The line colour has 1.35:1 on the light page and 1.42:1 on the dark page. It is decoration only, so it has no contrast need.
 

@@ -73,6 +73,7 @@ These rules come from the design system guide and `docs/design/`. Some checks ar
 | A component style uses only the values of `docs/design/`: spacing (L-1), border and focus ring (L-4), corners (L-5), fonts and type roles (T-1, T-2), the palette (C-1, C-2) and motion (M-3, M-5, K-2, S-3) | A component that drifts from the rules breaks the look of the system | `docs/design/README.md` | `make design-check` | live |
 | The rule book of the skill `ds-design-drift` is the current copy of `docs/design/` | The skill and the reviewer must read the rules that apply now | `docs/design/AGENTS.md` | `make design-refs-check` | live |
 | A token layer refers only to the layer before it | A change stays local to one layer | `docs/design-system.md` | `token layer lint` | planned, phase 3 |
+| Each spec has the sections of the template, rule IDs that `docs/design/` gives, DS-1 to DS-7 rows, an index row and a vocabulary term | A spec that drifts from the standard gives the 3 libraries a wrong build | `specs/README.md` | `make spec-check` | live |
 | Each component has one spec, and the 3 libraries follow it | The 3 libraries stay in parity | `docs/design-system.md` | `ds-parity-checker` agent | planned, phase 4 |
 | DS-1: accessibility check | All users can use each component | `docs/standard/design-standard.md` | `ds-a11y-reviewer` agent | planned, phase 4 |
 | DS-2: token contrast | Text stays readable in each theme and mode | `docs/standard/design-standard.md` | `contrast test` | planned, phase 3 |
