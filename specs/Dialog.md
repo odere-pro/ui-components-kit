@@ -91,8 +91,8 @@ The component style reads only `--ui-*` variables.
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | All text |
 | `type.h3.*`, `type.body.*` | `--ui-type-h3-*`, `--ui-type-body-*` | The roles of T-2 | T-2 | The title and the text (Q-1) |
 | `duration.enter`, `easing.enter`, `distance.enter` | `--ui-duration-enter`, `--ui-easing-enter`, `--ui-distance-enter` | 200 ms, 10 px | M-3 | The Dialog opens (Q-5) |
-| No path: Q-3 | None | The shadow | L-4 | The shadow under the Dialog |
-| No path: Q-4 | None | The colour of the scrim | S-3 | The layer between the page and the Dialog |
+| `shadow.dialog` | `--ui-shadow-dialog` | 13 px down, 34 px blur, 16% black | L-4, K-8 | The shadow under the Dialog |
+| `color.scrim` | `--ui-color-scrim` | Black at 34% in light mode and 55% in dark mode | C-10, S-3 | The layer between the page and the Dialog |
 
 ## Design rules
 
@@ -126,8 +126,8 @@ These cases are not fixtures of the core contract:
 |---|---|---|
 | Q-1 | No rule gives the type role of the title. The guide uses 26 px in weight 500, the values of H3 | A: H3 with the element `h2`, because the Dialog is its own part of the page. B: H4, as the title of a card. Recommended: A |
 | Q-2 | K-8 gives no fill. The guide uses the fill of a card | A: `color.surface`, as a card. B: `color.page`. Recommended: A |
-| Q-3 | L-4 lets only a menu and a toast have a shadow. The guide gives the Dialog a shadow of 13 px and 34 px at 16% black, and no line | A: a shadow with a new token, and L-4 names the Dialog as a third exception. B: a 1 px line and no shadow. Recommended: A. [Menu](Menu.md) Q-1 asks for the shadow token of a menu |
-| Q-4 | No rule gives a scrim. S-3 forbids a blurred layer. The browser draws its own grey layer when the style gives none | A: a flat scrim with a new token for each mode, chosen on a review board. B: no scrim. Recommended: A, because in dark mode the surface has almost the lightness of the page |
+| Q-3 | L-4 lets only a menu and a toast have a shadow. The guide gives the Dialog a shadow of 13 px and 34 px at 16% black, and no line | A: a shadow with a new token, and L-4 names the Dialog as a third exception. B: a 1 px line and no shadow. Answered A, 2026-12-22 ("Accept recommended"): `shadow.dialog` |
+| Q-4 | No rule gives a scrim. S-3 forbids a blurred layer. The browser draws its own grey layer when the style gives none | A: a flat scrim with a new token for each mode, chosen on a review board. B: no scrim. Answered A, 2026-12-22 ("Accept recommended"): `color.scrim` (C-10). The owner still picks the 2 shares on the review board |
 | Q-5 | M-3 gives no motion for a dialog | A: the motion of new content: it rises 10 px in 200 ms, and closes at once. B: the motion of a menu. C: no motion. Recommended: A |
 | Q-6 | K-8 gives "5 columns or less" and no pixel value. The guide draws 420 px. On a phone, 5 columns of 13 are too narrow | A: 5 columns of the grid of L-2, computed from the viewport. On the top bar step (880 px, Frame Q-2) the full width less 21 px at each side. B: a fixed width of 420 px. Recommended: A |
 | Q-7 | L-5 and K-8 name a sheet with the same corners. No rule says what a sheet is | A: no sheet in the first version. A phone shows the Dialog in the centre. B: on a phone, the Dialog sits at the bottom edge. Recommended: A |
@@ -137,6 +137,5 @@ These cases are not fixtures of the core contract:
 | Term | Group | Definition |
 |---|---|---|
 | Dialog | component | A window on top of the page that asks one question and that the user must answer or close |
-| scrim | anatomy | The flat layer between the page and an open Dialog |
 | destructive | anatomy | The prop of a Dialog that says that the user cannot undo the action |
 | dialog | behaviour | The logic that opens and closes a Dialog and gives the focus back |

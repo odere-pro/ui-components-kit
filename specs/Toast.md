@@ -81,7 +81,7 @@ The component style reads only `--ui-*` variables.
 | `space.2` | `--ui-space-2` | 5 px | K-3 | The size of the mark |
 | `type.body.*` | `--ui-type-body-*` | 16 px on 26 px | T-2 | The message |
 | `duration.enter`, `easing.enter`, `distance.enter` | `--ui-duration-enter`, `--ui-easing-enter`, `--ui-distance-enter` | 200 ms, 10 px | M-3 | The Toast comes in. It goes at once |
-| No path: Q-4 | None | The soft shadow | K-4 | The shadow under the card |
+| `shadow.soft` | `--ui-shadow-soft` | 8 px down, 21 px blur, 12% black | K-4, L-4 | The shadow under the card |
 
 ## Design rules
 
@@ -89,7 +89,7 @@ The component style reads only `--ui-*` variables.
 |---|---|
 | DS-1 | A region with `role="status"` that is on the page from the start (WCAG 4.1.3). Native buttons. The focus does not move to the Toast. There is no time limit (WCAG 2.2.1). The page keeps free space for the Toast, so it does not cover the focused control (WCAG 2.4.11) |
 | DS-2 | `color.text` on `color.surface`: 16.29 and 15.12 to 1 (C-5). The mark is decoration, as the mark of a Badge (C-6). It has 2.85 to 1 on the light surface and 4.84 to 1 on the dark surface |
-| DS-3 | The style uses only the variables of the section "Tokens". The shadow needs a token (Q-4) |
+| DS-3 | The style uses only the variables of the section "Tokens". |
 | DS-4 | Toast is the word of K-4. The approved vocabulary for UI elements has "notification message" for it. See [Q-5](#questions-to-the-owner) and [Proposed terms](#proposed-terms) |
 | DS-5 | Each button has its own 2 px ring in `color.focus` (L-4, K-2) |
 | DS-6 | Each button is 34 px high (L-3, K-1). This meets the 24 by 24 px of WCAG 2.2 criterion 2.5.8 |
@@ -110,7 +110,7 @@ The component style reads only `--ui-*` variables.
 | Q-1 | No rule says how long a Toast stays. The guide shows no button to close it | A: it stays until the user closes it or a new message comes, and it has a quiet button to close. B: it goes after a fixed time, and stops the time while the pointer or the focus is in it. Recommended: A, because a time limit on Undo fails WCAG 2.2.1 for a slow reader |
 | Q-2 | No rule gives the place on the page or the space to its edge | A: the bottom of the viewport at the start side, 21 px from each edge. On a phone, the full width less 21 px at each side. B: the bottom at the centre. Recommended: A |
 | Q-3 | The guide shows a mark in the colour of the state done. C-4 gives this colour to the state of an agent | A: the mark, always in the colour of the state done, because a Toast only confirms. B: no mark. Recommended: A |
-| Q-4 | No token gives the soft shadow | See [Menu](Menu.md) Q-1. One token for both |
+| Q-4 | No token gives the soft shadow | See [Menu](Menu.md) Q-1. Answered A, 2026-12-22 ("Accept recommended"): `shadow.soft` for both |
 | Q-5 | K-4 uses the word toast. The approved vocabulary for UI elements does not allow it and has "notification message" | A: the name Toast, and the word goes into `ste_keep` of `devkit.toml`. B: the name Notification, and K-4 changes. Recommended: A, because K-4 and the guide use it |
 
 ## Proposed terms

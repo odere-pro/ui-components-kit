@@ -8,6 +8,7 @@
     text-decoration-color: var(--ui-color-seal);
     text-decoration-thickness: var(--ui-border-width);
     text-underline-offset: var(--ui-space-1);
+    overflow-wrap: break-word;
     transition-property: text-decoration-color;
     transition-duration: var(--ui-duration-hover);
     transition-timing-function: var(--ui-easing-hover);
@@ -32,8 +33,20 @@
     border-inline-start: var(--ui-border-width) solid var(--ui-color-strong);
   }
 
+  .ui-link[aria-current='page']:focus-visible,
+  .ui-link[aria-current='location']:focus-visible {
+    border-image: linear-gradient(var(--ui-color-strong) 0 0) 1;
+  }
+
   .ui-link:hover {
     text-decoration-color: var(--ui-color-strong);
+  }
+
+  @media (forced-colors: active) {
+    .ui-link[aria-current='page']:focus-visible,
+    .ui-link[aria-current='location']:focus-visible {
+      border-image-source: linear-gradient(LinkText 0 0);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

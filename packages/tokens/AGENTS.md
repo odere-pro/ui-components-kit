@@ -12,8 +12,8 @@ Give each design token its name and its value. The token source is `packages/tok
 
 | Set | Layer | What it holds |
 |---|---|---|
-| `primitive` | primitive | The raw values: the palette of C-1, C-2 and C-4, the dimensions of L-1, L-4 and T-2, the times (`time.*`) and the curves (`curve.*`) of M-3, the weights (`weight.*`), the letter spacings (`tracking.*`) and the fonts (`typeface.*`) of T-1 and T-2. A style never reads a primitive |
-| `semantic` | semantic | The tokens that no mode changes: the spacing steps, radius, height, border, focus, duration, easing, the fonts (`font.*`) and the type roles (`type.*`). Both themes use it, so classic has the same fonts (T-1) |
+| `primitive` | primitive | The raw values: the palette of C-1, C-2 and C-4, the dimensions of L-1, L-4 and T-2, the times (`time.*`) and the curves (`curve.*`) of M-3, the weights (`weight.*`), the letter spacings (`tracking.*`) and the fonts (`typeface.*`) of T-1 and T-2, and the shadows (`drop.*`) of L-4. A style never reads a primitive |
+| `semantic` | semantic | The tokens that no mode changes: the spacing steps, radius, height, border, focus, duration, easing, the shadows (`shadow.*`), the fonts (`font.*`) and the type roles (`type.*`). Both themes use it, so classic has the same fonts (T-1) |
 | `light` | semantic | The colour roles in light mode (C-1, C-4, C-7) |
 | `dark` | semantic | The colour roles in dark mode (C-2, C-4, C-7) |
 | `component` | component | The tokens of K-1, K-2, K-7 and L-4: the quiet fills, the focus and strong colours, the row heights. Each points to a semantic token |
@@ -54,6 +54,7 @@ Run `pnpm --filter @odere-pro/tokens run <script>`: `build` runs `build.mjs`, th
 | `src/component.test.ts` | Test of the component tokens against K-1, K-2, K-7, L-4 and the B1 ground of C-5 |
 | `src/themes.test.ts` | Test of the classic theme against C-9 and T-1, its contrast in each mode, and the CSS file of each theme |
 | `src/series.test.ts` | Test of the chart series tokens against C-7 in each mode, and of their ratios against C-5 |
+| `src/overlay.test.ts` | Test of the shadow tokens against L-4 and of the scrim against C-10 in each mode, and of their CSS |
 | `src/print.test.ts` | Test of the print tokens against C-8, of the print pairs against C-5, and of the print block of the CSS |
 | `src/type.test.ts` | Test of the font and type tokens against T-1 and T-2, and of their CSS |
 | `src/motion.test.ts` | Test of the duration and easing tokens against M-3 |

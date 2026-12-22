@@ -33,6 +33,7 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0019](0019-make-groups-and-commands.md) | Call each make target as a group and a command | Accepted |
 | [0020](0020-test-layers-and-known-faults.md) | Test in 7 layers, and prove the tests with known faults | Accepted |
 | [0021](0021-markdown-package-with-a-safe-tree.md) | Read Markdown in its own package, into a safe tree | Accepted |
+| [0022](0022-measure-each-story.md) | Measure each story of the static Storybook | Accepted |
 
 ## Rules for a record
 

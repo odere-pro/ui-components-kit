@@ -2,6 +2,8 @@
 import './controls.css';
 import { add16, arrowUndo16 } from '@odere-pro/icons';
 import Button from '../../components/Button/Button.astro';
+import Checkbox from '../../components/Checkbox/Checkbox.astro';
+import Field from '../../components/Field/Field.astro';
 import Kicker from '../../components/Kicker/Kicker.astro';
 import Link from '../../components/Link/Link.astro';
 import Card from '../Card.astro';
@@ -12,13 +14,7 @@ const modes = ['dark', 'light'] as const;
 const text =
   'Fields, selects and check boxes use the control edge. An invalid field shows the error icon and the word "Invalid". A checked box is ink, not the seal. Menus and toasts are cards with a 1 px line and a soft shadow. A dialog has one seal button.';
 const linkText = 'has the text colour and an underline in the seal. The underline is a mark.';
-const fields = [
-  ['text field', 'text-field'],
-  ['invalid text field', 'invalid-field'],
-  ['select', 'select'],
-  ['check box, on', 'check-box-on'],
-  ['check box, off', 'check-box-off'],
-] as const;
+const models = [{ value: 'default', label: 'Default' }];
 ---
 
 <div data-guide-group="controls">
@@ -31,9 +27,41 @@ const fields = [
         <div class="guide-controls">
           <div class="guide-control-column">
             <Kicker text="Fields" data-specimen={`kicker-fields-${mode}`} />
-            {fields.map(([part, id]) => (
-              <Missing part={part} specimen={`${id}-${mode}`} />
-            ))}
+            <Field
+              label="Agent name"
+              name={`agent-${mode}`}
+              value="agent-2"
+              help="Letters, numbers and hyphens"
+              data-specimen={`text-field-${mode}`}
+            />
+            <Field
+              label="Branch"
+              name={`branch-${mode}`}
+              value="agent/docs move"
+              invalidLabel="Invalid."
+              message="Use hyphens, not spaces."
+              data-specimen={`invalid-field-${mode}`}
+            />
+            <Field
+              label="Model"
+              name={`model-${mode}`}
+              options={models}
+              help="The model of the run"
+              data-specimen={`select-${mode}`}
+            />
+            <div>
+              <Checkbox
+                label="Run the contrast check"
+                name={`contrast-${mode}`}
+                checked
+                data-specimen={`check-box-on-${mode}`}
+              />
+              <Checkbox
+                label="Open a pull request"
+                name={`pull-request-${mode}`}
+                data-specimen={`check-box-off-${mode}`}
+              />
+            </div>
           </div>
           <div class="guide-control-column">
             <Kicker text="Menu and toast" data-specimen={`kicker-menu-${mode}`} />

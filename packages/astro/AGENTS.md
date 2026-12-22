@@ -11,9 +11,10 @@ Give the Astro components. A page imports `@odere-pro/css/theme.css` once, then 
 | Command | What it does |
 |---|---|
 | `pnpm --filter @odere-pro/astro run build` | Builds `dist` (the package entry) with `tsc` from `tsconfig.build.json` |
-| `pnpm --filter @odere-pro/astro run typecheck` | Checks the types of `src`, `.storybook`, `visual` and `vitest.config.ts`: `tsc` for the TypeScript files, `astro check` for the `.astro` files |
-| `pnpm --filter @odere-pro/astro run lint` | Runs ESLint on `src`, `.storybook` and `visual`, also on the `.astro` files |
+| `pnpm --filter @odere-pro/astro run typecheck` | Checks the types of `src`, `.storybook`, `visual`, `measure` and `vitest.config.ts`: `tsc` for the TypeScript files, `astro check` for the `.astro` files |
+| `pnpm --filter @odere-pro/astro run lint` | Runs ESLint on `src`, `.storybook`, `visual` and `measure`, also on the `.astro` files |
 | `pnpm --filter @odere-pro/astro run test` | Runs the render tests, then the story tests in Chromium in the light and the dark mode with the axe check |
+| `make test measure` | Measures each story of the static Storybook in Chromium. [measure/AGENTS.md](measure/AGENTS.md) tells how |
 | `make test visual` | Compares each story with its baseline image in a Linux container |
 | `make test visual-update` | Writes the baseline images in the same container |
 | `make test guide GUIDE=<path>` | Compares the guide stories with the page of the design guide. [visual/guide/AGENTS.md](visual/guide/AGENTS.md) tells how |
@@ -27,6 +28,12 @@ The story tests need Chromium: `pnpm --filter @odere-pro/astro exec playwright i
 - Vitest runs 3 projects. `unit` (Node) renders each component with the Astro container API (`astro/container`), through the Vite config of `getViteConfig`. `stories-light` and `stories-dark` (Chromium) run each story, its `play` checks and axe.
 - [docs/guides/test-a-component.md](../../docs/guides/test-a-component.md) tells which layer a test goes to, and how to prove it.
 - `.storybook/preview.ts` loads `@odere-pro/css/theme.css`, sets `a11y.test` to `error` and starts in the dark mode (S-4).
+- All stories share 1 page in Storybook. A `play` can set a width or a mode on the story root. `canvas.ts` keeps the attributes that the root had before the first story, and `beforeEach` of `preview.ts` puts them back after each story and scrolls to the top. It keeps them 1 time only: the renderer sets a `min-height` between 2 stories, and a copy for each story would keep that height.
+- `afterEach` of `preview.ts` scrolls back to the start edge. The focus in a `play` can scroll a wide story to the side, and its left column is then out of view. `scrollAtOnce` turns the smooth scroll off during a `play`, because Chromium adds 1 step to a smooth scroll that stops.
+- `paintFrame` gives the frame around the story the page colour. The mode does not set `color-scheme`, so without it the strip of the scrollbar is white in the dark mode.
+- `parameters.a11y.options` turns on the axe rule `target-size` (24 px), which axe has off.
+- A story of a full page (the guide, the Frame, the DocLayout, a Part in a Frame) has `layout: 'fullscreen'`. Without it, Storybook adds 16 px around the page and the page scrolls sideways.
+- The image and the canvas show the state after `play`. The story with the name of a fixture ends in that state. A `play` that changes the look goes in its own story, such as `Copied` or `Commit`.
 - The toolbar has 2 switches: the mode (light, dark) and the theme (default, classic). For classic, the global `uiTheme` adds `@odere-pro/tokens/classic.css` as a style outside any layer, as an app does (C-9). A story can set `globals: { uiTheme: 'classic' }`: the Button story `Classic` does.
 - The visual regression test is in `visual/`: a new story needs a baseline image. [visual/AGENTS.md](visual/AGENTS.md) tells how to make it.
 - `A11Y_MODE=light` or `dark` runs 1 mode. `A11Y_FAULT=1` adds a button with no name, `A11Y_FAULT=dark` adds low contrast in the dark mode only. Each must fail.
@@ -71,7 +78,8 @@ The story projects wait for a warm-up render, so that the first story of a file 
 | `tsconfig.build.json` | The build of `src/index.ts` to `dist` |
 | `vitest.config.ts` | The 3 test projects. Each story project adds the render server warm-up |
 | `src/test/renderServerReady.ts`, `src/test/RenderServerWarmUp.astro` | The render server warm-up and the component that imports each component |
-| `.storybook/` | `main.ts` (stories, add-ons, the Astro framework; telemetry is off), `preview.ts`, `modes.ts`, `themes.ts` and `storybook.lock` (Storybook writes it) |
+| `.storybook/` | `main.ts` (stories, add-ons, the Astro framework; telemetry is off), `preview.ts`, `canvas.ts`, `modes.ts`, `themes.ts` and `storybook.lock` (Storybook writes it) |
+| `measure/` | The measures of each story of the static Storybook |
 | `visual/` | The visual regression test and its baseline images |
 | `src/guide/` | The pages of the design guide, made from the components of the package, and the list of its specimens. The package does not ship it. [src/guide/AGENTS.md](src/guide/AGENTS.md) tells how |
 | `src/index.ts`, `src/index.test.ts` | The package entry and its test. It gives `rootAttributes` of core, for a page that writes its own component. The fixture check needs 1 export in each entry. A page imports each component from its own path |

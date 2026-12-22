@@ -6,6 +6,7 @@ export const buttonProps = {
   variant: optional(oneOf(['plain', 'chip'], 'plain')),
   seal: optional(boolean()),
   large: optional(boolean()),
+  iconAlone: optional(boolean()),
   pressed: optional(boolean()),
   disabled: optional(boolean()),
   value: optional(string()),

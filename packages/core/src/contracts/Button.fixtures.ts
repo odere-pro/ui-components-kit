@@ -7,6 +7,7 @@ export const buttonFixtures = {
   seal: { label: 'Save', seal: true },
   large: { label: 'Save', large: true },
   largeSeal: { label: 'Save', large: true, seal: true },
+  iconAlone: { label: 'Send', iconAlone: true },
   chip: { label: 'North', variant: 'chip', pressed: false, value: 'north' },
   pressed: { label: 'South', variant: 'chip', pressed: true, value: 'south' },
   plainPressed: { label: 'Pin', pressed: true },

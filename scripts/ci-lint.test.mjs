@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { lintWorkflow, workflowFiles } from './ci-lint.mjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -76,6 +79,27 @@ test('F-7 pages.yml builds the Storybook of a library and deploys it', () => {
   const pages = read('.github/workflows/pages.yml');
   assert.match(pages, /build-storybook/);
   assert.match(pages, /deploy-pages@/);
+});
+
+test('F-7 the root of the site links to the Storybook of each library', () => {
+  const pages = read('.github/workflows/pages.yml');
+  const script = pages
+    .slice(pages.indexOf('mkdir -p site'), pages.indexOf('- uses: actions/upload-pages-artifact'))
+    .replace(/^ {10}/gm, '');
+  const root = mkdtempSync(join(tmpdir(), 'pages-'));
+  for (const library of ['astro', 'react'])
+    mkdirSync(join(root, 'packages', library, 'storybook-static'), { recursive: true });
+  execFileSync('bash', ['-euo', 'pipefail', '-c', script], { cwd: root });
+  const index = readFileSync(join(root, 'site/index.html'), 'utf8');
+  rmSync(root, { recursive: true, force: true });
+  const links = [...index.matchAll(/href="([^"]+)"/g)].map(([, href]) => href);
+  assert.deepEqual(links, ['astro/', 'react/']);
+});
+
+test('F-7 ci.yml measures each story when the package changed', () => {
+  const ci = read('.github/workflows/ci.yml');
+  assert.match(ci, /task: \[[^\]]*\bmeasure\b[^\]]*\]/);
+  assert.match(ci, /if: matrix\.task == 'test' \|\| matrix\.task == 'measure'/);
 });
 
 test('F-7 each action is pinned to a full commit', () => {

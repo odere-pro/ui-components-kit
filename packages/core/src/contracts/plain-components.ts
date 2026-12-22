@@ -40,7 +40,7 @@ export const badge = defineContract({
 export const button = defineContract({
   name: 'Button',
   group: 'component',
-  iconAlone: ['label'],
+  iconLabels: ['label'],
   props: buttonProps,
   fixtures: buttonFixtures,
 });
@@ -48,7 +48,7 @@ export const button = defineContract({
 export const copyButton = defineContract({
   name: 'CopyButton',
   group: 'component',
-  iconAlone: ['label'],
+  iconLabels: ['label'],
   props: copyButtonProps,
   fixtures: copyButtonFixtures,
 });
@@ -98,7 +98,7 @@ export const link = defineContract({
 export const modeSwitch = defineContract({
   name: 'ModeSwitch',
   group: 'component',
-  iconAlone: ['toDark', 'toLight'],
+  iconLabels: ['toDark', 'toLight'],
   props: modeSwitchProps,
   fixtures: modeSwitchFixtures,
 });

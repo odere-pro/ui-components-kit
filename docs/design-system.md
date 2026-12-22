@@ -42,6 +42,10 @@ A component style follows rule DS-3 of [the design standard](standard/design-sta
 - The contrast test checks the text contrast of each theme and each mode that has values. The test is on the never-cut line.
 - The toolbar of each Storybook switches the theme and the mode.
 
+## Direction of the page
+
+The library supports pages from left to right only.
+
 ## Design rules and the guide
 
 - [design/](design/README.md) is the one home of each design rule. Each rule has an ID, for example K-3 for the Badge.

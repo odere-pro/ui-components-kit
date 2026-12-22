@@ -30,6 +30,7 @@ Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break 
 | C-7 | Chart series | [colour.md](../../../../docs/design/colour.md) | manual |
 | C-8 | Print mode | [colour.md](../../../../docs/design/colour.md) | manual |
 | C-9 | Classic theme | [colour.md](../../../../docs/design/colour.md) | manual |
+| C-10 | Scrim | [colour.md](../../../../docs/design/colour.md) | manual |
 | K-1 | Buttons | [components.md](../../../../docs/design/components.md) | manual |
 | K-2 | Button states | [components.md](../../../../docs/design/components.md) | auto: no shrink when pressed |
 | K-3 | Badge | [components.md](../../../../docs/design/components.md) | manual |
@@ -171,11 +172,17 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 | Large control: touch button, list row | 55 | 21 | 13 | 8 | 13 | 16 |
 | Card, popover | content | 21 | 13 | 8 | 13 | |
 | Dialog, sheet | content | 34 | 21 | 13 | 21 | |
+| Message of the user in a chat | 36 for one line | 13 | 8 | 5 | 13 | 16 |
+| Menu: the list | content | 5 | | | 13 | |
+| Menu: an entry | 34 | 8 | 8 | | 8 | 16 |
 
 - 1 step in is the gap between the parts of a component, for example an icon to its text or a text to the actions.
 - 2 steps in is the gap inside one part, for example a label to a title or a field to its help text.
+- A message of the user has P at its sides, and 2 steps in above and below its text. The space between 2 paragraphs is 1 step in.
 - A control is P × 2.618 (φ²) high. So a padding of 13 px gives 34 px, and 21 px gives 55 px.
 - `height.small` is for display only. It is never pressable. A pressable part uses `height.control` or larger, so it meets the target size of 24 px of WCAG 2.2.
+- A menu is the exception to the padding of a popover, because 21 px around rows of 34 px makes the list too large. The list sits 8 px (`space.3`) from its button.
+- A button with an icon alone is square: 34 by 34 px, or 55 by 55 px as a large control.
 - The gap between fields is the gap of the container: 13 px in a card, 21 px in a dialog.
 - A component has no outer margin. The parent layout sets the gap around it.
 - A code block has a padding of 13 px, the padding P of a control.
@@ -183,11 +190,17 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 ## L-4: Borders
 
 - Every border is 1 px. The focus ring is a 2 px outline with an offset of 2 px, so it does not move the layout.
-- A side slot of a frame touches the edge of the viewport. Its focus ring is inside its edge, from 2 px to 4 px in, so the viewport cannot cut it.
+- A side slot of a frame touches the edge of the viewport. Its focus ring is inside its edge, from 2 px to 4 px in, so the viewport cannot cut it. An entry of a menu has the same ring inside its edge, so the ring does not touch the next entry.
 - The border is inside the size. A button of 34 px is 34 px with its border. In CSS the padding is P − 1 px, so the space from the edge to the text is P.
 - Every control has a border. A filled control has a transparent border, so a filled control and an outline control have the same size and the same text position.
-- A component has a fill or a visible border, not both. A card has a fill and no border. A menu and a toast are the exception: a fill, a 1 px line and a soft shadow (K-4 of [components.md](../../../../docs/design/components.md)). In print, a card has the line edge (C-8 of [colour.md](../../../../docs/design/colour.md)).
+- A component has a fill or a visible border, not both. A card has a fill and no border. A menu, a toast and a dialog are the exceptions. A menu and a toast have a fill, a 1 px line and the soft shadow (K-4 of [components.md](../../../../docs/design/components.md)). A dialog has a fill and its own shadow, with no line (K-8). In print, a card has the line edge (C-8 of [colour.md](../../../../docs/design/colour.md)).
+- Only a menu, a toast and a dialog have a shadow. The table below gives the values. They are the same in each mode.
 - The line of a table row is inside the row height. K-7 of [components.md](../../../../docs/design/components.md) gives the row heights.
+
+| Shadow | Down (px) | Blur (px) | Colour | Use |
+|---|---|---|---|---|
+| `shadow.soft` | 8 | 21 | 12% black | Menu, toast |
+| `shadow.dialog` | 13 | 34 | 16% black | Dialog |
 
 | Edge | Light | Dark | Contrast on the page, light / dark | Use |
 |---|---|---|---|---|
@@ -202,14 +215,15 @@ The edge of a control must have a contrast of 3:1 or more, from the Web Content 
 
 | Radius (px) | Use |
 |---|---|
+| 3 | Check box |
 | 5 | Badge, tag, the focus ring of a Link |
 | 8 | Button, field, select, code block |
-| 13 | Large control, card, popover, picture |
+| 13 | Large control, card, popover, picture, message of the user |
 | 21 | Dialog, sheet |
 
-- The radius is 1 Fibonacci step below the padding P. For a control, the radius is its height ÷ 4.236 (φ³).
+- The radius is 1 Fibonacci step below the padding P. A message of the user is the exception: its radius is P. For a control, the radius is its height ÷ 4.236 (φ³).
 - A continuous corner starts its curve earlier and ends it more softly than a circle. In CSS, `corner-shape: squircle` gives this curve. A browser without that property shows a round corner of the same radius.
-- Nested corners follow the iOS rule: the inner radius is the outer radius minus the padding. In this system the padding is always larger than the outer radius, so an inner part keeps its own radius.
+- Nested corners follow the iOS rule: the inner radius is the outer radius minus the padding. In this system the padding is larger than the outer radius, so an inner part keeps its own radius. A message of the user holds only text, so it has no inner part.
 - These stay square: tables and their rows, dividers, chart bars, the page, the side column and the seal mark.
 
 ## C-1: Light mode
@@ -456,6 +470,20 @@ Classic is the second theme of the library. It changes the colour roles of this 
 - A classic card is a fill with no edge, as in the default theme (K-6).
 - An app loads the default theme, then `classic.css` outside any cascade layer: [design-system.md](../../../../docs/design-system.md) tells how.
 
+## C-10: Scrim
+
+The scrim is the flat layer between the page and an open dialog. It is black at a share of its full strength. It has no blur (S-3).
+
+| Mode | Share of black | Colour |
+|---|---|---|
+| Light | 34% | `#000000` |
+| Dark | 55% | `#000000` |
+| Print | 34% | `#000000`. No dialog prints |
+
+- Both themes use the same shares.
+- The scrim has no contrast need, because it holds no text and no control.
+- Open: the owner chooses the 2 shares on a review board (Q-4 of `specs/Dialog.md`). Until then, the library uses the values of this table.
+
 ## K-1: Buttons
 
 There are 2 kinds of button. Both kinds have the same height and the same text position, because each has a 1 px border.
@@ -475,6 +503,7 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 | Text | 16 px, weight 450, centred | 16 px, weight 450, centred | Greyscale smoothing |
 | Between buttons, icon to text | 8 px | 13 px | 1 step in |
 | Radius | 8 px | 13 px | 1 step in |
+| Icon alone | 34 by 34 px | 55 by 55 px | The label is only for a screen reader (M-1) |
 
 ## K-2: Button states
 
@@ -522,9 +551,15 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Radius | 8 px | |
 
 - Fields, selects and check boxes use the control edge.
-- An invalid field has the error edge, the error icon and the word "Invalid" in front of its help text.
-- A checked box is ink, not the seal.
-- A menu and a toast are cards with a 1 px line and a soft shadow.
+- The label of a field has the Label role in the text colour. A required field says so in its label.
+- A field has no fill, because it has a visible border (L-4).
+- An invalid field has the error edge, the error icon and the word "Invalid" in front of its message. The message sits above the help text, and the help text stays.
+- A field has no change on hover. A disabled field and a disabled check box have the look of a disabled button (K-2). The help text of a disabled field keeps its colour.
+- A field has the same height for a finger as for a mouse.
+- A check box is 16 px. L-5 of [layout.md](../../../../docs/design/layout.md) gives its corners. Its row is as high as a field, with 8 px from the box to the label. The full row is the target.
+- A checked box is ink, not the seal. The check has the page colour.
+- A check box has no invalid state and no state for "some of the group".
+- A menu and a toast are cards with a 1 px line and the soft shadow of L-4.
 - An empty state has an icon, a title, a short text and one button. C-3 gives its look.
 
 ## K-5: Errors
@@ -569,6 +604,8 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Between buttons | 8 px | The control rule |
 | Radius | 21 px | 1 step in |
 | Width | 5 columns or less | The grid |
+| Shadow | 13 px down, 34 px blur, 16% black | `shadow.dialog` of L-4. No line |
+| Behind it | The scrim | C-10 of [colour.md](../../../../docs/design/colour.md) |
 
 A dialog has one seal button for its main action and a quiet button to cancel (C-3).
 
@@ -648,7 +685,9 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 
 - Text that an agent wrote is muted ink, under a `ProvenanceBadge`.
 - A `ProvenanceBadge` has a 1 px edge in the line colour, no fill and corners of 5 px. It is 23 px high, with 7 px from its edge to the content. The icon sits 5 px from the text, and all its text is muted.
-- The user can see at a glance which words are the user's own.
+- Only the words of the user have a ground: the card ground, at the end side of the chat. So the user can see at a glance which words are the user's own.
+- A message of the user takes 80% of the chat column or less. L-3 of [layout.md](../../../../docs/design/layout.md) gives its padding and its corners.
+- 2 messages of the same writer are 8 px apart. When the writer changes, the space is 21 px.
 
 ## A-4: Agent aura
 

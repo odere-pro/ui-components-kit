@@ -104,7 +104,7 @@ The component style reads only `--ui-*` variables.
 | `space.4` | `--ui-space-4` | 13 px | K-6, L-1 | The gap between the heading, the files, the changes, the commit button and the closed text (Q-7) |
 | `space.3` | `--ui-space-3` | 8 px | K-1, L-3 | The gap between the file buttons, and between the name and the counts of a file |
 | `color.fill.quiet` | `--ui-color-fill-quiet` | Ink at 7% of its ground | K-1 | The commit button and the file buttons, quiet buttons (Q-1, Q-6) |
-| `color.text`, `color.page` | `--ui-color-text`, `--ui-color-page` | Ink, and the page colour | K-1, C-2 | The ink fill and its text, for the button of the file in view, as a pressed Button |
+| `color.text`, `color.page` | `--ui-color-text`, `--ui-color-page` | Ink, and the page colour | K-1, C-2 | The ink fill and its text, for the button of the file in view, as a pressed Button. In forced colours, the fill and the text have the system colours of a selected text, the edge is `ButtonBorder` and the focus ring is `CanvasText` |
 | `radius.large` | `--ui-radius-large` | 13 px | A-5, K-6, L-5 | The corners |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The title |
 | `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The text of `closedLabel` |
@@ -141,9 +141,10 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Case | Props | Shows |
 |---|---|---|
 | `single` | The props of `default`, with `files`: `src/report.ts` (4 added, 1 removed) only. The slot `changes` holds InlineDiff A | An open review of one file |
+| `commit` | As `default`. The test accepts all changes and presses the commit button | The closed panel after the commit, with the focus on the title |
 
 - Each fixture has `closedLabel: "Committed"`, `addedText: "Added"` and `removedText: "Removed"`.
-- The story `Single` builds the case `single`.
+- The story `Single` builds the case `single`, and the story `Commit` builds the case `commit`.
 
 The InlineDiff components in the slot:
 

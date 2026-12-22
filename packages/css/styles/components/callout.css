@@ -21,6 +21,10 @@
     margin-block: 0;
   }
 
+  .ui-callout > p {
+    overflow-wrap: anywhere;
+  }
+
   .ui-callout > p:first-child {
     display: flex;
     gap: var(--ui-space-3);
@@ -39,7 +43,6 @@
 
   .ui-callout > p:first-child > span {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
   }
 
   @media print {

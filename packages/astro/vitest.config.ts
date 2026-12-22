@@ -19,7 +19,7 @@ export default defineConfig({
         ...astroVite,
         test: {
           name: 'unit',
-          include: ['{src,visual}/**/*.test.ts'],
+          include: ['{.storybook,src,visual}/**/*.test.ts'],
           environment: 'node',
         },
       },

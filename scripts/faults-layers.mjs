@@ -22,6 +22,11 @@ const VITEST = {
   css: { folder: 'packages/css' },
   render: { folder: ASTRO, args: ['--project', 'unit'] },
   story: { folder: ASTRO, args: ['--project', 'stories-light'], env: { A11Y_MODE: 'light' } },
+  measure: {
+    folder: ASTRO,
+    args: ['--config', 'measure/vitest.config.ts'],
+    before: ['run', 'build-storybook'],
+  },
 };
 export const LAYERS = [...Object.keys(VITEST), 'page', 'image'];
 
@@ -72,7 +77,11 @@ export function countNode(output) {
   return { total: read('tests'), failed: read('fail') };
 }
 
-async function vitest(work, { folder, args = [], env }, filters) {
+async function vitest(work, { folder, args = [], env, before }, filters) {
+  if (before !== undefined) {
+    const built = await run('pnpm', before, join(work, folder));
+    if (built.status !== 0) return { total: 0, failed: 0, output: built.output };
+  }
   const report = join(work, 'faults-report.json');
   rmSync(report, { force: true });
   const reporter = ['--reporter=json', `--outputFile=${report}`];

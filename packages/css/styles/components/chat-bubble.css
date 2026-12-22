@@ -1,0 +1,66 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-chat-bubble {
+    display: flex;
+    justify-content: flex-end;
+    inline-size: 100%;
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-body-size);
+    font-weight: var(--ui-type-body-weight);
+    line-height: var(--ui-type-body-line-height);
+    letter-spacing: var(--ui-type-body-letter-spacing);
+  }
+
+  .ui-chat-bubble > [data-part='bubble'] {
+    position: relative;
+    min-inline-size: 0;
+    max-inline-size: 80%;
+    padding: var(--ui-space-2) var(--ui-space-4);
+    border-radius: var(--ui-radius-large);
+    corner-shape: squircle;
+    background: var(--ui-color-surface);
+    overflow-wrap: anywhere;
+  }
+
+  .ui-chat-bubble > [data-part='bubble'] > p {
+    margin: 0;
+    white-space: pre-line;
+  }
+
+  .ui-chat-bubble > [data-part='bubble'] > p + p {
+    margin-block-start: var(--ui-space-3);
+  }
+
+  .ui-chat-bubble[data-new] > [data-part='bubble'] {
+    animation: ui-chat-bubble-enter var(--ui-duration-enter) var(--ui-easing-enter) backwards;
+  }
+
+  @keyframes ui-chat-bubble-enter {
+    from {
+      opacity: 0;
+      transform: translateY(var(--ui-distance-enter));
+    }
+  }
+
+  [data-mode='print'] .ui-chat-bubble > [data-part='bubble'] {
+    padding: calc(var(--ui-space-2) - var(--ui-border-width))
+      calc(var(--ui-space-4) - var(--ui-border-width));
+    border: var(--ui-border-width) solid var(--ui-color-line);
+  }
+
+  @media print, (forced-colors: active) {
+    .ui-chat-bubble > [data-part='bubble'] {
+      padding: calc(var(--ui-space-2) - var(--ui-border-width))
+        calc(var(--ui-space-4) - var(--ui-border-width));
+      border: var(--ui-border-width) solid var(--ui-color-line);
+    }
+  }
+
+  @media print, (prefers-reduced-motion: reduce) {
+    .ui-chat-bubble[data-new] > [data-part='bubble'] {
+      animation: none;
+    }
+  }
+}

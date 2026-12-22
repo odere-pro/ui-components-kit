@@ -3,7 +3,11 @@ const title = '.ui-progress-log summary[data-state="working"] > [data-part="titl
 const cards = '.ui-change-preview, .ui-review-panel, .ui-task-card';
 const pressed = '.ui-button[aria-pressed="true"]';
 const current = '.ui-review-panel > ul > li > .ui-button[aria-current="true"]';
+const currentLink = '.ui-link[aria-current="page"], .ui-link[aria-current="location"]';
 const bar = '.ui-progress-bar > progress';
+const message = '.ui-chat-bubble > [data-part="bubble"]';
+const newMessage = '.ui-chat-bubble[data-new] > [data-part="bubble"]';
+const checkBox = '.ui-checkbox > input';
 const dottedBar = '.ui-progress-bar[data-variant="dotted"] > progress';
 
 const hidden = [
@@ -24,6 +28,11 @@ export const rows = {
     [cards, 'border-top-width', '1px'],
     [cards, 'border-top-style', 'solid'],
     [cards, 'padding-left', '20px'],
+    [message, 'border-top-width', '1px'],
+    [message, 'border-top-style', 'solid'],
+    [message, 'padding-left', '12px'],
+    [message, 'padding-top', '4px'],
+    [newMessage, 'animation-name', 'none', 'bare'],
     ['.ui-frame', 'display', 'block'],
     ['.ui-frame', 'min-height', '0px'],
     ['.ui-frame > main', 'padding-left', '0px'],
@@ -50,6 +59,7 @@ export const rows = {
     [band, 'background-image', 'none'],
     [`${band}:not(summary *)`, 'color', 'CanvasText'],
     [`[data-sample]${band}`, '-webkit-text-fill-color', 'CanvasText'],
+    [currentLink, 'border-image-source', 'linear-gradient(LinkText 0px, LinkText 0px)', 'focus'],
     ['.ui-badge > span', 'background-color', 'CanvasText'],
     ['.ui-bar-chart [data-part="bar"]:not([data-marked])', 'fill', 'CanvasText'],
     ['.ui-bar-chart [data-part="bar"][data-marked]', 'fill', 'Highlight'],
@@ -62,6 +72,12 @@ export const rows = {
     [pressed, 'background-color', 'Highlight'],
     [pressed, 'color', 'HighlightText'],
     [`${pressed} > svg`, 'color', 'HighlightText'],
+    [message, 'border-top-width', '1px'],
+    [message, 'border-top-style', 'solid'],
+    [message, 'padding-left', '12px'],
+    [message, 'padding-top', '4px'],
+    [checkBox, 'appearance', 'auto'],
+    [`${checkBox}:checked + svg`, 'visibility', 'hidden'],
     ['.ui-legend [data-key]:not([data-key="target"])', 'outline-style', 'solid'],
     ['.ui-legend [data-key]:not([data-key="target"])', 'outline-color', 'CanvasText'],
     ['.ui-legend [data-key="target"]', 'border-top-color', 'CanvasText'],
@@ -81,6 +97,8 @@ export const rows = {
     ['[data-probe]', 'animation-name', 'none'],
     ['.ui-link', 'transition-property', 'none', 'bare'],
     ['.ui-button', 'transition-property', 'none', 'bare'],
+    [checkBox, 'transition-property', 'none', 'bare'],
+    [newMessage, 'animation-name', 'none', 'bare'],
     ['.ui-progress-log summary', 'transition-property', 'none', 'bare'],
     ['.ui-work-summary', 'transition-property', 'none', 'bare'],
     [band, 'animation-name', 'none', 'bare'],

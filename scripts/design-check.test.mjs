@@ -34,7 +34,7 @@ test('DC-1 the rules come from docs/design: spacing, radius, type, colour and mo
   assert.deepEqual([...rules.spacing.keys()], [3, 5, 8, 13, 21, 34, 55, 89, 144]);
   assert.deepEqual(
     [...rules.radii].sort((a, b) => a - b),
-    [0, 5, 8, 13, 21],
+    [0, 3, 5, 8, 13, 21],
   );
   assert.equal(rules.border, 1);
   assert.equal(rules.ring, 2);

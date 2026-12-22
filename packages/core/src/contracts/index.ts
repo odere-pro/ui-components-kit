@@ -22,6 +22,9 @@ export * from './VisuallyHidden.types.ts';
 export * from './components/BarChart.ts';
 export * from './components/BulletChart.ts';
 export * from './components/Callout.ts';
+export * from './components/ChatBubble.ts';
+export * from './components/Checkbox.ts';
+export * from './components/Field.ts';
 export * from './components/Legend.ts';
 export * from './components/Markdown.ts';
 export * from './components/StatTiles.ts';
@@ -35,6 +38,9 @@ import { plainComponents } from './plain-components.ts';
 import { barChart } from './components/BarChart.ts';
 import { bulletChart } from './components/BulletChart.ts';
 import { callout } from './components/Callout.ts';
+import { chatBubble } from './components/ChatBubble.ts';
+import { checkbox } from './components/Checkbox.ts';
+import { field } from './components/Field.ts';
 import { legend } from './components/Legend.ts';
 import { markdown } from './components/Markdown.ts';
 import { statTiles } from './components/StatTiles.ts';
@@ -48,6 +54,9 @@ export const components = [
   barChart,
   bulletChart,
   callout,
+  chatBubble,
+  checkbox,
+  field,
   legend,
   markdown,
   statTiles,

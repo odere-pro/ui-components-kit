@@ -6,7 +6,7 @@ CMDS_dev := install hooks ci-lint storybook
 DEFAULT_dev := install
 
 TITLE_test := Run the package checks
-CMDS_test := affected gates scripts lint speed coverage faults visual visual-update visual-changed guide
+CMDS_test := affected gates scripts lint speed coverage faults measure visual visual-update visual-changed guide
 DEFAULT_test := affected
 
 TITLE_redline := Run the red lines

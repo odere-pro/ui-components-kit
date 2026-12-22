@@ -35,7 +35,9 @@ Bottom line: an agent always has a label and one of 4 states in words. Its work 
 
 - Text that an agent wrote is muted ink, under a `ProvenanceBadge`.
 - A `ProvenanceBadge` has a 1 px edge in the line colour, no fill and corners of 5 px. It is 23 px high, with 7 px from its edge to the content. The icon sits 5 px from the text, and all its text is muted.
-- The user can see at a glance which words are the user's own.
+- Only the words of the user have a ground: the card ground, at the end side of the chat. So the user can see at a glance which words are the user's own.
+- A message of the user takes 80% of the chat column or less. L-3 of [layout.md](layout.md) gives its padding and its corners.
+- 2 messages of the same writer are 8 px apart. When the writer changes, the space is 21 px.
 
 ## Agent aura (A-4)
 

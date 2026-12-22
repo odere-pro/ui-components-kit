@@ -251,3 +251,17 @@ Classic is the second theme of the library. It changes the colour roles of this 
 - Classic is an exception to one line of C-7: series 1 has the colour of the working state, and series 4 is near the hue of waiting for input. The label of the Legend names each series.
 - A classic card is a fill with no edge, as in the default theme (K-6).
 - An app loads the default theme, then `classic.css` outside any cascade layer: [design-system.md](../design-system.md) tells how.
+
+## Scrim (C-10)
+
+The scrim is the flat layer between the page and an open dialog. It is black at a share of its full strength. It has no blur (S-3).
+
+| Mode | Share of black | Colour |
+|---|---|---|
+| Light | 34% | `#000000` |
+| Dark | 55% | `#000000` |
+| Print | 34% | `#000000`. No dialog prints |
+
+- Both themes use the same shares.
+- The scrim has no contrast need, because it holds no text and no control.
+- Open: the owner chooses the 2 shares on a review board (Q-4 of `specs/Dialog.md`). Until then, the library uses the values of this table.

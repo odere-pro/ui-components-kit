@@ -10,7 +10,7 @@ Copy the template below. Replace each field in angle brackets.
 
 ````markdown
 Fault: <what the user sees when it breaks>
-Layer: <core, tokens, css, render, story, page or image>, because <why no cheaper layer sees it>
+Layer: <core, tokens, css, render, story, measure, page or image>, because <why no cheaper layer sees it>
 Test: <file> > <name of the test>
 Expected value from: <spec, rule or token>
 

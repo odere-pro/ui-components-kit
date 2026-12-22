@@ -8,9 +8,10 @@ export const workParts = (prefix: 'screen' | 'phone', mode: 'dark' | 'light', gu
     { id: id('chat'), drawnBy: 'page' as const, part: 'Chat', guide: chat },
     {
       id: id('chat-bubble'),
-      drawnBy: 'missing' as const,
-      part: 'Chat bubble',
+      drawnBy: 'component' as const,
+      part: 'ChatBubble',
       guide: `${chat} > div:nth-child(1) > div:nth-child(1)`,
+      story: `[data-specimen="${id('chat-bubble')}"] > [data-part="bubble"]`,
     },
     {
       id: id('provenance'),

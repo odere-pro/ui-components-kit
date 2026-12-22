@@ -21,11 +21,11 @@ const inCards = inEachMode((mode, card) => {
   const field = (number: number) => `${fields} > div > div:nth-child(${String(number)})`;
   return [
     drawn(`kicker-fields-${mode}`, 'Kicker', `${fields} > p`),
-    missing(`text-field-${mode}`, 'text field', field(1)),
-    missing(`invalid-field-${mode}`, 'invalid text field', field(2)),
-    missing(`select-${mode}`, 'select', field(3)),
-    missing(`check-box-on-${mode}`, 'check box, on', `${field(4)} > span:nth-child(1)`),
-    missing(`check-box-off-${mode}`, 'check box, off', `${field(4)} > span:nth-child(2)`),
+    drawn(`text-field-${mode}`, 'Field', field(1)),
+    drawn(`invalid-field-${mode}`, 'Field', field(2)),
+    drawn(`select-${mode}`, 'Field', field(3)),
+    drawn(`check-box-on-${mode}`, 'Checkbox', `${field(4)} > span:nth-child(1)`),
+    drawn(`check-box-off-${mode}`, 'Checkbox', `${field(4)} > span:nth-child(2)`),
     drawn(`kicker-menu-${mode}`, 'Kicker', `${menus} > p`),
     { ...missing(`menu-${mode}`, 'menu', `${menus} > div:nth-child(2)`), outside: SHADOW },
     { ...missing(`toast-${mode}`, 'toast', `${menus} > div:nth-child(3)`), outside: SHADOW },

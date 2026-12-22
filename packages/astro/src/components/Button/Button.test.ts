@@ -95,6 +95,20 @@ describe('W21-4 Button renders a native button from its props', () => {
     expect(inner).toBe(`${icon}${content}`);
   });
 
+  it('hides the label of an icon alone from the eye only, after the icon', async () => {
+    const icon = '<svg aria-hidden="true" width="16" height="16"></svg>';
+    const { html, tag } = await render(button.fixtures.iconAlone, icon);
+    expect(tag).toMatch(/data-icon-alone(="")?[\s>]/);
+    expect(html).toContain(`${icon}<span class="ui-visually-hidden">Send</span></button>`);
+    expect((await render(button.fixtures.default)).tag).not.toContain('data-icon-alone');
+  });
+
+  it('shows the label of an icon alone when the slot has no icon, so no Button is empty', async () => {
+    const { html, tag } = await render(button.fixtures.iconAlone);
+    expect(tag).not.toContain('data-icon-alone');
+    expect(html).toMatch(/>Send<\/button>/);
+  });
+
   it('refuses the seal look on a chip and with a pressed value', async () => {
     await expect(render({ label: 'North', variant: 'chip', seal: true })).rejects.toThrow(
       /only a plain Button takes the seal look/,
@@ -111,10 +125,12 @@ describe('W21-4 Button renders a native button from its props', () => {
 
 describe('W21-4 the stories come from the core fixtures', () => {
   it('has one story for each fixture, with the fixture as its args', () => {
-    const named = stories as unknown as Record<string, { args?: unknown }>;
+    const named = stories as unknown as Record<string, { args?: { slots?: unknown } }>;
     for (const [name, fixture] of Object.entries(button.fixtures)) {
       const story = named[name.charAt(0).toUpperCase() + name.slice(1)];
-      expect(story?.args, name).toEqual(fixture);
+      const { slots, ...args } = story?.args ?? {};
+      expect(args, name).toEqual(fixture);
+      expect(slots !== undefined, name).toBe(name === 'iconAlone');
     }
   });
 });

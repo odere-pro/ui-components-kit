@@ -67,7 +67,7 @@ export type Contract<S extends Shape = Shape> = {
   readonly group: ContractGroup;
   readonly props: S;
   readonly fixtures: Fixtures<Infer<S>>;
-  readonly iconAlone?: readonly (keyof S & string)[];
+  readonly iconLabels?: readonly (keyof S & string)[];
 };
 
 export type PropsOf<C> = C extends Contract<infer S> ? Infer<S> : never;
@@ -77,7 +77,7 @@ export const defineContract = <const S extends Shape>(contract: {
   group: ContractGroup;
   props: S;
   fixtures: Fixtures<Infer<S>>;
-  iconAlone?: readonly (keyof S & string)[];
+  iconLabels?: readonly (keyof S & string)[];
 }): Contract<S> => contract;
 
 const typeOf = (value: unknown): string => {

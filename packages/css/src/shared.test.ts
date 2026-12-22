@@ -48,10 +48,15 @@ test('L-2 a component file alone gives the card, the diff lines and the hidden t
       );
 });
 
+const ownCopies: Record<string, string[]> = {
+  'background: var(--ui-color-surface)': ['chat-bubble'],
+  'clip-path: inset(50%)': ['visually-hidden'],
+};
+
 test('L-2 the card, the diff lines and the hidden text have 1 copy at most', () => {
   for (const declaration of Object.keys(users)) {
     const own = names.filter((name) => componentText(name).includes(declaration));
-    assert.deepEqual(own, declaration.startsWith('clip-path') ? ['visually-hidden'] : []);
+    assert.deepEqual(own, ownCopies[declaration] ?? []);
   }
 });
 

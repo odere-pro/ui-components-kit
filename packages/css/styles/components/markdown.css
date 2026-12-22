@@ -112,7 +112,8 @@
     block-size: var(--ui-type-body-size);
     margin: 0;
     border: var(--ui-border-width) solid var(--ui-color-subtle);
-    border-radius: var(--ui-radius-small);
+    border-radius: var(--ui-space-1);
+    corner-shape: squircle;
   }
 
   .ui-markdown [data-task='done'] > span[aria-hidden] {

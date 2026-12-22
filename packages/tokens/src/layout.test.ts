@@ -5,8 +5,14 @@ import { group, read, resolve, section, tableRows } from './testing/rules.js';
 const layout = read('docs/design/layout.md');
 const px = (value: string): string => `${value}px`;
 
+test('T-2c the check box, the first row of L-5, takes its radius from the spacing scale', () => {
+  const [checkBox] = tableRows(layout, '## Corners (L-5)');
+  assert.deepEqual(checkBox, ['3', 'Check box']);
+  assert.equal(resolve('space.1').$value, px(checkBox[0]));
+});
+
 test('T-2c each radius token is the radius of its L-5 row', () => {
-  const rows = tableRows(layout, '## Corners (L-5)');
+  const [, ...rows] = tableRows(layout, '## Corners (L-5)');
   const names = ['small', 'control', 'large', 'dialog'];
   assert.equal(rows.length, names.length);
   assert.deepEqual(group('radius').sort(), names.map((n) => `radius.${n}`).sort());

@@ -157,11 +157,17 @@
   margin-block-start: var(--ui-space-4);
 }
 
-.anatomy-space {
+.anatomy-between {
   block-size: var(--ui-space-4);
+  padding-inline-end: var(--ui-space-2);
+  background: var(--anatomy-gap);
+  font-size: var(--ui-type-small-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ui-space-4);
+  text-align: end;
 }
 
-.anatomy-space[data-size='table'] {
+.anatomy-space {
   block-size: var(--ui-space-6);
 }
 
@@ -211,4 +217,33 @@
 .anatomy-number {
   inset-block-start: var(--ui-space-2);
   inset-inline-start: calc(var(--ui-space-3) + var(--ui-border-width));
+}
+
+.anatomy-field {
+  --anatomy-inset: calc(var(--ui-space-3) - var(--ui-border-width))
+    calc(var(--ui-space-4) - var(--ui-border-width));
+  --anatomy-radius: var(--ui-radius-control);
+  --anatomy-control: calc(var(--ui-type-label-line-height) + var(--ui-space-3));
+
+  position: relative;
+}
+
+.anatomy-field > .anatomy-padding {
+  inset-block: var(--anatomy-control) auto;
+  block-size: var(--ui-height-control);
+  border-color: transparent;
+}
+
+.anatomy-field > .anatomy-band {
+  inset-inline: 0;
+}
+
+.anatomy-field > .anatomy-band[data-at='label'] {
+  inset-block-start: var(--ui-type-label-line-height);
+  block-size: var(--ui-space-3);
+}
+
+.anatomy-field > .anatomy-band[data-at='help'] {
+  inset-block-start: calc(var(--anatomy-control) + var(--ui-height-control));
+  block-size: var(--ui-space-2);
 }

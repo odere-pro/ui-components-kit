@@ -23,6 +23,7 @@ Bottom line: this table is the contract for the other packages. A test checks th
 | `color.line` | Dividers. Decoration only |
 | `color.seal` | The one accent: a fill, the focus ring or one mark. Not for text |
 | `color.on-seal` | Text on a seal fill |
+| `color.scrim` | The flat layer between the page and an open dialog. C-10 |
 | `color.track` | The dots of the track of a dotted ProgressBar |
 | `color.agent.working` | The colour of the state working |
 | `color.agent.working-wash` | The wash of the state working |
@@ -52,6 +53,8 @@ Bottom line: this table is the contract for the other packages. A test checks th
 | `width.measure` | 672 px. The largest width of a line of body text. L-2, T-2 |
 | `focus.width` | 2 px. The outline of the focus ring. L-4 |
 | `focus.offset` | 2 px. The offset of the focus ring. L-4 |
+| `shadow.soft` | 8 px down, 21 px blur, 12% black. Menu, toast. L-4 |
+| `shadow.dialog` | 13 px down, 34 px blur, 16% black. Dialog. L-4 |
 | `duration.hover` | 150 ms. The hover fade. M-3 |
 | `duration.enter` | 200 ms. New content. M-3 |
 | `duration.menu` | 450 ms. Menus and popovers. M-3 |

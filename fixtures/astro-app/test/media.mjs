@@ -82,10 +82,11 @@ export const addMediaTools = (page) =>
       probe.remove();
       return color;
     };
-    const check = ([selector, property, wanted]) => {
-      const value = /^(?:Canvas|Highlight)/.test(wanted) ? systemColour(wanted) : wanted;
+    const check = ([selector, property, wanted, state]) => {
+      const value = wanted.replace(/\b(?:Canvas|Highlight|LinkText)\w*/g, systemColour);
       const elements = [...document.querySelectorAll(selector)];
       const found = elements.map((element) => {
+        if (state === 'focus') element.focus();
         for (const move of element.getAnimations())
           if (move instanceof CSSTransition) move.finish();
         return getComputedStyle(element).getPropertyValue(property).trim();

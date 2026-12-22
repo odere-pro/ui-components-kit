@@ -59,6 +59,7 @@ const places = async ({ canvasElement }: Play) => {
 export default {
   title: 'Layouts/Frame/Cases',
   component: Frame,
+  parameters: { layout: 'fullscreen' },
   tags: ['visual-none'],
 };
 

@@ -36,7 +36,7 @@ Bottom line: the CopyButton is a quiet button over the code block of its slot, a
 | icon | The `copy` icon before the label. After a good copy, the `checkmark` icon. After a failed copy, the `error_circle` icon (M-2, Q-2). The icon has `aria-hidden="true"` |
 | label | The visible text of the button: the text of `label`, of `done`, or of `errorLabel`, a colon, one space and `error` |
 | description | A VisuallyHidden component after the label and one space, with the text of `description`. Only when `description` is not empty |
-| live region | A `span` element with `aria-live="polite"` that the CopyButton writes. It holds a VisuallyHidden component with the result text |
+| live region | A `span` element with `aria-live="polite"` that the CopyButton writes. It holds a VisuallyHidden component with the result text. It takes no room, so the CopyButton ends at the edge of the code block |
 | focus ring | The ring of the button on `:focus-visible` |
 
 ## Props
@@ -127,7 +127,9 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 |---|---|---|
 | `wideCode` | As `default` | A `pre` element with the text `node scripts/spec-check.mjs specs/Badge.md specs/Button.md specs/CopyButton.md specs/Kicker.md specs/Lead.md specs/Link.md`: one line wider than the code block. The code block wraps the line (Q-3), and the button covers no code (Q-1) |
 | `writeRefused` | As `default` | A `pre` element with the text `make check`. The test makes the write fail, so the label shows "Error: Select the text" |
-| `noCode` | As `default` | A `p` element with the text `make check`, and no `pre`. The behaviour does not bind, so the button stays hidden (Q-9) |
+| `noCode` | As `default` | A `p` element with the text `make check`, and no `pre`. The behaviour does not bind, so the button stays hidden (Q-9). The content of the slot stays at the start |
+| `copied` | As `default` | A `pre` element with the text `make check`. The test presses the button, so the label shows "Copied" |
+| `longCopied` | As `long` | A `pre` element with the text `make check`. The test presses the button, so the label shows "The command is ready to paste" |
 
 - `default` and `long` keep the fixture names of the import source, so a story has the same id in each library.
 - The text of `error` says what to do next (K-5). Each fixture sets `errorLabel` to "Error".

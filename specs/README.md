@@ -97,7 +97,7 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [PageTitle](PageTitle.md) | component | 4, draft |
 | [Dialog](Dialog.md) | component | 4, draft |
 | [LineChart](LineChart.md) | component | 4, draft |
-| [Field](Field.md) | component | 4, draft |
+| [Field](Field.md) | component | 4 |
 | [EmptyState](EmptyState.md) | component | 4, draft |
 | [Menu](Menu.md) | component | 4, draft |
 | [AppNav](AppNav.md) | component | 4, draft |
@@ -106,8 +106,8 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [Card](Card.md) | component | 4, draft |
 | [ErrorNote](ErrorNote.md) | component | 4, draft |
 | [AgentLine](AgentLine.md) | component | 4, draft |
-| [ChatBubble](ChatBubble.md) | component | 4, draft |
-| [Checkbox](Checkbox.md) | component | 4, draft |
+| [ChatBubble](ChatBubble.md) | component | 4 |
+| [Checkbox](Checkbox.md) | component | 4 |
 
 ## Renamed fixtures
 

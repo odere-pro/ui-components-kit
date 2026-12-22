@@ -18,6 +18,7 @@
   .ui-progress-bar > label {
     grid-column: 1 / -1;
     color: var(--ui-color-muted);
+    overflow-wrap: anywhere;
   }
 
   .ui-progress-bar > progress {
@@ -71,14 +72,6 @@
     inline-size: round(down, 100%, calc(var(--ui-space-3) / 2));
     block-size: var(--ui-space-3);
     margin-block-start: var(--ui-space-3);
-  }
-
-  .ui-progress-bar[data-variant='dotted']:dir(rtl) > progress::-webkit-progress-value {
-    background-position: right;
-  }
-
-  .ui-progress-bar[data-variant='dotted']:dir(rtl) > progress::-moz-progress-bar {
-    background-position: right;
   }
 
   @media (forced-colors: none) {

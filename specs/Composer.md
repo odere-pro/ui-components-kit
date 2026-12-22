@@ -126,7 +126,7 @@ The component style reads only `--ui-*` variables.
 
 | ID | Question | Options |
 |---|---|---|
-| Q-1 | The send button, the attach button, the button of the top bar of the [AppNav](AppNav.md) and a trigger of a [Menu](Menu.md) show an icon alone. The [Button](Button.md) always shows its label. M-1 asks for a text label for a screen reader | A: the Button gets the prop `iconAlone`: the label is visually hidden, and the control is 34 by 34 px. B: a new component for a button with an icon alone. Recommended: A. The core contract of the ModeSwitch already uses the name. Do this before the 3 components |
+| Q-1 | The send button, the attach button, the button of the top bar of the [AppNav](AppNav.md) and a trigger of a [Menu](Menu.md) show an icon alone. The [Button](Button.md) always shows its label. M-1 asks for a text label for a screen reader | A: the Button gets the prop `iconAlone`: the label is visually hidden, and the control is 34 by 34 px. B: a new component for a button with an icon alone. Answered A, 2026-12-22 ("Accept recommended"): the Button has the prop `iconAlone` |
 | Q-2 | The guide draws the send button in the seal. The owner said on 2026-12-22 that it is a quiet button (K-1). No rule says it | A: quiet, and S-1 or A-5 gives the rule. B: the seal when the page has no other seal button. Recommended: A |
 | Q-3 | No rule says how the user stops the agent | A: Stop takes the place of Send while the agent works and the field is empty. B: Stop is a second button next to Send. C: no stop button here. Recommended: B, because a control that changes its action under the pointer causes errors |
 | Q-4 | No rule gives the height of a long message | A: the field grows to 5 lines, then it scrolls. B: it grows with no end. Recommended: A |
@@ -142,5 +142,4 @@ The component style reads only `--ui-*` variables.
 | Composer | component | The field where the user writes to an agent, with a button to send |
 | working text | anatomy | The line that says what the agent does now, with one pass of a light band |
 | send, stop, attach | anatomy | The 3 buttons of a Composer |
-| iconAlone | variant | The look of a Button that shows only its icon. A screen reader reads its label |
 | composer | behaviour | The logic that sends the text of a Composer and grows its field |

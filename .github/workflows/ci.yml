@@ -41,7 +41,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [lint, typecheck, test, pack-check]
+        task: [lint, typecheck, test, pack-check, measure]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -57,7 +57,7 @@ jobs:
           path: .turbo/cache
           key: turbo-${{ matrix.task }}-${{ runner.os }}-${{ github.sha }}
           restore-keys: turbo-${{ matrix.task }}-${{ runner.os }}-
-      - if: matrix.task == 'test'
+      - if: matrix.task == 'test' || matrix.task == 'measure'
         run: pnpm --filter @odere-pro/astro exec playwright install --with-deps chromium
       - run: make test affected TASKS=${{ matrix.task }}
       - if: matrix.task == 'lint'

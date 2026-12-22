@@ -1,5 +1,5 @@
 ---
-description: "The spec of the Button: a native button that never submits a form, with the variants plain and chip, the props seal and large, an icon slot, a slot for rich label content and an optional pressed state."
+description: "The spec of the Button: a native button that never submits a form, with the variants plain and chip, the props seal, large and iconAlone, an icon slot, a slot for rich label content and an optional pressed state."
 tags: [spec, component]
 timestamp: 2026-12-21T14:00:00Z
 ---
@@ -15,6 +15,7 @@ Bottom line: a Button is a native button with a text label that runs one task on
 - The prop `seal` turns on the seal look (K-1). One seal button for each page does the most important action. An open dialog has one more seal button for its main action (C-3). Every other Button is quiet (K-1).
 - Only a `plain` Button takes `seal`, and a seal Button takes no `pressed` value (Q-11, Q-13). The core contract refuses the other cases, and a Button with an empty label.
 - The prop `large` makes the large control of K-1 and L-3.
+- The prop `iconAlone` shows only the icon of the slot. The label is visually hidden and stays the accessible name (M-1, K-1). If the slot has no icon, the Button shows its label, so no Button is empty.
 - When `pressed` has a value, the Button is a toggle. It writes `aria-pressed="true"` or `aria-pressed="false"`.
 - When `pressed` has no value, the Button writes no `aria-pressed` attribute. Then it is not a toggle.
 - A Button that is turned on has an ink fill, as the checked box of K-4 (K-1). This is true for a chip and for a `plain` toggle (Q-12). The label on the ink fill is `color.page` (Q-9). Hover does not change the ink fill (Q-10). In print, the seal and the ink fill keep their colours, so the turned-on state shows on paper (C-8).
@@ -50,6 +51,7 @@ Bottom line: a Button is a native button with a text label that runs one task on
 | `variant` | `plain` or `chip` | `plain` | The named look of the Button. Both variants stay as they are (K-1) |
 | `seal` | `boolean` | `false` | Turns on the seal look of K-1. With `false`, a Button is a quiet button (K-1). Only on a `plain` Button, and never with `pressed` (Q-11, Q-13) |
 | `large` | `boolean` | `false` | The large control of K-1 and L-3: 55 px high (Q-4) |
+| `iconAlone` | `boolean` | `false` | Shows only the icon of the slot, in a square control of 34 by 34 px, or 55 by 55 px with `large`. The label is only for a screen reader (K-1, M-1) |
 | `pressed` | `boolean` | No value | Sets `aria-pressed`. Use it only for a toggle |
 | `value` | `string` | No value | Sets `data-value`, for a behaviour that reads the value |
 | `disabled` | `boolean` | No value | Sets the native `disabled` attribute (Q-3) |
@@ -70,7 +72,7 @@ Bottom line: a Button is a native button with a text label that runs one task on
 |---|---|---|
 | hover | The pointer is on the Button | Seal button: 106% brightness. Quiet button: ink at 11% (K-2). The fill fades in 150 ms (K-2, M-3) |
 | focus-visible | The Button has the keyboard focus | A 2 px ring in the focus colour, 2 px outside the edge. The layout does not move (K-2, L-4) |
-| pressed | `pressed` is `true`: the user has turned on the toggle | An ink fill, as the checked box of K-4 (K-1), with the label in `color.page` (Q-9). The same for a `chip` and a `plain` toggle (Q-12). Hover and hold do not change it (Q-10) |
+| pressed | `pressed` is `true`: the user has turned on the toggle | An ink fill, as the checked box of K-4 (K-1), with the label in `color.page` (Q-9). The same for a `chip` and a `plain` toggle (Q-12). Hover and hold do not change it (Q-10). In forced colours, the fill and the text have the system colours of a selected text, the edge is `ButtonBorder` and the focus ring is `CanvasText` |
 | disabled | `disabled` is `true` | 40% opacity, no pointer (K-2) |
 
 - K-2 also gives a look while the user holds the Button down. Seal button: 94% brightness. Quiet button: ink at 15%.
@@ -117,7 +119,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | DS-3 | The style uses only the variables of the section "Tokens". The brightness of K-2 and the 40% opacity are raw values in the style, as the owner chose (Q-6) |
 | DS-4 | The spec uses the terms Button, `plain`, `chip`, `pressed`, `current`, `hidden`, label, focus ring, CopyButton, FilterBar and `filters`. 1 term is missing: see "Proposed terms" |
 | DS-5 | On `:focus-visible`, a 2 px outline in `color.focus` with an offset of 2 px (L-4, K-2). Do not remove the outline with no ring in its place |
-| DS-6 | The target size is 34 px high, or 55 px with `large` (L-3). The width is the label plus 13 px on each side, or 21 px with `large`. This meets the 24 by 24 px of WCAG 2.2 criterion 2.5.8. A Button with the native `disabled` attribute keeps the same size, but the user cannot activate it |
+| DS-6 | The target size is 34 px high, or 55 px with `large` (L-3). With `iconAlone` the width is the same as the height. Without it, the width is the label plus 13 px on each side, or 21 px with `large`. This meets the 24 by 24 px of WCAG 2.2 criterion 2.5.8. A Button with the native `disabled` attribute keeps the same size, but the user cannot activate it |
 | DS-7 | Reduced motion stops the 150 ms fade of the fill (M-5). The Button has no other motion, because it never shrinks (K-2) |
 
 ## Fixtures
@@ -129,6 +131,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `seal` | `label: "Save"`, `seal: true` | The seal button of K-1 |
 | `large` | `label: "Save"`, `large: true` | The large control: 55 px |
 | `largeSeal` | `label: "Save"`, `large: true`, `seal: true` | A large seal button |
+| `iconAlone` | `label: "Send"`, `iconAlone: true` | The Button with its icon alone. The story fills the icon slot |
 | `chip` | `label: "North"`, `variant: "chip"`, `pressed: false`, `value: "north"` | A toggle that is not pressed: `aria-pressed="false"` |
 | `pressed` | `label: "South"`, `variant: "chip"`, `pressed: true`, `value: "south"` | A toggle that is pressed: `aria-pressed="true"` and the ink fill |
 | `plainPressed` | `label: "Pin"`, `pressed: true` | A `plain` toggle that is pressed: the ink fill (Q-12) |
@@ -140,6 +143,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 - The fixture names are the names of the core contract. The fixture `pressed` uses the term `pressed`.
 - The stories add the icon slot to the fixtures `default` and `large`.
+- The stories `SealIconAlone` and `LargeIconAlone` show the icon alone on a seal Button and on a large Button.
 - The story `LabelContent` fills the slot `labelContent` and checks the accessible name. A Button with no `labelContent` shows the text of `label`.
 - The tests check the 3 values of `pressed` in each library: `default` writes no `aria-pressed`, `chip` writes `aria-pressed="false"` and `pressed` writes `aria-pressed="true"`.
 - The tests check `describedBy`: `described` writes `aria-describedby="change-1"`, `default` writes no `aria-describedby`, and an empty `describedBy` is a problem.
@@ -164,6 +168,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Q-11 | No rule says which look wins when the seal prop is on and `pressed` is `true` | A: a seal button is never a toggle, so the seal prop and `pressed` do not go together. B: the ink fill of K-1 wins while `pressed` is `true`. Answered A, 2026-12-22: a seal Button is never a toggle |
 | Q-12 | K-1 gives the ink fill to a chip that is turned on. `pressed` is also allowed on a `plain` Button, and no rule gives its turned-on look | A: the ink fill of K-1, as a chip. B: `pressed` only on a `chip`. Answered A, 2026-12-22: the ink fill, as a chip |
 | Q-13 | K-1 gives the seal look to the most important action of a page. No rule says if a `chip` can take it | A: the seal prop only on a `plain` Button. B: a `chip` can also take it. Answered A, 2026-12-22: the seal prop only on a `plain` Button |
+| Q-14 | M-1 asks for a text label with an icon alone. The Button always showed its label | See [Composer](Composer.md) Q-1. Answered A, 2026-12-22 ("Accept recommended"): the prop `iconAlone` |
 
 ## Proposed terms
 

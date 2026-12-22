@@ -20,6 +20,9 @@
     "test": {
       "dependsOn": ["^build"]
     },
+    "measure": {
+      "dependsOn": ["build-storybook"]
+    },
     "visual": {
       "dependsOn": ["^build"],
       "passThroughEnv": ["DOCKER_*"]

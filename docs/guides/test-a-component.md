@@ -10,7 +10,7 @@ Bottom line: put each test in the cheapest layer that can see the fault. Then pu
 
 ## The layers
 
-The layers go from the cheapest to the most expensive. [Record 0020](../adr/0020-test-layers-and-known-faults.md) tells why there are 7.
+The layers go from the cheapest to the most expensive. [Record 0020](../adr/0020-test-layers-and-known-faults.md) tells why there are layers, and [record 0022](../adr/0022-measure-each-story.md) adds the layer measure.
 
 | Layer | Where | What it sees | What it cannot see |
 |---|---|---|---|
@@ -19,6 +19,7 @@ The layers go from the cheapest to the most expensive. [Record 0020](../adr/0020
 | css | `packages/css/src/*.test.ts` | The text of a shared rule and a print rule | The result of the rule on the screen |
 | render | `packages/astro/src/components/<Name>/<Name>.test.ts` | The HTML of a component: roles, names, ids, states, text | Size, colour, focus |
 | story | `<Name>.stories.ts` with a `play` test | The computed style, the layout, the focus and axe, in light and dark | A real pointer, the script of the component, 2 components on a page |
+| measure | `packages/astro/measure/` | In each story of the static Storybook: cut text, low contrast, a page that scrolls sideways, a hidden text in forced colours, a state that stays from the story before | If the look is the correct one |
 | page | `fixtures/astro-app/test/` | The packed components on a built page: scripts, a real pointer, a finger, page changes, print, forced colours | Small shifts of the look |
 | image | `packages/astro/visual/baselines/` | Each change of the look of a story | A fault that is in the baseline too |
 
@@ -35,6 +36,8 @@ The layers go from the cheapest to the most expensive. [Record 0020](../adr/0020
 | 2 or more components that work together | page, in `patterns.test.mjs`, on a page of `src/pages/pattern/` |
 | The `<script>` of a component | page, in `scripts.mjs` |
 | Print, forced colours or reduced motion | page, in `media-rows.mjs` |
+| A text that forced colours hide, or a long word that leaves its box | measure, in `settings.test.ts` |
+| A story that looks different after another story | measure, in `walk.test.ts` |
 | The look as a whole | image |
 
 ## Steps
@@ -68,6 +71,7 @@ The layers go from the cheapest to the most expensive. [Record 0020](../adr/0020
 | core, tokens, css | `pnpm --filter @odere-pro/<package> exec vitest run <part of the file name>` |
 | render | `pnpm --filter @odere-pro/astro exec vitest run --project unit <Name>` |
 | story | `A11Y_MODE=light pnpm --filter @odere-pro/astro exec vitest run --project stories-light components/<Name>/` |
+| measure | `make test measure` |
 | page | `make pkg fixture`, and `make pkg fixture-webkit` for the engine of Safari |
 | image | `make test visual`. It needs Docker |
 | known faults | `make test faults`, or `make test faults FAULTS=<id or layer>` |
