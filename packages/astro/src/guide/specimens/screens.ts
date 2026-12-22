@@ -12,6 +12,8 @@ const appParts = (mode: 'dark' | 'light', guide: string) => {
   const main = `${guide} > div:nth-child(2)`;
   const title = `${main} > div:nth-child(1)`;
   const words = `${title} > div:nth-child(2)`;
+  const titleStory = `[data-specimen="${id('title')}"]`;
+  const nav = `[data-specimen="screen-${mode}"] .ui-app-nav`;
   const table = `${main} > div:nth-child(3)`;
   return [
     { id: `screen-${mode}`, drawnBy: 'page' as const, part: 'Frame', guide },
@@ -25,21 +27,24 @@ const appParts = (mode: 'dark' | 'light', guide: string) => {
     {
       id: id('nav-title'),
       drawnBy: 'component' as const,
-      part: 'Kicker',
+      part: 'AppNav',
       guide: `${side} > div > p`,
+      story: `${nav} > [data-part="app-name"]`,
     },
     ...destinations.map((name, index) => ({
       id: id(`nav-${name}`),
-      drawnBy: 'missing' as const,
-      part: 'Navigation row',
+      drawnBy: 'component' as const,
+      part: 'AppNav',
       guide: `${side} > span:nth-child(${String(index + 2)})`,
+      story: `${nav} li:nth-child(${String(index + 1)}) > a`,
     })),
-    { id: id('title'), drawnBy: 'page' as const, part: 'Page title over the mesh', guide: title },
+    { id: id('title'), drawnBy: 'component' as const, part: 'PageTitle', guide: title },
     {
       id: id('mesh'),
-      drawnBy: 'missing' as const,
-      part: 'Page mesh',
+      drawnBy: 'component' as const,
+      part: 'PageTitle',
       guide: `${title} > div:nth-child(1)`,
+      story: `${titleStory} > [data-part="mesh"]`,
     },
     {
       id: id('kicker'),
@@ -47,12 +52,19 @@ const appParts = (mode: 'dark' | 'light', guide: string) => {
       part: 'Kicker',
       guide: `${words} > p:nth-child(1)`,
     },
-    { id: id('display'), drawnBy: 'token' as const, part: 'Display type', guide: `${words} > h3` },
+    {
+      id: id('display'),
+      drawnBy: 'component' as const,
+      part: 'PageTitle',
+      guide: `${words} > h3`,
+      story: `${titleStory} > h1`,
+    },
     {
       id: id('lead'),
       drawnBy: 'component' as const,
       part: 'Lead',
       guide: `${words} > p:nth-child(3)`,
+      story: `${titleStory} > .ui-lead`,
     },
     {
       id: id('new-run'),
@@ -116,8 +128,8 @@ const appParts = (mode: 'dark' | 'light', guide: string) => {
     })),
     {
       id: id('error-note'),
-      drawnBy: 'missing' as const,
-      part: 'Error note',
+      drawnBy: 'component' as const,
+      part: 'ErrorNote',
       guide: `${main} > div:nth-child(4)`,
     },
     {
@@ -125,6 +137,7 @@ const appParts = (mode: 'dark' | 'light', guide: string) => {
       drawnBy: 'component' as const,
       part: 'Button',
       guide: `${main} > div:nth-child(4) .bsec`,
+      story: `[data-specimen="${id('error-note')}"] button`,
     },
     ...workParts('screen', mode, `${main} > div:nth-child(5)`),
   ];

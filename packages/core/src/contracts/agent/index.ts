@@ -1,5 +1,6 @@
 export * from './states.ts';
 export * from './AgentLabel.ts';
+export * from './AgentLine.ts';
 export * from './AgentState.ts';
 export * from './ChangePreview.ts';
 export * from './ProgressLog.ts';
@@ -11,6 +12,7 @@ export * from './ProvenanceBadge.ts';
 export * from './ToolCallCard.ts';
 
 import { agentLabel } from './AgentLabel.ts';
+import { agentLine } from './AgentLine.ts';
 import { agentStateContract } from './AgentState.ts';
 import { changePreview } from './ChangePreview.ts';
 import { progressLog } from './ProgressLog.ts';
@@ -23,6 +25,7 @@ import { toolCallCard } from './ToolCallCard.ts';
 
 export const agentParts = [
   agentLabel,
+  agentLine,
   agentStateContract,
   changePreview,
   progressLog,

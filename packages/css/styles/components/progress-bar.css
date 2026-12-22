@@ -3,7 +3,7 @@
 @layer components {
   .ui-progress-bar {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(min(100%, var(--ui-space-8)), 1fr) auto;
     align-items: center;
     gap: 0 var(--ui-space-3);
     font-family: var(--ui-font-sans);
@@ -49,6 +49,7 @@
   .ui-progress-bar > [data-ui-progress-text] {
     color: var(--ui-color-text);
     font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
   }
 
   .ui-progress-bar > p {

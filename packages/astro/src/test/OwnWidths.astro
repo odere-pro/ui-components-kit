@@ -1,0 +1,18 @@
+---
+import AgentState from '../components/AgentState/AgentState.astro';
+import Badge from '../components/Badge/Badge.astro';
+import Card from '../components/Card/Card.astro';
+import Dialog from '../components/Dialog/Dialog.astro';
+import ProvenanceBadge from '../components/ProvenanceBadge/ProvenanceBadge.astro';
+---
+
+<Card title="Move the docs">
+  <Badge label="Pass" tone="pass" />
+  <AgentState state="waiting-for-input" label="waiting for input" />
+  <ProvenanceBadge label="Written by" agent="agent-2" />
+</Card>
+<Dialog id="own-widths" title="Move the docs?" confirmLabel="Move" cancelLabel="Cancel">
+  <Badge label="Pass" tone="pass" />
+  <AgentState state="waiting-for-input" label="waiting for input" />
+  <ProvenanceBadge label="Written by" agent="agent-2" />
+</Dialog>

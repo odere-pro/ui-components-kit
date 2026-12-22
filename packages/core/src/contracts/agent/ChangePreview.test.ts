@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { fits } from '../schema.ts';
-import { changePreview, changePreviewEvents, changePreviewProblems } from './ChangePreview.ts';
+import {
+  changePreview,
+  changePreviewEvents,
+  changePreviewProblems,
+  changePreviewState,
+} from './ChangePreview.ts';
 
 const base = changePreview.fixtures.default;
 
@@ -79,5 +84,31 @@ describe('CP-FILE the file name is optional (CP-Q7)', () => {
     expect(fits(changePreview.props, rest)).toEqual([]);
     expect(changePreviewProblems(rest as typeof base)).toEqual([]);
     expect(changePreviewProblems({ ...base, file: '' })).toEqual(['file: the text is empty']);
+  });
+});
+
+describe('CP-AGENT the state of the agent follows the decision (AgentLine Q-4 B)', () => {
+  it('waits for input until the user decides, and is done after each decision', () => {
+    expect(changePreviewState(undefined)).toBe('waiting-for-input');
+    expect(changePreviewState('accepted')).toBe('done');
+    expect(changePreviewState('rejected')).toBe('done');
+  });
+
+  it('takes a change with no agent line and refuses each empty text of the line', () => {
+    const rest: Partial<typeof base> = { ...base };
+    delete rest.agentLine;
+    expect(fits(changePreview.props, rest)).toEqual([]);
+    expect(changePreviewProblems(rest as typeof base)).toEqual([]);
+    const agentLine = {
+      label: '',
+      stateLabels: { 'waiting-for-input': ' ', done: '' },
+      time: '',
+    };
+    expect(changePreviewProblems({ ...base, agentLine })).toEqual([
+      'agentLine.label: the text is empty',
+      'agentLine.time: the text is empty',
+      'agentLine.stateLabels.waiting-for-input: the text is empty',
+      'agentLine.stateLabels.done: the text is empty',
+    ]);
   });
 });

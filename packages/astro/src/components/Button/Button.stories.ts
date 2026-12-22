@@ -212,6 +212,16 @@ export const Disabled = {
   },
 };
 
+export const LongWord = {
+  args: { label: 'Donaudampfschifffahrtselektrizitätenhauptbetriebswerk' },
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '320px';
+    await expect(box(canvasElement).getBoundingClientRect().width).toBeLessThanOrEqual(320);
+    await expect(box(canvasElement).scrollWidth).toBeLessThanOrEqual(320);
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
+  },
+};
+
 export const Long = {
   args: fixtures.long,
   play: async ({ canvasElement }: Play) => {

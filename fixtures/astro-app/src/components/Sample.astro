@@ -1,18 +1,25 @@
 ---
 import { copy16 } from '@odere-pro/icons';
 import AgentLabel from '@odere-pro/astro/AgentLabel.astro';
+import AgentLine from '@odere-pro/astro/AgentLine.astro';
 import AgentState from '@odere-pro/astro/AgentState.astro';
+import AppNav from '@odere-pro/astro/AppNav.astro';
 import Badge from '@odere-pro/astro/Badge.astro';
 import BarChart from '@odere-pro/astro/BarChart.astro';
 import BulletChart from '@odere-pro/astro/BulletChart.astro';
 import Button from '@odere-pro/astro/Button.astro';
 import Callout from '@odere-pro/astro/Callout.astro';
+import Card from '@odere-pro/astro/Card.astro';
 import ChangePreview from '@odere-pro/astro/ChangePreview.astro';
 import ChatBubble from '@odere-pro/astro/ChatBubble.astro';
 import Checkbox from '@odere-pro/astro/Checkbox.astro';
+import Composer from '@odere-pro/astro/Composer.astro';
 import CopyButton from '@odere-pro/astro/CopyButton.astro';
 import DataTable from '@odere-pro/astro/DataTable.astro';
+import Dialog from '@odere-pro/astro/Dialog.astro';
 import DocLayout from '@odere-pro/astro/DocLayout.astro';
+import EmptyState from '@odere-pro/astro/EmptyState.astro';
+import ErrorNote from '@odere-pro/astro/ErrorNote.astro';
 import Field from '@odere-pro/astro/Field.astro';
 import Figure from '@odere-pro/astro/Figure.astro';
 import FilterBar from '@odere-pro/astro/FilterBar.astro';
@@ -21,9 +28,12 @@ import InlineDiff from '@odere-pro/astro/InlineDiff.astro';
 import Kicker from '@odere-pro/astro/Kicker.astro';
 import Lead from '@odere-pro/astro/Lead.astro';
 import Legend from '@odere-pro/astro/Legend.astro';
+import LineChart from '@odere-pro/astro/LineChart.astro';
 import Link from '@odere-pro/astro/Link.astro';
 import Markdown from '@odere-pro/astro/Markdown.astro';
+import Menu from '@odere-pro/astro/Menu.astro';
 import ModeSwitch from '@odere-pro/astro/ModeSwitch.astro';
+import PageTitle from '@odere-pro/astro/PageTitle.astro';
 import Part from '@odere-pro/astro/Part.astro';
 import PartNav from '@odere-pro/astro/PartNav.astro';
 import ProgressBar from '@odere-pro/astro/ProgressBar.astro';
@@ -34,6 +44,7 @@ import Section from '@odere-pro/astro/Section.astro';
 import StatTiles from '@odere-pro/astro/StatTiles.astro';
 import Table from '@odere-pro/astro/Table.astro';
 import TaskCard from '@odere-pro/astro/TaskCard.astro';
+import Toast from '@odere-pro/astro/Toast.astro';
 import Toc from '@odere-pro/astro/Toc.astro';
 import ToolCallCard from '@odere-pro/astro/ToolCallCard.astro';
 import VisuallyHidden from '@odere-pro/astro/VisuallyHidden.astro';
@@ -46,18 +57,25 @@ interface Props {
 
 const parts = {
   AgentLabel,
+  AgentLine,
   AgentState,
+  AppNav,
   Badge,
   BarChart,
   BulletChart,
   Button,
   Callout,
+  Card,
   ChangePreview,
   ChatBubble,
   Checkbox,
+  Composer,
   CopyButton,
   DataTable,
+  Dialog,
   DocLayout,
+  EmptyState,
+  ErrorNote,
   Field,
   Figure,
   FilterBar,
@@ -66,9 +84,12 @@ const parts = {
   Kicker,
   Lead,
   Legend,
+  LineChart,
   Link,
   Markdown,
+  Menu,
   ModeSwitch,
+  PageTitle,
   Part,
   PartNav,
   ProgressBar,
@@ -79,6 +100,7 @@ const parts = {
   StatTiles,
   Table,
   TaskCard,
+  Toast,
   Toc,
   ToolCallCard,
   VisuallyHidden,
@@ -92,4 +114,8 @@ const content = slots[name] ?? '<p>Text.</p>';
 const shown = { ...values, 'data-sample': name };
 ---
 
-<Component {...shown}><Fragment set:html={content} /></Component>
+<Component {...shown}
+  ><Fragment set:html={content} />{name === 'Card' && (
+    <Button slot="actions" label="Open" />
+  )}</Component
+>

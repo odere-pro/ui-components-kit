@@ -27,8 +27,8 @@ Bottom line: a Checkbox is a native check box with a visible label at its end si
 | Part | Element | `data-part` | Definition |
 |---|---|---|---|
 | root | `label` | `root` | The row, and the target |
-| box | `input` with `type="checkbox"` | `box` | The native control |
-| check | An icon with `aria-hidden="true"` | None | The icon `checkmark` at 16 px on the ink fill (M-2). It sits after the box in the markup and over it on the page |
+| control | `input` with `type="checkbox"` | `control` | The native control |
+| check | An icon with `aria-hidden="true"` | None | The icon `checkmark` at 16 px on the ink fill (M-2). It sits after the control in the markup and over it on the page |
 | label | `span` | `label` | The visible text, from the prop `label` |
 
 - A long label wraps. The box stays at the first line.

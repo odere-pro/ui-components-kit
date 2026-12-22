@@ -8,22 +8,24 @@ export const screenPhone = (mode: 'dark' | 'light') => {
   const sessions = `[data-specimen="${id('sessions')}"]`;
   const title = `${phone} > div:nth-child(1) > div:nth-child(2)`;
   const words = `${title} > div:nth-child(2)`;
+  const titleStory = `[data-specimen="${id('title')}"]`;
   const rows = `${phone} > div:nth-child(3)`;
   return [
     { id: `phone-${mode}`, drawnBy: 'page' as const, part: 'Frame', guide: phone },
     {
       id: id('top-bar'),
       drawnBy: 'component' as const,
-      part: 'Frame',
+      part: 'AppNav',
       guide: `${phone} > div:nth-child(1) > div:nth-child(1)`,
       story: `[data-specimen="phone-${mode}"] aside[data-slot="left"]`,
     },
-    { id: id('title'), drawnBy: 'page' as const, part: 'Page title over the mesh', guide: title },
+    { id: id('title'), drawnBy: 'component' as const, part: 'PageTitle', guide: title },
     {
       id: id('mesh'),
-      drawnBy: 'missing' as const,
-      part: 'Page mesh',
+      drawnBy: 'component' as const,
+      part: 'PageTitle',
       guide: `${title} > div:nth-child(1)`,
+      story: `${titleStory} > [data-part="mesh"]`,
     },
     {
       id: id('kicker'),
@@ -33,15 +35,17 @@ export const screenPhone = (mode: 'dark' | 'light') => {
     },
     {
       id: id('display'),
-      drawnBy: 'token' as const,
-      part: 'Display type',
+      drawnBy: 'component' as const,
+      part: 'PageTitle',
       guide: `${words} > p:nth-child(2)`,
+      story: `${titleStory} > h1`,
     },
     {
       id: id('lead'),
       drawnBy: 'component' as const,
       part: 'Lead',
       guide: `${words} > p:nth-child(3)`,
+      story: `${titleStory} > .ui-lead`,
     },
     {
       id: id('new-run'),
@@ -78,8 +82,8 @@ export const screenPhone = (mode: 'dark' | 'light') => {
     })),
     {
       id: id('error-note'),
-      drawnBy: 'missing' as const,
-      part: 'Error note',
+      drawnBy: 'component' as const,
+      part: 'ErrorNote',
       guide: `${phone} > div:nth-child(4)`,
     },
     {
@@ -87,6 +91,7 @@ export const screenPhone = (mode: 'dark' | 'light') => {
       drawnBy: 'component' as const,
       part: 'Button',
       guide: `${phone} > div:nth-child(4) .bsec`,
+      story: `[data-specimen="${id('error-note')}"] button`,
     },
     ...workParts('phone', mode, `${phone} > div:nth-child(5)`),
   ];

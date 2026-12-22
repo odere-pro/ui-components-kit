@@ -44,8 +44,10 @@ The story tests need Chromium: `pnpm --filter @odere-pro/astro exec playwright i
 - `src/test/baseline.ts` gives the baseline of the first line of a text, to check that 2 texts sit on 1 line.
 - `computed.ts` of the test kit reads a token and a computed style in a story. `src/test/StoryIcon.astro` puts an icon in a slot: the slot sanitiser of Storybook drops a plain SVG string.
 - `colour.ts` of the test kit reads a token colour in the mode of an element, puts a colour with alpha on its ground, and computes its contrast. `printOn` sets the print mode on a story, because the story modes are light and dark. A chart story uses it to check each mark (3:1) and each text (4.5:1).
-- `src/test/StoryText.astro` puts paragraphs in the slot of a layout. `layout.ts` of the test kit gives the story text, the gap between 2 boxes and the reflow check at a width. `src/test/SectionPair.astro` renders 2 Sections, with a prefix for their ids and a level. `src/test/PartPair.astro` renders 2 Parts for the cases of the Part spec. `src/test/FramedPart.astro` puts a Part in a Frame, `src/test/StatTilesFramed.astro` puts StatTiles in a Frame, and `src/test/DocParts.astro` gives a Part of level 2 with 2 Sections of level 3, and `src/test/DocWithParts.astro` puts it in a DocLayout for the render test. `src/test/StoryList.astro` puts a list in a side slot of the Frame, and `src/test/StoryBar.astro` puts 2 texts in its top bar. `src/test/FramedLeads.astro` puts Leads in a Frame. `src/test/StatTilesCounts.astro` renders one StatTiles for each count of tiles, so 1 image shows the rows of each count.
+- `src/test/AppNavFramed.astro` puts an AppNav in the left slot of a Frame, with or without a control in its slot `end`. A story outside a Frame shows only the look of the side column.
+- `src/test/StoryText.astro` puts paragraphs in the slot of a layout. `layout.ts` of the test kit gives the story text, the gap between 2 boxes and the reflow check at a width. `src/test/SectionPair.astro` renders 2 Sections, with a prefix for their ids and a level. `src/test/PartPair.astro` renders 2 Parts for the cases of the Part spec. `src/test/FramedPart.astro` puts a Part in a Frame, `src/test/StatTilesFramed.astro` puts StatTiles in a Frame, and `src/test/DocParts.astro` gives a Part of level 2 with 2 Sections of level 3, and `src/test/DocWithParts.astro` puts it in a DocLayout for the render test. `src/test/StoryList.astro` puts a list in a side slot of the Frame, and `src/test/StoryBar.astro` puts 2 texts in its top bar. `src/test/StoryBarList.astro` puts a button with an open list in the top bar. `src/test/AppScreen.astro` puts a PageTitle in the slot `header` of a Frame. `src/test/FramedLeads.astro` puts Leads in a Frame. `src/test/StatTilesCounts.astro` renders one StatTiles for each count of tiles, so 1 image shows the rows of each count.
 - The script of a component also runs in a story, at a time that the story does not control. `stopComponentScripts()` of `src/test/component-scripts.ts` stops its bind. The CopyButton and the ModeSwitch stories call it first, then bind with a fake writer or a fake mode root. So the result does not depend on who binds first.
+- A story of a Dialog, a Menu or a Toast ends with the part open, so the baseline shows it. It gives the canvas a height, because the baseline is an image of the `body`. `src/test/DialogWithField.astro` puts 2 fields in a Dialog, and `src/test/MenuPlaces.astro` puts a Menu at 3 edges of the page.
 - A story proves the behaviour, not the `<script>`. `fixtures/astro-app/` proves the script, and the real print, forced colours and reduced motion settings.
 - A play check waits for a cause: 1 frame (`nextFrame`) or the end of a transition (`settled`), never for a time.
 - A play check of a layout sets the width of the story root (`canvasElement`). The Frame is a size container, so its columns follow that width and not the 414 px viewport of the test browser.
@@ -68,11 +70,14 @@ The story projects wait for a warm-up render, so that the first story of a file 
 
 | Path | Role |
 |---|---|
-| `package.json` | Exports `.` (the package entry) and `./*.astro` (`src/components/*/*.astro`). `files` ships the `.astro` files of the components, `src/markdown/` and `src/page-binds.ts` |
+| `package.json` | Exports `.` (the package entry) and `./*.astro` (`src/components/*/*.astro`). `files` ships the `.astro` files of the components, `src/diff/`, `src/markdown/` and `src/page-binds.ts` |
+| `src/icon-named.ts` | `iconNamed`: the icon of `@odere-pro/icons` for a name of the vocabulary, such as `share_ios`, at 16 px or 20 px. `missingIcons` names each entry with no such icon. The Menu and the AppNav use them. A helper file of a component must be in `files` of `package.json`, or an app cannot build |
 | `src/page-binds.ts`, `src/page-binds.test.ts` | `bindOnPages`: binds a behaviour on each page. See [Pages with the ClientRouter](#pages-with-the-clientrouter) |
 | `src/markdown/Blocks.astro`, `src/markdown/Inlines.astro` | Draw the tree of `@odere-pro/markdown` for the Markdown component. Each calls itself for the nodes inside a node. They are not components of the library, so they are not in `src/components/`. Keep a tag and its content on 1 line where white space would show |
+| `src/diff/DiffCode.astro` | The code of a diff line of the ChangePreview and the InlineDiff, with a swatch before each colour value (A-6). It is not a component of the library. The colour goes to the attribute `fill`, never to `style` |
 | `src/markdown/draw.ts` | The type of the prop `components`, the name of a table and the check of `text` and `tree` |
 | `src/test/MarkdownFile.astro`, `src/test/markdown/` | The stories `Components/Markdown/Files`: 3 sample files, the table of what the parser found (`found.ts`) and the page. The link check reads the samples too |
+| `src/test/swatches.ts` | The story checks of the swatch: its size, its edge, the line height, the copied text and the wrap |
 | `src/test/component-scripts.ts` | Stops the binds of the component scripts in a story |
 | `tsconfig.json` | The type check of each source file. No output |
 | `tsconfig.build.json` | The build of `src/index.ts` to `dist` |
@@ -84,6 +89,7 @@ The story projects wait for a warm-up render, so that the first story of a file 
 | `src/guide/` | The pages of the design guide, made from the components of the package, and the list of its specimens. The package does not ship it. [src/guide/AGENTS.md](src/guide/AGENTS.md) tells how |
 | `src/index.ts`, `src/index.test.ts` | The package entry and its test. It gives `rootAttributes` of core, for a page that writes its own component. The fixture check needs 1 export in each entry. A page imports each component from its own path |
 | `src/components/root-attributes.test.ts` | Renders each fixture of each component with the attributes of a page. It finds the components by their files, so a new one cannot miss it |
+| `src/components/anatomy.test.ts` | Renders each component whose spec has a `data-part` column in its anatomy table. Each name of the column must be in the HTML, and `root` must be on the root element |
 | `src/components/same-build.test.ts` | Renders each component 2 times, and compares the HTML. Each id must have the form of `partId`, so a random id fails |
 | `src/env.d.ts` | The types of Astro files for `tsc` |
 | `src/components/<Name>/` | One component or one layout (Section, Part, Frame, DocLayout): `<Name>.astro`, `<Name>.stories.ts`, `<Name>.test.ts`. A page imports a layout as `@odere-pro/astro/<Name>.astro`, as a component |
@@ -104,7 +110,8 @@ Each batch copies this pattern. Button is the reference: `src/components/Button/
 8. A component with a behaviour renders its part with `hidden` and a `<script>` that binds the core behaviour with `bindOnPages`. The behaviour removes `hidden` and binds each root once, so a story can stop the script and bind with a fake writer or a fake mode root. Add a check of the script to `fixtures/astro-app/test/scripts.mjs`.
 9. A story that needs other markup, such as the table of a FilterBar, uses a frame component in `src/test/`, for example `FilterBarTable.astro`. The package does not ship `src/test/`.
 10. Exception: the Toc and the PartNav render no `hidden`. Their `<script>` gives `scrollspy.bindPageScrollspy(window)` to `bindOnPages`, which binds the page once, also with many Tocs on it. The ProgressBar does the same, but only when the page has a bar with a `detailTemplate`. Without the script, each Link still works.
-11. Add the export to the fixture app only if it is part of the contract of the package.
+11. Exception: the Dialog renders no `hidden`, because a closed `dialog` does not show. Its script shows the controls that open it. The Toast has only its 2 buttons with `hidden`: the region with `role="status"` must be on the page from the start.
+12. Add the export to the fixture app only if it is part of the contract of the package.
 
 A page with a ModeSwitch puts `<script is:inline set:html={mode.prePaint} />` in its `head`, so the stored mode is set before the first paint.
 
@@ -127,8 +134,8 @@ Prettier formats the `.astro` files, and `astroCompressHTML` in `.prettierrc.jso
 
 ## Agent parts
 
-- A part with a behaviour of core renders the first markup only. Its `<script>` binds the behaviour, and each story binds it in its `play` (JS-1). The `InlineDiff` binds `diffDecisions`, the `ChangePreview` binds `previewDecisions`, the `ReviewPanel` binds `reviewFlow` and the `TaskCard` binds `taskReview`, and `packages/core/AGENTS.md` gives its data attributes.
-- A part whose buttons need `aria-describedby`, `aria-current` or `hidden` uses the Button with the prop `describedBy` (BT-5), `current` or `hidden` (BT-6). The `InlineDiff`, the `ChangePreview`, the `ReviewPanel` and the `TaskCard` do so. The prop `value` holds the action or the file name, and the behaviour of core reads it as `data-value`.
+- A part with a behaviour of core renders the first markup only. Its `<script>` binds the behaviour, and each story binds it in its `play` (JS-1). The `InlineDiff` binds `diffDecisions`, the `ChangePreview` binds `previewDecisions`, the `ReviewPanel` binds `reviewFlow` the `TaskCard` binds `taskReview`, the `EmptyState` binds `emptyStart` and the `ErrorNote` binds `errorRetry`, and `packages/core/AGENTS.md` gives its data attributes.
+- A part whose buttons need `aria-describedby`, `aria-current` or `hidden` uses the Button with the prop `describedBy` (BT-5), `current` or `hidden` (BT-6). The `InlineDiff`, the `ChangePreview`, the `ReviewPanel`, the `TaskCard`, the `EmptyState` and the `ErrorNote` do so. The prop `value` holds the action or the file name, and the behaviour of core reads it as `data-value`.
 - A Button whose label has more than one text style, such as a file button of the `ReviewPanel`, fills the slot `labelContent`. Its `label` holds the same words as plain text. The story checks the accessible name, which comes from the slot. No test reads `label`, so change the 2 together.
 - A part with a slot that holds another part, such as the `ReviewPanel` with an `InlineDiff`, reads only its own children with `:scope >` selectors. The parts in the slot use the same data attributes.
 

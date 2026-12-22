@@ -56,6 +56,6 @@ test('W23-1 the measure token is the largest line of body text of L-2', () => {
   const rule = section(layout, '## Grid (L-2)');
   const measure = /A line of body text has (\d+) px or less/.exec(rule);
   assert.ok(measure, 'L-2 gives no measure');
-  assert.deepEqual(group('width'), ['width.measure']);
+  assert.deepEqual(group('width'), ['width.measure', 'width.dialog']);
   assert.equal(resolve('width.measure').$value, px(measure[1]));
 });

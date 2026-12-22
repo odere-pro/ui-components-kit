@@ -1,15 +1,16 @@
 ---
 import './screens.css';
 import { arrowDownload16, add16, textBulletListLtr16 } from '@odere-pro/icons';
+import AppNav from '../../components/AppNav/AppNav.astro';
 import Button from '../../components/Button/Button.astro';
 import DataTable from '../../components/DataTable/DataTable.astro';
+import ErrorNote from '../../components/ErrorNote/ErrorNote.astro';
 import Frame from '../../components/Frame/Frame.astro';
 import Kicker from '../../components/Kicker/Kicker.astro';
-import Lead from '../../components/Lead/Lead.astro';
+import PageTitle from '../../components/PageTitle/PageTitle.astro';
 import StatTiles from '../../components/StatTiles/StatTiles.astro';
-import Missing from '../Missing.astro';
 import ScreensChat from './ScreensChat.astro';
-import { leadText, sessions, sessionStates, tiles } from './screens-data.ts';
+import { appPages, leadText, note, sessions, sessionStates, tiles } from './screens-data.ts';
 
 interface Props {
   mode: 'dark' | 'light';
@@ -17,27 +18,23 @@ interface Props {
 
 const { mode } = Astro.props;
 const id = (name: string) => `screen-${name}-${mode}`;
-const destinations = 'tasks runs agents docs settings'.split(' ');
 ---
 
 <div class="guide-screen" data-mode={mode} data-specimen={`screen-${mode}`}>
   <Frame leftLabel="Design library">
-    <Fragment slot="left">
-      <div class="guide-screen-place">
-        <Kicker text="Design library" data-specimen={id('nav-title')} />
-      </div>
-      {destinations.map((name) => (
-        <Missing part={`navigation row, ${name}`} specimen={id(`nav-${name}`)} />
-      ))}
-    </Fragment>
+    <AppNav
+      slot="left"
+      label="Pages"
+      appName="Design library"
+      menuLabel="List of pages"
+      items={appPages}
+    />
+    <PageTitle slot="header" title="Agent runs" lead={leadText} data-specimen={id('title')} />
     <div class="guide-screen-content">
-      <div class="guide-screen-title" data-specimen={id('title')}>
-        <div class="guide-screen-mesh" data-specimen={id('mesh')}><Missing part="page mesh" /></div>
+      <div class="guide-screen-start">
         <Kicker text="Runs · 21 Dec" data-specimen={id('kicker')} />
-        <h3 class="guide-screen-display" data-specimen={id('display')}>Agent runs</h3>
-        <Lead text={leadText} onMesh data-specimen={id('lead')} />
         <div class="guide-screen-actions">
-          <Button label="New run" seal data-specimen={id('new-run')}
+          <Button label="New run" data-specimen={id('new-run')}
             ><Fragment set:html={add16}
           /></Button>
           <Button label="Export" data-specimen={id('export')}
@@ -56,12 +53,9 @@ const destinations = 'tasks runs agents docs settings'.split(' ');
           captionHidden
         />
       </div>
-      <div class="guide-screen-note" data-specimen={id('error-note')}>
-        <Missing part="error note" />
-        <Button label="Open the log" data-specimen={id('open-log')}
-          ><Fragment set:html={textBulletListLtr16}
-        /></Button>
-      </div>
+      <ErrorNote {...note} data-specimen={id('error-note')}>
+        <Fragment slot="buttonIcon" set:html={textBulletListLtr16} />
+      </ErrorNote>
       <ScreensChat prefix="screen" mode={mode} />
     </div>
   </Frame>

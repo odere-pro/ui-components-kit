@@ -41,6 +41,7 @@ Bottom line: a Button is a native button with a text label that runs one task on
 - With the slot `labelContent`, the accessible name comes from the content, and the Button does not write `label` in the markup. `label` is then the plain text of the same name: the same words, in the same order. It stays required, so each Button has its name as one text in the code.
 - A visually hidden word of the content is a word of the name. A sign with `aria-hidden="true"` is not. The story of the part that fills the slot checks the accessible name.
 - A label that does not fit wraps to the next line. 34 px is the least height (Q-7).
+- The text of `label` is in a `span` with `data-part="label"`. A Button is never wider than its place, and a word that is wider than the Button breaks. In a row that does not wrap, a normal word does not break.
 - The box of the Button has a fill and a 1 px border inside its size. A filled Button has a transparent border (L-4).
 
 ## Props
@@ -144,6 +145,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 - The fixture names are the names of the core contract. The fixture `pressed` uses the term `pressed`.
 - The stories add the icon slot to the fixtures `default` and `large`.
 - The stories `SealIconAlone` and `LargeIconAlone` show the icon alone on a seal Button and on a large Button.
+- The story `LongWord` shows 1 word of 53 letters at 320 px: the word breaks and the page does not scroll to the side.
 - The story `LabelContent` fills the slot `labelContent` and checks the accessible name. A Button with no `labelContent` shows the text of `label`.
 - The tests check the 3 values of `pressed` in each library: `default` writes no `aria-pressed`, `chip` writes `aria-pressed="false"` and `pressed` writes `aria-pressed="true"`.
 - The tests check `describedBy`: `described` writes `aria-describedby="change-1"`, `default` writes no `aria-describedby`, and an empty `describedBy` is a problem.

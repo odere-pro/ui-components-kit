@@ -17,18 +17,18 @@ const files = (name, label, path, bytes, options = {}) => ({
 
 const budgets = [
   code('tokens', 200),
-  files('tokens', 'default theme', 'packages/tokens/dist/tokens.css', 1400),
+  files('tokens', 'default theme', 'packages/tokens/dist/tokens.css', 1500),
   files('tokens', 'classic theme', 'packages/tokens/dist/classic.css', 1550),
   code('css', 200),
   files('css', 'theme styles', 'packages/css/styles/{*,theme/*}.css', 1350),
-  files('css', 'component styles', 'packages/css/styles/{components,shared}/*.css', 19000),
+  files('css', 'component styles', 'packages/css/styles/{components,shared}/*.css', 26700),
   files('css', 'fonts', 'packages/css/fonts/**/*.woff2', 110000, { brotli: false }),
-  code('core', 17500),
+  code('core', 25000),
   code('icons', 13000),
   code('icons', 400, '{ copy16 }', '1 icon'),
   code('markdown', 27500),
   code('astro', 250),
-  files('astro', 'components', 'packages/astro/src/components/*/*.astro', 20500),
+  files('astro', 'components', 'packages/astro/src/components/*/*.astro', 27600),
   files('astro', 'Markdown drawing', 'packages/astro/src/markdown/*.{astro,ts}', 2500),
 ];
 

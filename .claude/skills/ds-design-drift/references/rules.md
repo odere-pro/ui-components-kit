@@ -49,6 +49,7 @@ Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break 
 | A-3 | AI text | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | A-4 | Agent aura | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | A-5 | The look of each part | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
+| A-6 | The swatch of a colour value | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | M-1 | Icons | [icons-and-motion.md](../../../../docs/design/icons-and-motion.md) | manual |
 | M-2 | The 65 icon names | [icons-and-motion.md](../../../../docs/design/icons-and-motion.md) | manual |
 | M-3 | Motion | [icons-and-motion.md](../../../../docs/design/icons-and-motion.md) | auto: motion times and curves |
@@ -104,6 +105,7 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 | Role | Size (px) | Line height (px) | Weight | Letter spacing | Use |
 |---|---|---|---|---|---|
 | Display | 110 | 110 | 300 | -0.04em | The title of an app screen. See "Page title or H1" |
+| Title | 42 | 42 | 300 | -0.04em | The title of an app screen on a phone (S-5) |
 | H1 | 68 | 78 | 500 | -0.02em | The title of a document, a guide or a settings page |
 | H2 | 42 | 48 | 500 | -0.02em | |
 | H3 | 26 | 30 | 500 | -0.015em | |
@@ -119,7 +121,7 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 - From 16 px up, the steps are golden. Each size is about 1.618 times the size before it.
 - 13 px is the one step that is not golden: 16 ÷ 13 = 1.23.
 - No size sits between 2 steps.
-- The line height of text of 16 px or less is the size × 1.618. A heading uses about 1.15 × the size. 4 roles are exceptions: Code has 26 px, so code lines up with body text. Display has 110 px and Figure has 42 px, the same as their sizes. Lead has 42 px, its size × 1.618 like body text.
+- The line height of text of 16 px or less is the size × 1.618. A heading uses about 1.15 × the size. 5 roles are exceptions: Code has 26 px, so code lines up with body text. Display has 110 px, Title has 42 px and Figure has 42 px, the same as their sizes. Lead has 42 px, its size × 1.618 like body text.
 - The library has 4 heading levels. H5 and H6 use the H4 style.
 - All headings use one weight and one case. No heading uses capitals.
 - Strong text has weight 500 in each component.
@@ -130,7 +132,7 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 ## T-3: Page title or H1
 
 - An app screen has one Display title, over the mesh of [screens.md](../../../../docs/design/screens.md). The lead under it is 26 px in weight 300.
-- On a phone, the Display title is 42 px in weight 300.
+- On a phone, the title of an app screen takes the Title role.
 - A document, a guide or a settings page has no mesh. Its title is H1, and its headings go down from there.
 
 ## L-1: Spacing
@@ -146,10 +148,10 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 | `space.5` | 21 | The padding of a card, the gap of a dialog, the column gutter |
 | `space.6` | 34 | The padding of a dialog, the height of a control |
 | `space.7` | 55 | Between groups, the page margin, the height of a large control |
-| `space.8` | 89 | Between sections |
-| `space.9` | 144 | Above the page title |
+| `space.8` | 89 | Between sections, above and below the page title |
+| `space.9` | 144 | The least width of a tile of `StatTiles` |
 
-- On a page, a label sits 8 px above its heading, and a heading sits 21 px above its text. In a card or a dialog, K-6 and K-8 of [components.md](../../../../docs/design/components.md) give the space.
+- On a page, a label sits 8 px above its heading, and a heading sits 21 px above its text. S-1 and S-5 of [screens.md](../../../../docs/design/screens.md) give the space under the page title of an app screen. In a card or a dialog, K-6 and K-8 of [components.md](../../../../docs/design/components.md) give the space.
 - In a Markdown text, the space above a heading is 89 px for the levels 1 and 2, 55 px for level 3 and 34 px for a smaller heading.
 
 ## L-2: Grid
@@ -171,10 +173,11 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 | Control: button, field, select | 34 | 13 | 8 | 5 | 8 | 16 |
 | Large control: touch button, list row | 55 | 21 | 13 | 8 | 13 | 16 |
 | Card, popover | content | 21 | 13 | 8 | 13 | |
-| Dialog, sheet | content | 34 | 21 | 13 | 21 | |
+| Dialog | content | 34 | 21 | 13 | 21 | |
 | Message of the user in a chat | 36 for one line | 13 | 8 | 5 | 13 | 16 |
 | Menu: the list | content | 5 | | | 13 | |
 | Menu: an entry | 34 | 8 | 8 | | 8 | 16 |
+| Toast | content | 8, and 21 at the start side | 13 | 8 | 13 | 16 |
 
 - 1 step in is the gap between the parts of a component, for example an icon to its text or a text to the actions.
 - 2 steps in is the gap inside one part, for example a label to a title or a field to its help text.
@@ -190,10 +193,10 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 ## L-4: Borders
 
 - Every border is 1 px. The focus ring is a 2 px outline with an offset of 2 px, so it does not move the layout.
-- A side slot of a frame touches the edge of the viewport. Its focus ring is inside its edge, from 2 px to 4 px in, so the viewport cannot cut it. An entry of a menu has the same ring inside its edge, so the ring does not touch the next entry.
-- The border is inside the size. A button of 34 px is 34 px with its border. In CSS the padding is P − 1 px, so the space from the edge to the text is P.
-- Every control has a border. A filled control has a transparent border, so a filled control and an outline control have the same size and the same text position.
-- A component has a fill or a visible border, not both. A card has a fill and no border. A menu, a toast and a dialog are the exceptions. A menu and a toast have a fill, a 1 px line and the soft shadow (K-4 of [components.md](../../../../docs/design/components.md)). A dialog has a fill and its own shadow, with no line (K-8). In print, a card has the line edge (C-8 of [colour.md](../../../../docs/design/colour.md)).
+- A side slot of a frame touches the edge of the viewport. Its focus ring is inside its edge, from 2 px to 4 px in, so the viewport cannot cut it. An entry of a menu has the same ring inside its edge, so the ring does not touch the next entry. While the ring shows, a pressed entry has the hover fill, because the ring has less than 3:1 on the pressed fill in dark mode.
+- The border is inside the size. A button of 34 px is 34 px with its border. In CSS the padding is P − 1 px, so the space from the edge to the text is P. A menu and a toast are the exception: their line is around the padding P.
+- Every control has a border. A filled control has a transparent border, so a filled control and an outline control have the same size and the same text position. An entry of a menu has no border, because the list has the line.
+- A component has a fill or a visible border, not both. A card has a fill and no border. A menu, a toast, a dialog and a swatch are the exceptions. A menu and a toast have a fill, a 1 px line and the soft shadow (K-4 of [components.md](../../../../docs/design/components.md)). A dialog has a fill and its own shadow, with no line (K-8). The swatch of a colour value has a fill and an edge too (A-6 of [agent-parts.md](../../../../docs/design/agent-parts.md)). In print, a card has the line edge (C-8 of [colour.md](../../../../docs/design/colour.md)).
 - Only a menu, a toast and a dialog have a shadow. The table below gives the values. They are the same in each mode.
 - The line of a table row is inside the row height. K-7 of [components.md](../../../../docs/design/components.md) gives the row heights.
 
@@ -219,12 +222,12 @@ The edge of a control must have a contrast of 3:1 or more, from the Web Content 
 | 5 | Badge, tag, the focus ring of a Link |
 | 8 | Button, field, select, code block |
 | 13 | Large control, card, popover, picture, message of the user |
-| 21 | Dialog, sheet |
+| 21 | Dialog |
 
 - The radius is 1 Fibonacci step below the padding P. A message of the user is the exception: its radius is P. For a control, the radius is its height ÷ 4.236 (φ³).
 - A continuous corner starts its curve earlier and ends it more softly than a circle. In CSS, `corner-shape: squircle` gives this curve. A browser without that property shows a round corner of the same radius.
-- Nested corners follow the iOS rule: the inner radius is the outer radius minus the padding. In this system the padding is larger than the outer radius, so an inner part keeps its own radius. A message of the user holds only text, so it has no inner part.
-- These stay square: tables and their rows, dividers, chart bars, the page, the side column and the seal mark.
+- Nested corners follow the iOS rule: the inner radius is the outer radius minus the padding. In this system the padding is always larger than the outer radius, so an inner part keeps its own radius. A menu and a toast are the exception: their padding is smaller than their radius of 13 px. An entry has 8 px, which is 13 px less the padding of 5 px. A message of the user holds only text, so it has no inner part.
+- These stay square: tables and their rows, dividers, chart bars, the page, the side column, the seal mark and the swatch of a colour value (A-6 of [agent-parts.md](../../../../docs/design/agent-parts.md)).
 
 ## C-1: Light mode
 
@@ -234,7 +237,7 @@ The edge of a control must have a contrast of 3:1 or more, from the Web Content 
 | muted | `#5C5C5A` | Secondary text, labels, the lead |
 | subtle | `#868583` | The control edge, icons. Not for text |
 | line | `#D5D4D0` | Dividers. Decoration only |
-| track | `#B6B6B3` | The empty dots of a ProgressBar. Decoration only (K-12) |
+| track | `#B6B6B3` | The empty dots of a ProgressBar (K-12) and the check pattern of a swatch (A-6). Decoration only |
 | surface | `#ECEBE7` | Cards and panels: one step darker than the page |
 | page | `#F5F4F0` | Rice paper |
 | side | `#ECEBE7` | Side columns. The same value as the surface |
@@ -253,7 +256,7 @@ Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, track 27%, line
 | page | `#171717` | The page |
 | surface | `#1F1F1F` | Cards and panels |
 | line | `#333333` | Dividers. Decoration only |
-| track | `#535353` | The empty dots of a ProgressBar. Decoration only (K-12) |
+| track | `#535353` | The empty dots of a ProgressBar (K-12) and the check pattern of a swatch (A-6). Decoration only |
 | subtle | `#6D6D6D` | The control edge, icons. Not for text |
 | muted | `#8F8F8F` | Secondary text, labels, the lead |
 | text | `#F5F5F5` | Text and headings |
@@ -326,6 +329,10 @@ Code computed each ratio with the formula of the Web Content Accessibility Guide
 | Light: chart context grey (45% ink) on surface | `#888785` on `#ECEBE7` | 3.01:1 | non-text 3:1 |
 | Dark: chart context grey (45% text colour) on page | `#7B7B7B` on `#171717` | 4.24:1 | non-text 3:1 |
 | Dark: chart context grey (45% text colour) on surface | `#7F7F7F` on `#1F1F1F` | 4.12:1 | non-text 3:1 |
+| Light: muted edge of a swatch on the error wash | `#5C5C5A` on `#E6D4CF` | 4.69:1 | non-text 3:1 |
+| Light: muted edge of a swatch on the done wash | `#5C5C5A` on `#DBE1D6` | 5.03:1 | non-text 3:1 |
+| Dark: muted edge of a swatch on the error wash | `#8F8F8F` on `#3B2624` | 4.36:1 | non-text 3:1 |
+| Dark: muted edge of a swatch on the done wash | `#8F8F8F` on `#2D352C` | 3.92:1 | non-text 3:1 |
 | Light: text on track (filled part of a ProgressBar) | `#0D0D0D` on `#B6B6B3` | 9.56:1 | non-text 3:1 |
 | Dark: text on track (filled part of a ProgressBar) | `#F5F5F5` on `#535353` | 7.06:1 | non-text 3:1 |
 | Light: series 1 (indigo) on page | `#332288` on `#F5F4F0` | 11.06:1 | non-text 3:1 |
@@ -385,6 +392,7 @@ The track colour has 1.85:1 on the light page, 2.33:1 on the dark page and 3.11:
 - The fill of B1 is ink at 7% on its background, so it works on the page and on a card.
 - The agent aura is decoration. It carries no information, so it has no contrast need. The words of the state carry the state.
 - The mesh spot is the contrast reference for text on the mesh. No component uses it as a fill.
+- The mesh spot has the seal field over the ink field. The browser draws them in the other order, as the design guide does. Then the lead has 3.92:1 in light mode, 3.65:1 in dark mode, and 4.39:1 and 3.01:1 in classic. Each one passes.
 - The state mark of a Badge is decoration, as the agent aura. It has no contrast need on its ground. The word of the Badge carries the state and meets the text contrast.
 - Text on the quiet fill always has the text colour, not the muted colour. C-4 gives the text on a wash.
 - In dark mode, muted text has 3.92:1 to 4.36:1 on a wash and 4.20:1 on the quiet fill of the surface. Each is under 4.5:1.
@@ -417,7 +425,7 @@ Print is ink on white paper. The seal is the one colour that stays. Print has no
 | muted | `#5C5C5A` | Secondary text, labels, the lead |
 | subtle | `#0D0D0D` | The control edge, icons. Not for text |
 | line | `#0D0D0D` | Dividers. Decoration only |
-| track | `#929292` | The empty dots of a ProgressBar. Decoration only (K-12) |
+| track | `#929292` | The empty dots of a ProgressBar (K-12) and the check pattern of a swatch (A-6). Decoration only |
 | surface | `#FFFFFF` | Cards and panels: the paper |
 | page | `#FFFFFF` | The paper |
 | side | `#FFFFFF` | Side columns: the paper |
@@ -432,11 +440,12 @@ Print is ink on white paper. The seal is the one colour that stays. Print has no
 - A card takes a 1 px edge in the line colour, so it shows on the paper (K-6).
 - Icons print in ink: the subtle role.
 - A selected item shows its state through the ink fill and the text, not through its edge.
-- Each chart series keeps its light value of C-7 in print. On the paper: indigo 12.17:1, cyan 3.59:1, teal 3.61:1, green 5.66:1, sand 3.59:1 and rose 3.66:1. Each is 3:1 or more. Charts are the one exception to ink and the seal.
+- Each chart series keeps its light value of C-7 in print. On the paper: indigo 12.17:1, cyan 3.59:1, teal 3.61:1, green 5.66:1, sand 3.59:1 and rose 3.66:1. Each is 3:1 or more. Charts are an exception to ink and the seal.
+- The swatch of a colour value keeps its colour in print, because the colour is its content (A-6 of [agent-parts.md](../../../../docs/design/agent-parts.md)). It is the second and last exception.
 
 ## C-9: Classic theme
 
-Classic is the second theme of the library. It changes the colour roles of this table only. Its fonts are those of T-1. A role that this table does not list keeps its value of the default theme: the mesh spot, the chart context and the 4 washes. In print, classic uses C-8.
+Classic is the second theme of the library. It changes the colour roles of this table and the fields of the mesh only. Its fonts are those of T-1. Each other role keeps its value of the default theme: the chart context and the 4 washes. In print, classic uses C-8.
 
 | Role | Light | Dark |
 |---|---|---|
@@ -450,6 +459,7 @@ Classic is the second theme of the library. It changes the colour roles of this 
 | subtle | `#5F5F5F` | `#8A8A8A` |
 | seal | `#A84D2B` | `#D97757` |
 | on seal | `#FFFFFF` | `#171717` |
+| mesh spot | `#DFD5D0` | `#483C38` |
 | working | `#2459D6` | `#7AA7FF` |
 | waiting for input | `#8A6400` | `#D9B45A` |
 | error | `#C23A32` | `#E5675F` |
@@ -462,6 +472,8 @@ Classic is the second theme of the library. It changes the colour roles of this 
 | series 6 | `#5B6570` | `#9AA3AD` |
 
 - The subtle role uses the muted grey, so each edge has 3:1 or more.
+- In classic, the seal field of the mesh (S-2) has 12% in both modes. With 16% in the dark mode, the muted lead has less than 3:1 on the mesh spot. With 12%, it has 3.07:1.
+- The ink fields of the mesh are `#0D0D0D` in the light mode and `#EDEDED` in the dark mode.
 - The chart context keeps its default value: 45% of the classic text has 2.91:1 on the light page, under the 3:1 of a mark.
 - The contrast test checks each pair of C-5 on the classic values, in each mode.
 - A component token follows its source role (K-1, L-4). So in classic the focus ring and the strong edge follow the classic seal and text, and the quiet fills follow the classic text.
@@ -501,7 +513,7 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 | Height | 34 px | 55 px | P × φ² |
 | Padding P | 13 px | 21 px | In CSS 12 px and 20 px, plus the 1 px border |
 | Text | 16 px, weight 450, centred | 16 px, weight 450, centred | Greyscale smoothing |
-| Between buttons, icon to text | 8 px | 13 px | 1 step in |
+| Between buttons, icon to text | 8 px | 13 px | 1 step in. Accept and Reject of a part are the exception (A-5 of [agent-parts.md](../../../../docs/design/agent-parts.md)) |
 | Radius | 8 px | 13 px | 1 step in |
 | Icon alone | 34 by 34 px | 55 by 55 px | The label is only for a screen reader (M-1) |
 
@@ -560,11 +572,20 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - A checked box is ink, not the seal. The check has the page colour.
 - A check box has no invalid state and no state for "some of the group".
 - A menu and a toast are cards with a 1 px line and the soft shadow of L-4.
+- The list of a menu is as wide as its longest label, and 144 px (`space.9`) or more. An entry has no fill at rest, ink at 7% on hover and ink at 15% while pressed.
+- An entry for an action that the user cannot undo has the look of each other entry and is last in the list. The page asks with a dialog or gives an Undo.
+- A toast has the mark of a badge in the colour of the state done, because it only confirms. It stays until the user closes it or a new message comes.
+- A toast is at the bottom of the viewport, at the start side, 21 px from each edge. It is as wide as the measure at most. Below 880 px, it has the full width less 21 px at each side.
 - An empty state has an icon, a title, a short text and one button. C-3 gives its look.
+- An empty state has a dashed line of 1 px in the line colour, corners of 13 px and no fill. Its parts are in one centred column. The icon is 20 px and muted.
+- The padding of an empty state is 34 px above and below, and 21 px at the sides. The icon, the title and the text are 8 px apart. The button is 13 px below the text. The text uses the Small role and is 5 columns wide or less (L-2).
 
 ## K-5: Errors
 
 - An error shows the error icon and the word "Error" in front of the message.
+- An `ErrorNote` is one row between 2 lines of 1 px in the line colour, with a padding of 13 px above and below. It has no fill.
+- The icon of an `ErrorNote` is 20 px in the error colour, at the first line of the message. A detail is 3 px below the message, in the Small role and the muted colour.
+- The button of an `ErrorNote` sits at the end side. In a container under 440 px, it goes 13 px below the text, and the detail stays.
 - A row with an error has no wash.
 - The message says what happened and what the user can do next.
 
@@ -577,6 +598,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Label, title, text | 8 px | 2 steps in |
 | Radius | 13 px | 1 step in |
 | Between cards | 21 px | The column gutter |
+| Between buttons | 8 px | The control rule |
 
 ## K-7: Table rows
 
@@ -603,11 +625,16 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Text to actions | 21 px | 1 step in |
 | Between buttons | 8 px | The control rule |
 | Radius | 21 px | 1 step in |
-| Width | 5 columns or less | The grid |
+| Fill | `color.surface` | As a card |
+| Title | The role H3 of T-2, with the element `h2` | The dialog is its own part of the page |
+| Width | 5 columns of the grid of L-2, from the width of the viewport, and 420 px (`width.dialog`) or more | Below 880 px, the full width less 21 px at each side |
 | Shadow | 13 px down, 34 px blur, 16% black | `shadow.dialog` of L-4. No line |
 | Behind it | The scrim | C-10 of [colour.md](../../../../docs/design/colour.md) |
 
-A dialog has one seal button for its main action and a quiet button to cancel (C-3).
+- A dialog has one seal button for its main action and a quiet button to cancel (C-3).
+- From 880 px to about 1240 px, 5 columns are narrower than 420 px, and 279 px at 880 px is too narrow for a question with 2 buttons. Open: the owner confirms the least width (Q-6 of `specs/Dialog.md`).
+- A dialog is in the centre of the viewport, also on a phone. The library has no sheet at the bottom edge.
+- When the user cannot undo the action, the first focus is on the button that cancels. The look does not change.
 
 ## K-9: Charts
 
@@ -615,7 +642,10 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 - The one value that matters uses the seal, with its number as a label.
 - A chart with more than one series gives each series its colour of C-7, in the order of C-7.
 - The axis line uses the control colour. The guides use the line colour.
-- A line chart is a thin ink line with 1 px guides, and one dot in the seal colour on the current value.
+- A line chart is an ink line of 1 px with 1 px guides, and one dot of 8 px in the seal colour on the current value. It shows one line.
+- A line chart has no axis line, because its scale does not start at 0. It has 4 guides or less, at round values.
+- The first and the last time of a line chart are 5 px below its plot, in the Small role and the muted colour.
+- The visible title of a line chart uses the Label role in the muted colour, 13 px above the plot. It names the unit.
 - A chart has a width to height ratio of 1.618 to 1. Chart bars are square.
 - The bars of a BarChart share its width, with a gap of 8 px (`space.3`) between them. A label has no padding at its sides.
 - A BarChart marks one value. Only the marked bar has a number, directly above it. A target and its Legend are an option.
@@ -638,6 +668,7 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 - On hover, the underline changes to the strong edge of L-4 in the 150 ms fade of M-3.
 - A Link has one look. It has no quiet look.
 - Exception: a link of the `PartNav` has the Label role in the muted colour and no underline, because its list shows that it is a link. On hover, it has the text colour.
+- Exception: a link of the `AppNav` has no underline and no line at its start. Its look is the navigation row of S-1 in [screens.md](../../../../docs/design/screens.md).
 - The Link to the current page has a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text (L-4 of [layout.md](../../../../docs/design/layout.md)).
 - A link that leaves the site shows the icon `open` (M-2) after its text: 16 px, 8 px from the text, in the text colour.
 - The target height is the line height of the type role of the text, and never under 24 px.
@@ -660,11 +691,12 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 
 ## A-1: Components
 
-`docs/standard/vocabulary.csv` lists the 9 names in the group `component`. The specification stream gives each component its spec.
+`docs/standard/vocabulary.csv` lists the 10 names in the group `component`. The specification stream gives each component its spec.
 
 | Component | What it does |
 |---|---|
 | `AgentLabel` | Shows the name of the agent, the word "Agent" and the bot icon. Each message, log and change of the agent has it |
+| `AgentLine` | Shows the word for the role, the state and the time in one quiet line at the top of a card, such as a `ChangePreview` (A-5) |
 | `AgentState` | Shows one of the 4 states in words. It sets the state to working when the task arrives, before the agent starts the work |
 | `ChangePreview` | Shows the planned change as a diff, with Apply and Discard. Nothing changes before Apply |
 | `ProgressLog` | A closed log under the message, apart from the conversation. Each step is one row of 34 px, plus a line of 1 px. A row opens to show its `ToolCallCard` |
@@ -696,10 +728,11 @@ The aura shows around the composer only, while an agent works. It stops when the
 | Part | Rule |
 |---|---|
 | Colours | The seal and the working blue `#5A82B3` |
-| Edge | A 1 px line around the composer. The 2 colours make one turn in 8 s, linear. The motion stops after 5 s. The line turns as one layer, so the motion stays smooth |
-| Pulse | A blurred band of the 2 colours under the composer. Its opacity goes from 14% to 30% and back in 3 s, ease in and out. It does not turn. It pulses for 5 s, then it stays still at 14% while the agent works |
+| Edge | A 1 px line on the edge of the composer, at 85% of its strength. The 2 colours make one turn in 8 s, linear. The motion stops after 5 s. The line turns as one layer, so the motion stays smooth |
+| Pulse | A band of the 2 colours under the composer, 13 px in at its sides and 4 px lower, with a blur of 21 px. It shows only outside the composer. Its opacity goes from 14% to 30% and back in 3 s, ease in and out. It does not turn. It pulses for 5 s, then it stays still at 14% while the agent works |
 | Start and stop | It fades in and out in 450 ms, `cubic-bezier(.165, .84, .44, 1)` |
-| Text | The line "agent-2 is writing a reply" sits above the composer, with the light band of the working text |
+| Text | The line "agent-2 is writing a reply" sits above the composer. It is muted, and the light band of the working text has the text colour. The line keeps its space when no agent works, so the composer does not move |
+| Focus | The focus ring is outside the aura and always shows |
 | Reduced motion | The edge stands still. The pulse stands still at 14%. The fade and the light band stop |
 
 The aura is decoration. The words of the state carry the state. The aura does not show in print (C-8 of [colour.md](../../../../docs/design/colour.md)).
@@ -709,16 +742,40 @@ The aura is decoration. The words of the state carry the state. The aura does no
 - The seal is for the one most important button, such as Apply in `ChangePreview` or "Accept all" in `InlineDiff`. It is not a state colour.
 - A page shows one `InlineDiff` at a time, so the page keeps one seal button (C-3 of [colour.md](../../../../docs/design/colour.md)).
 - A second button, such as Reject in `InlineDiff`, is a quiet button of [components.md](../../../../docs/design/components.md).
+- Each button of the composer is a quiet button with an icon alone, also Send. Stop shows next to Send while an agent works, when the page can stop the agent. It never takes the place of Send.
+- The composer has the height and the corners of a large control (L-3 of [layout.md](../../../../docs/design/layout.md)) and no fill, as a field. From its edge to the text there are 13 px, and 8 px to a button. Its parts are 8 px apart.
+- The composer grows to 5 lines, then its text scrolls. Its buttons stay at the lower edge.
 - `AgentLabel` uses the bot icon at 16 px, next to text of 16 px.
+- `AgentLine` is one line in the Label role and the muted colour, at the top of a card of an agent. It has the bot icon at 16 px, the word for the role, the word of the state and the time, with a middle dot between 2 parts. It has no wash and no mark, so the seal button of the card stays the one strong mark. The error icon takes the place of the bot icon in an error.
+- The `AgentLine` of a `ChangePreview` says that the agent waits for input until the user decides. Then it says done.
 - `ProgressLog` has no fill and no border around it, so it stays quiet next to the conversation. Each row has a 1 px line in the line colour under it.
 - A row of `ProgressLog` has the icon of its state, its title, its command and its time. In a row that is working or done, the word of the state is for a screen reader only. A row that waits for input or has an error shows its word next to the icon (A-2). The time sits at the end side. A long title ends with "…", and the open row shows the full title.
 - `WorkSummary` is one muted line, and the whole line is the control. It starts with a chevron and the time. A middle dot divides the counts.
 - A diff shows a removed line on the error wash and an added line on the done wash. A removed line has a line through its code. Each keeps its sign with no line through it, so the colour is not the only cue. A line with no change is muted.
-- In `InlineDiff`, the file name is muted. The quiet buttons of a part sit in the line of its file name, above the diff. Under a 1 px line, the count of the reviewed parts sits at the start side and "Accept all" at the end side.
+- In `InlineDiff`, the file name is muted. The quiet buttons of a part sit in the line of its file name, above the diff. They are 5 px (`space.2`) apart. Under a 1 px line, the count of the reviewed parts sits at the start side and "Accept all" at the end side.
 - Accept, Reject, "Accept all", Apply and the button of the `TaskCard` have a 16 px icon before the label.
 - A `TaskCard` shows its state and its age in the first row, then its title, then the branch and the size of its diff. The branch and the size each have an icon and a line of their own.
 - `WorkSummary`, `ProgressLog`, `InlineDiff` and `TaskCard` use Fragment Mono for file names, branches, commands and code. All other text uses Geist.
 - `ChangePreview`, `ReviewPanel` and `TaskCard` are cards: a padding of 21 px, a radius of 13 px, a fill and no border.
+
+## A-6: The swatch of a colour value
+
+A line of a diff that holds a colour value shows the colour next to the value. So the user compares 2 colours, not only 2 codes. This holds for a removed, an added and a same line.
+
+| Part | Rule |
+|---|---|
+| Shape | A square of 13 px (`space.4`) with square corners (L-5 of [layout.md](../../../../docs/design/layout.md)) |
+| Place | Before the value, 5 px (`space.2`) from it. A line break never comes between the 2 |
+| Edge | 1 px in `color.muted`, inside the size. The swatch has a fill and an edge, an exception to L-4. So white on white and black on black stay visible: 3.67:1 or more on each ground of a line |
+| Alpha | A colour with alpha lies over a check pattern of `color.page` and `color.track` |
+| Line height | The swatch does not change it |
+| Forced colours and print | The swatch keeps its colour. In forced colours, its edge has the text colour of the system |
+
+- Open: the place and the shape of the swatch, Q-8 in [ChangePreview](../../../../specs/ChangePreview.md#questions-to-the-owner). Until the owner answers, it is a square before the value.
+- The code stays as text. The swatch is a second cue: a screen reader does not read it, and copied text does not change.
+- The values are hex with 3, 4, 6 or 8 digits, `rgb()`, `hsl()` and `oklch()`, also with alpha.
+- No swatch is better than a wrong one. [ChangePreview](../../../../specs/ChangePreview.md#colour-values) tells which text is a colour value.
+- The text of a line comes from an agent, so it is not trusted. The page draws only a value that the parser read and wrote again.
 
 ## M-1: Icons
 
@@ -733,6 +790,8 @@ The aura is decoration. The words of the state carry the state. The aura does no
 |---|---|
 | 16 | In a control of 34 px, next to text of 16 px, with a gap of 8 px |
 | 20 | Alone, in a large control of 55 px, or in a row of icons |
+
+- Exception: an icon in a row of the `AppNav` is 20 px, also in a row of 34 px. The icons form a column that the eye scans.
 
 ## M-2: The 65 icon names
 
@@ -752,7 +811,7 @@ The set has no 16 px drawing of share and terminal. At 16 px, share uses `share_
 | Motion | Rule | Token |
 |---|---|---|
 | Hover | The fill of a row or a button fades in and out | 150 ms, `cubic-bezier(.4, 0, .2, 1)` |
-| New content | A new message rises 10 px as it fades in | 200 ms, `cubic-bezier(.165, .84, .44, 1)` |
+| New content | A new message, a dialog or a toast rises 10 px as it fades in. A dialog and a toast go at once | 200 ms, `cubic-bezier(.165, .84, .44, 1)` |
 | Menus and popovers | The menu grows from 92% and 6 px lower, with a small overshoot. It closes at once | 450 ms, `cubic-bezier(.34, 1.3, .64, 1)` |
 | Working text | A light band moves once across the words of each new step. No spinner | 2 s, linear |
 | Agent aura | See [agent-parts.md](../../../../docs/design/agent-parts.md) | 8 s turn that stops after 5 s, 3 s pulse for 5 s, 450 ms fade |
@@ -773,18 +832,22 @@ When the system asks for less motion, these rules apply:
 
 - Transitions and animations stop.
 - Smooth scroll becomes an instant jump.
-- Working text stays still in ink, and the state word still shows "working".
+- Working text stays still in ink, and the state word still shows "working". The working text of the composer stays muted (A-4 of [agent-parts.md](../../../../docs/design/agent-parts.md)).
 - The agent aura stands still (A-4 of [agent-parts.md](../../../../docs/design/agent-parts.md)).
-- The tokens set each duration to 0 s, the working band too, in one `prefers-reduced-motion` block.
+- The tokens set each duration to 0 s, the working band and the aura too, in one `prefers-reduced-motion` block.
 
 ## S-1: The app screen
 
 | Part | Rule |
 |---|---|
 | Columns | The navigation takes 3 of 13 parts, and the content takes 10, with no gutter (L-2 of [layout.md](../../../../docs/design/layout.md)). The side column uses the side colour (C-1, C-2 of [colour.md](../../../../docs/design/colour.md)) over the full height of the page. A second side column is an option |
-| Padding | The side column has 34 px above and below, and 13 px at its sides. The content has 34 px above, 55 px at its sides and 89 px below |
+| Padding | The side column has 34 px above and below, and 13 px at its sides. The content has 34 px above, 55 px at its sides and 89 px below. Under a page title, it has 0 above, and 34 px on a phone |
+| Navigation row | 34 px high, corners of 8 px and 3 px between rows. The padding is 8 px at the sides, not the 13 px of a control (L-3 of [layout.md](../../../../docs/design/layout.md)), and 3 px above and below. The icon (M-1 of [icons-and-motion.md](../../../../docs/design/icons-and-motion.md)) sits 8 px from the label. The text is muted. A long label wraps. On hover, the row has the quiet fill and the text colour. The focus ring is inside the row, as the ring of a menu entry (L-4) |
+| Current page in the navigation | The page colour as the fill, the text colour and weight 500 |
+| App name | The Label role in the text colour, 24 px above the first row: 21 px and the 3 px between rows |
 | Page title | The Display role of [type.md](../../../../docs/design/type.md): Geist 300 at 110 px, once on the screen |
-| Behind the title | An ink mesh with grain. It fades into the page, with no hard boundary |
+| Space of the page title | 89 px above and below, 55 px at the sides and 13 px from the title to the lead. The actions of the page sit under it |
+| Behind the title | An ink mesh with grain (S-2). It reaches the edges of the content and fades into the page, with no hard boundary |
 | Lead | Geist 300 at 26 px in the muted colour, 672 px wide or less |
 | `StatTiles` | One line of figures in Geist 300 at 42 px, between 2 lines in the line colour. The figures have no seal mark. The figures stay in one row while each tile keeps its least width of 144 px (`space.9`). On a narrower screen, they take 2 even columns |
 | Rows | 55 px. 34 px for compact rows, such as a row of `ProgressLog` |
@@ -796,6 +859,18 @@ When the system asks for less motion, these rules apply:
 - The mesh is behind the page title of an app screen only. A document, a guide or a settings page has no mesh.
 - Print has no mesh (C-8 of [colour.md](../../../../docs/design/colour.md)).
 - The mesh holds only the page title and the lead. So no seal sits on the mesh.
+- The mesh is 3 radial fields on the side colour. Each one is an ellipse that follows the box of the mesh. In print and in forced colours it does not show.
+
+| Field | Colour | Strength | Centre | Clear at |
+|---|---|---|---|---|
+| Ink | The text colour | 10% | 18% and 30% | 55% |
+| Soft ink | The text colour | 5% | 82% and 18% | 50% |
+| Seal | The seal | 12% in light mode, 16% in dark mode | 72% and 42% | 50% |
+
+- C-9 of [colour.md](../../../../docs/design/colour.md) gives the fields of the classic theme.
+- The mesh is full down to 45% of its height. From there it fades to nothing at its end.
+- The grain is grey noise over the fields: 50% strength in the blend mode overlay. On the top bar step (S-5), the mesh has no grain.
+- With the grain, the title and the lead meet C-5 on each pixel behind them. A test measures it on the drawn page.
 - On the mesh, small text uses the text colour, not the muted colour. [colour.md](../../../../docs/design/colour.md) gives the contrast.
 
 ## S-3: What the screen does not have
@@ -817,10 +892,13 @@ When the system asks for less motion, these rules apply:
 
 ## S-5: The screen on a phone
 
+A screen changes to these rules at the top bar step: a `Frame` width of less than 880 px.
+
 | Part | Rule at 390 px |
 |---|---|
-| Navigation | A top bar of 55 px |
-| Page title | 42 px in weight 300 |
+| Navigation | A top bar of 55 px, on the side colour. It has a button with an icon alone, the name of the page 13 px after it, and 1 optional control at the end. The name has the Label role and the text colour, and it ends with "…" when it is too long |
+| Open navigation | The button opens the list under the bar, over the page, with rows of 55 px and 13 px at its sides and below. The padding, the gap and the corners of a row stay 8 px. The list scrolls by itself. It closes on Escape, on a press of a link, on a press outside and when the focus leaves the `AppNav` |
+| Page title | The Title role: 42 px in weight 300. 34 px above and below, 21 px at the sides and 8 px from the title to the lead |
 | Document title | The H1 of a document takes the size and the line height of H2: 42 px on 48 px |
 | Lead | 16 px on 26 px in weight 400 |
 | `StatTiles` | 2 even columns. Each tile has 13 px above and below, and 5 px from the name to the figure |

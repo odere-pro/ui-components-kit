@@ -60,8 +60,16 @@ const wordsOf = (node: globalThis.Text): DOMRect[] =>
     return [...range.getClientRects()].filter(({ width }) => width > 0.5);
   });
 
+const hasFullText = (element: Element): boolean => {
+  const name = element.closest('[aria-hidden="true"]');
+  const others = [...(name?.parentElement?.children ?? [])].filter((other) => other !== name);
+  return others
+    .flatMap((other) => [...other.querySelectorAll('*')])
+    .some(({ textContent }) => textContent?.trim() === name?.textContent?.trim());
+};
+
 const shortenedBoxOf = (element: Element): Element | undefined =>
-  element.closest('details:not([open]) > summary')
+  element.closest('details:not([open]) > summary') || hasFullText(element)
     ? ancestorsOf(element).find((e) => {
         const { textOverflow, overflowX } = getComputedStyle(e);
         return textOverflow === 'ellipsis' && overflowX !== 'visible';

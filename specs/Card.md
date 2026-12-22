@@ -1,5 +1,5 @@
 ---
-description: "The draft spec of the Card: a filled block for one item, with an optional label, a title, a text, free content and a row of buttons."
+description: "The spec of the Card: a filled block for one item, with an optional label, a title, a text, free content and a row of buttons."
 tags: [spec, component]
 timestamp: 2026-12-22T12:48:00Z
 ---
@@ -33,9 +33,11 @@ Bottom line: a Card is a filled block for one item of a page. It has an optional
 | actions | `div` | `actions` | The row of buttons, from the slot `actions` |
 
 - The label, the title and the text are one block, with 8 px between them (K-6).
-- The block, the slot and the actions are 13 px apart (K-6). An empty slot takes no space.
+- The label, the title and the text are in one native `header` element.
+- The block, the slot and the actions are 13 px apart (K-6). An empty slot takes no space. The buttons are 8 px apart and wrap.
 - The slot `actions` takes the form of the named slots of the [Frame](Frame.md).
 - A long title and a long text wrap.
+- A [Badge](Badge.md), an [AgentState](AgentState.md) and a [ProvenanceBadge](ProvenanceBadge.md) in the slot keep their own width. Other content takes the width of the Card.
 - A picture or a table in the slot keeps the padding of the Card.
 
 ## Props
@@ -55,7 +57,7 @@ Bottom line: a Card is a filled block for one item of a page. It has an optional
 | State | When it applies | Look and rule |
 |---|---|---|
 | default | Always | The surface fill with no border (K-6, L-4) |
-| print | The page prints | The paper with a 1 px edge in the line colour (C-8, K-6) |
+| print | The page prints | The paper with a 1 px edge in the line colour. The row of buttons does not show, because a page on paper has no action (C-8, K-6) |
 
 - The Card has no hover state, because it is not a control.
 
@@ -82,10 +84,10 @@ The component style reads only `--ui-*` variables.
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `article` with a heading. `level` keeps the order of the headings (WCAG 1.3.1). The Card has no role of its own |
+| DS-1 | The native `article` with a heading. `aria-labelledby` with the id of the heading names it. `level` keeps the order of the headings (WCAG 1.3.1). The Card has no role of its own |
 | DS-2 | `color.text` on `color.surface`: 16.29 and 15.12 to 1. `color.muted` on `color.surface`: 5.62 and 5.10 to 1 (C-5). Each needs 4.5 to 1 |
 | DS-3 | The style uses only the variables of the section "Tokens" |
-| DS-4 | The spec uses the terms slot and label. Card is the word of K-6. See [Proposed terms](#proposed-terms) |
+| DS-4 | The spec uses the terms Card, slot, label, level and actions |
 | DS-5 | The Card is not a control and has no focus ring. A control in a slot has its own ring (L-4). The Card does not cut it |
 | DS-6 | The Card has no target size. A control in a slot keeps its own size (L-3) |
 | DS-7 | The Card has no transition |
@@ -98,19 +100,12 @@ The component style reads only `--ui-*` variables.
 | `titleOnly` | `{ title: "Count only the open orders" }` | The least content |
 | `long` | `{ label: "The run of the weekly report", title: "Count only the open orders of each store and write the totals into the weekly report", text: "The agent read 128 files, changed 24 files and ran 6 commands. It asks for a review before it opens the pull request." }` | A long title and text |
 
-- One more story shows `default` with a code block in the slot and 2 quiet buttons in the slot `actions`.
+- One more story shows `default` with a [Table](Table.md) in the slot and 2 quiet buttons in the slot `actions`.
 
 ## Questions to the owner
 
 | ID | Question | Options |
 |---|---|---|
-| Q-1 | No rule gives the native element of a card. The [TaskCard](TaskCard.md) is an `article`. The ChangePreview is a `section` | A: `article`, as the TaskCard. B: `div`, because a card in a list of settings is not an article. Recommended: A |
-| Q-2 | The guide shows a seal button in a card. C-3 allows one seal button for each page | A: the Card allows a seal button in its slot `actions`, and the page keeps the count of C-3. B: quiet buttons only. Recommended: A, because a component cannot count the seal buttons of a page |
-| Q-3 | The [EmptyState](EmptyState.md), the TaskCard and the ChangePreview draw the same card | A: they keep their own style, and the tokens hold the shared values. B: they render the Card. Recommended: A in the first version |
-
-## Proposed terms
-
-| Term | Group | Definition |
-|---|---|---|
-| Card | component | A filled block for one item, with a title, a text and buttons |
-| actions | anatomy | The slot for the row of buttons at the end of a Card |
+| Q-1 | Closed. No rule gives the native element of a card. The [TaskCard](TaskCard.md) is an `article`. The ChangePreview is a `section` | Owner answer, 2026-12-22, "Accept recommended": option A. The Card is an `article` |
+| Q-2 | Closed. The guide shows a seal button in a card. C-3 allows one seal button for each page | Owner answer, 2026-12-22, "Accept recommended": option A. The slot `actions` can hold a seal button. The page keeps the count of C-3 |
+| Q-3 | Closed. The [EmptyState](EmptyState.md), the TaskCard and the ChangePreview draw the same card | Owner answer, 2026-12-22, "Accept recommended": option A. Each of the 3 components keeps its own style. The fill, the padding and the corners are in one shared style file |

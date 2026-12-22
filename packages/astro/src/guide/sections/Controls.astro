@@ -1,19 +1,26 @@
 ---
 import './controls.css';
-import { add16, arrowUndo16 } from '@odere-pro/icons';
-import Button from '../../components/Button/Button.astro';
+import { add16, arrowUndo16, play20 } from '@odere-pro/icons';
 import Checkbox from '../../components/Checkbox/Checkbox.astro';
+import EmptyState from '../../components/EmptyState/EmptyState.astro';
+import Dialog from '../../components/Dialog/Dialog.astro';
 import Field from '../../components/Field/Field.astro';
 import Kicker from '../../components/Kicker/Kicker.astro';
 import Link from '../../components/Link/Link.astro';
+import Menu from '../../components/Menu/Menu.astro';
+import Toast from '../../components/Toast/Toast.astro';
 import Card from '../Card.astro';
 import GuideGroup from '../GuideGroup.astro';
-import Missing from '../Missing.astro';
 
 const modes = ['dark', 'light'] as const;
 const text =
   'Fields, selects and check boxes use the control edge. An invalid field shows the error icon and the word "Invalid". A checked box is ink, not the seal. Menus and toasts are cards with a 1 px line and a soft shadow. A dialog has one seal button.';
 const linkText = 'has the text colour and an underline in the seal. The underline is a mark.';
+const items = [
+  { value: 'rename', label: 'Rename', icon: 'edit' },
+  { value: 'share', label: 'Share', icon: 'share_ios' },
+  { value: 'delete', label: 'Delete', icon: 'delete' },
+];
 const models = [{ value: 'default', label: 'Default' }];
 ---
 
@@ -65,27 +72,38 @@ const models = [{ value: 'default', label: 'Default' }];
           </div>
           <div class="guide-control-column">
             <Kicker text="Menu and toast" data-specimen={`kicker-menu-${mode}`} />
-            <Missing part="menu" specimen={`menu-${mode}`} />
-            <Missing part="toast" specimen={`toast-${mode}`} />
-            <div class="guide-control-row guide-control-ground">
-              <Button label="Undo" data-specimen={`button-undo-${mode}`}>
-                <Fragment set:html={arrowUndo16} />
-              </Button>
-            </div>
+            <Menu label="More" items={items} data-specimen={`menu-${mode}`} />
+            <Toast
+              message="Run moved to the archive."
+              actionLabel="Undo"
+              closeLabel="Close"
+              data-specimen={`toast-${mode}`}
+            >
+              <Fragment slot="buttonIcon" set:html={arrowUndo16} />
+            </Toast>
           </div>
           <div class="guide-control-column">
             <Kicker text="Dialog and empty state" data-specimen={`kicker-dialog-${mode}`} />
-            <Missing part="dialog" specimen={`dialog-${mode}`} />
-            <div class="guide-control-row guide-control-ground">
-              <Button label="Cancel" data-specimen={`button-cancel-${mode}`} />
-              <Button label="Delete the run" seal data-specimen={`button-delete-run-${mode}`} />
-            </div>
-            <Missing part="empty state" specimen={`empty-state-${mode}`} />
-            <div>
-              <Button label="New run" seal data-specimen={`button-new-run-${mode}`}>
-                <Fragment set:html={add16} />
-              </Button>
-            </div>
+            <Dialog
+              id={`guide-dialog-${mode}`}
+              title="Delete the run?"
+              text="The run and its log leave the history. You cannot undo this."
+              confirmLabel="Delete the run"
+              cancelLabel="Cancel"
+              destructive
+              open
+              data-specimen={`dialog-${mode}`}
+            />
+            <EmptyState
+              title="No runs yet"
+              text="A run starts when an agent takes a task. Start one now, or give an agent a task."
+              buttonLabel="New run"
+              seal
+              data-specimen={`empty-state-${mode}`}
+            >
+              <Fragment slot="icon" set:html={play20} />
+              <Fragment slot="buttonIcon" set:html={add16} />
+            </EmptyState>
           </div>
         </div>
       </Card>)}

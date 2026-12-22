@@ -139,3 +139,33 @@ describe('CPB-3 the ChangePreview shows the decision (owner answer CP-Q3 A)', ()
     expect(status(root)).toBe('');
   });
 });
+
+describe('CPB-AGENT the state of the agent follows the decision (AgentLine Q-4 B)', () => {
+  const withLine = () => {
+    const root = mount('data-ui-done="Done"');
+    root.insertAdjacentHTML(
+      'afterbegin',
+      '<p data-state="waiting-for-input"><span data-part="state">Waiting for input</span></p>',
+    );
+    return root;
+  };
+  const line = (root: Element) => part(root, '[data-state]');
+
+  it.each(['apply', 'discard'])('is done after %s', (type) => {
+    const root = withLine();
+    bindChangePreview(root);
+    expect(line(root).textContent).toBe('Waiting for input');
+    button(root, type).click();
+    expect(line(root).dataset.state).toBe('done');
+    expect(line(root).textContent).toBe('Done');
+  });
+
+  it('still waits for input when the page refuses the decision', () => {
+    const root = withLine();
+    bindChangePreview(root);
+    root.addEventListener('apply', (event) => event.preventDefault());
+    button(root, 'apply').click();
+    expect(line(root).dataset.state).toBe('waiting-for-input');
+    expect(line(root).textContent).toBe('Waiting for input');
+  });
+});

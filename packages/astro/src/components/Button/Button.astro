@@ -47,6 +47,6 @@ const root = rootAttributes(
   <slot />{alone ? (
     <span class="ui-visually-hidden"><slot name="labelContent">{label}</slot></span>
   ) : (
-    <slot name="labelContent">{label}</slot>
+    <slot name="labelContent"><span data-part="label">{label}</span></slot>
   )}
 </button>

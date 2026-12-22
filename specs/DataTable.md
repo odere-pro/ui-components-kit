@@ -23,7 +23,8 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 - A CSV text that is empty after the trim is an error. The build fails with a message that names the prop `csv`. A header cell with no text is an error too, so the DataTable never renders an empty `th`.
 - A bad CSV fails the build with a message that names the line ([Q-2](#questions-to-the-owner)). A bad CSV has a row with fewer or more cells than the header row, or a quote with no end. A page never shows a bad table.
 - The behaviour `csv-table` removes the carriage return of a line end of carriage return and line feed ([Q-7](#questions-to-the-owner)).
-- A long cell wraps at the width of its column, with no measure limit, and the row grows past 55 px ([Q-8](#questions-to-the-owner), [Q-12](#questions-to-the-owner)).
+- A cell of a number column keeps its number and its unit on 1 line, such as "14 min".
+- Each other long cell wraps at the width of its column, with no measure limit, and the row grows past 55 px ([Q-8](#questions-to-the-owner), [Q-12](#questions-to-the-owner)).
 - The first cell of each body row is a row header cell, `th` with `scope="row"`, as the default of [Table.md](Table.md) (Table Q-14, [Q-11](#questions-to-the-owner)). A screen reader reads it as the name of the row. An empty first cell is a plain `td`, so no `th` is empty.
 - When the whole text of a body cell is a key of `badges`, the cell shows a [Badge](Badge.md). The label is the cell text, and the tone is the value of the key. The match is exact and case-sensitive.
 - The cell holds the output of [Badge.md](Badge.md) for the same props: `label` is the cell text and `tone` is the value of the key. The DataTable adds no look of its own to the Badge.
@@ -145,6 +146,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `headerOnly` | `caption: "No result yet"`, `csv: "name,result"` | A header row and no body row, with no empty state ([Q-3](#questions-to-the-owner)) |
 | `unevenRows` | `caption: "Uneven rows"`, `csv: "name,result\nitem-1\nitem-2,Pass,extra"` | A short row and a long row. The build fails with a message that names line 2 (Q-2). A test checks the build error. It is not a story |
 
+- The story `NumberNarrow` shows a number column at 240 px: "14 min" stays on 1 line and the page does not scroll to the side.
 - The fixture names are the names of the core contract. The Badge labels use sentence case, as [Badge.md](Badge.md) does.
 - The cases `quoted`, `headerOnly` and `unevenRows` test the behaviour `csv-table` and the questions Q-2 and Q-3.
 - The fixture `plain` and the 3 cases give no `id`. Their `table` element has no `id` attribute. A test checks that the attribute is absent, not empty.

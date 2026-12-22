@@ -1,12 +1,5 @@
 import { inEachMode, SHADOW } from './specimen.ts';
 
-const missing = (id: string, part: string, guide: string) => ({
-  id,
-  drawnBy: 'missing' as const,
-  part,
-  guide,
-});
-
 const drawn = (id: string, part: string, guide: string) => ({
   id,
   drawnBy: 'component' as const,
@@ -27,22 +20,38 @@ const inCards = inEachMode((mode, card) => {
     drawn(`check-box-on-${mode}`, 'Checkbox', `${field(4)} > span:nth-child(1)`),
     drawn(`check-box-off-${mode}`, 'Checkbox', `${field(4)} > span:nth-child(2)`),
     drawn(`kicker-menu-${mode}`, 'Kicker', `${menus} > p`),
-    { ...missing(`menu-${mode}`, 'menu', `${menus} > div:nth-child(2)`), outside: SHADOW },
-    { ...missing(`toast-${mode}`, 'toast', `${menus} > div:nth-child(3)`), outside: SHADOW },
-    drawn(`button-undo-${mode}`, 'Button', `${menus} .bsec`),
+    {
+      ...drawn(`menu-${mode}`, 'Menu', `${menus} > div:nth-child(2)`),
+      story: `[data-specimen="menu-${mode}"] > [role="menu"]`,
+      outside: SHADOW,
+    },
+    { ...drawn(`toast-${mode}`, 'Toast', `${menus} > div:nth-child(3)`), outside: SHADOW },
+    {
+      ...drawn(`button-undo-${mode}`, 'Button', `${menus} .bsec`),
+      story: `[data-specimen="toast-${mode}"] [data-value="action"]`,
+    },
     drawn(`kicker-dialog-${mode}`, 'Kicker', `${dialogs} > p`),
-    { ...missing(`dialog-${mode}`, 'dialog', `${dialogs} > div:nth-child(2)`), outside: SHADOW },
-    drawn(`button-cancel-${mode}`, 'Button', `${dialogs} > div:nth-child(2) .bsec`),
-    drawn(`button-delete-run-${mode}`, 'Button', `${dialogs} > div:nth-child(2) .bpri`),
-    missing(`empty-state-${mode}`, 'empty state', `${dialogs} > div:nth-child(3)`),
-    drawn(`button-new-run-${mode}`, 'Button', `${dialogs} > div:nth-child(3) .bpri`),
+    { ...drawn(`dialog-${mode}`, 'Dialog', `${dialogs} > div:nth-child(2)`), outside: SHADOW },
+    {
+      ...drawn(`button-cancel-${mode}`, 'Button', `${dialogs} > div:nth-child(2) .bsec`),
+      story: `[data-specimen="dialog-${mode}"] [data-value="dismiss"]`,
+    },
+    {
+      ...drawn(`button-delete-run-${mode}`, 'Button', `${dialogs} > div:nth-child(2) .bpri`),
+      story: `[data-specimen="dialog-${mode}"] [data-value="confirm"]`,
+    },
+    drawn(`empty-state-${mode}`, 'EmptyState', `${dialogs} > div:nth-child(3)`),
+    {
+      ...drawn(`button-new-run-${mode}`, 'Button', `${dialogs} > div:nth-child(3) .bpri`),
+      story: `[data-specimen="empty-state-${mode}"] > button`,
+    },
   ];
 });
 
 export const controls = [
   {
     ...drawn('title-controls', 'Section', '#components > h3:nth-child(13)'),
-    story: '[data-guide-group="controls"] h3',
+    story: '[data-guide-group="controls"] > .guide-group > .ui-section > h3',
   },
   {
     id: 'text-controls',

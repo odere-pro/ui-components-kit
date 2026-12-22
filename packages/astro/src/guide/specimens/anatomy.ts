@@ -1,3 +1,5 @@
+import { SHADOW } from './specimen.ts';
+
 const drawings = [
   ['button', 4],
   ['badge', 5],
@@ -41,13 +43,6 @@ const component = (id: string, part: string, guide: string, story?: string) => (
   ...(story === undefined ? {} : { story }),
 });
 
-const missing = (id: string, part: string, guide: string) => ({
-  id: `anatomy-${id}`,
-  drawnBy: 'missing' as const,
-  part,
-  guide,
-});
-
 const controlIn = (id: string) => `[data-specimen="anatomy-${id}"] [data-part="box"]`;
 
 const TABLE = '[data-specimen="anatomy-table-comfortable"]';
@@ -77,7 +72,7 @@ export const anatomy = [
   component('badge-part', 'Badge', `${BADGE} > div > span`),
   component('field-first', 'Field', `${FIELD} > span:nth-of-type(1)`, controlIn('field-first')),
   component('field-second', 'Field', `${FIELD} > span:nth-of-type(2)`, controlIn('field-second')),
-  component('card-part', 'ChangePreview', `${CARD} > div`),
+  component('card-part', 'Card', `${CARD} > div`),
   {
     id: 'anatomy-table-compact-title',
     drawnBy: 'token' as const,
@@ -99,5 +94,5 @@ export const anatomy = [
   },
   component('table-head', 'Table', `${ROWS} > div:nth-child(7)`, `${TABLE} thead > tr`),
   component('table-row', 'Table', `${ROWS} > div:nth-child(8)`, `${TABLE} tbody > tr:first-child`),
-  missing('dialog-part', 'dialog', `${DIALOG} > div`),
+  { ...component('dialog-part', 'Dialog', `${DIALOG} > div`), outside: SHADOW },
 ];

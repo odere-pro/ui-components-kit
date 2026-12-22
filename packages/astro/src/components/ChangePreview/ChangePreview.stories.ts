@@ -3,6 +3,7 @@ import { expect, userEvent } from 'storybook/test';
 import ChangePreview from './ChangePreview.astro';
 import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
 import { nextFrame } from '@odere-pro/test-kit/wait.ts';
+import { swatchesStayWithTheirValue, swatchFills, swatchLook } from '../../test/swatches.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -18,12 +19,24 @@ const bound = async (root: HTMLElement) => {
 
 const decided = async (root: HTMLElement, word: string) => {
   await expect(firstOf(root, 'h3')).toHaveFocus();
+  const ring = getComputedStyle(firstOf(root, 'h3'));
+  await expect(ring.outlineStyle).toBe('solid');
+  await expect(ring.outlineWidth).toBe('2px');
+  await expect(ring.outlineColor).toBe(tokenRgb('--ui-color-focus'));
   await expect(firstOf(root, 'h3')).toHaveTextContent('Count only the open orders');
   await expect(firstOf(root, '[data-ui-word]')).toBeVisible();
   await expect(firstOf(root, '[data-ui-word]')).toHaveTextContent(word);
   await expect(firstOf(root, '[data-ui-actions]')).not.toBeVisible();
+  await agentSays(root, 'done', 'Done');
   await nextFrame();
   await expect(firstOf(root, '[data-ui-status]')).toHaveTextContent(word);
+};
+
+const agentSays = async (root: HTMLElement, state: string, text: string) => {
+  const line = firstOf<HTMLElement>(root, '.ui-change-preview > .ui-agent-line');
+  await expect(line).toHaveAttribute('data-state', state);
+  await expect(line).toBeVisible();
+  await expect(firstOf(line, '[data-part="state"]')).toHaveTextContent(text);
 };
 
 const quietWord = async (root: HTMLElement) => {
@@ -98,6 +111,10 @@ export const Default = {
     );
     await expect(firstOf(canvasElement, 'li[data-change="added"]')).toHaveTextContent(/^\+ Added/);
     await firstState(canvasElement);
+    await agentSays(canvasElement, 'waiting-for-input', 'Waiting for input');
+    const line = firstOf(canvasElement, '.ui-agent-line').getBoundingClientRect();
+    const header = firstOf(canvasElement, 'header').getBoundingClientRect();
+    await expect(header.top - line.bottom).toBe(13);
     await expect(canvasElement.querySelectorAll('li')).toHaveLength(4);
   },
 };
@@ -138,18 +155,20 @@ export const Long = {
 export const AddOnly = {
   args: {
     ...fixtures.default,
+    agentLine: undefined,
     lines: (fixtures.default?.lines ?? []).map((line) => ({ ...line, change: 'added' as const })),
   },
   play: async ({ canvasElement }: Play) => {
     await bound(canvasElement);
     await expect(canvasElement.querySelectorAll('li[data-change="added"]')).toHaveLength(4);
     await expect(canvasElement.querySelectorAll('.ui-button[data-seal]')).toHaveLength(1);
+    await expect(canvasElement.querySelector('.ui-agent-line')).toBeNull();
     await firstState(canvasElement);
   },
 };
 
 export const ApplyChange = {
-  args: AddOnly.args,
+  args: fixtures.default,
   play: async ({ canvasElement }: Play) => {
     await bound(canvasElement);
     canvasElement.addEventListener('apply', (event) => event.preventDefault(), { once: true });
@@ -168,6 +187,7 @@ const decidedStory =
     previewDecisions.bindChangePreviews(canvasElement);
     await expect(canvasElement.querySelector('button')).toBeNull();
     await expect(firstOf(canvasElement, '[data-ui-word]')).toHaveTextContent(word);
+    await agentSays(canvasElement, 'done', 'Done');
     await quietWord(canvasElement);
     const card = firstOf(canvasElement, '.ui-change-preview');
     await expect(getComputedStyle(card).borderTopWidth).toBe('0px');
@@ -185,4 +205,25 @@ export const Accepted = {
 export const Rejected = {
   args: fixtures.rejected,
   play: decidedStory('Discarded'),
+};
+
+export const Colours = {
+  args: fixtures.colours,
+  play: async ({ canvasElement }: Play) => {
+    await bound(canvasElement);
+    await expect(swatchFills(canvasElement)).toEqual([
+      '#f5f4f0',
+      '#c23b22',
+      '#bd4d00',
+      'rgb(13 13 13 / 0.07)',
+      'rgb(13 13 13 / 0.11)',
+      '#ffffff',
+    ]);
+    await expect(canvasElement.querySelectorAll('[data-ui-swatch] > path')).toHaveLength(2);
+    await swatchLook(
+      canvasElement,
+      (fixtures.colours?.lines ?? []).map(({ text }) => text),
+    );
+    await swatchesStayWithTheirValue(canvasElement);
+  },
 };

@@ -3,6 +3,13 @@
 @layer components {
   .ui-mode-switch {
     display: inline-flex;
+    max-inline-size: 100%;
+  }
+
+  .ui-mode-switch > button:not([hidden]) {
+    display: inline-grid;
+    grid-template-columns: minmax(0, auto);
+    overflow-wrap: break-word;
   }
 
   @media print {

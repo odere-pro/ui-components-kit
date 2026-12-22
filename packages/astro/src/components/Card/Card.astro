@@ -1,0 +1,30 @@
+---
+import '@odere-pro/css/components/kicker.css';
+import '@odere-pro/css/components/card.css';
+import { cardProblems, partId, rootAttributes, type CardProps } from '@odere-pro/core';
+import Kicker from '../Kicker/Kicker.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = CardProps & Omit<HTMLAttributes<'article'>, keyof CardProps>;
+
+const problems = cardProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Card: ${problems.join('; ')}`);
+
+const { title, label, text, level = 3, ...attributes } = Astro.props;
+const Heading = `h${level}` as 'h3';
+const heading = partId('card', 'heading');
+const root = rootAttributes(
+  { class: 'ui-card', 'data-part': 'root', 'aria-labelledby': heading },
+  attributes,
+);
+---
+
+<article {...root}>
+  <header>
+    {label !== undefined && <Kicker text={label} />}
+    <Heading id={heading} data-part="title">{title}</Heading>
+    {text !== undefined && <p data-part="text">{text}</p>}
+  </header>
+  <slot />
+  {Astro.slots.has('actions') && <div data-part="actions"><slot name="actions" /></div>}
+</article>

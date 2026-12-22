@@ -10,16 +10,30 @@ export const emptyText = <P extends object>(
     })
     .map((key) => `${path}${key}: the text is empty`);
 
+export const finiteProblems = <K extends string>(
+  props: Readonly<Record<K, number>>,
+  keys: readonly K[],
+  path = '',
+): string[] =>
+  keys
+    .filter((key) => !Number.isFinite(props[key]))
+    .map((key) => `${path}${key}: ${props[key]} is not a finite number`);
+
 export const numberProblems = <K extends string>(
   props: Readonly<Record<K, number>>,
   keys: readonly K[],
   path = '',
 ): string[] =>
-  keys.flatMap((key) => {
-    const value = props[key];
-    if (!Number.isFinite(value)) return [`${path}${key}: ${value} is not a finite number`];
-    return value < 0 ? [`${path}${key}: the value is negative`] : [];
-  });
+  keys.flatMap((key) =>
+    props[key] < 0 && Number.isFinite(props[key])
+      ? [`${path}${key}: the value is negative`]
+      : finiteProblems(props, [key], path),
+  );
+
+export const headingLevelProblems = (level: number | undefined): string[] =>
+  level === undefined || [2, 3, 4, 5, 6].includes(level)
+    ? []
+    : [`level: a title is an h2 to an h6, not an h${String(level)}`];
 
 export const countProblems = <K extends string>(
   props: Readonly<Record<K, number>>,

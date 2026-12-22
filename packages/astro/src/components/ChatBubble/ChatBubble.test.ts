@@ -25,7 +25,9 @@ describe('ChatBubble renders a message with the word for its writer', () => {
   });
 
   it('marks only a message that the page added after the load', async () => {
-    expect(await render(fixtures.isNew)).toMatch(/<div class="ui-chat-bubble" data-new/);
+    expect(await render(fixtures.isNew)).toMatch(
+      /<div class="ui-chat-bubble" data-part="root" data-new/,
+    );
   });
 
   it('sets no live region, no style attribute and no inline handler', async () => {

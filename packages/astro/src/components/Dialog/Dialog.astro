@@ -1,0 +1,45 @@
+---
+import '@odere-pro/css/components/button.css';
+import '@odere-pro/css/components/dialog.css';
+import { dialogProblems, partId, rootAttributes, type DialogProps } from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+import Button from '../Button/Button.astro';
+
+type Props = DialogProps & Omit<HTMLAttributes<'dialog'>, keyof DialogProps>;
+
+const problems = dialogProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Dialog: ${problems.join('; ')}`);
+
+const { id, title, text, confirmLabel, cancelLabel, destructive, ...attributes } = Astro.props;
+const titleId = partId('dialog', 'title');
+const textId = text === undefined ? undefined : partId('dialog', 'text');
+const root = rootAttributes(
+  {
+    class: 'ui-dialog',
+    'data-part': 'root',
+    'data-ui-dialog': '',
+    'data-destructive': destructive === true ? '' : undefined,
+    id,
+    'aria-labelledby': titleId,
+    'aria-describedby': textId,
+  },
+  attributes,
+);
+---
+
+<dialog {...root}>
+  <h2 id={titleId} data-part="title">{title}</h2>
+  {text !== undefined && <p id={textId} data-part="text">{text}</p>}
+  {Astro.slots.has('default') && <div data-part="content"><slot /></div>}
+  <div data-part="actions">
+    <Button label={cancelLabel} value="dismiss" />
+    <Button label={confirmLabel} value="confirm" seal />
+  </div>
+</dialog>
+
+<script>
+  import { dialogOpening } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => dialogOpening.bindDialogs(document));
+</script>

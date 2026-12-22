@@ -23,6 +23,10 @@ Bottom line: a Frame sets the columns of a page: the left slot, the main slot an
 - Then a control with the focus or the target of a link to an `id` is not under the top bar (WCAG 2.4.11).
 - Each scroll area of the Frame has the thin scrollbar of M-4. The base layer of the theme gives each scroll area its thumb colours. The Frame sets only the width and the reserved space.
 - The reserved space of the scrollbar is a part of the padding at the end side. So the content of a side slot has the same width with a scrollbar and with none (Q-14).
+- The main slot has a named slot `header` above its padded content (PageTitle Q-4). It holds the [PageTitle](PageTitle.md) of an app screen. The Frame gives it no padding, so its mesh reaches the edges of the main slot (S-1, S-2).
+- With content in the slot `header`, the content of the default slot is in a content box with the padding of the main slot. With none, the main slot itself has the padding and no content box renders.
+- On the top bar step, the top bar cuts and scrolls what is taller than 55 px. A top bar that holds a button with `aria-expanded` does not cut: its list opens under the bar, over the main slot (AppNav Q-9). `aria-expanded` is on the button in the 2 states, so the bar does not change when the list opens.
+- With no script, the top bar of an AppNav is in the flow of the page and as high as its list. Then it does not stay at the top (AppNav Q-6).
 - A page has 1 Frame, because the Frame renders `main` with `id="main"`.
 - In print, the import source hides the 2 slots. See Q-7.
 - The Frame writes no `style` attribute and no inline event handler.
@@ -37,9 +41,12 @@ Bottom line: a Frame sets the columns of a page: the left slot, the main slot an
 |---|---|
 | left slot | The `aside` on the left. It holds the navigation, for example a PartNav. Named slot `left` |
 | main slot | The `main` element. It holds the content of the page. The default slot |
+| header | The part of the main slot above its padded content. It holds a PageTitle. Named slot `header`. Optional |
+| content box | The box with the padding of the main slot, under the header. `data-slot="content"`. It renders only with a header |
 | side ground | The side colour behind each side slot, over the full height of the page |
 | right slot | The `aside` on the right. It holds an outline, for example a Toc. Named slot `right`. Optional |
 
+- Astro has the named slots `left`, `header` and `right`. Svelte has a snippet for each one and React has a `ReactNode` prop for each one, with the same names.
 - The content of each slot sets its own type role (Q-8). [Q-10](#questions-to-the-owner) asks who sets its text colour.
 - The text of the slots is not a monospace (T-1). The import source sets them in a monospace, but T-1 gives the monospace to code only.
 - A slot has a fill or a visible border, not both (L-4). Q-5 asks what separates the columns.
@@ -83,10 +90,10 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `color.focus` | `--ui-color-focus` | Light `#BD4D00`, dark `#D96629` | L-4: focus, K-2 | The focus ring of a side slot |
 | `focus.width` | `--ui-focus-width` | 2 px | L-4, K-2 | The width of the focus ring |
 | `focus.offset` | `--ui-focus-offset` | 2 px | L-4, K-2 | The space from the edge to the focus ring |
-| `space.6` | `--ui-space-6` | 34 px | S-1 | The padding above and below a side slot, and above the main slot. On the top bar step, the padding below the main slot |
-| `space.7` | `--ui-space-7` | 55 px | L-1: page margin, S-1 | The padding at the sides of the main slot |
-| `space.8` | `--ui-space-8` | 89 px | S-1 | The padding below the main slot |
-| `space.5` | `--ui-space-5` | 21 px | L-1 | On the top bar step, the padding at the sides of each slot and above the main slot (Q-11) |
+| `space.6` | `--ui-space-6` | 34 px | S-1 | The padding above and below a side slot, and above the main slot. On the top bar step, the padding below the main slot, and above and below the content box |
+| `space.7` | `--ui-space-7` | 55 px | L-1: page margin, S-1 | The padding at the sides of the main slot and of the content box |
+| `space.8` | `--ui-space-8` | 89 px | S-1 | The padding below the main slot and below the content box |
+| `space.5` | `--ui-space-5` | 21 px | L-1 | On the top bar step, the padding at the sides of each slot and of the content box, and above the main slot (Q-11) |
 | `height.large` | `--ui-height-large` | 55 px | L-3, S-5 | The height of the top bar on the mobile screen, and the scroll margin at the top of the main slot, the right slot and each element in them |
 | `space.4` | `--ui-space-4` | 13 px | S-1, L-3: control P, card gap | The padding at the sides of a side slot, the gap inside it (Q-3), and the padding P of the skip link |
 | `space.3` | `--ui-space-3` | 8 px | L-1 | The place of the skip link from the top left corner of the Frame |
@@ -119,10 +126,13 @@ The owner took the recommended option of each question on 2026-12-22. This table
 | Q-9 | Option B: the focus ring of a side slot sits inside its edge, from 2 px to 4 px in |
 | Q-10 | Option B: the Frame gives `color.text` to the side slots |
 | Q-11 | On the top bar step, the main slot has a padding of 21 px (`space.5`), and 34 px (`space.6`) below. On a wide screen it has 34 px (`space.6`) above, 55 px (`space.7`) at the sides and 89 px (`space.8`) below |
+| Header slot | The main slot has no padding of its own. On a wide screen, the content box has 0 above, 55 px (`space.7`) at the sides and 89 px (`space.8`) below: the PageTitle has 89 px below its lead. On the top bar step, it has 34 px (`space.6`) above and below and 21 px (`space.5`) at the sides |
 | Q-12 | Option A: the 2 widths stay numbers in the style |
 | Q-13 | The right slot and `rightLabel` are optional |
 | Q-14 | The space of the scrollbar is a part of the padding at the end side |
 | Top bar | The content of the left slot sets its own layout in the bar. A list of rows scrolls inside the 55 px bar, and its first row stays in view. PartNav Q-3 gives the layout of the PartNav there |
+| Open list | A top bar with a control that has `aria-expanded` has `overflow: visible`. So the list shows under the bar, and the bar has a layer above the main slot. The bar does not scroll then, so its content fits in 55 px at 320 px, and the list scrolls by itself in the height of the screen less the bar |
+| Ring over the header | The PageTitle is a stacking context, so its mesh would cover the outline of the main slot. With a header, the ring is a pseudo-element on top of the main slot, at the same place |
 | Tab stop | Each side slot keeps `tabindex="0"` on each step, also when it does not scroll |
 
 ## Design rules
@@ -132,7 +142,7 @@ The owner took the recommended option of each question on 2026-12-22. This table
 | DS-1 | The native `aside` and `main` elements. Each `aside` has a name from its label prop and `tabindex="0"`, so the keyboard can scroll it (WCAG 2.1.1). No ARIA role. One `main` for each page. The reading order is the order of the focus: left slot, main slot, right slot. On the top bar step, the scroll margin at the top keeps a control with the focus out from under the top bar (WCAG 2.4.11). The page reflows at 320 CSS px with no horizontal scroll (WCAG 1.4.10). A link that skips the left slot: Q-4 |
 | DS-2 | `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, on `color.surface` 16.29:1 light and 15.12:1 dark. `color.muted` on `color.page` 6.09:1 light and 5.54:1 dark, on `color.surface` 5.62:1 light and 5.10:1 dark. The side slots have `color.side` (Q-6). `color.text` on `color.side` is 16.29:1 light and 17.32:1 dark (C-5). `color.muted` on `color.side` is 5.62:1 light and 5.84:1 dark (C-5). `color.focus` has the values of the seal (L-4), so the pair "seal on side" of C-5 gives it: 4.17:1 light and 5.29:1 dark. The pairs above are the pairs of text and muted text on each ground of the Frame. [Q-10](#questions-to-the-owner) asks who sets the text colour of a side slot |
 | DS-3 | The style reads only the variables of the section "Tokens". It holds no raw colour or font value. The 2 widths of the container queries are numbers: Q-12 option A. The keywords of M-4 have no path |
-| DS-4 | The spec uses the terms Frame, DocLayout, PartNav, Toc, Link, VisuallyHidden, slot, screen, `leftLabel`, `rightLabel`, `skipLabel`, `variant`, `tone`, hover, focus-visible, focus ring and fixture |
+| DS-4 | The spec uses the terms Frame, DocLayout, PartNav, Toc, Link, VisuallyHidden, slot, header, screen, `leftLabel`, `rightLabel`, `skipLabel`, `variant`, `tone`, hover, focus-visible, focus ring and fixture |
 | DS-5 | The Frame is not a control. Each side slot takes the focus for its scroll, so it shows the focus ring on `:focus-visible` only: `color.focus`, 2 px wide (L-4, K-2). The ring of a side slot sits inside its edge (Q-9, L-4). The main slot takes the focus from the skip link and shows the same ring. The skip link shows the ring of L-4, 2 px outside. A control in a slot shows its own ring. |
 | DS-6 | Not a control. The Frame has no target size. A control in a slot keeps its own size. The top bar is 55 px high on the mobile screen (S-5) |
 | DS-7 | The Frame has no transition and no animation (M-3, M-5). The change from columns to the top bar is not animated. The thumb of the scrollbar changes colour at once, because M-3 gives no motion for it |
@@ -154,10 +164,12 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `scroll` | As `default`, with 60 rows in the left slot and 60 paragraphs in the main slot | The left slot scrolls and stays in view. The side ground goes over the full height of the page |
 | `laptop` | As `default`, in a frame of 1000 px | The right slot under the main slot, and the main slot over 10 columns (Q-2) |
 | `narrow` | As `default`, in a frame of 390 px | The mobile screen: the top bar of 55 px and the main slot under it (S-5) |
+| `header` | As `leftOnly`, with a PageTitle in the slot `header` | The mesh reaches the edges of the main slot, and the text of the content lines up with the title. The stories `Components/PageTitle/In a Frame` show it |
+| `topBarList` | As `leftOnly`, in a frame of 390 px, with a button that has `aria-expanded` and its open list in the left slot | The top bar does not cut the list |
 
 - Show each fixture in the dark mode and the light mode.
 - The stories `Layouts/Frame/Cases` show a short page and a long page, with and without a right slot. They check the place of each slot at 390, 800, 879, 880, 1000, 1265, 1266 and 1440 px. One of them checks that the top bar does not cover the target of the skip link, and one that the bar shows the full focus ring of each Link of a long PartNav.
-- The fixture names `default`, `long`, `leftOnly` and `skipLink` are the names of the core contract. The cases `empty`, `scroll`, `laptop` and `narrow` are not in it.
+- The fixture names `default`, `long`, `leftOnly` and `skipLink` are the names of the core contract. The cases `empty`, `scroll`, `laptop`, `narrow`, `header` and `topBarList` are not in it.
 
 ## Questions to the owner
 
@@ -178,3 +190,6 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-13 | To confirm. S-1 gives an app screen 1 side column. The Frame always rendered 2 | Built as the design guide, to confirm: the right slot and `rightLabel` are optional. A second side column is an option (S-1) |
 | Q-14 | To confirm. M-4 reserves the space of the scrollbar. That space moved the content of a side slot by 10 px | Built as the design guide, to confirm: the reserved space stays, and it is a part of the padding at the end side |
 | Q-15 | Open. No rule gives the padding below the content on the top bar step | Option A, built until the owner answers, as the design guide shows: 34 px (`space.6`). Option B: 21 px (`space.5`), as the other sides |
+| Q-16 | Closed. The mesh of a PageTitle reaches the edges of the content, but the main slot has a padding (S-1, PageTitle Q-4) | Owner answer, 2026-12-22: "accept recommended". The Frame has a slot `header` above its padded content |
+| Q-17 | Closed. The top bar cuts what is taller than 55 px, so a list that opens under it does not show (AppNav Q-9) | Owner answer, 2026-12-22: "accept recommended". A top bar with a control that has `aria-expanded` does not cut |
+| Q-18 | To confirm. No rule gives the space between the PageTitle and the content | Built as the design guide, to confirm: no more space than the padding of the PageTitle on a wide screen (89 px), and 34 px more on the top bar step |

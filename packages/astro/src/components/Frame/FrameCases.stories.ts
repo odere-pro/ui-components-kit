@@ -4,6 +4,7 @@ import Frame from './Frame.astro';
 import { firstOf } from '@odere-pro/test-kit/computed.ts';
 import StoryList from '../../test/StoryList.astro';
 import StoryText from '../../test/StoryText.astro';
+import StoryBarList from '../../test/StoryBarList.astro';
 import PartNav from '../PartNav/PartNav.astro';
 
 type Play = { canvasElement: HTMLElement };
@@ -95,6 +96,34 @@ export const TopBarOverTarget = {
         const bar = boxOf(canvasElement, 'aside[data-slot="left"]')?.bottom ?? 0;
         await expect(getComputedStyle(target).scrollMarginTop, selector).toBe('55px');
         await expect(target.getBoundingClientRect().top, selector).toBeGreaterThanOrEqual(bar - 1);
+      }
+    } finally {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  },
+};
+
+export const TopBarList = {
+  args: {
+    ...frame.fixtures.leftOnly,
+    slots: {
+      left: { component: StoryBarList, props: { items: ['Home', 'Chats', 'Files'] } },
+      default: main(LONG),
+    },
+  },
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '390px';
+    const bar = firstOf<HTMLElement>(canvasElement, 'aside[data-slot="left"]');
+    await expect(bar.getBoundingClientRect().height).toBe(55);
+    try {
+      for (const top of [0, 300]) {
+        window.scrollTo({ top, behavior: 'instant' });
+        await near(bar.getBoundingClientRect().top, 0, `the bar after a scroll of ${String(top)}`);
+        for (const item of bar.querySelectorAll('li')) {
+          const { left: x, top: y, height } = item.getBoundingClientRect();
+          await expect(y).toBeGreaterThanOrEqual(bar.getBoundingClientRect().bottom);
+          await expect(document.elementFromPoint(x + 5, y + height / 2)).toBe(item);
+        }
       }
     } finally {
       window.scrollTo({ top: 0, behavior: 'instant' });

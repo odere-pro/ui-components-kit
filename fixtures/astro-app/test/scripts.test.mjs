@@ -25,7 +25,7 @@ const visit = async (path, run) => {
 };
 
 test('L-10 the samples hold each component of the package', () => {
-  assert.equal(names.length, 38);
+  assert.equal(names.length, 49);
   assert.deepEqual(readdirSync(PACKAGE).sort(), names);
 });
 
@@ -44,7 +44,12 @@ describe('each component of the package', { concurrency: availableParallelism() 
         assert.equal(await samples.count(), 2);
         assert.deepEqual(
           await samples.evaluateAll((roots) =>
-            roots.map((root) => root.hidden || root.getClientRects().length > 0),
+            roots.map(
+              (root) =>
+                root.hidden ||
+                root.matches('dialog:not([open])') ||
+                root.getClientRects().length > 0,
+            ),
           ),
           [true, true],
         );

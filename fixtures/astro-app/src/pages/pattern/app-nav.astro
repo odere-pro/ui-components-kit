@@ -1,0 +1,36 @@
+---
+import { filters16 } from '@odere-pro/icons';
+import AppNav from '@odere-pro/astro/AppNav.astro';
+import Button from '@odere-pro/astro/Button.astro';
+import Frame from '@odere-pro/astro/Frame.astro';
+import Link from '@odere-pro/astro/Link.astro';
+
+const names = Array.from({ length: 20 }, (_, index) => `Store ${index + 1}`);
+const items = names.map((label, index) => ({
+  label,
+  href: `#store-${index + 1}`,
+  icon: 'folder',
+  ...(index === 1 ? { current: true } : {}),
+}));
+---
+
+<html lang="en" data-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>The app navigation</title>
+  </head>
+  <body>
+    <Frame leftLabel="Stores" skipLabel="Skip to the content">
+      <AppNav slot="left" label="Stores" appName="Orders" menuLabel="List of stores" items={items}>
+        <Button slot="end" label="Filter" iconAlone><Fragment set:html={filters16} /></Button>
+      </AppNav>
+      <h1>Stores</h1>
+      <Link href="#store-9" label="The last store" />
+      {names.map((name, index) => <section id={`store-${index + 1}`}>
+        <h2>{name}</h2>
+        <p>The orders of the store.</p>
+      </section>)}
+    </Frame>
+  </body>
+</html>

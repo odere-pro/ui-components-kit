@@ -1,5 +1,5 @@
 ---
-description: "The draft spec of the ErrorNote: an error in its place on the page, with the error icon, the word Error, a message and one quiet button."
+description: "The spec of the ErrorNote: an error in its place on the page, with the error icon, the word Error, a message and one quiet button."
 tags: [spec, component]
 timestamp: 2026-12-22T12:54:00Z
 ---
@@ -15,7 +15,7 @@ Bottom line: an ErrorNote shows an error at the place where it happened. It has 
 - The ErrorNote has no wash and no coloured ground (K-5, S-3). The icon and the word carry the state.
 - The message has 2 parts: what happened, and what the user can do. The prop `detail` adds a fact, such as the time.
 - The button starts the next step, for example a new run. It is quiet (K-1).
-- The behaviour `error-note` sends `retry` when the user activates the button. The button has the `hidden` attribute until the behaviour binds.
+- The behaviour `errorRetry` sends `retry` when the user activates the button. The button has the `hidden` attribute until the behaviour binds.
 - The ErrorNote sets no live region. A page that adds it after the load puts it in its own region with `role="alert"` (Web Content Accessibility Guidelines (WCAG) 4.1.3).
 - The ErrorNote writes no `style` attribute and no inline event handler.
 - Keyboard: Tab moves to the button only.
@@ -35,7 +35,9 @@ Bottom line: an ErrorNote shows an error at the place where it happened. It has 
 | button | A quiet [Button](Button.md) | The parts of that spec | The next step |
 
 - The Document Object Model (DOM) order is icon, message, detail, button. The button sits at the end side.
-- In a narrow container, the button goes under the text, at the start of the text (Q-3).
+- In a container under 440 px, the button goes under the text, at the start of the text and 13 px below it (Q-3). In a wider container, the button takes half of the width or less, and a long label wraps.
+- The slot `buttonIcon` gives the icon slot of the button, at 16 px (K-1, M-1). It is optional.
+- The parts are in one inner `div` with `data-part="body"`. The root is the container that the narrow layout measures.
 - A long message wraps. The icon stays at the first line.
 
 ## Props
@@ -59,7 +61,7 @@ Bottom line: an ErrorNote shows an error at the place where it happened. It has 
 | State | When it applies | Look and rule |
 |---|---|---|
 | error | Always | The icon and the word in front of the message, with no wash (K-5, S-3) |
-| print | The page prints | No button. The icon and the lines are ink (C-8) |
+| print | The page prints | No button. The icon and the lines take the colours of print (C-8) |
 
 - The states of the button are in its spec (K-2).
 
@@ -72,10 +74,10 @@ The component style reads only `--ui-*` variables.
 | `color.agent.error` | `--ui-color-agent-error` | The error colour | C-4, K-5 | The icon (Q-2) |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The word and the message |
 | `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The detail |
-| `border.width`, `color.line` | `--ui-border-width`, `--ui-color-line` | 1 px | L-4 | The line above and the line below (Q-1) |
+| `border.width`, `color.line` | `--ui-border-width`, `--ui-color-line` | 1 px | K-5, L-4 | The line above and the line below (Q-1) |
 | `space.4` | `--ui-space-4` | 13 px | L-1, L-3 | The padding above and below, and between the icon, the text and the button |
 | `space.1` | `--ui-space-1` | 3 px | L-1 | The message to the detail, and the icon to the middle of the first line |
-| `size.icon.alone` | `--ui-size-icon-alone` | 20 px | M-1 | The icon (Q-2) |
+| `size.icon.alone` | `--ui-size-icon-alone` | 20 px | K-5, M-1 | The icon (Q-2). No token yet (SQ-6): the icon carries its own size |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | All text |
 | `type.h4.*`, `type.body.*`, `type.small.*` | `--ui-type-h4-*`, `--ui-type-body-*`, `--ui-type-small-*` | The roles of T-2 | T-2 | The word (weight 500), the message and the detail |
 
@@ -86,7 +88,7 @@ The component style reads only `--ui-*` variables.
 | DS-1 | Native text elements and a native `button`. The word and the icon give the state, so colour is not the only sign (WCAG 1.4.1). `aria-describedby` gives the button its context (WCAG 2.4.6). The message gives the next step (WCAG 3.3.3). The page sets the live region (WCAG 4.1.3) |
 | DS-2 | `color.text` on the page: 17.66 and 16.44 to 1. `color.muted` on the page: 6.09 and 5.54 to 1 (C-5). The icon in the error colour on the page: 4.65 and 3.51 to 1, and on the surface 4.29 and 3.22 to 1. It needs 3 to 1 |
 | DS-3 | The style uses only the variables of the section "Tokens" |
-| DS-4 | The spec uses the terms error, errorLabel and label. ErrorNote is a proposal. See [Proposed terms](#proposed-terms) |
+| DS-4 | The spec uses the terms ErrorNote, error, errorLabel, message and buttonLabel |
 | DS-5 | The button has its own 2 px ring in `color.focus` (L-4, K-2) |
 | DS-6 | The button is 34 px high (L-3, K-1). This meets the 24 by 24 px of WCAG 2.2 criterion 2.5.8 |
 | DS-7 | The ErrorNote has no transition. The fade of the button stops under reduced motion (M-5) |
@@ -109,15 +111,7 @@ These cases are not fixtures of the core contract:
 
 | ID | Question | Options |
 |---|---|---|
-| Q-1 | K-5 gives the icon, the word and the message, but no edge and no space. The guide draws a 1 px line above and below, with 13 px | A: the 2 lines and 13 px of the guide. B: a card. Recommended: A, because a line keeps the error quiet |
-| Q-2 | M-1 gives an icon the colour of its text, and 16 px next to text of 16 px. The guide draws the icon at 20 px in the error colour | A: 20 px in the error colour, with a line in K-5. B: 16 px in `color.text`. Recommended: A. The colour is a second cue, and the word stays the first |
-| Q-3 | No rule gives the layout on a phone. The guide puts the button under the text, with 8 px, and does not show the detail | A: the button under the text, and the detail stays. B: as the guide, with no detail. Recommended: A, because a phone must not lose a fact |
-| Q-4 | The full stop after the word "Error": the guide has it. The [CopyButton](CopyButton.md) has `errorLabel` too | A: the page writes the full stop in `errorLabel`. B: the component adds it. Recommended: A, because a component holds no fixed text |
-
-## Proposed terms
-
-| Term | Group | Definition |
-|---|---|---|
-| ErrorNote | component | An error at its place on the page, with its icon, its word, a message and one quiet button |
-| message | anatomy | The text of an error: what happened and what the user can do next |
-| error-note | behaviour | The logic of the button of an ErrorNote |
+| Q-1 | Closed. K-5 gives the icon, the word and the message, but no edge and no space. The guide draws a 1 px line above and below, with 13 px | Owner answer, 2026-12-22, "Accept recommended": option A. K-5 has the rule |
+| Q-2 | Closed. M-1 gives an icon the colour of its text, and 16 px next to text of 16 px. The guide draws the icon at 20 px in the error colour | Owner answer, 2026-12-22, "Accept recommended": option A. K-5 has the rule. The colour is a second cue, and the word is the first |
+| Q-3 | Closed. No rule gives the layout on a phone. The guide puts the button under the text, with 8 px, and does not show the detail | Owner answer, 2026-12-22, "Accept recommended": option A. K-5 has the rule |
+| Q-4 | Closed. The full stop after the word "Error": the guide has it. The [CopyButton](CopyButton.md) has `errorLabel` too | Owner answer, 2026-12-22, "Accept recommended": option A. The component adds no full stop |

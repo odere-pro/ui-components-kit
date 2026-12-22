@@ -19,6 +19,7 @@ const parts = [
 
 const own: Record<string, (copy: number) => Values> = {
   DataTable: (copy) => ({ id: `orders-${copy}` }),
+  Dialog: (copy) => ({ id: `dialog-${copy}` }),
   FilterBar: (copy) => ({ table: `orders-${copy}` }),
   Part: (copy) => ({ id: `part-${copy}`, number: String(copy) }),
   PartNav: () => ({ parts }),

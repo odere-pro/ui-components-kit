@@ -11,7 +11,7 @@ Bottom line: the interface always shows its state, always gives a way out, and k
 | Principle | Source | Example in a component |
 |---|---|---|
 | Show what the system does, and respond to each action at once. | [NN/g: Visibility of system status](https://www.nngroup.com/articles/visibility-system-status/) | `Button` shows a pressed state at once. While a request runs, it shows a busy state and keeps its label. |
-| Give a clear way out of each state: back, cancel, close or undo. | [NN/g: User control and freedom](https://www.nngroup.com/articles/user-control-and-freedom/) | A `Toast` after a delete has an "Undo" action. A `Dialog` always has a visible close button. |
+| Give a clear way out of each state: back, cancel, close or undo. | [NN/g: User control and freedom](https://www.nngroup.com/articles/user-control-and-freedom/) | A `Toast` after a delete has an "Undo" action. A `Dialog` always has a visible button to cancel, and Escape closes it (K-8). |
 | Follow the conventions of the web and the platform. Use one pattern for one job in the whole product. | [NN/g: Consistency and standards](https://www.nngroup.com/articles/consistency-and-standards/) | A `Link` always looks like a link. It never looks like a `Button`. |
 | Prevent slips with constraints, good defaults and input formats that accept variation. | [NN/g: Preventing user errors (slips)](https://www.nngroup.com/articles/slips/) | `DateField` accepts more than one date format. `NumberField` refuses letters and keeps the typed value. |
 | Show the options, so that people recognise them and do not have to remember them. | [NN/g: Recognition and recall](https://www.nngroup.com/articles/recognition-and-recall/) | `CommandPalette` lists recent commands and shows the shortcut of each command. |

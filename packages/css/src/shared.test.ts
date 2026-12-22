@@ -16,6 +16,7 @@ const alone = (name: string) => rulesOf(withImports(join(components, `${name}.cs
 
 const users = {
   'background: var(--ui-color-surface)': {
+    card: '.ui-card',
     'change-preview': '.ui-change-preview',
     'review-panel': '.ui-review-panel',
     'task-card': '.ui-task-card',
@@ -28,7 +29,13 @@ const users = {
     'visually-hidden': '.ui-visually-hidden',
     'bar-chart': ".ui-bar-chart > [data-part='data']",
     'bullet-chart': ".ui-bullet-chart > [data-part='data']",
+    'line-chart': ".ui-line-chart > [data-part='data']",
   },
+};
+
+const copies: Record<string, string[]> = {
+  'background: var(--ui-color-surface)': ['chat-bubble', 'dialog', 'menu', 'toast'],
+  'clip-path: inset(50%)': ['visually-hidden'],
 };
 
 test('L-2 each import of a component file is a file of the package', () => {
@@ -48,15 +55,10 @@ test('L-2 a component file alone gives the card, the diff lines and the hidden t
       );
 });
 
-const ownCopies: Record<string, string[]> = {
-  'background: var(--ui-color-surface)': ['chat-bubble'],
-  'clip-path: inset(50%)': ['visually-hidden'],
-};
-
-test('L-2 the card, the diff lines and the hidden text have 1 copy at most', () => {
+test('L-2 only the message of the user and a part on top of the page have their own ground next to the card', () => {
   for (const declaration of Object.keys(users)) {
     const own = names.filter((name) => componentText(name).includes(declaration));
-    assert.deepEqual(own, ownCopies[declaration] ?? []);
+    assert.deepEqual(own, copies[declaration] ?? []);
   }
 });
 

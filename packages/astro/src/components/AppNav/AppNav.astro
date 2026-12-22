@@ -1,0 +1,52 @@
+---
+import '@odere-pro/css/components/app-nav.css';
+import { appNavProblems, partId, rootAttributes, type AppNavProps } from '@odere-pro/core';
+import { navigation16 } from '@odere-pro/icons';
+import Button from '../Button/Button.astro';
+import type { HTMLAttributes } from 'astro/types';
+import { iconNamed, missingIcons } from '../../icon-named.ts';
+
+type Props = AppNavProps & Omit<HTMLAttributes<'nav'>, keyof AppNavProps>;
+
+const problems = [...appNavProblems(Astro.props), ...missingIcons(Astro.props.items, 20)];
+if (problems.length > 0) throw new Error(`AppNav: ${problems.join('; ')}`);
+
+const { label, appName, menuLabel, items, ...attributes } = Astro.props;
+const list = partId('app-nav', 'list');
+const current = items.find((item) => item.current === true);
+const root = rootAttributes(
+  { class: 'ui-app-nav', 'aria-label': label, 'data-part': 'root', 'data-ui-app-nav': '' },
+  attributes,
+);
+---
+
+<nav {...root}>
+  {appName !== undefined && <p data-part="app-name">{appName}</p>}
+  <Button
+    label={menuLabel}
+    iconAlone
+    hidden
+    data-part="menu-button"
+    aria-expanded="false"
+    aria-controls={list}
+    ><Fragment set:html={navigation16}
+  /></Button>
+  {current && <p data-part="page-name" aria-hidden="true">{current.label}</p>}
+  <ul id={list} role="list" data-part="list">
+    {items.map((item) => <li>
+      <a href={item.href} data-part="link" aria-current={item.current === true ? 'page' : undefined}
+        >{item.icon !== undefined && <Fragment set:html={iconNamed(item.icon, 20)} />}<span
+          >{item.label}</span
+        ></a
+      >
+    </li>)}
+  </ul>
+  {Astro.slots.has('end') && <div data-part="end"><slot name="end" /></div>}
+</nav>
+
+<script>
+  import { appNavList } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => appNavList.bindAppNavs(document));
+</script>

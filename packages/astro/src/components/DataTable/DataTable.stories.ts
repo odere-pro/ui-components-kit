@@ -162,6 +162,25 @@ export const LongWord = {
   },
 };
 
+export const NumberNarrow = {
+  args: {
+    caption: 'Sessions',
+    csv: 'Session,Age\nMove the docs to the new folder of the team,14 min\nUpdate the icon set,1 d',
+    columns: { Age: 'number' },
+  },
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '240px';
+    for (const cell of canvasElement.querySelectorAll('tbody [data-column="number"]')) {
+      const text = document.createRange();
+      text.selectNodeContents(cell);
+      await expect(rectOf(cell).height).toBeGreaterThan(55 - 1);
+      await expect(text.getClientRects()).toHaveLength(1);
+    }
+    await expect(rectOf(rowsOf(canvasElement)[0]!).height).toBeGreaterThan(55);
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(240);
+  },
+};
+
 export const Quoted = {
   args: {
     caption: 'Quoted cells',

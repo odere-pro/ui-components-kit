@@ -1,7 +1,7 @@
 ---
+import PageTitle from '../../components/PageTitle/PageTitle.astro';
 import Part from '../../components/Part/Part.astro';
 import Card from '../Card.astro';
-import Missing from '../Missing.astro';
 
 interface Props {
   mode: 'dark' | 'light';
@@ -12,7 +12,11 @@ const { mode } = Astro.props;
 
 <Card mode={mode} wide>
   <div class="guide-stack">
-    <Missing part="page title over the mesh" specimen={`app-title-${mode}`} />
+    <PageTitle
+      title="Agent runs"
+      lead="Four agents ran this week."
+      data-specimen={`app-title-${mode}`}
+    />
     <div class="guide-type-document" data-specimen={`document-title-${mode}`}>
       <Part
         id={`document-${mode}`}

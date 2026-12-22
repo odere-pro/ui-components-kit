@@ -1,8 +1,13 @@
 ---
 import { checkmark16, moreHorizontal16 } from '@odere-pro/icons';
-import Button from '../../components/Button/Button.astro';
+import Menu from '../../components/Menu/Menu.astro';
 import Missing from '../Missing.astro';
 
+const items = [
+  { value: 'rename', label: 'Rename', icon: 'edit' },
+  { value: 'share', label: 'Share', icon: 'share_ios' },
+  { value: 'delete', label: 'Delete', icon: 'delete' },
+];
 const lines = Array.from({ length: 24 }, (_, index) => index + 1);
 ---
 
@@ -16,9 +21,9 @@ const lines = Array.from({ length: 24 }, (_, index) => index + 1);
     <h4 data-specimen="demo-title-menu">Menu</h4>
     <p class="guide-small" data-muted>Press the button.</p>
     <div class="guide-icons-menu">
-      <Button label="Open the menu" data-specimen="demo-menu-button">
-        <Fragment set:html={moreHorizontal16} />
-      </Button>
+      <Menu label="Open the menu" items={items} data-specimen="demo-menu-button">
+        <Fragment slot="icon" set:html={moreHorizontal16} />
+      </Menu>
     </div>
   </div>
   <div>

@@ -36,8 +36,8 @@ const titles = inEachMode((mode, card) => {
   return [
     {
       id: `app-title-${mode}`,
-      drawnBy: 'missing',
-      part: 'Page title over the mesh',
+      drawnBy: 'component',
+      part: 'PageTitle',
       guide: `${inCard} > div:nth-child(1)`,
     },
     { id: `document-title-${mode}`, drawnBy: 'component', part: 'Part', guide: paper },

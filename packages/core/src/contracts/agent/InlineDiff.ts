@@ -114,6 +114,28 @@ export const inlineDiff = defineContract({
       })),
       texts,
     },
+    colours: {
+      file: 'src/tokens.css',
+      hunks: [
+        {
+          id: 'h1',
+          lines: [
+            { change: 'same', text: '  --page: #F5F4F0;' },
+            { change: 'removed', text: '  --seal: #C23B22;' },
+            { change: 'added', text: '  --seal: #BD4D00;' },
+          ],
+        },
+        {
+          id: 'h2',
+          lines: [
+            { change: 'removed', text: '  --quiet: rgba(13, 13, 13, 0.07);' },
+            { change: 'added', text: '  --quiet: rgb(13 13 13 / 11%);' },
+            { change: 'same', text: '  --paper: #FFFFFF; /* see #123 */' },
+          ],
+        },
+      ],
+      texts,
+    },
   },
 });
 

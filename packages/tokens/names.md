@@ -16,6 +16,9 @@ Bottom line: this table is the contract for the other packages. A test checks th
 | `color.surface` | Cards and panels |
 | `color.side` | Side columns |
 | `color.mesh-spot` | The worst-case spot of the mesh: the contrast reference for text on the mesh. Not a fill |
+| `color.mesh.ink` | The first ink field of the mesh: ink at 10%. S-2 |
+| `color.mesh.ink-soft` | The second ink field of the mesh: ink at 5%. S-2 |
+| `color.mesh.seal` | The warm field of the mesh: the seal at 12% or 16%. S-2, C-9 |
 | `color.chart-context` | Bars and lines of context in a chart: 45% of the text colour, K-9 |
 | `color.text` | Text and headings |
 | `color.muted` | Secondary text, labels, the lead |
@@ -50,6 +53,7 @@ Bottom line: this table is the contract for the other packages. A test checks th
 | `height.control` | 34 px. Button, field, select. L-3 |
 | `height.large` | 55 px. Touch button, list row. L-3 |
 | `border.width` | 1 px. Each border. L-4 |
+| `width.dialog` | 420 px. The least width of a dialog from 880 px. K-8 |
 | `width.measure` | 672 px. The largest width of a line of body text. L-2, T-2 |
 | `focus.width` | 2 px. The outline of the focus ring. L-4 |
 | `focus.offset` | 2 px. The offset of the focus ring. L-4 |
@@ -59,6 +63,13 @@ Bottom line: this table is the contract for the other packages. A test checks th
 | `duration.enter` | 200 ms. New content. M-3 |
 | `duration.menu` | 450 ms. Menus and popovers. M-3 |
 | `duration.working` | 2 s for each pass. Working text. M-3 |
+| `aura.turn` | 8 s. One turn of the edge of the agent aura. A-4 |
+| `aura.pulse` | 3 s. The pulse of the agent aura goes up and back. A-4 |
+| `aura.motion` | 5 s. Then the agent aura stands still. A-4 |
+| `aura.rest` | 14%. The strength of the pulse at rest. A-4 |
+| `aura.peak` | 30%. The largest strength of the pulse. A-4 |
+| `aura.edge` | 85%. The strength of the turning edge. A-4 |
+| `aura.blur` | 21 px. The blur of the pulse. A-4 |
 | `easing.hover` | The curve of the hover fade. M-3 |
 | `easing.enter` | The curve of new content. M-3 |
 | `easing.menu` | The curve of a menu, with a small overshoot. M-3 |
@@ -92,6 +103,10 @@ Bottom line: this table is the contract for the other packages. A test checks th
 | `type.h4.line-height` | The line height of the H4 role: 26 px. T-2 |
 | `type.h4.weight` | The weight of the H4 role: 500. T-2 |
 | `type.h4.letter-spacing` | The letter spacing of the H4 role: 0. T-2 |
+| `type.title.size` | The size of the Title role: 42 px. T-2 |
+| `type.title.line-height` | The line height of the Title role: 42 px. T-2 |
+| `type.title.weight` | The weight of the Title role: 300. T-2 |
+| `type.title.letter-spacing` | The letter spacing of the Title role: -0.04em. T-2 |
 | `type.figure.size` | The size of the Figure role: 42 px. T-2 |
 | `type.figure.line-height` | The line height of the Figure role: 42 px. T-2 |
 | `type.figure.weight` | The weight of the Figure role: 300. T-2 |

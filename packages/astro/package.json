@@ -27,8 +27,10 @@
   "files": [
     "dist",
     "src/components/*/*.astro",
+    "src/diff/*.astro",
     "src/markdown/*.astro",
     "src/markdown/draw.ts",
+    "src/icon-named.ts",
     "src/page-binds.ts"
   ],
   "exports": {

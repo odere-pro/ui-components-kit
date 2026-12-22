@@ -16,12 +16,14 @@ const inCards = inEachMode((mode, card) => {
       drawnBy: 'component',
       part: 'Kicker',
       guide: `${chart(2)} > p`,
+      story: `[data-specimen="line-chart-${mode}"] > [data-part="title"]`,
     },
     {
       id: `line-chart-${mode}`,
-      drawnBy: 'missing',
-      part: 'line chart',
+      drawnBy: 'component',
+      part: 'LineChart',
       guide: `${chart(2)} > svg`,
+      story: `[data-specimen="line-chart-${mode}"] > [data-part="plot"]`,
     },
   ];
 });

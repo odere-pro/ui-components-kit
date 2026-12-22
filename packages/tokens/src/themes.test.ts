@@ -42,7 +42,7 @@ const variables = (css: string): string[] =>
   [...new Set([...css.matchAll(/(--ui-[\w-]+):/g)].map(([, name]) => name))].sort();
 
 test('C-9 each classic role has the light and the dark value of its row', () => {
-  assert.equal(rows.length, 20);
+  assert.equal(rows.length, 21);
   for (const [role, light, dark] of rows) {
     assert.equal(value('classic-light', pathOf(role)), hex(light), `light ${role}`);
     assert.equal(value('classic-dark', pathOf(role)), hex(dark), `dark ${role}`);
@@ -54,7 +54,7 @@ test('C-9 a role that C-9 does not list keeps the default value, and classic pri
   const colours = paths(file.light as Tree);
   assert.ok(colours.length > listed.size);
   for (const path of colours) {
-    if (!listed.has(path)) {
+    if (!listed.has(path) && !path.startsWith('color.mesh.')) {
       assert.equal(value('classic-light', path), value('light', path), `light ${path}`);
       assert.equal(value('classic-dark', path), value('dark', path), `dark ${path}`);
     }

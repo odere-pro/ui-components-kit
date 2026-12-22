@@ -1,0 +1,183 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-app-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-1);
+    min-inline-size: 0;
+    font-family: var(--ui-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-app-nav > p {
+    margin: 0;
+    color: var(--ui-color-text);
+    font-size: var(--ui-type-label-size);
+    font-weight: var(--ui-type-label-weight);
+    line-height: var(--ui-type-label-line-height);
+    letter-spacing: var(--ui-type-label-letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .ui-app-nav > [data-part='app-name'] {
+    margin-inline: var(--ui-space-3);
+    margin-block-end: var(--ui-space-5);
+    overflow-wrap: anywhere;
+  }
+
+  .ui-app-nav > :is([data-part='menu-button'], [data-part='page-name'], [data-part='end']) {
+    display: none;
+  }
+
+  .ui-app-nav > ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-app-nav a {
+    display: flex;
+    gap: var(--ui-space-3);
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: var(--ui-height-control);
+    padding: var(--ui-space-1) var(--ui-space-3);
+    border-radius: var(--ui-radius-control);
+    corner-shape: squircle;
+    color: var(--ui-color-muted);
+    font-size: var(--ui-type-body-size);
+    font-weight: var(--ui-type-body-weight);
+    line-height: var(--ui-type-body-line-height);
+    letter-spacing: var(--ui-type-body-letter-spacing);
+    text-decoration-line: none;
+    overflow-wrap: anywhere;
+    transition-property: background-color, color;
+    transition-duration: var(--ui-duration-hover);
+    transition-timing-function: var(--ui-easing-hover);
+  }
+
+  .ui-app-nav a > span {
+    min-inline-size: 0;
+  }
+
+  .ui-app-nav a > svg {
+    flex: none;
+  }
+
+  .ui-app-nav a:hover {
+    background: var(--ui-color-fill-quiet);
+    color: var(--ui-color-text);
+  }
+
+  .ui-app-nav a[aria-current='page'] {
+    background: var(--ui-color-page);
+    color: var(--ui-color-text);
+    font-weight: var(--ui-type-h4-weight);
+  }
+
+  .ui-app-nav a:focus-visible {
+    outline: var(--ui-focus-width) solid var(--ui-color-focus);
+    outline-offset: calc(-1 * (var(--ui-focus-width) + var(--ui-focus-offset)));
+  }
+
+  @container ui-frame (width < 880px) {
+    .ui-app-nav {
+      flex: 1;
+      flex-direction: row;
+      gap: var(--ui-space-4);
+      align-items: center;
+    }
+
+    .ui-app-nav > [data-part='app-name'] {
+      display: none;
+    }
+
+    .ui-app-nav > [data-part='menu-button']:not([hidden]) {
+      display: inline-flex;
+      flex: none;
+    }
+
+    .ui-app-nav > [data-part='page-name'] {
+      display: block;
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ui-app-nav > [data-part='end'] {
+      display: flex;
+      flex: none;
+      margin-inline-start: auto;
+    }
+
+    .ui-app-nav > ul {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline: 0;
+      display: none;
+      max-block-size: calc(100dvh - var(--ui-height-large));
+      box-sizing: border-box;
+      padding: 0 var(--ui-space-4) var(--ui-space-4);
+      border-block-end: var(--ui-border-width) solid transparent;
+      background: var(--ui-color-side);
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+      overscroll-behavior: contain;
+    }
+
+    .ui-app-nav > [aria-expanded='true']:not([hidden]) ~ ul {
+      display: flex;
+    }
+
+    .ui-app-nav a {
+      flex: none;
+      min-block-size: var(--ui-height-large);
+    }
+
+    @media (scripting: none) {
+      .ui-app-nav {
+        flex-wrap: wrap;
+      }
+
+      .ui-app-nav > ul {
+        position: static;
+        display: flex;
+        flex: 0 0 calc(100% + 2 * var(--ui-space-3));
+        max-block-size: none;
+        margin-inline: calc(-1 * var(--ui-space-3));
+        padding: 0;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ui-app-nav a[aria-current='page'] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      outline-color: HighlightText;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-app-nav a {
+      transition: none;
+    }
+  }
+
+  [data-mode='print'] .ui-app-nav {
+    display: none;
+  }
+
+  @media print {
+    .ui-app-nav {
+      display: none;
+    }
+  }
+}

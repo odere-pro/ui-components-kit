@@ -14,6 +14,8 @@ const fixtures = inlineDiff.fixtures;
 const all = (html: string, pattern: RegExp) => [...html.matchAll(pattern)].map((m) => m[0]);
 const idOf = (tag: string, name: string) => new RegExp(`\\s${name}="([^"]+)"`).exec(tag)?.[1];
 
+const tagOf = (html: string, pattern: RegExp) => pattern.exec(html)?.[0] ?? '';
+
 describe('W24-ID-1 InlineDiff renders the lines of each hunk', () => {
   it('writes the file name in a code element and one ol for each hunk', async () => {
     const html = await render(fixtures.long);
@@ -75,9 +77,9 @@ describe('W24-ID-2 InlineDiff renders the buttons of each hunk', () => {
       expect(tag).not.toContain('data-seal');
       expect(idOf(tag, 'aria-describedby')).toBe(list);
     }
-    expect(html).toContain(`>${checkmark16}Accept</button>`);
-    expect(html).toContain(`>${dismiss16}Reject</button>`);
-    expect(html).toContain(`>${checkmark16}Accept all</button>`);
+    expect(html).toContain(`>${checkmark16}<span data-part="label">Accept</span></button>`);
+    expect(html).toContain(`>${dismiss16}<span data-part="label">Reject</span></button>`);
+    expect(html).toContain(`>${checkmark16}<span data-part="label">Accept all</span></button>`);
   });
 
   it('writes Undo after the word of the decision, described by the word and the lines', async () => {
@@ -179,6 +181,7 @@ describe('ID-LINE the buttons of a part sit in a line above its lines (A-5)', ()
       '2 of 2 parts reviewed',
       '2 of 3 parts reviewed',
       '0 of 6 parts reviewed',
+      '0 of 2 parts reviewed',
     ]);
     const html = await render(fixtures.reviewedBefore);
     expect(html.indexOf('data-ui-count>')).toBeLessThan(html.indexOf('data-value="acceptAll"'));
@@ -203,5 +206,51 @@ describe('W24-ID-4 the stories come from the core fixtures', () => {
       const story = named[name.charAt(0).toUpperCase() + name.slice(1)];
       expect(story?.args, name).toEqual(fixture);
     }
+  });
+});
+
+describe('A-6 InlineDiff shows the colour next to its value', () => {
+  const drawn = (text: string) => {
+    const lines = [{ change: 'added', text }];
+    return render({ ...fixtures.default, hunks: [{ id: 'h1', lines }] });
+  };
+  const codeOf = (html: string) => tagOf(html, /<li[^>]*>[\s\S]*<\/li>/);
+
+  it('puts a hidden swatch before the value and keeps the text', async () => {
+    const html = codeOf(await drawn('--seal: #BD4D00;'));
+    expect(html).toMatch(
+      /<code>--seal: <span data-ui-colour><svg data-ui-swatch[^>]* aria-hidden="true"[^>]*>\s*<rect[^>]* fill="#bd4d00"[^>]*>(<\/rect>)?\s*<\/svg>#BD4D00<\/span>;<\/code>/,
+    );
+  });
+
+  it('keeps only the start of a function with its swatch, so a long value can wrap', async () => {
+    const html = codeOf(await drawn('a: rgb(1 2 3);'));
+    expect(html).toContain('</svg>rgb(</span>1 2 3);</code>');
+  });
+
+  it('shows the ground of a transparent colour only', async () => {
+    expect(codeOf(await drawn('rgb(1 2 3 / 50%)'))).toContain('<path');
+    expect(codeOf(await drawn('rgb(1 2 3)'))).not.toContain('<path');
+  });
+
+  it('draws no swatch in a line with no colour', async () => {
+    expect(await drawn('Fixes #123')).not.toContain('data-ui-swatch');
+  });
+
+  it.each([
+    'color: #fff"><script>alert(1)</script>',
+    'color: #fff" onload="alert(1)',
+    'rgb(1 2 3 / 0.5" style="x)',
+    'rgb(1 2 3);background:url(//evil.example)',
+  ])('lets no text of the line reach an attribute: %s', async (text) => {
+    const html = codeOf(await drawn(text));
+    for (const [tag] of html.matchAll(/<[^>]+>/g)) {
+      expect(tag).toMatch(
+        /^<(\/?(li|code|span|svg|path|rect)|(li|span|svg|path|rect)( (data-change|data-ui-colour|data-ui-swatch|class|aria-hidden|focusable|viewBox|width|height|d|fill)(="[\w .#%/()-]*")?)+ ?\/?)>$/,
+      );
+    }
+    const plain = html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '');
+    expect(plain).not.toContain('<');
+    expect(plain).toContain(text.includes('alert') ? 'alert(1)' : '');
   });
 });

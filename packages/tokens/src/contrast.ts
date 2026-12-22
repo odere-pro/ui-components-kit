@@ -253,6 +253,12 @@ const pairsFor = (mode: Mode): Pair[] => {
     bg: `color.agent.${state}-wash`,
     need: 4.5,
   }));
+  const swatchEdges = (['error', 'done'] as const).map((state): Pair => ({
+    name: `${mode}: edge of a swatch on the ${state} wash`,
+    fg: 'color.muted',
+    bg: `color.agent.${state}-wash`,
+    need: 3,
+  }));
   return [
     ...on('text', 'color.text', 4.5),
     ...on('muted', 'color.muted', 4.5),
@@ -260,6 +266,7 @@ const pairsFor = (mode: Mode): Pair[] => {
     b1('text', 'color.text', 4.5, 'page'),
     b1('text', 'color.text', 4.5, 'surface'),
     ...washes,
+    ...swatchEdges,
     ...on('title', 'color.text', 4.5, ['mesh-spot']),
     ...on('subtle edge', 'color.subtle', 3),
     ...on('seal', 'color.seal', 3),

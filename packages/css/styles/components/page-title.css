@@ -1,0 +1,93 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-page-title {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-4);
+    isolation: isolate;
+    padding: var(--ui-space-8) var(--ui-space-7);
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-page-title > h1 {
+    margin: 0;
+    padding-inline-end: calc(-2 * var(--ui-type-display-letter-spacing));
+    font-size: var(--ui-type-display-size);
+    font-weight: var(--ui-type-display-weight);
+    line-height: var(--ui-type-display-line-height);
+    letter-spacing: var(--ui-type-display-letter-spacing);
+    overflow-wrap: anywhere;
+  }
+
+  .ui-page-title > [data-part='mesh'] {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      radial-gradient(at 18% 30%, var(--ui-color-mesh-ink) 0, transparent 55%),
+      radial-gradient(at 82% 18%, var(--ui-color-mesh-ink-soft) 0, transparent 50%),
+      radial-gradient(at 72% 42%, var(--ui-color-mesh-seal) 0, transparent 50%),
+      var(--ui-color-side);
+    mask-image: linear-gradient(to bottom, var(--ui-color-text) 45%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .ui-page-title > [data-part='mesh'] > svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+  }
+
+  @container ui-frame (width < 880px) {
+    .ui-page-title {
+      gap: var(--ui-space-3);
+      padding: var(--ui-space-6) var(--ui-space-5);
+    }
+
+    .ui-page-title > h1 {
+      padding-inline-end: 0;
+      font-size: var(--ui-type-title-size);
+      font-weight: var(--ui-type-title-weight);
+      line-height: var(--ui-type-title-line-height);
+      letter-spacing: var(--ui-type-title-letter-spacing);
+    }
+
+    .ui-page-title > [data-part='mesh'] > svg {
+      display: none;
+    }
+  }
+
+  [data-mode='print'] .ui-page-title {
+    padding-block-start: 0;
+    padding-inline: 0;
+  }
+
+  [data-mode='print'] .ui-page-title > [data-part='mesh'] {
+    display: none;
+  }
+
+  @media (forced-colors: active) {
+    .ui-page-title > [data-part='mesh'] {
+      display: none;
+    }
+  }
+
+  @media print {
+    .ui-page-title {
+      padding-block-start: 0;
+      padding-inline: 0;
+    }
+
+    .ui-page-title > [data-part='mesh'] {
+      display: none;
+    }
+  }
+}

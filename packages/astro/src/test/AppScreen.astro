@@ -1,0 +1,21 @@
+---
+import type { FrameProps, PageTitleProps } from '@odere-pro/core';
+import Frame from '../components/Frame/Frame.astro';
+import PageTitle from '../components/PageTitle/PageTitle.astro';
+import StoryList from './StoryList.astro';
+import StoryText from './StoryText.astro';
+
+interface Props {
+  frame: FrameProps;
+  title: PageTitleProps;
+  paragraphs: string[];
+}
+
+const { frame, title, paragraphs } = Astro.props;
+---
+
+<Frame {...frame}>
+  <StoryList slot="left" items={['Home', 'Chats', 'Files']} />
+  <PageTitle slot="header" {...title} />
+  <StoryText paragraphs={paragraphs} />
+</Frame>

@@ -10,8 +10,8 @@ const fonts = tableRows(type, '## Fonts (T-1)');
 const properties = ['size', 'line-height', 'weight', 'letter-spacing'] as const;
 const key = (role: string): string => role.toLowerCase();
 
-test('TYPE-1 T-2 has 12 roles and each role has 4 type tokens, and no other type token exists', () => {
-  assert.equal(roles.length, 12);
+test('TYPE-1 T-2 has 13 roles and each role has 4 type tokens, and no other type token exists', () => {
+  assert.equal(roles.length, 13);
   const expected = roles.flatMap(([role]) =>
     properties.map((property) => `type.${key(role)}.${property}`),
   );

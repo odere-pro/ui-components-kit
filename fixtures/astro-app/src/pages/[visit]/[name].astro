@@ -12,6 +12,7 @@ export const getStaticPaths = () =>
 const { visit, name } = Astro.params;
 const other = visit === 'first' ? 'second' : 'first';
 const tables = name === 'FilterBar' ? pairOf('DataTable') : [];
+const opens = name === 'Dialog' ? ['dialog-1', 'dialog-2'] : [];
 const sections = name === 'Toc' ? ['first', 'second'] : [];
 const parts = ['PartNav', 'ProgressBar', 'Toc'].includes(name) ? ['start', 'use'] : [];
 ---
@@ -26,6 +27,9 @@ const parts = ['PartNav', 'ProgressBar', 'Toc'].includes(name) ? ['start', 'use'
     {visit !== 'plain' && <a data-next href={`/${other}/${name}/`}>Next page</a>}
     {pairOf(name).map((values) => (
       <Sample name={name} values={values} />
+    ))}
+    {opens.map((id) => (
+      <Sample name="Button" values={{ label: 'Open', hidden: true, 'data-ui-dialog-open': id }} />
     ))}
     {tables.map((values) => (
       <Sample name="DataTable" values={values} />

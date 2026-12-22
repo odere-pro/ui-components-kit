@@ -108,6 +108,10 @@
     color: var(--ui-color-muted);
   }
 
+  .ui-table tbody > tr > [data-column='number'] {
+    white-space: nowrap;
+  }
+
   .ui-table tbody > tr > [data-column='code'] {
     font-family: var(--ui-font-mono);
     font-size: var(--ui-type-code-size);

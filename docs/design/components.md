@@ -25,7 +25,7 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 | Height | 34 px | 55 px | P × φ² |
 | Padding P | 13 px | 21 px | In CSS 12 px and 20 px, plus the 1 px border |
 | Text | 16 px, weight 450, centred | 16 px, weight 450, centred | Greyscale smoothing |
-| Between buttons, icon to text | 8 px | 13 px | 1 step in |
+| Between buttons, icon to text | 8 px | 13 px | 1 step in. Accept and Reject of a part are the exception (A-5 of [agent-parts.md](agent-parts.md)) |
 | Radius | 8 px | 13 px | 1 step in |
 | Icon alone | 34 by 34 px | 55 by 55 px | The label is only for a screen reader (M-1) |
 
@@ -84,11 +84,20 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - A checked box is ink, not the seal. The check has the page colour.
 - A check box has no invalid state and no state for "some of the group".
 - A menu and a toast are cards with a 1 px line and the soft shadow of L-4.
+- The list of a menu is as wide as its longest label, and 144 px (`space.9`) or more. An entry has no fill at rest, ink at 7% on hover and ink at 15% while pressed.
+- An entry for an action that the user cannot undo has the look of each other entry and is last in the list. The page asks with a dialog or gives an Undo.
+- A toast has the mark of a badge in the colour of the state done, because it only confirms. It stays until the user closes it or a new message comes.
+- A toast is at the bottom of the viewport, at the start side, 21 px from each edge. It is as wide as the measure at most. Below 880 px, it has the full width less 21 px at each side.
 - An empty state has an icon, a title, a short text and one button. C-3 gives its look.
+- An empty state has a dashed line of 1 px in the line colour, corners of 13 px and no fill. Its parts are in one centred column. The icon is 20 px and muted.
+- The padding of an empty state is 34 px above and below, and 21 px at the sides. The icon, the title and the text are 8 px apart. The button is 13 px below the text. The text uses the Small role and is 5 columns wide or less (L-2).
 
 ## Errors (K-5)
 
 - An error shows the error icon and the word "Error" in front of the message.
+- An `ErrorNote` is one row between 2 lines of 1 px in the line colour, with a padding of 13 px above and below. It has no fill.
+- The icon of an `ErrorNote` is 20 px in the error colour, at the first line of the message. A detail is 3 px below the message, in the Small role and the muted colour.
+- The button of an `ErrorNote` sits at the end side. In a container under 440 px, it goes 13 px below the text, and the detail stays.
 - A row with an error has no wash.
 - The message says what happened and what the user can do next.
 
@@ -101,6 +110,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Label, title, text | 8 px | 2 steps in |
 | Radius | 13 px | 1 step in |
 | Between cards | 21 px | The column gutter |
+| Between buttons | 8 px | The control rule |
 
 ## Table rows (K-7)
 
@@ -127,11 +137,16 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Text to actions | 21 px | 1 step in |
 | Between buttons | 8 px | The control rule |
 | Radius | 21 px | 1 step in |
-| Width | 5 columns or less | The grid |
+| Fill | `color.surface` | As a card |
+| Title | The role H3 of T-2, with the element `h2` | The dialog is its own part of the page |
+| Width | 5 columns of the grid of L-2, from the width of the viewport, and 420 px (`width.dialog`) or more | Below 880 px, the full width less 21 px at each side |
 | Shadow | 13 px down, 34 px blur, 16% black | `shadow.dialog` of L-4. No line |
 | Behind it | The scrim | C-10 of [colour.md](colour.md) |
 
-A dialog has one seal button for its main action and a quiet button to cancel (C-3).
+- A dialog has one seal button for its main action and a quiet button to cancel (C-3).
+- From 880 px to about 1240 px, 5 columns are narrower than 420 px, and 279 px at 880 px is too narrow for a question with 2 buttons. Open: the owner confirms the least width (Q-6 of `specs/Dialog.md`).
+- A dialog is in the centre of the viewport, also on a phone. The library has no sheet at the bottom edge.
+- When the user cannot undo the action, the first focus is on the button that cancels. The look does not change.
 
 ## Charts (K-9)
 
@@ -139,7 +154,10 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 - The one value that matters uses the seal, with its number as a label.
 - A chart with more than one series gives each series its colour of C-7, in the order of C-7.
 - The axis line uses the control colour. The guides use the line colour.
-- A line chart is a thin ink line with 1 px guides, and one dot in the seal colour on the current value.
+- A line chart is an ink line of 1 px with 1 px guides, and one dot of 8 px in the seal colour on the current value. It shows one line.
+- A line chart has no axis line, because its scale does not start at 0. It has 4 guides or less, at round values.
+- The first and the last time of a line chart are 5 px below its plot, in the Small role and the muted colour.
+- The visible title of a line chart uses the Label role in the muted colour, 13 px above the plot. It names the unit.
 - A chart has a width to height ratio of 1.618 to 1. Chart bars are square.
 - The bars of a BarChart share its width, with a gap of 8 px (`space.3`) between them. A label has no padding at its sides.
 - A BarChart marks one value. Only the marked bar has a number, directly above it. A target and its Legend are an option.
@@ -162,6 +180,7 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 - On hover, the underline changes to the strong edge of L-4 in the 150 ms fade of M-3.
 - A Link has one look. It has no quiet look.
 - Exception: a link of the `PartNav` has the Label role in the muted colour and no underline, because its list shows that it is a link. On hover, it has the text colour.
+- Exception: a link of the `AppNav` has no underline and no line at its start. Its look is the navigation row of S-1 in [screens.md](screens.md).
 - The Link to the current page has a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text (L-4 of [layout.md](layout.md)).
 - A link that leaves the site shows the icon `open` (M-2) after its text: 16 px, 8 px from the text, in the text colour.
 - The target height is the line height of the type role of the text, and never under 24 px.

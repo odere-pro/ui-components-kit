@@ -1021,6 +1021,49 @@ The measurement found 17 more places where a rule and the design system guide di
 
 - C-9 of [colour.md](../design/colour.md), K-3, K-7, K-9, K-10 and K-11 of [components.md](../design/components.md), L-2 of [layout.md](../design/layout.md), S-1 and S-5 of [screens.md](../design/screens.md), A-1, A-3 and A-5 of [agent-parts.md](../design/agent-parts.md) have the rules.
 
+### Owner verdict on the page title over the mesh (2026-12-22)
+
+The spec of the PageTitle had 8 open questions, each with a recommended option. The owner saw the recommended option of each one and answered for all of them: "accept recommended".
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The 3 round fields of the design guide on the side colour, with its grain | like | "accept recommended" |
+| Only 2 ink fields, or no grain in the first version | not picked | — |
+| 89 px above and below the title, 55 px at its sides, 13 px to the lead | like | "accept recommended" |
+| 144 px or 34 px above the title | not picked | — |
+| A slot of the Frame for the page title, so the mesh reaches the edges | like | "accept recommended" |
+| The label and the buttons go under the page title. The mesh holds only the title and the lead | like | "accept recommended" |
+| The label and quiet buttons on the mesh, as in the design guide | not picked | — |
+| A new type role for the title on a phone, from 880 px down | like | "accept recommended" |
+| Own mesh values for classic with less strength, so the lead keeps its colour | like | "accept recommended" |
+| The lead in the text colour in classic | not picked | — |
+| The fade starts at 45% of the height, as in the design guide | like | "accept recommended" |
+
+- These points come from the design guide, and no question named them: no grain on a phone, and 34 px, 21 px and 8 px of space on a phone. The spec marks them "To confirm".
+- The guide has 16% in the seal field of classic dark, and the library has 12%. On the drawn page, 16% also passes C-5. The owner has not seen this measurement.
+- C-9 of [colour.md](../design/colour.md), L-1 of [layout.md](../design/layout.md), T-2 and T-3 of [type.md](../design/type.md), S-1, S-2 and S-5 of [screens.md](../design/screens.md) have the rules.
+
+### Owner verdict on the navigation of an app (2026-12-22)
+
+The spec of the AppNav had 9 open questions, each with a recommended option. The owner answered for all of them: "accept recommended".
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The current row has the page colour, the text colour and weight 500, as in the design guide | like | "accept recommended" |
+| The 1 px line of a Link at the current row | not picked | — |
+| Icons of 20 px in a row of 34 px | like | "accept recommended" |
+| No underline on a row | like | "accept recommended" |
+| 8 px of padding in a row and 3 px between rows | like | "accept recommended" |
+| The top bar holds a button, the name of the page and 1 free slot | like | "accept recommended" |
+| The list opens under the bar, over the page, with rows of 55 px | like | "accept recommended" |
+| A panel of full height from the side | not picked | — |
+| A long label wraps | like | "accept recommended" |
+| The Frame does not cut its top bar | like | "accept recommended" |
+
+- The button of the bar is the Button with an icon alone, so it has the quiet fill. The design guide draws the icon with no fill.
+- No question named the look of a row of 55 px, the edge of the open list and the end of a long page name. The spec marks them "To confirm".
+- K-11 of [components.md](../design/components.md), M-1 of [icons-and-motion.md](../design/icons-and-motion.md), S-1 and S-5 of [screens.md](../design/screens.md) have the rules.
+
 ### Owner verdict on pages from right to left (2026-12-22)
 
 The render check found that code and counts change their order on a page from right to left. The question was: "Must the library support right-to-left pages?"
@@ -1033,6 +1076,49 @@ The render check found that code and counts change their order on a page from ri
 - The dotted ProgressBar loses its 2 rules for right to left, and the spec loses the line about them.
 - The styles keep the logical properties, such as `inline-start`. They work the same from left to right.
 - [design-system.md](../design-system.md#direction-of-the-page) gives the limit to the users of the library.
+
+### Owner verdict on the colours in a code change (2026-12-22)
+
+The owner looked at the code changes in the library. No component showed the colour of a colour value.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| A sample of the colour next to its code | want | "I would like to have colour codes so I can see colour not just code" |
+| The look of the design system guide for a code change | want | "the code changes component was not aligned with design guide also" |
+| The swatch is a square and stands before the value | to confirm | — |
+
+- A-6: a colour value in a line of a diff has a swatch of its colour. [agent-parts.md](../design/agent-parts.md) has the rule.
+- The owner did not choose the place, the shape, the size of 13 px, the edge and the check pattern yet. The library builds the recommended option: square, before the value. The other options are round, and after the value.
+- A swatch after the value stands between the value and its `;`. A square swatch has the shape of the marks of a Badge and of a Legend.
+- A-5: the 2 quiet buttons of a part are 5 px apart, as in the design system guide.
+- Two differences from the guide stay. The sign "-" has no line through it, so a reader can see it. A same line starts under the code and not under the sign, so the indent of the code is right.
+
+### Owner verdict on the questions of the Card, the EmptyState, the ErrorNote, the LineChart and the AgentLine (2026-12-22)
+
+The specs of the 14 missing parts gave options for each question, with one recommended option. The owner answered all of them at once.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Card: an `article`, a seal button in the slot `actions`, and no shared component with the TaskCard and the ChangePreview | like | "Accept recommended" |
+| EmptyState: the dashed line, a padding of 34 px and 21 px, a text of 5 columns or less, centred parts | like | "Accept recommended" |
+| ErrorNote: 2 lines and 13 px, the icon of 20 px in the error colour, the button under the text on a phone, the full stop from the page | like | "Accept recommended" |
+| LineChart: a line of 1 px, a dot of 8 px, no axis line, the first and the last time, a visible title, one line only | like | "Accept recommended" |
+| AgentLine: a component of its own, words with no mark, one icon in an error, rendered by the ChangePreview | like | "Accept recommended" |
+
+- K-4, K-5, K-6 and K-9 of [components.md](../design/components.md) and A-5 of [agent-parts.md](../design/agent-parts.md) have the rules.
+- Three values had no option in the specs. The library sets them, and the owner has not seen them apart: the 440 px where the button of the `ErrorNote` moves, the count of guides of the LineChart, and the state done of the `AgentLine` after Discard.
+
+### Owner verdict on the control of the WorkSummary (2026-12-22)
+
+The whole line of the WorkSummary is the button in the design guide and in the library. An earlier answer said that only its open button is a control.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The whole line is the control | like | "Keep whole line" |
+| Only the open button is a control | not picked | — |
+
+- This verdict replaces the earlier answer for the control in the row WorkSummary of the section "Owner verdict on the differences between the rules and the guide (2026-12-22)". The turn of the chevron is still to confirm.
+- A-5 of [agent-parts.md](../design/agent-parts.md) has the rule. Its text did not change, because it already says that the whole line is the control.
 
 ### Owner verdicts on the Field, the Checkbox and the ChatBubble (2026-12-22)
 
@@ -1082,8 +1168,42 @@ The specs of the Dialog, the Menu, the Toast and the Composer asked for values t
 | Menu Q-3 A: the focus ring inside the edge of an entry | like | "Accept recommended" |
 | Dialog Q-3 A: a shadow under the Dialog and no line: 13 px down, 34 px blur, 16% black | like | "Accept recommended" |
 | Dialog Q-4 A: a flat scrim with its own value in each mode | like | "Accept recommended" |
+| Menu Q-4 A: an entry has ink at 7% on hover | like | "Accept recommended" |
+| Menu Q-5 A: the list is as wide as its longest label, 144 px or more | like | "Accept recommended" |
+| Menu Q-6 A: an action that the user cannot undo looks as each other entry, last in the list | like | "Accept recommended" |
+| Dialog Q-1 A, Q-2 A: the title has the role H3, and the fill is the surface | like | "Accept recommended" |
+| Dialog Q-5 A: the dialog rises 10 px in 200 ms | like | "Accept recommended" |
+| Dialog Q-6 A: 5 columns of the grid, and the full width less 21 px at each side below 880 px | like | "Accept recommended" |
+| Dialog Q-7 A: no sheet at the bottom edge | like | "Accept recommended" |
+| Toast Q-1 A: it stays until the user closes it, and it has a button to close | like | "Accept recommended" |
+| Toast Q-2 A: at the bottom, at the start side, 21 px from each edge | like | "Accept recommended" |
+| Toast Q-3 A: the mark in the colour of the state done | like | "Accept recommended" |
+| Toast Q-5 A: the name Toast | like | "Accept recommended" |
 | Composer Q-1 A: the Button shows an icon alone, in 34 by 34 px, with the label for a screen reader | like | "Accept recommended" |
 
 - L-3 and L-4 of [layout.md](../design/layout.md), K-1, K-4 and K-8 of [components.md](../design/components.md) and C-10 of [colour.md](../design/colour.md) have the rules.
 - The answer names no share for the scrim. A review board shows 3 values in each mode, and C-10 marks the 2 shares as open until the owner picks.
 - No rule and no answer names the icon alone on a large Button. The build uses the height of the large control, 55 by 55 px.
+
+### Owner verdicts on the Composer (2026-12-22)
+
+The spec of the Composer asked 8 questions. The owner accepted the recommended option of each one in the coordinator session. The first question, the icon alone, is in the section on the parts on top of the page.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Send is a quiet button, not the seal of the guide | like | "accept recommended" |
+| Send has the seal when the page has no other seal button | not picked | — |
+| Stop is a second button next to Send while an agent works | like | "accept recommended" |
+| Stop takes the place of Send, or there is no Stop button | not picked | — |
+| The composer grows to 5 lines, then it scrolls | like | "accept recommended" |
+| The composer grows with no end | not picked | — |
+| The aura has its own tokens, with the times of A-4 and the size and the blur of the guide | like | "accept recommended" |
+| The numbers of the aura in the style | not picked | — |
+| The focus ring is outside the aura and always shows | like | "accept recommended" |
+| The aura stops while the composer has the focus | not picked | — |
+| The working text of the composer is muted, with a band in the text colour | like | "accept recommended" |
+| The band of the `AgentState`, from the text colour to muted | not picked | — |
+| The composer has no fill, as a field | like | "accept recommended" |
+
+- A-4 and A-5 of [agent-parts.md](../design/agent-parts.md) have the rules.
+- 3 s for each pulse and a stop after 5 s do not fit: the second pulse has only 2 s. The build makes the second pulse in 2 s, so the strength ends at 14% with no jump. The owner has not confirmed this yet.

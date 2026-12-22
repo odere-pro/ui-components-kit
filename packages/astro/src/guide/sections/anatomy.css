@@ -178,6 +178,31 @@
   position: relative;
 }
 
+.anatomy-card-line {
+  margin: 0;
+  padding-inline: var(--ui-space-4);
+  border: var(--ui-border-width) solid var(--ui-color-line);
+  border-radius: var(--ui-radius-control);
+  corner-shape: squircle;
+  background: var(--ui-color-page);
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-type-code-size);
+  line-height: var(--ui-type-code-line-height);
+}
+
+.anatomy-dialog {
+  --anatomy-inset: calc(var(--ui-space-6) - var(--ui-border-width));
+  --anatomy-radius: var(--ui-radius-dialog);
+
+  position: relative;
+  max-inline-size: 420px;
+}
+
+.anatomy-dialog > .ui-dialog {
+  position: static;
+  inline-size: auto;
+}
+
 .anatomy-band,
 .anatomy-number {
   position: absolute;
@@ -198,20 +223,43 @@
   text-align: end;
 }
 
+.anatomy-band[data-at='label'] {
+  inset-block-start: calc(var(--ui-space-5) + var(--ui-type-label-line-height));
+  block-size: var(--ui-space-3);
+}
+
 .anatomy-band[data-at='title'] {
-  inset-block-start: calc(var(--ui-space-5) + var(--ui-type-h4-line-height));
+  inset-block-start: calc(
+    var(--ui-space-5) + var(--ui-type-label-line-height) + var(--ui-space-3) +
+      var(--ui-type-h4-line-height)
+  );
   block-size: var(--ui-space-3);
 }
 
 .anatomy-band[data-at='lines'] {
   inset-block-start: calc(
-    var(--ui-space-5) + var(--ui-type-h4-line-height) + var(--ui-space-3) +
-      var(--ui-type-code-line-height)
+    var(--ui-space-5) + var(--ui-type-label-line-height) + var(--ui-space-3) +
+      var(--ui-type-h4-line-height) + var(--ui-space-3) + var(--ui-type-body-line-height)
   );
 }
 
 .anatomy-band[data-at='actions'] {
   inset-block-end: calc(var(--ui-space-5) + var(--ui-height-control));
+}
+
+.anatomy-dialog > .anatomy-band {
+  inset-inline: var(--ui-space-6);
+}
+
+.anatomy-dialog > .anatomy-band[data-at='title'] {
+  inset-block-start: calc(var(--ui-space-6) + var(--ui-type-h3-line-height));
+  block-size: var(--ui-space-4);
+}
+
+.anatomy-dialog > .anatomy-band[data-at='actions'] {
+  inset-block-end: calc(var(--ui-space-6) + var(--ui-height-control));
+  block-size: var(--ui-space-5);
+  line-height: var(--ui-space-5);
 }
 
 .anatomy-number {

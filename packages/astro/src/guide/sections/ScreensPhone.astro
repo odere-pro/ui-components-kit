@@ -1,21 +1,16 @@
 ---
 import './screens.css';
-import {
-  add16,
-  arrowDownload16,
-  filters20,
-  navigation20,
-  textBulletListLtr16,
-} from '@odere-pro/icons';
+import { add16, arrowDownload16, filters16, textBulletListLtr16 } from '@odere-pro/icons';
+import AppNav from '../../components/AppNav/AppNav.astro';
 import Button from '../../components/Button/Button.astro';
 import DataTable from '../../components/DataTable/DataTable.astro';
+import ErrorNote from '../../components/ErrorNote/ErrorNote.astro';
 import Frame from '../../components/Frame/Frame.astro';
 import Kicker from '../../components/Kicker/Kicker.astro';
-import Lead from '../../components/Lead/Lead.astro';
+import PageTitle from '../../components/PageTitle/PageTitle.astro';
 import StatTiles from '../../components/StatTiles/StatTiles.astro';
-import Missing from '../Missing.astro';
 import ScreensChat from './ScreensChat.astro';
-import { leadText, phoneSessions, sessionStates, tiles } from './screens-data.ts';
+import { appPages, leadText, note, phoneSessions, sessionStates, tiles } from './screens-data.ts';
 
 interface Props {
   mode: 'dark' | 'light';
@@ -27,21 +22,15 @@ const id = (name: string) => `phone-${name}-${mode}`;
 
 <div class="guide-phone" data-mode={mode} data-specimen={`phone-${mode}`}>
   <Frame leftLabel="Runs">
-    <div slot="left" class="guide-phone-bar">
-      <span class="guide-phone-place">
-        <Fragment set:html={navigation20} />
-        <Kicker text="Runs" />
-      </span>
-      <span class="guide-phone-action" data-muted><Fragment set:html={filters20} /></span>
-    </div>
+    <AppNav slot="left" label="Pages" menuLabel="List of pages" items={appPages}>
+      <Button slot="end" label="Find a run" iconAlone><Fragment set:html={filters16} /></Button>
+    </AppNav>
+    <PageTitle slot="header" title="Agent runs" lead={leadText} data-specimen={id('title')} />
     <div class="guide-phone-content">
-      <div class="guide-phone-title" data-specimen={id('title')}>
-        <div class="guide-screen-mesh" data-specimen={id('mesh')}><Missing part="page mesh" /></div>
+      <div class="guide-screen-start">
         <Kicker text="21 Dec" data-specimen={id('kicker')} />
-        <h3 class="guide-phone-display" data-specimen={id('display')}>Agent runs</h3>
-        <Lead text={leadText} onMesh data-specimen={id('lead')} />
         <div class="guide-screen-actions">
-          <Button label="New run" seal data-specimen={id('new-run')}
+          <Button label="New run" data-specimen={id('new-run')}
             ><Fragment set:html={add16}
           /></Button>
           <Button label="Export" data-specimen={id('export')}
@@ -60,12 +49,9 @@ const id = (name: string) => `phone-${name}-${mode}`;
           captionHidden
         />
       </div>
-      <div class="guide-phone-note" data-specimen={id('error-note')}>
-        <Missing part="error note" />
-        <Button label="Open the log" data-specimen={id('open-log')}
-          ><Fragment set:html={textBulletListLtr16}
-        /></Button>
-      </div>
+      <ErrorNote {...note} data-specimen={id('error-note')}>
+        <Fragment slot="buttonIcon" set:html={textBulletListLtr16} />
+      </ErrorNote>
       <ScreensChat prefix="phone" mode={mode} />
     </div>
   </Frame>

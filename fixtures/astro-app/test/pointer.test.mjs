@@ -37,6 +37,18 @@ const looks = {
     hover: { line: '--ui-color-strong' },
     held: { line: '--ui-color-strong' },
   },
+  'a link of an AppNav': {
+    selector: '.ui-app-nav a:not([aria-current])',
+    rest: { background: 'rgba(0, 0, 0, 0)', text: '--ui-color-muted' },
+    hover: { background: FILL, text: '--ui-color-text' },
+    held: { background: FILL, text: '--ui-color-text' },
+  },
+  'the current link of an AppNav': {
+    selector: '.ui-app-nav a[aria-current="page"]',
+    rest: { background: '--ui-color-page', text: '--ui-color-text' },
+    hover: { background: '--ui-color-page', text: '--ui-color-text' },
+    held: { background: '--ui-color-page', text: '--ui-color-text' },
+  },
   'a row of a ProgressLog': {
     selector: '.ui-progress-log summary',
     rest: { background: 'rgba(0, 0, 0, 0)' },
@@ -59,6 +71,7 @@ const looks = {
   }),
   'a Checkbox': same('.ui-checkbox:has(:enabled)', { cursor: 'pointer', opacity: '1' }),
   'a disabled Checkbox': same('.ui-checkbox:has(:disabled)', { cursor: 'default', opacity: '0.4' }),
+  'a Composer': same('.ui-composer textarea', { cursor: 'text' }),
 };
 
 let browser;
@@ -125,6 +138,29 @@ for (const mode of ['light', 'dark'])
         await page.mouse.up();
         await assertLook(target, rest, 'rest again');
       });
+  });
+
+for (const mode of ['light', 'dark'])
+  test(`an entry of an open Menu shows rest, hover and held, ${mode}`, async () => {
+    const page = await openPage(browser, '/overlays/', { reducedMotion: 'reduce' });
+    await page.evaluate((value) => (document.documentElement.dataset.mode = value), mode);
+    await page.locator('#more > button').click();
+    const none = 'rgba(0, 0, 0, 0)';
+    for (const [value, hover, held] of [
+      ['copy', FILL, `${FILL}-pressed`],
+      ['pin', none, none],
+    ]) {
+      const target = page.locator(`#more [data-value="${value}"]`);
+      await page.mouse.move(0, 0);
+      await assertLook(target, { background: none }, `${value}, rest`);
+      await target.hover();
+      await assertLook(target, { background: hover }, `${value}, hover`);
+      await page.mouse.down();
+      await assertLook(target, { background: held }, `${value}, held`);
+      await page.mouse.move(0, 0);
+      await page.mouse.up();
+    }
+    await page.context().close();
   });
 
 test('a finger gets taller rows in the Toc and the PartNav than a mouse', async () => {

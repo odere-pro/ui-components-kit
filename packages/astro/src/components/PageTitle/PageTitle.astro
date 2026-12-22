@@ -1,0 +1,34 @@
+---
+import '@odere-pro/css/components/page-title.css';
+import { pageTitleProblems, partId, rootAttributes, type PageTitleProps } from '@odere-pro/core';
+import Lead from '../Lead/Lead.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = PageTitleProps & Omit<HTMLAttributes<'header'>, keyof PageTitleProps>;
+
+const problems = pageTitleProblems(Astro.props);
+if (problems.length > 0) throw new Error(`PageTitle: ${problems.join('; ')}`);
+
+const { title, lead, ...attributes } = Astro.props;
+const root = rootAttributes({ class: 'ui-page-title', 'data-part': 'root' }, attributes);
+const grain = partId('page-title', 'grain');
+---
+
+<header {...root}>
+  <div data-part="mesh" aria-hidden="true">
+    <svg>
+      <filter id={grain}>
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.9"
+          numOctaves="2"
+          stitchTiles="stitch"
+        ></feTurbulence>
+        <feColorMatrix type="saturate" values="0"></feColorMatrix>
+      </filter>
+      <rect width="100%" height="100%" filter={`url(#${grain})`}></rect>
+    </svg>
+  </div>
+  <h1 data-part="title">{title}</h1>
+  {lead !== undefined && <Lead text={lead} onMesh />}
+</header>

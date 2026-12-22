@@ -1,5 +1,5 @@
 ---
-description: "The draft spec of the EmptyState: an icon, a title, a short text and one button in the place of a list or a table with no data."
+description: "The spec of the EmptyState: an icon, a title, a short text and one button in the place of a list or a table with no data."
 tags: [spec, component]
 timestamp: 2026-12-22T12:42:00Z
 ---
@@ -16,7 +16,7 @@ Bottom line: an EmptyState takes the place of a list, a table or a chart that ha
 - The button is quiet when the page has a seal button (C-3). When the page has no other seal button, the page sets `seal`.
 - The EmptyState is a `div` with a heading. The prop `level` sets the level of the heading, so the headings of the page keep their order.
 - The icon is decoration. It has `aria-hidden="true"`.
-- The behaviour `empty-state` sends `start` when the user activates the button. The button has the `hidden` attribute until the behaviour binds.
+- The behaviour `emptyStart` sends `start` when the user activates the button. The button has the `hidden` attribute until the behaviour binds.
 - The EmptyState sets no live region. If a filter makes a list empty, the page sets its own `role="status"` (Web Content Accessibility Guidelines (WCAG) 4.1.3).
 - The EmptyState writes no `style` attribute and no inline event handler.
 - Keyboard: Tab moves to the button only.
@@ -37,6 +37,7 @@ Bottom line: an EmptyState takes the place of a list, a table or a chart that ha
 - The parts are in one column, in this order, and centred.
 - A long title and a long text wrap.
 - The slot `icon` takes the form of the icon slot of the [Button](Button.md).
+- The slot `buttonIcon` gives the icon slot of the button, at 16 px (K-1, M-1). It is optional.
 
 ## Props
 
@@ -60,7 +61,7 @@ Bottom line: an EmptyState takes the place of a list, a table or a chart that ha
 | State | When it applies | Look and rule |
 |---|---|---|
 | default | The view has no data | The icon, the title, the text and one button (K-4) |
-| print | The page prints | The same with no button. The edge is ink (C-8) |
+| print | The page prints | The same with no button. The dashed edge takes the line colour of print (C-8) |
 
 - The states of the button are in its spec (K-2).
 
@@ -72,15 +73,15 @@ The component style reads only `--ui-*` variables.
 |---|---|---|---|---|
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The title |
 | `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The icon and the text |
-| `border.width`, `color.line` | `--ui-border-width`, `--ui-color-line` | 1 px in the line colour | L-4 | The dashed edge (Q-1) |
+| `border.width`, `color.line` | `--ui-border-width`, `--ui-color-line` | 1 px in the line colour | K-4, L-4 | The dashed edge (Q-1) |
 | `radius.large` | `--ui-radius-large` | 13 px | L-3, L-5 | The corners, as a card |
-| `space.6`, `space.5` | `--ui-space-6`, `--ui-space-5` | 34 px and 21 px | L-1 | The padding above and below, and at the sides (Q-2) |
+| `space.6`, `space.5` | `--ui-space-6`, `--ui-space-5` | 34 px and 21 px | K-4, L-1 | The padding above and below, and at the sides (Q-2). The style takes the 1 px of the edge off (L-4) |
 | `space.3` | `--ui-space-3` | 8 px | L-3 | Between the icon, the title and the text |
-| `space.4` | `--ui-space-4` | 13 px | L-3 | The text to the button (Q-2) |
-| `size.icon.alone` | `--ui-size-icon-alone` | 20 px | M-1 | The icon |
+| `space.4` | `--ui-space-4` | 13 px | K-4, L-3 | The text to the button (Q-2) |
+| `size.icon.alone` | `--ui-size-icon-alone` | 20 px | K-4, M-1 | The icon. No token yet (SQ-6): the icon carries its own size |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | All text |
 | `type.h4.*`, `type.small.*` | `--ui-type-h4-*`, `--ui-type-small-*` | The roles of T-2 | T-2 | The title and the text |
-| No path: Q-3 | None | The width of the text | L-2 | The text |
+| `width.measure` | `--ui-width-measure` | 5 of 8 parts of the measure, 420 px | K-4, L-2 | The largest width of the text (Q-3) |
 
 ## Design rules
 
@@ -89,7 +90,7 @@ The component style reads only `--ui-*` variables.
 | DS-1 | A native heading, a `p` and a native `button`. `level` keeps the order of the headings (WCAG 1.3.1). `aria-describedby` gives the button its context (WCAG 2.4.6). The icon has `aria-hidden="true"` |
 | DS-2 | The title on the page: 17.66 and 16.44 to 1. The muted text on the page: 6.09 and 5.54 to 1, and on the surface 5.62 and 5.10 to 1 (C-5). The dashed edge is decoration |
 | DS-3 | The style uses only the variables of the section "Tokens" |
-| DS-4 | The term empty state is in K-4. The names of the props are proposals. See [Proposed terms](#proposed-terms) |
+| DS-4 | The spec uses the terms EmptyState, level and buttonLabel |
 | DS-5 | The button has its own 2 px ring in `color.focus` (L-4, K-2) |
 | DS-6 | The button is 34 px high (L-3, K-1). This meets the 24 by 24 px of WCAG 2.2 criterion 2.5.8 |
 | DS-7 | The EmptyState has no transition. The fade of the button stops under reduced motion (M-5) |
@@ -108,16 +109,7 @@ The component style reads only `--ui-*` variables.
 
 | ID | Question | Options |
 |---|---|---|
-| Q-1 | No rule gives the edge of an empty state. The guide draws a dashed edge of 1 px in the line colour and no fill | A: the dashed edge of the guide. K-4 then gives it. B: no edge and no fill. C: the fill of a card. Recommended: A, because it shows the place of the missing view and L-4 holds |
-| Q-2 | No rule gives the padding. The guide has 34 px above and below, 21 px at the sides, and 16 px from the text to the button | A: 34 px, 21 px and 13 px, all steps of L-1. B: the padding of a card, 21 px on each side. Recommended: A |
-| Q-3 | No rule gives the width of the text. The guide has 260 px | A: 5 columns or less of the grid (L-2). B: 260 px, with a new token. Recommended: A |
-| Q-4 | The guide centres the parts. Every other part of the library starts at the start side | A: centred, as in the guide. B: at the start side. Recommended: A |
-
-## Proposed terms
-
-| Term | Group | Definition |
-|---|---|---|
-| EmptyState | component | The block in the place of a view that has no data, with one button for the next step |
-| level | anatomy | The prop that sets the level of the heading of a component, from 2 to 6 |
-| buttonLabel | anatomy | The label of the one button of an EmptyState or an ErrorNote |
-| empty-state | behaviour | The logic of the button of an EmptyState |
+| Q-1 | Closed. No rule gives the edge of an empty state. The guide draws a dashed edge of 1 px in the line colour and no fill | Owner answer, 2026-12-22, "Accept recommended": option A. K-4 has the rule |
+| Q-2 | Closed. No rule gives the padding. The guide has 34 px above and below, 21 px at the sides, and 16 px from the text to the button | Owner answer, 2026-12-22, "Accept recommended": option A. K-4 has the 3 values |
+| Q-3 | Closed. No rule gives the width of the text. The guide has 260 px | Owner answer, 2026-12-22, "Accept recommended": option A. The text is 420 px wide or less, which is 5 columns of the grid. K-4 has the rule |
+| Q-4 | Closed. The guide centres the parts. Every other part of the library starts at the start side | Owner answer, 2026-12-22, "Accept recommended": option A. K-4 has the rule |

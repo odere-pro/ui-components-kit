@@ -132,10 +132,10 @@ The component style reads only `--ui-*` variables.
 | Q-7 | To confirm. No rule gave the gap between the items | Built as the design guide, to confirm (A-5): a middle dot between 2 items, with a space on each side. This replaces the gap of 8 px |
 | Q-8 | To confirm. A-5 gave no fill rule for a WorkSummary | Built as the design guide, to confirm (A-5): one muted line. So it has no fill. This replaces the quiet fill of the open button |
 | Q-9 | Closed. The contract puts each count and its words in one text, so an item has no label part and no value part. Q-6 gives a gap between them | Owner answer, 2026-12-22: option A. One text for each item, as the contract gives. The gap of Q-6 is a space of the text |
-| Q-10 | To confirm. The first contract had one `button` for the whole line. Round 2 made the line text, with a separate button of 34 px | Built as the design guide, to confirm (A-5): the whole line is the control. The prop `label` stays as optional hidden text |
+| Q-10 | Closed. The first contract had one `button` for the whole line. Round 2 made the line text, with a separate button of 34 px | Owner answer, 2026-12-22, "Keep whole line": the whole line is the control (A-5). This replaces the earlier answer that only the open button is a control. The prop `label` stays as optional hidden text |
 | Q-11 | Open. The line has no fill (Q-8), and no rule gives its hover look | Option A, built until the owner answers: the text and the chevron go from `color.muted` to `color.text`. Option B: the quiet fill on hover, with the text in `color.text` (C-6) |
 
-- Q-4, Q-7, Q-8 and Q-10 follow the design guide and replace an earlier owner answer. The owner confirms them. For Q-10, the owner said on 2026-12-22 that the line is not a control and only its open button is. Q-11 waits for an owner answer. Each other question has one, and the Astro build follows it.
+- Q-4, Q-7 and Q-8 follow the design guide and replace an earlier owner answer. The owner confirms them. Q-11 waits for an owner answer. Each other question has one, and the Astro build follows it.
 
 ## Proposed terms
 
