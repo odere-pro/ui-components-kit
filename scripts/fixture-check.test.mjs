@@ -143,7 +143,7 @@ test('R5-1 an import of a package that the app does not install fails the check'
 
 test('R5-1 the fixture installs and imports each package from a packed tarball', () => {
   const deps = JSON.parse(readFileSync(new URL('package.json', FIXTURE), 'utf8')).dependencies;
-  const names = ['astro', 'core', 'css', 'icons', 'tokens'];
+  const names = ['astro', 'core', 'css', 'icons', 'markdown', 'tokens'];
   for (const name of names) {
     assert.equal(deps[`@odere-pro/${name}`], `file:tarballs/${name}.tgz`);
   }

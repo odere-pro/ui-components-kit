@@ -1,6 +1,9 @@
-import { channelsOf, contrastOf } from './computed.ts';
+import { channelsOf, contrastOf, tokenOf } from './computed.ts';
 
 export const colourOf = (root: HTMLElement, name: string): string => {
+  const value = tokenOf(name, root);
+  if (!CSS.supports('color', value))
+    throw new Error(`the token "${name}" is not a colour: ${value}`);
   const probe = document.createElement('i');
   probe.style.color = `var(${name})`;
   root.append(probe);

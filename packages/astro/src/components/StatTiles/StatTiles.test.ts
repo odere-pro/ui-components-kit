@@ -27,6 +27,19 @@ describe('W22-4 StatTiles renders a description list of tiles', () => {
     );
   });
 
+  it('S-1 writes a tile with a name and a value only', async () => {
+    const html = await render(statTiles.fixtures.short);
+    expect(html).toContain(
+      '<div data-part="tile"><dt data-part="name">Runs</dt><dd data-part="value">2,140</dd></div>',
+    );
+    expect(html).not.toMatch(/data-part="(detail|base)"/);
+  });
+
+  it('writes the base without the detail', async () => {
+    const html = await render({ tiles: [{ name: 'n', value: '1', base: 'b' }] });
+    expect(html).toContain('<dd data-part="value">1</dd><dd data-part="base">b</dd></div>');
+  });
+
   it('renders nothing for an empty tiles array (StatTiles Q-9)', async () => {
     expect((await render({ tiles: [] })).trim()).toBe('');
   });

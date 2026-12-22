@@ -4,7 +4,6 @@ const inCard = (card: string, column: number) =>
   `#agents > div:nth-child(4) > div${card} > div > div:nth-child(${String(column)})`;
 
 const component = 'component' as const;
-const missing = 'missing' as const;
 
 export const agents = inSection('agents', [
   { id: 'section-agents', drawnBy: 'page', part: 'Section', guide: '#agents' },
@@ -50,7 +49,7 @@ export const agents = inSection('agents', [
         drawnBy: component,
         part: 'InlineDiff',
         guide: `${diff} > div:nth-child(1) > span:nth-child(1)`,
-        story: `${inDiff} > p > code`,
+        story: `${inDiff} > [data-ui-hunk] > div > p`,
       },
       ...['accept', 'reject'].map((name, index) => ({
         id: `inline-diff-${name}-${mode}`,
@@ -64,7 +63,7 @@ export const agents = inSection('agents', [
         drawnBy: component,
         part: 'InlineDiff',
         guide: `${diff} > div:nth-child(2)`,
-        story: `${inDiff} > [data-ui-hunk]`,
+        story: `${inDiff} > [data-ui-hunk] > ol`,
       },
       ...['same', 'removed', 'added'].map((name, index) => ({
         id: `inline-diff-line-${name}-${mode}`,
@@ -75,9 +74,10 @@ export const agents = inSection('agents', [
       })),
       {
         id: `inline-diff-count-${mode}`,
-        drawnBy: missing,
-        part: 'Count of reviewed parts',
+        drawnBy: component,
+        part: 'InlineDiff',
         guide: `${diff} > div:nth-child(3) > span:nth-child(1)`,
+        story: `${inDiff} [data-ui-count]`,
       },
       {
         id: `inline-diff-accept-all-${mode}`,
@@ -99,7 +99,7 @@ export const agents = inSection('agents', [
         drawnBy: component,
         part: 'TaskCard',
         guide: `${task} > div:nth-child(1) > span:nth-child(2)`,
-        story: `${inTask} > dl > div:nth-child(1)`,
+        story: `${inTask} > header > span:last-child`,
       },
       {
         id: `task-card-title-${mode}`,
@@ -113,7 +113,7 @@ export const agents = inSection('agents', [
         drawnBy: component,
         part: 'TaskCard',
         guide: `${task} > div:nth-child(3) > span:nth-child(${String(index + 1)})`,
-        story: `${inTask} > dl > div:nth-child(${String(index + 2)})`,
+        story: `${inTask} > dl > div:nth-child(${String(index + 1)}) > dd`,
       })),
       {
         id: `task-card-open-${mode}`,

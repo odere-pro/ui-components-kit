@@ -7,7 +7,9 @@ import {
   rootAttributes,
   type DataTableProps,
 } from '@odere-pro/core';
+import AgentState from '../AgentState/AgentState.astro';
 import Badge from '../Badge/Badge.astro';
+import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.astro';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = DataTableProps & Omit<HTMLAttributes<'div'>, keyof DataTableProps>;
@@ -15,34 +17,67 @@ type Props = DataTableProps & Omit<HTMLAttributes<'div'>, keyof DataTableProps>;
 const problems = dataTableProblems(Astro.props);
 if (problems.length > 0) throw new Error(`DataTable: ${problems.join('; ')}`);
 
-const { csv, id, caption, badges = {}, filterColumns, ...attributes } = Astro.props;
+const {
+  csv,
+  id,
+  caption,
+  badges = {},
+  agentStates = {},
+  columns = {},
+  filterColumns,
+  compact,
+  captionHidden,
+  ...attributes
+} = Astro.props;
 const { head, rows } = dataTableRows({ csv, caption, ...(filterColumns && { filterColumns }) });
 const captionId = partId('data-table', 'caption');
 const root = rootAttributes(
-  { class: 'ui-table', role: 'region', tabindex: 0, 'aria-labelledby': captionId },
+  {
+    class: 'ui-table',
+    'data-compact': compact === true ? '' : undefined,
+    role: 'region',
+    tabindex: 0,
+    'aria-labelledby': captionId,
+  },
   attributes,
 );
-const toneOf = (text: string) =>
-  text !== '' && Object.hasOwn(badges, text) ? badges[text] : undefined;
+const valueOf = <Value,>(map: Record<string, Value>, key: string) =>
+  key !== '' && Object.hasOwn(map, key) ? map[key] : undefined;
+const dataColumns = head.map((name) => {
+  const dataColumn = valueOf(columns, name);
+  return dataColumn === 'text' ? undefined : dataColumn;
+});
 ---
 
 <div {...root}>
   <table id={id}>
-    <caption id={captionId}>
-      {caption}
+    <caption id={captionId} data-hidden={captionHidden === true ? '' : undefined}>
+      {captionHidden === true ? <VisuallyHidden text={caption} /> : caption}
     </caption>
     <thead>
       <tr>
-        {head.map((text) => <th scope="col">{text}</th>)}
+        {head.map((text, column) => <th scope="col" data-column={dataColumns[column]}>{text}</th>)}
       </tr>
     </thead>
     <tbody>
       {rows.map(({ cells, values }) => <tr data-values={values}>
         {head.map((_, column) => {
           const text = cells[column] ?? '';
-          const tone = toneOf(text);
-          const content = tone ? <Badge label={text} tone={tone} /> : text;
-          return column === 0 && text !== '' ? <th scope="row">{content}</th> : <td>{content}</td>;
+          const dataColumn = dataColumns[column];
+          const tone = valueOf(badges, text);
+          const state = valueOf(agentStates, text);
+          const content = state ? (
+            <AgentState state={state} label={text} />
+          ) : tone ? (
+            <Badge label={text} tone={tone} />
+          ) : (
+            text
+          );
+          return column === 0 && text !== '' ? (
+            <th scope="row" data-column={dataColumn}>{content}</th>
+          ) : (
+            <td data-column={dataColumn}>{content}</td>
+          );
         })}
       </tr>)}
     </tbody>

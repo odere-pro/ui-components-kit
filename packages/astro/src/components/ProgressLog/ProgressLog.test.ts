@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { progressLog } from '@odere-pro/core';
+import { agentStates, progressLog } from '@odere-pro/core';
+import { bot16, checkmark16, errorCircle16, questionCircle16 } from '@odere-pro/icons';
 import ProgressLog from './ProgressLog.astro';
 import * as stories from './ProgressLog.stories.ts';
 
@@ -32,13 +33,41 @@ describe('W24-5 ProgressLog renders a closed log of the steps', () => {
     expect(html).not.toMatch(/<details open/);
   });
 
-  it('writes the chevron, the title and the AgentState with the state word in each row', async () => {
-    const [first, last] = rows(await render(fixtures.waitingForInput));
+  it('writes the state icon, its word for a screen reader, the title, the command and the time (A-5)', async () => {
+    const [first, last] = rows(await render(fixtures.error));
     expect(first).toMatch(
-      /^<summary data-state="done"><svg aria-hidden="true"[^>]*>[\s\S]*<\/svg><span>Read the report<\/span> <span class="ui-agent-state" data-state="done">[\s\S]*<span>Done<\/span><\/span><\/summary>$/,
+      /^<summary data-state="done"><svg aria-hidden="true"[^>]*>[\s\S]*<\/svg><span class="ui-visually-hidden">Done<\/span> <span data-part="title">Read the report<\/span> <code data-part="command">src\/report.ts<\/code> <span data-part="duration">0:04<\/span><\/summary>$/,
     );
-    expect(last).toContain('<span>Ask which week to count</span>');
-    expect(last).toContain('<span>Waiting for input</span>');
+    expect(last).toMatch(/<\/svg><span data-part="state">Error<\/span> <span data-part="title">/);
+    expect(last).toContain('<span data-part="title">Open the order list</span>');
+  });
+
+  it('writes no command and no time for a step that has none', async () => {
+    const [, last] = rows(await render(fixtures.waitingForInput));
+    expect(last).toMatch(
+      /<span data-part="state">Waiting for input<\/span> <span data-part="title">Ask which week to count<\/span><\/summary>$/,
+    );
+  });
+
+  it('shows the state word of an error and of waiting for input, and hides it for the 2 others (A-2)', async () => {
+    const steps = agentStates.map((state) => ({ id: state, title: 'A step', state }));
+    const words = rows(await render({ ...fixtures.default, steps })).map(
+      (row) => /<\/svg><span ([^>]*)>([^<]*)<\/span>/.exec(row)?.slice(1) ?? [],
+    );
+    expect(words).toEqual([
+      ['class="ui-visually-hidden"', 'Working'],
+      ['data-part="state"', 'Waiting for input'],
+      ['data-part="state"', 'Error'],
+      ['class="ui-visually-hidden"', 'Done'],
+    ]);
+  });
+
+  it('writes a different icon for each of the 4 states, and no chevron', async () => {
+    const steps = agentStates.map((state) => ({ id: state, title: 'A step', state }));
+    const icons = rows(await render({ ...fixtures.default, steps })).map(
+      (row) => /<svg[\s\S]*?<\/svg>/.exec(row)?.[0],
+    );
+    expect(icons).toEqual([bot16, questionCircle16, errorCircle16, checkmark16]);
   });
 
   it('draws the ToolCallCard of a step from its call, with the words of the log', async () => {
@@ -54,7 +83,9 @@ describe('W24-5 ProgressLog renders a closed log of the steps', () => {
   it('gives each ToolCallCard the state of its own step, not the state of the log', async () => {
     const html = await render(fixtures.open);
     const steps = [...html.matchAll(/<details>[\s\S]*?<\/details>/g)].map((step) =>
-      [...step[0].matchAll(/class="ui-agent-state" data-state="([^"]+)"/g)].map((m) => m[1]),
+      [...step[0].matchAll(/<(?:summary|span class="ui-agent-state") data-state="([^"]+)"/g)].map(
+        (m) => m[1],
+      ),
     );
     expect(steps).toEqual([
       ['done', 'done'],
@@ -70,6 +101,13 @@ describe('W24-5 ProgressLog renders a closed log of the steps', () => {
   it('is no live region, with no style attribute and no inline handler', async () => {
     for (const fixture of Object.values(fixtures))
       expect(await render(fixture)).not.toMatch(/aria-live|role="status"|\sstyle=|\son\w+=/);
+  });
+
+  it('refuses an empty command', async () => {
+    const steps = [{ id: 's1', title: 'A step', state: 'done', command: '' }];
+    await expect(render({ ...fixtures.default, steps })).rejects.toThrow(
+      /steps.0.command: the text is empty/,
+    );
   });
 
   it('refuses an empty label and an empty state word', async () => {

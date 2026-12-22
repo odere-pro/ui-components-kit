@@ -4,17 +4,17 @@ import { workSummary, workSummaryItems, workSummaryProblems } from './WorkSummar
 const fixtures = workSummary.fixtures;
 
 describe('W24-6 WorkSummary items and problems', () => {
-  it('gives the 4 items in the order of A-1, with each count in place of {count}', () => {
+  it('gives the run time first (A-5), then the 3 counts, each in place of {count}', () => {
     expect(workSummaryItems(fixtures.default)).toEqual([
+      '1 min 20 s',
       '6 files read',
       '2 files changed',
       '3 commands',
-      '1 min 20 s',
     ]);
   });
 
   it('writes a count of 0 as 0', () => {
-    expect(workSummaryItems(fixtures.empty).slice(0, 3)).toEqual([
+    expect(workSummaryItems(fixtures.empty).slice(1)).toEqual([
       '0 files read',
       '0 files changed',
       '0 commands',
@@ -35,14 +35,16 @@ describe('W24-6 WorkSummary items and problems', () => {
     ]);
   });
 
-  it('refuses an empty label of the open button', () => {
+  it('refuses an empty label', () => {
     expect(workSummaryProblems({ ...fixtures.default, label: ' ' })).toEqual([
       'label: the text is empty',
     ]);
   });
 
-  it('gives the open button a label in each fixture', () => {
-    for (const fixture of Object.values(fixtures)) expect(fixture.label.trim()).not.toBe('');
+  it('needs no label, because the line of counts is the name of the control (A-5)', () => {
+    expect(workSummary.props.label).toMatchObject({ type: 'string', optional: true });
+    expect(fixtures.empty).not.toHaveProperty('label');
+    expect(workSummaryProblems(fixtures.empty)).toEqual([]);
   });
 
   it('refuses a count that is not a whole number of 0 or more', () => {

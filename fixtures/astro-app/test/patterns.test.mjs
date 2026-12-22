@@ -62,6 +62,31 @@ describe('the pattern document page', () => {
       assert.deepEqual(tops, Array(4).fill({ under: true, bar: true }));
     }));
 
+  test('the top bar shows the full focus ring of each control on a phone', () =>
+    visit('/pattern/document/', { viewport: PHONE }, async (page) => {
+      const controls = page.locator('.ui-frame > [data-slot="left"] :is(a, button)');
+      const count = await controls.count();
+      assert.ok(count > 2);
+      const order = [...Array(count).keys()];
+      for (const index of [...order, ...order.toReversed()]) {
+        const control = controls.nth(index);
+        await control.focus();
+        const space = await control.evaluate((element) => {
+          const { outlineOffset, outlineWidth, outlineStyle } = getComputedStyle(element);
+          const ring = parseFloat(outlineOffset) + parseFloat(outlineWidth);
+          const own = element.getBoundingClientRect();
+          const bar = element.closest('[data-slot]').getBoundingClientRect();
+          return {
+            drawn: outlineStyle === 'solid',
+            top: own.top - ring - bar.top,
+            bottom: bar.bottom - own.bottom - ring,
+          };
+        });
+        assert.ok(space.drawn, `control ${index} has a ring`);
+        assert.ok(space.top >= 0 && space.bottom >= 0, `${index}: ${JSON.stringify(space)}`);
+      }
+    }));
+
   test('a mode switch changes the colours of the other components', () =>
     visit('/pattern/document/', { viewport: WIDE, reducedMotion: 'reduce' }, async (page) => {
       const colours = () =>
@@ -128,13 +153,16 @@ describe('the pattern agent task view', () => {
       for (const step of await steps.all()) {
         const summary = step.locator('summary');
         await summary.click();
-        const words = step.locator('.ui-agent-state');
-        assert.equal(await words.nth(1).isVisible(), true);
-        const [own, card] = await words.evaluateAll((all) =>
-          all.map((word) => `${word.dataset.state} ${word.innerText.trim()}`),
+        const card = step.locator('.ui-agent-state');
+        assert.equal(await card.count(), 1);
+        assert.equal(await card.isVisible(), true);
+        const own = await summary.getAttribute('data-state');
+        assert.equal(await card.getAttribute('data-state'), own);
+        assert.equal(
+          (await card.innerText()).trim(),
+          (await summary.locator('.ui-visually-hidden').textContent()).trim(),
         );
-        assert.equal(card, own);
-        states.push(await summary.getAttribute('data-state'));
+        states.push(own);
       }
       assert.deepEqual(states, ['done', 'working']);
       await page.locator('[data-ui-summary]').click();

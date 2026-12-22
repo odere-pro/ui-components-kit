@@ -43,3 +43,23 @@ export const Counts = {
       await expect(freeSpace(list)).toBeCloseTo(0, 0);
   },
 };
+
+const cutNames = (root: HTMLElement, width: number) => {
+  root.style.inlineSize = `${String(width)}px`;
+  return [...root.querySelectorAll<HTMLElement>('[data-part="name"]')]
+    .filter((name) => name.scrollWidth > name.clientWidth)
+    .map((name) => `${String(width)}: ${String(name.scrollWidth)} > ${String(name.clientWidth)}`);
+};
+
+const longWord = (name: string) => ({
+  args: { counts: [2, 4, 5], tile: { name, value: '2,140' } },
+  play: async ({ canvasElement }: Play) => {
+    await expect(canvasElement.querySelectorAll('[data-part="name"]')).toHaveLength(11);
+    await expect([1440, 390, 320].flatMap((width) => cutNames(canvasElement, width))).toEqual([]);
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
+  },
+});
+
+export const LongWord = longWord('Internationalization');
+
+export const LongestWord = longWord('Donaudampfschifffahrtsgesellschaftskapitaenswitwe');

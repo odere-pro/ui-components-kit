@@ -27,6 +27,8 @@
   "files": [
     "dist",
     "src/components/*/*.astro",
+    "src/markdown/*.astro",
+    "src/markdown/draw.ts",
     "src/page-binds.ts"
   ],
   "exports": {
@@ -54,7 +56,8 @@
   "dependencies": {
     "@odere-pro/core": "workspace:*",
     "@odere-pro/css": "workspace:*",
-    "@odere-pro/icons": "workspace:*"
+    "@odere-pro/icons": "workspace:*",
+    "@odere-pro/markdown": "workspace:*"
   },
   "peerDependencies": {
     "astro": "^7.0.0"

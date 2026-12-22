@@ -14,7 +14,7 @@ Bottom line: a ChangePreview shows a planned change of an agent as a diff, with 
 - A page puts it in a message of an agent, before the work. The `InlineDiff` shows a change after the work.
 - The ChangePreview is one native `section` element with an `h3` heading. The `section` has `aria-labelledby` with the id of the heading.
 - The ChangePreview makes a unique id for the heading. A parity test does not compare the id.
-- It shows the file name and the lines of the change. A sign in front of each line says if it is removed or added. A line through the text of a removed line is a second cue. Colour is never the only sign.
+- It shows the file name and the lines of the change. A sign in front of each line says if it is removed or added. A removed line is on the error wash with a line through it, and an added line is on the done wash. Colour is never the only sign (A-5).
 - Apply is the one seal button. Discard is a quiet button (A-5, K-1). Each is a [Button](Button.md). Its `value` is the action that the behaviour `previewDecisions` reads as `data-value`: `apply` or `discard`. See [SQ-4](README.md#questions-to-the-owner).
 - A page shows one ChangePreview at a time. A page with a ChangePreview and an `InlineDiff` shows only one of them. So the page has one seal button (P-2, A-5, owner answer 2026-12-22). See [InlineDiff](InlineDiff.md) Q-5.
 - The ChangePreview does not change a file. It sends the events of the section "Props". The page does the change.
@@ -30,11 +30,12 @@ Bottom line: a ChangePreview shows a planned change of an agent as a diff, with 
 | Part | Definition |
 |---|---|
 | title | The heading of the change, from the prop `title`, in H4 of T-2 (Q-4) |
-| file | The file name, in the mono font (A-5) |
+| file | The file name, in the mono font (A-5). It is optional: a title can name the file (Q-7) |
 | header | The group of the title and the file name, 8 px apart (K-6) |
-| diff line | One line of the change, in the mono font (T-1, A-5). Its `change` is `same`, `added` or `removed`. A removed line and an added line have the quiet fill of K-1. The text of a removed line has a line through it. A long line wraps (Q-2, Q-5) |
-| sign | The character in front of a diff line: `-` for a removed line, `+` for an added line. A line with `change: "same"` has no sign text |
-| apply | The seal button that applies the change (A-5) |
+| diff line | One line of the change, in the mono font (T-1, A-5). Its `change` is `same`, `added` or `removed`. A removed line is on the error wash of C-4 and has a line through its code. The line leaves the sign free, so the sign stays clear (A-5). An added line is on the done wash of C-4. A same line is muted (A-5). A long line wraps (Q-2, Q-5) |
+| box | The box of the lines: `color.page`, a 1 px line in `color.line` and corners of 8 px. A change with no line has no box |
+| sign | The character in front of a diff line: `-` for a removed line, `+` for an added line. A line with `change: "same"` has no sign text. Its column is 2 characters wide, so it grows with the text (WCAG 1.4.4) |
+| apply | The seal button that applies the change, with a check icon of 16 px (A-5, M-1) |
 | discard | The quiet button that discards the change (A-5) |
 | word of the decision | The word after a decision, from `acceptedText` or `rejectedText`. Small role, `color.muted` (Q-3) |
 | status region | The visually hidden region with `role="status"` that reads one message after each decision |
@@ -45,7 +46,7 @@ Bottom line: a ChangePreview shows a planned change of an agent as a diff, with 
 The markup of the lines:
 
 - The lines are one `ol` element, in the order of the prop `lines`. Each diff line is one `li` element.
-- In each `li`, the sign is a `span` with `aria-hidden="true"`. In a removed or an added line, a visually hidden `span` holds the word of `removedText` or `addedText` (InlineDiff ID-Q8 A). A `code` element holds the text of the line.
+- In each `li`, the sign and a space are a `span` with `aria-hidden="true"`. The sign has a column of 2 characters, so the text of each line starts at the same place. In a removed or an added line, a visually hidden `span` holds the word of `removedText` or `addedText` (InlineDiff ID-Q8 A). A `code` element holds the text of the line.
 - Apply and Discard give the id of the heading to the Button with the prop `describedBy`.
 - The heading has `tabindex="-1"`, so the behaviour can move the focus to it after a decision. Tab does not stop on it.
 - The list `ol` has `role="list"`, because Safari removes the list role from a list with no list marks. The role keeps the list for a screen reader.
@@ -69,7 +70,7 @@ After a decision ([Q-3](#questions-to-the-owner) option A):
 | Prop | Values | Default | Definition |
 |---|---|---|---|
 | `title` | `string`, required | None | The heading of the change. See [Q-6](#questions-to-the-owner) |
-| `file` | `string`, required | None | The file name |
+| `file` | `string`, optional | None: no file name shows | The file name |
 | `lines` | A list of `{ change, text }` | None, required | The lines of the change, in their order. An empty list is allowed |
 | `lines[].change` | `same`, `added` or `removed` | None, required | The change of the line. It sets the sign |
 | `lines[].text` | `string`, required | None | The text of the line, with no sign |
@@ -82,7 +83,7 @@ After a decision ([Q-3](#questions-to-the-owner) option A):
 | `addedText` | `string`, required | None | The visually hidden word of an added line, such as "Added" |
 
 - The core contract of the ChangePreview gives these props. The contract wins. When it changes, this spec changes to match it.
-- The core contract has `title` (owner answer to Q-6, 2026-12-22). It gives the names of the 2 events in `changePreviewEvents`, and `changePreviewProblems` lists each empty text prop.
+- The core contract has `title` (owner answer to Q-6, 2026-12-22). It gives the names of the 2 events in `changePreviewEvents`, and `changePreviewProblems` lists each empty text prop, also an empty `file`.
 - The values of `decision` are the `decisions` of the [InlineDiff](InlineDiff.md) contract.
 
 | Event | Payload | When |
@@ -114,21 +115,23 @@ The component style reads only `--ui-*` variables.
 |---|---|---|---|---|
 | `color.surface` | `--ui-color-surface` | The card ground | A-5, K-6, C-2 | The fill of the card |
 | `space.5` | `--ui-space-5` | 21 px | A-5, K-6, L-1 | The padding of the card |
-| `space.3`, `space.4` | `--ui-space-3`, `--ui-space-4` | 8 px, 13 px | L-1, L-3, K-1, K-6 | 8 px: the gap between the buttons (K-1), between the title and the file name (K-6), the width of the sign and the side padding of a line. 13 px: the gap between the header, the lines, the buttons and the word (K-6) |
-| `space.2` | `--ui-space-2` | 5 px | L-3 | The gap between the sign and the text of a diff line |
+| `space.3`, `space.4` | `--ui-space-3`, `--ui-space-4` | 8 px, 13 px | L-1, L-3, K-1, K-6 | 8 px: the gap between the buttons (K-1), and between the title and the file name (K-6). 13 px: the gap between the header, the lines, the buttons and the word (K-6), and the side padding of a line with the 1 px edge in it |
+| `color.page` | `--ui-color-page` | The page ground | C-1, C-2 | The fill of the box, as in the design guide |
+| `color.agent.error-wash`, `color.agent.done-wash` | `--ui-color-agent-error-wash`, `--ui-color-agent-done-wash` | The 2 washes of C-4 | C-4, A-5 | The ground of a removed line and of an added line (Q-2) |
+| `radius.control` | `--ui-radius-control` | 8 px | L-5 | The corners of the box. L-5 gives 8 px to a code block |
 | `radius.large` | `--ui-radius-large` | 13 px | A-5, K-6, L-5 | The corners |
-| `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The title, the lines and the line through a removed text |
+| `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, C-4 | The title, the file name, the removed and the added lines, and the line through a removed line |
 | `font.mono` | `--ui-font-mono` | Fragment Mono | T-1, A-5 | The file name and each line |
 | `type.code.*` | `--ui-type-code-*` | The code role of T-2 | T-2 | The file name and each line |
 | `type.h4.*` | `--ui-type-h4-*` | The H4 role of T-2 | T-2 | The title (Q-4) |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | The title, the word of the decision and the buttons |
-| `color.muted`, `type.small.*` | `--ui-color-muted`, `--ui-type-small-*` | The muted ink, the Small role of T-2 | C-1, C-2, T-2 | The word of the decision |
+| `color.muted`, `type.small.*` | `--ui-color-muted`, `--ui-type-small-*` | The muted ink, the Small role of T-2 | C-1, C-2, T-2, A-5 | The word of the decision. The muted ink is also the colour of a same line |
 | `focus.width`, `focus.offset`, `color.focus` | `--ui-focus-width`, `--ui-focus-offset`, `--ui-color-focus` | 2 px, 2 px, the focus colour | L-4, K-2 | The focus ring of the heading when the behaviour moves the focus to it |
-| `border.width`, `color.line` | `--ui-border-width`, `--ui-color-line` | 1 px, ink in print | C-8, K-6, L-4 | The edge of the card in print |
+| `border.width`, `color.line` | `--ui-border-width`, `--ui-color-line` | 1 px, ink in print | C-8, K-6, L-4 | The edge of the box, and the edge of the card in print |
 | `color.seal`, `color.on-seal` | `--ui-color-seal`, `--ui-color-on-seal` | The seal and the text on it | C-3, K-1, A-5 | The button Apply |
-| `color.fill.quiet` | `--ui-color-fill-quiet` | Ink at 7% of its ground | K-1 | The button Discard, and the removed and the added lines (Q-2) |
+| `color.fill.quiet` | `--ui-color-fill-quiet` | Ink at 7% of its ground | K-1 | The button Discard |
 
-- A same line has no fill of its own. The removed and the added lines have the same fill. The sign and the line through tell them apart (Q-2).
+- A same line has no fill of its own. The sign and the line through also tell a removed line and an added line apart, so the wash is not the only cue (Q-2).
 - The card has no border on the screen (A-5, K-6). In print it has a 1 px edge (C-8). The ChangePreview has no motion token. The buttons keep the fade of K-2.
 - The seal button is for the one most important button (A-5). It is not a state colour.
 
@@ -136,8 +139,8 @@ The component style reads only `--ui-*` variables.
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `section` with `aria-labelledby` and an `h3` heading. The lines are in one `ol` list. The native `button` of the Button for each choice, with `aria-describedby` that points to the heading (WCAG 2.4.6). The sign and the line through a removed text say removed or added, so colour is never the only sign. A screen reader reads the hidden word of each changed line, not the sign. The status region reads the decision (WCAG 4.1.3) |
-| DS-2 | `color.text` on `color.surface`: 16.29 to 1 in light mode and 15.12 to 1 in dark mode (C-5). Text on the quiet fill on the surface or the card: 14.04 to 1 in light mode and 12.46 to 1 in dark mode (C-5). These pairs cover Discard and the removed and the added lines. `color.on-seal` on `color.seal`: 4.97 to 1 in light mode and 5.44 to 1 in dark mode (C-5). `color.muted`, for the word of the decision, on `color.surface`: 5.62 to 1 in light mode and 5.10 to 1 in dark mode (C-5) |
+| DS-1 | The native `section` with `aria-labelledby` and an `h3` heading. The lines are in one `ol` list. The native `button` of the Button for each choice, with `aria-describedby` that points to the heading (WCAG 2.4.6). The sign and the line through a removed line say removed or added, so colour is never the only sign. A screen reader reads the hidden word of each changed line, not the sign. The status region reads the decision (WCAG 4.1.3) |
+| DS-2 | `color.text` on `color.surface`: 16.29 to 1 in light mode and 15.12 to 1 in dark mode (C-5). Text on the quiet fill on the surface or the card: 14.04 to 1 in light mode and 12.46 to 1 in dark mode (C-5). The second pair covers Discard. `color.text` on the error wash and on the done wash: 13.59 and 14.58 to 1 in light mode, 12.94 and 11.62 to 1 in dark mode (C-4). `color.muted` on `color.page`, for a same line: 6.09 to 1 in light mode and 5.54 to 1 in dark mode (C-5). `color.on-seal` on `color.seal`: 4.97 to 1 in light mode and 5.44 to 1 in dark mode (C-5). `color.muted`, for the word of the decision, on `color.surface`: 5.62 to 1 in light mode and 5.10 to 1 in dark mode (C-5) |
 | DS-3 | The style uses only the variables of the section "Tokens" |
 | DS-4 | The spec uses the terms label, slot, hover, focus-visible, disabled, focus ring, Button and fixture. The terms diff line, sign, pending, accepted, rejected, word of the decision and status region are terms of the InlineDiff that the owner approved (2026-12-22) |
 | DS-5 | Each button and the heading show a 2 px outline in `color.focus`, 2 px outside the edge, on `:focus-visible` (L-4, K-2). Never remove the outline |
@@ -167,8 +170,9 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | ID | Question | Options |
 |---|---|---|
 | Q-1 | Closed. A-1 says the ChangePreview shows a diff. The `InlineDiff` also shows a diff, with its own seal button | Owner answer, 2026-12-22: option A. The ChangePreview draws its own lines from its props |
-| Q-2 | Closed. No rule gives the colour of a removed line and an added line. K-5 says a row with an error has no wash. See [InlineDiff](InlineDiff.md) Q-2 | Owner answer, 2026-12-22: option A. The removed and the added lines both have the quiet fill of K-1 (`color.fill.quiet`). The sign and a line through the removed text tell them apart |
+| Q-2 | To confirm. No rule gives the colour of a removed line and an added line. K-5 says a row with an error has no wash. See [InlineDiff](InlineDiff.md) Q-2 | Built as the design guide, to confirm, in place of option A of 2026-12-22: a removed line has the error wash and an added line has the done wash, as A-5 says. Each keeps its sign, and a removed line keeps the line through it |
 | Q-3 | Closed. A-1 does not say what the card shows after Apply or Discard | Owner answer, 2026-12-22: option A. The buttons go and a word shows, from a prop. The focus moves to the heading, and a status region reads the word |
 | Q-4 | Closed. No rule gives the type role of the title in a card | Owner answer, 2026-12-22: option A. The title is H4 of T-2 (`type.h4.*`) |
 | Q-5 | Closed. No rule says what a long line does | Owner answer, 2026-12-22: option A. The line wraps |
 | Q-6 | Closed. The core contract has no `title`. Does the spec keep the prop? | Owner answer, 2026-12-22: the spec keeps `title`, and the core contract adds it |
+| Q-7 | To confirm. The design guide shows a card with no file name. Is `file` required? | Built as the design guide, to confirm: a required prop that the design guide does not need is optional. So `file` is optional |

@@ -7,8 +7,11 @@ type Props = LeadProps & Omit<HTMLAttributes<'p'>, keyof LeadProps>;
 
 const problems = emptyText(Astro.props, ['text']);
 if (problems.length > 0) throw new Error(`Lead: ${problems.join('; ')}`);
-const { text, ...attributes } = Astro.props;
-const root = rootAttributes({ class: 'ui-lead' }, attributes);
+const { text, onMesh, ...attributes } = Astro.props;
+const root = rootAttributes(
+  { class: 'ui-lead', 'data-on-mesh': onMesh === true ? '' : undefined },
+  attributes,
+);
 ---
 
 <p {...root}>{text}</p>

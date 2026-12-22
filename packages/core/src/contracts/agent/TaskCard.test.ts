@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { fits } from '../schema.ts';
-import { taskCard, taskCardEvents, taskCardProblems, type TaskCardProps } from './TaskCard.ts';
+import {
+  taskCard,
+  taskCardEvents,
+  taskCardFiles,
+  taskCardProblems,
+  type TaskCardProps,
+} from './TaskCard.ts';
 
 const base = taskCard.fixtures.default;
 
@@ -25,8 +31,35 @@ describe('TC-TEXTS the TaskCard contract gives the text of each dt', () => {
         diffSize: 'Diff size',
         added: 'Added',
         removed: 'Removed',
+        filesChanged: 'in {count} files',
       });
     }
+  });
+});
+
+describe('TC-FILES the number of files is optional (A-5)', () => {
+  it('puts the count in the text', () => {
+    expect(taskCardFiles(base)).toBe('in 2 files');
+  });
+
+  it('gives no text when the number of files is not set', () => {
+    expect(taskCard.props.filesChanged).toMatchObject({ type: 'number', optional: true });
+    expect(taskCard.fixtures.done).not.toHaveProperty('filesChanged');
+    expect(taskCardFiles(taskCard.fixtures.done)).toBeUndefined();
+  });
+
+  it('refuses a broken count, and a count with no text or no {count}', () => {
+    const { filesChanged, ...texts } = base.texts;
+    expect(filesChanged).toBe('in {count} files');
+    expect(taskCardProblems({ ...base, filesChanged: 0.5 })).toEqual([
+      'filesChanged: the count is not a whole number of 0 or more',
+    ]);
+    expect(taskCardProblems({ ...base, texts })).toEqual([
+      'texts.filesChanged: the text has no {count}',
+    ]);
+    expect(
+      taskCardProblems({ ...base, texts: { ...texts, filesChanged: 'in some files' } }),
+    ).toEqual(['texts.filesChanged: the text has no {count}']);
   });
 });
 

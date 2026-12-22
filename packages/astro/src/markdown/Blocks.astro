@@ -1,0 +1,128 @@
+---
+import type { BlockNode } from '@odere-pro/markdown';
+import { checkmark16 } from '@odere-pro/icons';
+import { tableName, type DrawContext } from './draw.ts';
+import Callout from '../components/Callout/Callout.astro';
+import CopyButton from '../components/CopyButton/CopyButton.astro';
+import Figure from '../components/Figure/Figure.astro';
+import Table from '../components/Table/Table.astro';
+import VisuallyHidden from '../components/VisuallyHidden/VisuallyHidden.astro';
+import Inlines from './Inlines.astro';
+
+interface Props {
+  nodes: readonly BlockNode[];
+  context: DrawContext;
+}
+
+const { nodes, context } = Astro.props;
+const { texts, components } = context;
+---
+
+{nodes.map((node) => {
+  const Own = components[node.type];
+  if (Own !== undefined) {
+    if (node.type === 'quote' || node.type === 'callout')
+      return <Own node={node} texts={texts}
+        ><Astro.self nodes={node.children} context={context}
+      /></Own>;
+    return <Own node={node} texts={texts}
+      >{'children' in node && <Inlines nodes={node.children} context={context} />}</Own
+    >;
+  }
+  switch (node.type) {
+    case 'heading': {
+      const Title = `h${node.level}` as const;
+      return <Title id={node.id} data-section={node.level === 2 ? '' : undefined}
+        ><Inlines nodes={node.children} context={context}
+      /></Title>;
+    }
+    case 'paragraph':
+      return <p><Inlines nodes={node.children} context={context} /></p>;
+    case 'plain':
+      return <Inlines nodes={node.children} context={context} />;
+    case 'quote':
+      return <blockquote><Astro.self nodes={node.children} context={context} /></blockquote>;
+    case 'callout':
+      return <Callout label={node.label} icon={node.icon}
+        ><Astro.self nodes={node.children} context={context}
+      /></Callout>;
+    case 'anchor':
+      return <span id={node.id} />;
+    case 'divider':
+      return <hr />;
+    case 'figure':
+      return (
+        <Figure
+          src={node.src}
+          alt={node.alt}
+          {...(node.caption === '' ? {} : { caption: node.caption })}
+        />
+      );
+    case 'codeBlock':
+      return <CopyButton {...texts.copy} description={node.place}
+        ><pre><code>{node.text}</code></pre></CopyButton
+      >;
+    case 'list': {
+      const List = node.ordered ? 'ol' : 'ul';
+      return <List
+        start={node.ordered && node.start !== 1 ? node.start : undefined}
+        data-spread={node.spread ? '' : undefined}
+      >
+        {node.items.map((item) =>
+          item.checked === undefined ? (
+            <li><Astro.self nodes={item.children} context={context} /></li>
+          ) : (
+            <li data-task={item.checked ? 'done' : 'open'}>
+              <span aria-hidden="true">{item.checked && <Fragment set:html={checkmark16} />}</span
+              ><VisuallyHidden text={`${item.checked ? texts.done : texts.open} `} /><Astro.self
+                nodes={item.children}
+                context={context}
+              />
+            </li>
+          ),
+        )}
+      </List>;
+    }
+    case 'table': {
+      const num = (column: number) => (node.numeric.includes(column) ? '' : undefined);
+      return <Table
+        caption={tableName(node, texts)}
+        captionHidden
+        head={node.head.map((cell) => cell.text)}
+        rows={node.rows.map((row) => row.map((cell) => cell.text))}
+        numeric={node.numeric}
+      >
+        <Fragment slot="rowsContent">
+          <thead>
+            <tr>
+              {node.head.map((cell, column) =>
+                cell.text === '' ? (
+                  <td><Inlines nodes={cell.children} context={context} /></td>
+                ) : (
+                  <th scope="col" data-num={num(column)}>
+                    <Inlines nodes={cell.children} context={context} />
+                  </th>
+                ),
+              )}
+            </tr>
+          </thead>
+          <tbody>
+            {node.rows.map((row) => <tr>
+              {node.head.map((_, column) =>
+                column === 0 ? (
+                  <th scope="row" data-num={num(column)}>
+                    <Inlines nodes={row[column]?.children ?? []} context={context} />
+                  </th>
+                ) : (
+                  <td data-num={num(column)}>
+                    <Inlines nodes={row[column]?.children ?? []} context={context} />
+                  </td>
+                ),
+              )}
+            </tr>)}
+          </tbody>
+        </Fragment>
+      </Table>;
+    }
+  }
+})}

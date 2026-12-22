@@ -18,11 +18,11 @@ const shape = async ({ canvasElement }: Play) => {
   await expect(style.columnGap).toBe('5px');
   await expect(style.fontSize).toBe('13px');
   await expect(style.fontWeight).toBe('400');
-  await expect(style.lineHeight).toBe('21px');
+  await expect(style.lineHeight).toBe('19px');
   await expect(style.fontFamily).toMatch(/^Geist\b/);
   const { height } = box(canvasElement).getBoundingClientRect();
-  await expect(height).toBeGreaterThanOrEqual(23);
-  await expect((height - 2) % 21).toBe(0);
+  await expect(height).toBeGreaterThanOrEqual(21);
+  await expect((height - 2) % 19).toBe(0);
 };
 
 const marked = (token: string) => async (play: Play) => {
@@ -65,6 +65,20 @@ export const Long = {
     play.canvasElement.style.inlineSize = '320px';
     const rect = box(play.canvasElement).getBoundingClientRect();
     await expect(rect.width).toBeLessThanOrEqual(320);
-    await expect(rect.height).toBeGreaterThan(23);
+    await expect(rect.height).toBeGreaterThan(21);
+  },
+};
+
+export const LongWord = {
+  tags: ['visual-narrow'],
+  args: { label: 'Donaudampfschifffahrtsgesellschaftskapitaenswitwe', tone: 'warn' },
+  play: async (play: Play) => {
+    const { canvasElement } = play;
+    canvasElement.style.inlineSize = '320px';
+    await marked('--ui-color-agent-waiting-for-input')(play);
+    const badge = box(canvasElement);
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
+    await expect(badge.scrollWidth).toBeLessThanOrEqual(badge.clientWidth);
+    await expect(badge.getBoundingClientRect().height).toBeGreaterThan(21);
   },
 };

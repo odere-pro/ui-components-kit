@@ -6,13 +6,21 @@
   .ui-task-card > header {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: flex-start;
     justify-content: space-between;
     gap: var(--ui-space-3);
     min-inline-size: 0;
   }
 
-  .ui-task-card > header > h3 {
+  .ui-task-card > :is(header, dl) {
+    color: var(--ui-color-muted);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+  }
+
+  .ui-task-card > h3 {
     min-inline-size: 0;
     margin: 0;
     color: var(--ui-color-text);
@@ -24,28 +32,36 @@
   }
 
   .ui-task-card > dl {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--ui-space-3);
+    display: grid;
+    gap: var(--ui-space-2);
     min-inline-size: 0;
     margin: 0;
-    color: var(--ui-color-muted);
+  }
+
+  .ui-task-card > dl dd {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ui-space-2);
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  .ui-task-card > dl svg {
+    flex: none;
+    block-size: 1lh;
+  }
+
+  .ui-task-card > dl dd > :is(span, code) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-task-card > dl code {
+    font-family: var(--ui-font-mono);
     font-size: var(--ui-type-small-size);
     font-weight: var(--ui-type-small-weight);
     line-height: var(--ui-type-small-line-height);
     letter-spacing: var(--ui-type-small-letter-spacing);
-  }
-
-  .ui-task-card > dl > div {
-    display: flex;
-    gap: var(--ui-space-2);
-    min-inline-size: 0;
-  }
-
-  .ui-task-card > dl dd {
-    min-inline-size: 0;
-    margin: 0;
-    overflow-wrap: anywhere;
   }
 
   .ui-task-card > .ui-button {

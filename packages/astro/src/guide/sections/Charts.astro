@@ -12,15 +12,11 @@ const steps = [
   { label: 'Tue', value: 38 },
   { label: 'Wed', value: 51 },
   { label: 'Thu', value: 47 },
+  { label: 'Fri', value: 64 },
   { label: 'Sat', value: 22 },
   { label: 'Sun', value: 18 },
 ];
-const texts = {
-  budget: 'Runs of the day',
-  measured: 'Fri',
-  target: 'Peak',
-  measuredKey: 'Friday, the peak',
-};
+const texts = { budget: 'Runs of the day', marked: 'peak' };
 ---
 
 <div data-guide-group="charts">
@@ -38,9 +34,7 @@ const texts = {
             <BarChart
               title="Runs per day: Friday is the peak with 64 runs"
               steps={steps}
-              target={64}
-              measured={64}
-              unit="runs"
+              marked={4}
               texts={texts}
               data-specimen={`bar-chart-${mode}`}
             />

@@ -36,6 +36,18 @@ const looks = {
     hover: { line: '--ui-color-strong' },
     held: { line: '--ui-color-strong' },
   },
+  'a row of a ProgressLog': {
+    selector: '.ui-progress-log summary',
+    rest: { background: 'rgba(0, 0, 0, 0)' },
+    hover: { background: FILL },
+    held: { background: FILL },
+  },
+  'a WorkSummary': {
+    selector: '.ui-work-summary',
+    rest: { text: '--ui-color-muted' },
+    hover: { text: '--ui-color-text' },
+    held: { text: '--ui-color-text' },
+  },
 };
 
 let browser;
@@ -46,14 +58,16 @@ after(() => browser.close());
 
 const lookOf = (target, wanted) =>
   target.evaluate((element, look) => {
-    const { backgroundColor, filter, textDecorationColor } = getComputedStyle(element);
+    const { backgroundColor, color, filter, textDecorationColor } = getComputedStyle(element);
     const probe = document.createElement('i');
     element.parentElement.append(probe);
     const colourOf = (value) => {
+      const token = getComputedStyle(probe).getPropertyValue(value).trim();
+      if (!CSS.supports('color', token)) throw new Error(`no colour token "${value}"`);
       probe.style.color = `var(${value})`;
       return getComputedStyle(probe).color;
     };
-    const actual = { background: backgroundColor, filter, line: textDecorationColor };
+    const actual = { background: backgroundColor, filter, line: textDecorationColor, text: color };
     const pairs = Object.entries(look).map(([key, value]) => [
       key,
       actual[key],

@@ -42,6 +42,7 @@ Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break 
 | K-10 | Pictures | [components.md](../../../../docs/design/components.md) | manual |
 | K-11 | Link | [components.md](../../../../docs/design/components.md) | manual |
 | K-12 | ProgressBar | [components.md](../../../../docs/design/components.md) | manual |
+| K-13 | Quotes and callouts | [components.md](../../../../docs/design/components.md) | manual |
 | A-1 | Components | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | A-2 | Agent states | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | A-3 | AI text | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
@@ -120,6 +121,7 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 - The line height of text of 16 px or less is the size × 1.618. A heading uses about 1.15 × the size. 4 roles are exceptions: Code has 26 px, so code lines up with body text. Display has 110 px and Figure has 42 px, the same as their sizes. Lead has 42 px, its size × 1.618 like body text.
 - The library has 4 heading levels. H5 and H6 use the H4 style.
 - All headings use one weight and one case. No heading uses capitals.
+- Strong text has weight 500 in each component.
 - H4 has the size of the body. Its weight sets it apart.
 - All text uses greyscale smoothing: `-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoothing: grayscale`. Then light text on a dark fill does not look bold.
 - Geist is a variable font, so the weight 450 needs no extra file.
@@ -147,11 +149,12 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 | `space.9` | 144 | Above the page title |
 
 - On a page, a label sits 8 px above its heading, and a heading sits 21 px above its text. In a card or a dialog, K-6 and K-8 of [components.md](../../../../docs/design/components.md) give the space.
+- In a Markdown text, the space above a heading is 89 px for the levels 1 and 2, 55 px for level 3 and 34 px for a smaller heading.
 
 ## L-2: Grid
 
 - The grid has 13 columns, a gutter of 21 px and a page margin of 55 px.
-- An app screen uses 3 columns for the navigation and 10 columns for the content.
+- An app screen uses 3 parts for the navigation and 10 parts for the content. No gutter is between them, because the side colour divides them.
 - The chat and the change use 2 equal columns.
 - A side text and its content can use 5 and 8 columns, because 8 ÷ 5 = 1.6. The chat does not use this split.
 - A line of body text has 672 px or less, about 65 characters.
@@ -425,14 +428,14 @@ Classic is the second theme of the library. It changes the colour roles of this 
 |---|---|---|
 | page | `#FAFAF9` | `#121212` |
 | surface | `#FFFFFF` | `#171717` |
-| side | `#F3F3F2` | `#1F1F1F` |
+| side | `#FFFFFF` | `#1F1F1F` |
 | line | `#E5E5E5` | `#262626` |
 | track | `#BDBDBC` | `#4D4D4D` |
 | text | `#171717` | `#EDEDED` |
 | muted | `#5F5F5F` | `#8A8A8A` |
 | subtle | `#5F5F5F` | `#8A8A8A` |
 | seal | `#A84D2B` | `#D97757` |
-| on seal | `#FFFFFF` | `#121212` |
+| on seal | `#FFFFFF` | `#171717` |
 | working | `#2459D6` | `#7AA7FF` |
 | waiting for input | `#8A6400` | `#D9B45A` |
 | error | `#C23A32` | `#E5675F` |
@@ -445,6 +448,7 @@ Classic is the second theme of the library. It changes the colour roles of this 
 | series 6 | `#5B6570` | `#9AA3AD` |
 
 - The subtle role uses the muted grey, so each edge has 3:1 or more.
+- The chart context keeps its default value: 45% of the classic text has 2.91:1 on the light page, under the 3:1 of a mark.
 - The contrast test checks each pair of C-5 on the classic values, in each mode.
 - A component token follows its source role (K-1, L-4). So in classic the focus ring and the strong edge follow the classic seal and text, and the quiet fills follow the classic text.
 - Classic is an exception to C-3: its seal has a hue of about 40°, and the seal and the error are about 13° apart.
@@ -487,12 +491,14 @@ Each change of state fades in 150 ms. A button never shrinks when you press it.
 
 | Part | Value | Note |
 |---|---|---|
-| Height | 23 px | The Small line of 21 px (T-2), plus the 1 px border above and below |
+| Height | 21 px | The Small label of L-3: a line of 19 px, plus the 1 px border above and below |
 | Padding P | 8 px | In CSS 7 px, plus the 1 px border |
 | Mark | 5 × 5 px, square | The colour of the state |
 | Mark to word | 5 px | 1 step in |
 | Text | 13 px, centred | |
 | Radius | 5 px | 1 step in |
+
+An `AgentState` has the size and the mark of a badge, a wash and no border. Its padding is 7 px.
 
 The text of a badge is ink. Only the square mark takes a state colour of [colour.md](../../../../docs/design/colour.md) (C-4). In print, the mark is ink (C-8).
 
@@ -547,6 +553,11 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Header | A label of 13 px, 8 px above a line in the line colour | Not an ink line. In print, the line colour is ink (C-8) |
 | Text | 16 px, line height 26 px, centred in the row | Tabular figures for numbers and times |
 | Corners | Square | |
+| First cell | Weight 500 in a compact row, weight 400 in a comfortable row | It is the header of its row |
+
+- The caption is the name of the table. If a title directly above says the same, the caption is for screen readers only.
+- A cell with a number or a time sits at the end side. In a DataTable, a cell of the kind number is muted, and a cell of the kind code uses the Code role in the muted colour.
+- A cell with the state of an agent shows an `AgentState`.
 
 ## K-8: Dialog
 
@@ -569,6 +580,8 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 - The axis line uses the control colour. The guides use the line colour.
 - A line chart is a thin ink line with 1 px guides, and one dot in the seal colour on the current value.
 - A chart has a width to height ratio of 1.618 to 1. Chart bars are square.
+- The bars of a BarChart share its width, with a gap of 8 px (`space.3`) between them. A label has no padding at its sides.
+- A BarChart marks one value. Only the marked bar has a number, directly above it. A target and its Legend are an option.
 - Exception to the ratio: the labels of a BarChart are HTML text that wraps under its bars. Each line of a label adds one line height of its type role to the height.
 - The target is a dashed line of 1 px in the text colour. The dash and the gap are open.
 - The label and the number of a chart use the Small role. The label uses the muted colour, and the number uses the text colour.
@@ -578,6 +591,7 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 - A picture looks made by people: natural light, grain and small faults. It is not a glossy stock picture.
 - A picture keeps its own tones in both modes.
 - A 1 px frame in the line colour, corners of 13 px and a muted caption go with it.
+- The caption sits 13 px (`space.4`) below the picture.
 
 ## K-11: Link
 
@@ -586,6 +600,7 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 - The underline is 1 px (L-4), 3 px (`space.1`) below the text.
 - On hover, the underline changes to the strong edge of L-4 in the 150 ms fade of M-3.
 - A Link has one look. It has no quiet look.
+- Exception: a link of the `PartNav` has the Label role in the muted colour and no underline, because its list shows that it is a link. On hover, it has the text colour.
 - The Link to the current page has a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text (L-4 of [layout.md](../../../../docs/design/layout.md)).
 - A link that leaves the site shows the icon `open` (M-2) after its text: 16 px, 8 px from the text, in the text colour.
 - The target height is the line height of the type role of the text, and never under 24 px.
@@ -598,6 +613,14 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 - The empty dots have the track colour (C-1). The filled part is solid in the text colour, and its dots have the page colour.
 - The filled part changes with the value at once, with no transition. On a page that scrolls, it grows with the scroll. The text under the bar can then name the part in view.
 
+## K-13: Quotes and callouts
+
+- A quote has a 1 px line at its start, 13 px (`space.4`) from the line to the text.
+- A callout has the same line, and an icon and its word above its text. The icon is 16 px, 8 px (`space.3`) from the word.
+- A callout has no colour of its own, so its word and its icon carry the meaning.
+- Open: the grey of the line (Q-2) and the type style of the word (Q-3) in `specs/Callout.md`. Until the owner answers, the line has the control colour of L-4 and the word is H4.
+- The icons are those of M-2: info, check, warning, error and help.
+
 ## A-1: Components
 
 `docs/standard/vocabulary.csv` lists the 9 names in the group `component`. The specification stream gives each component its spec.
@@ -607,7 +630,7 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 | `AgentLabel` | Shows the name of the agent, the word "Agent" and the bot icon. Each message, log and change of the agent has it |
 | `AgentState` | Shows one of the 4 states in words. It sets the state to working when the task arrives, before the agent starts the work |
 | `ChangePreview` | Shows the planned change as a diff, with Apply and Discard. Nothing changes before Apply |
-| `ProgressLog` | A closed log under the message, apart from the conversation. Each step is one row of 34 px that opens to show its `ToolCallCard` |
+| `ProgressLog` | A closed log under the message, apart from the conversation. Each step is one row of 34 px, plus a line of 1 px. A row opens to show its `ToolCallCard` |
 | `WorkSummary` | One closed line of counts: files read, files changed, commands and the run time. The line opens the `ProgressLog` |
 | `InlineDiff` | Shows the removed and the added lines in their place. Quiet Accept and Reject buttons for each part, and one seal button to accept all. A quiet Undo puts an accepted or a rejected part back, with no dialog first |
 | `ReviewPanel` | One review for each task. After the user accepts a change, no dialog asks again. A commit closes the open review |
@@ -624,6 +647,7 @@ A dialog has one seal button for its main action and a quiet button to cancel (C
 ## A-3: AI text
 
 - Text that an agent wrote is muted ink, under a `ProvenanceBadge`.
+- A `ProvenanceBadge` has a 1 px edge in the line colour, no fill and corners of 5 px. It is 23 px high, with 7 px from its edge to the content. The icon sits 5 px from the text, and all its text is muted.
 - The user can see at a glance which words are the user's own.
 
 ## A-4: Agent aura
@@ -647,8 +671,14 @@ The aura is decoration. The words of the state carry the state. The aura does no
 - A page shows one `InlineDiff` at a time, so the page keeps one seal button (C-3 of [colour.md](../../../../docs/design/colour.md)).
 - A second button, such as Reject in `InlineDiff`, is a quiet button of [components.md](../../../../docs/design/components.md).
 - `AgentLabel` uses the bot icon at 16 px, next to text of 16 px.
-- `ProgressLog` has no fill and no border, so it stays quiet next to the conversation.
-- `WorkSummary` and `InlineDiff` use Fragment Mono for file names, commands and code. All other text uses Geist.
+- `ProgressLog` has no fill and no border around it, so it stays quiet next to the conversation. Each row has a 1 px line in the line colour under it.
+- A row of `ProgressLog` has the icon of its state, its title, its command and its time. In a row that is working or done, the word of the state is for a screen reader only. A row that waits for input or has an error shows its word next to the icon (A-2). The time sits at the end side. A long title ends with "…", and the open row shows the full title.
+- `WorkSummary` is one muted line, and the whole line is the control. It starts with a chevron and the time. A middle dot divides the counts.
+- A diff shows a removed line on the error wash and an added line on the done wash. A removed line has a line through its code. Each keeps its sign with no line through it, so the colour is not the only cue. A line with no change is muted.
+- In `InlineDiff`, the file name is muted. The quiet buttons of a part sit in the line of its file name, above the diff. Under a 1 px line, the count of the reviewed parts sits at the start side and "Accept all" at the end side.
+- Accept, Reject, "Accept all", Apply and the button of the `TaskCard` have a 16 px icon before the label.
+- A `TaskCard` shows its state and its age in the first row, then its title, then the branch and the size of its diff. The branch and the size each have an icon and a line of their own.
+- `WorkSummary`, `ProgressLog`, `InlineDiff` and `TaskCard` use Fragment Mono for file names, branches, commands and code. All other text uses Geist.
 - `ChangePreview`, `ReviewPanel` and `TaskCard` are cards: a padding of 21 px, a radius of 13 px, a fill and no border.
 
 ## M-1: Icons
@@ -712,7 +742,8 @@ When the system asks for less motion, these rules apply:
 
 | Part | Rule |
 |---|---|
-| Columns | The navigation takes 3 of 13 columns, and the content takes 10. The side column uses the side colour (C-1, C-2 of [colour.md](../../../../docs/design/colour.md)) |
+| Columns | The navigation takes 3 of 13 parts, and the content takes 10, with no gutter (L-2 of [layout.md](../../../../docs/design/layout.md)). The side column uses the side colour (C-1, C-2 of [colour.md](../../../../docs/design/colour.md)) over the full height of the page. A second side column is an option |
+| Padding | The side column has 34 px above and below, and 13 px at its sides. The content has 34 px above, 55 px at its sides and 89 px below |
 | Page title | The Display role of [type.md](../../../../docs/design/type.md): Geist 300 at 110 px, once on the screen |
 | Behind the title | An ink mesh with grain. It fades into the page, with no hard boundary |
 | Lead | Geist 300 at 26 px in the muted colour, 672 px wide or less |
@@ -752,6 +783,7 @@ When the system asks for less motion, these rules apply:
 | Navigation | A top bar of 55 px |
 | Page title | 42 px in weight 300 |
 | Document title | The H1 of a document takes the size and the line height of H2: 42 px on 48 px |
-| `StatTiles` | 2 even columns |
+| Lead | 16 px on 26 px in weight 400 |
+| `StatTiles` | 2 even columns. Each tile has 13 px above and below, and 5 px from the name to the figure |
 | Chat and change | The chat sits above the change |
 | Rows | 55 px |

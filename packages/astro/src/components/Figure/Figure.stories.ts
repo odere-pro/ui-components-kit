@@ -2,6 +2,7 @@ import { figure } from '@odere-pro/core';
 import { expect } from 'storybook/test';
 import Figure from './Figure.astro';
 import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
 import StoryIcon from '../../test/StoryIcon.astro';
 
 type Play = { canvasElement: HTMLElement };
@@ -33,10 +34,12 @@ const captioned = async ({ canvasElement }: Play) => {
   await expect(style.fontWeight).toBe('400');
   await expect(style.color).toBe(tokenRgb('--ui-color-muted'));
   const above = caption.previousElementSibling?.getBoundingClientRect().bottom ?? 0;
-  await expect(caption.getBoundingClientRect().top - above).toBe(8);
+  await expect(caption.getBoundingClientRect().top - above).toBe(13);
   await expect(root(canvasElement)).toHaveAttribute('aria-labelledby', caption.id);
   await expect(root(canvasElement)).toHaveAccessibleName(caption.textContent ?? '');
 };
+
+const word = 'Donaudampfschifffahrtsgesellschaftskapitaenswitwe';
 
 export default {
   title: 'Components/Figure',
@@ -70,6 +73,14 @@ export const Long = {
     const caption = firstOf<HTMLElement>(play.canvasElement, 'figcaption');
     await expect(caption.getBoundingClientRect().height).toBeGreaterThan(21);
     await expect(play.canvasElement.scrollWidth).toBeLessThanOrEqual(320);
+  },
+};
+
+export const Word = {
+  tags: ['visual-none'],
+  args: { ...fixtures.default, caption: `${word}${word}` },
+  play: async ({ canvasElement }: Play) => {
+    await reflowsAt(canvasElement, 320);
   },
 };
 

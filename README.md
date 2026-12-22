@@ -10,7 +10,7 @@ Developers and agents use the packages to build sites and apps with a consistent
 
 ## Packages
 
-The packages have the npm scope `@odere-pro`. The folder `packages/` holds these 5 packages now.
+The packages have the npm scope `@odere-pro`. The folder `packages/` holds these 6 packages now.
 
 | Package | What it holds |
 |---|---|
@@ -18,6 +18,7 @@ The packages have the npm scope `@odere-pro`. The folder `packages/` holds these
 | `@odere-pro/css` | The theme and the styles of each component |
 | `@odere-pro/core` | Behaviour code and the contract of each component, with no framework |
 | `@odere-pro/icons` | The icon set |
+| `@odere-pro/markdown` | Reads Markdown into a safe tree that the components draw |
 | `@odere-pro/astro` | The Astro component library |
 
 The packages `@odere-pro/svelte` and `@odere-pro/react` are planned. They are not in `packages/` yet.

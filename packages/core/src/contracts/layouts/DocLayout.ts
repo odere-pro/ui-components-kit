@@ -7,7 +7,7 @@ export const docLayout = defineContract({
   props: {
     title: string(),
     leftLabel: string(),
-    rightLabel: string(),
+    rightLabel: optional(string()),
     kicker: optional(string()),
     skipLabel: optional(string()),
   },
@@ -25,6 +25,7 @@ export const docLayout = defineContract({
       leftLabel: 'All the guides of the site',
       rightLabel: 'All the sections on this page',
     },
+    leftOnly: { title: 'A guide', kicker: 'Guides', leftLabel: 'Guides' },
     skipLink: {
       title: 'A guide',
       kicker: 'Guides',

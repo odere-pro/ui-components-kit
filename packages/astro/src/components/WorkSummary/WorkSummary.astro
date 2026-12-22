@@ -1,5 +1,5 @@
 ---
-import '@odere-pro/css/components/button.css';
+import '@odere-pro/css/components/visually-hidden.css';
 import '@odere-pro/css/components/work-summary.css';
 import {
   rootAttributes,
@@ -7,34 +7,34 @@ import {
   workSummaryProblems,
   type WorkSummaryProps,
 } from '@odere-pro/core';
-import { chevronDown16 } from '@odere-pro/icons';
+import { chevronRight16 } from '@odere-pro/icons';
 import type { HTMLAttributes } from 'astro/types';
 
-type Props = WorkSummaryProps & Omit<HTMLAttributes<'div'>, keyof WorkSummaryProps>;
+type Props = WorkSummaryProps & Omit<HTMLAttributes<'button'>, keyof WorkSummaryProps>;
 
 const problems = workSummaryProblems(Astro.props);
 if (problems.length > 0) throw new Error(`WorkSummary: ${problems.join('; ')}`);
 const { filesRead, filesChanged, commands, duration, texts, label, open, ...attributes } =
   Astro.props;
-const items = workSummaryItems({ filesRead, filesChanged, commands, duration, texts, label });
-const root = rootAttributes({ class: 'ui-work-summary' }, attributes);
+const items = workSummaryItems({ filesRead, filesChanged, commands, duration, texts });
+const root = rootAttributes(
+  {
+    class: 'ui-work-summary',
+    type: 'button',
+    'aria-expanded': open === true ? 'true' : 'false',
+    'data-ui-summary': '',
+  },
+  attributes,
+);
 ---
 
-<div {...root}>
-  {items.map((item, index) => (
-    <>
-      {index > 0 && ' '}
-      <span>{item}</span>
-    </>
-  ))}{' '}<button
-    class="ui-button"
-    type="button"
-    aria-expanded={open === true ? 'true' : 'false'}
-    data-ui-summary
-  >
-    <Fragment set:html={chevronDown16} />{label}
-  </button>
-</div>
+<button {...root}>
+  <Fragment set:html={chevronRight16} /><span
+    >{items.map((item, index) => (
+      <>{index > 0 && <>{' '}<span aria-hidden="true">·</span>{' '}</>}{item}</>
+    ))}</span
+  >{label !== undefined && <>{' '}<span class="ui-visually-hidden">{label}</span></>}
+</button>
 
 <script>
   import { summary } from '@odere-pro/core';

@@ -48,11 +48,20 @@ const look = async (root: HTMLElement) => {
   const line = getComputedStyle(firstOf(root, 'li[data-change="removed"]'));
   await expect(line.fontFamily).toMatch(/^"?Fragment Mono/);
   await expect(line.fontSize).toBe('13px');
-  await expect(line.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+  await expect(line.backgroundColor).toBe(tokenRgb('--ui-color-agent-error-wash'));
+  await expect(line.textDecorationLine).toBe('none');
+  const code = getComputedStyle(firstOf(root, 'li[data-change="removed"] > code'));
+  await expect(code.textDecorationLine).toBe('line-through');
+  const added = getComputedStyle(firstOf(root, 'li[data-change="added"]'));
+  await expect(added.backgroundColor).toBe(tokenRgb('--ui-color-agent-done-wash'));
+  const box = getComputedStyle(firstOf(root, '.ui-change-preview > ol'));
+  await expect(box.backgroundColor).toBe(tokenRgb('--ui-color-page'));
+  await expect(box.borderTopWidth).toBe('1px');
+  await expect(box.borderTopLeftRadius).toBe('8px');
   const same = getComputedStyle(firstOf(root, 'li[data-change="same"]'));
   await expect(same.backgroundColor).toBe('rgba(0, 0, 0, 0)');
-  const removed = getComputedStyle(firstOf(root, 'li[data-change="removed"] > code'));
-  await expect(removed.textDecorationLine).toBe('line-through');
+  await expect(same.color).toBe(tokenRgb('--ui-color-muted'));
+  await expect(firstOf(action(root, 'apply'), 'svg').getBoundingClientRect().width).toBe(16);
   const apply = getComputedStyle(action(root, 'apply'));
   await expect(apply.backgroundColor).toBe(tokenRgb('--ui-color-seal'));
   await expect(apply.color).toBe(tokenRgb('--ui-color-on-seal'));
@@ -62,6 +71,14 @@ const look = async (root: HTMLElement) => {
   await expect(target.width).toBeGreaterThanOrEqual(24);
   await expect(target.height).toBeGreaterThanOrEqual(34);
   await expect(getComputedStyle(firstOf(root, '[data-ui-actions]')).columnGap).toBe('8px');
+};
+
+const firstState = async (root: HTMLElement) => {
+  await expect(root.querySelector('[data-decision]')).toBeNull();
+  await expect(action(root, 'apply')).toBeVisible();
+  await expect(action(root, 'discard')).toBeVisible();
+  await expect(firstOf(root, '[data-ui-word]')).not.toBeVisible();
+  await expect(firstOf(root, '[data-ui-status]')).toBeEmptyDOMElement();
 };
 
 export default {
@@ -79,7 +96,16 @@ export const Default = {
     await expect(action(canvasElement, 'apply')).toHaveAccessibleDescription(
       'Count only the open orders',
     );
-    await expect(firstOf(canvasElement, 'li[data-change="added"]')).toHaveTextContent(/^\+Added/);
+    await expect(firstOf(canvasElement, 'li[data-change="added"]')).toHaveTextContent(/^\+ Added/);
+    await firstState(canvasElement);
+    await expect(canvasElement.querySelectorAll('li')).toHaveLength(4);
+  },
+};
+
+export const DiscardChange = {
+  args: fixtures.default,
+  play: async ({ canvasElement }: Play) => {
+    await bound(canvasElement);
     const heard: string[] = [];
     for (const type of ['apply', 'discard']) {
       canvasElement.addEventListener(type, () => heard.push(type));
@@ -118,6 +144,14 @@ export const AddOnly = {
     await bound(canvasElement);
     await expect(canvasElement.querySelectorAll('li[data-change="added"]')).toHaveLength(4);
     await expect(canvasElement.querySelectorAll('.ui-button[data-seal]')).toHaveLength(1);
+    await firstState(canvasElement);
+  },
+};
+
+export const ApplyChange = {
+  args: AddOnly.args,
+  play: async ({ canvasElement }: Play) => {
+    await bound(canvasElement);
     canvasElement.addEventListener('apply', (event) => event.preventDefault(), { once: true });
     await userEvent.tab();
     await userEvent.keyboard('{Enter}');

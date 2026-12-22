@@ -40,7 +40,7 @@ const page = async ({ canvasElement }: Play, width = 1440) => {
   await expect(getComputedStyle(first).maxWidth).toBe('672px');
   await expect(
     Math.round(root.getBoundingClientRect().top - main.getBoundingClientRect().top),
-  ).toBe(width < 880 ? 21 : 55);
+  ).toBe(width < 880 ? 21 : 34);
   return { root, title };
 };
 
@@ -83,6 +83,15 @@ export const Long = {
     const { root, title } = await page(play);
     await kickerGap(root, title);
     await expect(title.getBoundingClientRect().height).toBeGreaterThan(78);
+  },
+};
+
+export const LeftOnly = {
+  args: { ...fixtures.leftOnly, slots: { left, default: text } },
+  play: async (play: Play) => {
+    const { title } = await page(play);
+    await wideTitle(title);
+    await expect(play.canvasElement.querySelectorAll('aside')).toHaveLength(1);
   },
 };
 

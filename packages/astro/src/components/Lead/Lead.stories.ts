@@ -27,6 +27,8 @@ export default {
 
 export const Default = { args: fixtures.default, play: role };
 
+export const OnMesh = { args: fixtures.onMesh, play: role };
+
 export const Long = {
   args: fixtures.long,
   play: async (play: Play) => {

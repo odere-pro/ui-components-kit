@@ -1,4 +1,12 @@
-import { defineContract, listOf, number, shape, string, type PropsOf } from '../schema.ts';
+import {
+  defineContract,
+  listOf,
+  number,
+  optional,
+  shape,
+  string,
+  type PropsOf,
+} from '../schema.ts';
 import { emptyText, numberProblems } from '../problems.ts';
 
 export const barChart = defineContract({
@@ -7,14 +15,16 @@ export const barChart = defineContract({
   props: {
     title: string(),
     steps: listOf(shape({ label: string(), value: number() })),
-    target: number(),
-    measured: number(),
-    unit: string(),
+    marked: optional(number()),
+    measured: optional(number()),
+    target: optional(number()),
+    unit: optional(string()),
     texts: shape({
       budget: string(),
-      measured: string(),
-      target: string(),
-      measuredKey: string(),
+      marked: optional(string()),
+      measured: optional(string()),
+      target: optional(string()),
+      measuredKey: optional(string()),
     }),
   },
   fixtures: {
@@ -66,19 +76,54 @@ export const barChart = defineContract({
         measuredKey: 'Measured time',
       },
     },
+    marked: {
+      title: 'Runs per day: Friday is the peak with 64 runs',
+      steps: [
+        { label: 'Mon', value: 42 },
+        { label: 'Tue', value: 38 },
+        { label: 'Wed', value: 51 },
+        { label: 'Thu', value: 47 },
+        { label: 'Fri', value: 64 },
+        { label: 'Sat', value: 22 },
+        { label: 'Sun', value: 18 },
+      ],
+      marked: 4,
+      texts: { budget: 'Runs of the day', marked: 'peak' },
+    },
   },
 });
 
 export type BarChartProps = PropsOf<typeof barChart>;
 
+const markedProblems = ({ steps, marked, measured }: BarChartProps): string[] => {
+  if (marked === undefined)
+    return measured === undefined ? ['marked: the chart has no marked bar'] : [];
+  if (measured !== undefined) return ['marked: the measured bar is the marked bar'];
+  return Number.isInteger(marked) && marked >= 0 && marked < steps.length
+    ? []
+    : [`marked: no step has the index ${marked}`];
+};
+
 export const barChartProblems = (props: BarChartProps): string[] => {
-  if (props.steps.length === 0) return ['steps: the chart has no step'];
+  const { steps, measured, target } = props;
+  if (steps.length === 0) return ['steps: the chart has no step'];
+  const texts = {
+    budget: props.texts.budget,
+    ...(props.texts.marked === undefined ? {} : { marked: props.texts.marked }),
+    ...(measured === undefined ? {} : { measured: props.texts.measured ?? '' }),
+    ...(target === undefined
+      ? {}
+      : { target: props.texts.target ?? '', measuredKey: props.texts.measuredKey ?? '' }),
+  };
   return [
     ...emptyText(props, ['title']),
-    ...numberProblems(props, ['target', 'measured']),
-    ...props.steps.flatMap((step, i) => [
+    ...markedProblems(props),
+    ...(target === undefined ? [] : numberProblems({ target }, ['target'])),
+    ...(measured === undefined ? [] : numberProblems({ measured }, ['measured'])),
+    ...steps.flatMap((step, i) => [
       ...emptyText(step, ['label'], `steps[${i}].`),
       ...numberProblems(step, ['value'], `steps[${i}].`),
     ]),
+    ...emptyText(texts, ['budget', 'marked', 'measured', 'target', 'measuredKey'], 'texts.'),
   ];
 };

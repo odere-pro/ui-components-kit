@@ -1,0 +1,48 @@
+---
+import type { InlineNode } from '@odere-pro/markdown';
+import type { DrawContext } from './draw.ts';
+import Link from '../components/Link/Link.astro';
+import VisuallyHidden from '../components/VisuallyHidden/VisuallyHidden.astro';
+
+interface Props {
+  nodes: readonly InlineNode[];
+  context: DrawContext;
+}
+
+const { nodes, context } = Astro.props;
+const { texts, components } = context;
+const elements = { emphasis: 'em', strong: 'strong', deleted: 'del' } as const;
+---
+
+{nodes.map((node) => {
+  const Own = components[node.type];
+  if (Own !== undefined)
+    return <Own node={node} texts={texts}
+      >{'children' in node && <Astro.self nodes={node.children} context={context} />}</Own
+    >;
+  if (node.type === 'text') return node.text;
+  if (node.type === 'code') return <code>{node.text}</code>;
+  if (node.type === 'anchor') return <span id={node.id} />;
+  if (node.type === 'break') return <br />;
+  if (node.type === 'inlineFigure') return <img src={node.src} alt={node.alt} />;
+  if (node.type === 'noteRef')
+    return <sup
+      ><Link id={node.id} href={`#${node.target}`} label={`${texts.footnote} ${node.number}`}
+        ><Fragment slot="labelContent"
+          ><VisuallyHidden text={`${texts.footnote} `} />{node.number}</Fragment
+        ></Link
+      ></sup
+    >;
+  if (node.type === 'link')
+    return <Link
+      href={node.href}
+      label={node.label}
+      external={node.external}
+      externalHint={texts.externalHint}
+      ><Fragment slot="labelContent"
+        ><Astro.self nodes={node.children} context={context}
+      /></Fragment></Link
+    >;
+  const Inline = elements[node.type];
+  return <Inline><Astro.self nodes={node.children} context={context} /></Inline>;
+})}

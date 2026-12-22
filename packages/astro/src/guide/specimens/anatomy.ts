@@ -49,6 +49,7 @@ const missing = (id: string, part: string, guide: string) => ({
 });
 
 const TABLE = '[data-specimen="anatomy-table-comfortable"]';
+const COMPACT = '[data-specimen="anatomy-table-compact"]';
 const [BUTTON, BADGE, FIELD, CARD, ROWS, DIALOG] = [4, 5, 6, 7, 8, 9].map(drawingOf);
 
 export const anatomy = [
@@ -81,8 +82,19 @@ export const anatomy = [
     part: 'type-small',
     guide: `${ROWS} > p:nth-of-type(1)`,
   },
-  missing('table-compact-row', 'table with compact rows', `${ROWS} > div:nth-child(3)`),
-  component('table-caption', 'Table', `${ROWS} > p:nth-of-type(2)`, `${TABLE} caption`),
+  component('table-compact-head', 'Table', `${ROWS} > div:nth-child(2)`, `${COMPACT} thead > tr`),
+  component(
+    'table-compact-row',
+    'Table',
+    `${ROWS} > div:nth-child(3)`,
+    `${COMPACT} tbody > tr:first-child`,
+  ),
+  {
+    id: 'anatomy-table-caption',
+    drawnBy: 'token' as const,
+    part: 'type-small',
+    guide: `${ROWS} > p:nth-of-type(2)`,
+  },
   component('table-head', 'Table', `${ROWS} > div:nth-child(7)`, `${TABLE} thead > tr`),
   component('table-row', 'Table', `${ROWS} > div:nth-child(8)`, `${TABLE} tbody > tr:first-child`),
   missing('dialog-part', 'dialog', `${DIALOG} > div`),

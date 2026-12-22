@@ -1,16 +1,16 @@
 import { partNav, scrollspy } from '@odere-pro/core';
 import { expect, userEvent } from 'storybook/test';
 import PartNav from './PartNav.astro';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { firstOf, ruleOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
 import {
   addParts,
   currentLine,
   focusRing,
-  hoverKeepsLine,
   isCurrent,
   leavePage,
   scrollTo,
 } from '@odere-pro/test-kit/nav-page.ts';
+import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
 import { mediaRuleOf } from '@odere-pro/test-kit/motion.ts';
 
 type Play = { canvasElement: HTMLElement };
@@ -23,23 +23,36 @@ const counters = (canvas: HTMLElement) => [
   ...canvas.querySelectorAll<HTMLElement>('nav li > [aria-hidden="true"]'),
 ];
 
-const rowBox = async (canvas: HTMLElement, height: number, gap: string) => {
-  for (const row of rows(canvas)) {
-    await expect(getComputedStyle(row).minHeight).toBe(`${height}px`);
-    await expect(row.getBoundingClientRect().height).toBeGreaterThanOrEqual(height);
-    await expect(getComputedStyle(row).columnGap).toBe(gap);
+const LABEL = { size: '13px', line: '21px', weight: '500', capitals: 'uppercase' };
+
+const labelLook = async (element: HTMLElement) => {
+  const style = getComputedStyle(element);
+  await expect({
+    size: style.fontSize,
+    line: style.lineHeight,
+    weight: style.fontWeight,
+    capitals: style.textTransform,
+  }).toEqual(LABEL);
+  await expect(Number.parseFloat(style.letterSpacing)).toBeCloseTo(13 * 0.08);
+  await expect(style.color).toBe(tokenRgb('--ui-color-muted'));
+};
+
+const rowLook = async (canvas: HTMLElement) => {
+  for (const counter of counters(canvas)) {
+    await expect(counter).toHaveAttribute('aria-hidden', 'true');
+    await labelLook(counter);
+  }
+  for (const link of links(canvas)) {
+    await labelLook(link);
+    await expect(getComputedStyle(link).textDecorationLine).toBe('none');
+    await expect(link.getBoundingClientRect().height).toBeGreaterThanOrEqual(24);
   }
 };
 
-const counterLook = async (canvas: HTMLElement) => {
-  for (const counter of counters(canvas)) {
-    const style = getComputedStyle(counter);
-    await expect(counter).toHaveAttribute('aria-hidden', 'true');
-    await expect(style.color).toBe(tokenRgb('--ui-color-muted'));
-    await expect(style.fontSize).toBe('13px');
-    await expect(style.lineHeight).toBe('21px');
-  }
-};
+const topsOf = (canvas: HTMLElement) =>
+  rows(canvas).map((row) => Math.round(row.getBoundingClientRect().top));
+
+const word = 'Donaudampfschifffahrtsgesellschaftskapitaenswitwe';
 
 export default {
   title: 'Components/PartNav',
@@ -52,9 +65,10 @@ export const Default = {
     await expect(nav(canvasElement)).toHaveAccessibleName('Parts');
     await expect(counters(canvasElement).map((c) => c.textContent)).toEqual(['1', '2']);
     await expect(links(canvasElement)[0]).toHaveAccessibleName('Start · 4 min');
-    await expect(rows(canvasElement)[0]?.getBoundingClientRect().height).toBe(34);
-    await rowBox(canvasElement, 34, '8px');
-    await counterLook(canvasElement);
+    await expect(rows(canvasElement)[0]?.getBoundingClientRect().height).toBe(21);
+    const [first = 0, second = 0] = topsOf(canvasElement);
+    await expect(second - first).toBe(34);
+    await rowLook(canvasElement);
     await expect(canvasElement.querySelector('[aria-current]')).toBeNull();
   },
 };
@@ -65,14 +79,23 @@ export const Long = {
   play: async ({ canvasElement }: Play) => {
     canvasElement.style.inlineSize = '160px';
     await expect(rows(canvasElement)).toHaveLength(12);
-    await rowBox(canvasElement, 34, '8px');
+    await rowLook(canvasElement);
     const first = rows(canvasElement)[0] as HTMLElement;
-    await expect(first.getBoundingClientRect().height).toBeGreaterThan(34);
-    const counter = counters(canvasElement)[0] as HTMLElement;
-    const link = links(canvasElement)[0] as HTMLElement;
-    await expect(
-      Math.abs(counter.getBoundingClientRect().top - link.getBoundingClientRect().top),
-    ).toBeLessThan(8);
+    await expect(first.getBoundingClientRect().height).toBeGreaterThanOrEqual(42);
+    const counter = counters(canvasElement)[0]?.getClientRects()[0];
+    const link = links(canvasElement)[0]?.getClientRects();
+    await expect(link?.length).toBeGreaterThan(1);
+    await expect(link?.[0]?.top).toBeLessThan(counter?.bottom ?? 0);
+    await expect(link?.[1]?.left).toBe(counter?.left);
+  },
+};
+
+export const Word = {
+  tags: ['visual-none'],
+  args: { label: 'Parts', parts: [{ id: 'start', number: '1', label: word }] },
+  play: async ({ canvasElement }: Play) => {
+    await reflowsAt(canvasElement, 320);
+    await expect(links(canvasElement)[0]?.getClientRects().length).toBeGreaterThan(1);
   },
 };
 
@@ -95,7 +118,9 @@ export const Keyboard = {
     await userEvent.tab();
     await focusRing(second);
     await currentLine(second);
-    await hoverKeepsLine();
+    const hover = ruleOf('.ui-part-nav .ui-link:hover');
+    await expect(hover.color).toBe('var(--ui-color-text)');
+    await expect(hover.length).toBe(1);
   },
 };
 
@@ -126,7 +151,7 @@ export const Touch = {
   play: async () => {
     const rule = mediaRuleOf('pointer: coarse', '.ui-part-nav > ol > li');
     await expect(rule.getPropertyValue('min-block-size')).toBe('var(--ui-height-large)');
-    await expect(rule.getPropertyValue('gap')).toBe('var(--ui-space-4)');
+    await expect(mediaRuleOf('pointer: coarse', '.ui-part-nav > ol').rowGap).toBe('0px');
     const root = getComputedStyle(document.documentElement);
     await expect(root.getPropertyValue('--ui-height-large').trim()).toBe('55px');
   },
@@ -136,7 +161,7 @@ export const OnSide = {
   args: fixtures.default,
   play: async ({ canvasElement }: Play) => {
     canvasElement.style.background = 'var(--ui-color-side)';
-    await counterLook(canvasElement);
+    await rowLook(canvasElement);
     const second = links(canvasElement)[1] as HTMLAnchorElement;
     second.setAttribute('aria-current', 'location');
     await currentLine(second);
@@ -147,6 +172,6 @@ export const OnSurface = {
   args: fixtures.default,
   play: async ({ canvasElement }: Play) => {
     canvasElement.style.background = 'var(--ui-color-surface)';
-    await counterLook(canvasElement);
+    await rowLook(canvasElement);
   },
 };

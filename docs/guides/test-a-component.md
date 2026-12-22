@@ -57,6 +57,7 @@ The layers go from the cheapest to the most expensive. [Record 0020](../adr/0020
 - **Two states that differ.** A test of a part inside a part needs a fixture where the inner state and the outer state differ. With equal states, a swap does not show.
 - **Each count.** If a layout changes with the number of items, test each number that has its own rule.
 - **An image that shows it.** The image is made after `play` ends. If `play` closes the part again, the image shows nothing. Add a story that ends in the state.
+- **A token by its name.** Read a token with `tokenRgb`, `tokenOf` or `colourOf` of `test-kit`. They stop on a name that does not exist. A bare `var(--name)` gives the inherited colour, so a typing error passes.
 - **No fixed time.** Wait for a frame, an event or the end of a transition. Never wait for a number of milliseconds.
 - **No skip.** Skip a test only for a browser that does not have the feature, and name the reason in the skip.
 

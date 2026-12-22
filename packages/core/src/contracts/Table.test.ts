@@ -7,6 +7,13 @@ describe('W22-1 Table: a required caption and the rules of its rows', () => {
     expect(fits(table.props, { head: ['Day'], rows: [] })).not.toEqual([]);
   });
 
+  it('has an optional prop that hides the caption from the eye only', () => {
+    expect(table.props.captionHidden).toEqual({ type: 'boolean', optional: true });
+    expect(tableProblems({ caption: ' ', captionHidden: true, head: ['Day'], rows: [] })).toEqual([
+      'caption: the text is empty',
+    ]);
+  });
+
   it('has no problem for each fixture', () => {
     for (const fixture of Object.values(table.fixtures)) expect(tableProblems(fixture)).toEqual([]);
   });
@@ -28,6 +35,10 @@ describe('W22-1 Table: a required caption and the rules of its rows', () => {
       'caption: the text is empty',
       'head: the header row has no cell',
     ]);
+  });
+
+  it('has the option compact (K-7)', () => {
+    expect(table.props.compact).toEqual({ type: 'boolean', optional: true });
   });
 
   it('has an optional rowHeader column index (Table Q-14)', () => {

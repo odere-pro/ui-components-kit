@@ -40,6 +40,15 @@ describe('W21-9 Link renders a native link from its props', () => {
     expect(html).not.toContain('ui-visually-hidden');
   });
 
+  it('shows the slot labelContent in place of the label', async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(Link, {
+      props: { href: '/a', label: 'the a rule' },
+      slots: { labelContent: 'the <code>a</code> rule' },
+    });
+    expect(html).toContain('<a class="ui-link" href="/a">the <code>a</code> rule</a>');
+  });
+
   it('refuses an external Link with no new tab text and an empty label', async () => {
     await expect(render({ href: '/a', label: 'A', external: true })).rejects.toThrow(
       /externalHint/,

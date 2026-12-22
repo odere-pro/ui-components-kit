@@ -1,19 +1,9 @@
-export const BAR = { width: 34, gap: 21, least: 3, ratio: 1.618 } as const;
+export const BAR = { top: 78, clear: 16 } as const;
 export const BULLET = { span: 100, height: 34, bar: 8, target: 21, least: 1 } as const;
 
 const HEADROOM = 1.25;
 
-export type Bar = { x: number; y: number; width: number; height: number };
-export type BarLayout = {
-  end: number;
-  width: number;
-  height: number;
-  plot: number;
-  axisY: number;
-  targetY: number;
-  bars: Bar[];
-  measured: Bar;
-};
+export type BarLayout = { heights: number[]; target?: number; lift: number };
 export type BulletRow = { end: number; barWidth: number; targetX: number };
 export type BulletLayout = {
   span: number;
@@ -32,34 +22,17 @@ export const scaleEnd = (values: number[]): number => {
 
 export const general = (value: number): string => String(Number(value.toPrecision(6)));
 
-export const withUnit = (value: number, unit: string): string => `${general(value)} ${unit}`;
+export const withUnit = (value: number, unit?: string): string =>
+  unit === undefined ? general(value) : `${general(value)} ${unit}`;
 
-export function barLayout(values: number[], target: number, measured: number): BarLayout {
-  const column = BAR.width + BAR.gap;
-  const width = (values.length + 1) * column;
-  const plot = round(width / BAR.ratio - 1);
-  const axisY = plot;
-  const end = scaleEnd([...values, target, measured]);
-  const bar = (value: number, index: number): Bar => {
-    const height = Math.max((value / end) * plot, BAR.least);
-    const x = index * column + BAR.gap / 2;
-    return {
-      x: round(x),
-      y: round(axisY - height),
-      width: BAR.width,
-      height: round(height),
-    };
-  };
-  return {
-    end,
-    width,
-    height: round(axisY + 1),
-    plot,
-    axisY,
-    targetY: round(axisY - (target / end) * plot),
-    bars: values.map(bar),
-    measured: bar(measured, values.length),
-  };
+export function barLayout(values: number[], marked: number, target?: number): BarLayout {
+  const top = Math.max(...values, target ?? 0);
+  const percent = (value: number): number => (top > 0 ? Math.round((value / top) * BAR.top) : 0);
+  const heights = values.map(percent);
+  if (target === undefined) return { heights, lift: 0 };
+  const line = percent(target);
+  const above = line - (heights[marked] ?? 0);
+  return { heights, target: line, lift: above > 0 && above < BAR.clear ? above : 0 };
 }
 
 export function bulletLayout(rows: { value: number; target: number }[]): BulletLayout {

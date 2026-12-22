@@ -962,6 +962,23 @@ The owner gave a picture of a dotted bar, then saw drawings of its options and a
 
 - K-12 of [components.md](../design/components.md) has the rule. C-1, C-2, C-8 and C-9 of [colour.md](../design/colour.md) have the track colour.
 
+### Owner verdicts on the Markdown component (2026-12-22)
+
+The owner asked for a component that draws Markdown files with the components of the library. 4 questions had no rule. The owner answered on a question card.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The component reads the files of any repository, not the files of 1 project only | like | "It does not matter, it can be any repository" |
+| A cell of a Table can hold links, code and strong text | like | "Yes, rich cells" |
+| The heading above a table names it for a screen reader, and nothing more shows | like | "Hidden, from heading" |
+| A quote has a 1 px line at its start. A callout has the same line, an icon and its word, with no new colour | like | "Line, icon and word" |
+| The space above a heading of a Markdown text is 89, 55 and 34 px. The owner had images of the 2 options | like | "Keep 89 px" |
+| 1 step less for each heading level: 55, 34 and 21 px | not picked | — |
+| Strong text has weight 500 in each component, not only in a Markdown text | like | "Yes, 500" |
+
+- K-13 of [components.md](../design/components.md) has the rule of the quote and the callout. The answer names no colour for the line, so Q-2 of `specs/Callout.md` is open. Q-3 asks for the type style of the word.
+- L-1 of [layout.md](../design/layout.md) has the rule of the space above a heading. T-2 of [type.md](../design/type.md) has the weight of strong text.
+
 ### Owner verdict on the fonts of the classic theme (2026-12-22)
 
 The first measurement of the design system guide showed that no component of classic matches it with the system font. The question was: "Should the classic theme use the guide's fonts, Geist and Fragment Mono?"
@@ -974,3 +991,32 @@ The first measurement of the design system guide showed that no component of cla
 - This verdict replaces "The fonts of the source too" and "The classic Button at weight 500" of the section "Owner verdicts on the classic theme (2026-12-22)".
 - The classic Button takes weight 450 again (T-2), as the guide shows. Weight 500 was there because a static system font has no weight 450. The question did not name the weight, so the owner can still ask for 500.
 - T-1 of [type.md](../design/type.md) and C-9 of [colour.md](../design/colour.md) have the rules.
+
+### Owner verdict on the differences between the rules and the guide (2026-12-22)
+
+The measurement found 17 more places where a rule and the design system guide disagree. Each had a recommended option. The question was: "Shall I fix the drifted components and follow the recommended column of the report?"
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The guide: the light side colour and the dark text on the seal of classic | like | "Yes, fix them" |
+| The guide: a compact Table, a caption for screen readers only, weight 500 for the first cell of a compact row | like | "Yes, fix them" |
+| The guide: a Badge of 21 px, a padding of 7 px in the `AgentState`, 13 px from a picture to its caption | like | "Yes, fix them" |
+| The guide: no gutter next to the side column, a muted label for a link of the `PartNav`, a line under each row of the `ProgressLog` | like | "Yes, fix them" |
+| The rule: the muted grey as the subtle role of classic, and the lighter dark values of series 6 and of the state marks | like | "Yes, fix them" |
+| The rule: the space above and below a heading, the width of a text and a heading, the padding of the quiet Button, a drawing for each icon size, the type role of a caption and of a card title | like | "Yes, fix them" |
+
+- One recommended option was not possible. The guide draws the chart grey of classic at 45% of the classic text. That has 2.91:1 on the light page, and a mark needs 3:1. So the rule stays.
+- Four values had no rule and no recommended option. The components follow the guide: the layout of a diff, the box of the `ProvenanceBadge`, the Lead on a phone and the padding of the side column. The owner did not see these 4 apart from the guide.
+- The question did not name these points, but the components follow the guide there and so replace an earlier owner answer. The owner has not confirmed them yet. Each spec marks them "To confirm".
+
+| Component | The earlier answer | The guide, built now |
+|---|---|---|
+| WorkSummary | The line is not a control, and only its open button is. The chevron turns 180 degrees | The whole line is the control. A right chevron turns 90 degrees |
+| ProgressLog | A long title wraps. A chevron shows that a row opens | A long title ends with "…". The icon of the state, with no chevron |
+| TaskCard | The title and the state in the first row. The branch in the sans font. The words of the facts show | The state and the age in the first row. The branch in Fragment Mono. Icons in place of the words |
+| ProvenanceBadge | The name in the text colour | All text muted, in a box |
+| InlineDiff, ChangePreview | The quiet fill on removed and added lines | The error wash and the done wash |
+| BarChart | Bars of 34 px, a number on each bar, a scale end of 1.25 × the largest value | Bars that share the width, 1 number, the largest value at 78% of the height |
+| DataTable | No number columns | The prop `columns` with number and code columns |
+
+- C-9 of [colour.md](../design/colour.md), K-3, K-7, K-9, K-10 and K-11 of [components.md](../design/components.md), L-2 of [layout.md](../design/layout.md), S-1 and S-5 of [screens.md](../design/screens.md), A-1, A-3 and A-5 of [agent-parts.md](../design/agent-parts.md) have the rules.

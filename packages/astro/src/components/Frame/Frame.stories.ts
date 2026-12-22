@@ -3,6 +3,7 @@ import { expect, userEvent } from 'storybook/test';
 import Frame from './Frame.astro';
 import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
 import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import StoryBar from '../../test/StoryBar.astro';
 import StoryList from '../../test/StoryList.astro';
 import StoryText from '../../test/StoryText.astro';
 
@@ -33,34 +34,70 @@ const parts = (root: HTMLElement) => ({
   frame: firstOf<HTMLElement>(root, '.ui-frame'),
   left: firstOf<HTMLElement>(root, 'aside[data-slot="left"]'),
   main: firstOf<HTMLElement>(root, 'main'),
-  right: firstOf<HTMLElement>(root, 'aside[data-slot="right"]'),
 });
+
+const rightOf = (root: HTMLElement) => firstOf<HTMLElement>(root, 'aside[data-slot="right"]');
 
 const near = async (actual: number, expected: number) =>
   expect(Math.abs(actual - expected)).toBeLessThanOrEqual(1);
 
-const wide = async ({ canvasElement }: Play) => {
-  canvasElement.style.inlineSize = '1440px';
-  const { frame: box, left: start, main: content, right: end } = parts(canvasElement);
-  const column = (box.getBoundingClientRect().width - 12 * 21) / 13;
-  await near(start.getBoundingClientRect().width, 3 * column + 2 * 21);
-  await near(content.getBoundingClientRect().width, 7 * column + 6 * 21);
-  await near(end.getBoundingClientRect().width, 3 * column + 2 * 21);
-  await near(content.getBoundingClientRect().left - start.getBoundingClientRect().right, 21);
-  await near(end.getBoundingClientRect().left - content.getBoundingClientRect().right, 21);
-  for (const side of [start, end]) {
-    const style = getComputedStyle(side);
-    await expect(style.backgroundColor).toBe(tokenRgb('--ui-color-side'));
-    await expect(style.color).toBe(tokenRgb('--ui-color-text'));
-    await expect(style.position).toBe('sticky');
-    await expect(style.overflowY).toBe('auto');
-    await expect(style.paddingTop).toBe('21px');
-    await expect(style.rowGap).toBe('13px');
-    await expect(style.scrollbarWidth).toBe('thin');
-    await expect(style.borderTopStyle).toBe('none');
-  }
+const paddingOf = (element: HTMLElement) => {
+  const style = getComputedStyle(element);
+  return [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft].join(' ');
+};
+
+const contentInside = async (side: HTMLElement, space: number) => {
+  const box = side.getBoundingClientRect();
+  const content = (side.firstElementChild ?? side).getBoundingClientRect();
+  await near(content.left - box.left, space);
+  await near(box.right - content.right, space);
+};
+
+const sideLook = async (side: HTMLElement) => {
+  const style = getComputedStyle(side);
+  await expect(style.backgroundColor).toBe(tokenRgb('--ui-color-side'));
+  await expect(style.color).toBe(tokenRgb('--ui-color-text'));
+  await expect(style.position).toBe('sticky');
+  await expect(style.overflowY).toBe('auto');
+  await expect(style.paddingTop).toBe('34px');
+  await expect(style.paddingBottom).toBe('34px');
+  await expect(style.rowGap).toBe('13px');
+  await expect(style.scrollbarWidth).toBe('thin');
+  await expect(style.scrollbarGutter).toBe('stable');
+  await expect(style.borderTopStyle).toBe('none');
+};
+
+const groundUnder = async (box: HTMLElement, side: 'before' | 'after') => {
+  const ground = getComputedStyle(box, `::${side}`);
+  await expect(ground.backgroundColor).toBe(tokenRgb('--ui-color-side'));
+  await near(Number.parseFloat(ground.height), box.getBoundingClientRect().height);
+  await near(Number.parseFloat(ground.width), (box.getBoundingClientRect().width * 3) / 13);
+};
+
+const columns = async (canvas: HTMLElement, sides: 1 | 2) => {
+  canvas.style.inlineSize = '1440px';
+  const { frame: box, left: start, main: content } = parts(canvas);
+  const [frameBox, startBox, mainBox] = [box, start, content].map((e) => e.getBoundingClientRect());
+  const part = (frameBox?.width ?? 0) / 13;
+  await near(startBox?.width ?? 0, 3 * part);
+  await near(mainBox?.width ?? 0, (sides === 1 ? 10 : 7) * part);
+  await near(mainBox?.left ?? 0, startBox?.right ?? 0);
+  await sideLook(start);
+  await groundUnder(box, 'before');
   await expect(getComputedStyle(box).backgroundColor).toBe(tokenRgb('--ui-color-page'));
-  await expect(getComputedStyle(content).paddingLeft).toBe('55px');
+  await expect(paddingOf(content)).toBe('34px 55px 89px 55px');
+};
+
+const wide = async ({ canvasElement }: Play) => {
+  await columns(canvasElement, 2);
+  const { frame: box, left: start, main: content } = parts(canvasElement);
+  const end = rightOf(canvasElement);
+  await near(end.getBoundingClientRect().left, content.getBoundingClientRect().right);
+  await near(end.getBoundingClientRect().right, box.getBoundingClientRect().right);
+  await sideLook(end);
+  await groundUnder(box, 'after');
+  await contentInside(start, 13);
+  await contentInside(end, 13);
 };
 
 const ring = async (element: HTMLElement) => {
@@ -81,7 +118,8 @@ export const Default = {
   args: { ...fixtures.default, slots },
   play: async (play: Play) => {
     await wide(play);
-    const { left: start, right: end } = parts(play.canvasElement);
+    const start = parts(play.canvasElement).left;
+    const end = rightOf(play.canvasElement);
     await userEvent.tab();
     await ring(start);
     await userEvent.tab();
@@ -94,7 +132,8 @@ export const Long = {
   args: { ...fixtures.long, slots },
   play: async (play: Play) => {
     await wide(play);
-    const { left: start, right: end } = parts(play.canvasElement);
+    const start = parts(play.canvasElement).left;
+    const end = rightOf(play.canvasElement);
     await expect(start.getAttribute('aria-label')).toBe('All the pages of the full site');
     await expect(end.getAttribute('aria-label')).toBe('All the sections on this page');
   },
@@ -122,13 +161,52 @@ export const SkipLink = {
   },
 };
 
+export const LeftOnly = {
+  args: { ...fixtures.leftOnly, slots: { left, default: main } },
+  play: async ({ canvasElement }: Play) => {
+    await columns(canvasElement, 1);
+    await contentInside(parts(canvasElement).left, 13);
+    await expect(canvasElement.querySelectorAll('aside')).toHaveLength(1);
+    const box = parts(canvasElement).frame;
+    await expect(getComputedStyle(box, '::after').content).toBe('none');
+  },
+};
+
 export const Empty = {
   args: { ...fixtures.default, slots: { default: main } },
-  play: async (play: Play) => {
-    await wide(play);
-    const { left: start, right: end } = parts(play.canvasElement);
-    await expect(start.childElementCount).toBe(0);
-    await expect(end.childElementCount).toBe(0);
+  play: async ({ canvasElement }: Play) => {
+    await columns(canvasElement, 1);
+    await expect(parts(canvasElement).left.childElementCount).toBe(0);
+    await expect(canvasElement.querySelectorAll('aside')).toHaveLength(1);
+  },
+};
+
+const rows = Array.from({ length: 60 }, (_, index) => `Row ${String(index + 1)}`);
+
+export const Scroll = {
+  tags: ['visual-none'],
+  args: {
+    ...fixtures.leftOnly,
+    slots: {
+      left: { component: StoryList, props: { items: rows } },
+      default: { component: StoryText, props: { paragraphs: rows } },
+    },
+  },
+  play: async ({ canvasElement }: Play) => {
+    await columns(canvasElement, 1);
+    const { frame: box, left: start } = parts(canvasElement);
+    await expect(start.scrollHeight).toBeGreaterThan(start.clientHeight);
+    await expect(start.scrollWidth).toBe(start.clientWidth);
+    await expect(box.getBoundingClientRect().height).toBeGreaterThan(window.innerHeight);
+    await contentInside(start, 13);
+    try {
+      window.scrollTo({ top: 200, behavior: 'instant' });
+      await expect(box.getBoundingClientRect().top).toBeLessThan(0);
+      await near(start.getBoundingClientRect().top, 0);
+      await groundUnder(box, 'before');
+    } finally {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   },
 };
 
@@ -136,8 +214,13 @@ export const Laptop = {
   args: { ...fixtures.default, slots },
   play: async ({ canvasElement }: Play) => {
     canvasElement.style.inlineSize = '1000px';
-    const { left: start, main: content, right: end } = parts(canvasElement);
-    await near(content.getBoundingClientRect().left - start.getBoundingClientRect().right, 21);
+    const { frame: box, left: start, main: content } = parts(canvasElement);
+    const end = rightOf(canvasElement);
+    await near(start.getBoundingClientRect().width, 3000 / 13);
+    await near(content.getBoundingClientRect().left, start.getBoundingClientRect().right);
+    await groundUnder(box, 'before');
+    await expect(getComputedStyle(box, '::after').content).toBe('none');
+    await contentInside(end, 13);
     await near(end.getBoundingClientRect().left, content.getBoundingClientRect().left);
     await expect(end.getBoundingClientRect().top).toBeGreaterThanOrEqual(
       content.getBoundingClientRect().bottom,
@@ -150,10 +233,14 @@ export const Narrow = {
   args: { ...fixtures.default, slots },
   play: async ({ canvasElement }: Play) => {
     canvasElement.style.inlineSize = '390px';
-    const { frame: box, left: start, main: content, right: end } = parts(canvasElement);
+    const { frame: box, left: start, main: content } = parts(canvasElement);
+    const end = rightOf(canvasElement);
     await expect(start.getBoundingClientRect().height).toBe(55);
     await near(start.getBoundingClientRect().width, box.getBoundingClientRect().width);
     await expect(getComputedStyle(start).position).toBe('sticky');
+    await expect(getComputedStyle(start).scrollbarGutter).toBe('stable');
+    await expect(getComputedStyle(box, '::before').display).toBe('none');
+    await expect(paddingOf(content)).toBe('21px 21px 34px 21px');
     const first = firstOf<HTMLElement>(start, 'li');
     await expect(first.getBoundingClientRect().top).toBeGreaterThanOrEqual(
       start.getBoundingClientRect().top,
@@ -167,5 +254,21 @@ export const Narrow = {
       content.getBoundingClientRect().bottom,
     );
     await reflowsAt(canvasElement, 320);
+  },
+};
+
+export const TopBar = {
+  args: {
+    ...fixtures.leftOnly,
+    slots: {
+      left: { component: StoryBar, props: { start: 'Runs', end: 'Search' } },
+      default: main,
+    },
+  },
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '390px';
+    const start = parts(canvasElement).left;
+    await expect(start.scrollWidth).toBe(start.clientWidth);
+    await contentInside(start, 21);
   },
 };

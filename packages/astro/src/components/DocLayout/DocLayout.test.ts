@@ -49,9 +49,12 @@ describe('W23-4 DocLayout renders a Frame with the document in an article', () =
     expect(article).toMatch(/<article class="ui-doc-layout">\s*<h1>A guide<\/h1>/);
   });
 
-  it('writes both asides also when the side slots are empty', async () => {
-    const { html } = await render(docLayout.fixtures.default, { default: '<p>Text.</p>' });
-    expect(html.match(/<aside\b/g)).toHaveLength(2);
+  it('S-1 writes no right aside when the right slot has no content', async () => {
+    const one = { left: slots.left, default: slots.default };
+    for (const props of [docLayout.fixtures.default, docLayout.fixtures.leftOnly]) {
+      const { html } = await render(props, one);
+      expect(html.match(/<aside\b/g)).toHaveLength(1);
+    }
   });
 
   it('passes skipLabel to the Frame', async () => {
@@ -68,8 +71,9 @@ describe('W23-4 DocLayout renders a Frame with the document in an article', () =
   });
 
   it('writes no style attribute and no inline handler', async () => {
+    const { right, ...one } = slots;
     for (const fixture of Object.values(docLayout.fixtures)) {
-      const { html } = await render(fixture);
+      const { html } = await render(fixture, 'rightLabel' in fixture ? { ...one, right } : one);
       expect(html).not.toMatch(/\sstyle=|\son\w+=/);
     }
   });

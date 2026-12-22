@@ -5,9 +5,9 @@
     position: relative;
     container: ui-frame / inline-size;
     display: grid;
+    grid-template-rows: auto 1fr;
     grid-template-columns: repeat(13, minmax(0, 1fr));
     align-items: start;
-    column-gap: var(--ui-space-5);
     min-block-size: 100dvh;
     background: var(--ui-color-page);
     color: var(--ui-color-text);
@@ -16,16 +16,25 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  .ui-frame::before {
+    content: '';
+    grid-area: 1 / 1 / -1 / span 3;
+    align-self: stretch;
+    background: var(--ui-color-side);
+  }
+
   .ui-frame > aside {
     position: sticky;
     inset-block-start: 0;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: calc(100cqi * 3 / 13 - 2 * var(--ui-space-4));
+    align-content: start;
     gap: var(--ui-space-4);
     box-sizing: border-box;
     block-size: 100dvh;
     min-inline-size: 0;
-    padding: var(--ui-space-5);
+    padding-block: var(--ui-space-6);
+    padding-inline: var(--ui-space-4) 0;
     overflow-y: auto;
     background: var(--ui-color-side);
     color: var(--ui-color-text);
@@ -39,13 +48,13 @@
   }
 
   .ui-frame > [data-slot='left'] {
-    grid-column: 1 / span 3;
+    grid-area: 1 / 1 / -1 / span 3;
   }
 
   .ui-frame > main {
-    grid-column: 4 / span 7;
+    grid-area: 1 / 4 / auto / -1;
     min-inline-size: 0;
-    padding: var(--ui-space-7);
+    padding: var(--ui-space-6) var(--ui-space-7) var(--ui-space-8);
   }
 
   .ui-frame > main:focus {
@@ -58,7 +67,7 @@
   }
 
   .ui-frame > [data-slot='right'] {
-    grid-column: 11 / span 3;
+    grid-area: 1 / 11 / -1 / -1;
   }
 
   .ui-frame > a {
@@ -91,37 +100,81 @@
     outline-offset: var(--ui-focus-offset);
   }
 
-  @container ui-frame (width < 1266px) {
-    .ui-frame > main {
-      grid-column: 4 / span 10;
+  @container ui-frame (width >= 1266px) {
+    .ui-frame:has(> [data-slot='right'])::after {
+      content: '';
+      grid-area: 1 / 11 / -1 / -1;
+      align-self: stretch;
+      background: var(--ui-color-side);
     }
 
+    .ui-frame > main:has(+ [data-slot='right']) {
+      grid-column: 4 / span 7;
+    }
+  }
+
+  @container ui-frame (width < 1266px) {
     .ui-frame > [data-slot='right'] {
       position: static;
-      grid-column: 4 / span 10;
+      grid-area: 2 / 4 / auto / -1;
+      grid-template-columns: minmax(0, 1fr);
       block-size: auto;
+      padding-inline: var(--ui-space-4);
       overflow: visible;
     }
   }
 
   @container ui-frame (width < 880px) {
+    .ui-frame::before {
+      display: none;
+    }
+
     .ui-frame > :is([data-slot], main) {
       grid-column: 1 / -1;
     }
 
     .ui-frame > [data-slot='left'] {
       z-index: 1;
-      flex-direction: row;
+      display: flex;
       align-items: safe center;
       block-size: var(--ui-height-large);
-      padding-block: 0;
+      padding-block: var(--ui-space-3);
+      padding-inline: var(--ui-space-5) 0;
+      scroll-padding-block: var(--ui-space-2);
       overflow: auto;
     }
 
-    .ui-frame > main {
-      padding: var(--ui-space-5);
+    .ui-frame > [data-slot='left'] .ui-link {
+      padding: var(--ui-space-2);
+      margin-inline: calc(-1 * var(--ui-space-2));
     }
 
+    .ui-frame > [data-slot='left'] .ui-link[aria-current] {
+      padding-inline-start: var(--ui-space-3);
+      margin-inline-start: 0;
+    }
+
+    .ui-frame > [data-slot='left'] .ui-link:focus-visible {
+      outline-offset: calc(var(--ui-focus-offset) - var(--ui-space-2));
+    }
+
+    .ui-frame > [data-slot='left']::after {
+      content: '';
+      flex: none;
+      inline-size: calc(2 * var(--ui-space-5) - 100cqi + 100%);
+      margin-inline-start: calc(-1 * var(--ui-space-4));
+    }
+
+    .ui-frame > main {
+      margin-block-start: var(--ui-height-large);
+      padding: var(--ui-space-5) var(--ui-space-5) var(--ui-space-6);
+    }
+
+    .ui-frame > [data-slot='right'] {
+      padding-inline: var(--ui-space-5);
+    }
+
+    .ui-frame > :is(main, [data-slot='right']),
     .ui-frame > :is(main, [data-slot='right']) * {
       scroll-margin-block-start: var(--ui-height-large);
     }
@@ -133,12 +186,15 @@
       min-block-size: 0;
     }
 
+    .ui-frame::before,
+    .ui-frame::after,
     .ui-frame > aside,
     .ui-frame > a {
       display: none;
     }
 
     .ui-frame > main {
+      margin: 0;
       padding: 0;
     }
   }

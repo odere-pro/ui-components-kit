@@ -44,7 +44,20 @@ const showActions = (root: HTMLElement, shown: boolean): void => {
   for (const row of ownParts(root, '[data-ui-actions]')) row.hidden = !shown;
 };
 
-const setSeal = (root: HTMLElement): void => {
+export const countText = (text: string, reviewed: number, total: number): string =>
+  text.replaceAll('{reviewed}', String(reviewed)).replaceAll('{total}', String(total));
+
+const countOf = (root: HTMLElement): string => {
+  const hunks = hunksOf(root);
+  const before = Number(root.dataset.reviewedBefore ?? 0);
+  const reviewed = before + hunks.filter((hunk) => !waiting(hunk)).length;
+  return countText(root.dataset.count ?? '', reviewed, before + hunks.length);
+};
+
+const update = (root: HTMLElement): void => {
+  const text = countOf(root);
+  for (const count of ownParts(root, '[data-ui-count]'))
+    if (count.textContent !== text) count.textContent = text;
   const seal = buttonOf(root, 'acceptAll');
   if (seal) seal.disabled = !hunksOf(root).some(waiting);
 };
@@ -53,9 +66,9 @@ export function bindInlineDiff(root: HTMLElement): () => void {
   return bindOnce(root, () => {
     const status = root.querySelector<HTMLElement>('[data-ui-status]');
     const settle = (target: HTMLElement, message: string | undefined): void => {
-      setSeal(root);
+      update(root);
       target.focus();
-      say(status, message ?? '');
+      say(status, [message, countOf(root)].filter(Boolean).join('. '));
     };
     const send = (action: InlineDiffAction, id?: string): boolean =>
       root.dispatchEvent(
@@ -97,7 +110,7 @@ export function bindInlineDiff(root: HTMLElement): () => void {
     };
     const refresh = (): void => {
       showActions(root, true);
-      setSeal(root);
+      update(root);
     };
     const added = new MutationObserver(refresh);
     root.addEventListener('click', onClick);

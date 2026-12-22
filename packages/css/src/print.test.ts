@@ -71,7 +71,6 @@ test('C-8 no part prints a button that sends an action', () => {
     ['inline-diff', '.ui-inline-diff [data-ui-actions]:not([hidden])'],
     ['review-panel', '.ui-review-panel > [data-ui-actions]:not([hidden])'],
     ['task-card', '.ui-task-card > .ui-button'],
-    ['work-summary', '.ui-work-summary > button'],
   ] as const) {
     const css = componentText(name);
     assert.ok(declared(mediaOf(css, 'print'), selector, 'display: none'), name);
@@ -82,6 +81,15 @@ test('C-8 no part prints a button that sends an action', () => {
     ['mode-switch', '.ui-mode-switch'],
   ] as const)
     assert.ok(declared(mediaOf(componentText(name), 'print'), selector, 'display: none'), name);
+});
+
+test('C-8 the WorkSummary prints its line and no chevron, because the line holds the counts', () => {
+  const css = componentText('work-summary');
+  const chevron = '.ui-work-summary > svg';
+  assert.deepEqual(rulesOf(mediaOf(css, 'print')), [
+    { selectors: [chevron], declarations: ['display: none'] },
+  ]);
+  assert.ok(declared(css, `[data-mode='print'] ${chevron}`, 'display: none'));
 });
 
 test('C-8 the ReviewPanel prints its file buttons, because they hold the names and the counts', () => {

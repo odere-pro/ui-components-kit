@@ -7,35 +7,33 @@ describe('C-1 charts', () => {
     expect(general(12.3456789)).toBe('12.3457');
   });
 
-  it('W22-B1 gives one bar for each step and the measured bar, on one scale', () => {
-    const layout = barLayout([0.4, 1.1], 2, 1.6);
-    expect(layout.end).toBe(2.5);
-    expect(layout.width).toBe(165);
-    expect(layout.plot).toBe(100.98);
-    expect(layout.axisY).toBe(100.98);
-    expect(layout.height).toBe(101.98);
-    expect(layout.width / layout.height).toBeCloseTo(1.618, 3);
-    expect(layout.bars.map((bar) => bar.x)).toEqual([10.5, 65.5]);
-    expect(layout.bars[0]).toEqual({ x: 10.5, y: 84.82, width: 34, height: 16.16 });
-    expect(layout.measured.x).toBe(120.5);
-    expect(layout.measured.height).toBe(64.63);
-    expect(layout.targetY).toBe(20.2);
+  it('K-9 gives each bar a whole percent of the plot, with the largest value at 78', () => {
+    const layout = barLayout([42, 38, 51, 47, 64, 22, 18], 4);
+    expect(layout).toEqual({ heights: [51, 46, 62, 57, 78, 27, 22], lift: 0 });
   });
 
-  it('W22-B1 keeps a bar of 0 at the least height, and a scale of 1 when each value is 0', () => {
-    const layout = barLayout([0], 0, 0);
-    expect(layout.end).toBe(1);
-    expect(layout.bars[0]?.height).toBe(3);
-    expect(layout.measured.height).toBe(3);
-    expect(layout.targetY).toBe(layout.axisY);
+  it('K-9 puts the target on the scale of the bars', () => {
+    expect(barLayout([0.4, 1.1, 1.6], 2, 2)).toEqual({
+      heights: [16, 43, 62],
+      target: 78,
+      lift: 0,
+    });
+    expect(barLayout([1.2, 2.3, 3.8], 2, 3)).toEqual({
+      heights: [25, 47, 78],
+      target: 62,
+      lift: 0,
+    });
   });
 
-  it('W22-B1 keeps each bar and the target under the top of the plot', () => {
-    const layout = barLayout([2, 9, 4], 7, 3);
-    for (const bar of [...layout.bars, layout.measured]) {
-      expect(bar.y).toBeGreaterThanOrEqual(layout.axisY - layout.plot);
-    }
-    expect(layout.targetY).toBeGreaterThan(layout.axisY - layout.plot);
+  it('K-9 lifts the number over a target that is just above the marked bar', () => {
+    expect(barLayout([42, 64], 1, 66).lift).toBe(2);
+    expect(barLayout([81, 100], 0, 100).lift).toBe(15);
+    expect(barLayout([80, 100], 0, 100).lift).toBe(0);
+    expect(barLayout([42, 64], 1, 64).lift).toBe(0);
+  });
+
+  it('CF-2 gives a chart of zeros a height of 0 for each bar and the target', () => {
+    expect(barLayout([0, 0], 1, 0)).toEqual({ heights: [0, 0], target: 0, lift: 0 });
   });
 
   it('W22-B2 gives each bullet row its own scale, a bar and a target', () => {
@@ -64,5 +62,6 @@ describe('C-1 charts', () => {
   it('W22-B3 writes a number with its unit in the general format', () => {
     expect(withUnit(0.3 * 6, 's')).toBe('1.8 s');
     expect(withUnit(340, 'KB')).toBe('340 KB');
+    expect(withUnit(64)).toBe('64');
   });
 });

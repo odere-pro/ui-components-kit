@@ -75,6 +75,32 @@ describe('W22-1 Table renders a native table in a scroll box with a name', () =>
     expect(/<table[^>]*>/.exec(await render(table.fixtures.default))?.[0]).toBe('<table>');
   });
 
+  it('writes data-compact only when compact is true (Table Q-1)', async () => {
+    expect(await render(table.fixtures.compact)).toMatch(/<div class="ui-table" data-compact[ =]/);
+    expect(await render(table.fixtures.default)).not.toContain('data-compact');
+    expect(await render({ ...table.fixtures.default, compact: false })).not.toContain(
+      'data-compact',
+    );
+  });
+
+  it('keeps the name of the table when the caption does not show', async () => {
+    const html = await render(table.fixtures.captionHidden);
+    const id = /aria-labelledby="([^"]+)"/.exec(html)?.[1];
+    expect(html).toContain(
+      `<caption id="${id}" data-hidden><span class="ui-visually-hidden">Orders</span></caption>`,
+    );
+  });
+
+  it('shows the slot rowsContent in place of the rows', async () => {
+    const container = await AstroContainer.create();
+    const rows = '<tbody><tr><th scope="row"><a href="/a">Monday</a></th></tr></tbody>';
+    const html = await container.renderToString(Table, {
+      props: { caption: 'Days', head: ['Day'], rows: [['Monday']] },
+      slots: { rowsContent: rows },
+    });
+    expect(html).toContain(`</caption>${rows}</table>`);
+  });
+
   it('writes no style attribute and no inline handler', async () => {
     for (const fixture of Object.values(table.fixtures))
       expect(await render(fixture)).not.toMatch(/\sstyle=|\son\w+=/);

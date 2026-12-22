@@ -25,11 +25,12 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 | `space.9` | 144 | Above the page title |
 
 - On a page, a label sits 8 px above its heading, and a heading sits 21 px above its text. In a card or a dialog, K-6 and K-8 of [components.md](components.md) give the space.
+- In a Markdown text, the space above a heading is 89 px for the levels 1 and 2, 55 px for level 3 and 34 px for a smaller heading.
 
 ## Grid (L-2)
 
 - The grid has 13 columns, a gutter of 21 px and a page margin of 55 px.
-- An app screen uses 3 columns for the navigation and 10 columns for the content.
+- An app screen uses 3 parts for the navigation and 10 parts for the content. No gutter is between them, because the side colour divides them.
 - The chat and the change use 2 equal columns.
 - A side text and its content can use 5 and 8 columns, because 8 ÷ 5 = 1.6. The chat does not use this split.
 - A line of body text has 672 px or less, about 65 characters.

@@ -16,6 +16,8 @@ Give the layer order, the theme and the component styles. Each style reads only 
 | `pnpm --filter @odere-pro/css run pack-check` | `publint` and `attw` on the packed form |
 | `node scripts/design-check.mjs <files>` | The design rules on the given style files |
 
+[docs/guides/test-a-component.md](../../docs/guides/test-a-component.md) tells which layer a test goes to, and how to prove it.
+
 ## Files
 
 | Path | Role |
@@ -25,6 +27,8 @@ Give the layer order, the theme and the component styles. Each style reads only 
 | `src/index.ts` | `layerOrder` and `layerStatement`: the one source of the layer order |
 | `src/index.test.ts`, `src/styles.test.ts` | Tests of the layer order, the export paths, the fonts and DS-3 |
 | `src/print.test.ts` | Tests of print (C-8): each mark keeps its colour, and no part prints a button that sends an action |
+| `src/frame.test.ts` | Tests of the Frame: no gutter (L-2), the side ground over the full height (S-1) and the reserved space of the scrollbar in the padding (M-4) |
+| `src/diff-lines.test.ts` | Tests of A-5: the washes, the box, the muted file name and count, and that an empty line of an InlineDiff takes no space |
 | `src/shared.test.ts` | Tests that each component file works alone with its imports, and that the 2 copies of the working band are the same |
 | `src/test/read.ts` | The helper that reads a style file for the tests. The build leaves it out |
 | `styles/layers.css` | The layer statement alone |
@@ -35,7 +39,7 @@ Give the layer order, the theme and the component styles. Each style reads only 
 | `styles/theme/print.css` | Print: no motion. The print colours come from the print mode of `tokens.css` (C-8) |
 | `styles/components/<name>.css` | One style for each component, for example `button.css` |
 | `styles/shared/card.css` | The card of the ChangePreview, the ReviewPanel and the TaskCard, with its edge in print (K-6, C-8) |
-| `styles/shared/diff-lines.css` | The lines of a diff in the ChangePreview and the InlineDiff |
+| `styles/shared/diff-lines.css` | The box and the lines of a diff in the ChangePreview and the InlineDiff: the 2 washes, the sign column of 2 characters and the muted same line (A-5). Each component file gives the fill of its box |
 | `fonts/geist/`, `fonts/fragment-mono/` | The font files and their `OFL.txt`. Rows in `docs/references/licences.md` (RL-3) |
 | `turbo.json` | The inputs of the test task, with `docs/design/icons-and-motion.md`, so a change of a rule runs the tests again |
 | `TODO.md` | The open items of the package |

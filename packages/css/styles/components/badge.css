@@ -14,9 +14,10 @@
     font-family: var(--ui-font-sans);
     font-size: var(--ui-type-small-size);
     font-weight: var(--ui-type-small-weight);
-    line-height: var(--ui-type-small-line-height);
+    line-height: calc(var(--ui-type-small-line-height) - 2 * var(--ui-border-width));
     letter-spacing: var(--ui-type-small-letter-spacing);
     text-align: center;
+    overflow-wrap: anywhere;
     vertical-align: middle;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

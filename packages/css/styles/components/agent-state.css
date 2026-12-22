@@ -17,7 +17,7 @@
   }
 
   .ui-agent-state:not([data-state='error']) {
-    padding-inline: var(--ui-space-3);
+    padding-inline: calc(var(--ui-space-3) - var(--ui-border-width));
     border-radius: var(--ui-radius-small);
     corner-shape: squircle;
   }

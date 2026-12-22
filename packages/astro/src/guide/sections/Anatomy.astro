@@ -19,6 +19,11 @@ const sizes = [
   { size: 'control', large: false, first: 'Accept change' },
   { size: 'large', large: true, first: 'Accept' },
 ];
+const taskHead = ['Task', 'Agent', 'Time'];
+const taskRows = [
+  ['Refactor the sign-in flow', 'agent-1', '0:42'],
+  ['Fix the link check', 'agent-1', '1:05'],
+];
 ---
 
 <div class="anatomy-key" data-specimen="anatomy-key">
@@ -85,15 +90,23 @@ const sizes = [
   <p class="guide-small" data-muted data-specimen="anatomy-table-compact-title">
     Compact rows: 34 px, 13 px between columns. For logs and dense data
   </p>
-  <Missing part="table with compact rows" specimen="anatomy-table-compact-row" />
-  <div class="anatomy-space" data-size="table"></div>
   <Table
-    head={['Task', 'Agent', 'Time']}
-    rows={[
-      ['Refactor the sign-in flow', 'agent-1', '0:42'],
-      ['Fix the link check', 'agent-1', '1:05'],
-    ]}
+    head={taskHead}
+    rows={taskRows}
+    caption="Compact rows: 34 px, 13 px between columns. For logs and dense data"
+    compact
+    captionHidden
+    data-specimen="anatomy-table-compact"
+  />
+  <div class="anatomy-space" data-size="table"></div>
+  <p class="guide-small" data-muted data-specimen="anatomy-table-caption">
+    Comfortable rows: 55 px, 21 px between columns. The default
+  </p>
+  <Table
+    head={taskHead}
+    rows={taskRows}
     caption="Comfortable rows: 55 px, 21 px between columns. The default"
+    captionHidden
     data-specimen="anatomy-table-comfortable"
   />
 </AnatomyDrawing>

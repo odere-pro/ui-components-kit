@@ -37,8 +37,11 @@ const look = async ({ canvasElement }: Play) => {
   await expect(cell.fontWeight).toBe('400');
   await expect(cell.textAlign).toBe('start');
   await expect(cell.paddingLeft).toBe('0px');
-  await expect(getComputedStyle(firstOf(canvasElement, 'tbody th + td')).paddingLeft).toBe('21px');
-  await expect(getComputedStyle(firstOf(canvasElement, 'thead th + th')).paddingLeft).toBe('21px');
+  await expect(cell.paddingRight).toBe('21px');
+  await expect(header.paddingRight).toBe('21px');
+  await expect(getComputedStyle(firstOf(canvasElement, 'thead th:last-child')).paddingRight).toBe(
+    '0px',
+  );
   await expect(firstOf(canvasElement, 'tbody th')).toHaveAttribute('scope', 'row');
   await expect(getComputedStyle(box(canvasElement)).borderTopLeftRadius).toBe('0px');
 };
@@ -84,6 +87,38 @@ export const Long = {
   },
 };
 
+export const Compact = {
+  args: fixtures.compact,
+  play: async ({ canvasElement }: Play) => {
+    const rows = [...canvasElement.querySelectorAll('tbody tr')];
+    for (const row of rows) await expect(heightOf(row)).toBe(34);
+    await expect(heightOf(firstOf(canvasElement, 'thead tr'))).toBe(30);
+    const header = getComputedStyle(firstOf(canvasElement, 'tbody th'));
+    await expect(header.fontWeight).toBe('500');
+    await expect(header.fontSize).toBe('16px');
+    await expect(header.paddingRight).toBe('13px');
+    await expect(getComputedStyle(firstOf(canvasElement, 'thead th')).paddingRight).toBe('13px');
+    const cell = getComputedStyle(firstOf(canvasElement, 'tbody td:last-child'));
+    await expect(cell.fontWeight).toBe('400');
+    await expect(cell.paddingRight).toBe('0px');
+  },
+};
+
+export const CaptionHidden = {
+  args: fixtures.captionHidden,
+  play: async ({ canvasElement }: Play) => {
+    const caption = firstOf<HTMLElement>(canvasElement, 'caption');
+    await expect(heightOf(caption)).toBe(0);
+    await expect(heightOf(firstOf(canvasElement, 'thead tr'))).toBe(30);
+    await expect(firstOf(caption, 'span').getBoundingClientRect().width).toBe(1);
+    await expect(firstOf(canvasElement, 'thead').getBoundingClientRect().top).toBe(
+      box(canvasElement).getBoundingClientRect().top,
+    );
+    await expect(box(canvasElement)).toHaveAccessibleName('Orders');
+    await expect(firstOf(canvasElement, 'table')).toHaveAccessibleName('Orders');
+  },
+};
+
 export const Wide = {
   tags: ['visual-narrow', 'visual-print'],
   args: {
@@ -106,5 +141,22 @@ export const Wide = {
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
     await userEvent.tab();
     await expect(scroll).toHaveFocus();
+  },
+};
+
+export const RowsContent = {
+  args: {
+    caption: 'Commands',
+    head: ['Command', 'What it does'],
+    rows: [['make check', 'Runs each check']],
+    slots: {
+      rowsContent:
+        '<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><code>make check</code></th><td>Runs <strong>each</strong> check</td></tr></tbody>',
+    },
+  },
+  play: async ({ canvasElement }: Play) => {
+    await expect(heightOf(firstOf(canvasElement, 'tbody tr'))).toBe(55);
+    await expect(firstOf(canvasElement, 'tbody code')).toHaveTextContent('make check');
+    await expect(getComputedStyle(firstOf(canvasElement, 'strong')).fontWeight).toBe('500');
   },
 };

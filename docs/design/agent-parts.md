@@ -17,7 +17,7 @@ Bottom line: an agent always has a label and one of 4 states in words. Its work 
 | `AgentLabel` | Shows the name of the agent, the word "Agent" and the bot icon. Each message, log and change of the agent has it |
 | `AgentState` | Shows one of the 4 states in words. It sets the state to working when the task arrives, before the agent starts the work |
 | `ChangePreview` | Shows the planned change as a diff, with Apply and Discard. Nothing changes before Apply |
-| `ProgressLog` | A closed log under the message, apart from the conversation. Each step is one row of 34 px that opens to show its `ToolCallCard` |
+| `ProgressLog` | A closed log under the message, apart from the conversation. Each step is one row of 34 px, plus a line of 1 px. A row opens to show its `ToolCallCard` |
 | `WorkSummary` | One closed line of counts: files read, files changed, commands and the run time. The line opens the `ProgressLog` |
 | `InlineDiff` | Shows the removed and the added lines in their place. Quiet Accept and Reject buttons for each part, and one seal button to accept all. A quiet Undo puts an accepted or a rejected part back, with no dialog first |
 | `ReviewPanel` | One review for each task. After the user accepts a change, no dialog asks again. A commit closes the open review |
@@ -34,6 +34,7 @@ Bottom line: an agent always has a label and one of 4 states in words. Its work 
 ## AI text (A-3)
 
 - Text that an agent wrote is muted ink, under a `ProvenanceBadge`.
+- A `ProvenanceBadge` has a 1 px edge in the line colour, no fill and corners of 5 px. It is 23 px high, with 7 px from its edge to the content. The icon sits 5 px from the text, and all its text is muted.
 - The user can see at a glance which words are the user's own.
 
 ## Agent aura (A-4)
@@ -57,6 +58,12 @@ The aura is decoration. The words of the state carry the state. The aura does no
 - A page shows one `InlineDiff` at a time, so the page keeps one seal button (C-3 of [colour.md](colour.md)).
 - A second button, such as Reject in `InlineDiff`, is a quiet button of [components.md](components.md).
 - `AgentLabel` uses the bot icon at 16 px, next to text of 16 px.
-- `ProgressLog` has no fill and no border, so it stays quiet next to the conversation.
-- `WorkSummary` and `InlineDiff` use Fragment Mono for file names, commands and code. All other text uses Geist.
+- `ProgressLog` has no fill and no border around it, so it stays quiet next to the conversation. Each row has a 1 px line in the line colour under it.
+- A row of `ProgressLog` has the icon of its state, its title, its command and its time. In a row that is working or done, the word of the state is for a screen reader only. A row that waits for input or has an error shows its word next to the icon (A-2). The time sits at the end side. A long title ends with "…", and the open row shows the full title.
+- `WorkSummary` is one muted line, and the whole line is the control. It starts with a chevron and the time. A middle dot divides the counts.
+- A diff shows a removed line on the error wash and an added line on the done wash. A removed line has a line through its code. Each keeps its sign with no line through it, so the colour is not the only cue. A line with no change is muted.
+- In `InlineDiff`, the file name is muted. The quiet buttons of a part sit in the line of its file name, above the diff. Under a 1 px line, the count of the reviewed parts sits at the start side and "Accept all" at the end side.
+- Accept, Reject, "Accept all", Apply and the button of the `TaskCard` have a 16 px icon before the label.
+- A `TaskCard` shows its state and its age in the first row, then its title, then the branch and the size of its diff. The branch and the size each have an icon and a line of their own.
+- `WorkSummary`, `ProgressLog`, `InlineDiff` and `TaskCard` use Fragment Mono for file names, branches, commands and code. All other text uses Geist.
 - `ChangePreview`, `ReviewPanel` and `TaskCard` are cards: a padding of 21 px, a radius of 13 px, a fill and no border.

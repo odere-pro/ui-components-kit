@@ -15,8 +15,9 @@ Bottom line: copy [the spec template](../../specs/_template.md) to a new file in
 3. Fill the sections: purpose, anatomy, props, states, tokens, design rules, fixtures and questions to the owner.
 4. List the token paths. The component style reads only `--ui-*` variables.
 5. In the design rules table, state how the component meets each rule of [the design standard](../standard/design-standard.md).
-6. Run `make docs vocab`. Fix each term that it flags with the term that the finding gives.
-7. Run `make check`.
+6. If the component has a contract in `packages/core`, copy the fixture values from it. `make spec all` compares only the names.
+7. Run `make docs vocab`. Fix each term that it flags with the term that the finding gives.
+8. Run `make check`.
 
 ## Design rules
 

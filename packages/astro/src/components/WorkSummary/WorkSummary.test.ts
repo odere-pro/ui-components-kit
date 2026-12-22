@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { workSummary } from '@odere-pro/core';
+import { chevronRight16 } from '@odere-pro/icons';
 import WorkSummary from './WorkSummary.astro';
 import * as stories from './WorkSummary.stories.ts';
 
@@ -13,28 +14,30 @@ const render = async (props: object | undefined) => {
 
 const tag = (html: string) => /<button[^>]*>/.exec(html)?.[0] ?? '';
 
-describe('W24-6 WorkSummary renders a line of text and one open button', () => {
-  it('writes the line as a div of text, not as a control', async () => {
+describe('W24-6 WorkSummary renders one line that is the control', () => {
+  it('writes the whole line as one button that never submits a form, closed by default', async () => {
     const html = await render(fixtures.default);
-    expect(html).toMatch(/^<div class="ui-work-summary">/);
+    expect(html).toMatch(/^<button class="ui-work-summary"/);
     expect(html.match(/<button/g) ?? []).toHaveLength(1);
-  });
-
-  it('writes the 4 items in the order of A-1, a space between each 2, then the button', async () => {
-    const html = await render(fixtures.default);
-    expect(html).toMatch(
-      /<span>6 files read<\/span> <span>2 files changed<\/span> <span>3 commands<\/span> <span>1 min 20 s<\/span> <button[^>]*><svg aria-hidden="true"[^>]*>[\s\S]*<\/svg>Steps<\/button>/,
-    );
-  });
-
-  it('writes a quiet button that never submits a form, closed by default', async () => {
-    const button = tag(await render(fixtures.default));
-    expect(button).toContain('class="ui-button"');
+    const button = tag(html);
     expect(button).toContain('type="button"');
     expect(button).toContain('aria-expanded="false"');
     expect(button).toMatch(/data-ui-summary(="")?[\s>]/);
     expect(button).not.toContain('aria-controls');
     expect(button).not.toContain('aria-label');
+  });
+
+  it('writes the chevron, the run time first, a middle dot between the counts, then the label', async () => {
+    const dot = ' <span aria-hidden="true">·</span> ';
+    const line = ['1 min 20 s', '6 files read', '2 files changed', '3 commands'].join(dot);
+    const html = await render(fixtures.default);
+    expect(html).toContain(
+      `${chevronRight16}<span>${line}</span> <span class="ui-visually-hidden">Steps</span></button>`,
+    );
+  });
+
+  it('writes no hidden text when the label is not set', async () => {
+    expect(await render(fixtures.empty)).not.toContain('ui-visually-hidden');
   });
 
   it('writes aria-expanded="true" when the log is open', async () => {

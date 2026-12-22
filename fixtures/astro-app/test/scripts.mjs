@@ -107,8 +107,7 @@ export const checks = {
     assert.deepEqual(await currentOf(root), [`#first-${copy}`]);
   },
   async WorkSummary(root) {
-    const steps = root.locator('button');
-    assert.deepEqual(await heard(root, 'summaryToggle', () => steps.click()), [{ open: true }]);
+    assert.deepEqual(await heard(root, 'summaryToggle', () => root.click()), [{ open: true }]);
   },
 };
 

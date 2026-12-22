@@ -1,5 +1,14 @@
-import { defineContract, listOf, oneOf, optional, shape, string, type PropsOf } from '../schema.ts';
-import { emptyText } from '../problems.ts';
+import {
+  defineContract,
+  listOf,
+  number,
+  oneOf,
+  optional,
+  shape,
+  string,
+  type PropsOf,
+} from '../schema.ts';
+import { countProblems, emptyText } from '../problems.ts';
 import { diffLine } from './states.ts';
 
 export const decisions = ['accepted', 'rejected'] as const;
@@ -15,6 +24,7 @@ const texts = {
   undone: 'Undone',
   removed: 'Removed',
   added: 'Added',
+  count: '{reviewed} of {total} parts reviewed',
 };
 
 export const inlineDiffEvents = ['accept', 'reject', 'acceptAll', 'undo'] as const;
@@ -27,6 +37,7 @@ export const inlineDiff = defineContract({
     hunks: listOf(
       shape({ id: string(), lines: listOf(diffLine()), decision: optional(oneOf(decisions)) }),
     ),
+    reviewedBefore: optional(number()),
     texts: shape({
       accept: string(),
       reject: string(),
@@ -38,6 +49,7 @@ export const inlineDiff = defineContract({
       undone: string(),
       removed: string(),
       added: string(),
+      count: optional(string()),
     }),
   },
   fixtures: {
@@ -70,6 +82,21 @@ export const inlineDiff = defineContract({
       ],
       texts,
     },
+    reviewedBefore: {
+      file: 'README.md:14',
+      hunks: [
+        {
+          id: 'h3',
+          lines: [
+            { change: 'same', text: '## Write a spec' },
+            { change: 'removed', text: 'See docs/write-a-spec.md.' },
+            { change: 'added', text: 'See guides/write-a-spec.md.' },
+          ],
+        },
+      ],
+      reviewedBefore: 2,
+      texts,
+    },
     long: {
       file: 'src/reports/weekly/stores/north/a-file-with-a-long-path-that-wraps.ts',
       hunks: Array.from({ length: 6 }, (_, i) => ({
@@ -100,5 +127,11 @@ export const inlineDiffProblems = (props: InlineDiffProps): string[] => {
   const ids = props.hunks.map((hunk) => hunk.id);
   const twice = new Set(ids.filter((id, index) => ids.indexOf(id) !== index));
   for (const id of twice) problems.push(`hunks: the id ${id} is not unique`);
-  return [...problems, ...emptyText(props.texts, textKeys, 'texts.')];
+  problems.push(...emptyText(props.texts, textKeys, 'texts.'));
+  const { count } = props.texts;
+  if (count !== undefined)
+    for (const place of ['{reviewed}', '{total}'])
+      if (!count.includes(place)) problems.push(`texts.count: the text has no ${place}`);
+  const { reviewedBefore = 0 } = props;
+  return [...problems, ...countProblems({ reviewedBefore }, ['reviewedBefore'])];
 };

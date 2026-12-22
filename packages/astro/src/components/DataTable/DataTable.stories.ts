@@ -45,7 +45,7 @@ export const Default = {
     await expect(firstOf(canvasElement, 'table')).toHaveAttribute('id', 'orders');
     const badge = firstOf<HTMLElement>(canvasElement, 'tbody .ui-badge');
     const row = rowsOf(canvasElement)[0] ?? canvasElement;
-    await expect(rectOf(badge).height).toBe(23);
+    await expect(rectOf(badge).height).toBe(21);
     const middle = (rect: DOMRect) => rect.top + rect.height / 2;
     await expect(Math.abs(middle(rectOf(badge)) - middle(rectOf(row)))).toBeLessThanOrEqual(1);
     await expect(getComputedStyle(badge).color).toBe(tokenRgb('--ui-color-text'));
@@ -82,6 +82,83 @@ export const Long = {
     await expect(rectOf(rowsOf(canvasElement)[0] ?? canvasElement).height).toBeGreaterThan(55);
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
     await expect(canvasElement.querySelectorAll('tbody [data-tone="fail"]')).toHaveLength(4);
+  },
+};
+
+export const AgentStates = {
+  args: fixtures.agentStates,
+  play: async ({ canvasElement }: Play) => {
+    const states = [...canvasElement.querySelectorAll<HTMLElement>('tbody .ui-agent-state')];
+    await expect(states.map((state) => state.dataset.state)).toEqual([
+      'working',
+      'waiting-for-input',
+      'error',
+      'done',
+    ]);
+    for (const row of rowsOf(canvasElement)) await expect(rectOf(row).height).toBe(55);
+    const code = getComputedStyle(firstOf(canvasElement, 'tbody [data-column="code"]'));
+    await expect(code.fontFamily).toMatch(/^"?Fragment Mono/);
+    await expect(code.fontSize).toBe('13px');
+    await expect(code.lineHeight).toBe('26px');
+    await expect(code.color).toBe(tokenRgb('--ui-color-muted'));
+    await expect(code.textAlign).toBe('start');
+    const age = getComputedStyle(firstOf(canvasElement, 'tbody [data-column="number"]'));
+    await expect(age.textAlign).toBe('end');
+    await expect(age.color).toBe(tokenRgb('--ui-color-muted'));
+    await expect(age.fontVariantNumeric).toBe('tabular-nums');
+    await expect(
+      getComputedStyle(firstOf(canvasElement, 'thead [data-column="number"]')).textAlign,
+    ).toBe('end');
+  },
+};
+
+export const Compact = {
+  args: fixtures.compact,
+  play: async ({ canvasElement }: Play) => {
+    for (const row of rowsOf(canvasElement)) await expect(rectOf(row).height).toBe(34);
+    await expect(getComputedStyle(firstOf(canvasElement, 'tbody th')).fontWeight).toBe('500');
+    await expect(getComputedStyle(firstOf(canvasElement, 'tbody th')).paddingRight).toBe('13px');
+  },
+};
+
+export const CaptionHidden = {
+  args: fixtures.captionHidden,
+  play: async ({ canvasElement }: Play) => {
+    await expect(rectOf(firstOf(canvasElement, 'caption')).height).toBe(0);
+    await expect(box(canvasElement)).toHaveAccessibleName('People of each town');
+    await expect(firstOf(canvasElement, 'table')).toHaveAccessibleName('People of each town');
+  },
+};
+
+export const LongWord = {
+  tags: ['visual-narrow'],
+  args: {
+    caption: 'Result of each order',
+    csv: [
+      'Order,Result,Check,Note',
+      'order-1,In review,Donaudampfschifffahrtsgesellschaftskapitaenswitwe,A note that wraps',
+      'order-2,Pass,Pass,A second note that wraps',
+    ].join('\n'),
+    badges: {
+      Pass: 'pass',
+      'In review': 'warn',
+      Donaudampfschifffahrtsgesellschaftskapitaenswitwe: 'warn',
+    },
+  },
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '320px';
+    const scroll = box(canvasElement);
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
+    await expect(scroll.scrollWidth).toBeGreaterThan(scroll.clientWidth);
+    const badges = [...canvasElement.querySelectorAll<HTMLElement>('tbody .ui-badge')];
+    await expect(badges).toHaveLength(4);
+    for (const badge of badges) {
+      const cell = badge.closest('td') ?? canvasElement;
+      await expect(badge.scrollWidth).toBeLessThanOrEqual(badge.clientWidth);
+      await expect(rectOf(badge).right).toBeLessThanOrEqual(rectOf(cell).right);
+    }
+    for (const badge of badges.filter(({ textContent }) => textContent === 'Pass'))
+      await expect(rectOf(badge).height).toBe(21);
   },
 };
 

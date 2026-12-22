@@ -71,3 +71,13 @@ describe('CP-DECISION the ChangePreview shows the decision (owner answer CP-Q3 A
     expect(fits(changePreview.props, changePreview.fixtures[decision])).toEqual([]);
   });
 });
+
+describe('CP-FILE the file name is optional (CP-Q7)', () => {
+  it('takes a change with no file name and refuses an empty one', () => {
+    const rest: Partial<typeof base> = { ...base };
+    delete rest.file;
+    expect(fits(changePreview.props, rest)).toEqual([]);
+    expect(changePreviewProblems(rest as typeof base)).toEqual([]);
+    expect(changePreviewProblems({ ...base, file: '' })).toEqual(['file: the text is empty']);
+  });
+});

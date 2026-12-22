@@ -36,6 +36,41 @@ import Section from '@odere-pro/astro/Section.astro';
 
 Each component imports its own style. The build stops with a message when the props of a component have a problem, such as an empty label.
 
+## Markdown
+
+The `Markdown` component draws the text of a Markdown file with the components of the library:
+
+```astro
+---
+import '@odere-pro/css/theme.css';
+import { parseMarkdown } from '@odere-pro/markdown';
+import DocLayout from '@odere-pro/astro/DocLayout.astro';
+import Markdown from '@odere-pro/astro/Markdown.astro';
+import Toc from '@odere-pro/astro/Toc.astro';
+import text from '../../docs/guide.md?raw';
+
+const tree = parseMarkdown(text, { resolve: (address) => address.replace(/\.md\b/, '') });
+const items = tree.headings.filter((heading) => heading.level === 2);
+const texts = {
+  copy: { label: 'Copy', done: 'Copied', error: 'Select the text', errorLabel: 'Error' },
+  externalHint: '(opens in a new tab)',
+  table: 'Table',
+  footnotes: 'Footnotes',
+  footnote: 'Footnote',
+  back: 'Back to the text',
+  done: 'Done:',
+  open: 'Open:',
+};
+---
+
+<DocLayout title={tree.title} leftLabel="Guides" rightLabel="On this page">
+  {items.length > 0 && <Toc slot="right" part="1" label="On this page" items={items} />}
+  <Markdown tree={tree} texts={texts} part="1" omitTitle />
+</DocLayout>
+```
+
+With no Toc, give the text itself: `<Markdown text={text} texts={texts} />`. The [spec](https://github.com/odere-pro/design-library/blob/main/specs/Markdown.md) lists each prop. The component writes no HTML of the text, so it is safe with a file that you did not write.
+
 ## Page changes
 
 The components work with the Astro `ClientRouter`, after a page change and after Back. Your page needs no code for it.

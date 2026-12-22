@@ -40,7 +40,7 @@ test('C-4 the entry exports each behaviour', () => {
 
 test('C-15 the entry exports the components collection', () => {
   assert.equal(Array.isArray(entry.components), true);
-  assert.equal(entry.components.length, 19);
+  assert.equal(entry.components.length, 21);
 });
 
 test('C-15 the entry exports the layouts collection', () => {

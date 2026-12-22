@@ -6,4 +6,5 @@ export const leadFixtures = {
   long: {
     text: 'One long sentence that tells the reader what the part shows, why the part is important, and what the reader can do after each section of the part.',
   },
+  onMesh: { text: 'One sentence that tells the reader what the part shows.', onMesh: true },
 } satisfies Fixtures<LeadProps>;

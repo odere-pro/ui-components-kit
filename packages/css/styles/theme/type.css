@@ -40,6 +40,11 @@
     letter-spacing: var(--ui-type-h4-letter-spacing);
   }
 
+  strong,
+  b {
+    font-weight: var(--ui-type-h4-weight);
+  }
+
   small {
     font-size: var(--ui-type-small-size);
     line-height: var(--ui-type-small-line-height);

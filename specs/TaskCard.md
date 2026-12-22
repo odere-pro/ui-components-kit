@@ -25,9 +25,9 @@ Bottom line: a TaskCard is a card for one task of an agent. It shows the task, i
 - In the state error, the card has no wash (A-2, K-5).
 - The TaskCard writes no `style` attribute and no inline event handler.
 - Keyboard: the Tab key moves to the quiet button only. The card is not a control.
-- Screen reader: it reads the heading, the state in words, the age, the branch, the size of the diff, and the button.
-- The age, the branch and the diff size are a `dl` list. Each `dd` comes from its value props (WCAG 1.3.1).
-- The text of each `dt` comes from the prop `texts` (Q-8). Each `dt` shows, in the colour and the type role of its fact (Q-7).
+- Screen reader: it reads the state in words, the age, the heading, the branch, the size of the diff, and the button. This is the order of the look (WCAG 1.3.2).
+- The branch and the diff size are a `dl` list. Each `dd` comes from its value props (WCAG 1.3.1).
+- The text of each `dt` comes from the prop `texts` (Q-8). Each `dt` is visually hidden, because the icon of its line shows the same (Q-7). The word of the age is hidden text before the age.
 - The TaskCard holds no fixed text. Each text comes from a prop.
 
 ## Anatomy
@@ -37,17 +37,18 @@ Bottom line: a TaskCard is a card for one task of an agent. It shows the task, i
 | title | The `h3` heading of the task, from the prop `title` |
 | state | The `AgentState` of the task |
 | age | The age of the task, from the prop `age` |
-| branch | The branch name, from the prop `branch`, in the sans font (T-1, Q-3) |
-| diff size | The size of the diff, from the props `added` and `removed` |
-| review | The quiet button that opens the `ReviewPanel`, with the label from the prop `openLabel` |
+| branch | The branch icon and the branch name, from the prop `branch`, in a native `code` element in Fragment Mono (A-5, Q-3) |
+| diff size | The file icon and the size of the diff, from the props `added`, `removed` and `filesChanged`, such as "+42 −8 in 3 files" |
+| review | The quiet button that opens the `ReviewPanel`, with the icon `chevron_right` at 16 px and the label from the prop `openLabel` |
 
 - The TaskCard has no slot. Each text comes from a prop.
-- In the diff size, the signs `+` and `-` have `aria-hidden="true"`. A visually hidden word from `texts.added` or `texts.removed` comes before each count, as in the lines of the `InlineDiff` (InlineDiff Q-8). A screen reader reads "Diff size: Added 16 Removed 1".
+- In the diff size, the signs `+` and `−` have `aria-hidden="true"`. The second sign is a real minus sign (U+2212). A visually hidden word from `texts.added` or `texts.removed` comes before each count, as in the lines of the `InlineDiff` (InlineDiff Q-8). A screen reader reads "Diff size: Added 16 Removed 1 in 2 files".
+- The number of files is optional. With no `filesChanged`, the line shows only the 2 counts.
 - In print, the review button does not show, as the button of a CopyButton. The facts and the state show.
-- The age, the branch and the diff size are one `dl`, in this order. Each fact is a `dt` and a `dd`.
-- Each fact is a `div` that holds its `dt` and its `dd`. The `dt` shows (Q-7).
-- The DOM order is the reading order of A-1 (Q-6): a `header` with the title and the `AgentState`, then the facts, then the button.
-- The header is one row. When the row is too narrow, the `AgentState` goes under the title.
+- The first row is a `header` with the `AgentState` at the start side and the age at the end side (A-5).
+- The branch and the diff size are one `dl`, in this order, with a line for each. Each fact is a `div` that holds its `dt` and its `dd`. The `dd` holds the icon and the value.
+- The DOM order is the order of the look (A-5, Q-6): the header, the `h3` title, the facts, then the button.
+- When the header is too narrow, the age goes under the `AgentState`.
 - A long title and a long branch name wrap (Q-5). No text is cut.
 - The padding is 21 px and the corners are 13 px (A-5, K-6).
 
@@ -62,13 +63,15 @@ Bottom line: a TaskCard is a card for one task of an agent. It shows the task, i
 | `branch` | `string`, required | None | The branch name, such as "open-orders" |
 | `added` | `number`, required | None | The count of lines that the diff adds, such as 16 |
 | `removed` | `number`, required | None | The count of lines that the diff removes, such as 1 |
+| `filesChanged` | `number` | No value | The count of files that the diff changes, such as 2. It needs `texts.filesChanged` |
 | `openLabel` | `string`, required | None | The label of the quiet button, such as "Open the review" |
-| `texts` | `{ age, branch, diffSize, added, removed }`, required | None | The text of each `dt` of the facts, and the 2 spoken words of the diff size. See [Q-8](#questions-to-the-owner) |
-| `texts.age` | `string`, required | None | The `dt` text of the age, such as "Age" |
-| `texts.branch` | `string`, required | None | The `dt` text of the branch, such as "Branch" |
-| `texts.diffSize` | `string`, required | None | The `dt` text of the diff size, such as "Diff size" |
+| `texts` | `{ age, branch, diffSize, added, removed, filesChanged }`, required | None | The hidden words of the facts, and the text of the number of files. See [Q-8](#questions-to-the-owner) |
+| `texts.age` | `string`, required | None | The hidden word before the age, such as "Age" |
+| `texts.branch` | `string`, required | None | The hidden `dt` text of the branch, such as "Branch" |
+| `texts.diffSize` | `string`, required | None | The hidden `dt` text of the diff size, such as "Diff size" |
 | `texts.added` | `string`, required | None | The spoken word before the count of added lines, such as "Added". It is visually hidden |
 | `texts.removed` | `string`, required | None | The spoken word before the count of removed lines, such as "Removed". It is visually hidden |
+| `texts.filesChanged` | `string` | No value | The text after the 2 counts, such as "in {count} files". `{count}` takes the value of `filesChanged`. The page picks the text for a count of 1 |
 
 | Event | Payload | When |
 |---|---|---|
@@ -79,7 +82,7 @@ Each event is a DOM `CustomEvent`. Svelte and React also have a callback prop fo
 - The prop names and the fixtures are the names of the contract of the core package.
 - A-1 gives the content.
 - The code name of the state waiting for input is `waiting-for-input`. See [AgentState](AgentState.md) Q-2.
-- The core contract has `texts` (owner answer to Q-8, 2026-12-22). It gives the name of the event in `taskCardEvents`. `taskCardProblems` lists an empty text and a count that is not a whole number of 0 or more. The name `texts` and its keys `age`, `branch` and `diffSize` are proposals of this spec. See [Proposed terms](#proposed-terms).
+- The core contract has `texts` (owner answer to Q-8, 2026-12-22). It gives the name of the event in `taskCardEvents`. `taskCardProblems` lists an empty text, a count that is not a whole number of 0 or more, and a `filesChanged` with no `{count}` in its text. `taskCardFiles` gives the text of the number of files. The name `texts` and its keys `age`, `branch` and `diffSize` are proposals of this spec. See [Proposed terms](#proposed-terms).
 
 ## States
 
@@ -101,13 +104,14 @@ The component style reads only `--ui-*` variables.
 |---|---|---|---|---|
 | `color.surface` | `--ui-color-surface` | The card ground | A-5, K-6, C-2 | The fill of the card in each state (Q-1) |
 | `space.5` | `--ui-space-5` | 21 px | A-5, K-6, L-1 | The padding of the card, and the gap between cards |
-| `space.4` | `--ui-space-4` | 13 px | K-6, L-1 | The gap between the header, the facts and the button |
-| `space.3` | `--ui-space-3` | 8 px | K-6, L-1, L-3 | The gap between the title and the `AgentState`, and between 2 facts. The facts are one block, so their gap is one step smaller than the gap between blocks |
-| `space.2` | `--ui-space-2` | 5 px | L-3 | The gap between the `dt` and the `dd` of one fact |
+| `space.4` | `--ui-space-4` | 13 px | K-6, L-1 | The gap between the header, the title, the facts and the button |
+| `space.3` | `--ui-space-3` | 8 px | K-6, L-1, L-3 | The smallest gap between the `AgentState` and the age |
+| `space.2` | `--ui-space-2` | 5 px | L-3 | The gap between the 2 facts, and between an icon and its text |
 | `radius.large` | `--ui-radius-large` | 13 px | A-5, K-6, L-5 | The corners |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The title |
-| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The `dt` and the `dd` of the age, the branch and the diff size, on `color.surface` (Q-2) |
-| `font.sans` | `--ui-font-sans` | The one font for all text | T-1, A-5 | The title, the age and the branch name (Q-3) |
+| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The age, the branch, the diff size and their icons, on `color.surface` (Q-2) |
+| `font.sans` | `--ui-font-sans` | The one font for all text | T-1, A-5 | The title, the age and the diff size |
+| `font.mono` | `--ui-font-mono` | Fragment Mono | T-1, A-5 | The branch name (Q-3) |
 | `type.h4.*`, `type.small.*` | `--ui-type-h4-*`, `--ui-type-small-*` | The roles of T-2 | T-2 | The title and the facts (Q-4) |
 | `border.width`, `color.line` | `--ui-border-width`, `--ui-color-line` | 1 px, ink in print | C-8, K-6, L-4 | The edge of the card in print |
 
@@ -118,7 +122,7 @@ The component style reads only `--ui-*` variables.
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `article` with an `h3` heading for the title. The `AgentState` gives the state in words, so colour is never the only sign. The facts are a `dl` with a `dt` and a `dd` for each fact (WCAG 1.3.1). The prop `texts` gives the text of each `dt` (Q-8). A quiet Button opens the review. It has `aria-describedby` with the id of the heading (WCAG 2.4.6). The card is not a control and has no ARIA role of its own |
+| DS-1 | The native `article` with an `h3` heading for the title. The `AgentState` gives the state in words, so colour is never the only sign. The facts are a `dl` with a `dt` and a `dd` for each fact (WCAG 1.3.1). The prop `texts` gives the text of each `dt` (Q-8). Each `dt` is hidden text, and each icon has `aria-hidden="true"`. A quiet Button opens the review. It has `aria-describedby` with the id of the heading (WCAG 2.4.6). The card is not a control and has no ARIA role of its own |
 | DS-2 | `color.text` on `color.surface`: 16.29 to 1 in light mode and 15.12 to 1 in dark mode (C-5). `color.muted` on `color.surface`: 5.62 to 1 in light mode and 5.10 to 1 in dark mode (C-5). The text needs 4.5:1. The card has no wash (Q-1), so the facts stay on `color.surface`. `color.muted` on a dark wash has 3.92 to 4.36:1, under 4.5:1 (C-6), so muted facts must not sit on a wash. The pairs of the `AgentState` and the quiet button are in their specs |
 | DS-3 | The style uses only the variables of the section "Tokens" |
 | DS-4 | The spec uses the terms working, waiting for input, error, done, label, slot, hover, focus-visible, pressed, disabled, Button and fixture. The names of the anatomy follow A-1. The prop name `texts` is a proposal. See [Proposed terms](#proposed-terms) |
@@ -137,7 +141,7 @@ The component style reads only `--ui-*` variables.
 | `done` | `{ title: "Count only the open orders", state: "done", stateLabel: "Done", age: "4 min", branch: "open-orders", added: 16, removed: 1, openLabel: "Open the review" }` | A finished task |
 | `long` | `{ title: "Count only the open orders of each store and write the totals into the weekly report", state: "working", stateLabel: "Working", age: "4 min", branch: "a-branch-with-a-long-name-for-the-weekly-report-of-each-store", added: 1240, removed: 318, openLabel: "Open the review" }` | A long title, a long branch and large diff counts. [Q-5](#questions-to-the-owner) gives their look |
 
-- Each fixture also has `texts: { age: "Age", branch: "Branch", diffSize: "Diff size", added: "Added", removed: "Removed" }` (Q-8).
+- Each fixture also has `filesChanged` and `texts: { age: "Age", branch: "Branch", diffSize: "Diff size", added: "Added", removed: "Removed", filesChanged: "in {count} files" }` (Q-8, Q-9). `filesChanged` is 2, or 96 in `long`. The fixture `done` has no `filesChanged`.
 
 ## Questions to the owner
 
@@ -145,12 +149,13 @@ The component style reads only `--ui-*` variables.
 |---|---|---|
 | Q-1 | Closed. A-2 gives a wash as a second cue. No rule says where it sits on a card | Owner answer, 2026-12-22: option A. The wash is the ground of the `AgentState` only. It is option A of [AgentState](AgentState.md) Q-1, which the `AgentState` builds |
 | Q-2 | Closed. No rule gives the colour of the age, the branch and the diff size | Owner answer, 2026-12-22: option A. All in `color.muted`. All text on a wash or a quiet fill is `color.text` |
-| Q-3 | Closed. A-5 names mono for file names, commands and code. A branch name is not on the list | Owner answer, 2026-12-22: option B. The branch name is in the sans font (`font.sans`, T-1). A-5 does not change |
+| Q-3 | To confirm. A-5 named mono for file names, commands and code, and not for a branch | Built as the design guide, to confirm (A-5): the branch name is in Fragment Mono. This replaces option B, the sans font |
 | Q-4 | Closed. No rule gives the type role of the title and the facts | Owner answer, 2026-12-22: option A. The title is H4 of T-2 (`type.h4.*`), and the facts are Small (`type.small.*`) |
 | Q-5 | Closed. No rule says what a long title or a long branch does | Owner answer, 2026-12-22: option B. Both wrap |
-| Q-6 | Closed. A-1 gives the order of the parts only in a list. No rule gives the layout | Owner answer, 2026-12-22: option A. The title and the state in the first row, then the facts, then the button at the end |
-| Q-7 | Closed. No rule gives the look of the `dt` text of the facts | Owner answer, 2026-12-22: option A. The `dt` shows, in the colour and the role of its fact |
+| Q-6 | To confirm. A-1 gives the order of the parts only in a list. No rule gave the layout | Built as the design guide, to confirm (A-5): the state and the age in the first row, then the title, then the branch and the diff size on a line of their own, then the button. This replaces the title in the first row |
+| Q-7 | To confirm. No rule gave the look of the `dt` text of the facts | Built as the design guide, to confirm (A-5): each fact has an icon, and its word is hidden text. This replaces a `dt` that shows |
 | Q-8 | Closed. The core contract has no prop for the text of each `dt` of the facts | Owner answer, 2026-12-22: the core contract adds a text for each `dt` of the facts |
+| Q-9 | To confirm. The design guide shows the number of files in the diff size, and the contract had no value for it | Built as the design guide, to confirm: the number of files is an optional value |
 
 ## Proposed terms
 

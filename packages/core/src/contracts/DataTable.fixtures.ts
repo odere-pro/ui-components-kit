@@ -1,15 +1,22 @@
 import type { Fixtures } from './schema.ts';
 import type { DataTableProps } from './DataTable.types.ts';
 
+const orders: DataTableProps = {
+  id: 'orders',
+  caption: 'Each order',
+  csv: 'id,result,tags\norder-1,Pass,late\norder-2,Fail,\norder-3,Pass,',
+  badges: { Pass: 'pass', Fail: 'fail' },
+  filterColumns: ['result', 'tags'],
+};
+
+const people: DataTableProps = {
+  caption: 'People of each town',
+  csv: 'city,people\nNorth town,1200\nSouth town,800',
+};
+
 export const dataTableFixtures = {
-  default: {
-    id: 'orders',
-    caption: 'Each order',
-    csv: 'id,result,tags\norder-1,Pass,late\norder-2,Fail,\norder-3,Pass,',
-    badges: { Pass: 'pass', Fail: 'fail' },
-    filterColumns: ['result', 'tags'],
-  },
-  plain: { caption: 'People of each town', csv: 'city,people\nNorth town,1200\nSouth town,800' },
+  default: orders,
+  plain: people,
   long: {
     id: 'orders-long',
     caption: 'Each order of a long week, with long values that wrap',
@@ -24,4 +31,23 @@ export const dataTableFixtures = {
     badges: { Pass: 'pass', Fail: 'fail' },
     filterColumns: ['result', 'tags'],
   },
+  agentStates: {
+    caption: 'Sessions',
+    csv: [
+      'Session,State,Branch,Age',
+      'Raise the runner timeout,working,agent/timeout,2 min',
+      'Fix the flaky link check,waiting for input,agent/flaky,14 min',
+      'Move the docs to the new folder,error,agent/docs,3 h',
+      'Update the icon set,done,agent/icons,1 d',
+    ].join('\n'),
+    agentStates: {
+      working: 'working',
+      'waiting for input': 'waiting-for-input',
+      error: 'error',
+      done: 'done',
+    },
+    columns: { Branch: 'code', Age: 'number' },
+  },
+  compact: { ...orders, compact: true },
+  captionHidden: { ...people, captionHidden: true },
 } satisfies Fixtures<DataTableProps>;

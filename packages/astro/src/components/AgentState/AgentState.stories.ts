@@ -22,8 +22,8 @@ const look = async ({ canvasElement }: Play, wash?: string) => {
   await expect(style.lineHeight).toBe('21px');
   await expect(style.columnGap).toBe('5px');
   await expect(style.backgroundColor).toBe(wash ? tokenRgb(wash) : 'rgba(0, 0, 0, 0)');
-  await expect(style.paddingLeft).toBe(wash ? '8px' : '0px');
-  await expect(style.paddingRight).toBe(wash ? '8px' : '0px');
+  await expect(style.paddingLeft).toBe(wash ? '7px' : '0px');
+  await expect(style.paddingRight).toBe(wash ? '7px' : '0px');
   await expect(style.paddingTop).toBe('0px');
   await expect(style.borderTopLeftRadius).toBe(wash ? '5px' : '0px');
   await expect(style.borderTopWidth).toBe('0px');
