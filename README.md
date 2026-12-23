@@ -16,6 +16,10 @@ A Claude Code marketplace with 3 plugins for work on user interfaces. Add the ma
 | `design-principles` | Skills to design and review an interface, with a source for each principle. For any framework |
 | `storybook-kit` | Skills to set up, design, write, test, debug, audit, upgrade and extend a Storybook |
 
+## Status
+
+`storybook-kit` is ready. `astro-kit` and `design-principles` are in work: they install, but they have no skill yet. The components are not on npm yet.
+
 ## Install
 
 ```bash
