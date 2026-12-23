@@ -85,10 +85,12 @@ plugin.validate: ## Run claude plugin validate on the marketplace and on each pl
 	claude plugin validate .
 	@for folder in plugins/*/; do claude plugin validate "$$folder" || exit 1; done
 
-plugin.evals: plugin.kit ## Run the eval cases of PLUGIN with a model; ask the owner first
+plugin.evals: plugin.kit ## Run the eval cases of PLUGIN with a model, or of 2 plugins with PLUGIN=joined; ask the owner first
 	@mkdir -p out/evals/$(PLUGIN)
-	@copy=$$($(KIT_PY) devkit_lints.eval_copy plugins/$(PLUGIN) out/eval-plugins/$(PLUGIN)) || exit 2; \
-	  claude plugin eval "$$copy" --tag $(TAG) --runs $(RUNS) --ablation none --concurrency 4 \
+	@for folder in plugins/*/; do name=$$(basename $$folder); \
+	  $(KIT_PY) devkit_lints.eval_copy plugins/$$name out/eval-plugins/$$name > /dev/null || exit 2; done
+	@cp -R tests/evals out/eval-plugins/
+	@claude plugin eval out/eval-plugins/$(filter-out joined,$(PLUGIN)) --tag $(if $(filter joined,$(PLUGIN)),joined,$(TAG)) --runs $(RUNS) --ablation none --concurrency 4 \
 	  --max-cost-usd $(MAX_USD) --no-publish --trust-plugin $(if $(CASE),--case $(CASE)) \
 	  $(if $(SCAFFOLD),--scaffold --allow-tools Bash Edit Write) \
 	  --output-dir out/evals/$(PLUGIN) --json out/evals/$(PLUGIN)/result.json
