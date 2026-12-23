@@ -29,6 +29,12 @@ Bottom line: put a [FilterBar](../../specs/FilterBar.md) above a DataTable, and 
 3. The user presses a chip. The behaviour `filters` takes each row out of view that does not hold the chip value.
 4. The FilterBar writes the count of shown rows and the caption of the table in its live region, so a screen reader hears the result and the table that changed.
 
+## Examples
+
+| Example | What it shows |
+|---|---|
+| `Compositions/Overlays/Examples/Filter in a popover` in Storybook | 2 filters at the same time for a Table, in a [Popover](../../specs/Popover.md) |
+
 ## Do
 
 - Give the first chip the empty value, so one chip shows all rows.

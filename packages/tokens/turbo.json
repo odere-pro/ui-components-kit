@@ -7,11 +7,11 @@
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/docs/design/agent-parts.md",
         "$TURBO_ROOT$/docs/design/colour.md",
-        "$TURBO_ROOT$/docs/design/screens.md",
+        "$TURBO_ROOT$/docs/design/charts.md",
         "$TURBO_ROOT$/docs/design/layout.md",
         "$TURBO_ROOT$/docs/standard/vocabulary.csv",
         "$TURBO_ROOT$/docs/design/components.md",
-        "$TURBO_ROOT$/docs/design/icons-and-motion.md",
+        "$TURBO_ROOT$/docs/design/component-rules.md",
         "$TURBO_ROOT$/docs/design/type.md"
       ],
       "dependsOn": ["^build", "build"]

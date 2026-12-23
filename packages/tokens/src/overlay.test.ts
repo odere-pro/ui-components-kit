@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { buildCss, modes, readTokens, themes } from '../build.mjs';
 import { flattenSet, group, read, resolve, section, tableRows } from './testing/rules.js';
 
-const layout = read('docs/design/layout.md');
+const componentRules = read('docs/design/component-rules.md');
 const colour = read('docs/design/colour.md');
 const number = (cell: string): number => Number(/\d+/.exec(cell)?.[0]);
 
-const shadowRows = section(layout, '## Borders (L-4)')
+const shadowRows = section(componentRules, '## Borders (L-4)')
   .split('\n')
   .map((line) => /^\| `(shadow\.[a-z]+)` \| (\d+) \| (\d+) \| (\d+)% black \|/.exec(line))
   .filter((match) => match !== null)

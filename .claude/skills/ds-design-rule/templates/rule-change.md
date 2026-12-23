@@ -12,5 +12,5 @@ Bottom line: <the new rule in one sentence>. The owner gave the verdict on <YYYY
 | Licence | <the new row of `licences.md`, or "no new asset"> |
 | Rule book | `make design refs`: <done> |
 | Drift | `make design all`: <N> findings in <files>, left for a later change |
-| Guide | Version <version>, section <N> |
+| Guide | Page <NN name> of the group Guide in Storybook, section <name> |
 | Checks | `make check`: exit <code> |

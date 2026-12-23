@@ -9,4 +9,14 @@ while read -r local_ref local_sha remote_ref remote_sha || [ -n "$local_ref" ]; 
   esac
 done
 unset $(git rev-parse --local-env-vars)
+if [ -z "$TURBO_SCM_BASE" ]; then
+  TURBO_SCM_BASE="refs/remotes/$1/main"
+  if git merge-base "$TURBO_SCM_BASE" HEAD >/dev/null 2>&1; then
+    echo "pre-push: the checks compare with $TURBO_SCM_BASE"
+  else
+    echo "pre-push: no merge base with $TURBO_SCM_BASE, so the checks read everything"
+    TURBO_SCM_BASE=0000000000000000000000000000000000000000
+  fi
+  export TURBO_SCM_BASE
+fi
 make --no-print-directory check

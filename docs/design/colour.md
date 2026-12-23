@@ -44,7 +44,7 @@ Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, track 27%, line
 
 ## The seal (C-3)
 
-- The seal is a fill, the focus ring or one mark. The library has no seal text.
+- The seal is a fill, the focus ring or one mark. The agent aura also has it at its start side (A-4 of [agent-parts.md](agent-parts.md)). The library has no seal text.
 - The underline of a Link is a seal mark (K-11).
 - One seal button for each page, for its most important action. An open dialog can have one more seal button. An empty state uses a quiet button when the page has a seal button. The seal also marks the one value that matters in a chart.
 - The seal has one hue in both modes: 45° in the Oklch colour space, which measures hue as the eye sees it. Light mode and print use a deeper step, so a white label passes.
@@ -150,6 +150,12 @@ Code computed each ratio with the formula of the Web Content Accessibility Guide
 | Dark: series 4 (green) on side | `#167A36` on `#111111` | 3.48:1 | non-text 3:1 |
 | Dark: series 5 (sand) on side | `#DDCC77` on `#111111` | 11.67:1 | non-text 3:1 |
 | Dark: series 6 (rose) on side | `#CC6677` on `#111111` | 5.16:1 | non-text 3:1 |
+| Light: aura edge (the working end) on page | `#5A82B3` on `#F5F4F0` | 3.61:1 | non-text 3:1 |
+| Light: aura edge (the working end) on surface | `#5A82B3` on `#ECEBE7` | 3.33:1 | non-text 3:1 |
+| Light: aura edge (the working end) on side | `#5A82B3` on `#ECEBE7` | 3.33:1 | non-text 3:1 |
+| Dark: aura edge (the working end) on page | `#5A82B3` on `#171717` | 4.51:1 | non-text 3:1 |
+| Dark: aura edge (the working end) on surface | `#5A82B3` on `#1F1F1F` | 4.14:1 | non-text 3:1 |
+| Dark: aura edge (the working end) on side | `#5A82B3` on `#111111` | 4.75:1 | non-text 3:1 |
 | Print: text on paper | `#0D0D0D` on `#FFFFFF` | 19.44:1 | text 4.5:1 |
 | Print: muted on paper | `#5C5C5A` on `#FFFFFF` | 6.70:1 | text 4.5:1 |
 | Print: white on seal | `#FFFFFF` on `#BD4D00` | 4.97:1 | text 4.5:1 |
@@ -169,10 +175,19 @@ The track colour has 1.85:1 on the light page, 2.33:1 on the dark page and 3.11:
 - On the mesh, small text uses the text colour, not the muted colour. The muted lead passes only as large text: 24 px or more.
 - The subtle grey is for the control edge and icons, not for text.
 - The fill of B1 is ink at 7% on its background, so it works on the page and on a card.
-- The agent aura is decoration. It carries no information, so it has no contrast need. The words of the state carry the state.
+- The edge of the agent aura (A-4 of [agent-parts.md](agent-parts.md)) goes from the seal to the working colour. Each point of it has 3:1 or more. Its weakest point is in the next table. The words of the state carry the state.
+
+| Weakest point of the aura edge | On page | On surface | On side |
+|---|---|---|---|
+| Default, light | 3.61:1 | 3.33:1 | 3.33:1 |
+| Default, dark | 4.28:1 | 3.94:1 | 4.51:1 |
+| Classic, light | 5.35:1 | 5.58:1 | 5.58:1 |
+| Classic, dark | 5.98:1 | 5.72:1 | 5.26:1 |
+
+- The light around the aura edge is decoration. It has no contrast need.
 - The mesh spot is the contrast reference for text on the mesh. No component uses it as a fill.
 - The mesh spot has the seal field over the ink field. The browser draws them in the other order, as the design guide does. Then the lead has 3.92:1 in light mode, 3.65:1 in dark mode, and 4.39:1 and 3.01:1 in classic. Each one passes.
-- The state mark of a Badge is decoration, as the agent aura. It has no contrast need on its ground. The word of the Badge carries the state and meets the text contrast.
+- The state mark of a Badge is decoration. It has no contrast need on its ground. The word of the Badge carries the state and meets the text contrast.
 - Text on the quiet fill always has the text colour, not the muted colour. C-4 gives the text on a wash.
 - In dark mode, muted text has 3.92:1 to 4.36:1 on a wash and 4.20:1 on the quiet fill of the surface. Each is under 4.5:1.
 - An icon on the quiet fill is muted, not subtle (K-1, M-1). The subtle grey on the quiet fill has less than 3:1.
@@ -274,3 +289,14 @@ The scrim is the flat layer between the page and an open dialog. It is black at 
 - Both themes use the same shares.
 - The scrim has no contrast need, because it holds no text and no control.
 - Open: the owner chooses the 2 shares on a review board (Q-4 of `specs/Dialog.md`). Until then, the library uses the values of this table.
+
+## Modes (S-4)
+
+- Light and dark are equal. Each screen works in both modes.
+- The app follows the system setting. The user can change it.
+- The attribute `data-mode` on the root element sets the mode: `light`, `dark` or `print`. Without it, the app follows the system setting.
+- Dark is the default mode. If the root has no `data-mode` and the system gives no setting, the dark values apply.
+- Light and dark set the CSS property `color-scheme` to their own mode, so the parts that the browser draws follow the mode. Print sets `color-scheme` to `light`.
+- When the page prints, the print values of C-8 apply, whatever `data-mode` says.
+- A picture keeps its own tones in both modes.
+- The one-letter shortcut of `ModeSwitch` works only while `ModeSwitch` has focus (WCAG 2.1.4).

@@ -6,7 +6,7 @@ timestamp: 2026-12-21T11:20:00Z
 
 # Web trends
 
-Bottom line: the owner follows 9 of 12 web trends from board R-6 and chose the motion of the library in round 2. The motion rules are in [../design/icons-and-motion.md](../design/icons-and-motion.md). This file records the trends, their sources and the rejected options.
+Bottom line: the owner follows 9 of 12 web trends from board R-6 and chose the motion of the library in round 2. The motion rules are in [../design/component-rules.md](../design/component-rules.md). This file records the trends, their sources and the rejected options.
 
 The verdicts and the words of the owner are in [taste.md](taste.md). The board drew each trend in the palette of the owner. The motion timings come from the style sheets of the Claude app (claude.ai), read on 2026-12-21.
 
@@ -24,7 +24,7 @@ The verdicts and the words of the owner are in [taste.md](taste.md). The board d
 | Chat next to a work surface | The chat steers, and a second pane holds the work: the document, the diff or the result | [GitHub blog, Sep 2026](https://blog.github.com/ai-and-ml/github-copilot/when-chat-is-the-wrong-ui/) |
 | Agent status surfaces | A list of agent sessions with the state in words, the branch and the age | [GitHub changelog, Mar 2026](https://blog.github.com/changelog/2026-03-05-discover-and-manage-agent-activity-with-new-session-filters/) |
 
-Three liked trends go against parts of ink on paper: the AI glow, liquid glass and dark first. Board R-7 decided where each one appears. [direction.md](direction.md) records the answers, and [../design/screens.md](../design/screens.md) gives the rules.
+Three liked trends go against parts of ink on paper: the AI glow, liquid glass and dark first. Board R-7 decided where each one appears. [direction.md](direction.md) records the answers, and [../design/layout.md](../design/layout.md) gives the rules.
 
 ## Trends to avoid
 
@@ -49,5 +49,5 @@ Three liked trends go against parts of ink on paper: the AI glow, liquid glass a
 ## Settled with no verdict
 
 - **Reduced motion:** the library respects the system setting. This is an accessibility rule.
-- **`corner-shape`:** the continuous corners of [../design/layout.md](../design/layout.md) use it. A browser without it shows a round corner.
+- **`corner-shape`:** the continuous corners of [../design/component-rules.md](../design/component-rules.md) use it. A browser without it shows a round corner.
 - **New CSS:** anchor positioning, container queries, `:has()` and `light-dark()`. They change the code, not the look.

@@ -29,9 +29,9 @@ This file is the record of the choice. The verdicts and the words of the owner a
 | Keep the error and the seal apart | The seal moved to a hue 19° from the error. The error always shows its icon and its word | [colour.md](../design/colour.md) |
 | Seal text on the surface | The library has no seal text. The seal is a fill or a mark | [colour.md](../design/colour.md) |
 | The dark ramp | The reference tones as they are | [colour.md](../design/colour.md) |
-| The size of a large icon | 20 px, the grid of Fluent System Icons | [icons-and-motion.md](../design/icons-and-motion.md) |
-| Where the glow, the glass and the mesh appear | The mesh behind the page title only. The glow around the composer only, while an agent works. No glass | [screens.md](../design/screens.md) |
-| Dark first | Both modes are first-class. The boards show dark first, and the app follows the system | [screens.md](../design/screens.md) |
+| The size of a large icon | 20 px, the grid of Fluent System Icons | [icons.md](../design/icons.md) |
+| Where the glow, the glass and the mesh appear | The mesh behind the page title only. The glow around the composer only, while an agent works. No glass | [layout.md](../design/layout.md) |
+| Dark first | Both modes are first-class. The boards show dark first, and the app follows the system | [colour.md](../design/colour.md) |
 | The 5 + 8 split | Dropped for the chat. An app screen uses 3 + 10 columns, and the chat and the change use 2 equal columns | [layout.md](../design/layout.md) |
 | How AI text looks | Muted ink under a `ProvenanceBadge` with the sparkle icon | [agent-parts.md](../design/agent-parts.md) |
 
@@ -57,11 +57,11 @@ The R-7 board did not show 8 parts. Part 8 of the design overview drew one propo
 
 | Part | Rule |
 |---|---|
-| G1: spacing, padding and borders | [layout.md](../design/layout.md) |
-| G2: button states | [components.md](../design/components.md) |
-| G3: the screen on a phone | [screens.md](../design/screens.md) |
-| G4: charts | [components.md](../design/components.md) |
+| G1: spacing, padding and borders | [layout.md](../design/layout.md) and [component-rules.md](../design/component-rules.md) |
+| G2: button states | [component-rules.md](../design/component-rules.md) |
+| G3: the screen on a phone | [layout.md](../design/layout.md) |
+| G4: charts | [charts.md](../design/charts.md) |
 | G5: page title or H1 | [type.md](../design/type.md) |
 | G6: controls | [components.md](../design/components.md) |
 | G7: agent parts | [agent-parts.md](../design/agent-parts.md) |
-| G8: pictures | [components.md](../design/components.md) |
+| G8: pictures | [images.md](../design/images.md) |

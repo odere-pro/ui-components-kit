@@ -30,7 +30,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | all checks, each package | `make check-all`: script tests, `docs all`, `redline all`, `test lint`, then lint, typecheck and test of each package |
 | cache proof | `make test speed`: runs turbo twice and fails on a cache miss in the second run |
 | story measures | `make test measure`: opens each story of the static Storybook in Chromium. It fails on cut text, a page that scrolls sideways, low contrast, a missing font, a console error, or a story that depends on the story before it. `packages/astro/measure/AGENTS.md` lists each measure |
-| visual regression | `make test visual`: compares each Astro story with its baseline in a Linux container (needs Docker). `make test visual-update` writes the baselines, `make test visual-changed` lists the changed ones. `make test guide GUIDE=<path>` compares the guide stories with the design guide. It reports, and no other gate runs it |
+| visual regression | `make test visual`: compares each Astro story with its baseline in a Linux container (needs Docker). `make test visual-update` writes the baselines, `make test visual-changed` lists the changed ones. |
 | package checks | `make pkg pack`: `publint` and `attw` on the packed form of each package |
 | size budget | `make pkg size` (part of `make check-all`): `size-limit` on the bundled code, the styles, the fonts and the Astro files. `.size-limit.js` holds the budgets. `SIZE_BUDGET_BYTES` sets 1 budget for all |
 | known faults | `make test faults`: puts each known fault in a temp copy and fails when no test finds it. `docs/guides/test-a-component.md` tells which test goes where |
@@ -63,7 +63,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | `Makefile` | Sets `help` as the default goal, then includes `mk/help.mk` and each other `mk/*.mk` |
 | `mk/` | The make targets: `help.mk` holds the groups and the help, and each other file holds the targets of one area. `mk/AGENTS.md` lists them |
 | `scripts/` | The check scripts, the red-line scripts, the hook scripts and their tests. `scripts/AGENTS.md` lists each file |
-| `.githooks/` | The git hooks: `pre-commit`, `commit-msg`, `pre-push` |
+| `.githooks/` | The git hooks: `pre-commit`, `commit-msg`, `pre-push`. Its `AGENTS.md` holds the 3 triggers of the red lines and the hook rules |
 | `.claude/settings.json` | The plugins and the hooks of Claude Code for this repo |
 | `package.json` | The private root package: the scripts `build`, `typecheck`, `test` and `lint` run through Turborepo |
 | `pnpm-lock.yaml` | The lock file of pnpm. `make dev install` uses it with `--frozen-lockfile` |
@@ -90,25 +90,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 
 ## Hooks
 
-The red-line scripts are the one place where the rules live. 3 triggers run them.
-
-| Trigger | When | What it stops |
-|---|---|---|
-| Claude Code `PreToolUse` hook (`scripts/hook-redlines.mjs`) | Before each `Write`, `Edit`, `MultiEdit`, `NotebookEdit` and `Bash` call of a session, a sub-agent or the role team | RL-1: a secret in a change. RL-2: the import source in a change, a file path or a commit message. RL-4: a publish command, a tag push or a release start. DS-4: a "Do not use" word in the lines that a `Write`, `Edit` or `MultiEdit` adds |
-| Git hooks (`.githooks/`) | `pre-commit`, `commit-msg`, `pre-push` | RL-1 to RL-4 on the staged files and the message. `pre-push` refuses each tag ref, clears the local git variables, then runs `make check` |
-| `ci.yml` in CI | Each pull request and each push to `main` | Each command of `make check`: `scripts/ci-checks.test.mjs` compares the two. This trigger cannot be skipped |
-
-- The hooks, the git hooks and the `make` targets call `node` directly. The scripts are plain JavaScript modules, so any current Node runs them. `.nvmrc` gives the Node version of the repository. If a hook cannot find `node` on `PATH`, Claude Code shows a hook error on each call. Then put Node on `PATH`. The git hooks and CI still check.
-- The hook checks only files in the repository and its worktrees that git does not ignore. A write outside them or to `tmp/` passes.
-- The hook checks a `Bash` command for RL-2 only when it is a `git commit`, `git tag` or `git notes` command. Then a command can still read the import source.
-- The hook fails closed: if it cannot read its input or load a script, it blocks the call.
-- A Claude Code session runs `git config core.hooksPath .githooks` at start. Without Claude Code, run `make dev hooks` once.
-- `pre-push` unsets each local git variable (`git rev-parse --local-env-vars`) before `make check`. Git sets them for a hook, and the tests make temporary repos that then act on this repo.
-- `git commit --no-verify` skips the git hooks. CI does not skip. A blocked call shows the red line and a count, never the secret or the term.
-
-### Hooks of the plugins
-
-The plugins of `agentic-dev-kit` add their own hooks, and the project hook does not do their checks again. `.claude/AGENTS.md` tells which hook owns each check.
+The red-line scripts are the one place where the rules live. A Claude Code hook, the git hooks and `ci.yml` run them. Read [`.githooks/AGENTS.md`](.githooks/AGENTS.md) when a hook blocks a call, before you change a hook, and to see which base a push compares with.
 
 ## Rules
 

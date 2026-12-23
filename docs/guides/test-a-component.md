@@ -32,6 +32,8 @@ The layers go from the cheapest to the most expensive. [Record 0020](../adr/0020
 | The state that a component gives to a component inside it | render. Use a fixture where the 2 states differ |
 | A size, a gap, a column or the focus ring | story |
 | The look on hover, held or disabled | page, in `pointer.test.mjs` |
+| The focus ring of a control, and a disabled control that takes no press | none: `states.test.mjs` reads each fixture. Add a fixture for a new state |
+| An empty value of a prop | none: `optional-props.test.ts` reads each contract. Declare a permitted empty value in the contract |
 | The height of a row for a finger | page, in `pointer.test.mjs` |
 | 2 or more components that work together | page, in `patterns.test.mjs`, on a page of `src/pages/pattern/` |
 | The `<script>` of a component | page, in `scripts.mjs` |
