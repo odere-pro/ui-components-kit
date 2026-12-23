@@ -4,7 +4,7 @@ tags: [readme, root]
 timestamp: 2026-12-23T12:00:00Z
 ---
 
-# ui-component-library
+# ui-components-kit
 
 A Claude Code marketplace with 3 plugins for work on user interfaces. Add the marketplace, then install the plugins that you need.
 
@@ -23,15 +23,15 @@ A Claude Code marketplace with 3 plugins for work on user interfaces. Add the ma
 ## Install
 
 ```bash
-claude plugin marketplace add odere-pro/ui-component-library
-claude plugin install astro-kit@ui-component-library --scope project
-claude plugin install design-principles@ui-component-library --scope project
-claude plugin install storybook-kit@ui-component-library --scope project
+claude plugin marketplace add odere-pro/ui-components-kit
+claude plugin install astro-kit@ui-components-kit --scope project
+claude plugin install design-principles@ui-components-kit --scope project
+claude plugin install storybook-kit@ui-components-kit --scope project
 ```
 
 Each plugin works alone. The plugin code uses the Python standard library only. It runs from the plugin folder with `python3` 3.11 or later and needs no install.
 
-Updates are off by default for a marketplace that you add. Run `claude plugin marketplace update ui-component-library` to get a new version, or turn on the automatic update of the marketplace in `/plugin`.
+Updates are off by default for a marketplace that you add. Run `claude plugin marketplace update ui-components-kit` to get a new version, or turn on the automatic update of the marketplace in `/plugin`.
 
 ## The components
 

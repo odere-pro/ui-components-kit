@@ -4,7 +4,7 @@ tags: [agents, root]
 timestamp: 2026-12-23T12:00:00Z
 ---
 
-# AGENTS.md: ui-component-library
+# AGENTS.md: ui-components-kit
 
 ## Goal
 

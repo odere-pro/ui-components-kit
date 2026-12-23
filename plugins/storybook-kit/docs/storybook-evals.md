@@ -65,7 +65,7 @@ One `worker` and one `developer` got a task that named no skill. Each one starte
 
 ## Run them again
 
-A run costs money, so ask the owner first. Run the commands in the root of the repo `ui-component-library`. `DEVKIT` is the path of a clone of `odere-pro/agentic-dev-kit`. `MAX_USD` sets the limit of one command, and the default is 5.
+A run costs money, so ask the owner first. Run the commands in the root of the repo `ui-components-kit`. `DEVKIT` is the path of a clone of `odere-pro/agentic-dev-kit`. `MAX_USD` sets the limit of one command, and the default is 5.
 
 ```bash
 make eval-plugin PLUGIN=storybook-kit TAG=trigger DEVKIT=<path>

@@ -21,3 +21,6 @@ This file lists the changes of each plugin release. The owner sets the tags.
 ### storybook-kit 0.2.0: it moves to this marketplace
 
 - The plugin moves here from the marketplace `agentic-dev-kit`. Its skills and commands keep their names.
+- The new skill `storybook-design` plans the stories before anyone writes them.
+- The new command `devkit_storybook.states` lists each closed prop value and the stories that prove it.
+- The skills give the command form that works with only this plugin installed.
