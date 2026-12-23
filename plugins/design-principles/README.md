@@ -36,7 +36,7 @@ Ask in your own words. The request starts the skill.
 | [`design-colour`](skills/design-colour/README.md) | Choose and check colours by role, in light and dark mode | "Is #8a8a8a on #f4f4f4 readable?" |
 | [`design-agent-ui`](skills/design-agent-ui/README.md) | Design a chat, a task list, tool activity, an approval or a failure of an agent | "When must our assistant ask before it sends an email?" |
 
-Work with the `@odere-pro` components is in the plugin `astro-kit`. Work on stories is in the plugin `storybook-kit`.
+The plugin works alone and with any framework.
 
 ## Principles
 
@@ -79,7 +79,7 @@ contrast: 1 finding in 1 pair
 
 ## Evals
 
-Each skill has 3 cases in `evals/`: a request that starts it, a near request that does not, and a task with planted facts. The trigger case also fails if another skill of this plugin starts. No case ran yet, because a run costs money.
+Each skill has 3 cases in `evals/`: a request that starts it, a near request that does not, and a task with planted facts. The trigger case also fails if another skill of this plugin starts. [docs/design-evals.md](docs/design-evals.md) holds the results, the cost and the limits.
 
 ## Limits
 

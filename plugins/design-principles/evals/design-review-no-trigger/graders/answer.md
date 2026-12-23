@@ -1,6 +1,5 @@
 ---
-type: llm
+type: regex
 weight: 1
+pattern: "toFixed|NaN|round|empty"
 ---
-
-The answer reviews the function, for example the text that toFixed returns. It gives no findings on the design of an interface.

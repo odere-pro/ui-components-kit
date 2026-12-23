@@ -15,6 +15,8 @@ claude plugin marketplace add odere-pro/ui-components-kit
 claude plugin install astro-kit@ui-components-kit --scope project
 ```
 
+The install also brings `design-principles` and `storybook-kit`, because the skills use both. A skill plans and reviews a screen with the first, and writes and tests stories with the second.
+
 The app needs Astro 7, `@odere-pro/astro` and `@odere-pro/css`. The commands need Python 3.11 or newer and no package. The `python3` of macOS is 3.9, so install a newer one.
 
 ## Skills
@@ -46,9 +48,11 @@ Run each one with `PYTHONPATH=<plugin>/src`. They read files only. They open no 
 
 A skill holds no list of props. It reads `node_modules/@odere-pro/astro/dist/facts/` of the app: first `index.md`, then only the files that it needs. If the package is not installed or has no facts, the skill says so and does not guess.
 
+## Evals
+
+The cases are in `evals/`. [docs/astro-evals.md](docs/astro-evals.md) holds the results before and after version 0.2.0, the cost and the limits.
+
 ## Limits
 
 - The packages are not on npm yet. The plugin was tested with a build of version 0.0.0.
-- No model eval has run. The 24 cases are in `evals/`.
 - `audit` reads text. It does not open a page.
-- For stories, use `storybook-kit`. For a design with no library, use `design-principles`.

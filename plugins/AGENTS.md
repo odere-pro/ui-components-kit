@@ -21,7 +21,9 @@ Later, each new component library adds its own plugin: `svelte-kit` and `react-k
 ## Hard rules
 
 1. **Facts of a component live in its npm package.** A skill of `astro-kit` reads `node_modules/@odere-pro/astro/dist/facts/` of the app. It holds no list of props, because the app can have another version ([ADR 0024](../docs/adr/0024-component-facts-in-the-packages.md)).
-2. **Each plugin runs alone.** `PYTHONPATH=<plugin>/src python3 -m <package>` works when only that plugin folder exists. A plugin links to no file outside its folder.
+2. **The code of each plugin runs alone.** `PYTHONPATH=<plugin>/src python3 -m <package>` works when only that plugin folder exists. A plugin links to no file outside its folder.
+   - Only `astro-kit` has `dependencies`: `design-principles` and `storybook-kit`. Its skills name the skills of the 2.
+   - The other 2 plugins name no other plugin. `tests/test_marketplace.py` checks both rules.
 3. **Code before model.** Code computes a contrast ratio, a count and a version. The model keeps the judgement.
 4. **Plugin code uses the Python standard library only, and each module has a test.** It opens no network and makes no shell call. Each command reads files only.
 5. **Test first.** Each test asserts an outcome and carries `@pytest.mark.req("<ID>")`. No network, no sleep, no unseeded randomness.
@@ -38,7 +40,7 @@ Later, each new component library adds its own plugin: `svelte-kit` and `react-k
 - `make plugin all`: each check of the plugins. `make check` runs it when a plugin changed. It needs a clone of `odere-pro/agentic-dev-kit` next to this repo, or `DEVKIT=<path>`, because its lints check the plugins too.
 - `make plugin new SPEC=<file>`: make a skill at the skill standard.
 - `make plugin standard`: report each skill that is not at the standard.
-- `make plugin evals PLUGIN=<name>`: run the eval cases with a model. Ask the owner first.
+- `make plugin evals PLUGIN=<name>`: run the eval cases with a model. Ask the owner first. `PLUGIN=joined` runs the cases of `tests/evals/`, which load 2 plugins.
 - `make plugin tag`: tag each plugin at its manifest version. Only the owner pushes a tag.
 
 ## Map
@@ -48,7 +50,7 @@ Later, each new component library adds its own plugin: `svelte-kit` and `react-k
 | `.claude-plugin/marketplace.json` | The list of the plugins |
 | `plugins/<name>/` | One plugin: `skills`, `evals`, `references`, `src` with the code and its tests, and `tests/fixtures` |
 | `docs/adr/` | The architecture decisions |
-| `tests/` | Tests of the marketplace as a whole |
+| `tests/` | Tests of the marketplace as a whole. `tests/evals/` holds the eval cases that load 2 plugins, because a case in a plugin can load only that plugin |
 | `devkit.toml` | The settings of the lints |
 
 ## Context layers
