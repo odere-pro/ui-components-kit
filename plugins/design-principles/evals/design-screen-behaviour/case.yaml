@@ -1,0 +1,50 @@
+schema_version: "1.0"
+name: design-screen-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 14
+  allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
+  prompt: >-
+    Plan a screen where a member of a sports club cancels a booked court. A free cancellation ends 24 hours before the start. Read docs/club.md for the rules of the club. Write the plan to docs/cancel-booking.md. Write no code.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:design\-principles:)?design-screen"'
+    min: 1
+  - name: 'reports-the-result'
+    type: 'regex'
+    pattern: '(?:[Mm]ain|[Pp]rimary) action'
+  - name: 'plan-main-action'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/cancel-booking.md'
+    pattern: '\*\*Main action:\*\*'
+  - name: 'plan-states'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/cancel-booking.md'
+    pattern: '\| No permission \|\s*[^|\s]'
+  - name: 'plan-names-the-fee'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/cancel-booking.md'
+    pattern: '10 euro|10 EUR|€\s?10'
+  - name: 'plan-keyboard'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/cancel-booking.md'
+    pattern: '## Keyboard path'
+  - name: 'plan-phone'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/cancel-booking.md'
+    pattern: '320'

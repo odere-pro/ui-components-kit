@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Sign up</title>
+    <style>
+      :root { --paper: #ffffff; --ink: #1a1a1a; --hint: #9a9a9a; --accent: #2458d3; }
+      body { background: var(--paper); color: var(--ink); font: 16px/1.4 system-ui; }
+      *:focus { outline: none; }
+      .hint { color: var(--hint); font-size: 13px; }
+      .button { background: var(--accent); color: var(--paper); padding: 8px 16px; }
+      .error { color: #d32424; }
+    </style>
+  </head>
+  <body>
+    <h1>Sign up</h1>
+    <p class="error">Invalid input.</p>
+    <form>
+      <input name="email" placeholder="Email">
+      <input name="password" type="password" placeholder="Password" onpaste="return false">
+      <p class="hint">Use 12 characters or more.</p>
+      <div class="button" onclick="send()">Submit</div>
+      <div class="button" onclick="reset()">Reset</div>
+    </form>
+  </body>
+</html>
