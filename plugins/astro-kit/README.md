@@ -1,9 +1,54 @@
 ---
-description: "The guide to the plugin astro-kit."
+description: "The guide to the plugin astro-kit: eight skills and three commands to build an Astro app with the @odere-pro components."
 tags: [readme, astro-kit]
 timestamp: 2026-12-23T12:00:00Z
 ---
 
 # astro-kit
 
-Bottom line: Skills to build an Astro app with the @odere-pro components: set up, build, compose, theme, check, test, debug and upgrade. They read the facts of the installed version, so the advice fits the app.
+Bottom line: astro-kit gives an agent 8 skills and 3 commands to build an Astro app with the `@odere-pro` components. The skills read the facts of the installed version, so the advice fits the app.
+
+## Install
+
+```bash
+claude plugin marketplace add odere-pro/ui-component-library
+claude plugin install astro-kit@ui-component-library --scope project
+```
+
+The app needs Astro 7, `@odere-pro/astro` and `@odere-pro/css`. The commands need Python 3.11 or newer and no package. The `python3` of macOS is 3.9, so install a newer one.
+
+## Skills
+
+| Skill | Use it to |
+|---|---|
+| [`astro-setup`](skills/astro-setup/README.md) | Install the packages, the theme, the language and the mode, and prove 1 component |
+| [`astro-build`](skills/astro-build/README.md) | Pick 1 component and write it with its real props and its states |
+| [`astro-compose`](skills/astro-compose/README.md) | Build a whole screen from a pattern, and join the events of its parts |
+| [`astro-theme`](skills/astro-theme/README.md) | Change the `--ui-` variables for both modes, and compute the contrast |
+| [`astro-check`](skills/astro-check/README.md) | Review a page and rank the faults. It changes no file before you pick |
+| [`astro-test`](skills/astro-test/README.md) | Test a page with the build, a browser, the keyboard and both modes |
+| [`astro-debug`](skills/astro-debug/README.md) | Go from a symptom to its cause |
+| [`astro-upgrade`](skills/astro-upgrade/README.md) | Move the app to a new version of the packages |
+
+Write `/astro-kit:astro-build` to start a skill by its name. The skills are for a person who builds an app. They are not for work on the components.
+
+## Commands
+
+| Command | What it gives |
+|---|---|
+| `python3 -m ui_astro.facts --root <app>` | The installed versions, the path of the facts, the theme imports, the language and the mode |
+| `python3 -m ui_astro.audit --root <app>` | Each fault with a code, a path and a line |
+| `python3 -m ui_astro.theme --root <app> --css <file>` | The contrast ratio of each colour pair in both modes |
+
+Run each one with `PYTHONPATH=<plugin>/src`. They read files only. They open no network. Exit code 0 is a pass, 1 is a finding and 2 is bad input.
+
+## Where the facts come from
+
+A skill holds no list of props. It reads `node_modules/@odere-pro/astro/dist/facts/` of the app: first `index.md`, then only the files that it needs. If the package is not installed or has no facts, the skill says so and does not guess.
+
+## Limits
+
+- The packages are not on npm yet. The plugin was tested with a build of version 0.0.0.
+- No model eval has run. The 24 cases are in `evals/`.
+- `audit` reads text. It does not open a page.
+- For stories, use `storybook-kit`. For a design with no library, use `design-principles`.

@@ -1,0 +1,22 @@
+---
+import '@odere-pro/css/theme.css';
+import '../styles/theme.css';
+import ModeSwitch from '@odere-pro/astro/ModeSwitch.astro';
+---
+
+<!doctype html>
+<html data-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Store desk</title>
+  </head>
+  <body>
+    <ModeSwitch
+      dark="Dark"
+      light="Light"
+      toDark="Switch to dark mode"
+      toLight="Switch to light mode"
+    />
+    <main><slot /></main>
+  </body>
+</html>

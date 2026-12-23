@@ -1,0 +1,52 @@
+---
+description: "Checks of an Astro app that uses the @odere-pro components: the commands facts, audit and theme."
+tags: [agents, ui_astro]
+timestamp: 2026-12-23T12:00:00Z
+---
+
+# ui_astro
+
+**Bottom line:** This package has three commands: `facts`, `audit` and `theme`. Each one reads files only, prints plain text and exits 0 on pass, 1 on a finding and 2 on bad input.
+
+## Why
+
+The facts of a component live in its npm package, because each app can have another version. The code holds no list of props. It reads them from the installed facts and compares the app with them.
+
+## How
+
+| File | What it holds |
+|---|---|
+| `files.py` | `tree`: the files of the app without build folders and packages. `read`, `Lines`, `Place`, and `BadInput` for exit 2 |
+| `packages.py` | `find`, `copies`, `mismatches` and `facts_folder`: the packages as Node.js resolves them, from the app folder up, and through the links of pnpm |
+| `scan.py` | `close` and `blank`: the end of a string, a template, a comment or a bracket in script code |
+| `markup.py` | `page`: the front matter and the tags of an `.astro` file, each with its attributes, parents and expression branch |
+| `imports.py` | The imports of a script, a style and a page, and the local name of each component |
+| `css.py` | `sheet`: the declarations of a CSS text, each with its selectors, conditions and layer |
+| `colour_names.py` | The 148 colour names of CSS |
+| `colour.py` | `parse`, `over`, `contrast` and `shown`. `shown` cuts to 2 decimals, so 4.499 does not show as 4.50 |
+| `states.py` | The 6 states of a page: the system in dark or light, and `data-mode` under each one. A rule gives yes, no or not known |
+| `cascade.py` | `Styles` and `Cascade`: the value of a variable in 1 state, by importance, layer, weight and order |
+| `theme_data.py` | `load`: the variables, the pairs and the needed ratios of `theme.json` |
+| `theme.py` | The command `theme`, with the codes `TH-01` to `TH-06` |
+| `catalog.py` | `catalog`: the components of the installed facts, with their props, values and heading level |
+| `app.py` | `load` and `pages`: the files of the app with their imports, and the `html` elements |
+| `facts.py` | The command `facts` |
+| `rule.py` | `Finding` and `at` |
+| `rules_markup.py` | The rules `AK-01` and `AK-04` to `AK-08` for the markup |
+| `rules_style.py` | The rules `AK-02`, `AK-03` and `AK-04` for the styles |
+| `audit.py` | The command `audit` |
+
+- **Requirements:** `AS-01` facts, `AS-02` audit, `AS-03` theme, `AS-04` text readers, `AS-05` colours, `AS-06` cascade, `AS-10` the examples of the skills.
+- **No facts:** the commands `audit` and `facts` exit 1. Nothing was checked, so it is not a pass.
+- **Not read:** a `<style lang="scss">` block gets a line `not read` and exit 1.
+- **Not known is not a pass:** `theme` prints `?` for a ratio that it cannot compute, and a finding with the reason.
+- **Two light modes:** the table of `theme` has 4 columns. `TH-05` compares all 6 states.
+- **Mismatch:** a version outside the range that the app or a package declares, or 2 versions of 1 package. The packages have independent versions.
+- **Fault in the facts:** the pattern `app-screen` of version 0.0.0 gives an `h3` after an `h1`. A test names this 1 finding.
+- **Browser proof:** Chromium 161 gave the same value for the 29 cases of `test_ui_cascade.py`.
+
+### Add an audit rule
+
+1. Add a function to `rules_markup.py` or `rules_style.py`, and add it to `RULES`.
+2. Add a hit and a near miss to the tables in `test_ui_audit.py`.
+3. Add the code to `skills/astro-check/references/questions.md`.

@@ -1,0 +1,31 @@
+---
+import '@odere-pro/css/theme.css';
+import Button from '@odere-pro/astro/Button.astro';
+import App from '../layouts/App.astro';
+
+const orders = ['order-1', 'order-2'];
+---
+
+<App>
+  <h1>Open orders</h1>
+  <h3>Orders of today</h3>
+  <table>
+    <tbody>
+      {orders.map((order) => <tr><td>{order}</td><td><button>Don't send</button></td></tr>)}
+    </tbody>
+  </table>
+  <input type="text" name="search" />
+  <Button label="Add an order" seal />
+  <Button label="Send the orders" variant="primary" seal />
+</App>
+
+<style>
+  table {
+    color: #cccccc;
+    padding: 12px;
+  }
+
+  .ui-button {
+    border-radius: 0;
+  }
+</style>

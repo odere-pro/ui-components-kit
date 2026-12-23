@@ -1,0 +1,35 @@
+---
+description: "The codes of the command and the questions for the model, for the skill astro-check."
+tags: [reference, astro-kit]
+timestamp: 2026-12-23T12:00:00Z
+---
+
+# The codes and the questions
+
+Bottom line: the command finds the first table. You answer the second table with evidence from the page.
+
+## The codes of the command `audit`
+
+| Code | What it finds | Effect on the user |
+|---|---|---|
+| `AK-01` | Plain HTML where the installed version has a component | A control with another look and no keyboard help |
+| `AK-02` | A fixed colour | A text that is not readable in 1 of the modes |
+| `AK-03` | A fixed space, corner or type size | A page that does not follow the theme |
+| `AK-04` | A `ui-` class in a style or in the markup | A page that breaks with a new version |
+| `AK-05` | A heading level that skips, or a second `h1` | A screen reader user gets a wrong outline |
+| `AK-06` | A field with no label, or an image with no `alt` | A screen reader user does not know the field |
+| `AK-07` | A second `seal` in 1 file | The user does not see the main action |
+| `AK-08` | A prop or a component that the installed version does not know | A build that stops, or a prop with no effect |
+
+## The questions for you
+
+| Question | Evidence to collect |
+|---|---|
+| Does the page have 1 `h1` and 1 `seal`, together with its layout? | The layout file and the page file |
+| Is each component the right one for its need? | The heading "Use something else when" of its facts file |
+| Does each event that a component sends have a listener? | The table "Events", and the scripts of the page |
+| Does the page show no data and an error? | The branches of the page |
+| Does each label name the action? | "Delete the order", not "Yes" or "OK" |
+| Is a colour the only sign of a state? | The text beside each colour mark |
+| Is the language of each label the language of the page? | The `lang` value and the texts |
+| Does a style of the page change the inside of a component? | A `:global` selector or a `data-part` in a style |

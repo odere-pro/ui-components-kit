@@ -1,0 +1,41 @@
+---
+name: astro-setup
+description: "Install the @odere-pro packages in an Astro app, import the theme 1 time, set the language and the dark or light mode, and prove 1 component on a page. Use when asked to add, install or set up the @odere-pro components in a new or existing Astro app, or to give an app its first mode switch."
+allowed-tools: Read, Glob, Grep, Edit, Write, Bash(PYTHONPATH=* python3 -m ui_astro.facts*)
+---
+
+# astro-setup
+
+Make an Astro app ready for the `@odere-pro` components, and prove it with 1 component on 1 page.
+
+## Steps
+
+1. Run the `facts` command on the app. It prints the installed versions, the path of the facts, the theme imports, the language and the mode.
+2. If `@odere-pro/astro` is not installed, ask the owner before you install it. Use the package manager of the lockfile, such as `npm install @odere-pro/astro @odere-pro/css`.
+3. Install each `@odere-pro` package that a file of the app imports. A strict package manager hides the packages that only a component needs.
+4. Run `facts` again. If it still finds no package or no facts, stop and tell the owner. Do not guess a prop.
+5. Read `index.md` at the path that `facts` prints. It names the layout components that import the theme for you.
+6. If the layout file has no such component, import `@odere-pro/css/theme.css` 1 time in it. Import it in no other file.
+7. Set `lang` on the `html` element to the language of the texts.
+8. Pick 1 of the 3 kinds of mode with references/modes.md. If the user must switch the mode, read the facts file of the ModeSwitch and do each item under its heading "Needs".
+9. Put 1 component on 1 page. Copy the example from its facts file.
+10. Run `facts` until it has 0 findings. Then run the type check and the build of the app.
+11. Open the page in the dark mode and in the light mode. Report what you saw, or say that you did not open it.
+
+## Commands
+
+- `facts`: run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m ui_astro.facts`.
+- Add the path of the app when it is not the current folder, such as `--root apps/shop`.
+- Exit code 0 is a pass, 1 is a finding and 2 is a wrong path. The commands need Python 3.11 or newer.
+
+## References and examples
+
+- [references/modes.md](references/modes.md): the 3 kinds of mode and what each one needs.
+- [examples/facts-before.md](examples/facts-before.md): an app with 3 faults.
+- [examples/facts-after.md](examples/facts-after.md): the same app after the setup.
+
+## Limits
+
+- The skill allows only its Python commands without a question. `npm`, `npx` and the build need the permission of the user.
+- The components need Astro 7. For an older Astro, upgrade the app first.
+- The command reads files. It cannot see a page that a server makes at run time.

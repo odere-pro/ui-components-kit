@@ -1,0 +1,72 @@
+---
+import { arrowUndo16 } from '@odere-pro/icons';
+import Button from '@odere-pro/astro/Button.astro';
+import DataTable from '@odere-pro/astro/DataTable.astro';
+import Dialog from '@odere-pro/astro/Dialog.astro';
+import FilterBar from '@odere-pro/astro/FilterBar.astro';
+import Toast from '@odere-pro/astro/Toast.astro';
+import App from '../layouts/App.astro';
+
+const stores = `store,result
+Harbour,Open
+Station,Closed
+Market,Open`;
+const filters = [
+  { value: '', label: 'All' },
+  { value: 'Open', label: 'Open' },
+  { value: 'Closed', label: 'Closed' },
+];
+---
+
+<App title="Stores" lead="Each store and its state today." path="/stores/">
+  <div class="blocks">
+    <Button label="Archive the closed stores" data-ui-dialog-open="archive" />
+    <FilterBar
+      table="stores"
+      label="Filter by state"
+      count="{shown} of {total} rows in {caption}"
+      filters={filters}
+    />
+    <DataTable id="stores" caption="Stores" csv={stores} filterColumns={['result']} />
+  </div>
+  <Dialog
+    id="archive"
+    title="Archive the closed stores?"
+    text="They leave this list. You can undo it."
+    confirmLabel="Archive the closed stores"
+    cancelLabel="Cancel"
+  />
+  <Toast id="messages" closeLabel="Close the message">
+    <Fragment slot="buttonIcon" set:html={arrowUndo16} />
+  </Toast>
+</App>
+
+<style>
+  .blocks {
+    display: grid;
+    gap: var(--ui-space-7);
+  }
+</style>
+
+<script>
+  import { toastMessages } from '@odere-pro/core';
+
+  const send = async (archived: boolean) => {
+    console.log('Send the new state to the server here', archived);
+  };
+  const tell = (message: string, actionLabel?: string) => {
+    const toast = document.getElementById('messages');
+    if (toast) toastMessages.showToast(toast, { message, actionLabel });
+  };
+
+  document.addEventListener('confirm', async ({ target }) => {
+    if ((target as HTMLElement).id !== 'archive') return;
+    await send(true);
+    tell('The closed stores are in the archive', 'Undo');
+  });
+  document.addEventListener('action', async ({ target }) => {
+    if ((target as HTMLElement).id !== 'messages') return;
+    await send(false);
+    tell('The closed stores are in the list again');
+  });
+</script>

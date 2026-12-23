@@ -1,0 +1,60 @@
+---
+description: "From each symptom to its causes, for the skill astro-debug."
+tags: [reference, astro-kit]
+timestamp: 2026-12-23T12:00:00Z
+---
+
+# From the symptom to the cause
+
+Bottom line: find the symptom, do the checks from top to bottom, and stop at the first one that is true.
+
+## A component has no style
+
+| Check | Fix |
+|---|---|
+| `facts` prints `theme: 0 imports` and `theme from a layout component: none` | Import the theme 1 time in the layout |
+| The page does not use the layout that has the theme | Use the layout, or import the theme in this one too |
+| `facts` prints a mismatch | Install all `@odere-pro` packages again in 1 command |
+| A style of the app with no layer changes the same element | Remove it, or change a `--ui-` variable |
+
+## The mode is wrong
+
+| Check | Fix |
+|---|---|
+| The `html` element has a fixed `data-mode` and the app has a switch | Remove the `data-mode` |
+| The browser holds a saved mode from an earlier test | Remove the value from the storage of the page, and load it again |
+| Only some parts are wrong: a style has a fixed colour | Run `audit`, and correct each `AK-02` |
+| The light colours are in 1 of the 2 light blocks only | Run the skill `astro-theme` |
+
+## The page flashes in the wrong mode
+
+| Check | Fix |
+|---|---|
+| `facts` prints `pre-paint script no` | Add the script of `ModeSwitch.md` to the `head` |
+| The script has no `is:inline` | Add `is:inline`, so the browser runs it before it paints |
+| The script is in the `body` or after a style sheet that loads slowly | Move it to the `head` |
+
+## The build stops with a message of a component
+
+| Check | Fix |
+|---|---|
+| The message names a prop with an empty or a wrong value | Read the table "Props" and the heading "Mistakes" of that component |
+| The value comes from data | Correct the data, or show the empty state |
+| The prop is from another version | Run `facts`, and use the props of the installed version |
+
+## An event does not arrive
+
+| Check | Fix |
+|---|---|
+| The name is not in the table "Events" of the facts file | Use the name of the table. `onClick` is not an event of a component |
+| The script looks for the element before it is there | Listen on `document` |
+| Another listener stops the event | Search the app for `stopPropagation` |
+| A button must send a form | Read the heading "Needs" of the field component |
+
+## A part stops after a page change
+
+| Check | Fix |
+|---|---|
+| The app uses the `ClientRouter`, and a script of the app has a listener on an element | Listen on `document`. A module script runs 1 time, and the page change replaces the element |
+| The script does work at the start of the page | Do it in a listener for `astro:page-load` |
+| Only the part of the library stops, and a page with that part alone shows it too | It is a fault of the library. Report the version and the page |
