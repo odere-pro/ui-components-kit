@@ -29,7 +29,7 @@ test('EP-1 build copies the skills, the agents and the cases into a plugin with 
   put(root, 'out/eval-plugin/stale.md', 'old\n');
   const dest = build(root, 'out/eval-plugin');
   const manifest = JSON.parse(readFileSync(join(dest, '.claude-plugin/plugin.json'), 'utf8'));
-  assert.equal(manifest.name, 'design-library');
+  assert.equal(manifest.name, 'ui-components-kit');
   assert.equal(readFileSync(join(dest, 'skills/ds-a/SKILL.md'), 'utf8'), '# a\n');
   assert.equal(existsSync(join(dest, 'agents/ds-b.md')), true);
   assert.equal(existsSync(join(dest, 'evals/ds-a-trigger/prompt.md')), true);

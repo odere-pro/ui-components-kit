@@ -26,8 +26,14 @@ jobs:
           cache: pnpm
       - run: make dev install
       - run: pnpm --filter @odere-pro/astro exec playwright install --with-deps chromium
+      - run: |
+          git clone --quiet "$GITHUB_SERVER_URL/odere-pro/agentic-dev-kit" out/agentic-dev-kit
+          git -C out/agentic-dev-kit checkout --quiet 7961adfac7ab79b974cad05abfdb45c6f01a56eb
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+      - run: npm install --global @anthropic-ai/claude-code@2.1.329
       - run: make check-all
         env:
+          DEVKIT: ${{ github.workspace }}/out/agentic-dev-kit
           FIXTURE_BROWSERS: chromium,webkit
       - run: make pkg pack
 

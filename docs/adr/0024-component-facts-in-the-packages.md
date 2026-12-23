@@ -10,7 +10,7 @@ Bottom line: the build of `@odere-pro/astro` writes the facts about each compone
 
 ## Status
 
-Accepted on 2026-12-23. The owner chose the plugins, their own repo and the licence `MIT`.
+Accepted on 2026-12-23. The owner chose the plugins, their own repo and the licence `MIT`. [ADR 0025](0025-one-repo-for-the-library-and-the-plugins.md) replaces the part about the own repo. The other parts stay.
 
 ## Context
 

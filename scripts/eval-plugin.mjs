@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 export const PARTS = ['skills', 'agents', 'evals'];
 export const MANIFEST = {
-  name: 'design-library',
+  name: 'ui-components-kit',
   version: '0.0.0',
   description: 'The skills and agents of the design library, as a plugin for claude plugin eval.',
 };

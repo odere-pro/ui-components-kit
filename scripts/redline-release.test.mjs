@@ -142,7 +142,7 @@ test('H-6 RL-4 findCommands finds each form of a tag push', () => {
 test('H-6 RL-4 findCommands finds a release or a tag made through gh', () => {
   const missed = missedOf([
     'gh_release_create_v1.0.0',
-    'gh_release_-R_odere-pro/design-library_create_v1.0.0',
+    'gh_release_-R_odere-pro/ui-components-kit_create_v1.0.0',
     'gh_release_new_v1.0.0',
     'gh_workflow_run_release.yml_-f_dry-run=false',
     'gh_workflow_run_-f_dry-run=false_.github/workflows/release.yml',

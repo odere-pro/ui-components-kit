@@ -4,9 +4,9 @@ tags: [readme, root]
 timestamp: 2026-12-23T12:00:00Z
 ---
 
-# ui-components-kit
+# The plugins of ui-components-kit
 
-A Claude Code marketplace with 3 plugins for work on user interfaces. Add the marketplace, then install the plugins that you need.
+This folder is a Claude Code marketplace with 3 plugins for work on user interfaces. Add the marketplace, then install the plugins that you need.
 
 ## Plugins
 
@@ -35,19 +35,19 @@ Updates are off by default for a marketplace that you add. Run `claude plugin ma
 
 ## The components
 
-The components come from npm, for example `@odere-pro/astro`. Their source is the repository `odere-pro/design-library`. Each package holds the facts of its components, and `astro-kit` reads the facts of the version that your app has.
+The components come from npm, for example `@odere-pro/astro`. Their source is the folder `packages/` of this repo. Each package holds the facts of its components, and `astro-kit` reads the facts of the version that your app has.
 
 ## Develop
 
-Clone `odere-pro/agentic-dev-kit` next to this repo, because its lints check this repo too. Then run:
+Clone `odere-pro/agentic-dev-kit` next to this repo, because its lints check the plugins too. Then run:
 
 ```bash
-make setup
-make check
+make plugin setup
+make plugin all
 ```
 
 Read [AGENTS.md](AGENTS.md) for the rules.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](../LICENSE).

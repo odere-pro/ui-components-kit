@@ -69,7 +69,7 @@ const texts = {
 </DocLayout>
 ```
 
-With no Toc, give the text itself: `<Markdown text={text} texts={texts} />`. The [spec](https://github.com/odere-pro/design-library/blob/main/specs/Markdown.md) lists each prop. The component writes no HTML of the text, so it is safe with a file that you did not write.
+With no Toc, give the text itself: `<Markdown text={text} texts={texts} />`. The [spec](https://github.com/odere-pro/ui-components-kit/blob/main/specs/Markdown.md) lists each prop. The component writes no HTML of the text, so it is safe with a file that you did not write.
 
 ## Use it with an agent
 

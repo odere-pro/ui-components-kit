@@ -8,5 +8,7 @@ export default {
     'tmp/**',
     '.claude/evals/**',
     'out/**',
+    'plugins/**',
+    '.venv/**',
   ],
 };

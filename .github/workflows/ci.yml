@@ -67,6 +67,26 @@ jobs:
         env:
           FIXTURE_BROWSERS: chromium,webkit
 
+  plugins:
+    name: Plugins
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - run: |
+          git clone --quiet "$GITHUB_SERVER_URL/odere-pro/agentic-dev-kit" out/agentic-dev-kit
+          git -C out/agentic-dev-kit checkout --quiet 7961adfac7ab79b974cad05abfdb45c6f01a56eb
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+      - run: npm install --global @anthropic-ai/claude-code@2.1.329
+      - run: make plugin changed
+        env:
+          DEVKIT: ${{ github.workspace }}/out/agentic-dev-kit
+
   visual:
     name: Visual
     runs-on: ubuntu-24.04-arm

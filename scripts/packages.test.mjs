@@ -27,7 +27,7 @@ for (const name of names) {
 
   test(`H-5 ${name} names its repository, its home page and its issues`, () => {
     const pkg = manifest(name);
-    const home = 'https://github.com/odere-pro/design-library';
+    const home = 'https://github.com/odere-pro/ui-components-kit';
     assert.deepEqual(pkg.repository, {
       type: 'git',
       url: `git+${home}.git`,

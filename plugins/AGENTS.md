@@ -1,24 +1,26 @@
 ---
-description: "The goal, the hard rules, the commands and the map of this repo."
-tags: [agents, root]
+description: "The goal, the hard rules and the commands of the Claude Code plugins."
+tags: [agents]
 timestamp: 2026-12-23T12:00:00Z
 ---
 
-# AGENTS.md: ui-components-kit
+# plugins
+
+**Bottom line:** this folder and `.claude-plugin/` are a public Claude Code marketplace. `make plugin all` is the gate.
 
 ## Goal
 
-This repo is a public Claude Code marketplace. It ships plugins for work on user interfaces:
+The marketplace ships plugins for work on user interfaces:
 
 - `astro-kit` teaches an agent to build an Astro app with the `@odere-pro` components.
 - `design-principles` holds skills to design and review an interface. It works with any framework.
 - `storybook-kit` holds skills, dated references and read-only commands for work on a Storybook.
 
-Later, each new component library adds its own plugin: `svelte-kit` and `react-kit`. The shape of this repo follows `odere-pro/agentic-dev-kit`.
+Later, each new component library adds its own plugin: `svelte-kit` and `react-kit`. The shape of each plugin follows `odere-pro/agentic-dev-kit`.
 
 ## Hard rules
 
-1. **Facts of a component live in its npm package.** A skill of `astro-kit` reads `node_modules/@odere-pro/astro/dist/facts/` of the app. It holds no list of props, because the app can have another version ([ADR 0001](docs/adr/0001-own-repo-and-facts-in-the-packages.md)).
+1. **Facts of a component live in its npm package.** A skill of `astro-kit` reads `node_modules/@odere-pro/astro/dist/facts/` of the app. It holds no list of props, because the app can have another version ([ADR 0024](../docs/adr/0024-component-facts-in-the-packages.md)).
 2. **Each plugin runs alone.** `PYTHONPATH=<plugin>/src python3 -m <package>` works when only that plugin folder exists. A plugin links to no file outside its folder.
 3. **Code before model.** Code computes a contrast ratio, a count and a version. The model keeps the judgement.
 4. **Plugin code uses the Python standard library only, and each module has a test.** It opens no network and makes no shell call. Each command reads files only.
@@ -32,11 +34,12 @@ Later, each new component library adds its own plugin: `svelte-kit` and `react-k
 
 ## Commands
 
-- `make setup`: install the test tools with uv.
-- `make check`: the gate before every commit. It needs a clone of `odere-pro/agentic-dev-kit` next to this repo, or `DEVKIT=<path>`, because its lints check this repo too.
-- `make skill-new SPEC=<file>`: make a skill at the skill standard.
-- `make skill-standard`: report each skill that is not at the standard.
-- `make tag`: tag each plugin at its manifest version.
+- `make plugin setup`: install the test tools with uv.
+- `make plugin all`: each check of the plugins. `make check` runs it when a plugin changed. It needs a clone of `odere-pro/agentic-dev-kit` next to this repo, or `DEVKIT=<path>`, because its lints check the plugins too.
+- `make plugin new SPEC=<file>`: make a skill at the skill standard.
+- `make plugin standard`: report each skill that is not at the standard.
+- `make plugin evals PLUGIN=<name>`: run the eval cases with a model. Ask the owner first.
+- `make plugin tag`: tag each plugin at its manifest version. Only the owner pushes a tag.
 
 ## Map
 
@@ -54,7 +57,7 @@ Read the layers in order, and stop at the first file that answers.
 
 | Layer | What | Where | When |
 |---|---|---|---|
-| L0 | The hard rules of this repo | `AGENTS.md` | Always, at the start of a task |
+| L0 | The rules of this repo, then of this folder | `AGENTS.md`, `plugins/AGENTS.md` | Always, at the start of a task |
 | L1 | The standing rules of `house-rules` | The session hook of the plugin prints them | Always |
 | L2 | The rules of one folder | The `AGENTS.md` of each folder, such as `plugins/storybook-kit/src/AGENTS.md` | Before a change in that folder |
 | L3 | The decisions | `docs/adr` | Only when L0 to L2 do not answer |

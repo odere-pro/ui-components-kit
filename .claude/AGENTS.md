@@ -1,5 +1,5 @@
 ---
-description: "The Claude Code folder of the design-library repo: which hook, of a plugin or of the project, owns each check."
+description: "The Claude Code folder of the ui-components-kit repo: which hook, of a plugin or of the project, owns each check."
 tags: [agents, hooks]
 timestamp: 2026-12-21T09:00:00Z
 ---

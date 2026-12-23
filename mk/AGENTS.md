@@ -1,5 +1,5 @@
 ---
-description: "The make files of the design-library repo: the groups, the help and the targets that each file holds."
+description: "The make files of the ui-components-kit repo: the groups, the help and the targets that each file holds."
 tags: [agents, make]
 timestamp: 2026-12-21T09:00:00Z
 ---
@@ -39,6 +39,7 @@ A target is called as `make <group> [command] [PARAMETER=value ...]`. Its real n
 | `mk/workspace.mk` | `dev.install`, `test.affected` (`TASKS`, part of `check`), `test.lint` (part of `check` and `check-all`), `check-all`, `test.speed`, `test.faults` (`FAULTS`, not in `check`), `test.measure` (not in `check`; `ci.yml` runs it), `test.visual`, `test.visual-update`, `test.visual-changed`, `test.guide` (`GUIDE`, `SECTION`), `pkg.pack`, `pkg.size` (`SIZE_BUDGET_BYTES`) and `dev.ci-lint` |
 | `mk/design.mk` | `design.changed` (added to `test.gates`, `BASE`), `design.all` (added to `check-all`), `design.refs` and `design.refs-check` (added to `docs.all`). It sets `BASE` and `BASE_OPT`, which `docs.vocab` also uses |
 | `mk/core.mk` | `test.coverage` (added to `check-all`) |
+| `mk/plugins.mk` | `plugin.all` (added to `check-all`) and its parts, `plugin.changed` (added to `check`; the job `Plugins` of `ci.yml` runs it), and `plugin.setup`, `plugin.fmt`, `plugin.standard`, `plugin.new`, `plugin.evals` and `plugin.tag`. `DEVKIT` is the clone of `agentic-dev-kit` |
 | `mk/release.mk` | `pkg.fixture` (added to `check-all`), `pkg.fixture-changed` (part of `check`), `pkg.fixture-webkit` and `pkg.dry-run` |
 | `mk/specs.mk` | `spec.all` (each spec, then `--tokens` and `--props`, added to `check-all`) and `spec.changed` (the `specs/` files that changed since the merge base, `BASE`, added to `test.gates`) |
 | `mk/tokens.mk` | `token.figma`, `token.lint` (`BASE`) and `token.test` (all added to `test.gates`), and `token.lint-all` (not in `check-all`). `token.test` builds `packages/tokens/dist/tokens.css` and runs each test of the package, the contrast test too. Until `packages/tokens/tokens.json` exists, `token.figma` and `token.lint` print that the file is missing and exit 0 |

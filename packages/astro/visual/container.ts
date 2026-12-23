@@ -15,12 +15,12 @@ const versionOf = (text: string, pattern: RegExp, name: string): string => {
 };
 
 export const imageTag = (packageDir: string): string =>
-  `design-library-visual:${createHash('sha256').update(packageDir).digest('hex').slice(0, 12)}`;
+  `ui-components-kit-visual:${createHash('sha256').update(packageDir).digest('hex').slice(0, 12)}`;
 
 export const containerOf = ({ root, packageDir, env = process.env }: Place) => {
   const folder = relative(root, packageDir);
   const image = imageTag(packageDir);
-  const name = `design-library-visual-${randomUUID()}`;
+  const name = `ui-components-kit-visual-${randomUUID()}`;
   const environment = { ...env, COPYFILE_DISABLE: '1' };
 
   const run = (program: string, args: string[], input?: Buffer) => {

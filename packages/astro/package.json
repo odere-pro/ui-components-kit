@@ -11,13 +11,13 @@
     "components"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/odere-pro/design-library/tree/main/packages/astro#readme",
+  "homepage": "https://github.com/odere-pro/ui-components-kit/tree/main/packages/astro#readme",
   "bugs": {
-    "url": "https://github.com/odere-pro/design-library/issues"
+    "url": "https://github.com/odere-pro/ui-components-kit/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/odere-pro/design-library.git",
+    "url": "git+https://github.com/odere-pro/ui-components-kit.git",
     "directory": "packages/astro"
   },
   "type": "module",
