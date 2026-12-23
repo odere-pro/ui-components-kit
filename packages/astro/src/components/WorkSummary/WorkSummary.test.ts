@@ -54,13 +54,10 @@ describe('W24-6 WorkSummary renders one line that is the control', () => {
     expect(html.match(/<script/g) ?? []).toHaveLength(1);
   });
 
-  it('refuses a text with no {count} and an empty label', async () => {
+  it('refuses a text with no {count}', async () => {
     const texts = { ...fixtures.default?.texts, filesRead: 'files read' };
     await expect(render({ ...fixtures.default, texts })).rejects.toThrow(
       /texts.filesRead: the text has no \{count\}/,
-    );
-    await expect(render({ ...fixtures.default, label: '' })).rejects.toThrow(
-      /label: the text is empty/,
     );
   });
 });

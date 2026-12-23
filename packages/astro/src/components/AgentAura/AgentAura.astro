@@ -1,0 +1,43 @@
+---
+import '@odere-pro/css/components/visually-hidden.css';
+import '@odere-pro/css/components/agent-aura.css';
+import {
+  agentAura,
+  givenProps,
+  agentAuraProblems,
+  rootAttributes,
+  type AgentAuraProps,
+} from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = AgentAuraProps & Omit<HTMLAttributes<'div'>, keyof AgentAuraProps>;
+
+const problems = agentAuraProblems(Astro.props);
+if (problems.length > 0) throw new Error(`AgentAura: ${problems.join('; ')}`);
+
+const { stateLabel, working, ...attributes } = givenProps(agentAura.props, Astro.props);
+const root = rootAttributes(
+  {
+    class: 'ui-agent-aura',
+    'data-part': 'root',
+    'data-ui-aura': '',
+    'data-working': working === true ? '' : undefined,
+  },
+  attributes,
+);
+---
+
+<div {...root}>
+  <slot />
+  <span class="ui-visually-hidden" role="status" data-ui-working
+    ><span data-part="state">{stateLabel}</span></span
+  >
+  <span data-part="aura"></span>
+</div>
+
+<script>
+  import { aura } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => aura.bindAgentAuras(document));
+</script>

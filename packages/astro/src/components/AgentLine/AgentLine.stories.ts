@@ -35,7 +35,11 @@ const oneRow = async (play: Play) => {
   await expect(line(play.canvasElement).getBoundingClientRect().height).toBe(21);
 };
 
-export default { title: 'Agent parts/AgentLine', component: AgentLine };
+export default {
+  title: 'Components/Agent/AgentLine',
+  id: 'agent-parts-agentline',
+  component: AgentLine,
+};
 
 export const Default = { args: fixtures.default, play: oneRow };
 

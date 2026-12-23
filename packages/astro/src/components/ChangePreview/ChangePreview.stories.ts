@@ -95,7 +95,8 @@ const firstState = async (root: HTMLElement) => {
 };
 
 export default {
-  title: 'Agent parts/ChangePreview',
+  title: 'Compositions/Agent/ChangePreview',
+  id: 'agent-parts-changepreview',
   component: ChangePreview,
 };
 

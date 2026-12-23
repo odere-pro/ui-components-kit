@@ -48,15 +48,14 @@ describe('TC-FILES the number of files is optional (A-5)', () => {
     expect(taskCardFiles(taskCard.fixtures.done)).toBeUndefined();
   });
 
-  it('refuses a broken count, and a count with no text or no {count}', () => {
+  it('refuses a broken count, and a text with no {count}', () => {
     const { filesChanged, ...texts } = base.texts;
     expect(filesChanged).toBe('in {count} files');
     expect(taskCardProblems({ ...base, filesChanged: 0.5 })).toEqual([
       'filesChanged: the count is not a whole number of 0 or more',
     ]);
-    expect(taskCardProblems({ ...base, texts })).toEqual([
-      'texts.filesChanged: the text has no {count}',
-    ]);
+    expect(taskCardProblems({ ...base, texts })).toEqual([]);
+    expect(taskCardFiles({ filesChanged: 2, texts })).toBeUndefined();
     expect(
       taskCardProblems({ ...base, texts: { ...texts, filesChanged: 'in some files' } }),
     ).toEqual(['texts.filesChanged: the text has no {count}']);

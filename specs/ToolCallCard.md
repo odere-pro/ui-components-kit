@@ -47,14 +47,14 @@ Bottom line: a ToolCallCard shows one tool call of an agent: the tool, its input
 | `input` | `string`, required | None | The input of the call, such as a command or a file name |
 | `output` | `string` | No value | The output of the call. A call that works has no output yet. An empty string counts as no value |
 | `inputLabel` | `string`, required | None | The label of the input block |
-| `outputLabel` | `string` | No value | The label of the output block. `toolCallCardProblems` of the core package refuses an output with no label |
+| `outputLabel` | `string` | No value | The label of the output block. Give it with `output` |
 | `outputIsCode` | `boolean` | `false` | The output is code, so it is in the mono font. When it is `false`, the output is in the sans font. See [Q-7](#questions-to-the-owner) |
 
 - The contract `toolCallCard` of the core package gives the props and the fixtures. The contract wins.
 - The core contract adds a prop that says if the output is code (owner answer to Q-7, 2026-12-22). The owner approved the name `outputIsCode` and its default `false` (Q-10). `vocabulary.csv` has its row.
 - The code name of the state waiting for input is `waiting-for-input`. See [AgentState](AgentState.md) Q-2.
 - A-1 names the ToolCallCard and gives no content. The owner kept the props of the core contract ([Q-2](#questions-to-the-owner)).
-- If `output` has a value, `outputLabel` is required. If `outputLabel` is then missing or empty, the check of the props fails.
+- If `output` has no `outputLabel`, the output shows in the same box under the list, with no label.
 - The ToolCallCard sends no event.
 
 ## States

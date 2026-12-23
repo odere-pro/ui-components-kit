@@ -80,7 +80,7 @@ The markup of a hunk:
 | `hunks[].id` | `string`, required | None | The id of the hunk. It is unique in the InlineDiff, and it can be a hunk header such as `@@ -1,4 +1,6 @@`: no id in the HTML uses it |
 | `hunks[].lines` | A list of `{ change, text }`, required | None | The lines of the hunk, in their order |
 | `hunks[].lines[].change` | `same`, `added` or `removed`, required | None | The change of the line. It sets the sign |
-| `hunks[].lines[].text` | `string`, required | None | The text of the line, with no sign |
+| `hunks[].lines[].text` | `string`, required | None | The text of the line, with no sign. An empty text is an empty line |
 | `hunks[].decision` | `accepted` or `rejected` | None | The decision of the user. A hunk with no `decision` waits for the user |
 | `reviewedBefore` | `number`, a whole number of 0 or more | 0 | The number of parts of the same change that the user reviewed before, and that the InlineDiff does not show. The count adds them to the 2 numbers (Q-13) |
 | `texts` | `{ accept, reject, acceptAll, undo, accepted, rejected, allAccepted, undone, removed, added, count }` | None, required | The texts of the buttons, the words of the decisions, the messages of the status region, the hidden words of the lines and the count |
@@ -97,7 +97,7 @@ The markup of a hunk:
 | `texts.count` | `string` | None: no count and no line above "Accept all" show | The count of the reviewed parts, for example "{reviewed} of {total} parts reviewed". It holds `{reviewed}` and `{total}`. Give it on each page: A-5 asks for the count |
 
 - The core contract of the InlineDiff gives these props. The contract wins. When it changes, this spec changes to match it.
-- The core contract gives the names of the 4 events in `inlineDiffEvents`, and `inlineDiffProblems` lists the props that the InlineDiff cannot show: no hunk, 2 hunks with one `id`, an empty `file`, an empty text, a count with no `{reviewed}` or no `{total}`, or a `reviewedBefore` that is not a whole number of 0 or more.
+- The core contract gives the names of the 4 events in `inlineDiffEvents`, and `inlineDiffProblems` lists the props that the InlineDiff cannot show: no hunk, a hunk with no line, an empty `id` or 2 hunks with one `id`, an empty `file`, an empty text, a count with no `{reviewed}` or no `{total}`, or a `reviewedBefore` that is not a whole number of 0 or more.
 - The values of `decision` are the approved terms accepted and rejected. [Q-4](#questions-to-the-owner) gives their look.
 
 | Event | Payload | When |

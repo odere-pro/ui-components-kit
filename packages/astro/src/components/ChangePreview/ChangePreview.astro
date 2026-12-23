@@ -3,6 +3,8 @@ import '@odere-pro/css/components/visually-hidden.css';
 import '@odere-pro/css/components/agent-line.css';
 import '@odere-pro/css/components/change-preview.css';
 import {
+  changePreview,
+  givenProps,
   changePreviewProblems,
   changePreviewState,
   partId,
@@ -33,7 +35,7 @@ const {
   removedText,
   addedText,
   ...attributes
-} = Astro.props;
+} = givenProps(changePreview.props, Astro.props);
 const heading = partId('change-preview', 'heading');
 const state = changePreviewState(decision);
 const signs = { same: '', added: '+ ', removed: '- ' } as const;

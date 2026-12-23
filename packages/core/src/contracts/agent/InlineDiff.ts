@@ -8,6 +8,7 @@ import {
   string,
   type PropsOf,
 } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { countProblems, emptyText } from '../problems.ts';
 import { diffLine } from './states.ts';
 
@@ -141,9 +142,11 @@ export const inlineDiff = defineContract({
 
 export type InlineDiffProps = PropsOf<typeof inlineDiff>;
 
-const textKeys = Object.keys(texts) as (keyof InlineDiffProps['texts'])[];
+type TextKey = Exclude<keyof typeof texts, 'count'>;
 
-export const inlineDiffProblems = (props: InlineDiffProps): string[] => {
+const textKeys = Object.keys(texts).filter((key): key is TextKey => key !== 'count');
+
+export const inlineDiffProblems = problemsOf(inlineDiff.props, (props) => {
   const problems = emptyText(props, ['file']);
   if (props.hunks.length === 0) problems.push('hunks: the list is empty');
   const ids = props.hunks.map((hunk) => hunk.id);
@@ -156,4 +159,4 @@ export const inlineDiffProblems = (props: InlineDiffProps): string[] => {
       if (!count.includes(place)) problems.push(`texts.count: the text has no ${place}`);
   const { reviewedBefore = 0 } = props;
   return [...problems, ...countProblems({ reviewedBefore }, ['reviewedBefore'])];
-};
+});

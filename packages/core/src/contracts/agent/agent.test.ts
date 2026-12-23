@@ -13,10 +13,10 @@ const a1Names = (markdown: string): string[] => {
 };
 
 describe('C-3 contracts of the agent parts', () => {
-  it('has one contract for each component of A-1 and the ToolCallCard that a ProgressLog row opens', () => {
+  it('has one contract for each component of A-1, the AgentAura of A-4 and the ToolCallCard that a ProgressLog row opens', () => {
     const names = a1Names(repoFile('docs/design/agent-parts.md'));
     expect(names).toHaveLength(10);
-    expect(parts.map((c) => c.name).sort()).toEqual([...names, 'ToolCallCard'].sort());
+    expect(parts.map((c) => c.name).sort()).toEqual([...names, 'AgentAura', 'ToolCallCard'].sort());
     expect(parts.every((c) => c.group === 'component')).toBe(true);
   });
 

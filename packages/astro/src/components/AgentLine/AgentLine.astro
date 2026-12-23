@@ -1,7 +1,13 @@
 ---
 import '@odere-pro/css/components/visually-hidden.css';
 import '@odere-pro/css/components/agent-line.css';
-import { agentLineProblems, rootAttributes, type AgentLineProps } from '@odere-pro/core';
+import {
+  agentLine,
+  givenProps,
+  agentLineProblems,
+  rootAttributes,
+  type AgentLineProps,
+} from '@odere-pro/core';
 import { bot16, errorCircle16 } from '@odere-pro/icons';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -10,7 +16,7 @@ type Props = AgentLineProps & Omit<HTMLAttributes<'p'>, keyof AgentLineProps>;
 const problems = agentLineProblems(Astro.props);
 if (problems.length > 0) throw new Error(`AgentLine: ${problems.join('; ')}`);
 
-const { label, state, stateLabel, time, ...attributes } = Astro.props;
+const { label, state, stateLabel, time, ...attributes } = givenProps(agentLine.props, Astro.props);
 const parts = [
   { name: 'label', text: label },
   { name: 'state', text: stateLabel },

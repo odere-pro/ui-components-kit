@@ -69,8 +69,10 @@ describe('W24-4 ToolCallCard renders one tool call as a named group', () => {
       );
   });
 
-  it('refuses an output with no label and an empty tool', async () => {
-    await expect(render(unlabelled())).rejects.toThrow(/outputLabel: an output needs its label/);
+  it('shows an output with no label under the list, and refuses an empty tool', async () => {
+    const html = await render(unlabelled());
+    expect(html.match(/<dt>/g)).toHaveLength(1);
+    expect(html).toMatch(/<\/dl>\s*<pre>/);
     await expect(render({ ...fixtures.working, tool: ' ' })).rejects.toThrow(
       /tool: the text is empty/,
     );

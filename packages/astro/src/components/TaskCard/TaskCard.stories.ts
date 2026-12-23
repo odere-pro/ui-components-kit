@@ -70,7 +70,8 @@ const stateOf = (state: string) => async (root: HTMLElement) => {
 };
 
 export default {
-  title: 'Agent parts/TaskCard',
+  title: 'Compositions/Agent/TaskCard',
+  id: 'agent-parts-taskcard',
   component: TaskCard,
 };
 
