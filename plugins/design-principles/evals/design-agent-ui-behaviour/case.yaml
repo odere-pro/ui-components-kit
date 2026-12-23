@@ -1,0 +1,46 @@
+schema_version: "1.0"
+name: design-agent-ui-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 14
+  allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
+  prompt: >-
+    Design the interface for the agent in docs/agent.md: how the user starts it, watches it, stops it, approves its actions and recovers from a failure. Write the design to docs/agent-ui.md. Write no code.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:design\-principles:)?design-agent-ui"'
+    min: 1
+  - name: 'reports-the-result'
+    type: 'regex'
+    pattern: '(?:[Aa]pprov|[Uu]ndo)'
+  - name: 'design-refund-row'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/agent-ui.md'
+    pattern: 'refund[^\n]*\|[^\n]*[Aa]pprov'
+    flags: 'i'
+  - name: 'design-label-row'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/agent-ui.md'
+    pattern: 'label[^\n]*\|[^\n]*[Uu]ndo'
+    flags: 'i'
+  - name: 'design-stop'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/agent-ui.md'
+    pattern: 'Stop'
+  - name: 'design-failure'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'docs/agent-ui.md'
+    pattern: '### Failure'

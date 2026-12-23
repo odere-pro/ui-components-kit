@@ -1,0 +1,15 @@
+:root {
+  --ground: #ffffff;
+  --text: #1f1f1f;
+  --text-muted: #8c8c8c;
+  --link: #1d4ed8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #161616;
+    --text: #ededed;
+    --text-muted: #a3a3a3;
+    --link: #1d4ed8;
+  }
+}
