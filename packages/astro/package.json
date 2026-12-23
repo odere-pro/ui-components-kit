@@ -26,6 +26,7 @@
   },
   "sideEffects": false,
   "files": [
+    "CHANGELOG.md",
     "dist",
     "src/components/*/*.astro",
     "src/diff/*.astro",

@@ -2,6 +2,7 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 import { describe, expect, it } from 'vitest';
 import { agentParts, components, layouts, type Contract } from '@odere-pro/core';
+import { contrastRatio } from '../../tokens/src/contrast.ts';
 import { makeFacts } from './build.ts';
 import { adviceProblems, slotsOf, type Sources } from './component.ts';
 import { patternPage, patternProblems } from './pattern.ts';
@@ -54,6 +55,36 @@ describe('the facts of this version', () => {
     );
     expect(lines).toEqual([]);
   });
+});
+
+describe('the example of a new theme', () => {
+  const theme = JSON.parse(page('theme.json')) as ReturnType<typeof themeData>;
+  const blocks = (/```css\n([\s\S]*?)```/.exec(page('theme.md'))?.[1] ?? '').split('{').slice(1);
+  const values = (text: string | undefined) =>
+    Object.fromEntries(
+      [...(text ?? '').matchAll(/(--ui-[\w-]+): (#\w+);/g)].map(([, name, value]) => [name, value]),
+    );
+  const dark = values(blocks[0]);
+  const light = { ...dark, ...values(blocks.at(-1)) };
+
+  it.each([
+    ['dark', dark],
+    ['light', light],
+  ] as const)('passes the contrast of each pair that it changes, %s', (mode, changed) => {
+    const all = { ...theme.modes[mode], ...changed };
+    const pairs = theme.pairs.filter(
+      ({ fg, bg }) =>
+        typeof bg === 'string' && typeof fg === 'string' && (fg in changed || bg in changed),
+    );
+    expect(pairs.length).toBeGreaterThan(3);
+    const low = pairs.filter(
+      ({ fg, bg, need }) => contrastRatio(all[fg as string] ?? '', all[bg as string] ?? '') < need,
+    );
+    expect(low).toEqual([]);
+  });
+
+  it('gives the light mode the same values for the system and the attribute', () =>
+    expect(values(blocks.at(-2))).toEqual(values(blocks.at(-1))));
 });
 
 describe('the examples', () => {

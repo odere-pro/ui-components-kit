@@ -60,23 +60,26 @@ const HOW = `\`theme.css\` puts the variables in a cascade layer, so a style of 
 
 \`\`\`css
 :root {
-  --ui-color-seal: #7a5cff;
+  --ui-color-seal: #7552f5;
   --ui-color-on-seal: #ffffff;
+  --ui-color-focus: #7552f5;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-mode]) {
     --ui-color-seal: #4b2bd6;
+    --ui-color-focus: #4b2bd6;
   }
 }
 
 [data-mode='light'] {
   --ui-color-seal: #4b2bd6;
+  --ui-color-focus: #4b2bd6;
 }
 \`\`\`
 
 - Give each colour for the dark and for the light mode. The first block is the dark mode, the 2 others are the light mode: 1 for the system setting and 1 for \`data-mode="light"\`.
-- The focus ring uses \`--ui-color-focus\`. Change it together with \`--ui-color-seal\`.
+- The focus ring uses \`--ui-color-focus\`. Change it together with \`--ui-color-seal\`, as the example does.
 - A ready second theme is in \`@odere-pro/tokens/classic.css\`. Import it in the layer \`tokens\`.
 - Change the variables only. Do not write a style for a \`ui-\` class: a new version can change the class.`;
 
