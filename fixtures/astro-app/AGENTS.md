@@ -38,6 +38,9 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 | `src/pages/[visit]/[name].astro` | 2 of the same component, for each component of the package. `plain` has no router. `first` and `second` have the `ClientRouter` and a link to the other page |
 | `src/pages/media.astro` | Each fixture of each component, for the print, forced colours and reduced motion tests |
 | `src/pages/overlays.astro` | A Menu that opens a Dialog, a Dialog with a field and a Toast, with a page script as an app has it. It writes each event in `window.heard` |
+| `src/pages/popover.astro` | A Popover with a form of 2 fields, whose button closes the panel, a Popover with only text, and a Popover in a Dialog. 2 Tooltips next to each other, and 1 on a Link |
+| `src/pages/form-controls.astro` | A form with a Select, a required MultiSelect and an Autocomplete with `optionsOnly`, a MultiSelect in a Popover and an Autocomplete in a Dialog. A second form has a Slider. It writes each sent form in `window.sent` |
+| `src/pages/aura.astro` | A working AgentAura around a Button, a seal Button, a Field, a Field with a date, a Tooltip and a Link, and a working Composer |
 | `src/pages/example/[name].astro` | 1 page for each example of `packages/astro/examples/`. The check copies the examples to `src/examples/` of the temp copy |
 | `src/pages/pattern-example/` | Only in the temp copy: the pages of `packages/astro/examples/patterns/`, as an app would have them |
 | `src/pages/pattern/document.astro` | The pattern `docs/patterns/document-page.md`: 1 DocLayout with a PartNav, 2 Tocs, 2 Parts and 4 Sections |
@@ -60,17 +63,24 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 | `test/app-screen.test.mjs` | The page title over the mesh, on the drawn pixels: C-5 behind the title and the lead, the grain, and the focus ring of the main slot, in the 4 themes at 1440, 900 and 390 px |
 | `test/app-nav.test.mjs` | The list of the AppNav on a phone under the real keyboard: Enter, Space, Escape and Tab. The scroll of the list, a press outside, and the page with no script |
 | `test/overlays.test.mjs` | The real keyboard on a Menu, a Dialog and a Toast: where the focus goes, Tab, Escape, a held Enter, and a Dialog in a low viewport |
-| `test/pixels.mjs` | Reads a part of the screen: its darkest and lightest pixel and the step between neighbour pixels |
-| `test/pointer.test.mjs` | The look of a Button, a Link, a row of a ProgressLog, a WorkSummary, a Field, a Checkbox and an entry of a Menu under a real pointer, at rest, on hover and held, in both modes. The taller rows of the Toc and the PartNav for a finger |
+| `test/popover.test.mjs` | The real keyboard and the real mouse on a Popover and a Tooltip: Tab in order, Escape, the focus back, a press outside, and the pointer that moves over the gap onto the hint |
+| `test/search-dialog.test.mjs` | The real keyboard on a SearchDialog: the shortcut from a field and with another modal open, a held key, the arrow keys in the text and in the filters, Tab, Escape, the focus back, and a press next to the window |
+| `test/form-controls.test.mjs` | The real keyboard and the real mouse on a MultiSelect, an Autocomplete and a Slider: the first focus, Escape, a press outside, print, a refused form, a form reset, a drag, the drawn track, and the page with no script |
+| `test/aura-ring.test.mjs` | The focus ring in a working aura, on the drawn pixels: 3:1 or more to the ground under it and 1 px on each side, at the full strength of the light, in the 4 themes. `SHOW=1` prints each ratio |
+| `test/states.test.mjs` | Each control of each fixture on `/media/`, also in an open layer. The keyboard reaches it, and its ring is closed and has 3:1 on the drawn pixels, in light and dark. A disabled control takes no focus and no press. Hover moves nothing. The list comes from the contracts, so a new part is covered with no work |
+| `test/states.mjs` | The tools of the states test in the page. They find 1 control of each look, walk with Tab (a date and a time take more than 1 Tab, 9 at most), and show 1 part or 1 layer alone, so nothing covers a ring |
+| `test/pixels.mjs` | Reads a part of the screen: its darkest and lightest pixel and the step between neighbour pixels. `newPixels` compares the pictures before and with the focus: the thickness of a new ring. A third picture, with the focus and a transparent outline, gives the contrast of the ring to the pixels under it |
+| `test/pointer.test.mjs` | The look of a Button, a Link, a row of a ProgressLog, a WorkSummary, a Field, a Select, a MultiSelect, a Checkbox, an Option and an entry of a Menu and a result of a SearchDialog under a real pointer, at rest, on hover and held, in both modes. The taller rows of the Toc, the PartNav and the SearchDialog for a finger |
 | `test/media.test.mjs` | The computed styles under the real print, forced colours and reduced motion settings of Chromium |
 | `test/media-rows.mjs` | The rows of the media test: selector, property, value. The mark `bare` is for a rule of a component that `theme/base.css` also covers: the test reads the row with the base rule off. The mark `focus` is for a rule of an element with the focus |
-| `test/media.mjs` | The tools in the page. `openLayers` opens each Dialog and each Menu, so their styles are there. They switch 1 media rule off, so that a test proves that each rule has a row |
+| `test/media.mjs` | The tools in the page. `openLayers` opens the first Dialog, Menu, Popover, MultiSelect, Autocomplete and Tooltip, so their styles are there. They switch 1 media rule off, so that a test proves that each rule has a row |
 | `test/site.mjs` | The browser, the route to `dist` and the page changes |
 
 - `test/scripts.test.mjs` opens only as many pages at a time as the machine has cores. With each page open at the same time, a page waits for the others and passes the limit of 3000 ms. Do not make the limit longer and do not retry a test.
 - A story sends simulated events, and they do not turn on `:hover` or `:active`. Only a Playwright pointer does, so a test of these states goes to `test/pointer.test.mjs`.
 - A fault between 2 components does not show in the tests of 1 component. A test of a composition goes to a page in `src/pages/pattern/` and to `test/patterns.test.mjs`.
 - CI and the nightly run set `FIXTURE_BROWSERS=chromium,webkit`. `make check` on a machine uses only Chromium, so nobody must download WebKit for a commit.
+- The states test leaves out a `listbox` and an `option`. The focus stays in their combobox, so they never have a ring.
 - WebKit has no forced colours. The test "each part has its value" of that setting has the only skip, and the skip names the reason. Do not skip a test for another cause.
 - Chromium keeps space for its scrollbar, so at a viewport of 880 px the Frame is under 880 px. A test of the wide screen uses 900 px.
 - An SVG filter with `feTurbulence` ignores its source. `visibility: hidden` does not hide the grain in Chromium, and `display: none` does.

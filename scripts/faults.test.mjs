@@ -116,9 +116,9 @@ test('tests that fail with no fault stop the check, so they never count as a cat
   assert.equal(await checkFaults(lab({ total: 0, failed: 0 }, caught), one), 1);
 });
 
-test('a page of the design guide shows many components, so it can change with any of them', () => {
+test('a page of the guide shows many components, so it can change with any of them', () => {
   const images = [fault('names', 'image', { on: 'chart' })];
-  const found = judgeImages(images, ['guide-components__page-actual.png']);
+  const found = judgeImages(images, ['guide-05-component-rules__page-actual.png']);
   assert.deepEqual(found.other, []);
   assert.equal(found.results[0].verdict, 'missed');
 });

@@ -104,7 +104,7 @@ test('M-9 turbo selects the affected tasks by their inputs, so a docs commit sel
     return git('rev-parse', 'HEAD').trim();
   };
   const base = commit('base');
-  appendFileSync(join(clone, 'docs/design/icons-and-motion.md'), 'more\n');
+  appendFileSync(join(clone, 'docs/design/component-rules.md'), 'more\n');
   commit('docs');
   const turbo = join(ROOT, 'node_modules/.bin/turbo');
   const plan = execFileSync(turbo, ['run', 'test', '--affected', '--dry=json'], {
@@ -115,5 +115,5 @@ test('M-9 turbo selects the affected tasks by their inputs, so a docs commit sel
   const tests = JSON.parse(plan)
     .tasks.filter((task) => task.task === 'test')
     .map((task) => task.package);
-  assert.deepEqual(tests.sort(), ['@odere-pro/css', '@odere-pro/icons', '@odere-pro/tokens']);
+  assert.deepEqual(tests.sort(), ['@odere-pro/css', '@odere-pro/tokens']);
 });

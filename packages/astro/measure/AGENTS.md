@@ -22,7 +22,7 @@ A story test checks the values that its author thought of. An image test needs a
 
 | Test               | What it does                                                                                                                                            | What fails                                                                         |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `stories.test.ts`  | Opens each story as shown, then at 320, 390, 768 and 1440 px in 2 themes and 2 modes. A guide story is made for 1 size, so it is measured as shown only | Each fault of the table below, a console error or warning, a failed request        |
+| `stories.test.ts`  | Opens each story as shown, then at 320, 390, 768 and 1440 px in 2 themes and 2 modes | Each fault of the table below, a console error or warning, a failed request        |
 | `walk.test.ts`     | Goes through all stories in 1 page, forward and back, as a click in the sidebar does                                                                    | A story whose size, colour or root differs from the same story in a new page       |
 | `settings.test.ts` | Opens each story in forced colours. Puts a word of 53 letters in the free texts at 320 px. Sets the focus on a current Link                             | A text that the forced colours hide, a word that leaves its box, a line that bends |
 | `measures.test.ts` | Plants 1 fault of each sort in a page                                                                                                                   | A measure that does not find its fault                                             |
@@ -52,6 +52,12 @@ A story test checks the values that its author thought of. An image test needs a
 
 `packages/astro/TODO.md` holds the open items of this folder.
 
+- A part that holds an empty live region has no size until its text comes, such as a closed Toast. It does not count. A live region with a hidden text counts.
+- A frame that goes to a new page stops the requests of its old page. The live screens of the guide do that at each new look, so these requests do not count. An answer with 404 in a frame counts.
+- After its `play`, Storybook waits up to 5 s for each animation that ends, such as the pulse of an AgentAura. `endMotion` ends these animations at that moment. The animation still runs in the `play`.
+- A Storybook page in an `iframe` sends its events to the page around it. `hearNoFrame` keeps them out, because the end of a story in a frame looked like the end of the story itself.
+- The measure loads each `iframe` of a story, also one with `loading="lazy"`, and waits until the story in it ends. A live screen takes its height from that story.
+- After a new width, the measure waits for 2 frames. A script that follows the width with a `ResizeObserver` and an animation frame has set its size then.
 - The computed style in forced colours looks correct also when the text is hidden. Chromium draws a block in the page colour behind each text, unless the element has `forced-color-adjust: none`. The measure counts with that block.
 - The contrast measure skips a text on a background image or a gradient. It does not measure an icon, a border or a focus ring. The story tests of each component do.
 - The forced colours measure reads texts only. It does not see a border, a focus ring or an icon.

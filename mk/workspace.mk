@@ -1,13 +1,9 @@
-.PHONY: dev.install test.affected test.lint check-all test.speed test.faults test.measure test.visual test.visual-update test.visual-changed test.guide pkg.pack pkg.size dev.ci-lint
+.PHONY: dev.install test.affected test.lint check-all test.speed test.faults test.measure test.visual test.visual-update test.visual-changed pkg.pack pkg.size dev.ci-lint
 
 TASKS ?= lint typecheck test
 PARAMS_test.affected := TASKS
 PARAMS_pkg.size := SIZE_BUDGET_BYTES
 PARAMS_test.faults := FAULTS
-
-GUIDE ?=
-SECTION ?=
-PARAMS_test.guide := GUIDE SECTION
 
 dev.install: ## Install the workspace from the lock file
 	pnpm install --frozen-lockfile
@@ -40,9 +36,6 @@ test.visual-update: ## Write the baseline images again in the same Linux contain
 
 test.visual-changed: ## List each baseline image that changed since the merge base, before and after
 	node scripts/changed-images.mjs
-
-test.guide: ## Compare the guide stories with the page of the design guide, 0 pixels tolerance (needs Docker and GUIDE)
-	node packages/astro/visual/guide/run.ts '$(GUIDE)' '$(SECTION)'
 
 pkg.pack: ## Run publint and attw on the packed form of each package
 	pnpm exec turbo run pack-check

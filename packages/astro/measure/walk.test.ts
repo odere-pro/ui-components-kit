@@ -3,6 +3,8 @@ import type { Page } from 'playwright';
 import { storyIds } from './site.ts';
 import { startStorybook } from './storybook.ts';
 
+const PAGES = 4;
+
 let storybook: Awaited<ReturnType<typeof startStorybook>>;
 
 beforeAll(async () => {
@@ -52,8 +54,9 @@ describe('a story does not depend on the story before it', () => {
   const fresh = new Map<string, State>();
 
   beforeAll(async () => {
-    const half = Math.ceil(storyIds.length / 2);
-    const parts = [storyIds.slice(0, half), storyIds.slice(half)];
+    const parts = Array.from({ length: PAGES }, (_, page) =>
+      storyIds.filter((_, index) => index % PAGES === page),
+    );
     for (const { states } of await Promise.all(parts.map((ids) => statesOf(ids, 'open'))))
       for (const [id, state] of states) fresh.set(id, state);
   });

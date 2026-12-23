@@ -33,14 +33,20 @@ A new story has no baseline, so it fails until step 4 and has only an `-actual` 
 
 A story with long content can need more images. Add `tags: ['visual-narrow']` for 390 px or `tags: ['visual-print']` for print.
 
-A story that sets its own mode looks the same in light and dark. Add `tags: ['visual-one-mode']` for the `light` image only. The story of the whole guide has `visual-none`, because each of its sections has its own image.
+A story that sets its own mode looks the same in light and dark. Add `tags: ['visual-one-mode']` for the `light` image only. A story that only tests a behaviour has `visual-none`, so it has no image.
+
+A page of the guide follows the toolbar, so its story has a `light` and a `dark` image, as each other story. The window grows to the full height of the page, and no option is necessary: the longest page is 15 629 px, and an image of 24 000 px is complete.
 
 ### Why each run gives the same image
 
-- **State.** `setup.ts` takes the screenshot after the `play` checks. Vitest finishes each transition and animation, and hides the caret.
+- **State.** `setup.ts` takes the screenshot after the `play` checks. Vitest hides the caret.
+- **Scripts.** A script of a component can load after the `play`, and then the page grows. `loadScripts` imports each script of the story again. The browser gives the same module, so the setup waits until it ran.
+- **Motion.** Chromium paints an element on its own layer while its opacity moves. After the end it merges the layers, and colours change by 1 to 3 of 255 levels. `endMotion` ends each animation, turns motion off and waits 2 frames.
+- **Marker of the Toc.** After a click on a link, the marker stays on the target until the page scrolls away from it. The window grows for the image, and the marker can let go or not. A `play` that follows such a link ends with `leaveTheTarget` of the test kit, so the marker follows the position only.
+- **Copied.** A Copy button says "Copied" for 1.5 s, and a story can need more images than fit in that time. A `play` that presses it binds the button with `resetMs: 60_000`.
 - **Fonts.** The setup loads each font face before the screenshot. A character that Geist and Fragment Mono do not have comes from the system font. The container thus keeps only the Liberation fonts and checks their checksum. In `fonts.conf`, `system-ui` and `sans-serif` are Liberation Sans. The value `monospace` is Liberation Mono. If the image build fails at that step, set the new checksum and update the baselines.
 - **Clock.** `Date` has a fixed value during a story.
-- **Size.** The page is 1200 px wide. If a story is wider or taller, the browser window grows to hold it. The variants `narrow-dark` and `print` remove the width that `play` sets.
+- **Size.** The page is 1200 px wide. If a story is wider or taller, the browser window grows to hold it. The setup measures again when the page grew with the window. The variants `narrow-dark` and `print` remove the width that `play` sets.
 - **Window height.** A value in `vh` grows with the window. `fixHeights` uses its value in a window of 900 px.
 - **Raster.** `--disable-partial-raster` makes Chromium draw a full tile again after a change. Without it, a button that changed had 2 results. The corners differed in 20 pixels, by 7 of 255 levels or less.
 - **Machine.** The container pins the Node image, the browser and the processor type. The files come from `git ls-files`, so a file that git ignores is not in it.
@@ -62,7 +68,6 @@ The threshold is 0 pixels. If a run differs with no change of the code, find the
 | `shots.ts` | The images of each story, with the 4 tags |
 | `fixedHeight.ts` | Changes the window height units to pixels |
 | `baselineReporter.ts` | Fails the run if a baseline has no story or a story has no baseline |
-| `guide/` | The comparison of the guide stories with the design guide. [guide/AGENTS.md](guide/AGENTS.md) tells how |
 | `baselines/` | The committed images |
 | `out/` | The images of a failed run. Git ignores it |
 

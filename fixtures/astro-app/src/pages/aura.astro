@@ -1,0 +1,57 @@
+---
+import '@odere-pro/css/theme.css';
+import AgentAura from '@odere-pro/astro/AgentAura.astro';
+import Button from '@odere-pro/astro/Button.astro';
+import Composer from '@odere-pro/astro/Composer.astro';
+import Field from '@odere-pro/astro/Field.astro';
+import Link from '@odere-pro/astro/Link.astro';
+import Slider from '@odere-pro/astro/Slider.astro';
+import Tooltip from '@odere-pro/astro/Tooltip.astro';
+
+const working = { stateLabel: 'agent-2 is working', working: true };
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>The focus in an aura</title>
+  </head>
+  <body>
+    <main>
+      <AgentAura {...working} data-case="button"><Button label="Write" /></AgentAura>
+      <AgentAura {...working} data-case="seal button"><Button label="Apply" seal /></AgentAura>
+      <AgentAura {...working} data-case="field"
+        ><Field label="Title" name="title" value="Open orders" help="agent-2 writes a title"
+      /></AgentAura>
+      <AgentAura {...working} data-case="date"
+        ><Field label="First day" name="day" type="date" value="2026-12-24"
+      /></AgentAura>
+      <AgentAura {...working} data-case="slider"
+        ><Slider label="Agents at the same time" name="agents" value={4} min={1} max={8}
+      /></AgentAura>
+      <AgentAura {...working} data-case="tooltip"
+        ><Tooltip text="Copies the address"><Button label="Copy" /></Tooltip></AgentAura
+      >
+      <AgentAura {...working} data-case="link"><Link href="/aura/" label="Report" /></AgentAura>
+      <div data-case="composer">
+        <Composer
+          label="Reply to the agent"
+          placeholder="Reply to the agent"
+          sendLabel="Send"
+          stopLabel="Stop the agent"
+          working="agent-2 is writing a reply"
+        />
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  main {
+    display: grid;
+    gap: 96px;
+    max-inline-size: 420px;
+    padding: 64px;
+  }
+</style>

@@ -1,4 +1,4 @@
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import { ruleOf, tokenRgb } from './computed.ts';
 import { nextFrame } from './wait.ts';
 
@@ -55,6 +55,12 @@ export const currentHrefs = (root: HTMLElement) =>
 
 export const isCurrent = async (root: HTMLElement, href: string) =>
   expect(currentHrefs(root)).toEqual([href]);
+
+export const leaveTheTarget = async () => {
+  await scrollToShare(1);
+  await scrollToShare(0);
+  await waitFor(() => expect(window.location.hash).toBe(''));
+};
 
 export const currentLine = async (link: HTMLElement) => {
   const style = getComputedStyle(link);

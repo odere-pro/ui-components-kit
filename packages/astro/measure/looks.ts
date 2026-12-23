@@ -33,7 +33,8 @@ export const stopMotion = (page: Page) =>
 
 export const setWidth = async (page: Page, width: number) => {
   await page.setViewportSize({ width, height: 900 });
-  await page.evaluate(() => {
+  await page.evaluate(async () => {
     document.querySelector<HTMLElement>('#storybook-root')?.style.removeProperty('inline-size');
+    await window.measures.sizesFollow();
   });
 };

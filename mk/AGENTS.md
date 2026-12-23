@@ -24,7 +24,7 @@ A target is called as `make <group> [command] [PARAMETER=value ...]`. Its real n
 - `mk/release.mk` adds `pkg.size` to `check-all`. It sets an empty `SIZE_BUDGET_BYTES`, so each entry of `.size-limit.js` keeps its own budget.
 - A call with targets of 2 groups uses the dotted names, for example `make redline.licences redline.release` in the `pre-commit` hook.
 - To add a check of the repo to `make check`, make it a prerequisite of `test.gates`. The `Gates` job of `ci.yml` runs `make test gates`, so CI gets the check too. If a command of `make check` is not in `ci.yml`, `scripts/ci-checks.test.mjs` fails.
-- `BASE` takes its value from `TURBO_SCM_BASE`. CI sets it to `origin/main` for a pull request, and to the commit before the push for a push to `main`.
+- `BASE` takes its value from `TURBO_SCM_BASE`. CI sets it to `origin/main` for a pull request, and to the commit before the push for a push to `main`. The `pre-push` hook sets it to `main` of the remote of the push.
 - `turbo run --affected` selects a task by its inputs (`affectedUsingTaskInputs` in `turbo.json`). If a package test reads a file of `docs/`, list the file in the `turbo.json` of the package. The test `scripts/docs-inputs.test.mjs` fails when a file is not in the list.
 - To add a command: add `<group>.<command>: ## <help line>` and its recipe, add the command to `CMDS_<group>` in `help.mk`, and add `PARAMS_<group>.<command>` and `ABOUT_<PARAMETER>` for each parameter.
 
@@ -36,7 +36,7 @@ A target is called as `make <group> [command] [PARAMETER=value ...]`. Its real n
 | `mk/skills.mk` | `skill.lint` (added to `test.gates` and `check-all`) and `skill.evals` (`EVAL_RUNS`, `EVAL_ARGS`) |
 | `mk/docs.mk` | `docs.standards` (added to `docs.all`), `docs.vocab` (added to `test.gates`), `docs.vocab-all` (added to `check-all`) and `docs.vocab-keep` |
 | `mk/hooks.mk` | `dev.hooks`: points git at `.githooks`. `dev.storybook`: starts the Astro Storybook |
-| `mk/workspace.mk` | `dev.install`, `test.affected` (`TASKS`, part of `check`), `test.lint` (part of `check` and `check-all`), `check-all`, `test.speed`, `test.faults` (`FAULTS`, not in `check`), `test.measure` (not in `check`; `ci.yml` runs it), `test.visual`, `test.visual-update`, `test.visual-changed`, `test.guide` (`GUIDE`, `SECTION`), `pkg.pack`, `pkg.size` (`SIZE_BUDGET_BYTES`) and `dev.ci-lint` |
+| `mk/workspace.mk` | `dev.install`, `test.affected` (`TASKS`, part of `check`), `test.lint` (part of `check` and `check-all`), `check-all`, `test.speed`, `test.faults` (`FAULTS`, not in `check`), `test.measure` (not in `check`; `ci.yml` runs it), `test.visual`, `test.visual-update`, `test.visual-changed`, `pkg.pack`, `pkg.size` (`SIZE_BUDGET_BYTES`) and `dev.ci-lint` |
 | `mk/design.mk` | `design.changed` (added to `test.gates`, `BASE`), `design.all` (added to `check-all`), `design.refs` and `design.refs-check` (added to `docs.all`). It sets `BASE` and `BASE_OPT`, which `docs.vocab` also uses |
 | `mk/core.mk` | `test.coverage` (added to `check-all`) |
 | `mk/plugins.mk` | `plugin.all` (added to `check-all`) and its parts, `plugin.changed` (added to `check`; the job `Plugins` of `ci.yml` runs it), and `plugin.setup`, `plugin.fmt`, `plugin.standard`, `plugin.new`, `plugin.evals` and `plugin.tag`. `DEVKIT` is the clone of `agentic-dev-kit` |
