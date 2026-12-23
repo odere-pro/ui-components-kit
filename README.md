@@ -1,0 +1,49 @@
+---
+description: "The marketplace of plugins to design, build, test and debug user interfaces."
+tags: [readme, root]
+timestamp: 2026-12-23T12:00:00Z
+---
+
+# ui-component-library
+
+A Claude Code marketplace with 3 plugins for work on user interfaces. Add the marketplace, then install the plugins that you need.
+
+## Plugins
+
+| Plugin | What it gives |
+|---|---|
+| `astro-kit` | Skills to build an Astro app with the `@odere-pro` components: set up, build, compose, theme, check, test, debug and upgrade |
+| `design-principles` | Skills to design and review an interface, with a source for each principle. For any framework |
+| `storybook-kit` | Skills to set up, design, write, test, debug, audit, upgrade and extend a Storybook |
+
+## Install
+
+```bash
+claude plugin marketplace add odere-pro/ui-component-library
+claude plugin install astro-kit@ui-component-library --scope project
+claude plugin install design-principles@ui-component-library --scope project
+claude plugin install storybook-kit@ui-component-library --scope project
+```
+
+Each plugin works alone. The plugin code uses the Python standard library only. It runs from the plugin folder with `python3` 3.11 or later and needs no install.
+
+Updates are off by default for a marketplace that you add. Run `claude plugin marketplace update ui-component-library` to get a new version, or turn on the automatic update of the marketplace in `/plugin`.
+
+## The components
+
+The components come from npm, for example `@odere-pro/astro`. Their source is the repository `odere-pro/design-library`. Each package holds the facts of its components, and `astro-kit` reads the facts of the version that your app has.
+
+## Develop
+
+Clone `odere-pro/agentic-dev-kit` next to this repo, because its lints check this repo too. Then run:
+
+```bash
+make setup
+make check
+```
+
+Read [AGENTS.md](AGENTS.md) for the rules.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

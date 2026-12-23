@@ -1,0 +1,69 @@
+[project]
+name = "ui-component-library"
+version = "0.1.0"
+description = "Python side of the ui-component-library plugins: read-only commands and their tests."
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+  "pytest>=9.2",
+  "pytest-cov>=7.1",
+  "pytest-xdist>=3.8",
+  "pytest-socket>=0.8",
+  "ruff>=0.17",
+  "mypy>=2.0",
+  "pyyaml>=6.0",
+  "types-PyYAML>=6.0",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+force-exclude = true
+
+[tool.ruff.format]
+exclude = ["plugins/*/evals/*/scaffold.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S", "RUF", "C901", "BLE001"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.isort]
+known-first-party = ["devkit_storybook", "ui_astro", "ui_principles"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/test_*.py" = ["S101", "S105", "S106", "S603", "S607"]
+"plugins/**/src/**" = ["S603", "S607"]
+"plugins/*/evals/*/scaffold.py" = ["S603", "S607"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["plugins", "tests"]
+explicit_package_bases = true
+mypy_path = ["plugins/astro-kit/src", "plugins/design-principles/src", "plugins/storybook-kit/src"]
+exclude = ["/evals/", "/fixtures/"]
+
+[tool.pytest.ini_options]
+testpaths = ["plugins", "tests"]
+norecursedirs = [".*", "build", "dist", "node_modules", "__pycache__", "evals", "fixtures"]
+python_files = ["test_*.py"]
+addopts = "--strict-markers -p no:cacheprovider --import-mode=importlib"
+pythonpath = ["plugins/astro-kit/src", "plugins/design-principles/src", "plugins/storybook-kit/src"]
+markers = ["req(id): the requirement id this test verifies"]
+
+[tool.coverage.run]
+source = ["plugins"]
+branch = true
+omit = ["*/test_*.py"]
+patch = ["subprocess"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
