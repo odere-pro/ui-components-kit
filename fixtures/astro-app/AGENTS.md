@@ -16,7 +16,7 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 
 1. `scripts/fixture-check.mjs` builds the packages with turbo.
 2. It copies this folder to a temp folder outside the repo, so pnpm does not see the workspace.
-3. It packs each package that `package.json` names to `tarballs/<name>.tgz` in the copy. `pnpm-workspace.yaml` overrides each `@odere-pro` package with its tarball, so a package that depends on another one also gets the tarball, not the registry version.
+3. It copies the examples of `packages/astro/examples/` into the copy. Then it packs each package that `package.json` names to `tarballs/<name>.tgz` in the copy. `pnpm-workspace.yaml` overrides each `@odere-pro` package with its tarball, so a package that depends on another one also gets the tarball, not the registry version.
 4. It installs the app and loads each entry. Each entry must have an export, and each named import of `src/` must exist.
 5. It runs `astro check`, so the types of the packed components fit their use in the app. Then it runs `astro build` and checks `dist/index.html`.
 6. It installs each browser of `FIXTURE_BROWSERS` (`chromium` by default) for the pinned Playwright version, if the machine does not have it.
@@ -38,6 +38,8 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 | `src/pages/[visit]/[name].astro` | 2 of the same component, for each component of the package. `plain` has no router. `first` and `second` have the `ClientRouter` and a link to the other page |
 | `src/pages/media.astro` | Each fixture of each component, for the print, forced colours and reduced motion tests |
 | `src/pages/overlays.astro` | A Menu that opens a Dialog, a Dialog with a field and a Toast, with a page script as an app has it. It writes each event in `window.heard` |
+| `src/pages/example/[name].astro` | 1 page for each example of `packages/astro/examples/`. The check copies the examples to `src/examples/` of the temp copy |
+| `src/pages/pattern-example/` | Only in the temp copy: the pages of `packages/astro/examples/patterns/`, as an app would have them |
 | `src/pages/pattern/document.astro` | The pattern `docs/patterns/document-page.md`: 1 DocLayout with a PartNav, 2 Tocs, 2 Parts and 4 Sections |
 | `src/pages/pattern/app-screen/[theme].astro` | An app screen: a Frame with a PageTitle in its slot `header`. 1 page for each mode of each theme. The 2 pages of classic load `classic.css` in a style of the page |
 | `src/pages/pattern/app-nav.astro` | An AppNav with 20 links and a control in its slot `end`, in a Frame. The list is higher than the screen of a phone |
@@ -54,6 +56,7 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 | `test/scripts.test.mjs` | Each component shows from the packed package with no page error. Each component script works on 2 of the same component, with no router, after a page change and after Back. The ModeSwitch restores the saved mode |
 | `test/scripts.mjs` | One check for each component with a script. A check uses the component as a user does and reads the result |
 | `test/patterns.test.mjs` | The components work together on a real page: the current Part and Section at 1440 px and 390 px, the top bar over the text on a phone, the mode switch, and the review of 1 task from its card to the commit |
+| `test/examples.test.mjs` | Each example and each pattern page shows with no page error, no double id, no missing target and no sideways scroll, at 1440 and 390 px. The filter of the app screen, the send and stop of the agent chat, and the review of the agent task view work |
 | `test/app-screen.test.mjs` | The page title over the mesh, on the drawn pixels: C-5 behind the title and the lead, the grain, and the focus ring of the main slot, in the 4 themes at 1440, 900 and 390 px |
 | `test/app-nav.test.mjs` | The list of the AppNav on a phone under the real keyboard: Enter, Space, Escape and Tab. The scroll of the list, a press outside, and the page with no script |
 | `test/overlays.test.mjs` | The real keyboard on a Menu, a Dialog and a Toast: where the focus goes, Tab, Escape, a held Enter, and a Dialog in a low viewport |

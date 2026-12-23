@@ -14,6 +14,7 @@ import { basename, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const FIXTURE = 'fixtures/astro-app';
+const EXAMPLES = 'packages/astro/examples';
 const SCOPE = '@odere-pro/';
 const SOURCE = /\.(?:astro|[cm]?[jt]sx?)$/;
 const CHANGE =
@@ -176,6 +177,16 @@ function packInto(root, app) {
   return problems;
 }
 
+export function copyExamples(root, app) {
+  const from = join(root, EXAMPLES);
+  const patterns = join(from, 'patterns');
+  cpSync(from, join(app, 'src/examples'), {
+    recursive: true,
+    filter: (path) => path !== patterns,
+  });
+  cpSync(patterns, join(app, 'src/pages/pattern-example'), { recursive: true });
+}
+
 function testIn(browser, app) {
   const system = browser === 'webkit' && process.env.CI ? ['--with-deps'] : [];
   run('pnpm', ['exec', 'playwright', 'install', ...system, '--only-shell', browser], app);
@@ -192,6 +203,7 @@ async function fullCheck(root, keep, browsers) {
       recursive: true,
       filter: (path) => !SKIP.has(basename(path)),
     });
+    copyExamples(root, app);
     const problems = packInto(root, app);
     if (problems.length === 0) {
       run('pnpm', ['install', '--no-frozen-lockfile', '--prefer-offline'], app);

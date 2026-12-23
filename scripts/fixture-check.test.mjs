@@ -1,13 +1,14 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   browsersOf,
   changedFiles,
+  copyExamples,
   importedNames,
   touchesPackages,
   verifyApp,
@@ -227,4 +228,18 @@ test('R5-4 --if-changed skips the check when no package changed since the base',
   });
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /skipped/);
+});
+
+test('the fixture gets each example of a component and each pattern as a page', () => {
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  const app = temp('fixture-examples-');
+  copyExamples(root, app);
+  const from = join(root, 'packages/astro/examples');
+  const parts = readdirSync(from).filter((name) => name.endsWith('.astro'));
+  assert.ok(parts.length > 40);
+  assert.deepEqual(readdirSync(join(app, 'src/examples')).sort(), parts.sort());
+  assert.deepEqual(
+    readdirSync(join(app, 'src/pages/pattern-example')).sort(),
+    readdirSync(join(from, 'patterns')).sort(),
+  );
 });

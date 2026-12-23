@@ -62,16 +62,15 @@ The publish uses npm trusted publishing. The `publish` job gets a short-lived OI
 
 Do these steps once, before the first release.
 
-1. Choose the licence of the packages. No package has a `license` field yet.
-2. Create the organisation `odere-pro` on npmjs.com.
-3. In the GitHub settings of the repo, add the environment `npm`. Add yourself as the required reviewer.
-4. Run `node scripts/release-check.mjs --environment npm`. It must print `passed` before the first run with `dry-run` off.
-5. Let the workflow push to `main`: the branch rules of `main` must let GitHub Actions push the version commit. The commit is not signed.
-6. Publish version 0.0.0 of each package by hand, as the next section tells. npm adds a trusted publisher only to a package that exists.
-7. On npmjs.com, add a trusted publisher to each package, with the values of the table below.
-8. Start the first release in less than 2 days. npm removes a trusted publisher that publishes nothing in that time.
+1. Create the organisation `odere-pro` on npmjs.com.
+2. In the GitHub settings of the repo, add the environment `npm`. Add yourself as the required reviewer.
+3. Run `node scripts/release-check.mjs --environment npm`. It must print `passed` before the first run with `dry-run` off.
+4. Let the workflow push to `main`: the branch rules of `main` must let GitHub Actions push the version commit. The commit is not signed.
+5. Publish version 0.0.0 of each package by hand, as the next section tells. npm adds a trusted publisher only to a package that exists.
+6. On npmjs.com, add a trusted publisher to each package, with the values of the table below.
+7. Start the first release in less than 2 days. npm removes a trusted publisher that publishes nothing in that time.
 
-If the environment `npm` does not exist, GitHub creates it with no reviewer when the `publish` job starts. Then no person approves the publish. The `verify` job does the same check as step 4 and stops the run.
+If the environment `npm` does not exist, GitHub creates it with no reviewer when the `publish` job starts. Then no person approves the publish. The `verify` job does the same check as step 3 and stops the run.
 
 | Field of the trusted publisher | Value |
 |---|---|

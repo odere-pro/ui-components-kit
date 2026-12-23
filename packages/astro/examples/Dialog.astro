@@ -1,0 +1,20 @@
+---
+import Button from '@odere-pro/astro/Button.astro';
+import Dialog from '@odere-pro/astro/Dialog.astro';
+---
+
+<Button label="Delete the run" data-ui-dialog-open="delete-run" />
+<Dialog
+  id="delete-run"
+  title="Delete the run?"
+  text="The run and its log leave the history. You cannot undo this."
+  confirmLabel="Delete the run"
+  cancelLabel="Cancel"
+  destructive
+/>
+
+<script>
+  document.getElementById('delete-run')?.addEventListener('confirm', () => {
+    console.log('Delete the run on the server here');
+  });
+</script>

@@ -1,0 +1,17 @@
+---
+import Badge from '@odere-pro/astro/Badge.astro';
+import Button from '@odere-pro/astro/Button.astro';
+import Card from '@odere-pro/astro/Card.astro';
+import Link from '@odere-pro/astro/Link.astro';
+---
+
+<h2>Runs of today</h2>
+<Card
+  label="Run 41"
+  title="Count only the open orders"
+  text="The run read 12 files and changed 2 files."
+>
+  <Badge label="Review" tone="warn" />
+  <Button slot="actions" label="Start the run again" />
+  <Link slot="actions" href="/runs/41/" label="Read the log of run 41" />
+</Card>

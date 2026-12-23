@@ -9,6 +9,7 @@
     "accessibility",
     "framework-free"
   ],
+  "license": "MIT",
   "homepage": "https://github.com/odere-pro/design-library/tree/main/packages/core#readme",
   "bugs": {
     "url": "https://github.com/odere-pro/design-library/issues"
@@ -24,6 +25,7 @@
   },
   "sideEffects": false,
   "files": [
+    "CHANGELOG.md",
     "dist"
   ],
   "exports": {

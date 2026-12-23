@@ -1,0 +1,33 @@
+---
+description: "A topic inside a Part of a document, with a title that a link can go to."
+tags: [advice, component]
+timestamp: 2026-12-23T12:30:00Z
+---
+
+# Section
+
+## Use it when
+
+- A Part has 2 or more topics that the reader looks for by name.
+- A Toc lists the topics. The `id` is the same in the 2 components.
+
+## Use something else when
+
+- The unit is a major topic of the page: use a Part.
+- The block is 1 item in a list of items: use a Card.
+- The block is a note or a warning: use a Callout.
+
+## Slots
+
+- `default`: the text of the Section. It can hold a Table, a Figure, a Callout or a CopyButton.
+
+## Accessibility
+
+- The title is a heading 1 level under the title of the Part. In a DocLayout, set `level` to 3.
+- With no `level`, the title is an `h2`. That is correct in a Part whose title is the `h1`.
+
+## Mistakes
+
+- A Section in a `div` in the Part. The Toc does not mark it, because it reads only the direct children of the Part.
+- 2 Sections with the same `id` in 2 Parts, such as "install". Put the name of the part first: "start-install".
+- An `id` with a space or a `#`, or a `level` other than 2 or 3. The build stops.

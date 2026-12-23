@@ -1,0 +1,22 @@
+---
+import { add16, folder20 } from '@odere-pro/icons';
+import EmptyState from '@odere-pro/astro/EmptyState.astro';
+---
+
+<h2>Runs</h2>
+<EmptyState
+  id="no-runs"
+  title="No runs yet"
+  text="Start a run to see its steps here."
+  buttonLabel="Start a run"
+  seal
+>
+  <Fragment slot="icon" set:html={folder20} />
+  <Fragment slot="buttonIcon" set:html={add16} />
+</EmptyState>
+
+<script>
+  document.getElementById('no-runs')?.addEventListener('start', () => {
+    console.log('Start the first run here');
+  });
+</script>

@@ -1,0 +1,31 @@
+---
+description: "A bar that shows how much of a task is done, or how much of a long page the reader has read."
+tags: [advice, component]
+timestamp: 2026-12-23T12:30:00Z
+---
+
+# ProgressBar
+
+## Use it when
+
+- A task has a known number of steps. Give the count in `text`, such as "3 of 9".
+- The reader sees how far they are in a long page. Set `template`, and the bar follows the scroll.
+
+## Use something else when
+
+- An agent works and the steps have names: use a ProgressLog or an AgentState.
+- You do not know how long the work takes: write the state in words. The bar has no look for that.
+- A value has a target that it can pass: use a BulletChart.
+
+## Accessibility
+
+- `label` is visible, and it is the name of the bar.
+- A screen reader reads `text` as the value, so write words that make sense alone: "3 of 9 stores".
+- A change of the value is not announced. Tell the end of the task in a Toast or in a status text.
+
+## Mistakes
+
+- A `template` for a task. The bar then shows the scroll of the page and does not use `value` and `text`.
+- A task that changes in the browser with no script of the page. The bar keeps the value of the build.
+- A script that changes only `value` of the `progress` element. Change `aria-valuetext` and the visible text too.
+- A `detailTemplate` with no `detail`, or a `max` of 0. The build stops.

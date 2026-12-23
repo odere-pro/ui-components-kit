@@ -1,0 +1,41 @@
+---
+description: "A question or a short form over the page, that the user must answer before the work goes on."
+tags: [advice, component]
+timestamp: 2026-12-23T12:30:00Z
+---
+
+# Dialog
+
+## Use it when
+
+- An action deletes or changes something, and the user cannot undo it. Set `destructive`.
+- The user gives 1 or 2 values before an action, such as a name.
+
+## Use something else when
+
+- The user can undo the action: do it, and show a Toast with an undo button.
+- The message needs no answer: use a Toast or a Callout.
+- The user picks 1 action from a list: use a Menu.
+- The form is long: give it a page of its own.
+
+## Needs
+
+- A control that opens it: a Button with the attribute `data-ui-dialog-open` and the `id` of the Dialog. A script can call `dialogOpening.openDialog(element)` of `@odere-pro/core`.
+- A listener for the event `confirm` that does the action. The Dialog only asks.
+
+## Slots
+
+- `default`: the fields of a short form, between the text and the buttons.
+
+## Accessibility
+
+- The focus goes into the Dialog when it opens, and back to the control when it closes.
+- With `destructive`, the first focus is on the cancel button.
+- Give each field in the slot a label.
+
+## Mistakes
+
+- A `confirmLabel` such as "Yes". Name the action: "Delete the run".
+- A Dialog for each small action. The user stops to read them.
+- A wrong value in the form that closes the Dialog. Call `event.preventDefault()` in the listener of `confirm` to keep it open.
+- A Toast while a Dialog is open. It is behind the Dialog, and a screen reader does not read it.

@@ -1,0 +1,42 @@
+---
+import InlineDiff from '@odere-pro/astro/InlineDiff.astro';
+import ReviewPanel from '@odere-pro/astro/ReviewPanel.astro';
+
+const buttons = { accept: 'Accept', reject: 'Reject', acceptAll: 'Accept all', undo: 'Undo' };
+const words = { accepted: 'Accepted', rejected: 'Rejected', removed: 'Removed', added: 'Added' };
+const messages = { allAccepted: 'All changes accepted', undone: 'Undone' };
+const files = [
+  { file: 'src/report.ts', line: 'const open = orders.filter(isOpen);' },
+  { file: 'src/orders.ts', line: 'export const isOpen = (order) => !order.closed;' },
+];
+---
+
+<ReviewPanel
+  id="review"
+  task="Count only the open orders"
+  files={files.map(({ file }) => ({ file, added: 1, removed: 0 }))}
+  commitLabel="Commit"
+  closedLabel="Committed"
+  addedText="Added"
+  removedText="Removed"
+>
+  <Fragment slot="changes">
+    {files.map(({ file, line }, index) => <div data-file={file} hidden={index > 0}>
+      <InlineDiff
+        file={file}
+        hunks={[{ id: 'h1', lines: [{ change: 'added', text: line }] }]}
+        texts={{ ...buttons, ...words, ...messages }}
+      />
+    </div>)}
+  </Fragment>
+</ReviewPanel>
+
+<script>
+  const review = document.getElementById('review');
+  review?.addEventListener('showFile', (event) => {
+    const { file } = (event as CustomEvent<{ file: string }>).detail;
+    for (const diff of review.querySelectorAll<HTMLElement>('[data-file]'))
+      diff.hidden = diff.dataset.file !== file;
+  });
+  review?.addEventListener('commit', () => console.log('Commit the accepted changes here'));
+</script>

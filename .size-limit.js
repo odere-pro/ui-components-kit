@@ -29,6 +29,7 @@ const budgets = [
   code('markdown', 27500),
   code('astro', 250),
   files('astro', 'components', 'packages/astro/src/components/*/*.astro', 27600),
+  files('astro', 'facts for agents', 'packages/astro/dist/facts/**/*', 65000),
   files('astro', 'Markdown drawing', 'packages/astro/src/markdown/*.{astro,ts}', 2500),
 ];
 

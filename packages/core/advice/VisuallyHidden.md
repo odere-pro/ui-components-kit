@@ -1,0 +1,30 @@
+---
+description: "Words that only a screen reader reads, for a meaning that the page shows in another way."
+tags: [advice, component]
+timestamp: 2026-12-23T12:30:00Z
+---
+
+# VisuallyHidden
+
+## Use it when
+
+- An icon, a sign or a place shows a meaning, and a screen reader needs the words.
+- A short visible text is not clear alone, such as "+12%".
+
+## Use something else when
+
+- The control is a Button with only an icon: set `iconAlone`. Its `label` is already hidden text.
+- A Link opens a new tab: set `external` and `externalHint`.
+- The heading above a table says the same as its caption: set `captionHidden` on the Table or the DataTable.
+- Each reader needs the text: write it on the page.
+
+## Accessibility
+
+- A screen reader reads the text at its place in the page. In a control, it is a part of the name.
+- Put `aria-hidden="true"` on the visible sign when the hidden text says the same. Else a screen reader reads the 2.
+
+## Mistakes
+
+- Help that a user who sees the page also needs. That user never gets it.
+- A hidden text with no space or full stop before it. A screen reader can read the 2 words as 1.
+- `aria-hidden` or `hidden` on the component. The screen reader then does not read it.

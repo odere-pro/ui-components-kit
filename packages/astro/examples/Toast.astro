@@ -1,0 +1,22 @@
+---
+import { arrowUndo16 } from '@odere-pro/icons';
+import Button from '@odere-pro/astro/Button.astro';
+import Toast from '@odere-pro/astro/Toast.astro';
+---
+
+<Button id="close-order" label="Close the order" />
+<Toast id="messages" closeLabel="Close the message">
+  <Fragment slot="buttonIcon" set:html={arrowUndo16} />
+</Toast>
+
+<script>
+  import { toastMessages } from '@odere-pro/core';
+
+  const toast = document.getElementById('messages');
+  document.getElementById('close-order')?.addEventListener('click', () => {
+    if (toast) toastMessages.showToast(toast, { message: 'Order closed', actionLabel: 'Undo' });
+  });
+  toast?.addEventListener('action', () => {
+    console.log('Open the order again on the server here');
+  });
+</script>

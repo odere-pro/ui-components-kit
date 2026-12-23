@@ -1,0 +1,135 @@
+---
+import '@odere-pro/css/theme.css';
+import ChangePreview from '@odere-pro/astro/ChangePreview.astro';
+import ChatBubble from '@odere-pro/astro/ChatBubble.astro';
+import Composer from '@odere-pro/astro/Composer.astro';
+import ProvenanceBadge from '@odere-pro/astro/ProvenanceBadge.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Chat with the agent</title>
+  </head>
+  <body>
+    <main>
+      <h1>Count the orders</h1>
+      <div class="work">
+        <section aria-label="Chat" class="chat">
+          <div role="log" aria-label="Messages">
+            <ol id="messages">
+              <li class="user">
+                <ChatBubble author="You"><p>Why is the total too high?</p></ChatBubble>
+              </li>
+              <li>
+                <ProvenanceBadge label="Written by" agent="agent-2" />
+                <p>The report counts the closed orders too. Look at the change.</p>
+              </li>
+            </ol>
+          </div>
+          <Composer
+            id="composer"
+            label="Message to the agent"
+            placeholder="Reply to the agent"
+            sendLabel="Send"
+            stopLabel="Stop the agent"
+          />
+        </section>
+        <ChangePreview
+          title="Count only the open orders"
+          file="src/report.ts"
+          lines={[
+            { change: 'removed', text: '  return orders.length;' },
+            { change: 'added', text: '  return orders.filter(isOpen).length;' },
+          ]}
+          applyLabel="Apply"
+          discardLabel="Discard"
+          acceptedText="Applied"
+          rejectedText="Discarded"
+          removedText="Removed"
+          addedText="Added"
+        />
+      </div>
+      <template id="user-message">
+        <li class="user">
+          <ChatBubble author="You"><p></p></ChatBubble>
+        </li>
+      </template>
+      <template id="agent-message">
+        <li>
+          <ProvenanceBadge label="Written by" agent="agent-2" />
+          <p></p>
+        </li>
+      </template>
+    </main>
+    <script>
+      import { compose } from '@odere-pro/core';
+
+      const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+      const composer = byId('composer');
+      let run: AbortController | undefined;
+
+      const addMessage = (template: string, text: string) => {
+        const item = byId<HTMLTemplateElement>(template).content.cloneNode(
+          true,
+        ) as DocumentFragment;
+        (item.querySelector('p') as HTMLElement).textContent = text;
+        byId('messages').append(item);
+      };
+
+      const askAgent = async (text: string, signal: AbortSignal): Promise<string> => {
+        await new Promise((done) => setTimeout(done, 1000));
+        signal.throwIfAborted();
+        return `I read "${text}". Call your own agent here.`;
+      };
+
+      composer.addEventListener('send', async (event) => {
+        const { text } = (event as CustomEvent<{ text: string }>).detail;
+        run?.abort();
+        const own = new AbortController();
+        run = own;
+        addMessage('user-message', text);
+        compose.setWorking(composer, 'agent-2 reads the orders');
+        try {
+          addMessage('agent-message', await askAgent(text, own.signal));
+        } catch {
+          if (!own.signal.aborted)
+            addMessage('agent-message', 'I could not answer. Send it again.');
+        } finally {
+          if (run === own) compose.setWorking(composer, undefined);
+        }
+      });
+      composer.addEventListener('stop', () => {
+        run?.abort();
+        compose.setWorking(composer, undefined);
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .work {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    align-items: start;
+    gap: var(--ui-space-7);
+  }
+
+  .chat,
+  #messages {
+    display: grid;
+    gap: var(--ui-space-5);
+  }
+
+  #messages {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .user {
+    justify-self: end;
+  }
+</style>

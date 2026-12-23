@@ -192,9 +192,10 @@ test('CV-6 a colour with alpha is marked as transparent, and one with full alpha
     assert.equal(marks(line)[0]?.transparent, false, line);
 });
 
-test('CV-7 a line of 1 000 000 characters is read in less than 2 s', () => {
-  const start = performance.now();
+test('CV-7 a line of 1 000 000 characters is read in less than 2 s of processor time', () => {
+  const start = process.threadCpuUsage();
   for (const unit of ['color:#BD4D00;', '#fff ', 'rgb(', 'a:', '(', '"', '#fff{', 'rgb(1 2 '])
     splitColours(unit.repeat(Math.ceil(125_000 / unit.length)));
-  assert.ok(performance.now() - start < 2000);
+  const { user, system } = process.threadCpuUsage(start);
+  assert.ok((user + system) / 1000 < 2000);
 });

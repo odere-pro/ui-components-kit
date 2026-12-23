@@ -1,0 +1,23 @@
+---
+import AppNav from '@odere-pro/astro/AppNav.astro';
+import Frame from '@odere-pro/astro/Frame.astro';
+import PageTitle from '@odere-pro/astro/PageTitle.astro';
+---
+
+<Frame leftLabel="App" skipLabel="Go to the content">
+  <AppNav
+    slot="left"
+    label="Pages"
+    menuLabel="List of pages"
+    items={[
+      { label: 'Orders', href: '/orders', icon: 'document', current: true },
+      { label: 'Reports', href: '/reports', icon: 'folder' },
+    ]}
+  />
+  <PageTitle
+    slot="header"
+    title="Open orders"
+    lead="See the orders that wait, and send each one to a store."
+  />
+  <p>12 orders wait for a store.</p>
+</Frame>

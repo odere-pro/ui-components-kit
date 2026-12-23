@@ -1,0 +1,21 @@
+---
+import Link from '@odere-pro/astro/Link.astro';
+---
+
+<p>
+  A run stops at the first error.{' '}
+  <Link href="/guides/runs/" label="Read the guide of the runs" />
+</p>
+<p>
+  <Link
+    href="https://example.org/"
+    label="The site of the store system"
+    external
+    externalHint="(opens in a new tab)"
+  />
+</p>
+<p>
+  <Link href="/guides/check/" label="How make check works">
+    <Fragment slot="labelContent">How <code>make check</code> works</Fragment>
+  </Link>
+</p>

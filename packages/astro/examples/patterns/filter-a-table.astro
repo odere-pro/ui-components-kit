@@ -1,0 +1,42 @@
+---
+import '@odere-pro/css/theme.css';
+import DataTable from '@odere-pro/astro/DataTable.astro';
+import FilterBar from '@odere-pro/astro/FilterBar.astro';
+
+const checks = `check,result,minutes
+links,Pass,2
+types,Fail,5
+images,Pass,14`;
+const results = ['Pass', 'Fail'];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Checks of today</title>
+  </head>
+  <body>
+    <main>
+      <h1>Checks of today</h1>
+      <FilterBar
+        table="checks"
+        label="Filter by result"
+        count="{shown} of {total} rows in {caption}"
+        filters={[
+          { value: '', label: 'All' },
+          ...results.map((result) => ({ value: result, label: result })),
+        ]}
+      />
+      <DataTable
+        id="checks"
+        caption="Checks of today"
+        csv={checks}
+        badges={{ Pass: 'pass', Fail: 'fail' }}
+        columns={{ minutes: 'number' }}
+        filterColumns={['result']}
+      />
+    </main>
+  </body>
+</html>

@@ -5,6 +5,12 @@
         "source": "github",
         "repo": "odere-pro/agentic-dev-kit"
       }
+    },
+    "ui-components-kit": {
+      "source": {
+        "source": "github",
+        "repo": "odere-pro/ui-components-kit"
+      }
     }
   },
   "enabledPlugins": {
@@ -14,7 +20,7 @@
     "gateway-guard@agentic-dev-kit": true,
     "eval-kit@agentic-dev-kit": true,
     "team-build@agentic-dev-kit": true,
-    "storybook-kit@agentic-dev-kit": true
+    "storybook-kit@ui-components-kit": true
   },
   "hooks": {
     "SessionStart": [

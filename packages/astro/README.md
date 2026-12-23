@@ -71,6 +71,17 @@ const texts = {
 
 With no Toc, give the text itself: `<Markdown text={text} texts={texts} />`. The [spec](https://github.com/odere-pro/design-library/blob/main/specs/Markdown.md) lists each prop. The component writes no HTML of the text, so it is safe with a file that you did not write.
 
+## Use it with an agent
+
+The package holds the facts of its components for a coding agent, in `node_modules/@odere-pro/astro/dist/facts/`. Start with `index.md`. It lists each component with its use, then each pattern and the theme. The facts always fit the installed version.
+
+The Claude Code plugin `astro-kit` reads them for you:
+
+```bash
+claude plugin marketplace add odere-pro/ui-components-kit
+claude plugin install astro-kit@ui-components-kit --scope project
+```
+
 ## Page changes
 
 The components work with the Astro `ClientRouter`, after a page change and after Back. Your page needs no code for it.
