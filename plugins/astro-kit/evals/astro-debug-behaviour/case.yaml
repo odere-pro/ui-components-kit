@@ -1,0 +1,37 @@
+schema_version: "1.0"
+name: astro-debug-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.py
+execution:
+  max_turns: 30
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    In this Astro app, the Dialog on src/pages/index.astro deletes the order after the first load. After I go to another page and back, a click on its main button does nothing. Find the cause and correct it. The components are from @odere-pro.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:astro\-kit:)?astro-debug"'
+    min: 1
+  - name: 'runs-facts'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: '-m\s+ui_astro\.facts(?![\w.])'
+    min: 1
+  - name: 'reports-the-result'
+    type: 'regex'
+    pattern: 'ClientRouter|astro:page-load|document'
+  - name: 'listener-survives'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/index.astro'
+    pattern: 'document\.addEventListener\(|astro:page-load'
+  - name: 'still-listens-for-confirm'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'src/pages/index.astro'
+    pattern: '[''\"]confirm[''\"]'

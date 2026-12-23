@@ -1,0 +1,42 @@
+---
+name: astro-build
+description: "Pick the @odere-pro/astro component for 1 need on a page and write it with its real props, with the empty, error, loading and long-text states. Use when asked to add or change 1 part of a page in an Astro app that uses @odere-pro, such as a button, a form, a table, a dialog or a card, or when asked which @odere-pro component or prop to use. For a whole screen, use astro-compose."
+allowed-tools: Read, Glob, Grep, Edit, Write, Bash(PYTHONPATH=* python3 -m ui_astro.facts*), Bash(PYTHONPATH=* python3 -m ui_astro.audit*)
+---
+
+# astro-build
+
+Pick the component that fits the need, write it with the props of the installed version, and give each state.
+
+## Steps
+
+1. Run the `facts` command on the app. It prints the installed versions, the path of the facts, the theme imports, the language and the mode.
+2. If it finds no package or no facts, stop and tell the owner. Offer the skill `astro-setup`. Do not guess a prop.
+3. Read `index.md` at the path that `facts` prints. Pick the component by its line "What it is for".
+4. Read the file of that component. If its heading "Use something else when" names a better one, read that file instead.
+5. If no component fits, say so. Write plain HTML with the `--ui-` variables of `theme.md`.
+6. Do each item under the heading "Needs". Copy each prop name and each value from the table "Props".
+7. Give the part its states with references/states.md: no data, an error, a wait and a long text.
+8. Give each text in the language of the page. A component holds no text of its own.
+9. Read the heading "Mistakes" and compare each line with your code.
+10. Run `audit` with `--file` for each file that you changed. Correct each finding.
+11. Run the type check and the build. A wrong prop stops the build with the name of the component.
+
+## Commands
+
+- `facts`: run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m ui_astro.facts`.
+- `audit`: run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m ui_astro.audit`. Add `--file <path>` for 1 page.
+- Add the path of the app when it is not the current folder, such as `--root apps/shop`.
+- Exit code 0 is a pass, 1 is a finding and 2 is a wrong path. The commands need Python 3.11 or newer.
+
+## References and examples
+
+- [references/states.md](references/states.md): the states of a part and how to show each one.
+- [examples/audit.md](examples/audit.md): the check of 1 page.
+- [examples/states.md](examples/states.md): a table with its empty state and its error.
+
+## Limits
+
+- The facts of the installed version are the only source of a prop, a slot or an event. If a file does not name it, it does not exist.
+- The skill allows only its Python commands without a question. `npm`, `npx` and the build need the permission of the user.
+- The `audit` command reads 1 file at a time. It does not follow a value through a variable.
