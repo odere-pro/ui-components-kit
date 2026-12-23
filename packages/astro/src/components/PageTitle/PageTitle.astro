@@ -1,6 +1,13 @@
 ---
 import '@odere-pro/css/components/page-title.css';
-import { pageTitleProblems, partId, rootAttributes, type PageTitleProps } from '@odere-pro/core';
+import {
+  pageTitle,
+  givenProps,
+  pageTitleProblems,
+  partId,
+  rootAttributes,
+  type PageTitleProps,
+} from '@odere-pro/core';
 import Lead from '../Lead/Lead.astro';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -9,7 +16,7 @@ type Props = PageTitleProps & Omit<HTMLAttributes<'header'>, keyof PageTitleProp
 const problems = pageTitleProblems(Astro.props);
 if (problems.length > 0) throw new Error(`PageTitle: ${problems.join('; ')}`);
 
-const { title, lead, ...attributes } = Astro.props;
+const { title, lead, ...attributes } = givenProps(pageTitle.props, Astro.props);
 const root = rootAttributes({ class: 'ui-page-title', 'data-part': 'root' }, attributes);
 const grain = partId('page-title', 'grain');
 ---

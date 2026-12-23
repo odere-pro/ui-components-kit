@@ -17,7 +17,11 @@ Bottom line: a Toc is a list of links to the sections of one part. The behaviour
 - The `nav` has the attribute `data-toc` with the value of `part`. The behaviour `scrollspy` hides a Toc whose part is not in view.
 - The behaviour `scrollspy` is in the core package. It gives the rule that finds the section in view. The script of each library calls `scrollspy.bindPageScrollspy(window)`, which binds a page once. The behaviour reads the page again at each update.
 - `scrollspy` writes `aria-current="location"` on the Link of the section in view and removes it from the other Links (Q-1). It marks the section in view only (Q-2).
-- `scrollspy` also writes the `id` of the section in view into the address of the page, as a fragment. With no section in view, it writes the `id` of the part. It replaces the address and adds no entry to the history of the browser. It keeps the `history.state` of the page router, so Back still works.
+- After a jump, the target is at the top of the view. `scrollspy` marks that section, also when it is short and the next section is in view too. A jump is a press on a link to an `id`, a step in the history of the browser, or an address with a fragment that opens the page. While the page scrolls to the target, `scrollspy` marks the sections on the way.
+- Near the end of the page, a target cannot go to the top of the view. `scrollspy` marks it when the page cannot scroll nearer.
+- The next scroll of the user takes over: `scrollspy` marks the section in view again.
+- At the end of the page, `scrollspy` marks the last part and its last section, also when they are short.
+- `scrollspy` also writes the `id` of the section in view into the address of the page, as a fragment. With no section in view, it writes the `id` of the part. After a jump, it writes the `id` of the target. It replaces the address and adds no entry to the history of the browser. It keeps the `history.state` of the page router, so Back still works.
 - At the top of the page, `scrollspy` removes a fragment that it wrote. It keeps a fragment that it did not write.
 - The 3 libraries never render `aria-current` on a Link of a Toc. Only `scrollspy` writes it, after mount.
 - The `current` look of a Link comes from the attribute `aria-current`. So a Link looks `current` only after `scrollspy` writes the attribute.
@@ -103,7 +107,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 
 - Show each fixture on the page and on the surface, in the dark mode and the light mode.
 - A story shows `hover` and `focus-visible` with the case `current`.
-- A test scrolls each section into view and checks that one Link is `current`.
+- A test scrolls each section into view and checks that one Link is `current`. The tests of `scrollspy` in the core package check a jump and the end of the page.
 
 ## Questions to the owner
 

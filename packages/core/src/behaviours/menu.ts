@@ -1,6 +1,6 @@
 import { bindEach, bindOnce } from './shared/bind.ts';
 import { giveFocus, stopHeldKey } from './shared/held-key.ts';
-import { placeList } from './shared/place.ts';
+import { controlLayer } from './shared/layer.ts';
 
 export const keyboard = [
   { key: 'Enter, Space, Down Arrow', does: 'Opens the list on the first entry' },
@@ -12,83 +12,30 @@ export const keyboard = [
   { key: 'Tab', does: 'Closes the list and moves on' },
 ];
 
-const px = (value: number): string => `${String(value)}px`;
-
 export function bindMenu(root: HTMLElement): () => void {
   return bindOnce(root, () => {
     const trigger = root.querySelector<HTMLButtonElement>(':scope > button');
     const list = root.querySelector<HTMLElement>(':scope > [role="menu"]');
     if (!trigger || !list) return undefined;
     const page = root.ownerDocument;
-    const view = page.defaultView;
-    let open = false;
+    const layer = controlLayer({ root, control: trigger, layer: list });
     const entries = (): HTMLButtonElement[] => [
       ...list.querySelectorAll<HTMLButtonElement>('[role="menuitem"]'),
     ];
 
-    const place = (): void => {
-      const { style, scrollTop } = list;
-      style.maxBlockSize = '';
-      const gap = Number.parseFloat(getComputedStyle(list).scrollMarginTop) || 0;
-      const { left, top, side, room } = placeList(
-        trigger.getBoundingClientRect(),
-        { width: list.offsetWidth, height: list.offsetHeight },
-        { width: page.documentElement.offsetWidth, height: page.documentElement.clientHeight },
-        gap,
-      );
-      style.left = px(left);
-      style.top = px(top);
-      style.maxBlockSize = px(room);
-      list.dataset.side = side;
-      list.scrollTop = scrollTop;
-    };
-
-    const onScroll = (event: Event): void => {
-      if (event.target !== list) place();
-    };
-
-    const onOutside = (event: Event): void => {
-      if (!(event.target instanceof Node) || !root.contains(event.target)) hide();
-    };
-
-    const onLeave = ({ relatedTarget }: FocusEvent): void => {
-      if (relatedTarget instanceof Node && !root.contains(relatedTarget)) hide();
-    };
-
-    const listen = (on: boolean): void => {
-      const change = on ? 'addEventListener' : 'removeEventListener';
-      page[change]('pointerdown', onOutside, true);
-      page[change]('scroll', onScroll, true);
-      view?.[change]('resize', place);
-    };
-
     const show = (from: 'first' | 'last'): void => {
-      if (!open) {
-        open = true;
-        list.showPopover();
-        trigger.setAttribute('aria-expanded', 'true');
-        place();
-        listen(true);
-      }
+      layer.show();
       entries()
         .at(from === 'first' ? 0 : -1)
         ?.focus({ preventScroll: true });
     };
 
-    const hide = (): void => {
-      if (!open) return;
-      open = false;
-      listen(false);
-      list.hidePopover();
-      trigger.setAttribute('aria-expanded', 'false');
-    };
-
     const back = (): void => {
-      hide();
+      layer.hide();
       giveFocus(trigger);
     };
 
-    const onTrigger = (): void => (open ? back() : show('first'));
+    const onTrigger = (): void => (layer.isOpen() ? back() : show('first'));
 
     const onTriggerKey = (event: KeyboardEvent): void => {
       stopHeldKey(event);
@@ -141,15 +88,13 @@ export function bindMenu(root: HTMLElement): () => void {
     trigger.addEventListener('keydown', onTriggerKey);
     list.addEventListener('click', choose);
     list.addEventListener('keydown', onListKey);
-    root.addEventListener('focusout', onLeave);
     trigger.hidden = false;
     return () => {
-      hide();
+      layer.hide();
       trigger.removeEventListener('click', onTrigger);
       trigger.removeEventListener('keydown', onTriggerKey);
       list.removeEventListener('click', choose);
       list.removeEventListener('keydown', onListKey);
-      root.removeEventListener('focusout', onLeave);
       trigger.hidden = true;
     };
   });

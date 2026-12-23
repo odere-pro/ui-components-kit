@@ -14,7 +14,7 @@ Bottom line: VisuallyHidden keeps a text for a screen reader and does not show i
 - The library uses it for the new tab text of a Link in the state `external`. That text comes from the prop `externalHint` of the Link.
 - The library uses it for the text label of an icon alone, which M-1 requires.
 - It renders one `span` element. The `span` holds the value of `text`.
-- The `text` can be empty. The live region of a [CopyButton](CopyButton.md) starts with an empty VisuallyHidden, and its behaviour writes the result text into it.
+- The `text` can be empty, but a `text` with no value stops the build. The live region of a [CopyButton](CopyButton.md) starts with an empty VisuallyHidden, and its behaviour writes the result text into it.
 - A screen reader reads the text in the reading order of the page. In a control, the text is part of the name of the control.
 - It has no keyboard use. It never takes the focus.
 - Never put a control or other content that can take the focus in it. The prop `text` is a string, so it cannot hold a control.

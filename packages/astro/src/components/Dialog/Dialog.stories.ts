@@ -71,7 +71,8 @@ const card = async (canvas: HTMLElement) => {
 };
 
 export default {
-  title: 'Components/Dialog',
+  title: 'Compositions/Overlays/Dialog (modal)',
+  id: 'components-dialog',
   component: Dialog,
 };
 

@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { field, fieldTypes } from '@odere-pro/core';
-import { chevronDown16, errorCircle16 } from '@odere-pro/icons';
+import { errorCircle16 } from '@odere-pro/icons';
 import Field from './Field.astro';
-import * as stories from './Field.stories.ts';
+import * as textStories from './Field.stories.ts';
+import * as dateStories from './FieldDate.stories.ts';
+import * as numberStories from './FieldNumber.stories.ts';
+import * as searchStories from './FieldSearch.stories.ts';
+import { expectStories } from '../../test/render.ts';
 
 const { fixtures } = field;
 
@@ -12,9 +16,14 @@ const render = async (props: object | undefined) => {
   return container.renderToString(Field, { props: { ...props } });
 };
 
-const controlOf = (html: string) => /<(?:input|select)[^>]*>/.exec(html)?.[0] ?? '';
+const controlOf = (html: string) => /<input[^>]*>/.exec(html)?.[0] ?? '';
 const idOf = (html: string, part: string) =>
   new RegExp(`data-part="${part}" id="([^"]+)"`).exec(html)?.[1];
+
+const fixtureOf = (type: (typeof fieldTypes)[number]) => {
+  if (type === 'datetime-local') return fixtures.datetimeLocal;
+  return type === 'search' ? fixtures.searchType : fixtures[type];
+};
 
 describe('Field renders a label, a native control and the text under it', () => {
   it('ties the label and the help text to the input', async () => {
@@ -24,9 +33,7 @@ describe('Field renders a label, a native control and the text under it', () => 
     expect(control).toContain('type="text"');
     expect(control).toContain('name="agent"');
     expect(control).toContain('value="agent-2"');
-    expect(html).toContain(
-      `<label data-part="label" for="${idOf(html, 'control')}">Agent name</label>`,
-    );
+    expect(html).toContain(`for="${idOf(html, 'control')}">Agent name</label>`);
     expect(control).toContain(`aria-describedby="${idOf(html, 'help')}"`);
     expect(control).not.toContain('aria-invalid');
     expect(html).not.toContain('data-part="message"');
@@ -44,18 +51,16 @@ describe('Field renders a label, a native control and the text under it', () => 
     expect(html.indexOf('data-part="message"')).toBeLessThan(html.indexOf('data-part="help"'));
   });
 
-  it('renders a native select with its options and the chevron', async () => {
-    const html = await render({ ...fixtures.select, value: 'small' });
-    expect(controlOf(html)).toMatch(/^<select/);
-    expect(html).toMatch(/<option value="default">Default<\/option>/);
-    expect(html).toMatch('<option value="small" selected>Small</option>');
-    expect(html).toContain(`<span data-part="chevron">${chevronDown16}</span>`);
-    expect(await render(fixtures.default)).not.toContain('data-part="chevron"');
+  it('reads an empty optional text as no text', async () => {
+    const html = await render({ label: 'A', name: 'a', help: '', message: ' ', autocomplete: '' });
+    expect(html).not.toMatch(/data-part="(help|message)"|aria-|autocomplete/);
   });
 
   it('passes the type, autocomplete, required and disabled to the control', async () => {
-    for (const type of fieldTypes)
-      expect(controlOf(await render(fixtures[type]))).toContain(`type="${type}"`);
+    for (const type of fieldTypes) {
+      const fixture = fixtureOf(type);
+      expect(controlOf(await render(fixture))).toContain(`type="${type}"`);
+    }
     expect(controlOf(await render(fixtures.email))).toContain('autocomplete="email"');
     expect(controlOf(await render(fixtures.required))).toMatch(/\srequired[\s>=]/);
     expect(controlOf(await render(fixtures.disabled))).toMatch(/\sdisabled[\s>=]/);
@@ -64,24 +69,36 @@ describe('Field renders a label, a native control and the text under it', () => 
     );
   });
 
+  it('passes the limits to the control, and writes none without them', async () => {
+    expect(controlOf(await render(fixtures.number))).toContain('min="1" max="8"');
+    expect(controlOf(await render(fixtures.time))).toContain('step="900"');
+    expect(controlOf(await render(fixtures.default))).not.toMatch(/\s(min|max|step)=/);
+    await expect(render({ ...fixtures.default, max: '8' })).rejects.toThrow(
+      'Field: max: the type "text" has no max',
+    );
+  });
+
   it('writes no style attribute and no inline handler', async () => {
     for (const fixture of Object.values(fixtures))
       expect(await render(fixture)).not.toMatch(/\sstyle=|\son\w+=/);
   });
 
-  it('refuses a message with no word', async () => {
-    await expect(render({ label: 'A', name: 'a', message: 'Use b.' })).rejects.toThrow(
-      'Field: invalidLabel: a message needs the word in front of it',
-    );
+  it('shows a message with no word after its icon, and marks the control as invalid', async () => {
+    const html = await render({ label: 'A', name: 'a', message: 'Use b.' });
+    expect(html).toContain('aria-invalid="true"');
+    expect(html).toMatch(/<p data-part="message"[^>]*>\s*<svg[\s\S]*<\/svg><span>Use b\.<\/span>/);
+    expect(html).not.toContain('data-part="word"');
   });
 });
 
-describe('the stories come from the core fixtures', () => {
-  it('has one story for each fixture, with the fixture as its args', () => {
-    const named = stories as unknown as Record<string, { args?: unknown }>;
-    for (const [name, fixture] of Object.entries(fixtures)) {
-      const story = named[name.charAt(0).toUpperCase() + name.slice(1)];
-      expect(story?.args, name).toEqual(fixture);
-    }
-  });
-});
+expectStories(
+  {
+    ...textStories,
+    Number: numberStories.Default,
+    Date: dateStories.Default,
+    Time: dateStories.Time,
+    DatetimeLocal: dateStories.DatetimeLocal,
+    SearchType: searchStories.Default,
+  },
+  fixtures,
+);

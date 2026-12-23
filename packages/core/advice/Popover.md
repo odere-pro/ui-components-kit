@@ -1,0 +1,39 @@
+---
+description: "A button that opens a small panel with any content, while the page behind it stays in use."
+tags: [advice, component]
+timestamp: 2026-12-23T13:00:00Z
+---
+
+# Popover
+
+## Use it when
+
+- The user needs a short form or some details for a moment, next to the control that they belong to.
+- The user must still see and use the page behind it, such as a table that a filter changes.
+
+## Use something else when
+
+- The panel holds a list of actions: use a Menu.
+- The user must answer before the work goes on: use a Dialog.
+- The content is 1 short hint: use a Tooltip.
+
+## Needs
+
+- For a form in the panel, a script that reads the values and then calls `popoverPanel.closePopover(root)` of `@odere-pro/core`.
+
+## Slots
+
+- `default`: the content of the panel. Its blocks are 13 px apart.
+- `icon`: the icon of the button. Use a string of `@odere-pro/icons` with `set:html`.
+
+## Accessibility
+
+- `label` is the name of the button and of the panel. Name the content: "Filter the runs".
+- The focus moves to the first form field, or to the panel if it has no field.
+- Escape and the button close the panel, and the focus goes back to the button. A press outside closes it too.
+
+## Mistakes
+
+- A Popover in a Popover. The panel can hold a Menu, but never a second Popover.
+- A Dialog that opens while the panel is open. Close the panel first, so that the focus comes back to the button.
+- An important text only in the panel. The user does not see it until the panel opens.

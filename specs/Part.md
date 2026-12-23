@@ -13,7 +13,7 @@ Bottom line: a Part is the upper of the 2 levels of a long page. It holds a Kick
 - The Part splits a long page into units that a reader can name, jump to and count.
 - A DocLayout holds each Part in its default slot ([DocLayout](DocLayout.md)). A Part holds each Section of the part ([Section](Section.md)).
 - The Part renders a `section` element with an `id` from the prop `id`. A PartNav and a Toc use the `id` as a link target ([PartNav](PartNav.md), [Toc](Toc.md)).
-- The `section` also carries the prop `number` in the data attribute `data-part`. The behaviour `scrollspy` finds each Part by `main .ui-part[data-part]`, so the class `ui-part` and `data-part` stay on the `section`. It marks the PartNav link with the same number. The reader sees the number only if the author writes it in `kicker`.
+- The `section` also carries the prop `number` in the data attribute `data-part`. The behaviour `scrollspy` finds each Part by `main .ui-part[data-part]`, so the class `ui-part` and `data-part` stay on the `section`. It leaves out a Part inside another Part, such as an example in a guide. It marks the PartNav link with the same number. The reader sees the number only if the author writes it in `kicker`.
 - The head of the Part has, in order, the Kicker with the text of `kicker`, the title, and the Lead with the text of `lead` when `lead` has a value.
 - The Kicker renders as [Kicker](Kicker.md) gives, and the Lead renders as [Lead](Lead.md) gives.
 - The title of a Part in a DocLayout is an `h2` of the role H2. The title of a Part alone is an `h1` of the role H1 (Q-1, T-2, T-3).
@@ -26,6 +26,7 @@ Bottom line: a Part is the upper of the 2 levels of a long page. It holds a Kick
 - In print, the import source starts each Part on a new page. See Q-4.
 - The Part writes no `style` attribute and no inline event handler.
 - Keyboard: the Part is not a control. The Tab key passes over it. A control inside it keeps its own keyboard use.
+- A link to the `id`, such as a link of the PartNav, moves the scroll and the focus to the Part. The `section` has `tabindex="-1"`, as the [Section](Section.md). So a screen reader reads from there, and the next Tab goes on from there.
 - Screen reader: it reads the title as a heading, and the Part as a region only if Q-5 gives it a name.
 
 ## Anatomy
@@ -52,13 +53,14 @@ Bottom line: a Part is the upper of the 2 levels of a long page. It holds a Kick
 
 - The prop names are the names of the core contract.
 - `number` holds a string, because the author can write a value such as "2a".
-- Core refuses a `level` other than 1 or 2, an `id` that is empty or holds white space or `#`, and an empty `title` (`partProblems`).
+- Core refuses a `level` other than 1 or 2, an `id` that is empty or holds white space or `#`, an empty `number` and an empty `title` (`partProblems`).
 
 ## States
 
 | State | When it applies | Look and rule |
 |---|---|---|
-| None | The Part is not a control, so it has no `hover`, `focus-visible` or `disabled` state | No change (L-4, M-3) |
+| None | The Part is not a control, so it has no `hover` or `disabled` state | No change (L-4, M-3) |
+| focus-visible | A link of the keyboard goes to the Part | The focus ring is around the title until the focus moves on (L-4) |
 | mobile screen | The screen is 390 px wide | S-5 gives the top bar and rows of 55 px, and no rule for a Part. The size of the title is Q-3. The space between Parts is Q-2 |
 | dark mode and light mode | The mode of the page changes | The text and the divider take the colour of each mode (C-1, C-2, L-4, S-4) |
 
@@ -82,6 +84,7 @@ The style reads only `--ui-*` variables. The Kicker and the Lead have their own 
 | `space.6` or `space.7` | `--ui-space-6` or `--ui-space-7` | 34 px or 55 px | No rule: Q-2 | The space under the divider. It depends on Q-2 |
 | `width.measure` | `--ui-width-measure` | 672 px or less | L-2, T-2 | The largest width of a paragraph, a list, a quote and a definition list. A heading takes it only if Q-6 gives option A |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | The title and the text |
+| `focus.width`, `focus.offset`, `color.focus` | `--ui-focus-width`, `--ui-focus-offset`, `--ui-color-focus` | 2 px, 2 px, the focus colour | L-4 | The ring around the title after a link goes to the Part |
 
 - The Part has no fill and a divider only (L-4). Its corners are square (L-5: the page and the dividers).
 - The Part never uses `color.seal` (C-3). It has no motion token and no transition.
@@ -108,7 +111,7 @@ The owner took the recommended option of each question on 2026-12-22. This table
 | DS-2 | `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, on `color.surface` 16.29:1 light and 15.12:1 dark. The Lead: `color.muted` on `color.page` 6.09:1 light and 5.54:1 dark, on `color.surface` 5.62:1 light and 5.10:1 dark (C-5). The divider: `color.line` on `color.page` and on `color.surface` is decoration only (L-4, C-5) |
 | DS-3 | The style reads only the variables of the section "Tokens" and those of the Kicker and the Lead. It holds no raw colour, size or font value |
 | DS-4 | The spec uses the terms Part, Section, DocLayout, PartNav, Toc, Kicker, Lead, slot, screen, `current` and fixture. It writes "title" for the heading of a Part. "Proposed terms" lists head and divider |
-| DS-5 | Not a control. The Part has no focus ring |
+| DS-5 | Not a control. After a link of the keyboard goes to the Part, its title shows the focus ring |
 | DS-6 | Not a control. The Part has no target size |
 | DS-7 | The Part has no transition and no animation (M-3, M-5). A jump to the `id` of a Part scrolls smoothly: M-3 gives `scroll-behavior: smooth` for a scroll to a target. When the system asks for less motion, the scroll is an instant jump (M-5). The Part sets no scroll style of its own |
 

@@ -128,4 +128,4 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-7 | Closed. No rule gives the width of the picture and the caption | Owner answer, 2026-12-22: option A. The picture and the caption fill the width of the container, and the picture keeps its ratio |
 | Q-8 | Closed. `alt` is optional in the core contract, but a picture from `src` needs it. No answer says how core checks it | Owner answer, 2026-12-22: option A. Core checks the props. The build stops with an error that names the prop `alt` when `src` has a value and `alt` has none |
 
-- The core function `figureProblems` refuses a picture from `src` with no `alt`, and an empty `caption`. The build fails with the problem.
+- The core function `figureProblems` refuses a picture from `src` with no `alt`. The build fails with the problem. It is the one optional prop that does not work alone: with no `alt`, a screen reader cannot tell a decorative picture from a picture with no text.

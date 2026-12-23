@@ -72,16 +72,16 @@ Bottom line: a BarChart shows one value for each step and marks the one value th
 | `steps` | Array of `{ label, value }`, required | None | One bar for each step |
 | `steps[].label` | `string`, required | None | The name of the step |
 | `steps[].value` | `number`, required | None | The budget of the step. It sets the height of the bar |
-| `marked` | `number`, optional | No value | The index of the marked step in `steps`. The first step has the index 0. That bar has the seal and the number |
+| `marked` | `number`, optional | The last step, when there is no `measured` | The index of the marked step in `steps`. The first step has the index 0. That bar has the seal and the number |
 | `measured` | `number`, optional | No value | The measured value of a budget chart, for example 1.6 against a target of 2. It adds the measured bar at the end, and that bar is the marked bar |
 | `target` | `number`, optional | No value | The goal value for each step. It sets the place of the target line, and the Legend shows |
 | `unit` | `string`, optional | No value | The unit after each number, for example "s". Without it, a number has no unit, for example when the heading of the chart names it |
 | `texts` | `{ budget, marked, measured, target, measuredKey }`, required. Only `budget` is always required | None | The texts of the chart. The component holds no fixed text |
 | `texts.budget` | `string`, required | None | The name of the values of the steps, for example "Budget of each step" or "Runs of the day". Q-9 gives its place in the VisuallyHidden table. With a target, it is also the text of the key `context` in the Legend |
 | `texts.marked` | `string`, optional | No value | The text after the number of the marked bar, joined by a space, for example "peak" |
-| `texts.measured` | `string`, required with `measured` | No value | The visible label of the measured bar, for example "Render, measured". It also names the row of the measured bar in the VisuallyHidden table |
-| `texts.target` | `string`, required with `target` | No value | The text of the key `target` in the Legend, and the header of the target column in the VisuallyHidden table |
-| `texts.measuredKey` | `string`, required with `target` | No value | The text of the key `measured` in the Legend |
+| `texts.measured` | `string`. Give it with `measured` | No value | The visible label of the measured bar, for example "Render, measured". It also names the row of the measured bar in the VisuallyHidden table |
+| `texts.target` | `string`. Give it with `target` | No value | The text of the key `target` in the Legend, and the header of the target column in the VisuallyHidden table |
+| `texts.measuredKey` | `string`. Give it with `target` | No value | The text of the key `measured` in the Legend |
 
 - The prop names are the names of the core contract. `target`, `measured`, `marked`, key and label are terms of the vocabulary. `title`, `steps`, `value`, `budget` and `unit` are plain words. `measuredKey` is the plain word measured and the term key.
 - The props follow the order of the BulletChart, so the 2 charts have the same style of call. The contracts of `packages/core` win when they merge.
@@ -89,11 +89,12 @@ Bottom line: a BarChart shows one value for each step and marks the one value th
 - The core contract renames the Legend key `done` to `measured` and adds the key `context`. The BarChart drops `s1` (owner answer, 2026-12-22).
 - Core checks the props before it computes the chart (`barChartProblems`). These are rules of behaviour, not look values:
   - `steps` is an empty array: core draws no chart, and the build stops with an error that names the prop `steps`.
-  - `marked` and `measured` both have no value: the build stops with an error, because a BarChart marks one value (K-9).
+  - `marked` and `measured` both have no value: the last step is the marked bar, because a BarChart marks one value (K-9).
+  - `measured` with no `texts.measured`, or `target` with no `texts.target`: the chart leaves the value out, because a bar or a line with no word tells nothing. With no `texts.measuredKey`, the Legend leaves out that key. `drawnBarChart` of core gives the props that the chart draws.
   - `marked` and `measured` both have a value: the build stops with an error, because the measured bar is the marked bar.
   - `marked` is not an index of `steps`: the build stops with an error.
   - A value in `steps`, `target` or `measured` is negative or is not a finite number: the build stops with an error.
-  - `title`, the label of a step or a text that the form needs is empty, or `texts.marked` is empty: the build stops with an error.
+  - `title`, the label of a step or `texts.budget` is empty: the build stops with an error.
   - Each value is 0: each bar has the least height, and the target is at 0.
 
 ## States

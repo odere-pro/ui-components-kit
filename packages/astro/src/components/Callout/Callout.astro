@@ -1,6 +1,13 @@
 ---
 import '@odere-pro/css/components/callout.css';
-import { calloutProblems, partId, rootAttributes, type CalloutProps } from '@odere-pro/core';
+import {
+  callout,
+  givenProps,
+  calloutProblems,
+  partId,
+  rootAttributes,
+  type CalloutProps,
+} from '@odere-pro/core';
 import { checkmark16, errorCircle16, info16, questionCircle16, warning16 } from '@odere-pro/icons';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -9,7 +16,7 @@ type Props = CalloutProps & Omit<HTMLAttributes<'div'>, keyof CalloutProps>;
 const problems = calloutProblems(Astro.props);
 if (problems.length > 0) throw new Error(`Callout: ${problems.join('; ')}`);
 
-const { label, icon = 'info', ...attributes } = Astro.props;
+const { label, icon = 'info', ...attributes } = givenProps(callout.props, Astro.props);
 const drawings = {
   info: info16,
   check: checkmark16,

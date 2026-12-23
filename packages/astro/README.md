@@ -50,7 +50,6 @@ import Toc from '@odere-pro/astro/Toc.astro';
 import text from '../../docs/guide.md?raw';
 
 const tree = parseMarkdown(text, { resolve: (address) => address.replace(/\.md\b/, '') });
-const items = tree.headings.filter((heading) => heading.level === 2);
 const texts = {
   copy: { label: 'Copy', done: 'Copied', error: 'Select the text', errorLabel: 'Error' },
   externalHint: '(opens in a new tab)',
@@ -60,11 +59,13 @@ const texts = {
   back: 'Back to the text',
   done: 'Done:',
   open: 'Open:',
+  added: 'Added',
+  removed: 'Removed',
 };
 ---
 
 <DocLayout title={tree.title} leftLabel="Guides" rightLabel="On this page">
-  {items.length > 0 && <Toc slot="right" part="1" label="On this page" items={items} />}
+  {tree.sections.length > 0 && <Toc slot="right" part="1" label="On this page" items={tree.sections} />}
   <Markdown tree={tree} texts={texts} part="1" omitTitle />
 </DocLayout>
 ```

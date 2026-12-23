@@ -1,6 +1,13 @@
 ---
 import '@odere-pro/css/components/table.css';
-import { partId, rootAttributes, tableProblems, type TableProps } from '@odere-pro/core';
+import {
+  table,
+  givenProps,
+  partId,
+  rootAttributes,
+  tableProblems,
+  type TableProps,
+} from '@odere-pro/core';
 import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.astro';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -19,7 +26,7 @@ const {
   numeric = [],
   rowHeader = 0,
   ...attributes
-} = Astro.props;
+} = givenProps(table.props, Astro.props);
 const captionId = partId('table', 'caption');
 const root = rootAttributes(
   {

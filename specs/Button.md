@@ -148,7 +148,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 - The story `LongWord` shows 1 word of 53 letters at 320 px: the word breaks and the page does not scroll to the side.
 - The story `LabelContent` fills the slot `labelContent` and checks the accessible name. A Button with no `labelContent` shows the text of `label`.
 - The tests check the 3 values of `pressed` in each library: `default` writes no `aria-pressed`, `chip` writes `aria-pressed="false"` and `pressed` writes `aria-pressed="true"`.
-- The tests check `describedBy`: `described` writes `aria-describedby="change-1"`, `default` writes no `aria-describedby`, and an empty `describedBy` is a problem.
+- The tests check `describedBy`: `described` writes `aria-describedby="change-1"`, `default` writes no `aria-describedby`, and an empty `describedBy` writes no `aria-describedby`.
 - The tests check `current` and `hidden`: `current` writes `aria-current="true"`, `hidden` writes `hidden`, `default` writes neither, and `current` with `pressed` or `seal` is a problem.
 
 ## Questions to the owner

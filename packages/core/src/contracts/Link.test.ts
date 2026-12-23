@@ -32,10 +32,8 @@ describe('W21-9 Link: the new tab text of an external Link', () => {
       expect(linkProblems(fixture ?? { href: '', label: '' })).toEqual([]);
   });
 
-  it('refuses an external Link with no new tab text, an empty label and an empty href', () => {
-    expect(linkProblems({ href: '/a', label: 'A', external: true })).toEqual([
-      'externalHint: an external Link needs the new tab text',
-    ]);
+  it('takes an external Link with no new tab text, and refuses an empty label and an empty href', () => {
+    expect(linkProblems({ href: '/a', label: 'A', external: true })).toEqual([]);
     expect(linkProblems({ href: ' ', label: '' })).toEqual([
       'href: the text is empty',
       'label: the text is empty',

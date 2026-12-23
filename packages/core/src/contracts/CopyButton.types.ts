@@ -1,4 +1,5 @@
 import { optional, string, type Infer, type Shape } from './schema.ts';
+import { problemsOf } from './given.ts';
 import { emptyText } from './problems.ts';
 
 export const copyButtonProps = {
@@ -11,5 +12,6 @@ export const copyButtonProps = {
 
 export type CopyButtonProps = Infer<typeof copyButtonProps>;
 
-export const copyButtonProblems = (props: CopyButtonProps): string[] =>
-  emptyText(props, ['label', 'done', 'error', 'errorLabel']);
+export const copyButtonProblems = problemsOf(copyButtonProps, (props) =>
+  emptyText(props, ['label', 'done', 'error', 'errorLabel']),
+);

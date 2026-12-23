@@ -8,6 +8,15 @@
     font-family: var(--ui-font-sans);
   }
 
+  .ui-part:focus {
+    outline: none;
+  }
+
+  .ui-part:focus-visible > header > :is(h1, h2) {
+    outline: var(--ui-focus-width) solid var(--ui-color-focus);
+    outline-offset: var(--ui-focus-offset);
+  }
+
   .ui-part + .ui-part {
     margin-block-start: var(--ui-space-8);
     padding-block-start: var(--ui-space-7);

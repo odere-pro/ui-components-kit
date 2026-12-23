@@ -1,0 +1,39 @@
+---
+description: "A form field with 1 choice out of many, on the native select of the browser."
+tags: [advice, component]
+timestamp: 2026-12-23T15:10:00Z
+---
+
+# Select
+
+## Use it when
+
+- The user picks 1 option of many in a form, such as a store or a language.
+- The page has no space to show each option.
+
+## Use something else when
+
+- The list has only a few options, and the page has the space: use an OptionGroup. The user then sees each option.
+- The user picks more than one option: use a MultiSelect.
+- The list is too long to read, or a text of the user is permitted: use an Autocomplete.
+- The list holds actions: use a Menu.
+- The user turns 1 option on or off: use a Checkbox.
+
+## Needs
+
+- A control that sends the form. A Button does not send it, so call `form.requestSubmit()`.
+- A check of the value on the server. The Select shows the `message`, and it checks nothing itself.
+
+## Accessibility
+
+- `label` always shows and names the control. A click on it moves the focus to the control.
+- A screen reader reads the `message` and the `help` with the control.
+- After a failed send, move the focus to the first invalid field.
+
+## Mistakes
+
+- `required` with a first option that has a value. The browser then never refuses the form. Give the first option an empty value: `{ value: '', label: 'Choose a store' }`.
+- `required` with no word about it in `label`. The Select shows no mark. Write "(required)" in the label.
+- A `value` that is not in `options`, or 2 options with the same value. The build stops.
+- A `message` with no `invalidLabel`. The error then has only the icon in front of it.
+- A page that changes when the user picks an option. Let the user send the form.

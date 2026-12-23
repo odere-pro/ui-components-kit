@@ -7,6 +7,7 @@ import {
   string,
   type PropsOf,
 } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 
 const items = [
@@ -56,13 +57,13 @@ export const appNav = defineContract({
 
 export type AppNavProps = PropsOf<typeof appNav>;
 
-export const appNavProblems = (props: AppNavProps): string[] => [
-  ...emptyText(props, ['label', 'appName', 'menuLabel']),
+export const appNavProblems = problemsOf(appNav.props, (props) => [
+  ...emptyText(props, ['label', 'menuLabel']),
   ...(props.items.length === 0 ? ['items: the list is empty'] : []),
   ...props.items.flatMap((item, index) =>
-    emptyText(item, ['label', 'href', 'icon'], `items[${String(index)}].`),
+    emptyText(item, ['label', 'href'], `items[${String(index)}].`),
   ),
   ...(props.items.filter(({ current }) => current === true).length > 1
     ? ['items: more than 1 item is current']
     : []),
-];
+]);

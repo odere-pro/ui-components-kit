@@ -1,0 +1,72 @@
+@layer reset, tokens, base, components;
+
+@import url('../shared/form-control.css');
+@import url('../shared/layer.css');
+
+@layer components {
+  .ui-multi-select > [data-part='box'] > [data-part='control'] {
+    block-size: auto;
+    min-block-size: var(--ui-height-control);
+    padding-block: var(--ui-space-1);
+    text-align: start;
+  }
+
+  .ui-multi-select [data-part='summary'] {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-multi-select > [data-part='box'] > [data-part='panel'] {
+    inline-size: max-content;
+    max-inline-size: min(var(--ui-width-dialog), 100% - var(--ui-space-3) * 2);
+    padding: calc(var(--ui-space-4) - var(--ui-border-width));
+  }
+
+  .ui-multi-select > [data-part='box'] > [data-part='panel']:not([data-side]) {
+    position: absolute;
+    margin-block-start: var(--ui-space-3);
+  }
+
+  .ui-multi-select > [data-part='box'] > [data-part='panel']:popover-open {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ui-multi-select > [data-part='box'] > [data-part='panel']:focus-visible {
+    outline: var(--ui-focus-width) solid var(--ui-color-focus);
+    outline-offset: var(--ui-focus-offset);
+  }
+
+  [data-mode='print'] .ui-multi-select > [data-part='box'] > [data-part='panel']:popover-open {
+    display: none;
+  }
+
+  @media (scripting: none) {
+    .ui-multi-select > [data-part='box'] > [data-part]:not([data-part='panel']) {
+      display: none;
+    }
+
+    .ui-multi-select > [data-part='box'] > [data-part='panel']:not([data-side]) {
+      display: grid;
+      position: static;
+      inline-size: auto;
+      max-inline-size: none;
+      margin: 0;
+      box-shadow: none;
+    }
+
+    .ui-multi-select > [data-part='box'] > [data-invalid] ~ [data-part='panel']:not([data-side]) {
+      border-color: var(--ui-color-agent-error);
+    }
+
+    .ui-multi-select > [data-part='box'] > [data-part='panel'] > :has(:disabled) {
+      opacity: 1;
+    }
+  }
+
+  @media print {
+    .ui-multi-select > [data-part='box'] > [data-part='panel']:popover-open {
+      display: none;
+    }
+  }
+}

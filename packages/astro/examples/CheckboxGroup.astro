@@ -1,0 +1,39 @@
+---
+import Button from '@odere-pro/astro/Button.astro';
+import CheckboxGroup from '@odere-pro/astro/CheckboxGroup.astro';
+
+const stores = [
+  { value: 'store-1', label: 'Store 1' },
+  { value: 'store-2', label: 'Store 2' },
+  { value: 'store-3', label: 'Store 3' },
+];
+---
+
+<form id="stores-form">
+  <CheckboxGroup
+    id="stores"
+    label="Stores in the report (1 or more)"
+    name="store"
+    options={stores}
+    values={['store-1']}
+  />
+  <Button id="save-stores" label="Save the stores" seal />
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#stores-form');
+  const first = form?.querySelector<HTMLInputElement>('#stores input');
+  if (form && first) {
+    const chosen = () => new FormData(form).getAll('store');
+    const check = () => {
+      first.setCustomValidity(chosen().length > 0 ? '' : 'Choose 1 store or more.');
+    };
+    check();
+    form.addEventListener('change', check);
+    document.getElementById('save-stores')?.addEventListener('click', () => form.requestSubmit());
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      console.log('Send to the server here', chosen());
+    });
+  }
+</script>

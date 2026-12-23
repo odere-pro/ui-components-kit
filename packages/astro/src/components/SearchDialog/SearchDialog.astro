@@ -1,0 +1,192 @@
+---
+import '@odere-pro/css/components/button.css';
+import '@odere-pro/css/components/dialog.css';
+import '@odere-pro/css/components/search-dialog.css';
+import {
+  givenProps,
+  partId,
+  rootAttributes,
+  searchDialog,
+  searchDialogProblems,
+  searchShortcut,
+  type SearchDialogProps,
+} from '@odere-pro/core';
+import { dismiss16, filters16 } from '@odere-pro/icons';
+import type { HTMLAttributes } from 'astro/types';
+import Button from '../Button/Button.astro';
+import Link from '../Link/Link.astro';
+import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.astro';
+import { iconNamed, missingIcons } from '../../icon-named.ts';
+
+type Props = SearchDialogProps & Omit<HTMLAttributes<'div'>, keyof SearchDialogProps>;
+
+const given = givenProps(searchDialog.props, Astro.props);
+const {
+  label,
+  fieldLabel,
+  closeLabel,
+  resultsLabel,
+  count,
+  emptyText,
+  groups,
+  filtersLabel,
+  filters = [],
+  hints = [],
+  shortcut,
+  controlKey,
+  searchPage,
+  loadingText,
+  loading,
+  remote,
+  icons = [],
+  ...attributes
+} = given;
+
+const items = (groups ?? []).flatMap((group) => group.items ?? []);
+const problems = [
+  ...searchDialogProblems(Astro.props),
+  ...missingIcons([...items, ...icons.map((icon) => ({ icon }))], 16),
+];
+if (problems.length > 0) throw new Error(`SearchDialog: ${problems.join('; ')}`);
+
+const key = searchShortcut(shortcut);
+const inputId = partId('search-dialog', 'field');
+const listId = partId('search-dialog', 'results');
+const isLoading = loading === true;
+const isEmpty = isLoading || items.length === 0;
+const names = [
+  ...new Set([...items.map(({ icon }) => icon), ...icons].filter((name) => name !== undefined)),
+];
+const root = rootAttributes(
+  {
+    class: 'ui-search-dialog',
+    'data-part': 'root',
+    'data-ui-search-dialog': '',
+    'data-shortcut': key,
+    'data-count': count,
+    'data-empty-text': emptyText,
+    'data-loading-text': loadingText,
+    'data-loading': isLoading ? '' : undefined,
+    'data-remote': remote === true ? '' : undefined,
+  },
+  attributes,
+);
+---
+
+<div {...root}>
+  {searchPage !== undefined && <Link href={searchPage} label={label} />}
+  <Button label={label} aria-haspopup="dialog" hidden>
+    <Fragment set:html={filters16} />
+    <Fragment slot="labelContent">
+      <span data-part="label">{label}</span>
+      {key !== undefined && controlKey !== undefined && <span data-part="keys" aria-hidden="true">
+        <kbd data-ui-mac="true" hidden>⌘</kbd><kbd data-ui-mac="false">{controlKey}</kbd
+        ><kbd>{key.toUpperCase()}</kbd>
+      </span>}
+    </Fragment>
+  </Button>
+  <dialog class="ui-dialog" data-part="window" aria-label={label}>
+    <div data-part="head">
+      <label data-part="field" for={inputId}>
+        <Fragment set:html={filters16} />
+        <VisuallyHidden text={fieldLabel} />
+        <input
+          id={inputId}
+          type="text"
+          role="combobox"
+          placeholder={fieldLabel}
+          aria-autocomplete="list"
+          aria-controls={listId}
+          aria-expanded={isEmpty ? 'false' : 'true'}
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="go"
+        />
+      </label>
+      <Button label={closeLabel} value="dismiss" iconAlone
+        ><Fragment set:html={dismiss16}
+      /></Button>
+    </div>
+    {filters.length > 0 && <div
+      data-part="filters"
+      role="toolbar"
+      aria-label={filtersLabel ?? label}
+    >
+      {filters.map((filter, index) => (
+        <Button
+          label={filter.label}
+          variant="chip"
+          value={filter.value}
+          pressed={index === 0}
+          tabindex={index === 0 ? 0 : -1}
+        />
+      ))}
+    </div>}
+    <p
+      data-part="message"
+      aria-hidden="true"
+      hidden={!isEmpty || (isLoading && loadingText === undefined)}
+    >
+      {isLoading ? loadingText : emptyText}
+    </p>
+    <div
+      id={listId}
+      data-part="results"
+      role="listbox"
+      aria-label={resultsLabel}
+      tabindex="-1"
+      hidden={isEmpty}
+    >
+      {groups.map((group) => <div data-part="group" role="group" aria-label={group.label}>
+        <span data-part="group-label" aria-hidden="true">{group.label}</span>
+        {group.items.map((item) => {
+          const Row = (item.href !== undefined ? 'a' : 'button') as 'a';
+          const own =
+            item.href !== undefined
+              ? { href: item.href }
+              : { type: 'button', 'data-value': item.value ?? item.label };
+          return <Row
+            {...own}
+            data-part="result"
+            data-filter={item.filter}
+            role="option"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            {item.icon !== undefined && <Fragment set:html={iconNamed(item.icon, 16)} />}
+            <span data-part="words"
+              ><span data-part="name">{item.label}</span
+              >{item.context !== undefined && <Fragment>
+                {' '}<span data-part="divider" aria-hidden="true">·</span
+                >{' '}<span data-part="context">{item.context}</span>
+              </Fragment>}</span
+            >{item.endText !== undefined && <Fragment>
+              {' '}<span data-part="end">{item.endText}</span>
+            </Fragment>}
+          </Row>;
+        })}
+      </div>)}
+    </div>
+    {hints.length > 0 && <p data-part="hints">
+      {hints.map((hint) => <span data-part="hint"
+        >{hint.label}{' '}<span data-part="keys"
+          >{hint.keys.map((cap) => <kbd>{cap}</kbd>)}</span
+        ></span
+      >)}
+    </p>}
+    <p class="ui-visually-hidden" role="status"></p>
+    <template
+      >{names.map((name) => (
+        <span data-icon={name} set:html={iconNamed(name, 16)} />
+      ))}</template
+    >
+  </dialog>
+</div>
+
+<script>
+  import { searchWindow } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => searchWindow.bindSearchDialogs(document));
+</script>

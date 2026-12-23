@@ -28,7 +28,8 @@ const tableLook = async (canvasElement: HTMLElement) => {
 };
 
 export default {
-  title: 'Components/DataTable',
+  title: 'Compositions/Data/DataTable',
+  id: 'components-datatable',
   component: DataTable,
 };
 

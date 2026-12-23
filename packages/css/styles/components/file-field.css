@@ -1,0 +1,53 @@
+@layer reset, tokens, base, components;
+
+@import url('../shared/form-control.css');
+
+@layer components {
+  .ui-file-field > [data-part='box'] > input[data-part='control'] {
+    padding-inline-start: 0;
+    line-height: calc(var(--ui-height-control) - var(--ui-border-width) * 2);
+    cursor: pointer;
+  }
+
+  .ui-file-field [data-part='control']::file-selector-button {
+    box-sizing: border-box;
+    block-size: calc(var(--ui-height-control) - var(--ui-border-width) * 2);
+    margin: 0;
+    margin-inline-end: var(--ui-space-3);
+    padding-block: 0;
+    padding-inline: calc(var(--ui-space-4) - var(--ui-border-width));
+    border: 0;
+    border-radius: calc(var(--ui-radius-control) - var(--ui-border-width));
+    corner-shape: squircle;
+    background: var(--ui-color-fill-quiet);
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-button-size);
+    font-weight: var(--ui-type-button-weight);
+    letter-spacing: var(--ui-type-button-letter-spacing);
+    cursor: inherit;
+    transition-property: background-color;
+    transition-duration: var(--ui-duration-hover);
+    transition-timing-function: var(--ui-easing-hover);
+  }
+
+  .ui-file-field [data-part='control']:enabled:hover::file-selector-button {
+    background: var(--ui-color-fill-quiet-hover);
+  }
+
+  .ui-file-field [data-part='control']:enabled:active::file-selector-button {
+    background: var(--ui-color-fill-quiet-pressed);
+  }
+
+  @media (forced-colors: active) {
+    .ui-file-field [data-part='control']::file-selector-button {
+      border-inline-end: var(--ui-border-width) solid ButtonBorder;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-file-field [data-part='control']::file-selector-button {
+      transition: none;
+    }
+  }
+}

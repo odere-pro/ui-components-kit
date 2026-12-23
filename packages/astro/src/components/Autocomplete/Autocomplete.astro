@@ -1,0 +1,94 @@
+---
+import '@odere-pro/css/components/autocomplete.css';
+import {
+  autocompleteProblems,
+  autocomplete as autocompleteContract,
+  formControlParts,
+  givenProps,
+  partId,
+  rootAttributes,
+  type AutocompleteProps,
+} from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+import FormControl from '../../form/FormControl.astro';
+import FormMessage from '../../form/FormMessage.astro';
+
+type Props = AutocompleteProps & Omit<HTMLAttributes<'div'>, keyof AutocompleteProps>;
+
+const problems = autocompleteProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Autocomplete: ${problems.join('; ')}`);
+
+const {
+  label,
+  name,
+  options,
+  value,
+  emptyLabel,
+  countLabel,
+  optionsOnly,
+  unknownMessage,
+  help,
+  message,
+  invalidLabel,
+  autocomplete,
+  required,
+  disabled,
+  ...attributes
+} = givenProps(autocompleteContract.props, Astro.props);
+const parts = formControlParts('autocomplete', { help, message, invalidLabel });
+const sourceId = partId('autocomplete', 'source');
+const listId = partId('autocomplete', 'list');
+const unknownText = optionsOnly === true ? (unknownMessage ?? emptyLabel) : undefined;
+const root = rootAttributes(
+  {
+    class: 'ui-autocomplete',
+    'data-part': 'root',
+    'data-ui-autocomplete': '',
+    'data-ui-count': countLabel,
+    'data-ui-unknown': unknownText,
+  },
+  attributes,
+);
+---
+
+<FormControl root={root} label={label} parts={parts}><input
+    data-part="control"
+    id={parts.controlId}
+    type="text"
+    name={name}
+    value={value}
+    list={sourceId}
+    autocomplete={autocomplete as HTMLAttributes<'input'>['autocomplete']}
+    required={required === true}
+    disabled={disabled === true}
+    aria-invalid={parts.message === undefined ? undefined : 'true'}
+    aria-describedby={parts.describedBy}
+  />
+  <datalist id={sourceId}>
+    {options.map((option) => (
+      <option value={option}></option>
+    ))}
+  </datalist>
+  <div data-part="panel" popover="manual">
+    <div data-part="list" id={listId} role="listbox" aria-labelledby={parts.labelId}></div>
+    <p data-part="empty" hidden>{emptyLabel}</p>
+  </div>
+  <Fragment slot="messages">
+    <div class="ui-visually-hidden" role="status"></div>
+    {unknownText !== undefined && (
+      <FormMessage
+        id={partId('autocomplete', 'unknown')}
+        word={invalidLabel}
+        text={unknownText}
+        unknown
+      />
+    )}
+  </Fragment>
+</FormControl>
+
+<script>
+  import { autocompleteList } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => autocompleteList.bindAutocompletes(document));
+</script>

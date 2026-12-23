@@ -1,0 +1,62 @@
+---
+import '@odere-pro/css/components/option.css';
+import '@odere-pro/css/components/option-group.css';
+import {
+  optionGroup,
+  optionGroupProblems,
+  formControlParts,
+  givenProps,
+  rootAttributes,
+  type OptionGroupProps,
+} from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+import FormMessage from '../../form/FormMessage.astro';
+import Option from '../Option/Option.astro';
+
+type Props = OptionGroupProps & Omit<HTMLAttributes<'fieldset'>, keyof OptionGroupProps>;
+
+const problems = optionGroupProblems(Astro.props);
+if (problems.length > 0) throw new Error(`OptionGroup: ${problems.join('; ')}`);
+
+const {
+  label,
+  name,
+  options,
+  value,
+  help,
+  message,
+  invalidLabel,
+  required,
+  disabled,
+  ...attributes
+} = givenProps(optionGroup.props, Astro.props);
+const parts = formControlParts('option-group', { help, message, invalidLabel });
+const root = rootAttributes(
+  {
+    class: 'ui-option-group',
+    'data-part': 'root',
+    role: 'radiogroup',
+    'aria-required': required === true ? 'true' : undefined,
+    'aria-invalid': message === undefined ? undefined : 'true',
+    'aria-describedby': parts.describedBy,
+    disabled: disabled === true,
+  },
+  attributes,
+);
+---
+
+<fieldset {...root}>
+  <legend data-part="label">{label}</legend>
+  {options.map((option) => (
+    <Option
+      label={option.label}
+      name={name}
+      value={option.value}
+      checked={option.value === value}
+      required={required === true}
+      disabled={option.disabled === true}
+    />
+  ))}
+  {parts.message !== undefined && <FormMessage {...parts.message} />}
+  {parts.help !== undefined && <p data-part="help" id={parts.help.id}>{parts.help.text}</p>}
+</fieldset>

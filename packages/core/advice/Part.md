@@ -23,6 +23,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Accessibility
 
+- A link to the `id` moves the focus to the Part, so a screen reader reads from there.
 - In a DocLayout, set `level` to 2, and set `level` to 3 on each Section. The DocLayout writes the `h1`.
 - With no `level`, the title is an `h1`. Use that only when the page has 1 Part and no other title.
 

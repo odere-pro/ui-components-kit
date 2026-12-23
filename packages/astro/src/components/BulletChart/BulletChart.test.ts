@@ -87,13 +87,13 @@ describe('W22-B7 BulletChart renders one hidden SVG for each row', () => {
     }
   });
 
-  it('refuses no row and a marked row with no text', async () => {
+  it('refuses no row, and draws no mark with no word, because colour is then the only sign', async () => {
     await expect(render({ ...fixtures.default, rows: [] })).rejects.toThrow(
       /BulletChart: rows: the chart has no row/,
     );
-    await expect(render({ ...fixtures.default, marked: 0 })).rejects.toThrow(
-      /texts\.marked: the marked row needs its text/,
-    );
+    const html = await render({ ...fixtures.default, marked: 0 });
+    expect(html).not.toContain('data-marked');
+    expect(html).not.toContain('data-key="measured"');
   });
 });
 

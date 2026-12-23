@@ -1,4 +1,5 @@
 import { defineContract, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 
 export const composerEvents = ['send', 'stop', 'attach'] as const;
@@ -39,5 +40,6 @@ export const composer = defineContract({
 
 export type ComposerProps = PropsOf<typeof composer>;
 
-export const composerProblems = (props: ComposerProps): string[] =>
-  emptyText(props, ['label', 'placeholder', 'sendLabel', 'stopLabel', 'attachLabel', 'working']);
+export const composerProblems = problemsOf(composer.props, (props) =>
+  emptyText(props, ['label', 'sendLabel']),
+);

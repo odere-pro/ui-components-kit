@@ -24,7 +24,6 @@ describe('K-4 Menu: a button that opens a list of actions', () => {
     expect(menuProblems({ label: '', items })).toEqual([
       'label: the text is empty',
       'items[1].label: the text is empty',
-      'items[1].icon: the text is empty',
       'items: 2 entries have the value "copy"',
       'items[2].value: the text is empty',
     ]);

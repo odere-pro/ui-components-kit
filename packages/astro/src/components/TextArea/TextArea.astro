@@ -1,0 +1,49 @@
+---
+import '@odere-pro/css/components/text-area.css';
+import {
+  formControlParts,
+  givenProps,
+  rootAttributes,
+  textArea,
+  textAreaProblems,
+  type TextAreaProps,
+} from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+import FormControl from '../../form/FormControl.astro';
+
+type Props = TextAreaProps & Omit<HTMLAttributes<'div'>, keyof TextAreaProps>;
+
+const problems = textAreaProblems(Astro.props);
+if (problems.length > 0) throw new Error(`TextArea: ${problems.join('; ')}`);
+
+const {
+  label,
+  name,
+  value = '',
+  rows = 3,
+  help,
+  message,
+  invalidLabel,
+  autocomplete,
+  required,
+  disabled,
+  ...attributes
+} = givenProps(textArea.props, Astro.props);
+const parts = formControlParts('text-area', { help, message, invalidLabel });
+const root = rootAttributes({ class: 'ui-text-area', 'data-part': 'root' }, attributes);
+const text = value.startsWith('\n') ? `\n${value}` : value;
+---
+
+<FormControl root={root} label={label} parts={parts}
+  ><textarea
+    data-part="control"
+    id={parts.controlId}
+    name={name}
+    rows={rows}
+    autocomplete={autocomplete as HTMLAttributes<'textarea'>['autocomplete']}
+    required={required === true}
+    disabled={disabled === true}
+    aria-invalid={parts.message === undefined ? undefined : 'true'}
+    aria-describedby={parts.describedBy}
+    set:text={text}
+/></FormControl>

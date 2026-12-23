@@ -1,0 +1,48 @@
+---
+import '@odere-pro/css/components/checkbox.css';
+import '@odere-pro/css/components/checkbox-group.css';
+import {
+  checkboxGroup,
+  checkboxGroupProblems,
+  formControlParts,
+  givenProps,
+  rootAttributes,
+  type CheckboxGroupProps,
+} from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+import FormMessage from '../../form/FormMessage.astro';
+import Checkbox from '../Checkbox/Checkbox.astro';
+
+type Props = CheckboxGroupProps & Omit<HTMLAttributes<'fieldset'>, keyof CheckboxGroupProps>;
+
+const problems = checkboxGroupProblems(Astro.props);
+if (problems.length > 0) throw new Error(`CheckboxGroup: ${problems.join('; ')}`);
+
+const { label, name, options, values, help, message, invalidLabel, disabled, ...attributes } =
+  givenProps(checkboxGroup.props, Astro.props);
+const parts = formControlParts('checkbox-group', { help, message, invalidLabel });
+const root = rootAttributes(
+  {
+    class: 'ui-checkbox-group',
+    'data-part': 'root',
+    'aria-describedby': parts.describedBy,
+    disabled: disabled === true,
+  },
+  attributes,
+);
+---
+
+<fieldset {...root}>
+  <legend data-part="label">{label}</legend>
+  {options.map((option) => (
+    <Checkbox
+      label={option.label}
+      name={name}
+      value={option.value}
+      checked={values?.includes(option.value) === true}
+      disabled={option.disabled === true}
+    />
+  ))}
+  {parts.message !== undefined && <FormMessage {...parts.message} />}
+  {parts.help !== undefined && <p data-part="help" id={parts.help.id}>{parts.help.text}</p>}
+</fieldset>

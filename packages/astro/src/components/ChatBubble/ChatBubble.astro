@@ -1,6 +1,12 @@
 ---
 import '@odere-pro/css/components/chat-bubble.css';
-import { chatBubbleProblems, rootAttributes, type ChatBubbleProps } from '@odere-pro/core';
+import {
+  chatBubble,
+  givenProps,
+  chatBubbleProblems,
+  rootAttributes,
+  type ChatBubbleProps,
+} from '@odere-pro/core';
 import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.astro';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -9,7 +15,7 @@ type Props = ChatBubbleProps & Omit<HTMLAttributes<'div'>, keyof ChatBubbleProps
 const problems = chatBubbleProblems(Astro.props);
 if (problems.length > 0) throw new Error(`ChatBubble: ${problems.join('; ')}`);
 
-const { author, isNew, ...attributes } = Astro.props;
+const { author, isNew, ...attributes } = givenProps(chatBubble.props, Astro.props);
 const root = rootAttributes(
   {
     class: 'ui-chat-bubble',

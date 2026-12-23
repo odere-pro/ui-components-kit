@@ -1,0 +1,52 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-menu > [role='menu'],
+  .ui-popover > [data-part='panel'],
+  .ui-multi-select > [data-part='box'] > [data-part='panel'],
+  .ui-autocomplete > [data-part='box'] > [data-part='panel'] {
+    inset: auto;
+    margin: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-margin-block-start: var(--ui-space-3);
+    border: var(--ui-border-width) solid var(--ui-color-line);
+    border-radius: var(--ui-radius-large);
+    corner-shape: squircle;
+    background: var(--ui-color-surface);
+    color: var(--ui-color-text);
+    box-shadow: var(--ui-shadow-soft);
+    transform-origin: 0 0;
+  }
+
+  .ui-menu > [role='menu'][data-side='above'],
+  .ui-popover > [data-part='panel'][data-side='above'],
+  .ui-multi-select > [data-part='box'] > [data-part='panel'][data-side='above'],
+  .ui-autocomplete > [data-part='box'] > [data-part='panel'][data-side='above'] {
+    transform-origin: 0 100%;
+  }
+
+  .ui-menu > [role='menu']:popover-open,
+  .ui-popover > [data-part='panel']:popover-open,
+  .ui-multi-select > [data-part='box'] > [data-part='panel']:popover-open,
+  .ui-autocomplete > [data-part='box'] > [data-part='panel']:popover-open {
+    animation: ui-layer-open var(--ui-duration-menu) var(--ui-easing-menu);
+  }
+
+  @keyframes ui-layer-open {
+    from {
+      opacity: 0;
+      scale: var(--ui-scale-menu);
+      translate: 0 var(--ui-distance-menu);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-menu > [role='menu']:popover-open,
+    .ui-popover > [data-part='panel']:popover-open,
+    .ui-multi-select > [data-part='box'] > [data-part='panel']:popover-open,
+    .ui-autocomplete > [data-part='box'] > [data-part='panel']:popover-open {
+      animation: none;
+    }
+  }
+}

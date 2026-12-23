@@ -19,7 +19,7 @@ Bottom line: a Dialog asks the user one question on top of the page. It has a ti
 - The main button sends `confirm`. The page does the action. If the page calls `preventDefault()`, the Dialog stays open, for example while a field is invalid. The page then moves the focus to the first invalid [Field](Field.md) (Web Content Accessibility Guidelines (WCAG) 3.3.1).
 - The cancel button and the Escape key send `dismiss`. The Dialog then closes.
 - A click outside the Dialog does not close it, so the user does not lose an input.
-- Enter in a one-line form field sends `confirm`, as the main button does.
+- Enter in a one-line form field sends `confirm`, as the main button does. Enter in a form field of a Popover inside the Dialog sends nothing.
 - A held Enter or Space does not send an event again. It also does not press the control that gets the focus back.
 - After the Dialog closes, the focus is on the control that opened it (WCAG 2.4.3). A page that opens the Dialog from its own code calls `dialogOpening.openDialog(root)`. It calls `dialogOpening.closeDialog(root)` after it stopped `confirm`.
 - When the browser closes the Dialog itself, for example on a second Back gesture, the Dialog also sends `dismiss`.

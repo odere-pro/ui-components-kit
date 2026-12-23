@@ -8,11 +8,8 @@ describe('PageTitle: the one title of an app screen', () => {
       expect(pageTitleProblems(fixture)).toEqual([]);
   });
 
-  it('refuses an empty title and an empty lead', () => {
-    expect(pageTitleProblems({ title: ' ', lead: '' })).toEqual([
-      'title: the text is empty',
-      'lead: the text is empty',
-    ]);
+  it('refuses an empty title', () => {
+    expect(pageTitleProblems({ title: ' ', lead: '' })).toEqual(['title: the text is empty']);
   });
 
   checkFixtures([pageTitle]);

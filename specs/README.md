@@ -1,5 +1,5 @@
 ---
-description: "The index of the component specs, the token paths that the specs cite, and the questions to the owner that more than one spec shares."
+description: 'The index of the component specs, the token paths that the specs cite, and the questions to the owner that more than one spec shares.'
 tags: [spec, readme]
 timestamp: 2026-12-21T14:00:00Z
 ---
@@ -37,6 +37,20 @@ Each component passes each attribute that is not a prop to its root element, for
 - A component that renders another component as its root passes the attributes to it. The root of a [DocLayout](DocLayout.md) is the root of its Frame.
 - A component with no root element, such as StatTiles with no tile, writes no attribute.
 
+## Optional props
+
+An optional prop with an empty value is the same as no prop. No value, `null`, `NaN`, a text with no character, an empty list and an empty object are empty. `givenProps` of the core package drops them, so each library renders the same markup, with no empty element and no empty attribute.
+
+- An optional prop that is given alone draws the part. A value that needs a word, such as `measured` of a [BarChart](BarChart.md), does not show without its word.
+- An empty value can have a meaning. Then the contract says so with `optionalText`. An empty `alt` of a [Figure](Figure.md) marks a decorative picture.
+
+## Required props
+
+A required prop with no value or an empty value stops the build. A text with no character, an empty list and an empty state are empty. `problemsOf` of the core package names each one with its path, for example `rows[0].unit`, so a new contract needs no check of its own.
+
+- An empty required value can have a meaning. Then the contract says so with `mayBeEmpty`, and the part draws with it. An empty `kicker` of a [Part](Part.md) shows no Kicker, and an empty list of tiles shows no [StatTiles](StatTiles.md).
+- A text that names something for a user has no such meaning, so it is never empty.
+
 ## Events
 
 The DOM `CustomEvent` that a core behaviour sends is the one source of events. It bubbles, and the page listens to it in each library.
@@ -57,64 +71,81 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 
 ## Index
 
-| Spec | Kind | Batch |
-|---|---|---|
-| [Badge](Badge.md) | component | 1 |
-| [Button](Button.md) | component | 1 |
-| [CopyButton](CopyButton.md) | component | 1 |
-| [Kicker](Kicker.md) | component | 1 |
-| [Lead](Lead.md) | component | 1 |
-| [Link](Link.md) | component | 1 |
-| [ModeSwitch](ModeSwitch.md) | component | 1 |
-| [VisuallyHidden](VisuallyHidden.md) | component | 1 |
-| [Table](Table.md) | component | 2a |
-| [DataTable](DataTable.md) | component | 2a |
-| [ProgressBar](ProgressBar.md) | component | 2a |
-| [Figure](Figure.md) | component | 2a |
-| [StatTiles](StatTiles.md) | component | 2b |
-| [BarChart](BarChart.md) | component | 2b |
-| [BulletChart](BulletChart.md) | component | 2b |
-| [Legend](Legend.md) | component | 2b |
-| [Callout](Callout.md) | component | 4 |
-| [Markdown](Markdown.md) | component | 4 |
-| [FilterBar](FilterBar.md) | component | 3 |
-| [PartNav](PartNav.md) | component | 3 |
-| [Toc](Toc.md) | component | 3 |
-| [DocLayout](DocLayout.md) | layout | 3 |
-| [Frame](Frame.md) | layout | 3 |
-| [Part](Part.md) | layout | 3 |
-| [Section](Section.md) | layout | 3 |
-| [AgentLabel](AgentLabel.md) | component | 3 |
-| [AgentState](AgentState.md) | component | 3 |
-| [ChangePreview](ChangePreview.md) | component | 3 |
-| [InlineDiff](InlineDiff.md) | component | 3 |
-| [ProgressLog](ProgressLog.md) | component | 3 |
-| [ProvenanceBadge](ProvenanceBadge.md) | component | 3 |
-| [ReviewPanel](ReviewPanel.md) | component | 3 |
-| [TaskCard](TaskCard.md) | component | 3 |
-| [ToolCallCard](ToolCallCard.md) | component | 3 |
-| [WorkSummary](WorkSummary.md) | component | 3 |
-| [PageTitle](PageTitle.md) | component | 4 |
-| [Dialog](Dialog.md) | component | 4 |
-| [LineChart](LineChart.md) | component | 4 |
-| [Field](Field.md) | component | 4 |
-| [EmptyState](EmptyState.md) | component | 4 |
-| [Menu](Menu.md) | component | 4 |
-| [AppNav](AppNav.md) | component | 4 |
-| [Composer](Composer.md) | component | 4 |
-| [Toast](Toast.md) | component | 4 |
-| [Card](Card.md) | component | 4 |
-| [ErrorNote](ErrorNote.md) | component | 4 |
-| [AgentLine](AgentLine.md) | component | 4 |
-| [ChatBubble](ChatBubble.md) | component | 4 |
-| [Checkbox](Checkbox.md) | component | 4 |
+| Spec                                  | Kind      | Batch |
+| ------------------------------------- | --------- | ----- |
+| [Badge](Badge.md)                     | component | 1     |
+| [Button](Button.md)                   | component | 1     |
+| [CopyButton](CopyButton.md)           | component | 1     |
+| [Kicker](Kicker.md)                   | component | 1     |
+| [Lead](Lead.md)                       | component | 1     |
+| [Link](Link.md)                       | component | 1     |
+| [ModeSwitch](ModeSwitch.md)           | component | 1     |
+| [VisuallyHidden](VisuallyHidden.md)   | component | 1     |
+| [Table](Table.md)                     | component | 2a    |
+| [DataTable](DataTable.md)             | component | 2a    |
+| [ProgressBar](ProgressBar.md)         | component | 2a    |
+| [Figure](Figure.md)                   | component | 2a    |
+| [StatTiles](StatTiles.md)             | component | 2b    |
+| [BarChart](BarChart.md)               | component | 2b    |
+| [BulletChart](BulletChart.md)         | component | 2b    |
+| [Legend](Legend.md)                   | component | 2b    |
+| [Callout](Callout.md)                 | component | 4     |
+| [List](List.md)                       | component | 4     |
+| [Quote](Quote.md)                     | component | 4     |
+| [Divider](Divider.md)                 | component | 4     |
+| [Markdown](Markdown.md)               | component | 4     |
+| [FilterBar](FilterBar.md)             | component | 3     |
+| [PartNav](PartNav.md)                 | component | 3     |
+| [Toc](Toc.md)                         | component | 3     |
+| [DocLayout](DocLayout.md)             | layout    | 3     |
+| [Frame](Frame.md)                     | layout    | 3     |
+| [Part](Part.md)                       | layout    | 3     |
+| [Section](Section.md)                 | layout    | 3     |
+| [AgentLabel](AgentLabel.md)           | component | 3     |
+| [AgentState](AgentState.md)           | component | 3     |
+| [ChangePreview](ChangePreview.md)     | component | 3     |
+| [InlineDiff](InlineDiff.md)           | component | 3     |
+| [ProgressLog](ProgressLog.md)         | component | 3     |
+| [ProvenanceBadge](ProvenanceBadge.md) | component | 3     |
+| [ReviewPanel](ReviewPanel.md)         | component | 3     |
+| [TaskCard](TaskCard.md)               | component | 3     |
+| [ToolCallCard](ToolCallCard.md)       | component | 3     |
+| [WorkSummary](WorkSummary.md)         | component | 3     |
+| [PageTitle](PageTitle.md)             | component | 4     |
+| [Dialog](Dialog.md)                   | component | 4     |
+| [LineChart](LineChart.md)             | component | 4     |
+| [Field](Field.md)                     | component | 4     |
+| [EmptyState](EmptyState.md)           | component | 4     |
+| [Menu](Menu.md)                       | component | 4     |
+| [AppNav](AppNav.md)                   | component | 4     |
+| [Composer](Composer.md)               | component | 4     |
+| [Toast](Toast.md)                     | component | 4     |
+| [Popover](Popover.md)                 | component | 4     |
+| [SearchDialog](SearchDialog.md)                 | component | 4     |
+| [Tooltip](Tooltip.md)                 | component | 4     |
+| [Card](Card.md)                       | component | 4     |
+| [ErrorNote](ErrorNote.md)             | component | 4     |
+| [AgentLine](AgentLine.md)             | component | 4     |
+| [AgentAura](AgentAura.md)             | component | 4     |
+| [ChatBubble](ChatBubble.md)           | component | 4     |
+| [Checkbox](Checkbox.md)               | component | 4     |
+| [Option](Option.md)                   | component | 4     |
+| [OptionGroup](OptionGroup.md)         | component | 4     |
+| [CheckboxGroup](CheckboxGroup.md)     | component | 4     |
+| [ButtonGroup](ButtonGroup.md)         | component | 4     |
+| [TextArea](TextArea.md)               | component | 4     |
+| [FileField](FileField.md)             | component | 4     |
+| [Slider](Slider.md)                   | component | 4     |
+| [Select](Select.md)                   | component | 4     |
+| [MultiSelect](MultiSelect.md)         | component | 4     |
+| [Autocomplete](Autocomplete.md)       | component | 4     |
 
 ## Renamed fixtures
 
-| Component | Name in the import source | Name in this library | "Do not use" word |
-|---|---|---|---|
-| Figure | The "Do not use" word of the term Figure, in lower case | `withSrc` | The first "Do not use" word of the term Figure |
-| ModeSwitch | `otherKey` | `shortcut` | "Key", a "Do not use" word of the term Legend |
+| Component  | Name in the import source                               | Name in this library | "Do not use" word                              |
+| ---------- | ------------------------------------------------------- | -------------------- | ---------------------------------------------- |
+| Figure     | The "Do not use" word of the term Figure, in lower case | `withSrc`            | The first "Do not use" word of the term Figure |
+| ModeSwitch | `otherKey`                                              | `shortcut`           | "Key", a "Do not use" word of the term Legend  |
 
 ## Token paths
 
@@ -122,28 +153,28 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 
 ### Colour
 
-| Token path | Rule | Role |
-|---|---|---|
-| `color.page` | C-1, C-2: page | The page ground |
-| `color.surface` | C-1: surface, C-2: card | The ground of a card or a panel |
-| `color.side` | C-1, C-2: side | The ground of the side column |
-| `color.mesh-spot` | C-1, C-2: mesh spot | The contrast reference for text on the mesh. Not a fill |
-| `color.mesh.ink`, `color.mesh.ink-soft`, `color.mesh.seal` | S-2, C-9 | The 3 fields of the mesh behind a page title |
-| `color.text` | C-1, C-2: text | Text and headings |
-| `color.muted` | C-1, C-2: muted | Secondary text, labels, the lead |
-| `color.line` | L-4: line | Dividers, table rows, the edge of a code block. Decoration only |
-| `color.subtle` | C-1, C-2: subtle; L-4: control | The edge of a field, a check box or an outline button, and icons. Not for text |
-| `color.strong` | L-4: strong | The edge of the selected item |
-| `color.focus` | L-4: focus | The focus ring |
-| `color.seal` | C-3: the seal | The fill of the seal button and the one mark. Not for text |
-| `color.on-seal` | C-1, C-2: on seal | Text on a seal button |
-| `color.fill.quiet` | K-1: the quiet fill | Ink at 7% of its ground |
-| `color.fill.quiet-hover` | K-2: quiet button, hover | Ink at 11% |
-| `color.fill.quiet-pressed` | K-2: quiet button, pressed | Ink at 15% |
-| `color.agent.working`, `color.agent.waiting-for-input`, `color.agent.error`, `color.agent.done` | C-4 | The colour of an agent state: the square mark |
-| `color.agent.working-wash`, `color.agent.waiting-for-input-wash`, `color.agent.error-wash`, `color.agent.done-wash` | C-4 | The wash of an agent state |
-| `color.chart-context` | K-9 | Grey ink at 45% of the text colour: the bars and lines of context of a chart |
-| `color.series.1` to `color.series.6` | C-7 | The 6 chart series colours, with a light value and a dark value. Print keeps the light value (C-8) |
+| Token path                                                                                                          | Rule                           | Role                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `color.page`                                                                                                        | C-1, C-2: page                 | The page ground                                                                                    |
+| `color.surface`                                                                                                     | C-1: surface, C-2: card        | The ground of a card or a panel                                                                    |
+| `color.side`                                                                                                        | C-1, C-2: side                 | The ground of the side column                                                                      |
+| `color.mesh-spot`                                                                                                   | C-1, C-2: mesh spot            | The contrast reference for text on the mesh. Not a fill                                            |
+| `color.mesh.ink`, `color.mesh.ink-soft`, `color.mesh.seal`                                                          | S-2, C-9                       | The 3 fields of the mesh behind a page title                                                       |
+| `color.text`                                                                                                        | C-1, C-2: text                 | Text and headings                                                                                  |
+| `color.muted`                                                                                                       | C-1, C-2: muted                | Secondary text, labels, the lead                                                                   |
+| `color.line`                                                                                                        | L-4: line                      | Dividers, table rows, the edge of a code block. Decoration only                                    |
+| `color.subtle`                                                                                                      | C-1, C-2: subtle; L-4: control | The edge of a field, a check box or an outline button, and icons. Not for text                     |
+| `color.strong`                                                                                                      | L-4: strong                    | The edge of the selected item                                                                      |
+| `color.focus`                                                                                                       | L-4: focus                     | The focus ring                                                                                     |
+| `color.seal`                                                                                                        | C-3: the seal                  | The fill of the seal button and the one mark. Not for text                                         |
+| `color.on-seal`                                                                                                     | C-1, C-2: on seal              | Text on a seal button                                                                              |
+| `color.fill.quiet`                                                                                                  | K-1: the quiet fill            | Ink at 7% of its ground                                                                            |
+| `color.fill.quiet-hover`                                                                                            | K-2: quiet button, hover       | Ink at 11%                                                                                         |
+| `color.fill.quiet-pressed`                                                                                          | K-2: quiet button, pressed     | Ink at 15%                                                                                         |
+| `color.agent.working`, `color.agent.waiting-for-input`, `color.agent.error`, `color.agent.done`                     | C-4                            | The colour of an agent state: the square mark                                                      |
+| `color.agent.working-wash`, `color.agent.waiting-for-input-wash`, `color.agent.error-wash`, `color.agent.done-wash` | C-4                            | The wash of an agent state                                                                         |
+| `color.chart-context`                                                                                               | K-9                            | Grey ink at 45% of the text colour: the bars and lines of context of a chart                       |
+| `color.series.1` to `color.series.6`                                                                                | C-7                            | The 6 chart series colours, with a light value and a dark value. Print keeps the light value (C-8) |
 
 - The token package has no tone colours. The agent colours replace them: only the square mark of a Badge takes the colour of its state (SQ-1, K-3).
 - The token package has no link colour. A Link has the text colour and an underline in the seal (SQ-2, K-11).
@@ -151,45 +182,45 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 
 ### Size, edge and corner
 
-| Token path | Rule | Value |
-|---|---|---|
-| `space.1` to `space.9` | L-1 | 3, 5, 8, 13, 21, 34, 55, 89 and 144 px |
-| `height.small` | L-3 | The height of a small label, for display only: 21 px |
-| `height.control` | L-3, K-1 | The height of a control: 34 px |
-| `height.large` | L-3, K-1 | The height of a large control: 55 px |
-| `size.row.comfortable` | K-7 | A table row: 55 px |
-| `size.row.compact` | K-7 | A compact table row: 34 px |
-| `size.icon.inline` | M-1 | An icon in a control: 16 px. Proposal (SQ-6) |
-| `size.icon.alone` | M-1 | An icon alone: 20 px. Proposal (SQ-6) |
-| `width.measure` | L-2, T-2 | A line of body text: 672 px or less |
-| `border.width` | L-4 | 1 px, inside the size |
-| `focus.width`, `focus.offset` | L-4, K-2 | 2 px and 2 px |
-| `radius.small` | L-5 | 5 px: badge |
-| `radius.control` | L-5 | 8 px: button, field, code block |
-| `radius.large` | L-5 | 13 px: large control, card, picture |
-| `radius.dialog` | L-5 | 21 px: dialog, sheet |
+| Token path                    | Rule     | Value                                                |
+| ----------------------------- | -------- | ---------------------------------------------------- |
+| `space.1` to `space.9`        | L-1      | 3, 5, 8, 13, 21, 34, 55, 89 and 144 px               |
+| `height.small`                | L-3      | The height of a small label, for display only: 21 px |
+| `height.control`              | L-3, K-1 | The height of a control: 34 px                       |
+| `height.large`                | L-3, K-1 | The height of a large control: 55 px                 |
+| `size.row.comfortable`        | K-7      | A table row: 55 px                                   |
+| `size.row.compact`            | K-7      | A compact table row: 34 px                           |
+| `size.icon.inline`            | M-1      | An icon in a control: 16 px. Proposal (SQ-6)         |
+| `size.icon.alone`             | M-1      | An icon alone: 20 px. Proposal (SQ-6)                |
+| `width.measure`               | L-2, T-2 | A line of body text: 672 px or less                  |
+| `border.width`                | L-4      | 1 px, inside the size                                |
+| `focus.width`, `focus.offset` | L-4, K-2 | 2 px and 2 px                                        |
+| `radius.small`                | L-5      | 5 px: badge                                          |
+| `radius.control`              | L-5      | 8 px: button, field, code block                      |
+| `radius.large`                | L-5      | 13 px: large control, card, picture                  |
+| `radius.dialog`               | L-5      | 21 px: dialog, sheet                                 |
 
 ### Type and motion
 
-| Token path | Rule | Value |
-|---|---|---|
-| `font.sans` | T-1 | All text |
-| `font.mono` | T-1 | Code only: file names, commands, diffs |
-| `type.display.*`, `type.title.*`, `type.h1.*`, `type.h2.*`, `type.h3.*`, `type.h4.*`, `type.figure.*`, `type.lead.*`, `type.body.*`, `type.small.*`, `type.label.*`, `type.button.*`, `type.code.*` | T-2 | One type role: `size`, `line-height`, `weight` and `letter-spacing`. The CSS variables are `--ui-type-<role>-*` |
-| `duration.hover`, `easing.hover` | M-3 | 150 ms, the fade of a fill |
-| `duration.enter`, `easing.enter` | M-3 | 200 ms, new content rises 10 px |
-| `duration.menu`, `easing.menu` | M-3 | 450 ms, a menu or a popover opens |
-| `duration.working`, `easing.working` | M-3 | 2 s, one pass of the light band of the working text |
+| Token path                                                                                                                                                                                          | Rule | Value                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | --------------------------------------------------------------------------------------------------------------- |
+| `font.sans`                                                                                                                                                                                         | T-1  | All text                                                                                                        |
+| `font.mono`                                                                                                                                                                                         | T-1  | Code only: file names, commands, diffs                                                                          |
+| `type.display.*`, `type.title.*`, `type.h1.*`, `type.h2.*`, `type.h3.*`, `type.h4.*`, `type.figure.*`, `type.lead.*`, `type.body.*`, `type.small.*`, `type.label.*`, `type.button.*`, `type.code.*` | T-2  | One type role: `size`, `line-height`, `weight` and `letter-spacing`. The CSS variables are `--ui-type-<role>-*` |
+| `duration.hover`, `easing.hover`                                                                                                                                                                    | M-3  | 150 ms, the fade of a fill                                                                                      |
+| `duration.enter`, `easing.enter`                                                                                                                                                                    | M-3  | 200 ms, new content rises 10 px                                                                                 |
+| `duration.menu`, `easing.menu`                                                                                                                                                                      | M-3  | 450 ms, a menu or a popover opens                                                                               |
+| `duration.working`, `easing.working`                                                                                                                                                                | M-3  | 2 s, one pass of the light band of the working text                                                             |
 
 ## Questions to the owner
 
 These questions touch more than one spec. A spec cites the ID. The owner answered SQ-1, SQ-2, SQ-4 and SQ-5 on 2026-12-21 and SQ-3 on 2026-12-22. A rule of `docs/design/` now gives each value. SQ-6 is open.
 
-| ID | Question | Options from the rules | Specs | Answer |
-|---|---|---|---|---|
-| SQ-1 | No rule gives the colours of the 4 tones `pass`, `fail`, `warn` and `neutral` | A: use the agent state colours of C-4: `pass` as done, `fail` as error, `warn` as waiting for input, and `neutral` as muted ink. B: text in ink, and only the square mark of K-3 in the C-4 colour | Badge, DataTable | Answered B, 2026-12-21. Rule K-3: the text is ink. Only the square mark takes the colour of the state: `pass` done, `fail` error, `warn` waiting for input. `neutral` has no mark and muted text |
-| SQ-2 | No rule gives the look of a Link. C-3 says that the library has no seal text | A: text colour with an underline in the control colour of L-4. B: text colour with an underline in the seal, because an underline is a mark | Link, Toc, PartNav | Answered B, 2026-12-21. Rule K-11: the text colour and an underline in the seal. The underline is a mark, so C-3 holds |
-| SQ-3 | K-9 gave grey ink at 22% for context and the seal for the one value. No rule gives the 6 series colours of the vocabulary | A: the charts use only grey ink and the seal, and the series colours leave the vocabulary. B: a review board for 6 series colours | BarChart, BulletChart, Legend | Answered B, 2026-12-21: board R-8 of [the colour references](../docs/references/colour.md). The owner picked set D on 2026-12-22, with one value for each mode. Rule C-7 gives the 6 series colours. The keys `s1` to `s6` of a Legend show series 1 to 6 of C-7 |
-| SQ-4 | K-1 has 2 kinds of button: seal and quiet. The vocabulary has the variants `plain` and `chip` | A: `plain` is the quiet button of K-1, and a new variant gives the seal button. B: a separate prop for the seal, with `plain` and `chip` kept as they are | Button, CopyButton, FilterBar | Answered B, 2026-12-21. Rule K-1: a separate prop turns on the seal look. `plain` and `chip` stay as they are |
-| SQ-5 | K-2 gives the look of a press, not of a Button in the state `pressed` (turned on). No rule gives the turned-on look of a chip | A: the strong edge of L-4, "the selected item". B: an ink fill, as the checked box of K-4 | Button, FilterBar | Answered B, 2026-12-21. Rule K-1: a chip that is turned on has an ink fill, as the checked box of K-4 |
-| SQ-6 | The token package exports the colour roles, the agent colours, the spacing scale and the fonts. It also exports the focus ring colour, the strong edge, the quiet fills, the row heights and the type roles. No path of the token package gives the icon sizes. The measure is `width.measure` since W2-3b, the value of L-2. The specs cite the proposal paths of the token table for them | A: the token package adds the proposal paths of the token table. B: the token package adds other paths, and the specs change to match them | Each spec that cites a path marked Proposal (SQ-6) | Open for the icon sizes. Option A holds for the measure (`width.measure`, the value of L-2, W2-3b). Option A holds for the component tokens and the type tokens: the owner verdicts of 2026-12-22 in [taste.md](../docs/references/taste.md) |
+| ID   | Question                                                                                                                                                                                                                                                                                                                                                                                    | Options from the rules                                                                                                                                                                             | Specs                                              | Answer                                                                                                                                                                                                                                                           |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SQ-1 | No rule gives the colours of the 4 tones `pass`, `fail`, `warn` and `neutral`                                                                                                                                                                                                                                                                                                               | A: use the agent state colours of C-4: `pass` as done, `fail` as error, `warn` as waiting for input, and `neutral` as muted ink. B: text in ink, and only the square mark of K-3 in the C-4 colour | Badge, DataTable                                   | Answered B, 2026-12-21. Rule K-3: the text is ink. Only the square mark takes the colour of the state: `pass` done, `fail` error, `warn` waiting for input. `neutral` has no mark and muted text                                                                 |
+| SQ-2 | No rule gives the look of a Link. C-3 says that the library has no seal text                                                                                                                                                                                                                                                                                                                | A: text colour with an underline in the control colour of L-4. B: text colour with an underline in the seal, because an underline is a mark                                                        | Link, Toc, PartNav                                 | Answered B, 2026-12-21. Rule K-11: the text colour and an underline in the seal. The underline is a mark, so C-3 holds                                                                                                                                           |
+| SQ-3 | K-9 gave grey ink at 22% for context and the seal for the one value. No rule gives the 6 series colours of the vocabulary                                                                                                                                                                                                                                                                   | A: the charts use only grey ink and the seal, and the series colours leave the vocabulary. B: a review board for 6 series colours                                                                  | BarChart, BulletChart, Legend                      | Answered B, 2026-12-21: board R-8 of [the colour references](../docs/references/colour.md). The owner picked set D on 2026-12-22, with one value for each mode. Rule C-7 gives the 6 series colours. The keys `s1` to `s6` of a Legend show series 1 to 6 of C-7 |
+| SQ-4 | K-1 has 2 kinds of button: seal and quiet. The vocabulary has the variants `plain` and `chip`                                                                                                                                                                                                                                                                                               | A: `plain` is the quiet button of K-1, and a new variant gives the seal button. B: a separate prop for the seal, with `plain` and `chip` kept as they are                                          | Button, CopyButton, FilterBar                      | Answered B, 2026-12-21. Rule K-1: a separate prop turns on the seal look. `plain` and `chip` stay as they are                                                                                                                                                    |
+| SQ-5 | K-2 gives the look of a press, not of a Button in the state `pressed` (turned on). No rule gives the turned-on look of a chip                                                                                                                                                                                                                                                               | A: the strong edge of L-4, "the selected item". B: an ink fill, as the checked box of K-4                                                                                                          | Button, FilterBar                                  | Answered B, 2026-12-21. Rule K-1: a chip that is turned on has an ink fill, as the checked box of K-4                                                                                                                                                            |
+| SQ-6 | The token package exports the colour roles, the agent colours, the spacing scale and the fonts. It also exports the focus ring colour, the strong edge, the quiet fills, the row heights and the type roles. No path of the token package gives the icon sizes. The measure is `width.measure` since W2-3b, the value of L-2. The specs cite the proposal paths of the token table for them | A: the token package adds the proposal paths of the token table. B: the token package adds other paths, and the specs change to match them                                                         | Each spec that cites a path marked Proposal (SQ-6) | Open for the icon sizes. Option A holds for the measure (`width.measure`, the value of L-2, W2-3b). Option A holds for the component tokens and the type tokens: the owner verdicts of 2026-12-22 in [taste.md](../docs/references/taste.md)                     |

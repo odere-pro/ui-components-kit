@@ -63,35 +63,21 @@ describe('W23-1 the heading level of a Section and a Part', () => {
 });
 
 describe('W23-2 the names of the Frame', () => {
-  it('takes each fixture, and refuses an empty name or skip text', () => {
+  it('takes each fixture, and refuses an empty name of the left slot', () => {
     for (const fixture of Object.values(frame.fixtures)) expect(frameProblems(fixture)).toEqual([]);
     expect(frameProblems({ leftLabel: ' ', rightLabel: '', skipLabel: '' })).toEqual([
       'leftLabel: the text is empty',
-      'rightLabel: the text is empty',
-      'skipLabel: the text is empty',
     ]);
-  });
-
-  it('S-1 needs a name for the right slot only when that slot has content', () => {
-    expect(frameProblems({ leftLabel: 'Site' })).toEqual([]);
-    expect(frameProblems({ leftLabel: 'Site' }, true)).toEqual([
-      'rightLabel: a right slot with content needs a name',
-    ]);
-    expect(frameProblems({ leftLabel: 'Site', rightLabel: 'On this page' }, true)).toEqual([]);
   });
 });
 
 describe('W23-4 the props of the DocLayout', () => {
-  it('takes each fixture, and refuses an empty title, name or skip text', () => {
+  it('takes each fixture, and refuses an empty title or name of the left slot', () => {
     for (const fixture of Object.values(docLayout.fixtures))
       expect(docLayoutProblems(fixture)).toEqual([]);
     expect(
       docLayoutProblems({ title: ' ', leftLabel: '', rightLabel: 'R', skipLabel: '' }),
-    ).toEqual([
-      'title: the text is empty',
-      'leftLabel: the text is empty',
-      'skipLabel: the text is empty',
-    ]);
+    ).toEqual(['title: the text is empty', 'leftLabel: the text is empty']);
   });
 
   it('S-1 takes a document with no name for the right slot', () => {

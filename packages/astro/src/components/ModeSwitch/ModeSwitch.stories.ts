@@ -52,7 +52,8 @@ const switches = async (root: HTMLElement, key: string, light: string) => {
 };
 
 export default {
-  title: 'Components/ModeSwitch',
+  title: 'Components/Actions/ModeSwitch',
+  id: 'components-modeswitch',
   component: ModeSwitch,
 };
 

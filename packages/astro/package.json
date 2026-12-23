@@ -30,6 +30,8 @@
     "dist",
     "src/components/*/*.astro",
     "src/diff/*.astro",
+    "src/form/*.astro",
+    "src/list/*.astro",
     "src/markdown/*.astro",
     "src/markdown/draw.ts",
     "src/icon-named.ts",

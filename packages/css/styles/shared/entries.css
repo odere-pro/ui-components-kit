@@ -1,0 +1,66 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-menu [role='menuitem'],
+  .ui-autocomplete [role='option'] {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ui-space-3);
+    inline-size: 100%;
+    min-block-size: var(--ui-height-control);
+    margin: 0;
+    padding-block: calc((var(--ui-height-control) - 1lh) / 2);
+    padding-inline: var(--ui-space-3);
+    border: 0;
+    border-radius: var(--ui-radius-control);
+    corner-shape: squircle;
+    background: none;
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-body-size);
+    font-weight: var(--ui-type-body-weight);
+    line-height: var(--ui-type-body-line-height);
+    letter-spacing: var(--ui-type-body-letter-spacing);
+    text-align: start;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    cursor: pointer;
+    transition-property: background-color;
+    transition-duration: var(--ui-duration-hover);
+    transition-timing-function: var(--ui-easing-hover);
+  }
+
+  .ui-menu [role='menuitem']:focus-visible,
+  .ui-autocomplete [role='option'][aria-selected='true'] {
+    outline: var(--ui-focus-width) solid var(--ui-color-focus);
+    outline-offset: calc(-1 * (var(--ui-focus-width) + var(--ui-focus-offset)));
+  }
+
+  .ui-autocomplete
+    > [data-part='box']:has([aria-selected='true'])
+    > [data-part='control']:focus-visible {
+    outline: none;
+  }
+
+  .ui-menu [role='menuitem']:hover:not([aria-disabled='true']),
+  .ui-autocomplete [role='option']:hover:not([aria-disabled='true']) {
+    background: var(--ui-color-fill-quiet);
+  }
+
+  .ui-menu [role='menuitem']:active:not([aria-disabled='true']),
+  .ui-autocomplete [role='option']:active:not([aria-disabled='true']) {
+    background: var(--ui-color-fill-quiet-pressed);
+  }
+
+  .ui-menu [role='menuitem']:focus-visible:active:not([aria-disabled='true']),
+  .ui-autocomplete [role='option'][aria-selected='true']:active {
+    background: var(--ui-color-fill-quiet);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-menu [role='menuitem'],
+    .ui-autocomplete [role='option'] {
+      transition: none;
+    }
+  }
+}

@@ -49,10 +49,10 @@ describe('W21-9 Link renders a native link from its props', () => {
     expect(html).toContain('<a class="ui-link" href="/a">the <code>a</code> rule</a>');
   });
 
-  it('refuses an external Link with no new tab text and an empty label', async () => {
-    await expect(render({ href: '/a', label: 'A', external: true })).rejects.toThrow(
-      /externalHint/,
-    );
+  it('draws an external Link with no new tab text, and refuses an empty label', async () => {
+    const { html } = await render({ href: '/a', label: 'A', external: true });
+    expect(html).toMatch(/target="_blank"[^>]*rel="noopener"/);
+    expect(html).not.toContain('ui-visually-hidden');
     await expect(render({ href: '/a', label: '' })).rejects.toThrow(/label: the text is empty/);
   });
 });

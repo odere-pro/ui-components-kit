@@ -1,0 +1,18 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-quote {
+    margin: 0;
+    padding-inline-start: calc(var(--ui-space-4) - var(--ui-border-width));
+    border-inline-start: var(--ui-border-width) solid var(--ui-color-subtle);
+    overflow-wrap: anywhere;
+  }
+
+  .ui-quote > * {
+    margin-block: 0;
+  }
+
+  .ui-quote > :not(:first-child) {
+    margin-block-start: var(--ui-space-3);
+  }
+}

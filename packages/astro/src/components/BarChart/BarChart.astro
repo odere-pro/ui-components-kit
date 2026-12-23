@@ -1,6 +1,12 @@
 ---
 import '@odere-pro/css/components/bar-chart.css';
-import { barChartProblems, charts, rootAttributes, type BarChartProps } from '@odere-pro/core';
+import {
+  barChartProblems,
+  charts,
+  drawnBarChart,
+  rootAttributes,
+  type BarChartProps,
+} from '@odere-pro/core';
 import Legend from '../Legend/Legend.astro';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -9,7 +15,9 @@ type Props = BarChartProps & Omit<HTMLAttributes<'div'>, keyof BarChartProps>;
 const problems = barChartProblems(Astro.props);
 if (problems.length > 0) throw new Error(`BarChart: ${problems.join('; ')}`);
 
-const { title, steps, marked, measured, target, unit, texts, ...attributes } = Astro.props;
+const { title, steps, marked, measured, target, unit, texts, ...attributes } = drawnBarChart(
+  Astro.props,
+);
 const bars =
   measured === undefined ? steps : [...steps, { label: texts.measured ?? '', value: measured }];
 const markedBar = marked ?? steps.length;
@@ -36,7 +44,9 @@ const goal =
         number: charts.withUnit(target, unit),
         keys: [
           { key: 'context' as const, label: texts.budget },
-          { key: 'measured' as const, label: texts.measuredKey ?? '' },
+          ...(texts.measuredKey === undefined
+            ? []
+            : [{ key: 'measured' as const, label: texts.measuredKey }]),
           { key: 'target' as const, label: texts.target ?? '' },
         ],
       };

@@ -9,12 +9,13 @@ timestamp: 2026-12-23T12:30:00Z
 ## Use it when
 
 - The user turns on an option in a form, and the form sends it later.
-- The user picks more than one option of a group.
+- The page draws a group of boxes itself. For a plain list, use a CheckboxGroup.
 
 ## Use something else when
 
 - The change acts at once, with no form: use a Button with `pressed`.
-- The user picks one option of a list: use a Field with `options`.
+- The user picks one option of a list: use a Select.
+- The user picks more than one option of a list: use a CheckboxGroup.
 - The user filters the rows of a table: use a FilterBar.
 
 ## Needs

@@ -1,7 +1,14 @@
 ---
 import '@odere-pro/css/components/button.css';
 import '@odere-pro/css/components/dialog.css';
-import { dialogProblems, partId, rootAttributes, type DialogProps } from '@odere-pro/core';
+import {
+  dialog,
+  givenProps,
+  dialogProblems,
+  partId,
+  rootAttributes,
+  type DialogProps,
+} from '@odere-pro/core';
 import type { HTMLAttributes } from 'astro/types';
 import Button from '../Button/Button.astro';
 
@@ -10,7 +17,10 @@ type Props = DialogProps & Omit<HTMLAttributes<'dialog'>, keyof DialogProps>;
 const problems = dialogProblems(Astro.props);
 if (problems.length > 0) throw new Error(`Dialog: ${problems.join('; ')}`);
 
-const { id, title, text, confirmLabel, cancelLabel, destructive, ...attributes } = Astro.props;
+const { id, title, text, confirmLabel, cancelLabel, destructive, ...attributes } = givenProps(
+  dialog.props,
+  Astro.props,
+);
 const titleId = partId('dialog', 'title');
 const textId = text === undefined ? undefined : partId('dialog', 'text');
 const root = rootAttributes(

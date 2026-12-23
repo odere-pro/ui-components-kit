@@ -1,0 +1,22 @@
+---
+import Button from '@odere-pro/astro/Button.astro';
+import Field from '@odere-pro/astro/Field.astro';
+import Popover from '@odere-pro/astro/Popover.astro';
+---
+
+<Popover id="rename-run" label="Name the run">
+  <Field label="Name" name="run" value="Count the open orders" />
+  <Button id="save-name" label="Save the name" />
+</Popover>
+
+<script>
+  import { popoverPanel } from '@odere-pro/core';
+
+  const root = document.getElementById('rename-run');
+
+  document.getElementById('save-name')?.addEventListener('click', () => {
+    const name = root?.querySelector<HTMLInputElement>('input[name="run"]')?.value;
+    console.log('Save the name here', name);
+    if (root) popoverPanel.closePopover(root);
+  });
+</script>

@@ -45,8 +45,9 @@ describe('C-2 schema', () => {
     expect(fits(props, { label: 'L', size: '2' })).toEqual([
       'props.size: expected number, got string',
     ]);
-    expect(fits(props, { label: 'L', on: undefined })).toEqual([
-      'props.on: expected boolean, got undefined',
+    expect(fits(props, { label: 'L', on: undefined, size: Number.NaN, tone: '' })).toEqual([]);
+    expect(fits(props, { label: undefined })).toEqual([
+      'props.label: expected string, got undefined',
     ]);
     expect(fits(props, { label: 'L', tone: 'c' })).toEqual([
       'props.tone: expected one of a, b, got c',
@@ -98,5 +99,29 @@ describe('C-2 schema', () => {
     expect(missingFixtures(invalid)).toEqual(['Sample.a: tone = a', 'Sample.on: on = true']);
     expect(fixtureName('waiting-for-input')).toBe('waitingForInput');
     expect(fixtureName('waiting for input')).toBe('waitingForInput');
+  });
+
+  const kinds = { type: optional(oneOf(['text', 'find'], 'text')) };
+  const missingOf = (fixtures: Record<string, { type?: 'text' | 'find' }>) =>
+    missingFixtures(
+      defineContract({
+        name: 'Sample',
+        group: 'component',
+        props: kinds,
+        fixtures: { default: {}, text: {}, ...fixtures },
+      }),
+    );
+
+  it('takes a fixture with the name of the value and its prop', () => {
+    expect(missingOf({ findType: { type: 'find' } })).toEqual([]);
+  });
+
+  it('fails when the fixture of a value is missing under both names', () => {
+    expect(missingOf({})).toEqual(['Sample.find: type = find']);
+  });
+
+  it('fails when the fixture with the name of the prop has another value', () => {
+    expect(missingOf({ findType: { type: 'text' } })).toEqual(['Sample.find: type = find']);
+    expect(missingOf({ findType: {} })).toEqual(['Sample.find: type = find']);
   });
 });

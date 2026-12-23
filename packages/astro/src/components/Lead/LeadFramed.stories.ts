@@ -16,7 +16,8 @@ const looks = (canvas: HTMLElement, width: number) => {
 };
 
 export default {
-  title: 'Components/Lead/In a Frame',
+  title: 'Components/Text/Lead/In a Frame',
+  id: 'components-lead-in-a-frame',
   component: FramedLeads,
   parameters: { layout: 'fullscreen' },
 };

@@ -1,4 +1,5 @@
 import type { composerEvents } from '../contracts/components/Composer.ts';
+import { setWorking as turnAura, writeWords } from './aura.ts';
 import { bindEach, bindOnce } from './shared/bind.ts';
 import { stopHeldKey } from './shared/held-key.ts';
 
@@ -21,14 +22,8 @@ const fit = (field: HTMLTextAreaElement): void => {
 };
 
 export function setWorking(root: HTMLElement, text: string | undefined): void {
-  const words = root.querySelector<HTMLElement>('[data-ui-working] > span');
-  if (words && words.textContent !== (text ?? '')) {
-    const next = words.cloneNode(false);
-    next.textContent = text ?? '';
-    words.replaceWith(next);
-  }
-  if (text === undefined) delete root.dataset.working;
-  else root.dataset.working = '';
+  turnAura(root, text);
+  if (text === undefined) writeWords(root, '');
   const stop = root.querySelector<HTMLElement>('button[data-value="stop"]');
   if (text === undefined && stop && stop === root.ownerDocument.activeElement)
     fieldOf(root)?.focus();

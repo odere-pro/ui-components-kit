@@ -1,7 +1,14 @@
 ---
 import '@odere-pro/css/components/button.css';
 import '@odere-pro/css/components/error-note.css';
-import { errorNoteProblems, partId, rootAttributes, type ErrorNoteProps } from '@odere-pro/core';
+import {
+  errorNote,
+  givenProps,
+  errorNoteProblems,
+  partId,
+  rootAttributes,
+  type ErrorNoteProps,
+} from '@odere-pro/core';
 import { errorCircle20 } from '@odere-pro/icons';
 import Button from '../Button/Button.astro';
 import type { HTMLAttributes } from 'astro/types';
@@ -11,7 +18,10 @@ type Props = ErrorNoteProps & Omit<HTMLAttributes<'div'>, keyof ErrorNoteProps>;
 const problems = errorNoteProblems(Astro.props);
 if (problems.length > 0) throw new Error(`ErrorNote: ${problems.join('; ')}`);
 
-const { errorLabel, message, detail, buttonLabel, ...attributes } = Astro.props;
+const { errorLabel, message, detail, buttonLabel, ...attributes } = givenProps(
+  errorNote.props,
+  Astro.props,
+);
 const messageId = partId('error-note', 'message');
 const root = rootAttributes(
   { class: 'ui-error-note', 'data-part': 'root', 'data-ui-error-note': '' },

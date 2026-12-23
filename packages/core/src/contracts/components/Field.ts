@@ -1,32 +1,32 @@
-import {
-  boolean,
-  defineContract,
-  listOf,
-  oneOf,
-  optional,
-  shape,
-  string,
-  type PropsOf,
-} from '../schema.ts';
-import { emptyText } from '../problems.ts';
+import { defineContract, oneOf, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
+import { formControlProblems, formControlProps } from '../form-control.ts';
+import { limitProblems } from './field-limits.ts';
 
-export const fieldTypes = ['text', 'email', 'url', 'tel', 'password'] as const;
+export const fieldTypes = [
+  'text',
+  'email',
+  'url',
+  'tel',
+  'password',
+  'search',
+  'number',
+  'date',
+  'time',
+  'datetime-local',
+] as const;
 
 export const field = defineContract({
   name: 'Field',
   group: 'component',
   props: {
-    label: string(),
-    name: string(),
+    ...formControlProps,
     value: optional(string()),
     type: optional(oneOf(fieldTypes, 'text')),
-    options: optional(listOf(shape({ value: string(), label: string() }))),
-    help: optional(string()),
-    message: optional(string()),
-    invalidLabel: optional(string()),
+    min: optional(string()),
+    max: optional(string()),
+    step: optional(string()),
     autocomplete: optional(string()),
-    required: optional(boolean()),
-    disabled: optional(boolean()),
   },
   fixtures: {
     default: {
@@ -43,15 +43,6 @@ export const field = defineContract({
       message: 'A branch name has no spaces. Use a hyphen.',
       help: 'Letters, numbers and hyphens',
     },
-    select: {
-      label: 'Model',
-      name: 'model',
-      value: 'default',
-      options: [
-        { value: 'default', label: 'Default' },
-        { value: 'small', label: 'Small' },
-      ],
-    },
     text: { label: 'Agent name', name: 'agent', type: 'text' },
     email: { label: 'Work email', name: 'email', type: 'email', autocomplete: 'email' },
     url: { label: 'Address of the repository', name: 'repository', type: 'url' },
@@ -61,6 +52,30 @@ export const field = defineContract({
       name: 'password',
       type: 'password',
       autocomplete: 'current-password',
+    },
+    searchType: { label: 'Name of the run', name: 'run', type: 'search', value: 'report' },
+    number: {
+      label: 'Agents at the same time',
+      name: 'agents',
+      type: 'number',
+      value: '4',
+      min: '1',
+      max: '8',
+      help: '1 to 8',
+    },
+    date: {
+      label: 'First day',
+      name: 'day',
+      type: 'date',
+      value: '2026-12-24',
+      min: '2026-12-01',
+    },
+    time: { label: 'Start of the run', name: 'start', type: 'time', value: '09:30', step: '900' },
+    datetimeLocal: {
+      label: 'End of the run',
+      name: 'end',
+      type: 'datetime-local',
+      value: '2026-12-24T17:00',
     },
     required: { label: 'Branch (required)', name: 'branch', required: true },
     disabled: { label: 'Agent name', name: 'agent', value: 'agent-2', disabled: true },
@@ -76,17 +91,7 @@ export const field = defineContract({
 
 export type FieldProps = PropsOf<typeof field>;
 
-export const fieldProblems = (props: FieldProps): string[] => {
-  const { message, invalidLabel, options, type, value } = props;
-  const problems = emptyText(props, ['label', 'name', 'help', 'message', 'invalidLabel']);
-  if (message !== undefined && invalidLabel === undefined)
-    problems.push('invalidLabel: a message needs the word in front of it');
-  if (options === undefined) return problems;
-  if (options.length === 0) problems.push('options: the list has no option');
-  if (type !== undefined) problems.push('type: a Field with options has no type');
-  if (value !== undefined && options.every((option) => option.value !== value))
-    problems.push(`value: no option has the value "${value}"`);
-  for (const [index, option] of options.entries())
-    problems.push(...emptyText(option, ['label'], `options[${index}].`));
-  return problems;
-};
+export const fieldProblems = problemsOf(field.props, (props) => [
+  ...formControlProblems(props),
+  ...limitProblems(props),
+]);

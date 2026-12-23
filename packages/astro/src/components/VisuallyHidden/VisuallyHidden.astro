@@ -1,9 +1,12 @@
 ---
 import '@odere-pro/css/components/visually-hidden.css';
-import { rootAttributes, type VisuallyHiddenProps } from '@odere-pro/core';
+import { rootAttributes, visuallyHiddenProblems, type VisuallyHiddenProps } from '@odere-pro/core';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = VisuallyHiddenProps & Omit<HTMLAttributes<'span'>, keyof VisuallyHiddenProps>;
+
+const problems = visuallyHiddenProblems(Astro.props);
+if (problems.length > 0) throw new Error(`VisuallyHidden: ${problems.join('; ')}`);
 
 const { text, ...attributes } = Astro.props;
 const root = rootAttributes({ class: 'ui-visually-hidden' }, attributes);

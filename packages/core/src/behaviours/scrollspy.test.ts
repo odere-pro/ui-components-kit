@@ -32,6 +32,7 @@ function page() {
   const counter = document.createElement('p');
   counter.dataset.uiCounter = '';
   counter.dataset.text = 'Part {part} of {total}';
+  counter.hidden = true;
   document.body.append(nav, main, counter);
   return nav;
 }
@@ -69,7 +70,9 @@ describe('C-1 scrollspy', () => {
     expect(links.map((a) => a.hasAttribute('aria-current'))).toEqual([true, false]);
     const tocs = [...nav.querySelectorAll<HTMLElement>('[data-toc]')];
     expect(tocs.map((t) => t.hidden)).toEqual([false, true]);
-    expect(document.querySelector('[data-ui-counter]')?.textContent).toBe('Part 1 of 2');
+    const counter = document.querySelector<HTMLElement>('[data-ui-counter]');
+    expect(counter?.textContent).toBe('Part 1 of 2');
+    expect(counter?.hidden).toBe(false);
     stop();
     tocs.forEach((toc) => (toc.hidden = false));
     window.dispatchEvent(new Event('resize'));

@@ -38,7 +38,8 @@ const lead = async (canvas: HTMLElement) => {
 };
 
 export default {
-  title: 'Components/PageTitle',
+  title: 'Compositions/Content/PageTitle',
+  id: 'components-pagetitle',
   component: PageTitle,
 };
 

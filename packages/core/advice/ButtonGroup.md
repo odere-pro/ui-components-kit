@@ -1,0 +1,35 @@
+---
+description: "A named row of Buttons that belong together: the actions of 1 item, or Buttons that are on or off."
+tags: [advice, component]
+timestamp: 2026-12-23T16:00:00Z
+---
+
+# ButtonGroup
+
+## Use it when
+
+- An item has 2 or more actions next to each other, such as send, save and cancel.
+- The user turns some of a few things on or off at once. Give each Button `pressed`.
+
+## Use something else when
+
+- The user picks 1 answer in a form: use an OptionGroup.
+- The user picks more than 1 answer in a form: use a CheckboxGroup.
+- The buttons filter a table: use a FilterBar. It has its own script.
+- There are more than about 5 actions: put the less important ones in a Menu.
+
+## Slots
+
+- `default`: the Buttons, in the order of their use. A Menu or a CopyButton can be one of them.
+
+## Accessibility
+
+- `label` is the name of the group for a screen reader. It does not show. Name what the Buttons share: "Actions of the report".
+- Each Button is its own tab stop.
+- For Buttons with `pressed`, your script changes `aria-pressed` on each click.
+
+## Mistakes
+
+- Buttons with `pressed` for 1 choice in a form. The form sends no value for a Button.
+- More than 1 `seal` in the group. The seal marks the one main action of the page.
+- A `label` that says only "Buttons". A screen reader already reads that they are buttons.

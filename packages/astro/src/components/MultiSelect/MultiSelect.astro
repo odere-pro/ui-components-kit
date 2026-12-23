@@ -1,0 +1,100 @@
+---
+import '@odere-pro/css/components/multi-select.css';
+import {
+  multiSelect,
+  formControlParts,
+  givenProps,
+  multiSelectProblems,
+  multiSelectSummary,
+  partId,
+  rootAttributes,
+  type MultiSelectProps,
+} from '@odere-pro/core';
+import { chevronDown16 } from '@odere-pro/icons';
+import type { HTMLAttributes } from 'astro/types';
+import FormControl from '../../form/FormControl.astro';
+import Checkbox from '../Checkbox/Checkbox.astro';
+
+type Props = MultiSelectProps & Omit<HTMLAttributes<'div'>, keyof MultiSelectProps>;
+
+const problems = multiSelectProblems(Astro.props);
+if (problems.length > 0) throw new Error(`MultiSelect: ${problems.join('; ')}`);
+
+const {
+  label,
+  name,
+  options,
+  values = [],
+  noneLabel,
+  countLabel,
+  requiredMessage,
+  help,
+  message,
+  invalidLabel,
+  required,
+  disabled,
+  ...attributes
+} = givenProps(multiSelect.props, Astro.props);
+const parts = formControlParts('multi-select', { help, message, invalidLabel });
+const summaryId = partId('multi-select', 'summary');
+const panelId = partId('multi-select', 'panel');
+const chosen = options.filter((option) => values.includes(option.value));
+const summary = multiSelectSummary(
+  chosen.map((option) => option.label),
+  { noneLabel, countLabel },
+);
+const root = rootAttributes(
+  {
+    class: 'ui-multi-select',
+    'data-part': 'root',
+    'data-ui-multi-select': '',
+    'data-ui-none': noneLabel,
+    'data-ui-count': countLabel,
+    'data-ui-required': required === true ? (requiredMessage ?? '') : undefined,
+  },
+  attributes,
+);
+---
+
+<FormControl root={root} label={label} parts={parts}
+  ><button
+    type="button"
+    data-part="control"
+    id={parts.controlId}
+    popovertarget={panelId}
+    disabled={disabled === true}
+    data-invalid={parts.message === undefined ? undefined : ''}
+    aria-labelledby={`${parts.labelId} ${summaryId}`}
+    aria-describedby={parts.describedBy}
+    aria-controls={panelId}
+  >
+    <span data-part="summary" id={summaryId}>{summary}</span>
+  </button
+  ><span data-part="chevron" set:html={chevronDown16} />
+  <div
+    data-part="panel"
+    id={panelId}
+    role="group"
+    popover="auto"
+    tabindex="-1"
+    aria-labelledby={parts.labelId}
+    aria-describedby={parts.describedBy}
+  >
+    {options.map((option) => (
+      <Checkbox
+        name={name}
+        value={option.value}
+        label={option.label}
+        checked={values.includes(option.value)}
+        disabled={disabled === true}
+      />
+    ))}
+  </div></FormControl
+>
+
+<script>
+  import { multiSelectPanel } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => multiSelectPanel.bindMultiSelects(document));
+</script>

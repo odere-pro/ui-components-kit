@@ -3,7 +3,7 @@
   "extends": ["//"],
   "tasks": {
     "test": {
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/docs/design/icons-and-motion.md"]
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/docs/design/component-rules.md"]
     }
   }
 }

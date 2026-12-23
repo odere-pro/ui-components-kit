@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import {
   blockOf,
@@ -20,6 +20,10 @@ const users = {
     'change-preview': '.ui-change-preview',
     'review-panel': '.ui-review-panel',
     'task-card': '.ui-task-card',
+    menu: ".ui-menu > [role='menu']",
+    popover: ".ui-popover > [data-part='panel']",
+    'multi-select': ".ui-multi-select > [data-part='box'] > [data-part='panel']",
+    autocomplete: ".ui-autocomplete > [data-part='box'] > [data-part='panel']",
   },
   'text-decoration-line: line-through': {
     'change-preview': ".ui-change-preview > ol > li[data-change='removed'] > code",
@@ -34,7 +38,7 @@ const users = {
 };
 
 const copies: Record<string, string[]> = {
-  'background: var(--ui-color-surface)': ['chat-bubble', 'dialog', 'menu', 'toast'],
+  'background: var(--ui-color-surface)': ['chat-bubble', 'dialog', 'toast', 'tooltip'],
   'clip-path: inset(50%)': ['visually-hidden'],
 };
 
@@ -110,4 +114,49 @@ test('M-5 the working title is muted with an ink band, and still in ink with red
     'color: var(--ui-color-text)',
     'animation: none',
   ]);
+});
+
+test('K-4 the Checkbox and the Option share their row, their edge, their ring and their disabled look', () => {
+  for (const name of ['checkbox', 'option']) {
+    const rules = alone(name);
+    for (const [selector, declaration] of [
+      ['', 'min-block-size: var(--ui-height-control)'],
+      [' > input', 'border: var(--ui-border-width) solid var(--ui-color-subtle)'],
+      [' > input:checked', 'border-color: var(--ui-color-text)'],
+      [' > input:focus-visible', 'outline: var(--ui-focus-width) solid var(--ui-color-focus)'],
+      [':has(:disabled)', 'opacity: 0.4'],
+      [' > input', 'appearance: auto'],
+    ] as const)
+      assert.ok(
+        rules.some(
+          (rule) =>
+            rule.selectors.includes(`.ui-${name}${selector}`) &&
+            rule.declarations.includes(declaration),
+        ),
+        `${name}${selector}: ${declaration}`,
+      );
+  }
+});
+
+test('K-4 1 file holds the label, the help text and the message of each control of a form', () => {
+  const shared = join(components, '../shared');
+  const formText = readFileSync(join(shared, 'form-text.css'), 'utf8');
+  for (const name of [
+    'field',
+    'text-area',
+    'file-field',
+    'slider',
+    'select',
+    'multi-select',
+    'autocomplete',
+    'option-group',
+    'checkbox-group',
+  ]) {
+    assert.match(formText, new RegExp(`\\.ui-${name}\\b`));
+    assert.ok(withImports(join(components, `${name}.css`)).includes(formText), name);
+  }
+  const holders = readdirSync(shared).filter((file) =>
+    readFileSync(join(shared, file), 'utf8').includes("[data-part='message']"),
+  );
+  assert.deepEqual(holders, ['form-text.css']);
 });

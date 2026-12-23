@@ -7,6 +7,7 @@ import {
   string,
   type PropsOf,
 } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 
 export const menuEvents = ['choose'] as const;
@@ -47,14 +48,14 @@ export const menu = defineContract({
 
 export type MenuProps = PropsOf<typeof menu>;
 
-export const menuProblems = ({ label, items: entries }: MenuProps): string[] => {
+export const menuProblems = problemsOf(menu.props, ({ label, items: entries }) => {
   const problems = emptyText({ label }, ['label']);
   if (entries.length < 2) problems.push('items: a menu has 2 entries or more');
   const seen = new Set<string>();
   entries.forEach((entry, index) => {
-    problems.push(...emptyText(entry, ['value', 'label', 'icon'], `items[${String(index)}].`));
+    problems.push(...emptyText(entry, ['value', 'label'], `items[${String(index)}].`));
     if (seen.has(entry.value)) problems.push(`items: 2 entries have the value "${entry.value}"`);
     seen.add(entry.value);
   });
   return problems;
-};
+});

@@ -1,4 +1,5 @@
 import { defineContract, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 
 export const docLayout = defineContract({
@@ -38,5 +39,6 @@ export const docLayout = defineContract({
 
 export type DocLayoutProps = PropsOf<typeof docLayout>;
 
-export const docLayoutProblems = (props: DocLayoutProps): string[] =>
-  emptyText(props, ['title', 'leftLabel', 'rightLabel', 'skipLabel']);
+export const docLayoutProblems = problemsOf(docLayout.props, (props) =>
+  emptyText(props, ['title', 'leftLabel']),
+);

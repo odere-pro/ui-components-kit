@@ -15,7 +15,7 @@ Bottom line: a Checkbox is a native check box with a visible label at its end si
 - Use a [Button](Button.md) with `pressed` for a control that acts at once. Use a Checkbox in a form that the user sends.
 - The Checkbox is a native `input` with `type="checkbox"` in a native `label`. So the full row is the target.
 - It works in a native `form` with no script. The browser owns the checked state after the first render.
-- A group of check boxes is a native `fieldset` with a `legend`. The page renders it.
+- Use a [CheckboxGroup](CheckboxGroup.md) for a group of check boxes. It renders the native `fieldset` with a `legend`.
 - The Checkbox writes no `style` attribute and no inline event handler.
 - Keyboard: Tab moves to the box. Space turns it on or off.
 - Screen reader: it reads the label, the role and the checked state.
@@ -40,7 +40,7 @@ Bottom line: a Checkbox is a native check box with a visible label at its end si
 |---|---|---|---|
 | `label` | `string`, required | None | The visible text of the option |
 | `name` | `string`, required | None | The native `name`: the name of the value in the form |
-| `value` | `string` | No value | The native `value` that the form sends for a checked box |
+| `value` | `string` | No value | The native `value` that the form sends for a checked box. An empty `value` counts as no value, so the browser sends its default `on` |
 | `checked` | `boolean` | `false` | The first state of the box |
 | `required` | `boolean` | No value | The user must turn the box on before the browser sends the form |
 | `disabled` | `boolean` | No value | The native `disabled` attribute |
@@ -64,7 +64,7 @@ Bottom line: a Checkbox is a native check box with a visible label at its end si
 
 ## Tokens
 
-The component style reads only `--ui-*` variables.
+The component style reads only `--ui-*` variables. `styles/shared/choice.css` holds the rules that the Checkbox shares with the [Option](Option.md).
 
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|

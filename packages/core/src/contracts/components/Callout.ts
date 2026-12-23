@@ -1,4 +1,5 @@
 import { defineContract, oneOf, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 
 export const calloutIcons = ['info', 'check', 'warning', 'error', 'help'] as const;
@@ -22,9 +23,9 @@ export const callout = defineContract({
 
 export type CalloutProps = PropsOf<typeof callout>;
 
-export const calloutProblems = (props: CalloutProps): string[] => {
+export const calloutProblems = problemsOf(callout.props, (props) => {
   const problems = emptyText(props, ['label']);
   if (props.icon !== undefined && !calloutIcons.includes(props.icon))
     problems.push(`icon: ${String(props.icon)} is not one of ${calloutIcons.join(', ')}`);
   return problems;
-};
+});

@@ -87,13 +87,13 @@ describe('W22-1 partId gives a different id to each part on a page (Table Q-13)'
     expect(await build()).toEqual(await build());
   });
 
-  it('W22-1 takes an id for the table element and refuses an empty id', () => {
+  it('W22-1 takes an id for the table element and refuses a bad id', () => {
     expect(Object.keys(table.props)).toContain('id');
     expect(table.props.id.optional).toBe(true);
     const fixture = table.fixtures.default ?? { caption: '', head: [], rows: [] };
     expect(tableProblems({ ...fixture, id: 'days' })).toEqual([]);
-    expect(tableProblems({ ...fixture, id: ' ' })).toEqual([
-      'id: the id " " is not the id of an element',
+    expect(tableProblems({ ...fixture, id: 'a b' })).toEqual([
+      'id: the id "a b" is not the id of an element',
     ]);
   });
 });

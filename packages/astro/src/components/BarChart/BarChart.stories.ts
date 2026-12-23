@@ -121,7 +121,11 @@ const chart =
     await target(play.canvasElement);
   };
 
-export default { title: 'Components/BarChart', component: BarChart };
+export default {
+  title: 'Compositions/Data/BarChart',
+  id: 'components-barchart',
+  component: BarChart,
+};
 
 export const Default = {
   args: fixtures.default,

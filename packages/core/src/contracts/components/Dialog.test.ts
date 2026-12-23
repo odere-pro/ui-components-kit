@@ -14,7 +14,6 @@ describe('K-8 Dialog: one question with 2 buttons', () => {
     ).toEqual([
       'id: the id "the dialog" is not the id of an element',
       'title: the text is empty',
-      'text: the text is empty',
       'confirmLabel: the text is empty',
       'cancelLabel: the text is empty',
     ]);

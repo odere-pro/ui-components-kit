@@ -28,7 +28,8 @@ const rowHeight = async (canvas: HTMLElement, height: number) => {
 };
 
 export default {
-  title: 'Components/Toc',
+  title: 'Compositions/Navigation/Toc',
+  id: 'components-toc',
   component: Toc,
 };
 

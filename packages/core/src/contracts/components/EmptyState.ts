@@ -1,4 +1,5 @@
 import { boolean, defineContract, number, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText, headingLevelProblems } from '../problems.ts';
 
 const noRuns = {
@@ -32,7 +33,7 @@ export type EmptyStateProps = PropsOf<typeof emptyState>;
 
 export const emptyStateEvents = ['start'] as const;
 
-export const emptyStateProblems = (props: EmptyStateProps): string[] => [
+export const emptyStateProblems = problemsOf(emptyState.props, (props) => [
   ...emptyText(props, ['title', 'text', 'buttonLabel']),
   ...headingLevelProblems(props.level),
-];
+]);

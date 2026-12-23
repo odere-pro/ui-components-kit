@@ -1,7 +1,7 @@
 ---
 import '@odere-pro/css/components/button.css';
 import '@odere-pro/css/components/toast.css';
-import { rootAttributes, toastProblems, type ToastProps } from '@odere-pro/core';
+import { toast, givenProps, rootAttributes, toastProblems, type ToastProps } from '@odere-pro/core';
 import { dismiss16 } from '@odere-pro/icons';
 import type { HTMLAttributes } from 'astro/types';
 import Button from '../Button/Button.astro';
@@ -11,7 +11,7 @@ type Props = ToastProps & Omit<HTMLAttributes<'div'>, keyof ToastProps>;
 const problems = toastProblems(Astro.props);
 if (problems.length > 0) throw new Error(`Toast: ${problems.join('; ')}`);
 
-const { message, actionLabel, closeLabel, ...attributes } = Astro.props;
+const { message, actionLabel, closeLabel, ...attributes } = givenProps(toast.props, Astro.props);
 const root = rootAttributes(
   {
     class: 'ui-toast',

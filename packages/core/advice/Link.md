@@ -30,6 +30,6 @@ timestamp: 2026-12-23T12:30:00Z
 ## Mistakes
 
 - A label such as "here" or "Read more". The user cannot tell where it goes.
-- `external` with no `externalHint`. The build stops, because the user must know that a new tab opens.
+- `external` with no `externalHint`. The Link opens a new tab, but a screen reader does not say so.
 - `href="#"` with a script. Use a Button for an action.
 - An icon or an arrow in the label of an external Link. The Link adds its own icon.

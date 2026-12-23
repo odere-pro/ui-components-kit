@@ -27,8 +27,8 @@ Bottom line: a ProgressBar is a native progress bar that shows how far a task or
 - The behaviour sets the value of the bar to percent × `max` ÷ 100. It puts the percent in place of `{percent}` in the template and writes the result to the value text and to `aria-valuetext`.
 - The behaviour changes only the first `{percent}` of the template.
 - The behaviour `progress` never changes the `detail`.
-- With a `detailTemplate`, the `detail` names the part in view while the page scrolls. The behaviour `scrollspy` puts the number of the part in place of `{part}` and the count of the Parts in place of `{total}`. It is the same behaviour that marks the current part of a PartNav, so the 2 name the same part. Before the first Part and after the last Part, the PartNav marks no part, and the `detail` names the first or the last part. It also writes the `id` of the part in view into the page address, as the [PartNav](PartNav.md) does, also on a page with no PartNav.
-- The `detail` is the text before the script runs. It stays when the page has no Part. A `detailTemplate` with no `detail` fails the build.
+- With a `detailTemplate`, the `detail` names the part in view while the page scrolls. The behaviour `scrollspy` puts the number of the part in place of `{part}` and the count of the Parts in place of `{total}`. It is the same behaviour that marks the current part of a PartNav, so the 2 name the same part, also after a jump and at the end of the page ([Toc](Toc.md)). Before the first Part and after the last Part, the PartNav marks no part, and the `detail` names the first or the last part. It also writes the `id` of the part in view into the page address, as the [PartNav](PartNav.md) does, also on a page with no PartNav.
+- The `detail` is the text before the script runs. It stays when the page has no Part. A `detailTemplate` with no `detail` shows no text before the script runs.
 - With no `detailTemplate`, the `detail` keeps the text that the page wrote, and the page changes it.
 - The filled part of a bar with a `template` grows with the scroll, with no transition (Q-7, Q-20).
 - The behaviour runs on load, on a change of the window size, and once for each animation frame of scroll. Each ProgressBar with a template on the page shows the same percent.
@@ -68,7 +68,7 @@ Bottom line: a ProgressBar is a native progress bar that shows how far a task or
 | `text` | `string`, required | None | The value text, for example a percent or a step count. It also sets `aria-valuetext`. With a `template`, the template gives the text and the bar does not use `text` (Q-11) |
 | `max` | `number` | `100` | The value of the full bar |
 | `template` | `string` | No value | The value text while the page scrolls. `{percent}` becomes the percent read. With it, the bar follows the scroll |
-| `detail` | `string` | No value | The text under the bar. An empty text fails the build |
+| `detail` | `string` | No value | The text under the bar |
 | `detailTemplate` | `string` | No value | The `detail` while the page scrolls. `{part}` becomes the number of the part in view, and `{total}` the count of the Parts. It needs a `detail` |
 | `variant` | `plain`, `dotted` | `plain` | The look of the bar |
 
@@ -76,7 +76,7 @@ Bottom line: a ProgressBar is a native progress bar that shows how far a task or
 
 | Input | Result |
 |---|---|
-| `max` is 0, below 0 or `NaN` | The build fails with an error that names the prop `max` |
+| `max` is 0 or below 0 | The build fails with an error that names the prop `max` |
 | `value` is `NaN` | The build fails with an error that names the prop `value` |
 | `value` is below 0 | The component writes 0 |
 | `value` is above `max` | The component writes `max` |

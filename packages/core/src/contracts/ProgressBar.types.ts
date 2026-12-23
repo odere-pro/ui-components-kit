@@ -1,4 +1,5 @@
 import { number, oneOf, optional, string, type Infer, type Shape } from './schema.ts';
+import { problemsOf } from './given.ts';
 import { emptyText } from './problems.ts';
 
 export const progressBarProps = {
@@ -14,12 +15,10 @@ export const progressBarProps = {
 
 export type ProgressBarProps = Infer<typeof progressBarProps>;
 
-export const progressBarProblems = (props: ProgressBarProps): string[] => {
-  const problems = emptyText(props, ['label', 'text', 'detail', 'detailTemplate']);
-  if (props.detailTemplate !== undefined && props.detail === undefined)
-    problems.push('detailTemplate: there is no detail to show before the script runs');
+export const progressBarProblems = problemsOf(progressBarProps, (props) => {
+  const problems = emptyText(props, ['label', 'text']);
   const max = props.max ?? 100;
   if (!(max > 0)) problems.push(`max: ${max} is not above 0`);
   if (Number.isNaN(props.value)) problems.push('value: NaN is not a number');
   return problems;
-};
+});

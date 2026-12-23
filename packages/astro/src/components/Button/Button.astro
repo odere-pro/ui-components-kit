@@ -1,7 +1,13 @@
 ---
 import '@odere-pro/css/components/button.css';
 import '@odere-pro/css/components/visually-hidden.css';
-import { buttonProblems, rootAttributes, type ButtonProps } from '@odere-pro/core';
+import {
+  button,
+  givenProps,
+  buttonProblems,
+  rootAttributes,
+  type ButtonProps,
+} from '@odere-pro/core';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = ButtonProps & Omit<HTMLAttributes<'button'>, keyof ButtonProps>;
@@ -22,7 +28,7 @@ const {
   current,
   hidden,
   ...attributes
-} = Astro.props;
+} = givenProps(button.props, Astro.props);
 const alone = iconAlone === true && Astro.slots.has('default');
 const root = rootAttributes(
   {
