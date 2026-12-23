@@ -18,7 +18,7 @@ A Claude Code marketplace with 3 plugins for work on user interfaces. Add the ma
 
 ## Status
 
-`storybook-kit` is ready. `astro-kit` and `design-principles` are in work: they install, but they have no skill yet. The components are not on npm yet.
+The 3 plugins are ready. The components are not on npm yet, so `astro-kit` has no package to read until their first release.
 
 ## Install
 
@@ -29,7 +29,7 @@ claude plugin install design-principles@ui-components-kit --scope project
 claude plugin install storybook-kit@ui-components-kit --scope project
 ```
 
-Each plugin works alone. The plugin code uses the Python standard library only. It runs from the plugin folder with `python3` 3.11 or later and needs no install.
+Each plugin works alone. The plugin code uses the Python standard library only. It runs from the plugin folder and needs no install. It needs `python3` 3.11 or later. The `python3` that macOS gives is older, so install a newer one there.
 
 Updates are off by default for a marketplace that you add. Run `claude plugin marketplace update ui-components-kit` to get a new version, or turn on the automatic update of the marketplace in `/plugin`.
 

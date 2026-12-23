@@ -45,8 +45,9 @@ lint-kit: kit ## The lints of house-rules: code, structure, size, tests, links, 
 	  $(KIT) devkit_lints.$$m || exit 1; done
 	$(KIT) devkit_context check
 
-lint-sources: ## Each fact of the Storybook references has a source with a version and a date
+lint-sources: ## Each Storybook fact and each design principle has a source
 	@PYTHONPATH=$(PLUGIN_SRC) $(UV) python -m devkit_storybook.sources
+	@PYTHONPATH=$(PLUGIN_SRC) $(UV) python -m ui_principles.sources
 
 skills-lint: kit ## Skills and eval cases are consistent and at the skill standard
 	$(KIT) devkit_lints.skill_lint
