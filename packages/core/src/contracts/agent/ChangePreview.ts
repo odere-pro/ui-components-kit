@@ -1,4 +1,15 @@
-import { defineContract, listOf, oneOf, optional, shape, string, type PropsOf } from '../schema.ts';
+import {
+  defineContract,
+  listOf,
+  mayBeEmpty,
+  oneOf,
+  optional,
+  shape,
+  string,
+  type GivenOf,
+  type PropsOf,
+} from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 import { decisions } from './InlineDiff.ts';
 import { diffChanges, diffLine, stateLabels } from './states.ts';
@@ -33,7 +44,7 @@ export const changePreview = defineContract({
     ),
     title: string(),
     file: optional(string()),
-    lines: listOf(diffLine()),
+    lines: mayBeEmpty(listOf(diffLine()), 'a change with no line'),
     applyLabel: string(),
     discardLabel: string(),
     decision: optional(oneOf(decisions)),
@@ -117,21 +128,21 @@ export const changePreviewEvents = ['apply', 'discard'] as const;
 
 export const changePreviewState = (
   decision: ChangePreviewProps['decision'],
-): 'waiting-for-input' | 'done' => (decision === undefined ? 'waiting-for-input' : 'done');
+): 'waiting-for-input' | 'done' =>
+  decision === undefined || decision === null ? 'waiting-for-input' : 'done';
 
-const agentLineTexts = (line: ChangePreviewProps['agentLine']): string[] =>
+const agentLineTexts = (line: GivenOf<typeof changePreview>['agentLine']): string[] =>
   line === undefined
     ? []
     : [
-        ...emptyText(line, ['label', 'time'], 'agentLine.'),
+        ...emptyText(line, ['label'], 'agentLine.'),
         ...emptyText(line.stateLabels, ['waiting-for-input', 'done'], 'agentLine.stateLabels.'),
       ];
 
-export const changePreviewProblems = (props: ChangePreviewProps): string[] => [
+export const changePreviewProblems = problemsOf(changePreview.props, (props) => [
   ...agentLineTexts(props.agentLine),
   ...emptyText(props, [
     'title',
-    'file',
     'applyLabel',
     'discardLabel',
     'acceptedText',
@@ -139,4 +150,4 @@ export const changePreviewProblems = (props: ChangePreviewProps): string[] => [
     'removedText',
     'addedText',
   ]),
-];
+]);

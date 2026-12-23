@@ -62,7 +62,8 @@ const state = (word: string) => async (play: Play) => {
 };
 
 export default {
-  title: 'Agent parts/ToolCallCard',
+  title: 'Compositions/Agent/ToolCallCard',
+  id: 'agent-parts-toolcallcard',
   component: ToolCallCard,
 };
 

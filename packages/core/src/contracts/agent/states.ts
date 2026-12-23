@@ -1,4 +1,4 @@
-import { oneOf, shape, string } from '../schema.ts';
+import { mayBeEmpty, oneOf, shape, string } from '../schema.ts';
 
 export const agentStates = ['working', 'waiting-for-input', 'error', 'done'] as const;
 
@@ -8,7 +8,8 @@ export const agentState = () => oneOf(agentStates);
 
 export const diffChanges = ['same', 'added', 'removed'] as const;
 
-export const diffLine = () => shape({ change: oneOf(diffChanges), text: string() });
+export const diffLine = () =>
+  shape({ change: oneOf(diffChanges), text: mayBeEmpty(string(), 'an empty line') });
 
 export const stateLabels: Record<AgentStateName, string> = {
   working: 'Working',

@@ -85,7 +85,8 @@ const look = async (root: HTMLElement) => {
 };
 
 export default {
-  title: 'Agent parts/InlineDiff',
+  title: 'Compositions/Agent/InlineDiff',
+  id: 'agent-parts-inlinediff',
   component: InlineDiff,
 };
 

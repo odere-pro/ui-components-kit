@@ -105,7 +105,7 @@ A diff line shows a swatch before each colour value in its text (A-6). The Inlin
 | `file` | `string`, optional | None: no file name shows | The file name |
 | `lines` | A list of `{ change, text }` | None, required | The lines of the change, in their order. An empty list is allowed |
 | `lines[].change` | `same`, `added` or `removed` | None, required | The change of the line. It sets the sign |
-| `lines[].text` | `string`, required | None | The text of the line, with no sign |
+| `lines[].text` | `string`, required | None | The text of the line, with no sign. An empty text is an empty line |
 | `applyLabel` | `string`, required | None | The label of the seal button |
 | `discardLabel` | `string`, required | None | The label of the quiet button |
 | `decision` | `accepted` or `rejected`, optional | None: the card waits | The decision of the user. A card with a decision shows its word and no button |

@@ -51,15 +51,12 @@ describe('L-4 the ProgressLog refuses props that it cannot show', () => {
     }
   });
 
-  it('refuses an empty command and an empty run time of a step', () => {
+  it('refuses an empty title of a step', () => {
     const steps = [
-      { id: 's1', title: 'Read the report', state: 'done' as const, command: ' ' },
-      { id: 's2', title: 'Count the open orders', state: 'working' as const, duration: '' },
+      { id: 's1', title: 'Read the report', state: 'done' as const },
+      { id: 's2', title: ' ', state: 'working' as const },
     ];
-    expect(progressLogProblems({ ...base, steps })).toEqual([
-      'steps.0.command: the text is empty',
-      'steps.1.duration: the text is empty',
-    ]);
+    expect(progressLogProblems({ ...base, steps })).toEqual(['steps[1].title: the text is empty']);
   });
 
   it('refuses an empty label, state word and call label', () => {

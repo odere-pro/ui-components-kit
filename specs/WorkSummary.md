@@ -63,7 +63,7 @@ Bottom line: a WorkSummary is one muted line of counts: the run time, the files 
 
 Each event is a DOM `CustomEvent`. Svelte and React also have a callback prop for it. See [Events](README.md#events).
 
-- The props follow the contract of `packages/core`. The contract wins. `workSummaryProblems` refuses an empty `label`.
+- The props follow the contract of `packages/core`. The contract wins. `workSummaryProblems` refuses an empty `duration` and a text with no `{count}`.
 - The contract has no prop for the id of the `ProgressLog`. So the line has no `aria-controls`.
 - Q-6 gives a gap of 5 px between the words and the value of an item. With [Q-9](#questions-to-the-owner), the item is one text, so that gap is the space character of the text.
 

@@ -8,6 +8,7 @@ import {
   string,
   type PropsOf,
 } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { countProblems, emptyText } from '../problems.ts';
 
 export const reviewPanel = defineContract({
@@ -67,7 +68,7 @@ const repeated = (names: readonly string[]): string[] => [
   ...new Set(names.filter((name, i) => names.indexOf(name) !== i)),
 ];
 
-export const reviewPanelProblems = (props: ReviewPanelProps): string[] => {
+export const reviewPanelProblems = problemsOf(reviewPanel.props, (props) => {
   const names = props.files.map((entry) => entry.file);
   const problems = [
     ...emptyText(props, ['task', 'commitLabel', 'closedLabel', 'addedText', 'removedText']),
@@ -80,4 +81,4 @@ export const reviewPanelProblems = (props: ReviewPanelProps): string[] => {
     problems.push(`currentFile: ${props.currentFile} is not in files`);
   }
   return [...problems, ...repeated(names).map((name) => `files: ${name} shows more than once`)];
-};
+});

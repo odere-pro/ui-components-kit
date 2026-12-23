@@ -49,7 +49,8 @@ const toggles = async ({ canvasElement }: Play, open: boolean) => {
 };
 
 export default {
-  title: 'Agent parts/WorkSummary',
+  title: 'Components/Agent/WorkSummary',
+  id: 'agent-parts-worksummary',
   component: WorkSummary,
 };
 

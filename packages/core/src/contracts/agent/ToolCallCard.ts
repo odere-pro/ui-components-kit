@@ -1,4 +1,5 @@
 import { boolean, defineContract, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 import { agentState, stateLabels } from './states.ts';
 
@@ -53,10 +54,6 @@ export const toolCallCard = defineContract({
 
 export type ToolCallCardProps = PropsOf<typeof toolCallCard>;
 
-export const toolCallCardProblems = (props: ToolCallCardProps): string[] => {
-  const problems = emptyText(props, ['tool', 'stateLabel', 'input', 'inputLabel']);
-  const hasOutput = props.output !== undefined && props.output !== '';
-  if (hasOutput && (props.outputLabel ?? '').trim() === '')
-    problems.push('outputLabel: an output needs its label');
-  return problems;
-};
+export const toolCallCardProblems = problemsOf(toolCallCard.props, (props) => {
+  return emptyText(props, ['tool', 'stateLabel', 'input', 'inputLabel']);
+});

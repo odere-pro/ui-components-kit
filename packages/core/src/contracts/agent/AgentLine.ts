@@ -1,4 +1,5 @@
 import { defineContract, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 import { agentState, agentStates, stateLabels } from './states.ts';
 
@@ -41,9 +42,9 @@ export const agentLine = defineContract({
 
 export type AgentLineProps = PropsOf<typeof agentLine>;
 
-export const agentLineProblems = (props: AgentLineProps): string[] => {
-  const problems = emptyText(props, ['label', 'stateLabel', 'time']);
+export const agentLineProblems = problemsOf(agentLine.props, (props) => {
+  const problems = emptyText(props, ['label', 'stateLabel']);
   if (!agentStates.includes(props.state))
     problems.push(`state: ${String(props.state)} is not one of ${agentStates.join(', ')}`);
   return problems;
-};
+});

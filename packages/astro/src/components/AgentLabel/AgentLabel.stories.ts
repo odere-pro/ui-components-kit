@@ -33,7 +33,8 @@ const look = async ({ canvasElement }: Play) => {
 };
 
 export default {
-  title: 'Agent parts/AgentLabel',
+  title: 'Components/Agent/AgentLabel',
+  id: 'agent-parts-agentlabel',
   component: AgentLabel,
 };
 

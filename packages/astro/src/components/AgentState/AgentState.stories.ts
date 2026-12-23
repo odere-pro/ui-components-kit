@@ -83,7 +83,8 @@ const banded = async (play: Play) => {
 };
 
 export default {
-  title: 'Agent parts/AgentState',
+  title: 'Components/Agent/AgentState',
+  id: 'agent-parts-agentstate',
   component: AgentState,
 };
 

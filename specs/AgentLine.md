@@ -45,7 +45,7 @@ Bottom line: an AgentLine is one quiet line at the top of a card of an agent, su
 | `time` | `string` | No value | The run time, such as "12.4 s". The page formats it |
 
 - The AgentLine sends no event.
-- Core refuses an empty text and a `state` that is not one of the 4 values.
+- Core refuses an empty `label`, an empty `stateLabel` and a `state` that is not one of the 4 values.
 
 ## States
 

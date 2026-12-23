@@ -2,6 +2,8 @@
 import '@odere-pro/css/components/inline-diff.css';
 import '@odere-pro/css/components/visually-hidden.css';
 import {
+  inlineDiff,
+  givenProps,
   diffDecisions,
   inlineDiffProblems,
   partId,
@@ -18,7 +20,13 @@ type Props = InlineDiffProps & Omit<HTMLAttributes<'div'>, keyof InlineDiffProps
 const problems = inlineDiffProblems(Astro.props);
 if (problems.length > 0) throw new Error(`InlineDiff: ${problems.join('; ')}`);
 
-const { file, hunks, reviewedBefore = 0, texts, ...attributes } = Astro.props;
+const {
+  file,
+  hunks,
+  reviewedBefore = 0,
+  texts,
+  ...attributes
+} = givenProps(inlineDiff.props, Astro.props);
 const base = partId('inline-diff', 'hunk');
 const signs = { same: '', added: '+ ', removed: '- ' } as const;
 const reviewed = hunks.filter((hunk) => hunk.decision !== undefined).length;

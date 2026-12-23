@@ -2,11 +2,13 @@ import {
   boolean,
   defineContract,
   listOf,
+  mayBeEmpty,
   optional,
   shape,
   string,
   type PropsOf,
 } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 import { agentState, agentStates, stateLabels } from './states.ts';
 
@@ -38,22 +40,25 @@ export const progressLog = defineContract({
     label: string(),
     state: agentState(),
     open: optional(boolean()),
-    steps: listOf(
-      shape({
-        id: string(),
-        title: string(),
-        state: agentState(),
-        command: optional(string()),
-        duration: optional(string()),
-        call: optional(
-          shape({
-            tool: string(),
-            input: string(),
-            output: optional(string()),
-            outputIsCode: optional(boolean()),
-          }),
-        ),
-      }),
+    steps: mayBeEmpty(
+      listOf(
+        shape({
+          id: string(),
+          title: string(),
+          state: agentState(),
+          command: optional(string()),
+          duration: optional(string()),
+          call: optional(
+            shape({
+              tool: string(),
+              input: string(),
+              output: optional(string()),
+              outputIsCode: optional(boolean()),
+            }),
+          ),
+        }),
+      ),
+      'the agent has no step yet',
     ),
     stateLabels: shape({
       working: string(),
@@ -131,9 +136,9 @@ export const progressLog = defineContract({
 
 export type ProgressLogProps = PropsOf<typeof progressLog>;
 
-export const progressLogProblems = (props: ProgressLogProps): string[] => [
+export const progressLogProblems = problemsOf(progressLog.props, (props) => [
   ...emptyText(props, ['label']),
-  ...props.steps.flatMap((step, i) => emptyText(step, ['command', 'duration'], `steps.${i}.`)),
+  ...props.steps.flatMap((step, i) => emptyText(step, ['title'], `steps[${i}].`)),
   ...emptyText(props.stateLabels, agentStates, 'stateLabels.'),
   ...emptyText(props.callLabels, ['input', 'output'], 'callLabels.'),
-];
+]);

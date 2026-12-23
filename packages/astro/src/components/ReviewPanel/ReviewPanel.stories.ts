@@ -56,7 +56,8 @@ const look = async (root: HTMLElement) => {
 };
 
 export default {
-  title: 'Agent parts/ReviewPanel',
+  title: 'Compositions/Agent/ReviewPanel',
+  id: 'agent-parts-reviewpanel',
   component: ReviewPanel,
 };
 

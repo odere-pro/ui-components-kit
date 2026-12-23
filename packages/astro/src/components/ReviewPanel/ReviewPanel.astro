@@ -2,6 +2,8 @@
 import '@odere-pro/css/components/review-panel.css';
 import '@odere-pro/css/components/visually-hidden.css';
 import {
+  reviewPanel,
+  givenProps,
   partId,
   reviewPanelProblems,
   rootAttributes,
@@ -25,7 +27,7 @@ const {
   addedText,
   removedText,
   ...attributes
-} = Astro.props;
+} = givenProps(reviewPanel.props, Astro.props);
 const heading = partId('review-panel', 'heading');
 const current = currentFile ?? files[0]?.file;
 const root = rootAttributes(

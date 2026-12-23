@@ -115,7 +115,7 @@ describe('W24-TC-5 the card is no control and no live region', () => {
     }
   });
 
-  it('refuses an empty text, an empty dt text and a broken count', async () => {
+  it('refuses an empty text, an empty dt text and a broken count, and leaves out a count with no word', async () => {
     await expect(render({ ...fixtures.default, title: ' ' })).rejects.toThrow(
       /TaskCard: title: the text is empty/,
     );
@@ -124,9 +124,7 @@ describe('W24-TC-5 the card is no control and no live region', () => {
     ).rejects.toThrow(/texts.branch: the text is empty/);
     const { filesChanged, ...texts } = fixtures.default?.texts ?? {};
     expect(filesChanged).toBeDefined();
-    await expect(render({ ...fixtures.default, texts })).rejects.toThrow(
-      /texts.filesChanged: the text has no \{count\}/,
-    );
+    expect(await render({ ...fixtures.default, texts })).toBeDefined();
     await expect(render({ ...fixtures.default, added: -2 })).rejects.toThrow(/added: the count/);
   });
 });
