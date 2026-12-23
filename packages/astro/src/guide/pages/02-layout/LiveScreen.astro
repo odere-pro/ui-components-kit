@@ -1,0 +1,36 @@
+---
+import './live-screen.css';
+import Link from '../../../components/Link/Link.astro';
+
+interface Props {
+  story: string;
+  label: string;
+  width: number;
+  phoneWidth?: number;
+}
+
+const { story, label, width, phoneWidth = width } = Astro.props;
+const href = `./?path=/story/${story}`;
+---
+
+<figure
+  class="live-screen"
+  data-live-screen={story}
+  data-width={width}
+  data-phone-width={phoneWidth}
+>
+  <div data-window inert>
+    <iframe title={label} loading="lazy" width={width}></iframe>
+  </div>
+  <figcaption>
+    <span>{label}</span>
+    <Link href={href} label="Open it alone" target="_top" />
+  </figcaption>
+</figure>
+
+<script>
+  import { bindOnPages } from '../../../page-binds.ts';
+  import { bindLiveScreens } from './live-screen.ts';
+
+  bindOnPages(() => bindLiveScreens(document));
+</script>

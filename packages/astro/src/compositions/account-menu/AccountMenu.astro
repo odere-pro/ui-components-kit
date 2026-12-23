@@ -1,0 +1,37 @@
+---
+import './account-menu.css';
+import { person16 } from '@odere-pro/icons';
+import Button from '../../components/Button/Button.astro';
+import Kicker from '../../components/Kicker/Kicker.astro';
+import Menu from '../../components/Menu/Menu.astro';
+import Section from '../../components/Section/Section.astro';
+import Example from '../shared/Example.astro';
+import { entries, pages } from './data.ts';
+---
+
+<Example name="account-menu">
+  <header slot="bar" class="account-menu-bar">
+    <Kicker text="Store orders" class="account-menu-name" />
+    <Menu label="Account" items={entries}><Fragment slot="icon" set:html={person16} /></Menu>
+  </header>
+  {pages.map(({ id, title, text }, index) => <Section
+    id={`page-${id}`}
+    title={title}
+    data-page={id}
+    hidden={index > 0}
+  >
+    <div class="example-stack">
+      <p class="example-text">{text}</p>
+      {index > 0 && (
+        <Button label={id === 'sign-out' ? 'Sign in again' : 'Back to the orders'} value="orders" />
+      )}
+    </div>
+  </Section>)}
+</Example>
+
+<script>
+  import { bindOnPages } from '../../page-binds.ts';
+  import { bindAccountMenu } from './account-menu.ts';
+
+  bindOnPages(() => bindAccountMenu(document));
+</script>

@@ -1,0 +1,20 @@
+---
+import './charts.css';
+
+interface Props {
+  question: string;
+  component: string;
+  use: string;
+  avoid: string;
+}
+
+const { question, component, use, avoid } = Astro.props;
+---
+
+<div class="charts-choice">
+  <h3>{question}</h3>
+  <p><code>{component}</code></p>
+  <div class="charts-live"><slot /></div>
+  <p><strong>Use</strong>{' '}{use}</p>
+  <p><strong>Do not use</strong>{' '}{avoid}</p>
+</div>

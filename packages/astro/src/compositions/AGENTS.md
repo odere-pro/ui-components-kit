@@ -1,0 +1,58 @@
+---
+description: "The example compositions of the Astro package: real screens made of the components, with a play test for each task of a user."
+tags: [astro, storybook, patterns]
+timestamp: 2026-12-23T10:48:00Z
+---
+
+# src/compositions
+
+**Bottom line:** each folder is 1 example screen that a person can use in Storybook. The package does not export it. The titles are `Compositions/<group>/Examples/<name>`. The pages of `markdown-mapping/` have the title `Compositions/Markdown/Component mapping`.
+
+## Why
+
+A story of 1 component does not show if the components work together. An example does, with the words and the data of a normal app.
+
+## How
+
+- An example uses the components with their public props. If a part cannot do what the example needs, write that in [TODO.md](TODO.md). Do not change the part for the example.
+- An example folder holds the Astro file, its script, its stories, and its style or data if it needs them. The folder `shared/` holds what 2 or more examples use.
+- The script of an example does the work of the app: it checks, saves, deletes and undoes. The behaviours of `@odere-pro/core` do the rest.
+- The style of an example gives only the place of the parts. It reads the `--ui-*` variables.
+- A cell with `data-wide` leaves a Table when the example is narrower than 440 px. Use it for a column that the reader can do without on a phone. Keep a sum on 1 line with a no-break space.
+
+### Stories
+
+- `startExample` stops the page scripts, then binds the behaviours to the canvas. `keepPage` stops them again after the story.
+- `bindExample` marks its root with `data-example-bound`. In the static Storybook, the script of the page and the story are 2 copies of the code, so a mark in a variable does not stop a second bind. With 2 binds, Undo does nothing.
+- A press on a link to `#id` stays in the frame of the story: `.storybook/preview.ts` does that for each story. So a story can follow such a link in its `play`.
+- A story does what a user does and tests what the user sees. `toHaveTextContent` also reads a hidden text, so use `toBeVisible` for a message.
+- A story that ends in the view of a different story has the tag `visual-none`.
+
+### Forms
+
+- A Button does not submit a form. `submitOf` calls `requestSubmit` on a press and on Enter in a field with 1 line.
+- `setMessage` copies the message of an invalid Field from the template `FieldMessage`.
+- The server is a promise in `shared/server.ts`. Sign in accepts a password from its length, so no file holds a password.
+
+### Reading progress
+
+- The page Reading progress of the guide shows the story `InAFrame` in 2 frames. Its check is true at each width, because a frame can be as narrow as a phone.
+- `handbook.ts` computes the minutes of a part from its words.
+- The last part is short, so the example shows that the scrollspy marks it at the end of the page. `JumpsToEachPart` presses each link of the PartNav and checks that this part is current.
+
+## Files
+
+| Path | What it shows |
+|---|---|
+| `confirm-a-delete/` | A Dialog that asks, then a Toast with Undo |
+| `edit-in-a-dialog/` | A form in a Dialog, with a fault that keeps the Dialog open |
+| `row-menu/` | A Menu in each row of a Table, with Undo |
+| `account-menu/` | A Menu in the top bar, with its pages |
+| `filter-in-a-popover/` | A Popover with 2 filters for a Table |
+| `search-the-app/` | A SearchDialog in the top bar, with links to the cards of the page and 1 action. Storybook uses Cmd+K for its own search, so the canvas needs the focus first |
+| `settings-form/` | A page of settings: checks, summary, sending and sent |
+| `sign-in/` | A sign-in card with a wrong password |
+| `reading-progress/` | A long document whose side column follows the reader |
+| `markdown-examples/` | A README, an article with a Toc and the answer of an agent, each from a Markdown file. The stories Files show 3 more files |
+| `markdown-mapping/` | 1 page for each part that a Markdown text draws: the source and the result. `mapping.ts` holds the data. To add a part, add a row there, a story with 1 line and a row in `specs/Markdown.md` |
+| `shared/` | The start of an example, the checks, the messages and the frame |

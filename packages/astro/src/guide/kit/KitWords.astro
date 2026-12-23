@@ -1,0 +1,17 @@
+---
+import './words.css';
+import { wordsOf, type WordId } from './words.ts';
+
+interface Props {
+  terms?: readonly WordId[];
+}
+
+const entries = wordsOf(Astro.props.terms);
+---
+
+<dl class="kit-words">
+  {entries.map(({ term, meaning }) => <div>
+    <dt>{term}</dt>
+    <dd>{meaning}</dd>
+  </div>)}
+</dl>

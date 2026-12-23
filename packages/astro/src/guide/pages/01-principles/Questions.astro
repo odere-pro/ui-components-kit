@@ -1,0 +1,14 @@
+---
+import './principles.css';
+import Link from '../../../components/Link/Link.astro';
+import { pages } from './questions.ts';
+---
+
+<ul class="principles-questions" role="list">
+  {pages.map(({ title, href, questions }) => <li>
+    <Link href={href} label={title} data-page-link target="_top" />
+    <ul role="list">
+      {questions.map((question) => <li>{question}</li>)}
+    </ul>
+  </li>)}
+</ul>

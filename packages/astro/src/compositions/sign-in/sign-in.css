@@ -1,0 +1,21 @@
+.sign-in {
+  display: grid;
+  grid-template-columns: minmax(0, var(--ui-width-dialog));
+  place-content: center;
+  min-block-size: 100dvh;
+  padding: var(--ui-space-5);
+}
+
+.sign-in-app {
+  margin: 0;
+}
+
+.sign-in-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-4);
+}
+
+.sign-in-form > [role='alert']:not(:has(> :not([hidden]))) {
+  position: absolute;
+}

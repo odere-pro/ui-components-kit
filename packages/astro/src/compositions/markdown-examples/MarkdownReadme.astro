@@ -1,0 +1,11 @@
+---
+import '@odere-pro/css/theme.css';
+import './markdown-examples.css';
+import { markdown } from '@odere-pro/core';
+import Markdown from '../../components/Markdown/Markdown.astro';
+import readme from './readme.md?raw';
+
+const { texts } = markdown.fixtures.default;
+---
+
+<main class="markdown-readme"><Markdown text={readme} texts={texts} /></main>

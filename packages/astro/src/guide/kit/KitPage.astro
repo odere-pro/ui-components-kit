@@ -1,0 +1,49 @@
+---
+import './page.css';
+import Frame from '../../components/Frame/Frame.astro';
+import Kicker from '../../components/Kicker/Kicker.astro';
+import Link from '../../components/Link/Link.astro';
+import Part from '../../components/Part/Part.astro';
+import Toc from '../../components/Toc/Toc.astro';
+import KitSection from './KitSection.astro';
+import KitWords from './KitWords.astro';
+import type { WordId } from './words.ts';
+
+interface Props {
+  title: string;
+  goal: string;
+  words: readonly WordId[];
+  sections: readonly { id: string; title: string }[];
+}
+
+const { title, goal, words, sections } = Astro.props;
+const html = await Astro.slots.render('default');
+const missing = sections.filter(({ id }) => !html.includes(`id="${id}"`)).map(({ id }) => id);
+if (missing.length > 0) throw new Error(`${title}: no KitSection has the id ${missing.join(', ')}`);
+if (words.length === 0) throw new Error(`${title}: "words" names no word of the page`);
+const wordsTitle = 'Words on this page';
+const items = [
+  { id: 'words', label: wordsTitle },
+  ...sections.map(({ id, title: label }) => ({ id, label })),
+];
+---
+
+<div class="kit-page">
+  <Frame leftLabel="On this page" skipLabel="Skip to the content">
+    <Fragment slot="left">
+      <div class="kit-page-outline">
+        <Kicker text="On this page" />
+        <Toc label="Sections" part="1" items={items} />
+      </div>
+      <div class="kit-page-bar"><Link href="#outline" label="On this page" /></div>
+    </Fragment>
+    <Part id="page" number="1" kicker="Guide" title={title} lead={goal}>
+      <div class="kit-page-jump" id="outline">
+        <Kicker text="On this page" />
+        <Toc label="On this page" part="1" items={items} />
+      </div>
+      <KitSection id="words" title={wordsTitle}><KitWords terms={words} /></KitSection>
+      <Fragment set:html={html} />
+    </Part>
+  </Frame>
+</div>

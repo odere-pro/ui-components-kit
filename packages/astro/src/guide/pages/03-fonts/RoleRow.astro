@@ -1,0 +1,27 @@
+---
+import { roles } from './roles.ts';
+
+interface Props {
+  role: string;
+  part?: string;
+  phone?: string;
+  group?: boolean;
+}
+
+const { role: id, part, phone = id, group = false } = Astro.props;
+const roleOf = (name: string) => {
+  const found = roles.find((each) => each.id === name);
+  if (found === undefined) throw new Error(`There is no type role "${name}"`);
+  return found;
+};
+const role = roleOf(id);
+const small = roleOf(phone);
+---
+
+<div class="example-row" data-type={id} data-part-of={part} data-group={group ? '' : undefined}>
+  <p class="example-tag">
+    <strong>{role.name}</strong><span data-screen="wide">{`${String(role.size)} px`}</span
+    ><span data-screen="phone">{`${String(small.size)} px`}</span>
+  </p>
+  <div><slot /></div>
+</div>

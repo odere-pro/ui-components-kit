@@ -1,0 +1,18 @@
+---
+import Section from '../../components/Section/Section.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  text?: string;
+}
+
+const { id, title, text } = Astro.props;
+---
+
+<Section id={id} title={title}>
+  <div class="kit-body">
+    {text !== undefined && <p>{text}</p>}
+    <slot />
+  </div>
+</Section>

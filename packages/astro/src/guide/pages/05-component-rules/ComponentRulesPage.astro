@@ -1,0 +1,48 @@
+---
+import KitPage from '../../kit/KitPage.astro';
+import CornerSection from './CornerSection.astro';
+import BorderSection from './BorderSection.astro';
+import MotionSection from './MotionSection.astro';
+import PaddingSection from './PaddingSection.astro';
+import PartsSection from './PartsSection.astro';
+import PressSection from './PressSection.astro';
+import StatesSection from './StatesSection.astro';
+
+const sections = [
+  { id: 'padding', title: 'Padding' },
+  { id: 'parts', title: 'The numbers of each component' },
+  { id: 'borders', title: 'Borders' },
+  { id: 'corners', title: 'Corners' },
+  { id: 'states', title: 'States' },
+  { id: 'press', title: 'Mouse and keyboard' },
+  { id: 'motion', title: 'Motion' },
+];
+---
+
+<KitPage
+  title="Component rules"
+  goal="Give a component the right space, edges, corners, states and motion, and read each number from the live component."
+  words={[
+    'seal',
+    'quiet-button',
+    'chip',
+    'badge',
+    'dialog',
+    'padding',
+    'gap',
+    'border',
+    'corner-radius',
+    'state',
+    'focus-ring',
+    'reduced-motion',
+  ]}
+  sections={sections}
+>
+  <PaddingSection />
+  <PartsSection />
+  <BorderSection />
+  <CornerSection />
+  <StatesSection />
+  <PressSection />
+  <MotionSection />
+</KitPage>

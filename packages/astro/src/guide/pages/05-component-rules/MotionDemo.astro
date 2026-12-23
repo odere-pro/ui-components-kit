@@ -1,0 +1,40 @@
+---
+import './motion.css';
+import Button from '../../../components/Button/Button.astro';
+import KitCopy from '../../kit/KitCopy.astro';
+import { cssVariable } from '../../kit/tokens.ts';
+import { timeOf } from './part-data.ts';
+
+interface Props {
+  title: string;
+  use: string;
+  reduced: string;
+  play?: 'hover' | 'toast' | 'working' | 'scroll';
+  playLabel?: string;
+  duration?: string;
+}
+
+const { title, use, reduced, play, playLabel, duration } = Astro.props;
+---
+
+<div class="rules-motion" data-motion={play}>
+  <div data-motion-box><slot /></div>
+  <div>
+    <h3>{title}</h3>
+    <p>{use}</p>
+    <dl>
+      <div>
+        <dt>Time</dt>
+        <dd>{duration === undefined ? 'The browser decides' : timeOf(duration)}</dd>
+      </div>
+      <div>
+        <dt>Reduced motion</dt>
+        <dd>{reduced}</dd>
+      </div>
+    </dl>
+    <div class="kit-row">
+      {playLabel !== undefined && <div data-motion-play><Button label={playLabel} /></div>}
+      {duration !== undefined && <KitCopy value={cssVariable(duration)} label="Copy the time" />}
+    </div>
+  </div>
+</div>

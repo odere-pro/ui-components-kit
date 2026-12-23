@@ -1,0 +1,62 @@
+---
+import './case.css';
+import { arrowClockwise16, chevronRight16, play16 } from '@odere-pro/icons';
+import Button from '../../../components/Button/Button.astro';
+import CaseStage from './CaseStage.astro';
+import { caseSteps } from './case-steps.ts';
+---
+
+<div class="agent-case" data-agent-case>
+  <div class="case-side">
+    <div class="kit-row" data-case-controls hidden>
+      <Button label="Next step" value="next"><Fragment set:html={chevronRight16} /></Button>
+      <Button label="Play" value="play"><Fragment set:html={play16} /></Button>
+      <Button label="Start again" value="restart"><Fragment set:html={arrowClockwise16} /></Button>
+    </div>
+    <div class="case-text">
+      <div role="status">
+        {caseSteps.map(({ title }, index) => <div
+          class="case-title"
+          data-from={index + 1}
+          data-to={index + 1}
+          hidden={index > 0}
+        >
+          <p>Step {index + 1} of {caseSteps.length}</p>
+          <h3>{title}</h3>
+        </div>)}
+      </div>
+      {caseSteps.map(({ parts, why, event, handle }, index) => <dl
+        class="case-step"
+        data-from={index + 1}
+        data-to={index + 1}
+        hidden={index > 0}
+      >
+        <div>
+          <dt>What shows</dt>
+          <dd>{parts}</dd>
+        </div>
+        <div>
+          <dt>Why</dt>
+          <dd>{why}</dd>
+        </div>
+        <div>
+          <dt>Event</dt>
+          <dd>{event === 'No event' ? event : <code>{event}</code>}</dd>
+        </div>
+        <div>
+          <dt>What your app does</dt>
+          <dd>{handle}</dd>
+        </div>
+      </dl>)}
+      <p class="case-hint" role="status" data-case-hint></p>
+    </div>
+  </div>
+  <CaseStage />
+</div>
+
+<script>
+  import { bindOnPages } from '../../../page-binds.ts';
+  import { bindCases } from './case.ts';
+
+  bindOnPages(() => bindCases(document));
+</script>

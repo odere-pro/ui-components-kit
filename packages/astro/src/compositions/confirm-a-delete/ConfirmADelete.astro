@@ -1,0 +1,53 @@
+---
+import './confirm-a-delete.css';
+import { arrowUndo16, delete16 } from '@odere-pro/icons';
+import Button from '../../components/Button/Button.astro';
+import Card from '../../components/Card/Card.astro';
+import Dialog from '../../components/Dialog/Dialog.astro';
+import Section from '../../components/Section/Section.astro';
+import Toast from '../../components/Toast/Toast.astro';
+import VisuallyHidden from '../../components/VisuallyHidden/VisuallyHidden.astro';
+import Example from '../shared/Example.astro';
+import { reports } from './data.ts';
+---
+
+<Example name="confirm-a-delete">
+  <Section id="saved-reports" title="Saved reports">
+    <div class="confirm-a-delete-cards">
+      {reports.map(({ id, label, title, text }) => <Card
+        id={`report-${id}`}
+        label={label}
+        title={title}
+        text={text}
+      >
+        <Button slot="actions" label="Delete" data-ui-dialog-open={`delete-${id}`} hidden
+          ><Fragment set:html={delete16} /><span slot="labelContent" data-part="label"
+            >Delete<VisuallyHidden text={` the report ${title}`}
+          /></span></Button
+        >
+      </Card>)}
+    </div>
+    <p class="example-text" data-muted data-empty hidden>You have no saved reports.</p>
+  </Section>
+  <Fragment slot="overlays">
+    {reports.map(({ id, title }) => (
+      <Dialog
+        id={`delete-${id}`}
+        title={`Delete the report ${title}?`}
+        text="The report leaves the list of each store. The data of the orders stays."
+        confirmLabel="Delete the report"
+        cancelLabel="Cancel"
+        data-card={`report-${id}`}
+        data-message={`The report ${title} is deleted`}
+      />
+    ))}
+    <Toast closeLabel="Close"><Fragment slot="buttonIcon" set:html={arrowUndo16} /></Toast>
+  </Fragment>
+</Example>
+
+<script>
+  import { bindOnPages } from '../../page-binds.ts';
+  import { bindConfirmADelete } from './confirm-a-delete.ts';
+
+  bindOnPages(() => bindConfirmADelete(document));
+</script>

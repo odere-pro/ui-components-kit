@@ -1,0 +1,9 @@
+.kit-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.kit-value > code {
+  color: var(--ui-color-muted);
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-type-code-size);
+}
