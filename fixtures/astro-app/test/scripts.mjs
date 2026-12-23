@@ -28,7 +28,47 @@ export const currentOf = (root) =>
     [...element.querySelectorAll('[aria-current]')].map((link) => link.getAttribute('href')),
   );
 
+const auraOf = (root) =>
+  root.evaluate((element) => {
+    const layer = element.querySelector(':scope > [data-part="aura"]');
+    const { marginTop, borderTopLeftRadius } = getComputedStyle(layer, '::before');
+    return { out: marginTop, corner: borderTopLeftRadius };
+  });
+
+const tooWide = (page) =>
+  page.evaluate(() => {
+    const { style } = document.documentElement;
+    style.scrollbarGutter = 'auto';
+    const { scrollWidth, clientWidth } = document.documentElement;
+    style.scrollbarGutter = '';
+    return scrollWidth - clientWidth;
+  });
+
 export const checks = {
+  async AgentAura(root, page) {
+    const apart = { out: '-10px', corner: '10px' };
+    const looks = (style) =>
+      root.evaluate((element, css) => {
+        delete element.dataset.working;
+        element.firstElementChild.style.cssText = css;
+        element.dataset.working = '';
+      }, style);
+    assert.equal(await root.getAttribute('data-ui-bound'), '');
+    await root.evaluate(({ style }) =>
+      Object.assign(style, { position: 'absolute', insetInline: '0' }),
+    );
+    assert.deepEqual(await auraOf(root), apart);
+    assert.equal(await tooWide(page), 0);
+    await looks('border: 1px solid; border-radius: 13px');
+    await frame(page);
+    assert.deepEqual(await auraOf(root), { out: '-2px', corner: '15px' });
+    assert.equal(await tooWide(page), 0);
+    await looks('inline-size: 200vw');
+    assert.ok((await tooWide(page)) > 0);
+    await looks('');
+    await frame(page);
+    assert.deepEqual(await auraOf(root), apart);
+  },
   async AppNav(root, page) {
     await root.evaluate((element) => {
       const { style } = element.parentElement;
@@ -41,6 +81,14 @@ export const checks = {
       assert.equal(await button.getAttribute('aria-expanded'), String(open));
       assert.equal(await list.isVisible(), open);
     }
+  },
+  async Autocomplete(root) {
+    const [input, list] = [root.locator('input'), root.locator('[role="listbox"]')];
+    await input.fill('malmo');
+    assert.equal(await list.isVisible(), true);
+    await root.locator('[role="option"]:visible').click();
+    assert.equal(await input.inputValue(), 'Malmö');
+    assert.equal(await list.isVisible(), false);
   },
   async ChangePreview(root) {
     const apply = root.locator('[data-value="apply"]');
@@ -132,11 +180,26 @@ export const checks = {
     assert.equal(await mode(), after.toLowerCase());
     assert.deepEqual(await words(), [after, after]);
   },
+  async MultiSelect(root) {
+    const [button, panel] = [root.locator('button'), root.locator('[role="group"]')];
+    await button.click();
+    await panel.getByText('North').click();
+    assert.equal(await button.innerText(), 'East');
+    await panel.press('Escape');
+    assert.equal(await panel.isVisible(), false);
+  },
   async PartNav(root, page) {
     await scrollTo(page, 'use');
     assert.deepEqual(await currentOf(root), ['#use']);
     await scrollTo(page, 'start');
     assert.deepEqual(await currentOf(root), ['#start']);
+  },
+  async Popover(root) {
+    const panel = root.locator('[role="dialog"]');
+    await root.locator('button').first().click();
+    assert.equal(await panel.isVisible(), true);
+    await panel.press('Escape');
+    assert.equal(await panel.isVisible(), false);
   },
   async ProgressBar(root, page) {
     const text = () => root.locator('[data-ui-progress-text]').innerText();
@@ -163,6 +226,30 @@ export const checks = {
     ]);
     assert.equal(await second.getAttribute('aria-current'), 'true');
   },
+  async SearchDialog(root, page) {
+    const layer = root.locator('dialog');
+    assert.equal(await layer.isVisible(), false);
+    await root.locator(':scope > button').click();
+    assert.equal(await layer.isVisible(), true);
+    await page.keyboard.insertText('new');
+    const results = layer.locator('[role="option"]:visible');
+    assert.deepEqual(await results.allInnerTexts(), ['New order']);
+    const detail = await heard(root, 'choose', () => page.keyboard.press('Enter'));
+    assert.deepEqual(detail, [{ value: 'new-order' }]);
+    assert.equal(await layer.isVisible(), false);
+    await root.locator(':scope > button').click();
+    await page.keyboard.press('Backspace');
+    assert.equal(await results.count(), 6);
+    await page.keyboard.press('Escape');
+  },
+  async Slider(root) {
+    const control = root.locator('input');
+    const value = root.locator('output');
+    await control.fill('8');
+    assert.equal(await value.innerText(), '8');
+    await control.press('ArrowLeft');
+    assert.equal(await value.innerText(), '7');
+  },
   async TaskCard(root) {
     const review = root.locator('[data-value="review"]');
     assert.equal((await heard(root, 'review', () => review.click())).length, 1);
@@ -180,6 +267,14 @@ export const checks = {
     assert.deepEqual(await currentOf(root), [`#second-${copy}`]);
     await scrollTo(page, `first-${copy}`);
     assert.deepEqual(await currentOf(root), [`#first-${copy}`]);
+  },
+  async Tooltip(root, page) {
+    const hint = root.locator('[role="tooltip"]');
+    assert.equal(await hint.isVisible(), false);
+    await root.locator('button').hover();
+    assert.equal(await hint.isVisible(), true);
+    await page.mouse.move(640, 640);
+    assert.equal(await hint.isVisible(), false);
   },
   async WorkSummary(root) {
     assert.deepEqual(await heard(root, 'summaryToggle', () => root.click()), [{ open: true }]);

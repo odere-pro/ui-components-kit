@@ -48,3 +48,40 @@ export async function groundOf(page, clip) {
   const image = await page.screenshot({ clip, animations: 'disabled' });
   return page.evaluate(read, image.toString('base64'));
 }
+
+const compare = async ([before, after, ground, colour]) => {
+  const pixels = async (source) => {
+    const picture = new Image();
+    picture.src = `data:image/png;base64,${source}`;
+    await picture.decode();
+    const canvas = document.createElement('canvas');
+    [canvas.width, canvas.height] = [picture.width, picture.height];
+    const context = canvas.getContext('2d');
+    context.drawImage(picture, 0, 0);
+    return context.getImageData(0, 0, canvas.width, canvas.height);
+  };
+  const [old, now, below] = await Promise.all([before, after, ground].map(pixels));
+  const under = [];
+  let count = 0;
+  let [left, top, right, bottom] = [Infinity, Infinity, 0, 0];
+  for (let at = 0; at < now.data.length; at += 4) {
+    const far = (data) => Math.hypot(...colour.map((value, i) => data[at + i] - value));
+    if (far(old.data) < 24 || far(now.data) > far(old.data) * 0.4) continue;
+    const [x, y] = [(at / 4) % now.width, Math.floor(at / 4 / now.width)];
+    [left, top] = [Math.min(left, x), Math.min(top, y)];
+    [right, bottom] = [Math.max(right, x + 1), Math.max(bottom, y + 1)];
+    count += 1;
+    if (far(below.data) >= 24) under.push([...below.data.slice(at, at + 3)]);
+  }
+  return { under, count, around: 2 * (right - left + bottom - top) };
+};
+
+export async function newPixels(page, before, after, ground, colour) {
+  const { under, count, around } = await page.evaluate(compare, [before, after, ground, colour]);
+  if (under.length === 0) return { thickness: 0, contrast: 0 };
+  const steps = under.map((ground) => contrast(ground, colour)).sort((a, b) => a - b);
+  return {
+    thickness: count / around,
+    contrast: steps[Math.floor(steps.length * 0.05)],
+  };
+}

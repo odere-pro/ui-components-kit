@@ -1,0 +1,21 @@
+---
+import './charts.css';
+import Legend from '../../../components/Legend/Legend.astro';
+import { legendOf, pathsOf, type Line, type SeriesLine } from './chart-data.ts';
+
+type Props =
+  | { title: string; lines: readonly SeriesLine[]; top?: number; legend?: true }
+  | { title: string; lines: readonly (Line & Partial<SeriesLine>)[]; top?: number; legend: false };
+
+const { title, top } = Astro.props;
+const paths = pathsOf(Astro.props.lines, top);
+---
+
+<div class="charts-series">
+  <svg role="img" aria-label={title} viewBox="0 0 100 100" preserveAspectRatio="none">
+    {Astro.props.lines.map(({ key }, index) => (
+      <path data-series={key} d={paths[index]} />
+    ))}
+  </svg>
+  {Astro.props.legend !== false && <Legend items={legendOf(Astro.props.lines)} />}
+</div>

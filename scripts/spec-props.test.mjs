@@ -91,6 +91,19 @@ test('S3-8 props fail on a kind, a required mark, an enum value and a default', 
   assert.match(problems, /the prop "tone" has the default "pass" in the contract/);
 });
 
+test('S3-8 an enum value can be in quotes, and a missing value still fails', () => {
+  const root = (values) =>
+    repo(
+      spec([specRows[0], `| \`tone\` | ${values} | \`pass\` | The tone |`, specRows[2]]),
+      badgeContract(goodProps, goodFixtures),
+    );
+  assert.deepEqual(checkProps(root('`pass` or `"fail"`'), ['specs/Badge.md']), []);
+  for (const values of ['`pass`', '`pass` or fail', '`pass` or `"failed"`'])
+    assert.deepEqual(checkProps(root(values), ['specs/Badge.md']), [
+      'specs/Badge.md: the prop "tone" does not list the value "fail"',
+    ]);
+});
+
 test('S3-8 a prop row that cites an owner question skips the name and value checks', () => {
   const rows = [
     '| `label` | `number`: see Q-2 | None | x |',

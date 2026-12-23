@@ -1,0 +1,12 @@
+---
+import AppScreen from './AppScreen.astro';
+import DocumentScreen from './DocumentScreen.astro';
+
+interface Props {
+  screen: 'app' | 'document';
+}
+
+const { screen } = Astro.props;
+---
+
+{screen === 'app' ? <AppScreen /> : <DocumentScreen />}

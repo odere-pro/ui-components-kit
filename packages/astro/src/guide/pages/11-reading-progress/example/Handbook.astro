@@ -1,0 +1,48 @@
+---
+import DocLayout from '../../../../components/DocLayout/DocLayout.astro';
+import Part from '../../../../components/Part/Part.astro';
+import Section from '../../../../components/Section/Section.astro';
+import Toc from '../../../../components/Toc/Toc.astro';
+import HandbookSide from './HandbookSide.astro';
+
+const parts = [
+  {
+    id: 'place',
+    number: '1',
+    label: 'The place',
+    sections: [
+      { id: 'street', label: 'The street' },
+      { id: 'room', label: 'The room' },
+    ],
+  },
+  {
+    id: 'team',
+    number: '2',
+    label: 'The team',
+    sections: [
+      { id: 'find', label: 'Find the people' },
+      { id: 'teach', label: 'Teach the work' },
+    ],
+  },
+];
+---
+
+<DocLayout title="Open a new store" leftLabel="Handbook" rightLabel="In this part">
+  <HandbookSide slot="left" parts={parts.map(({ id, number, label }) => ({ id, number, label }))} />
+  <Fragment slot="right">
+    {parts.map(({ number, label, sections }) => (
+      <Toc part={number} label={`Sections of ${label}`} items={sections} />
+    ))}
+  </Fragment>
+  {parts.map(({ id, number, label, sections }) => <Part
+    id={id}
+    number={number}
+    kicker={`Part ${number}`}
+    title={label}
+    level={2}
+  >
+    {sections.map((section) => <Section id={section.id} title={section.label} level={3}>
+      <p>Your text</p>
+    </Section>)}
+  </Part>)}
+</DocLayout>

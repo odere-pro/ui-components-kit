@@ -17,8 +17,6 @@ const emptyStories = new Set([
   'agent-parts-progresslog--done',
 ]);
 
-const isGuide = (id: string) => id.startsWith('guide-');
-
 let storybook: Awaited<ReturnType<typeof startStorybook>>;
 
 beforeAll(async () => {
@@ -50,20 +48,10 @@ type StoryTools = {
   look: (name: string) => Promise<void>;
 };
 
-const modesOf = (page: StoryTools['page']) =>
-  page.evaluate(() => [
-    document.documentElement.dataset.mode,
-    document.querySelector<HTMLElement>('#storybook-root [data-mode]')?.dataset.mode,
-  ]);
-
 describe('each story shows with no measured fault', () => {
   it.concurrent.for(storyIds)('%s', async (id) => {
     await withStory(id, async ({ page, look }) => {
       await look('as shown');
-      if (isGuide(id)) {
-        expect(await modesOf(page)).toEqual(['light', 'light']);
-        return;
-      }
       for (const width of widths) {
         await setWidth(page, width);
         for (const { theme, mode } of looks) {

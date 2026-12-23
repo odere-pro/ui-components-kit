@@ -1,0 +1,19 @@
+.account-menu-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-4);
+  min-block-size: var(--ui-height-large);
+  padding-inline: var(--ui-space-7);
+  background: var(--ui-color-side);
+}
+
+.account-menu-bar > .account-menu-name {
+  color: var(--ui-color-text);
+}
+
+@media (width < 880px) {
+  .account-menu-bar {
+    padding-inline: var(--ui-space-5);
+  }
+}

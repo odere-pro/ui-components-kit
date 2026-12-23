@@ -1,0 +1,22 @@
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-7);
+}
+
+.settings-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-5);
+  max-inline-size: var(--ui-width-dialog);
+}
+
+.settings-form > .ui-section + .ui-section {
+  margin-block-start: 0;
+}
+
+.settings-form-faults {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

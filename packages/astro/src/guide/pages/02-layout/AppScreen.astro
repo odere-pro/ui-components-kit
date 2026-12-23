@@ -1,0 +1,59 @@
+---
+import './screens.css';
+import { add16, arrowDownload16 } from '@odere-pro/icons';
+import AppNav from '../../../components/AppNav/AppNav.astro';
+import Button from '../../../components/Button/Button.astro';
+import DataTable from '../../../components/DataTable/DataTable.astro';
+import ErrorNote from '../../../components/ErrorNote/ErrorNote.astro';
+import Frame from '../../../components/Frame/Frame.astro';
+import Kicker from '../../../components/Kicker/Kicker.astro';
+import PageTitle from '../../../components/PageTitle/PageTitle.astro';
+import StatTiles from '../../../components/StatTiles/StatTiles.astro';
+import AppWork from './AppWork.astro';
+import { note, pages, sessionStates, sessionsOf, tiles, views } from './app-data.ts';
+---
+
+<div data-guide-app="works">
+  <Frame leftLabel="Navigation">
+    <AppNav
+      slot="left"
+      label="Pages"
+      appName="Design library"
+      menuLabel="List of pages"
+      items={pages}
+    />
+    <PageTitle
+      slot="header"
+      title="Agent runs"
+      lead="Four agents ran this week. One is on the docs now."
+    />
+    <div class="screen-content">
+      <div class="screen-actions">
+        <Button label="New run"><Fragment set:html={add16} /></Button>
+        <Button label="Export"><Fragment set:html={arrowDownload16} /></Button>
+      </div>
+      <StatTiles tiles={tiles} />
+      <div class="screen-block">
+        <Kicker text="Sessions" />
+        {views.map((view) => <div data-when={view} hidden={view !== 'works'}>
+          <DataTable
+            caption="Sessions"
+            csv={sessionsOf(view)}
+            agentStates={sessionStates}
+            columns={{ Age: 'number' }}
+            captionHidden
+          />
+        </div>)}
+      </div>
+      <ErrorNote {...note} />
+      <AppWork />
+    </div>
+  </Frame>
+</div>
+
+<script>
+  import { bindOnPages } from '../../../page-binds.ts';
+  import { bindApps } from './app-view.ts';
+
+  bindOnPages(() => bindApps(document));
+</script>

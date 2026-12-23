@@ -1,0 +1,45 @@
+---
+import './swatch.css';
+import VisuallyHidden from '../../components/VisuallyHidden/VisuallyHidden.astro';
+import KitCopy from './KitCopy.astro';
+import { cssVariable, pathOf } from './tokens.ts';
+
+interface Props {
+  colour: string;
+  name?: string;
+  note?: string;
+  small?: boolean;
+}
+
+const { colour, note, small = false } = Astro.props;
+const words = pathOf(colour)
+  .replace(/^color\./, '')
+  .replaceAll(/[.-]/g, ' ');
+const { name = `${words.charAt(0).toUpperCase()}${words.slice(1)}` } = Astro.props;
+const variable = cssVariable(colour);
+---
+
+<span class="kit-swatch" data-kit-swatch={colour} data-small={small ? '' : undefined}>
+  <span class="kit-swatch-ground" style={`--kit-fill: ${variable}`} data-kit-code>
+    <button
+      type="button"
+      data-label=""
+      data-done="Copied"
+      data-error="Select the text"
+      data-error-label="Error"
+      hidden
+    >
+      {small ? <VisuallyHidden text={`${name} `} /> : <span>{name}</span>}<span
+        data-ui-copy-label
+      ></span><VisuallyHidden text=" Copy the code" />
+    </button
+    ><span data-ui-copy-live aria-live="polite"><VisuallyHidden text="" /></span></span
+  >{!small && <KitCopy value={variable} label="Copy the CSS variable" />}{note !==
+    undefined && <span data-note>{note}</span>}</span>
+
+<script>
+  import { bindOnPages } from '../../page-binds.ts';
+  import { bindKit } from './bind.ts';
+
+  bindOnPages(() => bindKit(document));
+</script>

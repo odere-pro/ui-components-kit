@@ -1,0 +1,71 @@
+---
+import { filter16 } from '@odere-pro/icons';
+import Badge from '../../components/Badge/Badge.astro';
+import Button from '../../components/Button/Button.astro';
+import CheckboxGroup from '../../components/CheckboxGroup/CheckboxGroup.astro';
+import Popover from '../../components/Popover/Popover.astro';
+import Section from '../../components/Section/Section.astro';
+import Select from '../../components/Select/Select.astro';
+import Table from '../../components/Table/Table.astro';
+import Example from '../shared/Example.astro';
+import { orders, states, stores } from './data.ts';
+---
+
+<Example name="filter-in-a-popover">
+  <Section id="orders" title="Orders">
+    <div class="example-fields">
+      <div class="example-actions">
+        <Popover label="Filter">
+          <Fragment slot="icon" set:html={filter16} />
+          <Select name="store" label="Store" options={stores} value="" />
+          <CheckboxGroup
+            name="state"
+            label="State"
+            options={states.map(({ value, label }) => ({ value, label }))}
+          />
+          <div class="example-actions">
+            <Button label="Clear" value="clear" />
+            <Button label="Show the orders" value="apply" />
+          </div>
+        </Popover>
+        <p class="example-small" role="status" data-count>{orders.length} orders</p>
+      </div>
+      <Table caption="Orders" captionHidden head={['Order', 'Store', 'State', 'Total']} rows={[]}>
+        <Fragment slot="rowsContent">
+          <thead>
+            <tr>
+              <th scope="col">Order</th>
+              <th scope="col" data-wide>Store</th>
+              <th scope="col">State</th>
+              <th scope="col" data-num>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {orders.map(({ number, store, state, total }) => <tr
+              data-store={store}
+              data-state={state}
+            >
+              <th scope="row">{number}</th>
+              <td data-wide>{store}</td>
+              <td>
+                {states
+                  .filter(({ value }) => value === state)
+                  .map(({ label, tone }) => (
+                    <Badge label={label} tone={tone} />
+                  ))}
+              </td>
+              <td data-num>{total}</td>
+            </tr>)}
+          </tbody>
+        </Fragment>
+      </Table>
+    </div>
+  </Section>
+</Example>
+
+<script>
+  import { bindOnPages } from '../../page-binds.ts';
+  import { bindFilterInAPopover } from './filter-in-a-popover.ts';
+
+  bindOnPages(() => bindFilterInAPopover(document));
+</script>

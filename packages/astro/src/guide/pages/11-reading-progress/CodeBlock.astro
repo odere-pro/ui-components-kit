@@ -1,0 +1,20 @@
+---
+import './code-block.css';
+import CopyButton from '../../../components/CopyButton/CopyButton.astro';
+import { shownCode } from './shown-code.ts';
+
+interface Props {
+  code: string;
+  what: string;
+  file?: string;
+}
+
+const { code, what, file } = Astro.props;
+---
+
+{file !== undefined && <p><code>{file}</code></p>}
+<CopyButton label="Copy" done="Copied" error="Select the text" errorLabel="Error" description={what}
+  ><pre class="code-block" role="group" tabindex="0" aria-label={what}><code>{shownCode(
+      code,
+    )}</code></pre></CopyButton
+>

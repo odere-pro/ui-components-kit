@@ -52,7 +52,7 @@ export const containerOf = ({ root, packageDir, env = process.env }: Place) => {
     if (run(program, args, input) !== 0) throw new Error(`visual: ${program} ${args[0]} failed`);
   };
 
-  const build = (keep: (path: string) => boolean = () => true) => {
+  const build = (keep: (path: string) => boolean) => {
     const sources = read('git', ['ls-files', '-co', '--exclude-standard', '-z'])
       .toString()
       .split('\0')
@@ -104,8 +104,6 @@ export const containerOf = ({ root, packageDir, env = process.env }: Place) => {
     build,
     create,
     start: () => run('docker', ['start', '--attach', name]),
-    copyIn: (from: string, to: string) =>
-      must('docker', ['cp', from, `${name}:/work/${folder}/${to}`]),
     copyOut: (from: string, to: string) =>
       run('docker', ['cp', `${name}:/work/${folder}/${from}`, to]),
     remove: () => {

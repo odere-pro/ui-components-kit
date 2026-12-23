@@ -1,0 +1,53 @@
+---
+import './edit-in-a-dialog.css';
+import { edit16 } from '@odere-pro/icons';
+import Button from '../../components/Button/Button.astro';
+import Card from '../../components/Card/Card.astro';
+import Dialog from '../../components/Dialog/Dialog.astro';
+import Field from '../../components/Field/Field.astro';
+import Section from '../../components/Section/Section.astro';
+import Toast from '../../components/Toast/Toast.astro';
+import Example from '../shared/Example.astro';
+import FieldMessage from '../shared/FieldMessage.astro';
+import { facts } from './data.ts';
+---
+
+<Example name="edit-in-a-dialog">
+  <Section id="stores" title="Stores">
+    <Card class="edit-in-a-dialog-card" label="Store 14" title="Södermalm">
+      <dl class="edit-in-a-dialog-facts">
+        {facts.map(({ name, label, value }) => <div>
+          <dt class="example-small">{label}</dt>
+          <dd data-fact={name}>{value}</dd>
+        </div>)}
+      </dl>
+      <Button slot="actions" label="Edit the store" data-ui-dialog-open="edit-store" hidden
+        ><Fragment set:html={edit16}
+      /></Button>
+    </Card>
+  </Section>
+  <Fragment slot="overlays">
+    <Dialog
+      id="edit-store"
+      title="Edit the store"
+      text="The web shop shows the change at once."
+      confirmLabel="Save"
+      cancelLabel="Cancel"
+    >
+      <div class="example-fields">
+        {facts.map(({ label, ...fact }) => (
+          <Field label={`${label} (required)`} required {...fact} />
+        ))}
+      </div>
+    </Dialog>
+    <Toast closeLabel="Close" />
+    <FieldMessage />
+  </Fragment>
+</Example>
+
+<script>
+  import { bindOnPages } from '../../page-binds.ts';
+  import { bindEditInADialog } from './edit-in-a-dialog.ts';
+
+  bindOnPages(() => bindEditInADialog(document));
+</script>

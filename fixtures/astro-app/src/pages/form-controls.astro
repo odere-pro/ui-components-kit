@@ -1,0 +1,101 @@
+---
+import '@odere-pro/css/theme.css';
+import Autocomplete from '@odere-pro/astro/Autocomplete.astro';
+import Button from '@odere-pro/astro/Button.astro';
+import Dialog from '@odere-pro/astro/Dialog.astro';
+import MultiSelect from '@odere-pro/astro/MultiSelect.astro';
+import Popover from '@odere-pro/astro/Popover.astro';
+import Field from '@odere-pro/astro/Field.astro';
+import Select from '@odere-pro/astro/Select.astro';
+import Slider from '@odere-pro/astro/Slider.astro';
+
+const stores = [
+  { value: 'north', label: 'North' },
+  { value: 'south', label: 'South' },
+  { value: 'east', label: 'East' },
+];
+const cities = { emptyLabel: 'No city matches.', countLabel: 'Cities: {count}' };
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>The controls of a form</title>
+  </head>
+  <body>
+    <main>
+      <h1>Report</h1>
+      <form id="report" action="/form-controls/">
+        <Select
+          id="day"
+          label="Day (required)"
+          name="day"
+          required
+          options={[
+            { value: '', label: 'Choose a day' },
+            { value: 'monday', label: 'Monday' },
+          ]}
+        />
+        <MultiSelect
+          id="stores"
+          label="Stores (required)"
+          name="store"
+          options={stores}
+          noneLabel="No store"
+          countLabel="{count} stores"
+          required
+          requiredMessage="Choose 1 store or more."
+        />
+        <Autocomplete
+          id="city"
+          label="City"
+          name="city"
+          options={['Göteborg', 'Malmö', 'Stockholm', 'Uppsala']}
+          {...cities}
+          optionsOnly
+          invalidLabel="Invalid."
+          unknownMessage="Choose a city of the list."
+        />
+        <button id="send">Send</button>
+        <button id="reset" type="reset">Start again</button>
+      </form>
+      <Field id="closed-day" label="Last day" name="last" type="date" value="2026-12-24" disabled />
+      <form id="scale" action="/form-controls/">
+        <Slider
+          id="share"
+          label="Orders to check"
+          name="share"
+          value={50}
+          step={5}
+          valueLabel="{value}% of the orders"
+        />
+        <button id="send-share">Send</button>
+        <button id="reset-share" type="reset">Start again</button>
+      </form>
+      <Button label="Open the filter" id="open" data-ui-dialog-open="filter" hidden />
+      <Popover label="Filter" id="panel">
+        <MultiSelect
+          id="inner"
+          label="Stores"
+          name="inner"
+          options={stores}
+          noneLabel="No store"
+          countLabel="{count} stores"
+        />
+      </Popover>
+    </main>
+    <Dialog id="filter" title="Filter" confirmLabel="Apply" cancelLabel="Cancel">
+      <Autocomplete id="place" label="City" name="place" options={['Malmö', 'Oslo']} {...cities} />
+    </Dialog>
+    <script>
+      const sent: string[] = [];
+      Object.assign(window, { sent });
+      for (const form of document.querySelectorAll('form'))
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          sent.push(new URLSearchParams(new FormData(form) as never).toString());
+        });
+    </script>
+  </body>
+</html>

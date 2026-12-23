@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const TEMP_REPO_TESTS = [
+  'scripts/pre-push-base.test.mjs',
   'scripts/redline-release.test.mjs',
   'scripts/redline-secrets.test.mjs',
   'scripts/redline-source.test.mjs',

@@ -1,4 +1,5 @@
 import type { StorybookConfig } from '@storybook-astro/framework';
+import { subgroups } from './groups.ts';
 
 const faultStories: Record<string, string[]> = {
   '1': ['../src/a11y-fault/AnyMode.stories.ts'],
@@ -8,10 +9,25 @@ const faultStories: Record<string, string[]> = {
 const config: StorybookConfig = {
   stories: [
     '../src/components/**/*.stories.ts',
+    '../src/compositions/**/*.stories.ts',
     '../src/guide/**/*.stories.ts',
     ...(faultStories[process.env.A11Y_FAULT ?? ''] ?? []),
   ],
   addons: ['@storybook/addon-a11y', '@storybook/addon-themes', '@storybook/addon-vitest'],
+  storySorts: [
+    {
+      method: 'alphabetical',
+      order: [
+        'Guide',
+        'Components',
+        [...subgroups.Components],
+        'Compositions',
+        [...subgroups.Compositions],
+        'Layouts',
+        ['Frame', 'DocLayout', 'Part', 'Section'],
+      ],
+    },
+  ],
   core: { disableTelemetry: true },
   framework: {
     name: '@storybook-astro/framework',

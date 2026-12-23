@@ -1,0 +1,33 @@
+---
+import KitCopy from '../../kit/KitCopy.astro';
+import KitValue from '../../kit/KitValue.astro';
+import { cssVariable } from '../../kit/tokens.ts';
+
+interface Props {
+  size: string;
+  when: string;
+  from?: string;
+  to?: string;
+  sideways?: boolean;
+}
+
+const { size, when, from, to, sideways = false } = Astro.props;
+---
+
+<div class="layout-step">
+  <div>
+    <p><KitValue size={size} named /></p>
+    <p>{when}</p>
+    <KitCopy value={cssVariable(size)} label="Copy the CSS variable" />
+  </div>
+  <div
+    class="gap-specimen"
+    data-gap={size}
+    data-from={from}
+    data-to={to}
+    data-sideways={sideways ? '' : undefined}
+  >
+    <div data-gap-part><slot /></div>
+    {from !== undefined && <div data-gap-band aria-hidden="true"><span></span></div>}
+  </div>
+</div>

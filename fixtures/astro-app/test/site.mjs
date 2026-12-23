@@ -1,10 +1,12 @@
 import { readFile } from 'node:fs/promises';
+import { availableParallelism } from 'node:os';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as playwright from 'playwright';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const ORIGIN = 'http://localhost';
+const FILES = 2;
 const TYPES = {
   '.css': 'text/css',
   '.html': 'text/html',
@@ -24,6 +26,8 @@ async function serve(route) {
     await route.fulfill({ status: 404, body: '' });
   }
 }
+
+export const pagesAtOnce = Math.max(1, Math.floor(availableParallelism() / FILES));
 
 export const browserName = process.env.FIXTURE_BROWSER || 'chromium';
 

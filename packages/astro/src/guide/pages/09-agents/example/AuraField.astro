@@ -1,0 +1,10 @@
+---
+import AgentAura from '../../../../components/AgentAura/AgentAura.astro';
+import Field from '../../../../components/Field/Field.astro';
+
+const working = true;
+---
+
+<AgentAura stateLabel="agent-2 writes a title" working={working}>
+  <Field label="Title" name="title" help="agent-2 writes a title" />
+</AgentAura>

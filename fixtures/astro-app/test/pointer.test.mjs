@@ -65,12 +65,44 @@ const looks = {
     cursor: 'text',
     edge: '--ui-color-subtle',
   }),
+  'a TextArea': same('.ui-text-area textarea:enabled:not([aria-invalid])', {
+    cursor: 'text',
+    edge: '--ui-color-subtle',
+  }),
+  'a FileField': same('.ui-file-field input:enabled:not([aria-invalid])', {
+    cursor: 'pointer',
+    edge: '--ui-color-subtle',
+  }),
+  'the button of a FileField': {
+    selector: '.ui-file-field input:enabled:not([aria-invalid])',
+    pseudo: '::file-selector-button',
+    rest: { background: FILL },
+    hover: { background: `${FILL}-hover` },
+    held: { background: `${FILL}-pressed` },
+  },
+  'the button of a disabled FileField': {
+    ...same('.ui-file-field input:disabled', { background: FILL }),
+    pseudo: '::file-selector-button',
+  },
+  'a Slider': same('.ui-slider input:enabled', { cursor: 'pointer', opacity: '1' }),
+  'a disabled Slider': same('.ui-slider input:disabled', { cursor: 'default' }),
+  'a Select': same('.ui-select select:enabled:not([aria-invalid])', {
+    cursor: 'pointer',
+    edge: '--ui-color-subtle',
+  }),
+  'a MultiSelect': same('.ui-multi-select button:enabled:not([data-invalid])', {
+    cursor: 'pointer',
+    edge: '--ui-color-subtle',
+  }),
+  'a disabled Select': same('.ui-select select:disabled', { cursor: 'default', opacity: '1' }),
   'a disabled Field': same('.ui-field input:disabled', {
     cursor: 'default',
     edge: '--ui-color-subtle',
   }),
   'a Checkbox': same('.ui-checkbox:has(:enabled)', { cursor: 'pointer', opacity: '1' }),
   'a disabled Checkbox': same('.ui-checkbox:has(:disabled)', { cursor: 'default', opacity: '0.4' }),
+  'an Option': same('.ui-option:has(:enabled)', { cursor: 'pointer', opacity: '1' }),
+  'a disabled Option': same('.ui-option:has(:disabled)', { cursor: 'default', opacity: '0.4' }),
   'a Composer': same('.ui-composer textarea', { cursor: 'text' }),
 };
 
@@ -80,38 +112,48 @@ before(async () => {
 });
 after(() => browser.close());
 
-const lookOf = (target, wanted) =>
-  target.evaluate((element, look) => {
-    const { backgroundColor, borderTopColor, color, cursor, filter, opacity, textDecorationColor } =
-      getComputedStyle(element);
-    const probe = document.createElement('i');
-    element.parentElement.append(probe);
-    const colourOf = (value) => {
-      const token = getComputedStyle(probe).getPropertyValue(value).trim();
-      if (!CSS.supports('color', token)) throw new Error(`no colour token "${value}"`);
-      probe.style.color = `var(${value})`;
-      return getComputedStyle(probe).color;
-    };
-    const actual = {
-      background: backgroundColor,
-      cursor,
-      edge: borderTopColor,
-      filter,
-      line: textDecorationColor,
-      opacity,
-      text: color,
-    };
-    const pairs = Object.entries(look).map(([key, value]) => [
-      key,
-      actual[key],
-      value.startsWith('--') ? colourOf(value) : value,
-    ]);
-    probe.remove();
-    return pairs;
-  }, wanted);
+const lookOf = (target, wanted, pseudo) =>
+  target.evaluate(
+    (element, [look, part]) => {
+      const {
+        backgroundColor,
+        borderTopColor,
+        color,
+        cursor,
+        filter,
+        opacity,
+        textDecorationColor,
+      } = getComputedStyle(element, part);
+      const probe = document.createElement('i');
+      element.parentElement.append(probe);
+      const colourOf = (value) => {
+        const token = getComputedStyle(probe).getPropertyValue(value).trim();
+        if (!CSS.supports('color', token)) throw new Error(`no colour token "${value}"`);
+        probe.style.color = `var(${value})`;
+        return getComputedStyle(probe).color;
+      };
+      const actual = {
+        background: backgroundColor,
+        cursor,
+        edge: borderTopColor,
+        filter,
+        line: textDecorationColor,
+        opacity,
+        text: color,
+      };
+      const pairs = Object.entries(look).map(([key, value]) => [
+        key,
+        actual[key],
+        value.startsWith('--') ? colourOf(value) : value,
+      ]);
+      probe.remove();
+      return pairs;
+    },
+    [wanted, pseudo],
+  );
 
-const assertLook = async (target, wanted, state) => {
-  for (const [key, actual, expected] of await lookOf(target, wanted))
+const assertLook = async (target, wanted, state, pseudo) => {
+  for (const [key, actual, expected] of await lookOf(target, wanted, pseudo))
     assert.equal(actual, expected, `${state}: ${key}`);
 };
 
@@ -124,19 +166,19 @@ for (const mode of ['light', 'dark'])
     });
     after(() => page.context().close());
 
-    for (const [name, { selector, rest, hover, held }] of Object.entries(looks))
+    for (const [name, { selector, pseudo, rest, hover, held }] of Object.entries(looks))
       test(`${name} shows rest, hover and held`, async () => {
         const target = page.locator(selector).filter({ visible: true }).first();
         await target.scrollIntoViewIfNeeded();
         await page.mouse.move(0, 0);
-        await assertLook(target, rest, 'rest');
+        await assertLook(target, rest, 'rest', pseudo);
         await target.hover();
-        await assertLook(target, hover, 'hover');
+        await assertLook(target, hover, 'hover', pseudo);
         await page.mouse.down();
-        await assertLook(target, held, 'held');
+        await assertLook(target, held, 'held', pseudo);
         await page.mouse.move(0, 0);
         await page.mouse.up();
-        await assertLook(target, rest, 'rest again');
+        await assertLook(target, rest, 'rest again', pseudo);
       });
   });
 
@@ -162,6 +204,41 @@ for (const mode of ['light', 'dark'])
     }
     await page.context().close();
   });
+
+for (const mode of ['light', 'dark'])
+  test(`a result of an open SearchDialog shows rest, hover and held, ${mode}`, async () => {
+    const page = await openPage(browser, '/plain/SearchDialog/', { reducedMotion: 'reduce' });
+    await page.evaluate((value) => (document.documentElement.dataset.mode = value), mode);
+    const root = page.locator('[data-sample="SearchDialog"]').first();
+    await root.locator(':scope > button').click();
+    const target = root.locator('[data-part="result"]').first();
+    for (const [state, act, background, text] of [
+      ['rest', () => page.mouse.move(0, 0), 'rgba(0, 0, 0, 0)', '--ui-color-muted'],
+      ['hover', () => target.hover(), FILL, '--ui-color-text'],
+      ['held', () => page.mouse.down(), `${FILL}-pressed`, '--ui-color-text'],
+    ]) {
+      await act();
+      await assertLook(target, { background }, state);
+      for (const part of ['context', 'end'])
+        await assertLook(target.locator(`[data-part="${part}"]`), { text }, `${state}, ${part}`);
+    }
+    await page.context().close();
+  });
+
+test('a finger gets taller results in the SearchDialog than a mouse, and no hints', async () => {
+  for (const [hasTouch, height] of [
+    [false, 34],
+    [true, 55],
+  ]) {
+    const page = await openPage(browser, '/plain/SearchDialog/', { hasTouch, isMobile: hasTouch });
+    const root = page.locator('[data-sample="SearchDialog"]').first();
+    await root.locator(':scope > button').click();
+    const box = await root.locator('[data-part="result"]').first().boundingBox();
+    assert.equal(Math.round(box.height), height);
+    assert.equal(await root.locator('[data-part="hints"]').isVisible(), !hasTouch);
+    await page.context().close();
+  }
+});
 
 test('a finger gets taller rows in the Toc and the PartNav than a mouse', async () => {
   const rowsWith = async (options) => {

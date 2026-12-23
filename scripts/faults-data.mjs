@@ -43,6 +43,14 @@ export const faults = [
     replace: "event.key !== 'Enter' ||",
   },
   {
+    id: 'search-gone',
+    layer: 'core',
+    fault: 'A SearchDialog that is gone from the page still takes its keys',
+    file: behaviour('search-dialog'),
+    find: 'shortcut === undefined || !root.isConnected ||',
+    replace: 'shortcut === undefined ||',
+  },
+  {
     id: 'dark-line',
     layer: 'tokens',
     fault: 'The line colour of the dark mode changes by a small step',
@@ -105,12 +113,11 @@ export const faults = [
   },
   {
     id: 'field-message',
-    layer: 'render',
-    on: 'components/Field/',
+    layer: 'core',
     fault: 'A screen reader does not read the message of an invalid Field',
-    file: component('Field'),
-    find: '[messageId, helpId]',
-    replace: '[helpId]',
+    file: 'packages/core/src/contracts/form-control.ts',
+    find: '[parts.message?.id, parts.help?.id]',
+    replace: '[parts.help?.id]',
   },
   {
     id: 'lost-focus',

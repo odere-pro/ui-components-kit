@@ -35,13 +35,21 @@ jobs:
       - run: make test gates
 
   packages:
-    name: Packages (${{ matrix.task }})
+    name: Packages (${{ matrix.task }}${{ matrix.task == 'measure' && format(' {0}', matrix.part) || '' }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         task: [lint, typecheck, test, pack-check, measure]
+        part: [1]
+        include:
+          - task: measure
+            part: 2
+          - task: measure
+            part: 3
+          - task: measure
+            part: 4
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -55,11 +63,13 @@ jobs:
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: .turbo/cache
-          key: turbo-${{ matrix.task }}-${{ runner.os }}-${{ github.sha }}
-          restore-keys: turbo-${{ matrix.task }}-${{ runner.os }}-
+          key: turbo-${{ matrix.task }}${{ matrix.part }}-${{ runner.os }}-${{ github.sha }}
+          restore-keys: turbo-${{ matrix.task }}${{ matrix.part }}-${{ runner.os }}-
       - if: matrix.task == 'test' || matrix.task == 'measure'
         run: pnpm --filter @odere-pro/astro exec playwright install --with-deps chromium
       - run: make test affected TASKS=${{ matrix.task }}
+        env:
+          SHARD: ${{ matrix.task == 'measure' && format('{0}/4', matrix.part) || '' }}
       - if: matrix.task == 'lint'
         run: make test lint
       - if: matrix.task == 'pack-check'

@@ -1,11 +1,16 @@
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
 import classicCss from '@odere-pro/tokens/classic.css?inline';
 import { keepAttributes, paintFrame, scrollAtOnce, scrollToStart } from './canvas.ts';
+import { keepPlaceLinksInStory } from './links.ts';
 import { isMode } from './modes.ts';
+import { showProblemsAsNote } from './problem-note.ts';
 import { applyTheme, isTheme, themes } from './themes.ts';
 import '@odere-pro/css/theme.css';
 
 const mode = import.meta.env.VITE_STORY_MODE;
+
+keepPlaceLinksInStory(document);
+showProblemsAsNote(document);
 
 type Context = { globals: Record<string, unknown> };
 

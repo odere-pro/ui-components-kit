@@ -25,6 +25,26 @@ function expected(name) {
     .sort();
 }
 
+function idsOf(cell) {
+  return cell
+    .split(', ')
+    .filter(Boolean)
+    .flatMap((part) => {
+      const [first, last = first] = part.split(' to ');
+      const [letter, from] = first.split('-');
+      const count = Number(last.split('-')[1]) - Number(from) + 1;
+      return Array.from({ length: count }, (_, index) => `${letter}-${Number(from) + index}`);
+    });
+}
+
+function homesIn(file, idColumn, fileOf) {
+  return readFileSync(join(ROOT, file), 'utf8')
+    .split('\n')
+    .map((line) => line.split('|').map((cell) => cell.trim()))
+    .filter((cells) => /^[A-Z]-\d+( to |, |$)/.test(cells[idColumn] || ''))
+    .flatMap((cells) => idsOf(cells[idColumn]).map((id) => [id, fileOf(cells[2])]));
+}
+
 const found = (name) =>
   checkFiles(ROOT, new Map([[`${EXAMPLES}/${name}`, 'all']]), rules)
     .map((item) => `${item.line} ${item.id}`)
@@ -41,7 +61,7 @@ test('DC-1 the rules come from docs/design: spacing, radius, type, colour and mo
   assert.ok(rules.sizes.has(110) && rules.sizes.has(13));
   assert.equal(rules.palette.get('#BD4D00'), 'light seal');
   assert.equal(rules.palette.get('#D96629'), 'dark seal');
-  assert.ok(rules.durations.has(150) && rules.durations.has(8000));
+  assert.ok(rules.durations.has(150) && rules.durations.has(5000));
   assert.ok(rules.easings.has('cubic-bezier(0.4,0,0.2,1)'));
 });
 
@@ -131,7 +151,7 @@ test('DC-12 a changed rule changes what the check allows', () => {
   const root = mkdtempSync(join(tmpdir(), 'design-rules-'));
   mkdirSync(join(root, 'docs'), { recursive: true });
   cpSync(join(ROOT, 'docs/design'), join(root, 'docs/design'), { recursive: true });
-  const path = join(root, 'docs/design/layout.md');
+  const path = join(root, 'docs/design/component-rules.md');
   writeFileSync(
     path,
     readFileSync(path, 'utf8').replace('Every border is 1 px', 'Every border is 2 px'),
@@ -229,4 +249,16 @@ test('DC-17 the clip box of visually-hidden.css may hold 1 px, and no other raw 
     lines(hidden),
     lines(other).filter((item) => !/^[23] /.test(item)),
   );
+});
+
+test('DC-18 the README and the skill name the file of each rule ID, and each ID 1 time', () => {
+  const actual = loadSections(ROOT).map((section) => [section.id, section.file]);
+  const readme = homesIn('docs/design/README.md', 4, (cell) =>
+    join('docs/design', cell.match(/\]\(([^)]+)\)/)[1]),
+  );
+  const skill = homesIn('.claude/skills/ds-design-rule/references/homes.md', 3, (cell) =>
+    cell.replaceAll('`', ''),
+  );
+  assert.deepEqual(readme.sort(), actual.sort());
+  assert.deepEqual(skill.sort(), actual.sort());
 });

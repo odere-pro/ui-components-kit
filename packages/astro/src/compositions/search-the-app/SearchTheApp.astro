@@ -1,0 +1,44 @@
+---
+import './search-the-app.css';
+import Card from '../../components/Card/Card.astro';
+import Kicker from '../../components/Kicker/Kicker.astro';
+import SearchDialog from '../../components/SearchDialog/SearchDialog.astro';
+import Section from '../../components/Section/Section.astro';
+import Toast from '../../components/Toast/Toast.astro';
+import Example from '../shared/Example.astro';
+import { filters, groups, hints, sections } from './data.ts';
+---
+
+<Example name="search-the-app">
+  <header slot="bar" class="search-the-app-bar">
+    <Kicker text="Store orders" />
+    <SearchDialog
+      label="Search the app"
+      fieldLabel="Search orders, stores and reports"
+      closeLabel="Close the search"
+      resultsLabel="Results"
+      count="Results: {shown}"
+      emptyText="Nothing matches. Try the number of an order or the name of a store."
+      controlKey="Ctrl"
+      filtersLabel="Type of result"
+      filters={filters}
+      groups={groups}
+      hints={hints}
+    />
+  </header>
+  {sections.map(({ id, title, cards }) => <Section id={id} title={title}>
+    <div class="search-the-app-cards">
+      {cards.map((card) => (
+        <Card {...card} />
+      ))}
+    </div>
+  </Section>)}
+  <Toast slot="overlays" closeLabel="Close" />
+</Example>
+
+<script>
+  import { bindOnPages } from '../../page-binds.ts';
+  import { bindSearchTheApp } from './search-the-app.ts';
+
+  bindOnPages(() => bindSearchTheApp(document));
+</script>

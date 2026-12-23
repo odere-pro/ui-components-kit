@@ -1,0 +1,22 @@
+---
+import './colour.css';
+import { looks } from '../../kit/tokens.ts';
+import { bothModes } from './both-modes.ts';
+
+interface Props {
+  colour: string;
+}
+
+const { colour } = Astro.props;
+const [first] = looks;
+if (first === undefined) throw new Error('The tokens have no look');
+---
+
+<p class="colour-modes" data-both-modes={colour}>{bothModes(colour, first)}</p>
+
+<script>
+  import { bindOnPages } from '../../../page-binds.ts';
+  import { bindBothModes } from './both-modes.ts';
+
+  bindOnPages(() => bindBothModes(document));
+</script>

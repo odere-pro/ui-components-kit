@@ -1,0 +1,18 @@
+---
+import './colour.css';
+import KitSwatch from '../../kit/KitSwatch.astro';
+import BothModes from './BothModes.astro';
+
+interface Props {
+  list: readonly { colour: string; name: string; note: string }[];
+}
+
+const { list } = Astro.props;
+---
+
+<div class="kit-swatches">
+  {list.map((entry) => <div class="colour-swatch">
+    <KitSwatch {...entry} />
+    <BothModes colour={entry.colour} />
+  </div>)}
+</div>

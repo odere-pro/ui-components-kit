@@ -1,0 +1,65 @@
+---
+import './row-menu.css';
+import { arrowUndo16, moreHorizontal16 } from '@odere-pro/icons';
+import Badge from '../../components/Badge/Badge.astro';
+import Menu from '../../components/Menu/Menu.astro';
+import Section from '../../components/Section/Section.astro';
+import Table from '../../components/Table/Table.astro';
+import Toast from '../../components/Toast/Toast.astro';
+import VisuallyHidden from '../../components/VisuallyHidden/VisuallyHidden.astro';
+import Example from '../shared/Example.astro';
+import { entries, orders, statuses } from './data.ts';
+---
+
+<Example name="row-menu">
+  <Section id="orders" title="Orders">
+    <Table
+      caption="Orders"
+      captionHidden
+      head={['Order', 'Store', 'State', 'Total', 'Actions']}
+      rows={[]}
+    >
+      <Fragment slot="rowsContent">
+        <thead>
+          <tr>
+            <th scope="col">Order</th>
+            <th scope="col" data-wide>Store</th>
+            <th scope="col">State</th>
+            <th scope="col" data-num>Total</th>
+            <th scope="col"><VisuallyHidden text="Actions" /></th>
+          </tr>
+        </thead>
+        <tbody>
+          {orders.map(({ number, store, status, total }) => <tr
+            data-order={number}
+            data-status={status}
+          >
+            <th scope="row">{number}</th>
+            <td data-wide>{store}</td>
+            <td>
+              {statuses.map(({ value, label, tone }) => (
+                <Badge label={label} tone={tone} data-value={value} hidden={value !== status} />
+              ))}
+            </td>
+            <td data-num>{total}</td>
+            <td data-row-menu="actions">
+              <Menu label={`Actions of order ${number}`} items={entries} iconAlone>
+                <Fragment slot="icon" set:html={moreHorizontal16} />
+              </Menu>
+            </td>
+          </tr>)}
+        </tbody>
+      </Fragment>
+    </Table>
+  </Section>
+  <Toast slot="overlays" closeLabel="Close"
+    ><Fragment slot="buttonIcon" set:html={arrowUndo16}
+  /></Toast>
+</Example>
+
+<script>
+  import { bindOnPages } from '../../page-binds.ts';
+  import { bindRowMenu } from './row-menu.ts';
+
+  bindOnPages(() => bindRowMenu(document));
+</script>

@@ -1,0 +1,52 @@
+---
+import '../page.css';
+import Badge from '../../../components/Badge/Badge.astro';
+import Button from '../../../components/Button/Button.astro';
+import Card from '../../../components/Card/Card.astro';
+import Dialog from '../../../components/Dialog/Dialog.astro';
+import Field from '../../../components/Field/Field.astro';
+import Menu from '../../../components/Menu/Menu.astro';
+import Table from '../../../components/Table/Table.astro';
+import KitInspect from '../KitInspect.astro';
+
+const head = ['Run', 'State', 'Time'];
+const rows = [['Weekly report', 'Done', '0:42']];
+const items = [
+  { value: 'rename', label: 'Rename', icon: 'edit' },
+  { value: 'delete', label: 'Delete', icon: 'delete' },
+];
+---
+
+<div class="kit-parts">
+  <KitInspect label="Button">
+    <div class="kit-row">
+      <Button label="Save" seal /><Button label="Cancel" />
+      <Button label="All" variant="chip" pressed />
+      <Button label="Errors" variant="chip" pressed={false} />
+    </div>
+  </KitInspect>
+  <KitInspect label="Large button"><Button label="Start a run" large /></KitInspect>
+  <KitInspect label="Badge"><Badge label="Done" tone="pass" /></KitInspect>
+  <KitInspect label="Field">
+    <Field label="Report name" name="report" value="Weekly" help="Your team sees this name." />
+    <Field label="Folder" name="folder" />
+  </KitInspect>
+  <KitInspect label="Card">
+    <Card label="Report" title="Weekly report" text="Ready for 14 stores." level={2}>
+      <Fragment slot="actions"><Button label="Open" /><Button label="Share" /></Fragment>
+    </Card>
+  </KitInspect>
+  <KitInspect label="Table"><Table caption="Runs of today" head={head} rows={rows} /></KitInspect>
+  <KitInspect label="Dialog">
+    <Dialog
+      id="kit-look-dialog"
+      title="Delete the report?"
+      text="You cannot undo this."
+      confirmLabel="Delete"
+      cancelLabel="Cancel"
+      destructive
+      open
+    />
+  </KitInspect>
+  <KitInspect label="Menu"><Menu label="More" items={items} /></KitInspect>
+</div>

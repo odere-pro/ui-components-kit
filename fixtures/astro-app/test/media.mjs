@@ -6,7 +6,10 @@ export const settings = {
 
 export const openLayers = (page) =>
   page.evaluate(() => {
-    document.querySelector('.ui-menu > [role="menu"]').showPopover();
+    for (const selector of ['.ui-menu', '.ui-popover', '.ui-tooltip'])
+      document.querySelector(`${selector} > [popover]`).showPopover();
+    document.querySelector('.ui-multi-select [popover]').showPopover();
+    document.querySelector('.ui-autocomplete input').click();
     document.querySelector('.ui-dialog').showModal();
   });
 
@@ -90,12 +93,15 @@ export const addMediaTools = (page) =>
     };
     const check = ([selector, property, wanted, state]) => {
       const value = wanted.replace(/\b(?:Canvas|Highlight|GrayText|LinkText)\w*/g, systemColour);
-      const elements = [...document.querySelectorAll(selector)];
+      const [element, pseudo] = selector.split('::');
+      const elements = [...document.querySelectorAll(element)];
       const found = elements.map((element) => {
         if (state === 'focus') element.focus();
-        for (const move of element.getAnimations())
+        for (const move of element.getAnimations({ subtree: true }))
           if (move instanceof CSSTransition) move.finish();
-        return getComputedStyle(element).getPropertyValue(property).trim();
+        return getComputedStyle(element, pseudo && `::${pseudo}`)
+          .getPropertyValue(property)
+          .trim();
       });
       if (found.length === 0) return [`${selector}: no element`];
       const wrong = found.find((actual) => actual !== value);

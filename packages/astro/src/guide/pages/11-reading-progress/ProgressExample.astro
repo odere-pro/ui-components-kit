@@ -1,0 +1,29 @@
+---
+import './progress.css';
+import Link from '../../../components/Link/Link.astro';
+import { exampleId } from './progress-data.ts';
+
+interface Props {
+  title: string;
+  phone?: boolean;
+}
+
+const { title, phone = false } = Astro.props;
+---
+
+<div class="progress-example" data-progress-example data-phone={phone ? '' : undefined}>
+  <iframe title={title} loading="lazy"></iframe>
+  {!phone && (
+    <Link
+      href={`iframe.html?id=${exampleId}&viewMode=story`}
+      label="Open the example alone, with the full width"
+    />
+  )}
+</div>
+
+<script>
+  import { bindOnPages } from '../../../page-binds.ts';
+  import { bindProgressPage } from './progress.ts';
+
+  bindOnPages(() => bindProgressPage(document));
+</script>

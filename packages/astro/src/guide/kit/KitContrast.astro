@@ -1,0 +1,40 @@
+---
+import './contrast.css';
+import Badge from '../../components/Badge/Badge.astro';
+import { needOf, type Use } from './contrast.ts';
+import { cssVariable, pathOf } from './tokens.ts';
+
+interface Props {
+  text: string;
+  ground: string;
+  pair: string;
+  use?: Use;
+}
+
+const { text, ground, pair, use = 'text' } = Astro.props;
+const style = `--kit-front: ${cssVariable(text)}; --kit-behind: ${cssVariable(ground)}`;
+---
+
+<div class="kit-contrast" data-kit-contrast={text} data-ground={ground} data-use={use}>
+  <div class="kit-contrast-sample" style={style} data-use={use} aria-hidden="true">
+    <div>{use === 'mark' ? <><span></span><span></span></> : <span>Read me</span>}</div>
+  </div>
+  <div class="kit-contrast-pair">
+    <strong>{pair}</strong>
+    <code data-kit-codes></code>
+    <code>{pathOf(text)} on {pathOf(ground)}</code>
+  </div>
+  <p class="kit-contrast-ratio" data-kit-ratio></p>
+  <div class="kit-contrast-verdict">
+    <span data-kit-result="pass" hidden><Badge label="Pass" tone="pass" /></span>
+    <span data-kit-result="fail" hidden><Badge label="Fail" tone="fail" /></span>
+    <span>{needOf(use)}</span>
+  </div>
+</div>
+
+<script>
+  import { bindOnPages } from '../../page-binds.ts';
+  import { bindKit } from './bind.ts';
+
+  bindOnPages(() => bindKit(document));
+</script>
