@@ -36,3 +36,6 @@ __pycache__/
 .pytest_cache/
 out/
 mutants/
+
+# Worktrees of Claude Code sessions
+.claude/worktrees/
