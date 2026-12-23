@@ -7,17 +7,24 @@ import { addStateTools, eachControl, ringOf, tabThrough } from './states.mjs';
 const RING = 1.2;
 const CONTRAST = 3;
 
+const TESTS = 4;
+
 let browser;
+const pages = [];
 before(async () => {
   browser = await openBrowser();
+  while (pages.length < TESTS)
+    pages.push(
+      await openPage(browser, '/media/', {
+        reducedMotion: 'reduce',
+        viewport: { width: 1280, height: 1000 },
+      }),
+    );
 });
 after(() => browser.close());
 
 const withPage = async (mode, run) => {
-  const page = await openPage(browser, '/media/', {
-    reducedMotion: 'reduce',
-    viewport: { width: 1280, height: 1000 },
-  });
+  const page = pages.pop();
   try {
     await page.evaluate((value) => (document.documentElement.dataset.mode = value), mode);
     await addStateTools(page);

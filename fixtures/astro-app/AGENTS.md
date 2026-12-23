@@ -77,6 +77,7 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 | `test/site.mjs` | The browser, the route to `dist` and the page changes |
 
 - `test/scripts.test.mjs` opens only as many pages at a time as the machine has cores. With each page open at the same time, a page waits for the others and passes the limit of 3000 ms. Do not make the limit longer and do not retry a test.
+- `test/states.test.mjs` opens its 4 copies of `/media/` one after the other, before its tests start. It is the largest page, and 4 copies that open at the same time pass the limit of 3000 ms in WebKit on a CI machine.
 - A story sends simulated events, and they do not turn on `:hover` or `:active`. Only a Playwright pointer does, so a test of these states goes to `test/pointer.test.mjs`.
 - A fault between 2 components does not show in the tests of 1 component. A test of a composition goes to a page in `src/pages/pattern/` and to `test/patterns.test.mjs`.
 - CI and the nightly run set `FIXTURE_BROWSERS=chromium,webkit`. `make check` on a machine uses only Chromium, so nobody must download WebKit for a commit.
