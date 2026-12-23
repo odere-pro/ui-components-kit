@@ -1,0 +1,32 @@
+---
+import TaskCard from '@odere-pro/astro/TaskCard.astro';
+---
+
+<h2>Tasks</h2>
+<TaskCard
+  data-task="open-orders"
+  title="Count only the open orders"
+  state="waiting-for-input"
+  stateLabel="Waiting for input"
+  age="4 min"
+  branch="open-orders"
+  added={16}
+  removed={1}
+  filesChanged={2}
+  openLabel="Open the review"
+  texts={{
+    age: 'Age',
+    branch: 'Branch',
+    diffSize: 'Diff size',
+    added: 'Added',
+    removed: 'Removed',
+    filesChanged: 'in {count} files',
+  }}
+/>
+
+<script>
+  document.addEventListener('review', (event) => {
+    const { task } = (event.target as HTMLElement).dataset;
+    console.log(`Open the ReviewPanel of ${task} here`);
+  });
+</script>

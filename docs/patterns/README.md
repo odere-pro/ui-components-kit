@@ -14,6 +14,8 @@ Bottom line: a pattern shows how to join components and layouts for one task of 
 |---|---|---|
 | [filter-a-table.md](filter-a-table.md) | Let the user show the rows of one value of a large table | FilterBar, DataTable, Badge |
 | [document-page.md](document-page.md) | Build a document, a guide or a settings page | DocLayout, Frame, Part, Section, Kicker, PartNav, Toc |
+| [app-screen.md](app-screen.md) | Build a screen of an app: navigation, title, figures and rows | Frame, AppNav, PageTitle, StatTiles, FilterBar, DataTable, EmptyState, ErrorNote |
+| [agent-chat.md](agent-chat.md) | Let a person write to an agent, see it work and decide on 1 change | ChatBubble, ProvenanceBadge, WorkSummary, ProgressLog, Composer, ChangePreview |
 | [agent-task-view.md](agent-task-view.md) | Let a person see the tasks of an agent and review each change once | TaskCard, AgentState, ReviewPanel, InlineDiff, ProgressLog, WorkSummary |
 
 ## Rules for a pattern
@@ -23,4 +25,5 @@ Bottom line: a pattern shows how to join components and layouts for one task of 
 - The pattern has exactly one heading `## Do` and one heading `## Don't`.
 - A choice that no rule gives is an open question of a spec. The pattern points to it and makes no choice.
 - A pattern that joins components on a page names its test. [Test a component](../guides/test-a-component.md) tells where it goes.
+- Each pattern has a page in `packages/astro/examples/patterns/` with the same file name. The build of the Astro package puts the text and the page in the facts for agents ([ADR 0024](../adr/0024-component-facts-in-the-packages.md)).
 - The pattern never names the import source.

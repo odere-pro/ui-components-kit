@@ -1,0 +1,36 @@
+---
+description: "A box that turns one option of a form on or off, or picks many options of a group."
+tags: [advice, component]
+timestamp: 2026-12-23T12:30:00Z
+---
+
+# Checkbox
+
+## Use it when
+
+- The user turns on an option in a form, and the form sends it later.
+- The user picks more than one option of a group.
+
+## Use something else when
+
+- The change acts at once, with no form: use a Button with `pressed`.
+- The user picks one option of a list: use a Field with `options`.
+- The user filters the rows of a table: use a FilterBar.
+
+## Needs
+
+- A `fieldset` with a `legend` around the boxes of one group.
+- A control that sends the form. A Button does not send it, so call `form.requestSubmit()`.
+
+## Accessibility
+
+- The full row is the target: a click on the label turns the box on or off.
+- Space turns the box on or off.
+- The `legend` names the group for a screen reader.
+
+## Mistakes
+
+- A group with one `name` and no `value`. The form sends "on" for each box, so you cannot tell which one.
+- A form handler that waits for a value of an empty box. The browser sends nothing for it.
+- `required` with no word about it in `label`. The Checkbox shows no mark. Write "(required)" in the label.
+- An `id` or a `data-*` attribute for the input. It goes to the `label` element around it.

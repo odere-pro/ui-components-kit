@@ -9,6 +9,7 @@
     "fluent-icons",
     "tree-shakeable"
   ],
+  "license": "MIT",
   "homepage": "https://github.com/odere-pro/design-library/tree/main/packages/icons#readme",
   "bugs": {
     "url": "https://github.com/odere-pro/design-library/issues"

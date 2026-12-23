@@ -10,7 +10,7 @@ Give the Astro components. A page imports `@odere-pro/css/theme.css` once, then 
 
 | Command | What it does |
 |---|---|
-| `pnpm --filter @odere-pro/astro run build` | Builds `dist` (the package entry) with `tsc` from `tsconfig.build.json` |
+| `pnpm --filter @odere-pro/astro run build` | Builds `dist` (the package entry) with `tsc` from `tsconfig.build.json`, then writes `dist/facts` with `facts/build.ts` |
 | `pnpm --filter @odere-pro/astro run typecheck` | Checks the types of `src`, `.storybook`, `visual`, `measure` and `vitest.config.ts`: `tsc` for the TypeScript files, `astro check` for the `.astro` files |
 | `pnpm --filter @odere-pro/astro run lint` | Runs ESLint on `src`, `.storybook`, `visual` and `measure`, also on the `.astro` files |
 | `pnpm --filter @odere-pro/astro run test` | Runs the render tests, then the story tests in Chromium in the light and the dark mode with the axe check |
@@ -79,11 +79,14 @@ The story projects wait for a warm-up render, so that the first story of a file 
 | `src/test/MarkdownFile.astro`, `src/test/markdown/` | The stories `Components/Markdown/Files`: 3 sample files, the table of what the parser found (`found.ts`) and the page. The link check reads the samples too |
 | `src/test/swatches.ts` | The story checks of the swatch: its size, its edge, the line height, the copied text and the wrap |
 | `src/test/component-scripts.ts` | Stops the binds of the component scripts in a story |
+| `turbo.json` | The inputs outside the package that the facts read. A change of one runs the build and the tests again |
 | `tsconfig.json` | The type check of each source file. No output |
 | `tsconfig.build.json` | The build of `src/index.ts` to `dist` |
 | `vitest.config.ts` | The 3 test projects. Each story project adds the render server warm-up |
 | `src/test/renderServerReady.ts`, `src/test/RenderServerWarmUp.astro` | The render server warm-up and the component that imports each component |
 | `.storybook/` | `main.ts` (stories, add-ons, the Astro framework; telemetry is off), `preview.ts`, `canvas.ts`, `modes.ts`, `themes.ts` and `storybook.lock` (Storybook writes it) |
+| `facts/` | The generator of the facts for agents. [facts/AGENTS.md](facts/AGENTS.md) tells how |
+| `examples/<Name>.astro`, `examples/patterns/` | 1 example for each component and 1 page for each file of `docs/patterns/`. The facts show them, a render test draws them, and the fixture app opens each one in a browser |
 | `measure/` | The measures of each story of the static Storybook |
 | `visual/` | The visual regression test and its baseline images |
 | `src/guide/` | The pages of the design guide, made from the components of the package, and the list of its specimens. The package does not ship it. [src/guide/AGENTS.md](src/guide/AGENTS.md) tells how |

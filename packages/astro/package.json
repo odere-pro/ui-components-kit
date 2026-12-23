@@ -10,6 +10,7 @@
     "ui",
     "components"
   ],
+  "license": "MIT",
   "homepage": "https://github.com/odere-pro/design-library/tree/main/packages/astro#readme",
   "bugs": {
     "url": "https://github.com/odere-pro/design-library/issues"
@@ -45,13 +46,13 @@
     "provenance": true
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node facts/build.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit && ASTRO_TELEMETRY_DISABLED=1 astro check --minimumFailingSeverity warning",
     "test": "vitest run",
     "visual": "node visual/run.ts compare",
     "visual:update": "node visual/run.ts update",
     "measure": "vitest run --config measure/vitest.config.ts",
-    "lint": "eslint src .storybook visual measure",
+    "lint": "eslint src facts examples .storybook visual measure",
     "storybook": "storybook dev --port 6006",
     "build-storybook": "storybook build --output-dir storybook-static",
     "pack-check": "publint --strict && attw --pack . --profile esm-only"

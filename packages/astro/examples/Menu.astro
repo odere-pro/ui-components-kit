@@ -1,0 +1,24 @@
+---
+import { moreHorizontal16 } from '@odere-pro/icons';
+import Menu from '@odere-pro/astro/Menu.astro';
+---
+
+<Menu
+  id="run-actions"
+  label="More actions of the run"
+  iconAlone
+  items={[
+    { value: 'copy', label: 'Copy the link', icon: 'link' },
+    { value: 'pin', label: 'Pin the run', icon: 'pin' },
+    { value: 'delete', label: 'Delete the run', icon: 'delete' },
+  ]}
+>
+  <Fragment slot="icon" set:html={moreHorizontal16} />
+</Menu>
+
+<script>
+  document.getElementById('run-actions')?.addEventListener('choose', (event) => {
+    const { value } = (event as CustomEvent<{ value: string }>).detail;
+    console.log(`Do the action "${value}" here`);
+  });
+</script>

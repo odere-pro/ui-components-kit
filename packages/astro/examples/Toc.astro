@@ -1,0 +1,25 @@
+---
+import DocLayout from '@odere-pro/astro/DocLayout.astro';
+import Part from '@odere-pro/astro/Part.astro';
+import Section from '@odere-pro/astro/Section.astro';
+import Toc from '@odere-pro/astro/Toc.astro';
+
+const sections = [
+  { id: 'install', label: 'Install', text: 'Install the tool.' },
+  { id: 'first-report', label: 'First report', text: 'Run the report of today.' },
+];
+---
+
+<DocLayout title="The report guide" leftLabel="Guide" rightLabel="Sections">
+  <Toc
+    slot="right"
+    part="1"
+    label="On this page"
+    items={sections.map(({ id, label }) => ({ id, label }))}
+  />
+  <Part id="start" number="1" kicker="Part 1" title="Start" level={2}>
+    {sections.map(({ id, label, text }) => <Section id={id} title={label} level={3}>
+      <p>{text}</p>
+    </Section>)}
+  </Part>
+</DocLayout>

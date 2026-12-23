@@ -1,0 +1,30 @@
+---
+description: "A row of 2 to 6 main numbers, each with a name and a short text that explains it."
+tags: [advice, component]
+timestamp: 2026-12-23T12:30:00Z
+---
+
+# StatTiles
+
+## Use it when
+
+- The user reads the main numbers of a screen first, such as orders, returns and errors.
+- A number needs its context. Write the value before and the goal in `base`.
+
+## Use something else when
+
+- There are many numbers or rows: use a Table or a DataTable.
+- The reader compares amounts: use a BarChart.
+- The number changes over time and the direction matters: use a LineChart.
+
+## Accessibility
+
+- A screen reader reads the name of each tile, then the value, the `detail` and the `base`.
+- `value` is a text, so write the unit in it: "92%" or "1.2 s".
+- The tiles have no colour for good or bad. Say it in words in `detail` or `base`.
+
+## Mistakes
+
+- A number that is not formatted. The component shows the text as you give it, so write "2,140" and not "2140".
+- An empty `detail` or `base`. The build stops. Leave the field out.
+- An empty `tiles` list. Nothing shows. Use an EmptyState to tell the user why.

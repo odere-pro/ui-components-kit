@@ -1,0 +1,36 @@
+---
+import ChangePreview from '@odere-pro/astro/ChangePreview.astro';
+---
+
+<ChangePreview
+  id="open-orders"
+  agentLine={{
+    label: 'Agent',
+    stateLabels: { 'waiting-for-input': 'Waiting for input', done: 'Done' },
+    time: '12.4 s',
+  }}
+  title="Count only the open orders"
+  file="src/report.ts"
+  lines={[
+    { change: 'same', text: 'export function total(orders) {' },
+    { change: 'removed', text: '  return orders.length;' },
+    { change: 'added', text: '  return orders.filter(isOpen).length;' },
+    { change: 'same', text: '}' },
+  ]}
+  applyLabel="Apply"
+  discardLabel="Discard"
+  acceptedText="Applied"
+  rejectedText="Discarded"
+  removedText="Removed"
+  addedText="Added"
+/>
+
+<script>
+  const preview = document.getElementById('open-orders');
+  preview?.addEventListener('apply', () => {
+    console.log('Write the change to the file here');
+  });
+  preview?.addEventListener('discard', () => {
+    console.log('Tell the agent to drop the change here');
+  });
+</script>

@@ -1,0 +1,38 @@
+---
+import InlineDiff from '@odere-pro/astro/InlineDiff.astro';
+
+const buttons = { accept: 'Accept', reject: 'Reject', acceptAll: 'Accept all', undo: 'Undo' };
+const words = { accepted: 'Accepted', rejected: 'Rejected', removed: 'Removed', added: 'Added' };
+const messages = { allAccepted: 'All changes accepted', undone: 'Undone' };
+const count = '{reviewed} of {total} parts reviewed';
+---
+
+<InlineDiff
+  id="report-diff"
+  file="src/report.ts"
+  hunks={[
+    { id: 'h1', lines: [{ change: 'added', text: "import { isOpen } from './orders';" }] },
+    {
+      id: 'h2',
+      lines: [
+        { change: 'removed', text: '  return orders.length;' },
+        { change: 'added', text: '  return orders.filter(isOpen).length;' },
+      ],
+    },
+  ]}
+  texts={{ ...buttons, ...words, ...messages, count }}
+/>
+
+<script>
+  const diff = document.getElementById('report-diff');
+
+  for (const name of ['accept', 'reject', 'undo'])
+    diff?.addEventListener(name, (event) => {
+      const { id } = (event as CustomEvent<{ id: string }>).detail;
+      console.log(`Save "${name}" for the part ${id} here`);
+    });
+
+  diff?.addEventListener('acceptAll', () => {
+    console.log('Accept each part that waits here');
+  });
+</script>

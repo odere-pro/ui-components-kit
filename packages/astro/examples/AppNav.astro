@@ -1,0 +1,16 @@
+---
+import AppNav from '@odere-pro/astro/AppNav.astro';
+import Frame from '@odere-pro/astro/Frame.astro';
+
+const pages = [
+  { label: 'Orders', href: '/orders/', icon: 'folder', current: true },
+  { label: 'Reports', href: '/reports/', icon: 'document' },
+  { label: 'Settings', href: '/settings/', icon: 'settings' },
+];
+---
+
+<Frame leftLabel="Pages" skipLabel="Skip to the content">
+  <AppNav slot="left" label="Pages" appName="Store desk" menuLabel="List of pages" items={pages} />
+  <h1>Orders</h1>
+  <p>The orders of today.</p>
+</Frame>

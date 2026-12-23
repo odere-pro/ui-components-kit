@@ -1,0 +1,25 @@
+---
+import Button from '@odere-pro/astro/Button.astro';
+import Checkbox from '@odere-pro/astro/Checkbox.astro';
+---
+
+<form id="report-form">
+  <fieldset>
+    <legend>Stores in the report</legend>
+    <Checkbox label="Store 1" name="store" value="store-1" checked />
+    <Checkbox label="Store 2" name="store" value="store-2" />
+  </fieldset>
+  <Checkbox label="Send the report each week" name="weekly" value="yes" />
+  <Button id="save-report" label="Save the report" seal />
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#report-form');
+  if (form) {
+    document.getElementById('save-report')?.addEventListener('click', () => form.requestSubmit());
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      console.log('Send to the server here', new FormData(form).getAll('store'));
+    });
+  }
+</script>

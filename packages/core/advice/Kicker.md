@@ -1,0 +1,32 @@
+---
+description: "A very short label above a heading that tells where the part sits, such as its number or its group."
+tags: [advice, component]
+timestamp: 2026-12-23T12:30:00Z
+---
+
+# Kicker
+
+## Use it when
+
+- You build a heading block of your own, and the reader needs its place or its group first.
+
+## Use something else when
+
+- The heading is the title of a Part or a DocLayout: use its prop `kicker`. A Card has the prop `label`.
+- The text tells the point of the part: use a Lead, under the heading.
+- The word is a result, such as "Pass": use a Badge.
+
+## Needs
+
+- A heading directly after it. The Kicker has no outer space, so the page sets the gap.
+
+## Accessibility
+
+- The Kicker is a paragraph, not a heading. A screen reader reads it before the heading.
+- Write the text in sentence case. The style shows it in capitals.
+
+## Mistakes
+
+- A text in capitals, such as "PART 1". Some screen readers then read each letter.
+- A Kicker in place of a heading. The user cannot find the part in the list of headings.
+- The same words in the Kicker and in the heading.

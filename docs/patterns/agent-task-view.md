@@ -48,16 +48,7 @@ The page `fixtures/astro-app/src/pages/pattern/agent-tasks.astro` is this patter
 
 - Don't ask the user again after an accepted change. The ReviewPanel opens no `dialog`.
 - Don't make the whole TaskCard a control. Only its quiet button (K-1) takes the focus.
-- Don't add a seal button of the page to the view. A view has one seal button, for its most important action (A-5, C-3, K-1). Each InlineDiff has its own seal button until ReviewPanel Q-1 and InlineDiff Q-5 are answered.
+- Don't add a seal button of the page to the view. A view has one seal button, for its most important action (A-5, C-3, K-1). Each InlineDiff has its own, so show one file at a time.
 - Don't write fixed text in a part. Each text comes from a prop or a slot.
 - Don't use another name for a state, such as the words in the `do_not_use` column of the vocabulary.
-- Don't put a wash on a card until the owner answers Q-1 of the TaskCard spec.
-
-## Open choices
-
-The specs list the questions for the owner. This pattern waits on them and makes no choice.
-
-- Where the wash of a state sits on a TaskCard: Q-1 in the TaskCard spec.
-- The type roles and the colour of the facts of a TaskCard: Q-2 and Q-4 in the same spec.
-- The number of seal buttons in a ReviewPanel with more than one InlineDiff: Q-1 in the ReviewPanel spec and Q-5 in the InlineDiff spec.
-- The open Q rows in the AgentState, ReviewPanel and InlineDiff specs.
+- Don't put a wash on a card. The AgentState in it has the wash of the state (A-2).
