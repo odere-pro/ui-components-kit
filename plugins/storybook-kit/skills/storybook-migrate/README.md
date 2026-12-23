@@ -14,9 +14,11 @@ A command finds the text that the new version removed. The model runs the upgrad
 
 ## Commands
 
+Run them from the plugin folder. They show an example project.
+
 ```bash
-uv run python -m devkit_storybook.facts --root tests/fixtures/react-faults
-uv run python -m devkit_storybook.audit --root tests/fixtures/react-faults
+PYTHONPATH=src python3 -m devkit_storybook.facts --root tests/fixtures/react-faults
+PYTHONPATH=src python3 -m devkit_storybook.audit --root tests/fixtures/react-faults
 ```
 
 ## Code
@@ -42,7 +44,7 @@ uv run python -m devkit_storybook.audit --root tests/fixtures/react-faults
 ## Limits
 
 - Do not write facts about Storybook from memory. A model knows the versions before 11 best, and 11 removed many of their options.
-- A hook of an agent team can deny `npx`. Then run the same command as `<task commands> run '<command>'`, with the task commands of the prompt.
+- If a hook or a permission rule denies `npx`, do not look for a way around it. Do what its message says, and name each check that did not run.
 - Never skip a major version.
 - Do not edit `.storybook/storybook.lock` by hand.
 - Do not run `git clean -fd` before the owner sees the list of `git clean -nd`.

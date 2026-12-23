@@ -14,8 +14,10 @@ The model finds which kinds of test the Storybook has. It adds the missing kind 
 
 ## Commands
 
+Run them from the plugin folder. They show an example project.
+
 ```bash
-uv run python -m devkit_storybook.facts --root tests/fixtures/react-faults
+PYTHONPATH=src python3 -m devkit_storybook.facts --root tests/fixtures/react-faults
 ```
 
 ## Code
@@ -39,7 +41,7 @@ uv run python -m devkit_storybook.facts --root tests/fixtures/react-faults
 ## Limits
 
 - Do not write facts about Storybook from memory. A model knows the versions before 11 best, and 11 removed many of their options.
-- A hook of an agent team can deny `npx`. Then run the same command as `<task commands> run '<command>'`, with the task commands of the prompt.
+- If a hook or a permission rule denies `npx`, do not look for a way around it. Do what its message says, and name each check that did not run.
 - Do not lower the accessibility level and do not skip a story to get a green result.
 - Do not accept a new snapshot image that nobody looked at.
 - Ask before you add a paid service.

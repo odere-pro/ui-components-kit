@@ -19,7 +19,7 @@ META_OBJECT = re.compile(r"\bexport\s+default\s*\{|\bdefineMeta\(\s*\{|\.meta\(\
 PLAY = re.compile(r"(?<![.\w])play\s*[:=(,}]|\b[A-Z]\w*\.(?:play\b|test\()")
 
 
-def _meta_start(src: Source) -> int | None:
+def meta_start(src: Source) -> int | None:
     named = DEFAULT_NAME.search(src.mask)
     if named:
         opener = re.compile(rf"\b(?:const|let|var)\s+{re.escape(named.group(1))}\b[^={{;]*=\s*\{{")
@@ -31,7 +31,7 @@ def _meta_start(src: Source) -> int | None:
 
 
 def title_bars(src: Source) -> list[int]:
-    start = _meta_start(src)
+    start = meta_start(src)
     span = fields(src, start).get("title") if start is not None else None
     found = QUOTED.search(src.code, *span) if span else None
     return [found.start()] if found and "|" in found.group(2) else []

@@ -14,8 +14,10 @@ The model picks the smallest extension point, writes it with the public API of t
 
 ## Commands
 
+Run them from the plugin folder. They show an example project.
+
 ```bash
-uv run python -m devkit_storybook.facts --root tests/fixtures/react-faults
+PYTHONPATH=src python3 -m devkit_storybook.facts --root tests/fixtures/react-faults
 ```
 
 ## Code
@@ -39,6 +41,6 @@ uv run python -m devkit_storybook.facts --root tests/fixtures/react-faults
 ## Limits
 
 - Do not write facts about Storybook from memory. A model knows the versions before 11 best, and 11 removed many of their options.
-- A hook of an agent team can deny `npx`. Then run the same command as `<task commands> run '<command>'`, with the task commands of the prompt.
+- If a hook or a permission rule denies `npx`, do not look for a way around it. Do what its message says, and name each check that did not run.
 - An import from `storybook/internal` can change in each version. Keep it in one file.
 - Do not make a package for a need of one project.

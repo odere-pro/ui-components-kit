@@ -1,7 +1,7 @@
 ---
 name: storybook-debug
 description: "Find the cause of a Storybook fault from its symptom and correct it. Use when a canvas is blank, a story does not render, the Storybook dev server or build fails, a story test fails or is flaky, addons or versions conflict, styles are missing or wrong in Storybook, or the static build differs from dev."
-allowed-tools: Read, Glob, Grep, Edit, Write, Bash(uv run python -m devkit_storybook.facts*), Bash(PYTHONPATH=* python3 -m devkit_storybook.facts*)
+allowed-tools: Read, Glob, Grep, Edit, Write, Bash(PYTHONPATH=* python3 -m devkit_storybook.facts*)
 ---
 
 # storybook-debug
@@ -23,7 +23,7 @@ Start from the symptom, find the layer that broke, prove the cause, and only the
 
 ## Commands
 
-- Run `uv run python -m devkit_storybook.facts`. Without `uv`, run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m devkit_storybook.facts`.
+- Run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m devkit_storybook.facts`.
 - Add the path of the project when it is not the current folder, such as `--root packages/ui`.
 
 ## References and examples
@@ -36,6 +36,6 @@ Start from the symptom, find the layer that broke, prove the cause, and only the
 
 - Do not write facts about Storybook from memory. A model knows the versions before 11 best, and 11 removed many of their options.
 - The skill allows only its Python commands without a question. `npx`, `npm` and the build need the permission of the user.
-- A hook of an agent team can deny `npx`. Then run the same command as `<task commands> run '<command>'`, with the task commands of the prompt.
+- If a hook or a permission rule denies `npx`, do not look for a way around it. Do what its message says, and name each check that did not run.
 - `storybook doctor` checks packages. It says that all is good when a story or the preview file is broken.
 - If you cannot run the project, say which cause is likely and which check proves it. Do not call it proved.

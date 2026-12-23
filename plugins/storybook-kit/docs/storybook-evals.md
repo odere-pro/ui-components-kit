@@ -65,7 +65,16 @@ One `worker` and one `developer` got a task that named no skill. Each one starte
 
 ## Run them again
 
+A run costs money, so ask the owner first. Run the commands in the root of the repo `ui-component-library`. `DEVKIT` is the path of a clone of `odere-pro/agentic-dev-kit`. `MAX_USD` sets the limit of one command, and the default is 5.
+
 ```bash
-copy=$(uv run python -m devkit_lints.eval_copy plugins/storybook-kit out/eval-plugins/storybook-kit)
-claude plugin eval "$copy" --runs 1 --scaffold --trust-plugin --no-publish --allow-tools Bash Edit Write --max-cost-usd 5
+make eval-plugin PLUGIN=storybook-kit TAG=trigger DEVKIT=<path>
+make eval-plugin PLUGIN=storybook-kit TAG=no-trigger DEVKIT=<path>
+make eval-plugin PLUGIN=storybook-kit TAG=behaviour SCAFFOLD=1 DEVKIT=<path>
 ```
+
+`make eval-plugin` runs the plugin with its skills only. The comparison above also has a run without them, with the option `--ablation with-without` of `claude plugin eval`.
+
+## Cases that did not run
+
+The results above come from the plugin in the marketplace `agentic-dev-kit`, before it moved here. The 3 cases of `storybook-design` came on 2026-12-23, and no model ran them yet.

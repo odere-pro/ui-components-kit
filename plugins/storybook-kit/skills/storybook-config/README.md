@@ -14,9 +14,11 @@ The model reads the facts of the project first, then the instructions that the i
 
 ## Commands
 
+Run them from the plugin folder. They show an example project.
+
 ```bash
-uv run python -m devkit_storybook.facts --root tests/fixtures/react-faults
-uv run python -m devkit_storybook.audit --root tests/fixtures/react-faults
+PYTHONPATH=src python3 -m devkit_storybook.facts --root tests/fixtures/react-faults
+PYTHONPATH=src python3 -m devkit_storybook.audit --root tests/fixtures/react-faults
 ```
 
 ## Code
@@ -42,6 +44,7 @@ uv run python -m devkit_storybook.audit --root tests/fixtures/react-faults
 ## Limits
 
 - Do not write facts about Storybook from memory. A model knows the versions before 11 best, and 11 removed many of their options.
-- A hook of an agent team can deny `npx`. Then run the same command as `<task commands> run '<command>'`, with the task commands of the prompt.
+- If a hook or a permission rule denies `npx`, do not look for a way around it. Do what its message says, and name each check that did not run.
 - Ask before you add a paid service or a new dependency that the owner did not name.
+- The choice of the groups, the order and the widths is the job of `storybook-design`. This skill writes the settings.
 - A change of the major version is the job of `storybook-migrate`.

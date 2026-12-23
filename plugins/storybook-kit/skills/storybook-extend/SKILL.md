@@ -1,7 +1,7 @@
 ---
 name: storybook-extend
 description: "Extend or customise a Storybook for a project need: decorators, toolbar switches, panels, local addons, presets, custom indexers, a published addon, or a framework or renderer package. Use when asked to write a Storybook addon, to add a panel, a toolbar button or a global switch, to wrap all stories, or to support a UI framework that Storybook does not support."
-allowed-tools: Read, Glob, Grep, Edit, Write, Bash(uv run python -m devkit_storybook.facts*), Bash(PYTHONPATH=* python3 -m devkit_storybook.facts*)
+allowed-tools: Read, Glob, Grep, Edit, Write, Bash(PYTHONPATH=* python3 -m devkit_storybook.facts*)
 ---
 
 # storybook-extend
@@ -22,7 +22,7 @@ Use the smallest tool that solves the need, and keep it in the project until a s
 
 ## Commands
 
-- Run `uv run python -m devkit_storybook.facts`. Without `uv`, run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m devkit_storybook.facts`.
+- Run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m devkit_storybook.facts`.
 - Add the path of the project when it is not the current folder, such as `--root packages/ui`.
 
 ## References and examples
@@ -35,6 +35,6 @@ Use the smallest tool that solves the need, and keep it in the project until a s
 
 - Do not write facts about Storybook from memory. A model knows the versions before 11 best, and 11 removed many of their options.
 - The skill allows only its Python commands without a question. `npx`, `npm` and the build need the permission of the user.
-- A hook of an agent team can deny `npx`. Then run the same command as `<task commands> run '<command>'`, with the task commands of the prompt.
+- If a hook or a permission rule denies `npx`, do not look for a way around it. Do what its message says, and name each check that did not run.
 - An import from `storybook/internal` can change in each version. Keep it in one file.
 - Do not make a package for a need of one project.

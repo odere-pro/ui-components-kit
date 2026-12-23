@@ -1,18 +1,28 @@
 ---
-description: "The guide to the plugin storybook-kit: seven skills and three commands for work on a Storybook."
+description: "The guide to the plugin storybook-kit: the skills and the commands for work on a Storybook."
 tags: [readme, storybook-kit]
 timestamp: 2026-12-22T12:00:00Z
 ---
 
 # storybook-kit
 
-Bottom line: storybook-kit gives an agent 7 skills and 3 commands to build, test, debug, upgrade and extend a Storybook. The installed Storybook comes first, the project rules win, and each recorded fact has a source and a date.
+Bottom line: storybook-kit gives an agent 8 skills and 4 commands to design, build, test, debug, upgrade and extend a Storybook. The installed Storybook comes first, the project rules win, and each recorded fact has a source and a date.
+
+## Install
+
+```bash
+claude plugin marketplace add odere-pro/ui-component-library
+claude plugin install storybook-kit@ui-component-library --scope project
+```
+
+The plugin works alone. Its commands need `python3` 3.11 or later and no package.
 
 ## Skills
 
 | Skill | Use it to |
 |---|---|
 | [`storybook-config`](skills/storybook-config/README.md) | Set up or configure a Storybook, and close the open items of its Guide page |
+| [`storybook-design`](skills/storybook-design/README.md) | Plan the stories, their content, the sidebar and the docs pages before anyone writes them |
 | [`storybook-stories`](skills/storybook-stories/README.md) | Write or change stories, docs pages and mocks |
 | [`storybook-test`](skills/storybook-test/README.md) | Add interaction, accessibility and visual tests, and run them in CI |
 | [`storybook-debug`](skills/storybook-debug/README.md) | Find the cause of a blank canvas, a failed build or a failed story test |
@@ -26,6 +36,7 @@ Bottom line: storybook-kit gives an agent 7 skills and 3 commands to build, test
 |---|---|
 | `python3 -m devkit_storybook.facts` | The installed version, the framework, the addons, the mismatches, the reference to read and the project rules |
 | `python3 -m devkit_storybook.audit` | Findings with a level and a place, and the open items of the Guide page |
+| `python3 -m devkit_storybook.states` | Each closed prop value of each component, and the stories that prove it |
 | `python3 -m devkit_storybook.sources` | Each reference line with no source, and each source with no version or date |
 
 Run each one with `PYTHONPATH=<plugin>/src`. They read files only. They start no Storybook and open no network.
@@ -46,7 +57,7 @@ The skills read the project rules before they write. The `facts` command lists t
 - `AGENTS.md` and `CLAUDE.md` in the project root and in the package.
 - `AGENTS.md` in the `.storybook` folder.
 - A project skill in `.claude/skills` or `.agents/skills` with a description that names stories or Storybook.
-- Each path in the `[storybook]` table of `devkit.toml`:
+- Each path in the `[storybook]` table of `devkit.toml`. This file is optional, and it is in the project root:
 
 ```toml
 [storybook]
@@ -58,16 +69,17 @@ A project rule wins over a skill of this plugin. Write only what is different in
 ## Keep the facts correct
 
 - [`references/sources.toml`](references/sources.toml) holds each source once: address, version, read date and status. `how = "run"` means that a person or an agent saw the fact in a real Storybook of that version. The address is then the nearest page, and that page can say less.
-- A fact in a reference cites its source, such as `[SB-101]`. `make lint-sources` fails on a fact with no source, and on a source with no version or date.
+- A fact in a reference cites its source, such as `[SB-101]`. `python3 -m devkit_storybook.sources` fails on a fact with no source, and on a source with no version or date.
 - `python3 -m devkit_storybook.sources --today <date> --max-age 180` lists the sources that are too old.
 - When a new Storybook comes out, read the changed pages, correct the references, and set the new version in the `[record]` table.
 
 ## Evals
 
-[docs/storybook-evals.md](docs/storybook-evals.md) holds the results with and without the skills, the cost and the limits.
+[docs/storybook-evals.md](docs/storybook-evals.md) holds the results with and without the skills, the cost and the limits. The cases of `storybook-design` did not run yet.
 
 ## Limits
 
-- The record is for Storybook 11.0.8. For an older or a newer version, the skill tells the agent which source to trust.
+- The record is for Storybook 11.0.8. The sources with `holds = "11.1"` come from the docs pages of version 11.1. For an older or a newer version, the skill tells the agent which source to trust.
 - `audit` finds patterns in text. It does not render a story. The checklist of `storybook-audit` holds the questions that need a person or a model.
+- `states` proves a value only from a literal arg or a literal default. It says `not proven` when it cannot read a story, and `props not read` when it cannot read a type.
 - The references cover React, Svelte and Astro. For Vue, Angular, Web Components and others, the skills use the built-in instructions only.
