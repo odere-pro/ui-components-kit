@@ -43,6 +43,7 @@ DEFAULT_plugin := all
 
 ABOUT_BASE := the git ref to compare with, from TURBO_SCM_BASE in CI (empty: the script finds the base)
 ABOUT_TASKS := the turbo tasks to run on the affected packages
+ABOUT_SHARD := the part of the test files to run, such as 1/4 (empty: each file)
 ABOUT_FAULTS := the faults to run, by id or by layer, with commas (empty: each fault that needs no Docker)
 ABOUT_EVAL_RUNS := the runs of each eval case
 ABOUT_EVAL_ARGS := more options for claude plugin eval

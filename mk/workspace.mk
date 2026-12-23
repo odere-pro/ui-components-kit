@@ -1,7 +1,7 @@
 .PHONY: dev.install test.affected test.lint check-all test.speed test.faults test.measure test.visual test.visual-update test.visual-changed pkg.pack pkg.size dev.ci-lint
 
 TASKS ?= lint typecheck test
-PARAMS_test.affected := TASKS
+PARAMS_test.affected := TASKS SHARD
 PARAMS_pkg.size := SIZE_BUDGET_BYTES
 PARAMS_test.faults := FAULTS
 
@@ -9,7 +9,7 @@ dev.install: ## Install the workspace from the lock file
 	pnpm install --frozen-lockfile
 
 test.affected: ## Run lint, typecheck and test of the affected packages only
-	pnpm exec turbo run $(TASKS) --affected
+	pnpm exec turbo run $(TASKS) --affected$(if $(SHARD), -- --shard=$(SHARD))
 
 test.lint: ## Run ESLint, Stylelint and Prettier on the repo
 	pnpm run lint

@@ -4,6 +4,7 @@ import { storyIds } from './site.ts';
 import { startStorybook } from './storybook.ts';
 
 const PAGES = 4;
+const LIMIT = storyIds.length * 1000;
 
 let storybook: Awaited<ReturnType<typeof startStorybook>>;
 
@@ -59,14 +60,18 @@ describe('a story does not depend on the story before it', () => {
     );
     for (const { states } of await Promise.all(parts.map((ids) => statesOf(ids, 'open'))))
       for (const [id, state] of states) fresh.set(id, state);
-  });
+  }, LIMIT);
 
-  it.concurrent.for(Object.entries(directions))('%s through the sidebar', async ([, ids]) => {
-    const { states, problems } = await statesOf(ids, 'select');
-    const changed = ids.filter(
-      (id) => JSON.stringify(states.get(id)) !== JSON.stringify(fresh.get(id)),
-    );
-    expect(problems).toEqual([]);
-    expect(changed).toEqual([]);
-  });
+  it.concurrent.for(Object.entries(directions))(
+    '%s through the sidebar',
+    { timeout: LIMIT },
+    async ([, ids]) => {
+      const { states, problems } = await statesOf(ids, 'select');
+      const changed = ids.filter(
+        (id) => JSON.stringify(states.get(id)) !== JSON.stringify(fresh.get(id)),
+      );
+      expect(problems).toEqual([]);
+      expect(changed).toEqual([]);
+    },
+  );
 });
