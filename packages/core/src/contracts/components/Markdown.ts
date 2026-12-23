@@ -3,11 +3,13 @@ import {
   defineContract,
   fits,
   listOf,
+  number,
   optional,
   shape,
   string,
   type PropsOf,
 } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { elementIdProblems, emptyText } from '../problems.ts';
 
 const textFields = {
@@ -19,6 +21,8 @@ const textFields = {
   back: string(),
   done: string(),
   open: string(),
+  added: optional(string()),
+  removed: optional(string()),
 } as const;
 
 const texts = {
@@ -30,6 +34,8 @@ const texts = {
   back: 'Back to the text',
   done: 'Done:',
   open: 'Open:',
+  added: 'Added',
+  removed: 'Removed',
 };
 
 const elements = `# The order guide
@@ -78,6 +84,23 @@ The last paragraph.
 [^1]: The source of the fact.
 `;
 
+const codeBlocks = `## Count the open orders
+
+\`\`\`diff
+ export const count = (orders: Order[]) =>
+-  orders.length;
++  orders.filter(isOpen).length;
+\`\`\`
+
+The result for each store:
+
+\`\`\`csv
+Store,Open orders,State
+North,12,Ready
+South,7,Waiting
+\`\`\`
+`;
+
 export const markdown = defineContract({
   name: 'Markdown',
   group: 'component',
@@ -86,6 +109,7 @@ export const markdown = defineContract({
     texts: shape(textFields),
     part: optional(string()),
     omitTitle: optional(boolean()),
+    level: optional(number()),
     idPrefix: optional(string()),
     figureHosts: optional(listOf(string())),
   },
@@ -93,6 +117,12 @@ export const markdown = defineContract({
     default: { text: 'One paragraph with a [link](#next) and `code`.', texts },
     elements: { text: elements, texts, idPrefix: 'elements-' },
     omitTitle: { text: '# Guide\n\nThe page shows the title.', texts, omitTitle: true },
+    codeBlocks: { text: codeBlocks, texts, idPrefix: 'code-' },
+    underTitle: {
+      text: '# Answer\n\nThe page has a title.\n\n## Steps\n\nRun it.',
+      texts,
+      level: 2,
+    },
     inPart: { text: '## Install\n\nRun it.\n\n## Use\n\nUse it.', texts, part: '1' },
   },
 });
@@ -100,7 +130,9 @@ export const markdown = defineContract({
 export type MarkdownProps = PropsOf<typeof markdown>;
 export type MarkdownTexts = MarkdownProps['texts'];
 
-export const markdownProblems = (props: Omit<MarkdownProps, 'text'>): string[] => {
+export const markdownLevels = [1, 2] as const;
+
+export const markdownProblems = problemsOf(markdown.props, (props) => {
   const problems = fits(textFields, props.texts, 'texts');
   if (problems.length > 0) return problems;
   const { copy, ...words } = props.texts;
@@ -111,9 +143,9 @@ export const markdownProblems = (props: Omit<MarkdownProps, 'text'>): string[] =
       ['externalHint', 'table', 'footnotes', 'footnote', 'back', 'done', 'open'],
       'texts.',
     ),
-    ...emptyText(props, ['part']),
   );
-  if (props.idPrefix !== undefined && props.idPrefix !== '')
-    problems.push(...elementIdProblems('idPrefix', props.idPrefix));
+  if (props.level !== undefined && !(markdownLevels as readonly number[]).includes(props.level))
+    problems.push(`level: the title of a text is an h1 or an h2, not an h${String(props.level)}`);
+  if (props.idPrefix !== undefined) problems.push(...elementIdProblems('idPrefix', props.idPrefix));
   return problems;
-};
+});

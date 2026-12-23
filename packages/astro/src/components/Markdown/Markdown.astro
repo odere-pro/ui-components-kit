@@ -1,18 +1,32 @@
 ---
 import '@odere-pro/css/components/markdown.css';
-import { markdownProblems, rootAttributes, type MarkdownProps } from '@odere-pro/core';
-import { parseMarkdown, type MarkdownOptions, type MarkdownTree } from '@odere-pro/markdown';
+import {
+  markdown,
+  givenProps,
+  markdownProblems,
+  rootAttributes,
+  type MarkdownProps,
+} from '@odere-pro/core';
+import { groupSections, type MarkdownOptions, type MarkdownTree } from '@odere-pro/markdown';
 import type { HTMLAttributes } from 'astro/types';
 import Link from '../Link/Link.astro';
+import List from '../List/List.astro';
+import Section from '../Section/Section.astro';
 import Blocks from '../../markdown/Blocks.astro';
-import { sourceProblems, withoutTitle, type MarkdownComponents } from '../../markdown/draw.ts';
+import Inlines from '../../markdown/Inlines.astro';
+import {
+  readOnPage,
+  sourceProblems,
+  withoutTitle,
+  type MarkdownComponents,
+} from '../../markdown/draw.ts';
 
 type Own = MarkdownProps & {
   tree?: MarkdownTree;
   resolve?: MarkdownOptions['resolve'];
   components?: MarkdownComponents;
 };
-type Props = Own & Omit<HTMLAttributes<'div'>, keyof Own>;
+type Props = Own & Omit<HTMLAttributes<'article'>, keyof Own>;
 
 const {
   text,
@@ -20,37 +34,63 @@ const {
   texts,
   part,
   omitTitle,
+  level = 1,
   idPrefix,
   figureHosts,
   resolve,
   components = {},
   ...attributes
-} = Astro.props;
+} = givenProps(markdown.props, Astro.props);
 const problems = [
-  ...markdownProblems({ texts, part, idPrefix } as MarkdownProps),
+  ...markdownProblems({ texts, level, idPrefix }),
   ...sourceProblems({ text, tree, idPrefix, figureHosts, resolve }),
 ];
 if (problems.length > 0) throw new Error(`Markdown: ${problems.join('; ')}`);
 
-const read = tree ?? parseMarkdown(text ?? '', { idPrefix, figureHosts, resolve });
-const context = { texts, components };
-const root = rootAttributes({ class: 'ui-markdown', 'data-part': part }, attributes);
+const options = { idPrefix, figureHosts, resolve };
+const read = tree ?? readOnPage(Astro.request, text ?? '', options);
+const context = { texts, components, level };
+const blocks = omitTitle === true ? withoutTitle(read) : read.children;
+const groups =
+  components.heading === undefined ? groupSections(blocks) : [{ children: [...blocks] }];
+const title = blocks.find((node) => node.type === 'heading' && node.level === 1);
+const root = rootAttributes(
+  {
+    class: 'ui-markdown',
+    tabindex: part === undefined ? undefined : -1,
+    'data-part': part,
+    'aria-labelledby': title?.type === 'heading' ? title.id : undefined,
+    'aria-label': title === undefined && read.title !== '' ? read.title : undefined,
+  },
+  attributes,
+);
 ---
 
-<div {...root}>
-  <Blocks nodes={omitTitle === true ? withoutTitle(read) : read.children} context={context} />{read
-    .notes.length > 0 && <section aria-label={texts.footnotes}>
-    <ol>
-      {read.notes.map((note) => <li id={note.id}>
-        <Blocks nodes={note.children} context={context} />
-        <p>
-          {note.back.map((id, index) => <Fragment
-            >{index > 0 && ' '}<Link
-              href={`#${id}`}
-              label={index === 0 ? texts.back : `${texts.back} ${index + 1}`}
-          /></Fragment>)}
-        </p>
-      </li>)}
-    </ol>
-  </section>}
-</div>
+<article {...root}>
+  {groups.map(({ heading, children }) =>
+    heading === undefined ? (
+      <Blocks nodes={children} context={context} />
+    ) : (
+      <Section id={heading.id} title={heading.label} level={level + 1}
+        ><Inlines slot="titleContent" nodes={heading.children} context={context} /><Blocks
+          nodes={children}
+          context={context}
+      /></Section>
+    ),
+  )}{read.notes.length > 0 && <div role="group" aria-label={texts.footnotes}>
+    <List numbered>
+      <Fragment slot="itemsContent">
+        {read.notes.map((note) => <li id={note.id} tabindex="-1">
+          <Blocks nodes={note.children} context={context} />
+          <p>
+            {note.back.map((id, index) => <Fragment
+              >{index > 0 && ' '}<Link
+                href={`#${id}`}
+                label={index === 0 ? texts.back : `${texts.back} ${index + 1}`}
+            /></Fragment>)}
+          </p>
+        </li>)}
+      </Fragment>
+    </List>
+  </div>}
+</article>

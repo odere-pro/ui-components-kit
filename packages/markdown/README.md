@@ -20,7 +20,7 @@ const tree = parseMarkdown('# Guide\n\nRead [the rules](rules.md).', {
 console.log(tree.title, tree.headings, tree.children);
 ```
 
-It reads GitHub Flavored Markdown: tables, task lists, footnotes, callouts such as `> [!NOTE]`, and front matter.
+It reads GitHub Flavored Markdown: tables, task lists, footnotes, callouts such as `> [!NOTE]`, and front matter. A `diff` block gives its lines, and a `csv` block gives a table. `tree.sections` is the list for a table of contents.
 
 | Option | What it does |
 |---|---|

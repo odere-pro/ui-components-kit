@@ -151,6 +151,8 @@ describe('parseMarkdown reads each Markdown element', () => {
       title: '',
       frontMatter: '',
       headings: [],
+      sections: [],
+      ids: [],
       children: [],
       notes: [],
     });

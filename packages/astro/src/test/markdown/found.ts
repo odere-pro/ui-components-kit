@@ -2,17 +2,19 @@ import type { MarkdownNode, MarkdownTree, TableNode } from '@odere-pro/markdown'
 
 type NodeType = MarkdownNode['type'];
 
-const drawnBy: Readonly<Record<NodeType, string>> = {
-  heading: 'h1 to h6, with an id',
+export const drawnBy: Readonly<Record<NodeType, string>> = {
+  heading: 'Section, or h1 to h6',
   paragraph: 'p',
   plain: 'The text of a list item',
-  list: 'ul or ol',
+  list: 'List',
   table: 'Table',
+  dataTable: 'DataTable',
+  diff: 'The lines of the InlineDiff',
   codeBlock: 'CopyButton',
   figure: 'Figure',
   callout: 'Callout',
-  quote: 'blockquote',
-  divider: 'hr',
+  quote: 'Quote',
+  divider: 'Divider',
   link: 'Link',
   code: 'code',
   strong: 'strong',

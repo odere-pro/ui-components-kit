@@ -22,9 +22,13 @@ timestamp: 2026-12-22T14:00:00Z
 | Front matter | `frontMatter`, the text between the 2 lines. The package does not read the YAML |
 | The first heading of level 1 | `title` |
 | Headings | `headings`, with a unique id for each. `idPrefix` goes before each id |
+| Headings of level 2 at the top level of the text | `sections`, the items of a Toc. `groupSections(nodes)` puts the blocks under them |
+| Each heading, anchor and footnote | `ids`, so a component can see that 2 texts share an id |
 | A table | Its name is the nearest heading above. A column with right alignment is a number column |
 | `> [!word] Title` | A `callout` with 1 of 5 icons. Any word is correct, and an unknown word gets the icon `info`. A title with a link, an anchor or a footnote goes to the text, because the label holds words only |
 | A code block | Its `place` is the nearest heading above, with a number from the second block on |
+| A code block with the language `diff` | A `diff` with its lines: `same`, `added` or `removed`. The file names and the `@@` lines of git are `same` |
+| A code block with the language `csv` | A `dataTable` with the text. The package does not check the CSV. The component does |
 | A link with no words | Its address is its name, also as the `alt` of a picture in it |
 | `<img alt="x">` | The text `x` |
 | A picture alone in its paragraph | A `figure`. Its caption is the Markdown title |
@@ -55,16 +59,18 @@ timestamp: 2026-12-22T14:00:00Z
 | Path | Role |
 |---|---|
 | `package.json` | Name, exports, the 4 dependencies and `publishConfig` |
-| `src/index.ts` | The public API: `parseMarkdown` and the types |
+| `src/index.ts` | The public API: `parseMarkdown`, `groupSections` and the types |
 | `src/types.ts` | The node types and the options |
 | `src/parse.ts` | The reader of the blocks |
 | `src/inline.ts` | The reader of the text inside a block |
 | `src/address.ts` | The rule for the address of a link and a picture |
 | `src/callout.ts` | The word, the title and the icon of a callout |
+| `src/diff.ts` | The reader of a `diff` block |
+| `src/sections.ts` | The groups under the headings of level 2 |
 | `src/html.ts` | What stays of HTML |
 | `src/front-matter.ts` | The split of the front matter |
 | `src/walk.ts` | The link definitions, the footnotes and the limit of the depth |
-| `src/index.test.ts`, `src/safe.test.ts` | The tests of the elements and of the safety rules |
+| `src/index.test.ts`, `src/blocks.test.ts`, `src/safe.test.ts` | The tests of the elements, of the `diff` and `csv` blocks and the sections, and of the safety rules |
 | `TODO.md` | The open items of the package |
 
 ## Rules

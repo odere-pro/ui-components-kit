@@ -29,7 +29,6 @@ const resolve = (address: string, use: AddressUse) =>
   use === 'figure' ? orderPath : storyOf(address.replace('.md', ''));
 
 const tree = parseMarkdown(text, { resolve });
-const items = tree.headings.filter((heading) => heading.level === 2);
 const kicker = /^kicker: (.+)$/m.exec(tree.frontMatter)?.[1];
 ---
 
@@ -62,6 +61,8 @@ const kicker = /^kicker: (.+)$/m.exec(tree.frontMatter)?.[1];
     <Link href={storyOf('medium')} label="Runbook" current={file === 'medium'} />
     <Link href={storyOf('complex')} label="Design record" current={file === 'complex'} />
   </div>
-  {items.length > 0 && <Toc slot="right" part="1" label="On this page" items={items} />}
+  {tree.sections.length > 0 && (
+    <Toc slot="right" part="1" label="On this page" items={tree.sections} />
+  )}
   <Markdown tree={tree} texts={texts} part="1" omitTitle />
 </DocLayout>
