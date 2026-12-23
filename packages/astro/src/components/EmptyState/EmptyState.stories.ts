@@ -45,7 +45,11 @@ const look = async (root: HTMLElement) => {
     await expect(Math.abs(middle(element) - middle(box(root)))).toBeLessThan(1);
 };
 
-export default { title: 'Components/EmptyState', component: EmptyState };
+export default {
+  title: 'Compositions/Feedback/EmptyState',
+  id: 'components-emptystate',
+  component: EmptyState,
+};
 
 export const Default = {
   args: { ...fixtures.default, slots },

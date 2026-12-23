@@ -24,11 +24,12 @@ test('C-8 each component that fills a mark prints it when the browser prints no 
     assert.match(componentText(name), /print-color-adjust: exact;/, name);
 });
 
-test('C-8 the Legend key, the Badge mark and the ProgressBar keep their colours in print', () => {
+test('C-8 the Legend key, the Badge mark, the ProgressBar and the box of a done task keep their colours in print', () => {
   for (const [name, selector] of [
     ['legend', '.ui-legend > li > [data-key]'],
     ['badge', '.ui-badge > span'],
     ['progress-bar', '.ui-progress-bar > progress'],
+    ['list', ".ui-list > [data-task='done'] > span[aria-hidden]"],
   ] as const)
     assert.ok(declared(componentText(name), selector, 'print-color-adjust: exact'), name);
 });

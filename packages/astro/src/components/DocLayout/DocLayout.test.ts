@@ -67,7 +67,7 @@ describe('W23-4 DocLayout renders a Frame with the document in an article', () =
     const container = await AstroContainer.create();
     const html = await container.renderToString(DocWithParts);
     expect(html.match(/<h[1-6]\b/g)).toEqual(['<h1', '<h2', '<h3', '<h3']);
-    expect(html).toMatch(/<section class="ui-part" id="set-up" data-part="3">/);
+    expect(html).toMatch(/<section class="ui-part" id="set-up" tabindex="-1" data-part="3">/);
   });
 
   it('writes no style attribute and no inline handler', async () => {
@@ -78,12 +78,12 @@ describe('W23-4 DocLayout renders a Frame with the document in an article', () =
     }
   });
 
-  it('refuses an empty title and an empty name of a side slot', async () => {
+  it('refuses an empty title and an empty name of the left slot', async () => {
     await expect(render({ ...docLayout.fixtures.default, title: '' })).rejects.toThrow(
       /title: the text is empty/,
     );
-    await expect(render({ ...docLayout.fixtures.default, rightLabel: ' ' })).rejects.toThrow(
-      /rightLabel: the text is empty/,
+    await expect(render({ ...docLayout.fixtures.default, leftLabel: ' ' })).rejects.toThrow(
+      /leftLabel: the text is empty/,
     );
   });
 });

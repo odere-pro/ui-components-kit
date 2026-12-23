@@ -1,4 +1,5 @@
 import { defineContract, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 
 export const toastEvents = ['action', 'dismiss'] as const;
@@ -26,9 +27,4 @@ export const toast = defineContract({
 
 export type ToastProps = PropsOf<typeof toast>;
 
-export const toastProblems = (props: ToastProps): string[] => {
-  const problems = emptyText(props, ['message', 'actionLabel', 'closeLabel']);
-  if (props.actionLabel !== undefined && props.message === undefined)
-    problems.push('actionLabel: an action needs a message');
-  return problems;
-};
+export const toastProblems = problemsOf(toast.props, (props) => emptyText(props, ['closeLabel']));

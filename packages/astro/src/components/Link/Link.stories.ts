@@ -23,7 +23,8 @@ const underlined = async ({ canvasElement }: Play) => {
 };
 
 export default {
-  title: 'Components/Link',
+  title: 'Components/Actions/Link',
+  id: 'components-link',
   component: Link,
 };
 

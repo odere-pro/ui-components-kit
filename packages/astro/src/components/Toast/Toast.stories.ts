@@ -45,7 +45,8 @@ const card = async (canvas: HTMLElement, message: string | undefined) => {
 };
 
 export default {
-  title: 'Components/Toast',
+  title: 'Compositions/Overlays/Toast',
+  id: 'components-toast',
   component: Toast,
   beforeEach: () => () => stop(),
 };
@@ -96,7 +97,7 @@ export const Long = {
   args: fixtures.long,
   tags: ['visual-narrow'],
   play: async ({ canvasElement }: Play) => {
-    const root = await card(canvasElement, fixtures.long?.message);
+    const root = await card(canvasElement, fixtures.long?.message ?? undefined);
     await expect(root.scrollWidth).toBe(root.clientWidth);
   },
 };

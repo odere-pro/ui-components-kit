@@ -1,11 +1,6 @@
 ---
 import Button from '@odere-pro/astro/Button.astro';
 import Field from '@odere-pro/astro/Field.astro';
-
-const regions = [
-  { value: 'north', label: 'North' },
-  { value: 'south', label: 'South' },
-];
 ---
 
 <form id="store-form">
@@ -18,7 +13,6 @@ const regions = [
     message="A store name has no spaces. Use a hyphen."
     required
   />
-  <Field label="Region" name="region" value="north" options={regions} />
   <Button id="save-store" label="Save the store" seal />
 </form>
 

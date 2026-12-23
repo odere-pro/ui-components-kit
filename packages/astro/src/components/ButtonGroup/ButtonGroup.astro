@@ -1,0 +1,24 @@
+---
+import '@odere-pro/css/components/button-group.css';
+import {
+  buttonGroup,
+  buttonGroupProblems,
+  givenProps,
+  rootAttributes,
+  type ButtonGroupProps,
+} from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = ButtonGroupProps & Omit<HTMLAttributes<'div'>, keyof ButtonGroupProps>;
+
+const problems = buttonGroupProblems(Astro.props);
+if (problems.length > 0) throw new Error(`ButtonGroup: ${problems.join('; ')}`);
+
+const { label, ...attributes } = givenProps(buttonGroup.props, Astro.props);
+const root = rootAttributes(
+  { class: 'ui-button-group', 'data-part': 'root', role: 'group', 'aria-label': label },
+  attributes,
+);
+---
+
+<div {...root}><slot /></div>

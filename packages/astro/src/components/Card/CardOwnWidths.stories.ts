@@ -13,7 +13,8 @@ const keepTheirWidth = async (holder: HTMLElement) => {
 };
 
 export default {
-  title: 'Components/Card/Cases',
+  title: 'Compositions/Content/Card/Cases',
+  id: 'components-card-cases',
   component: OwnWidths,
 };
 

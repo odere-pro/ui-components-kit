@@ -1,4 +1,5 @@
 import { defineContract, number, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText, headingLevelProblems } from '../problems.ts';
 
 export const card = defineContract({
@@ -27,7 +28,7 @@ export const card = defineContract({
 
 export type CardProps = PropsOf<typeof card>;
 
-export const cardProblems = (props: CardProps): string[] => [
-  ...emptyText(props, ['title', 'label', 'text']),
+export const cardProblems = problemsOf(card.props, (props) => [
+  ...emptyText(props, ['title']),
   ...headingLevelProblems(props.level),
-];
+]);

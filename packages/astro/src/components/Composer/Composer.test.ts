@@ -49,11 +49,10 @@ describe('Composer renders a native form that waits for its behaviour', () => {
     expect(working).toContain('agent-2 is writing a reply');
   });
 
-  it('writes no style attribute and no inline handler, and hides the aura from a screen reader', async () => {
+  it('writes no style attribute and no inline handler, and draws the aura with no element', async () => {
     const html = await render(fixtures.working);
     expect(html).not.toMatch(/\s(style|on\w+)=/);
-    for (const name of ['aura-pulse', 'aura-edge'])
-      expect(html).toMatch(new RegExp(`<span data-part="${name}" aria-hidden="true"`));
+    expect(html).not.toMatch(/(class|data-part)="[^"]*aura/);
   });
 
   it('refuses an empty label', async () => {

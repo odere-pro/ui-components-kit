@@ -1,0 +1,67 @@
+---
+import '@odere-pro/css/components/slider.css';
+import {
+  formControlParts,
+  givenProps,
+  rootAttributes,
+  slider,
+  sliderLimits,
+  sliderProblems,
+  sliderText,
+  type SliderProps,
+} from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+import FormControl from '../../form/FormControl.astro';
+
+type Props = SliderProps & Omit<HTMLAttributes<'div'>, keyof SliderProps>;
+
+const problems = sliderProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Slider: ${problems.join('; ')}`);
+
+const {
+  label,
+  name,
+  value,
+  min = sliderLimits.min,
+  max = sliderLimits.max,
+  step = sliderLimits.step,
+  valueLabel,
+  help,
+  disabled,
+  ...attributes
+} = givenProps(slider.props, Astro.props);
+const parts = formControlParts('slider', { help });
+const text = sliderText(value, valueLabel);
+const root = rootAttributes(
+  {
+    class: 'ui-slider',
+    'data-part': 'root',
+    'data-ui-slider': '',
+    'data-ui-value-label': valueLabel,
+  },
+  attributes,
+);
+---
+
+<FormControl root={root} label={label} parts={parts}
+  ><output slot="value" data-part="value" for={parts.controlId} aria-live="off">{text}</output
+  ><input
+    data-part="control"
+    id={parts.controlId}
+    type="range"
+    name={name}
+    value={value}
+    min={min}
+    max={max}
+    step={step}
+    disabled={disabled === true}
+    aria-valuetext={valueLabel === undefined ? undefined : text}
+    aria-describedby={parts.describedBy}
+/></FormControl>
+
+<script>
+  import { sliderValue } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => sliderValue.bindSliders(document));
+</script>

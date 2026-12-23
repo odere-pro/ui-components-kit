@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { barChart, barChartProblems } from './BarChart.ts';
+import { barChart, barChartProblems, drawnBarChart } from './BarChart.ts';
 import { bulletChart, bulletChartProblems } from './BulletChart.ts';
 
 const bar = barChart.fixtures.default;
@@ -34,10 +34,11 @@ describe('W22-B4 BarChart problems', () => {
     expect(Object.keys(barChart.fixtures.marked)).toEqual(['title', 'steps', 'marked', 'texts']);
   });
 
-  it('K-9 refuses a chart with no marked bar, 2 marked bars or a bad index', () => {
+  it('K-9 marks the last step by itself, and refuses 2 marked bars or a bad index', () => {
     const { measured, ...rest } = bar;
     expect(measured).toBe(1.6);
-    expect(barChartProblems(rest)).toEqual(['marked: the chart has no marked bar']);
+    expect(barChartProblems(rest)).toEqual([]);
+    expect(drawnBarChart(rest).marked).toBe(1);
     expect(barChartProblems({ ...bar, marked: 0 })).toEqual([
       'marked: the measured bar is the marked bar',
     ]);
@@ -47,16 +48,19 @@ describe('W22-B4 BarChart problems', () => {
       ]);
   });
 
-  it('K-9 refuses a form without its texts', () => {
+  it('K-9 leaves out a value with no word, and refuses a chart with no budget text', () => {
     const texts = { budget: 'Budget of each step' };
-    expect(barChartProblems({ ...bar, texts })).toEqual([
-      'texts.measured: the text is empty',
-      'texts.target: the text is empty',
-      'texts.measuredKey: the text is empty',
-    ]);
+    expect(barChartProblems({ ...bar, texts })).toEqual([]);
+    expect(drawnBarChart({ ...bar, texts })).toEqual({
+      title: bar.title,
+      steps: bar.steps,
+      unit: 's',
+      texts,
+      marked: 1,
+    });
     expect(
       barChartProblems({ ...barChart.fixtures.marked, texts: { budget: 'Runs', marked: ' ' } }),
-    ).toEqual(['texts.marked: the text is empty']);
+    ).toEqual([]);
     expect(barChartProblems({ ...barChart.fixtures.marked, texts: { budget: ' ' } })).toEqual([
       'texts.budget: the text is empty',
     ]);
@@ -101,9 +105,7 @@ describe('W22-B5 BulletChart problems and the marked row', () => {
     expect(
       bulletChartProblems({ ...bullet, marked: 0.5, texts: { ...bullet.texts, marked: 'W' } }),
     ).toEqual(['marked: no row has the index 0.5']);
-    expect(bulletChartProblems({ ...bullet, marked: 0 })).toEqual([
-      'texts.marked: the marked row needs its text',
-    ]);
+    expect(bulletChartProblems({ ...bullet, marked: 0 })).toEqual([]);
   });
 
   it('L-3 refuses a number that is not finite', () => {

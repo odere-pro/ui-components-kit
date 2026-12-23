@@ -17,6 +17,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The user goes to another page: use a Link.
 - The user copies a text: use a CopyButton. It tells the user the result.
 - The user picks from a list of actions: use a Menu.
+- 2 or more buttons belong together: put them in a ButtonGroup.
 
 ## Slots
 

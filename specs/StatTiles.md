@@ -147,7 +147,7 @@ These cases are not fixtures of the core contract. A story sets them.
 | Q-12 | To confirm. No rule gave the space of a tile on a phone | Built as the design guide, to confirm (S-5): 13 px above and below each tile, no gap between the rows, and 5 px from the name to the value |
 
 - S-1 gives one row, or 2 even columns on a narrow screen. The library has no breakpoint token. For each count of 2 to 8 tiles, the style computes the width of one row: 144 px (`space.9`) for each tile and 21 px (`space.5`) for each gap. At that width or more, the tiles are one row. Under it, they are 2 even columns. With 1 tile, the tile fills the row. With more than 8 tiles, the row always has 2 even columns. This gives one row of 6 tiles at 1000 px, and 2 even columns at 960 px, 390 px, 320 px and 280 px. The 2 lines of S-1 are only above and under the whole block.
-- The core function `statTilesProblems` refuses a tile with an empty name, value, detail or base, and names the tile. A detail or a base with no value is not empty: the tile leaves the part out. So no `dd` is empty. The build fails with the problem.
+- The core function `statTilesProblems` refuses a tile with an empty name or value, and names the tile. With no detail or no base, the tile leaves the part out. So no `dd` is empty. The build fails with the problem.
 
 ## Proposed terms
 

@@ -57,7 +57,8 @@ const keys = async ({ canvasElement }: Play) => {
 };
 
 export default {
-  title: 'Components/Legend',
+  title: 'Components/Data/Legend',
+  id: 'components-legend',
   component: Legend,
 };
 

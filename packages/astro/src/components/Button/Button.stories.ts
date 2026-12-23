@@ -71,7 +71,8 @@ const large = async ({ canvasElement }: Play) => {
 };
 
 export default {
-  title: 'Components/Button',
+  title: 'Components/Actions/Button',
+  id: 'components-button',
   component: Button,
 };
 

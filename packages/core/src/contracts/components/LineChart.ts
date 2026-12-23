@@ -1,4 +1,5 @@
 import { defineContract, listOf, number, shape, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText, finiteProblems } from '../problems.ts';
 
 const days = Array.from({ length: 7 }, (_, i) => `${i + 8} December`);
@@ -38,7 +39,7 @@ export const lineChart = defineContract({
 
 export type LineChartProps = PropsOf<typeof lineChart>;
 
-export const lineChartProblems = (props: LineChartProps): string[] => {
+export const lineChartProblems = problemsOf(lineChart.props, (props) => {
   const { points, texts: words } = props;
   return [
     ...emptyText(props, ['title', 'unit']),
@@ -49,4 +50,4 @@ export const lineChartProblems = (props: LineChartProps): string[] => {
     ]),
     ...emptyText(words, ['current', 'time', 'value'], 'texts.'),
   ];
-};
+});

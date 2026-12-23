@@ -39,7 +39,8 @@ const currentPage = async (canvas: HTMLElement) => {
 };
 
 export default {
-  title: 'Components/AppNav',
+  title: 'Compositions/Navigation/AppNav',
+  id: 'components-appnav',
   component: AppNav,
 };
 

@@ -52,7 +52,7 @@ Bottom line: a DocLayout is the frame of one document page: a Frame with a kicke
 | `skipLabel` | `string` | No value | The text of the skip link. The DocLayout passes it to the Frame. Owner answer to Frame Q-4: option A |
 
 - The prop names are the names of the core contract.
-- Core refuses an empty `title`, `leftLabel`, `rightLabel` and `skipLabel` (`docLayoutProblems`).
+- Core refuses an empty `title` and an empty `leftLabel` (`docLayoutProblems`).
 - The import source has no prop for the skip link of Q-4 in the [Frame](Frame.md). If the owner chooses option A there, the DocLayout passes `skipLabel` to the Frame.
 
 ## States

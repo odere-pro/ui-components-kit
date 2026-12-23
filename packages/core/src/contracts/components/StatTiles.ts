@@ -1,17 +1,29 @@
-import { defineContract, listOf, optional, shape, string, type PropsOf } from '../schema.ts';
+import {
+  defineContract,
+  listOf,
+  mayBeEmpty,
+  optional,
+  shape,
+  string,
+  type PropsOf,
+} from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 
 export const statTiles = defineContract({
   name: 'StatTiles',
   group: 'component',
   props: {
-    tiles: listOf(
-      shape({
-        name: string(),
-        value: string(),
-        detail: optional(string()),
-        base: optional(string()),
-      }),
+    tiles: mayBeEmpty(
+      listOf(
+        shape({
+          name: string(),
+          value: string(),
+          detail: optional(string()),
+          base: optional(string()),
+        }),
+      ),
+      'no part shows',
     ),
   },
   fixtures: {
@@ -52,7 +64,6 @@ export const statTiles = defineContract({
 
 export type StatTilesProps = PropsOf<typeof statTiles>;
 
-export const statTilesProblems = (props: StatTilesProps): string[] =>
-  props.tiles.flatMap((tile, i) =>
-    emptyText(tile, ['name', 'value', 'detail', 'base'], `tiles[${i}].`),
-  );
+export const statTilesProblems = problemsOf(statTiles.props, (props) =>
+  props.tiles.flatMap((tile, i) => emptyText(tile, ['name', 'value'], `tiles[${i}].`)),
+);

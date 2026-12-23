@@ -8,7 +8,8 @@ import { stopComponentScripts } from '../../test/component-scripts.ts';
 type Play = { canvasElement: HTMLElement };
 
 export default {
-  title: 'Components/Menu/Places',
+  title: 'Compositions/Overlays/Menu (dropdown)/Places',
+  id: 'components-menu-places',
   component: MenuPlaces,
 };
 

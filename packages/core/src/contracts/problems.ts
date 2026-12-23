@@ -1,14 +1,31 @@
+type RequiredKey<P> = {
+  [K in keyof P]-?: object extends Pick<P, K> ? never : K;
+}[keyof P] &
+  string;
+
 export const emptyText = <P extends object>(
   props: P,
-  keys: readonly (keyof P & string)[],
+  keys: readonly RequiredKey<P>[],
   path = '',
 ): string[] =>
   keys
     .filter((key) => {
       const value: unknown = props[key];
-      return typeof value === 'string' && value.trim() === '';
+      return value === undefined || value === null || (value as string).toString().trim() === '';
     })
     .map((key) => `${path}${key}: the text is empty`);
+
+export const optionListProblems = (
+  options: readonly { value: string; label: string }[],
+): string[] => {
+  const values = options.map(({ value }) => value);
+  const twice = new Set(values.filter((value, index) => values.indexOf(value) !== index));
+  return [
+    ...(options.length === 0 ? ['options: the list has no option'] : []),
+    ...[...twice].map((value) => `options: 2 options have the value "${value}"`),
+    ...options.flatMap((option, index) => emptyText(option, ['label'], `options[${index}].`)),
+  ];
+};
 
 export const finiteProblems = <K extends string>(
   props: Readonly<Record<K, number>>,

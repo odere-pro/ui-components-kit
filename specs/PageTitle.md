@@ -48,7 +48,7 @@ Bottom line: a PageTitle is the one title of an app screen. It shows the title i
 | `lead` | `string` | No value | The opening sentence. With no value, no lead shows |
 
 - The PageTitle sends no event.
-- Core refuses an empty `title` and an empty `lead` (`pageTitleProblems`).
+- Core refuses an empty `title` (`pageTitleProblems`).
 
 ## States
 

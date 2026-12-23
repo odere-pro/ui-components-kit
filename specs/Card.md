@@ -50,7 +50,7 @@ Bottom line: a Card is a filled block for one item of a page. It has an optional
 | `level` | A number from 2 to 6 | `3` | The level of the heading |
 
 - The Card sends no event.
-- Core refuses an empty text and a `level` outside 2 to 6.
+- Core refuses an empty `title` and a `level` outside 2 to 6.
 
 ## States
 

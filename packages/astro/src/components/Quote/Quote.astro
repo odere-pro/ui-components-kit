@@ -1,0 +1,15 @@
+---
+import '@odere-pro/css/components/quote.css';
+import { givenProps, quote, quoteProblems, rootAttributes, type QuoteProps } from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = QuoteProps & Omit<HTMLAttributes<'blockquote'>, keyof QuoteProps>;
+
+const problems = quoteProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Quote: ${problems.join('; ')}`);
+
+const { text, ...attributes } = givenProps(quote.props, Astro.props);
+const root = rootAttributes({ class: 'ui-quote' }, attributes);
+---
+
+<blockquote {...root}>{text !== undefined && <p>{text}</p>}<slot /></blockquote>

@@ -1,4 +1,5 @@
 import { boolean, defineContract, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 
 export const checkbox = defineContract({
@@ -27,5 +28,6 @@ export const checkbox = defineContract({
 
 export type CheckboxProps = PropsOf<typeof checkbox>;
 
-export const checkboxProblems = (props: CheckboxProps): string[] =>
-  emptyText(props, ['label', 'name']);
+export const checkboxProblems = problemsOf(checkbox.props, (props) =>
+  emptyText(props, ['label', 'name']),
+);

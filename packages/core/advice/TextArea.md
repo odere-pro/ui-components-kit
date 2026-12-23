@@ -1,0 +1,36 @@
+---
+description: "A form field for a text of more than 1 line, on the native textarea of the browser."
+tags: [advice, component]
+timestamp: 2026-12-23T19:40:00Z
+---
+
+# TextArea
+
+## Use it when
+
+- The user writes a text of more than 1 line in a form, such as a reason, a comment or an address.
+
+## Use something else when
+
+- The text has 1 line: use a Field.
+- The user writes a message to an agent: use a Composer.
+- The page shows a text that nobody can change: use a Markdown or a plain paragraph.
+
+## Needs
+
+- A control that sends the form. A Button does not send it, so call `form.requestSubmit()`.
+- A check of the value on the server. The TextArea shows the `message`, and it checks nothing itself.
+
+## Accessibility
+
+- `label` always shows and names the control. A click on it moves the focus to the control.
+- A screen reader reads the `message` and the `help` with the control.
+- After a failed send, move the focus to the first invalid field.
+
+## Mistakes
+
+- A `placeholder`. It goes to the `div` around the control and does not show. Write the example in `help`.
+- `rows` with 1. The build stops. Use a Field.
+- `required` with no word about it in `label`. The TextArea shows no mark. Write "(required)" in the label.
+- A `message` with no `invalidLabel`. The error then has only the icon in front of it.
+- A limit of the length that shows only after the send. Write it in `help`.

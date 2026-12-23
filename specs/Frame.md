@@ -60,7 +60,7 @@ Bottom line: a Frame sets the columns of a page: the left slot, the main slot an
 | `skipLabel` | `string` | No value | The text of the skip link to the main slot. With no value, no skip link renders. Owner answer to Q-4: option A |
 
 - The prop names are the names of the core contract.
-- Core refuses an empty `leftLabel`, an empty `rightLabel` and an empty `skipLabel` (`frameProblems`). It also refuses a right slot with content and no `rightLabel`: the second argument of `frameProblems` tells if the right slot has content.
+- Core refuses an empty `leftLabel` (`frameProblems`). A right slot with content and no `rightLabel` is an `aside` with no name. The name of the left slot tells the 2 apart. Give `rightLabel`, so that a screen reader says what the slot holds.
 - The Frame has no `variant` and no `tone`. It has one look.
 
 ## States
@@ -164,7 +164,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `scroll` | As `default`, with 60 rows in the left slot and 60 paragraphs in the main slot | The left slot scrolls and stays in view. The side ground goes over the full height of the page |
 | `laptop` | As `default`, in a frame of 1000 px | The right slot under the main slot, and the main slot over 10 columns (Q-2) |
 | `narrow` | As `default`, in a frame of 390 px | The mobile screen: the top bar of 55 px and the main slot under it (S-5) |
-| `header` | As `leftOnly`, with a PageTitle in the slot `header` | The mesh reaches the edges of the main slot, and the text of the content lines up with the title. The stories `Components/PageTitle/In a Frame` show it |
+| `header` | As `leftOnly`, with a PageTitle in the slot `header` | The mesh reaches the edges of the main slot, and the text of the content lines up with the title. The stories `Compositions/Content/PageTitle/In a Frame` show it |
 | `topBarList` | As `leftOnly`, in a frame of 390 px, with a button that has `aria-expanded` and its open list in the left slot | The top bar does not cut the list |
 
 - Show each fixture in the dark mode and the light mode.

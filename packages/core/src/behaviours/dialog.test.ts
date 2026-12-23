@@ -138,6 +138,30 @@ describe('K-8 dialog', () => {
     expect(events).toEqual(['confirm']);
   });
 
+  it('leaves Enter in a field of a Popover inside it to the Popover', () => {
+    const { root } = setup('<div popover="manual"><input></div>');
+    const events = heard(root);
+    stop = bindDialog(root);
+    openDialog(root);
+    const field = root.querySelector('input') as HTMLElement;
+    expect(press(field, 'Enter').defaultPrevented).toBe(false);
+    expect(events).toEqual([]);
+    expect(root.open).toBe(true);
+  });
+
+  it('sends confirm on Enter when the Dialog itself is inside a popover', () => {
+    const { root } = setup('<input>');
+    const around = document.createElement('div');
+    around.setAttribute('popover', 'manual');
+    root.replaceWith(around);
+    around.append(root);
+    const events = heard(root);
+    stop = bindDialog(root);
+    openDialog(root);
+    press(root.querySelector('input') as HTMLElement, 'Enter');
+    expect(events).toEqual(['confirm']);
+  });
+
   it('stops a held Enter on a button', () => {
     const { root, main } = setup();
     stop = bindDialog(root);

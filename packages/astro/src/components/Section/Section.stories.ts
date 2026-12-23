@@ -28,6 +28,7 @@ const body = async ({ canvasElement }: Play, title: 'h2' | 'h3') => {
 
 export default {
   title: 'Layouts/Section',
+  id: 'layouts-section',
   component: Section,
 };
 

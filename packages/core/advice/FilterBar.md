@@ -14,7 +14,7 @@ timestamp: 2026-12-23T12:30:00Z
 ## Use something else when
 
 - The table is short: use a Table with no filter.
-- The user picks a value in a form: use a Field with `options`.
+- The user picks a value in a form: use a Select.
 - The user picks an action: use a Menu.
 
 ## Needs

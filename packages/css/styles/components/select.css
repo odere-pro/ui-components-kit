@@ -1,0 +1,9 @@
+@layer reset, tokens, base, components;
+
+@import url('../shared/form-control.css');
+
+@layer components {
+  .ui-select > [data-part='box'] > [data-part='control']:disabled {
+    opacity: 1;
+  }
+}

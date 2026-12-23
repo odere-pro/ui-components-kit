@@ -44,8 +44,8 @@ describe('K-5 ErrorNote shows an error at its place', () => {
     expect(await render(fixtures.default)).not.toMatch(/role=|aria-live/);
   });
 
-  it('refuses each empty text', async () => {
-    for (const key of ['errorLabel', 'message', 'detail', 'buttonLabel'])
+  it('refuses an empty word and an empty message', async () => {
+    for (const key of ['errorLabel', 'message'])
       await expect(render({ ...fixtures.default, [key]: ' ' })).rejects.toThrow(
         `ErrorNote: ${key}: the text is empty`,
       );

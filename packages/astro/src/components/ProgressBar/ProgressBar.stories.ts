@@ -140,7 +140,8 @@ const namesThePart = async ({ canvasElement }: Play) => {
 };
 
 export default {
-  title: 'Components/ProgressBar',
+  title: 'Components/Status/ProgressBar',
+  id: 'components-progressbar',
   component: ProgressBar,
 };
 

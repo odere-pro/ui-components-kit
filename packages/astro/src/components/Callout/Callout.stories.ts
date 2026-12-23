@@ -27,7 +27,8 @@ const look = async ({ canvasElement }: Play) => {
 };
 
 export default {
-  title: 'Components/Callout',
+  title: 'Components/Text/Callout',
+  id: 'components-callout',
   component: Callout,
 };
 

@@ -1,8 +1,7 @@
 import { bindEach, bindOnce } from './shared/bind.ts';
+import { firstField } from './shared/controls.ts';
 import { giveFocus, stopHeldKey } from './shared/held-key.ts';
 
-const FIELDS =
-  'input:not([type="hidden"]):not(:disabled), select:not(:disabled), textarea:not(:disabled)';
 const NOT_ONE_LINE = new Set([
   'button',
   'checkbox',
@@ -23,7 +22,7 @@ const buttonOf = (root: HTMLElement, value: string): HTMLButtonElement | null =>
 
 const firstFocus = (root: HTMLDialogElement): HTMLElement | null => {
   if (root.dataset.destructive !== undefined) return buttonOf(root, 'dismiss');
-  return root.querySelector<HTMLElement>(FIELDS) ?? buttonOf(root, 'confirm');
+  return firstField(root) ?? buttonOf(root, 'confirm');
 };
 
 export function openDialog(root: HTMLDialogElement, opener?: HTMLElement): void {
@@ -55,6 +54,11 @@ const send = (root: HTMLDialogElement, type: 'confirm' | 'dismiss'): boolean =>
 const isOneLine = (target: EventTarget | null): boolean =>
   target instanceof HTMLInputElement && !NOT_ONE_LINE.has(target.type);
 
+const isInPopover = (root: HTMLElement, target: EventTarget | null): boolean => {
+  const layer = target instanceof Element ? target.closest('[popover]') : null;
+  return layer !== null && root.contains(layer);
+};
+
 export function bindDialog(root: HTMLDialogElement): () => void {
   return bindOnce(root, () => {
     const main = buttonOf(root, 'confirm');
@@ -85,7 +89,7 @@ export function bindDialog(root: HTMLDialogElement): () => void {
     const onKey = (event: KeyboardEvent): void => {
       if (event.target instanceof HTMLButtonElement) stopHeldKey(event);
       if (event.key !== 'Enter' || event.defaultPrevented || event.isComposing) return;
-      if (!isOneLine(event.target)) return;
+      if (!isOneLine(event.target) || isInPopover(root, event.target)) return;
       event.preventDefault();
       if (!event.repeat) confirm();
     };

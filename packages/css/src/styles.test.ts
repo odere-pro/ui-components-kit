@@ -30,12 +30,12 @@ test('W21-1 each style file starts with the layer statement', () => {
 
 test('W21-1 each rule of a component file sits in the components layer', () => {
   for (const file of ['components', 'shared'].flatMap((dir) => walk(join(styles, dir)))) {
-    const body = text(file)
-      .split('\n')
-      .slice(1)
+    const lines = text(file).split('\n').slice(1);
+    const body = lines
       .filter((line) => !line.startsWith('@import '))
       .join('\n')
       .trim();
+    if (body === '' && lines.some((line) => line.startsWith('@import '))) continue;
     assert.match(body, /^@layer components \{[\s\S]*\}$/, relative(root, file));
   }
 });
@@ -182,7 +182,7 @@ test('K-3 a Badge with 1 line is 21 px high: a line of 19 px and the 2 borders',
 });
 
 test('M-4 the thumb is the line colour at rest and the subtle colour while the pointer is on the scroll area', () => {
-  const rule = readFileSync(join(root, '..', '..', 'docs/design/icons-and-motion.md'), 'utf8');
+  const rule = readFileSync(join(root, '..', '..', 'docs/design/component-rules.md'), 'utf8');
   assert.match(
     rule,
     /With a pointer that can hover, it turns to the subtle ink while you point at the scroll area/,

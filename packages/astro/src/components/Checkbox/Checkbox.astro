@@ -1,6 +1,12 @@
 ---
 import '@odere-pro/css/components/checkbox.css';
-import { checkboxProblems, rootAttributes, type CheckboxProps } from '@odere-pro/core';
+import {
+  checkbox,
+  givenProps,
+  checkboxProblems,
+  rootAttributes,
+  type CheckboxProps,
+} from '@odere-pro/core';
 import { checkmark16 } from '@odere-pro/icons';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -9,7 +15,10 @@ type Props = CheckboxProps & Omit<HTMLAttributes<'label'>, keyof CheckboxProps>;
 const problems = checkboxProblems(Astro.props);
 if (problems.length > 0) throw new Error(`Checkbox: ${problems.join('; ')}`);
 
-const { label, name, value, checked, required, disabled, ...attributes } = Astro.props;
+const { label, name, value, checked, required, disabled, ...attributes } = givenProps(
+  checkbox.props,
+  Astro.props,
+);
 const root = rootAttributes({ class: 'ui-checkbox', 'data-part': 'root' }, attributes);
 ---
 

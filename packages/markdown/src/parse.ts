@@ -1,6 +1,7 @@
 import GithubSlugger from 'github-slugger';
 import type {
   Blockquote,
+  Code,
   FootnoteDefinition,
   Heading,
   List,
@@ -14,6 +15,7 @@ import { gfmFromMarkdown } from 'mdast-util-gfm';
 import { gfm } from 'micromark-extension-gfm';
 import { readAddress } from './address.ts';
 import { readCallout } from './callout.ts';
+import { readDiff } from './diff.ts';
 import { splitFrontMatter } from './front-matter.ts';
 import { anchorsOf, textOfHtml } from './html.ts';
 import {
@@ -25,6 +27,7 @@ import {
   type AnchorNode,
   type InlineContext,
 } from './inline.ts';
+import { sectionsOf } from './sections.ts';
 import { collectSources, limitDepth } from './walk.ts';
 import type {
   BlockNode,
@@ -81,6 +84,10 @@ class Reader {
     return nodes.flatMap((node) => this.block(node, tight));
   }
 
+  ids(): string[] {
+    return [...this.anchors].map((name) => `${this.prefix}${name}`);
+  }
+
   readNotes(): Note[] {
     for (const [identifier, note] of this.noteOf)
       note.children = this.blocks(this.sources.get(identifier)?.children ?? []);
@@ -126,14 +133,7 @@ class Reader {
       case 'table':
         return this.table(node);
       case 'code':
-        return [
-          {
-            type: 'codeBlock',
-            text: node.value,
-            language: node.lang ?? '',
-            place: this.numbered(this.codes),
-          },
-        ];
+        return [this.code(node)];
       case 'thematicBreak':
         return [{ type: 'divider' }];
       case 'html':
@@ -143,6 +143,25 @@ class Reader {
       default:
         return [];
     }
+  }
+
+  private code(node: Code): BlockNode {
+    const place = this.numbered(this.codes);
+    const language = node.lang ?? '';
+    const text = node.value;
+    if (text.trim() !== '' && language.toLowerCase() === 'diff')
+      return { type: 'diff', text, lines: readDiff(text), place };
+    if (text.trim() !== '' && language.toLowerCase() === 'csv')
+      return { type: 'dataTable', csv: text, ...this.tableName(), place };
+    return { type: 'codeBlock', text, language, place };
+  }
+
+  private tableName(): { caption: string; number: number } {
+    this.tables += 1;
+    return {
+      caption: this.place === '' ? '' : this.numbered(this.captions),
+      number: this.tables,
+    };
   }
 
   private numbered(counts: Map<string, number>): string {
@@ -239,18 +258,7 @@ class Reader {
     );
     const [head = [], ...rows] = cells;
     const numeric = head.flatMap((_, column) => (node.align?.[column] === 'right' ? [column] : []));
-    const caption = this.place === '' ? '' : this.numbered(this.captions);
-    this.tables += 1;
-    return [
-      {
-        type: 'table',
-        caption,
-        number: this.tables,
-        numeric,
-        head,
-        rows,
-      },
-    ];
+    return [{ type: 'table', ...this.tableName(), numeric, head, rows }];
   }
 }
 
@@ -265,6 +273,8 @@ export function parseMarkdown(text: string, options: MarkdownOptions = {}): Mark
     title: title?.type === 'heading' ? title.label : '',
     frontMatter,
     headings: reader.headings,
+    sections: sectionsOf(children),
+    ids: reader.ids(),
     children,
     notes,
   };

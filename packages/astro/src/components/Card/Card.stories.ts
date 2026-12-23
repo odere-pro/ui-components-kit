@@ -30,7 +30,7 @@ const look = async (root: HTMLElement) => {
   await expect(title.marginTop).toBe('0px');
 };
 
-export default { title: 'Components/Card', component: Card };
+export default { title: 'Compositions/Content/Card', id: 'components-card', component: Card };
 
 export const Default = {
   args: fixtures.default,

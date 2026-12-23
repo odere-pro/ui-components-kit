@@ -48,6 +48,18 @@ export type CalloutNode = {
   children: BlockNode[];
 };
 
+export type DiffLine = { change: 'same' | 'added' | 'removed'; text: string };
+
+export type DataTableNode = {
+  type: 'dataTable';
+  csv: string;
+  caption: string;
+  number: number;
+  place: string;
+};
+
+export type DiffNode = { type: 'diff'; text: string; lines: DiffLine[]; place: string };
+
 export type BlockNode =
   | HeadingNode
   | { type: 'paragraph'; children: InlineNode[] }
@@ -56,6 +68,8 @@ export type BlockNode =
   | { type: 'quote'; children: BlockNode[] }
   | CalloutNode
   | TableNode
+  | DataTableNode
+  | DiffNode
   | { type: 'codeBlock'; text: string; language: string; place: string }
   | { type: 'figure'; src: string; alt: string; caption: string }
   | { type: 'anchor'; id: string }
@@ -67,10 +81,14 @@ export type Note = { id: string; number: number; back: string[]; children: Block
 
 export type MarkdownHeading = { id: string; label: string; level: HeadingLevel };
 
+export type MarkdownSection = { id: string; label: string };
+
 export type MarkdownTree = {
   title: string;
   frontMatter: string;
   headings: MarkdownHeading[];
+  sections: MarkdownSection[];
+  ids: string[];
   children: BlockNode[];
   notes: Note[];
 };

@@ -22,7 +22,7 @@ const elements = { emphasis: 'em', strong: 'strong', deleted: 'del' } as const;
     >;
   if (node.type === 'text') return node.text;
   if (node.type === 'code') return <code>{node.text}</code>;
-  if (node.type === 'anchor') return <span id={node.id} />;
+  if (node.type === 'anchor') return <span id={node.id} tabindex="-1" />;
   if (node.type === 'break') return <br />;
   if (node.type === 'inlineFigure') return <img src={node.src} alt={node.alt} />;
   if (node.type === 'noteRef')

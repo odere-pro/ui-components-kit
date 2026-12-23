@@ -1,0 +1,15 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-space-3);
+    min-inline-size: 0;
+  }
+
+  .ui-button-group:has(> .ui-button[data-large]) {
+    gap: var(--ui-space-4);
+  }
+}

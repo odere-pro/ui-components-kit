@@ -51,7 +51,8 @@ const look = async ({ canvasElement }: Play) => {
 };
 
 export default {
-  title: 'Components/StatTiles',
+  title: 'Components/Data/StatTiles',
+  id: 'components-stattiles',
   component: StatTiles,
 };
 

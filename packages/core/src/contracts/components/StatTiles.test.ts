@@ -16,7 +16,7 @@ describe('W22-4 StatTiles: the tiles that the build refuses', () => {
     expect(statTilesProblems({ tiles: [{ name: 'n', value: '1', base: 'b' }] })).toEqual([]);
   });
 
-  it('refuses a tile with an empty text and names the tile, so no dd is empty', () => {
+  it('refuses a tile with an empty name or value and names the tile, so no dd is empty', () => {
     const good = { name: 'n', value: '1', detail: 'd', base: 'b' };
     expect(
       statTilesProblems({
@@ -27,11 +27,6 @@ describe('W22-4 StatTiles: the tiles that the build refuses', () => {
           { ...good, detail: '', base: ' ' },
         ],
       }),
-    ).toEqual([
-      'tiles[1].name: the text is empty',
-      'tiles[2].value: the text is empty',
-      'tiles[3].detail: the text is empty',
-      'tiles[3].base: the text is empty',
-    ]);
+    ).toEqual(['tiles[1].name: the text is empty', 'tiles[2].value: the text is empty']);
   });
 });

@@ -64,7 +64,11 @@ const chartOn =
 
 const chart = chartOn('--ui-color-page');
 
-export default { title: 'Components/BulletChart', component: BulletChart };
+export default {
+  title: 'Compositions/Data/BulletChart',
+  id: 'components-bulletchart',
+  component: BulletChart,
+};
 
 export const Default = { args: fixtures.default, play: chart };
 

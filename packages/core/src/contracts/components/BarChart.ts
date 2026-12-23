@@ -5,8 +5,10 @@ import {
   optional,
   shape,
   string,
+  type GivenOf,
   type PropsOf,
 } from '../schema.ts';
+import { givenProps, problemsOf } from '../given.ts';
 import { emptyText, numberProblems } from '../problems.ts';
 
 export const barChart = defineContract({
@@ -95,35 +97,42 @@ export const barChart = defineContract({
 
 export type BarChartProps = PropsOf<typeof barChart>;
 
-const markedProblems = ({ steps, marked, measured }: BarChartProps): string[] => {
-  if (marked === undefined)
-    return measured === undefined ? ['marked: the chart has no marked bar'] : [];
+type Given = GivenOf<typeof barChart>;
+
+type Drawn<P> = Given & Omit<P, keyof BarChartProps>;
+
+export const drawnBarChart = <P extends BarChartProps>(props: P): Drawn<P> => {
+  const { marked, measured, target, ...given } = givenProps(barChart.props, props) as Given;
+  const isMeasured = measured !== undefined && given.texts.measured !== undefined;
+  const last = isMeasured ? {} : { marked: given.steps.length - 1 };
+  return {
+    ...given,
+    ...(marked === undefined ? last : { marked }),
+    ...(isMeasured ? { measured } : {}),
+    ...(target === undefined || given.texts.target === undefined ? {} : { target }),
+  } as Drawn<P>;
+};
+
+const markedProblems = ({ steps, marked, measured }: Given): string[] => {
+  if (marked === undefined) return [];
   if (measured !== undefined) return ['marked: the measured bar is the marked bar'];
   return Number.isInteger(marked) && marked >= 0 && marked < steps.length
     ? []
     : [`marked: no step has the index ${marked}`];
 };
 
-export const barChartProblems = (props: BarChartProps): string[] => {
+export const barChartProblems = problemsOf(barChart.props, (props) => {
   const { steps, measured, target } = props;
   if (steps.length === 0) return ['steps: the chart has no step'];
-  const texts = {
-    budget: props.texts.budget,
-    ...(props.texts.marked === undefined ? {} : { marked: props.texts.marked }),
-    ...(measured === undefined ? {} : { measured: props.texts.measured ?? '' }),
-    ...(target === undefined
-      ? {}
-      : { target: props.texts.target ?? '', measuredKey: props.texts.measuredKey ?? '' }),
-  };
   return [
     ...emptyText(props, ['title']),
-    ...markedProblems(props),
+    ...markedProblems(drawnBarChart(props)),
     ...(target === undefined ? [] : numberProblems({ target }, ['target'])),
     ...(measured === undefined ? [] : numberProblems({ measured }, ['measured'])),
     ...steps.flatMap((step, i) => [
       ...emptyText(step, ['label'], `steps[${i}].`),
       ...numberProblems(step, ['value'], `steps[${i}].`),
     ]),
-    ...emptyText(texts, ['budget', 'marked', 'measured', 'target', 'measuredKey'], 'texts.'),
+    ...emptyText(props.texts, ['budget'], 'texts.'),
   ];
-};
+});

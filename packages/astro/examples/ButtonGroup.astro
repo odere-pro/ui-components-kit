@@ -1,0 +1,26 @@
+---
+import Button from '@odere-pro/astro/Button.astro';
+import ButtonGroup from '@odere-pro/astro/ButtonGroup.astro';
+---
+
+<ButtonGroup label="Actions of the report">
+  <Button label="Send the report" seal />
+  <Button label="Save a draft" />
+  <Button label="Cancel" />
+</ButtonGroup>
+
+<ButtonGroup id="columns" label="Columns of the table">
+  <Button label="Store" value="store" pressed />
+  <Button label="Day" value="day" pressed={false} />
+  <Button label="Total" value="total" pressed />
+</ButtonGroup>
+
+<script>
+  document.getElementById('columns')?.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest('button');
+    if (!button) return;
+    const on = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', String(on));
+    console.log('Show or hide the column here', button.dataset.value, on);
+  });
+</script>

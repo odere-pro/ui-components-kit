@@ -14,7 +14,9 @@ const render = async (props: object) => {
 };
 
 const inside = async (text: string, props: object = {}) =>
-  /^<div class="ui-markdown"[^>]*>([\s\S]*)<\/div>\s*$/.exec(await render({ text, ...props }))?.[1];
+  /^<article class="ui-markdown"[^>]*>([\s\S]*)<\/article>\s*$/.exec(
+    await render({ text, ...props }),
+  )?.[1];
 
 describe('Markdown draws each element with a component of the library', () => {
   it('draws a paragraph with rich text and adds no white space', async () => {
@@ -23,12 +25,12 @@ describe('Markdown draws each element with a component of the library', () => {
     );
   });
 
-  it('draws a heading with its id, and marks the h2 for the Toc', async () => {
+  it('draws a heading of level 2 as a Section that holds its text', async () => {
     expect(await inside('## Use it\n\n### More', { idPrefix: 'a-' })).toBe(
-      '<h2 id="a-use-it" data-section>Use it</h2><h3 id="a-more">More</h3>',
+      '<section class="ui-section" id="a-use-it" tabindex="-1" data-section><h2>Use it</h2><h3 id="a-more" tabindex="-1">More</h3></section>',
     );
     expect(await render({ text: 'a', part: '2' })).toContain(
-      '<div class="ui-markdown" data-part="2">',
+      '<article class="ui-markdown" tabindex="-1" data-part="2">',
     );
   });
 
@@ -42,7 +44,9 @@ describe('Markdown draws each element with a component of the library', () => {
   });
 
   it('draws a list, a number to start from and the state of each task', async () => {
-    expect(await inside('3. a\n4. b')).toBe('<ol start="3"><li>a</li><li>b</li></ol>');
+    expect(await inside('3. a\n4. b')).toBe(
+      '<ol class="ui-list" start="3"><li>a</li><li>b</li></ol>',
+    );
     const tasks = await inside('- [x] a\n- [ ] b');
     expect(tasks).toMatch(
       /<li data-task="done"><span aria-hidden="true"><svg.*<\/svg><\/span><span class="ui-visually-hidden">Done: <\/span>a<\/li>/,
@@ -83,12 +87,12 @@ describe('Markdown draws each element with a component of the library', () => {
 
   it('draws the anchor of the text as an empty target', async () => {
     expect(await inside('<a id="top"></a>\n\n[up](#top)')).toBe(
-      '<span id="top"></span><p><a class="ui-link" href="#top">up</a></p>',
+      '<span id="top" tabindex="-1"></span><p><a class="ui-link" href="#top">up</a></p>',
     );
   });
 
   it('draws a quote, a Callout and a Figure', async () => {
-    expect(await inside('> a')).toBe('<blockquote><p>a</p></blockquote>');
+    expect(await inside('> a')).toBe('<blockquote class="ui-quote"><p>a</p></blockquote>');
     expect(await inside('> [!TIP]\n> a')).toMatch(
       /<div class="ui-callout" role="note" .*Tip<\/span><\/p><p>a<\/p><\/div>/s,
     );
@@ -101,7 +105,9 @@ describe('Markdown draws each element with a component of the library', () => {
   it('draws the footnotes at the end, with a way back for each reference', async () => {
     const html = await inside('A[^1] b[^1].\n\n[^1]: Proof.');
     expect(html).toContain('href="#footnote-1" id="footnote-1-ref"');
-    expect(html).toContain('<section aria-label="Footnotes"><ol><li id="footnote-1"><p>Proof.</p>');
+    expect(html).toContain(
+      '<div role="group" aria-label="Footnotes"><ol class="ui-list"><li id="footnote-1" tabindex="-1"><p>Proof.</p>',
+    );
     expect(html).toContain('href="#footnote-1-ref">Back to the text</a>');
     expect(html).toContain('href="#footnote-1-ref-1">Back to the text 2</a>');
   });
@@ -129,10 +135,10 @@ describe('Markdown never writes the HTML of the text', () => {
 describe('Markdown takes a text or a tree', () => {
   it('leaves out the first h1 only', async () => {
     expect(await inside('# A\n\n# B', { omitTitle: true })).toBe(
-      '<span id="a"></span><h1 id="b">B</h1>',
+      '<span id="a" tabindex="-1"></span><h1 id="b" tabindex="-1">B</h1>',
     );
     expect(await inside('# A[^1]\n\n[^1]: N', { omitTitle: true })).toContain(
-      '<span id="a"></span><span id="footnote-1-ref"></span>',
+      '<span id="a" tabindex="-1"></span><span id="footnote-1-ref" tabindex="-1"></span>',
     );
   });
 
@@ -144,15 +150,44 @@ describe('Markdown takes a text or a tree', () => {
 
   it('draws a tree that the page has read', async () => {
     const tree = parseMarkdown('## A');
-    expect(await render({ tree })).toContain('<h2 id="a" data-section>A</h2>');
+    expect(await render({ tree })).toMatch(/<section class="ui-section" id="a"[^>]*><h2>A<\/h2>/);
   });
 
-  it('refuses no source, 2 sources and an option that a tree cannot use', async () => {
+  it('draws no block with no source, and refuses 2 sources and an option that a tree cannot use', async () => {
     const tree = parseMarkdown('a');
-    await expect(render({})).rejects.toThrow('Markdown: text: give the text or the tree');
+    expect(await render({})).toBe('<article class="ui-markdown"></article>');
     await expect(render({ tree, text: 'a' })).rejects.toThrow('not the 2');
     await expect(render({ tree, figureHosts: ['a'] })).rejects.toThrow('give it to parseMarkdown');
-    await expect(render({ text: 'a', texts: undefined })).rejects.toThrow('texts: expected shape');
+    await expect(render({ text: 'a', texts: undefined })).rejects.toThrow(
+      'texts: the value is missing',
+    );
+  });
+
+  it('draws a heading with no words, and does not stop the build', async () => {
+    for (const text of ['##\n\nText.', '## ![](a.png)\n\nText.', '## <b></b>\n\nText.'])
+      expect(await render({ text }), text).toContain('<p>Text.</p>');
+  });
+
+  it('draws a diff as code when the texts have no word for a changed line', async () => {
+    const text = '```diff\n-a\n+b\n```';
+    expect(await render({ text })).toContain('data-change="added"');
+    const { added, ...without } = texts;
+    expect(added).toBe('Added');
+    for (const words of [without, { ...texts, added: '' }])
+      expect(await render({ text, texts: words })).toContain('<pre><code>-a\n+b</code></pre>');
+  });
+
+  it('marks a csv column as numbers only when each cell is a number', async () => {
+    const csv = 'Id,A,B,C,D\n1,1 200,12.03.2024,,-3.5 %\n2,7,5,,4';
+    const html = await render({ text: `\`\`\`csv\n${csv}\n\`\`\`` });
+    const heads = [...html.matchAll(/<th scope="col"([^>]*)>([^<]*)</g)];
+    expect(heads.map(([, mark = '', name]) => [name, mark.includes('number')])).toEqual([
+      ['Id', false],
+      ['A', true],
+      ['B', false],
+      ['C', false],
+      ['D', true],
+    ]);
   });
 
   it('draws an empty text as an empty root', async () => {

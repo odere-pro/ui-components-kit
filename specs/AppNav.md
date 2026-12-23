@@ -59,7 +59,7 @@ Bottom line: an AppNav shows the links to the pages of an app and marks the curr
 | `items[].current` | `boolean` | No value | The user reads this page now. One item or none has it |
 
 - The AppNav sends no event. The links are native.
-- Core refuses an empty text, an empty array and 2 items with `current`.
+- Core refuses an empty `label`, an empty `menuLabel`, an item with an empty `label` or `href`, an empty array and 2 items with `current`.
 
 ## States
 

@@ -1,6 +1,13 @@
 ---
 import '@odere-pro/css/components/figure.css';
-import { figureProblems, partId, rootAttributes, type FigureProps } from '@odere-pro/core';
+import {
+  figure,
+  givenProps,
+  figureProblems,
+  partId,
+  rootAttributes,
+  type FigureProps,
+} from '@odere-pro/core';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = FigureProps & Omit<HTMLAttributes<'figure'>, keyof FigureProps>;
@@ -8,7 +15,7 @@ type Props = FigureProps & Omit<HTMLAttributes<'figure'>, keyof FigureProps>;
 const problems = figureProblems(Astro.props);
 if (problems.length > 0) throw new Error(`Figure: ${problems.join('; ')}`);
 
-const { src, alt, caption, ...attributes } = Astro.props;
+const { src, alt, caption, ...attributes } = givenProps(figure.props, Astro.props);
 const captionId = caption === undefined ? undefined : partId('figure', 'caption');
 const root = rootAttributes({ class: 'ui-figure', 'aria-labelledby': captionId }, attributes);
 ---

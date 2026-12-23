@@ -1,0 +1,9 @@
+---
+import { copy16 } from '@odere-pro/icons';
+import Button from '@odere-pro/astro/Button.astro';
+import Tooltip from '@odere-pro/astro/Tooltip.astro';
+---
+
+<Tooltip text="Copies the link of this run">
+  <Button label="Copy" iconAlone><Fragment slot="icon" set:html={copy16} /></Button>
+</Tooltip>

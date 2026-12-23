@@ -1,0 +1,25 @@
+---
+import Button from '@odere-pro/astro/Button.astro';
+import TextArea from '@odere-pro/astro/TextArea.astro';
+---
+
+<form id="reason-form">
+  <TextArea
+    label="Reason (required)"
+    name="reason"
+    help="The team reads it with the change."
+    required
+  />
+  <Button id="send-reason" label="Send the reason" seal />
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#reason-form');
+  if (form) {
+    document.getElementById('send-reason')?.addEventListener('click', () => form.requestSubmit());
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      console.log('Send to the server here', new FormData(form).get('reason'));
+    });
+  }
+</script>

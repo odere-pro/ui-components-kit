@@ -1,113 +1,27 @@
 @layer reset, tokens, base, components;
 
+@import url('../shared/form-control.css');
+
 @layer components {
-  .ui-field {
-    display: flex;
-    flex-direction: column;
-    min-inline-size: 0;
-    color: var(--ui-color-text);
-    font-family: var(--ui-font-sans);
-    overflow-wrap: anywhere;
-  }
-
-  .ui-field > label {
-    align-self: flex-start;
-    margin-block-end: var(--ui-space-3);
-    font-size: var(--ui-type-label-size);
-    font-weight: var(--ui-type-label-weight);
-    line-height: var(--ui-type-label-line-height);
-    letter-spacing: var(--ui-type-label-letter-spacing);
-    text-transform: uppercase;
-  }
-
-  .ui-field > [data-part='box'] {
-    position: relative;
-  }
-
-  .ui-field [data-part='control'] {
-    display: block;
-    appearance: none;
-    inline-size: 100%;
-    block-size: var(--ui-height-control);
-    margin: 0;
-    padding-block: 0;
-    padding-inline: calc(var(--ui-space-4) - var(--ui-border-width));
-    border: var(--ui-border-width) solid var(--ui-color-subtle);
-    border-radius: var(--ui-radius-control);
-    corner-shape: squircle;
-    background: transparent;
-    color: var(--ui-color-text);
-    font-family: var(--ui-font-sans);
-    font-size: var(--ui-type-body-size);
-    font-weight: var(--ui-type-body-weight);
-    line-height: var(--ui-type-body-line-height);
-    letter-spacing: var(--ui-type-body-letter-spacing);
-    text-overflow: ellipsis;
+  .ui-field > [data-part='box'] > [data-part='control'] {
     cursor: text;
   }
 
-  .ui-field select[data-part='control'] {
-    padding-inline-end: calc(
-      var(--ui-space-4) - var(--ui-border-width) + var(--ui-type-body-size) + var(--ui-space-3)
-    );
-    cursor: pointer;
+  .ui-field > [data-part='box'] > input:is([type='date'], [type='time'], [type='datetime-local']) {
+    display: grid;
+    align-items: center;
   }
 
-  .ui-field [data-part='control']:focus-visible {
+  .ui-field
+    > [data-part='box']
+    > input:is([type='date'], [type='time'], [type='datetime-local']):disabled {
+    -webkit-text-fill-color: var(--ui-color-text);
+  }
+
+  .ui-field
+    > [data-part='box']
+    > input:is([type='date'], [type='time'], [type='datetime-local']):focus {
     outline: var(--ui-focus-width) solid var(--ui-color-focus);
     outline-offset: var(--ui-focus-offset);
-  }
-
-  .ui-field [data-part='control'][aria-invalid='true'] {
-    border-color: var(--ui-color-agent-error);
-  }
-
-  .ui-field [data-part='control']:disabled {
-    cursor: default;
-  }
-
-  .ui-field:has([data-part='control']:disabled) > :is(label, [data-part='box']) {
-    opacity: 0.4;
-  }
-
-  .ui-field [data-part='chevron'] {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-end: var(--ui-space-4);
-    display: flex;
-    align-items: center;
-    color: var(--ui-color-muted);
-    pointer-events: none;
-  }
-
-  .ui-field > p {
-    margin: var(--ui-space-2) 0 0;
-    font-size: var(--ui-type-small-size);
-    font-weight: var(--ui-type-small-weight);
-    line-height: var(--ui-type-small-line-height);
-    letter-spacing: var(--ui-type-small-letter-spacing);
-  }
-
-  .ui-field > [data-part='help'] {
-    color: var(--ui-color-muted);
-  }
-
-  .ui-field > [data-part='message'] {
-    display: flex;
-    gap: var(--ui-space-2);
-  }
-
-  .ui-field > [data-part='message'] > svg {
-    flex: none;
-    block-size: 1lh;
-    color: var(--ui-color-agent-error);
-  }
-
-  .ui-field > [data-part='message'] > span {
-    min-inline-size: 0;
-  }
-
-  .ui-field [data-part='word'] {
-    font-weight: var(--ui-type-label-weight);
   }
 }

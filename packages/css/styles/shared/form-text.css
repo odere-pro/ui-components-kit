@@ -1,0 +1,139 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  :is(
+    .ui-field,
+    .ui-text-area,
+    .ui-file-field,
+    .ui-slider,
+    .ui-select,
+    .ui-multi-select,
+    .ui-autocomplete,
+    .ui-option-group,
+    .ui-checkbox-group
+  ) {
+    min-inline-size: 0;
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    overflow-wrap: anywhere;
+  }
+
+  :is(
+      .ui-field,
+      .ui-text-area,
+      .ui-file-field,
+      .ui-slider,
+      .ui-select,
+      .ui-multi-select,
+      .ui-autocomplete,
+      .ui-option-group,
+      .ui-checkbox-group
+    )
+    > [data-part='label'] {
+    font-size: var(--ui-type-label-size);
+    font-weight: var(--ui-type-label-weight);
+    line-height: var(--ui-type-label-line-height);
+    letter-spacing: var(--ui-type-label-letter-spacing);
+    text-transform: uppercase;
+  }
+
+  :is(
+      .ui-field,
+      .ui-text-area,
+      .ui-file-field,
+      .ui-slider,
+      .ui-select,
+      .ui-multi-select,
+      .ui-autocomplete,
+      .ui-option-group,
+      .ui-checkbox-group
+    )
+    > p {
+    margin: var(--ui-space-2) 0 0;
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+  }
+
+  :is(
+      .ui-field,
+      .ui-text-area,
+      .ui-file-field,
+      .ui-slider,
+      .ui-select,
+      .ui-multi-select,
+      .ui-autocomplete,
+      .ui-option-group,
+      .ui-checkbox-group
+    )
+    > [data-part='help'] {
+    color: var(--ui-color-muted);
+  }
+
+  :is(
+      .ui-field,
+      .ui-text-area,
+      .ui-file-field,
+      .ui-slider,
+      .ui-select,
+      .ui-multi-select,
+      .ui-autocomplete,
+      .ui-option-group,
+      .ui-checkbox-group
+    )
+    > [data-part='message'] {
+    display: flex;
+    gap: var(--ui-space-2);
+  }
+
+  :is(
+      .ui-field,
+      .ui-text-area,
+      .ui-file-field,
+      .ui-slider,
+      .ui-select,
+      .ui-multi-select,
+      .ui-autocomplete,
+      .ui-option-group,
+      .ui-checkbox-group
+    )
+    > [data-part='message']
+    > svg {
+    flex: none;
+    block-size: 1lh;
+    color: var(--ui-color-agent-error);
+  }
+
+  :is(
+      .ui-field,
+      .ui-text-area,
+      .ui-file-field,
+      .ui-slider,
+      .ui-select,
+      .ui-multi-select,
+      .ui-autocomplete,
+      .ui-option-group,
+      .ui-checkbox-group
+    )
+    > [data-part='message']
+    > span {
+    min-inline-size: 0;
+  }
+
+  :is(
+      .ui-field,
+      .ui-text-area,
+      .ui-file-field,
+      .ui-slider,
+      .ui-select,
+      .ui-multi-select,
+      .ui-autocomplete,
+      .ui-option-group,
+      .ui-checkbox-group
+    )
+    > [data-part='message']
+    [data-part='word'] {
+    font-weight: var(--ui-type-label-weight);
+  }
+}

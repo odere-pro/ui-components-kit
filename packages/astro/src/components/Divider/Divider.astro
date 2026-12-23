@@ -1,0 +1,11 @@
+---
+import '@odere-pro/css/components/divider.css';
+import { rootAttributes, type DividerProps } from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = DividerProps & HTMLAttributes<'hr'>;
+
+const root = rootAttributes({ class: 'ui-divider' }, Astro.props);
+---
+
+<hr {...root} />

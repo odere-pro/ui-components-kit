@@ -1,6 +1,12 @@
 ---
 import '@odere-pro/css/components/section.css';
-import { rootAttributes, sectionProblems, type SectionProps } from '@odere-pro/core';
+import {
+  section,
+  givenProps,
+  rootAttributes,
+  sectionProblems,
+  type SectionProps,
+} from '@odere-pro/core';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = SectionProps & Omit<HTMLAttributes<'section'>, keyof SectionProps>;
@@ -8,9 +14,14 @@ type Props = SectionProps & Omit<HTMLAttributes<'section'>, keyof SectionProps>;
 const problems = sectionProblems(Astro.props);
 if (problems.length > 0) throw new Error(`Section: ${problems.join('; ')}`);
 
-const { id, title, level = 2, ...attributes } = Astro.props;
+const { id, title, level = 2, ...attributes } = givenProps(section.props, Astro.props);
 const Title = level === 3 ? 'h3' : 'h2';
-const root = rootAttributes({ class: 'ui-section', id, 'data-section': '' }, attributes);
+const root = rootAttributes(
+  { class: 'ui-section', id, tabindex: -1, 'data-section': '' },
+  attributes,
+);
 ---
 
-<section {...root}><Title>{title}</Title><slot /></section>
+<section {...root}>
+  <Title><slot name="titleContent">{title}</slot></Title><slot />
+</section>

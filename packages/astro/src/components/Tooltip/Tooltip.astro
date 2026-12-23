@@ -1,0 +1,29 @@
+---
+import '@odere-pro/css/components/tooltip.css';
+import { partId, rootAttributes, tooltipProblems, type TooltipProps } from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = TooltipProps & Omit<HTMLAttributes<'span'>, keyof TooltipProps>;
+
+const problems = tooltipProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Tooltip: ${problems.join('; ')}`);
+
+const { text, ...attributes } = Astro.props;
+const root = rootAttributes(
+  { class: 'ui-tooltip', 'data-part': 'root', 'data-ui-tooltip': '' },
+  attributes,
+);
+---
+
+<span {...root}
+  ><slot /><span id={partId('tooltip', 'text')} data-part="text" role="tooltip" popover="manual"
+    >{text}</span
+  ></span
+>
+
+<script>
+  import { tooltipHint } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => tooltipHint.bindTooltips(document));
+</script>

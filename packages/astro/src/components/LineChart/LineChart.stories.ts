@@ -100,7 +100,11 @@ const chart =
     await words(root, ground);
   };
 
-export default { title: 'Components/LineChart', component: LineChart };
+export default {
+  title: 'Compositions/Data/LineChart',
+  id: 'components-linechart',
+  component: LineChart,
+};
 
 export const Default = {
   args: fixtures.default,

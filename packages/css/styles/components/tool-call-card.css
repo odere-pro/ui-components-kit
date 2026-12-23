@@ -44,6 +44,10 @@
   .ui-tool-call-card > dl > div {
     display: grid;
     gap: var(--ui-space-2);
+  }
+
+  .ui-tool-call-card > pre,
+  .ui-tool-call-card > dl > div {
     padding: calc(var(--ui-space-4) - var(--ui-border-width));
     border: var(--ui-border-width) solid var(--ui-color-line);
     border-radius: var(--ui-radius-control);
@@ -70,6 +74,7 @@
     overflow-wrap: anywhere;
   }
 
+  .ui-tool-call-card:not([data-output-is-code]) > pre,
   .ui-tool-call-card:not([data-output-is-code]) > dl > div + div pre {
     font-family: var(--ui-font-sans);
     font-size: var(--ui-type-small-size);

@@ -27,10 +27,10 @@ Give the layer order, the theme and the component styles. Each style reads only 
 | `src/index.ts` | `layerOrder` and `layerStatement`: the one source of the layer order |
 | `src/index.test.ts`, `src/styles.test.ts` | Tests of the layer order, the export paths, the fonts and DS-3 |
 | `src/print.test.ts` | Tests of print (C-8): each mark keeps its colour, and no part prints a button that sends an action |
-| `src/overlays.test.ts` | Tests of the Dialog, the Menu and the Toast: print, the shadows (L-4), the width below 880 px, the page that does not scroll, reduced motion, and the enter movement that they share with the ChatBubble |
+| `src/overlays.test.ts` | Tests of the Dialog, the Menu, the Popover, the MultiSelect, the Autocomplete, the SearchDialog, the Tooltip and the Toast: print, the shadows (L-4), the width below 880 px, the page that does not scroll, reduced motion, and the enter movement that they share with the ChatBubble |
 | `src/frame.test.ts` | Tests of the Frame: no gutter (L-2), the side ground over the full height (S-1) and the reserved space of the scrollbar in the padding (M-4) |
 | `src/diff-lines.test.ts` | Tests of A-5: the washes, the box, the muted file name and count, that an empty line of an InlineDiff takes no space, and the swatch of A-6 |
-| `src/shared.test.ts` | Tests that each component file works alone with its imports, and that the 2 copies of the working band are the same |
+| `src/shared.test.ts` | Tests that each component file works alone with its imports, that the Checkbox and the Option share their row, and that the 2 copies of the working band are the same |
 | `src/test/read.ts` | The helper that reads a style file for the tests. The build leaves it out |
 | `styles/layers.css` | The layer statement alone |
 | `styles/theme.css` | The theme: the tokens in the layer `tokens`, then the files of `styles/theme/` |
@@ -39,10 +39,17 @@ Give the layer order, the theme and the component styles. Each style reads only 
 | `styles/theme/type.css` | The type roles of T-2 on `h1` to `h6`, `small` and code |
 | `styles/theme/print.css` | Print: no motion. The print colours come from the print mode of `tokens.css` (C-8) |
 | `styles/components/<name>.css` | One style for each component, for example `button.css` |
+| `styles/shared/aura.css` | The one look of the agent aura (A-4). It goes around the content of each root with `data-ui-aura`, or around the `data-part="box"` of that content. It names no other part, and a test keeps this true. `data-no-edge`, from the behaviour `aura`, gives 8 px of space. Where the browser has anchor positioning, the aura follows the place of the content and not of the root. It draws the line with `::before` and the light with `::after`, on the empty `data-part="aura"` of the AgentAura or on the box. Both have `contain: layout`, so the aura is paint only and never makes a page wider. The root has no `contain`, because then the user could not scroll to content that is too wide. The box is then a layer of its own, so the label and the help text go 1 level up. With the focus, a larger `::after` moves the inner edge of the light outside the ring, and a negative spread keeps the light the same size. The box of the Composer has a clear border while an agent works, and the line takes its place, so a page of 320 px does not scroll sideways |
 | `styles/shared/card.css` | The card of the Card, the ChangePreview, the ReviewPanel and the TaskCard, with its edge in print (K-6, C-8) |
+| `styles/shared/choice.css` | The row, the edge, the focus ring and the disabled look of the Checkbox and the Option (K-4). Each component file gives its corners and its mark. The checked Option has a thick border and no extra element, so its ring prints as a border |
+| `styles/shared/choice-group.css` | The frame of the OptionGroup and the CheckboxGroup, their disabled legend, and no space between the last row and the text under it. Their component files hold only the import |
+| `styles/shared/form-control.css` | The control, its states and the chevron of the Field, the TextArea, the FileField, the Select, the MultiSelect and the Autocomplete (K-4). A rule names the control as a child of the box, because each Checkbox in the MultiSelect has a `control` too. The Slider takes only the label, the box, the ring and the disabled look. The focus rule and the disabled rule name the box with `*`, so the aura has more weight |
+| `styles/shared/layer.css` | The card on top of the page of the Menu, the Popover, the MultiSelect and the Autocomplete: the line, the soft shadow, the corners and the motion (K-4, L-4, M-3) |
+| `styles/shared/entries.css` | The rows of the Menu and of the list of the Autocomplete, with the ring inside the edge (K-4, L-4). While an option of the Autocomplete is marked, the input has no ring, so 1 ring shows |
+| `styles/shared/form-text.css` | The label, the help text and the message of the Field, the TextArea, the FileField, the Slider, the Select, the MultiSelect, the Autocomplete, the OptionGroup and the CheckboxGroup (K-4). It names the label by its `data-part`, because each row of a CheckboxGroup is a `label` too |
 | `styles/shared/diff-lines.css` | The box and the lines of a diff in the ChangePreview and the InlineDiff: the 2 washes, the sign column of 2 characters, the muted same line (A-5) and the swatch of a colour value (A-6). Each component file gives the fill of its box |
 | `fonts/geist/`, `fonts/fragment-mono/` | The font files and their `OFL.txt`. Rows in `docs/references/licences.md` (RL-3) |
-| `turbo.json` | The inputs of the test task, with `docs/design/icons-and-motion.md`, so a change of a rule runs the tests again |
+| `turbo.json` | The inputs of the test task, with `docs/design/component-rules.md`, so a change of a rule runs the tests again |
 | `TODO.md` | The open items of the package |
 
 ## The component pattern
@@ -87,7 +94,15 @@ Each batch copies this pattern. Button is the reference: `styles/components/butt
 
 ## Parts on top of the page
 
-- The Dialog and the list of the Menu are in the top layer of the browser, so they need no `z-index`. The Toast is fixed with `z-index: 2`, over the top bar of the Frame.
+- The Dialog, the list of the Menu, the panel of the Popover and the MultiSelect, the list of the Autocomplete and the hint of the Tooltip are in the top layer of the browser, so they need no `z-index`. The Toast is fixed with `z-index: 2`, over the top bar of the Frame.
+- `display: grid` of the panel of the Popover and the MultiSelect is only on `:popover-open`. On the panel itself, it would show a closed panel. The print rule of the MultiSelect has `:popover-open` too, or it loses to that rule.
+- The Slider draws the 2 parts of its track with the `border-image` of the thumb, so the filled part follows the thumb with no script and no `style` attribute. The mask on the track cuts the line at the ends of the track, and not the focus ring. Firefox has its own parts for this. In forced colours, the browser draws the native control.
+- The TextArea grows with `field-sizing`. That property ignores `rows`, so `attr(rows type(<number>))` gives the smallest height. A browser that cannot do both keeps the native height and the native handle.
+- A `date`, a `time` and a `datetime-local` are a grid, or the text is not in the middle in WebKit. With `display: flex`, Chromium moves the picker icon next to the text. WebKit dims a disabled one a second time, and `-webkit-text-fill-color` stops this, so each disabled field has 1 dim of 40%. They have the focus ring on `:focus`, because WebKit does not match `:focus-visible` on them. `shared/aura.css` names them for the same reason, so that their ring stays away from the light in Safari.
+- With no script (`scripting: none`), the MultiSelect hides its button and shows its check boxes in the page. `:not([data-side])` is a panel that no behaviour has placed.
+- A bundler can put a shared file after a component file, so a component file wins only with more specificity, never with the order. Examples are `:not([data-side])` and the hidden button of the MultiSelect.
+- The hint of the Tooltip has a clear `::before` over the gap to its control. So the pointer can move onto the hint with no timer (WCAG 1.4.13). `data-side` turns it to the side of the control.
+- The window of the SearchDialog has the class `ui-dialog`, so `search-dialog.css` gives only the difference. A page that writes its own component imports `dialog.css` first. `.ui-search-dialog > .ui-dialog:modal` has a higher weight than the media rules of `dialog.css`.
 - The width of the Dialog is only on `:modal`. A page that shows an `open` Dialog in its flow, such as the design guide, gives it a width.
 - The page behind a Dialog does not scroll: `:root:has(.ui-dialog:modal)`. The rule is in `@media screen`, so a print of the page is not cut.
 - The opacity of a disabled entry is on its icon and its label, so its focus ring keeps the full colour.

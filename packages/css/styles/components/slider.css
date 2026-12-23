@@ -1,0 +1,85 @@
+@layer reset, tokens, base, components;
+
+@import url('../shared/form-control.css');
+
+@layer components {
+  .ui-slider {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(40%);
+    column-gap: var(--ui-space-4);
+  }
+
+  .ui-slider > :not([data-part='label'], [data-part='value']) {
+    grid-column: 1 / -1;
+  }
+
+  .ui-slider > [data-part='value'] {
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .ui-slider > [data-part='box'] > input[data-part='control'] {
+    display: block;
+    inline-size: 100%;
+    block-size: var(--ui-height-control);
+    margin: 0;
+    border-radius: var(--ui-radius-control);
+    corner-shape: squircle;
+    background: transparent;
+    cursor: pointer;
+    print-color-adjust: exact;
+  }
+
+  .ui-slider > [data-part='box'] > input[data-part='control']:disabled {
+    cursor: default;
+  }
+
+  @media (forced-colors: none) {
+    .ui-slider > [data-part='box'] > input[data-part='control'] {
+      appearance: none;
+    }
+
+    .ui-slider input::-webkit-slider-runnable-track {
+      block-size: 100%;
+      mask: linear-gradient(var(--ui-color-text) 0 0) center / calc(100% - 2 * var(--ui-space-2))
+        no-repeat;
+    }
+
+    .ui-slider input::-webkit-slider-thumb {
+      appearance: none;
+      box-sizing: border-box;
+      inline-size: var(--ui-type-body-line-height);
+      block-size: 100%;
+      padding-block: calc((var(--ui-height-control) - var(--ui-type-body-size)) / 2);
+      padding-inline: calc((var(--ui-type-body-line-height) - var(--ui-type-body-size)) / 2);
+      border-image: linear-gradient(90deg, var(--ui-color-text) 50%, var(--ui-color-subtle) 50%) 0
+        1 / calc((100% - var(--ui-space-1)) / 2) 100vw / 0 100vw;
+      border-radius: 50%;
+      background: var(--ui-color-text) content-box;
+    }
+
+    .ui-slider input::-moz-range-track {
+      block-size: var(--ui-space-1);
+      background: var(--ui-color-subtle);
+    }
+
+    .ui-slider input::-moz-range-progress {
+      block-size: var(--ui-space-1);
+      background: var(--ui-color-text);
+    }
+
+    .ui-slider input::-moz-range-thumb {
+      box-sizing: border-box;
+      inline-size: var(--ui-type-body-line-height);
+      block-size: var(--ui-type-body-line-height);
+      padding: calc((var(--ui-type-body-line-height) - var(--ui-type-body-size)) / 2);
+      border: 0;
+      border-radius: 50%;
+      background: var(--ui-color-text) content-box;
+    }
+  }
+}

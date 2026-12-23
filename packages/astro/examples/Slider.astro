@@ -1,0 +1,27 @@
+---
+import Button from '@odere-pro/astro/Button.astro';
+import Slider from '@odere-pro/astro/Slider.astro';
+---
+
+<form id="check-form">
+  <Slider
+    label="Orders to check"
+    name="share"
+    value={25}
+    step={5}
+    valueLabel="{value}%"
+    help="A larger share takes more time."
+  />
+  <Button id="save-check" label="Save the share" seal />
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#check-form');
+  if (form) {
+    document.getElementById('save-check')?.addEventListener('click', () => form.requestSubmit());
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      console.log('Send to the server here', Number(new FormData(form).get('share')));
+    });
+  }
+</script>

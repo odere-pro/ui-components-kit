@@ -7,11 +7,9 @@ describe('K-4 Toast: one message with one action', () => {
     for (const fixture of Object.values(toast.fixtures)) expect(toastProblems(fixture)).toEqual([]);
   });
 
-  it('refuses an empty text and an action with no message', () => {
+  it('refuses an empty closeLabel, and takes an action with no message', () => {
     expect(toastProblems({ closeLabel: ' ' })).toEqual(['closeLabel: the text is empty']);
-    expect(toastProblems({ closeLabel: 'Close', actionLabel: 'Undo' })).toEqual([
-      'actionLabel: an action needs a message',
-    ]);
+    expect(toastProblems({ closeLabel: 'Close', actionLabel: 'Undo' })).toEqual([]);
   });
 
   it('names its 2 events', () => {

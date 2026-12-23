@@ -13,6 +13,7 @@ const pairGap = async ({ canvasElement }: Play) => {
 
 export default {
   title: 'Layouts/Section/Cases',
+  id: 'layouts-section-cases',
   component: SectionPair,
 };
 

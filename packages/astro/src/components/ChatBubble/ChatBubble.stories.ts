@@ -31,7 +31,8 @@ const look = async ({ canvasElement }: Play) => {
 };
 
 export default {
-  title: 'Components/ChatBubble',
+  title: 'Components/Agent/ChatBubble',
+  id: 'components-chatbubble',
   component: ChatBubble,
 };
 

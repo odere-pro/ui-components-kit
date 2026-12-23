@@ -1,0 +1,33 @@
+---
+import '@odere-pro/css/components/inline-diff.css';
+import type { MarkdownTexts } from '@odere-pro/core';
+import type { DiffNode } from '@odere-pro/markdown';
+import CopyButton from '../components/CopyButton/CopyButton.astro';
+import VisuallyHidden from '../components/VisuallyHidden/VisuallyHidden.astro';
+import DiffCode from '../diff/DiffCode.astro';
+import type { DiffWords } from './draw.ts';
+
+interface Props {
+  node: DiffNode;
+  copy: MarkdownTexts['copy'];
+  words: DiffWords;
+}
+
+const { node, copy, words } = Astro.props;
+const signs = { same: '', added: '+ ', removed: '- ' } as const;
+---
+
+<CopyButton {...copy} description={node.place}
+  ><div class="ui-inline-diff">
+    <div data-ui-hunk>
+      <ol role="list">
+        {node.lines.map((line) => <li data-change={line.change}>
+          <span aria-hidden="true">{signs[line.change]}</span>
+          {line.change !== 'same' && <VisuallyHidden text={words[line.change]} />}
+          <DiffCode text={line.text} />
+        </li>)}
+      </ol>
+    </div>
+  </div>
+  <pre hidden>{node.text}</pre></CopyButton
+>

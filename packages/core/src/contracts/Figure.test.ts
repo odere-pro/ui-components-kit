@@ -21,13 +21,11 @@ describe('W22-2 Figure: alt with a picture, no alt check with a drawing', () => 
     expect(figureProblems({ caption: 'Figure 3: the 3 steps.' })).toEqual([]);
   });
 
-  it('refuses an empty caption, because it would name the figure with nothing', () => {
-    expect(figureProblems({ src: 'a.png', alt: 'A', caption: ' ' })).toEqual([
-      'caption: the text is empty',
-    ]);
-  });
-
-  it('makes alt optional', () => {
-    expect(figure.props.alt).toEqual({ type: 'string', optional: true });
+  it('makes alt optional, and gives a meaning to an empty alt', () => {
+    expect(figure.props.alt).toEqual({
+      type: 'string',
+      optional: true,
+      emptyMeans: 'a decorative picture',
+    });
   });
 });

@@ -1,0 +1,58 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-list {
+    margin: 0;
+    padding-inline-start: var(--ui-space-5);
+    overflow-wrap: anywhere;
+  }
+
+  ol.ui-list {
+    padding-inline-start: var(--ui-space-6);
+  }
+
+  .ui-list > li > * {
+    margin-block: 0;
+  }
+
+  .ui-list > li > * + *,
+  .ui-list > li > :is(ul, ol),
+  .ui-list > li + li {
+    margin-block-start: var(--ui-space-3);
+  }
+
+  .ui-list[data-spread] > li + li {
+    margin-block-start: var(--ui-space-4);
+  }
+
+  .ui-list > [data-task] {
+    position: relative;
+    padding-inline-start: calc(var(--ui-type-body-size) + var(--ui-space-3));
+  }
+
+  ul.ui-list > [data-task] {
+    margin-inline-start: calc(-1 * var(--ui-space-5));
+    list-style: none;
+  }
+
+  .ui-list > [data-task] > span[aria-hidden] {
+    position: absolute;
+    inset-block-start: calc((1lh - var(--ui-type-body-size)) / 2);
+    inset-inline-start: 0;
+    display: grid;
+    place-content: center;
+    inline-size: var(--ui-type-body-size);
+    block-size: var(--ui-type-body-size);
+    margin: 0;
+    border: var(--ui-border-width) solid var(--ui-color-subtle);
+    border-radius: var(--ui-space-1);
+    corner-shape: squircle;
+  }
+
+  .ui-list > [data-task='done'] > span[aria-hidden] {
+    border-color: var(--ui-color-text);
+    background: var(--ui-color-text);
+    color: var(--ui-color-page);
+    print-color-adjust: exact;
+  }
+}

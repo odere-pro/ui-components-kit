@@ -36,7 +36,8 @@ const look = async ({ canvasElement }: Play) => {
 };
 
 export default {
-  title: 'Components/Checkbox',
+  title: 'Components/Forms/Checkbox',
+  id: 'components-checkbox',
   component: Checkbox,
 };
 

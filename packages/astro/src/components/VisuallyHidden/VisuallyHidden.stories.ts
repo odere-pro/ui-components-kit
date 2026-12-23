@@ -26,7 +26,8 @@ const hidden =
   };
 
 export default {
-  title: 'Components/VisuallyHidden',
+  title: 'Components/Text/VisuallyHidden',
+  id: 'components-visuallyhidden',
   component: VisuallyHidden,
 };
 

@@ -1,7 +1,14 @@
 ---
 import '@odere-pro/css/components/button.css';
 import '@odere-pro/css/components/mode-switch.css';
-import { mode, modeSwitchProblems, rootAttributes, type ModeSwitchProps } from '@odere-pro/core';
+import {
+  modeSwitch,
+  givenProps,
+  mode,
+  modeSwitchProblems,
+  rootAttributes,
+  type ModeSwitchProps,
+} from '@odere-pro/core';
 import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.astro';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -9,7 +16,10 @@ type Props = ModeSwitchProps & Omit<HTMLAttributes<'span'>, keyof ModeSwitchProp
 
 const problems = modeSwitchProblems(Astro.props);
 if (problems.length > 0) throw new Error(`ModeSwitch: ${problems.join('; ')}`);
-const { dark, light, toDark, toLight, shortcut, ...attributes } = Astro.props;
+const { dark, light, toDark, toLight, shortcut, ...attributes } = givenProps(
+  modeSwitch.props,
+  Astro.props,
+);
 const root = rootAttributes({ class: 'ui-mode-switch', 'data-ui-mode': '' }, attributes);
 ---
 

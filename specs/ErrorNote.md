@@ -54,7 +54,7 @@ Bottom line: an ErrorNote shows an error at the place where it happened. It has 
 | `retry` | None | The user activates the button |
 
 - The event is a DOM `CustomEvent` that bubbles. See [Events](README.md#events).
-- Core refuses an empty text.
+- Core refuses an empty `errorLabel` and an empty `message`.
 
 ## States
 

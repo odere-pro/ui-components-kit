@@ -8,6 +8,15 @@
     font-family: var(--ui-font-sans);
   }
 
+  .ui-section:focus {
+    outline: none;
+  }
+
+  .ui-section:focus-visible > :is(h2, h3) {
+    outline: var(--ui-focus-width) solid var(--ui-color-focus);
+    outline-offset: var(--ui-focus-offset);
+  }
+
   .ui-section + .ui-section {
     margin-block-start: var(--ui-space-8);
   }
@@ -32,6 +41,11 @@
     font-weight: var(--ui-type-h3-weight);
     line-height: var(--ui-type-h3-line-height);
     letter-spacing: var(--ui-type-h3-letter-spacing);
+  }
+
+  .ui-section > :is(h2, h3) code {
+    font-size: inherit;
+    line-height: inherit;
   }
 
   .ui-section > :is(p, ul, ol, blockquote, dl) {

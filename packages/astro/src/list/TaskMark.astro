@@ -1,0 +1,14 @@
+---
+import { checkmark16 } from '@odere-pro/icons';
+import VisuallyHidden from '../components/VisuallyHidden/VisuallyHidden.astro';
+
+interface Props {
+  done: boolean;
+  label: string;
+}
+
+const { done, label } = Astro.props;
+---
+
+<span aria-hidden="true">{done && <Fragment set:html={checkmark16} />}</span
+><VisuallyHidden text={`${label} `} />

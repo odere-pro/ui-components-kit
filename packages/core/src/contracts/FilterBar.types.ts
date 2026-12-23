@@ -1,16 +1,19 @@
-import { listOf, shape, string, type Infer, type Shape } from './schema.ts';
+import { listOf, mayBeEmpty, shape, string, type Infer, type Shape } from './schema.ts';
+import { problemsOf } from './given.ts';
 import { elementIdProblems, emptyText } from './problems.ts';
 
 export const filterBarProps = {
   table: string(),
   label: string(),
   count: string(),
-  filters: listOf(shape({ value: string(), label: string() })),
+  filters: listOf(
+    shape({ value: mayBeEmpty(string(), 'the chip that shows all rows'), label: string() }),
+  ),
 } satisfies Shape;
 
 export type FilterBarProps = Infer<typeof filterBarProps>;
 
-export const filterBarProblems = (props: FilterBarProps): string[] => {
+export const filterBarProblems = problemsOf(filterBarProps, (props) => {
   const problems = [
     ...elementIdProblems('table', props.table),
     ...emptyText(props, ['label', 'count']),
@@ -29,4 +32,4 @@ export const filterBarProblems = (props: FilterBarProps): string[] => {
       problems.push(`filters: the value "${value}" holds a space, so no row can match it`);
   }
   return problems;
-};
+});

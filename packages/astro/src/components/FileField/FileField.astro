@@ -1,0 +1,47 @@
+---
+import '@odere-pro/css/components/file-field.css';
+import {
+  fileField,
+  fileFieldProblems,
+  formControlParts,
+  givenProps,
+  rootAttributes,
+  type FileFieldProps,
+} from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+import FormControl from '../../form/FormControl.astro';
+
+type Props = FileFieldProps & Omit<HTMLAttributes<'div'>, keyof FileFieldProps>;
+
+const problems = fileFieldProblems(Astro.props);
+if (problems.length > 0) throw new Error(`FileField: ${problems.join('; ')}`);
+
+const {
+  label,
+  name,
+  accept,
+  multiple,
+  help,
+  message,
+  invalidLabel,
+  required,
+  disabled,
+  ...attributes
+} = givenProps(fileField.props, Astro.props);
+const parts = formControlParts('file-field', { help, message, invalidLabel });
+const root = rootAttributes({ class: 'ui-file-field', 'data-part': 'root' }, attributes);
+---
+
+<FormControl root={root} label={label} parts={parts}
+  ><input
+    data-part="control"
+    id={parts.controlId}
+    type="file"
+    name={name}
+    accept={accept}
+    multiple={multiple === true || undefined}
+    required={required === true}
+    disabled={disabled === true}
+    aria-invalid={parts.message === undefined ? undefined : 'true'}
+    aria-describedby={parts.describedBy}
+/></FormControl>

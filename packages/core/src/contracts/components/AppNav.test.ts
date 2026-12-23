@@ -14,11 +14,9 @@ describe('AppNav: the links between the pages of an app', () => {
     const items = [{ label: '', href: ' ', icon: '' }];
     expect(appNavProblems({ label: '', appName: ' ', menuLabel: '', items })).toEqual([
       'label: the text is empty',
-      'appName: the text is empty',
       'menuLabel: the text is empty',
       'items[0].label: the text is empty',
       'items[0].href: the text is empty',
-      'items[0].icon: the text is empty',
     ]);
   });
 

@@ -54,7 +54,7 @@ Bottom line: an EmptyState takes the place of a list, a table or a chart that ha
 | `start` | None | The user activates the button |
 
 - The event is a Document Object Model (DOM) `CustomEvent` that bubbles. See [Events](README.md#events).
-- Core refuses an empty text and a `level` outside 2 to 6.
+- Core refuses an empty `title`, `text` or `buttonLabel` and a `level` outside 2 to 6.
 
 ## States
 

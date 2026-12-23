@@ -1,0 +1,26 @@
+---
+import Button from '@odere-pro/astro/Button.astro';
+import FileField from '@odere-pro/astro/FileField.astro';
+---
+
+<form id="orders-form" method="post" enctype="multipart/form-data">
+  <FileField
+    label="List of the orders (required)"
+    name="orders"
+    accept=".csv,text/csv"
+    help="A CSV file of 5 MB or less"
+    required
+  />
+  <Button id="send-orders" label="Send the list" seal />
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#orders-form');
+  if (form) {
+    document.getElementById('send-orders')?.addEventListener('click', () => form.requestSubmit());
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      console.log('Send to the server here', new FormData(form).getAll('orders'));
+    });
+  }
+</script>

@@ -1,12 +1,17 @@
 ---
 import type { BlockNode } from '@odere-pro/markdown';
-import { checkmark16 } from '@odere-pro/icons';
-import { tableName, type DrawContext } from './draw.ts';
+import { csvTable } from '@odere-pro/core';
+import { diffWordsOf, levelOf, numberColumns, tableName, type DrawContext } from './draw.ts';
 import Callout from '../components/Callout/Callout.astro';
 import CopyButton from '../components/CopyButton/CopyButton.astro';
+import DataTable from '../components/DataTable/DataTable.astro';
+import Divider from '../components/Divider/Divider.astro';
 import Figure from '../components/Figure/Figure.astro';
+import List from '../components/List/List.astro';
+import Quote from '../components/Quote/Quote.astro';
 import Table from '../components/Table/Table.astro';
-import VisuallyHidden from '../components/VisuallyHidden/VisuallyHidden.astro';
+import TaskMark from '../list/TaskMark.astro';
+import Diff from './Diff.astro';
 import Inlines from './Inlines.astro';
 
 interface Props {
@@ -16,6 +21,7 @@ interface Props {
 
 const { nodes, context } = Astro.props;
 const { texts, components } = context;
+const diffWords = diffWordsOf(texts);
 ---
 
 {nodes.map((node) => {
@@ -31,8 +37,8 @@ const { texts, components } = context;
   }
   switch (node.type) {
     case 'heading': {
-      const Title = `h${node.level}` as const;
-      return <Title id={node.id} data-section={node.level === 2 ? '' : undefined}
+      const Title = `h${levelOf(node.level, context)}` as const;
+      return <Title id={node.id} tabindex="-1"
         ><Inlines nodes={node.children} context={context}
       /></Title>;
     }
@@ -41,15 +47,15 @@ const { texts, components } = context;
     case 'plain':
       return <Inlines nodes={node.children} context={context} />;
     case 'quote':
-      return <blockquote><Astro.self nodes={node.children} context={context} /></blockquote>;
+      return <Quote><Astro.self nodes={node.children} context={context} /></Quote>;
     case 'callout':
       return <Callout label={node.label} icon={node.icon}
         ><Astro.self nodes={node.children} context={context}
       /></Callout>;
     case 'anchor':
-      return <span id={node.id} />;
+      return <span id={node.id} tabindex="-1" />;
     case 'divider':
-      return <hr />;
+      return <Divider />;
     case 'figure':
       return (
         <Figure
@@ -62,27 +68,44 @@ const { texts, components } = context;
       return <CopyButton {...texts.copy} description={node.place}
         ><pre><code>{node.text}</code></pre></CopyButton
       >;
-    case 'list': {
-      const List = node.ordered ? 'ol' : 'ul';
-      return <List
-        start={node.ordered && node.start !== 1 ? node.start : undefined}
-        data-spread={node.spread ? '' : undefined}
-      >
-        {node.items.map((item) =>
-          item.checked === undefined ? (
-            <li><Astro.self nodes={item.children} context={context} /></li>
-          ) : (
-            <li data-task={item.checked ? 'done' : 'open'}>
-              <span aria-hidden="true">{item.checked && <Fragment set:html={checkmark16} />}</span
-              ><VisuallyHidden text={`${item.checked ? texts.done : texts.open} `} /><Astro.self
-                nodes={item.children}
-                context={context}
-              />
-            </li>
-          ),
-        )}
+    case 'diff':
+      return diffWords === undefined ? (
+        <CopyButton {...texts.copy} description={node.place}
+          ><pre><code>{node.text}</code></pre></CopyButton
+        >
+      ) : (
+        <Diff node={node} copy={texts.copy} words={diffWords} />
+      );
+    case 'dataTable':
+      return csvTable.csvProblems(node.csv).length === 0 ? (
+        <DataTable
+          csv={node.csv}
+          caption={tableName(node, texts)}
+          columns={numberColumns(node.csv)}
+          captionHidden
+        />
+      ) : (
+        <CopyButton {...texts.copy} description={node.place}
+          ><pre><code>{node.csv}</code></pre></CopyButton
+        >
+      );
+    case 'list':
+      return <List numbered={node.ordered} start={node.start} spread={node.spread}>
+        <Fragment slot="itemsContent">
+          {node.items.map(({ checked, children }) =>
+            checked === undefined ? (
+              <li><Astro.self nodes={children} context={context} /></li>
+            ) : (
+              <li data-task={checked ? 'done' : 'open'}>
+                <TaskMark done={checked} label={checked ? texts.done : texts.open} /><Astro.self
+                  nodes={children}
+                  context={context}
+                />
+              </li>
+            ),
+          )}
+        </Fragment>
       </List>;
-    }
     case 'table': {
       const num = (column: number) => (node.numeric.includes(column) ? '' : undefined);
       return <Table

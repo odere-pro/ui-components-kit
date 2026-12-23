@@ -1,4 +1,5 @@
-import { defineContract, number, optional, string, type PropsOf } from '../schema.ts';
+import { defineContract, mayBeEmpty, number, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { elementIdProblems, emptyText } from '../problems.ts';
 
 export const part = defineContract({
@@ -7,7 +8,7 @@ export const part = defineContract({
   props: {
     id: string(),
     number: string(),
-    kicker: string(),
+    kicker: mayBeEmpty(string(), 'a Part with no Kicker'),
     title: string(),
     lead: optional(string()),
     level: optional(number()),
@@ -43,9 +44,9 @@ export type PartProps = PropsOf<typeof part>;
 
 export const partLevels = [1, 2] as const;
 
-export const partProblems = (props: PartProps): string[] => {
+export const partProblems = problemsOf(part.props, (props) => {
   const problems = [...elementIdProblems('id', props.id), ...emptyText(props, ['title'])];
   if (props.level !== undefined && !(partLevels as readonly number[]).includes(props.level))
     problems.push(`level: a Part title is an h1 or an h2, not an h${String(props.level)}`);
   return problems;
-};
+});

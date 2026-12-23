@@ -1,0 +1,32 @@
+---
+import Button from '@odere-pro/astro/Button.astro';
+import OptionGroup from '@odere-pro/astro/OptionGroup.astro';
+
+const rhythms = [
+  { value: 'day', label: 'Each day' },
+  { value: 'week', label: 'Each week' },
+  { value: 'month', label: 'Each month', disabled: true },
+];
+---
+
+<form id="rhythm-form">
+  <OptionGroup
+    label="Send the report (required)"
+    name="rhythm"
+    options={rhythms}
+    help="The report comes at 08:00."
+    required
+  />
+  <Button id="save-rhythm" label="Save the report" seal />
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#rhythm-form');
+  if (form) {
+    document.getElementById('save-rhythm')?.addEventListener('click', () => form.requestSubmit());
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      console.log('Send to the server here', new FormData(form).get('rhythm'));
+    });
+  }
+</script>

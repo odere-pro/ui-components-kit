@@ -45,7 +45,8 @@ const inkFill = async (chip: HTMLElement) => {
 };
 
 export default {
-  title: 'Components/FilterBar',
+  title: 'Compositions/Forms/FilterBar',
+  id: 'components-filterbar',
   component: FilterBarTable,
 };
 

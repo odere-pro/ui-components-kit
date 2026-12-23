@@ -39,9 +39,7 @@ describe('K-6 Card keeps the parts of one item together', () => {
   });
 
   it('refuses an empty text and a level outside 2 to 6', async () => {
-    await expect(render({ title: ' ', label: '' })).rejects.toThrow(
-      'Card: title: the text is empty; label: the text is empty',
-    );
+    await expect(render({ title: ' ' })).rejects.toThrow('Card: title: the text is empty');
     await expect(render({ title: 'Runs', level: 1 })).rejects.toThrow('Card: level: ');
   });
 
