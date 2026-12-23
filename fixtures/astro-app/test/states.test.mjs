@@ -1,7 +1,7 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { agentParts, components, layouts } from '@odere-pro/core';
-import { openBrowser, openPage } from './site.mjs';
+import { openBrowser, openPage, pagesAtOnce } from './site.mjs';
 import { addStateTools, eachControl, ringOf, tabThrough } from './states.mjs';
 
 const RING = 1.2;
@@ -42,7 +42,7 @@ const takesDisabled = (field) => {
   );
 };
 
-describe('each control of each component', { concurrency: true }, () => {
+describe('each control of each component', { concurrency: pagesAtOnce }, () => {
   for (const mode of ['light', 'dark'])
     test(`L-4 shows the focus ring for the keyboard, ${mode}`, () =>
       withPage(mode, async (page) => {

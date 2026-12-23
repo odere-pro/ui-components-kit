@@ -1,9 +1,8 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { availableParallelism } from 'node:os';
 import { agentParts, components, layouts } from '@odere-pro/core';
-import { followLink, goBack, openBrowser, openPage } from './site.mjs';
+import { followLink, goBack, openBrowser, openPage, pagesAtOnce } from './site.mjs';
 import { checks, works } from './scripts.mjs';
 
 const PACKAGE = new URL('../node_modules/@odere-pro/astro/src/components/', import.meta.url);
@@ -36,7 +35,7 @@ test('M-21 each component with a script has a check', () => {
   assert.deepEqual(Object.keys(checks).sort(), scripted);
 });
 
-describe('each component of the package', { concurrency: availableParallelism() }, () => {
+describe('each component of the package', { concurrency: pagesAtOnce }, () => {
   for (const name of names)
     test(`L-10 a page shows 2 of the ${name}`, () =>
       visit(`/plain/${name}/`, async (page) => {
