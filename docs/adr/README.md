@@ -34,7 +34,10 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0020](0020-test-layers-and-known-faults.md) | Test in 7 layers, and prove the tests with known faults | Accepted |
 | [0021](0021-markdown-package-with-a-safe-tree.md) | Read Markdown in its own package, into a safe tree | Accepted |
 | [0022](0022-measure-each-story.md) | Measure each story of the static Storybook | Accepted |
+| [0023](0023-guide-in-storybook-order.md) | Order the guide and the rules from the layout to the specific parts | Accepted |
 | [0024](0024-component-facts-in-the-packages.md) | Ship the component facts in the packages, and keep the agent plugins in their own repo | Accepted |
+| [0025](0025-one-repo-for-the-library-and-the-plugins.md) | Keep the library and the plugins in one repo | Superseded by 0026 |
+| [0026](0026-the-plugins-have-their-own-repo.md) | Give the plugins their own repo, ui-components-marketplace | Accepted |
 
 ## Rules for a record
 

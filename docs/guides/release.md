@@ -75,7 +75,7 @@ If the environment `npm` does not exist, GitHub creates it with no reviewer when
 | Field of the trusted publisher | Value |
 |---|---|
 | Organisation or user | `odere-pro` |
-| Repository | `design-library` |
+| Repository | `ui-components-kit` |
 | Workflow filename | `release.yml`, with no path |
 | Environment name | `npm` |
 | Allowed actions | Select `npm publish`. By default, npm allows only a staged publish |

@@ -1,10 +1,10 @@
 ---
-description: "Root guide of the design-library repo: the goal, the gates, the file table and the rules for agents."
+description: "Root guide of the ui-components-kit repo: the goal, the gates, the file table and the rules for agents."
 tags: [agents, root]
 timestamp: 2026-12-20T19:30:00Z
 ---
 
-# design-library
+# ui-components-kit
 
 Bottom line: a library of design tokens, components and layouts for Astro, SvelteKit and React, published as `@odere-pro` packages. Read the team profile `tmp/plan/PROFILE.md` first, if your checkout has it.
 
@@ -63,7 +63,6 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | `Makefile` | Sets `help` as the default goal, then includes `mk/help.mk` and each other `mk/*.mk` |
 | `mk/` | The make targets: `help.mk` holds the groups and the help, and each other file holds the targets of one area. `mk/AGENTS.md` lists them |
 | `scripts/` | The check scripts, the red-line scripts, the hook scripts and their tests. `scripts/AGENTS.md` lists each file |
-| `.nvmrc` | The Node version of the repo |
 | `.githooks/` | The git hooks: `pre-commit`, `commit-msg`, `pre-push` |
 | `.claude/settings.json` | The plugins and the hooks of Claude Code for this repo |
 | `package.json` | The private root package: the scripts `build`, `typecheck`, `test` and `lint` run through Turborepo |
@@ -71,18 +70,17 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | `pnpm-workspace.yaml` | The workspace globs (`packages/*`, `test-kit`) and the version catalog |
 | `turbo.json` | The Turborepo tasks (`build`, `lint`, `typecheck`, `test`, `pack-check`, `build-storybook`), their outputs and the global inputs of the cache. `mk/AGENTS.md` tells how `--affected` selects a task |
 | `tsconfig.base.json` | The strict TypeScript settings that each package extends |
-| `.npmrc` | The pnpm settings: strict engines, exact versions, auto-installed peers |
+| `.npmrc`, `.nvmrc` | The pnpm settings: strict engines, exact versions, auto-installed peers. The Node version of the repo |
 | `eslint.config.mjs` | ESLint for JavaScript, TypeScript and `.astro` files, and the boundaries rule for the layer order `tokens`, `css`, `core`, `markdown`, `test-kit`, then the libraries |
 | `stylelint.config.mjs` | Stylelint with the standard config |
-| `.prettierrc.json` | The Prettier settings. `packages/astro/AGENTS.md` tells why `astroCompressHTML` is `none` |
-| `.prettierignore` | The files that Prettier does not check |
+| `.prettierrc.json`, `.prettierignore` | The Prettier settings, and the files that Prettier does not check. `packages/astro/AGENTS.md` tells why `astroCompressHTML` is `none` |
 | `.size-limit.js` | The size budget of each package |
 | `fixtures/astro-app/` | The Astro app that installs the packed tarballs. Its `AGENTS.md` tells how the check works |
 | `.changeset/` | The Changesets config and the pending changesets |
 | `.github/workflows/` | `ci.yml` (each command of `make check`, `make test measure`, the package checks and the visual regression on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all`, `make test visual`), `release.yml` (the manual release, with a dry run by default) |
 | `packages/` | The packages `tokens`, `css`, `core`, `icons`, `markdown` and `astro`. Each has its own `AGENTS.md` |
 | `test-kit/` | The private package with the story checks that each library shares. It is never published |
-| `docs/design/` | The design system: one home for each design rule, in the 8 sections of the design system guide. Its `AGENTS.md` tells how to read and change a rule |
+| `docs/design/` | The design system: one home for each design rule, in the 11 sections of the guide in Storybook. Its `AGENTS.md` tells how to read and change a rule |
 | `docs/references/` | The research record: verdicts of the owner, sources, rejected options and `licences.md`. Its `AGENTS.md` tells how to run a review board |
 | `docs/adr/` | The architecture decision records and their index |
 | `.claude/skills/` | The skills of the repo. `docs/standard/skill-standard.md` tells what each holds |
@@ -105,7 +103,7 @@ The red-line scripts are the one place where the rules live. 3 triggers run them
 - The hook checks a `Bash` command for RL-2 only when it is a `git commit`, `git tag` or `git notes` command. Then a command can still read the import source.
 - The hook fails closed: if it cannot read its input or load a script, it blocks the call.
 - A Claude Code session runs `git config core.hooksPath .githooks` at start. Without Claude Code, run `make dev hooks` once.
-- `pre-push` unsets each local git variable (`git rev-parse --local-env-vars`) before `make check`. Git sets them for a hook, and the tests make temporary repos that would then act on this repo.
+- `pre-push` unsets each local git variable (`git rev-parse --local-env-vars`) before `make check`. Git sets them for a hook, and the tests make temporary repos that then act on this repo.
 - `git commit --no-verify` skips the git hooks. CI does not skip. A blocked call shows the red line and a count, never the secret or the term.
 
 ### Hooks of the plugins

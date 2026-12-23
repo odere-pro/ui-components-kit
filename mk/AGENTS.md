@@ -1,5 +1,5 @@
 ---
-description: "The make files of the design-library repo: the groups, the help and the targets that each file holds."
+description: "The make files of the ui-components-kit repo: the groups, the help and the targets that each file holds."
 tags: [agents, make]
 timestamp: 2026-12-21T09:00:00Z
 ---

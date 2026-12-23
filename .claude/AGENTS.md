@@ -1,5 +1,5 @@
 ---
-description: "The Claude Code folder of the design-library repo: which hook, of a plugin or of the project, owns each check."
+description: "The Claude Code folder of the ui-components-kit repo: which hook, of a plugin or of the project, owns each check."
 tags: [agents, hooks]
 timestamp: 2026-12-21T09:00:00Z
 ---
@@ -14,7 +14,7 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 
 ## How
 
-The plugins of the marketplace `agentic-dev-kit` (`.claude/settings.json`) add their own hooks. The plugin `storybook-kit` of the marketplace `ui-components-kit` has no hook. The project hook does not do their checks again.
+The plugins of the marketplace `agentic-dev-kit` (`.claude/settings.json`) add their own hooks. The plugin `storybook-kit` of the marketplace `ui-components-marketplace` has no hook. The project hook does not do their checks again.
 
 | Check | Hook that owns it |
 |---|---|

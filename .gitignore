@@ -39,3 +39,6 @@ out/
 storybook-static/
 .astro/
 /tmp
+
+# Worktrees of Claude Code sessions
+.claude/worktrees/

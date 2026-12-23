@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { environmentProblems, repositoryProblems } from './release-check.mjs';
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'release-check.mjs');
-const REPO = 'odere-pro/design-library';
+const REPO = 'odere-pro/ui-components-kit';
 const temps = [];
 after(() => temps.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
 
@@ -22,7 +22,7 @@ const good = {
   name: '@odere-pro/x',
   repository: {
     type: 'git',
-    url: 'git+https://github.com/odere-pro/design-library.git',
+    url: 'git+https://github.com/odere-pro/ui-components-kit.git',
     directory: 'packages/x',
   },
 };
@@ -78,7 +78,8 @@ test('H-5 a repo with no package fails', () => {
 
 test('H-5 the address must match in upper and lower case', () => {
   assert.equal(
-    repositoryProblems([{ path: 'packages/x', manifest: good }], 'Odere-Pro/design-library').length,
+    repositoryProblems([{ path: 'packages/x', manifest: good }], 'Odere-Pro/ui-components-kit')
+      .length,
     1,
   );
 });

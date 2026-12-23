@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const REPOSITORY = 'odere-pro/design-library';
+const REPOSITORY = 'odere-pro/ui-components-kit';
 
 const addressOf = (repository) => `git+https://github.com/${repository}.git`;
 

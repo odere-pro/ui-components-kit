@@ -1,5 +1,5 @@
 ---
-description: "The script files of the design-library repo: what each check, red-line and hook script does, and its test."
+description: "The script files of the ui-components-kit repo: what each check, red-line and hook script does, and its test."
 tags: [agents, scripts]
 timestamp: 2026-12-21T09:00:00Z
 ---

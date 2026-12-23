@@ -1,10 +1,10 @@
-# design-library
+# ui-components-kit
 
-One design system and 3 component libraries for Astro, SvelteKit and React.
+One design system, and component libraries for Astro, SvelteKit and React.
 
 ## Goal
 
-This repo holds design tokens, themes, UX and UI rules, patterns and component specs. Each component has one spec and 3 native versions: Astro, Svelte for SvelteKit, and React. The versions share the tokens, the styles, the behaviour code and the fixtures. Tests prove that they look and behave the same.
+This repo holds design tokens, themes, rules for the interface, patterns and component specs. Each component has one spec and 3 native versions: Astro, Svelte for SvelteKit, and React. The versions share the tokens, the styles, the behaviour code and the fixtures. Tests prove that they look and behave the same.
 
 Developers and agents use the packages to build sites and apps with a consistent look.
 
@@ -23,9 +23,13 @@ The packages have the npm scope `@odere-pro`. The folder `packages/` holds these
 
 The packages `@odere-pro/svelte` and `@odere-pro/react` are planned. They are not in `packages/` yet.
 
+## Plugins
+
+The repo `odere-pro/ui-components-marketplace` holds the Claude Code plugins that teach an agent to use these components: `astro-kit`, `design-principles` and `storybook-kit`. They install from there, not from npm.
+
 ## Status
 
-The repo is a pnpm workspace with Turborepo, strict TypeScript and lint tools. Each package is a skeleton. `@odere-pro/astro` has a Storybook 11 workbench with 1 sample component. No package is published yet.
+The repo is a pnpm workspace with Turborepo, strict TypeScript and lint tools. `@odere-pro/astro` has a Storybook 11 workbench with each component. No package is published yet.
 
 The owner starts each release from a manual workflow.
 
@@ -59,4 +63,4 @@ The package tests of `@odere-pro/astro` run the stories in Chromium, in the ligh
 | The guides | [docs/README.md](docs/README.md) |
 | The rules for agents | [AGENTS.md](AGENTS.md) |
 
-Remote: https://github.com/odere-pro/design-library
+Remote: https://github.com/odere-pro/ui-components-kit
