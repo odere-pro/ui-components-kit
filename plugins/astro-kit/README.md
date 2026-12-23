@@ -11,8 +11,8 @@ Bottom line: astro-kit gives an agent 8 skills and 3 commands to build an Astro 
 ## Install
 
 ```bash
-claude plugin marketplace add odere-pro/ui-component-library
-claude plugin install astro-kit@ui-component-library --scope project
+claude plugin marketplace add odere-pro/ui-components-kit
+claude plugin install astro-kit@ui-components-kit --scope project
 ```
 
 The app needs Astro 7, `@odere-pro/astro` and `@odere-pro/css`. The commands need Python 3.11 or newer and no package. The `python3` of macOS is 3.9, so install a newer one.
