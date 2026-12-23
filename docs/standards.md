@@ -78,6 +78,7 @@ These rules come from the design system guide and `docs/design/`. Some checks ar
 | DS-1: accessibility check | All users can use each component | `docs/standard/design-standard.md` | `ds-a11y-reviewer` agent | planned, phase 4 |
 | DS-2: token contrast | Text stays readable in each theme and mode | `docs/standard/design-standard.md` | `make token test` | live |
 | No colour, font, icon set or scale is the default theme before the owner picks the design direction | The owner judges the look | `docs/design-system.md` | `owner decision, see the profile` | manual |
+| The stories of a component, a composition and a layout are in the group of their level | A developer sees which part stands alone and which part joins others | `docs/standard/design-standard.md` | `make test affected` | live |
 | DS-5: focus visible | A keyboard user must see where the focus is | `docs/standard/design-standard.md` | `ds-a11y-reviewer` agent | planned, phase 4 |
 | DS-6: target size | A user with a pointer or a finger hits a control with no error | `docs/standard/design-standard.md` | `ds-a11y-reviewer` agent | planned, phase 4 |
 | DS-7: reduced motion | A user who asks for less motion gets none | `docs/standard/design-standard.md` | `ds-a11y-reviewer` agent | planned, phase 4 |

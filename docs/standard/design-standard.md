@@ -61,6 +61,22 @@ Bottom line: this standard gives 7 design rules, DS-1 to DS-7. The register [sta
 
 - A spec states the target size of each control. The size comes from a token, not from this standard.
 
+## Components and compositions
+
+Each part of the library is a component, a composition or a layout. The Storybook sidebar has 1 group for each.
+
+| Level | Rule | Example |
+|---|---|---|
+| Component | It renders no other visible part of the library | Badge, Button, Field |
+| Composition | It renders 1 or more other visible parts of the library | Dialog renders the Button |
+| Layout | It is a term of the group `layout` in [vocabulary.csv](vocabulary.csv) | Frame, Section |
+
+- The subgroups of the sidebar sort the parts by use. A part that opens on top of the page is in `Overlays` of its group: the Tooltip is a component, and the Dialog, the Menu, the Popover and the Toast are compositions.
+- VisuallyHidden does not count, because a user cannot see it.
+- The content that a page puts in a slot does not count. Only the parts that the component renders count.
+- An example that joins parts, such as a form, is a composition, also when the library does not ship it.
+- A test reads the imports of each part and fails when its stories are in the wrong group.
+
 ## Owner decisions
 
 The owner decides the look. No rule here sets a colour, a font, an icon set or a scale. A spec for a new component uses [the spec template](../../specs/_template.md).

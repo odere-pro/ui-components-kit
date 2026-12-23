@@ -285,7 +285,7 @@ test('T-2a each agent state has the colour and the washes of C-4', () => {
 
 test('T-2a the chart context grey is the K-9 share of the text colour in each mode', () => {
   const rule = /context are grey ink: (\d+)% of the text colour/.exec(
-    read('docs/design/components.md'),
+    read('docs/design/charts.md'),
   );
   assert.ok(rule, 'K-9 gives no share');
   for (const mode of ['light', 'dark', 'print']) {

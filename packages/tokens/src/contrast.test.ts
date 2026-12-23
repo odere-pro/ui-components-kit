@@ -249,7 +249,7 @@ describe('the pair table', () => {
     assert.ok([...lightPairs, ...darkPairs].every((pair) => !paths(pair).includes('color.line')));
   });
 
-  test('C-4, C-6: the Badge word is text on each wash at 4.5:1, and the mark has no pair', () => {
+  test('C-4, C-6: the Badge word is text on each wash at 4.5:1, and only the working colour has pairs, as the edge of the aura', () => {
     for (const mode of ['light', 'dark'] as const) {
       for (const [state] of c4States) {
         const word = pairsByMode[mode].filter((pair) =>
@@ -260,7 +260,12 @@ describe('the pair table', () => {
           [['color.text', 4.5], ...(isDiffWash(state) ? [['color.muted', 3]] : [])],
           state,
         );
-        assert.ok(pairsByMode[mode].every((pair) => !paths(pair).includes(`color.agent.${state}`)));
+        assert.deepEqual(
+          pairsByMode[mode]
+            .filter((pair) => pair.fg === `color.agent.${state}`)
+            .map((pair) => `${String(pair.bg)} ${pair.need}`),
+          state === 'working' ? ['color.page 3', 'color.surface 3', 'color.side 3'] : [],
+        );
       }
       const chart = pairsByMode[mode]
         .filter((pair) => pair.fg === 'color.chart-context')

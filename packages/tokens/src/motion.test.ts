@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { cssPath } from '../build.mjs';
 import { group, read, resolve, semantic, tableRows } from './testing/rules.js';
 
-const rows = tableRows(read('docs/design/icons-and-motion.md'), '## Motion (M-3)');
+const rows = tableRows(read('docs/design/component-rules.md'), '## Motion (M-3)');
 const motions: [string, string][] = [
   ['hover', 'Hover'],
   ['enter', 'New content'],
@@ -56,7 +56,7 @@ test('T-2d each easing token is the curve of its M-3 row', () => {
     assert.deepEqual(resolve(`easing.${name}`).$value, curve(rule(motion)), name);
 });
 
-const motionText = read('docs/design/icons-and-motion.md');
+const motionText = read('docs/design/component-rules.md');
 
 test('MOTION-2 the distance and scale tokens are the numbers of M-3', () => {
   const text = (motion: string): string => rows.find(([name]) => name === motion)?.[1] ?? '';
@@ -92,9 +92,6 @@ test('MOTION-1 one prefers-reduced-motion block sets each duration to 0s, before
   for (const [name, value] of set) assert.equal(value, '0s', name);
   const outside = (css.slice(0, start) + css.slice(start + body.length))
     .split('\n}')
-    .filter(
-      (block) =>
-        !/^\s*:root \{/.test(block) && /--ui-(duration|aura-(turn|pulse|motion))/.test(block),
-    );
+    .filter((block) => !/^\s*:root \{/.test(block) && /--ui-(duration|aura-motion)/.test(block));
   assert.deepEqual(outside, [], 'a duration outside :root would win over the reduced motion block');
 });

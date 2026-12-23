@@ -33,6 +33,13 @@ Bottom line: build a document, a guide or a settings page with a [DocLayout](../
 
 The page `fixtures/astro-app/src/pages/pattern/document.astro` is this pattern, and `make pkg fixture` tests it.
 
+## Examples
+
+| Example | What it shows |
+|---|---|
+| `Compositions/Navigation/Examples/Reading progress` in Storybook | A document of 9 parts. The side column and the outline follow the reader |
+| `Compositions/Forms/Examples/Settings form` in Storybook | A settings page with checks, a summary of the faults and a save |
+
 ## Do
 
 - Let the DocLayout write the `h1` from `title` (T-3).

@@ -50,6 +50,6 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 
 ## Page title or H1 (T-3)
 
-- An app screen has one Display title, over the mesh of [screens.md](screens.md). The lead under it is 26 px in weight 300.
+- An app screen has one Display title, over the mesh of [layout.md](layout.md). The lead under it is 26 px in weight 300.
 - On a phone, the title of an app screen takes the Title role.
 - A document, a guide or a settings page has no mesh. Its title is H1, and its headings go down from there.

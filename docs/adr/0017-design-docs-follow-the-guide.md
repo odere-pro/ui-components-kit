@@ -12,6 +12,13 @@ Bottom line: The design rules will live in `docs/design/`. Each section of the d
 
 Accepted on 2026-12-21. This record follows [record 0016](0016-ink-and-light-direction.md).
 
+Superseded in part on 2026-12-23 by [record 0023](0023-guide-in-storybook-order.md):
+
+- The 8 sections and their order. `docs/design/` now has 11 sections in another order.
+- The first design system guide as the picture of the files. The guide in Storybook takes that role.
+
+The other decisions stay: one home for each rule, the principles in `docs/design/principles/`, the research record in `docs/references/`, and the file as the correct source.
+
 ## Context
 
 The research of phase 2 wrote each rule into the record file of its board. A rule was often in 2 or 3 files: the board file, `direction.md` and a principle file. The owner approved the design system guide, which shows all rules on one page in 8 sections. The owner asked for files in the same order as the guide, with no duplicates. The owner also asked for a harness that tells agents how to use the files.

@@ -36,6 +36,12 @@ export const c5: readonly Row[] = [
   ['dark: seal on side', '#D96629', '#111111', 5.29, 3],
   ['light: filled part on track', '#0D0D0D', '#B6B6B3', 9.56, 3],
   ['dark: filled part on track', '#F5F5F5', '#535353', 7.06, 3],
+  ['light: aura edge on page', '#5A82B3', '#F5F4F0', 3.61, 3],
+  ['light: aura edge on surface', '#5A82B3', '#ECEBE7', 3.33, 3],
+  ['light: aura edge on side', '#5A82B3', '#ECEBE7', 3.33, 3],
+  ['dark: aura edge on page', '#5A82B3', '#171717', 4.51, 3],
+  ['dark: aura edge on surface', '#5A82B3', '#1F1F1F', 4.14, 3],
+  ['dark: aura edge on side', '#5A82B3', '#111111', 4.75, 3],
   ['light: line on page', '#D5D4D0', '#F5F4F0', 1.35, 0],
   ['dark: line on page', '#333333', '#171717', 1.42, 0],
 ];

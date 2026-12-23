@@ -51,7 +51,7 @@ The library supports pages from left to right only.
 - [design/](design/README.md) is the one home of each design rule. Each rule has an ID, for example K-3 for the Badge.
 - A spec cites the rule ID and gives its value. A value that no rule gives is a question to the owner in the spec, not a choice of the spec.
 - When the owner answers a question, the rule goes into `design/` first. Then each spec that cites it changes to match.
-- The design system guide draws each rule of `design/` on one page, in dark mode and in light mode. [design/README.md](design/README.md) tells where it is. If the guide and a file disagree, the file is correct.
+- The guide in Storybook shows the rules of `design/` on live components, in the order of [design/README.md](design/README.md). If the guide and a file disagree, the file is correct.
 - After each rule change, the guide changes too. Step 8 of [design/AGENTS.md](design/AGENTS.md) gives the step.
 
 ## From a spec to 3 libraries
