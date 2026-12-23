@@ -1,0 +1,51 @@
+---
+import '@odere-pro/css/components/composer.css';
+import { composerProblems, rootAttributes, type ComposerProps } from '@odere-pro/core';
+import { arrowUp16, attach16, sparkle16, stop16 } from '@odere-pro/icons';
+import Button from '../Button/Button.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = ComposerProps & Omit<HTMLAttributes<'form'>, keyof ComposerProps>;
+
+const problems = composerProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Composer: ${problems.join('; ')}`);
+
+const { label, placeholder, sendLabel, stopLabel, attachLabel, working, ...attributes } =
+  Astro.props;
+const root = rootAttributes(
+  {
+    class: 'ui-composer',
+    'data-part': 'root',
+    'data-ui-composer': '',
+    'data-working': working === undefined ? undefined : '',
+  },
+  attributes,
+);
+---
+
+<form {...root}>
+  <p data-part="working-text" role="status" data-ui-working>
+    <Fragment set:html={sparkle16} /><span>{working}</span>
+  </p>
+  <div data-part="box">
+    <span data-part="aura-pulse" aria-hidden="true"></span>
+    <span data-part="aura-edge" aria-hidden="true"></span>
+    {attachLabel !== undefined && <Button label={attachLabel} value="attach" iconAlone hidden>
+      <Fragment set:html={attach16} />
+    </Button>}
+    <textarea data-part="control" rows="1" aria-label={label} placeholder={placeholder}></textarea>
+    {stopLabel !== undefined && <Button label={stopLabel} value="stop" iconAlone hidden>
+      <Fragment set:html={stop16} />
+    </Button>}
+    <Button label={sendLabel} value="send" iconAlone hidden>
+      <Fragment set:html={arrowUp16} />
+    </Button>
+  </div>
+</form>
+
+<script>
+  import { compose } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => compose.bindComposers(document));
+</script>

@@ -1,0 +1,110 @@
+import { inSection } from './specimen.ts';
+
+export const iconNames = [
+  'add',
+  'search',
+  'send',
+  'attach',
+  'edit',
+  'copy',
+  'delete',
+  'share',
+  'download',
+  'refresh',
+  'undo',
+  'filter',
+  'sort',
+  'settings',
+  'bot',
+  'run',
+  'stop',
+  'code',
+  'terminal',
+  'branch',
+  'file',
+  'folder',
+  'chats',
+  'notification',
+  'check',
+  'warning',
+  'error',
+  'info',
+  'time',
+  'sparkle',
+  'more',
+  'close',
+];
+
+const motions = ['hover', 'content', 'menus', 'working', 'scroll', 'page', 'less'];
+const demos = ['hover', 'menu', 'working', 'scrollbar'];
+const demo = (index: number) => `#icons > div:nth-child(8) > div:nth-child(${String(index)})`;
+
+export const icons = inSection('icons', [
+  { id: 'section-icons', drawnBy: 'page', part: 'Section', guide: '#icons' },
+  {
+    id: 'title-icons',
+    drawnBy: 'component',
+    part: 'Section',
+    guide: '#icons > div:nth-child(1) > h2',
+    story: '[data-specimen="title-icons"] > h2',
+  },
+  { id: 'intro-icons', drawnBy: 'page', part: 'Text', guide: '#icons > p' },
+  ...['icons', 'motion'].map((name, index) => ({
+    id: `title-icons-${name}`,
+    drawnBy: 'component' as const,
+    part: 'Section',
+    guide: `#icons > h3:nth-child(${String([3, 6][index])})`,
+    story: `[data-guide-group="${name}"] h3`,
+  })),
+  ...['16', '20'].map((size, index) => ({
+    id: `icon-size-${size}`,
+    drawnBy: 'component' as const,
+    part: 'Icon',
+    guide: `#icons > div:nth-child(4) > span:nth-child(${String(index + 1)})`,
+  })),
+  { id: 'icon-grid', drawnBy: 'page', part: 'Icon', guide: '#icons > div:nth-child(5)' },
+  ...iconNames.map((name, index) => ({
+    id: `icon-${name}`,
+    drawnBy: 'component' as const,
+    part: 'Icon',
+    guide: `#icons > div:nth-child(5) > div:nth-child(${String(index + 1)})`,
+  })),
+  { id: 'motion-table', drawnBy: 'page', part: 'Text', guide: '#icons > div:nth-child(7) > table' },
+  ...motions.map((name, index) => ({
+    id: `motion-${name}`,
+    drawnBy: 'page' as const,
+    part: 'Text',
+    guide: `#icons > div:nth-child(7) tr:nth-child(${String(index + 1)})`,
+  })),
+  ...demos.map((name, index) => ({
+    id: `demo-title-${name}`,
+    drawnBy: 'token' as const,
+    part: 'type.h4',
+    guide: `${demo(index + 1)} > p:nth-child(1)`,
+  })),
+  {
+    id: 'demo-hover-rows',
+    drawnBy: 'missing',
+    part: 'Row with a hover fill',
+    guide: `${demo(1)} > div`,
+  },
+  {
+    id: 'demo-menu-button',
+    drawnBy: 'component',
+    part: 'Button',
+    guide: `${demo(2)} > div > div > button`,
+  },
+  {
+    id: 'demo-working-text',
+    drawnBy: 'missing',
+    part: 'Working text',
+    guide: `${demo(3)} > div > span:nth-child(1)`,
+  },
+  {
+    id: 'demo-done-text',
+    drawnBy: 'component',
+    part: 'Icon',
+    guide: `${demo(3)} > div > span:nth-child(2)`,
+  },
+  { id: 'demo-scrollbar', drawnBy: 'page', part: 'a box that scrolls', guide: `${demo(4)} > div` },
+]);

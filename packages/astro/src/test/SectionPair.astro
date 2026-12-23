@@ -1,0 +1,19 @@
+---
+import Section from '../components/Section/Section.astro';
+
+interface Props {
+  paragraphs: string[];
+  prefix?: string;
+  level?: number;
+}
+
+const { paragraphs, prefix = '', level } = Astro.props;
+const levels = level === undefined ? {} : { level };
+---
+
+<Section id={`${prefix}install`} title="Install" {...levels}
+  >{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</Section
+>
+<Section id={`${prefix}run`} title="Run" {...levels}
+  >{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</Section
+>

@@ -1,0 +1,36 @@
+---
+import '@odere-pro/css/components/button.css';
+import '@odere-pro/css/components/empty-state.css';
+import { emptyStateProblems, partId, rootAttributes, type EmptyStateProps } from '@odere-pro/core';
+import Button from '../Button/Button.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = EmptyStateProps & Omit<HTMLAttributes<'div'>, keyof EmptyStateProps>;
+
+const problems = emptyStateProblems(Astro.props);
+if (problems.length > 0) throw new Error(`EmptyState: ${problems.join('; ')}`);
+
+const { title, text, buttonLabel, seal = false, level = 3, ...attributes } = Astro.props;
+const Heading = `h${level}` as 'h3';
+const heading = partId('empty-state', 'heading');
+const root = rootAttributes(
+  { class: 'ui-empty-state', 'data-part': 'root', 'data-ui-empty-state': '' },
+  attributes,
+);
+---
+
+<div {...root}>
+  {Astro.slots.has('icon') && <span data-part="icon" aria-hidden="true"><slot name="icon" /></span>}
+  <Heading id={heading} data-part="title">{title}</Heading>
+  <p data-part="text">{text}</p>
+  <Button label={buttonLabel} value="start" seal={seal} describedBy={heading} hidden
+    ><slot name="buttonIcon"
+  /></Button>
+</div>
+
+<script>
+  import { emptyStart } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => emptyStart.bindEmptyStates(document));
+</script>

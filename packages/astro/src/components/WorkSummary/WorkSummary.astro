@@ -1,0 +1,44 @@
+---
+import '@odere-pro/css/components/visually-hidden.css';
+import '@odere-pro/css/components/work-summary.css';
+import {
+  rootAttributes,
+  workSummaryItems,
+  workSummaryProblems,
+  type WorkSummaryProps,
+} from '@odere-pro/core';
+import { chevronRight16 } from '@odere-pro/icons';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = WorkSummaryProps & Omit<HTMLAttributes<'button'>, keyof WorkSummaryProps>;
+
+const problems = workSummaryProblems(Astro.props);
+if (problems.length > 0) throw new Error(`WorkSummary: ${problems.join('; ')}`);
+const { filesRead, filesChanged, commands, duration, texts, label, open, ...attributes } =
+  Astro.props;
+const items = workSummaryItems({ filesRead, filesChanged, commands, duration, texts });
+const root = rootAttributes(
+  {
+    class: 'ui-work-summary',
+    type: 'button',
+    'aria-expanded': open === true ? 'true' : 'false',
+    'data-ui-summary': '',
+  },
+  attributes,
+);
+---
+
+<button {...root}>
+  <Fragment set:html={chevronRight16} /><span
+    >{items.map((item, index) => (
+      <>{index > 0 && <>{' '}<span aria-hidden="true">·</span>{' '}</>}{item}</>
+    ))}</span
+  >{label !== undefined && <>{' '}<span class="ui-visually-hidden">{label}</span></>}
+</button>
+
+<script>
+  import { summary } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => summary.bindSummaries(document));
+</script>

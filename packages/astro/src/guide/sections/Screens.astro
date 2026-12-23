@@ -1,0 +1,30 @@
+---
+import { sparkle16 } from '@odere-pro/icons';
+import Button from '../../components/Button/Button.astro';
+import GuideGroup from '../GuideGroup.astro';
+import GuideSection from '../GuideSection.astro';
+import Missing from '../Missing.astro';
+import ScreensApp from './ScreensApp.astro';
+---
+
+<GuideSection
+  name="screens"
+  title="Screens"
+  intro="An app screen in dark mode, in light mode and on a phone. Light and dark are equal, and each screen works in both. The app follows the system setting, and the user can change it. The one-letter shortcut of the ModeSwitch works only while the ModeSwitch has focus. The mesh sits behind the page title only and fades into the page. Sample data."
+>
+  <div>
+    <Button label="Show the agent idle" data-specimen="button-agent-idle"
+      ><Fragment set:html={sparkle16}
+    /></Button>
+  </div>
+  <ScreensApp mode="dark" />
+  <Missing part="a second Frame on one page, the light screen" />
+  <GuideGroup title="Phone">
+    <p class="guide-text" data-specimen="text-phone">
+      At 390 px the navigation goes into a top bar, the figures sit in 2 columns, and the chat sits
+      above the change. Rows stay 55 px.
+    </p>
+    <Missing part="a second Frame on one page, the dark phone" />
+    <Missing part="a second Frame on one page, the light phone" />
+  </GuideGroup>
+</GuideSection>

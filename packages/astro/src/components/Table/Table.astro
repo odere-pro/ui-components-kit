@@ -1,0 +1,61 @@
+---
+import '@odere-pro/css/components/table.css';
+import { partId, rootAttributes, tableProblems, type TableProps } from '@odere-pro/core';
+import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = TableProps & Omit<HTMLAttributes<'div'>, keyof TableProps>;
+
+const problems = tableProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Table: ${problems.join('; ')}`);
+
+const {
+  head,
+  rows,
+  caption,
+  captionHidden,
+  compact,
+  id,
+  numeric = [],
+  rowHeader = 0,
+  ...attributes
+} = Astro.props;
+const captionId = partId('table', 'caption');
+const root = rootAttributes(
+  {
+    class: 'ui-table',
+    'data-compact': compact === true ? '' : undefined,
+    role: 'region',
+    tabindex: 0,
+    'aria-labelledby': captionId,
+  },
+  attributes,
+);
+const num = (column: number) => (numeric.includes(column) ? '' : undefined);
+---
+
+<div {...root}>
+  <table id={id}>
+    <caption id={captionId} data-hidden={captionHidden === true ? '' : undefined}>
+      {captionHidden === true ? <VisuallyHidden text={caption} /> : caption}
+    </caption>
+    <slot name="rowsContent">
+      <thead>
+        <tr>
+          {head.map((text, column) => <th scope="col" data-num={num(column)}>{text}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => <tr>
+          {head.map((_, column) =>
+            column === rowHeader ? (
+              <th scope="row" data-num={num(column)}>{row[column] ?? ''}</th>
+            ) : (
+              <td data-num={num(column)}>{row[column] ?? ''}</td>
+            ),
+          )}
+        </tr>)}
+      </tbody>
+    </slot>
+  </table>
+</div>

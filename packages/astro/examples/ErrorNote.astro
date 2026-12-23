@@ -1,0 +1,17 @@
+---
+import ErrorNote from '@odere-pro/astro/ErrorNote.astro';
+---
+
+<ErrorNote
+  id="run-error"
+  errorLabel="Error."
+  message="The run stopped because the database did not answer. Start the run again."
+  detail="Step 3 of 5, at 14:02"
+  buttonLabel="Run again"
+/>
+
+<script>
+  document.getElementById('run-error')?.addEventListener('retry', () => {
+    console.log('Start the run again here');
+  });
+</script>

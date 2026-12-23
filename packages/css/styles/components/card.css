@@ -1,0 +1,54 @@
+@layer reset, tokens, base, components;
+
+@import url('../shared/card.css');
+
+@layer components {
+  .ui-card {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: var(--ui-type-body-size);
+    font-weight: var(--ui-type-body-weight);
+    line-height: var(--ui-type-body-line-height);
+    letter-spacing: var(--ui-type-body-letter-spacing);
+  }
+
+  .ui-card > header {
+    display: grid;
+    gap: var(--ui-space-3);
+  }
+
+  .ui-card > header > [data-part='title'] {
+    margin: 0;
+    font-size: var(--ui-type-h4-size);
+    font-weight: var(--ui-type-h4-weight);
+    line-height: var(--ui-type-h4-line-height);
+    letter-spacing: var(--ui-type-h4-letter-spacing);
+    overflow-wrap: anywhere;
+  }
+
+  .ui-card > header > [data-part='text'] {
+    margin: 0;
+    color: var(--ui-color-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .ui-card > :is(.ui-badge, .ui-agent-state, .ui-provenance-badge) {
+    justify-self: start;
+  }
+
+  .ui-card > [data-part='actions'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-space-3);
+  }
+
+  [data-mode='print'] .ui-card > [data-part='actions'] {
+    display: none;
+  }
+
+  @media print {
+    .ui-card > [data-part='actions'] {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+---
+interface Props {
+  name: string;
+  title: string;
+  facts: readonly (readonly [string, string, string])[];
+}
+
+const { name, title, facts } = Astro.props;
+---
+
+<div class="anatomy" data-specimen={`anatomy-${name}`}>
+  <h3 data-specimen={`anatomy-${name}-title`}>{title}</h3>
+  <div class="anatomy-columns">
+    <div class="anatomy-side">
+      <div class="anatomy-drawing" data-specimen={`anatomy-${name}-drawing`}><slot /></div>
+    </div>
+    <dl class="anatomy-facts" data-specimen={`anatomy-${name}-facts`}>
+      {facts.map(([property, value, note]) => <div>
+        <dt>{property}</dt>
+        <dd>{value}</dd>
+        <dd data-muted>{note}</dd>
+      </div>)}
+    </dl>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-callout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-3);
+    margin: 0;
+    padding-inline-start: calc(var(--ui-space-4) - var(--ui-border-width));
+    border-inline-start: var(--ui-border-width) solid var(--ui-color-subtle);
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-body-size);
+    font-weight: var(--ui-type-body-weight);
+    line-height: var(--ui-type-body-line-height);
+    letter-spacing: var(--ui-type-body-letter-spacing);
+  }
+
+  .ui-callout > * {
+    min-inline-size: 0;
+    margin-block: 0;
+  }
+
+  .ui-callout > p {
+    overflow-wrap: anywhere;
+  }
+
+  .ui-callout > p:first-child {
+    display: flex;
+    gap: var(--ui-space-3);
+    font-size: var(--ui-type-h4-size);
+    font-weight: var(--ui-type-h4-weight);
+    line-height: var(--ui-type-h4-line-height);
+    letter-spacing: var(--ui-type-h4-letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-callout > p:first-child > svg {
+    flex: none;
+    margin-block-start: calc((var(--ui-type-h4-line-height) - var(--ui-type-h4-size)) / 2);
+  }
+
+  .ui-callout > p:first-child > span {
+    min-inline-size: 0;
+  }
+
+  @media print {
+    .ui-callout > p:first-child {
+      break-after: avoid;
+    }
+  }
+}

@@ -1,0 +1,152 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { bindAppNav } from './app-nav.ts';
+import { bindCopy } from './copy.ts';
+import { bindEmptyState } from './empty-start.ts';
+import { bindErrorNote } from './error-retry.ts';
+import { bindDialog } from './dialog.ts';
+import { bindFilters } from './filters.ts';
+import { bindInlineDiff } from './diff-decisions.ts';
+import { bindMenu } from './menu.ts';
+import { bindModeSwitches, type ModeEnv } from './mode.ts';
+import { bindChangePreview } from './preview-decisions.ts';
+import { watchProgress } from './progress.ts';
+import { bindReviewPanel } from './review-flow.ts';
+import { bindScrollspy } from './scrollspy.ts';
+import { bindSummaries } from './summary.ts';
+import { bindTaskCard } from './task-review.ts';
+import { bindToast } from './toast.ts';
+
+type Binder = (root: HTMLElement) => () => void;
+
+const el = (tag: string, attrs: Record<string, string> = {}): HTMLElement => {
+  const node = document.createElement(tag);
+  Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+  return node;
+};
+
+const modeEnv = (): ModeEnv => ({
+  root: document.documentElement,
+  query: new EventTarget() as unknown as ModeEnv['query'],
+  storage: undefined,
+});
+
+const binders: Record<string, Binder> = {
+  appNav: (root) => {
+    root.append(el('button', { 'aria-expanded': 'false', hidden: '' }));
+    return bindAppNav(root);
+  },
+  mode: (root) => {
+    const node = el('span', { 'data-ui-mode': '' });
+    node.append(el('button'));
+    root.append(node);
+    return bindModeSwitches(root, modeEnv());
+  },
+  copy: (root) => {
+    root.innerHTML =
+      '<button></button><span data-ui-copy-label></span><span data-ui-copy-live><span></span></span><pre></pre>';
+    return bindCopy(root, undefined);
+  },
+  filters: (root) => {
+    root.append(el('button', { 'data-value': 'a' }));
+    return bindFilters(root, [el('tr')]);
+  },
+  scrollspy: (root) => bindScrollspy(root, window),
+  taskReview: (root) => {
+    root.innerHTML = '<button data-value="review" hidden></button>';
+    return bindTaskCard(root);
+  },
+  previewDecisions: (root) => bindChangePreview(root),
+  diffDecisions: (root) => bindInlineDiff(root),
+  reviewFlow: (root) => bindReviewPanel(root),
+  progress: (root) => {
+    root.append(el('div', { 'data-ui-progress': '' }));
+    return watchProgress(root, window);
+  },
+  summary: (root) => {
+    root.append(el('button', { 'data-ui-summary': '' }));
+    return bindSummaries(root);
+  },
+  emptyStart: (root) => {
+    root.append(el('button', { 'data-value': 'start' }));
+    return bindEmptyState(root);
+  },
+  errorRetry: (root) => {
+    root.innerHTML = '<div data-part="body"><button data-value="retry"></button></div>';
+    return bindErrorNote(root);
+  },
+  dialog: (root) => {
+    root.innerHTML =
+      '<dialog id="ask"><div data-part="actions"><button data-value="dismiss"></button><button data-value="confirm"></button></div></dialog><button data-ui-dialog-open="ask"></button>';
+    return bindDialog(root.querySelector('dialog') as HTMLDialogElement);
+  },
+  menu: (root) => {
+    root.innerHTML = '<button></button><div role="menu"></div>';
+    const list = root.querySelector('[role="menu"]') as HTMLElement;
+    list.showPopover = () => undefined;
+    list.hidePopover = () => undefined;
+    const stop = bindMenu(root);
+    root.querySelector('button')?.click();
+    return stop;
+  },
+  toast: (root) => {
+    root.innerHTML =
+      '<div role="status">Link copied</div><button data-value="action"></button><button data-value="dismiss"></button>';
+    return bindToast(root);
+  },
+};
+
+describe('C-1 each DOM behaviour takes a root element and returns a cleanup function', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    document.body.replaceChildren();
+  });
+
+  it('covers the 16 DOM behaviours', () => {
+    expect(Object.keys(binders)).toHaveLength(16);
+  });
+
+  it.each(Object.keys(binders))('%s removes each listener that it added', (name) => {
+    type Entry = { target: EventTarget; type: string; listener: unknown };
+    const live: Entry[] = [];
+    let added = 0;
+    const at = (target: EventTarget, type: string, listener: unknown): number =>
+      live.findIndex(
+        (entry) => entry.target === target && entry.type === type && entry.listener === listener,
+      );
+    const owners = new Set<object>();
+    for (const target of [document.createElement('div'), document, window, new EventTarget()]) {
+      let proto: object | null = target;
+      while (proto && !Object.hasOwn(proto, 'addEventListener'))
+        proto = Object.getPrototypeOf(proto);
+      if (proto) owners.add(proto);
+    }
+    [...owners].forEach((owner) =>
+      vi.spyOn(owner as EventTarget, 'addEventListener').mockImplementation(function (
+        this: EventTarget,
+        type: string,
+        listener: EventListenerOrEventListenerObject | null,
+      ) {
+        added += 1;
+        if (at(this, type, listener) < 0) live.push({ target: this, type, listener });
+      }),
+    );
+    [...owners].forEach((owner) =>
+      vi.spyOn(owner as EventTarget, 'removeEventListener').mockImplementation(function (
+        this: EventTarget,
+        type: string,
+        listener: EventListenerOrEventListenerObject | null,
+      ) {
+        const index = at(this, type, listener);
+        if (index >= 0) live.splice(index, 1);
+      }),
+    );
+    const root = el('div');
+    document.body.append(root);
+    const cleanup = binders[name]?.(root);
+    expect(typeof cleanup).toBe('function');
+    expect(added).toBeGreaterThan(0);
+    expect(live.length).toBeGreaterThan(0);
+    cleanup?.();
+    expect(live.map(({ type }) => type)).toEqual([]);
+  });
+});

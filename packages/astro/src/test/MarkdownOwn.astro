@@ -1,0 +1,11 @@
+---
+import type { MarkdownNode } from '@odere-pro/markdown';
+
+interface Props {
+  node: MarkdownNode;
+}
+
+const { node } = Astro.props;
+---
+
+<div data-own={node.type}><slot /></div>

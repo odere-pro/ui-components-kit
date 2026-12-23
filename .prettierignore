@@ -1,0 +1,17 @@
+node_modules
+dist
+.turbo
+.astro
+storybook-static
+.changeset/*.md
+pnpm-lock.yaml
+tmp
+docs
+specs
+*.md
+.claude
+.githooks
+out
+plugins
+.claude-plugin
+.venv

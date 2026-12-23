@@ -1,0 +1,85 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ui-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ui-color-muted);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-legend > li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ui-space-2);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-legend > li > [data-key] {
+    flex: none;
+    inline-size: var(--ui-space-3);
+    block-size: var(--ui-space-3);
+    margin-block-start: calc((var(--ui-type-small-line-height) - var(--ui-space-3)) / 2);
+    forced-color-adjust: none;
+    print-color-adjust: exact;
+  }
+
+  .ui-legend > li > [data-key='s1'] {
+    background: var(--ui-color-series-1);
+  }
+
+  .ui-legend > li > [data-key='s2'] {
+    background: var(--ui-color-series-2);
+  }
+
+  .ui-legend > li > [data-key='s3'] {
+    background: var(--ui-color-series-3);
+  }
+
+  .ui-legend > li > [data-key='s4'] {
+    background: var(--ui-color-series-4);
+  }
+
+  .ui-legend > li > [data-key='s5'] {
+    background: var(--ui-color-series-5);
+  }
+
+  .ui-legend > li > [data-key='s6'] {
+    background: var(--ui-color-series-6);
+  }
+
+  .ui-legend > li > [data-key='context'] {
+    background: var(--ui-color-chart-context);
+  }
+
+  .ui-legend > li > [data-key='measured'] {
+    background: var(--ui-color-seal);
+  }
+
+  .ui-legend > li > [data-key='target'] {
+    block-size: 0;
+    margin-block-start: calc(var(--ui-type-small-line-height) / 2);
+    border-block-start: var(--ui-border-width) dashed var(--ui-color-text);
+  }
+
+  @media (forced-colors: active) {
+    .ui-legend > li > [data-key]:not([data-key='target']) {
+      outline: var(--ui-border-width) solid CanvasText;
+    }
+
+    .ui-legend > li > [data-key='target'] {
+      border-block-start-color: CanvasText;
+    }
+  }
+}

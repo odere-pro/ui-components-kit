@@ -1,0 +1,92 @@
+---
+import '@odere-pro/css/components/bar-chart.css';
+import { barChartProblems, charts, rootAttributes, type BarChartProps } from '@odere-pro/core';
+import Legend from '../Legend/Legend.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = BarChartProps & Omit<HTMLAttributes<'div'>, keyof BarChartProps>;
+
+const problems = barChartProblems(Astro.props);
+if (problems.length > 0) throw new Error(`BarChart: ${problems.join('; ')}`);
+
+const { title, steps, marked, measured, target, unit, texts, ...attributes } = Astro.props;
+const bars =
+  measured === undefined ? steps : [...steps, { label: texts.measured ?? '', value: measured }];
+const markedBar = marked ?? steps.length;
+const layout = charts.barLayout(
+  bars.map((bar) => bar.value),
+  markedBar,
+  target,
+);
+const columns = bars.map(({ label, value }, i) => {
+  const isMarked = i === markedBar;
+  const number = charts.withUnit(value, unit);
+  return {
+    label,
+    isMarked,
+    number: isMarked && texts.marked ? `${number} ${texts.marked}` : number,
+    height: `${layout.heights[i]}%`,
+  };
+});
+const goal =
+  target === undefined
+    ? undefined
+    : {
+        y: `${100 - (layout.target ?? 0)}%`,
+        number: charts.withUnit(target, unit),
+        keys: [
+          { key: 'context' as const, label: texts.budget },
+          { key: 'measured' as const, label: texts.measuredKey ?? '' },
+          { key: 'target' as const, label: texts.target ?? '' },
+        ],
+      };
+const root = rootAttributes({ class: 'ui-bar-chart', 'data-part': 'root' }, attributes);
+---
+
+<div {...root}>
+  <div data-part="plot" aria-hidden="true">
+    {columns.map((column) => <div data-part="step">
+      {column.isMarked && <span data-part="number">{column.number}</span>}
+      {column.isMarked && layout.lift > 0 && (
+        <svg width="100%" height={`${layout.lift}%`} focusable="false"></svg>
+      )}
+      <svg
+        data-part="bar"
+        data-marked={column.isMarked ? '' : undefined}
+        width="100%"
+        height={column.height}
+        focusable="false"
+      >
+        <rect width="100%" height="100%"></rect>
+      </svg>
+    </div>)}
+    {goal && <svg width="100%" height="100%" focusable="false">
+      <line data-part="target" x1="0" x2="100%" y1={goal.y} y2={goal.y}></line>
+    </svg>}
+  </div>
+  <div data-part="labels" aria-hidden="true">
+    {columns.map((column) => <span data-part="label">{column.label}</span>)}
+  </div>
+  <div data-part="data">
+    <table>
+      <caption>
+        {title}
+      </caption>
+      <thead>
+        <tr>
+          <td></td>
+          <th scope="col">{texts.budget}</th>
+          {goal && <th scope="col">{texts.target}</th>}
+        </tr>
+      </thead>
+      <tbody>
+        {columns.map((column) => <tr>
+          <th scope="row">{column.label}</th>
+          <td>{column.number}</td>
+          {goal && <td>{goal.number}</td>}
+        </tr>)}
+      </tbody>
+    </table>
+  </div>
+  {goal && <Legend items={goal.keys} />}
+</div>

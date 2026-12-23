@@ -1,0 +1,44 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-copy-button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-3);
+  }
+
+  .ui-copy-button > button {
+    align-self: flex-end;
+  }
+
+  .ui-copy-button > pre {
+    margin: 0;
+    padding: calc(var(--ui-space-4) - var(--ui-border-width));
+    border: var(--ui-border-width) solid var(--ui-color-line);
+    border-radius: var(--ui-radius-control);
+    corner-shape: squircle;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-copy-button > [data-ui-copy-live] {
+    position: absolute;
+  }
+
+  .ui-copy-button > button > svg {
+    display: none;
+  }
+
+  .ui-copy-button > button:not([data-state]) > svg:nth-of-type(1),
+  .ui-copy-button > button[data-state='done'] > svg:nth-of-type(2),
+  .ui-copy-button > button[data-state='error'] > svg:nth-of-type(3) {
+    display: block;
+  }
+
+  @media print {
+    .ui-copy-button > button {
+      display: none;
+    }
+  }
+}

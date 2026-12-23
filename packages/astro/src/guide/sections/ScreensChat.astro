@@ -1,0 +1,46 @@
+---
+import ChangePreview from '../../components/ChangePreview/ChangePreview.astro';
+import ChatBubble from '../../components/ChatBubble/ChatBubble.astro';
+import Composer from '../../components/Composer/Composer.astro';
+import ProvenanceBadge from '../../components/ProvenanceBadge/ProvenanceBadge.astro';
+import VisuallyHidden from '../../components/VisuallyHidden/VisuallyHidden.astro';
+import { change } from './screens-data.ts';
+
+interface Props {
+  prefix: 'screen' | 'phone';
+  mode: 'dark' | 'light';
+}
+
+const { prefix, mode } = Astro.props;
+const id = (name: string) => `${prefix}-${name}-${mode}`;
+---
+
+<div class="guide-screen-work" data-one-column={prefix === 'phone' ? '' : undefined}>
+  <div class="guide-screen-chat" data-specimen={id('chat')}>
+    <div class="guide-screen-turn">
+      <ChatBubble author="You" data-specimen={id('chat-bubble')}
+        ><p>Why did the docs move fail?</p></ChatBubble
+      >
+      <div class="guide-screen-answer">
+        <ProvenanceBadge label="Written by" agent="agent-2" data-specimen={id('provenance')} />
+        <p class="guide-screen-reply" data-muted data-specimen={id('reply')}>
+          The new folder already had a file with the same name. I stopped before I wrote over it.
+          Choose a new name, or let me merge the two files.
+        </p>
+      </div>
+    </div>
+    <Composer
+      label="Reply to the agent"
+      placeholder="Reply to the agent"
+      sendLabel="Send"
+      stopLabel="Stop the agent"
+      attachLabel="Attach a file"
+      working="agent-2 is writing a reply"
+      data-specimen={id('composer')}
+    />
+  </div>
+  <div>
+    <h2 class="guide-screen-heading"><VisuallyHidden text="The change" /></h2>
+    <ChangePreview {...change} data-specimen={id('change-preview')} />
+  </div>
+</div>

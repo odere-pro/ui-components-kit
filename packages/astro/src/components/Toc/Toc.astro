@@ -1,0 +1,29 @@
+---
+import '@odere-pro/css/components/toc.css';
+import { rootAttributes, tocProblems, type TocProps } from '@odere-pro/core';
+import Link from '../Link/Link.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = TocProps & Omit<HTMLAttributes<'nav'>, keyof TocProps>;
+
+const problems = tocProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Toc: ${problems.join('; ')}`);
+
+const { part, label, items, ...attributes } = Astro.props;
+const root = rootAttributes({ class: 'ui-toc', 'aria-label': label, 'data-toc': part }, attributes);
+---
+
+<nav {...root}>
+  <ul role="list">
+    {items.map((item) => <li>
+      <Link href={`#${item.id}`} label={item.label} />
+    </li>)}
+  </ul>
+</nav>
+
+<script>
+  import { scrollspy } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => scrollspy.bindPageScrollspy(window));
+</script>

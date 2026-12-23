@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  TURBO_SCM_BASE: ${{ github.event_name == 'pull_request' && 'origin/main' || github.event.before }}
+  TURBO_TELEMETRY_DISABLED: '1'
+  STORYBOOK_DISABLE_TELEMETRY: '1'
+
+jobs:
+  gates:
+    name: Gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: make dev install
+      - run: make test gates
+
+  packages:
+    name: Packages (${{ matrix.task }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [lint, typecheck, test, pack-check, measure]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: make dev install
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .turbo/cache
+          key: turbo-${{ matrix.task }}-${{ runner.os }}-${{ github.sha }}
+          restore-keys: turbo-${{ matrix.task }}-${{ runner.os }}-
+      - if: matrix.task == 'test' || matrix.task == 'measure'
+        run: pnpm --filter @odere-pro/astro exec playwright install --with-deps chromium
+      - run: make test affected TASKS=${{ matrix.task }}
+      - if: matrix.task == 'lint'
+        run: make test lint
+      - if: matrix.task == 'pack-check'
+        run: make pkg fixture-changed
+        env:
+          FIXTURE_BROWSERS: chromium,webkit
+
+  plugins:
+    name: Plugins
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - run: |
+          git clone --quiet "$GITHUB_SERVER_URL/odere-pro/agentic-dev-kit" out/agentic-dev-kit
+          git -C out/agentic-dev-kit checkout --quiet 7961adfac7ab79b974cad05abfdb45c6f01a56eb
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+      - run: npm install --global @anthropic-ai/claude-code@2.1.329
+      - run: make plugin changed
+        env:
+          DEVKIT: ${{ github.workspace }}/out/agentic-dev-kit
+
+  visual:
+    name: Visual
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: make dev install
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .turbo/cache
+          key: turbo-visual-${{ runner.os }}-${{ github.sha }}
+          restore-keys: turbo-visual-${{ runner.os }}-
+      - run: make test visual-changed
+      - run: pnpm exec turbo run visual --affected --cache-dir=.turbo/cache
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: visual-differences
+          path: packages/*/visual/out
+          if-no-files-found: ignore
+          retention-days: 7

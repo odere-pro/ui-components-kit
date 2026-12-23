@@ -1,0 +1,52 @@
+---
+import '@odere-pro/css/components/tool-call-card.css';
+import { rootAttributes, toolCallCardProblems, type ToolCallCardProps } from '@odere-pro/core';
+import { wrench16 } from '@odere-pro/icons';
+import AgentState from '../AgentState/AgentState.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = ToolCallCardProps & Omit<HTMLAttributes<'div'>, keyof ToolCallCardProps>;
+
+const problems = toolCallCardProblems(Astro.props);
+if (problems.length > 0) throw new Error(`ToolCallCard: ${problems.join('; ')}`);
+const {
+  tool,
+  state,
+  stateLabel,
+  input,
+  output,
+  inputLabel,
+  outputLabel,
+  outputIsCode,
+  ...attributes
+} = Astro.props;
+const hasOutput = output !== undefined && output !== '';
+const root = rootAttributes(
+  {
+    class: 'ui-tool-call-card',
+    role: 'group',
+    'aria-label': tool,
+    'data-output-is-code': outputIsCode === true ? '' : undefined,
+  },
+  attributes,
+);
+---
+
+<div {...root}>
+  <div>
+    <span><Fragment set:html={wrench16} /><span>{tool}</span></span
+    ><AgentState state={state} label={stateLabel} />
+  </div>
+  <dl>
+    <div>
+      <dt>{inputLabel}</dt>
+      <dd><pre>{input}</pre></dd>
+    </div>
+    {hasOutput && <div>
+      <dt>{outputLabel}</dt>
+      <dd>
+        <pre>{output}</pre>
+      </dd>
+    </div>}
+  </dl>
+</div>

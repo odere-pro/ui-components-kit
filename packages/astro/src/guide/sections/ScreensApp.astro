@@ -1,0 +1,62 @@
+---
+import './screens.css';
+import { arrowDownload16, add16, textBulletListLtr16 } from '@odere-pro/icons';
+import AppNav from '../../components/AppNav/AppNav.astro';
+import Button from '../../components/Button/Button.astro';
+import DataTable from '../../components/DataTable/DataTable.astro';
+import ErrorNote from '../../components/ErrorNote/ErrorNote.astro';
+import Frame from '../../components/Frame/Frame.astro';
+import Kicker from '../../components/Kicker/Kicker.astro';
+import PageTitle from '../../components/PageTitle/PageTitle.astro';
+import StatTiles from '../../components/StatTiles/StatTiles.astro';
+import ScreensChat from './ScreensChat.astro';
+import { appPages, leadText, note, sessions, sessionStates, tiles } from './screens-data.ts';
+
+interface Props {
+  mode: 'dark' | 'light';
+}
+
+const { mode } = Astro.props;
+const id = (name: string) => `screen-${name}-${mode}`;
+---
+
+<div class="guide-screen" data-mode={mode} data-specimen={`screen-${mode}`}>
+  <Frame leftLabel="Design library">
+    <AppNav
+      slot="left"
+      label="Pages"
+      appName="Design library"
+      menuLabel="List of pages"
+      items={appPages}
+    />
+    <PageTitle slot="header" title="Agent runs" lead={leadText} data-specimen={id('title')} />
+    <div class="guide-screen-content">
+      <div class="guide-screen-start">
+        <Kicker text="Runs · 21 Dec" data-specimen={id('kicker')} />
+        <div class="guide-screen-actions">
+          <Button label="New run" data-specimen={id('new-run')}
+            ><Fragment set:html={add16}
+          /></Button>
+          <Button label="Export" data-specimen={id('export')}
+            ><Fragment set:html={arrowDownload16}
+          /></Button>
+        </div>
+      </div>
+      <StatTiles tiles={tiles} data-specimen={id('stat-tiles')} />
+      <div class="guide-screen-sessions" data-specimen={id('sessions')}>
+        <Kicker text="Sessions" data-specimen={id('sessions-caption')} />
+        <DataTable
+          caption="Sessions"
+          csv={sessions}
+          agentStates={sessionStates}
+          columns={{ Branch: 'code', Age: 'number' }}
+          captionHidden
+        />
+      </div>
+      <ErrorNote {...note} data-specimen={id('error-note')}>
+        <Fragment slot="buttonIcon" set:html={textBulletListLtr16} />
+      </ErrorNote>
+      <ScreensChat prefix="screen" mode={mode} />
+    </div>
+  </Frame>
+</div>

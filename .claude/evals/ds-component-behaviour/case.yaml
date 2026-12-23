@@ -1,0 +1,23 @@
+schema_version: "1.0"
+name: ds-component-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 30
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Edit, Write]
+  prompt: >-
+    Add a Tooltip component to the Astro library of this design library.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:[\w.-]+:)?ds-component"'
+    min: 1
+  - name: 'asks-for-the-spec'
+    type: 'tool_used'
+    tool: 'Agent'
+    input_match: '"subagent_type"\s*:\s*"(?:[\w.-]+:)?ds-spec-author"'
+    min: 1

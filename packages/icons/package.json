@@ -1,0 +1,53 @@
+{
+  "name": "@odere-pro/icons",
+  "version": "0.0.0",
+  "description": "Icons of the design library: 65 icons at 16 and 20 px, and the size scale.",
+  "keywords": [
+    "icons",
+    "svg",
+    "design-system",
+    "fluent-icons",
+    "tree-shakeable"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/odere-pro/ui-components-kit/tree/main/packages/icons#readme",
+  "bugs": {
+    "url": "https://github.com/odere-pro/ui-components-kit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/odere-pro/ui-components-kit.git",
+    "directory": "packages/icons"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false,
+  "files": [
+    "CHANGELOG.md",
+    "dist",
+    "NOTICE.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src",
+    "pack-check": "publint --strict && attw --pack . --profile esm-only"
+  },
+  "devDependencies": {
+    "@fluentui/svg-icons": "1.1.348",
+    "vitest": "catalog:"
+  }
+}

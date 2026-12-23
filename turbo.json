@@ -1,0 +1,39 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "futureFlags": {
+    "affectedUsingTaskInputs": true
+  },
+  "globalDependencies": [
+    "tsconfig.base.json",
+    "eslint.config.mjs",
+    "stylelint.config.mjs",
+    ".prettierrc.json"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    },
+    "test": {
+      "dependsOn": ["^build"]
+    },
+    "measure": {
+      "dependsOn": ["build-storybook"]
+    },
+    "visual": {
+      "dependsOn": ["^build"],
+      "passThroughEnv": ["DOCKER_*"]
+    },
+    "lint": {},
+    "pack-check": {
+      "dependsOn": ["build"]
+    },
+    "build-storybook": {
+      "dependsOn": ["^build"],
+      "outputs": ["storybook-static/**"]
+    }
+  }
+}

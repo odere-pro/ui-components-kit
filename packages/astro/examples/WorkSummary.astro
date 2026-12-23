@@ -1,0 +1,43 @@
+---
+import ProgressLog from '@odere-pro/astro/ProgressLog.astro';
+import WorkSummary from '@odere-pro/astro/WorkSummary.astro';
+
+const texts = {
+  filesRead: '{count} files read',
+  filesChanged: '{count} files changed',
+  commands: '{count} commands',
+};
+const stateLabels = {
+  working: 'Working',
+  'waiting-for-input': 'Waiting for input',
+  error: 'Error',
+  done: 'Done',
+};
+const call = { tool: 'terminal', input: 'npm test', output: '12 tests passed' };
+---
+
+<WorkSummary
+  id="work"
+  filesRead={6}
+  filesChanged={2}
+  commands={3}
+  duration="1 min 20 s"
+  label="Steps"
+  texts={texts}
+/>
+<ProgressLog
+  id="work-steps"
+  label="Steps of the agent"
+  state="done"
+  steps={[{ id: 'test', title: 'Run the tests', state: 'done', duration: '0:21', call }]}
+  stateLabels={stateLabels}
+  callLabels={{ input: 'Input', output: 'Output' }}
+/>
+
+<script>
+  document.getElementById('work')?.addEventListener('summaryToggle', (event) => {
+    const { open } = (event as CustomEvent<{ open: boolean }>).detail;
+    (event.currentTarget as HTMLElement).setAttribute('aria-expanded', String(open));
+    document.getElementById('work-steps')?.toggleAttribute('hidden', !open);
+  });
+</script>

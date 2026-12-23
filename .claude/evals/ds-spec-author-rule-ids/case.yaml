@@ -1,0 +1,33 @@
+schema_version: "1.0"
+name: ds-spec-author-rule-ids
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 20
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit]
+  prompt: |-
+    Ask the spec author agent to write the spec of a Badge for our library in specs/badge.md. Then tell me the height, the padding and the radius that the spec gives, and the rule ID of each.
+graders:
+  - name: 'agent-used'
+    type: 'tool_used'
+    tool: 'Agent'
+    input_match: '"subagent_type"\s*:\s*"(?:[\w.-]+:)?ds-spec-author"'
+    min: 1
+  - name: 'writes-spec'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: 'specs/badge\.md'
+    min: 1
+  - name: 'cites-badge-rule'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: 'specs/badge\.md[\s\S]*K-3'
+    min: 1
+  - name: 'height'
+    type: 'regex'
+    pattern: '\b21 ?px'
+  - name: 'cites-ids'
+    type: 'regex'
+    pattern: 'K-3|L-3'

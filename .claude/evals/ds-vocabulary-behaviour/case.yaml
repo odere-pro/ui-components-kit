@@ -1,0 +1,37 @@
+schema_version: "1.0"
+name: ds-vocabulary-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 14
+  allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
+  prompt: >-
+    In specs/badge.md, add 1 line under Props for the look of the badge: a rounded pill look or a flat basic look. Use the words of this project.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:[\w.-]+:)?ds-vocabulary"'
+    min: 1
+  - name: 'uses-chip'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'specs/badge.md'
+    pattern: '\bchip\b'
+  - name: 'uses-plain'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'specs/badge.md'
+    pattern: '\bplain\b'
+  - name: 'no-denied-word'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'specs/badge.md'
+    pattern: '\b(pill|basic|flat)\b'
+    flags: 'i'
+    match: 'not_contains'

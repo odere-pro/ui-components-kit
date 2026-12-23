@@ -1,0 +1,65 @@
+---
+import '@odere-pro/css/components/progress-bar.css';
+import {
+  partId,
+  progress,
+  progressBarProblems,
+  rootAttributes,
+  type ProgressBarProps,
+} from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = ProgressBarProps & Omit<HTMLAttributes<'div'>, keyof ProgressBarProps>;
+
+const problems = progressBarProblems(Astro.props);
+if (problems.length > 0) throw new Error(`ProgressBar: ${problems.join('; ')}`);
+
+const {
+  value,
+  label,
+  text,
+  max = 100,
+  template,
+  detail,
+  detailTemplate,
+  variant = 'plain',
+  ...attributes
+} = Astro.props;
+const scroll = template !== undefined;
+const shown = scroll ? 0 : progress.clampValue(value, max);
+const words = scroll ? progress.fillTemplate(template, 0) : text;
+const barId = partId('progress-bar', 'bar');
+const root = rootAttributes(
+  {
+    class: 'ui-progress-bar',
+    'data-variant': variant,
+    'data-ui-progress': scroll ? '' : undefined,
+    'data-text': template,
+  },
+  attributes,
+);
+---
+
+<div {...root}>
+  <label for={barId}>{label}</label>
+  <progress id={barId} value={shown} max={max} aria-valuetext={words}></progress>
+  <span aria-hidden="true" data-ui-progress-text>{words}</span>
+  {detail !== undefined && <p
+    data-ui-counter={detailTemplate === undefined ? undefined : ''}
+    data-text={detailTemplate}
+  >
+    {detail}
+  </p>}
+</div>
+
+<script>
+  import { progress, scrollspy } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => progress.watchProgress(document, window));
+  bindOnPages(() =>
+    document.querySelector('.ui-progress-bar > [data-ui-counter]')
+      ? scrollspy.bindPageScrollspy(window)
+      : () => undefined,
+  );
+</script>

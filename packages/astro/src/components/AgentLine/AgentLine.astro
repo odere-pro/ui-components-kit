@@ -1,0 +1,40 @@
+---
+import '@odere-pro/css/components/visually-hidden.css';
+import '@odere-pro/css/components/agent-line.css';
+import { agentLineProblems, rootAttributes, type AgentLineProps } from '@odere-pro/core';
+import { bot16, errorCircle16 } from '@odere-pro/icons';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = AgentLineProps & Omit<HTMLAttributes<'p'>, keyof AgentLineProps>;
+
+const problems = agentLineProblems(Astro.props);
+if (problems.length > 0) throw new Error(`AgentLine: ${problems.join('; ')}`);
+
+const { label, state, stateLabel, time, ...attributes } = Astro.props;
+const parts = [
+  { name: 'label', text: label },
+  { name: 'state', text: stateLabel },
+  ...(time === undefined ? [] : [{ name: 'time', text: time }]),
+];
+const root = rootAttributes(
+  { class: 'ui-agent-line', 'data-part': 'root', 'data-state': state },
+  attributes,
+);
+---
+
+<p {...root}>
+  <span data-part="icon" aria-hidden="true"
+    ><Fragment set:html={state === 'error' ? errorCircle16 : bot16}
+  /></span>
+  <span
+    >{parts.map(({ name, text }, i) => (
+      <><span
+          ><span data-part={name}>{text}</span
+          >{i < parts.length - 1 && (
+            <><span class="ui-visually-hidden">,</span
+              >{'\u00A0'}<span data-part="divider" aria-hidden="true">·</span></>
+          )}</span
+        >{' '}</>
+    ))}</span
+  >
+</p>

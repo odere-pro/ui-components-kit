@@ -1,0 +1,71 @@
+---
+import '@odere-pro/css/theme.css';
+import { moreHorizontal16 } from '@odere-pro/icons';
+import Button from '@odere-pro/astro/Button.astro';
+import Dialog from '@odere-pro/astro/Dialog.astro';
+import Menu from '@odere-pro/astro/Menu.astro';
+import Toast from '@odere-pro/astro/Toast.astro';
+
+const items = [
+  { value: 'copy', label: 'Copy the link', icon: 'link' },
+  { value: 'pin', label: 'Pin the run', icon: 'pin', disabled: true },
+  { value: 'delete', label: 'Delete the run', icon: 'delete' },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>The parts on top of the page</title>
+  </head>
+  <body>
+    <main>
+      <h1>Runs</h1>
+      <Button label="Before" id="before" />
+      <Menu label="More actions of the run" items={items} iconAlone id="more">
+        <Fragment slot="icon" set:html={moreHorizontal16} />
+      </Menu>
+      <Button label="Name the run" id="name" data-ui-dialog-open="name-run" hidden />
+      <div style="block-size: 200vh"></div>
+      <Button label="Last" id="last" data-ui-dialog-open="name-run" />
+    </main>
+    <Dialog
+      id="delete-run"
+      title="Delete the run?"
+      text="The run and its log leave the history. You cannot undo this."
+      confirmLabel="Delete the run"
+      cancelLabel="Cancel"
+      destructive
+    />
+    <Dialog id="name-run" title="Name the run" confirmLabel="Save the name" cancelLabel="Cancel">
+      <label>Name <input id="run-name" required /></label>
+    </Dialog>
+    <Toast closeLabel="Close" id="toast" />
+    <script>
+      import { dialogOpening, toastMessages } from '@odere-pro/core';
+
+      const part = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+      const heard: string[] = [];
+      Object.assign(window, { heard });
+      for (const type of ['choose', 'confirm', 'dismiss', 'action'])
+        document.addEventListener(type, (event) =>
+          heard.push(`${type} ${(event.target as HTMLElement).id}`),
+        );
+      part('more').addEventListener('choose', (event) => {
+        const { value } = (event as CustomEvent<{ value: string }>).detail;
+        if (value === 'delete') dialogOpening.openDialog(part<HTMLDialogElement>('delete-run'));
+        else toastMessages.showToast(part('toast'), { message: 'Link copied' });
+      });
+      part('delete-run').addEventListener('confirm', () =>
+        toastMessages.showToast(part('toast'), { message: 'Run deleted', actionLabel: 'Undo' }),
+      );
+      part('name-run').addEventListener('confirm', (event) => {
+        const name = part<HTMLInputElement>('run-name');
+        if (name.value !== '') return;
+        event.preventDefault();
+        name.focus();
+      });
+    </script>
+  </body>
+</html>

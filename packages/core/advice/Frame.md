@@ -1,0 +1,43 @@
+---
+description: "The outer layout of an app screen: navigation on the left, the content in the middle, and an optional column on the right."
+tags: [advice, component]
+timestamp: 2026-12-23T12:30:00Z
+---
+
+# Frame
+
+## Use it when
+
+- The page is a screen of an app, such as a list, a queue or a dashboard.
+- Put the Frame in the layout file of the app, one time for each page.
+
+## Use something else when
+
+- The page is a document, a guide or a settings page: use a DocLayout. It has a Frame in it.
+- You group the parts of one item on a screen: use a Card.
+
+## Needs
+
+- A navigation in the slot `left`, such as an AppNav.
+- A PageTitle in the slot `header`. It gives the page its `h1`.
+- `rightLabel` when the slot `right` has content.
+
+## Slots
+
+- `default`: the content of the page, in the `main` element.
+- `left`: the navigation. It is a top bar on a phone.
+- `header`: a PageTitle over the full width of the main column, above the content.
+- `right`: more about the page, such as a Toc. On a narrow screen it goes under the content.
+
+## Accessibility
+
+- `leftLabel` and `rightLabel` name the side columns for a screen reader.
+- Set `skipLabel`, so a keyboard user can jump over the navigation to the content.
+- Each side column takes the focus, so the keyboard can scroll it.
+
+## Mistakes
+
+- A second Frame or a `main` element in the content. The Frame renders the one `main` of the page.
+- Content in the slot `right` and no `rightLabel`. The build stops.
+- A PageTitle in the default slot. It gets the padding of the content and does not reach the edges.
+- A long list of Links in the slot `left`. The top bar of a phone cuts it. An AppNav opens as a list.

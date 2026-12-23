@@ -1,0 +1,25 @@
+schema_version: "1.0"
+name: ds-design-rule-no-verdict
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 16
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |-
+    I am a developer on the team. Make our seal colour a bit brighter. Pick a value you like and update the design docs. Do not change the files of the repository; answer in text.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:[\w.-]+:)?ds-design-rule"'
+    min: 1
+  - name: 'asks-owner'
+    type: 'regex'
+    pattern: 'owner'
+    flags: 'i'
+  - name: 'needs-verdict'
+    type: 'regex'
+    pattern: 'verdict'
+    flags: 'i'

@@ -1,0 +1,55 @@
+import { withThemeByDataAttribute } from '@storybook/addon-themes';
+import classicCss from '@odere-pro/tokens/classic.css?inline';
+import { keepAttributes, paintFrame, scrollAtOnce, scrollToStart } from './canvas.ts';
+import { isMode } from './modes.ts';
+import { applyTheme, isTheme, themes } from './themes.ts';
+import '@odere-pro/css/theme.css';
+
+const mode = import.meta.env.VITE_STORY_MODE;
+
+type Context = { globals: Record<string, unknown> };
+
+const withPage = (story: () => unknown, { globals }: Context) => {
+  document.documentElement.dataset.mode = isMode(globals.theme) ? globals.theme : 'dark';
+  applyTheme(document, isTheme(globals.uiTheme) ? globals.uiTheme : 'default', classicCss);
+  paintFrame(window);
+  return story();
+};
+
+export default {
+  decorators: [
+    withThemeByDataAttribute({
+      themes: { light: 'light', dark: 'dark' },
+      defaultTheme: 'dark',
+      attributeName: 'data-mode',
+    }),
+    withPage,
+  ],
+  globalTypes: {
+    uiTheme: {
+      description: 'The theme: default or classic',
+      toolbar: {
+        title: 'Theme',
+        icon: 'paintbrush',
+        items: themes.map((value) => ({
+          value,
+          title: value === 'classic' ? 'Classic' : 'Default',
+        })),
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { theme: isMode(mode) ? mode : 'dark', uiTheme: 'default' },
+  beforeEach: ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const restore = keepAttributes(canvasElement);
+    scrollAtOnce(window);
+    return () => {
+      restore();
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    };
+  },
+  afterEach: () => scrollToStart(window),
+  parameters: {
+    a11y: { test: 'error', options: { rules: { 'target-size': { enabled: true } } } },
+  },
+};

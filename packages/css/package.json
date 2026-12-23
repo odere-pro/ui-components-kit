@@ -1,0 +1,61 @@
+{
+  "name": "@odere-pro/css",
+  "version": "0.0.0",
+  "description": "Shared CSS of the design library: the layer order, the theme, the fonts and one style for each component.",
+  "keywords": [
+    "css",
+    "design-system",
+    "cascade-layers",
+    "theme",
+    "components"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/odere-pro/ui-components-kit/tree/main/packages/css#readme",
+  "bugs": {
+    "url": "https://github.com/odere-pro/ui-components-kit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/odere-pro/ui-components-kit.git",
+    "directory": "packages/css"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "dist",
+    "styles",
+    "fonts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./layers.css": "./styles/layers.css",
+    "./theme.css": "./styles/theme.css",
+    "./components/*.css": "./styles/components/*.css"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src",
+    "pack-check": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./layers.css ./theme.css"
+  },
+  "dependencies": {
+    "@odere-pro/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,36 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-card,
+  .ui-change-preview,
+  .ui-review-panel,
+  .ui-task-card {
+    display: grid;
+    gap: var(--ui-space-4);
+    min-inline-size: 0;
+    padding: var(--ui-space-5);
+    border-radius: var(--ui-radius-large);
+    corner-shape: squircle;
+    background: var(--ui-color-surface);
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+  }
+
+  [data-mode='print'] .ui-card,
+  [data-mode='print'] .ui-change-preview,
+  [data-mode='print'] .ui-review-panel,
+  [data-mode='print'] .ui-task-card {
+    padding: calc(var(--ui-space-5) - var(--ui-border-width));
+    border: var(--ui-border-width) solid var(--ui-color-line);
+  }
+
+  @media print {
+    .ui-card,
+    .ui-change-preview,
+    .ui-review-panel,
+    .ui-task-card {
+      padding: calc(var(--ui-space-5) - var(--ui-border-width));
+      border: var(--ui-border-width) solid var(--ui-color-line);
+    }
+  }
+}

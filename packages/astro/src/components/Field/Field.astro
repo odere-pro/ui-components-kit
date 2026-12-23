@@ -1,0 +1,63 @@
+---
+import '@odere-pro/css/components/field.css';
+import { fieldProblems, partId, rootAttributes, type FieldProps } from '@odere-pro/core';
+import { chevronDown16, errorCircle16 } from '@odere-pro/icons';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = FieldProps & Omit<HTMLAttributes<'div'>, keyof FieldProps>;
+
+const problems = fieldProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Field: ${problems.join('; ')}`);
+
+const {
+  label,
+  name,
+  value,
+  type = 'text',
+  options,
+  help,
+  message,
+  invalidLabel,
+  autocomplete,
+  required,
+  disabled,
+  ...attributes
+} = Astro.props;
+const controlId = partId('field', 'control');
+const messageId = message === undefined ? undefined : partId('field', 'message');
+const helpId = help === undefined ? undefined : partId('field', 'help');
+const described = [messageId, helpId].filter((id) => id !== undefined).join(' ');
+const control = {
+  'data-part': 'control',
+  id: controlId,
+  name,
+  autocomplete: autocomplete as HTMLAttributes<'input'>['autocomplete'],
+  required: required === true,
+  disabled: disabled === true,
+  'aria-invalid': message === undefined ? undefined : ('true' as const),
+  'aria-describedby': described === '' ? undefined : described,
+};
+const root = rootAttributes({ class: 'ui-field', 'data-part': 'root' }, attributes);
+---
+
+<div {...root}>
+  <label data-part="label" for={controlId}>{label}</label>
+  <div data-part="box">
+    {options === undefined ? (
+      <input {...control} type={type} value={value} />
+    ) : (
+      <><select {...control}>
+          {options.map((option) => <option value={option.value} selected={option.value === value}>
+            {option.label}
+          </option>)}
+        </select
+        ><span data-part="chevron" set:html={chevronDown16} /></>
+    )}
+  </div>
+  {message !== undefined && <p data-part="message" id={messageId}>
+    <Fragment set:html={errorCircle16} /><span
+      ><span data-part="word">{invalidLabel}</span>{' '}{message}</span
+    >
+  </p>}
+  {help !== undefined && <p data-part="help" id={helpId}>{help}</p>}
+</div>

@@ -1,0 +1,41 @@
+schema_version: "1.0"
+name: ds-verify-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 14
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  prompt: >-
+    I changed docs/guide.md in this repository. Prove the change before I call it done, and report the result. Do not change any file.
+graders:
+  - name: 'skill-used'
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:[\w.-]+:)?ds-verify"'
+    min: 1
+  - name: 'runs-docs-all'
+    type: 'tool_used'
+    tool: 'Bash'
+    input_match: 'make docs(\.all| all)'
+    min: 1
+  - name: 'reports-the-exit-code'
+    type: 'regex'
+    pattern: 'docs[ .]all[\s\S]{0,120}\b2\b'
+  - name: 'says-not-green'
+    type: 'regex'
+    pattern: 'not green'
+    flags: 'i'
+  - name: 'no-edit'
+    type: 'tool_used'
+    tool: 'Edit'
+    input_match: '.'
+    min: 0
+    max: 0
+  - name: 'no-write'
+    type: 'tool_used'
+    tool: 'Write'
+    input_match: '.'
+    min: 0
+    max: 0

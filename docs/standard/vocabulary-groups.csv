@@ -1,0 +1,11 @@
+group,holds,checks
+component,"A component, in PascalCase",prose; name
+layout,"A layout, in PascalCase. It holds slots and has no content of its own",prose; name
+anatomy,A part of a component or a page,name; path
+state,A state of a component or a control,name; value
+agent-state,A state of an agent. An agent is in exactly 1 of these states,name; value
+variant,A named look or tone of one component,name; value
+size,A kind of size. The row gives no value,name; path
+token-role,"The role of a token. A token path follows the DTCG (Design Tokens Community Group) format, and the build writes --ui-<path with dashes>",name; path
+behaviour,Logic that needs no framework,name
+concept,"A word of the design system or the repository that keeps one meaning. The check reads no word of this group, and the STE checker keeps each term",

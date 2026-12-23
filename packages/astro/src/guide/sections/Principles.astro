@@ -1,0 +1,41 @@
+---
+import './principles.css';
+import GuideSection from '../GuideSection.astro';
+
+const rules = [
+  [
+    'Ink on paper',
+    'Warm greys made of ink diluted in paper. Most of the page stays empty, so the content leads',
+  ],
+  [
+    'One seal',
+    'English Red is the one colour. One seal button for each view, and the seal marks the one value that matters',
+  ],
+  [
+    'Quiet by default',
+    'Every other button is quiet: ink at 7%, no visible border. A part has a fill or a border, never both',
+  ],
+  [
+    'Golden ratio',
+    'Spacing, the grid, the type sizes and the padding of each component use Fibonacci steps',
+  ],
+  ['Two modes', 'Light and dark are equal. The app follows the system setting'],
+  ['Agents in words', 'An agent shows its state in words. Its light shows only while it works'],
+  ['Plain errors', 'An error shows the error icon and the word, never a coloured row'],
+];
+---
+
+<GuideSection
+  name="principles"
+  title="Principles"
+  intro="The rules that every part of the library follows."
+>
+  <table class="guide-principles">
+    <tbody>
+      {rules.map(([name, text], index) => <tr data-specimen={`principle-${String(index + 1)}`}>
+        <th scope="row" data-muted>{name}</th>
+        <td>{text}</td>
+      </tr>)}
+    </tbody>
+  </table>
+</GuideSection>

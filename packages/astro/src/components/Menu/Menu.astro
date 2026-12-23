@@ -1,0 +1,66 @@
+---
+import '@odere-pro/css/components/button.css';
+import '@odere-pro/css/components/menu.css';
+import { menuProblems, partId, rootAttributes, type MenuProps } from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+import Button from '../Button/Button.astro';
+import { iconNamed, missingIcons } from '../../icon-named.ts';
+
+type Props = MenuProps & Omit<HTMLAttributes<'div'>, keyof MenuProps>;
+
+const problems = [...menuProblems(Astro.props), ...missingIcons(Astro.props.items, 16)];
+if (problems.length > 0) throw new Error(`Menu: ${problems.join('; ')}`);
+
+const { label, items, iconAlone, ...attributes } = Astro.props;
+const triggerId = partId('menu', 'trigger');
+const listId = partId('menu', 'list');
+const root = rootAttributes(
+  { class: 'ui-menu', 'data-part': 'root', 'data-ui-menu': '' },
+  attributes,
+);
+---
+
+<div {...root}>
+  {Astro.slots.has('icon') ? (
+    <Button
+      id={triggerId}
+      label={label}
+      iconAlone={iconAlone === true}
+      aria-haspopup="menu"
+      aria-expanded="false"
+      aria-controls={listId}
+      hidden
+      ><slot name="icon"
+    /></Button>
+  ) : (
+    <Button
+      id={triggerId}
+      label={label}
+      aria-haspopup="menu"
+      aria-expanded="false"
+      aria-controls={listId}
+      hidden
+    />
+  )}
+  <div id={listId} data-part="list" role="menu" popover="manual" aria-labelledby={triggerId}>
+    {items.map((item) => <button
+      type="button"
+      data-part="entry"
+      role="menuitem"
+      tabindex="-1"
+      data-value={item.value}
+      aria-disabled={item.disabled === true ? 'true' : undefined}
+    >
+      {item.icon !== undefined && <Fragment set:html={iconNamed(item.icon, 16)} />}<span
+        >{item.label}</span
+      >
+    </button>)}
+  </div>
+</div>
+
+<script>
+  import { menuList } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => menuList.bindMenus(document));
+</script>

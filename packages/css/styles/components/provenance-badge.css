@@ -1,0 +1,32 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-provenance-badge {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--ui-space-2);
+    max-inline-size: 100%;
+    padding-inline: calc(var(--ui-space-3) - var(--ui-border-width));
+    border: var(--ui-border-width) solid var(--ui-color-line);
+    border-radius: var(--ui-radius-small);
+    corner-shape: squircle;
+    color: var(--ui-color-muted);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-provenance-badge > svg {
+    flex: none;
+    block-size: 1lh;
+  }
+
+  .ui-provenance-badge > span {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+}

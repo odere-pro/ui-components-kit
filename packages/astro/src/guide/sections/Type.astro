@@ -1,0 +1,51 @@
+---
+import './type.css';
+import GuideGroup from '../GuideGroup.astro';
+import GuideSection from '../GuideSection.astro';
+import TypeCard from './TypeCard.astro';
+
+const steps = [
+  ['display', 'Display', '110 / 110 · 300', 'Agent runs'],
+  ['h1', 'H1', '68 / 78 · 500', 'Agent runs'],
+  ['h2', 'H2', '42 / 48 · 500', 'Spacing and corners'],
+  ['h3', 'H3', '26 / 30 · 500', 'Text field'],
+  ['h4', 'H4', '16 / 26 · 500 · also H5, H6', 'Update the colour tokens'],
+  ['lead', 'Lead', '26 / 42 · 300', 'Four agents ran this week.'],
+  ['body', 'Body', '16 / 26 · 400', 'In ink wash, the painter leaves most of the paper empty.'],
+  ['small', 'Small', '13 / 21 · 400', 'Read 4 files, changed 2.'],
+  ['figure', 'Figure', '42 / 42 · 300 · tabular', '2,140 · 1.2 s'],
+  ['button', 'Button', '16 / 26 · 450', 'Accept change'],
+  ['label', 'Label', '13 / 21 · 500 · caps', 'Agent · waiting for input'],
+  ['code', 'Code', '13 / 26 · Fragment Mono', "if (state !== 'done') return retry(run) => next"],
+];
+---
+
+<GuideSection name="type" title="Type" intro="Geist sets all text. Fragment Mono sets code only.">
+  <p class="guide-text" data-specimen="type-steps-text">
+    Golden steps only: 13, 16, 26, 42, 68 and 110 px. Four heading levels: H5 and H6 use the H4
+    style. All headings share one weight and never use capitals.
+  </p>
+  <p class="guide-text" data-muted data-specimen="type-weights-text">
+    The lead is 26 px in weight 300. Figures are 300 with tabular numbers. Button labels are 450.
+    All text uses greyscale smoothing, so light text on a dark fill does not look bold.
+  </p>
+  <div class="guide-type" data-specimen="type-table">
+    {steps.map(([step, name, values, words]) => <div data-specimen={`type-${step}`}>
+      <span class="guide-type-name" data-muted>{name}</span>
+      <span class="guide-type-values" data-muted>{values}</span>
+      <span class="guide-type-words" data-step={step} data-muted={step === 'lead' ? '' : undefined}>
+        {words}
+      </span>
+    </div>)}
+  </div>
+  <GuideGroup title="Page title or H1">
+    <p class="guide-text" data-specimen="type-title-text">
+      The 110 px title in weight 300 is for an app screen, once, over the mesh. On a phone it is 42
+      px. A document, a guide or a settings page has no mesh and uses H1.
+    </p>
+    <div class="guide-cards">
+      <TypeCard mode="dark" />
+      <TypeCard mode="light" />
+    </div>
+  </GuideGroup>
+</GuideSection>

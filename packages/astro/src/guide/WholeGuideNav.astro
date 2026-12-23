@@ -1,0 +1,22 @@
+---
+import Kicker from '../components/Kicker/Kicker.astro';
+import PartNav from '../components/PartNav/PartNav.astro';
+
+const labels = [
+  ['principles', 'Principles'],
+  ['type', 'Type'],
+  ['layout', 'Layout'],
+  ['colour', 'Colour'],
+  ['components', 'Components'],
+  ['agents', 'Agent parts'],
+  ['icons', 'Icons and motion'],
+  ['screens', 'Screens'],
+] as const;
+const parts = labels.map(([id, label], index) => ({ id, number: String(index + 1), label }));
+---
+
+<div class="guide-whole-nav" data-specimen="nav">
+  <Kicker text="Design library" data-specimen="nav-brand" />
+  <Kicker text="Design system" data-specimen="nav-kicker" />
+  <div class="guide-whole-links"><PartNav label="Page sections" parts={parts} /></div>
+</div>

@@ -1,0 +1,32 @@
+.guide-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ui-space-6);
+  align-items: start;
+}
+
+.guide-control-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-5);
+  min-inline-size: 0;
+}
+
+.guide-control-column > .ui-menu > .ui-button {
+  display: none;
+}
+
+.guide-control-column > .ui-menu > [role='menu'] {
+  position: static;
+  display: block;
+}
+
+.guide-control-column > .ui-toast,
+.guide-control-column > .ui-dialog {
+  position: static;
+}
+
+.guide-control-column > .ui-dialog {
+  inline-size: auto;
+  margin: 0;
+}

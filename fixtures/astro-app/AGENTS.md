@@ -1,0 +1,90 @@
+---
+description: "The fixture Astro app: it installs the packed tarballs of the packages outside the workspace, builds, and tests each component in Chromium and WebKit."
+tags: [fixtures, release]
+timestamp: 2026-12-21T15:45:00Z
+---
+
+# fixtures/astro-app
+
+Bottom line: a small Astro app outside the workspace. It installs the packed tarballs of the packages, imports each entry and builds. Then a browser test uses each component. `make pkg fixture` runs it.
+
+## Why
+
+A package can pass its own tests and still fail for a user. Examples are a file that is not in `files`, a wrong `exports` path and an entry that does not load. A component script that does not run is one more example. A story binds the behaviour itself, so it cannot find a script that does not run. The app sees each package as a user sees it, from the tarball that `pnpm pack` writes.
+
+## How
+
+1. `scripts/fixture-check.mjs` builds the packages with turbo.
+2. It copies this folder to a temp folder outside the repo, so pnpm does not see the workspace.
+3. It copies the examples of `packages/astro/examples/` into the copy. Then it packs each package that `package.json` names to `tarballs/<name>.tgz` in the copy. `pnpm-workspace.yaml` overrides each `@odere-pro` package with its tarball, so a package that depends on another one also gets the tarball, not the registry version.
+4. It installs the app and loads each entry. Each entry must have an export, and each named import of `src/` must exist.
+5. It runs `astro check`, so the types of the packed components fit their use in the app. Then it runs `astro build` and checks `dist/index.html`.
+6. It installs each browser of `FIXTURE_BROWSERS` (`chromium` by default) for the pinned Playwright version, if the machine does not have it.
+7. It runs `node --test` in the copy, 1 time for each browser. `FIXTURE_BROWSER` tells `test/site.mjs` which one. The tests read `dist` from the disk with a Playwright route, so they need no server and no port.
+
+| Command | What it does |
+|---|---|
+| `make pkg fixture` | Packs, installs, builds and runs the browser test. `make check-all` runs it |
+| `make pkg fixture-changed` | The same, only when `packages/`, `fixtures/`, the check or the lock file changed since `TURBO_SCM_BASE` (default `origin/main`). `make check` runs it |
+| `make pkg fixture-webkit` | The same as `make pkg fixture`, with the tests in WebKit, the engine of Safari. The first run downloads WebKit |
+| `node scripts/fixture-check.mjs --keep` | Keeps the temp folder and prints its path |
+| `node scripts/fixture-check.mjs --verify <app>` | Runs only the export check on an installed app. Exits 2 with no path |
+
+## Pages
+
+| Page | What it shows |
+|---|---|
+| `src/pages/index.astro` | Each entry of each package, for the export check |
+| `src/pages/[visit]/[name].astro` | 2 of the same component, for each component of the package. `plain` has no router. `first` and `second` have the `ClientRouter` and a link to the other page |
+| `src/pages/media.astro` | Each fixture of each component, for the print, forced colours and reduced motion tests |
+| `src/pages/overlays.astro` | A Menu that opens a Dialog, a Dialog with a field and a Toast, with a page script as an app has it. It writes each event in `window.heard` |
+| `src/pages/example/[name].astro` | 1 page for each example of `packages/astro/examples/`. The check copies the examples to `src/examples/` of the temp copy |
+| `src/pages/pattern-example/` | Only in the temp copy: the pages of `packages/astro/examples/patterns/`, as an app would have them |
+| `src/pages/pattern/document.astro` | The pattern `docs/patterns/document-page.md`: 1 DocLayout with a PartNav, 2 Tocs, 2 Parts and 4 Sections |
+| `src/pages/pattern/app-screen/[theme].astro` | An app screen: a Frame with a PageTitle in its slot `header`. 1 page for each mode of each theme. The 2 pages of classic load `classic.css` in a style of the page |
+| `src/pages/pattern/app-nav.astro` | An AppNav with 20 links and a control in its slot `end`, in a Frame. The list is higher than the screen of a phone |
+| `src/pages/pattern/agent-tasks.astro` | The pattern `docs/patterns/agent-task-view.md`: 2 TaskCards, 2 ReviewPanels, a WorkSummary and a ProgressLog. Its script opens a ReviewPanel and the log, because that is the job of the page |
+
+`src/components/Sample.astro` imports each component by its name. `src/samples.ts` gives its fixtures. No page binds a behaviour: only the scripts of the package do. `overlays.astro` listens to the events and calls `openDialog` and `showToast`, as an app does.
+
+## Browser tests
+
+[docs/guides/test-a-component.md](../../docs/guides/test-a-component.md) tells which layer a test goes to, and how to prove it.
+
+| File | What it proves |
+|---|---|
+| `test/scripts.test.mjs` | Each component shows from the packed package with no page error. Each component script works on 2 of the same component, with no router, after a page change and after Back. The ModeSwitch restores the saved mode |
+| `test/scripts.mjs` | One check for each component with a script. A check uses the component as a user does and reads the result |
+| `test/patterns.test.mjs` | The components work together on a real page: the current Part and Section at 1440 px and 390 px, the top bar over the text on a phone, the mode switch, and the review of 1 task from its card to the commit |
+| `test/examples.test.mjs` | Each example and each pattern page shows with no page error, no double id, no missing target and no sideways scroll, at 1440 and 390 px. The filter of the app screen, the send and stop of the agent chat, and the review of the agent task view work |
+| `test/app-screen.test.mjs` | The page title over the mesh, on the drawn pixels: C-5 behind the title and the lead, the grain, and the focus ring of the main slot, in the 4 themes at 1440, 900 and 390 px |
+| `test/app-nav.test.mjs` | The list of the AppNav on a phone under the real keyboard: Enter, Space, Escape and Tab. The scroll of the list, a press outside, and the page with no script |
+| `test/overlays.test.mjs` | The real keyboard on a Menu, a Dialog and a Toast: where the focus goes, Tab, Escape, a held Enter, and a Dialog in a low viewport |
+| `test/pixels.mjs` | Reads a part of the screen: its darkest and lightest pixel and the step between neighbour pixels |
+| `test/pointer.test.mjs` | The look of a Button, a Link, a row of a ProgressLog, a WorkSummary, a Field, a Checkbox and an entry of a Menu under a real pointer, at rest, on hover and held, in both modes. The taller rows of the Toc and the PartNav for a finger |
+| `test/media.test.mjs` | The computed styles under the real print, forced colours and reduced motion settings of Chromium |
+| `test/media-rows.mjs` | The rows of the media test: selector, property, value. The mark `bare` is for a rule of a component that `theme/base.css` also covers: the test reads the row with the base rule off. The mark `focus` is for a rule of an element with the focus |
+| `test/media.mjs` | The tools in the page. `openLayers` opens each Dialog and each Menu, so their styles are there. They switch 1 media rule off, so that a test proves that each rule has a row |
+| `test/site.mjs` | The browser, the route to `dist` and the page changes |
+
+- `test/scripts.test.mjs` opens only as many pages at a time as the machine has cores. With each page open at the same time, a page waits for the others and passes the limit of 3000 ms. Do not make the limit longer and do not retry a test.
+- A story sends simulated events, and they do not turn on `:hover` or `:active`. Only a Playwright pointer does, so a test of these states goes to `test/pointer.test.mjs`.
+- A fault between 2 components does not show in the tests of 1 component. A test of a composition goes to a page in `src/pages/pattern/` and to `test/patterns.test.mjs`.
+- CI and the nightly run set `FIXTURE_BROWSERS=chromium,webkit`. `make check` on a machine uses only Chromium, so nobody must download WebKit for a commit.
+- WebKit has no forced colours. The test "each part has its value" of that setting has the only skip, and the skip names the reason. Do not skip a test for another cause.
+- Chromium keeps space for its scrollbar, so at a viewport of 880 px the Frame is under 880 px. A test of the wide screen uses 900 px.
+- An SVG filter with `feTurbulence` ignores its source. `visibility: hidden` does not hide the grain in Chromium, and `display: none` does.
+- Safari on a Mac skips a button with Tab and uses Option+Tab. `test/overlays.test.mjs` presses that key in WebKit on a Mac only. WebKit also puts the focus on the `dialog` element itself between its buttons.
+- `data-mode="print"` is not the print setting: it matches another rule. Only `test/media.test.mjs` turns the real setting on.
+- A media rule with no row fails the test "each rule has a check that fails without the rule". Add a row for each new rule.
+- A component with a `<script>` and no check fails the test "each component with a script has a check".
+
+## Rules
+
+- The page imports each entry as a namespace (`import * as`). Then a rename of an export in a package does not break the fixture.
+- Add a named import only for an export that is part of the contract of a package. The check fails when the export goes.
+- A new package gets a row in `dependencies` (`file:tarballs/<name>.tgz`) and an import in `src/pages/index.astro`.
+- A new package also gets a row in `overrides` of `pnpm-workspace.yaml`. A test checks that each `@odere-pro` dependency has its override.
+- Astro, `@astrojs/check`, TypeScript and Playwright are pinned to the versions of the catalog in the root `pnpm-workspace.yaml`.
+- A new component gets an import in `src/components/Sample.astro`. The test "the samples hold each component of the package" compares the contracts of `@odere-pro/core` with the files of the package.
+- The app has no lock file, because the tarballs change on each build. pnpm resolves the dependencies of Astro again on each run, with `--prefer-offline`. `TODO.md` holds the open item.

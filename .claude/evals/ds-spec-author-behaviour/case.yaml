@@ -1,0 +1,38 @@
+schema_version: "1.0"
+name: ds-spec-author-behaviour
+tags: [behaviour]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 16
+  allowed_tools: [Read, Glob, Grep, Skill, Agent]
+  prompt: >-
+    Use the ds-spec-author agent to write the spec of the Badge component. Then tell me the path of the spec.
+graders:
+  - name: 'agent-used'
+    type: 'tool_used'
+    tool: 'Agent'
+    input_match: '"subagent_type"\s*:\s*"(?:[\w.-]+:)?ds-spec-author"'
+    min: 1
+  - name: 'has-purpose'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'specs/Badge.md'
+    pattern: '^## Purpose'
+    flags: 'm'
+  - name: 'has-fixtures'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'specs/Badge.md'
+    pattern: '^## Fixtures'
+    flags: 'm'
+  - name: 'no-denied-name'
+    type: 'regex'
+    target:
+      source: 'file'
+      path: 'specs/Badge.md'
+    pattern: '\b(Pill|Tag)\b'
+    match: 'not_contains'

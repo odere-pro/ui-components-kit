@@ -1,0 +1,188 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-progress-log {
+    margin: 0;
+    padding: 0;
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-body-size);
+    font-weight: var(--ui-type-body-weight);
+    line-height: var(--ui-type-body-line-height);
+    letter-spacing: var(--ui-type-body-letter-spacing);
+    list-style: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-progress-log[hidden] {
+    display: none;
+  }
+
+  .ui-progress-log > li {
+    margin: 0;
+    border-block-end: var(--ui-border-width) solid var(--ui-color-line);
+  }
+
+  .ui-progress-log summary {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ui-space-3);
+    min-block-size: var(--ui-size-row-compact);
+    cursor: pointer;
+    list-style: none;
+    transition-property: background-color, color;
+    transition-duration: var(--ui-duration-hover);
+    transition-timing-function: var(--ui-easing-hover);
+  }
+
+  .ui-progress-log summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ui-progress-log summary:hover {
+    background: var(--ui-color-fill-quiet);
+  }
+
+  .ui-progress-log summary:focus-visible {
+    outline: var(--ui-focus-width) solid var(--ui-color-focus);
+    outline-offset: var(--ui-focus-offset);
+  }
+
+  .ui-progress-log summary > svg,
+  .ui-progress-log summary > [data-part] {
+    margin-block: calc((var(--ui-size-row-compact) - 1lh) / 2);
+  }
+
+  .ui-progress-log summary > svg {
+    flex: none;
+    block-size: 1lh;
+    color: var(--ui-color-muted);
+  }
+
+  .ui-progress-log summary > [data-part='title'] {
+    flex: 1;
+    min-inline-size: var(--ui-space-8);
+  }
+
+  .ui-progress-log summary > [data-part='command'] {
+    max-inline-size: 50%;
+    font-family: var(--ui-font-mono);
+  }
+
+  .ui-progress-log summary > [data-part='duration'] {
+    flex: none;
+    min-inline-size: var(--ui-space-6);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .ui-progress-log summary > [data-part='state'] {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .ui-progress-log summary > :is([data-part='command'], [data-part='duration']) {
+    color: var(--ui-color-muted);
+  }
+
+  .ui-progress-log
+    summary
+    > :is([data-part='state'], [data-part='command'], [data-part='duration']) {
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+  }
+
+  .ui-progress-log summary:hover > :is([data-part='command'], [data-part='duration']) {
+    color: var(--ui-color-text);
+  }
+
+  .ui-progress-log summary > :is([data-part='title'], [data-part='command']) {
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-progress-log details[open] > summary > :is([data-part='title'], [data-part='command']),
+  [data-mode='print'] .ui-progress-log summary > :is([data-part='title'], [data-part='command']) {
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .ui-progress-log summary[data-state='working'] > [data-part='title'] {
+    background-image: linear-gradient(
+      90deg,
+      var(--ui-color-muted) 35%,
+      var(--ui-color-text) 50%,
+      var(--ui-color-muted) 65%
+    );
+    background-position: 0 0;
+    background-size: 300% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: ui-progress-log-band var(--ui-duration-working) var(--ui-easing-working) 1 both;
+  }
+
+  .ui-progress-log summary[data-state='working']:hover > [data-part='title'] {
+    background-image: none;
+    color: var(--ui-color-text);
+  }
+
+  .ui-progress-log .ui-agent-state[data-state='working'] > span:last-child {
+    background-image: none;
+    color: var(--ui-color-text);
+    animation: none;
+  }
+
+  .ui-progress-log details > .ui-tool-call-card {
+    padding-block: var(--ui-space-3) var(--ui-space-4);
+    padding-inline-start: var(--ui-space-5);
+  }
+
+  @keyframes ui-progress-log-band {
+    from {
+      background-position: 100% 0;
+    }
+
+    to {
+      background-position: 0 0;
+    }
+  }
+
+  @media print {
+    .ui-progress-log details > summary > :is([data-part='title'], [data-part='command']) {
+      overflow: visible;
+      white-space: normal;
+    }
+  }
+
+  @media print, (forced-colors: active) {
+    .ui-progress-log summary[data-state='working'] > [data-part='title'] {
+      background-image: none;
+      color: var(--ui-color-text);
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ui-progress-log summary[data-state='working'] > [data-part='title'] {
+      color: CanvasText;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-progress-log summary {
+      transition: none;
+    }
+
+    .ui-progress-log summary[data-state='working'] > [data-part='title'] {
+      background-image: none;
+      color: var(--ui-color-text);
+      animation: none;
+    }
+  }
+}

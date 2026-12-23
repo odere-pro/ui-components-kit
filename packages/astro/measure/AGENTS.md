@@ -1,0 +1,61 @@
+---
+description: 'The measures of each story of the static Storybook: what they find, how to run them and how to read a finding.'
+tags: [astro, testing, storybook]
+timestamp: 2026-12-22T14:30:00Z
+---
+
+# measure
+
+**Bottom line:** `make test measure` opens each story of the static Storybook in Chromium and measures the page. A new story is in the check with no extra work.
+
+## Why
+
+A story test checks the values that its author thought of. An image test needs a correct baseline. This check needs neither: it looks for faults that are wrong in each component. It also reads the static Storybook, which is the one that people see on the published site. Record [0022](../../../docs/adr/0022-measure-each-story.md) gives the decision.
+
+## How
+
+1. Run `make test measure`. It builds the static Storybook first.
+2. To run 1 file again, run `pnpm --filter @odere-pro/astro exec vitest run --config measure/vitest.config.ts stories`. The build must be new.
+3. To run 1 story, add `-t <story id>`.
+4. Read the finding: the width, the theme, the mode, the fault, the element and the text.
+5. Correct the cause in the style or the component. Do not add an exception here.
+
+| Test               | What it does                                                                                                                                            | What fails                                                                         |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `stories.test.ts`  | Opens each story as shown, then at 320, 390, 768 and 1440 px in 2 themes and 2 modes. A guide story is made for 1 size, so it is measured as shown only | Each fault of the table below, a console error or warning, a failed request        |
+| `walk.test.ts`     | Goes through all stories in 1 page, forward and back, as a click in the sidebar does                                                                    | A story whose size, colour or root differs from the same story in a new page       |
+| `settings.test.ts` | Opens each story in forced colours. Puts a word of 53 letters in the free texts at 320 px. Sets the focus on a current Link                             | A text that the forced colours hide, a word that leaves its box, a line that bends |
+| `measures.test.ts` | Plants 1 fault of each sort in a page                                                                                                                   | A measure that does not find its fault                                             |
+
+| Fault                                                                      | Limit                                                                                                                      |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| The page scrolls sideways                                                  | 0 px                                                                                                                       |
+| Text is cut, or spills out of its box                                      | 1 px at the side. At the top and the bottom, the free space of the line and 2 px                                           |
+| Texts are over each other                                                  | 2 px wide and 40% of the height                                                                                            |
+| The contrast is too low                                                    | 4.5:1, or 3:1 for large text (WCAG 1.4.3). A disabled part, also with `aria-disabled`, and its label do not count          |
+| A control is too small                                                     | 24 px (WCAG 2.5.8). A Link in a sentence does not count. The target of a check box is its `label`                          |
+| An icon has no size or is empty, an image did not load, a part has no size | 4 px for an icon, 1 px for a part. An icon is an outer `svg` with a `viewBox`: a bar and the line of a chart are not icons |
+| A font did not load, a variable has no value                               | None                                                                                                                       |
+| The story shows nothing                                                    | `stories.test.ts` names the stories that are empty by design                                                               |
+| The axe check of the story fails                                           | None. Storybook writes this result to its channel only                                                                     |
+
+## Files
+
+| Path           | Role                                                                          |
+| -------------- | ----------------------------------------------------------------------------- |
+| `page/`        | The measures. They run in the page, with no import from the tests             |
+| `storybook.ts` | Starts the browser, opens a story, selects a story and waits until it is done |
+| `site.ts`      | Serves `storybook-static` and lists the ids of the stories                    |
+| `looks.ts`     | The widths, the themes and the modes                                          |
+
+## Limits
+
+`packages/astro/TODO.md` holds the open items of this folder.
+
+- The computed style in forced colours looks correct also when the text is hidden. Chromium draws a block in the page colour behind each text, unless the element has `forced-color-adjust: none`. The measure counts with that block.
+- The contrast measure skips a text on a background image or a gradient. It does not measure an icon, a border or a focus ring. The story tests of each component do.
+- The forced colours measure reads texts only. It does not see a border, a focus ring or an icon.
+- The text of a pseudo-element, a placeholder and the value of a field are not read.
+- The contrast uses the ground of the parents of a text. A part behind the text that is not a parent does not count.
+- A text in a box with its own scroll, such as a wide Table, does not count as cut. A text that ends with "…" in a closed `details` does not count too, because the open entry shows all of it. The same is true for a text with `aria-hidden` when a part next to it holds the full text, such as the page name of the AppNav.
+- The check does not judge the look. The image test does.

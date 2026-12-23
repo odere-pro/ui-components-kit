@@ -1,0 +1,41 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-doc-layout {
+    margin: 0;
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+  }
+
+  .ui-doc-layout > h1 {
+    margin: 0 0 var(--ui-space-5);
+    color: var(--ui-color-text);
+    font-size: var(--ui-type-h1-size);
+    font-weight: var(--ui-type-h1-weight);
+    line-height: var(--ui-type-h1-line-height);
+    letter-spacing: var(--ui-type-h1-letter-spacing);
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-doc-layout > .ui-kicker + h1 {
+    margin-block-start: var(--ui-space-3);
+  }
+
+  .ui-doc-layout > :is(p, ul, ol, blockquote, dl) {
+    max-inline-size: var(--ui-width-measure);
+  }
+
+  .ui-doc-layout :is(h2, h3, h4, h5, h6) {
+    overflow-wrap: anywhere;
+  }
+
+  @container ui-frame (width < 880px) {
+    .ui-doc-layout > h1 {
+      font-size: var(--ui-type-h2-size);
+      line-height: var(--ui-type-h2-line-height);
+      letter-spacing: var(--ui-type-h2-letter-spacing);
+    }
+  }
+}

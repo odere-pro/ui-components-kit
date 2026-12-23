@@ -1,0 +1,32 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-4);
+    margin: 0;
+  }
+
+  .ui-figure > img {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    block-size: auto;
+    border: var(--ui-border-width) solid var(--ui-color-line);
+    border-radius: var(--ui-radius-large);
+    corner-shape: squircle;
+  }
+
+  .ui-figure > figcaption {
+    color: var(--ui-color-muted);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}

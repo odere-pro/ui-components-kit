@@ -1,0 +1,23 @@
+.guide-agents-list {
+  max-inline-size: calc(var(--ui-width-measure) + var(--ui-space-5));
+  margin: 0;
+  padding-inline-start: var(--ui-space-5);
+}
+
+.guide-agents-list > li {
+  margin-block-start: var(--ui-space-3);
+}
+
+.guide-agents-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ui-space-6);
+  align-items: start;
+}
+
+.guide-agents-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-4);
+  min-inline-size: 0;
+}

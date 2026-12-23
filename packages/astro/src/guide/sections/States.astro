@@ -1,0 +1,53 @@
+---
+import './states.css';
+import Button from '../../components/Button/Button.astro';
+import Kicker from '../../components/Kicker/Kicker.astro';
+import Table from '../../components/Table/Table.astro';
+import Card from '../Card.astro';
+import GuideGroup from '../GuideGroup.astro';
+
+const modes = ['dark', 'light'] as const;
+const states = ['default', 'hover', 'pressed', 'focus', 'disabled'];
+const head = ['State', 'Seal button', 'Quiet button'];
+const rows = [
+  ['Hover', '106% brightness', 'ink at 11%'],
+  ['Pressed', '94% brightness', 'ink at 15%'],
+  ['Focus', '2 px seal ring, 2 px outside', 'the same'],
+  ['Disabled', '40% opacity, no pointer', 'the same'],
+];
+const wordOf = (name: string) => `${name.charAt(0).toUpperCase()}${name.slice(1)}`;
+const variants = [
+  { name: 'seal', label: 'Accept', seal: true },
+  { name: 'quiet', label: 'Reject', seal: false },
+];
+---
+
+<GuideGroup title="Button states">
+  <div class="guide-cards">
+    {modes.map((mode) => <Card mode={mode}>
+      <div class="guide-states">
+        {states.map((state) => (
+          <Kicker text={wordOf(state)} data-specimen={`state-${state}-${mode}`} />
+        ))}
+        {variants.map(({ name, label, seal }) =>
+          states.map((state) => <div>
+            <Button
+              label={label}
+              seal={seal}
+              disabled={state === 'disabled'}
+              data-specimen={`button-${name}-${state}-${mode}`}
+            />
+          </div>),
+        )}
+      </div>
+    </Card>)}
+  </div>
+  <Table
+    head={head}
+    rows={rows}
+    caption="Button states"
+    compact
+    captionHidden
+    data-specimen="states-table"
+  />
+</GuideGroup>

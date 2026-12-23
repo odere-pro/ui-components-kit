@@ -1,0 +1,71 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-work-summary {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ui-space-3);
+    inline-size: 100%;
+    min-block-size: var(--ui-height-control);
+    margin: 0;
+    padding-block: calc((var(--ui-height-control) - 1lh) / 2);
+    padding-inline: 0;
+    border: 0;
+    border-radius: var(--ui-radius-control);
+    corner-shape: squircle;
+    background: none;
+    color: var(--ui-color-muted);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+    text-align: start;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    cursor: pointer;
+    transition-property: color;
+    transition-duration: var(--ui-duration-hover);
+    transition-timing-function: var(--ui-easing-hover);
+  }
+
+  .ui-work-summary:hover {
+    color: var(--ui-color-text);
+  }
+
+  .ui-work-summary:focus-visible {
+    outline: var(--ui-focus-width) solid var(--ui-color-focus);
+    outline-offset: var(--ui-focus-offset);
+  }
+
+  .ui-work-summary > svg {
+    flex: none;
+    block-size: 1lh;
+  }
+
+  .ui-work-summary[aria-expanded='true'] > svg {
+    rotate: 90deg;
+  }
+
+  .ui-work-summary > span {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  [data-mode='print'] .ui-work-summary > svg {
+    display: none;
+  }
+
+  @media print {
+    .ui-work-summary > svg {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-work-summary {
+      transition: none;
+    }
+  }
+}

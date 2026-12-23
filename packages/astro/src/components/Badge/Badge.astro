@@ -1,0 +1,14 @@
+---
+import '@odere-pro/css/components/badge.css';
+import { emptyText, rootAttributes, type BadgeProps } from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = BadgeProps & Omit<HTMLAttributes<'span'>, keyof BadgeProps>;
+
+const problems = emptyText(Astro.props, ['label']);
+if (problems.length > 0) throw new Error(`Badge: ${problems.join('; ')}`);
+const { label, tone = 'neutral', ...attributes } = Astro.props;
+const root = rootAttributes({ class: 'ui-badge', 'data-tone': tone }, attributes);
+---
+
+<span {...root}>{tone !== 'neutral' && <span aria-hidden="true" />}{label}</span>

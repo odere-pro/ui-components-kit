@@ -36,5 +36,5 @@ def test_the_list_and_the_manifest_agree(entry: dict[str, str]) -> None:
 
 @pytest.mark.parametrize("entry", ENTRIES, ids=lambda entry: entry["name"])
 def test_the_changelog_names_the_version(entry: dict[str, str]) -> None:
-    text = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    text = (ROOT / "plugins" / "CHANGELOG.md").read_text(encoding="utf-8")
     assert f"### {entry['name']} {entry['version']}" in text

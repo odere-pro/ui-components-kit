@@ -1,0 +1,27 @@
+---
+import DocLayout from '@odere-pro/astro/DocLayout.astro';
+import Part from '@odere-pro/astro/Part.astro';
+import PartNav from '@odere-pro/astro/PartNav.astro';
+
+const parts = [
+  { id: 'start', number: '1', label: 'Start', text: 'Install the tool.' },
+  { id: 'use', number: '2', label: 'Use it', text: 'Run the first report.' },
+];
+---
+
+<DocLayout title="The report guide" leftLabel="Guide">
+  <PartNav
+    slot="left"
+    label="Parts"
+    parts={parts.map(({ id, number, label }) => ({ id, number, label }))}
+  />
+  {parts.map(({ id, number, label, text }) => <Part
+    id={id}
+    number={number}
+    kicker={`Part ${number}`}
+    title={label}
+    level={2}
+  >
+    <p>{text}</p>
+  </Part>)}
+</DocLayout>

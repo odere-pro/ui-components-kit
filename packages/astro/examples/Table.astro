@@ -1,0 +1,32 @@
+---
+import Link from '@odere-pro/astro/Link.astro';
+import Table from '@odere-pro/astro/Table.astro';
+
+const head = ['Report', 'Result', 'Time (min)'];
+const reports = [
+  { name: 'Orders', href: '/reports/orders', result: 'Pass', time: '12' },
+  { name: 'Returns', href: '/reports/returns', result: 'Fail', time: '31' },
+];
+const rows = reports.map(({ name, result, time }) => [name, result, time]);
+---
+
+<Table caption="Reports of today" head={head} rows={rows} numeric={[2]} />
+
+<Table caption="Reports of today, with links" head={head} rows={rows} numeric={[2]}>
+  <Fragment slot="rowsContent">
+    <thead>
+      <tr>
+        <th scope="col">Report</th>
+        <th scope="col">Result</th>
+        <th scope="col" data-num>Time (min)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {reports.map(({ name, href, result, time }) => <tr>
+        <th scope="row"><Link href={href} label={name} /></th>
+        <td>{result}</td>
+        <td data-num>{time}</td>
+      </tr>)}
+    </tbody>
+  </Fragment>
+</Table>

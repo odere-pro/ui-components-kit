@@ -1,0 +1,21 @@
+---
+import AppNav from '@odere-pro/astro/AppNav.astro';
+import Frame from '@odere-pro/astro/Frame.astro';
+import PageTitle from '@odere-pro/astro/PageTitle.astro';
+import StatTiles from '@odere-pro/astro/StatTiles.astro';
+
+const pages = [
+  { label: 'Orders', href: '/orders/', icon: 'folder', current: true },
+  { label: 'Reports', href: '/reports/', icon: 'document' },
+];
+const tiles = [
+  { name: 'Open orders', value: '48' },
+  { name: 'Late orders', value: '3' },
+];
+---
+
+<Frame leftLabel="Pages" skipLabel="Skip to the content">
+  <AppNav slot="left" label="Pages" appName="Store desk" menuLabel="List of pages" items={pages} />
+  <PageTitle slot="header" title="Orders" lead="Each order that is not closed yet." />
+  <StatTiles tiles={tiles} />
+</Frame>

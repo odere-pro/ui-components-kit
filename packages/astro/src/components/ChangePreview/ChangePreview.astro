@@ -1,0 +1,91 @@
+---
+import '@odere-pro/css/components/visually-hidden.css';
+import '@odere-pro/css/components/agent-line.css';
+import '@odere-pro/css/components/change-preview.css';
+import {
+  changePreviewProblems,
+  changePreviewState,
+  partId,
+  rootAttributes,
+  type ChangePreviewProps,
+} from '@odere-pro/core';
+import { checkmark16 } from '@odere-pro/icons';
+import AgentLine from '../AgentLine/AgentLine.astro';
+import Button from '../Button/Button.astro';
+import DiffCode from '../../diff/DiffCode.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = ChangePreviewProps & Omit<HTMLAttributes<'section'>, keyof ChangePreviewProps>;
+
+const problems = changePreviewProblems(Astro.props);
+if (problems.length > 0) throw new Error(`ChangePreview: ${problems.join('; ')}`);
+
+const {
+  agentLine,
+  title,
+  file,
+  lines,
+  applyLabel,
+  discardLabel,
+  decision,
+  acceptedText,
+  rejectedText,
+  removedText,
+  addedText,
+  ...attributes
+} = Astro.props;
+const heading = partId('change-preview', 'heading');
+const state = changePreviewState(decision);
+const signs = { same: '', added: '+ ', removed: '- ' } as const;
+const spoken = { same: '', added: addedText, removed: removedText } as const;
+const word = { accepted: acceptedText, rejected: rejectedText };
+const root = rootAttributes(
+  {
+    class: 'ui-change-preview',
+    'data-ui-change-preview': '',
+    'aria-labelledby': heading,
+    'data-ui-accepted': acceptedText,
+    'data-ui-rejected': rejectedText,
+    'data-ui-done': agentLine?.stateLabels.done,
+    'data-decision': decision,
+  },
+  attributes,
+);
+---
+
+<section {...root}>
+  {agentLine !== undefined && (
+    <AgentLine
+      label={agentLine.label}
+      state={state}
+      stateLabel={agentLine.stateLabels[state]}
+      {...(agentLine.time === undefined ? {} : { time: agentLine.time })}
+    />
+  )}
+  <header>
+    <h3 id={heading} tabindex="-1">{title}</h3>
+    {file !== undefined && <p><code>{file}</code></p>}
+  </header>
+  <ol role="list">
+    {lines.map((line) => <li data-change={line.change}>
+      <span aria-hidden="true">{signs[line.change]}</span>
+      {line.change !== 'same' && <span class="ui-visually-hidden">{spoken[line.change]}</span>}
+      <DiffCode text={line.text} />
+    </li>)}
+  </ol>
+  {decision === undefined && <div data-ui-actions hidden>
+    <Button label={applyLabel} value="apply" seal describedBy={heading}
+      ><Fragment set:html={checkmark16}
+    /></Button>
+    <Button label={discardLabel} value="discard" describedBy={heading} />
+  </div>}
+  <p data-ui-word hidden={decision === undefined}>{decision && word[decision]}</p>
+  <p class="ui-visually-hidden" role="status" data-ui-status></p>
+</section>
+
+<script>
+  import { previewDecisions } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => previewDecisions.bindChangePreviews(document));
+</script>

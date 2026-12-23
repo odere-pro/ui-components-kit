@@ -1,0 +1,59 @@
+{
+  "name": "@odere-pro/markdown",
+  "version": "0.0.0",
+  "description": "Reads Markdown into a safe tree that the components of the design library draw.",
+  "keywords": [
+    "markdown",
+    "design-system",
+    "components",
+    "gfm",
+    "framework-free"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/odere-pro/ui-components-kit/tree/main/packages/markdown#readme",
+  "bugs": {
+    "url": "https://github.com/odere-pro/ui-components-kit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/odere-pro/ui-components-kit.git",
+    "directory": "packages/markdown"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false,
+  "files": [
+    "CHANGELOG.md",
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --coverage",
+    "lint": "eslint src",
+    "pack-check": "publint --strict && attw --pack . --profile esm-only"
+  },
+  "dependencies": {
+    "github-slugger": "2.0.0",
+    "mdast-util-from-markdown": "2.1.0",
+    "mdast-util-gfm": "3.1.0",
+    "micromark-extension-gfm": "3.0.0"
+  },
+  "devDependencies": {
+    "@types/mdast": "4.0.4",
+    "@vitest/coverage-v8": "5.1.2",
+    "vitest": "catalog:"
+  }
+}

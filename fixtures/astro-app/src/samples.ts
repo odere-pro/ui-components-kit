@@ -1,0 +1,38 @@
+import { agentParts, components, layouts } from '@odere-pro/core';
+
+type Values = Record<string, unknown>;
+
+const contracts = [...components, ...layouts, ...agentParts];
+
+export const names = contracts.map(({ name }) => name);
+
+export const fixturesOf = (name: string): Values[] => {
+  const contract = contracts.find((item) => item.name === name);
+  if (!contract) throw new Error(`samples: no contract ${name}`);
+  return Object.values(contract.fixtures) as Values[];
+};
+
+const parts = [
+  { id: 'start', number: '1', label: 'Start' },
+  { id: 'use', number: '2', label: 'Use it' },
+];
+
+const own: Record<string, (copy: number) => Values> = {
+  DataTable: (copy) => ({ id: `orders-${copy}` }),
+  Dialog: (copy) => ({ id: `dialog-${copy}` }),
+  FilterBar: (copy) => ({ table: `orders-${copy}` }),
+  Part: (copy) => ({ id: `part-${copy}`, number: String(copy) }),
+  PartNav: () => ({ parts }),
+  ProgressBar: () => ({ detail: 'Part 1', detailTemplate: 'Part {part} of {total}' }),
+  Section: (copy) => ({ id: `section-${copy}` }),
+  Toc: (copy) => ({
+    part: String(copy),
+    items: [
+      { id: `first-${copy}`, label: 'First' },
+      { id: `second-${copy}`, label: 'Second' },
+    ],
+  }),
+};
+
+export const pairOf = (name: string): Values[] =>
+  [1, 2].map((copy) => ({ ...fixturesOf(name)[0], ...own[name]?.(copy) }));

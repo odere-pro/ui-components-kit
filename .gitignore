@@ -30,12 +30,20 @@ __pycache__/
 .claude/settings.local.json
 .uv-requirements.txt
 
-# Tool caches and local output
+# Role team run state: local
+.team-run/
+out/
+
+# Build output of turbo and Storybook
+.turbo/
+storybook-static/
+.astro/
+/tmp
+
+# Python tool caches
 .mypy_cache/
 .ruff_cache/
 .pytest_cache/
-out/
-mutants/
 
 # Worktrees of Claude Code sessions
 .claude/worktrees/

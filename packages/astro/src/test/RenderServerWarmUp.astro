@@ -1,0 +1,13 @@
+---
+import.meta.glob(
+  [
+    '../components/*/*.astro',
+    '../diff/*.astro',
+    '../guide/**/*.astro',
+    '../markdown/*.astro',
+    './*.astro',
+    '!./RenderServerWarmUp.astro',
+  ],
+  { eager: true },
+);
+---

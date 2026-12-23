@@ -1,0 +1,52 @@
+---
+import '@odere-pro/css/components/button.css';
+import '@odere-pro/css/components/visually-hidden.css';
+import { buttonProblems, rootAttributes, type ButtonProps } from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = ButtonProps & Omit<HTMLAttributes<'button'>, keyof ButtonProps>;
+
+const problems = buttonProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Button: ${problems.join('; ')}`);
+
+const {
+  label,
+  variant = 'plain',
+  seal,
+  large,
+  iconAlone,
+  pressed,
+  disabled,
+  value,
+  describedBy,
+  current,
+  hidden,
+  ...attributes
+} = Astro.props;
+const alone = iconAlone === true && Astro.slots.has('default');
+const root = rootAttributes(
+  {
+    class: 'ui-button',
+    type: 'button',
+    'data-variant': variant,
+    'data-seal': seal === true ? '' : undefined,
+    'data-large': large === true ? '' : undefined,
+    'data-icon-alone': alone ? '' : undefined,
+    'data-value': value,
+    'aria-pressed': pressed === undefined ? undefined : String(pressed),
+    'aria-describedby': describedBy,
+    'aria-current': current === true ? 'true' : undefined,
+    hidden: hidden === true,
+    disabled: disabled === true,
+  },
+  attributes,
+);
+---
+
+<button {...root}>
+  <slot />{alone ? (
+    <span class="ui-visually-hidden"><slot name="labelContent">{label}</slot></span>
+  ) : (
+    <slot name="labelContent"><span data-part="label">{label}</span></slot>
+  )}
+</button>

@@ -1,0 +1,56 @@
+---
+import { mode, modeSwitch } from '@odere-pro/core';
+import Button from '@odere-pro/astro/Button.astro';
+import DocLayout from '@odere-pro/astro/DocLayout.astro';
+import ModeSwitch from '@odere-pro/astro/ModeSwitch.astro';
+import Part from '@odere-pro/astro/Part.astro';
+import PartNav from '@odere-pro/astro/PartNav.astro';
+import Section from '@odere-pro/astro/Section.astro';
+import Toc from '@odere-pro/astro/Toc.astro';
+
+const paragraphs = Array.from({ length: 30 }, (_, index) => `Paragraph ${index + 1} of the text.`);
+const parts = [
+  { id: 'start', number: '1', label: 'Start' },
+  { id: 'use', number: '2', label: 'Use it' },
+].map((part) => ({
+  ...part,
+  sections: ['install', 'check'].map((name) => ({ id: `${part.id}-${name}`, label: name })),
+}));
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>The document page</title>
+    <script is:inline set:html={mode.prePaint} />
+  </head>
+  <body>
+    <DocLayout title="A guide" kicker="Guides" leftLabel="Parts" rightLabel="Sections">
+      <Fragment slot="left">
+        <PartNav
+          label="Parts"
+          parts={parts.map(({ id, number, label }) => ({ id, number, label }))}
+        />
+        <ModeSwitch {...modeSwitch.fixtures.default} />
+      </Fragment>
+      <Fragment slot="right">
+        {parts.map(({ number, label, sections }) => (
+          <Toc part={number} label={`Sections of ${label}`} items={sections} />
+        ))}
+      </Fragment>
+      {parts.map(({ id, number, label, sections }) => <Part
+        id={id}
+        number={number}
+        kicker={`Part ${number}`}
+        title={label}
+        level={2}
+      >
+        {sections.map((section) => <Section id={section.id} title={section.label} level={3}>
+          <Button label="Not ready" disabled />
+          {paragraphs.map((text) => <p>{text}</p>)}
+        </Section>)}
+      </Part>)}
+    </DocLayout>
+  </body>
+</html>

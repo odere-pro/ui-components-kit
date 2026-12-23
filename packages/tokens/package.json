@@ -1,0 +1,56 @@
+{
+  "name": "@odere-pro/tokens",
+  "version": "0.0.0",
+  "description": "Design tokens of the design library: the --ui- variable names.",
+  "keywords": [
+    "design-tokens",
+    "design-system",
+    "css-variables",
+    "dtcg",
+    "theme"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/odere-pro/ui-components-kit/tree/main/packages/tokens#readme",
+  "bugs": {
+    "url": "https://github.com/odere-pro/ui-components-kit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/odere-pro/ui-components-kit.git",
+    "directory": "packages/tokens"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false,
+  "files": [
+    "CHANGELOG.md",
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./classic.css": "./dist/classic.css"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "node build.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --coverage",
+    "lint": "eslint src",
+    "pack-check": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./tokens.css ./classic.css"
+  },
+  "devDependencies": {
+    "@tokens-studio/sd-transforms": "catalog:",
+    "@vitest/coverage-v8": "5.1.2",
+    "style-dictionary": "catalog:",
+    "vitest": "catalog:"
+  }
+}

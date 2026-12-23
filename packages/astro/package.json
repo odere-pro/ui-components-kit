@@ -1,0 +1,89 @@
+{
+  "name": "@odere-pro/astro",
+  "version": "0.0.0",
+  "description": "Astro components of the design library.",
+  "keywords": [
+    "astro",
+    "astro-component",
+    "withastro",
+    "design-system",
+    "ui",
+    "components"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/odere-pro/ui-components-kit/tree/main/packages/astro#readme",
+  "bugs": {
+    "url": "https://github.com/odere-pro/ui-components-kit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/odere-pro/ui-components-kit.git",
+    "directory": "packages/astro"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false,
+  "files": [
+    "CHANGELOG.md",
+    "dist",
+    "src/components/*/*.astro",
+    "src/diff/*.astro",
+    "src/markdown/*.astro",
+    "src/markdown/draw.ts",
+    "src/icon-named.ts",
+    "src/page-binds.ts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./*.astro": "./src/components/*/*.astro"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node facts/build.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && ASTRO_TELEMETRY_DISABLED=1 astro check --minimumFailingSeverity warning",
+    "test": "vitest run",
+    "visual": "node visual/run.ts compare",
+    "visual:update": "node visual/run.ts update",
+    "measure": "vitest run --config measure/vitest.config.ts",
+    "lint": "eslint src facts examples .storybook visual measure",
+    "storybook": "storybook dev --port 6006",
+    "build-storybook": "storybook build --output-dir storybook-static",
+    "pack-check": "publint --strict && attw --pack . --profile esm-only"
+  },
+  "dependencies": {
+    "@odere-pro/core": "workspace:*",
+    "@odere-pro/css": "workspace:*",
+    "@odere-pro/icons": "workspace:*",
+    "@odere-pro/markdown": "workspace:*"
+  },
+  "peerDependencies": {
+    "astro": "^7.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "catalog:",
+    "@odere-pro/test-kit": "workspace:*",
+    "@odere-pro/tokens": "workspace:*",
+    "@storybook-astro/framework": "catalog:",
+    "@storybook/addon-a11y": "catalog:",
+    "@storybook/addon-themes": "catalog:",
+    "@storybook/addon-vitest": "catalog:",
+    "@storybook/builder-vite": "catalog:",
+    "@types/node": "catalog:",
+    "@vitest/browser": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "astro": "catalog:",
+    "playwright": "catalog:",
+    "storybook": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

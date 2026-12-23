@@ -1,0 +1,18 @@
+.ui-button {
+  padding: 8px 16px;
+  border: 2px solid var(--ui-color-subtle);
+  border-radius: var(--ui-radius-control, 6px);
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+  transition: all 300ms ease;
+}
+
+.ui-button[data-variant='primary'] {
+  background: #1f4fbf;
+  color: var(--ui-color-on-seal);
+}
+
+.ui-button:active {
+  transform: scale(0.97);
+}

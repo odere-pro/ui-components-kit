@@ -1,0 +1,51 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@odere-pro/css/theme.css';
+import Sample from '../../components/Sample.astro';
+import { names, pairOf } from '../../samples';
+
+export const getStaticPaths = () =>
+  ['plain', 'first', 'second'].flatMap((visit) =>
+    names.map((name) => ({ params: { visit, name } })),
+  );
+
+const { visit, name } = Astro.params;
+const other = visit === 'first' ? 'second' : 'first';
+const tables = name === 'FilterBar' ? pairOf('DataTable') : [];
+const opens = name === 'Dialog' ? ['dialog-1', 'dialog-2'] : [];
+const sections = name === 'Toc' ? ['first', 'second'] : [];
+const parts = ['PartNav', 'ProgressBar', 'Toc'].includes(name) ? ['start', 'use'] : [];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{name}</title>
+    {visit !== 'plain' && <ClientRouter />}
+  </head>
+  <body>
+    {visit !== 'plain' && <a data-next href={`/${other}/${name}/`}>Next page</a>}
+    {pairOf(name).map((values) => (
+      <Sample name={name} values={values} />
+    ))}
+    {opens.map((id) => (
+      <Sample name="Button" values={{ label: 'Open', hidden: true, 'data-ui-dialog-open': id }} />
+    ))}
+    {tables.map((values) => (
+      <Sample name="DataTable" values={values} />
+    ))}
+    {parts.length > 0 && <main>
+      {parts.map((id, index) => <section
+        class="ui-part"
+        data-part={index + 1}
+        id={id}
+        style="min-block-size: 150vh"
+      >
+        {sections.map((section) => (
+          <section data-section id={`${section}-${index + 1}`} style="min-block-size: 150vh" />
+        ))}
+      </section>)}
+    </main>}
+    {name === 'ProgressBar' && <div style="block-size: 300vh" />}
+  </body>
+</html>

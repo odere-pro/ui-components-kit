@@ -1,0 +1,121 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Stop before the publish. Print the versions, the changelog and the package contents
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  TURBO_TELEMETRY_DISABLED: '1'
+  STORYBOOK_DISABLE_TELEMETRY: '1'
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  verify:
+    name: Verify and report
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Check that the environment npm has a reviewer
+        if: ${{ !inputs.dry-run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release-check.mjs --environment npm
+      - name: Install
+        run: make dev install
+      - name: Check the repository field
+        run: node scripts/release-check.mjs
+      - name: Install Chromium for the story tests
+        run: pnpm --filter @odere-pro/astro exec playwright install --with-deps chromium
+      - name: All checks
+        run: make check-all
+      - name: Version the packages
+        run: pnpm exec changeset version --allow-no-changes
+      - name: Build
+        run: pnpm exec turbo run build
+      - name: Pack check
+        run: make pkg pack
+      - name: Report the versions, the changelog and the package contents
+        run: node scripts/release-dry-run.mjs --report
+
+  publish:
+    name: Publish
+    needs: verify
+    if: ${{ !inputs.dry-run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: npm
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install without dependency scripts
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Version the packages
+        run: pnpm exec changeset version --allow-no-changes
+      - name: Build
+        run: pnpm exec turbo run build
+      - name: Check the repository field before the commit
+        run: node scripts/release-check.mjs
+      - name: Commit the versions
+        run: |
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
+          git add -- .changeset 'packages/*/package.json' 'packages/*/CHANGELOG.md'
+          git diff --cached --quiet || git commit --message "Version the packages"
+          git push origin HEAD:main
+      - name: Publish with provenance
+        env:
+          PNPM_CONFIG_PROVENANCE: 'true'
+        run: pnpm exec changeset publish
+      - name: Make the missing tags
+        run: pnpm exec changeset git-tag
+      - name: Push the new tags
+        if: ${{ !cancelled() }}
+        run: |
+          tags=$(node scripts/release-dry-run.mjs --tags)
+          for tag in $tags; do
+            git push origin "refs/tags/$tag"
+          done
+      - name: Write the release notes
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tags=$(node scripts/release-dry-run.mjs --tags)
+          for tag in $tags; do
+            node scripts/release-dry-run.mjs --notes "$tag" > "$RUNNER_TEMP/notes.md"
+            gh release view "$tag" > /dev/null 2>&1 ||
+              gh release create "$tag" --verify-tag --title "$tag" --notes-file "$RUNNER_TEMP/notes.md"
+          done

@@ -1,0 +1,94 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-change-preview > ol,
+  .ui-inline-diff > [data-ui-hunk] > ol {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    border: var(--ui-border-width) solid var(--ui-color-line);
+    border-radius: var(--ui-radius-control);
+    corner-shape: squircle;
+    overflow: clip;
+    list-style: none;
+  }
+
+  .ui-change-preview > ol:empty,
+  .ui-inline-diff > [data-ui-hunk] > ol:empty {
+    display: none;
+  }
+
+  .ui-change-preview > ol > li,
+  .ui-inline-diff > [data-ui-hunk] > ol > li {
+    display: grid;
+    grid-template-columns: 2ch minmax(0, 1fr);
+    padding-inline: calc(var(--ui-space-4) - var(--ui-border-width));
+    font-family: var(--ui-font-mono);
+    font-size: var(--ui-type-code-size);
+    font-weight: var(--ui-type-code-weight);
+    line-height: var(--ui-type-code-line-height);
+    letter-spacing: var(--ui-type-code-letter-spacing);
+  }
+
+  .ui-change-preview > ol > li[data-change='same'],
+  .ui-inline-diff > [data-ui-hunk] > ol > li[data-change='same'] {
+    color: var(--ui-color-muted);
+  }
+
+  .ui-change-preview > ol > li[data-change='added'],
+  .ui-inline-diff > [data-ui-hunk] > ol > li[data-change='added'] {
+    background: var(--ui-color-agent-done-wash);
+  }
+
+  .ui-change-preview > ol > li[data-change='removed'],
+  .ui-inline-diff > [data-ui-hunk] > ol > li[data-change='removed'] {
+    background: var(--ui-color-agent-error-wash);
+  }
+
+  .ui-change-preview > ol > li > [aria-hidden='true'],
+  .ui-inline-diff > [data-ui-hunk] > ol > li > [aria-hidden='true'] {
+    white-space: pre;
+  }
+
+  .ui-change-preview > ol > li > code,
+  .ui-inline-diff > [data-ui-hunk] > ol > li > code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-change-preview > ol > li[data-change='removed'] > code,
+  .ui-inline-diff > [data-ui-hunk] > ol > li[data-change='removed'] > code {
+    text-decoration-line: line-through;
+  }
+
+  .ui-change-preview > ol [data-ui-colour],
+  .ui-inline-diff > [data-ui-hunk] > ol [data-ui-colour] {
+    white-space: nowrap;
+  }
+
+  .ui-change-preview > ol [data-ui-swatch],
+  .ui-inline-diff > [data-ui-hunk] > ol [data-ui-swatch] {
+    box-sizing: border-box;
+    inline-size: var(--ui-space-4);
+    block-size: var(--ui-space-4);
+    margin-inline-end: var(--ui-space-2);
+    border: var(--ui-border-width) solid var(--ui-color-muted);
+    background: var(--ui-color-page);
+    vertical-align: calc((1cap - var(--ui-space-4)) / 2);
+    shape-rendering: crispedges;
+    forced-color-adjust: none;
+    print-color-adjust: exact;
+  }
+
+  .ui-change-preview > ol [data-ui-swatch] > path,
+  .ui-inline-diff > [data-ui-hunk] > ol [data-ui-swatch] > path {
+    fill: var(--ui-color-track);
+  }
+
+  @media (forced-colors: active) {
+    .ui-change-preview > ol [data-ui-swatch],
+    .ui-inline-diff > [data-ui-hunk] > ol [data-ui-swatch] {
+      border-color: CanvasText;
+    }
+  }
+}

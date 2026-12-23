@@ -1,0 +1,94 @@
+.guide-screen,
+.guide-phone {
+  overflow: hidden;
+  border: var(--ui-border-width) solid var(--guide-edge);
+  corner-shape: squircle;
+  background: var(--ui-color-page);
+  color: var(--ui-color-text);
+}
+
+.guide-screen {
+  border-radius: var(--ui-radius-large);
+}
+
+.guide-phone {
+  max-inline-size: 390px;
+  margin-inline: auto;
+  border-radius: var(--ui-space-6);
+}
+
+.guide-screen-content,
+.guide-phone-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-screen-content {
+  gap: var(--ui-space-7);
+}
+
+.guide-phone-content {
+  gap: var(--ui-space-6);
+}
+
+.guide-screen-start {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-3);
+}
+
+.guide-screen-sessions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-4);
+}
+
+.guide-phone .guide-screen-sessions {
+  gap: var(--ui-space-3);
+}
+
+.guide-screen-heading {
+  position: absolute;
+  margin: 0;
+}
+
+.guide-screen-actions {
+  display: flex;
+  gap: var(--ui-space-3);
+}
+
+.guide-screen-work {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--ui-space-7);
+}
+
+.guide-screen-work[data-one-column] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-6);
+}
+
+.guide-screen-chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-5);
+}
+
+.guide-screen-turn {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: var(--ui-space-5);
+}
+
+.guide-screen-answer {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--ui-space-3);
+}
+
+.guide-screen-reply {
+  margin: 0;
+}

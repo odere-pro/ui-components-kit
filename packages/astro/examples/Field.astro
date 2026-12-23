@@ -1,0 +1,34 @@
+---
+import Button from '@odere-pro/astro/Button.astro';
+import Field from '@odere-pro/astro/Field.astro';
+
+const regions = [
+  { value: 'north', label: 'North' },
+  { value: 'south', label: 'South' },
+];
+---
+
+<form id="store-form">
+  <Field
+    label="Store name (required)"
+    name="store"
+    value="store 1"
+    help="Letters, numbers and hyphens"
+    invalidLabel="Invalid."
+    message="A store name has no spaces. Use a hyphen."
+    required
+  />
+  <Field label="Region" name="region" value="north" options={regions} />
+  <Button id="save-store" label="Save the store" seal />
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#store-form');
+  if (form) {
+    document.getElementById('save-store')?.addEventListener('click', () => form.requestSubmit());
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      console.log('Send to the server here', new FormData(form).get('store'));
+    });
+  }
+</script>

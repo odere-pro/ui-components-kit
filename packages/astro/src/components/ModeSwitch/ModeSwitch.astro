@@ -1,0 +1,42 @@
+---
+import '@odere-pro/css/components/button.css';
+import '@odere-pro/css/components/mode-switch.css';
+import { mode, modeSwitchProblems, rootAttributes, type ModeSwitchProps } from '@odere-pro/core';
+import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = ModeSwitchProps & Omit<HTMLAttributes<'span'>, keyof ModeSwitchProps>;
+
+const problems = modeSwitchProblems(Astro.props);
+if (problems.length > 0) throw new Error(`ModeSwitch: ${problems.join('; ')}`);
+const { dark, light, toDark, toLight, shortcut, ...attributes } = Astro.props;
+const root = rootAttributes({ class: 'ui-mode-switch', 'data-ui-mode': '' }, attributes);
+---
+
+<span {...root}>
+  <button
+    class="ui-button"
+    type="button"
+    data-variant="plain"
+    data-dark={dark}
+    data-light={light}
+    data-to-dark={toDark}
+    data-to-light={toLight}
+    aria-keyshortcuts={mode.keyShortcuts(shortcut)}
+    aria-label={mode.modeName(dark, toLight)}
+    hidden
+  >
+    {dark}
+  </button
+  ><span role="status"><VisuallyHidden text="" /></span>
+</span>
+
+<script>
+  import { mode } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  const env = mode.browserEnv(window);
+  bindOnPages(() => mode.bindModeSwitches(document, env), {
+    restore: () => mode.restoreMode(env),
+  });
+</script>

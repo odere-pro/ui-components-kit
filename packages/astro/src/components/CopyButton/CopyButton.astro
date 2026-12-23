@@ -1,0 +1,46 @@
+---
+import '@odere-pro/css/components/button.css';
+import '@odere-pro/css/components/copy-button.css';
+import { copyButtonProblems, rootAttributes, type CopyButtonProps } from '@odere-pro/core';
+import { checkmark16, copy16, errorCircle16 } from '@odere-pro/icons';
+import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = CopyButtonProps & Omit<HTMLAttributes<'div'>, keyof CopyButtonProps>;
+
+const problems = copyButtonProblems(Astro.props);
+if (problems.length > 0) throw new Error(`CopyButton: ${problems.join('; ')}`);
+const { label, done, error, errorLabel, description, ...attributes } = Astro.props;
+const named = description !== undefined && description.trim() !== '';
+const root = rootAttributes({ class: 'ui-copy-button', 'data-ui-copy': '' }, attributes);
+---
+
+<div {...root}>
+  <button
+    class="ui-button"
+    type="button"
+    data-variant="plain"
+    data-label={label}
+    data-done={done}
+    data-error={error}
+    data-error-label={errorLabel}
+    hidden
+  >
+    <Fragment set:html={copy16 + checkmark16 + errorCircle16} /><span data-ui-copy-label
+      >{label}</span
+    >{named && (
+      <>
+        {' '}
+        <VisuallyHidden text={description} />
+      </>
+    )}
+  </button
+  ><slot /><span data-ui-copy-live aria-live="polite"><VisuallyHidden text="" /></span>
+</div>
+
+<script>
+  import { copy } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => copy.bindCopyButtons(document, navigator.clipboard));
+</script>

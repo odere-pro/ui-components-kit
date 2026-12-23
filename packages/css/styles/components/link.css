@@ -1,0 +1,57 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-link {
+    padding-block: calc((var(--ui-type-body-line-height) - var(--ui-type-body-size)) / 2);
+    color: var(--ui-color-text);
+    text-decoration-line: underline;
+    text-decoration-color: var(--ui-color-seal);
+    text-decoration-thickness: var(--ui-border-width);
+    text-underline-offset: var(--ui-space-1);
+    overflow-wrap: break-word;
+    transition-property: text-decoration-color;
+    transition-duration: var(--ui-duration-hover);
+    transition-timing-function: var(--ui-easing-hover);
+  }
+
+  .ui-link > svg {
+    margin-inline-start: var(--ui-space-3);
+    color: var(--ui-color-text);
+    vertical-align: text-bottom;
+  }
+
+  .ui-link:focus-visible {
+    outline: var(--ui-focus-width) solid var(--ui-color-focus);
+    outline-offset: var(--ui-focus-offset);
+    border-radius: var(--ui-radius-small);
+    corner-shape: squircle;
+  }
+
+  .ui-link[aria-current='page'],
+  .ui-link[aria-current='location'] {
+    padding-inline-start: var(--ui-space-3);
+    border-inline-start: var(--ui-border-width) solid var(--ui-color-strong);
+  }
+
+  .ui-link[aria-current='page']:focus-visible,
+  .ui-link[aria-current='location']:focus-visible {
+    border-image: linear-gradient(var(--ui-color-strong) 0 0) 1;
+  }
+
+  .ui-link:hover {
+    text-decoration-color: var(--ui-color-strong);
+  }
+
+  @media (forced-colors: active) {
+    .ui-link[aria-current='page']:focus-visible,
+    .ui-link[aria-current='location']:focus-visible {
+      border-image-source: linear-gradient(LinkText 0 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-link {
+      transition: none;
+    }
+  }
+}

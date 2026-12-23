@@ -1,0 +1,33 @@
+---
+description: "A major unit of a long document, with a small label, a title and an opening sentence."
+tags: [advice, component]
+timestamp: 2026-12-23T12:30:00Z
+---
+
+# Part
+
+## Use it when
+
+- A document has 2 or more topics that the reader names and jumps to.
+- A PartNav lists the topics. The `id` and the `number` are the same in the 2 components.
+
+## Use something else when
+
+- The topic is a smaller unit in a Part: use a Section.
+- The page is a screen of an app: use a PageTitle.
+- The text comes from a Markdown file: use a Markdown with the prop `part`.
+
+## Slots
+
+- `default`: the text of the Part, or 1 Section for each topic. Put each Section directly in the Part.
+
+## Accessibility
+
+- In a DocLayout, set `level` to 2, and set `level` to 3 on each Section. The DocLayout writes the `h1`.
+- With no `level`, the title is an `h1`. Use that only when the page has 1 Part and no other title.
+
+## Mistakes
+
+- An `id` with a space or a `#`. The build stops.
+- A `number` that you expect to see. It is only data for the PartNav and the Toc. Write "Part 1" in `kicker`.
+- A Part outside the `main` element. The PartNav and the Toc then never mark it. A DocLayout and a Frame write the `main`.

@@ -1,0 +1,137 @@
+import { after, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { faults } from './faults-data.mjs';
+import { LAYERS, countNode, countVitest, withFault } from './faults-layers.mjs';
+import { checkFaults, groups, judge, judgeImages, select, stale } from './faults.mjs';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const root = mkdtempSync(join(tmpdir(), 'faults-test-'));
+after(() => rmSync(root, { recursive: true, force: true }));
+
+const fault = (id, layer, more = {}) => ({ id, layer, fault: id, ...more });
+const list = [fault('a', 'core'), fault('b', 'page'), fault('c', 'image')];
+const ids = (found) => found.map(({ id }) => id);
+
+test('each fault of the list still fits its file', () => {
+  assert.deepEqual(stale(ROOT, faults), []);
+});
+
+test('each layer has a fault, and each id is used 1 time', () => {
+  assert.deepEqual([...new Set(faults.map(({ layer }) => layer))].sort(), [...LAYERS].sort());
+  assert.equal(new Set(ids(faults)).size, faults.length);
+});
+
+test('2 image faults never share a component, because 1 run tests them together', () => {
+  const names = faults.filter(({ layer }) => layer === 'image').map(({ on }) => on);
+  assert.equal(new Set(names).size, names.length);
+});
+
+test('a call with no name runs each fault that needs no Docker', () => {
+  assert.deepEqual(ids(select(list, undefined)), ['a', 'b']);
+  assert.deepEqual(ids(select(list, '')), ['a', 'b']);
+});
+
+test('a name selects a fault or a layer, and an unknown name stops', () => {
+  assert.deepEqual(ids(select(list, 'a, image')), ['a', 'c']);
+  assert.throws(() => select(list, 'a,nothing'), /no fault or layer "nothing"/);
+  const env = { ...process.env, FAULTS: 'nothing' };
+  const result = spawnSync(process.execPath, [join(ROOT, 'scripts/faults.mjs')], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    env,
+  });
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /Layers: core, tokens, css, render, story, measure, page, image/);
+});
+
+test('each test filter of a fault names files that exist', () => {
+  const folders = {
+    render: 'packages/astro/src',
+    story: 'packages/astro/src',
+    measure: 'packages/astro',
+  };
+  for (const { id, layer, on } of faults.filter((item) => item.on && item.layer !== 'image'))
+    assert.ok(existsSync(join(ROOT, folders[layer] ?? 'fixtures/astro-app', on)), id);
+});
+
+test('the page faults, the image faults and the others run at the same time', () => {
+  const found = groups([...list, fault('d', 'story')]).map(ids);
+  assert.deepEqual(found, [['a', 'd'], ['b'], ['c']]);
+});
+
+test('a text that is missing or there 2 times makes a fault stale', () => {
+  writeFileSync(join(root, 'a.css'), 'one two two');
+  const at = (find) => fault(find, 'css', { file: 'a.css', find });
+  assert.equal(stale(root, [at('one')]).length, 0);
+  assert.match(stale(root, [at('two')])[0], /two: its text is not in a\.css exactly 1 time/);
+  assert.equal(stale(root, [at('three')]).length, 1);
+});
+
+test('a fault goes in as plain text and comes out again, also after an error', async () => {
+  const path = join(root, 'b.css');
+  writeFileSync(path, 'color: red;');
+  const change = { file: 'b.css', find: 'red', replace: "$& $'" };
+  await withFault(root, change, () => assert.equal(readFileSync(path, 'utf8'), "color: $& $';"));
+  await assert.rejects(
+    withFault(root, change, () => {
+      throw new Error('stop');
+    }),
+  );
+  assert.equal(readFileSync(path, 'utf8'), 'color: red;');
+});
+
+test('a failed test catches a fault, and a run with no test proves nothing', () => {
+  assert.equal(judge({ total: 5, failed: 1 }), 'caught');
+  assert.equal(judge({ total: 5, failed: 0 }), 'missed');
+  assert.equal(judge({ total: 0, failed: 0 }), 'broken');
+});
+
+test('the counts come from the report of Vitest and the output of node', () => {
+  assert.deepEqual(countVitest({ numTotalTests: 4, numFailedTests: 1 }), { total: 4, failed: 1 });
+  assert.deepEqual(countNode('# tests 12\n# pass 10\n# fail 2\n'), { total: 12, failed: 2 });
+  assert.deepEqual(countNode('no report'), { total: 0, failed: 0 });
+});
+
+const lab = (clean, broken) => ({
+  test: () => ({ output: '', ...clean }),
+  inject: () => ({ output: '', ...broken }),
+});
+const one = [fault('a', 'core')];
+
+test('a missed fault and a broken fault are problems, a caught fault is not', async () => {
+  const clean = { total: 5, failed: 0 };
+  assert.equal(await checkFaults(lab(clean, { total: 5, failed: 2 }), one), 0);
+  assert.equal(await checkFaults(lab(clean, { total: 5, failed: 0 }), one), 1);
+  assert.equal(await checkFaults(lab(clean, { total: 0, failed: 0 }), one), 1);
+});
+
+test('tests that fail with no fault stop the check, so they never count as a catch', async () => {
+  const caught = { total: 5, failed: 2 };
+  assert.equal(await checkFaults(lab({ total: 5, failed: 1 }, caught), one), 1);
+  assert.equal(await checkFaults(lab({ total: 0, failed: 0 }, caught), one), 1);
+});
+
+test('a page of the design guide shows many components, so it can change with any of them', () => {
+  const images = [fault('names', 'image', { on: 'chart' })];
+  const found = judgeImages(images, ['guide-components__page-actual.png']);
+  assert.deepEqual(found.other, []);
+  assert.equal(found.results[0].verdict, 'missed');
+});
+
+test('an image fault needs a changed image of its component, and no other component can change', () => {
+  const images = [
+    fault('ring', 'image', { on: 'panel' }),
+    fault('names', 'image', { on: 'chart' }),
+  ];
+  const { results, other } = judgeImages(images, ['x-panel__done-actual.png', 'x-link-actual.png']);
+  assert.deepEqual(
+    results.map(({ verdict }) => verdict),
+    ['caught', 'missed'],
+  );
+  assert.deepEqual(other, ['x-link-actual.png']);
+});

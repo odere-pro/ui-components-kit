@@ -1,53 +1,67 @@
----
-description: "The marketplace of plugins to design, build, test and debug user interfaces."
-tags: [readme, root]
-timestamp: 2026-12-23T12:00:00Z
----
-
 # ui-components-kit
 
-A Claude Code marketplace with 3 plugins for work on user interfaces. Add the marketplace, then install the plugins that you need.
+One design system, component libraries for Astro, SvelteKit and React, and Claude Code plugins that teach an agent to use them.
+
+## Goal
+
+This repo holds design tokens, themes, rules for the interface, patterns and component specs. Each component has one spec and 3 native versions: Astro, Svelte for SvelteKit, and React. The versions share the tokens, the styles, the behaviour code and the fixtures. Tests prove that they look and behave the same.
+
+Developers and agents use the packages to build sites and apps with a consistent look.
+
+## Packages
+
+The packages have the npm scope `@odere-pro`. The folder `packages/` holds these 6 packages now.
+
+| Package | What it holds |
+|---|---|
+| `@odere-pro/tokens` | Design tokens in the DTCG form, compatible with Figma token tools |
+| `@odere-pro/css` | The theme and the styles of each component |
+| `@odere-pro/core` | Behaviour code and the contract of each component, with no framework |
+| `@odere-pro/icons` | The icon set |
+| `@odere-pro/markdown` | Reads Markdown into a safe tree that the components draw |
+| `@odere-pro/astro` | The Astro component library |
+
+The packages `@odere-pro/svelte` and `@odere-pro/react` are planned. They are not in `packages/` yet.
 
 ## Plugins
 
-| Plugin | What it gives |
-|---|---|
-| `astro-kit` | Skills to build an Astro app with the `@odere-pro` components: set up, build, compose, theme, check, test, debug and upgrade |
-| `design-principles` | Skills to design and review an interface, with a source for each principle. For any framework |
-| `storybook-kit` | Skills to set up, design, write, test, debug, audit, upgrade and extend a Storybook |
+The folder `plugins/` holds 3 Claude Code plugins: `astro-kit`, `design-principles` and `storybook-kit`. [plugins/README.md](plugins/README.md) tells how to install them.
 
 ## Status
 
-The 3 plugins are ready. The components are not on npm yet, so `astro-kit` has no package to read until their first release.
+The repo is a pnpm workspace with Turborepo, strict TypeScript and lint tools. `@odere-pro/astro` has a Storybook 11 workbench with each component. No package is published yet.
+
+The owner starts each release from a manual workflow.
 
 ## Install
 
+You need Node 26 and pnpm. Run this command from the repo root:
+
 ```bash
-claude plugin marketplace add odere-pro/ui-components-kit
-claude plugin install astro-kit@ui-components-kit --scope project
-claude plugin install design-principles@ui-components-kit --scope project
-claude plugin install storybook-kit@ui-components-kit --scope project
+make dev install
 ```
 
-Each plugin works alone. The plugin code uses the Python standard library only. It runs from the plugin folder and needs no install. It needs `python3` 3.11 or later. The `python3` that macOS gives is older, so install a newer one there.
+`make dev install` runs `pnpm install --frozen-lockfile`. It installs each package of the workspace from the lock file.
 
-Updates are off by default for a marketplace that you add. Run `claude plugin marketplace update ui-components-kit` to get a new version, or turn on the automatic update of the marketplace in `/plugin`.
-
-## The components
-
-The components come from npm, for example `@odere-pro/astro`. Their source is the repository `odere-pro/design-library`. Each package holds the facts of its components, and `astro-kit` reads the facts of the version that your app has.
-
-## Develop
-
-Clone `odere-pro/agentic-dev-kit` next to this repo, because its lints check this repo too. Then run:
+## Checks
 
 ```bash
-make setup
 make check
+make check-all
 ```
 
-Read [AGENTS.md](AGENTS.md) for the rules.
+- `make check` runs the document checks, the red lines, the script tests, and lint and the format check on the whole repo. Then it runs lint, typecheck and test of the affected packages only: the packages that changed since `main` and the packages that depend on them. CI runs the same checks.
+- `make check-all` runs the checks on each package and on each line.
+- `make pkg pack` checks the packed form of each package.
+- `make plugin all` checks the plugins. It needs `uv` and a clone of `odere-pro/agentic-dev-kit` next to this repo.
 
-## Licence
+The package tests of `@odere-pro/astro` run the stories in Chromium, in the light and the dark mode, with an accessibility check.
 
-MIT. See [LICENSE](LICENSE).
+## Read more
+
+| Read | Path |
+|---|---|
+| The guides | [docs/README.md](docs/README.md) |
+| The rules for agents | [AGENTS.md](AGENTS.md) |
+
+Remote: https://github.com/odere-pro/ui-components-kit

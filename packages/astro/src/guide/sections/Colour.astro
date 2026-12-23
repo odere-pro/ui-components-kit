@@ -1,0 +1,79 @@
+---
+import './colour.css';
+import './layout-colour.css';
+import Table from '../../components/Table/Table.astro';
+import GuideGroup from '../GuideGroup.astro';
+import GuideSection from '../GuideSection.astro';
+import ColourSeries from './ColourSeries.astro';
+import ColourSwatches from './ColourSwatches.astro';
+import { contrastRows } from './colourContrast.ts';
+
+const seals = [
+  { name: 'light', mode: 'light', token: 'seal', title: 'Seal, light', value: '#A84D2B · hue 45°' },
+  { name: 'dark', mode: 'dark', token: 'seal', title: 'Seal, dark', value: '#D97757 · hue 45°' },
+  {
+    name: 'error',
+    mode: 'light',
+    token: 'agent-error',
+    title: 'Error',
+    value: '#C23A32 · hue 26°',
+  },
+];
+const rules = [
+  'A series colour is a mark, not text. The label of its key in the Legend names the series.',
+  'A series colour is not the seal and not an agent state colour.',
+];
+---
+
+<GuideSection
+  name="colour"
+  title="Colour"
+  intro="Ink, paper and one seal. The 4 agent states use earth pigments."
+>
+  <ColourSwatches />
+  <GuideGroup title="The seal">
+    <p class="guide-text" data-specimen="seal-text">
+      The seal has one hue in both modes: 45° in the Oklch colour space, which measures hue as the
+      eye sees it. Light mode uses a deeper step, so a white label passes. The seal is 19° of hue
+      away from the error colour, so it never looks like danger.
+    </p>
+    <div class="guide-seals" data-specimen="seals">
+      {seals.map(({ name, mode, token, title, value }) => <div class="guide-swatch">
+        <span
+          class="guide-chip"
+          data-round
+          data-mode={mode}
+          data-specimen={`seal-chip-${name}`}
+          style={`--guide-colour: var(--ui-color-${token})`}
+        />
+        <span class="guide-small">{title}</span>
+        <span class="guide-small" data-value data-muted>{value}</span>
+      </div>)}
+    </div>
+  </GuideGroup>
+  <GuideGroup title="Contrast">
+    <p class="guide-text" data-specimen="contrast-text">
+      Each pair passes WCAG 2.2 AA in both modes. Small text on the mesh uses the text colour, never
+      the muted colour.
+    </p>
+    <Table
+      caption="Contrast of each pair"
+      head={['Pair', 'Colours', 'Ratio', 'Need']}
+      rows={contrastRows}
+      compact
+      captionHidden
+      data-specimen="contrast-table"
+    />
+  </GuideGroup>
+  <GuideGroup title="Chart series">
+    <p class="guide-text" data-specimen="series-text">
+      A chart gives each series one of 6 colours, in the order of their numbers. Each colour has a
+      light value and a dark value of the same hue. Each value has 3:1 or more on the page and on
+      the surface of its mode.
+    </p>
+    <ColourSeries />
+    <ul class="guide-list" data-specimen="series-rules">
+      {rules.map((text) => <li>{text}</li>)}
+    </ul>
+  </GuideGroup>
+</GuideSection>

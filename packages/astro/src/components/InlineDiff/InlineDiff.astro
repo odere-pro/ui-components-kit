@@ -1,0 +1,105 @@
+---
+import '@odere-pro/css/components/inline-diff.css';
+import '@odere-pro/css/components/visually-hidden.css';
+import {
+  diffDecisions,
+  inlineDiffProblems,
+  partId,
+  rootAttributes,
+  type InlineDiffProps,
+} from '@odere-pro/core';
+import { checkmark16, dismiss16 } from '@odere-pro/icons';
+import Button from '../Button/Button.astro';
+import DiffCode from '../../diff/DiffCode.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = InlineDiffProps & Omit<HTMLAttributes<'div'>, keyof InlineDiffProps>;
+
+const problems = inlineDiffProblems(Astro.props);
+if (problems.length > 0) throw new Error(`InlineDiff: ${problems.join('; ')}`);
+
+const { file, hunks, reviewedBefore = 0, texts, ...attributes } = Astro.props;
+const base = partId('inline-diff', 'hunk');
+const signs = { same: '', added: '+ ', removed: '- ' } as const;
+const reviewed = hunks.filter((hunk) => hunk.decision !== undefined).length;
+const count =
+  texts.count === undefined
+    ? undefined
+    : diffDecisions.countText(
+        texts.count,
+        reviewedBefore + reviewed,
+        reviewedBefore + hunks.length,
+      );
+const counted = count !== undefined;
+const wordOf = { accepted: texts.accepted, rejected: texts.rejected } as const;
+const spoken = { same: '', added: texts.added, removed: texts.removed } as const;
+const root = rootAttributes(
+  {
+    class: 'ui-inline-diff',
+    'data-ui-inline-diff': '',
+    'data-accepted': texts.accepted,
+    'data-rejected': texts.rejected,
+    'data-all-accepted': texts.allAccepted,
+    'data-undone': texts.undone,
+    'data-count': texts.count,
+    'data-reviewed-before': counted ? reviewedBefore || undefined : undefined,
+  },
+  attributes,
+);
+---
+
+<div {...root}>
+  {hunks.map((hunk, index) => {
+    const list = `${base}-${index}`;
+    const word = `${list}-word`;
+    const decided = hunk.decision !== undefined;
+    return <div data-ui-hunk data-id={hunk.id} data-decision={hunk.decision} tabindex="-1">
+      <div>
+        {index === 0 && <p><code>{file}</code></p>}
+        <span data-ui-word id={word} hidden={!decided}
+          >{hunk.decision === undefined ? '' : wordOf[hunk.decision]}</span
+        >
+        <div data-ui-actions hidden>
+          <div data-ui-pending hidden={decided}>
+            <Button label={texts.accept} value="accept" describedBy={list}
+              ><Fragment set:html={checkmark16}
+            /></Button>
+            <Button label={texts.reject} value="reject" describedBy={list}
+              ><Fragment set:html={dismiss16}
+            /></Button>
+          </div>
+          <div data-ui-decided hidden={!decided}>
+            <Button label={texts.undo} value="undo" describedBy={`${word} ${list}`} />
+          </div>
+        </div>
+      </div>
+      <ol id={list} role="list">
+        {hunk.lines.map((line) => <li data-change={line.change}>
+          <span aria-hidden="true">{signs[line.change]}</span>
+          {line.change !== 'same' && <span class="ui-visually-hidden">{spoken[line.change]}</span>}
+          <DiffCode text={line.text} />
+        </li>)}
+      </ol>
+    </div>;
+  })}
+  <div
+    data-ui-foot={counted ? '' : undefined}
+    data-ui-actions={counted ? undefined : ''}
+    hidden={!counted}
+  >
+    {counted && <span data-ui-count>{count}</span>}
+    <div data-ui-actions hidden>
+      <Button label={texts.acceptAll} value="acceptAll" seal disabled={reviewed === hunks.length}
+        ><Fragment set:html={checkmark16}
+      /></Button>
+    </div>
+  </div>
+  <p class="ui-visually-hidden" role="status" data-ui-status></p>
+</div>
+
+<script>
+  import { diffDecisions } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => diffDecisions.bindInlineDiffs(document));
+</script>

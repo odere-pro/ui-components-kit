@@ -1,0 +1,10 @@
+/// <reference types="astro/client" />
+
+declare module '*.astro' {
+  const Component: import('astro/runtime/server/index.js').AstroComponentFactory;
+  export default Component;
+}
+
+interface ImportMetaEnv {
+  readonly VITE_STORY_MODE?: string;
+}

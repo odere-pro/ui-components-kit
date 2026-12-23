@@ -1,0 +1,71 @@
+import { describe, expect, it } from 'vitest';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { appNav } from '@odere-pro/core';
+import AppNav from './AppNav.astro';
+import * as stories from './AppNav.stories.ts';
+
+const { fixtures } = appNav;
+
+const render = async (props: object = {}, slots: Record<string, string> = {}) => {
+  const container = await AstroContainer.create();
+  return container.renderToString(AppNav, { props: { ...props }, slots });
+};
+
+describe('S-1 AppNav renders the links to the pages of an app', () => {
+  it('writes a native nav with its name and a list of native links', async () => {
+    const html = await render(fixtures.default);
+    expect(html).toMatch(/^<nav class="ui-app-nav" aria-label="Pages"/);
+    expect(html.match(/<a href="#/g)).toHaveLength(4);
+    expect(html).toContain('<p data-part="app-name">Runs</p>');
+    expect(html).not.toMatch(/\sstyle=|\son\w+=/);
+  });
+
+  it('marks the current page 1 time, and names it in the top bar for the eye only', async () => {
+    const html = await render(fixtures.default);
+    expect(html.match(/aria-current/g)).toHaveLength(1);
+    expect(html).toMatch(/<a href="#chats"[^>]*aria-current="page"/);
+    expect(html).toContain('<p data-part="page-name" aria-hidden="true">Chats</p>');
+    const none = await render(fixtures.noCurrent);
+    expect(none).not.toMatch(/aria-current|page-name/);
+  });
+
+  it('S-5 hides the button until the script runs, and points it at its own list', async () => {
+    const html = await render(fixtures.default);
+    const button = /<button[^>]*>/.exec(html)?.[0] ?? '';
+    const list = /<ul id="([^"]+)"/.exec(html)?.[1];
+    expect(button).toMatch(/\shidden/);
+    expect(button).toContain('aria-expanded="false"');
+    expect(button).toContain(`aria-controls="${String(list)}"`);
+    expect(html).toMatch(/<span class="ui-visually-hidden">List of pages<\/span>/);
+  });
+
+  it('M-1 draws each icon at 20 px, and none for a link with no icon', async () => {
+    const icons = (html: string) => html.slice(html.indexOf('<ul')).match(/<svg[^>]*>/g) ?? [];
+    const drawn = icons(await render(fixtures.default));
+    expect(drawn).toHaveLength(4);
+    for (const icon of drawn) expect(icon).toMatch(/aria-hidden="true".* width="20" height="20"/);
+    expect(icons(await render(fixtures.noIcons))).toEqual([]);
+  });
+
+  it('puts the slot end after the list, and no box with no content', async () => {
+    const html = await render(fixtures.default, { end: '<button>Filters</button>' });
+    expect(html).toMatch(/<\/ul>\s*<div data-part="end"><button>Filters<\/button><\/div>/);
+    expect(await render(fixtures.default)).not.toContain('data-part="end"');
+  });
+
+  it('refuses a wrong item and an icon that the library does not have', async () => {
+    await expect(render({ ...fixtures.default, items: [] })).rejects.toThrow(/items: the list/);
+    const items = [{ label: 'Home', href: '#home', icon: 'castle' }];
+    await expect(render({ ...fixtures.default, items })).rejects.toThrow(/"castle" is not an icon/);
+  });
+});
+
+describe('S-1 the stories come from the core fixtures', () => {
+  it('has one story for each fixture, with the fixture as its args', () => {
+    const named = stories as unknown as Record<string, { args?: unknown }>;
+    for (const [name, fixture] of Object.entries(fixtures)) {
+      const story = named[name.charAt(0).toUpperCase() + name.slice(1)];
+      expect(story?.args, name).toEqual(fixture);
+    }
+  });
+});
