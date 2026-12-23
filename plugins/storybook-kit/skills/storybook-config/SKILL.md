@@ -1,7 +1,7 @@
 ---
 name: storybook-config
 description: "Set up Storybook in a project or change its configuration: framework, builder, addons, themes, viewports, docs addon, autodocs, MDX pages, monorepo and publish. Use when asked to add or install Storybook, to edit .storybook/main or preview, to add a theme switch or docs pages, to deploy a Storybook, or to finish the open items of its Guide page. Not for one story, and not for a version change."
-allowed-tools: Read, Glob, Grep, Edit, Write, Bash(uv run python -m devkit_storybook.facts*), Bash(PYTHONPATH=* python3 -m devkit_storybook.facts*), Bash(uv run python -m devkit_storybook.audit*), Bash(PYTHONPATH=* python3 -m devkit_storybook.audit*)
+allowed-tools: Read, Glob, Grep, Edit, Write, Bash(PYTHONPATH=* python3 -m devkit_storybook.facts*), Bash(PYTHONPATH=* python3 -m devkit_storybook.audit*)
 ---
 
 # storybook-config
@@ -22,8 +22,8 @@ Set up or change the Storybook configuration, with the options of the installed 
 
 ## Commands
 
-- Run `uv run python -m devkit_storybook.facts`. Without `uv`, run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m devkit_storybook.facts`.
-- Run `uv run python -m devkit_storybook.audit`. Without `uv`, run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m devkit_storybook.audit`.
+- Run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m devkit_storybook.facts`.
+- Run `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src python3 -m devkit_storybook.audit`.
 - Add the path of the project when it is not the current folder, such as `--root packages/ui`.
 
 ## References and examples
@@ -37,6 +37,7 @@ Set up or change the Storybook configuration, with the options of the installed 
 
 - Do not write facts about Storybook from memory. A model knows the versions before 11 best, and 11 removed many of their options.
 - The skill allows only its Python commands without a question. `npx`, `npm` and the build need the permission of the user.
-- A hook of an agent team can deny `npx`. Then run the same command as `<task commands> run '<command>'`, with the task commands of the prompt.
+- If a hook or a permission rule denies `npx`, do not look for a way around it. Do what its message says, and name each check that did not run.
 - Ask before you add a paid service or a new dependency that the owner did not name.
+- The choice of the groups, the order and the widths is the job of `storybook-design`. This skill writes the settings.
 - A change of the major version is the job of `storybook-migrate`.

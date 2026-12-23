@@ -14,9 +14,11 @@ A command scans the stories, the configuration and the scripts, and prints ranke
 
 ## Commands
 
+Run them from the plugin folder. They show an example project.
+
 ```bash
-uv run python -m devkit_storybook.facts --root tests/fixtures/react-faults
-uv run python -m devkit_storybook.audit --root tests/fixtures/react-faults
+PYTHONPATH=src python3 -m devkit_storybook.facts --root tests/fixtures/react-faults
+PYTHONPATH=src python3 -m devkit_storybook.audit --root tests/fixtures/react-faults
 ```
 
 ## Code
@@ -41,6 +43,6 @@ uv run python -m devkit_storybook.audit --root tests/fixtures/react-faults
 ## Limits
 
 - Do not write facts about Storybook from memory. A model knows the versions before 11 best, and 11 removed many of their options.
-- A hook of an agent team can deny `npx`. Then run the same command as `<task commands> run '<command>'`, with the task commands of the prompt.
+- If a hook or a permission rule denies `npx`, do not look for a way around it. Do what its message says, and name each check that did not run.
 - A finding against a written project rule is not a finding. Name it as a question.
 - The command reads text with patterns. It does not run the stories.

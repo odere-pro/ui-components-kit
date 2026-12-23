@@ -2402,3 +2402,75 @@ holds = "vitest 5.1.2"
 read = "2026-12-22"
 status = "stable"
 how = "run"
+
+[[source]]
+id = "SB-461"
+url = "https://storybook.js.org/docs/configure/user-interface/sidebar-and-urls#roots"
+holds = "11.1"
+read = "2026-12-23"
+status = "stable"
+how = "read"
+
+[[source]]
+id = "SB-462"
+url = "https://storybook.js.org/docs/writing-stories/naming-components-and-hierarchy#structure-and-hierarchy"
+holds = "11.1"
+read = "2026-12-23"
+status = "stable"
+how = "read"
+
+[[source]]
+id = "SB-463"
+url = "https://storybook.js.org/docs/writing-stories/naming-components-and-hierarchy#single-story-hoisting"
+holds = "11.1"
+read = "2026-12-23"
+status = "stable"
+how = "read"
+
+[[source]]
+id = "SB-464"
+url = "https://storybook.js.org/docs/writing-stories/naming-components-and-hierarchy#sorting-stories"
+holds = "11.1"
+read = "2026-12-23"
+status = "stable"
+how = "read"
+
+[[source]]
+id = "SB-465"
+url = "https://storybook.js.org/docs/writing-docs/autodocs#write-a-custom-template"
+holds = "11.1"
+read = "2026-12-23"
+status = "stable"
+how = "read"
+
+[[source]]
+id = "SB-466"
+url = "https://storybook.js.org/docs/api/csf#story-names"
+holds = "11.1"
+read = "2026-12-23"
+status = "stable"
+how = "read"
+
+[[source]]
+id = "SB-467"
+url = "https://storybook.js.org/docs/ai/best-practices#writing-effective-stories"
+holds = "11.1"
+read = "2026-12-23"
+status = "stable"
+how = "read"
+
+[[source]]
+id = "SB-468"
+url = "https://storybook.js.org/docs/ai/best-practices#story-summary-and-descriptions"
+holds = "11.1"
+read = "2026-12-23"
+status = "stable"
+how = "read"
+
+[[source]]
+id = "SB-469"
+url = "https://storybook.js.org/docs/ai/best-practices#component-summary-and-description"
+holds = "11.1"
+read = "2026-12-23"
+status = "stable"
+how = "read"

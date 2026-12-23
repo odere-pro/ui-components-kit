@@ -1,12 +1,12 @@
 ---
-description: "Storybook checks: the commands facts, audit and sources."
+description: "Storybook checks: the commands facts, audit, states and sources."
 tags: [agents, devkit_storybook]
 timestamp: 2026-12-22T12:00:00Z
 ---
 
 # devkit_storybook
 
-**Bottom line:** This package has three commands: `facts`, `audit` and `sources`. Each one reads files only, prints plain text and exits 0 on pass, 1 on a finding and 2 on bad input.
+**Bottom line:** This package has four commands: `facts`, `audit`, `states` and `sources`. Each one reads files only, prints plain text and exits 0 on pass, 1 on a finding and 2 on bad input.
 
 ## Why
 
@@ -32,12 +32,20 @@ A model guesses the version, the framework and the addons of a project. Code rea
 | `rules_quality.py` | The rules `QA-01` to `QA-14` |
 | `guide.py` | The seven items of the Storybook Guide page, as `done` or `open` |
 | `audit.py` | The command `audit`, with `--only upgrade` or `--only quality` |
+| `literals.py` | `literal`, `union` and `value_span`: a literal value, the values of a closed type, and the end of a value in a type |
+| `props.py` | `units`: the components of one file, with the closed values and the default of each prop |
+| `storyargs.py` | `read`: the component of the meta, and the args of each story or the reason why code cannot read them |
+| `states.py` | The command `states` |
 | `citations.py` | `claims` and `cites`: the list items and the table rows of a Markdown file, with their cites |
 | `sources.py` | The command `sources`, with the codes `SC-01` to `SC-06` |
 
-- **Requirements:** `SK-01` text reader, `SK-02` facts, `SK-03` upgrade rules, `SK-04` quality rules, `SK-05` audit output and guide, `SK-06` sources.
+- **Requirements:** `SK-01` text reader, `SK-02` facts, `SK-03` upgrade rules, `SK-04` quality rules, `SK-05` audit output and guide, `SK-06` sources. `SK-07` is the command `states`, and `SK-18` is the texts of the plugin. `SK-10` to `SK-17` are the example of each skill.
 - **Exit code:** a root with no Storybook is a finding for `facts` and `audit`, so both exit 1.
 - **Age of a source:** `SC-06` runs only with `--today`. `make lint-sources` does not give it, because a gate that depends on the date fails with no change of the code.
+- **Proof of a value:** `states` counts a story only when its meta names the component. The arg must then be a literal, or the prop is absent and has a literal default. A `render`, a spread, a `mapping` or a later change of the args stops the proof.
+- **`none` and `not proven`:** `none` says that code read each story of the component, and no story has the value. `not proven` says that code cannot read one of them.
+- **A boolean with no default:** its second value is `false or unset`, because code cannot tell if the component treats them alike.
+- **What `states` cannot see:** a decorator or an addon that changes the args, and a second declaration of the props in a different file.
 - **Output:** paths relative to the root, in a stable order. No absolute path and no time.
 - **Storybook folder:** a folder with a main file. A `package.json` with `storybook` counts only when no folder with a main file is below it.
 - **Config folder:** `.storybook`, or the folder that a script gives with `-c` or `--config-dir`.
