@@ -13,14 +13,14 @@ Bottom line: design-principles gives an agent 4 skills to plan a screen, review 
 In Claude Code 2.1.275 or later, one line is sufficient:
 
 ```text
-/plugin install design-principles --marketplace odere-pro/ui-component-library
+/plugin install design-principles --marketplace odere-pro/ui-components-kit
 ```
 
 Or in a shell:
 
 ```bash
-claude plugin marketplace add odere-pro/ui-component-library
-claude plugin install design-principles@ui-component-library --scope project
+claude plugin marketplace add odere-pro/ui-components-kit
+claude plugin install design-principles@ui-components-kit --scope project
 ```
 
 The commands need `python3` 3.11 or later and no other package.
