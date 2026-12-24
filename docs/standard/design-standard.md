@@ -63,7 +63,7 @@ Bottom line: this standard gives 7 design rules, DS-1 to DS-7. The register [sta
 
 ## Components and compositions
 
-Each part of the library is a component, a composition or a layout. The Storybook sidebar has 1 group for each.
+Each part of the library is a component, a composition or a layout. The Storybook sidebar has 1 group for each. The group `Examples` holds whole screens that are made of them.
 
 | Level | Rule | Example |
 |---|---|---|

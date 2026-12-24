@@ -1,0 +1,20 @@
+---
+import { markdown } from '@odere-pro/core';
+import Markdown from '../../components/Markdown/Markdown.astro';
+import ProvenanceBadge from '../../components/ProvenanceBadge/ProvenanceBadge.astro';
+import { badge } from './data.ts';
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const { texts } = markdown.fixtures.default;
+---
+
+<li class="assistant-answer">
+  <ProvenanceBadge {...badge} />
+  <slot name="before" />
+  <Markdown text={text} texts={texts} level={2} />
+  <slot />
+</li>

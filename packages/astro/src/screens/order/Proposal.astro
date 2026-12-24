@@ -1,0 +1,52 @@
+---
+import { bot16 } from '@odere-pro/icons';
+import AgentAura from '../../components/AgentAura/AgentAura.astro';
+import AgentState from '../../components/AgentState/AgentState.astro';
+import Button from '../../components/Button/Button.astro';
+import Card from '../../components/Card/Card.astro';
+import ProvenanceBadge from '../../components/ProvenanceBadge/ProvenanceBadge.astro';
+import { proposal } from './stages.ts';
+
+interface Props {
+  store: string;
+}
+
+const { store } = Astro.props;
+---
+
+<Card title="Take box M from Malmö" text={proposal} data-stage="late" data-proposal>
+  <ProvenanceBadge label="Written by" agent="agent-2" data-origin />
+  <AgentState
+    state="working"
+    label="Working"
+    step="agent-2 asks Malmö for 12 boxes"
+    data-work
+    hidden
+  />
+  <Fragment slot="actions">
+    <AgentAura stateLabel="agent-2 asks Malmö for 12 boxes">
+      <Button label="Move 12 boxes" value="moved" seal>
+        <Fragment set:html={bot16} />
+      </Button>
+    </AgentAura>
+    <Button label="Not now" value="later" />
+  </Fragment>
+</Card>
+<Card
+  title="12 boxes are on the way"
+  text={`They leave Malmö today. ${store} packs this order when they come.`}
+  data-stage="moved"
+  hidden
+>
+  <ProvenanceBadge label="Written by" agent="agent-2" />
+  <Button slot="actions" label="Undo the move" value="back" />
+</Card>
+<Card
+  title="The proposal waits"
+  text="The agent asks again tomorrow. The order stays late until then."
+  data-stage="later"
+  hidden
+>
+  <ProvenanceBadge label="Written by" agent="agent-2" />
+  <Button slot="actions" label="Show the proposal" value="back" />
+</Card>

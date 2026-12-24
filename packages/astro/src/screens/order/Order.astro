@@ -1,0 +1,124 @@
+---
+import './order.css';
+import { arrowUndo16 } from '@odere-pro/icons';
+import Badge from '../../components/Badge/Badge.astro';
+import Button from '../../components/Button/Button.astro';
+import Card from '../../components/Card/Card.astro';
+import EmptyState from '../../components/EmptyState/EmptyState.astro';
+import Kicker from '../../components/Kicker/Kicker.astro';
+import Link from '../../components/Link/Link.astro';
+import List from '../../components/List/List.astro';
+import Quote from '../../components/Quote/Quote.astro';
+import Section from '../../components/Section/Section.astro';
+import Table from '../../components/Table/Table.astro';
+import TextArea from '../../components/TextArea/TextArea.astro';
+import Toast from '../../components/Toast/Toast.astro';
+import StoreApp from '../shared/StoreApp.astro';
+import { hrefOf } from '../shared/app.ts';
+import Proposal from './Proposal.astro';
+import { leadOf, messageOf, orderOf, rowsOf } from './data.ts';
+import { stagesOf } from './stages.ts';
+
+interface Props {
+  number?: string;
+}
+
+const { number = '2178' } = Astro.props;
+const order = orderOf(number);
+const stages = order ? stagesOf(order) : [];
+const message = order && messageOf(order);
+const lead = order ? leadOf(order) : 'The app does not know this number.';
+---
+
+<StoreApp name="order" current="orders" title={`Order ${number}`} lead={lead}>
+  <p class="example-text">
+    <Link href={hrefOf('orders')} label="Back to the orders" data-back />
+  </p>
+  {order === undefined ? (
+    <EmptyState
+      title={`There is no order ${number}`}
+      text="Check the number, or find the order in the list of this week."
+      buttonLabel="Show all orders"
+      level={2}
+    />
+  ) : (
+    <div>
+      <Section id="progress" title="Progress">
+        <div class="store-app-pair">
+          <div class="store-app-block">
+            {stages.map(({ names, label, tone, reason }, index) => <p
+              class="order-state"
+              data-stage={names}
+              hidden={index > 0}
+            >
+              <Badge label={label} tone={tone} />
+              <span>{reason}</span>
+            </p>)}
+            {stages.map(({ names, steps }, index) => (
+              <List
+                items={steps}
+                doneLabel="Done:"
+                openLabel="Open:"
+                data-stage={names}
+                hidden={index > 0}
+              />
+            ))}
+          </div>
+          {order.state === 'late' && <Proposal store={order.store} />}
+          {stages.map(({ names, card }, index) => {
+            if (card === undefined) return undefined;
+            const { action, ...texts } = card;
+            const place = { 'data-stage': names, hidden: index > 0 };
+            return action ? (
+              <Card {...texts} {...place}>
+                <Button slot="actions" {...action} seal />
+              </Card>
+            ) : (
+              <Card {...texts} {...place} />
+            );
+          })}
+        </div>
+      </Section>
+      <Section id="items" title="Items">
+        <Table
+          caption={`Items of order ${number}`}
+          captionHidden
+          head={['Item', 'Pieces', 'Price']}
+          rows={rowsOf(order)}
+          numeric={[1, 2]}
+        />
+      </Section>
+      <Section id="words" title={message === undefined ? 'Note' : 'Message and note'}>
+        <div class="store-app-pair">
+          {message !== undefined && <div class="store-app-block">
+            <Kicker text="The customer, 2026-12-18" />
+            <Quote text={message} />
+          </div>}
+          <form class="store-app-block" novalidate>
+            <TextArea
+              name="note"
+              label="Note for the team"
+              help="Only the people of the stores see it."
+              rows={3}
+            />
+            <div class="example-actions">
+              <Button label="Save the note" value="submit" hidden />
+              <p class="example-small" role="status" data-sending></p>
+            </div>
+          </form>
+        </div>
+      </Section>
+    </div>
+  )}
+  <Toast slot="overlays" closeLabel="Close"
+    ><Fragment slot="buttonIcon" set:html={arrowUndo16}
+  /></Toast>
+</StoreApp>
+
+<script>
+  import { bindOnPages } from '../../page-binds.ts';
+  import { answerAfter } from '../../compositions/shared/server.ts';
+  import { orderPage } from './order.ts';
+
+  bindOnPages(() => orderPage(answerAfter(1))(document));
+</script>
