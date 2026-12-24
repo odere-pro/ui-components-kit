@@ -17,7 +17,8 @@
     opacity: 0.4;
   }
 
-  :is(.ui-option-group, .ui-checkbox-group) > :not(p) + p {
+  :is(.ui-option-group, .ui-checkbox-group) > :not(p) + p,
+  :is(.ui-option-group, .ui-checkbox-group) > :not(p) + p[hidden] + p {
     margin-block-start: 0;
   }
 }

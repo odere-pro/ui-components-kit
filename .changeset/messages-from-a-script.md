@@ -1,5 +1,6 @@
 ---
 '@odere-pro/core': minor
+'@odere-pro/css': patch
 '@odere-pro/astro': minor
 ---
 

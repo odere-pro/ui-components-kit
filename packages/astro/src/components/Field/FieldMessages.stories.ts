@@ -39,6 +39,19 @@ export default {
   tags: ['visual-none'],
 };
 
+export const HiddenMessageTakesNoSpace = {
+  play: async ({ canvasElement }: Play) => {
+    for (const part of partsOf(canvasElement, 'script')) {
+      const { height } = part.getBoundingClientRect();
+      firstOf(part, ':scope > [data-part="message"]').remove();
+      await expect([part.className, part.getBoundingClientRect().height]).toEqual([
+        part.className,
+        height,
+      ]);
+    }
+  },
+};
+
 export const FromAScript = {
   play: async ({ canvasElement }: Play) => {
     const rendered = partsOf(canvasElement, 'server');
