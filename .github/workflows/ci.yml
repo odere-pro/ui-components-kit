@@ -35,7 +35,7 @@ jobs:
       - run: make test gates
 
   packages:
-    name: Packages (${{ matrix.task }}${{ matrix.browser && format(' {0}', matrix.browser) || '' }}${{ matrix.task == 'measure' && format(' {0}', matrix.part) || '' }})
+    name: Packages (${{ matrix.task }}${{ matrix.browser && format(' {0}', matrix.browser) || '' }}${{ contains('test measure', matrix.task) && format(' {0}', matrix.part) || '' }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -44,6 +44,8 @@ jobs:
         task: [lint, typecheck, test, pack-check, measure]
         part: [1]
         include:
+          - task: test
+            part: 2
           - task: pack-check
             part: 1
             browser: chromium
@@ -75,7 +77,7 @@ jobs:
         run: pnpm --filter @odere-pro/astro exec playwright install --only-shell chromium
       - run: make test affected TASKS=${{ matrix.task }}
         env:
-          SHARD: ${{ matrix.task == 'measure' && format('{0}/4', matrix.part) || '' }}
+          SHARD: ${{ matrix.task == 'measure' && format('{0}/4', matrix.part) || matrix.task == 'test' && format('{0}/2', matrix.part) || '' }}
       - if: matrix.task == 'lint'
         run: make test lint
       - if: matrix.task == 'pack-check'
@@ -84,9 +86,13 @@ jobs:
           FIXTURE_BROWSERS: ${{ matrix.browser }}
 
   visual:
-    name: Visual
+    name: Visual (${{ matrix.mode }})
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [light, dark]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -100,14 +106,14 @@ jobs:
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: .turbo/cache
-          key: turbo-visual-${{ runner.os }}-${{ github.sha }}
-          restore-keys: turbo-visual-${{ runner.os }}-
+          key: turbo-visual-${{ matrix.mode }}-${{ runner.os }}-${{ github.sha }}
+          restore-keys: turbo-visual-${{ matrix.mode }}-${{ runner.os }}-
       - run: make test visual-changed
-      - run: pnpm exec turbo run visual --affected --cache-dir=.turbo/cache
+      - run: pnpm exec turbo run visual --affected --cache-dir=.turbo/cache -- ${{ matrix.mode }}
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: visual-differences
+          name: visual-differences-${{ matrix.mode }}
           path: packages/*/visual/out
           if-no-files-found: ignore
           retention-days: 7
