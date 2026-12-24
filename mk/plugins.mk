@@ -1,12 +1,14 @@
 PLUGIN_PARTS := plugin.lint plugin.lints plugin.sources plugin.type plugin.test plugin.coverage plugin.skills plugin.pii plugin.secrets plugin.validate
 
-.PHONY: plugin.all plugin.changed plugin.setup plugin.kit plugin.fmt plugin.standard plugin.new plugin.evals plugin.tag $(PLUGIN_PARTS)
+.PHONY: plugin.all plugin.changed plugin.setup plugin.kit plugin.fmt plugin.standard plugin.new plugin.evals plugin.facts plugin.tag $(PLUGIN_PARTS)
 
 DEVKIT ?= $(shell dirname "$$(git rev-parse --path-format=absolute --git-common-dir)")/../agentic-dev-kit
 PLUGIN_SRC := $(CURDIR)/plugins/astro-kit/src:$(CURDIR)/plugins/design-principles/src:$(CURDIR)/plugins/storybook-kit/src
 PLUGIN_PY = PYTHONPATH=$(PLUGIN_SRC) uv run python -m
 KIT_PY = PYTHONPATH=$(PLUGIN_SRC):$(DEVKIT)/plugins/house-rules/src:$(DEVKIT)/plugins/pii-guard/src uv run python -m
 KIT_LINTS := lint_code lint_structure lint_size lint_tests lint_links lint_drift lint_style lint_general lint_imports
+ASTRO_FACTS := packages/astro/dist/facts
+KIT_FACTS := plugins/astro-kit/tests/fixtures/node_modules/@odere-pro/astro/dist/facts
 
 SPEC ?=
 PLUGIN ?= astro-kit
@@ -94,6 +96,11 @@ plugin.evals: plugin.kit ## Run the eval cases of PLUGIN with a model, or of 2 p
 	  --max-cost-usd $(MAX_USD) --no-publish --trust-plugin $(if $(CASE),--case $(CASE)) \
 	  $(if $(SCAFFOLD),--scaffold --allow-tools Bash Edit Write) \
 	  --output-dir out/evals/$(PLUGIN) --json out/evals/$(PLUGIN)/result.json
+
+plugin.facts: ## Copy the facts of the built packages/astro to the fixture of astro-kit
+	@test -f $(ASTRO_FACTS)/index.md || { echo "plugin: build packages/astro first"; exit 1; }
+	@rm -rf $(KIT_FACTS)
+	@cp -R $(ASTRO_FACTS) $(KIT_FACTS)
 
 plugin.tag: ## Tag each plugin at its version, as <plugin>--v<version>, on this machine only
 	@for folder in plugins/*/; do name=$$(basename $$folder); \
