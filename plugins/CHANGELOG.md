@@ -12,7 +12,8 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ### astro-kit 0.3.0: it knows the new form parts and overlays
 
-- `AK-01` finds a plain `textarea`, `blockquote` and `hr`, an input of type `file`, `range` or `radio`, a `popover` attribute, and the roles `menu`, `combobox` and `slider`. For a `select` it names the Select, not the Field.
+- `AK-01` finds a plain `textarea`, `blockquote` and `hr`, and an input of type `file`, `range` or `radio`.
+- `AK-01` also finds a `popover` attribute and the roles `menu`, `combobox` and `slider`. For a `select` it names the Select, not the Field.
 - `AK-01` leaves the hidden submit button of a form alone, because Enter needs it.
 - `AK-08` finds a prop in lower case that moved to a different component, such as `options` on a Field.
 - `astro-build` shows the error of each form part at run time, and a form that Enter sends.
