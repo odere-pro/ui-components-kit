@@ -8,15 +8,7 @@ import CheckboxGroup from '../../../components/CheckboxGroup/CheckboxGroup.astro
 import ErrorNote from '../../../components/ErrorNote/ErrorNote.astro';
 import Field from '../../../components/Field/Field.astro';
 import Select from '../../../components/Select/Select.astro';
-import {
-  content,
-  days,
-  emailField,
-  faultTexts,
-  formStates,
-  invalidLabel,
-  nameField,
-} from './form-data.ts';
+import { content, days, emailField, formStates, nameField } from './form-data.ts';
 ---
 
 <div class="guide-form" data-guide-form>
@@ -72,12 +64,6 @@ import {
       </div>
     </dl>)}
   </div>
-  <template data-message="report">
-    <Field {...nameField} message={faultTexts.report} invalidLabel={invalidLabel} />
-  </template>
-  <template data-message="email">
-    <Field {...emailField} message={faultTexts.email} invalidLabel={invalidLabel} />
-  </template>
 </div>
 
 <script>

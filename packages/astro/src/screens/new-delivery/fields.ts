@@ -1,3 +1,4 @@
+import { formMessages } from '@odere-pro/core';
 import { find } from '../../compositions/shared/find.ts';
 import { names, type Fault, type PackingList, type Values } from './checks.ts';
 
@@ -47,22 +48,5 @@ export const setHelp = (place: HTMLElement, text?: string): void => {
   help.textContent = text ?? help.dataset.own;
 };
 
-export const setFault = (root: ParentNode, name: Fault['name'], text?: string): void => {
-  const place = placeOf(root, name);
-  const part = partOf(place);
-  const target = part.matches('fieldset') ? part : controlIn(place);
-  const help = find(part, ':scope > [data-part="help"]');
-  part.querySelector(':scope > [data-part="message"]')?.remove();
-  if (text === undefined) {
-    target.removeAttribute('aria-invalid');
-    target.setAttribute('aria-describedby', help.id);
-    return;
-  }
-  const template = find<HTMLTemplateElement>(root, 'template[data-field-message]');
-  const message = find(template.content, '[data-part="message"]').cloneNode(true) as HTMLElement;
-  message.id = `${name}-message`;
-  find(message, ':scope > span').lastChild?.replaceWith(` ${text}`);
-  part.insertBefore(message, help);
-  target.setAttribute('aria-invalid', 'true');
-  target.setAttribute('aria-describedby', `${message.id} ${help.id}`);
-};
+export const setFault = (root: ParentNode, name: Fault['name'], text?: string): void =>
+  formMessages.setMessage(partOf(placeOf(root, name)), text);

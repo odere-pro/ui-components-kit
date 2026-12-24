@@ -1,0 +1,37 @@
+---
+import Badge from '../components/Badge/Badge.astro';
+import ProvenanceBadge from '../components/ProvenanceBadge/ProvenanceBadge.astro';
+import Table from '../components/Table/Table.astro';
+
+interface Props {
+  label: string;
+  agent: string;
+}
+
+const { label, agent } = Astro.props;
+---
+
+<Table caption="Orders" head={['Order', 'State', 'Note', 'Reason']} rows={[]}>
+  <Fragment slot="rowsContent">
+    <thead>
+      <tr>
+        <th scope="col">Order</th>
+        <th scope="col">State</th>
+        <th scope="col">Note</th>
+        <th scope="col">Reason</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">1042</th>
+        <td>
+          <div><Badge label={label} tone="warn" /></div>
+        </td>
+        <td>
+          <div><ProvenanceBadge label="Written by" agent={agent} /></div>
+        </td>
+        <td>The delivery comes 1 day later, because the road to the store is closed.</td>
+      </tr>
+    </tbody>
+  </Fragment>
+</Table>

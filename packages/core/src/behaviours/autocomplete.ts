@@ -29,7 +29,7 @@ export function bindAutocomplete(root: HTMLElement): () => void {
     const page = root.ownerDocument;
     const { uiCount = '', uiUnknown } = root.dataset;
     const had = { list: input.getAttribute('list'), fills: input.hasAttribute('autocomplete') };
-    const unknown = unknownText(root, input);
+    const unknown = unknownText(root);
     let typed = false;
     let isChoosing = false;
     let waits = false;

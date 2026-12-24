@@ -87,10 +87,6 @@
     vertical-align: middle;
   }
 
-  .ui-table tbody > tr > * > .ui-badge {
-    overflow-wrap: normal;
-  }
-
   .ui-table tr > :not(:last-child) {
     padding-inline-end: var(--ui-space-5);
   }

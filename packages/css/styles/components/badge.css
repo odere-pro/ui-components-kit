@@ -6,6 +6,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--ui-space-2);
+    max-inline-size: 100%;
     padding-inline: calc(var(--ui-space-3) - var(--ui-border-width));
     border: var(--ui-border-width) solid var(--ui-color-line);
     border-radius: var(--ui-radius-small);
@@ -17,28 +18,32 @@
     line-height: calc(var(--ui-type-small-line-height) - 2 * var(--ui-border-width));
     letter-spacing: var(--ui-type-small-letter-spacing);
     text-align: center;
-    overflow-wrap: anywhere;
     vertical-align: middle;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  .ui-badge > span {
+  .ui-badge > span[aria-hidden='true'] {
     flex: none;
     inline-size: var(--ui-space-2);
     block-size: var(--ui-space-2);
     print-color-adjust: exact;
   }
 
-  .ui-badge[data-tone='pass'] > span {
+  .ui-badge > span:not([aria-hidden]) {
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+
+  .ui-badge[data-tone='pass'] > span[aria-hidden='true'] {
     background: var(--ui-color-agent-done);
   }
 
-  .ui-badge[data-tone='fail'] > span {
+  .ui-badge[data-tone='fail'] > span[aria-hidden='true'] {
     background: var(--ui-color-agent-error);
   }
 
-  .ui-badge[data-tone='warn'] > span {
+  .ui-badge[data-tone='warn'] > span[aria-hidden='true'] {
     background: var(--ui-color-agent-waiting-for-input);
   }
 
@@ -47,7 +52,7 @@
   }
 
   @media (forced-colors: active) {
-    .ui-badge[data-tone] > span {
+    .ui-badge[data-tone] > span[aria-hidden='true'] {
       background: CanvasText;
     }
   }

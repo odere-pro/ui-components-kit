@@ -11,4 +11,4 @@ const { label, tone = 'neutral', ...attributes } = givenProps(badge.props, Astro
 const root = rootAttributes({ class: 'ui-badge', 'data-tone': tone }, attributes);
 ---
 
-<span {...root}>{tone !== 'neutral' && <span aria-hidden="true" />}{label}</span>
+<span {...root}>{tone !== 'neutral' && <span aria-hidden="true" />}<span>{label}</span></span>

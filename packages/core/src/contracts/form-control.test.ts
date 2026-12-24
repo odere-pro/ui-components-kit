@@ -19,3 +19,10 @@ it('K-4 describes the control with the message first, then with the help text', 
   });
   expect(parts.describedBy).toBe('ui-select-message-r1 ui-select-help-r1');
 });
+
+it('gives the id and the word of a message that a script can fill, and does not describe the control with it', () => {
+  const parts = formControlParts('select', { help: 'Your store', invalidLabel: 'Invalid.' }, 'r1');
+  expect(parts.message).toBeUndefined();
+  expect(parts.emptyMessage).toEqual({ id: 'ui-select-message-r1', word: 'Invalid.' });
+  expect(parts.describedBy).toBe('ui-select-help-r1');
+});

@@ -1,0 +1,34 @@
+---
+import {
+  autocomplete,
+  checkboxGroup,
+  field,
+  fileField,
+  multiSelect,
+  optionGroup,
+  select,
+  textArea,
+} from '@odere-pro/core';
+import Autocomplete from '../components/Autocomplete/Autocomplete.astro';
+import CheckboxGroup from '../components/CheckboxGroup/CheckboxGroup.astro';
+import Field from '../components/Field/Field.astro';
+import FileField from '../components/FileField/FileField.astro';
+import MultiSelect from '../components/MultiSelect/MultiSelect.astro';
+import OptionGroup from '../components/OptionGroup/OptionGroup.astro';
+import Select from '../components/Select/Select.astro';
+import TextArea from '../components/TextArea/TextArea.astro';
+import { messageProps } from './message-props.ts';
+
+const sides = ['server', 'script'] as const;
+---
+
+{sides.map((from) => <div data-from={from}>
+  <Field {...messageProps(from, field.fixtures.invalid)} />
+  <TextArea {...messageProps(from, textArea.fixtures.invalid)} />
+  <FileField {...messageProps(from, fileField.fixtures.invalid)} />
+  <Select {...messageProps(from, select.fixtures.invalid)} />
+  <MultiSelect {...messageProps(from, multiSelect.fixtures.invalid)} />
+  <Autocomplete {...messageProps(from, autocomplete.fixtures.invalid)} />
+  <OptionGroup {...messageProps(from, optionGroup.fixtures.invalid)} />
+  <CheckboxGroup {...messageProps(from, checkboxGroup.fixtures.invalid)} />
+</div>)}

@@ -1,4 +1,5 @@
-import { controlOf, setMessage, type Control } from './field-message.ts';
+import { formMessages } from '@odere-pro/core';
+import { controlOf, type Control } from './find.ts';
 
 export type Check = (value: string) => string | undefined;
 export type Fault = { control: Control; name: string; text: string };
@@ -17,10 +18,10 @@ export const checkFields = (root: ParentNode, checks: Record<string, Check>): Fa
   Object.entries(checks).flatMap(([name, check]) => {
     const control = controlOf(root, name);
     const text = check(control.value);
-    setMessage(root, control, text);
+    formMessages.setMessage(control, text);
     return text === undefined ? [] : [{ control, name, text }];
   });
 
 export const clearMessages = (root: ParentNode, checks: Record<string, Check>): void => {
-  for (const name of Object.keys(checks)) setMessage(root, controlOf(root, name));
+  for (const name of Object.keys(checks)) formMessages.setMessage(controlOf(root, name));
 };

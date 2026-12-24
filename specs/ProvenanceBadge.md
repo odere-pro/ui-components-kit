@@ -34,6 +34,7 @@ Bottom line: a ProvenanceBadge marks a text that an agent wrote. It shows the sp
 - Markup: the root `span` holds, in order, the icon and one `span` with the prefix, a space and the name.
 - The visible space between the icon and the text is a CSS gap. The space between the words and the name is the space character of the text, so they stay apart in a copy, with no style and for a screen reader (WCAG 1.3.1).
 - The box has a 1 px edge in the line colour, no fill and corners of 5 px. It is 23 px high, with 7 px from its edge to the content (A-3).
+- The text wraps only between words. Only a word that is longer than the container breaks inside the word, so the page does not scroll to the side at 320 px (WCAG 1.4.10).
 - The muted text of A-3 is not a part of the ProvenanceBadge. The page puts it under the badge.
 
 ## Props

@@ -7,7 +7,6 @@ import Card from '../../components/Card/Card.astro';
 import ErrorNote from '../../components/ErrorNote/ErrorNote.astro';
 import Field from '../../components/Field/Field.astro';
 import VisuallyHidden from '../../components/VisuallyHidden/VisuallyHidden.astro';
-import FieldMessage from '../shared/FieldMessage.astro';
 ---
 
 <main class="sign-in" data-example="sign-in">
@@ -27,6 +26,7 @@ import FieldMessage from '../shared/FieldMessage.astro';
         label="Store number (required)"
         help="The number on the door sign, such as 14"
         autocomplete="username"
+        invalidLabel="Invalid."
         required
       />
       <Field
@@ -34,6 +34,7 @@ import FieldMessage from '../shared/FieldMessage.astro';
         label="Password (required)"
         type="password"
         autocomplete="current-password"
+        invalidLabel="Invalid."
         required
       />
       <div class="example-actions">
@@ -52,7 +53,6 @@ import FieldMessage from '../shared/FieldMessage.astro';
   >
     <Button slot="actions" label="Sign out" value="sign-out" />
   </Card>
-  <FieldMessage />
 </main>
 
 <script>

@@ -12,6 +12,8 @@ Bottom line: a Table is a native data table that shows the rows of its props, wi
 
 - A Table shows a small set of values in rows and columns. The page gives the rows in the props.
 - Use a Table for the values of each row. For the rows of a CSV text, use a DataTable with a FilterBar.
+- A [FilterBar](FilterBar.md) can filter the rows of the slot `rowsContent`. The page writes `data-values` on each `tr` of the `tbody`: the filter values of the row, separated by one space. A chip with one of these values shows the row.
+- The text rows of the prop `rows` have no `data-values`, so no FilterBar filters them. For text rows with a filter, use a DataTable.
 - The Table writes the native elements `table`, `caption`, `thead`, `tbody`, `tr`, `th` and `td`.
 - Each cell of the header row is a `th` with `scope="col"`. Then a screen reader reads the column name with each cell.
 - The Table writes `data-num` on each `th` and `td` of a number column. The prop `numeric` gives these columns.
@@ -45,7 +47,7 @@ Bottom line: a Table is a native data table that shows the rows of its props, wi
 | number column | A column whose index is in `numeric`. Its cells use tabular figures (T-1, K-7). Its cells and its header cell align to the end (Q-2) |
 | focus ring | The 2 px ring on the scroll box on `:focus-visible`, 2 px outside the edge (L-4) |
 
-- The slot `rowsContent` shows in place of the text rows. It holds the `thead` and the `tbody`, for cells with a Link, code or strong text (Q-11). It has one form in each library. Astro: the named slot. Svelte: the snippet. React: the prop, a React node.
+- The slot `rowsContent` shows in place of the text rows. It holds the `thead` and the `tbody`, for cells with a Link, a Button, code or strong text (Q-11). It has one form in each library. Astro: the named slot. Svelte: the snippet. React: the prop, a React node.
 - With the slot, `head` and `rows` hold the same words as plain text. The page writes `scope` and `data-num` on its cells, as the Table does.
 - With no slot, each text comes from a prop.
 - The Table and its rows stay square (L-5, K-7). The Table has no fill and no outer edge. K-7 gives only the header line and the row lines.

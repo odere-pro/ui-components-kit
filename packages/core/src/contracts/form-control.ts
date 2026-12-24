@@ -24,6 +24,7 @@ export type FormControlParts = {
   readonly labelId: string;
   readonly controlId: string;
   readonly message?: { readonly id: string; readonly text: string; readonly word?: string };
+  readonly emptyMessage?: { readonly id: string; readonly word: string };
   readonly help?: { readonly id: string; readonly text: string };
   readonly describedBy?: string;
 };
@@ -45,6 +46,8 @@ export const formControlParts = (
     ...(message !== undefined && {
       message: { id: idOf('message'), text: message, ...(word !== undefined && { word }) },
     }),
+    ...(message === undefined &&
+      word !== undefined && { emptyMessage: { id: idOf('message'), word } }),
     ...(help !== undefined && { help: { id: idOf('help'), text: help } }),
   };
   const ids = [parts.message?.id, parts.help?.id].filter((id) => id !== undefined);

@@ -12,7 +12,7 @@ Bottom line: a pattern shows how to join components and layouts for one task of 
 
 | Pattern | Use it to | Specs it joins |
 |---|---|---|
-| [filter-a-table.md](filter-a-table.md) | Let the user show the rows of one value of a large table | FilterBar, DataTable, Badge |
+| [filter-a-table.md](filter-a-table.md) | Let the user show the rows of one value of a large table | FilterBar, DataTable, Table, Badge |
 | [document-page.md](document-page.md) | Build a document, a guide or a settings page | DocLayout, Frame, Part, Section, Kicker, PartNav, Toc |
 | [app-screen.md](app-screen.md) | Build a screen of an app: navigation, title, figures and rows | Frame, AppNav, PageTitle, StatTiles, FilterBar, DataTable, EmptyState, ErrorNote |
 | [agent-chat.md](agent-chat.md) | Let a person write to an agent, see it work and decide on 1 change | ChatBubble, ProvenanceBadge, WorkSummary, ProgressLog, Composer, ChangePreview |

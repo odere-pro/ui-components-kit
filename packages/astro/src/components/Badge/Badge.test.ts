@@ -13,13 +13,13 @@ describe('W21-8 Badge renders a label with a mark of its tone', () => {
   it('writes one span with the tone and the label', async () => {
     const html = await render(badge.fixtures.pass);
     expect(html).toMatch(/^<span class="ui-badge" data-tone="pass">/);
-    expect(html).toMatch(/>Pass<\/span>$/);
+    expect(html).toMatch(/><span>Pass<\/span><\/span>$/);
     expect(html).not.toMatch(/style=|\son\w+=/);
   });
 
   it('writes the mark as an empty span hidden from a screen reader, before the label', async () => {
     const html = await render(badge.fixtures.fail);
-    expect(html).toContain('<span aria-hidden="true"></span>Fail');
+    expect(html).toContain('<span aria-hidden="true"></span><span>Fail</span>');
   });
 
   it('gives the tone neutral when the tone has no value, and writes no mark for neutral', async () => {

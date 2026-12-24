@@ -1,7 +1,6 @@
 import { dialogOpening, toastMessages } from '@odere-pro/core';
 import { bindExample } from '../../compositions/shared/bind-example.ts';
-import { controlOf } from '../../compositions/shared/field-message.ts';
-import { find, giveTitleFocus } from '../../compositions/shared/find.ts';
+import { controlOf, find, giveTitleFocus } from '../../compositions/shared/find.ts';
 import { nextSteps, type RowState } from './data.ts';
 
 const plain = (text: string): string =>

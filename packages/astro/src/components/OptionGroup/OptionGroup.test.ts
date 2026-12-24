@@ -83,7 +83,9 @@ describe('OptionGroup renders a native fieldset with its legend', () => {
     const alone = await render({ ...least, message: 'Choose again.' });
     expect(alone.html).toContain('Choose again.');
     expect(alone.html).not.toContain('data-part="word"');
-    expect((await render({ ...least, invalidLabel: 'Invalid.' })).html).not.toContain('Invalid.');
+    const ready = await render({ ...least, invalidLabel: 'Invalid.' });
+    expect(ready.html).toMatch(/<p data-part="message"[^>]* hidden>/);
+    expect(ready.root).not.toMatch(/aria-(describedby|invalid)/);
     expect(checkedIn((await render({ ...least, value: 'year' })).inputs)).toEqual([]);
   });
 
