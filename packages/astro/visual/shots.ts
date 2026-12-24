@@ -30,6 +30,9 @@ export const shotsOf = (storyId: string, mode: Mode, tags: readonly string[] = [
   return shots;
 };
 
+export const modeOfShot = (path: string): Mode =>
+  /^(?:classic-)?light\//.test(path) ? 'light' : 'dark';
+
 export const pathsNotIn = (paths: readonly string[], others: readonly string[]): string[] => {
   const known = new Set(others);
   return paths.filter((path) => !known.has(path)).sort();

@@ -10,6 +10,8 @@ import { renderServerReady } from '../src/test/renderServerReady.ts';
 import { baselineReporter } from './baselineReporter.ts';
 
 const pathOf = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
+const only = process.env.VISUAL_MODE;
+const ran = modes.filter((mode) => only === undefined || only === mode);
 const baselineDir = pathOf('./baselines');
 const outDir = pathOf('./out');
 
@@ -27,8 +29,8 @@ export default defineConfig({
   root: pathOf('..'),
   test: {
     attachmentsDir: join(tmpdir(), 'visual-attachments'),
-    reporters: ['default', baselineReporter(baselineDir)],
-    projects: modes.map((mode) => ({
+    reporters: ['default', baselineReporter(baselineDir, ran)],
+    projects: ran.map((mode) => ({
       plugins: [
         storybookTest({ configDir: pathOf('../.storybook') }),
         renderServerReady([{ component: pathOf('../src/test/RenderServerWarmUp.astro') }]),

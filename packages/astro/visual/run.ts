@@ -1,6 +1,7 @@
 import { cpSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isMode, type Mode } from '../.storybook/modes.ts';
 import { containerOf, type Place } from './container.ts';
 import { nameFailureImages } from './failureImages.ts';
 
@@ -8,14 +9,17 @@ type Command = 'compare' | 'update';
 
 const isCommand = (value: unknown): value is Command => value === 'compare' || value === 'update';
 
-export const runVisual = (command: Command, place: Place) => {
+export const runVisual = (command: Command, place: Place, mode?: Mode) => {
   const container = containerOf(place);
   const visual = join(place.packageDir, 'visual');
   const baselines = `${container.folder}/visual/baselines/`;
   container.build((path) => command === 'compare' || !path.startsWith(baselines));
 
   const vitest = ['pnpm', 'exec', 'vitest', 'run', '--config', 'visual/vitest.config.ts'];
-  container.create([...vitest, ...(command === 'update' ? ['--update'] : [])]);
+  container.create(
+    [...vitest, ...(command === 'update' ? ['--update'] : [])],
+    mode === undefined ? {} : { VISUAL_MODE: mode },
+  );
   try {
     const status = container.start();
     const out = join(visual, 'out');
@@ -42,9 +46,11 @@ export const runVisual = (command: Command, place: Place) => {
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const command = process.argv[2];
+  const [command, mode] = process.argv.slice(2);
   if (!isCommand(command)) throw new Error('visual: use compare or update');
+  if (mode !== undefined && (command === 'update' || !isMode(mode)))
+    throw new Error('visual: use compare light, compare dark, compare or update');
   const packageDir = fileURLToPath(new URL('..', import.meta.url)).replace(/\/$/, '');
   const root = fileURLToPath(new URL('../../..', import.meta.url)).replace(/\/$/, '');
-  process.exitCode = runVisual(command, { root, packageDir });
+  process.exitCode = runVisual(command, { root, packageDir }, mode);
 }
