@@ -46,7 +46,7 @@ The rules in this table have no exception. Each rule has a proof command.
 |---|---|---|---|---|
 | Scripts are plain `.mjs` modules; the hook and red-line scripts use only the Node standard library, and another check script can import a pinned workspace dev tool | No build step, and no dependency to patch in the scripts that guard the repo | `AGENTS.md` | `node --test scripts/standards-check.test.mjs` | live |
 | Each module has 300 lines or less | Small modules are easy to read and test | `AGENTS.md` | `node --test scripts/standards-check.test.mjs` | live |
-| Each package installs from its packed tarball in an Astro app outside the workspace, the app builds, and each component works in Chromium and WebKit | A package can pass its own tests and still fail for a user | `fixtures/astro-app/AGENTS.md` | `make pkg fixture` | live |
+| Each package installs from its packed tarball in an Astro app and a SvelteKit app outside the workspace, each app builds, and each component works in Chromium and WebKit | A package can pass its own tests and still fail for a user | `fixtures/astro-app/AGENTS.md` | `make pkg fixture` | live |
 | DS-4: vocabulary | One word has one meaning in a spec, a prop, a token and a Figma file, and an agent fixes only its own lines | `docs/standard/design-standard.md` | `make docs vocab`, `node --test scripts/vocab-edit.test.mjs` | live |
 | Use approved terms in prose: deny words that are lower-case or have 1 capital, and qualified deny words | A common word in another sense is correct prose, so a tool cannot judge it | `docs/standard/vocabulary.md` | `manual review of the change` | manual |
 | Code has no comments or docstrings; facts go to `AGENTS.md` | One place holds the facts, so they do not drift | `AGENTS.md` | `manual review of the change` | manual |
@@ -74,6 +74,9 @@ These rules come from the design system guide and `docs/design/`. Some checks ar
 | The rule book of the skill `ds-design-drift` is the current copy of `docs/design/` | The skill and the reviewer must read the rules that apply now | `docs/design/AGENTS.md` | `make design refs-check` | live |
 | A token layer refers only to the layer before it | A change stays local to one layer | `docs/design-system.md` | `token layer lint` | planned, phase 3 |
 | Each spec has the sections of the template, rule IDs that `docs/design/` gives, DS-1 to DS-7 rows, an index row and a vocabulary term | A spec that drifts from the standard gives the 3 libraries a wrong build | `specs/README.md` | `make spec all` | live |
+| The Astro and the Svelte library have a part for each spec, and a spec for each part | A library with a missing part is not equal to the other | `docs/adr/0028-separate-libraries-equal-output.md` | `make spec all` | live |
+| The Astro and the Svelte library share no code | Each library can be built, tested and released alone | `docs/adr/0028-separate-libraries-equal-output.md` | `node --test scripts/boundaries.test.mjs`, `node --test scripts/svelte-files.test.mjs` | live |
+| The Astro and the Svelte library have the same stories, and each story draws the same HTML | The 2 libraries share no code, so nothing else sees a difference | `docs/adr/0028-separate-libraries-equal-output.md` | `make test affected` runs `e2e/parity` | live |
 | Each component has one spec, and the 3 libraries follow it | The 3 libraries stay in parity | `docs/design-system.md` | `ds-parity-checker` agent | planned, phase 4 |
 | DS-1: accessibility check | All users can use each component | `docs/standard/design-standard.md` | `ds-a11y-reviewer` agent | planned, phase 4 |
 | DS-2: token contrast | Text stays readable in each theme and mode | `docs/standard/design-standard.md` | `make token test` | live |
@@ -95,7 +98,7 @@ These external standards and practices come from the plan. Their checks are writ
 | Semver with Changesets: each package change has a changeset and a version | A user knows the size of each change before an update | `docs/design-system.md` | `changeset status` | planned, phase 5 |
 | Coverage target: 90 percent or more in `core` and `tokens` | Behaviours and the token build stay tested | `docs/design-system.md` | `make test affected` | live |
 | Size budget: the JS and CSS size of each package stays in budget | A user ships less code | `docs/design-system.md` | `make pkg size` | live |
-| Visual regression: each story matches its committed screenshot in light and dark mode | A change of the look needs a review of the image | `docs/adr/0006-self-hosted-visual-regression.md` | `make test visual` | live |
-| Each story of the static Storybook has no measured render fault, and does not depend on the story before it | A person goes from story to story in 1 page, and the story tests do not | `packages/astro/measure/AGENTS.md` | `make test measure`, run by `ci.yml` | live |
+| Visual regression: each story matches its committed screenshot in light and dark mode | A change of the look needs a review of the image | `docs/adr/0006-self-hosted-visual-regression.md` | `make test visual`, run for each library | live |
+| Each story of the static Storybook has no measured render fault, and does not depend on the story before it | A person goes from story to story in 1 page, and the story tests do not | `docs/adr/0022-measure-each-story.md` | `make test measure`, run by `ci.yml` for each library | live |
 | Test layers: each test is in the cheapest layer that can see its fault | A fault shows early, and in 1 place | `docs/guides/test-a-component.md` | `make test faults`, `node --test scripts/faults.test.mjs` | live |
 | A test is seen to fail before the change is done | A test that cannot fail proves nothing | `docs/guides/test-a-component.md` | `manual review of the change` | manual |

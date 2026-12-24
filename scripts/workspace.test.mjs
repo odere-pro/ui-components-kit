@@ -40,10 +40,12 @@ test('F-2 lint tools are pinned in the catalog and the lint script runs them', (
   }
 });
 
-test('F-2 ESLint config sets the layer order tokens, css, core, library', () => {
+test('F-2 ESLint config sets the layer order tokens, css, core, then the libraries', () => {
   const text = read('eslint.config.mjs');
   assert.match(text, /boundaries/);
-  const order = ['tokens', 'css', 'core', 'library'].map((name) => text.indexOf(`'${name}'`));
+  const order = ['tokens', 'css', 'core', 'astro', 'svelte'].map((name) =>
+    text.indexOf(`'${name}'`),
+  );
   assert.ok(order.every((index) => index >= 0));
   assert.deepEqual(
     order,

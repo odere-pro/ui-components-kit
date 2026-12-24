@@ -7,33 +7,64 @@ import { makeCommands } from './ci-checks.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (file) => readFileSync(join(ROOT, file), 'utf8');
-const commandsOf = (shard) => [
-  ...makeCommands(ROOT, ['test', 'affected', 'TASKS=test', `SHARD=${shard}`]),
+const commandsOf = (...parameters) => [
+  ...makeCommands(ROOT, ['test', 'affected', 'TASKS=test', ...parameters]),
 ];
-const ASTRO = 'pnpm exec turbo run test --affected --filter=@odere-pro/astro -- --shard=';
-const OTHERS = "pnpm exec turbo run test --affected --filter='!@odere-pro/astro'";
+const LIBRARIES = ['astro', 'svelte'];
+const START = 'pnpm exec turbo run test --affected';
+const only = (names) => names.map((name) => ` --filter=@odere-pro/${name}`).join('');
+const OTHERS = `${START}${LIBRARIES.map((name) => ` --filter='!@odere-pro/${name}'`).join('')}`;
 
-test('a part splits only the Astro tests, and part 1 runs each other package whole', () => {
-  assert.deepEqual(commandsOf('1/2'), [`${ASTRO}1/2`, OTHERS]);
-  assert.deepEqual(commandsOf('2/2'), [`${ASTRO}2/2`]);
+test('a part splits only the tests of the libraries, and part 1 runs each other package whole', () => {
+  const both = `${START}${only(LIBRARIES)} -- --shard=`;
+  assert.deepEqual(commandsOf('SHARD=1/2'), [`${both}1/2`, OTHERS]);
+  assert.deepEqual(commandsOf('SHARD=2/2'), [`${both}2/2`]);
 });
 
-test('the package that CI splits has no coverage limit, because 1 part never reaches it', () => {
-  assert.doesNotMatch(JSON.parse(read('packages/astro/package.json')).scripts.test, /--coverage/);
+test('each library runs alone, and none runs the packages that are no library', () => {
+  for (const name of LIBRARIES) {
+    assert.deepEqual(commandsOf(`LIBRARY=${name}`), [`${START}${only([name])}`]);
+    assert.deepEqual(commandsOf(`LIBRARY=${name}`, 'SHARD=1/2'), [
+      `${START}${only([name])} -- --shard=1/2`,
+    ]);
+  }
+  assert.deepEqual(commandsOf('LIBRARY=none'), [OTHERS]);
+  assert.throws(() => commandsOf('LIBRARY=vue'), /LIBRARY is vue/);
 });
 
-test('CI runs each part of the tests and of the measures', () => {
+test('a library that CI splits has no coverage limit, because 1 part never reaches it', () => {
+  for (const name of LIBRARIES)
+    assert.doesNotMatch(
+      JSON.parse(read(`packages/${name}/package.json`)).scripts.test,
+      /--coverage/,
+      name,
+    );
+});
+
+test('CI runs each part of the tests and of the measures of each library', () => {
   const workflow = read('.github/workflows/ci.yml');
   for (const task of ['test', 'measure']) {
     const count = Number(
       new RegExp(`matrix\\.task == '${task}' && format\\('\\{0\\}/(\\d+)'`).exec(workflow)?.[1],
     );
-    const added = [...workflow.matchAll(new RegExp(`- task: ${task}\\n +part: (\\d+)`, 'g'))];
-    const parts = [1, ...added.map(([, part]) => Number(part))];
     assert.ok(count > 1);
-    assert.deepEqual(
-      parts,
-      [...Array(count).keys()].map((index) => index + 1),
-    );
+    for (const name of LIBRARIES) {
+      const row = new RegExp(`- task: ${task}\\n +library: ${name}\\n +part: (\\d+)`, 'g');
+      assert.deepEqual(
+        [...workflow.matchAll(row)].map(([, part]) => Number(part)),
+        [...Array(count).keys()].map((index) => index + 1),
+        `${task} ${name}`,
+      );
+    }
+  }
+  assert.match(workflow, /LIBRARY: .*matrix\.task == 'test' && 'none'/);
+});
+
+test('CI and the nightly run compare the images of each library in a job of its own', () => {
+  for (const file of ['ci.yml', 'nightly.yml']) {
+    const workflow = read(`.github/workflows/${file}`);
+    const visual = workflow.slice(workflow.indexOf('  visual:'));
+    assert.match(visual, /library: \[astro, svelte\]/, file);
+    assert.match(visual, /name: visual-differences-\$\{\{ matrix\.library \}\}/, file);
   }
 });

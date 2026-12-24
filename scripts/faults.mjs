@@ -93,7 +93,10 @@ async function checkImages(lab, list) {
 }
 
 export function groups(list) {
-  const kind = ({ layer }) => ([DOCKER, 'page'].includes(layer) ? layer : 'suite');
+  const kind = ({ layer }) => {
+    if ([DOCKER, 'page'].includes(layer)) return layer;
+    return layer.startsWith('svelte-') ? 'svelte' : 'suite';
+  };
   return Object.values(Object.groupBy(list, kind));
 }
 

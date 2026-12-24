@@ -1,5 +1,6 @@
 import { browserFaults } from './faults-browser.mjs';
 import { behaviour, component } from './faults-paths.mjs';
+import { svelteFaults } from './faults-svelte.mjs';
 
 export const faults = [
   {
@@ -145,4 +146,5 @@ export const faults = [
     replace: 'label',
   },
   ...browserFaults,
+  ...svelteFaults,
 ];

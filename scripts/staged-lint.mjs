@@ -3,10 +3,10 @@ import { fileURLToPath } from 'node:url';
 import { clearGitEnv } from './git-env.mjs';
 import { stagedFiles } from './repo.mjs';
 
-const ESLINT = /\.(mjs|cjs|js|ts|tsx|mts|astro)$/;
+const ESLINT = /\.(mjs|cjs|js|ts|tsx|mts|astro|svelte)$/;
 const STYLELINT = /\.css$/;
-const PRETTIER = /\.(mjs|cjs|js|ts|tsx|jsx|css|json|md|yml|yaml|astro)$/;
-const ASTRO_TYPES = /^packages\/astro\/.*\.astro$/;
+const PRETTIER = /\.(mjs|cjs|js|ts|tsx|jsx|css|json|md|yml|yaml|astro|svelte)$/;
+const LIBRARY_PART = /^packages\/(astro|svelte)\/.*\.\1$/;
 
 export const planCommands = (files) => {
   const rules = [
@@ -21,10 +21,15 @@ export const planCommands = (files) => {
       files: files.filter((file) => pattern.test(file)),
     }))
     .filter((item) => item.files.length > 0);
-  if (files.some((file) => ASTRO_TYPES.test(file)))
+  const libraries = new Set(files.flatMap((file) => LIBRARY_PART.exec(file)?.[1] ?? []));
+  if (libraries.size > 0)
     plan.push({
       tool: 'turbo',
-      flags: ['run', 'typecheck', '--filter=@odere-pro/astro', '--output-logs=errors-only'],
+      flags: [
+        ...['run', 'typecheck'],
+        ...[...libraries].sort().map((name) => `--filter=@odere-pro/${name}`),
+        '--output-logs=errors-only',
+      ],
       files: [],
     });
   return plan;

@@ -46,7 +46,10 @@ test('a name selects a fault or a layer, and an unknown name stops', () => {
     env,
   });
   assert.equal(result.status, 2);
-  assert.match(result.stderr, /Layers: core, tokens, css, render, story, measure, page, image/);
+  assert.match(
+    result.stderr,
+    /Layers: core, tokens, css, render, story, svelte-render, svelte-story, measure, page, image/,
+  );
 });
 
 test('each test filter of a fault names files that exist', () => {
@@ -54,14 +57,17 @@ test('each test filter of a fault names files that exist', () => {
     render: 'packages/astro/src',
     story: 'packages/astro/src',
     measure: 'packages/astro',
+    'svelte-render': 'packages/svelte/src',
+    'svelte-story': 'packages/svelte/src',
   };
   for (const { id, layer, on } of faults.filter((item) => item.on && item.layer !== 'image'))
     assert.ok(existsSync(join(ROOT, folders[layer] ?? 'fixtures/astro-app', on)), id);
 });
 
-test('the page faults, the image faults and the others run at the same time', () => {
-  const found = groups([...list, fault('d', 'story')]).map(ids);
-  assert.deepEqual(found, [['a', 'd'], ['b'], ['c']]);
+test('the page faults, the image faults, the Svelte faults and the others run at the same time', () => {
+  const more = [fault('d', 'story'), fault('e', 'svelte-render'), fault('f', 'svelte-story')];
+  const found = groups([...list, ...more]).map(ids);
+  assert.deepEqual(found, [['a', 'd'], ['b'], ['c'], ['e', 'f']]);
 });
 
 test('a text that is missing or there 2 times makes a fault stale', () => {

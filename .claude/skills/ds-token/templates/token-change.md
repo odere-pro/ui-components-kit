@@ -20,4 +20,5 @@ Changeset: <file in .changeset/>
 | `make check` | <code> |
 | contrast test | <code> |
 | `pnpm --filter @odere-pro/astro run test` | <code> |
+| `pnpm --filter @odere-pro/svelte run test` | <code> |
 ````

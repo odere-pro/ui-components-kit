@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
-const names = ['tokens', 'css', 'core', 'icons', 'markdown', 'astro'];
+const names = ['tokens', 'css', 'core', 'icons', 'markdown', 'astro', 'svelte'];
 const outside = {
   markdown: [
     'github-slugger',

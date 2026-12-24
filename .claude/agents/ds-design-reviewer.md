@@ -19,7 +19,7 @@ Steps:
 1. Run `node scripts/design-check.mjs <changed style files>`. Each line of its output is a finding with a rule ID.
 2. Answer each question of the checklist for the change. Each "no" is a finding.
 3. Check the rest of the change:
-   - States: each state of the spec is there, and one state looks different from the other. An image in `packages/astro/visual/baselines/` or a test in `fixtures/astro-app/test/` shows each state. An image that shows an empty or closed part is a `should`.
+   - States: each state of the spec is there, and one state looks different from the other. An image in `visual/baselines/` of the library or a test in `test/` of its fixture app shows each state. An image that shows an empty or closed part is a `should`.
    - Hierarchy, spacing and alignment follow the padding rule (L-3).
    - Type: size, weight and line length fit the role of the text (T-2, T-3).
    - Colour: the roles are correct in light mode, dark mode and print mode, in each theme (C-1 to C-9).

@@ -17,6 +17,7 @@ Spec: specs/<name>.md
 | css | packages/css/src/<name>.css |
 | core | packages/core/src/<name>.ts |
 | astro | packages/astro/src/components/<Name>/<Name>.astro |
+| svelte | packages/svelte/src/components/<Name>/<Name>.svelte |
 
 Stories: <count>, 1 for each fixture and each variant
 Tests: <layer, and the fault that the test finds, for each>

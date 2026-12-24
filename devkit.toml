@@ -8,7 +8,7 @@ mode = "role"
 max_pack_lines = 600
 
 [storybook]
-rules = ["docs/guides/test-a-component.md", "packages/astro/visual/AGENTS.md"]
+rules = ["docs/guides/test-a-component.md", "packages/astro/visual/AGENTS.md", "packages/svelte/visual/AGENTS.md"]
 
 [verify]
 full = "make check"

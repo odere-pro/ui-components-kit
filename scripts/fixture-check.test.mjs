@@ -10,6 +10,7 @@ import {
   changedFiles,
   copyExamples,
   importedNames,
+  packagesFor,
   touchesPackages,
   verifyApp,
 } from './fixture-check.mjs';
@@ -17,6 +18,8 @@ import { clearGitEnv } from './git-env.mjs';
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'fixture-check.mjs');
 const FIXTURE = new URL('../fixtures/astro-app/', import.meta.url);
+const KIT = new URL('../fixtures/sveltekit-app/', import.meta.url);
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 const temps = [];
 after(() => temps.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
@@ -165,6 +168,44 @@ test('R5-1 the fixture resolves each package of the scope, also a dependency of 
   }
 });
 
+test('the SvelteKit app declares 3 packages, hides the others and gets the tarball of each', () => {
+  const { found, problems } = packagesFor(ROOT, fileURLToPath(KIT));
+  assert.deepEqual(problems, []);
+  const names = found.map(({ name }) => name).sort();
+  assert.ok(names.includes('@odere-pro/svelte') && names.includes('@odere-pro/icons'));
+  assert.ok(!names.includes('@odere-pro/astro'));
+  const workspace = readFileSync(new URL('pnpm-workspace.yaml', KIT), 'utf8');
+  const overrides = [
+    ...workspace.matchAll(/^ {2}'(@odere-pro\/([\w-]+))': file:tarballs\/\2\.tgz$/gm),
+  ];
+  assert.deepEqual(
+    overrides.map(([, name]) => name),
+    names,
+  );
+  const { dependencies } = JSON.parse(readFileSync(new URL('package.json', KIT), 'utf8'));
+  assert.deepEqual(
+    Object.keys(dependencies).filter((name) => name.startsWith('@odere-pro/')),
+    ['@odere-pro/core', '@odere-pro/css', '@odere-pro/svelte'],
+  );
+  assert.match(workspace, /^hoist: false$/m);
+});
+
+test('packagesFor names a package that is not in the workspace', () => {
+  const app = temp('fixture-unknown-');
+  write(app, 'package.json', '{"dependencies":{"@odere-pro/none":"file:tarballs/none.tgz"}}');
+  assert.deepEqual(packagesFor(ROOT, app).problems, [
+    '@odere-pro/none: the fixture wants it, but no workspace package gives it as a tarball',
+  ]);
+});
+
+test('--app with an unknown name or no name exits 2 before the build', () => {
+  for (const args of [['--app', 'next'], ['--app']]) {
+    const result = spawnSync(process.execPath, [SCRIPT, ...args], { encoding: 'utf8' });
+    assert.equal(result.status, 2);
+    assert.match(result.stderr, /--app needs astro or sveltekit/);
+  }
+});
+
 test('R5-4 changedFiles returns null for a base that has no merge base with HEAD', () => {
   const env = clearGitEnv({ ...process.env });
   const repo = temp('fixture-orphan-');
@@ -206,6 +247,21 @@ test('R5-4 touchesPackages is true only for a change of a package, the fixture o
   assert.equal(touchesPackages([]), false);
 });
 
+test('R5-4 a change of 1 library does not run the app of the other library', () => {
+  const cases = [
+    ['packages/svelte/src/index.ts', false, true],
+    ['fixtures/sveltekit-app/package.json', false, true],
+    ['packages/astro/src/index.ts', true, false],
+    ['fixtures/astro-app/package.json', true, false],
+    ['packages/css/styles/theme.css', true, true],
+    ['scripts/fixture-check.mjs', true, true],
+  ];
+  for (const [file, astro, sveltekit] of cases) {
+    assert.equal(touchesPackages([file], 'astro'), astro, file);
+    assert.equal(touchesPackages([file], 'sveltekit'), sveltekit, file);
+  }
+});
+
 test('R5-4 --if-changed skips the check when no package changed since the base', () => {
   const env = clearGitEnv({ ...process.env });
   const repo = temp('fixture-repo-');
@@ -227,14 +283,13 @@ test('R5-4 --if-changed skips the check when no package changed since the base',
     env: { ...env, TURBO_SCM_BASE: base },
   });
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /skipped/);
+  assert.match(result.stdout, /the astro app, skipped/);
 });
 
 test('the fixture gets each example of a component and each pattern as a page', () => {
-  const root = fileURLToPath(new URL('..', import.meta.url));
   const app = temp('fixture-examples-');
-  copyExamples(root, app);
-  const from = join(root, 'packages/astro/examples');
+  copyExamples(ROOT, app);
+  const from = join(ROOT, 'packages/astro/examples');
   const parts = readdirSync(from).filter((name) => name.endsWith('.astro'));
   assert.ok(parts.length > 40);
   assert.deepEqual(readdirSync(join(app, 'src/examples')).sort(), parts.sort());

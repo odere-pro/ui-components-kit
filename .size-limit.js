@@ -1,8 +1,10 @@
 const override = Number(process.env.SIZE_BUDGET_BYTES);
 
+const entries = { svelte: 'dist/src/index.js' };
+
 const code = (name, bytes, use = '*', label = 'each export') => ({
   name: `@odere-pro/${name}: ${label}`,
-  path: `packages/${name}/dist/index.js`,
+  path: `packages/${name}/${entries[name] ?? 'dist/index.js'}`,
   import: use,
   bytes,
 });
@@ -31,6 +33,15 @@ const budgets = [
   files('astro', 'components', 'packages/astro/src/{components/*,form,list}/*.astro', 39400),
   files('astro', 'facts for agents', 'packages/astro/dist/facts/**/*', 82500),
   files('astro', 'Markdown drawing', 'packages/astro/src/markdown/*.{astro,ts}', 3650),
+  code('svelte', 250),
+  files(
+    'svelte',
+    'components',
+    'packages/svelte/dist/src/{components/*,form,list}/*.svelte',
+    45400,
+  ),
+  files('svelte', 'facts for agents', 'packages/svelte/dist/facts/**/*', 83000),
+  files('svelte', 'Markdown drawing', 'packages/svelte/dist/src/markdown/*.{svelte,js}', 3900),
 ];
 
 export default budgets.map(({ bytes, ...entry }) => ({

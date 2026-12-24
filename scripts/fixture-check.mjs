@@ -13,16 +13,19 @@ import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const FIXTURE = 'fixtures/astro-app';
 const EXAMPLES = 'packages/astro/examples';
 const SCOPE = '@odere-pro/';
-const SOURCE = /\.(?:astro|[cm]?[jt]sx?)$/;
+const SOURCE = /\.(?:astro|svelte|[cm]?[jt]sx?)$/;
 const CHANGE =
   /^(?:packages|fixtures)\/|^scripts\/fixture-check\.mjs$|^pnpm-(?:lock|workspace)\.yaml$/;
 const MODULE =
   /(?:^|[\s;])(import|export)\s+(type\s+)?([^;'"]*?)\s*from\s+['"](@odere-pro\/[\w.-]+)(\/[^'"]*)?['"]|(?:^|[\s;])import\s+['"](@odere-pro\/[\w.-]+)(?:\/[^'"]*)?['"]/g;
 const BROWSERS = ['chromium', 'webkit'];
-const SKIP = new Set(['node_modules', 'dist', '.astro', 'tarballs']);
+const SKIP = new Set(['node_modules', 'dist', '.astro', '.svelte-kit', 'tarballs']);
+const APPS = {
+  astro: { dir: 'fixtures/astro-app', library: 'astro', prepare: copyExamples },
+  sveltekit: { dir: 'fixtures/sveltekit-app', library: 'svelte', prepare: () => undefined },
+};
 
 function clauseNames(kind, clause) {
   const names = [];
@@ -58,7 +61,17 @@ export function browsersOf(value) {
   return [...new Set(names)];
 }
 
-export const touchesPackages = (files) => files.some((file) => CHANGE.test(file));
+const otherApps = (name) =>
+  Object.entries(APPS)
+    .filter(([key]) => key !== name)
+    .map(([, app]) => app);
+
+export function touchesPackages(files, name = 'astro') {
+  const others = otherApps(name).flatMap(({ dir, library }) => [`${dir}/`, `packages/${library}/`]);
+  return files.some(
+    (file) => CHANGE.test(file) && !others.some((folder) => file.startsWith(folder)),
+  );
+}
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 
@@ -148,31 +161,44 @@ function workspacePackages(root) {
   const dir = join(root, 'packages');
   return readdirSync(dir)
     .filter((name) => existsSync(join(dir, name, 'package.json')))
-    .map((name) => ({
-      dir: join(dir, name),
-      name: readJson(join(dir, name, 'package.json')).name,
-    }));
+    .map((name) => {
+      const { name: id, dependencies = {} } = readJson(join(dir, name, 'package.json'));
+      return { dir: join(dir, name), name: id, needs: Object.keys(dependencies) };
+    });
 }
 
-function packInto(root, app) {
+export function packagesFor(root, app) {
   const packages = workspacePackages(root);
-  const packs = join(app, '..', 'packs');
-  mkdirSync(join(app, 'tarballs'), { recursive: true });
+  const wanted = Object.entries(readJson(join(app, 'package.json')).dependencies);
   const problems = [];
-  for (const [name, spec] of Object.entries(readJson(join(app, 'package.json')).dependencies)) {
-    if (!name.startsWith(SCOPE)) continue;
+  const names = new Set(wanted.map(([name]) => name).filter((name) => name.startsWith(SCOPE)));
+  const found = [];
+  for (const name of names) {
     const pkg = packages.find((item) => item.name === name);
+    const spec = wanted.find(([key]) => key === name)?.[1] ?? 'file:tarballs/';
     if (pkg === undefined || !spec.startsWith('file:tarballs/')) {
       problems.push(
         `${name}: the fixture wants it, but no workspace package gives it as a tarball`,
       );
       continue;
     }
+    found.push(pkg);
+    for (const need of pkg.needs) if (need.startsWith(SCOPE)) names.add(need);
+  }
+  return { found, problems };
+}
+
+function packInto(root, app) {
+  const packs = join(app, '..', 'packs');
+  mkdirSync(join(app, 'tarballs'), { recursive: true });
+  const { found, problems } = packagesFor(root, app);
+  for (const pkg of found) {
     const out = execFileSync('pnpm', ['pack', '--pack-destination', packs, '--json'], {
       cwd: pkg.dir,
       encoding: 'utf8',
     });
-    renameSync(JSON.parse(out).filename, join(app, 'tarballs', basename(spec.slice(5))));
+    const tarball = `${pkg.name.slice(SCOPE.length)}.tgz`;
+    renameSync(JSON.parse(out).filename, join(app, 'tarballs', tarball));
   }
   return problems;
 }
@@ -194,16 +220,18 @@ function testIn(browser, app) {
   run('pnpm', ['run', 'test'], app, { FIXTURE_BROWSER: browser });
 }
 
-async function fullCheck(root, keep, browsers) {
+async function fullCheck(root, name, keep, browsers) {
+  const { dir, prepare } = APPS[name];
+  const filters = otherApps(name).map(({ library }) => `--filter=!${SCOPE}${library}`);
   const work = mkdtempSync(join(tmpdir(), 'fixture-check-'));
   const app = join(work, 'app');
   try {
-    run('pnpm', ['exec', 'turbo', 'run', 'build', '--filter=./packages/*'], root);
-    cpSync(join(root, FIXTURE), app, {
+    run('pnpm', ['exec', 'turbo', 'run', 'build', '--filter=./packages/*', ...filters], root);
+    cpSync(join(root, dir), app, {
       recursive: true,
       filter: (path) => !SKIP.has(basename(path)),
     });
-    copyExamples(root, app);
+    prepare(root, app);
     const problems = packInto(root, app);
     if (problems.length === 0) {
       run('pnpm', ['install', '--no-frozen-lockfile', '--prefer-offline'], app);
@@ -239,6 +267,12 @@ async function main(args) {
     }
     return report(await verifyApp(args[verify + 1]), 'the export check');
   }
+  const at = args.indexOf('--app');
+  const name = at === -1 ? 'astro' : args[at + 1];
+  if (!Object.hasOwn(APPS, name ?? '')) {
+    console.error(`fixture-check: --app needs ${Object.keys(APPS).join(' or ')}`);
+    return 2;
+  }
   let browsers;
   try {
     browsers = browsersOf(process.env.FIXTURE_BROWSERS);
@@ -248,14 +282,14 @@ async function main(args) {
   }
   if (args.includes('--if-changed')) {
     const files = changedFiles(root, process.env.TURBO_SCM_BASE || 'origin/main');
-    if (files !== null && !touchesPackages(files)) {
-      console.log('fixture-check: no change in packages or fixtures, skipped');
+    if (files !== null && !touchesPackages(files, name)) {
+      console.log(`fixture-check: no change for the ${name} app, skipped`);
       return 0;
     }
   }
   return report(
-    await fullCheck(root, args.includes('--keep'), browsers),
-    `pack, install, type check, build and browser test in ${browsers.join(' and ')}`,
+    await fullCheck(root, name, args.includes('--keep'), browsers),
+    `${name}: pack, install, type check, build and browser test in ${browsers.join(' and ')}`,
   );
 }
 

@@ -16,12 +16,17 @@ import { pathToFileURL } from 'node:url';
 
 const BUILT = new Set(['core', 'icons', 'tokens']);
 const ASTRO = 'packages/astro';
+const SVELTE = 'packages/svelte';
+const UNIT = { args: ['--project', 'unit'] };
+const STORIES = { args: ['--project', 'stories-light'], env: { A11Y_MODE: 'light' } };
 const VITEST = {
   core: { folder: 'packages/core' },
   tokens: { folder: 'packages/tokens' },
   css: { folder: 'packages/css' },
-  render: { folder: ASTRO, args: ['--project', 'unit'] },
-  story: { folder: ASTRO, args: ['--project', 'stories-light'], env: { A11Y_MODE: 'light' } },
+  render: { folder: ASTRO, ...UNIT },
+  story: { folder: ASTRO, ...STORIES },
+  'svelte-render': { folder: SVELTE, ...UNIT },
+  'svelte-story': { folder: SVELTE, ...STORIES },
   measure: {
     folder: ASTRO,
     args: ['--config', 'measure/vitest.config.ts'],

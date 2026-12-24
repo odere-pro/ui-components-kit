@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSections, tableRows } from './design-rules.mjs';
@@ -10,6 +10,7 @@ import { TOKEN_SOURCE, checkSpecTokens, checkTokens, exportedPaths } from './spe
 
 const SPEC_GROUPS = new Set(['component', 'layout']);
 const NOT_SPECS = new Set(['README.md', '_template.md']);
+const LIBRARIES = { astro: 'astro', svelte: 'svelte', react: 'tsx' };
 const RULE_COLUMNS = ['Rule', 'Look and rule'];
 const RULE_ID = /\b[A-Z]-\d+\b/g;
 const QUESTION = /\bS?Q-\d+\b/;
@@ -111,6 +112,26 @@ export function checkCoverage(vocab, readme, files) {
     .map((name) => `specs/${name}.md: missing, the vocabulary term "${name}" has no spec`);
 }
 
+const partsOf = (folder, end) =>
+  readdirSync(folder).filter((name) => existsSync(join(folder, name, `${name}.${end}`)));
+
+export function checkLibraries(root, files) {
+  const specs = files.map((file) => basename(file, '.md'));
+  return Object.entries(LIBRARIES).flatMap(([library, end]) => {
+    const folder = `packages/${library}/src/components`;
+    if (!existsSync(join(root, folder))) return [];
+    const parts = partsOf(join(root, folder), end);
+    return [
+      ...specs
+        .filter((name) => !parts.includes(name))
+        .map((name) => `${folder}/${name}/${name}.${end}: missing, specs/${name}.md has no part`),
+      ...parts
+        .filter((name) => !specs.includes(name))
+        .map((name) => `specs/${name}.md: missing, ${folder}/${name}/ has no spec`),
+    ];
+  });
+}
+
 const isSpec = (name) => name.endsWith('.md') && !name.includes('/') && !NOT_SPECS.has(name);
 
 const specFiles = (root) =>
@@ -150,7 +171,7 @@ function checkFiles(root, files, all) {
   if (!all) return problems;
   const vocab = readText(root, 'docs/standard/vocabulary.csv');
   if (vocab === null) return [...problems, 'docs/standard/vocabulary.csv: missing'];
-  return [...problems, ...checkCoverage(vocab, readme, files)];
+  return [...problems, ...checkCoverage(vocab, readme, files), ...checkLibraries(root, files)];
 }
 
 export function run(root, args) {

@@ -37,7 +37,7 @@ Bottom line: a contributor adds a changeset with each package change and runs th
 | `node scripts/release-dry-run.mjs --skip-checks` | The same, without `make check-all`. Use it for a fast look at the versions and the contents |
 | `node scripts/release-dry-run.mjs --keep` | Keeps the temp copy and prints its path |
 | `node scripts/release-check.mjs` | Checks the `repository` field of each package. `--environment npm` checks that the environment has a required reviewer |
-| `make pkg fixture` | Packs each package, installs the tarballs in the fixture Astro app outside the workspace, and builds it |
+| `make pkg fixture` | Packs each package, installs the tarballs in the fixture app of each library outside the workspace, and builds it. `LIBRARY=svelte` runs 1 app only |
 
 The dry run changes no file of the checkout. A test proves that it calls no publish command and no tag push: `node --test scripts/release-dry-run.test.mjs`.
 
@@ -94,6 +94,15 @@ Version 0.0.0 only makes the name of each package on npm. The workflow then publ
 Do not leave out `--no-provenance`. npm makes provenance only in a workflow, and each package asks for it in `publishConfig`.
 
 Do not use `npm publish` for this step. It keeps the range `workspace:*` in the dependencies, and then no user can install the package.
+
+### Add a package after the first release
+
+The release skips a package with `"private": true`. `@odere-pro/svelte` is private until its library is complete. The owner does these steps 1 time for such a package:
+
+1. Remove `"private": true` from its `package.json`, and merge the change.
+2. Run `make pkg pack`, `make pkg size` and `make pkg fixture LIBRARY=svelte`.
+3. Make the name of the package on npm with version 0.0.0. Follow the section before this one, for this package only.
+4. Add the trusted publisher to the package on npmjs.com, with the values of the table above.
 
 ## Steps for each release
 

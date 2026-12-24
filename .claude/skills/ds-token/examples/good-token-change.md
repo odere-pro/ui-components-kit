@@ -18,6 +18,7 @@ Changeset: .changeset/deeper-seal.md
 | `make check` | 0 |
 | contrast test | 0 |
 | `pnpm --filter @odere-pro/astro run test` | 0 |
+| `pnpm --filter @odere-pro/svelte run test` | 0 |
 ````
 
 Why it is good:

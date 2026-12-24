@@ -58,19 +58,23 @@ test('F-6b the size budget covers each package and reads SIZE_BUDGET_BYTES', asy
   assert.ok(entries.every((entry) => entry.limit === '123 B'));
 });
 
-test('M-13 the size budget bundles each entry and measures the styles, the fonts and the Astro files', async () => {
+test('M-13 the size budget bundles each entry and measures the styles, the fonts and the files of each library', async () => {
   const entries = await budgets('default');
   const paths = entries.map((entry) => entry.path);
-  for (const name of packages)
+  for (const name of packages) {
+    const main = JSON.parse(read(`packages/${name}/package.json`)).exports['.'].default;
+    const path = `packages/${name}/${main.replace('./', '')}`;
     assert.ok(
-      entries.some((entry) => entry.path === `packages/${name}/dist/index.js` && entry.import),
+      entries.some((entry) => entry.path === path && entry.import),
       name,
     );
+  }
   for (const path of [
     'packages/css/styles/{components,shared}/*.css',
     'packages/css/fonts/**/*.woff2',
     'packages/tokens/dist/tokens.css',
     'packages/astro/src/{components/*,form,list}/*.astro',
+    'packages/svelte/dist/src/{components/*,form,list}/*.svelte',
   ])
     assert.ok(paths.includes(path), path);
   assert.ok(entries.every((entry) => /^[1-9]\d* B$/.test(entry.limit)));

@@ -1,5 +1,5 @@
 ---
-description: "How to test an Astro component of the library: which layer finds which fault, how to write the test, and how to prove that the test can fail."
+description: "How to test a component of the Astro or the Svelte library: which layer finds which fault, how to write the test, and how to prove that the test can fail."
 tags: [guide, testing, storybook, components]
 timestamp: 2026-12-22T13:30:00Z
 ---
@@ -7,6 +7,15 @@ timestamp: 2026-12-22T13:30:00Z
 # Test a component
 
 Bottom line: put each test in the cheapest layer that can see the fault. Then put the fault in, see the test fail, and take the fault out. A test that you never saw fail proves nothing. The skill `ds-test` follows this guide.
+
+## The 2 libraries
+
+The Astro and the Svelte library share no code, so each has its own stories, tests and images ([record 0028](../adr/0028-separate-libraries-equal-output.md)). In this guide, `<library>` is `astro` or `svelte`.
+
+- A new or changed story goes in both libraries, with the same path, names and checks.
+- `pnpm --filter @odere-pro/parity run test` compares the stories and their HTML. It fails until both libraries have the change.
+- `make test visual-parity` compares the baseline images of the 2 libraries.
+- `LIBRARY=<library>` runs a command for 1 library only, for example `make test measure LIBRARY=svelte`.
 
 ## The layers
 
@@ -17,11 +26,11 @@ The layers go from the cheapest to the most expensive. [Record 0020](../adr/0020
 | core | `packages/core/src/**/*.test.ts` | Events, keys, focus moves, listeners that stay, numbers | Styles and the real page |
 | tokens | `packages/tokens/src/*.test.ts` | Each value and the contrast of each pair | How a component uses the value |
 | css | `packages/css/src/*.test.ts` | The text of a shared rule and a print rule | The result of the rule on the screen |
-| render | `packages/astro/src/components/<Name>/<Name>.test.ts` | The HTML of a component: roles, names, ids, states, text | Size, colour, focus |
+| render | `packages/<library>/src/components/<Name>/<Name>.test.ts` | The HTML of a component: roles, names, ids, states, text | Size, colour, focus |
 | story | `<Name>.stories.ts` with a `play` test | The computed style, the layout, the focus and axe, in light and dark | A real pointer, the script of the component, 2 components on a page |
-| measure | `packages/astro/measure/` | In each story of the static Storybook: cut text, low contrast, a page that scrolls sideways, a hidden text in forced colours, a state that stays from the story before | If the look is the correct one |
-| page | `fixtures/astro-app/test/` | The packed components on a built page: scripts, a real pointer, a finger, page changes, print, forced colours | Small shifts of the look |
-| image | `packages/astro/visual/baselines/` | Each change of the look of a story | A fault that is in the baseline too |
+| measure | `packages/<library>/measure/` | In each story of the static Storybook: cut text, low contrast, a page that scrolls sideways, a hidden text in forced colours, a state that stays from the story before | If the look is the correct one |
+| page | `fixtures/astro-app/test/`, and `fixtures/sveltekit-app/test/` for the Svelte library | The packed components on a built page: scripts, a real pointer, a finger, page changes, print, forced colours | Small shifts of the look |
+| image | `packages/<library>/visual/baselines/` | Each change of the look of a story | A fault that is in the baseline too |
 
 ## Which layer for which fault
 
@@ -41,6 +50,8 @@ The layers go from the cheapest to the most expensive. [Record 0020](../adr/0020
 | A text that forced colours hide, or a long word that leaves its box | measure, in `settings.test.ts` |
 | A story that looks different after another story | measure, in `walk.test.ts` |
 | The look as a whole | image |
+| A difference between the 2 libraries | none: `e2e/parity` compares each story |
+| Hydration, an id that differs between the server and the browser, or a prop that changes after the first draw | page of the Svelte library. An Astro component draws 1 time |
 
 ## Steps
 
@@ -51,7 +62,7 @@ The layers go from the cheapest to the most expensive. [Record 0020](../adr/0020
 5. Run only this layer, with the commands below. The test must pass.
 6. Put the fault in the source. Run the test again. It must fail, and its message must name the fault.
 7. Take the fault out with your editor. Run `git diff` to make sure that the source is the same as before.
-8. If no test found this fault before, add it to `scripts/faults-data.mjs`. Then run `make test faults FAULTS=<id>`.
+8. If no test found this fault before, add it to `scripts/faults-data.mjs`, or to `scripts/faults-svelte.mjs` for a Svelte file. Then run `make test faults FAULTS=<id>`.
 9. If the look of a story changed, run `make test visual-update` and look at each changed image.
 10. Run `make check`.
 
@@ -71,11 +82,11 @@ The layers go from the cheapest to the most expensive. [Record 0020](../adr/0020
 | Layer | Command |
 |---|---|
 | core, tokens, css | `pnpm --filter @odere-pro/<package> exec vitest run <part of the file name>` |
-| render | `pnpm --filter @odere-pro/astro exec vitest run --project unit <Name>` |
-| story | `A11Y_MODE=light pnpm --filter @odere-pro/astro exec vitest run --project stories-light components/<Name>/` |
-| measure | `make test measure` |
-| page | `make pkg fixture`, and `make pkg fixture-webkit` for the engine of Safari |
-| image | `make test visual`. It needs Docker |
+| render | `pnpm --filter @odere-pro/<library> exec vitest run --project unit <Name>` |
+| story | `A11Y_MODE=light pnpm --filter @odere-pro/<library> exec vitest run --project stories-light components/<Name>/` |
+| measure | `make test measure LIBRARY=<library>` |
+| page | `make pkg fixture LIBRARY=<library>`, and `make pkg fixture-webkit LIBRARY=<library>` for the engine of Safari |
+| image | `make test visual LIBRARY=<library>`. It needs Docker |
 | known faults | `make test faults`, or `make test faults FAULTS=<id or layer>` |
 
 ## If a test fails

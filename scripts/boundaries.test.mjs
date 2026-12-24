@@ -52,6 +52,18 @@ test('F-15 core may not import from a library', async () => {
   assert.ok(messages.length >= 1);
 });
 
+for (const [from, to] of [
+  ['svelte', 'astro'],
+  ['astro', 'svelte'],
+])
+  test(`F-15 the ${from} library may not import from the ${to} library`, async () => {
+    const messages = await lint(
+      `packages/${from}/src/virtual.ts`,
+      `import { x } from '../../${to}/src/index.ts';\nexport const y = x;\n`,
+    );
+    assert.ok(messages.length >= 1);
+  });
+
 test('F-15 the rule holds when lint runs inside a package folder', async () => {
   const { ESLint } = await import('eslint');
   const eslint = new ESLint({ cwd: `${ROOT}packages/tokens` });

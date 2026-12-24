@@ -30,9 +30,9 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | all checks, each package | `make check-all`: script tests, `docs all`, `redline all`, `test lint`, then lint, typecheck and test of each package |
 | cache proof | `make test speed`: runs turbo twice and fails on a cache miss in the second run |
 | story measures | `make test measure`: opens each story of the static Storybook in Chromium. It fails on cut text, a page that scrolls sideways, low contrast, a missing font, a console error, or a story that depends on the story before it. `packages/astro/measure/AGENTS.md` lists each measure |
-| visual regression | `make test visual`: compares each Astro story with its baseline in a Linux container (needs Docker). `make test visual-update` writes the baselines, `make test visual-changed` lists the changed ones. |
+| visual regression | `make test visual`: compares each story of the Astro and the Svelte library with its own baseline in a Linux container (needs Docker). `make test visual-update` writes the baselines, `make test visual-changed` lists the changed ones, and `make test visual-parity` compares the images of the 2 libraries. |
 | package checks | `make pkg pack`: `publint` and `attw` on the packed form of each package |
-| size budget | `make pkg size` (part of `make check-all`): `size-limit` on the bundled code, the styles, the fonts and the Astro files. `.size-limit.js` holds the budgets. `SIZE_BUDGET_BYTES` sets 1 budget for all |
+| size budget | `make pkg size` (part of `make check-all`): `size-limit` on the bundled code, the styles, the fonts and the component files of each library. `.size-limit.js` holds the budgets. `SIZE_BUDGET_BYTES` sets 1 budget for all |
 | known faults | `make test faults`: puts each known fault in a temp copy and fails when no test finds it. `docs/guides/test-a-component.md` tells which test goes where |
 | workflow lint | `make dev ci-lint`: actionlint on `.github/workflows/` |
 | fixture app | `make pkg fixture`: packs each package, installs the tarballs in `fixtures/astro-app` outside the workspace, builds it and tests it in Chromium (part of `make check-all`). `make pkg fixture-webkit` tests it in WebKit, and CI uses both. `make pkg fixture-changed` runs it only when a package changed (part of `make check`) |
@@ -75,10 +75,11 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | `stylelint.config.mjs` | Stylelint with the standard config |
 | `.prettierrc.json`, `.prettierignore` | The Prettier settings, and the files that Prettier does not check. `packages/astro/AGENTS.md` tells why `astroCompressHTML` is `none` |
 | `.size-limit.js` | The size budget of each package |
-| `fixtures/astro-app/` | The Astro app that installs the packed tarballs. Its `AGENTS.md` tells how the check works |
+| `fixtures/astro-app/`, `fixtures/sveltekit-app/` | The apps that install the packed tarballs. The `AGENTS.md` of each tells how the check works |
+| `e2e/parity/` | The private package that compares what the Astro and the Svelte library draw. No library imports it |
 | `.changeset/` | The Changesets config and the pending changesets |
 | `.github/workflows/` | `ci.yml` (each command of `make check`, `make test measure`, the package checks and the visual regression on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all`, `make test visual`), `release.yml` (the manual release, with a dry run by default) |
-| `packages/` | The packages `tokens`, `css`, `core`, `icons`, `markdown` and `astro`. Each has its own `AGENTS.md` |
+| `packages/` | The packages `tokens`, `css`, `core`, `icons`, `markdown`, `astro` and `svelte`. Each has its own `AGENTS.md` |
 | `test-kit/` | The private package with the story checks that each library shares. It is never published |
 | `docs/design/` | The design system: one home for each design rule, in the 11 sections of the guide in Storybook. Its `AGENTS.md` tells how to read and change a rule |
 | `docs/references/` | The research record: verdicts of the owner, sources, rejected options and `licences.md`. Its `AGENTS.md` tells how to run a review board |

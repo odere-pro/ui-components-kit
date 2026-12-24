@@ -16,7 +16,7 @@ jobs:
   check-all:
     name: All checks
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
@@ -47,9 +47,13 @@ jobs:
       - run: make test faults
 
   visual:
-    name: Visual
+    name: Visual (${{ matrix.library }})
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        library: [astro, svelte]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
@@ -58,12 +62,15 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: make dev install
-      - run: make test visual
-      - run: make test faults FAULTS=image
+      - run: make test visual LIBRARY=${{ matrix.library }}
+      - if: matrix.library == 'astro'
+        run: make test faults FAULTS=image
+      - if: matrix.library == 'svelte'
+        run: make test visual-parity
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: visual-differences
+          name: visual-differences-${{ matrix.library }}
           path: packages/*/visual/out
           if-no-files-found: ignore
           retention-days: 7

@@ -27,7 +27,7 @@ Run each command from the repo root. Node 26 and pnpm (the version in `packageMa
 | `make pkg size` | The size budget of each package |
 | `make dev ci-lint` | Lints the workflow files |
 | `make test affected` | Lint, typecheck and test of the affected packages only. `make check` runs it |
-| `make dev storybook` | Starts the Astro Storybook |
+| `make dev storybook` | Starts the Storybook of each library: Astro on port 6006, Svelte on port 6007. `LIBRARY=svelte` starts 1 |
 
 The skill `ds-verify` maps a change to the checks to run.
 

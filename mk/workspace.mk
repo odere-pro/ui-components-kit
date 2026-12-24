@@ -1,7 +1,19 @@
-.PHONY: dev.install test.affected test.lint check-all test.speed test.faults test.measure test.visual test.visual-update test.visual-changed pkg.pack pkg.size dev.ci-lint
+.PHONY: dev.install test.affected test.lint check-all test.speed test.faults test.measure test.visual test.visual-update test.visual-changed test.visual-parity pkg.pack pkg.size dev.ci-lint
 
 TASKS ?= lint typecheck test
-PARAMS_test.affected := TASKS SHARD
+LIBRARIES := astro svelte
+LIBRARY ?=
+ifneq ($(filter-out $(LIBRARIES) none,$(LIBRARY)),)
+$(error LIBRARY is $(LIBRARY), but it can be $(LIBRARIES) or none)
+endif
+EACH_LIBRARY = $(LIBRARIES:%=--filter=@odere-pro/%)
+NO_LIBRARY = $(LIBRARIES:%=--filter='!@odere-pro/%')
+ONE_LIBRARY = $(if $(LIBRARY),$(if $(filter none,$(LIBRARY)),$(NO_LIBRARY),--filter=@odere-pro/$(LIBRARY)))
+SHARD_FILTER = $(if $(LIBRARY),$(ONE_LIBRARY),$(EACH_LIBRARY))
+PARAMS_test.affected := TASKS LIBRARY SHARD
+PARAMS_test.measure := LIBRARY
+PARAMS_test.visual := LIBRARY
+PARAMS_test.visual-update := LIBRARY
 PARAMS_pkg.size := SIZE_BUDGET_BYTES
 PARAMS_test.faults := FAULTS
 
@@ -9,8 +21,8 @@ dev.install: ## Install the workspace from the lock file
 	pnpm install --frozen-lockfile
 
 test.affected: ## Run lint, typecheck and test of the affected packages only
-	pnpm exec turbo run $(TASKS) --affected$(if $(SHARD), --filter=@odere-pro/astro -- --shard=$(SHARD))
-	$(if $(filter 1/%,$(SHARD)),pnpm exec turbo run $(TASKS) --affected --filter='!@odere-pro/astro')
+	pnpm exec turbo run $(strip $(TASKS) --affected $(if $(SHARD),$(SHARD_FILTER) -- --shard=$(SHARD),$(ONE_LIBRARY)))
+	$(if $(LIBRARY),,$(if $(filter 1/%,$(SHARD)),pnpm exec turbo run $(TASKS) --affected $(NO_LIBRARY)))
 
 test.lint: ## Run ESLint, Stylelint and Prettier on the repo
 	pnpm run lint
@@ -27,16 +39,19 @@ test.faults: ## Put each known fault in a temp copy and check that a test catche
 	FAULTS="$(FAULTS)" node scripts/faults.mjs
 
 test.measure: ## Measure each story of the static Storybook in Chromium
-	pnpm exec turbo run measure
+	pnpm exec turbo run $(strip measure $(ONE_LIBRARY))
 
 test.visual: ## Compare each story with its baseline image in a Linux container (needs Docker)
-	pnpm exec turbo run visual
+	pnpm exec turbo run $(strip visual $(ONE_LIBRARY))
 
 test.visual-update: ## Write the baseline images again in the same Linux container (needs Docker)
-	pnpm --recursive --workspace-concurrency=1 run visual:update
+	pnpm $(strip --recursive --workspace-concurrency=1 $(ONE_LIBRARY)) run visual:update
 
 test.visual-changed: ## List each baseline image that changed since the merge base, before and after
 	node scripts/changed-images.mjs
+
+test.visual-parity: ## Compare the baseline images of the Astro and the Svelte library
+	pnpm --filter=@odere-pro/parity exec node src/images/run.ts
 
 pkg.pack: ## Run publint and attw on the packed form of each package
 	pnpm exec turbo run pack-check

@@ -15,11 +15,12 @@ Spec: specs/badge.md
 | css | packages/css/src/badge.css |
 | core | packages/core/src/badge.ts |
 | astro | packages/astro/src/components/Badge/Badge.astro |
+| svelte | packages/svelte/src/components/Badge/Badge.svelte |
 
 Stories: 4, 1 for each fixture and each variant
 Tests: render finds a wrong role, story finds a low contrast, both seen to fail
 Pattern page: in no pattern
-Checks: `pnpm --filter @odere-pro/astro run test` 0, `make check` 0
+Checks: `pnpm --filter @odere-pro/astro run test` 0, `pnpm --filter @odere-pro/svelte run test` 0, `pnpm --filter @odere-pro/parity run test` 0, `make check` 0
 Reviews: ds-a11y-reviewer pass, ds-design-reviewer pass
 Open: none
 ````

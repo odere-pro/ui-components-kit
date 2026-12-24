@@ -134,6 +134,26 @@ test('S3-5 check 3 fails when a term has no spec and its row is not cut', () => 
   assert.match(problems, /the index row Frame has no spec file/);
 });
 
+test('each library that exists has a part for each spec, and a spec for each part', () => {
+  const vocabRow = index([
+    '| [Badge](Badge.md) | component | 1 | open |',
+    '| Frame | layout | 3 | cut |',
+  ]);
+  const problems = (parts) =>
+    run(repo(badge, vocabRow, Object.fromEntries(parts.map((path) => [path, 'x']))), ['--all'])
+      .problems;
+  const astro = 'packages/astro/src/components/Badge/Badge.astro';
+  const svelte = 'packages/svelte/src/components/Badge/Badge.svelte';
+  assert.deepEqual(problems([astro]), []);
+  assert.deepEqual(problems([astro, svelte]), []);
+  assert.deepEqual(problems([astro, 'packages/svelte/src/components/Badge/Badge.stories.ts']), [
+    `${svelte}: missing, specs/Badge.md has no part`,
+  ]);
+  assert.deepEqual(problems([astro, svelte, svelte.replaceAll('Badge', 'Chip')]), [
+    'specs/Chip.md: missing, packages/svelte/src/components/Chip/ has no spec',
+  ]);
+});
+
 test('S3-5 check 5 passes with 1 text row for each of DS-1 to DS-7', () => {
   assert.deepEqual(run(repo(badge), ['specs/Badge.md']).problems, []);
 });
