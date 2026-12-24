@@ -64,7 +64,9 @@ const compare = async ([before, after, ground, colour]) => {
   const under = [];
   let count = 0;
   let [left, top, right, bottom] = [Infinity, Infinity, 0, 0];
+  const [oldPixels, nowPixels] = [old, now].map(({ data }) => new Uint32Array(data.buffer));
   for (let at = 0; at < now.data.length; at += 4) {
+    if (oldPixels[at / 4] === nowPixels[at / 4]) continue;
     const far = (data) => Math.hypot(...colour.map((value, i) => data[at + i] - value));
     if (far(old.data) < 24 || far(now.data) > far(old.data) * 0.4) continue;
     const [x, y] = [(at / 4) % now.width, Math.floor(at / 4 / now.width)];

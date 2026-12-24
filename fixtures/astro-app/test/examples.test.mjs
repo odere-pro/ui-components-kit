@@ -2,7 +2,7 @@ import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { openBrowser, openPage } from './site.mjs';
+import { openBrowser, openPage, pagesAtOnce } from './site.mjs';
 
 const WIDE = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
@@ -44,7 +44,7 @@ const faultsOf = (page) =>
 
 const CLEAN = { twice: [], missing: [], sideways: false };
 
-describe('the examples that the facts show', () => {
+describe('the examples that the facts show', { concurrency: pagesAtOnce }, () => {
   test('there is a page for each example and each pattern', () => {
     assert.ok(examples.length > 40);
     assert.deepEqual(patterns, [
