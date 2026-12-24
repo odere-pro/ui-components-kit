@@ -1,0 +1,121 @@
+.rules-part > h3,
+.rules-tries > div > h3,
+.rules-grid > div > h3 {
+  margin: 0;
+  font-size: var(--ui-type-h3-size);
+  font-weight: var(--ui-type-h3-weight);
+  line-height: var(--ui-type-h3-line-height);
+  letter-spacing: var(--ui-type-h3-letter-spacing);
+}
+
+.rules-part > p {
+  max-inline-size: var(--ui-width-measure);
+  margin: var(--ui-space-5) 0;
+}
+
+.rules-part + .rules-part {
+  margin-block-start: var(--ui-space-6);
+}
+
+.rules-flat .ui-card,
+.rules-flat .ui-card > :is(header, [data-part='actions']) {
+  gap: var(--ui-space-5);
+}
+
+.rules-boxed .ui-card {
+  border: var(--ui-border-width) solid var(--ui-color-subtle);
+}
+
+.rules-pill .ui-button {
+  border-radius: var(--ui-height-control);
+  corner-shape: round;
+}
+
+.rules-part[data-layout] [data-kit-part] {
+  display: grid;
+  gap: var(--ui-space-5);
+}
+
+.rules-part[data-layout='row'] [data-kit-part] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-3);
+  align-items: center;
+}
+
+.rules-part[data-layout='stack'] [data-kit-part]:has(> :is(.ui-field, .ui-select)) {
+  gap: var(--ui-space-4);
+  max-inline-size: calc(2 * var(--ui-space-9));
+}
+
+.rules-part [data-kit-part] > .ui-menu {
+  flex-direction: column;
+  gap: var(--ui-space-3);
+  align-items: flex-start;
+}
+
+.rules-part [data-kit-part] > .ui-menu > [role='menu']:not(:popover-open) {
+  position: static;
+  display: block;
+}
+
+.rules-grid,
+.rules-tries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(2 * var(--ui-space-9))), 1fr));
+  gap: var(--ui-space-6) var(--ui-space-5);
+}
+
+.rules-tries > div > p,
+.rules-grid > div > p {
+  margin: 0;
+}
+
+.rules-tries > div {
+  display: grid;
+  gap: var(--ui-space-3);
+  align-content: start;
+  justify-items: start;
+}
+
+.rules-grid > div {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  gap: var(--ui-space-3);
+  min-inline-size: 0;
+}
+
+.rules-grid > div > div:first-child {
+  display: grid;
+  align-content: center;
+  min-inline-size: 0;
+  min-block-size: var(--ui-space-8);
+  margin-block-end: var(--ui-space-3);
+}
+
+.rules-grid > div > div:first-child > :is(.ui-badge, .ui-button, .ui-checkbox, .ui-link) {
+  justify-self: start;
+}
+
+.rules-window {
+  padding: var(--ui-space-5) var(--ui-space-6);
+  border-radius: var(--ui-radius-dialog);
+  corner-shape: squircle;
+  background: var(--ui-color-surface);
+  box-shadow: var(--ui-shadow-dialog);
+}
+
+.rules-wide {
+  inline-size: 100%;
+}
+
+.rules-false-rows tbody > tr:hover > * {
+  background: var(--ui-color-fill-quiet);
+}
+
+@container kit-body (width >= 880px) {
+  .rules-grid:not([data-corners]) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

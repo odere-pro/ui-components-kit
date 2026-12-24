@@ -1,0 +1,67 @@
+.kit-rule > h3 {
+  margin: 0;
+  font-size: var(--ui-type-h3-size);
+  font-weight: var(--ui-type-h3-weight);
+  line-height: var(--ui-type-h3-line-height);
+  letter-spacing: var(--ui-type-h3-letter-spacing);
+}
+
+.kit-rule > p {
+  max-inline-size: var(--ui-width-measure);
+  margin: var(--ui-space-5) 0;
+}
+
+.kit-rule + .kit-rule {
+  margin-block-start: var(--ui-space-6);
+}
+
+.kit-rule-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(2 * var(--ui-space-9))), 1fr));
+  gap: var(--ui-space-5);
+}
+
+.kit-rule-examples > figure {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  gap: var(--ui-space-4);
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.kit-rule-examples > figure > div {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-inline-size: 0;
+  min-block-size: var(--ui-space-9);
+  padding: var(--ui-space-5);
+  border: var(--ui-border-width) solid var(--ui-color-line);
+  border-radius: var(--ui-radius-large);
+  corner-shape: squircle;
+}
+
+.kit-rule-examples > figure > div > * {
+  max-inline-size: 100%;
+}
+
+.kit-rule-examples > figure > figcaption {
+  display: flex;
+  flex-direction: column;
+}
+
+.kit-rule-examples > figure > figcaption > strong {
+  display: flex;
+  gap: var(--ui-space-3);
+  align-items: center;
+  font-weight: var(--ui-type-h4-weight);
+}
+
+.kit-rule-examples > [data-kind='use'] > figcaption svg {
+  color: var(--ui-color-agent-done);
+}
+
+.kit-rule-examples > [data-kind='avoid'] > figcaption svg {
+  color: var(--ui-color-agent-error);
+}

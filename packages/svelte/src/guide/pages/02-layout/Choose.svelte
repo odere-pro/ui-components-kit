@@ -1,0 +1,72 @@
+<script lang="ts">
+  import './layout.css';
+  import Markdown from '../../../components/Markdown/Markdown.svelte';
+  import Part from '../../../components/Part/Part.svelte';
+  import Section from '../../../components/Section/Section.svelte';
+  import LiveScreen from './LiveScreen.svelte';
+  import { appCode, documentCode, partCode, texts } from './code.ts';
+
+  const DESKTOP = 1280;
+</script>
+
+<div class="layout-pair">
+  <div>
+    <h3 class="layout-title">Frame: people work here</h3>
+    <p>
+      Use it for a list of runs, a dashboard, a chat with an agent. The large title sits on the mesh
+      in the slot <code>header</code>.
+    </p>
+    <LiveScreen
+      story="guide-02-layout-screens--app-screen"
+      label="A Frame with an AppNav and a PageTitle"
+      width={DESKTOP}
+    />
+  </div>
+  <div>
+    <h3 class="layout-title">DocLayout: people read here</h3>
+    <p>
+      Use it for a guide, a report or a settings page. It is a Frame with an article in it, and its
+      title is smaller and has no mesh.
+    </p>
+    <LiveScreen
+      story="guide-02-layout-screens--document-screen"
+      label="A DocLayout with an AppNav, a Toc and a Part"
+      width={DESKTOP}
+    />
+  </div>
+</div>
+<div class="layout-code">
+  <h3 class="layout-title">The code of a Frame</h3>
+  <Markdown text={appCode} {texts} idPrefix="app-code-" />
+</div>
+<div class="layout-code">
+  <h3 class="layout-title">The code of a DocLayout</h3>
+  <p>The Toc needs the <code>id</code> of each Section, so that a click goes there.</p>
+  <Markdown text={documentCode} {texts} idPrefix="document-code-" />
+</div>
+<h3 class="layout-title">Part and Section: divide a long text</h3>
+<p>
+  A Section is a heading with its text. Take it for each topic. A Part is a chapter: it has a
+  number, a title, a lead and Sections in it. Take it when the text has 2 or more chapters, because
+  a PartNav can then show the reader the chapter that they are in. Inside a DocLayout, a Part has <code>
+    level={'{2}'}
+  </code>
+  and its Sections have <code>level={'{3}'}</code>.
+</p>
+<div class="layout-pair">
+  <div class="layout-specimen">
+    <Part
+      id="example-part"
+      number="1"
+      kicker="Part 1"
+      title="Start a run"
+      lead="Write 1 task, then watch the agent."
+      level={2}
+    >
+      <Section id="example-section" title="Write the task" level={3}>
+        <p>Say what must be true at the end.</p>
+      </Section>
+    </Part>
+  </div>
+  <div><Markdown text={partCode} {texts} idPrefix="part-code-" /></div>
+</div>
