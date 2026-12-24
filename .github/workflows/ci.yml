@@ -35,7 +35,7 @@ jobs:
       - run: make test gates
 
   packages:
-    name: Packages (${{ matrix.task }}${{ matrix.task == 'measure' && format(' {0}', matrix.part) || '' }})
+    name: Packages (${{ matrix.task }}${{ matrix.browser && format(' {0}', matrix.browser) || '' }}${{ matrix.task == 'measure' && format(' {0}', matrix.part) || '' }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -44,6 +44,12 @@ jobs:
         task: [lint, typecheck, test, pack-check, measure]
         part: [1]
         include:
+          - task: pack-check
+            part: 1
+            browser: chromium
+          - task: pack-check
+            part: 2
+            browser: webkit
           - task: measure
             part: 2
           - task: measure
@@ -66,7 +72,7 @@ jobs:
           key: turbo-${{ matrix.task }}${{ matrix.part }}-${{ runner.os }}-${{ github.sha }}
           restore-keys: turbo-${{ matrix.task }}${{ matrix.part }}-${{ runner.os }}-
       - if: matrix.task == 'test' || matrix.task == 'measure'
-        run: pnpm --filter @odere-pro/astro exec playwright install --with-deps chromium
+        run: pnpm --filter @odere-pro/astro exec playwright install --only-shell chromium
       - run: make test affected TASKS=${{ matrix.task }}
         env:
           SHARD: ${{ matrix.task == 'measure' && format('{0}/4', matrix.part) || '' }}
@@ -75,7 +81,7 @@ jobs:
       - if: matrix.task == 'pack-check'
         run: make pkg fixture-changed
         env:
-          FIXTURE_BROWSERS: chromium,webkit
+          FIXTURE_BROWSERS: ${{ matrix.browser }}
 
   visual:
     name: Visual
