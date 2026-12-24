@@ -1,5 +1,5 @@
 ---
-description: "A row of chips that shows only the rows of a DataTable with 1 value, and tells how many rows show."
+description: "A row of chips that shows only the rows of a table with 1 value, and tells how many rows show."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -10,6 +10,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - The user reads the rows of 1 value at a time, such as the orders with the result "Fail".
 - The table is a DataTable with many rows. Put the FilterBar directly above it.
+- The table is a Table with a Button, a Link or a Menu in each row.
 
 ## Use something else when
 
@@ -19,8 +20,9 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Needs
 
-- A DataTable on the same page. The prop `table` is the `id` of that DataTable.
-- The prop `filterColumns` on the DataTable. It names the columns that the chips read.
+- A DataTable or a Table on the same page. The prop `table` is the `id` of that table.
+- For a DataTable: its prop `filterColumns`. It names the columns that the chips read.
+- For a Table: the slot `rowsContent`, with `data-values` on each `tr` of the `tbody`, such as `<tr data-values="waiting">`. A row with 2 filter values has a space between them.
 
 ## Accessibility
 
@@ -31,6 +33,7 @@ timestamp: 2026-12-23T12:30:00Z
 ## Mistakes
 
 - A `table` that no element has as its `id`. The FilterBar stays hidden, and no error shows.
+- A Table with no `data-values` on its rows. The FilterBar stays hidden, because no chip can find a row.
 - A first chip whose `value` is not empty. The build stops, because no chip shows all rows.
 - A `count` without `{caption}`, or a chip `value` with a space. The build stops.
-- A chip `value` that does not match the cell text exactly. "pass" does not match "Pass", so the chip shows no row.
+- A chip `value` that does not match the cell text or the `data-values` exactly. "pass" does not match "Pass", so the chip shows no row.

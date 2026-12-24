@@ -87,6 +87,18 @@ describe('the pattern app screen', () => {
     }));
 });
 
+describe('the pattern filter a table', () => {
+  test('a chip filters the Table with a button in each row, and not the other table', () =>
+    visit('/pattern-example/filter-a-table/', WIDE, async (page) => {
+      const rows = page.locator('#orders-table tbody tr:visible');
+      assert.equal(await rows.count(), 3);
+      await page.getByRole('button', { name: 'Waiting', exact: true }).click();
+      assert.deepEqual(await rows.locator('button').allInnerTexts(), ['Open 1042', 'Open 1040']);
+      await page.getByText('2 of 3 rows in Orders of today').waitFor();
+      assert.equal(await page.locator('#checks-table tbody tr:visible').count(), 3);
+    }));
+});
+
 describe('the pattern chat with an agent', () => {
   test('a message shows, the agent answers and the composer rests', () =>
     visit('/pattern-example/agent-chat/', WIDE, async (page) => {

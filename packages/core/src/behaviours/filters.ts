@@ -55,6 +55,9 @@ export function bindFilterBar(root: HTMLElement): () => void {
     const table = id === '' ? null : root.ownerDocument.getElementById(id);
     if (!table) return undefined;
     const rows = (): HTMLElement[] => [...table.querySelectorAll<HTMLElement>('tbody tr')];
+    const first = rows();
+    if (first.length > 0 && first.every(({ dataset }) => dataset.values === undefined))
+      return undefined;
     const caption = (): string =>
       table.querySelector(':scope > caption')?.textContent?.trim() ||
       table.getAttribute('aria-label')?.trim() ||
