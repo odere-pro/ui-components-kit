@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { NARROW_TAG, NONE_TAG, ONE_MODE_TAG, PRINT_TAG, shotsOf } from './shots.ts';
+import { NARROW_TAG, NONE_TAG, ONE_MODE_TAG, PRINT_TAG, modeOfShot, shotsOf } from './shots.ts';
 
 const paths = (storyId: string, mode: 'light' | 'dark', tags: string[] = []) =>
   shotsOf(storyId, mode, tags).map(({ path }) => path);
 
 describe('the screenshots of a story', () => {
+  it.for(['light', 'dark'] as const)('VR-12 knows the mode of each image, %s', (mode) => {
+    const all = paths('components-button--default', mode, [NARROW_TAG, PRINT_TAG]);
+    expect([...new Set(all.map(modeOfShot))]).toEqual([mode]);
+  });
+
   it('VR-1 takes each story in its mode', () => {
     expect(paths('components-button--seal', 'light')).toEqual(['light/components-button__seal']);
     expect(paths('components-button--seal', 'dark')).toEqual(['dark/components-button__seal']);

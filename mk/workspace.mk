@@ -9,7 +9,8 @@ dev.install: ## Install the workspace from the lock file
 	pnpm install --frozen-lockfile
 
 test.affected: ## Run lint, typecheck and test of the affected packages only
-	pnpm exec turbo run $(TASKS) --affected$(if $(SHARD), -- --shard=$(SHARD))
+	pnpm exec turbo run $(TASKS) --affected$(if $(SHARD), --filter=@odere-pro/astro -- --shard=$(SHARD))
+	$(if $(filter 1/%,$(SHARD)),pnpm exec turbo run $(TASKS) --affected --filter='!@odere-pro/astro')
 
 test.lint: ## Run ESLint, Stylelint and Prettier on the repo
 	pnpm run lint

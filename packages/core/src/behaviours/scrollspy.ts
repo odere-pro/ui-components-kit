@@ -140,10 +140,13 @@ export function bindScrollspy(root: ParentNode, win: Window): () => void {
   win.addEventListener('resize', update);
   win.addEventListener('hashchange', onHashChange);
   win.addEventListener('focusout', onScroll);
+  const height = new ResizeObserver(onScroll);
+  height.observe(win.document.body);
   target.aim(win.location.href);
   update();
   return () => {
     win.cancelAnimationFrame(frame);
+    height.disconnect();
     win.removeEventListener('scroll', onScroll);
     win.removeEventListener('resize', update);
     win.removeEventListener('scrollend', onScrollEnd);

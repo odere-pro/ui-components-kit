@@ -10,12 +10,12 @@ timestamp: 2026-12-22T14:30:00Z
 
 ## Why
 
-A story test checks the values that its author thought of. An image test needs a correct baseline. This check needs neither: it looks for faults that are wrong in each component. It also reads the static Storybook, which is the one that people see on the published site. Record [0022](../../../docs/adr/0022-measure-each-story.md) gives the decision.
+A story test checks the values that its author thought of. An image test needs a correct baseline. This check needs neither: it looks for faults that are wrong in each component. It also reads the static Storybook, which is the one that people see on the published site. Record [0022](../../../docs/adr/0022-measure-each-story.md) gives the decision, and record [0027](../../../docs/adr/0027-run-the-measures-in-parts.md) tells why it runs in parts.
 
 ## How
 
 1. Run `make test measure`. It builds the static Storybook first.
-2. To run 1 of the 4 parts of CI, run `make test affected TASKS=measure SHARD=1/4`. CI runs the parts at the same time, because 1 job for all is too slow. Vitest gives each part whole files.
+2. To run 1 of the 4 parts of CI, run `make test affected TASKS=measure SHARD=1/4`. CI runs the parts at the same time, because 1 job for all is too slow. Each part gets a share of the stories.
 3. To run 1 file again, run `pnpm --filter @odere-pro/astro exec vitest run --config measure/vitest.config.ts stories`. The build must be new.
 4. To run 1 story, add `-t <story id>`.
 5. Read the finding: the width, the theme, the mode, the fault, the element and the text.
@@ -40,14 +40,24 @@ A story test checks the values that its author thought of. An image test needs a
 | The story shows nothing                                                    | `stories.test.ts` names the stories that are empty by design                                                               |
 | The axe check of the story fails                                           | None. Storybook writes this result to its channel only                                                                     |
 
+## Speed
+
+- `vitest.config.ts` makes some Vitest projects from 1 test file: 4 for `stories`, 4 for `settings` and 2 for `walk`. `ownPart` gives each project its share of the stories. Vitest shards whole files, and a project with a file counts as 1 of them. `LongestFirst` starts the longest project first and gives each project to the shard with the least work. `seconds` in `FILES` is a rough length, and it decides only the order and the shard.
+- `walk.test.ts` has 1 project for each direction. Do not cut a direction into parts: a story can change a story that comes much later.
+- A static Storybook puts the HTML of all stories in 1 file of about 19 MB, and each story loads and reads all of it. `site.ts` answers with the entry of the asked story only. The walk asks for all stories, and 1 test compares the 2 answers.
+- An `open` with `axe: false` does not run axe. Use it only where the test does not read `problems`.
+- The scripts of a story load after Storybook reports its end. `scriptsRan` imports the same addresses, so it waits until each script ran, also in a frame. Before, only the time of the axe check hid this.
+- Storybook waits 100 ms before the end of each story, and the processor does nothing in that time. Thus more pages than cores are faster here.
+
 ## Files
 
 | Path           | Role                                                                          |
 | -------------- | ----------------------------------------------------------------------------- |
 | `page/`        | The measures. They run in the page, with no import from the tests             |
 | `storybook.ts` | Starts the browser, opens a story, selects a story and waits until it is done |
-| `site.ts`      | Serves `storybook-static` and lists the ids of the stories                    |
+| `site.ts`      | Serves `storybook-static`, 1 story at a time, and lists the ids of the stories |
 | `looks.ts`     | The widths, the themes and the modes                                          |
+| `part.ts`      | The share of the stories that 1 project measures                              |
 
 ## Limits
 

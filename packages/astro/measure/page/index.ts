@@ -1,13 +1,21 @@
 import { contrastFindings, forcedColourFindings } from './colour.ts';
 import { elementsOf, isDrawn, storyRoot, textsOf, type Finding } from './dom.ts';
 import { partFindings } from './parts.ts';
-import { endMotion, framesAreDone, hearNoFrame, resultOf, sizesFollow } from './story.ts';
+import {
+  endMotion,
+  framesAreDone,
+  hearNoFrame,
+  resultOf,
+  scriptsRan,
+  sizesFollow,
+} from './story.ts';
 import { textFindings } from './text.ts';
 
 const measures = {
   endMotion,
   resultOf,
   framesAreDone,
+  scriptsRan,
   sizesFollow,
   look: (): Finding[] => {
     const root = storyRoot();

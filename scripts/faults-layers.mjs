@@ -72,6 +72,17 @@ export function countVitest(report) {
   return { total: report.numTotalTests, failed: report.numFailedTests };
 }
 
+export function namesOfFailed({ testResults = [] }) {
+  return testResults
+    .flatMap(({ assertionResults }) => assertionResults)
+    .filter(({ status }) => status === 'failed')
+    .map(
+      ({ fullName, failureMessages }) =>
+        `failed: ${fullName}\n  ${failureMessages.join('\n').slice(0, 500)}`,
+    )
+    .join('\n');
+}
+
 export function countNode(output) {
   const read = (name) => Number(new RegExp(`^# ${name} (\\d+)$`, 'm').exec(output)?.[1] ?? 0);
   return { total: read('tests'), failed: read('fail') };
@@ -92,7 +103,8 @@ async function vitest(work, { folder, args = [], env, before }, filters) {
     env,
   );
   if (!existsSync(report)) return { total: 0, failed: 0, output };
-  return { ...countVitest(JSON.parse(readFileSync(report, 'utf8'))), output };
+  const result = JSON.parse(readFileSync(report, 'utf8'));
+  return { ...countVitest(result), output: `${output}\n${namesOfFailed(result)}` };
 }
 
 async function installApp(work) {

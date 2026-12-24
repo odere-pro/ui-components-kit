@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Page } from 'playwright';
 import { setWidth } from './looks.ts';
+import { storyIds } from './site.ts';
 import { startStorybook } from './storybook.ts';
 
 const page = 'background:#fff;color:#000;font-family:var(--ui-font-sans)';
@@ -200,6 +201,35 @@ describe('the measures find a planted fault', () => {
     const state = await plant(`${rule}<div class="ui-planted"><p style="${page}">Text</p></div>`);
     const found = await state.evaluate(() => window.measures.look());
     expect(found.map((finding) => finding.fault)).toEqual(['a variable has no value']);
+  });
+
+  it('gets the same HTML for 1 story as for all stories', async () => {
+    const answerTo = async (allStories: boolean) => {
+      const { page, open } = await storybook.newPage();
+      await open('components-lead--default', { allStories });
+      return page.evaluate(async () => {
+        const stories = await (await fetch('astro-prerendered-stories.json')).json();
+        return { ids: Object.keys(stories).sort(), html: stories['components-lead--default'] };
+      });
+    };
+    const [one, all] = await Promise.all([answerTo(false), answerTo(true)]);
+    expect(one.ids).toEqual(['components-lead--default']);
+    expect(all.ids).toEqual([...storyIds].sort());
+    expect(one.html).toBe(all.html);
+  });
+
+  it('reads a story after its scripts ran', async () => {
+    const heightOf = async (delay: number) => {
+      const { page, open } = await storybook.newPage();
+      await page.route(/sbAstroReload/, async (route) => {
+        await new Promise((done) => setTimeout(done, delay));
+        await route.continue();
+      });
+      await open('guide-04-colour--page', { axe: false });
+      return page.evaluate(() => document.querySelector('#storybook-root')?.scrollHeight);
+    };
+    const [onTime, late] = await Promise.all([heightOf(0), heightOf(1000)]);
+    expect(late).toBe(onTime);
   });
 
   it('finds a story whose axe check fails', async () => {

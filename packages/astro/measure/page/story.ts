@@ -54,6 +54,21 @@ export const framesAreDone = (): boolean =>
     return frame.contentWindow !== null && lastResultIn(frame.contentWindow) !== undefined;
   });
 
+const ownScripts = (): string[] =>
+  [
+    ...document.querySelectorAll<HTMLScriptElement>('#storybook-root script[type="module"][src]'),
+  ].map(({ src }) => src);
+
+const framesOf = (): Window[] =>
+  [...document.querySelectorAll('iframe')].flatMap(({ contentWindow }) => contentWindow ?? []);
+
+export const scriptsRan = async (): Promise<boolean> => {
+  const scripts = ownScripts();
+  await Promise.allSettled(scripts.map((src) => import(/* @vite-ignore */ src)));
+  const inFrames = await Promise.all(framesOf().map((view) => view.measures.scriptsRan()));
+  return scripts.length > 0 || inFrames.length > 0;
+};
+
 export const sizesFollow = async (): Promise<void> => {
   for (let frame = 0; frame < 2; frame += 1) await new Promise(requestAnimationFrame);
 };
