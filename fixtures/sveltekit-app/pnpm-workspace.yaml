@@ -1,0 +1,11 @@
+overrides:
+  '@odere-pro/core': file:tarballs/core.tgz
+  '@odere-pro/css': file:tarballs/css.tgz
+  '@odere-pro/icons': file:tarballs/icons.tgz
+  '@odere-pro/markdown': file:tarballs/markdown.tgz
+  '@odere-pro/svelte': file:tarballs/svelte.tgz
+  '@odere-pro/tokens': file:tarballs/tokens.tgz
+
+hoist: false
+autoInstallPeers: false
+strictPeerDependencies: true
