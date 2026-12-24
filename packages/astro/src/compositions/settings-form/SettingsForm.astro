@@ -12,7 +12,6 @@ import Link from '../../components/Link/Link.astro';
 import Section from '../../components/Section/Section.astro';
 import Select from '../../components/Select/Select.astro';
 import Toast from '../../components/Toast/Toast.astro';
-import FieldMessage from '../shared/FieldMessage.astro';
 import { checked, days, languages, pages, readers, savedReaders } from './data.ts';
 ---
 
@@ -41,6 +40,7 @@ import { checked, days, languages, pages, readers, savedReaders } from './data.t
             label="Name (required)"
             value="Södermalm"
             help="The customers see this name on each order."
+            invalidLabel="Invalid."
             required
           />
           <Field
@@ -50,6 +50,7 @@ import { checked, days, languages, pages, readers, savedReaders } from './data.t
             value="https://example.com/sodermalm"
             type="url"
             help="The page of the store in the web shop"
+            invalidLabel="Invalid."
             required
           />
           <Select name="language" label="Language" value="sv" options={languages} />
@@ -62,6 +63,7 @@ import { checked, days, languages, pages, readers, savedReaders } from './data.t
             name="report-name"
             label="Name of the report (required)"
             value="Open orders"
+            invalidLabel="Invalid."
             required
           />
           <Select
@@ -88,7 +90,6 @@ import { checked, days, languages, pages, readers, savedReaders } from './data.t
     </form>
   </DocLayout>
   <Toast closeLabel="Close" />
-  <FieldMessage />
 </div>
 
 <script>

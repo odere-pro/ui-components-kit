@@ -4,6 +4,11 @@ export const find = <T extends HTMLElement>(root: ParentNode, selector: string):
   return element;
 };
 
+export type Control = HTMLInputElement | HTMLSelectElement;
+
+export const controlOf = (root: ParentNode, name: string): Control =>
+  find<Control>(root, `:is(.ui-field, .ui-select) [name="${name}"]`);
+
 export const giveTitleFocus = (title: HTMLElement): void => {
   title.tabIndex = -1;
   title.focus();

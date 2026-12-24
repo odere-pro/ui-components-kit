@@ -31,7 +31,7 @@ A story of 1 component does not show if the components work together. An example
 ### Forms
 
 - A Button does not submit a form. `submitOf` calls `requestSubmit` on a press and on Enter in a field with 1 line.
-- `setMessage` copies the message of an invalid Field from the template `FieldMessage`.
+- `checkFields` of `shared/checks.ts` runs the checks and gives each message to `formMessages.setMessage` of `@odere-pro/core`. Each Field with a check has an `invalidLabel`.
 - The server is a promise in `shared/server.ts`. Sign in accepts a password from its length, so no file holds a password.
 
 ### Reading progress

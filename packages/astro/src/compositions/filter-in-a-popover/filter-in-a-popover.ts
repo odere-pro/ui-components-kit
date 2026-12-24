@@ -1,7 +1,6 @@
 import { popoverPanel } from '@odere-pro/core';
 import { bindExample } from '../shared/bind-example.ts';
-import { controlOf } from '../shared/field-message.ts';
-import { find } from '../shared/find.ts';
+import { controlOf, find } from '../shared/find.ts';
 
 export const bindFilterInAPopover = bindExample('filter-in-a-popover', (root, signal) => {
   const popover = find(root, '[data-ui-popover]');
