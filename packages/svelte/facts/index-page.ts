@@ -1,0 +1,45 @@
+import { table } from './text.ts';
+
+export interface Index {
+  readonly version: string;
+  readonly components: readonly { name: string; group: string; use: string }[];
+  readonly patterns: readonly { file: string; title: string; use: string }[];
+}
+
+const SHARED = [
+  'Each component takes the native HTML attributes of its root element, such as `id`, `class` and `data-*`.',
+  'Each row of "Slots" is a snippet prop with that name. The content between the tags of a component is the snippet `children`.',
+  'A component adds its own style and behaviour. Import the theme 1 time, in the root layout of the app: `import "@odere-pro/css/theme.css";`. The Frame and the DocLayout import it for you.',
+  'A component holds no text of its own. Each text comes from a prop or a snippet.',
+  'A component throws an error with a message when a prop has a problem, such as an empty label.',
+  'A new value of a prop changes the page. So keep a value such as `working`, `message` or `open` in `$state`, in place of a script that changes the elements.',
+  'Svelte reads `{}` in a quoted attribute as code. Write a text with a place such as `{count}` as a string in the braces: `countLabel={"{count} stores"}`.',
+  'An event is a DOM `CustomEvent` that bubbles. Listen with a prop of the name `on` and the name of the event, with the same capitals. For example, `<Dialog onconfirm={remove} />`. The types of the component know its events and the type of `event.detail`.',
+];
+
+const list = (rows: Index['components'], group: string): string =>
+  table(
+    ['Component', 'What it is for', 'File'],
+    rows.filter((row) => row.group === group).map(({ name, use }) => [name, use, `\`${name}.md\``]),
+  );
+
+export const indexPage = ({ version, components, patterns }: Index): string =>
+  [
+    '# The components of @odere-pro/svelte',
+    `These files hold the facts of version ${version}. Read this index, pick the components, then read the file of each one before you write code.`,
+    '## Rules for each component',
+    SHARED.map((line) => `- ${line}`).join('\n'),
+    '## Theme',
+    'The file `theme.md` lists each colour, size and motion variable and tells how to change them.',
+    '## Patterns: components that work together',
+    table(
+      ['Pattern', 'What it is for', 'File'],
+      patterns.map(({ file, title, use }) => [title, use, `\`patterns/${file}.md\``]),
+    ),
+    '## Layouts',
+    list(components, 'layout'),
+    '## Components',
+    list(components, 'component'),
+  ]
+    .join('\n\n')
+    .concat('\n');
