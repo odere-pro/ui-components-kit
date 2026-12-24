@@ -43,9 +43,8 @@ describe('S-1 PageTitle renders the one title of an app screen', () => {
     expect(new Set(ids).size).toBe(2);
   });
 
-  it('refuses an empty title and an empty lead', async () => {
+  it('refuses an empty title', async () => {
     await expect(render({ title: ' ' })).rejects.toThrow(/title: the text is empty/);
-    await expect(render({ title: 'A', lead: '' })).rejects.toThrow(/lead: the text is empty/);
   });
 });
 

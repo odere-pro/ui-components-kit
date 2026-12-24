@@ -28,12 +28,13 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0014](0014-vocabulary-as-data-checked-on-changed-lines.md) | Keep the vocabulary as data and check the changed lines | Accepted |
 | [0015](0015-skills-and-agents-with-evals.md) | Give each skill and agent eval cases, a template and examples | Accepted |
 | [0016](0016-ink-and-light-direction.md) | Use the direction One field of light from board R-7 | Accepted |
-| [0017](0017-design-docs-follow-the-guide.md) | Keep the design rules in the order of the guide | Accepted |
+| [0017](0017-design-docs-follow-the-guide.md) | Keep the design rules in the order of the guide | Superseded in part by 0023 |
 | [0018](0018-print-mode.md) | Make print a third mode with its own values (option B) | Accepted |
 | [0019](0019-make-groups-and-commands.md) | Call each make target as a group and a command | Accepted |
 | [0020](0020-test-layers-and-known-faults.md) | Test in 7 layers, and prove the tests with known faults | Accepted |
 | [0021](0021-markdown-package-with-a-safe-tree.md) | Read Markdown in its own package, into a safe tree | Accepted |
 | [0022](0022-measure-each-story.md) | Measure each story of the static Storybook | Accepted |
+| [0023](0023-guide-in-storybook-order.md) | Order the guide and the rules from the layout to the specific parts | Accepted |
 | [0024](0024-component-facts-in-the-packages.md) | Ship the component facts in the packages, and keep the agent plugins in their own repo | Accepted. 0025 replaces the part about the own repo |
 | [0025](0025-one-repo-for-the-library-and-the-plugins.md) | Keep the library and the plugins in one repo | Accepted |
 

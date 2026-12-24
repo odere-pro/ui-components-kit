@@ -90,7 +90,7 @@ function fieldProblems(file, name, field, row) {
   if (field.optional && required) problems.push(say('is optional in the contract'));
   if (field.type === 'enum') {
     for (const value of field.values) {
-      if (!values.includes(`\`${value}\``))
+      if (![`\`${value}\``, `"${value}"`].some((form) => values.includes(form)))
         problems.push(say(`does not list the value "${value}"`));
     }
   }

@@ -54,7 +54,7 @@ Bottom line: a ProgressLog is a closed log under the message of an agent. It lis
 | `label` | `string`, required | None | The name of the log. It goes to the `aria-label` of the `ol` |
 | `state` | `working`, `waiting-for-input`, `error` or `done` | None, required | The agent state of the whole log |
 | `open` | `boolean` | `false` | The log is open. When it is `false`, the `ol` has the attribute `hidden` |
-| `steps` | A list of `{ id, title, state, command, duration, call }` | None, required | One item for each step of the agent |
+| `steps` | A list of `{ id, title, state, command, duration, call }` | None, required | One item for each step of the agent. The list can be empty while the agent has no step yet |
 | `steps[].id` | `string`, required | None | The id of the step |
 | `steps[].title` | `string`, required | None | The text of the step in its row |
 | `steps[].state` | `working`, `waiting-for-input`, `error` or `done` | None, required | The agent state of the step. It gives the icon and the word of the row |
@@ -76,7 +76,7 @@ Bottom line: a ProgressLog is a closed log under the message of an agent. It lis
 - No prop opens an entry at the start.
 - The user toggle of a `details` is native. The ProgressLog does not write it back to a prop.
 - The prop `stateLabels` gives the word of each state, and the prop `callLabels` the labels of the blocks. A page gives them in its own language.
-- `progressLogProblems` of the core package refuses an empty `label`, an empty word in `stateLabels`, an empty label in `callLabels` and an empty `command` or `duration` of a step.
+- `progressLogProblems` of the core package refuses an empty `label`, an empty word in `stateLabels`, an empty label in `callLabels`, and a step with an empty `id`, `title` or state. In a call it refuses an empty `tool` or `input`.
 - The ProgressLog sends no event.
 
 ## States

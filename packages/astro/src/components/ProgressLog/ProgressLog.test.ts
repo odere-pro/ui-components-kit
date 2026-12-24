@@ -103,10 +103,10 @@ describe('W24-5 ProgressLog renders a closed log of the steps', () => {
       expect(await render(fixture)).not.toMatch(/aria-live|role="status"|\sstyle=|\son\w+=/);
   });
 
-  it('refuses an empty command', async () => {
-    const steps = [{ id: 's1', title: 'A step', state: 'done', command: '' }];
+  it('refuses an empty title of a step', async () => {
+    const steps = [{ id: 's1', title: ' ', state: 'done' }];
     await expect(render({ ...fixtures.default, steps })).rejects.toThrow(
-      /steps.0.command: the text is empty/,
+      'steps[0].title: the text is empty',
     );
   });
 

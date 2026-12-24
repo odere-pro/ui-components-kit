@@ -1,4 +1,5 @@
 import { boolean, defineContract, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { elementIdProblems, emptyText } from '../problems.ts';
 
 export const dialogEvents = ['confirm', 'dismiss'] as const;
@@ -43,7 +44,7 @@ export const dialog = defineContract({
 
 export type DialogProps = PropsOf<typeof dialog>;
 
-export const dialogProblems = (props: DialogProps): string[] => [
+export const dialogProblems = problemsOf(dialog.props, (props) => [
   ...elementIdProblems('id', props.id),
-  ...emptyText(props, ['title', 'text', 'confirmLabel', 'cancelLabel']),
-];
+  ...emptyText(props, ['title', 'confirmLabel', 'cancelLabel']),
+]);

@@ -44,7 +44,8 @@ const unmarked = async (play: Play) => {
 };
 
 export default {
-  title: 'Components/Badge',
+  title: 'Components/Status/Badge',
+  id: 'components-badge',
   component: Badge,
 };
 

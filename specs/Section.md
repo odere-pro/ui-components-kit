@@ -1,7 +1,7 @@
 ---
 description: "The spec of the Section: the lower level of a long page, with a title and the text of one topic."
 tags: [spec]
-timestamp: 2026-12-21T18:47:56Z
+timestamp: 2026-12-23T16:00:00Z
 ---
 
 # Section
@@ -22,6 +22,7 @@ Bottom line: a Section is the lower of the 2 levels of a long page. It sits insi
 - L-2 and T-2 give the measure to body text only. Part Q-6 asks if a heading takes it ([Part](Part.md)).
 - The Section writes no `style` attribute and no inline event handler.
 - Keyboard: the Section is not a control. The Tab key passes over it. A control inside it keeps its own keyboard use.
+- A link to the `id` moves the scroll and the focus to the Section. The `section` has `tabindex="-1"`, as the `main` of the [Frame](Frame.md). So a screen reader reads from there, and the next Tab goes on from there.
 - Screen reader: it reads the title as a heading. The Section is a region only if Q-3 gives it a name.
 
 ## Anatomy
@@ -30,6 +31,7 @@ Bottom line: a Section is the lower of the 2 levels of a long page. It sits insi
 |---|---|
 | title | The heading of the Section, from the prop `title` |
 | slot | The place for the text of the Section |
+| `titleContent` | A named slot that takes the place of the text of `title`, for a title with code or a Link. `title` holds the same words. The [Markdown](Markdown.md) component uses it |
 
 ## Props
 
@@ -47,7 +49,8 @@ Bottom line: a Section is the lower of the 2 levels of a long page. It sits insi
 
 | State | When it applies | Look and rule |
 |---|---|---|
-| None | The Section is not a control, so it has no `hover`, `focus-visible` or `disabled` state | No change (L-4, M-3) |
+| None | The Section is not a control, so it has no `hover` or `disabled` state | No change (L-4, M-3) |
+| focus-visible | A link of the keyboard goes to the Section | The focus ring is around the title until the focus moves on (L-4) |
 | mobile screen | The screen is 390 px wide | S-5 gives the top bar and rows of 55 px, and no rule for a Section. The space between Sections stays 89 px (Q-2, L-1). [Part](Part.md) Q-3 asks the size of a title on the mobile screen |
 | dark mode and light mode | The mode of the page changes | The title and the text take the colour of each mode (C-1, C-2, S-4) |
 
@@ -66,6 +69,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `space.8` | `--ui-space-8` | 89 px | L-1: between sections | The space above a Section that follows another, on each screen (Q-2) |
 | `width.measure` | `--ui-width-measure` | 672 px or less | L-2, T-2 | The largest width of a paragraph, a list, a quote and a definition list. A heading takes it only if Part Q-6 gives option A |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | The title and the text |
+| `focus.width`, `focus.offset`, `color.focus` | `--ui-focus-width`, `--ui-focus-offset`, `--ui-color-focus` | 2 px, 2 px, the focus colour | L-4 | The ring around the title after a link goes to the Section |
 
 - The Section has no fill, no border and square corners (L-4, L-5).
 - The Section never uses `color.seal` (C-3). It has no motion token and no transition.
@@ -78,7 +82,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | DS-2 | `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, on `color.surface` 16.29:1 light and 15.12:1 dark (C-5). The Section adds no other text colour |
 | DS-3 | The style reads only the variables of the section "Tokens". It holds no raw colour, size or font value |
 | DS-4 | The spec uses the terms Section, Part, Toc, DocLayout, `scrollspy`, `current`, slot, screen, title and fixture. It uses no word of the do-not-use list |
-| DS-5 | Not a control. The Section has no focus ring |
+| DS-5 | Not a control. After a link of the keyboard goes to the Section, its title shows the focus ring |
 | DS-6 | Not a control. The Section has no target size |
 | DS-7 | The Section has no transition and no animation (M-3, M-5). A jump to the `id` of a Section scrolls smoothly: M-3 gives `scroll-behavior: smooth` for a scroll to a target. When the system asks for less motion, the scroll is an instant jump (M-5). The Section sets no scroll style of its own |
 

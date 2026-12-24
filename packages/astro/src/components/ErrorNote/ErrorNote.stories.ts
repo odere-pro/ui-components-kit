@@ -41,7 +41,11 @@ const under = async (root: HTMLElement) => {
   await expect(rect(part(root, 'message')).right).toBe(rect(box(root)).right);
 };
 
-export default { title: 'Components/ErrorNote', component: ErrorNote };
+export default {
+  title: 'Compositions/Feedback/ErrorNote',
+  id: 'components-errornote',
+  component: ErrorNote,
+};
 
 export const Default = {
   args: fixtures.default,

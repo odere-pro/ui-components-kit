@@ -1,0 +1,47 @@
+---
+import {
+  autocomplete,
+  composer,
+  fileField,
+  menu,
+  multiSelect,
+  select,
+  slider,
+  textArea,
+} from '@odere-pro/core';
+import Autocomplete from '../components/Autocomplete/Autocomplete.astro';
+import Button from '../components/Button/Button.astro';
+import Checkbox from '../components/Checkbox/Checkbox.astro';
+import Composer from '../components/Composer/Composer.astro';
+import Field from '../components/Field/Field.astro';
+import FileField from '../components/FileField/FileField.astro';
+import Menu from '../components/Menu/Menu.astro';
+import MultiSelect from '../components/MultiSelect/MultiSelect.astro';
+import Option from '../components/Option/Option.astro';
+import Select from '../components/Select/Select.astro';
+import Slider from '../components/Slider/Slider.astro';
+import TextArea from '../components/TextArea/TextArea.astro';
+import type { AuraControlName } from './aura-controls.ts';
+
+interface Props {
+  control: AuraControlName;
+  disabled?: boolean;
+}
+
+const { control, disabled = false } = Astro.props;
+const own = { disabled, name: `${control}-${disabled ? 'disabled' : 'enabled'}` };
+---
+
+{control === 'Button' && <Button label="Write a summary" {disabled} />}
+{control === 'SealButton' && <Button label="Apply the change" seal {disabled} />}
+{control === 'Field' && <Field label="Title" value="Open orders" {...own} />}
+{control === 'TextArea' && <TextArea {...textArea.fixtures.default} {...own} />}
+{control === 'FileField' && <FileField {...fileField.fixtures.default} {...own} />}
+{control === 'Slider' && <Slider {...slider.fixtures.default} {...own} />}
+{control === 'Select' && <Select {...select.fixtures.default} {...own} />}
+{control === 'MultiSelect' && <MultiSelect {...multiSelect.fixtures.default} {...own} />}
+{control === 'Autocomplete' && <Autocomplete {...autocomplete.fixtures.default} {...own} />}
+{control === 'Checkbox' && <Checkbox label="Run the tests first" checked {...own} />}
+{control === 'Option' && <Option label="Each week" value="week" checked {...own} />}
+{control === 'Menu' && <Menu {...menu.fixtures.default} />}
+{control === 'Composer' && <Composer {...composer.fixtures.default} />}

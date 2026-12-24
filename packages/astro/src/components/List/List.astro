@@ -1,0 +1,44 @@
+---
+import '@odere-pro/css/components/list.css';
+import { givenProps, list, listProblems, rootAttributes, type ListProps } from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+import TaskMark from '../../list/TaskMark.astro';
+
+type Props = ListProps & Omit<HTMLAttributes<'ul'>, keyof ListProps>;
+
+const problems = listProblems(Astro.props);
+if (problems.length > 0) throw new Error(`List: ${problems.join('; ')}`);
+
+const {
+  items = [],
+  numbered = false,
+  start = 1,
+  spread,
+  doneLabel = '',
+  openLabel = '',
+  ...attributes
+} = givenProps(list.props, Astro.props);
+const Root = numbered ? 'ol' : 'ul';
+const root = rootAttributes(
+  {
+    class: 'ui-list',
+    start: numbered && start !== 1 ? start : undefined,
+    'data-spread': spread === true ? '' : undefined,
+  },
+  attributes,
+);
+---
+
+<Root {...root}>
+  <slot name="itemsContent">
+    {items.map(({ text, checked, items: inner = [] }) => <li
+      data-task={checked === undefined ? undefined : checked ? 'done' : 'open'}
+    >
+      {checked !== undefined && (
+        <TaskMark done={checked} label={checked ? doneLabel : openLabel} />
+      )}{text}{inner.length > 0 && (
+        <Astro.self items={inner} doneLabel={doneLabel} openLabel={openLabel} />
+      )}
+    </li>)}
+  </slot>
+</Root>

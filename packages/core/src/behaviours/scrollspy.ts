@@ -1,3 +1,5 @@
+import { atPageEnd, scrollTarget } from './shared/scroll-target.ts';
+
 export type PartBox = { top: number; sections: number[] };
 export type SpyState = { part: number; section: number };
 
@@ -25,6 +27,38 @@ export function spyState(parts: readonly PartBox[], line: number): SpyState {
   return { part, section };
 }
 
+const endState = (parts: readonly PartBox[]): SpyState => ({
+  part: parts.length - 1,
+  section: (parts.at(-1)?.sections.length ?? 0) - 1,
+});
+
+const startsBefore = (section: Element, node: Element): boolean =>
+  section === node ||
+  (section.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+
+const SECTIONS = [
+  ':scope > [data-section]',
+  ':scope > .ui-markdown:not([data-part]) > [data-section]',
+].join();
+
+const jumpState = (
+  jump: Element,
+  parts: readonly Element[],
+  sectionsOf: readonly (readonly Element[])[],
+  boxes: readonly PartBox[],
+  line: number,
+): SpyState | undefined => {
+  const part = parts.findIndex((each) => each.contains(jump));
+  if (part < 0) return undefined;
+  const own = (sectionsOf[part] ?? []).findLastIndex((section) => startsBefore(section, jump));
+  const { top = 0, sections = [] } = boxes[part] ?? {};
+  const starts = (sections[0] ?? Infinity) <= top + line;
+  return { part, section: own < 0 && starts ? 0 : own };
+};
+
+const isOuterPart = (part: Element): boolean =>
+  !part.parentElement?.closest(':is(.ui-part, .ui-markdown)[data-part]');
+
 const linkOf = (node: Element): Element =>
   node instanceof HTMLAnchorElement ? node : (node.querySelector('a') ?? node);
 
@@ -39,25 +73,30 @@ export function bindScrollspy(root: ParentNode, win: Window): () => void {
   ];
   const top = (node: Element): number => node.getBoundingClientRect().top;
   const focused = (node: Element): boolean => node.contains(node.ownerDocument.activeElement);
+  const target = scrollTarget(win);
   let shown = '';
   const update = (): void => {
-    const parts = all('main :is(.ui-part, .ui-markdown)[data-part]');
+    const parts = all('main :is(.ui-part, .ui-markdown)[data-part]').filter(isOuterPart);
     if (!parts.length) return;
     const links = all('[data-part-link]');
     const tocs = all('[data-toc]');
     const tocLinks = all('[data-toc] a');
     const counters = all('[data-ui-counter]');
-    const sectionsOf = parts.map((part) => [
-      ...part.querySelectorAll<HTMLElement>(':scope > [data-section]'),
-    ]);
+    const sectionsOf = parts.map((part) => [...part.querySelectorAll<HTMLElement>(SECTIONS)]);
     const line = win.innerHeight * LINE_SHARE;
-    const state = spyState(
-      parts.map((part, i) => ({ top: top(part), sections: (sectionsOf[i] ?? []).map(top) })),
-      line,
-    );
+    const boxes = parts.map((part, i) => ({
+      top: top(part),
+      sections: (sectionsOf[i] ?? []).map(top),
+    }));
+    const jump = target.read();
+    const jumped = jump && jumpState(jump, parts, sectionsOf, boxes, line);
+    const atEnd = !jumped && atPageEnd(win);
+    const state = jumped ?? (atEnd ? endState(boxes) : spyState(boxes, line));
     const part = parts[state.part];
     const number = part?.dataset.part ?? '';
-    const shownPart = part && inView(part.getBoundingClientRect(), line) ? number : undefined;
+    const box = part?.getBoundingClientRect();
+    const onScreen = box && inView({ top: atEnd ? line : box.top, bottom: box.bottom }, line);
+    const shownPart = jumped || onScreen ? number : undefined;
     const section = shownPart === undefined ? undefined : sectionsOf[state.part]?.[state.section];
     links.forEach((link) => mark(linkOf(link), link.dataset.partLink === shownPart));
     tocs.forEach((toc) => {
@@ -65,12 +104,14 @@ export function bindScrollspy(root: ParentNode, win: Window): () => void {
     });
     tocLinks.forEach((a) => mark(a, !!section && a.getAttribute('href') === `#${section.id}`));
     counters.forEach((counter) => {
+      counter.hidden = false;
       counter.textContent = (counter.dataset.text ?? '')
         .replace('{part}', number)
         .replace('{total}', String(parts.length));
     });
-    const id = section?.id || (shownPart === undefined ? '' : part?.id) || '';
-    if (win.scrollY === 0 && shown) {
+    const id =
+      (jumped && jump?.id) || section?.id || (shownPart === undefined ? '' : part?.id) || '';
+    if (win.scrollY === 0 && shown && !jumped) {
       shown = '';
       win.history.replaceState(win.history.state, '', win.location.href.split('#')[0]);
     } else if (id && id !== shown && win.scrollY > 0) {
@@ -86,16 +127,27 @@ export function bindScrollspy(root: ParentNode, win: Window): () => void {
       update();
     });
   };
+  const onHashChange = (event: Event): void => {
+    if ('newURL' in event) target.aim(String(event.newURL));
+    update();
+  };
+  const onScrollEnd = (): void => {
+    target.settle();
+    onScroll();
+  };
   win.addEventListener('scroll', onScroll, { passive: true });
+  win.addEventListener('scrollend', onScrollEnd);
   win.addEventListener('resize', update);
-  win.addEventListener('hashchange', update);
+  win.addEventListener('hashchange', onHashChange);
   win.addEventListener('focusout', onScroll);
+  target.aim(win.location.href);
   update();
   return () => {
     win.cancelAnimationFrame(frame);
     win.removeEventListener('scroll', onScroll);
     win.removeEventListener('resize', update);
-    win.removeEventListener('hashchange', update);
+    win.removeEventListener('scrollend', onScrollEnd);
+    win.removeEventListener('hashchange', onHashChange);
     win.removeEventListener('focusout', onScroll);
   };
 }

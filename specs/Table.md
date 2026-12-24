@@ -59,12 +59,13 @@ Bottom line: a Table is a native data table that shows the rows of its props, wi
 | `rows` | `string[][]`, required | None | The values of each row. Each inner list has one value for each header cell, or fewer. See the bullets under this table |
 | `caption` | `string`, required | None | The text of the caption. It is also the accessible name of the table and of the scroll box. See Q-8 |
 | `captionHidden` | `boolean` | `false` | The caption does not show, and a screen reader still reads it. Use it when a heading above the table shows the same words (K-7, Q-8, Q-16) |
-| `id` | `string` | No value | The id of the `table` element. A [FilterBar](FilterBar.md) finds the table with it, by its prop `table`. With no value, the `table` element has no `id` attribute. An empty `id` fails the build |
+| `id` | `string` | No value | The id of the `table` element. A [FilterBar](FilterBar.md) finds the table with it, by its prop `table`. With no value, the `table` element has no `id` attribute |
 | `numeric` | `number[]` | `[]` | The indexes of the number columns. The first column has the index 0 |
 | `rowHeader` | `number` | `0` | The index of the column whose cells name each row. Each of those cells is a `th` with `scope="row"` (Q-14) |
 | `compact` | `boolean` | No value | The compact row of K-7: 34 px high, 13 px between columns and a row header cell of weight 500. With no value, each row is the comfortable row of 55 px (Q-1) |
 
 - A row with fewer values than header cells renders an empty `td` for each missing value. Then each row has one cell for each header cell.
+- `rows` can be empty, and a cell of a row or of the header row can be an empty text.
 - A row with more values than header cells is an error. The component reports the error and renders no extra cell.
 - Each prop name is an approved term or a plain word. `captionHidden` is the term caption with the state hidden.
 - The core contract makes `caption` required (owner answer to Q-8, 2026-12-22).
@@ -160,7 +161,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Q-16 | Closed. A table of a Markdown text has no caption, and a Table needs a name | Owner answer, 2026-12-22: the heading above names the table for a screen reader, and nothing more shows. The prop `captionHidden` does this |
 | Q-17 | Open. No rule gives the space above and under the text of a compact row. With one line of text, the row size gives it. With 2 lines, the text touches the lines | Option A, built until the owner answers, as the design guide shows: 0 px. Option B: 3 px (`space.1`), so 2 lines of text do not touch the lines, and a row with one line of text stays 34 px |
 
-- The core function `tableProblems` refuses an empty caption, an `id` that is empty or holds white space or `#`, an empty header row, a row with more values than header cells and a number column that is not the index of a header cell. The build fails with the problem.
+- The core function `tableProblems` refuses an empty caption, an `id` that holds white space or `#`, an empty header row, a row with more values than header cells and a number column that is not the index of a header cell. The build fails with the problem.
 
 ## Proposed terms
 

@@ -1,6 +1,6 @@
-import { expect } from 'storybook/test';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import PartPair from '../../test/PartPair.astro';
-import { tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
 import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/test-kit/layout.ts';
 
 type Play = { canvasElement: HTMLElement };
@@ -23,6 +23,7 @@ const divider = async ({ canvasElement }: Play) => {
 
 export default {
   title: 'Layouts/Part/Cases',
+  id: 'layouts-part-cases',
   component: PartPair,
 };
 
@@ -39,5 +40,23 @@ export const Narrow = {
   play: async (play: Play) => {
     await reflowsAt(play.canvasElement, 390);
     await divider(play);
+  },
+};
+
+export const FocusFromALink = {
+  tags: ['visual-none'],
+  args: { paragraphs },
+  play: async ({ canvasElement }: Play) => {
+    const part = firstOf<HTMLElement>(canvasElement, 'section.ui-part + section.ui-part');
+    const link = document.createElement('a');
+    link.href = `#${part.id}`;
+    link.textContent = 'Go';
+    canvasElement.prepend(link);
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(part).toHaveFocus());
+    await expect(getComputedStyle(part).outlineStyle).toBe('none');
+    await expect(getComputedStyle(firstOf(part, 'h1, h2')).outlineWidth).toBe('2px');
+    link.remove();
   },
 };

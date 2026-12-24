@@ -1,0 +1,46 @@
+---
+import './principles.css';
+import type { AgentStateName } from '@odere-pro/core';
+import AgentState from '../../../components/AgentState/AgentState.astro';
+import ErrorNote from '../../../components/ErrorNote/ErrorNote.astro';
+import KitRule from '../../kit/KitRule.astro';
+
+const tasks: { task: string; state: AgentStateName; label: string }[] = [
+  { task: 'Raise the runner timeout', state: 'working', label: 'Working' },
+  { task: 'Fix the flaky link check', state: 'waiting-for-input', label: 'Waiting for input' },
+  { task: 'Update the icon set', state: 'done', label: 'Done' },
+];
+---
+
+<KitRule
+  title="Say in words what an agent does"
+  text="An agent works while the user looks at something else. A word tells at once if the user must act. A coloured dot does not."
+  use="Each task has a word. The second task needs an answer."
+  avoid="Each task has a dot. You must learn what each colour means."
+>
+  <ul slot="use" class="principles-tasks" role="list">
+    {tasks.map(({ task, state, label }) => <li>
+      <span>{task}</span><AgentState state={state} label={label} />
+    </li>)}
+  </ul>
+  <ul slot="avoid" class="principles-tasks" role="list">
+    {tasks.map(({ task, state }) => <li>
+      <span>{task}</span><span class="principles-dot" data-state={state}></span>
+    </li>)}
+  </ul>
+</KitRule>
+<KitRule
+  title="Show an error with an icon and a sentence"
+  text="An error says what happened and what the user can do now. Use the ErrorNote. Do not colour the row: many people do not see the difference between red and green."
+  use="The icon, the word Error, the cause and a button with the next step."
+  avoid="A red box. It says that something failed, and not what failed or what to do."
+>
+  <ErrorNote
+    slot="use"
+    errorLabel="Error."
+    message="The docs move stopped at step 4 of 7."
+    detail="A file with the same name exists. Nothing was written over."
+    buttonLabel="Open the log"
+  />
+  <p slot="avoid" class="principles-red">There was an error.</p>
+</KitRule>

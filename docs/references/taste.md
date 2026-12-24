@@ -241,7 +241,7 @@ The owner compared both heading cases and both corner shapes with the switches o
 | No heading uses capitals | "no caps" |
 | Corners are continuous, like iOS: 5, 8, 13 and 21 px | "continue like iOS" |
 
-[../design/type.md](../design/type.md) has the heading rule. [../design/layout.md](../design/layout.md) has the corners.
+[../design/type.md](../design/type.md) has the heading rule. [../design/component-rules.md](../design/component-rules.md) has the corners.
 
 ### Board R-5: icon sets (2026-12-21)
 
@@ -443,7 +443,7 @@ Part 8 of the [design overview](https://claude.ai/artifact/AmejiAwMbup7QHmDYDz2L
 
 | Gap | Proposal | Verdict |
 |---|---|---|
-| G1 | The spacing steps, the padding rule and the borders of [../design/layout.md](../design/layout.md) | like |
+| G1 | The spacing steps, the padding rule and the borders of [../design/layout.md](../design/layout.md) and [../design/component-rules.md](../design/component-rules.md) | like |
 | G2 | Button states: hover, pressed, focus and disabled | like |
 | G3 | The screen on a phone of 390 px | like |
 | G4 | Charts with grey ink and one value in the seal colour | like |
@@ -476,8 +476,8 @@ The owner answered 5 spec questions and 2 accessibility questions in the coordin
 - K-1: a separate prop turns on the seal look, and a chip that is turned on has an ink fill. [components.md](../design/components.md) has the rule.
 - K-3: the badge text is ink and only the square mark takes a state colour. [components.md](../design/components.md) has the rule.
 - K-11: a link has the text colour and an underline in the seal. [components.md](../design/components.md) has the rule.
-- S-4: the one-letter shortcut of ModeSwitch works only on focus. [screens.md](../design/screens.md) has the rule.
-- K-9: the context grey is 45% of the text colour, the lightest whole share with 3:1 or more on the page and the surface in both modes. Code computed the share. [components.md](../design/components.md) has the rule, and [colour.md](../design/colour.md) has the 4 pairs.
+- S-4: the one-letter shortcut of ModeSwitch works only on focus. [colour.md](../design/colour.md) has the rule.
+- K-9: the context grey is 45% of the text colour, the lightest whole share with 3:1 or more on the page and the surface in both modes. Code computed the share. [charts.md](../design/charts.md) has the rule, and [colour.md](../design/colour.md) has the 4 pairs.
 - SQ-3 stays open until the owner picks a set on a review board.
 
 ### Icons with no 16 px drawing (2026-12-21)
@@ -490,7 +490,7 @@ The core stream found that the Fluent set has no 16 px drawing of 2 icons of M-2
 | Show the 20 px drawing at 16 px | dislike | none |
 | Give the 2 icons a 20 px export only | dislike | none |
 
-- M-2: at 16 px, share and terminal use the Fluent 16 px drawings above. [icons-and-motion.md](../design/icons-and-motion.md) has the rule.
+- M-2: at 16 px, share and terminal use the Fluent 16 px drawings above. [icons.md](../design/icons.md) has the rule.
 
 ### Owner verdicts on the token contract (2026-12-22)
 
@@ -531,7 +531,7 @@ The design review of the token build asked 4 questions about the modes and one n
 | Each mode sets the CSS property `color-scheme` | like | "Confirm all 4" |
 | The dark role "card" is renamed "surface", as the token and the vocabulary | like | "Confirm all 4" |
 
-- S-4: `data-mode` sets the mode, dark is the default, and each mode sets `color-scheme`. [screens.md](../design/screens.md) has the rule.
+- S-4: `data-mode` sets the mode, dark is the default, and each mode sets `color-scheme`. [colour.md](../design/colour.md) has the rule.
 - C-2, C-5: the dark role is "surface". [colour.md](../design/colour.md) has the rule.
 
 ### Owner verdicts on the layout and motion token names (2026-12-22)
@@ -637,7 +637,7 @@ The T-2 table and its line-height note disagreed for 2 roles.
 | One motion group: `motion.rise`, `motion.grow`, `motion.drop` | not picked | — |
 | `height.small` is for display only and never pressable. A pressable part uses `height.control` or larger | like | "Never pressable", confirmed in chat on 2026-12-22 |
 
-- M-3 and M-5 of `docs/design/icons-and-motion.md` and L-3 of `docs/design/layout.md` hold the rules.
+- M-3, M-5 and L-3 of `docs/design/component-rules.md` hold the rules.
 
 ### Owner verdict on the spec decision sheet (2026-12-22)
 
@@ -658,7 +658,7 @@ The decision sheet of the specs gave a recommended option for some questions. Th
 | Sheet option RL-3 A: one core behaviour owns the client state. Each library renders the first markup, and core gives one script for the mode before the first paint | like | No words: the owner accepted the recommended option, in the coordinator session on 2026-12-22 |
 | Sheet option JS-1 A: a part that needs a behaviour has the `hidden` attribute until the behaviour binds | like | No words: the owner accepted the recommended option, in the coordinator session on 2026-12-22 |
 
-- K-9 of [components.md](../design/components.md) and L-3 of [layout.md](../design/layout.md) have the rules. [specs/README.md](../../specs/README.md) has the library rules. `docs/standard/vocabulary.csv` has the term `measured`.
+- K-9 of [charts.md](../design/charts.md) and L-3 of [component-rules.md](../design/component-rules.md) have the rules. [specs/README.md](../../specs/README.md) has the library rules. `docs/standard/vocabulary.csv` has the term `measured`.
 
 ### Owner verdict on the shared looks of the spec decision sheet (2026-12-22)
 
@@ -718,7 +718,7 @@ The coordinator session showed the owner each conflict between its sheet and the
 | OQ-10: the ModeSwitch and the FilterBar use the large control on the mobile screen | like | No words: a row of the settlement |
 | The mobile screen of OQ-10 is each screen with a touch pointer, `(pointer: coarse)` | like | "Touch pointer (Recommended)", in the build session |
 
-- K-2 of [components.md](../design/components.md), M-3 of [icons-and-motion.md](../design/icons-and-motion.md) and L-3 of [layout.md](../design/layout.md) have the rules.
+- K-2, M-3 and L-3 of [component-rules.md](../design/component-rules.md) have the rules.
 
 ### Final pick of the answer set (2026-12-22)
 
@@ -774,7 +774,7 @@ The specs of Button, Link and ModeSwitch had questions that the rules did not an
 | The large control for `ModeSwitch` and the chips of `FilterBar` on a phone | not picked | — |
 | A fade of 150 ms when the mode changes | not picked | — |
 
-- K-11 of [components.md](../design/components.md) and L-5 of [layout.md](../design/layout.md) have the rules.
+- K-11 of [components.md](../design/components.md) and L-5 of [component-rules.md](../design/component-rules.md) have the rules.
 
 ### Owner verdicts on the design audit questions (2026-12-22)
 
@@ -806,9 +806,8 @@ The design audit found rules that disagreed with each other or with WCAG 2.2. Th
 | File | Rules |
 |---|---|
 | [colour.md](../design/colour.md) | C-3, C-6 |
-| [layout.md](../design/layout.md) | L-1, L-4 |
-| [icons-and-motion.md](../design/icons-and-motion.md) | M-3, M-4 |
-| [screens.md](../design/screens.md) | S-2, S-3 |
+| [layout.md](../design/layout.md) | L-1, S-2, S-3 |
+| [component-rules.md](../design/component-rules.md) | L-4, M-3, M-4 |
 | [agent-parts.md](../design/agent-parts.md) | A-1 (with the Undo of the `InlineDiff`), A-4, A-5 |
 | [type.md](../design/type.md) | T-2 |
 
@@ -860,7 +859,7 @@ The design audit found places where 2 rules disagreed, or where a rule broke WCA
 | The halo of the agent glow pulses for 5 s, then stays still while the agent works | like | No words: the owner answered in the coordinator session on 2026-12-22 |
 | The send button of the composer in the guide is a quiet button (K-1) | like | No words: the owner answered in the coordinator session on 2026-12-22 |
 
-- [principles/type-and-space.md](../design/principles/type-and-space.md), C-3 of [colour.md](../design/colour.md), K-4 and K-8 of [components.md](../design/components.md), S-3 and S-5 of [screens.md](../design/screens.md), A-4 of [agent-parts.md](../design/agent-parts.md) and M-3 of [icons-and-motion.md](../design/icons-and-motion.md) have the rules.
+- [principles/type-and-space.md](../design/principles/type-and-space.md), C-3 of [colour.md](../design/colour.md), K-4 and K-8 of [components.md](../design/components.md), S-3 and S-5 of [layout.md](../design/layout.md), A-4 of [agent-parts.md](../design/agent-parts.md) and M-3 of [component-rules.md](../design/component-rules.md) have the rules.
 - The quiet send button applies to the design system guide only. No rule changed for it.
 
 ### Owner verdict on the questions of the wave 2 layouts (2026-12-22)
@@ -874,7 +873,7 @@ The specs of the Section, the Part, the Frame and the DocLayout had open questio
 | The H1 of a document takes 42 px, the H2 size, on a phone | like | No words: the owner took the recommended option, in the coordinator session on 2026-12-22 |
 | The H1 of a document keeps 68 px on a phone | not picked | — |
 
-- L-4 of [layout.md](../design/layout.md) and S-5 of [screens.md](../design/screens.md) have the rules.
+- L-4 of [component-rules.md](../design/component-rules.md) and S-5 of [layout.md](../design/layout.md) have the rules.
 
 ### Owner answer on the small row of L-3 (2026-12-22)
 
@@ -886,7 +885,7 @@ The design review found that the small row of L-3 named only "tag", a "Do not us
 | Remove the row and the token `height.small` | not picked | — |
 | Keep the row as it is | not picked | — |
 
-- L-3 of [layout.md](../design/layout.md) has the row.
+- L-3 of [component-rules.md](../design/component-rules.md) has the row.
 
 ### Owner verdicts on the series review (2026-12-22)
 
@@ -911,7 +910,7 @@ Standard CSS cannot colour the thumb only while the pointer is on it once `scrol
 | B: no hover, the thumb stays in the line colour | not picked | — |
 | C: `::-webkit-scrollbar` styles, with a hover on the thumb in WebKit and Chromium only | not picked | — |
 
-- M-4 of [icons-and-motion.md](../design/icons-and-motion.md) has the rule.
+- M-4 of [component-rules.md](../design/component-rules.md) has the rule.
 
 ### Owner verdicts on the questions of the scrollbar review (2026-12-22)
 
@@ -926,7 +925,7 @@ The design review of the scrollbar asked 3 questions. The owner accepted the rec
 | 3 A: the thin thumb at rest needs no 3:1, because the browser draws it and the arrow keys scroll the box | like | "Accept recommended" |
 | 3 B: the thumb is `color.subtle` at rest too | not picked | — |
 
-- M-4 of [icons-and-motion.md](../design/icons-and-motion.md) has the rule. Q-12 of `specs/Table.md` has answer 3 A.
+- M-4 of [component-rules.md](../design/component-rules.md) has the rule. Q-12 of `specs/Table.md` has answer 3 A.
 
 ### Owner verdicts on the agent aura, the still pulse, the StatTiles and the space tokens (2026-12-22)
 
@@ -942,7 +941,7 @@ The last design reviews asked questions on A-4, S-1, C-3, L-1 and the vocabulary
 | `StatTiles` have no seal mark. So C-3 gives the seal to the one value of a chart only, not to a row of figures | like | No words: the owner answered in the coordinator session on 2026-12-22 |
 | L-1 writes the space tokens as the token files do: `space.9` | like | No words: the owner answered in the coordinator session on 2026-12-22 |
 
-- A-4 of [agent-parts.md](../design/agent-parts.md), S-1 of [screens.md](../design/screens.md), C-3 of [colour.md](../design/colour.md) and L-1 of [layout.md](../design/layout.md) have the rules. The term `aura` is in [vocabulary.csv](../standard/vocabulary.csv).
+- A-4 of [agent-parts.md](../design/agent-parts.md), S-1 of [layout.md](../design/layout.md), C-3 of [colour.md](../design/colour.md) and L-1 of [layout.md](../design/layout.md) have the rules. The term `aura` is in [vocabulary.csv](../standard/vocabulary.csv).
 
 ### Owner verdicts on the dotted ProgressBar (2026-12-22)
 
@@ -960,7 +959,7 @@ The owner gave a picture of a dotted bar, then saw drawings of its options and a
 | The filled part grows with the scroll, with no transition | like | "main idea is pixelate animation", then "scroll and check" on the live bar |
 | New dots fill column by column, appear in a mixed order, or blink at the end of the bar | not picked | — |
 
-- K-12 of [components.md](../design/components.md) has the rule. C-1, C-2, C-8 and C-9 of [colour.md](../design/colour.md) have the track colour.
+- K-12 of [reading-progress.md](../design/reading-progress.md) has the rule. C-1, C-2, C-8 and C-9 of [colour.md](../design/colour.md) have the track colour.
 
 ### Owner verdicts on the Markdown component (2026-12-22)
 
@@ -1019,7 +1018,7 @@ The measurement found 17 more places where a rule and the design system guide di
 | BarChart | Bars of 34 px, a number on each bar, a scale end of 1.25 × the largest value | Bars that share the width, 1 number, the largest value at 78% of the height |
 | DataTable | No number columns | The prop `columns` with number and code columns |
 
-- C-9 of [colour.md](../design/colour.md), K-3, K-7, K-9, K-10 and K-11 of [components.md](../design/components.md), L-2 of [layout.md](../design/layout.md), S-1 and S-5 of [screens.md](../design/screens.md), A-1, A-3 and A-5 of [agent-parts.md](../design/agent-parts.md) have the rules.
+- C-9 of [colour.md](../design/colour.md), K-3, K-7 and K-11 of [components.md](../design/components.md), K-9 of [charts.md](../design/charts.md), K-10 of [images.md](../design/images.md), L-2, S-1 and S-5 of [layout.md](../design/layout.md), A-1, A-3 and A-5 of [agent-parts.md](../design/agent-parts.md) have the rules.
 
 ### Owner verdict on the page title over the mesh (2026-12-22)
 
@@ -1041,7 +1040,7 @@ The spec of the PageTitle had 8 open questions, each with a recommended option. 
 
 - These points come from the design guide, and no question named them: no grain on a phone, and 34 px, 21 px and 8 px of space on a phone. The spec marks them "To confirm".
 - The guide has 16% in the seal field of classic dark, and the library has 12%. On the drawn page, 16% also passes C-5. The owner has not seen this measurement.
-- C-9 of [colour.md](../design/colour.md), L-1 of [layout.md](../design/layout.md), T-2 and T-3 of [type.md](../design/type.md), S-1, S-2 and S-5 of [screens.md](../design/screens.md) have the rules.
+- C-9 of [colour.md](../design/colour.md), L-1 of [layout.md](../design/layout.md), T-2 and T-3 of [type.md](../design/type.md), S-1, S-2 and S-5 of [layout.md](../design/layout.md) have the rules.
 
 ### Owner verdict on the navigation of an app (2026-12-22)
 
@@ -1062,7 +1061,7 @@ The spec of the AppNav had 9 open questions, each with a recommended option. The
 
 - The button of the bar is the Button with an icon alone, so it has the quiet fill. The design guide draws the icon with no fill.
 - No question named the look of a row of 55 px, the edge of the open list and the end of a long page name. The spec marks them "To confirm".
-- K-11 of [components.md](../design/components.md), M-1 of [icons-and-motion.md](../design/icons-and-motion.md), S-1 and S-5 of [screens.md](../design/screens.md) have the rules.
+- K-11 of [components.md](../design/components.md), M-1 of [icons.md](../design/icons.md), S-1 and S-5 of [layout.md](../design/layout.md) have the rules.
 
 ### Owner verdict on pages from right to left (2026-12-22)
 
@@ -1105,7 +1104,7 @@ The specs of the 14 missing parts gave options for each question, with one recom
 | LineChart: a line of 1 px, a dot of 8 px, no axis line, the first and the last time, a visible title, one line only | like | "Accept recommended" |
 | AgentLine: a component of its own, words with no mark, one icon in an error, rendered by the ChangePreview | like | "Accept recommended" |
 
-- K-4, K-5, K-6 and K-9 of [components.md](../design/components.md) and A-5 of [agent-parts.md](../design/agent-parts.md) have the rules.
+- K-4, K-5 and K-6 of [components.md](../design/components.md), K-9 of [charts.md](../design/charts.md) and A-5 of [agent-parts.md](../design/agent-parts.md) have the rules.
 - Three values had no option in the specs. The library sets them, and the owner has not seen them apart: the 440 px where the button of the `ErrorNote` moves, the count of guides of the LineChart, and the state done of the `AgentLine` after Discard.
 
 ### Owner verdict on the control of the WorkSummary (2026-12-22)
@@ -1155,7 +1154,7 @@ The specs of the 14 missing parts asked these questions. The owner accepted the 
 | The page renders the list of messages, a native `ol` | like | "accept recommended" |
 | A component for the list, with `role="log"` | not picked | — |
 
-- K-4 of [components.md](../design/components.md), A-3 of [agent-parts.md](../design/agent-parts.md), L-3 and L-5 of [layout.md](../design/layout.md) have the rules.
+- K-4 of [components.md](../design/components.md), A-3 of [agent-parts.md](../design/agent-parts.md), L-3 and L-5 of [component-rules.md](../design/component-rules.md) have the rules.
 
 ### Owner verdicts on the parts on top of the page (2026-12-22)
 
@@ -1181,7 +1180,7 @@ The specs of the Dialog, the Menu, the Toast and the Composer asked for values t
 | Toast Q-5 A: the name Toast | like | "Accept recommended" |
 | Composer Q-1 A: the Button shows an icon alone, in 34 by 34 px, with the label for a screen reader | like | "Accept recommended" |
 
-- L-3 and L-4 of [layout.md](../design/layout.md), K-1, K-4 and K-8 of [components.md](../design/components.md) and C-10 of [colour.md](../design/colour.md) have the rules.
+- L-3 and L-4 of [component-rules.md](../design/component-rules.md), K-1, K-4 and K-8 of [components.md](../design/components.md) and C-10 of [colour.md](../design/colour.md) have the rules.
 - The answer names no share for the scrim. A review board shows 3 values in each mode, and C-10 marks the 2 shares as open until the owner picks.
 - No rule and no answer names the icon alone on a large Button. The build uses the height of the large control, 55 by 55 px.
 
@@ -1207,3 +1206,57 @@ The spec of the Composer asked 8 questions. The owner accepted the recommended o
 
 - A-4 and A-5 of [agent-parts.md](../design/agent-parts.md) have the rules.
 - 3 s for each pulse and a stop after 5 s do not fit: the second pulse has only 2 s. The build makes the second pulse in 2 s, so the strength ends at 14% with no jump. The owner has not confirmed this yet.
+
+### Owner verdicts on the look check in Storybook (2026-12-23)
+
+The owner looked at each story of the library and at the pages of the guide in Storybook.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The look of the components | like | "the component looks great" |
+| The guide in the order of the first design system guide | dislike | "The guides are organised wrong" |
+| A clear difference between a component and a composition | want | "I do not see where is atomic component and where is composition" |
+| A subgroup for the parts of a form in the group Components | want | "it would be better to has subgroup in component that are use for forms parts, as you did with agent parts" |
+
+- No value of a rule changed. [Record 0023](../adr/0023-guide-in-storybook-order.md) has the new order of the guide and the 2 levels of parts.
+- [The README of the design system](../design/README.md) lists the 11 sections and the file of each rule.
+- [The design standard](../standard/design-standard.md#components-and-compositions) tells a component from a composition.
+
+### Owner verdict on the agent aura (2026-12-23)
+
+The owner said that the aura around the Composer is hard to see in the light theme, and that each control must be able to show it. Then the owner saw 3 options as images, around 7 controls, in both modes and both themes.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The aura of the first design system guide, around the Composer only | dislike | "this overlay is not really visible (has low contrast in light theme) and MUST be applicable to any controls" |
+| A: a line of 2 px from the seal to the working colour, with a soft light in the 2 colours | like | "Option A" |
+| B: a band of 5 px in a wash of the working colour, with a line of 2 px and no seal | not picked | — |
+| C: a line of 2 px in the working colour, 3 px from the control, with a seal part that goes around 2 times | not picked | — |
+
+- A-4 of [agent-parts.md](../design/agent-parts.md) has the rule. C-6 of [colour.md](../design/colour.md) has the contrast of the line.
+- A keeps the 2 colours of the first aura and is the easiest to see. Its seal side can look like a second focus ring. So the focus ring stays outside the aura, with a gap of 3 px.
+- B was the recommended option: nothing in it looks like a focus ring. It loses the seal colour.
+- C has the lightest look. Its line is thin, and only 1 corner has the seal colour.
+- The second pulse of the first aura had 2 s, not 3 s. The new motion has 2 equal pulses, so that open point is closed.
+
+### Owner verdict on where the aura goes, and on its stories (2026-12-23)
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The aura around each part: a text, a card, a table, a chart | dislike | "it is glowing only around controll elements that triger action , no around element that show data" |
+| 1 story with the aura around many parts, and 1 with a start button for 4 auras | dislike | "Aura group is too noisy" |
+| 1 story for each control, with buttons for its states | want | "show story per control", "have state toggle: focus, start stop, disabled" |
+
+- A-4 of [agent-parts.md](../design/agent-parts.md) says now: only around a control that starts an action or takes a value.
+
+### Owner verdict on the current part in the navigation (2026-12-23)
+
+The owner showed a page with a long text. Its side column shows the progress of reading. In the list of parts, the current part has the full text colour and the other parts are muted. The owner marked the current part in the picture with a red pen.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| A side column that shows the progress of reading, with the current part in the text colour and the other parts muted | want | "progress bars in navigation that indicate progress of reading" |
+
+- K-11: the link of the current part in the PartNav and its number have the text colour. The other links stay muted. [components.md](../design/components.md) has the rule.
+- The line at the start of the current link stays, so colour is not the only sign (WCAG 1.4.1).
+- The verdict does not name the Toc. All links of a Toc have the text colour (K-11), so its current link has it too. The other links of a Toc are not muted.

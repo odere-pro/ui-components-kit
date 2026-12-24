@@ -1,6 +1,6 @@
 ---
 import '@odere-pro/css/components/doc-layout.css';
-import { docLayoutProblems, type DocLayoutProps } from '@odere-pro/core';
+import { docLayout, givenProps, docLayoutProblems, type DocLayoutProps } from '@odere-pro/core';
 import Frame from '../Frame/Frame.astro';
 import Kicker from '../Kicker/Kicker.astro';
 import type { HTMLAttributes } from 'astro/types';
@@ -10,7 +10,10 @@ type Props = DocLayoutProps & Omit<HTMLAttributes<'div'>, keyof DocLayoutProps>;
 const problems = docLayoutProblems(Astro.props);
 if (problems.length > 0) throw new Error(`DocLayout: ${problems.join('; ')}`);
 
-const { title, kicker, leftLabel, rightLabel, skipLabel, ...attributes } = Astro.props;
+const { title, kicker, leftLabel, rightLabel, skipLabel, ...attributes } = givenProps(
+  docLayout.props,
+  Astro.props,
+);
 const labels = {
   ...(rightLabel === undefined ? {} : { rightLabel }),
   ...(skipLabel === undefined ? {} : { skipLabel }),
@@ -20,7 +23,7 @@ const labels = {
 <Frame leftLabel={leftLabel} {...labels} {...attributes}>
   <slot name="left" slot="left" />
   <article class="ui-doc-layout">
-    {kicker !== undefined && kicker.trim() !== '' && <Kicker text={kicker} />}
+    {kicker !== undefined && <Kicker text={kicker} />}
     <h1>{title}</h1>
     <slot />
   </article>

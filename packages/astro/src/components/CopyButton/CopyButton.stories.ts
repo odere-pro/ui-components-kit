@@ -43,7 +43,8 @@ const bound = async (root: HTMLElement, writer: TextWriter) => {
 };
 
 export default {
-  title: 'Components/CopyButton',
+  title: 'Components/Actions/CopyButton',
+  id: 'components-copybutton',
   component: CopyButton,
 };
 

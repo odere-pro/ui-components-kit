@@ -1,0 +1,47 @@
+.gap-specimen {
+  position: relative;
+  min-inline-size: 0;
+  padding-inline-end: var(--ui-space-7);
+}
+
+.gap-specimen[data-sideways] {
+  padding-block-end: var(--ui-space-6);
+}
+
+.gap-specimen > [data-gap-band] {
+  position: absolute;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--ui-color-subtle) 0 var(--ui-border-width),
+    transparent var(--ui-border-width) var(--ui-space-2)
+  );
+  pointer-events: none;
+}
+
+.gap-specimen:not([data-sideways]) > [data-gap-band] {
+  inset-inline: 0 var(--ui-space-7);
+}
+
+.gap-specimen[data-sideways] > [data-gap-band] {
+  inset-block: 0 var(--ui-space-5);
+}
+
+.gap-specimen > [data-gap-band] > span {
+  position: absolute;
+  font-size: var(--ui-type-small-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ui-type-small-line-height);
+  white-space: nowrap;
+}
+
+.gap-specimen:not([data-sideways]) > [data-gap-band] > span {
+  inset-block-start: 50%;
+  inset-inline-start: calc(100% + var(--ui-space-3));
+  translate: 0 -50%;
+}
+
+.gap-specimen[data-sideways] > [data-gap-band] > span {
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+}

@@ -1,0 +1,24 @@
+---
+import Autocomplete from '@odere-pro/astro/Autocomplete.astro';
+---
+
+<form id="report-city">
+  <Autocomplete
+    label="City"
+    name="city"
+    options={['Göteborg', 'Malmö', 'Stockholm', 'Uppsala']}
+    emptyLabel="No city of the list matches."
+    countLabel="Cities in the list: {count}"
+    optionsOnly
+    invalidLabel="Invalid."
+    unknownMessage="Choose a city of the list."
+  />
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#report-city');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    console.log('Send to the server here', new FormData(form).get('city'));
+  });
+</script>

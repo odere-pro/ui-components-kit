@@ -1,6 +1,12 @@
 ---
 import '@odere-pro/css/components/composer.css';
-import { composerProblems, rootAttributes, type ComposerProps } from '@odere-pro/core';
+import {
+  composer,
+  givenProps,
+  composerProblems,
+  rootAttributes,
+  type ComposerProps,
+} from '@odere-pro/core';
 import { arrowUp16, attach16, sparkle16, stop16 } from '@odere-pro/icons';
 import Button from '../Button/Button.astro';
 import type { HTMLAttributes } from 'astro/types';
@@ -11,12 +17,13 @@ const problems = composerProblems(Astro.props);
 if (problems.length > 0) throw new Error(`Composer: ${problems.join('; ')}`);
 
 const { label, placeholder, sendLabel, stopLabel, attachLabel, working, ...attributes } =
-  Astro.props;
+  givenProps(composer.props, Astro.props);
 const root = rootAttributes(
   {
     class: 'ui-composer',
     'data-part': 'root',
     'data-ui-composer': '',
+    'data-ui-aura': '',
     'data-working': working === undefined ? undefined : '',
   },
   attributes,
@@ -28,8 +35,6 @@ const root = rootAttributes(
     <Fragment set:html={sparkle16} /><span>{working}</span>
   </p>
   <div data-part="box">
-    <span data-part="aura-pulse" aria-hidden="true"></span>
-    <span data-part="aura-edge" aria-hidden="true"></span>
     {attachLabel !== undefined && <Button label={attachLabel} value="attach" iconAlone hidden>
       <Fragment set:html={attach16} />
     </Button>}

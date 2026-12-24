@@ -1,4 +1,5 @@
 import { listOf, shape, string, type Infer, type Shape } from './schema.ts';
+import { problemsOf } from './given.ts';
 import { emptyText, linkListProblems } from './problems.ts';
 
 export const partNavProps = {
@@ -8,7 +9,7 @@ export const partNavProps = {
 
 export type PartNavProps = Infer<typeof partNavProps>;
 
-export const partNavProblems = (props: PartNavProps): string[] => [
+export const partNavProblems = problemsOf(partNavProps, (props) => [
   ...emptyText(props, ['label']),
   ...linkListProblems('parts', 'part', props.parts),
   ...props.parts.flatMap(({ id, number }, i) =>
@@ -16,4 +17,4 @@ export const partNavProblems = (props: PartNavProps): string[] => [
       ? []
       : [`parts: the number of "${id}" is "${number}", not its place "${i + 1}" in the list`],
   ),
-];
+]);

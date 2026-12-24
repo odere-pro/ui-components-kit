@@ -5,9 +5,9 @@ import { composite, contrastRatio, parseColour, tokenResolver, withAlpha } from 
 import { read, tableRows } from './testing/rules.js';
 
 const file = readTokens() as Record<string, unknown>;
-const screens = read('docs/design/screens.md');
+const layout = read('docs/design/layout.md');
 const colour = read('docs/design/colour.md');
-const rows = tableRows(screens, '## The mesh (S-2)');
+const rows = tableRows(layout, '## The mesh (S-2)');
 const themes = ['light', 'dark', 'classic-light', 'classic-dark'] as const;
 
 const percent = (text: string | undefined, pattern: RegExp): number => {

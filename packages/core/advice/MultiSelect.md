@@ -1,0 +1,37 @@
+---
+description: "A form field for several choices in a small space: a button with a summary that opens a panel of check boxes."
+tags: [advice, component]
+timestamp: 2026-12-23T15:10:00Z
+---
+
+# MultiSelect
+
+## Use it when
+
+- The user picks more than one option, and the page has no space for the full list, such as in a row of filters.
+
+## Use something else when
+
+- The list has only a few options, and the page has the space: use a CheckboxGroup. The user then sees each option with no press.
+- The user picks 1 option: use a Select.
+- The panel holds more than check boxes: use a Popover.
+
+## Needs
+
+- `noneLabel` and `countLabel`. The library holds no text. `{count}` in `countLabel` is the number of choices.
+- A server that reads each value with the same name, such as `form.getAll('store')`.
+
+## Accessibility
+
+- The name of the button is the label and the summary. Write a summary that makes sense after the label: "Stores 2 stores".
+- Space turns a box on or off, and the panel stays open. Escape closes it and keeps the choice.
+- With no script, the check boxes show on the page in place of the button.
+
+## Mistakes
+
+- `required` with no `requiredMessage`. The user then reads the text of the browser, which speaks of 1 box.
+- A `message` with no `invalidLabel`. The error then has only the icon in front of it.
+- `required` with no word about it in `label`. The MultiSelect shows no mark. Write "(required)" in the label.
+- A check of `required` in the browser only. With no script, no check runs. Check it on the server too.
+- A `countLabel` with no `{count}`, or a value in `values` that is no option. The build stops.
+- A script that sets `checked` on a box. The summary changes only after a `change` event, so send one.

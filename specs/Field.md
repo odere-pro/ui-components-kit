@@ -1,25 +1,25 @@
 ---
-description: "The spec of the Field: one native input or select with its label, its help text and its invalid state."
+description: "The spec of the Field: one native input with its label, its help text and its invalid state."
 tags: [spec, component]
 timestamp: 2026-12-22T12:38:00Z
 ---
 
 # Field
 
-Bottom line: a Field is one form field: a visible label, a native `input` or `select`, and a help text. An invalid Field shows the error icon and the word "Invalid" in front of its message.
+Bottom line: a Field is one form field: a visible label, a native `input`, and a help text. An invalid Field shows the error icon and the word "Invalid" in front of its message.
 
 ## Purpose
 
-- The user types a short text or chooses one option (K-4).
-- The text field, the invalid field and the select are one component. The label, the box, the help text and the states are the same. Only the native element differs.
-- With `options`, the Field renders a native `select`. With no `options`, it renders a native `input`.
+- The user types a short text, or gives a number, a day or a time (K-4).
+- A number, a day and a time are values of `type`, not components. The browser gives the keys, the spin buttons and the picker, as it gives the list of a [Select](Select.md). The picker follows the mode of the page (`color-scheme`), and the browser writes the day in the language of the user.
+- `min`, `max` and `step` are only for the types `number`, `date`, `time` and `datetime-local`. The browser refuses the form when the value is out of these limits. The server must check it too.
+- The [TextArea](TextArea.md) takes a text of more than 1 line, the [FileField](FileField.md) takes files, and the [Slider](Slider.md) takes a value on a scale when the exact number is not important. The [Select](Select.md) takes 1 choice, the [MultiSelect](MultiSelect.md) takes more than one, and the [Autocomplete](Autocomplete.md) takes a text with suggestions. The 6 controls share the label, the edge, the text under the control and the states.
 - A check box is a different component, because its label sits at its side and it has no box around a text. See [Checkbox](Checkbox.md).
 - The Field works in a native `form` with no script. The page sends the form and checks the value.
 - The `label` element has `for` with the id of the control. So a click on the label moves the focus to the control.
 - The help text and the message have an id. The control has `aria-describedby` with these ids, the message first.
 - With a `message`, the Field is invalid. The control has `aria-invalid="true"`. The message says what is wrong and what the user can do (K-5, Web Content Accessibility Guidelines (WCAG) 3.3.1, 3.3.3).
 - The Field sets no live region. After a failed send, the page moves the focus to the first invalid Field.
-- The list of a `select` is the list of the browser. The library does not draw it.
 - The Field writes no `style` attribute and no inline event handler.
 - Keyboard: Tab moves to the control. The keys inside it are those of the native element.
 - Screen reader: it reads the label, the value, the word for an invalid entry and the text under the control.
@@ -31,9 +31,8 @@ Bottom line: a Field is one form field: a visible label, a native `input` or `se
 |---|---|---|---|
 | root | `div` | `root` | Holds the parts of one form field |
 | label | `label` | `label` | The visible name, from the prop `label` |
-| box | `div` | `box` | Holds the control and the chevron |
-| control | `input` or `select` | `control` | The native element with the value |
-| chevron | An icon with `aria-hidden="true"` | `chevron` | Shows that a `select` opens: `chevron_down` at 16 px (M-2). Only with `options` |
+| box | `div` | `box` | Holds the control |
+| control | `input` | `control` | The native element with the value |
 | message | `p` | `message` | The error icon, the word and the message of an invalid Field. Only with `message` |
 | help | `p` | `help` | The help text. Only with `help` |
 
@@ -49,11 +48,11 @@ Bottom line: a Field is one form field: a visible label, a native `input` or `se
 |---|---|---|---|
 | `label` | `string`, required | None | The visible name of the form field |
 | `name` | `string`, required | None | The native `name`: the name of the value in the form |
-| `value` | `string` | No value | The first value. With `options`, it is the value of one of them. After the first render, the native element owns it |
-| `type` | `text`, `email`, `url`, `tel` or `password` | `text` | The native `type` of the `input`. Never with `options` |
-| `options` | Array of `{ value, label }` | No value | The options of the `select` |
-| `options[].value` | `string`, required | None | The value of the option in the form |
-| `options[].label` | `string`, required | None | The visible text of the option |
+| `value` | `string` | No value | The first value. After the first render, the native element owns it |
+| `type` | `text`, `email`, `url`, `tel`, `password`, `"search"`, `number`, `date`, `time` or `datetime-local` | `text` | The native `type` of the `input` |
+| `min` | `string` | No value | The smallest value, in the form of `value`. Only for a number, a day or a time |
+| `max` | `string` | No value | The largest value, as `min` |
+| `step` | `string` | No value | The native `step`: a number above 0 or `any`. For a time, in seconds |
 | `help` | `string` | No value | The help text under the control, for example the form of the value |
 | `message` | `string` | No value | What is wrong with the value and what to do. It turns on the state invalid |
 | `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". A `message` needs it |
@@ -63,7 +62,9 @@ Bottom line: a Field is one form field: a visible label, a native `input` or `se
 
 - An attribute that is not a prop goes to the root, not to the control. See [Attributes of the root](README.md#attributes-of-the-root).
 - The Field sends no event of its own. The page listens to the native `input` and `change` events.
-- Core refuses each text that is empty, an empty array of `options`, `type` with `options`, a `value` that is no option, and `message` with no `invalidLabel`.
+- Core refuses an empty `label` or `name`, and a `min`, a `max` or a `step` for a type that has none.
+- Core refuses a `value`, a `min` or a `max` that the browser would drop. A number is `38` or `1.5`, a day is `2026-12-24`, a time is `09:30`, and a `datetime-local` is `2026-12-24T09:30`. It also refuses a `min` above the `max`. For a time it permits it, because the time can go over midnight.
+- A `message` with no `invalidLabel` shows after the icon with no word. The control is still invalid for a screen reader (`aria-invalid`).
 - The Field has no placeholder prop. A placeholder goes away when the user types, so the help text gives the example.
 
 ## States
@@ -86,7 +87,7 @@ The component style reads only `--ui-*` variables.
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, C-6 | The label, the value, the word and the message |
-| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text and the chevron |
+| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text |
 | `color.subtle` | `--ui-color-subtle` | The control edge | K-4, L-4 | The edge |
 | `color.agent.error` | `--ui-color-agent-error` | The error colour | K-4, C-4 | The edge and the icon of an invalid Field |
 | `color.focus` | `--ui-color-focus` | The focus ring | L-4 | The ring |
@@ -94,10 +95,10 @@ The component style reads only `--ui-*` variables.
 | `border.width` | `--ui-border-width` | 1 px | L-4 | The edge, inside the size |
 | `height.control` | `--ui-height-control` | 34 px | K-4, L-3 | The height of the control |
 | `space.4` | `--ui-space-4` | 13 px | K-4, L-3 | The padding P, less the 1 px edge |
-| `space.3` | `--ui-space-3` | 8 px | K-4, L-3 | The label to the control, and the value to the chevron |
+| `space.3` | `--ui-space-3` | 8 px | K-4, L-3 | The label to the control |
 | `space.2` | `--ui-space-2` | 5 px | K-4, L-3 | The control to the help text, and the icon to the word |
 | `radius.control` | `--ui-radius-control` | 8 px | K-4, L-5 | The corners |
-| `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The error icon and the chevron. The icon carries its own size: no token yet (SQ-6) |
+| `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The error icon. The icon carries its own size: no token yet (SQ-6) |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | All text |
 | `type.label.*`, `type.body.*`, `type.small.*` | `--ui-type-label-*`, `--ui-type-body-*`, `--ui-type-small-*` | The roles of T-2 | T-2, L-3 | The label (Q-1), the value, the text under the control |
 
@@ -107,10 +108,10 @@ The component style reads only `--ui-*` variables.
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `label`, `input` and `select`. `aria-describedby` names the text under the control, and `aria-invalid` gives the state (WCAG 1.3.1, 3.3.1, 3.3.2, 4.1.2). `autocomplete` gives the purpose of the input (WCAG 1.3.5). A focus never changes the page (WCAG 3.2.1) |
+| DS-1 | The native `label` and `input`. `aria-describedby` names the text under the control, and `aria-invalid` gives the state (WCAG 1.3.1, 3.3.1, 3.3.2, 4.1.2). `autocomplete` gives the purpose of the input (WCAG 1.3.5). A focus never changes the page (WCAG 3.2.1) |
 | DS-2 | The control edge has 3.35 and 3.46 to 1 on the page, and 3.09 and 3.19 to 1 on the surface (L-4, C-5). The error edge has 4.65 and 3.51 to 1 on the page, and 4.29 and 3.22 to 1 on the surface. Each needs 3 to 1. The muted help text has 5.10 to 1 or more on the page and the surface (C-5). A disabled Field has no contrast need |
 | DS-3 | The style uses only the variables of the section "Tokens". The 40% opacity of a disabled control is a number, as in the Button |
-| DS-4 | Field, help, message, options and `invalidLabel` are terms of the vocabulary |
+| DS-4 | Field, help, message and `invalidLabel` are terms of the vocabulary |
 | DS-5 | The 2 px ring in `color.focus` on the control (L-4) |
 | DS-6 | The control is 34 px high (L-3). This meets the 24 by 24 px of WCAG 2.2 criterion 2.5.8 |
 | DS-7 | The Field has no motion |
@@ -121,12 +122,16 @@ The component style reads only `--ui-*` variables.
 |---|---|---|
 | `default` | `{ label: "Agent name", name: "agent", value: "agent-2", help: "Shows on each message and change." }` | An `input` with a help text |
 | `invalid` | `{ label: "Branch", name: "branch", value: "agent/docs move", invalidLabel: "Invalid.", message: "A branch name has no spaces. Use a hyphen.", help: "Letters, numbers and hyphens" }` | The error edge, the icon and the word, with the help text under the message |
-| `select` | `{ label: "Model", name: "model", value: "default", options: [{ value: "default", label: "Default" }, { value: "small", label: "Small" }] }` | A `select` with the chevron |
 | `text` | `{ label: "Agent name", name: "agent", type: "text" }` | An empty `input` |
 | `email` | `{ label: "Work email", name: "email", type: "email", autocomplete: "email" }` | The type `email` with its purpose |
 | `url` | `{ label: "Address of the repository", name: "repository", type: "url" }` | The type `url` |
 | `tel` | `{ label: "Phone number", name: "phone", type: "tel", autocomplete: "tel" }` | The type `tel` with its purpose |
 | `password` | `{ label: "Password", name: "password", type: "password", autocomplete: "current-password" }` | The type `password` with its purpose |
+| `searchType` | `{ label: "Name of the run", name: "run", type: "search", value: "report" }` | `type="search"`. The browser gives a button that empties it |
+| `number` | `{ label: "Agents at the same time", name: "agents", type: "number", value: "4", min: "1", max: "8", help: "1 to 8" }` | The type `number` with its limits |
+| `date` | `{ label: "First day", name: "day", type: "date", value: "2026-12-24", min: "2026-12-01" }` | The type `date`, with the first day that counts |
+| `time` | `{ label: "Start of the run", name: "start", type: "time", value: "09:30", step: "900" }` | The type `time` in steps of 15 minutes |
+| `datetimeLocal` | `{ label: "End of the run", name: "end", type: "datetime-local", value: "2026-12-24T17:00" }` | The type `datetime-local` |
 | `required` | `{ label: "Branch (required)", name: "branch", required: true }` | The label says that the user must fill it |
 | `disabled` | `{ label: "Agent name", name: "agent", value: "agent-2", disabled: true }` | A Field that the user cannot use now |
 | `long` | `{ label: "The name of the branch for the weekly report of each store", name: "branch", value: "a-branch-with-a-long-name-for-the-weekly-report-of-each-store", invalidLabel: "Invalid.", message: "The name has 61 characters. Use 50 characters or less, and no spaces." }` | A long label, value and message |
@@ -140,7 +145,7 @@ No question is open. The owner answered each one on 2026-12-22 with "accept reco
 | Q-1 | The label has no type role in K-4 | A: the Label role in `color.text` | Rule K-4 |
 | Q-2 | The guide fills a field with 2 colours that no role has | A: no fill | Rule K-4 and L-4 |
 | Q-3 | Does the message take the place of the help text? | B: the message shows, and the help text stays under it | Rule K-4 |
-| Q-4 | A text area of more than one line | A: none in the first version. The [Composer](Composer.md) has its own | This spec |
+| Q-4 | A text area of more than one line | A: none in the first version. On 2026-12-23 the owner asked for the missing inputs, so the [TextArea](TextArea.md) now takes it | [TextArea](TextArea.md) |
 | Q-5 | The hover state and the disabled state | A: no change on hover, and the disabled look of K-2 | Rule K-4 |
 | Q-6 | How does the user see that a field is required? | A: the page writes it in the label | Rule K-4 |
 | Q-7 | The height for a finger | A: 34 px on each screen | Rule K-4 |

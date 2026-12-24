@@ -22,7 +22,8 @@ const label = async ({ canvasElement }: Play) => {
 };
 
 export default {
-  title: 'Components/Kicker',
+  title: 'Components/Text/Kicker',
+  id: 'components-kicker',
   component: Kicker,
 };
 

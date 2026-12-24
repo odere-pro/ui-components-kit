@@ -66,12 +66,6 @@ describe('BT-5 Button: describedBy points at the text that describes it', () => 
     expect(fits(button.props, button.fixtures.described)).toEqual([]);
     expect(buttonProblems(button.fixtures.described)).toEqual([]);
   });
-
-  it('refuses an empty describedBy, because it points at no element', () => {
-    expect(buttonProblems({ label: 'Accept', describedBy: ' ' })).toEqual([
-      'describedBy: give the id of one element or more',
-    ]);
-  });
 });
 
 describe('BT-6 Button: current marks the item that the user sees, hidden keeps it off the page', () => {

@@ -1,0 +1,96 @@
+---
+import './reading-progress.css';
+import { textBulletListLtr16 } from '@odere-pro/icons';
+import DocLayout from '../../components/DocLayout/DocLayout.astro';
+import Kicker from '../../components/Kicker/Kicker.astro';
+import Link from '../../components/Link/Link.astro';
+import ModeSwitch from '../../components/ModeSwitch/ModeSwitch.astro';
+import Part from '../../components/Part/Part.astro';
+import PartNav from '../../components/PartNav/PartNav.astro';
+import Popover from '../../components/Popover/Popover.astro';
+import ProgressBar from '../../components/ProgressBar/ProgressBar.astro';
+import Section from '../../components/Section/Section.astro';
+import Toc from '../../components/Toc/Toc.astro';
+import { partLinks, parts, total } from './handbook.ts';
+
+const place = `Part 1 of ${total}`;
+const placeTemplate = 'Part {part} of {total}';
+---
+
+<div data-example="reading-progress">
+  <DocLayout
+    title="Open a new store"
+    kicker="Handbook"
+    leftLabel="Handbook"
+    rightLabel="In this part"
+    skipLabel="Skip to the text"
+  >
+    <div slot="left" class="reading-progress-side">
+      <Kicker text="Open a new store" class="reading-progress-name" />
+      <Popover label="Parts" iconAlone class="reading-progress-list">
+        <Fragment slot="icon" set:html={textBulletListLtr16} />
+        <PartNav label="Parts of the handbook" parts={partLinks} />
+      </Popover>
+      <div class="reading-progress-parts"><PartNav label="Parts" parts={partLinks} /></div>
+      <div class="reading-progress-foot">
+        <ProgressBar
+          class="reading-progress-bar"
+          label="Read so far"
+          value={0}
+          text="0%"
+          template="{percent}%"
+          detail={place}
+          detailTemplate={placeTemplate}
+          variant="dotted"
+        />
+        <p class="reading-progress-place">
+          <span data-ui-counter data-text={placeTemplate}>{place}</span
+          >{' '}<span data-ui-progress data-text="{percent}%"
+            ><span data-ui-progress-text>0%</span></span
+          >
+        </p>
+        <ul class="reading-progress-links">
+          <li><Link href="#place" label="Start of the text" /></li>
+          <li><Link href="#questions" label="Who to ask" /></li>
+        </ul>
+        <ModeSwitch dark="Dark" light="Light" toDark="switch to dark" toLight="switch to light" />
+      </div>
+    </div>
+    {parts.map(({ id, number, title, lead, sections }) => <Part
+      id={id}
+      number={number}
+      kicker={`Part ${number}`}
+      title={title}
+      lead={lead}
+      level={2}
+    >
+      {sections.map((section) => <Section
+        id={`${id}-${section.id}`}
+        title={section.title}
+        level={3}
+      >
+        {section.text.map((text) => <p>{text}</p>)}
+      </Section>)}
+    </Part>)}
+    <div slot="right" class="reading-progress-outline">
+      <Kicker text="In this part" />
+      {parts.map(({ id, number, title, sections }) => (
+        <Toc
+          part={number}
+          label={`Sections of ${title}`}
+          items={sections.map((section) => ({
+            id: `${id}-${section.id}`,
+            label: section.title,
+          }))}
+        />
+      ))}
+    </div>
+  </DocLayout>
+</div>
+
+<script>
+  import { bindOnPages } from '../../page-binds.ts';
+  import { bindReadingProgress } from './reading-progress.ts';
+
+  bindOnPages(() => bindReadingProgress(document));
+</script>

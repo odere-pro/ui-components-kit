@@ -46,7 +46,7 @@ describe('A-5 AgentLine says who works, its state and its time in one line', () 
   });
 
   it('refuses an empty text and a state that it does not know', async () => {
-    for (const key of ['label', 'stateLabel', 'time'])
+    for (const key of ['label', 'stateLabel'])
       await expect(render({ ...fixtures.default, [key]: ' ' })).rejects.toThrow(
         `AgentLine: ${key}: the text is empty`,
       );

@@ -1,0 +1,57 @@
+---
+import '@odere-pro/css/theme.css';
+import { copy16, info16 } from '@odere-pro/icons';
+import Button from '@odere-pro/astro/Button.astro';
+import Dialog from '@odere-pro/astro/Dialog.astro';
+import Field from '@odere-pro/astro/Field.astro';
+import Link from '@odere-pro/astro/Link.astro';
+import Popover from '@odere-pro/astro/Popover.astro';
+import Tooltip from '@odere-pro/astro/Tooltip.astro';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>The parts next to a control</title>
+  </head>
+  <body>
+    <main>
+      <h1>Runs</h1>
+      <Button label="Before" id="before" />
+      <Popover label="Name the run" id="form">
+        <Field label="Name" name="run" />
+        <Field label="Reason" name="reason" />
+        <Button label="Save the name" value="save" />
+      </Popover>
+      <Button label="After" id="after" />
+      <Popover label="Details of the run" id="details" iconAlone>
+        <Fragment slot="icon" set:html={info16} />
+        <p>The agent read 12 files.</p>
+      </Popover>
+      <Button label="Send the report" id="send" data-ui-dialog-open="report" hidden />
+      <p style="margin-block-start: 89px">
+        <Tooltip text="Copies the link of this run" id="copy">
+          <Button label="Copy" iconAlone><Fragment set:html={copy16} /></Button>
+        </Tooltip>
+        <Tooltip text="Starts the run again" id="again"><Button label="Run again" /></Tooltip>
+        <Tooltip text="Opens the log in this page" id="log">
+          <Link href="#log" label="Log" />
+        </Tooltip>
+      </p>
+      <div style="block-size: 200vh"></div>
+    </main>
+    <Dialog id="report" title="Send the report" confirmLabel="Send" cancelLabel="Cancel">
+      <Popover label="Add a note" id="note"><Field label="Note" name="note" /></Popover>
+      <Tooltip text="Adds the 3 files of the run" id="files"><Button label="Add files" /></Tooltip>
+    </Dialog>
+    <script>
+      import { popoverPanel } from '@odere-pro/core';
+
+      const form = document.getElementById('form') as HTMLElement;
+      form
+        .querySelector('[data-value="save"]')
+        ?.addEventListener('click', () => popoverPanel.closePopover(form));
+    </script>
+  </body>
+</html>

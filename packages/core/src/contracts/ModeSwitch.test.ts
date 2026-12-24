@@ -19,6 +19,6 @@ describe('W21-12 ModeSwitch: the problems of its props', () => {
     ]);
     expect(
       modeSwitchProblems({ dark: 'D', light: 'L', toDark: 'a', toLight: 'b', shortcut: ' ' }),
-    ).toEqual(['shortcut: the shortcut is one character']);
+    ).toEqual([]);
   });
 });

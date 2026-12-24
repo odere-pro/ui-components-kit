@@ -1,25 +1,14 @@
 import { fileURLToPath } from 'node:url';
-import { chromium, type Browser, type BrowserContextOptions, type Page } from 'playwright';
+import {
+  chromium,
+  type Browser,
+  type BrowserContextOptions,
+  type Page,
+  type Request,
+} from 'playwright';
 import { build } from 'vite';
+import type { StoryResult } from './page/story.ts';
 import { serveSite } from './site.ts';
-
-type StoryResult = {
-  storyId: string;
-  status: string;
-  reporters: { type: string; status: string; result?: { violations?: { id: string }[] } }[];
-};
-type Preview = {
-  channel?: {
-    emit: (event: string, detail: object) => void;
-    last: (event: string) => StoryResult[] | undefined;
-  };
-};
-
-declare global {
-  interface Window {
-    __STORYBOOK_PREVIEW__?: Preview;
-  }
-}
 
 const bundleMeasures = async (): Promise<string> => {
   const entry = fileURLToPath(new URL('./page/index.ts', import.meta.url));
@@ -40,11 +29,6 @@ export type StoryPage = {
   select: (id: string) => Promise<void>;
 };
 
-const resultOf = (id: string): StoryResult | false => {
-  const [last] = window.__STORYBOOK_PREVIEW__?.channel?.last('storyFinished') ?? [];
-  return last?.storyId === id && last;
-};
-
 const problemsOf = ({ status, reporters }: StoryResult): string[] => {
   if (status !== 'error') return [];
   const faults = reporters.filter((reporter) => reporter.status !== 'passed');
@@ -57,9 +41,12 @@ const problemsOf = ({ status, reporters }: StoryResult): string[] => {
 const rest = async () => {
   await document.fonts.ready;
   await Promise.allSettled([...document.images].map((image) => image.decode()));
-  for (const animation of document.getAnimations())
-    if (Number.isFinite(animation.effect?.getComputedTiming().endTime)) animation.finish();
+  if (document.querySelector('iframe') !== null) await window.measures.sizesFollow();
+  window.measures.endMotion();
 };
+
+const isLeftByItsFrame = (page: Page, request: Request): boolean =>
+  request.failure()?.errorText === 'net::ERR_ABORTED' && request.frame() !== page.mainFrame();
 
 const watch = (page: Page): string[] => {
   const problems: string[] = [];
@@ -67,7 +54,9 @@ const watch = (page: Page): string[] => {
     if (['error', 'warning'].includes(message.type())) problems.push(message.text().slice(0, 200));
   });
   page.on('pageerror', (error) => problems.push(error.message));
-  page.on('requestfailed', (request) => problems.push(`the request failed: ${request.url()}`));
+  page.on('requestfailed', (request) => {
+    if (!isLeftByItsFrame(page, request)) problems.push(`the request failed: ${request.url()}`);
+  });
   page.on('response', (response) => {
     if (response.status() >= 400) problems.push(`${response.status()}: ${response.url()}`);
   });
@@ -86,8 +75,9 @@ export const startStorybook = async () => {
     const page = await context.newPage();
     const problems = watch(page);
     const settle = async (id: string) => {
-      const result = await page.waitForFunction(resultOf, id);
+      const result = await page.waitForFunction((story) => window.measures.resultOf(story), id);
       problems.push(...problemsOf((await result.jsonValue()) as StoryResult));
+      await page.waitForFunction(() => window.measures.framesAreDone());
       await page.evaluate(rest);
     };
     return {

@@ -6,11 +6,11 @@ timestamp: 2026-12-21T12:21:30Z
 
 # Agent parts
 
-Bottom line: an agent always has a label and one of 4 states in words. Its work log stays apart from the conversation, and the user reviews each change once. The agent aura shows only while an agent works.
+Bottom line: an agent always has a label and one of 4 states in words. Its work log stays apart from the conversation, and the user reviews each change once. The agent aura shows around a control only while an agent works on it.
 
 ## Components (A-1)
 
-`docs/standard/vocabulary.csv` lists the 10 names in the group `component`. The specification stream gives each component its spec.
+`docs/standard/vocabulary.csv` lists the 10 names in the group `component`. A-4 has one more part, the `AgentAura`. The specification stream gives each component its spec.
 
 | Component | What it does |
 |---|---|
@@ -29,7 +29,7 @@ Bottom line: an agent always has a label and one of 4 states in words. Its work 
 
 - The 4 states are working, waiting for input, error and done. The vocabulary of the library defines the 4 words.
 - The state is always a word. A wash and a small square in the colour of the state are a second cue. [colour.md](colour.md) gives the colours. In print, the square is ink and there is no wash (C-8).
-- A spinner alone is not a state. While an agent works, a light band moves once across the words of each new step: see the motion of [icons-and-motion.md](icons-and-motion.md).
+- A spinner alone is not a state. While an agent works, a light band moves once across the words of each new step: see the motion of [component-rules.md](component-rules.md).
 - An error shows its icon and the word "Error". A row with an error has no wash.
 
 ## AI text (A-3)
@@ -37,24 +37,29 @@ Bottom line: an agent always has a label and one of 4 states in words. Its work 
 - Text that an agent wrote is muted ink, under a `ProvenanceBadge`.
 - A `ProvenanceBadge` has a 1 px edge in the line colour, no fill and corners of 5 px. It is 23 px high, with 7 px from its edge to the content. The icon sits 5 px from the text, and all its text is muted.
 - Only the words of the user have a ground: the card ground, at the end side of the chat. So the user can see at a glance which words are the user's own.
-- A message of the user takes 80% of the chat column or less. L-3 of [layout.md](layout.md) gives its padding and its corners.
+- A message of the user takes 80% of the chat column or less. L-3 of [component-rules.md](component-rules.md) gives its padding and its corners.
 - 2 messages of the same writer are 8 px apart. When the writer changes, the space is 21 px.
 
 ## Agent aura (A-4)
 
-The aura shows around the composer only, while an agent works. It stops when the agent stops.
+The aura shows around the control that an agent works on. A control starts an action or takes a value: a button, a field, a list to choose from, a checkbox. The aura never goes around a part that shows data, such as a card, a table, a chart or a text. It starts when the agent starts and stops when the agent stops. The component `AgentAura` puts it around the control. The composer has it with no other part.
 
 | Part | Rule |
 |---|---|
-| Colours | The seal and the working blue `#5A82B3` |
-| Edge | A 1 px line on the edge of the composer, at 85% of its strength. The 2 colours make one turn in 8 s, linear. The motion stops after 5 s. The line turns as one layer, so the motion stays smooth |
-| Pulse | A band of the 2 colours under the composer, 13 px in at its sides and 4 px lower, with a blur of 21 px. It shows only outside the composer. Its opacity goes from 14% to 30% and back in 3 s, ease in and out. It does not turn. It pulses for 5 s, then it stays still at 14% while the agent works |
+| Place | Around the control. It has no space to a control with an edge (a fill, or a border on 4 sides), and 8 px to a control with no edge, such as a checkbox. In a field, the aura goes around the input only, not around the label and the help text. The help text is then 8 px under the input, not 5 px |
+| No script | The aura keeps 8 px to each control but a button and a field, because only the script can read the edge |
+| Colours | The seal at the start side and the working colour of the agent states (C-4 of [colour.md](colour.md)) at the end side |
+| Edge | A line of 2 px outside the control, at its full strength. It follows the corners of the control: its corner is the corner of the control and the space between them. A seal button has a gap of 2 px to the line. In the composer, the line takes the place of the edge of the composer |
+| Pulse | A soft light in the 2 colours, outside the control only, with a blur of 21 px. It sits 8 px to the side of its colour and 2 px lower. The seal has 52% of its strength and the working colour has 78% |
+| Motion | The light goes from 72% to 100% and back 2 times. The motion stops after 5 s. The edge does not move |
+| Steady look | The edge and the light at 72% stay while the agent works |
 | Start and stop | It fades in and out in 450 ms, `cubic-bezier(.165, .84, .44, 1)` |
-| Text | The line "agent-2 is writing a reply" sits above the composer. It is muted, and the light band of the working text has the text colour. The line keeps its space when no agent works, so the composer does not move |
-| Focus | The focus ring is outside the aura and always shows |
-| Reduced motion | The edge stands still. The pulse stands still at 14%. The fade and the light band stop |
+| Words | The words of the state are next to the control or in it, such as the help text of a field. A screen reader gets them from the `AgentAura` |
+| Composer | The line "agent-2 is writing a reply" sits above the composer. It is muted, and the light band of the working text has the text colour. The line keeps its space when no agent works, so the composer does not move |
+| Focus | The focus ring always shows. It is outside the aura, 3 px from its line. So the user can tell the focus from the aura |
+| Reduced motion | The aura starts at once with its steady look. The light, the fade and the light band do not move |
 
-The aura is decoration. The words of the state carry the state. The aura does not show in print (C-8 of [colour.md](colour.md)).
+The line has 3:1 or more at its weakest point (C-6 of [colour.md](colour.md)), but the aura never carries the state alone. The words carry it. The aura does not show in print (C-8 of [colour.md](colour.md)) or in forced colours.
 
 ## The look of each part (A-5)
 
@@ -62,7 +67,7 @@ The aura is decoration. The words of the state carry the state. The aura does no
 - A page shows one `InlineDiff` at a time, so the page keeps one seal button (C-3 of [colour.md](colour.md)).
 - A second button, such as Reject in `InlineDiff`, is a quiet button of [components.md](components.md).
 - Each button of the composer is a quiet button with an icon alone, also Send. Stop shows next to Send while an agent works, when the page can stop the agent. It never takes the place of Send.
-- The composer has the height and the corners of a large control (L-3 of [layout.md](layout.md)) and no fill, as a field. From its edge to the text there are 13 px, and 8 px to a button. Its parts are 8 px apart.
+- The composer has the height and the corners of a large control (L-3 of [component-rules.md](component-rules.md)) and no fill, as a field. From its edge to the text there are 13 px, and 8 px to a button. Its parts are 8 px apart.
 - The composer grows to 5 lines, then its text scrolls. Its buttons stay at the lower edge.
 - `AgentLabel` uses the bot icon at 16 px, next to text of 16 px.
 - `AgentLine` is one line in the Label role and the muted colour, at the top of a card of an agent. It has the bot icon at 16 px, the word for the role, the word of the state and the time, with a middle dot between 2 parts. It has no wash and no mark, so the seal button of the card stays the one strong mark. The error icon takes the place of the bot icon in an error.
@@ -83,7 +88,7 @@ A line of a diff that holds a colour value shows the colour next to the value. S
 
 | Part | Rule |
 |---|---|
-| Shape | A square of 13 px (`space.4`) with square corners (L-5 of [layout.md](layout.md)) |
+| Shape | A square of 13 px (`space.4`) with square corners (L-5 of [component-rules.md](component-rules.md)) |
 | Place | Before the value, 5 px (`space.2`) from it. A line break never comes between the 2 |
 | Edge | 1 px in `color.muted`, inside the size. The swatch has a fill and an edge, an exception to L-4. So white on white and black on black stay visible: 3.67:1 or more on each ground of a line |
 | Alpha | A colour with alpha lies over a check pattern of `color.page` and `color.track` |

@@ -2,6 +2,8 @@
 import '@odere-pro/css/components/task-card.css';
 import '@odere-pro/css/components/visually-hidden.css';
 import {
+  taskCard,
+  givenProps,
   partId,
   rootAttributes,
   taskCardFiles,
@@ -30,7 +32,7 @@ const {
   openLabel,
   texts,
   ...attributes
-} = Astro.props;
+} = givenProps(taskCard.props, Astro.props);
 const files = taskCardFiles({ filesChanged, texts });
 const heading = partId('task-card', 'heading');
 const root = rootAttributes(

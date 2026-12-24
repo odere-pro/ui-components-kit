@@ -40,7 +40,7 @@ describe('M-2 icon names', () => {
   });
 
   test('the names are the names of the design rule M-2', () => {
-    const rule = readFileSync(join(repoRoot, 'docs', 'design', 'icons-and-motion.md'), 'utf8');
+    const rule = readFileSync(join(repoRoot, 'docs', 'design', 'icons.md'), 'utf8');
     const section = rule.split('## The 65 icon names (M-2)')[1].split('\n## ')[0];
     const rows = section.split('\n').filter((line) => line.startsWith('| '));
     const listed = [...rows.join('\n').matchAll(/`([a-z0-9_]+)`/g)].map((match) => match[1]);
@@ -50,7 +50,7 @@ describe('M-2 icon names', () => {
   });
 
   test('M-2 names the 16 px swap of share and terminal', () => {
-    const rule = readFileSync(join(repoRoot, 'docs', 'design', 'icons-and-motion.md'), 'utf8');
+    const rule = readFileSync(join(repoRoot, 'docs', 'design', 'icons.md'), 'utf8');
     const section = rule.split('## The 65 icon names (M-2)')[1].split('\n## ')[0];
     for (const file of Object.values(SWAPPED_FILES).flatMap((sizes) => Object.values(sizes))) {
       expect(section).toContain(`\`${file}\``);

@@ -55,11 +55,8 @@ describe('W24-2 AgentState renders the state in words', () => {
     }
   });
 
-  it('refuses an empty label and an empty step', async () => {
+  it('refuses an empty label', async () => {
     await expect(render({ state: 'done', label: ' ' })).rejects.toThrow(/label: the text is empty/);
-    await expect(render({ state: 'working', label: 'Working', step: '' })).rejects.toThrow(
-      /step: the text is empty/,
-    );
   });
 });
 

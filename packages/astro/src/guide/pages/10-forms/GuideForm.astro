@@ -1,0 +1,88 @@
+---
+import './form.css';
+import Button from '../../../components/Button/Button.astro';
+import Callout from '../../../components/Callout/Callout.astro';
+import Card from '../../../components/Card/Card.astro';
+import Checkbox from '../../../components/Checkbox/Checkbox.astro';
+import CheckboxGroup from '../../../components/CheckboxGroup/CheckboxGroup.astro';
+import ErrorNote from '../../../components/ErrorNote/ErrorNote.astro';
+import Field from '../../../components/Field/Field.astro';
+import Select from '../../../components/Select/Select.astro';
+import {
+  content,
+  days,
+  emailField,
+  faultTexts,
+  formStates,
+  invalidLabel,
+  nameField,
+} from './form-data.ts';
+---
+
+<div class="guide-form" data-guide-form>
+  <div class="guide-form-test" data-form-test hidden>
+    <Checkbox label="Test: the server does not answer" name="refuse" />
+    <span>This is not part of the form.</span>
+  </div>
+  <div>
+    <form novalidate>
+      <Card title="New weekly report">
+        <Field {...nameField} />
+        <Field {...emailField} />
+        <Select label="Day" name="day" options={days} help="The report comes in the morning." />
+        <CheckboxGroup label="What it holds" name="content" options={content} values={['open']} />
+        <div data-form-error hidden>
+          <ErrorNote
+            errorLabel="Error."
+            message="The server did not answer, so the report is not made. Your values are still here."
+            buttonLabel="Send again"
+          />
+        </div>
+        <Fragment slot="actions">
+          <Button label="Create the report" value="submit" seal hidden />
+          <span class="guide-form-status" role="status" data-form-status></span>
+        </Fragment>
+      </Card>
+    </form>
+    <div data-form-sent tabindex="-1" hidden>
+      <Callout label="The report is made" icon="check">
+        <p>The first one comes on the day that you chose.</p>
+      </Callout>
+      <Button label="Create one more" value="again" />
+    </div>
+  </div>
+  <div class="guide-form-side">
+    <div role="status">
+      {formStates.map(({ id, title }, index) => <h3 data-form-state={id} hidden={index > 0}>
+        {title}
+      </h3>)}
+    </div>
+    {formStates.map(({ id, shows, why, app }, index) => <dl data-form-state={id} hidden={index > 0}>
+      <div>
+        <dt>What shows</dt>
+        <dd>{shows}</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>{why}</dd>
+      </div>
+      <div>
+        <dt>What your app does</dt>
+        <dd>{app}</dd>
+      </div>
+    </dl>)}
+  </div>
+  <template data-message="report">
+    <Field {...nameField} message={faultTexts.report} invalidLabel={invalidLabel} />
+  </template>
+  <template data-message="email">
+    <Field {...emailField} message={faultTexts.email} invalidLabel={invalidLabel} />
+  </template>
+</div>
+
+<script>
+  import { bindOnPages } from '../../../page-binds.ts';
+  import { bindForms } from './bind.ts';
+
+  bindOnPages(() => bindForms(document));
+</script>

@@ -1,0 +1,23 @@
+@layer reset, tokens, base, components;
+
+@import url('./form-text.css');
+
+@layer components {
+  :is(.ui-option-group, .ui-checkbox-group) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  :is(.ui-option-group, .ui-checkbox-group) > legend {
+    padding: 0;
+  }
+
+  :is(.ui-option-group, .ui-checkbox-group):disabled > legend {
+    opacity: 0.4;
+  }
+
+  :is(.ui-option-group, .ui-checkbox-group) > :not(p) + p {
+    margin-block-start: 0;
+  }
+}

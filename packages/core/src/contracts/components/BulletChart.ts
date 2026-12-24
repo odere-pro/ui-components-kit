@@ -7,6 +7,7 @@ import {
   string,
   type PropsOf,
 } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText, numberProblems } from '../problems.ts';
 
 const texts = {
@@ -69,7 +70,7 @@ export const bulletChart = defineContract({
 
 export type BulletChartProps = PropsOf<typeof bulletChart>;
 
-export const bulletChartProblems = (props: BulletChartProps): string[] => {
+export const bulletChartProblems = problemsOf(bulletChart.props, (props) => {
   if (props.rows.length === 0) return ['rows: the chart has no row'];
   const problems = [
     ...emptyText(props, ['title']),
@@ -79,10 +80,8 @@ export const bulletChartProblems = (props: BulletChartProps): string[] => {
     ]),
   ];
   const { marked } = props;
-  if (marked === undefined) return problems;
+  if (marked === undefined || props.texts.marked === undefined) return problems;
   if (!Number.isInteger(marked) || marked < 0 || marked >= props.rows.length)
     problems.push(`marked: no row has the index ${marked}`);
-  if ((props.texts.marked ?? '').trim() === '')
-    problems.push('texts.marked: the marked row needs its text');
   return problems;
-};
+});

@@ -1,4 +1,5 @@
 import { boolean, defineContract, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 
 export const chatBubble = defineContract({
@@ -14,5 +15,6 @@ export const chatBubble = defineContract({
 
 export type ChatBubbleProps = PropsOf<typeof chatBubble>;
 
-export const chatBubbleProblems = (props: ChatBubbleProps): string[] =>
-  emptyText(props, ['author']);
+export const chatBubbleProblems = problemsOf(chatBubble.props, (props) =>
+  emptyText(props, ['author']),
+);

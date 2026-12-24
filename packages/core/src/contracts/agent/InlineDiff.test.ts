@@ -113,10 +113,7 @@ describe('ID-COUNT the InlineDiff counts the reviewed parts (A-5)', () => {
     ]);
   });
 
-  it('refuses an empty count and a number of parts that is not whole', () => {
-    expect(inlineDiffProblems({ ...base, texts: { ...base.texts, count: ' ' } })).toContain(
-      'texts.count: the text is empty',
-    );
+  it('refuses a number of parts that is not whole', () => {
     expect(inlineDiffProblems({ ...base, reviewedBefore: 1.5 })).toEqual([
       'reviewedBefore: the count is not a whole number of 0 or more',
     ]);

@@ -3,16 +3,17 @@ import assert from 'node:assert/strict';
 import { group, read, resolve, section, tableRows } from './testing/rules.js';
 
 const layout = read('docs/design/layout.md');
+const componentRules = read('docs/design/component-rules.md');
 const px = (value: string): string => `${value}px`;
 
 test('T-2c the check box, the first row of L-5, takes its radius from the spacing scale', () => {
-  const [checkBox] = tableRows(layout, '## Corners (L-5)');
+  const [checkBox] = tableRows(componentRules, '## Corners (L-5)');
   assert.deepEqual(checkBox, ['3', 'Check box']);
   assert.equal(resolve('space.1').$value, px(checkBox[0]));
 });
 
 test('T-2c each radius token is the radius of its L-5 row', () => {
-  const [, ...rows] = tableRows(layout, '## Corners (L-5)');
+  const [, ...rows] = tableRows(componentRules, '## Corners (L-5)');
   const names = ['small', 'control', 'large', 'dialog'];
   assert.equal(rows.length, names.length);
   assert.deepEqual(group('radius').sort(), names.map((n) => `radius.${n}`).sort());
@@ -20,7 +21,7 @@ test('T-2c each radius token is the radius of its L-5 row', () => {
 });
 
 test('T-2c each height token is the height of its L-3 control row', () => {
-  const rows = tableRows(layout, '## The padding rule of components (L-3)');
+  const rows = tableRows(componentRules, '## The padding rule of components (L-3)');
   const names = ['small', 'control', 'large'];
   assert.deepEqual(group('height').sort(), names.map((n) => `height.${n}`).sort());
   names.forEach((name, i) => {
@@ -30,13 +31,13 @@ test('T-2c each height token is the height of its L-3 control row', () => {
 });
 
 test('T-2c the radius of each L-3 row equals the L-5 radius of the same size', () => {
-  const rows = tableRows(layout, '## The padding rule of components (L-3)');
+  const rows = tableRows(componentRules, '## The padding rule of components (L-3)');
   const radii = new Set(group('radius').map((path) => resolve(path).$value));
   for (const row of rows) assert.ok(radii.has(px(row[5])), `${row[0]}: ${row[5]} px`);
 });
 
 test('T-2c the border and focus widths are the values of L-4', () => {
-  const rule = section(layout, '## Borders (L-4)');
+  const rule = section(componentRules, '## Borders (L-4)');
   const border = /Every border is (\d+) px/.exec(rule);
   const focus = /focus ring is a (\d+) px outline with an offset of (\d+) px/.exec(rule);
   assert.ok(border && focus, 'L-4 gives no width');
@@ -48,8 +49,8 @@ test('T-2c the border and focus widths are the values of L-4', () => {
 });
 
 test('SIZE-1 L-3 says that the small height is never pressable', () => {
-  assert.match(layout, /`height\.small` is for display only\. It is never pressable/);
-  assert.match(layout, /A pressable part uses `height\.control` or larger/);
+  assert.match(componentRules, /`height\.small` is for display only\. It is never pressable/);
+  assert.match(componentRules, /A pressable part uses `height\.control` or larger/);
 });
 
 test('W23-1 the measure token is the largest line of body text of L-2', () => {

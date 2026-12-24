@@ -1,4 +1,5 @@
 import { defineContract, listOf, oneOf, shape, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 
 export const legendKeys = [
@@ -48,7 +49,7 @@ export const legend = defineContract({
 
 export type LegendProps = PropsOf<typeof legend>;
 
-export const legendProblems = (props: LegendProps): string[] => {
+export const legendProblems = problemsOf(legend.props, (props) => {
   if (props.items.length === 0) return ['items: the Legend has no key'];
   const seen = new Set<string>();
   return props.items.flatMap((item, i) => {
@@ -58,4 +59,4 @@ export const legendProblems = (props: LegendProps): string[] => {
     seen.add(label);
     return [];
   });
-};
+});

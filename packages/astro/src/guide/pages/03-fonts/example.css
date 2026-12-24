@@ -1,0 +1,93 @@
+.example-page {
+  display: grid;
+  gap: var(--ui-space-5);
+}
+
+.example-row {
+  display: grid;
+  grid-template-columns: var(--ui-space-8) minmax(0, 1fr);
+  gap: var(--ui-space-5);
+  align-items: center;
+}
+
+.example-row[data-type='small'] {
+  align-items: start;
+}
+
+.example-row[data-group] {
+  margin-block-start: var(--ui-space-7);
+}
+
+.example-row > div > :is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.example-row > div > p {
+  max-inline-size: var(--ui-width-measure);
+}
+
+.example-row h1 {
+  font-size: var(--ui-type-h1-size);
+  font-weight: var(--ui-type-h1-weight);
+  line-height: var(--ui-type-h1-line-height);
+  letter-spacing: var(--ui-type-h1-letter-spacing);
+}
+
+.example-row h2 {
+  font-size: var(--ui-type-h2-size);
+  font-weight: var(--ui-type-h2-weight);
+  line-height: var(--ui-type-h2-line-height);
+  letter-spacing: var(--ui-type-h2-letter-spacing);
+}
+
+.example-row > div > h3 {
+  font-size: var(--ui-type-h3-size);
+  font-weight: var(--ui-type-h3-weight);
+  line-height: var(--ui-type-h3-line-height);
+  letter-spacing: var(--ui-type-h3-letter-spacing);
+}
+
+.example-row code {
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-type-code-size);
+}
+
+.example-tag {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: var(--ui-type-small-size);
+  line-height: var(--ui-type-small-line-height);
+}
+
+.example-tag > strong {
+  font-weight: var(--ui-type-h4-weight);
+}
+
+.example-tag > span {
+  color: var(--ui-color-muted);
+}
+
+.example-tag > [data-screen='phone'] {
+  display: none;
+}
+
+@container ui-frame (width < 880px) {
+  .example-tag > [data-screen='wide'] {
+    display: none;
+  }
+
+  .example-tag > [data-screen='phone'] {
+    display: inline;
+  }
+
+  .example-row h1 {
+    font-size: var(--ui-type-h2-size);
+    line-height: var(--ui-type-h2-line-height);
+  }
+
+  .example-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space-1);
+  }
+}

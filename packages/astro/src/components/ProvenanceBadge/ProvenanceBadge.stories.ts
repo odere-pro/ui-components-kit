@@ -45,7 +45,8 @@ const wordsOnOneLine = async ({ canvasElement }: Play) => {
 };
 
 export default {
-  title: 'Agent parts/ProvenanceBadge',
+  title: 'Components/Agent/ProvenanceBadge',
+  id: 'agent-parts-provenancebadge',
   component: ProvenanceBadge,
 };
 

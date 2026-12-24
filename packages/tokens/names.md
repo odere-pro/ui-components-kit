@@ -63,12 +63,11 @@ Bottom line: this table is the contract for the other packages. A test checks th
 | `duration.enter` | 200 ms. New content. M-3 |
 | `duration.menu` | 450 ms. Menus and popovers. M-3 |
 | `duration.working` | 2 s for each pass. Working text. M-3 |
-| `aura.turn` | 8 s. One turn of the edge of the agent aura. A-4 |
-| `aura.pulse` | 3 s. The pulse of the agent aura goes up and back. A-4 |
 | `aura.motion` | 5 s. Then the agent aura stands still. A-4 |
-| `aura.rest` | 14%. The strength of the pulse at rest. A-4 |
-| `aura.peak` | 30%. The largest strength of the pulse. A-4 |
-| `aura.edge` | 85%. The strength of the turning edge. A-4 |
+| `aura.width` | 2 px. The edge of the agent aura. A-4 |
+| `aura.rest` | 72%. The strength of the pulse at rest. A-4 |
+| `aura.seal` | 52%. The strength of the seal in the pulse. A-4 |
+| `aura.working` | 78%. The strength of the working blue in the pulse. A-4 |
 | `aura.blur` | 21 px. The blur of the pulse. A-4 |
 | `easing.hover` | The curve of the hover fade. M-3 |
 | `easing.enter` | The curve of new content. M-3 |

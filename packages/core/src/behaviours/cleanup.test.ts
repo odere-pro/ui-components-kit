@@ -9,12 +9,14 @@ import { bindInlineDiff } from './diff-decisions.ts';
 import { bindMenu } from './menu.ts';
 import { bindModeSwitches, type ModeEnv } from './mode.ts';
 import { bindChangePreview } from './preview-decisions.ts';
+import { bindPopover } from './popover.ts';
 import { watchProgress } from './progress.ts';
 import { bindReviewPanel } from './review-flow.ts';
 import { bindScrollspy } from './scrollspy.ts';
 import { bindSummaries } from './summary.ts';
 import { bindTaskCard } from './task-review.ts';
 import { bindToast } from './toast.ts';
+import { bindTooltip } from './tooltip.ts';
 
 type Binder = (root: HTMLElement) => () => void;
 
@@ -88,6 +90,25 @@ const binders: Record<string, Binder> = {
     root.querySelector('button')?.click();
     return stop;
   },
+  popover: (root) => {
+    root.innerHTML = '<button></button><div data-part="panel" tabindex="-1"></div>';
+    const panel = root.querySelector('[data-part="panel"]') as HTMLElement;
+    panel.showPopover = () => undefined;
+    panel.hidePopover = () => undefined;
+    const stop = bindPopover(root);
+    root.querySelector('button')?.click();
+    document.dispatchEvent(new KeyboardEvent('keyup'));
+    return stop;
+  },
+  tooltip: (root) => {
+    root.innerHTML = '<button></button><span role="tooltip" id="hint"></span>';
+    const hint = root.querySelector('[role="tooltip"]') as HTMLElement;
+    hint.showPopover = () => undefined;
+    hint.hidePopover = () => undefined;
+    const stop = bindTooltip(root);
+    root.dispatchEvent(new PointerEvent('pointerenter'));
+    return stop;
+  },
   toast: (root) => {
     root.innerHTML =
       '<div role="status">Link copied</div><button data-value="action"></button><button data-value="dismiss"></button>';
@@ -101,8 +122,8 @@ describe('C-1 each DOM behaviour takes a root element and returns a cleanup func
     document.body.replaceChildren();
   });
 
-  it('covers the 16 DOM behaviours', () => {
-    expect(Object.keys(binders)).toHaveLength(16);
+  it('covers the 18 DOM behaviours', () => {
+    expect(Object.keys(binders)).toHaveLength(18);
   });
 
   it.each(Object.keys(binders))('%s removes each listener that it added', (name) => {

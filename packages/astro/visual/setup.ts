@@ -4,7 +4,7 @@ import classicCss from '@odere-pro/tokens/classic.css?inline';
 import { isMode } from '../.storybook/modes.ts';
 import { applyTheme, CLASSIC_STYLE_ID } from '../.storybook/themes.ts';
 import { shotsOf, type Shot } from './shots.ts';
-import { addStyle, fitPage, loadFonts } from './storyPage.ts';
+import { addStyle, endMotion, fitPage, loadFonts, loadScripts } from './storyPage.ts';
 
 const NOW = new Date('2026-01-01T12:00:00Z');
 const PADDING = 16;
@@ -22,7 +22,12 @@ const inState = async ({ theme, media, width, fluid = false }: Shot, take: () =>
     if (media) await commands.emulateMedia(media);
     await loadFonts();
     await fitPage(width, fluid, PADDING);
-    await take();
+    const still = await endMotion();
+    try {
+      await take();
+    } finally {
+      still.remove();
+    }
   } finally {
     style.remove();
     if (media) await commands.emulateMedia(null);
@@ -44,6 +49,7 @@ afterEach(async (context) => {
   const shots = shotsOf(meta.storyId, mode, story?.tags);
   meta.shots = shots.map(({ path }) => path);
   if (task.result?.state === 'fail') return;
+  await loadScripts();
   for (const shot of shots)
     await inState(shot, () =>
       expect.soft(page.elementLocator(document.body)).toMatchScreenshot(shot.path),

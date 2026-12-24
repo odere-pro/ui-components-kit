@@ -1,0 +1,32 @@
+---
+import './rules.css';
+import KitInspect from '../../kit/KitInspect.astro';
+
+interface Props {
+  title: string;
+  text: string;
+  layout?: 'row' | 'stack';
+}
+
+const { title, text, layout } = Astro.props;
+---
+
+<div class="rules-part" data-layout={layout}>
+  <h3>{title}</h3>
+  <p>{text}</p>
+  <KitInspect label={title}><slot /></KitInspect>
+  <script>
+    import { bindOnPages } from '../../../page-binds.ts';
+
+    bindOnPages(() => {
+      const abort = new AbortController();
+      const keepOpen = (event: Event): void => {
+        const { target } = event;
+        if (target instanceof Element && target.closest('[data-rules-still]') !== null)
+          event.stopPropagation();
+      };
+      document.addEventListener('click', keepOpen, { capture: true, signal: abort.signal });
+      return () => abort.abort();
+    });
+  </script>
+</div>

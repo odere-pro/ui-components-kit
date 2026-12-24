@@ -1,0 +1,32 @@
+---
+import Button from '@odere-pro/astro/Button.astro';
+import Select from '@odere-pro/astro/Select.astro';
+---
+
+<form id="report-store">
+  <Select
+    label="Store (required)"
+    name="store"
+    options={[
+      { value: '', label: 'Choose a store' },
+      { value: 'north', label: 'North' },
+      { value: 'south', label: 'South' },
+    ]}
+    help="The report counts the orders of this store."
+    required
+  />
+  <Button id="save-report-store" label="Save the store" seal />
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#report-store');
+  if (form) {
+    document
+      .getElementById('save-report-store')
+      ?.addEventListener('click', () => form.requestSubmit());
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      console.log('Send to the server here', new FormData(form).get('store'));
+    });
+  }
+</script>

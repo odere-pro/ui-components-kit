@@ -111,6 +111,7 @@ const ring = async (element: HTMLElement) => {
 
 export default {
   title: 'Layouts/Frame',
+  id: 'layouts-frame',
   component: Frame,
   parameters: { layout: 'fullscreen' },
 };

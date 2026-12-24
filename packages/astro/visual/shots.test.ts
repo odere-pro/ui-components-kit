@@ -39,9 +39,10 @@ describe('the screenshots of a story', () => {
   });
 
   it('VR-12 takes a story that sets its own mode 1 time, and a story with no image never', () => {
-    expect(paths('guide-type--page', 'light', [ONE_MODE_TAG])).toEqual(['light/guide-type__page']);
-    expect(paths('guide-type--page', 'dark', [ONE_MODE_TAG])).toEqual([]);
-    expect(paths('guide-whole-guide--page', 'light', [NONE_TAG])).toEqual([]);
-    expect(paths('guide-whole-guide--page', 'dark', [NONE_TAG])).toEqual([]);
+    const print = 'components-pagetitle--print';
+    expect(paths(print, 'light', [ONE_MODE_TAG])).toEqual(['light/components-pagetitle__print']);
+    expect(paths(print, 'dark', [ONE_MODE_TAG])).toEqual([]);
+    expect(paths('components-pagetitle--word', 'light', [NONE_TAG])).toEqual([]);
+    expect(paths('components-pagetitle--word', 'dark', [NONE_TAG])).toEqual([]);
   });
 });

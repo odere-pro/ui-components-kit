@@ -18,9 +18,12 @@ describe('W21-8 emptyText names each text prop that is empty', () => {
     expect(emptyText({ text: 'Part 1' }, ['text'])).toEqual([]);
   });
 
-  it('skips a listed key with no value, because the schema checks a required prop', () => {
-    const props: { label: string; externalHint?: string } = { label: 'Docs' };
-    expect(emptyText(props, ['label', 'externalHint'])).toEqual([]);
+  it('names a required text that a JavaScript caller leaves out', () => {
+    const props = { label: null } as unknown as { label: string; done: string };
+    expect(emptyText(props, ['label', 'done'])).toEqual([
+      'label: the text is empty',
+      'done: the text is empty',
+    ]);
   });
 
   it('puts the path of a nested object before the key', () => {

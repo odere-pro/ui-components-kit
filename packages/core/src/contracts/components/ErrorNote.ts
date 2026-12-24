@@ -1,4 +1,5 @@
 import { defineContract, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 
 export const errorNote = defineContract({
@@ -36,5 +37,6 @@ export type ErrorNoteProps = PropsOf<typeof errorNote>;
 
 export const errorNoteEvents = ['retry'] as const;
 
-export const errorNoteProblems = (props: ErrorNoteProps): string[] =>
-  emptyText(props, ['errorLabel', 'message', 'detail', 'buttonLabel']);
+export const errorNoteProblems = problemsOf(errorNote.props, (props) =>
+  emptyText(props, ['errorLabel', 'message']),
+);

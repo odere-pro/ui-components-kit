@@ -1,0 +1,15 @@
+@layer reset, tokens, base, components;
+
+@import url('../shared/choice.css');
+
+@layer components {
+  .ui-option > input {
+    border-radius: 50%;
+  }
+
+  .ui-option > input:checked {
+    border-width: calc((var(--ui-type-body-size) - var(--ui-space-3)) / 2);
+    background: var(--ui-color-page);
+    print-color-adjust: exact;
+  }
+}

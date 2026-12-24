@@ -6,7 +6,7 @@ CMDS_dev := install hooks ci-lint storybook
 DEFAULT_dev := install
 
 TITLE_test := Run the package checks
-CMDS_test := affected gates scripts lint speed coverage faults measure visual visual-update visual-changed guide
+CMDS_test := affected gates scripts lint speed coverage faults measure visual visual-update visual-changed
 DEFAULT_test := affected
 
 TITLE_redline := Run the red lines
@@ -43,9 +43,8 @@ DEFAULT_plugin := all
 
 ABOUT_BASE := the git ref to compare with, from TURBO_SCM_BASE in CI (empty: the script finds the base)
 ABOUT_TASKS := the turbo tasks to run on the affected packages
+ABOUT_SHARD := the part of the test files to run, such as 1/4 (empty: each file)
 ABOUT_FAULTS := the faults to run, by id or by layer, with commas (empty: each fault that needs no Docker)
-ABOUT_GUIDE := the path of the HTML page of the design guide
-ABOUT_SECTION := 1 section of the guide, such as colour (empty: each section)
 ABOUT_EVAL_RUNS := the runs of each eval case
 ABOUT_EVAL_ARGS := more options for claude plugin eval
 ABOUT_DEVKIT := the folder of a clone of odere-pro/agentic-dev-kit, which holds the lints

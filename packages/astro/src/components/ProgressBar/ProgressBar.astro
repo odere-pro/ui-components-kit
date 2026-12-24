@@ -1,6 +1,8 @@
 ---
 import '@odere-pro/css/components/progress-bar.css';
 import {
+  progressBar,
+  givenProps,
   partId,
   progress,
   progressBarProblems,
@@ -24,7 +26,7 @@ const {
   detailTemplate,
   variant = 'plain',
   ...attributes
-} = Astro.props;
+} = givenProps(progressBar.props, Astro.props);
 const scroll = template !== undefined;
 const shown = scroll ? 0 : progress.clampValue(value, max);
 const words = scroll ? progress.fillTemplate(template, 0) : text;
@@ -44,9 +46,10 @@ const root = rootAttributes(
   <label for={barId}>{label}</label>
   <progress id={barId} value={shown} max={max} aria-valuetext={words}></progress>
   <span aria-hidden="true" data-ui-progress-text>{words}</span>
-  {detail !== undefined && <p
+  {(detail !== undefined || detailTemplate !== undefined) && <p
     data-ui-counter={detailTemplate === undefined ? undefined : ''}
     data-text={detailTemplate}
+    hidden={detail === undefined}
   >
     {detail}
   </p>}

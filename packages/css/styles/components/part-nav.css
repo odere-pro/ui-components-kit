@@ -36,6 +36,12 @@
     color: var(--ui-color-text);
   }
 
+  .ui-part-nav > ol > li:has([aria-current]),
+  .ui-part-nav .ui-link[aria-current] {
+    color: var(--ui-color-text);
+    transition-property: none;
+  }
+
   @media (pointer: coarse) {
     .ui-part-nav > ol {
       gap: 0;

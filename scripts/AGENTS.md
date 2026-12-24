@@ -45,8 +45,9 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/redline-release.test.mjs` | Test of RL-4 |
 | `scripts/spec-check.mjs` | The spec check: sections, rule IDs, index rows, coverage, DS rows, props and token parity. `--all` checks each spec and the coverage of the vocabulary. `--changed` checks the specs that changed since the merge base with `--base <ref>` (default `origin/main`, then `main`) |
 | `scripts/spec-check.test.mjs` | Test of the spec check, with temp folders only |
+| `scripts/spec-hover.test.mjs` | Compares each `:hover` rule of `packages/css/styles/` with the States of the spec: a part with a hover look says it, and a part with "No change" has none |
 | `scripts/spec-changed.test.mjs` | Test of `--changed`, with temp repos |
-| `scripts/spec-props.mjs` | The props check of `--props`. It loads `packages/core/src/contracts/index.ts` (Node strips the types) and takes each exported contract by its name. For a spec with a contract, the prop names, the kind, the required mark, the enum values, the default and the fixture names must equal the contract. A Prop row that cites an owner question (`Q-n` or `SQ-n`) skips the name and value checks. With no contract index, it passes |
+| `scripts/spec-props.mjs` | The props check of `--props`. It loads `packages/core/src/contracts/index.ts` (Node strips the types) and takes each exported contract by its name. For a spec with a contract, the prop names, the kind, the required mark, the enum values, the default and the fixture names must equal the contract. The Values cell gives an enum value in backticks, or in quotes when the vocabulary does not permit it as a name, such as `"search"`. A Prop row that cites an owner question (`Q-n` or `SQ-n`) skips the name and value checks. With no contract index, it passes |
 | `scripts/spec-props.test.mjs` | Test of the props check, with temp folders only |
 | `scripts/spec-tokens.mjs` | The token parity check of `--tokens`. `TOKEN_SOURCE` is the token source that `packages/tokens/AGENTS.md` names. The exported paths are the paths of the sets that `$themes` enables, without the set name. A path of the token table of `specs/README.md` is exported or marked proposal, and a marked path is not exported. A spec path is exported or in that table. A group path, for example `type.button`, counts as exported when a token is under it. `expandRange` gives no items and 1 problem for a range of more than 100 items |
 | `scripts/speed-check.mjs` | Runs turbo twice and fails when the second run has a cache miss. `--from-file <file>` reads a saved summary |
@@ -61,6 +62,7 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/vocab-edit.mjs` | DS-4 for the Claude Code hook: the vocabulary check on the lines that an edit adds |
 | `scripts/vocab-edit.test.mjs` | Test of the vocabulary check of the hook |
 | `scripts/hooks-wiring.test.mjs` | Test that the git hooks and the settings call scripts that exist |
+| `scripts/pre-push-base.test.mjs` | Test of the base that `pre-push` gives to the checks, with a temp repo and 4 remotes |
 | `scripts/workspace.test.mjs` | Test of the workspace files |
 | `scripts/boundaries.test.mjs` | Test of the boundaries rule, from the repo root and from a package folder |
 | `scripts/packages.test.mjs` | Test of the package rules: scope, `publishConfig`, `repository`, keywords, `engines`, README, exports, no outside runtime dependency, Vitest |
@@ -82,7 +84,7 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/design-refs.mjs` | Writes or checks `.claude/skills/ds-design-drift/references/rules.md`, the copy of each rule section with its ID |
 | `scripts/changed-images.mjs` | Lists each baseline image that changed since the merge base with `TURBO_SCM_BASE` (default `origin/main`). In CI it also writes a table to the job summary, with each image before and after. It finds no fault: it exits 1 only when git fails |
 | `scripts/changed-images.test.mjs` | Test of the list and the table, in a temp repo |
-| `scripts/faults.mjs` | Puts each known fault in a temp copy, runs the 1 layer that must find it, and exits 1 when no test fails, when no test runs or when the tests fail with no fault. `FAULTS` takes ids or layers. An image fault can also change the pages of the design guide, but no other component. The page faults, the image faults and the others run at the same time, each in its own copy |
+| `scripts/faults.mjs` | Puts each known fault in a temp copy, runs the 1 layer that must find it, and exits 1 when no test fails, when no test runs or when the tests fail with no fault. `FAULTS` takes ids or layers. An image fault can also change the pages of the guide, but no other component. The page faults, the image faults and the others run at the same time, each in its own copy |
 | `scripts/faults-data.mjs` | The known faults of the layers `core`, `css`, `render` and `tokens`, and the full list `faults`: id, layer, the text to find, the text to put in, and the tests to run. [Test a component](../docs/guides/test-a-component.md) tells when to add one |
 | `scripts/faults-browser.mjs` | The known faults of the layers `page`, `story`, `image` and `measure`, which run in a browser |
 | `scripts/faults-paths.mjs` | The path of a component, a behaviour or a style, for the 2 lists of faults |

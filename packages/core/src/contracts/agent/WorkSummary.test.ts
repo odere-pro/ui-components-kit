@@ -35,12 +35,6 @@ describe('W24-6 WorkSummary items and problems', () => {
     ]);
   });
 
-  it('refuses an empty label', () => {
-    expect(workSummaryProblems({ ...fixtures.default, label: ' ' })).toEqual([
-      'label: the text is empty',
-    ]);
-  });
-
   it('needs no label, because the line of counts is the name of the control (A-5)', () => {
     expect(workSummary.props.label).toMatchObject({ type: 'string', optional: true });
     expect(fixtures.empty).not.toHaveProperty('label');

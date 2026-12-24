@@ -26,7 +26,6 @@ describe('W21-4 Button renders a native button from its props', () => {
   it('BT-5 writes aria-describedby only from describedBy', async () => {
     expect((await render(button.fixtures.described)).tag).toContain('aria-describedby="change-1"');
     expect((await render(button.fixtures.default)).tag).not.toContain('aria-describedby');
-    await expect(render({ label: 'Accept', describedBy: '' })).rejects.toThrow(/describedBy/);
   });
 
   it('BT-6 writes aria-current only from current, and hidden only from hidden', async () => {

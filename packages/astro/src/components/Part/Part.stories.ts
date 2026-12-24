@@ -41,6 +41,7 @@ const h1 = async (style: CSSStyleDeclaration) => {
 
 export default {
   title: 'Layouts/Part',
+  id: 'layouts-part',
   component: Part,
 };
 

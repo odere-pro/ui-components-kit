@@ -17,11 +17,8 @@ describe('Composer: each text that shows or is read is a real text', () => {
       expect(composerProblems(fixture)).toEqual([]);
   });
 
-  it.each(['label', 'placeholder', 'sendLabel', 'stopLabel', 'attachLabel', 'working'])(
-    'refuses an empty %s',
-    (name) => {
-      const props = { label: 'Reply', sendLabel: 'Send', [name]: ' ' };
-      expect(composerProblems(props)).toEqual([`${name}: the text is empty`]);
-    },
-  );
+  it.each(['label', 'sendLabel'])('refuses an empty %s', (name) => {
+    const props = { label: 'Reply', sendLabel: 'Send', [name]: ' ' };
+    expect(composerProblems(props)).toEqual([`${name}: the text is empty`]);
+  });
 });

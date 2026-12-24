@@ -1,0 +1,9 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-divider {
+    margin: 0;
+    border: 0;
+    border-block-start: var(--ui-border-width) solid var(--ui-color-line);
+  }
+}

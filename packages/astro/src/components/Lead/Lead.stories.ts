@@ -21,7 +21,8 @@ const role = async ({ canvasElement }: Play) => {
 };
 
 export default {
-  title: 'Components/Lead',
+  title: 'Components/Text/Lead',
+  id: 'components-lead',
   component: Lead,
 };
 

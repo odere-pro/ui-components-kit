@@ -1,0 +1,58 @@
+---
+import '../page.css';
+import { copy16 } from '@odere-pro/icons';
+import Badge from '../../../components/Badge/Badge.astro';
+import Button from '../../../components/Button/Button.astro';
+import Card from '../../../components/Card/Card.astro';
+import Checkbox from '../../../components/Checkbox/Checkbox.astro';
+import Dialog from '../../../components/Dialog/Dialog.astro';
+import Field from '../../../components/Field/Field.astro';
+import Menu from '../../../components/Menu/Menu.astro';
+import Table from '../../../components/Table/Table.astro';
+import KitInspect from '../KitInspect.astro';
+---
+
+<div class="kit-parts">
+  <KitInspect label="A dialog with 2 buttons">
+    <Dialog
+      id="kit-dialog"
+      title="Delete the run?"
+      text="The run and its log leave the history. You cannot undo this."
+      confirmLabel="Delete the run"
+      cancelLabel="Cancel"
+      destructive
+      open
+    />
+  </KitInspect>
+  <KitInspect label="A card with buttons">
+    <Card title="Update the colour tokens" text="Read 4 files, changed 2." level={2}>
+      <Badge label="Done" tone="pass" />
+      <div slot="actions" class="kit-row">
+        <Button label="Copy"><Fragment set:html={copy16} /></Button><Button label="Reject" />
+      </div>
+    </Card>
+  </KitInspect>
+  <KitInspect label="A field">
+    <Field label="Agent name" name="agent" value="agent-2" help="Letters, numbers and hyphens" />
+  </KitInspect>
+  <KitInspect label="A check box"
+    ><Checkbox label="Run the tests first" name="tests" checked
+  /></KitInspect>
+  <KitInspect label="A menu">
+    <Menu
+      label="More"
+      items={[
+        { value: 'rename', label: 'Rename' },
+        { value: 'delete', label: 'Delete' },
+      ]}
+    />
+  </KitInspect>
+  <KitInspect label="A table">
+    <Table
+      head={['Task', 'Agent', 'Time']}
+      rows={[['Fix the link check', 'agent-1', '1:05']]}
+      caption="Tasks"
+      compact
+    />
+  </KitInspect>
+</div>

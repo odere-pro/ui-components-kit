@@ -1,0 +1,245 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-agent-aura {
+    border-radius: calc(var(--ui-radius-control) + var(--ui-aura-width));
+  }
+
+  :where([data-ui-aura] > [data-part='aura']) {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    contain: layout;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  :where([data-ui-aura] > * > [data-part='box']) {
+    contain: layout;
+    border-radius: calc(var(--ui-radius-control) + var(--ui-aura-width));
+  }
+
+  .ui-agent-aura:is([data-seal-edge], :has(> [data-seal])) {
+    border-radius: calc(var(--ui-radius-control) + 2 * var(--ui-aura-width));
+  }
+
+  .ui-agent-aura:is([data-no-edge], :not([data-ui-bound], :has(> button:first-child))) {
+    border-radius: calc(var(--ui-space-3) + var(--ui-aura-width));
+  }
+
+  :where(
+    [data-ui-aura]:not(:has(> [data-part='box'], > * > [data-part='box'])) > [data-part='aura'],
+    [data-ui-aura] > [data-part='box'],
+    [data-ui-aura] > * > [data-part='box']
+  )::before,
+  :where(
+    [data-ui-aura]:not(:has(> [data-part='box'], > * > [data-part='box'])) > [data-part='aura'],
+    [data-ui-aura] > [data-part='box'],
+    [data-ui-aura] > * > [data-part='box']
+  )::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    corner-shape: squircle;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ui-duration-menu) var(--ui-easing-enter);
+  }
+
+  :where(
+    [data-ui-aura]:not(:has(> [data-part='box'], > * > [data-part='box'])) > [data-part='aura'],
+    [data-ui-aura] > [data-part='box'],
+    [data-ui-aura] > * > [data-part='box']
+  )::before {
+    margin: calc(-1 * var(--ui-aura-width));
+    padding: var(--ui-aura-width);
+    background: linear-gradient(100deg, var(--ui-color-seal), var(--ui-color-agent-working) 70%);
+    mask:
+      linear-gradient(var(--ui-color-text) 0 0) content-box exclude,
+      linear-gradient(var(--ui-color-text) 0 0);
+  }
+
+  :where(
+    [data-ui-aura]:not(:has(> [data-part='box'], > * > [data-part='box'])) > [data-part='aura'],
+    [data-ui-aura] > [data-part='box'],
+    [data-ui-aura] > * > [data-part='box']
+  )::after {
+    box-shadow:
+      calc(-1 * var(--ui-space-3)) var(--ui-aura-width) var(--ui-aura-blur)
+        color-mix(in srgb, var(--ui-color-seal) calc(var(--ui-aura-seal) * 100%), transparent),
+      var(--ui-space-3) var(--ui-aura-width) var(--ui-aura-blur)
+        color-mix(
+          in srgb,
+          var(--ui-color-agent-working) calc(var(--ui-aura-working) * 100%),
+          transparent
+        );
+  }
+
+  :where(
+    [data-ui-aura][data-working]:not(:has(> [data-part='box'], > * > [data-part='box']))
+      > [data-part='aura'],
+    [data-ui-aura][data-working] > [data-part='box'],
+    [data-ui-aura][data-working] > * > [data-part='box']
+  )::before {
+    opacity: 1;
+  }
+
+  :where(
+    [data-ui-aura][data-working]:not(:has(> [data-part='box'], > * > [data-part='box']))
+      > [data-part='aura'],
+    [data-ui-aura][data-working] > [data-part='box'],
+    [data-ui-aura][data-working] > * > [data-part='box']
+  )::after {
+    opacity: var(--ui-aura-rest);
+    animation: ui-aura-pulse calc((var(--ui-aura-motion) - var(--ui-duration-menu)) / 2) ease-in-out
+      var(--ui-duration-menu) 2;
+  }
+
+  :where(
+    [data-ui-aura]:has(> :focus-visible, [data-ui-aura-edge]:focus-visible) > [data-part='aura'],
+    [data-ui-aura]
+      > [data-part='box']:has(
+        > [data-part='control']:is(:focus-visible, [type^='date']:focus, [type='time']:focus)
+      ),
+    [data-ui-aura]
+      > *
+      > [data-part='box']:has(
+        > [data-part='control']:is(:focus-visible, [type^='date']:focus, [type='time']:focus)
+      )
+  )::after {
+    margin: calc(-1 * (var(--ui-aura-width) + 2 * var(--ui-space-1) + var(--ui-focus-width)));
+    box-shadow:
+      calc(-1 * var(--ui-space-3)) var(--ui-aura-width) var(--ui-aura-blur)
+        calc(-1 * (var(--ui-aura-width) + 2 * var(--ui-space-1) + var(--ui-focus-width)))
+        color-mix(in srgb, var(--ui-color-seal) calc(var(--ui-aura-seal) * 100%), transparent),
+      var(--ui-space-3) var(--ui-aura-width) var(--ui-aura-blur)
+        calc(-1 * (var(--ui-aura-width) + 2 * var(--ui-space-1) + var(--ui-focus-width)))
+        color-mix(
+          in srgb,
+          var(--ui-color-agent-working) calc(var(--ui-aura-working) * 100%),
+          transparent
+        );
+  }
+
+  [data-mode='print'] [data-ui-aura] > [data-part='aura']::before,
+  [data-mode='print'] [data-ui-aura] > [data-part='aura']::after,
+  [data-mode='print'] [data-ui-aura] [data-part='box']::before,
+  [data-mode='print'] [data-ui-aura] [data-part='box']::after {
+    display: none;
+  }
+
+  .ui-agent-aura:is([data-seal-edge], :has(> [data-seal])) > [data-part='aura']::before {
+    margin: calc(-2 * var(--ui-aura-width));
+  }
+
+  .ui-agent-aura:is([data-no-edge], :not([data-ui-bound], :has(> button:first-child)))
+    > [data-part='aura']::before {
+    margin: calc(-1 * (var(--ui-space-3) + var(--ui-aura-width)));
+  }
+
+  .ui-agent-aura:is([data-no-edge], :not([data-ui-bound], :has(> button:first-child)))
+    > [data-part='aura']::after {
+    margin: calc(-1 * var(--ui-space-3));
+  }
+
+  .ui-agent-aura:is([data-no-edge], :not([data-ui-bound], :has(> button:first-child))):has(
+      > :focus-visible
+    )
+    > [data-part='aura']::after {
+    margin: calc(
+      -1 *
+        (var(--ui-space-3) + var(--ui-aura-width) + 2 * var(--ui-space-1) + var(--ui-focus-width))
+    );
+  }
+
+  .ui-agent-aura:is([data-seal-edge], :has(> [data-seal])):has(
+      > :focus-visible,
+      [data-ui-aura-edge]:focus-visible
+    )
+    > [data-part='aura']::after {
+    margin: calc(
+      -1 *
+        (
+          var(--ui-aura-width) + var(--ui-aura-width) + 2 * var(--ui-space-1) +
+            var(--ui-focus-width)
+        )
+    );
+  }
+
+  .ui-agent-aura[data-working] > :focus-visible,
+  .ui-agent-aura[data-working] [data-ui-aura-edge]:focus-visible,
+  .ui-agent-aura[data-working]
+    > *
+    > [data-part='box']
+    > [data-part='control']:is(:focus-visible, [type^='date']:focus, [type='time']:focus) {
+    outline-offset: calc(var(--ui-aura-width) + var(--ui-space-1));
+  }
+
+  .ui-agent-aura[data-working] > [data-seal]:focus-visible,
+  .ui-agent-aura[data-working] [data-ui-aura-edge][data-seal]:focus-visible {
+    outline-offset: calc(2 * var(--ui-aura-width) + var(--ui-space-1));
+  }
+
+  .ui-agent-aura[data-working]:is([data-no-edge], :not([data-ui-bound], :has(> button:first-child)))
+    > :focus-visible {
+    outline-offset: calc(var(--ui-space-3) + var(--ui-aura-width) + var(--ui-space-1));
+  }
+
+  .ui-agent-aura:has(> [hidden]:first-child) > [data-part='aura'] {
+    display: none;
+  }
+
+  @supports (anchor-name: --aura-content) {
+    .ui-agent-aura {
+      anchor-scope: --aura-content;
+    }
+
+    .ui-agent-aura:not(
+        :has(> * ~ :not(script, style, link, template, [data-ui-working], [data-part='aura']))
+      )
+      > :first-child:not([data-ui-working], [data-part='aura']) {
+      anchor-name: --aura-content;
+    }
+
+    .ui-agent-aura > [data-part='aura'] {
+      inset-block: anchor(--aura-content start, 0) anchor(--aura-content end, 0);
+      inset-inline: anchor(--aura-content start, 0) anchor(--aura-content end, 0);
+    }
+  }
+
+  @keyframes ui-aura-pulse {
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media print {
+    [data-ui-aura] > [data-part='aura']::before,
+    [data-ui-aura] > [data-part='aura']::after,
+    [data-ui-aura] [data-part='box']::before,
+    [data-ui-aura] [data-part='box']::after {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-ui-aura] > [data-part='aura']::before,
+    [data-ui-aura] > [data-part='aura']::after,
+    [data-ui-aura] [data-part='box']::before,
+    [data-ui-aura] [data-part='box']::after {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-ui-aura] > [data-part='aura']::before,
+    [data-ui-aura] > [data-part='aura']::after,
+    [data-ui-aura] [data-part='box']::before,
+    [data-ui-aura] [data-part='box']::after {
+      transition: none;
+      animation: none;
+    }
+  }
+}

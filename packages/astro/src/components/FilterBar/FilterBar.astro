@@ -25,7 +25,7 @@ const root = rootAttributes(
 <div {...root}>
   <div role="group" aria-label={label}>
     {filters.map((filter, i) => (
-      <Button label={filter.label} variant="chip" value={filter.value} pressed={i === 0} />
+      <Button label={filter.label} variant="chip" data-value={filter.value} pressed={i === 0} />
     ))}
   </div>
   <p role="status"></p>

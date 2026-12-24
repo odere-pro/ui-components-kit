@@ -31,7 +31,8 @@ const reachesTheEdges = async (canvas: HTMLElement, side: number, above: number)
 };
 
 export default {
-  title: 'Components/PageTitle/In a Frame',
+  title: 'Compositions/Content/PageTitle/In a Frame',
+  id: 'components-pagetitle-in-a-frame',
   component: AppScreen,
   parameters: { layout: 'fullscreen' },
 };

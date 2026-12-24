@@ -1,0 +1,21 @@
+---
+import './value.css';
+import { pathOf, pixelsOf } from './tokens.ts';
+
+interface Props {
+  size: string;
+  named?: boolean;
+}
+
+const { size, named = false } = Astro.props;
+const pixels = pixelsOf(size);
+---
+
+<span class="kit-value"
+  >{pixels}{' px'}{named && (
+    <>
+      {' '}
+      <code>{pathOf(size)}</code>
+    </>
+  )}</span
+>

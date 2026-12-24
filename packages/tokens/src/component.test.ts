@@ -39,7 +39,7 @@ const over = (top: string, alpha: number, ground: string): string =>
 
 const components = read('docs/design/components.md');
 const colour = read('docs/design/colour.md');
-const layout = read('docs/design/layout.md');
+const componentRules = read('docs/design/component-rules.md');
 
 test('T-2b the component set exists and each component token refers only to the semantic layer', () => {
   assert.ok(component.size > 0);
@@ -57,7 +57,7 @@ test('T-2b the quiet fills are ink at the K-1 and K-2 shares of the text colour'
   const quiet = /Quiet \| Ink at (\d+)% of its background/.exec(
     section(components, '## Buttons (K-1)'),
   );
-  const states = section(components, '## Button states (K-2)');
+  const states = section(componentRules, '## Button states (K-2)');
   const hover = /Hover \| [^|]+\| Ink at (\d+)%/.exec(states);
   const pressed = /Pressed \| [^|]+\| Ink at (\d+)%/.exec(states);
   assert.ok(quiet && hover && pressed, 'K-1 or K-2 gives no share');
@@ -94,7 +94,7 @@ test('T-2b the quiet fill on the page gives the B1 ground of C-5 in each mode', 
 });
 
 test('T-2b the focus and strong colours are the L-4 edges in each mode', () => {
-  const rows = tableRows(layout, '## Borders (L-4)');
+  const rows = tableRows(componentRules, '## Borders (L-4)');
   for (const [edge, path] of [
     ['Focus', 'color.focus'],
     ['Strong', 'color.strong'],

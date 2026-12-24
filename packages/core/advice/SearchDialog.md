@@ -1,0 +1,43 @@
+---
+description: "A search window over the page that a key shortcut or a button opens, with results in groups."
+tags: [advice, component]
+timestamp: 2026-12-23T16:10:00Z
+---
+
+# SearchDialog
+
+## Use it when
+
+- The user goes to a page, a file or a record from any place of the app, and knows a part of its name.
+- An app has more places than its navigation can show.
+
+## Use something else when
+
+- The user picks 1 of a few actions of 1 item: use a Menu.
+- The user filters the rows of a table on the page: use a FilterBar.
+- The user writes a value of a form: use a Field.
+- The results need pictures, prices or many facts: make a page for them, and give its address in `searchPage`.
+
+## Needs
+
+- 1 SearchDialog on a page, in a place that always shows, such as the top bar. In a hidden part of the page, its keys do nothing.
+- `controlKey`: the text of the Control key, such as "Ctrl". With no text, the button does not show the keys. On a Mac, the button shows the sign of the Command key.
+- A listener for the event `choose` that does the action of a result with a `value`. A result with a `href` is a link and needs no script.
+- For results from a server: `remote`, `loadingText` and a listener for the event `searchText`. It gets `{ text, filter }`. Then call `searchWindow.showResults(root, groups, text)` of `@odere-pro/core`. An answer to an older text changes nothing. If the server does not answer, call `searchWindow.showMessage(root, message)`. The next opening asks again.
+- `icons`: the names of the icons that only results from a server use.
+
+## Accessibility
+
+- `label` is the name of the button and of the window. `fieldLabel` is the name of the field, and shows while the field is empty.
+- The focus stays in the field. A screen reader reads the marked result and the number of results.
+- Write `count` so that it is correct for each number, such as "Results: {shown}".
+- The shortcut has Cmd or Ctrl, so a user who speaks or presses a single key by accident does not start it. Another letter goes in `shortcut`, and `off` switches it off.
+- When the window closes, the focus goes back to the place where it was.
+- Give `searchPage`, so that a user with no script has a link to a search page.
+
+## Mistakes
+
+- A letter in `shortcut` that the browser needs, such as T or W with Cmd. The browser does not give it to the page.
+- An action in the results that the user cannot undo. Ask with a Dialog when `choose` comes. The window is closed at that time.
+- Filters with no result behind them. Leave them out if all results have 1 type.
+- An `emptyText` that says only that nothing is there. Say what the user can try.

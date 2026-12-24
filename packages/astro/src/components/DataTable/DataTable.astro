@@ -1,6 +1,8 @@
 ---
 import '@odere-pro/css/components/table.css';
 import {
+  dataTable,
+  givenProps,
   dataTableProblems,
   dataTableRows,
   partId,
@@ -28,7 +30,7 @@ const {
   compact,
   captionHidden,
   ...attributes
-} = Astro.props;
+} = givenProps(dataTable.props, Astro.props);
 const { head, rows } = dataTableRows({ csv, caption, ...(filterColumns && { filterColumns }) });
 const captionId = partId('data-table', 'caption');
 const root = rootAttributes(

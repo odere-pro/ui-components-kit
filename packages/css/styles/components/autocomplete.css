@@ -1,0 +1,44 @@
+@layer reset, tokens, base, components;
+
+@import url('../shared/form-control.css');
+@import url('../shared/layer.css');
+@import url('../shared/entries.css');
+@import url('./visually-hidden.css');
+
+@layer components {
+  .ui-autocomplete > [data-part='box'] > [data-part='control'] {
+    cursor: text;
+  }
+
+  .ui-autocomplete > [data-part='box'] > [data-part='panel'] {
+    inline-size: max-content;
+    max-inline-size: calc(100% - var(--ui-space-3) * 2);
+    padding: var(--ui-space-2);
+  }
+
+  .ui-autocomplete [role='option'] {
+    overflow-wrap: anywhere;
+  }
+
+  .ui-autocomplete [data-part='empty'] {
+    margin: 0;
+    padding-block: calc((var(--ui-height-control) - 1lh) / 2);
+    padding-inline: var(--ui-space-3);
+    color: var(--ui-color-muted);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-body-size);
+    font-weight: var(--ui-type-body-weight);
+    line-height: var(--ui-type-body-line-height);
+    letter-spacing: var(--ui-type-body-letter-spacing);
+  }
+
+  [data-mode='print'] .ui-autocomplete > [data-part='box'] > [data-part='panel'] {
+    display: none;
+  }
+
+  @media print {
+    .ui-autocomplete > [data-part='box'] > [data-part='panel'] {
+      display: none;
+    }
+  }
+}

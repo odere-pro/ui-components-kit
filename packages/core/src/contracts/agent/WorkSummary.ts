@@ -7,6 +7,7 @@ import {
   string,
   type PropsOf,
 } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { countProblems, emptyText } from '../problems.ts';
 
 const texts = {
@@ -65,11 +66,11 @@ export const workSummaryItems = (props: WorkSummaryProps): string[] => [
   ...countKeys.map((key) => props.texts[key].replaceAll('{count}', String(props[key]))),
 ];
 
-export const workSummaryProblems = (props: WorkSummaryProps): string[] => [
-  ...emptyText(props, ['duration', 'label']),
+export const workSummaryProblems = problemsOf(workSummary.props, (props) => [
+  ...emptyText(props, ['duration']),
   ...emptyText(props.texts, countKeys, 'texts.'),
   ...countKeys
     .filter((key) => !props.texts[key].includes('{count}'))
     .map((key) => `texts.${key}: the text has no {count}`),
   ...countProblems(props, countKeys),
-];
+]);

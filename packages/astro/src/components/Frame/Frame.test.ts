@@ -49,13 +49,15 @@ describe('W23-2 Frame renders the 3 slots in native landmarks', () => {
     }
   });
 
-  it('S-1 takes no rightLabel for a page with 1 side slot, and asks for it with 2', async () => {
+  it('S-1 takes no rightLabel for a page with 1 side slot, and draws a right slot with no name', async () => {
     const { right, ...one } = slots;
     const { html } = await render(frame.fixtures.leftOnly, one);
     expect(html.match(/<aside\b/g)).toHaveLength(1);
-    await expect(render(frame.fixtures.leftOnly, { ...one, right })).rejects.toThrow(
-      /rightLabel: a right slot with content needs a name/,
-    );
+    const both = await render(frame.fixtures.leftOnly, { ...one, right });
+    const asides = both.html.match(/<aside\b[^>]*>/g) ?? [];
+    expect(asides).toHaveLength(2);
+    expect(asides[0]).toContain('aria-label');
+    expect(asides[1]).not.toContain('aria-label');
   });
 
   it('writes no skip link without skipLabel', async () => {
@@ -94,12 +96,9 @@ describe('W23-2 Frame renders the 3 slots in native landmarks', () => {
     }
   });
 
-  it('refuses an empty name of a side slot and an empty skip text', async () => {
+  it('refuses an empty name of the left slot', async () => {
     await expect(render({ leftLabel: '', rightLabel: 'On this page' })).rejects.toThrow(
       /leftLabel: the text is empty/,
-    );
-    await expect(render({ ...frame.fixtures.default, skipLabel: ' ' })).rejects.toThrow(
-      /skipLabel: the text is empty/,
     );
   });
 });

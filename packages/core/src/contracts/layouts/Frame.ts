@@ -1,4 +1,5 @@
 import { defineContract, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 
 export const frame = defineContract({
@@ -22,9 +23,4 @@ export const frame = defineContract({
 
 export type FrameProps = PropsOf<typeof frame>;
 
-export const frameProblems = (props: FrameProps, hasRightSlot = false): string[] => [
-  ...emptyText(props, ['leftLabel', 'rightLabel', 'skipLabel']),
-  ...(hasRightSlot && props.rightLabel === undefined
-    ? ['rightLabel: a right slot with content needs a name']
-    : []),
-];
+export const frameProblems = problemsOf(frame.props, (props) => emptyText(props, ['leftLabel']));

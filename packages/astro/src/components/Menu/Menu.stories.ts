@@ -51,7 +51,8 @@ const opened = async (canvas: HTMLElement) => {
 };
 
 export default {
-  title: 'Components/Menu',
+  title: 'Compositions/Overlays/Menu (dropdown)',
+  id: 'components-menu',
   component: Menu,
 };
 
@@ -71,7 +72,7 @@ export const Default = {
         tokenRgb('--ui-color-muted'),
       );
     }
-    await expect(getComputedStyle(list).animationName).toBe('ui-menu-open');
+    await expect(getComputedStyle(list).animationName).toBe('ui-layer-open');
     await userEvent.keyboard('{ArrowDown}');
     const ring = getComputedStyle(entriesOf(canvasElement)[1] as HTMLElement);
     await expect(ring.outlineColor).toBe(tokenRgb('--ui-color-focus'));

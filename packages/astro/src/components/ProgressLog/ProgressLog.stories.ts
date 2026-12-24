@@ -115,7 +115,8 @@ const working = async (play: Play) => {
 };
 
 export default {
-  title: 'Agent parts/ProgressLog',
+  title: 'Compositions/Agent/ProgressLog',
+  id: 'agent-parts-progresslog',
   component: ProgressLog,
 };
 

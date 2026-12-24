@@ -13,7 +13,7 @@ Bottom line: a Link takes the user to another page or to a place on the page, in
 - A Link takes the user to the address of its `href`.
 - The slot `labelContent` shows in place of the text of `label`, for a label with code or strong text. `label` then holds the same words as one plain text. The slot holds no control. It has one form in each library. Astro: the named slot. Svelte: the snippet. React: the prop, a React node.
 - The Link has one look, in a line of text and in a list of links, for example in a Toc. The variant `quiet` went (Q-8).
-- Exception: a Link of the [PartNav](PartNav.md) has the Label role, the muted colour and no underline (K-11). The style of the PartNav sets it.
+- Exception: a Link of the [PartNav](PartNav.md) has the Label role, the muted colour and no underline (K-11). The Link of the current part has the text colour. The style of the PartNav sets it.
 - The Link is a native `a` element with the `href` and the text of `label`.
 - The label has the text colour, and the underline has the seal colour (K-11).
 - When `current` is true, the Link sets `aria-current="page"`. A screen reader then says that the link points to the current page. The Link stays in the tab order.
@@ -21,7 +21,6 @@ Bottom line: a Link takes the user to another page or to a place on the page, in
 - When `external` is true, the Link sets `target="_blank"` and `rel="noopener"`. The address opens in a new tab.
 - When `external` is true, the Link adds the text of the prop `externalHint` after the label, for example "(opens in a new tab)". The text is the output of a VisuallyHidden component ([VisuallyHidden](VisuallyHidden.md)), inside the `a` element, after the label. The text starts with one space, so no visible space follows the icon. A screen reader reads it as part of the link name. The text does not show.
 - The VisuallyHidden output and the space before it render only when `external` is true and `externalHint` is not empty. Else the Link renders neither of them. With `external` false, the Link ignores `externalHint`.
-- One function of the core package checks the 2 props at runtime, so each library renders the same markup.
 - The Link holds no fixed text of its own. Each text comes from a prop.
 - The Link has no `rel` prop. With `external` false, it writes no `rel` and no `target`.
 - Keyboard: Tab moves the focus to the Link. Enter follows the link. The Link adds no key handling of its own.
@@ -49,7 +48,7 @@ Bottom line: a Link takes the user to another page or to a place on the page, in
 | `label` | `string`, required | None | The visible text of the Link |
 | `current` | `boolean` | `false` | The Link points to the page that the user reads. It sets `aria-current="page"` |
 | `external` | `boolean` | `false` | The Link leaves the site. It opens a new tab with `target="_blank"` and `rel="noopener"` |
-| `externalHint` | `string`. Required when `external` is true | None | The text that a screen reader reads after the label of an external Link, for example "(opens in a new tab)". The core contract has the prop, and `linkProblems` refuses an external Link without it (Q-7) |
+| `externalHint` | `string`. Give it when `external` is true | No value | The text that a screen reader reads after the label of an external Link, for example "(opens in a new tab)". With no value, the Link still opens a new tab, and a screen reader does not say so (Q-7) |
 
 - The import source has no prop for the new tab text. This spec adds `externalHint`, because a component holds no fixed text (see [the spec index](README.md#how-a-spec-is-made)). The vocabulary has the term (Q-7).
 - The other props keep their import source names. Each is a term of the vocabulary or an HTML attribute.

@@ -18,9 +18,9 @@ Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break 
 | T-3 | Page title or H1 | [type.md](../../../../docs/design/type.md) | manual |
 | L-1 | Spacing | [layout.md](../../../../docs/design/layout.md) | auto: spacing steps of padding, margin and gap |
 | L-2 | Grid | [layout.md](../../../../docs/design/layout.md) | manual |
-| L-3 | The padding rule of components | [layout.md](../../../../docs/design/layout.md) | manual |
-| L-4 | Borders | [layout.md](../../../../docs/design/layout.md) | auto: border width, focus ring width and offset, a removed outline |
-| L-5 | Corners | [layout.md](../../../../docs/design/layout.md) | auto: corner radius steps, no pill radius |
+| L-3 | The padding rule of components | [component-rules.md](../../../../docs/design/component-rules.md) | manual |
+| L-4 | Borders | [component-rules.md](../../../../docs/design/component-rules.md) | auto: border width, focus ring width and offset, a removed outline |
+| L-5 | Corners | [component-rules.md](../../../../docs/design/component-rules.md) | auto: corner radius steps, no pill radius |
 | C-1 | Light mode | [colour.md](../../../../docs/design/colour.md) | auto: colours of the light palette |
 | C-2 | Dark mode | [colour.md](../../../../docs/design/colour.md) | auto: colours of the dark palette |
 | C-3 | The seal | [colour.md](../../../../docs/design/colour.md) | manual |
@@ -32,17 +32,17 @@ Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break 
 | C-9 | Classic theme | [colour.md](../../../../docs/design/colour.md) | manual |
 | C-10 | Scrim | [colour.md](../../../../docs/design/colour.md) | manual |
 | K-1 | Buttons | [components.md](../../../../docs/design/components.md) | manual |
-| K-2 | Button states | [components.md](../../../../docs/design/components.md) | auto: no shrink when pressed |
+| K-2 | Button states | [component-rules.md](../../../../docs/design/component-rules.md) | auto: no shrink when pressed |
 | K-3 | Badge | [components.md](../../../../docs/design/components.md) | manual |
 | K-4 | Fields and controls | [components.md](../../../../docs/design/components.md) | manual |
 | K-5 | Errors | [components.md](../../../../docs/design/components.md) | manual |
 | K-6 | Card | [components.md](../../../../docs/design/components.md) | manual |
 | K-7 | Table rows | [components.md](../../../../docs/design/components.md) | manual |
 | K-8 | Dialog | [components.md](../../../../docs/design/components.md) | manual |
-| K-9 | Charts | [components.md](../../../../docs/design/components.md) | manual |
-| K-10 | Pictures | [components.md](../../../../docs/design/components.md) | manual |
+| K-9 | Charts | [charts.md](../../../../docs/design/charts.md) | manual |
+| K-10 | Pictures | [images.md](../../../../docs/design/images.md) | manual |
 | K-11 | Link | [components.md](../../../../docs/design/components.md) | manual |
-| K-12 | ProgressBar | [components.md](../../../../docs/design/components.md) | manual |
+| K-12 | ProgressBar | [reading-progress.md](../../../../docs/design/reading-progress.md) | manual |
 | K-13 | Quotes and callouts | [components.md](../../../../docs/design/components.md) | manual |
 | A-1 | Components | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | A-2 | Agent states | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
@@ -50,16 +50,16 @@ Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break 
 | A-4 | Agent aura | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | A-5 | The look of each part | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | A-6 | The swatch of a colour value | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
-| M-1 | Icons | [icons-and-motion.md](../../../../docs/design/icons-and-motion.md) | manual |
-| M-2 | The 65 icon names | [icons-and-motion.md](../../../../docs/design/icons-and-motion.md) | manual |
-| M-3 | Motion | [icons-and-motion.md](../../../../docs/design/icons-and-motion.md) | auto: motion times and curves |
-| M-4 | Scrollbar | [icons-and-motion.md](../../../../docs/design/icons-and-motion.md) | manual |
-| M-5 | Reduced motion | [icons-and-motion.md](../../../../docs/design/icons-and-motion.md) | auto: a reduced-motion rule next to each motion |
-| S-1 | The app screen | [screens.md](../../../../docs/design/screens.md) | manual |
-| S-2 | The mesh | [screens.md](../../../../docs/design/screens.md) | manual |
-| S-3 | What the screen does not have | [screens.md](../../../../docs/design/screens.md) | auto: no glass |
-| S-4 | Modes | [screens.md](../../../../docs/design/screens.md) | manual |
-| S-5 | The screen on a phone | [screens.md](../../../../docs/design/screens.md) | manual |
+| M-1 | Icons | [icons.md](../../../../docs/design/icons.md) | manual |
+| M-2 | The 65 icon names | [icons.md](../../../../docs/design/icons.md) | manual |
+| M-3 | Motion | [component-rules.md](../../../../docs/design/component-rules.md) | auto: motion times and curves |
+| M-4 | Scrollbar | [component-rules.md](../../../../docs/design/component-rules.md) | manual |
+| M-5 | Reduced motion | [component-rules.md](../../../../docs/design/component-rules.md) | auto: a reduced-motion rule next to each motion |
+| S-1 | The app screen | [layout.md](../../../../docs/design/layout.md) | manual |
+| S-2 | The mesh | [layout.md](../../../../docs/design/layout.md) | manual |
+| S-3 | What the screen does not have | [layout.md](../../../../docs/design/layout.md) | auto: no glass |
+| S-4 | Modes | [colour.md](../../../../docs/design/colour.md) | manual |
+| S-5 | The screen on a phone | [layout.md](../../../../docs/design/layout.md) | manual |
 
 ## P-1: Ink on paper
 
@@ -131,7 +131,7 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 
 ## T-3: Page title or H1
 
-- An app screen has one Display title, over the mesh of [screens.md](../../../../docs/design/screens.md). The lead under it is 26 px in weight 300.
+- An app screen has one Display title, over the mesh of [layout.md](../../../../docs/design/layout.md). The lead under it is 26 px in weight 300.
 - On a phone, the title of an app screen takes the Title role.
 - A document, a guide or a settings page has no mesh. Its title is H1, and its headings go down from there.
 
@@ -151,7 +151,7 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 | `space.8` | 89 | Between sections, above and below the page title |
 | `space.9` | 144 | The least width of a tile of `StatTiles` |
 
-- On a page, a label sits 8 px above its heading, and a heading sits 21 px above its text. S-1 and S-5 of [screens.md](../../../../docs/design/screens.md) give the space under the page title of an app screen. In a card or a dialog, K-6 and K-8 of [components.md](../../../../docs/design/components.md) give the space.
+- On a page, a label sits 8 px above its heading, and a heading sits 21 px above its text. S-1 and S-5 give the space under the page title of an app screen. In a card or a dialog, K-6 and K-8 of [components.md](../../../../docs/design/components.md) give the space.
 - In a Markdown text, the space above a heading is 89 px for the levels 1 and 2, 55 px for level 3 and 34 px for a smaller heading.
 
 ## L-2: Grid
@@ -197,7 +197,7 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 - The border is inside the size. A button of 34 px is 34 px with its border. In CSS the padding is P − 1 px, so the space from the edge to the text is P. A menu and a toast are the exception: their line is around the padding P.
 - Every control has a border. A filled control has a transparent border, so a filled control and an outline control have the same size and the same text position. An entry of a menu has no border, because the list has the line.
 - A component has a fill or a visible border, not both. A card has a fill and no border. A menu, a toast, a dialog and a swatch are the exceptions. A menu and a toast have a fill, a 1 px line and the soft shadow (K-4 of [components.md](../../../../docs/design/components.md)). A dialog has a fill and its own shadow, with no line (K-8). The swatch of a colour value has a fill and an edge too (A-6 of [agent-parts.md](../../../../docs/design/agent-parts.md)). In print, a card has the line edge (C-8 of [colour.md](../../../../docs/design/colour.md)).
-- Only a menu, a toast and a dialog have a shadow. The table below gives the values. They are the same in each mode.
+- Only a menu, a toast and a dialog have a shadow. The light of the agent aura is not a shadow of the part (A-4 of [agent-parts.md](../../../../docs/design/agent-parts.md)). The table below gives the values. They are the same in each mode.
 - The line of a table row is inside the row height. K-7 of [components.md](../../../../docs/design/components.md) gives the row heights.
 
 | Shadow | Down (px) | Blur (px) | Colour | Use |
@@ -265,7 +265,7 @@ Each grey is ink mixed into paper: muted is 66% ink, subtle 48%, track 27%, line
 
 ## C-3: The seal
 
-- The seal is a fill, the focus ring or one mark. The library has no seal text.
+- The seal is a fill, the focus ring or one mark. The agent aura also has it at its start side (A-4 of [agent-parts.md](../../../../docs/design/agent-parts.md)). The library has no seal text.
 - The underline of a Link is a seal mark (K-11).
 - One seal button for each page, for its most important action. An open dialog can have one more seal button. An empty state uses a quiet button when the page has a seal button. The seal also marks the one value that matters in a chart.
 - The seal has one hue in both modes: 45° in the Oklch colour space, which measures hue as the eye sees it. Light mode and print use a deeper step, so a white label passes.
@@ -371,6 +371,12 @@ Code computed each ratio with the formula of the Web Content Accessibility Guide
 | Dark: series 4 (green) on side | `#167A36` on `#111111` | 3.48:1 | non-text 3:1 |
 | Dark: series 5 (sand) on side | `#DDCC77` on `#111111` | 11.67:1 | non-text 3:1 |
 | Dark: series 6 (rose) on side | `#CC6677` on `#111111` | 5.16:1 | non-text 3:1 |
+| Light: aura edge (the working end) on page | `#5A82B3` on `#F5F4F0` | 3.61:1 | non-text 3:1 |
+| Light: aura edge (the working end) on surface | `#5A82B3` on `#ECEBE7` | 3.33:1 | non-text 3:1 |
+| Light: aura edge (the working end) on side | `#5A82B3` on `#ECEBE7` | 3.33:1 | non-text 3:1 |
+| Dark: aura edge (the working end) on page | `#5A82B3` on `#171717` | 4.51:1 | non-text 3:1 |
+| Dark: aura edge (the working end) on surface | `#5A82B3` on `#1F1F1F` | 4.14:1 | non-text 3:1 |
+| Dark: aura edge (the working end) on side | `#5A82B3` on `#111111` | 4.75:1 | non-text 3:1 |
 | Print: text on paper | `#0D0D0D` on `#FFFFFF` | 19.44:1 | text 4.5:1 |
 | Print: muted on paper | `#5C5C5A` on `#FFFFFF` | 6.70:1 | text 4.5:1 |
 | Print: white on seal | `#FFFFFF` on `#BD4D00` | 4.97:1 | text 4.5:1 |
@@ -390,10 +396,19 @@ The track colour has 1.85:1 on the light page, 2.33:1 on the dark page and 3.11:
 - On the mesh, small text uses the text colour, not the muted colour. The muted lead passes only as large text: 24 px or more.
 - The subtle grey is for the control edge and icons, not for text.
 - The fill of B1 is ink at 7% on its background, so it works on the page and on a card.
-- The agent aura is decoration. It carries no information, so it has no contrast need. The words of the state carry the state.
+- The edge of the agent aura (A-4 of [agent-parts.md](../../../../docs/design/agent-parts.md)) goes from the seal to the working colour. Each point of it has 3:1 or more. Its weakest point is in the next table. The words of the state carry the state.
+
+| Weakest point of the aura edge | On page | On surface | On side |
+|---|---|---|---|
+| Default, light | 3.61:1 | 3.33:1 | 3.33:1 |
+| Default, dark | 4.28:1 | 3.94:1 | 4.51:1 |
+| Classic, light | 5.35:1 | 5.58:1 | 5.58:1 |
+| Classic, dark | 5.98:1 | 5.72:1 | 5.26:1 |
+
+- The light around the aura edge is decoration. It has no contrast need.
 - The mesh spot is the contrast reference for text on the mesh. No component uses it as a fill.
 - The mesh spot has the seal field over the ink field. The browser draws them in the other order, as the design guide does. Then the lead has 3.92:1 in light mode, 3.65:1 in dark mode, and 4.39:1 and 3.01:1 in classic. Each one passes.
-- The state mark of a Badge is decoration, as the agent aura. It has no contrast need on its ground. The word of the Badge carries the state and meets the text contrast.
+- The state mark of a Badge is decoration. It has no contrast need on its ground. The word of the Badge carries the state and meets the text contrast.
 - Text on the quiet fill always has the text colour, not the muted colour. C-4 gives the text on a wash.
 - In dark mode, muted text has 3.92:1 to 4.36:1 on a wash and 4.20:1 on the quiet fill of the surface. Each is under 4.5:1.
 - An icon on the quiet fill is muted, not subtle (K-1, M-1). The subtle grey on the quiet fill has less than 3:1.
@@ -568,7 +583,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - An invalid field has the error edge, the error icon and the word "Invalid" in front of its message. The message sits above the help text, and the help text stays.
 - A field has no change on hover. A disabled field and a disabled check box have the look of a disabled button (K-2). The help text of a disabled field keeps its colour.
 - A field has the same height for a finger as for a mouse.
-- A check box is 16 px. L-5 of [layout.md](../../../../docs/design/layout.md) gives its corners. Its row is as high as a field, with 8 px from the box to the label. The full row is the target.
+- A check box is 16 px. L-5 of [component-rules.md](../../../../docs/design/component-rules.md) gives its corners. Its row is as high as a field, with 8 px from the box to the label. The full row is the target.
 - A checked box is ink, not the seal. The check has the page colour.
 - A check box has no invalid state and no state for "some of the group".
 - A menu and a toast are cards with a 1 px line and the soft shadow of L-4.
@@ -667,12 +682,12 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - The underline is 1 px (L-4), 3 px (`space.1`) below the text.
 - On hover, the underline changes to the strong edge of L-4 in the 150 ms fade of M-3.
 - A Link has one look. It has no quiet look.
-- Exception: a link of the `PartNav` has the Label role in the muted colour and no underline, because its list shows that it is a link. On hover, it has the text colour.
-- Exception: a link of the `AppNav` has no underline and no line at its start. Its look is the navigation row of S-1 in [screens.md](../../../../docs/design/screens.md).
-- The Link to the current page has a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text (L-4 of [layout.md](../../../../docs/design/layout.md)).
+- Exception: a link of the `PartNav` has the Label role in the muted colour and no underline, because its list shows that it is a link. On hover, it has the text colour. The link of the current part and its number have the text colour, and the links of the other parts stay muted.
+- Exception: a link of the `AppNav` has no underline and no line at its start. Its look is the navigation row of S-1 in [layout.md](../../../../docs/design/layout.md).
+- The Link to the current page has a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text (L-4 of [component-rules.md](../../../../docs/design/component-rules.md)).
 - A link that leaves the site shows the icon `open` (M-2) after its text: 16 px, 8 px from the text, in the text colour.
 - The target height is the line height of the type role of the text, and never under 24 px.
-- The focus ring of a Link has corners of 5 px (L-5 of [layout.md](../../../../docs/design/layout.md)).
+- The focus ring of a Link has corners of 5 px (L-5 of [component-rules.md](../../../../docs/design/component-rules.md)).
 
 ## K-12: ProgressBar
 
@@ -691,7 +706,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 
 ## A-1: Components
 
-`docs/standard/vocabulary.csv` lists the 10 names in the group `component`. The specification stream gives each component its spec.
+`docs/standard/vocabulary.csv` lists the 10 names in the group `component`. A-4 has one more part, the `AgentAura`. The specification stream gives each component its spec.
 
 | Component | What it does |
 |---|---|
@@ -710,7 +725,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 
 - The 4 states are working, waiting for input, error and done. The vocabulary of the library defines the 4 words.
 - The state is always a word. A wash and a small square in the colour of the state are a second cue. [colour.md](../../../../docs/design/colour.md) gives the colours. In print, the square is ink and there is no wash (C-8).
-- A spinner alone is not a state. While an agent works, a light band moves once across the words of each new step: see the motion of [icons-and-motion.md](../../../../docs/design/icons-and-motion.md).
+- A spinner alone is not a state. While an agent works, a light band moves once across the words of each new step: see the motion of [component-rules.md](../../../../docs/design/component-rules.md).
 - An error shows its icon and the word "Error". A row with an error has no wash.
 
 ## A-3: AI text
@@ -718,24 +733,29 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - Text that an agent wrote is muted ink, under a `ProvenanceBadge`.
 - A `ProvenanceBadge` has a 1 px edge in the line colour, no fill and corners of 5 px. It is 23 px high, with 7 px from its edge to the content. The icon sits 5 px from the text, and all its text is muted.
 - Only the words of the user have a ground: the card ground, at the end side of the chat. So the user can see at a glance which words are the user's own.
-- A message of the user takes 80% of the chat column or less. L-3 of [layout.md](../../../../docs/design/layout.md) gives its padding and its corners.
+- A message of the user takes 80% of the chat column or less. L-3 of [component-rules.md](../../../../docs/design/component-rules.md) gives its padding and its corners.
 - 2 messages of the same writer are 8 px apart. When the writer changes, the space is 21 px.
 
 ## A-4: Agent aura
 
-The aura shows around the composer only, while an agent works. It stops when the agent stops.
+The aura shows around the control that an agent works on. A control starts an action or takes a value: a button, a field, a list to choose from, a checkbox. The aura never goes around a part that shows data, such as a card, a table, a chart or a text. It starts when the agent starts and stops when the agent stops. The component `AgentAura` puts it around the control. The composer has it with no other part.
 
 | Part | Rule |
 |---|---|
-| Colours | The seal and the working blue `#5A82B3` |
-| Edge | A 1 px line on the edge of the composer, at 85% of its strength. The 2 colours make one turn in 8 s, linear. The motion stops after 5 s. The line turns as one layer, so the motion stays smooth |
-| Pulse | A band of the 2 colours under the composer, 13 px in at its sides and 4 px lower, with a blur of 21 px. It shows only outside the composer. Its opacity goes from 14% to 30% and back in 3 s, ease in and out. It does not turn. It pulses for 5 s, then it stays still at 14% while the agent works |
+| Place | Around the control. It has no space to a control with an edge (a fill, or a border on 4 sides), and 8 px to a control with no edge, such as a checkbox. In a field, the aura goes around the input only, not around the label and the help text. The help text is then 8 px under the input, not 5 px |
+| No script | The aura keeps 8 px to each control but a button and a field, because only the script can read the edge |
+| Colours | The seal at the start side and the working colour of the agent states (C-4 of [colour.md](../../../../docs/design/colour.md)) at the end side |
+| Edge | A line of 2 px outside the control, at its full strength. It follows the corners of the control: its corner is the corner of the control and the space between them. A seal button has a gap of 2 px to the line. In the composer, the line takes the place of the edge of the composer |
+| Pulse | A soft light in the 2 colours, outside the control only, with a blur of 21 px. It sits 8 px to the side of its colour and 2 px lower. The seal has 52% of its strength and the working colour has 78% |
+| Motion | The light goes from 72% to 100% and back 2 times. The motion stops after 5 s. The edge does not move |
+| Steady look | The edge and the light at 72% stay while the agent works |
 | Start and stop | It fades in and out in 450 ms, `cubic-bezier(.165, .84, .44, 1)` |
-| Text | The line "agent-2 is writing a reply" sits above the composer. It is muted, and the light band of the working text has the text colour. The line keeps its space when no agent works, so the composer does not move |
-| Focus | The focus ring is outside the aura and always shows |
-| Reduced motion | The edge stands still. The pulse stands still at 14%. The fade and the light band stop |
+| Words | The words of the state are next to the control or in it, such as the help text of a field. A screen reader gets them from the `AgentAura` |
+| Composer | The line "agent-2 is writing a reply" sits above the composer. It is muted, and the light band of the working text has the text colour. The line keeps its space when no agent works, so the composer does not move |
+| Focus | The focus ring always shows. It is outside the aura, 3 px from its line. So the user can tell the focus from the aura |
+| Reduced motion | The aura starts at once with its steady look. The light, the fade and the light band do not move |
 
-The aura is decoration. The words of the state carry the state. The aura does not show in print (C-8 of [colour.md](../../../../docs/design/colour.md)).
+The line has 3:1 or more at its weakest point (C-6 of [colour.md](../../../../docs/design/colour.md)), but the aura never carries the state alone. The words carry it. The aura does not show in print (C-8 of [colour.md](../../../../docs/design/colour.md)) or in forced colours.
 
 ## A-5: The look of each part
 
@@ -743,7 +763,7 @@ The aura is decoration. The words of the state carry the state. The aura does no
 - A page shows one `InlineDiff` at a time, so the page keeps one seal button (C-3 of [colour.md](../../../../docs/design/colour.md)).
 - A second button, such as Reject in `InlineDiff`, is a quiet button of [components.md](../../../../docs/design/components.md).
 - Each button of the composer is a quiet button with an icon alone, also Send. Stop shows next to Send while an agent works, when the page can stop the agent. It never takes the place of Send.
-- The composer has the height and the corners of a large control (L-3 of [layout.md](../../../../docs/design/layout.md)) and no fill, as a field. From its edge to the text there are 13 px, and 8 px to a button. Its parts are 8 px apart.
+- The composer has the height and the corners of a large control (L-3 of [component-rules.md](../../../../docs/design/component-rules.md)) and no fill, as a field. From its edge to the text there are 13 px, and 8 px to a button. Its parts are 8 px apart.
 - The composer grows to 5 lines, then its text scrolls. Its buttons stay at the lower edge.
 - `AgentLabel` uses the bot icon at 16 px, next to text of 16 px.
 - `AgentLine` is one line in the Label role and the muted colour, at the top of a card of an agent. It has the bot icon at 16 px, the word for the role, the word of the state and the time, with a middle dot between 2 parts. It has no wash and no mark, so the seal button of the card stays the one strong mark. The error icon takes the place of the bot icon in an error.
@@ -764,7 +784,7 @@ A line of a diff that holds a colour value shows the colour next to the value. S
 
 | Part | Rule |
 |---|---|
-| Shape | A square of 13 px (`space.4`) with square corners (L-5 of [layout.md](../../../../docs/design/layout.md)) |
+| Shape | A square of 13 px (`space.4`) with square corners (L-5 of [component-rules.md](../../../../docs/design/component-rules.md)) |
 | Place | Before the value, 5 px (`space.2`) from it. A line break never comes between the 2 |
 | Edge | 1 px in `color.muted`, inside the size. The swatch has a fill and an edge, an exception to L-4. So white on white and black on black stay visible: 3.67:1 or more on each ground of a line |
 | Alpha | A colour with alpha lies over a check pattern of `color.page` and `color.track` |
@@ -814,7 +834,7 @@ The set has no 16 px drawing of share and terminal. At 16 px, share uses `share_
 | New content | A new message, a dialog or a toast rises 10 px as it fades in. A dialog and a toast go at once | 200 ms, `cubic-bezier(.165, .84, .44, 1)` |
 | Menus and popovers | The menu grows from 92% and 6 px lower, with a small overshoot. It closes at once | 450 ms, `cubic-bezier(.34, 1.3, .64, 1)` |
 | Working text | A light band moves once across the words of each new step. No spinner | 2 s, linear |
-| Agent aura | See [agent-parts.md](../../../../docs/design/agent-parts.md) | 8 s turn that stops after 5 s, 3 s pulse for 5 s, 450 ms fade |
+| Agent aura | See [agent-parts.md](../../../../docs/design/agent-parts.md) | 2 pulses that stop after 5 s, 450 ms fade |
 | Scroll to a target | The view scrolls smoothly | `scroll-behavior: smooth` |
 | Page change | The new page replaces the old one at once | No transition |
 
@@ -840,9 +860,9 @@ When the system asks for less motion, these rules apply:
 
 | Part | Rule |
 |---|---|
-| Columns | The navigation takes 3 of 13 parts, and the content takes 10, with no gutter (L-2 of [layout.md](../../../../docs/design/layout.md)). The side column uses the side colour (C-1, C-2 of [colour.md](../../../../docs/design/colour.md)) over the full height of the page. A second side column is an option |
+| Columns | The navigation takes 3 of 13 parts, and the content takes 10, with no gutter (L-2). The side column uses the side colour (C-1, C-2 of [colour.md](../../../../docs/design/colour.md)) over the full height of the page. A second side column is an option |
 | Padding | The side column has 34 px above and below, and 13 px at its sides. The content has 34 px above, 55 px at its sides and 89 px below. Under a page title, it has 0 above, and 34 px on a phone |
-| Navigation row | 34 px high, corners of 8 px and 3 px between rows. The padding is 8 px at the sides, not the 13 px of a control (L-3 of [layout.md](../../../../docs/design/layout.md)), and 3 px above and below. The icon (M-1 of [icons-and-motion.md](../../../../docs/design/icons-and-motion.md)) sits 8 px from the label. The text is muted. A long label wraps. On hover, the row has the quiet fill and the text colour. The focus ring is inside the row, as the ring of a menu entry (L-4) |
+| Navigation row | 34 px high, corners of 8 px and 3 px between rows. The padding is 8 px at the sides, not the 13 px of a control (L-3 of [component-rules.md](../../../../docs/design/component-rules.md)), and 3 px above and below. The icon (M-1 of [icons.md](../../../../docs/design/icons.md)) sits 8 px from the label. The text is muted. A long label wraps. On hover, the row has the quiet fill and the text colour. The focus ring is inside the row, as the ring of a menu entry (L-4) |
 | Current page in the navigation | The page colour as the fill, the text colour and weight 500 |
 | App name | The Label role in the text colour, 24 px above the first row: 21 px and the 3 px between rows |
 | Page title | The Display role of [type.md](../../../../docs/design/type.md): Geist 300 at 110 px, once on the screen |
@@ -886,7 +906,7 @@ When the system asks for less motion, these rules apply:
 - The attribute `data-mode` on the root element sets the mode: `light`, `dark` or `print`. Without it, the app follows the system setting.
 - Dark is the default mode. If the root has no `data-mode` and the system gives no setting, the dark values apply.
 - Light and dark set the CSS property `color-scheme` to their own mode, so the parts that the browser draws follow the mode. Print sets `color-scheme` to `light`.
-- When the page prints, the print values of [colour.md](../../../../docs/design/colour.md) (C-8) apply, whatever `data-mode` says.
+- When the page prints, the print values of C-8 apply, whatever `data-mode` says.
 - A picture keeps its own tones in both modes.
 - The one-letter shortcut of `ModeSwitch` works only while `ModeSwitch` has focus (WCAG 2.1.4).
 

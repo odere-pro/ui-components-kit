@@ -1,4 +1,5 @@
 import { boolean, optional, string, type Infer, type Shape } from './schema.ts';
+import { problemsOf } from './given.ts';
 import { emptyText } from './problems.ts';
 
 export const linkProps = {
@@ -11,9 +12,4 @@ export const linkProps = {
 
 export type LinkProps = Infer<typeof linkProps>;
 
-export const linkProblems = (props: LinkProps): string[] => {
-  const problems = emptyText(props, ['href', 'label']);
-  if (props.external === true && (props.externalHint ?? '').trim() === '')
-    problems.push('externalHint: an external Link needs the new tab text');
-  return problems;
-};
+export const linkProblems = problemsOf(linkProps, (props) => emptyText(props, ['href', 'label']));

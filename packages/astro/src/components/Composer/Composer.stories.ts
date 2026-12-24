@@ -1,9 +1,10 @@
 import { compose, composer } from '@odere-pro/core';
-import { expect, userEvent, waitFor } from 'storybook/test';
+import { expect, userEvent } from 'storybook/test';
 import Composer from './Composer.astro';
 import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
 import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
 import { mediaRuleOf, playSeconds } from '@odere-pro/test-kit/motion.ts';
+import { auraCorner, auraEnds, auraGap, auraIsGone, auraShows } from '../../test/aura.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -26,12 +27,12 @@ const sent = (root: HTMLElement): string[] => {
   return texts;
 };
 
-const look = async (canvas: HTMLElement) => {
+const look = async (canvas: HTMLElement, edge = tokenRgb('--ui-color-subtle')) => {
   const box = part(canvas, 'box');
   const style = getComputedStyle(box);
   await expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
   await expect(style.borderTopWidth).toBe('1px');
-  await expect(style.borderTopColor).toBe(tokenRgb('--ui-color-subtle'));
+  await expect(style.borderTopColor).toBe(edge);
   await expect(style.borderTopLeftRadius).toBe('13px');
   await expect(heightOf(box)).toBe(55);
   const field = getComputedStyle(fieldOf(canvas));
@@ -45,7 +46,8 @@ const look = async (canvas: HTMLElement) => {
 };
 
 export default {
-  title: 'Components/Composer',
+  title: 'Compositions/Agent/Composer',
+  id: 'components-composer',
   component: Composer,
 };
 
@@ -55,8 +57,7 @@ export const Default = {
     const root = bind(canvasElement);
     await look(canvasElement);
     await expect(fieldOf(canvasElement)).toHaveAccessibleName('Reply to the agent');
-    await expect(getComputedStyle(part(root, 'aura-edge')).opacity).toBe('0');
-    await expect(getComputedStyle(part(root, 'aura-pulse')).opacity).toBe('0');
+    await auraIsGone(part(root, 'box'));
     await expect(part(root, 'working-text')).toHaveTextContent('');
     const box = part(root, 'box').getBoundingClientRect();
     const send = firstOf(root, '[data-value="send"]').getBoundingClientRect();
@@ -68,27 +69,20 @@ export const Working = {
   args: fixtures.working,
   play: async ({ canvasElement }: Play) => {
     const root = bind(canvasElement);
-    await look(canvasElement);
+    await look(canvasElement, 'rgba(0, 0, 0, 0)');
     const words = wordsOf(canvasElement);
     await expect(getComputedStyle(words).animationIterationCount).toBe('1');
     await expect(playSeconds(words)).toBeLessThanOrEqual(2);
     const line = getComputedStyle(part(root, 'working-text'));
     await expect(line.color).toBe(tokenRgb('--ui-color-muted'));
-    for (const name of ['aura-edge', 'aura-pulse']) {
-      const [own, ...others] = part(root, name)
-        .getAnimations({ subtree: true })
-        .filter((animation) => animation instanceof CSSAnimation);
-      const ends = [own, ...others].map((one) => Number(one?.effect?.getComputedTiming().endTime));
-      await expect(Math.max(...ends)).toBe(5000);
-    }
+    await auraShows(part(root, 'box'));
+    await expect(auraEnds(part(root, 'box'))).toEqual([5000]);
+    await expect(auraCorner(part(root, 'box'))).toBe('13px');
     const stop = firstOf<HTMLButtonElement>(root, '[data-value="stop"]');
     await expect(stop).toBeVisible();
     await expect(stop).toHaveAccessibleName('Stop the agent');
-    for (const still of [
-      '.ui-composer > [data-part="working-text"] > span',
-      '.ui-composer[data-working] [data-part^="aura"]::before',
-    ])
-      await expect(mediaRuleOf('prefers-reduced-motion: reduce', still).animationName).toBe('none');
+    const still = '.ui-composer > [data-part="working-text"] > span';
+    await expect(mediaRuleOf('prefers-reduced-motion: reduce', still).animationName).toBe('none');
   },
 };
 
@@ -118,7 +112,7 @@ export const Keyboard = {
     await expect(field).toHaveFocus();
     const ring = getComputedStyle(part(root, 'box'));
     await expect(ring.outlineWidth).toBe('2px');
-    await expect(ring.outlineOffset).toBe('2px');
+    await expect(ring.outlineOffset).toBe('3px');
     await expect(ring.outlineColor).toBe(tokenRgb('--ui-color-focus'));
     await userEvent.tab();
     await expect(firstOf(root, '[data-value="stop"]')).toHaveFocus();
@@ -141,7 +135,8 @@ export const Writes = {
     await userEvent.type(field, 'Count the open orders.');
     await expect(field).toHaveFocus();
     await expect(getComputedStyle(part(root, 'box')).outlineStyle).toBe('solid');
-    await waitFor(() => expect(getComputedStyle(part(root, 'aura-edge')).opacity).toBe('0.85'));
+    await auraShows(part(root, 'box'));
+    await expect(auraGap(part(root, 'box'), part(root, 'box'))).toBe(3);
   },
 };
 
@@ -181,9 +176,9 @@ export const Starts = {
     compose.setWorking(root, 'agent-2 is writing a reply');
     await expect(stop).toBeVisible();
     await expect(heightOf(root)).toBe(height);
-    await waitFor(() => expect(getComputedStyle(part(root, 'aura-edge')).opacity).toBe('0.85'));
+    await auraShows(part(root, 'box'));
     compose.setWorking(root, undefined);
-    await waitFor(() => expect(getComputedStyle(part(root, 'aura-edge')).opacity).toBe('0'));
+    await auraIsGone(part(root, 'box'));
     await expect(heightOf(root)).toBe(height);
   },
 };

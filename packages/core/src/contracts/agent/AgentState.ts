@@ -1,4 +1,6 @@
 import { defineContract, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
+import { emptyText } from '../problems.ts';
 import { agentState, stateLabels } from './states.ts';
 
 export const agentStateContract = defineContract({
@@ -20,3 +22,7 @@ export const agentStateContract = defineContract({
 });
 
 export type AgentStateProps = PropsOf<typeof agentStateContract>;
+
+export const agentStateProblems = problemsOf(agentStateContract.props, (props) =>
+  emptyText(props, ['label']),
+);

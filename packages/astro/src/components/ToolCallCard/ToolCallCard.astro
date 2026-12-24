@@ -1,6 +1,12 @@
 ---
 import '@odere-pro/css/components/tool-call-card.css';
-import { rootAttributes, toolCallCardProblems, type ToolCallCardProps } from '@odere-pro/core';
+import {
+  toolCallCard,
+  givenProps,
+  rootAttributes,
+  toolCallCardProblems,
+  type ToolCallCardProps,
+} from '@odere-pro/core';
 import { wrench16 } from '@odere-pro/icons';
 import AgentState from '../AgentState/AgentState.astro';
 import type { HTMLAttributes } from 'astro/types';
@@ -19,8 +25,7 @@ const {
   outputLabel,
   outputIsCode,
   ...attributes
-} = Astro.props;
-const hasOutput = output !== undefined && output !== '';
+} = givenProps(toolCallCard.props, Astro.props);
 const root = rootAttributes(
   {
     class: 'ui-tool-call-card',
@@ -42,11 +47,12 @@ const root = rootAttributes(
       <dt>{inputLabel}</dt>
       <dd><pre>{input}</pre></dd>
     </div>
-    {hasOutput && <div>
+    {output !== undefined && outputLabel !== undefined && <div>
       <dt>{outputLabel}</dt>
       <dd>
         <pre>{output}</pre>
       </dd>
     </div>}
   </dl>
+  {output !== undefined && outputLabel === undefined && <pre>{output}</pre>}
 </div>

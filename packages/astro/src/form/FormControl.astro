@@ -1,0 +1,22 @@
+---
+import type { FormControlParts } from '@odere-pro/core';
+import FormMessage from './FormMessage.astro';
+
+interface Props {
+  root: Record<string, unknown>;
+  label: string;
+  parts: FormControlParts;
+}
+
+const { root, label, parts } = Astro.props;
+const { labelId, controlId, message, help } = parts;
+---
+
+<div {...root}>
+  <label data-part="label" id={labelId} for={controlId}>{label}</label>
+  <slot name="value" />
+  <div data-part="box"><slot /></div>
+  <slot name="messages" />
+  {message !== undefined && <FormMessage {...message} />}
+  {help !== undefined && <p data-part="help" id={help.id}>{help.text}</p>}
+</div>

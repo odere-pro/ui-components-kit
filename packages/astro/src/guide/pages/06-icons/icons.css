@@ -1,0 +1,94 @@
+.icons-group > h3 {
+  margin: 0;
+  font-size: var(--ui-type-h3-size);
+  font-weight: var(--ui-type-h3-weight);
+  line-height: var(--ui-type-h3-line-height);
+  letter-spacing: var(--ui-type-h3-letter-spacing);
+}
+
+.icons-group > p {
+  margin: var(--ui-space-5) 0;
+}
+
+.icons-group + .icons-group {
+  margin-block-start: var(--ui-space-5);
+}
+
+.icons-group > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(1.5 * var(--ui-space-9))), 1fr));
+  gap: var(--ui-space-4) var(--ui-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icons-group > ul > li {
+  display: grid;
+  gap: var(--ui-space-2);
+  min-inline-size: 0;
+  font-size: var(--ui-type-small-size);
+  line-height: var(--ui-type-small-line-height);
+}
+
+.icons-group .ui-button {
+  inline-size: 100%;
+}
+
+.icons-sizes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(2 * var(--ui-space-9))), 1fr));
+  gap: var(--ui-space-6) var(--ui-space-5);
+}
+
+.icons-sizes > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-4);
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.icons-sizes h3,
+.icons-sizes p {
+  margin: 0;
+}
+
+.icons-sizes h3 {
+  font-size: var(--ui-type-h4-size);
+  font-weight: var(--ui-type-h4-weight);
+  line-height: var(--ui-type-h4-line-height);
+}
+
+.icons-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-3);
+  align-items: center;
+}
+
+.icons-side {
+  inline-size: 100%;
+  max-inline-size: calc(2 * var(--ui-space-9));
+  padding: var(--ui-space-3);
+  border-radius: var(--ui-radius-large);
+  background: var(--ui-color-side);
+}
+
+.icons-scaled .ui-button > svg {
+  inline-size: var(--ui-space-6);
+  block-size: var(--ui-space-6);
+}
+
+.icons-spoken {
+  display: grid;
+  gap: var(--ui-space-4);
+  justify-items: center;
+}
+
+.icons-spoken > p {
+  margin: 0;
+  font-size: var(--ui-type-small-size);
+  line-height: var(--ui-type-small-line-height);
+  text-align: center;
+}

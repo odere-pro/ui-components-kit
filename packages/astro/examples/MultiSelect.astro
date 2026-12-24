@@ -1,0 +1,25 @@
+---
+import MultiSelect from '@odere-pro/astro/MultiSelect.astro';
+---
+
+<form id="report-stores">
+  <MultiSelect
+    label="Stores"
+    name="store"
+    options={[
+      { value: 'north', label: 'North' },
+      { value: 'south', label: 'South' },
+      { value: 'east', label: 'East' },
+    ]}
+    values={['north', 'south']}
+    noneLabel="No store"
+    countLabel="{count} stores"
+  />
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#report-stores');
+  form?.addEventListener('change', () => {
+    console.log('Filter the report here', new FormData(form).getAll('store'));
+  });
+</script>

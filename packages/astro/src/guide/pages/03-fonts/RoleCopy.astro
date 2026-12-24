@@ -1,0 +1,38 @@
+---
+import '../../kit/copy.css';
+import { copy16 } from '@odere-pro/icons';
+import Button from '../../../components/Button/Button.astro';
+import VisuallyHidden from '../../../components/VisuallyHidden/VisuallyHidden.astro';
+import { linesOf } from './role-code.ts';
+
+interface Props {
+  role: string;
+  name: string;
+}
+
+const { role: id, name } = Astro.props;
+const label = `Copy the 4 lines of ${name}`;
+---
+
+<div class="kit-copy" data-kit-copy>
+  <Button
+    label={label}
+    data-label={label}
+    data-done="Copied"
+    data-error="Select the text"
+    data-error-label="Error"
+    hidden
+    ><Fragment set:html={copy16} /><Fragment slot="labelContent"
+      ><span data-ui-copy-label>{label}</span></Fragment
+    ></Button
+  >
+  <pre hidden>{linesOf(id).join('\n')}</pre>
+  <span data-ui-copy-live aria-live="polite"><VisuallyHidden text="" /></span>
+</div>
+
+<script>
+  import { bindOnPages } from '../../../page-binds.ts';
+  import { bindKit } from '../../kit/bind.ts';
+
+  bindOnPages(() => bindKit(document));
+</script>

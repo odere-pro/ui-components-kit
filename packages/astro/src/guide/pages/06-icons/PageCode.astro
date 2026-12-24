@@ -1,0 +1,20 @@
+---
+import CopyButton from '../../../components/CopyButton/CopyButton.astro';
+
+interface Props {
+  code: string;
+  what: string;
+}
+
+const { code, what } = Astro.props;
+const texts = {
+  label: 'Copy',
+  done: 'Copied',
+  error: 'Select the text',
+  errorLabel: 'Error',
+};
+---
+
+<CopyButton {...texts} description={what}
+  ><pre><code>{code}</code></pre></CopyButton
+>

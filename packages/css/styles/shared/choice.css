@@ -1,0 +1,72 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-checkbox,
+  .ui-option {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--ui-space-3);
+    align-items: start;
+    min-block-size: var(--ui-height-control);
+    padding-block: calc((var(--ui-height-control) - var(--ui-type-body-line-height)) / 2);
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-body-size);
+    font-weight: var(--ui-type-body-weight);
+    line-height: var(--ui-type-body-line-height);
+    letter-spacing: var(--ui-type-body-letter-spacing);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  .ui-checkbox > input,
+  .ui-checkbox > svg,
+  .ui-option > input {
+    grid-area: 1 / 1;
+    margin: calc((var(--ui-type-body-line-height) - var(--ui-type-body-size)) / 2) 0 0;
+    inline-size: var(--ui-type-body-size);
+    block-size: var(--ui-type-body-size);
+  }
+
+  .ui-checkbox > input,
+  .ui-option > input {
+    appearance: none;
+    border: var(--ui-border-width) solid var(--ui-color-subtle);
+    background: transparent;
+    cursor: inherit;
+    transition-property: background-color, border-color;
+    transition-duration: var(--ui-duration-hover);
+    transition-timing-function: var(--ui-easing-hover);
+  }
+
+  .ui-checkbox > input:checked,
+  .ui-option > input:checked {
+    border-color: var(--ui-color-text);
+  }
+
+  .ui-checkbox > input:focus-visible,
+  .ui-option > input:focus-visible {
+    outline: var(--ui-focus-width) solid var(--ui-color-focus);
+    outline-offset: var(--ui-focus-offset);
+  }
+
+  .ui-checkbox:has(:disabled),
+  .ui-option:has(:disabled) {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  @media (forced-colors: active) {
+    .ui-checkbox > input,
+    .ui-option > input {
+      appearance: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-checkbox > input,
+    .ui-option > input {
+      transition: none;
+    }
+  }
+}

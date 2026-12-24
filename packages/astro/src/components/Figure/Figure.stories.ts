@@ -42,7 +42,8 @@ const captioned = async ({ canvasElement }: Play) => {
 const word = 'Donaudampfschifffahrtsgesellschaftskapitaenswitwe';
 
 export default {
-  title: 'Components/Figure',
+  title: 'Components/Text/Figure',
+  id: 'components-figure',
   component: Figure,
 };
 

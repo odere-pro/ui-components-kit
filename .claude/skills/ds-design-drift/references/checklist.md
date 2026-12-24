@@ -29,7 +29,7 @@ Bottom line: code cannot check these rules. Answer each question with yes or no 
 | C-4, A-2 | Does each agent state show its word, with the wash and the square as a second cue only? |
 | A-2 | Is there no spinner alone as a state? |
 | A-3 | Is text that an agent wrote muted ink under a `ProvenanceBadge`? |
-| A-4 | Does the agent aura show only around the composer, only while an agent works? |
+| A-4 | Does the agent aura show only while an agent works on the control, with the words of the state next to it and the focus ring 3 px outside its line? |
 | A-5 | Is `ProgressLog` free of fill and border, with rows of 34 px? |
 
 ## Pages and screens

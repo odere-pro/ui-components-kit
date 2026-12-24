@@ -41,14 +41,6 @@ describe('W24-4 ToolCallCard contract', () => {
     }
   });
 
-  it('needs an output label when the output has a value', () => {
-    const props = { ...toolCallCard.fixtures.default, outputLabel: undefined };
-    expect(toolCallCardProblems(props)).toEqual(['outputLabel: an output needs its label']);
-    expect(toolCallCardProblems({ ...props, outputLabel: ' ' })).toContain(
-      'outputLabel: an output needs its label',
-    );
-  });
-
   it('counts an empty output as no output, so it needs no label', () => {
     const props = { ...toolCallCard.fixtures.default, output: '' };
     delete props.outputLabel;

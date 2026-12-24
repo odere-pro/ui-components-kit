@@ -11,7 +11,7 @@ const parts = Object.entries(files).map(
   ([path, file]) => [path.replace(/^.*\/|\.astro$/g, ''), file.default] as const,
 );
 
-const nativeProps = ['id', 'href', 'hidden', 'disabled'];
+const nativeProps = ['id', 'href', 'hidden', 'disabled', 'start'];
 
 const rootOf = async (component: AstroComponent, props: object): Promise<Map<string, string>> => {
   const container = await AstroContainer.create();
@@ -26,7 +26,9 @@ const rootOf = async (component: AstroComponent, props: object): Promise<Map<str
 const valuesOf = (root: Map<string, string>) =>
   [...root].map(([key, value]) => [
     key,
-    ['aria-labelledby', 'aria-describedby'].includes(key) ? value.replace(/\w+$/, '') : value,
+    ['aria-labelledby', 'aria-describedby'].includes(key)
+      ? value.replace(/\w+(?=\s|$)/g, '')
+      : value,
   ]);
 
 const fixturesOf = (name: string): [string, object][] =>

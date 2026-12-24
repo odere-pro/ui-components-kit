@@ -1,0 +1,25 @@
+---
+import Link from '@odere-pro/astro/Link.astro';
+import List from '@odere-pro/astro/List.astro';
+---
+
+<List items={[{ text: 'Count the open orders.' }, { text: 'Write the report.' }]} numbered />
+
+<List
+  items={[
+    { text: 'Count the money', checked: true },
+    { text: 'Open the door', checked: false },
+  ]}
+  doneLabel="Done"
+  openLabel="Open"
+/>
+
+<List>
+  <Fragment slot="itemsContent">
+    <li>Read the <Link href="/reports/orders" label="report of the orders" />.</li>
+    <li>
+      Run <code>make report</code>, then check 2 files:
+      <List items={[{ text: 'The orders of the day' }, { text: 'The late orders' }]} />
+    </li>
+  </Fragment>
+</List>

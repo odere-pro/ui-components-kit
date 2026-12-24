@@ -1,0 +1,19 @@
+---
+import type { TooltipProps } from '@odere-pro/core';
+import Button from '../components/Button/Button.astro';
+import Tooltip from '../components/Tooltip/Tooltip.astro';
+
+type Props = TooltipProps;
+---
+
+<div
+  style="
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    block-size: calc(100vh - 32px);
+  "
+>
+  <Tooltip {...Astro.props} data-place="start"><Button label="Run again" /></Tooltip>
+  <Tooltip {...Astro.props} data-place="end"><Button label="Run again" /></Tooltip>
+</div>

@@ -1,27 +1,33 @@
 ---
 import { copy16 } from '@odere-pro/icons';
+import AgentAura from '@odere-pro/astro/AgentAura.astro';
 import AgentLabel from '@odere-pro/astro/AgentLabel.astro';
 import AgentLine from '@odere-pro/astro/AgentLine.astro';
 import AgentState from '@odere-pro/astro/AgentState.astro';
 import AppNav from '@odere-pro/astro/AppNav.astro';
+import Autocomplete from '@odere-pro/astro/Autocomplete.astro';
 import Badge from '@odere-pro/astro/Badge.astro';
 import BarChart from '@odere-pro/astro/BarChart.astro';
 import BulletChart from '@odere-pro/astro/BulletChart.astro';
 import Button from '@odere-pro/astro/Button.astro';
+import ButtonGroup from '@odere-pro/astro/ButtonGroup.astro';
 import Callout from '@odere-pro/astro/Callout.astro';
 import Card from '@odere-pro/astro/Card.astro';
 import ChangePreview from '@odere-pro/astro/ChangePreview.astro';
 import ChatBubble from '@odere-pro/astro/ChatBubble.astro';
 import Checkbox from '@odere-pro/astro/Checkbox.astro';
+import CheckboxGroup from '@odere-pro/astro/CheckboxGroup.astro';
 import Composer from '@odere-pro/astro/Composer.astro';
 import CopyButton from '@odere-pro/astro/CopyButton.astro';
 import DataTable from '@odere-pro/astro/DataTable.astro';
 import Dialog from '@odere-pro/astro/Dialog.astro';
+import Divider from '@odere-pro/astro/Divider.astro';
 import DocLayout from '@odere-pro/astro/DocLayout.astro';
 import EmptyState from '@odere-pro/astro/EmptyState.astro';
 import ErrorNote from '@odere-pro/astro/ErrorNote.astro';
 import Field from '@odere-pro/astro/Field.astro';
 import Figure from '@odere-pro/astro/Figure.astro';
+import FileField from '@odere-pro/astro/FileField.astro';
 import FilterBar from '@odere-pro/astro/FilterBar.astro';
 import Frame from '@odere-pro/astro/Frame.astro';
 import InlineDiff from '@odere-pro/astro/InlineDiff.astro';
@@ -30,23 +36,34 @@ import Lead from '@odere-pro/astro/Lead.astro';
 import Legend from '@odere-pro/astro/Legend.astro';
 import LineChart from '@odere-pro/astro/LineChart.astro';
 import Link from '@odere-pro/astro/Link.astro';
+import List from '@odere-pro/astro/List.astro';
 import Markdown from '@odere-pro/astro/Markdown.astro';
 import Menu from '@odere-pro/astro/Menu.astro';
 import ModeSwitch from '@odere-pro/astro/ModeSwitch.astro';
+import MultiSelect from '@odere-pro/astro/MultiSelect.astro';
+import Option from '@odere-pro/astro/Option.astro';
+import OptionGroup from '@odere-pro/astro/OptionGroup.astro';
 import PageTitle from '@odere-pro/astro/PageTitle.astro';
 import Part from '@odere-pro/astro/Part.astro';
 import PartNav from '@odere-pro/astro/PartNav.astro';
+import Popover from '@odere-pro/astro/Popover.astro';
 import ProgressBar from '@odere-pro/astro/ProgressBar.astro';
 import ProgressLog from '@odere-pro/astro/ProgressLog.astro';
 import ProvenanceBadge from '@odere-pro/astro/ProvenanceBadge.astro';
+import Quote from '@odere-pro/astro/Quote.astro';
 import ReviewPanel from '@odere-pro/astro/ReviewPanel.astro';
+import SearchDialog from '@odere-pro/astro/SearchDialog.astro';
 import Section from '@odere-pro/astro/Section.astro';
+import Select from '@odere-pro/astro/Select.astro';
+import Slider from '@odere-pro/astro/Slider.astro';
 import StatTiles from '@odere-pro/astro/StatTiles.astro';
 import Table from '@odere-pro/astro/Table.astro';
 import TaskCard from '@odere-pro/astro/TaskCard.astro';
+import TextArea from '@odere-pro/astro/TextArea.astro';
 import Toast from '@odere-pro/astro/Toast.astro';
 import Toc from '@odere-pro/astro/Toc.astro';
 import ToolCallCard from '@odere-pro/astro/ToolCallCard.astro';
+import Tooltip from '@odere-pro/astro/Tooltip.astro';
 import VisuallyHidden from '@odere-pro/astro/VisuallyHidden.astro';
 import WorkSummary from '@odere-pro/astro/WorkSummary.astro';
 
@@ -56,28 +73,34 @@ interface Props {
 }
 
 const parts = {
+  AgentAura,
   AgentLabel,
   AgentLine,
   AgentState,
   AppNav,
+  Autocomplete,
   Badge,
   BarChart,
   BulletChart,
   Button,
+  ButtonGroup,
   Callout,
   Card,
   ChangePreview,
   ChatBubble,
   Checkbox,
+  CheckboxGroup,
   Composer,
   CopyButton,
   DataTable,
   Dialog,
+  Divider,
   DocLayout,
   EmptyState,
   ErrorNote,
   Field,
   Figure,
+  FileField,
   FilterBar,
   Frame,
   InlineDiff,
@@ -86,36 +109,51 @@ const parts = {
   Legend,
   LineChart,
   Link,
+  List,
   Markdown,
   Menu,
   ModeSwitch,
+  MultiSelect,
+  Option,
+  OptionGroup,
   PageTitle,
   Part,
   PartNav,
+  Popover,
   ProgressBar,
   ProgressLog,
   ProvenanceBadge,
+  Quote,
   ReviewPanel,
+  SearchDialog,
   Section,
+  Select,
+  Slider,
   StatTiles,
   Table,
   TaskCard,
+  TextArea,
   Toast,
   Toc,
   ToolCallCard,
+  Tooltip,
   VisuallyHidden,
   WorkSummary,
 };
 const { name, values } = Astro.props;
 const Component = parts[name as keyof typeof parts] as (props: Record<string, unknown>) => unknown;
 if (!Component) throw new Error(`Sample: no component ${name}`);
-const slots: Record<string, string> = { Button: copy16, CopyButton: '<pre>make check</pre>' };
+const slots: Record<string, string> = {
+  Button: copy16,
+  CopyButton: '<pre>make check</pre>',
+};
+const holdsButton = name === 'ButtonGroup' || name === 'Tooltip';
 const content = slots[name] ?? '<p>Text.</p>';
 const shown = { ...values, 'data-sample': name };
 ---
 
 <Component {...shown}
-  ><Fragment set:html={content} />{name === 'Card' && (
+  >{holdsButton ? <Button label="Copy" /> : <Fragment set:html={content} />}{name === 'Card' && (
     <Button slot="actions" label="Open" />
   )}</Component
 >

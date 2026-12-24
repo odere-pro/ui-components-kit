@@ -1,17 +1,17 @@
 ---
 import '@odere-pro/css/theme.css';
 import '@odere-pro/css/components/frame.css';
-import { frameProblems, rootAttributes, type FrameProps } from '@odere-pro/core';
+import { frame, givenProps, frameProblems, rootAttributes, type FrameProps } from '@odere-pro/core';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = FrameProps & Omit<HTMLAttributes<'div'>, keyof FrameProps>;
 
 const header = Astro.slots.has('header') ? (await Astro.slots.render('header')).trim() : '';
 const right = Astro.slots.has('right') ? (await Astro.slots.render('right')).trim() : '';
-const problems = frameProblems(Astro.props, right !== '');
+const problems = frameProblems(Astro.props);
 if (problems.length > 0) throw new Error(`Frame: ${problems.join('; ')}`);
 
-const { leftLabel, rightLabel, skipLabel, ...attributes } = Astro.props;
+const { leftLabel, rightLabel, skipLabel, ...attributes } = givenProps(frame.props, Astro.props);
 const root = rootAttributes({ class: 'ui-frame' }, attributes);
 ---
 

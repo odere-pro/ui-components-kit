@@ -1,0 +1,35 @@
+---
+import './rule.css';
+import { checkmark16, errorCircle16 } from '@odere-pro/icons';
+
+interface Props {
+  title: string;
+  text: string;
+  use: string;
+  avoid: string;
+}
+
+const { title, text, use, avoid } = Astro.props;
+for (const slot of ['use', 'avoid'])
+  if (!Astro.slots.has(slot))
+    throw new Error(`KitRule "${title}": no example in the slot "${slot}"`);
+---
+
+<div class="kit-rule">
+  <h3>{title}</h3>
+  <p>{text}</p>
+  <div class="kit-rule-examples">
+    <figure data-kind="use">
+      <div><slot name="use" /></div>
+      <figcaption>
+        <strong><Fragment set:html={checkmark16} />Use</strong><span>{use}</span>
+      </figcaption>
+    </figure>
+    <figure data-kind="avoid">
+      <div><slot name="avoid" /></div>
+      <figcaption>
+        <strong><Fragment set:html={errorCircle16} />Do not use</strong><span>{avoid}</span>
+      </figcaption>
+    </figure>
+  </div>
+</div>

@@ -42,10 +42,10 @@ describe('K-4 Toast renders a region that is on the page from the start', () => 
     expect(html).toContain(`${dismiss16}<span class="ui-visually-hidden">Close</span>`);
   });
 
-  it('refuses an action with no message', async () => {
-    await expect(render({ closeLabel: 'Close', actionLabel: 'Undo' })).rejects.toThrow(
-      /Toast: actionLabel: an action needs a message/,
-    );
+  it('shows nothing for an action with no message', async () => {
+    const html = await render({ closeLabel: 'Close', actionLabel: 'Undo' });
+    expect(html).not.toContain('data-open');
+    expect(html.match(/<button[^>]*\shidden/g)).toHaveLength(2);
   });
 });
 

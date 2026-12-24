@@ -2,6 +2,8 @@
 import '@odere-pro/css/components/progress-log.css';
 import '@odere-pro/css/components/visually-hidden.css';
 import {
+  progressLog,
+  givenProps,
   progressLogProblems,
   rootAttributes,
   type AgentStateName,
@@ -26,7 +28,10 @@ const wordOf = (name: AgentStateName) =>
   name === 'error' || name === 'waiting-for-input'
     ? { 'data-part': 'state' }
     : { class: 'ui-visually-hidden' };
-const { label, state, open, steps, stateLabels, callLabels, ...attributes } = Astro.props;
+const { label, state, open, steps, stateLabels, callLabels, ...attributes } = givenProps(
+  progressLog.props,
+  Astro.props,
+);
 const root = rootAttributes(
   {
     class: 'ui-progress-log',

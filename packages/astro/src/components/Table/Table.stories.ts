@@ -47,7 +47,8 @@ const look = async ({ canvasElement }: Play) => {
 };
 
 export default {
-  title: 'Components/Table',
+  title: 'Components/Data/Table',
+  id: 'components-table',
   component: Table,
 };
 

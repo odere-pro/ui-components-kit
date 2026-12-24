@@ -1,4 +1,5 @@
 import { defineContract, number, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { elementIdProblems, emptyText } from '../problems.ts';
 
 export const section = defineContract({
@@ -19,9 +20,9 @@ export type SectionProps = PropsOf<typeof section>;
 
 export const sectionLevels = [2, 3] as const;
 
-export const sectionProblems = (props: SectionProps): string[] => {
+export const sectionProblems = problemsOf(section.props, (props) => {
   const problems = [...elementIdProblems('id', props.id), ...emptyText(props, ['title'])];
   if (props.level !== undefined && !(sectionLevels as readonly number[]).includes(props.level))
     problems.push(`level: a Section title is an h2 or an h3, not an h${String(props.level)}`);
   return problems;
-};
+});

@@ -37,7 +37,6 @@ describe('CP-PROBLEMS the ChangePreview refuses props that it cannot show', () =
 
   it.each([
     'title',
-    'file',
     'applyLabel',
     'discardLabel',
     'acceptedText',
@@ -78,12 +77,11 @@ describe('CP-DECISION the ChangePreview shows the decision (owner answer CP-Q3 A
 });
 
 describe('CP-FILE the file name is optional (CP-Q7)', () => {
-  it('takes a change with no file name and refuses an empty one', () => {
+  it('takes a change with no file name', () => {
     const rest: Partial<typeof base> = { ...base };
     delete rest.file;
     expect(fits(changePreview.props, rest)).toEqual([]);
     expect(changePreviewProblems(rest as typeof base)).toEqual([]);
-    expect(changePreviewProblems({ ...base, file: '' })).toEqual(['file: the text is empty']);
   });
 });
 
@@ -94,7 +92,7 @@ describe('CP-AGENT the state of the agent follows the decision (AgentLine Q-4 B)
     expect(changePreviewState('rejected')).toBe('done');
   });
 
-  it('takes a change with no agent line and refuses each empty text of the line', () => {
+  it('takes a change with no agent line and refuses each empty label of the line', () => {
     const rest: Partial<typeof base> = { ...base };
     delete rest.agentLine;
     expect(fits(changePreview.props, rest)).toEqual([]);
@@ -106,7 +104,6 @@ describe('CP-AGENT the state of the agent follows the decision (AgentLine Q-4 B)
     };
     expect(changePreviewProblems({ ...base, agentLine })).toEqual([
       'agentLine.label: the text is empty',
-      'agentLine.time: the text is empty',
       'agentLine.stateLabels.waiting-for-input: the text is empty',
       'agentLine.stateLabels.done: the text is empty',
     ]);

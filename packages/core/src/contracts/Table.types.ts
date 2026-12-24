@@ -1,9 +1,22 @@
-import { boolean, listOf, number, optional, string, type Infer, type Shape } from './schema.ts';
+import {
+  boolean,
+  listOf,
+  mayBeEmpty,
+  number,
+  optional,
+  string,
+  type Infer,
+  type Shape,
+} from './schema.ts';
+import { problemsOf } from './given.ts';
 import { elementIdProblems, emptyText } from './problems.ts';
 
 export const tableProps = {
-  head: listOf(string()),
-  rows: listOf(listOf(string())),
+  head: listOf(mayBeEmpty(string(), 'a column with no name')),
+  rows: mayBeEmpty(
+    listOf(mayBeEmpty(listOf(mayBeEmpty(string(), 'an empty cell')), 'a row of empty cells')),
+    'a table with no row yet',
+  ),
   caption: string(),
   captionHidden: optional(boolean()),
   id: optional(string()),
@@ -14,7 +27,7 @@ export const tableProps = {
 
 export type TableProps = Infer<typeof tableProps>;
 
-export const tableProblems = (props: TableProps): string[] => {
+export const tableProblems = problemsOf(tableProps, (props) => {
   const problems = emptyText(props, ['caption']);
   const width = props.head.length;
   if (props.id !== undefined) problems.push(...elementIdProblems('id', props.id));
@@ -30,4 +43,4 @@ export const tableProblems = (props: TableProps): string[] => {
     if (!Number.isInteger(column) || column < 0 || column >= width)
       problems.push(`numeric: ${column} is not the index of a header cell`);
   return problems;
-};
+});

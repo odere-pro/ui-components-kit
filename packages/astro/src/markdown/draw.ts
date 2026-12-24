@@ -1,14 +1,52 @@
-import type { MarkdownTexts } from '@odere-pro/core';
-import type { InlineNode, MarkdownNode, MarkdownTree, TableNode } from '@odere-pro/markdown';
+import { csvTable, type MarkdownTexts } from '@odere-pro/core';
+import {
+  parseMarkdown,
+  type DataTableNode,
+  type HeadingLevel,
+  type InlineNode,
+  type MarkdownNode,
+  type MarkdownOptions,
+  type MarkdownTree,
+  type TableNode,
+} from '@odere-pro/markdown';
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 
 export type MarkdownComponents = Partial<Record<MarkdownNode['type'], AstroComponentFactory>>;
 
-export type DrawContext = { texts: MarkdownTexts; components: MarkdownComponents };
+export type DrawContext = {
+  texts: MarkdownTexts;
+  components: MarkdownComponents;
+  level: number;
+};
 
-export const tableName = (table: TableNode, texts: MarkdownTexts): string => {
+const LAST_LEVEL = 6;
+
+export const levelOf = (level: HeadingLevel, context: DrawContext): HeadingLevel =>
+  Math.min(LAST_LEVEL, level + context.level - 1) as HeadingLevel;
+
+export const tableName = (table: TableNode | DataTableNode, texts: MarkdownTexts): string => {
   if (table.caption !== '') return table.caption;
   return table.number === 1 ? texts.table : `${texts.table} ${table.number}`;
+};
+
+export type DiffWords = { added: string; removed: string };
+
+export const diffWordsOf = ({ added, removed }: MarkdownTexts): DiffWords | undefined =>
+  added && removed ? { added, removed } : undefined;
+
+const NUMBER = /^[-+]?\d+(?:[ ,.]\d{3})*(?:[.,]\d+)?\s?%?$/;
+
+export const numberColumns = (csv: string): Record<string, 'number'> => {
+  const [head = [], ...rows] = csvTable.parseCsv(csv);
+  const isNumeric = (column: number): boolean => {
+    const cells = rows.map((row) => (row[column] ?? '').trim()).filter((cell) => cell !== '');
+    return cells.length > 0 && cells.every((cell) => NUMBER.test(cell));
+  };
+  return Object.fromEntries(
+    head
+      .filter((name, column) => column > 0 && name !== '' && isNumeric(column))
+      .map((name) => [name, 'number' as const]),
+  );
 };
 
 const targetsOf = (nodes: readonly InlineNode[]): string[] =>
@@ -25,6 +63,19 @@ export const withoutTitle = (tree: MarkdownTree): MarkdownTree['children'] => {
   });
 };
 
+const pages = new WeakMap<object, Set<string>>();
+
+export const readOnPage = (page: object, text: string, options: MarkdownOptions): MarkdownTree => {
+  const used = pages.get(page) ?? new Set<string>();
+  pages.set(page, used);
+  const given = options.idPrefix ?? '';
+  let tree = parseMarkdown(text, options);
+  for (let count = 2; given === '' && tree.ids.some((id) => used.has(id)); count += 1)
+    tree = parseMarkdown(text, { ...options, idPrefix: `text-${count}-` });
+  tree.ids.forEach((id) => used.add(id));
+  return tree;
+};
+
 export const sourceProblems = (props: {
   text?: string | undefined;
   tree?: MarkdownTree | undefined;
@@ -32,8 +83,7 @@ export const sourceProblems = (props: {
   figureHosts?: unknown;
   resolve?: unknown;
 }): string[] => {
-  if (props.tree === undefined)
-    return typeof props.text === 'string' ? [] : ['text: give the text or the tree'];
+  if (props.tree === undefined) return [];
   return [
     ...(props.text === undefined ? [] : ['text: give the text or the tree, not the 2']),
     ...(['idPrefix', 'figureHosts', 'resolve'] as const)

@@ -10,7 +10,10 @@ const bar = '.ui-progress-bar > progress';
 const message = '.ui-chat-bubble > [data-part="bubble"]';
 const newMessage = '.ui-chat-bubble[data-new] > [data-part="bubble"]';
 const checkBox = '.ui-checkbox > input';
-const auraEdge = '.ui-composer[data-working] [data-part="aura-edge"]';
+const radio = '.ui-option > input';
+const fileButton = '.ui-file-field [data-part="control"]::file-selector-button';
+const auraEdge = '.ui-agent-aura[data-working] > [data-part="aura"]::before';
+const auraLight = '.ui-agent-aura[data-working] > [data-part="aura"]::after';
 const writing = '.ui-composer > [data-part="working-text"] > span';
 const dottedBar = '.ui-progress-bar[data-variant="dotted"] > progress';
 
@@ -28,9 +31,14 @@ const hidden = [
   '.ui-menu',
   '.ui-mode-switch',
   '.ui-page-title > [data-part="mesh"]',
+  '.ui-popover',
+  '.ui-multi-select [data-part="panel"]:popover-open',
+  '.ui-autocomplete [data-part="panel"]',
   '.ui-review-panel > [data-ui-actions]:not([hidden])',
+  '.ui-search-dialog',
   '.ui-task-card > .ui-button',
   '.ui-toast[data-open]',
+  '.ui-tooltip > [role="tooltip"]',
   '.ui-work-summary > svg',
 ];
 
@@ -54,6 +62,8 @@ export const rows = {
     ['.ui-callout > p:first-child', 'break-after', 'avoid'],
     ['.ui-markdown :is(h1, h2, h3, h4, h5, h6)', 'break-after', 'avoid'],
     ['.ui-table', 'overflow-x', 'visible'],
+    [auraEdge, 'display', 'none'],
+    [auraLight, 'display', 'none'],
     [band, 'background-image', 'none'],
     [band, 'color', 'rgb(13, 13, 13)'],
     [band, 'animation-name', 'none', 'bare'],
@@ -95,6 +105,8 @@ export const rows = {
     [message, 'padding-left', '12px'],
     [message, 'padding-top', '4px'],
     [checkBox, 'appearance', 'auto'],
+    [radio, 'appearance', 'auto'],
+    [fileButton, 'border-inline-end-width', '1px'],
     [`${checkBox}:checked + svg`, 'visibility', 'hidden'],
     ['.ui-legend [data-key]:not([data-key="target"])', 'outline-style', 'solid'],
     ['.ui-line-chart [data-part="guide"]', 'stroke', 'GrayText'],
@@ -107,6 +119,7 @@ export const rows = {
     [dottedBar, 'background-image', 'none'],
     ['.ui-page-title > [data-part="mesh"]', 'display', 'none'],
     [auraEdge, 'display', 'none'],
+    [auraLight, 'display', 'none'],
     [writing, 'background-image', 'none'],
     [writing, 'color', 'CanvasText'],
     [title, 'background-image', 'none'],
@@ -125,14 +138,22 @@ export const rows = {
     ['.ui-link', 'transition-property', 'none', 'bare'],
     ['.ui-button', 'transition-property', 'none', 'bare'],
     [checkBox, 'transition-property', 'none', 'bare'],
+    [radio, 'transition-property', 'none', 'bare'],
+    [fileButton, 'transition-property', 'none', 'bare'],
     [newMessage, 'animation-name', 'none', 'bare'],
     [auraEdge, 'transition-property', 'none', 'bare'],
+    [auraLight, 'animation-name', 'none', 'bare'],
     [writing, 'animation-name', 'none', 'bare'],
     ['.ui-progress-log summary', 'transition-property', 'none', 'bare'],
     ['.ui-work-summary', 'transition-property', 'none', 'bare'],
     ['.ui-menu [role="menuitem"]', 'transition-property', 'none', 'bare'],
+    ['.ui-autocomplete [role="option"]', 'transition-property', 'none', 'bare'],
     ['.ui-menu > [role="menu"]:popover-open', 'animation-name', 'none', 'bare'],
+    ['.ui-popover > [data-part="panel"]:popover-open', 'animation-name', 'none', 'bare'],
+    ['.ui-multi-select [data-part="panel"]:popover-open', 'animation-name', 'none', 'bare'],
+    ['.ui-autocomplete [data-part="panel"]:popover-open', 'animation-name', 'none', 'bare'],
     ['.ui-dialog:modal', 'animation-name', 'none', 'bare'],
+    ['.ui-search-dialog [data-part="result"]', 'transition-property', 'none', 'bare'],
     ['.ui-toast[data-open]', 'animation-name', 'none', 'bare'],
     [band, 'animation-name', 'none', 'bare'],
     [title, 'animation-name', 'none', 'bare'],

@@ -1,4 +1,4 @@
-# design-library
+# ui-components-kit
 
 See `~/Git/CLAUDE.md` for workspace rules.
 
@@ -33,6 +33,6 @@ The skill `ds-verify` maps a change to the checks to run.
 
 ## Git
 
-- **Exception to the workspace rule:** this repo's remote is GitHub, `odere-pro/design-library`
-  (public), at the user's request on 2026-12-18. Other repos stay GitLab/local.
+- **Exception to the workspace rule:** this repo's remote is GitHub, `odere-pro/ui-components-kit`
+  (public), at the user's request on 2026-12-18. The library moved to this repository on 2026-12-23. Other repos stay GitLab/local.
 - Commits are signed via 1Password SSH signing. Repo-local `user.email` is `odere.pro@gmail.com`.

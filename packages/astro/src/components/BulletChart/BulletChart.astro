@@ -1,6 +1,8 @@
 ---
 import '@odere-pro/css/components/bullet-chart.css';
 import {
+  bulletChart,
+  givenProps,
   bulletChartProblems,
   charts,
   rootAttributes,
@@ -14,23 +16,24 @@ type Props = BulletChartProps & Omit<HTMLAttributes<'div'>, keyof BulletChartPro
 const problems = bulletChartProblems(Astro.props);
 if (problems.length > 0) throw new Error(`BulletChart: ${problems.join('; ')}`);
 
-const { title, rows, marked, texts, ...attributes } = Astro.props;
+const { title, rows, marked, texts, ...attributes } = givenProps(bulletChart.props, Astro.props);
+const word = marked === undefined ? undefined : texts.marked;
 const layout = charts.bulletLayout(rows);
 const lines = rows.map((row, i) => {
   const value = charts.withUnit(row.value, row.unit);
-  const isMarked = i === marked;
+  const isMarked = word !== undefined && i === marked;
   return {
     ...row,
     isMarked,
     shape: layout.rows[i],
-    number: isMarked ? `${value} ${texts.marked ?? ''}` : value,
+    number: isMarked ? `${value} ${word}` : value,
     target: charts.withUnit(row.target, row.unit),
     end: charts.withUnit(layout.rows[i]?.end ?? 1, row.unit),
   };
 });
 const keys = [
   { key: 'context' as const, label: texts.valueKey },
-  ...(marked === undefined ? [] : [{ key: 'measured' as const, label: texts.marked ?? '' }]),
+  ...(word === undefined ? [] : [{ key: 'measured' as const, label: word }]),
   { key: 'target' as const, label: texts.targetKey },
 ];
 const root = rootAttributes({ class: 'ui-bullet-chart', 'data-part': 'root' }, attributes);

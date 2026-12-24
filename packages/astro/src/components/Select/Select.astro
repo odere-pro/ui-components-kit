@@ -1,0 +1,53 @@
+---
+import '@odere-pro/css/components/select.css';
+import {
+  select,
+  formControlParts,
+  givenProps,
+  rootAttributes,
+  selectProblems,
+  type SelectProps,
+} from '@odere-pro/core';
+import { chevronDown16 } from '@odere-pro/icons';
+import type { HTMLAttributes } from 'astro/types';
+import FormControl from '../../form/FormControl.astro';
+
+type Props = SelectProps & Omit<HTMLAttributes<'div'>, keyof SelectProps>;
+
+const problems = selectProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Select: ${problems.join('; ')}`);
+
+const {
+  label,
+  name,
+  options,
+  value,
+  help,
+  message,
+  invalidLabel,
+  autocomplete,
+  required,
+  disabled,
+  ...attributes
+} = givenProps(select.props, Astro.props);
+const parts = formControlParts('select', { help, message, invalidLabel });
+const root = rootAttributes({ class: 'ui-select', 'data-part': 'root' }, attributes);
+---
+
+<FormControl root={root} label={label} parts={parts}
+  ><select
+    data-part="control"
+    id={parts.controlId}
+    name={name}
+    autocomplete={autocomplete as HTMLAttributes<'select'>['autocomplete']}
+    required={required === true}
+    disabled={disabled === true}
+    aria-invalid={parts.message === undefined ? undefined : 'true'}
+    aria-describedby={parts.describedBy}
+  >
+    {options.map((option) => <option value={option.value} selected={option.value === value}>
+      {option.label}
+    </option>)}
+  </select
+  ><span data-part="chevron" set:html={chevronDown16}
+/></FormControl>

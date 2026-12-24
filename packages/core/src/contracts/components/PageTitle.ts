@@ -1,4 +1,5 @@
 import { defineContract, optional, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 
 export const pageTitle = defineContract({
@@ -20,5 +21,6 @@ export const pageTitle = defineContract({
 
 export type PageTitleProps = PropsOf<typeof pageTitle>;
 
-export const pageTitleProblems = (props: PageTitleProps): string[] =>
-  emptyText(props, ['title', 'lead']);
+export const pageTitleProblems = problemsOf(pageTitle.props, (props) =>
+  emptyText(props, ['title']),
+);

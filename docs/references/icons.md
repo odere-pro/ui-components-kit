@@ -6,7 +6,7 @@ timestamp: 2026-12-21T10:45:00Z
 
 # Icons
 
-Bottom line: the owner chose Fluent System Icons, the regular style, on board R-5 on 2026-12-21. Each of the 3 final sets had all 65 icons that the library needs. The icon rules and the names in the set are in [../design/icons-and-motion.md](../design/icons-and-motion.md).
+Bottom line: the owner chose Fluent System Icons, the regular style, on board R-5 on 2026-12-21. Each of the 3 final sets had all 65 icons that the library needs. The icon rules and the names in the set are in [../design/icons.md](../design/icons.md).
 
 The verdicts and the words of the owner are in [taste.md](taste.md). The licence of each set is in [licences.md](licences.md). The board is a private artifact of the owner: [board R-5](https://claude.ai/artifact/68pFezmEaH9QedqhyJsesC).
 

@@ -2,6 +2,8 @@
 import '@odere-pro/css/components/visually-hidden.css';
 import '@odere-pro/css/components/work-summary.css';
 import {
+  workSummary,
+  givenProps,
   rootAttributes,
   workSummaryItems,
   workSummaryProblems,
@@ -15,7 +17,7 @@ type Props = WorkSummaryProps & Omit<HTMLAttributes<'button'>, keyof WorkSummary
 const problems = workSummaryProblems(Astro.props);
 if (problems.length > 0) throw new Error(`WorkSummary: ${problems.join('; ')}`);
 const { filesRead, filesChanged, commands, duration, texts, label, open, ...attributes } =
-  Astro.props;
+  givenProps(workSummary.props, Astro.props);
 const items = workSummaryItems({ filesRead, filesChanged, commands, duration, texts });
 const root = rootAttributes(
   {

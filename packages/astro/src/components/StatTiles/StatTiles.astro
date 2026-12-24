@@ -1,6 +1,12 @@
 ---
 import '@odere-pro/css/components/stat-tiles.css';
-import { rootAttributes, statTilesProblems, type StatTilesProps } from '@odere-pro/core';
+import {
+  statTiles,
+  givenProps,
+  rootAttributes,
+  statTilesProblems,
+  type StatTilesProps,
+} from '@odere-pro/core';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = StatTilesProps & Omit<HTMLAttributes<'dl'>, keyof StatTilesProps>;
@@ -8,7 +14,7 @@ type Props = StatTilesProps & Omit<HTMLAttributes<'dl'>, keyof StatTilesProps>;
 const problems = statTilesProblems(Astro.props);
 if (problems.length > 0) throw new Error(`StatTiles: ${problems.join('; ')}`);
 
-const { tiles, ...attributes } = Astro.props;
+const { tiles, ...attributes } = givenProps(statTiles.props, Astro.props);
 const root = rootAttributes({ class: 'ui-stat-tiles', 'data-part': 'root' }, attributes);
 ---
 

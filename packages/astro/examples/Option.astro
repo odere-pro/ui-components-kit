@@ -1,0 +1,26 @@
+---
+import Button from '@odere-pro/astro/Button.astro';
+import Field from '@odere-pro/astro/Field.astro';
+import Option from '@odere-pro/astro/Option.astro';
+---
+
+<form id="delivery-form">
+  <fieldset>
+    <legend>Where the order goes</legend>
+    <Option label="To the store" name="place" value="store" checked />
+    <Option label="To another address" name="place" value="address" />
+    <Field label="Address" name="address" autocomplete="street-address" />
+  </fieldset>
+  <Button id="save-delivery" label="Save the place" seal />
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#delivery-form');
+  if (form) {
+    document.getElementById('save-delivery')?.addEventListener('click', () => form.requestSubmit());
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      console.log('Send to the server here', new FormData(form).get('place'));
+    });
+  }
+</script>

@@ -1,0 +1,18 @@
+---
+import { errorCircle16 } from '@odere-pro/icons';
+
+interface Props {
+  id: string;
+  word?: string | undefined;
+  text: string;
+  unknown?: boolean;
+}
+
+const { id, word, text, unknown = false } = Astro.props;
+---
+
+<p data-part="message" id={id} data-ui-unknown={unknown ? '' : undefined} hidden={unknown}>
+  <Fragment set:html={errorCircle16} /><span
+    >{word !== undefined && <><span data-part="word">{word}</span>{' '}</>}{text}</span
+  >
+</p>

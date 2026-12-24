@@ -1,0 +1,25 @@
+---
+import './colour.css';
+import KitSwatch from '../../kit/KitSwatch.astro';
+import BothModes from './BothModes.astro';
+import { series } from './colours.ts';
+---
+
+<div class="kit-swatches">
+  {series.map(({ colour, name }) => <div class="colour-swatch">
+    <KitSwatch colour={colour} name={name} />
+    <BothModes colour={colour} />
+    <p data-ink-name={colour} hidden></p>
+  </div>)}
+</div>
+<p>
+  A series colour is for a bar, a line or a dot, not for text. Name each series in words next to the
+  chart, so that nobody needs the colour to understand it.
+</p>
+
+<script>
+  import { bindOnPages } from '../../../page-binds.ts';
+  import { bindInkNames } from './ink-names.ts';
+
+  bindOnPages(() => bindInkNames(document));
+</script>

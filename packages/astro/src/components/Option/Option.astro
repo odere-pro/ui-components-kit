@@ -1,0 +1,34 @@
+---
+import '@odere-pro/css/components/option.css';
+import {
+  option,
+  optionProblems,
+  givenProps,
+  rootAttributes,
+  type OptionProps,
+} from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = OptionProps & Omit<HTMLAttributes<'label'>, keyof OptionProps>;
+
+const problems = optionProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Option: ${problems.join('; ')}`);
+
+const { label, name, value, checked, required, disabled, ...attributes } = givenProps(
+  option.props,
+  Astro.props,
+);
+const root = rootAttributes({ class: 'ui-option', 'data-part': 'root' }, attributes);
+---
+
+<label {...root}>
+  <input
+    data-part="control"
+    type="radio"
+    name={name}
+    value={value}
+    checked={checked === true}
+    required={required === true}
+    disabled={disabled === true}
+  /><span data-part="label">{label}</span>
+</label>

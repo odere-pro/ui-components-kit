@@ -1,4 +1,5 @@
 import { defineContract, number, optional, shape, string, type PropsOf } from '../schema.ts';
+import { problemsOf } from '../given.ts';
 import { countProblems, emptyText } from '../problems.ts';
 import { agentState, stateLabels } from './states.ts';
 
@@ -71,28 +72,28 @@ export type TaskCardProps = PropsOf<typeof taskCard>;
 export const taskCardEvents = ['review'] as const;
 
 type Files = {
-  filesChanged?: number | undefined;
+  filesChanged?: number | null | undefined;
   texts: Pick<TaskCardProps['texts'], 'filesChanged'>;
 };
 
 export const taskCardFiles = ({ filesChanged, texts }: Files): string | undefined =>
-  filesChanged === undefined
+  typeof filesChanged !== 'number'
     ? undefined
     : texts.filesChanged?.replaceAll('{count}', String(filesChanged));
 
 const filesProblems = ({ filesChanged, texts }: Files): string[] => {
-  if (filesChanged === undefined) return [];
+  if (typeof filesChanged !== 'number') return [];
   return [
     ...countProblems({ filesChanged }, ['filesChanged']),
-    ...(texts.filesChanged?.includes('{count}') === true
+    ...((texts.filesChanged ?? '{count}').includes('{count}')
       ? []
       : ['texts.filesChanged: the text has no {count}']),
   ];
 };
 
-export const taskCardProblems = (props: TaskCardProps): string[] => [
+export const taskCardProblems = problemsOf(taskCard.props, (props) => [
   ...emptyText(props, ['title', 'stateLabel', 'age', 'branch', 'openLabel']),
   ...emptyText(props.texts, ['age', 'branch', 'diffSize', 'added', 'removed'], 'texts.'),
   ...countProblems(props, ['added', 'removed']),
   ...filesProblems(props),
-];
+]);

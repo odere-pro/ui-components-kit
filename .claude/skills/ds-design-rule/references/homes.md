@@ -5,13 +5,18 @@ Bottom line: each kind of rule has one home and one ID range. A change of a rule
 | Kind of rule | Home | IDs | Also changes |
 |---|---|---|---|
 | A principle of the look | `docs/design/principles/README.md` | P-1 to P-7 | Each section that applies it |
+| A spacing step, the grid, a screen, the mesh, the phone | `docs/design/layout.md` | L-1, L-2, S-1, S-2, S-3, S-5 | The drift check (L-1, S-3) |
 | A font, a type size, a weight, a line height | `docs/design/type.md` | T-1 to T-3 | The drift check (T-1, T-2), `licences.md` for a new font |
-| A spacing step, the grid, the padding rule, a border, a corner | `docs/design/layout.md` | L-1 to L-5 | The drift check (L-1, L-4, L-5), the specs of the components (K-*) |
-| A colour, the seal, a state colour, a contrast pair | `docs/design/colour.md` | C-1 to C-10 | The drift check (C-1, C-2, C-8), the contrast table (C-5), the theme in `packages/` |
-| A component look or a button state | `docs/design/components.md` | K-1 to K-13 | The spec in `specs/`, the stories |
+| A colour, the seal, a state colour, a contrast pair, the modes | `docs/design/colour.md` | C-1 to C-10, S-4 | The drift check (C-1, C-2, C-8), the contrast table (C-5), the theme in `packages/` |
+| The padding rule, a border, a corner, a button state, a motion time or curve, the scrollbar | `docs/design/component-rules.md` | L-3, L-4, L-5, K-2, M-3, M-4, M-5 | The drift check (L-4, L-5, K-2, M-3, M-5), the rules of the components (K-*) |
+| The look of one component | `docs/design/components.md` | K-1, K-3 to K-8, K-11, K-13 | The spec in `specs/`, the stories |
+| An icon | `docs/design/icons.md` | M-1, M-2 | `licences.md` for a new set |
+| A picture | `docs/design/images.md` | K-10 | The spec in `specs/`, the stories |
+| A chart | `docs/design/charts.md` | K-9 | The spec in `specs/`, the stories |
 | An agent part, an agent state, the agent aura | `docs/design/agent-parts.md` | A-1 to A-6 | The state colours (C-4) |
-| An icon, a motion time or curve, the scrollbar | `docs/design/icons-and-motion.md` | M-1 to M-5 | The drift check (M-3, M-5), `licences.md` for a new set |
-| A screen, the mesh, the modes, the phone | `docs/design/screens.md` | S-1 to S-5 | The guide part 8 |
+| The ProgressBar and the reading progress | `docs/design/reading-progress.md` | K-12 | The spec in `specs/`, the stories |
+
+`docs/design/forms.md` holds no rule. It points to the rules that a form needs. A rule keeps its ID when it moves to another file, so the letter of an ID does not name its file.
 
 ## What the drift check reads
 

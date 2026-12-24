@@ -1,0 +1,47 @@
+@layer reset, tokens, base, components;
+
+@import url('../shared/aura.css');
+
+@layer components {
+  .ui-agent-aura {
+    position: relative;
+    isolation: isolate;
+    display: flow-root;
+    min-inline-size: 0;
+  }
+
+  .ui-agent-aura:has(> :is(a, button, code, img, input, label, select, span):first-child) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+
+  .ui-agent-aura > :first-child {
+    vertical-align: top;
+  }
+
+  :where(.ui-agent-aura > :has(> [data-part='box']) > :is(label, p)) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ui-agent-aura > * > [data-part='box'] ~ p {
+    margin-block-start: var(--ui-space-3);
+  }
+
+  .ui-agent-aura > :has(> [data-part='box'] > [data-part='control']:disabled) > [data-part='box'] {
+    opacity: 1;
+  }
+
+  .ui-agent-aura
+    > :has(> [data-part='box'] > [data-part='control']:disabled)
+    > [data-part='box']
+    > * {
+    opacity: 0.4;
+  }
+
+  .ui-agent-aura:not([data-working]) > [data-ui-working] > [data-part='state'] {
+    display: none;
+  }
+}

@@ -1,8 +1,9 @@
-import { isShown, nameOf, type Finding, type Text } from './dom.ts';
+import { elementsOf, isShown, nameOf, textsOf, type Finding, type Text } from './dom.ts';
 
 const LEAST_TARGET = 24;
 const CONTROLS = 'a[href], button, input, select, textarea, summary, [tabindex="0"]';
 const ICONS = 'svg[viewBox]:not(svg svg)';
+const LIVE_REGIONS = '[role="status"], [role="alert"], [aria-live]';
 const DRAWN = 'path, rect, circle, line, polyline, polygon, ellipse, text, use';
 
 const find = (fault: string, element: Element, detail = ''): Finding => ({
@@ -26,6 +27,10 @@ const targetOf = (element: Element): Element =>
     ? (element.closest('label') ?? element)
     : element;
 
+const waitsForText = (element: Element): boolean =>
+  [element, ...elementsOf(element)].some((e) => e.matches(LIVE_REGIONS)) &&
+  textsOf(element).length === 0;
+
 const sizeFindings = (elements: Element[]): Finding[] =>
   elements.flatMap((element) => {
     if (element instanceof HTMLImageElement && element.naturalWidth === 0)
@@ -38,7 +43,7 @@ const sizeFindings = (elements: Element[]): Finding[] =>
     if (element.matches(ICONS) && element.querySelector(DRAWN) === null)
       return [find('an icon is empty', element)];
     if (element.matches('[class*="ui-"]') && (width < 1 || height < 1))
-      return [find('a part has no size', element, size)];
+      return waitsForText(element) ? [] : [find('a part has no size', element, size)];
     if (!element.matches(CONTROLS) || isInSentence(element)) return [];
     const target = targetOf(element).getBoundingClientRect();
     if (Math.min(target.width, target.height) >= LEAST_TARGET) return [];
@@ -67,8 +72,15 @@ const STATE = `::?(?!${KEPT})[\\w-]+(?:\\([\\w-]+\\))?`;
 const STATES_IN_BRACKETS = new RegExp(`:(?:not|is|where)\\((?:${STATE}[,\\s]*)+\\)`, 'g');
 const STATES = new RegExp(STATE, 'g');
 
+const withoutStates = (selector: string): string =>
+  selector
+    .replace(STATES_IN_BRACKETS, '')
+    .replace(STATES, (_, at: number, text: string) =>
+      /[\s>+~]$/.test(text.slice(0, at)) ? '*' : '',
+    );
+
 const elementOf = (root: Element, selector: string): Element | null =>
-  root.querySelector(selector.replace(STATES_IN_BRACKETS, '').replace(STATES, '') || '*');
+  root.querySelector(withoutStates(selector) || '*');
 
 const NO_FALLBACK = /var\(\s*(--[\w-]+)\s*\)/g;
 

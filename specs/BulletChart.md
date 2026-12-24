@@ -66,13 +66,13 @@ Bottom line: a BulletChart shows one bullet bar for each row, so the reader can 
 | `texts.value` | `string`, required | None | The name of the value, for example "Value now". Q-12 gives its place in the VisuallyHidden table |
 | `texts.valueKey` | `string`, required | None | The text of the key `context` in the Legend: the name of the bars |
 | `texts.targetKey` | `string`, required | None | The text of the key `target` in the Legend |
-| `texts.marked` | `string`, optional (Q-13). The build stops when `marked` has a value and `texts.marked` has none | No value | The text after the number of the marked row, joined by a space, for example "Watch" |
+| `texts.marked` | `string`, optional (Q-13). With no word, the chart marks no row, because the colour is then the only sign | No value | The text after the number of the marked row, joined by a space, for example "Watch" |
 
 - No prop is renamed. `target` and key are terms of the vocabulary. `title`, `rows`, `value`, `unit` and `texts` are plain words. `marked` is a term of the vocabulary.
 - `label` here names the text of a chart row, not of a control. The definition of the term needs a change: see [Proposed terms](#proposed-terms).
 - The core contract adds `marked` and `texts.marked` (owner answer to Q-1, 2026-12-22), and the fixture `marked`.
 - The core contract renames the Legend key `done` to `measured` (owner answer, 2026-12-22).
-- Core checks the props before it draws the chart (`bulletChartProblems`). The build stops with an error when `rows` is empty, a value or a target is negative or is not a finite number, `title` or a label is empty, `marked` is not an index of `rows`, or `marked` has a value and `texts.marked` has none.
+- Core checks the props before it draws the chart (`bulletChartProblems`). The build stops with an error when `rows` is empty, a value or a target is negative or is not a finite number, `title`, a label, a unit or a text of `texts` is empty, `marked` is not an index of `rows`. A `marked` with no `texts.marked` marks no row.
 
 ## States
 
@@ -158,7 +158,7 @@ All fixtures use these texts: `{ scale: "Scale 0 to", value: "Value now", valueK
 | Q-10 | Closed. `role="img"` hides the text of each row from a screen reader. The target has no text at all | Owner answer, 2026-12-22: option B. The `svg` is `aria-hidden="true"`, with no `role="img"`. A VisuallyHidden table gives each row. Its caption is `title`, and its cells come from the props, with no fixed text |
 | Q-11 | Closed. No rule gives the gap from the end of the scale to the number, or from the chart to its Legend | Owner answer, 2026-12-22, wave 2: number, option A, 5 px (`space.2`). Legend: 13 px (`space.4`), in the root |
 | Q-12 | Closed. The VisuallyHidden table needs a header row. No prop names the column of the labels. No answer says if the table names the marked row | Owner answer, 2026-12-22, wave 2, option A, with one more column: the header row is an empty `td`, `texts.value`, `texts.targetKey` and `texts.scale`. Each row gives the value, the target and the end of its scale, each with the unit. The value cell of the marked row ends with `texts.marked` |
-| Q-13 | Closed. No answer says if `texts.marked` is required, or what a `marked` index outside `rows` does | Owner answer, 2026-12-22, wave 2, option A. `texts.marked` is optional. The build stops when `marked` has a value and `texts.marked` has none, or when `marked` is not an index of `rows` |
+| Q-13 | Closed. No answer says if `texts.marked` is required, or what a `marked` index outside `rows` does | Owner answer, 2026-12-22, wave 2, option A. `texts.marked` is optional. The build stops when `marked` is not an index of `rows`. Changed on 2026-12-23: an optional prop never breaks a part, so a `marked` with no `texts.marked` marks no row |
 | Q-14 | Closed. The bars are grey ink (K-9), and only the marked row has the seal (Q-1). The key `measured` of the Legend has the seal mark (Legend Q-1). Which keys does the BulletChart Legend show? | Owner answer, 2026-12-22, wave 2, option A. `context` with `texts.valueKey` and `target`. When `marked` has a value, the key `measured` with `texts.marked` comes between them |
 | Q-15 | Closed. Q-1 says that a new prop marks one row and that the marked bar needs text. No answer gives the shape of the prop or the place of the text | Owner answer, 2026-12-22, wave 2, option A. the prop `marked` and the text `texts.marked` |
 | CF-1 | Closed. Who formats a chart number: the page, or one function of core | Owner answer, 2026-12-22, wave 2, option B. `withUnit` of core writes each number |

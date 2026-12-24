@@ -16,7 +16,7 @@ Use the term in a spec, a prop, a token path, a Figma file and a guide. The chec
 | You name a thing | Find the term in `vocabulary.csv`. If no term fits, add a row first |
 | An agent writes a file | The Claude Code hook stops a `Write`, `Edit` or `MultiEdit` that adds a "Do not use" word. It reads only the lines that the change adds |
 | You commit | The pre-commit hook checks the staged lines |
-| You push, and CI runs | `make check` checks the lines that the branch adds since `origin/main` |
+| You push, and CI runs | `make check` checks the lines that the branch adds since `main` of the remote |
 | You change a CSV file of the vocabulary | Run `make docs vocab-keep`. Then `make check` checks each line of each file, because a new "Do not use" word can be anywhere |
 | Each night | `make check-all` checks each line of each file |
 
@@ -28,6 +28,15 @@ A finding has the same form as a finding of `ste_check` for Simplified Technical
 - A term has one row and one definition. The check fails on a term that is in the file 2 times.
 - Most terms come from the refined vocabulary of the import source. The agent components come from rule A-1 of [the agent parts](../design/agent-parts.md).
 - The file holds no colour value, font name, size value or scale choice. The owner decides the look.
+
+## Other names in the Storybook sidebar
+
+A user can look for a part by a word that this vocabulary does not permit, such as `Dialog (modal)`. So a sidebar title can show 1 other name in brackets after the term.
+
+- The other name is a word to search for. It is never the name of a part, a prop, a class, a file or a value, and it does not go into a spec or a guide.
+- A part with more than 1 kind, such as the Field, can have more than 1 title. Each title shows 1 other name.
+- The list `otherNames` of `packages/astro/.storybook/groups.ts` holds each other name in lower case. A test refuses each one that is not in the list.
+- The "Do not use" words stay the same, and the check stays the same. It still refuses each such word as a name. It reads a title as 1 whole value, so it does not refuse a title with brackets.
 
 ## Proposed terms
 
@@ -69,7 +78,7 @@ The file [vocabulary-groups.csv](vocabulary-groups.csv) lists each group, what i
 ## What the check reads
 
 1. The check reads the folders of the list `SCOPE` in `scripts/vocab-check.mjs`. The scripts of the repo are not in the scope.
-2. It finds the merge base of `HEAD` and `origin/main`, or `main` if `origin/main` is missing. `VOCAB_BASE=<ref>` sets another base.
+2. It finds the merge base of `HEAD` and `origin/main`, or `main` if `origin/main` is missing. `VOCAB_BASE=<ref>` sets another base. `TURBO_SCM_BASE` wins over it in `make`, and the `pre-push` hook sets `TURBO_SCM_BASE`.
 3. It reads the added lines of each changed file, and each line of an untracked file.
 4. If no merge base exists, it reads each line of each file and says why.
 

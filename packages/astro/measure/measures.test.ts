@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Page } from 'playwright';
+import { setWidth } from './looks.ts';
 import { startStorybook } from './storybook.ts';
 
 const page = 'background:#fff;color:#000;font-family:var(--ui-font-sans)';
@@ -108,6 +109,71 @@ describe('the measures find a planted fault', () => {
     expect(found.some(({ fault }) => fault.startsWith('text '))).toBe(isFault);
   });
 
+  it.for([
+    ['that waits for its text', '', []],
+    ['that hides its text', 'Saved', ['a part has no size']],
+  ] as const)('reads a live region %s', async ([, message, faults]) => {
+    const region = `<div role="status" style="height:0">${message}</div>`;
+    const toast = await plant(`${text}<div class="ui-toast" style="${page}">${region}</div>`);
+    const found = await toast.evaluate(() => window.measures.look());
+    expect(found.map(({ fault }) => fault).filter((fault) => fault.startsWith('a part'))).toEqual(
+      faults,
+    );
+  });
+
+  it('measures a part that follows the width after the part has the new width', async () => {
+    const wide = await plant(`<div id="follows" style="${page}">Text</div>`);
+    await setWidth(wide, 1440);
+    await wide.evaluate(() => {
+      const part = document.querySelector<HTMLElement>('#follows');
+      const root = part?.parentElement;
+      if (!part || !root) return;
+      const follow = () => (part.style.width = `${root.clientWidth}px`);
+      follow();
+      new ResizeObserver(() => requestAnimationFrame(follow)).observe(root);
+    });
+    await setWidth(wide, 320);
+    expect(await wide.evaluate(() => window.measures.look())).toEqual([]);
+  });
+
+  it('knows the end of a story from the end of a story in its frame', async () => {
+    const { page, open } = await storybook.newPage();
+    await open('components-lead--default');
+    await page.evaluate(() => {
+      const frame = document.createElement('iframe');
+      frame.src = 'iframe.html?viewMode=story&id=components-button--default';
+      document.querySelector('#storybook-root')?.append(frame);
+    });
+    const ends = (id: string) => page.evaluate((story) => window.measures.resultOf(story), id);
+    await page.waitForFunction(() => window.measures.framesAreDone());
+    expect(await ends('components-button--default')).toBe(false);
+    expect(await ends('components-lead--default')).toHaveProperty('status');
+  });
+
+  it.for([
+    ['nothing when a frame leaves its page for a new one', 'components-lead--default', []],
+    ['a page of a frame that is not there', '', ['404', 'Failed to load resource']],
+  ] as const)('finds %s', async ([, next, faults]) => {
+    const tools = await storybook.newPage();
+    await tools.open('components-lead--default');
+    const left = tools.page.waitForEvent('requestfailed');
+    await tools.page.evaluate((id) => {
+      const frame = document.createElement('iframe');
+      frame.src = `iframe.html?viewMode=story&id=components-button--default`;
+      document.querySelector('#storybook-root')?.append(frame);
+      const timer = setInterval(() => {
+        const page = frame.contentDocument;
+        if (!page?.querySelector('script[type="module"]')) return;
+        clearInterval(timer);
+        frame.src = id === '' ? 'gone.html' : `iframe.html?viewMode=story&id=${id}`;
+      });
+    }, next);
+    await left;
+    const last = tools.page.frames().at(-1);
+    await last?.waitForLoadState('load');
+    expect(tools.problems.map((problem) => problem.split(':')[0])).toEqual(faults);
+  });
+
   it('finds nothing in a level line of a chart', async () => {
     const line = '<svg viewBox="0 0 100 100"><path d="M0 50H100" stroke="#000"/></svg>';
     const chart = await plant(
@@ -125,6 +191,13 @@ describe('the measures find a planted fault', () => {
   it('finds a variable with no value in the rule of a state', async () => {
     const rule = '<style>.ui-planted:hover:not(:disabled) { color: var(--gone) }</style>';
     const state = await plant(`${rule}<p class="ui-planted" style="${page}">Text</p>`);
+    const found = await state.evaluate(() => window.measures.look());
+    expect(found.map((finding) => finding.fault)).toEqual(['a variable has no value']);
+  });
+
+  it('finds a variable with no value in the rule of a state with no element name', async () => {
+    const rule = '<style>.ui-planted > :focus-visible { color: var(--gone) }</style>';
+    const state = await plant(`${rule}<div class="ui-planted"><p style="${page}">Text</p></div>`);
     const found = await state.evaluate(() => window.measures.look());
     expect(found.map((finding) => finding.fault)).toEqual(['a variable has no value']);
   });

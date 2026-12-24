@@ -1,0 +1,19 @@
+---
+import type { PopoverProps } from '@odere-pro/core';
+import Popover from '../components/Popover/Popover.astro';
+import PopoverForm from './PopoverForm.astro';
+
+type Props = PopoverProps;
+---
+
+<div
+  style="
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    block-size: calc(100vh - 32px);
+  "
+>
+  <Popover {...Astro.props} data-place="start"><PopoverForm /></Popover>
+  <Popover {...Astro.props} data-place="end"><PopoverForm /></Popover>
+</div>

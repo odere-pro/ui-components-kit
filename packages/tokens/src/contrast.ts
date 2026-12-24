@@ -270,6 +270,7 @@ const pairsFor = (mode: Mode): Pair[] => {
     ...on('title', 'color.text', 4.5, ['mesh-spot']),
     ...on('subtle edge', 'color.subtle', 3),
     ...on('seal', 'color.seal', 3),
+    ...(mode === 'print' ? [] : on('aura edge', 'color.agent.working', 3)),
     b1('muted icon', 'color.muted', 3, 'surface'),
     ...on('lead', 'color.muted', 3, ['mesh-spot']),
     ...on('chart context', 'color.chart-context', 3),

@@ -25,7 +25,8 @@ const phone = async (canvas: HTMLElement) => {
 };
 
 export default {
-  title: 'Components/AppNav/In a Frame',
+  title: 'Compositions/Navigation/AppNav/In a Frame',
+  id: 'components-appnav-in-a-frame',
   component: AppNavFramed,
   parameters: { layout: 'fullscreen' },
 };

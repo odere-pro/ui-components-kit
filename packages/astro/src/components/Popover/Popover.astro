@@ -1,0 +1,68 @@
+---
+import '@odere-pro/css/components/button.css';
+import '@odere-pro/css/components/popover.css';
+import {
+  popover,
+  givenProps,
+  partId,
+  popoverProblems,
+  rootAttributes,
+  type PopoverProps,
+} from '@odere-pro/core';
+import type { HTMLAttributes } from 'astro/types';
+import Button from '../Button/Button.astro';
+
+type Props = PopoverProps & Omit<HTMLAttributes<'div'>, keyof PopoverProps>;
+
+const problems = popoverProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Popover: ${problems.join('; ')}`);
+
+const { label, iconAlone, ...attributes } = givenProps(popover.props, Astro.props);
+const triggerId = partId('popover', 'trigger');
+const panelId = partId('popover', 'panel');
+const root = rootAttributes(
+  { class: 'ui-popover', 'data-part': 'root', 'data-ui-popover': '' },
+  attributes,
+);
+---
+
+<div {...root}>
+  {Astro.slots.has('icon') ? (
+    <Button
+      id={triggerId}
+      label={label}
+      iconAlone={iconAlone === true}
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls={panelId}
+      hidden
+      ><slot name="icon"
+    /></Button>
+  ) : (
+    <Button
+      id={triggerId}
+      label={label}
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls={panelId}
+      hidden
+    />
+  )}
+  <div
+    id={panelId}
+    data-part="panel"
+    role="dialog"
+    popover="manual"
+    tabindex="-1"
+    aria-labelledby={triggerId}
+  >
+    <slot />
+  </div>
+</div>
+
+<script>
+  import { popoverPanel } from '@odere-pro/core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => popoverPanel.bindPopovers(document));
+</script>

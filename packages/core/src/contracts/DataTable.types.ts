@@ -10,6 +10,7 @@ import {
   type Infer,
   type Shape,
 } from './schema.ts';
+import { problemsOf } from './given.ts';
 import { elementIdProblems, emptyText } from './problems.ts';
 import { tones } from './Badge.types.ts';
 import { agentState } from './agent/states.ts';
@@ -32,7 +33,7 @@ export const dataTableProps = {
 
 export type DataTableProps = Infer<typeof dataTableProps>;
 
-export const dataTableProblems = (props: DataTableProps): string[] => {
+export const dataTableProblems = problemsOf(dataTableProps, (props) => {
   const problems = emptyText({ caption: props.caption ?? '' }, ['caption']);
   if (props.id !== undefined) problems.push(...elementIdProblems('id', props.id));
   const faults = csvProblems(props.csv ?? '');
@@ -46,7 +47,7 @@ export const dataTableProblems = (props: DataTableProps): string[] => {
     if (Object.hasOwn(props.badges ?? {}, text))
       problems.push(`agentStates: "${text}" is a key of badges too`);
   return problems;
-};
+});
 
 export type DataTableRow = { cells: string[]; values: string };
 

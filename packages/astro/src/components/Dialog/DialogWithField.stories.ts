@@ -8,7 +8,8 @@ import { stopComponentScripts } from '../../test/component-scripts.ts';
 type Play = { canvasElement: HTMLElement };
 
 export default {
-  title: 'Components/Dialog/WithField',
+  title: 'Compositions/Overlays/Dialog (modal)/With a field',
+  id: 'components-dialog-withfield',
   component: DialogWithField,
 };
 

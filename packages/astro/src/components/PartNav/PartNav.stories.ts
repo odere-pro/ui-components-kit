@@ -12,6 +12,7 @@ import {
 } from '@odere-pro/test-kit/nav-page.ts';
 import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
 import { mediaRuleOf } from '@odere-pro/test-kit/motion.ts';
+import { settled } from '@odere-pro/test-kit/wait.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -25,7 +26,9 @@ const counters = (canvas: HTMLElement) => [
 
 const LABEL = { size: '13px', line: '21px', weight: '500', capitals: 'uppercase' };
 
-const labelLook = async (element: HTMLElement) => {
+const isCurrentLink = (link: HTMLElement) => link.hasAttribute('aria-current');
+
+const labelLook = async (element: HTMLElement, colour: 'muted' | 'text') => {
   const style = getComputedStyle(element);
   await expect({
     size: style.fontSize,
@@ -34,16 +37,17 @@ const labelLook = async (element: HTMLElement) => {
     capitals: style.textTransform,
   }).toEqual(LABEL);
   await expect(Number.parseFloat(style.letterSpacing)).toBeCloseTo(13 * 0.08);
-  await expect(style.color).toBe(tokenRgb('--ui-color-muted'));
+  await expect(style.color).toBe(tokenRgb(`--ui-color-${colour}`));
 };
 
 const rowLook = async (canvas: HTMLElement) => {
-  for (const counter of counters(canvas)) {
+  const all = links(canvas);
+  for (const [index, counter] of counters(canvas).entries()) {
     await expect(counter).toHaveAttribute('aria-hidden', 'true');
-    await labelLook(counter);
+    await labelLook(counter, isCurrentLink(all[index] as HTMLElement) ? 'text' : 'muted');
   }
-  for (const link of links(canvas)) {
-    await labelLook(link);
+  for (const link of all) {
+    await labelLook(link, isCurrentLink(link) ? 'text' : 'muted');
     await expect(getComputedStyle(link).textDecorationLine).toBe('none');
     await expect(link.getBoundingClientRect().height).toBeGreaterThanOrEqual(24);
   }
@@ -55,7 +59,8 @@ const topsOf = (canvas: HTMLElement) =>
 const word = 'Donaudampfschifffahrtsgesellschaftskapitaenswitwe';
 
 export default {
-  title: 'Components/PartNav',
+  title: 'Compositions/Navigation/PartNav',
+  id: 'components-partnav',
   component: PartNav,
 };
 
@@ -105,6 +110,7 @@ export const Current = {
     const second = links(canvasElement)[1] as HTMLAnchorElement;
     second.setAttribute('aria-current', 'location');
     await currentLine(second);
+    await rowLook(canvasElement);
   },
 };
 
@@ -135,6 +141,8 @@ export const Scroll = {
     try {
       await scrollTo('use');
       await isCurrent(nav(canvasElement), '#use');
+      for (const link of links(canvasElement)) await settled(link);
+      await rowLook(canvasElement);
       await expect(rows(canvasElement)[1]?.hasAttribute('aria-current')).toBe(false);
       await currentLine(links(canvasElement)[1] as HTMLElement);
       await scrollTo('start');
@@ -161,10 +169,10 @@ export const OnSide = {
   args: fixtures.default,
   play: async ({ canvasElement }: Play) => {
     canvasElement.style.background = 'var(--ui-color-side)';
-    await rowLook(canvasElement);
     const second = links(canvasElement)[1] as HTMLAnchorElement;
     second.setAttribute('aria-current', 'location');
     await currentLine(second);
+    await rowLook(canvasElement);
   },
 };
 

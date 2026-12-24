@@ -60,7 +60,7 @@ Bottom line: a Toast is a short message after an action of the user, such as "Ru
 | `dismiss` | None    | The user closes the Toast                            |
 
 - Each event is a DOM `CustomEvent` that bubbles. See [Events](README.md#events).
-- Core refuses an empty `closeLabel`, and `actionLabel` with no `message`.
+- Core refuses an empty `closeLabel`. An `actionLabel` with no `message` shows nothing.
 
 ## States
 
