@@ -10,7 +10,7 @@ timestamp: 2026-12-22T14:30:00Z
 
 ## Why
 
-A story test checks the values that its author thought of. An image test needs a correct baseline. This check needs neither: it looks for faults that are wrong in each component. It also reads the static Storybook, which is the one that people see on the published site. Record [0022](../../../docs/adr/0022-measure-each-story.md) gives the decision.
+A story test checks the values that its author thought of. An image test needs a correct baseline. This check needs neither: it looks for faults that are wrong in each component. It also reads the static Storybook, which is the one that people see on the published site. Record [0022](../../../docs/adr/0022-measure-each-story.md) gives the decision, and record [0027](../../../docs/adr/0027-run-the-measures-in-parts.md) tells why it runs in parts.
 
 ## How
 
