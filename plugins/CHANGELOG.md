@@ -10,6 +10,14 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 0.3.0: it knows the new form parts and overlays
+
+- `AK-01` finds a plain `textarea`, `blockquote` and `hr`, an input of type `file`, `range` or `radio`, a `popover` attribute, and the roles `menu`, `combobox` and `slider`. For a `select` it names the Select, not the Field.
+- `AK-01` leaves the hidden submit button of a form alone, because Enter needs it.
+- `AK-08` finds a prop in lower case that moved to a different component, such as `options` on a Field.
+- `astro-build` shows the error of each form part at run time, and a form that Enter sends.
+- `astro-debug`, `astro-check`, `astro-test` and `astro-upgrade` know a prop with no effect, a file that does not reach the server, and the keys of a menu.
+
 ### storybook-kit 0.3.1: `states` follows shared props and taken names
 
 - `states` reads the args of a story that come from `const { fixtures } = card`. Before, it gave `not proven` for each of them.
