@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { faults } from './faults-data.mjs';
-import { LAYERS, countNode, countVitest, withFault } from './faults-layers.mjs';
+import { LAYERS, countNode, countVitest, namesOfFailed, withFault } from './faults-layers.mjs';
 import { checkFaults, groups, judge, judgeImages, select, stale } from './faults.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -95,6 +95,14 @@ test('the counts come from the report of Vitest and the output of node', () => {
   assert.deepEqual(countVitest({ numTotalTests: 4, numFailedTests: 1 }), { total: 4, failed: 1 });
   assert.deepEqual(countNode('# tests 12\n# pass 10\n# fail 2\n'), { total: 12, failed: 2 });
   assert.deepEqual(countNode('no report'), { total: 0, failed: 0 });
+});
+
+test('a run of Vitest names each failed test and its message', () => {
+  const passed = { status: 'passed', fullName: 'one', failureMessages: [] };
+  const failed = { status: 'failed', fullName: 'two', failureMessages: ['Error: too wide'] };
+  const testResults = [{ assertionResults: [passed, failed] }, { assertionResults: [] }];
+  assert.equal(namesOfFailed({ testResults }), 'failed: two\n  Error: too wide');
+  assert.equal(namesOfFailed({ testResults: [] }), '');
 });
 
 const lab = (clean, broken) => ({
