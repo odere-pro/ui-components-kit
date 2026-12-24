@@ -2,6 +2,7 @@ import { toastMessages } from '@odere-pro/core';
 import { bindExample, type Bind } from '../../compositions/shared/bind-example.ts';
 import { controlOf } from '../../compositions/shared/field-message.ts';
 import { find, giveTitleFocus } from '../../compositions/shared/find.ts';
+import { hrefOf } from '../shared/app.ts';
 
 const answers: Record<string, string> = {
   move: '12 boxes are on the way from Malmö',
@@ -34,6 +35,11 @@ export const overview = (answer: () => Promise<void>): Bind =>
 
     showPeriod();
     period.addEventListener('change', showPeriod, { signal });
+    root.addEventListener(
+      'start',
+      () => find(root, `a[href="${hrefOf('new-delivery')}"]`).click(),
+      { signal },
+    );
     root.addEventListener(
       'retry',
       (event) => void readAgain((event.target as HTMLElement).closest('.ui-error-note') ?? numbers),
