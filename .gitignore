@@ -40,10 +40,5 @@ storybook-static/
 .astro/
 /tmp
 
-# Python tool caches
-.mypy_cache/
-.ruff_cache/
-.pytest_cache/
-
 # Worktrees of Claude Code sessions
 .claude/worktrees/

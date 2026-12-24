@@ -32,7 +32,6 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | story measures | `make test measure`: opens each story of the static Storybook in Chromium. It fails on cut text, a page that scrolls sideways, low contrast, a missing font, a console error, or a story that depends on the story before it. `packages/astro/measure/AGENTS.md` lists each measure |
 | visual regression | `make test visual`: compares each Astro story with its baseline in a Linux container (needs Docker). `make test visual-update` writes the baselines, `make test visual-changed` lists the changed ones. |
 | package checks | `make pkg pack`: `publint` and `attw` on the packed form of each package |
-| plugin checks | `make plugin all` (part of `make check-all`): the lints, types, tests and skill standard of `plugins/`. `make plugin changed` runs it only when a plugin changed (part of `make check`) |
 | size budget | `make pkg size` (part of `make check-all`): `size-limit` on the bundled code, the styles, the fonts and the Astro files. `.size-limit.js` holds the budgets. `SIZE_BUDGET_BYTES` sets 1 budget for all |
 | known faults | `make test faults`: puts each known fault in a temp copy and fails when no test finds it. `docs/guides/test-a-component.md` tells which test goes where |
 | workflow lint | `make dev ci-lint`: actionlint on `.github/workflows/` |
@@ -81,7 +80,6 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | `.github/workflows/` | `ci.yml` (each command of `make check`, `make test measure`, the package checks and the visual regression on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all`, `make test visual`), `release.yml` (the manual release, with a dry run by default) |
 | `packages/` | The packages `tokens`, `css`, `core`, `icons`, `markdown` and `astro`. Each has its own `AGENTS.md` |
 | `test-kit/` | The private package with the story checks that each library shares. It is never published |
-| `plugins/`, `.claude-plugin/` | The Claude Code plugins and the marketplace list. `plugins/AGENTS.md` holds their rules, `tests/`, `pyproject.toml` and `uv.lock` their Python tests and tools |
 | `docs/design/` | The design system: one home for each design rule, in the 11 sections of the guide in Storybook. Its `AGENTS.md` tells how to read and change a rule |
 | `docs/references/` | The research record: verdicts of the owner, sources, rejected options and `licences.md`. Its `AGENTS.md` tells how to run a review board |
 | `docs/adr/` | The architecture decision records and their index |

@@ -1,6 +1,6 @@
 # ui-components-kit
 
-One design system, component libraries for Astro, SvelteKit and React, and Claude Code plugins that teach an agent to use them.
+One design system, and component libraries for Astro, SvelteKit and React.
 
 ## Goal
 
@@ -25,7 +25,7 @@ The packages `@odere-pro/svelte` and `@odere-pro/react` are planned. They are no
 
 ## Plugins
 
-The folder `plugins/` holds 3 Claude Code plugins: `astro-kit`, `design-principles` and `storybook-kit`. [plugins/README.md](plugins/README.md) tells how to install them.
+The repo `odere-pro/ui-components-marketplace` holds the Claude Code plugins that teach an agent to use these components: `astro-kit`, `design-principles` and `storybook-kit`. They install from there, not from npm.
 
 ## Status
 
@@ -53,7 +53,6 @@ make check-all
 - `make check` runs the document checks, the red lines, the script tests, and lint and the format check on the whole repo. Then it runs lint, typecheck and test of the affected packages only: the packages that changed since `main` and the packages that depend on them. CI runs the same checks.
 - `make check-all` runs the checks on each package and on each line.
 - `make pkg pack` checks the packed form of each package.
-- `make plugin all` checks the plugins. It needs `uv` and a clone of `odere-pro/agentic-dev-kit` next to this repo.
 
 The package tests of `@odere-pro/astro` run the stories in Chromium, in the light and the dark mode, with an accessibility check.
 

@@ -6,11 +6,11 @@ timestamp: 2026-12-23T18:00:00Z
 
 # ADR 0025: Keep the library and the plugins in one repo
 
-Bottom line: `odere-pro/ui-components-kit` holds the packages, the Storybook and the Claude Code plugins. This record is Accepted.
+Bottom line: `odere-pro/ui-components-kit` holds the packages, the Storybook and the Claude Code plugins. This record is Superseded.
 
 ## Status
 
-Accepted on 2026-12-23. The owner chose one repo. This record replaces the part of [ADR 0024](0024-component-facts-in-the-packages.md) that gives the plugins their own repo.
+Superseded on 2026-12-24 by [record 0026](0026-the-plugins-have-their-own-repo.md). It was accepted on 2026-12-23, and it replaced the part of [ADR 0024](0024-component-facts-in-the-packages.md) that gives the plugins their own repo.
 
 ## Context
 

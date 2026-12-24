@@ -14,7 +14,7 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 
 ## How
 
-The plugins of the marketplace `agentic-dev-kit` (`.claude/settings.json`) add their own hooks. The plugin `storybook-kit` of the marketplace `ui-components-kit` has no hook. The project hook does not do their checks again.
+The plugins of the marketplace `agentic-dev-kit` (`.claude/settings.json`) add their own hooks. The plugin `storybook-kit` of the marketplace `ui-components-marketplace` has no hook. The project hook does not do their checks again.
 
 | Check | Hook that owns it |
 |---|---|
