@@ -42,8 +42,8 @@ const file = (path: string, text: string) => {
   writeFileSync(join(dir, path), text);
 };
 const old = () => join(packageDir, 'visual/baselines/dark/old.png');
-const start = (command: 'compare' | 'update', status: number) =>
-  runVisual(command, { root: dir, packageDir, env: { ...env, FAKE_STATUS: String(status) } });
+const start = (command: 'compare' | 'update', status: number, mode?: 'light' | 'dark') =>
+  runVisual(command, { root: dir, packageDir, env: { ...env, FAKE_STATUS: String(status) } }, mode);
 const contextFiles = () =>
   execFileSync('tar', ['-tf', join(dir, 'tmp/context.tar')], { encoding: 'utf8' }).split('\n');
 const calls = () => readFileSync(join(dir, 'tmp/log'), 'utf8');
@@ -87,6 +87,13 @@ describe('the container run', () => {
     expect(existsSync(image('new-expected'))).toBe(false);
     expect(existsSync(image('new-reference'))).toBe(false);
     expect(readFileSync(old(), 'utf8')).toBe('old');
+  });
+
+  it('VR-12 compares both modes, or only the mode that it gets', () => {
+    start('compare', 0);
+    expect(calls()).not.toContain('VISUAL_MODE');
+    start('compare', 0, 'light');
+    expect(calls()).toMatch(/^create .*--env VISUAL_MODE=light .*vitest run/m);
   });
 
   it('VR-6 an update starts with no baseline and replaces the set', () => {

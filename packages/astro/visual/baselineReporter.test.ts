@@ -32,6 +32,16 @@ it('VR-3 names a baseline with no story and a story with no baseline', () => {
   expect(baselineProblems(dir, [])).toEqual(['baseline with no story: dark/a__default']);
 });
 
+it('VR-12 looks only for the baselines of the mode that ran', () => {
+  mkdirSync(join(dir, 'classic-light'));
+  writeFileSync(join(dir, 'classic-light/a__default.png'), '');
+  expect(baselineProblems(dir, [], ['light'])).toEqual([
+    'baseline with no story: classic-light/a__default',
+  ]);
+  expect(baselineProblems(dir, [], ['dark'])).toEqual(['baseline with no story: dark/a__default']);
+  expect(baselineProblems(dir, [])).toHaveLength(2);
+});
+
 it('VR-3 fails the run on a problem', () => {
   const before = process.exitCode;
   const error = vi.spyOn(console, 'error').mockReturnValue();

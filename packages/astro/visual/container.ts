@@ -92,9 +92,10 @@ export const containerOf = ({ root, packageDir, env = process.env }: Place) => {
     );
   };
 
-  const create = (command: string[]) =>
+  const create = (command: string[], variables: Record<string, string> = {}) =>
     must('docker', [
       ...['create', '--name', name, '--platform', PLATFORM, '--init', '--ipc=host'],
+      ...Object.entries(variables).flatMap(([key, value]) => ['--env', `${key}=${value}`]),
       image,
       ...command,
     ]);

@@ -6,7 +6,7 @@ timestamp: 2026-12-22T11:20:00Z
 
 # visual
 
-**Bottom line:** each story has a committed screenshot. `make test visual` compares, and `make test visual-update` writes new baselines. Both need Docker and run in the same Linux container as CI.
+**Bottom line:** each story has a committed screenshot. `make test visual` compares, and `make test visual-update` writes new baselines. Both need Docker and run in the same Linux container as CI. CI has 1 job for each mode.
 
 ## Why
 
@@ -23,7 +23,9 @@ A story test checks computed values. It does not see a part that moves, breaks o
 5. Look at each changed image in `baselines/`. A baseline with a fault keeps the fault.
 6. Commit the images with the change.
 
-A new story has no baseline, so it fails until step 4 and has only an `-actual` image. A removed story leaves its baseline, and the run names it and fails. A wrong baseline passes, so the CI job lists each changed baseline in its summary, before and after. `make test visual-changed` prints the same list. In CI, the artifact `visual-differences` holds the images of `out/`.
+A new story has no baseline, so it fails until step 4 and has only an `-actual` image. A removed story leaves its baseline, and the run names it and fails. A wrong baseline passes, so the CI job lists each changed baseline in its summary, before and after. `make test visual-changed` prints the same list. In CI, the artifact `visual-differences-<mode>` holds the images of `out/`.
+
+`node visual/run.ts compare light` compares 1 mode only. Then the run looks for the baselines of that mode only: `modeOfShot` gives the mode of an image from its path. The 2 modes together check each baseline.
 
 [docs/guides/test-a-component.md](../../../docs/guides/test-a-component.md) tells which fault needs an image, and how to make an image that shows it.
 

@@ -21,7 +21,7 @@ export const uncovered = (page, rows) =>
       window
         .mediaRules()
         .filter((key) => !key.includes('::-webkit-progress'))
-        .filter((key) => window.without(key, () => window.mediaProblems(list)).length === 0),
+        .filter((key) => !window.without(key, () => window.hasMediaProblem(list, key))),
     rows,
   );
 
@@ -83,7 +83,12 @@ export const addMediaTools = (page) =>
         window.setRule(key, true);
       }
     };
+    const colours = new Map();
     const systemColour = (name) => {
+      if (!colours.has(name)) colours.set(name, readSystemColour(name));
+      return colours.get(name);
+    };
+    const readSystemColour = (name) => {
       const probe = document.createElement('i');
       probe.style.cssText = `forced-color-adjust: none; color: ${name}`;
       document.body.append(probe);
@@ -107,13 +112,33 @@ export const addMediaTools = (page) =>
       const wrong = found.find((actual) => actual !== value);
       return wrong === undefined ? [] : [`${selector}: ${property} is ${wrong}, not ${value}`];
     };
-    window.mediaProblems = (list) => {
+    const withoutStars = (run) => {
       const stars = [...rules.keys()].filter((key) => key.endsWith(`| ${STAR}`));
-      const plain = list.filter((row) => row[3] !== 'bare').flatMap(check);
       const states = stars.map((key) => rules.get(key)[0].rule.selectorText);
       stars.forEach((key) => window.setRule(key, false));
-      const bare = list.filter((row) => row[3] === 'bare').flatMap(check);
-      stars.forEach((key, i) => window.setRule(key, states[i] === STAR));
-      return [...plain, ...bare];
+      try {
+        return run();
+      } finally {
+        stars.forEach((key, i) => window.setRule(key, states[i] === STAR));
+      }
+    };
+    const splitRows = (list) => [
+      list.filter((row) => row[3] !== 'bare'),
+      list.filter((row) => row[3] === 'bare'),
+    ];
+    window.mediaProblems = (list) => {
+      const [plain, bare] = splitRows(list);
+      const problems = plain.flatMap(check);
+      return bare.length === 0
+        ? problems
+        : [...problems, ...withoutStars(() => bare.flatMap(check))];
+    };
+    const isNear = (key, [selector]) =>
+      (selector.match(/\.ui-[\w-]+/g) ?? []).some((name) => key.includes(name));
+    window.hasMediaProblem = (list, key) => {
+      const near = list.filter((row) => isNear(key, row));
+      const [plain, bare] = splitRows([...near, ...list.filter((row) => !near.includes(row))]);
+      const fails = (row) => check(row).length > 0;
+      return plain.some(fails) || (bare.length > 0 && withoutStars(() => bare.some(fails)));
     };
   });

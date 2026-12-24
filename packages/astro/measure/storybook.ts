@@ -8,7 +8,7 @@ import {
 } from 'playwright';
 import { build } from 'vite';
 import type { StoryResult } from './page/story.ts';
-import { serveSite } from './site.ts';
+import { ALL_STORIES, serveSite } from './site.ts';
 
 const bundleMeasures = async (): Promise<string> => {
   const entry = fileURLToPath(new URL('./page/index.ts', import.meta.url));
@@ -22,10 +22,12 @@ const bundleMeasures = async (): Promise<string> => {
   return bundle.output[0].code;
 };
 
+type OpenOptions = { axe?: boolean; allStories?: boolean };
+
 export type StoryPage = {
   page: Page;
   problems: string[];
-  open: (id: string) => Promise<void>;
+  open: (id: string, how?: OpenOptions) => Promise<void>;
   select: (id: string) => Promise<void>;
 };
 
@@ -39,6 +41,7 @@ const problemsOf = ({ status, reporters }: StoryResult): string[] => {
 };
 
 const rest = async () => {
+  if (await window.measures.scriptsRan()) await window.measures.sizesFollow();
   await document.fonts.ready;
   await Promise.allSettled([...document.images].map((image) => image.decode()));
   if (document.querySelector('iframe') !== null) await window.measures.sizesFollow();
@@ -83,8 +86,11 @@ export const startStorybook = async () => {
     return {
       page,
       problems,
-      open: async (id) => {
-        await page.goto(`${origin}/iframe.html?viewMode=story&id=${id}`);
+      open: async (id, { axe = true, allStories = false } = {}) => {
+        const query = new URLSearchParams({ viewMode: 'story', id });
+        if (!axe) query.set('globals', 'a11y.manual:!true');
+        if (allStories) query.set(ALL_STORIES, '');
+        await page.goto(`${origin}/iframe.html?${query}`);
         await settle(id);
       },
       select: async (id) => {
