@@ -135,6 +135,7 @@ The component style reads only `--ui-*` variables. The token paths come from the
 | Q-6 | Before the script runs, or without it, the button shows the `dark` label and does nothing. On a light system setting, that label is wrong | A: the button does not show until the script runs. B: the button shows the `dark` label, as in the import source. Answered A, 2026-12-22: the button does not show until the script runs |
 | Q-7 | A change of mode changes the name of the button. No rule says if a screen reader hears the new mode (WCAG 4.1.3) | A: a polite status region gives the new mode, with its text from a prop. B: no announcement: the new name is read when the focus returns to the button. Answered A, 2026-12-22: a polite status region says the label of the new mode, the prop `dark` or `light` |
 | Q-8 | The pre-paint script and the label update can sit in a different place in each library | A: one pre-paint snippet from the core package, and only the behaviour sets the label. B: each library writes its own pre-paint script. Answered A, 2026-12-22: one pre-paint snippet from the core package, and only the behaviour sets the label |
+| Q-9 | The button shows the current mode, and a press gives the other one. An agent that built pages read the label as the action. Which one does the button show? | A: the current mode, as now. B: the action, such as the mode that a press gives. Answered A, 2026-12-24: the button shows the current mode |
 
 ## Proposed terms
 

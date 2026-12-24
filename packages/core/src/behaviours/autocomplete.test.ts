@@ -218,6 +218,7 @@ describe('Autocomplete: only an option counts', () => {
     const unknown = document.getElementById('unknown') as HTMLElement;
     const sent = document.getElementById('sent') as HTMLElement;
     input.setAttribute('aria-describedby', 'sent help');
+    input.setAttribute('aria-invalid', 'true');
     stop = bindAutocomplete(root);
     write('Rome');
     expect(unknown.hidden).toBe(true);
@@ -231,7 +232,7 @@ describe('Autocomplete: only an option counts', () => {
     expect(status()).toBe('Invalid. Choose a city.');
     write('');
     expect([unknown.hidden, sent.hidden]).toEqual([true, false]);
-    expect(input.hasAttribute('aria-invalid')).toBe(false);
+    expect(input.getAttribute('aria-invalid')).toBe('true');
     expect(input.getAttribute('aria-describedby')).toBe('sent help');
     expect(input.validationMessage).toBe('');
   });

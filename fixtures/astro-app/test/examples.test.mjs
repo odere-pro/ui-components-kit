@@ -76,6 +76,25 @@ describe('the examples that the facts show', () => {
     });
 });
 
+describe('the example of the Field', () => {
+  test('a wrong value shows its message after the send, and a correct one takes it away', () =>
+    visit('/example/Field/', WIDE, async (page) => {
+      const store = page.getByRole('textbox', { name: 'Store name (required)' });
+      const send = page.getByRole('button', { name: 'Save the store' });
+      const message = page.getByText('Invalid. Write a store name with no spaces. Use a hyphen.');
+      assert.equal(await message.isVisible(), false);
+      await send.click();
+      await message.waitFor();
+      assert.equal(await store.getAttribute('aria-invalid'), 'true');
+      assert.equal(await store.evaluate((element) => element === document.activeElement), true);
+      assert.deepEqual(await faultsOf(page), CLEAN);
+      await store.fill('store-1');
+      await send.click();
+      await message.waitFor({ state: 'hidden' });
+      assert.equal(await store.getAttribute('aria-invalid'), null);
+    }));
+});
+
 describe('the pattern app screen', () => {
   test('the filter changes the rows and the count', () =>
     visit('/pattern-example/app-screen/', WIDE, async (page) => {
@@ -84,6 +103,18 @@ describe('the pattern app screen', () => {
       await page.getByRole('button', { name: 'Fail', exact: true }).click();
       assert.equal(await rows.count(), 1);
       await page.getByText('1 of 3 rows in Open orders').waitFor();
+    }));
+});
+
+describe('the pattern filter a table', () => {
+  test('a chip filters the Table with a button in each row, and not the other table', () =>
+    visit('/pattern-example/filter-a-table/', WIDE, async (page) => {
+      const rows = page.locator('#orders-table tbody tr:visible');
+      assert.equal(await rows.count(), 3);
+      await page.getByRole('button', { name: 'Waiting', exact: true }).click();
+      assert.deepEqual(await rows.locator('button').allInnerTexts(), ['Open 1042', 'Open 1040']);
+      await page.getByText('2 of 3 rows in Orders of today').waitFor();
+      assert.equal(await page.locator('#checks-table tbody tr:visible').count(), 3);
     }));
 });
 

@@ -8,7 +8,6 @@ import Field from '../../components/Field/Field.astro';
 import Section from '../../components/Section/Section.astro';
 import Toast from '../../components/Toast/Toast.astro';
 import Example from '../shared/Example.astro';
-import FieldMessage from '../shared/FieldMessage.astro';
 import { facts } from './data.ts';
 ---
 
@@ -36,12 +35,11 @@ import { facts } from './data.ts';
     >
       <div class="example-fields">
         {facts.map(({ label, ...fact }) => (
-          <Field label={`${label} (required)`} required {...fact} />
+          <Field label={`${label} (required)`} invalidLabel="Invalid." required {...fact} />
         ))}
       </div>
     </Dialog>
     <Toast closeLabel="Close" />
-    <FieldMessage />
   </Fragment>
 </Example>
 

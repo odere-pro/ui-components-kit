@@ -1,17 +1,18 @@
 ---
-description: "The spec of the FilterBar: a group of chips that the behaviour filters reads to show the rows of a DataTable."
+description: "The spec of the FilterBar: a group of chips that the behaviour filters reads to show the rows of a DataTable or a Table."
 tags: [spec, component]
 timestamp: 2026-12-21T18:40:17Z
 ---
 
 # FilterBar
 
-Bottom line: a FilterBar is a group of chips. The user presses one chip, and the behaviour `filters` shows only the rows of a DataTable that match the chip.
+Bottom line: a FilterBar is a group of chips. The user presses one chip, and the behaviour `filters` shows only the rows of a table that match the chip. The table is a DataTable, or a Table whose rows have filter values.
 
 ## Purpose
 
-- The user shows the rows of one value of a DataTable. One chip shows all rows.
+- The user shows the rows of one value of a table. One chip shows all rows.
 - A page puts the FilterBar above a DataTable. The prop `table` holds the `id` of that table.
+- If a row holds more than text, such as a Button or a Link, the page puts the FilterBar above a [Table](Table.md). It writes the rows in the slot `rowsContent`, and `data-values` on each `tr` of the `tbody`.
 - The FilterBar has no outer margin. The parent layout sets the gap from the FilterBar to its table (Q-3, L-3).
 - The root of the FilterBar is a `div` with the class `ui-filter-bar` and the attributes `data-ui-filter-bar`, `data-table` and `data-count`. It holds the group and the live region.
 - The group is a `div` with `role="group"` and an `aria-label` from the prop `label`. It holds one Button for each chip, with the variant `chip` ([Button](Button.md)).
@@ -19,10 +20,10 @@ Bottom line: a FilterBar is a group of chips. The user presses one chip, and the
 - The server render writes `aria-pressed="true"` on the first chip and `aria-pressed="false"` on each other chip.
 - The server render also writes the attribute `hidden` on the root of the FilterBar. When the behaviour `filters` binds, it removes `hidden` from the root (Q-4, WCAG 4.1.2).
 - After mount, only the behaviour `filters` writes `hidden` on the root, `aria-pressed` on the chips and `hidden` on each row that does not match. The 3 libraries do not bind these attributes after mount.
-- The chip with the value "" shows all rows. The DataTable writes `data-values` on each row: the filter values of the row, separated by one space. A space in a cell text makes 2 filter values ([the pattern](../docs/patterns/filter-a-table.md)).
+- The chip with the value "" shows all rows. `data-values` on a row holds its filter values, separated by one space. The DataTable writes it from its cells, and a space in a cell text makes 2 filter values ([the pattern](../docs/patterns/filter-a-table.md)).
 - A row shows when the chip value is empty, or when one of the values in its `data-values` is the chip value.
 - The FilterBar holds no logic. The behaviour `filters` holds the logic. The script of each library calls `filters.bindFilterBars(document)`. It binds each root once.
-- The behaviour finds the table by the `id` in `data-table` and reads each `tbody tr`. If no table has that `id`, the FilterBar stays `hidden`.
+- The behaviour finds the table by the `id` in `data-table` and reads each `tbody tr`. If no table has that `id`, the FilterBar stays `hidden`. If the table has rows and none has `data-values`, the FilterBar stays `hidden` too, because each chip except the first would show 0 rows (Q-4). The text rows of a Table, from the prop `rows`, have no `data-values`.
 - The build refuses props that break a rule of `filterBarProblems` in the core package: a `table` that is not the id of an element, an empty `label` or `count`, a `count` with no `{caption}`, no chip, a first chip with a value that is not "", 2 chips with the same value, or a value with a space.
 - Exactly one chip is pressed at a time. A press on the chip that is already pressed changes nothing. The user cannot clear all chips. So the chips are a single choice (WCAG 1.3.1).
 - The `aria-label` of the group names the single choice, for example "Filter".
@@ -50,7 +51,7 @@ Bottom line: a FilterBar is a group of chips. The user presses one chip, and the
 
 | Prop | Values | Default | Definition |
 |---|---|---|---|
-| `table` | `string`, required | None | The `id` of the DataTable that the behaviour `filters` reads. The name was `target`, which the vocabulary keeps for the goal line of a chart (DS-4) |
+| `table` | `string`, required | None | The `id` of the DataTable or the Table that the behaviour `filters` reads. The name was `target`, which the vocabulary keeps for the goal line of a chart (DS-4) |
 | `label` | `string`, required | None | The name of the group for a screen reader. It names the single choice |
 | `count` | `string`, required | None | The text of the live region. `{shown}` is the number of shown rows, `{total}` is the number of rows and `{caption}` is the caption of the table. `{caption}` is required (Q-5). It shows under the chips (Q-1) |
 | `filters` | A list of `{ value: string, label: string }`. Required | None | One entry for each chip. The first entry has the value "" and shows all rows |
@@ -95,7 +96,7 @@ The style reads only `--ui-*` variables. The chip tokens are in [Button](Button.
 | DS-1 | Each chip is a native `button` with `aria-pressed`, so no ARIA role is needed on it. The group has `role="group"` and a name. The chips are a single choice: exactly one is pressed, and no press clears all (WCAG 1.3.1). The name of the group names that choice. A test reads the group in a screen reader and checks the name and the state of each chip. Tab, Enter and Space come from the native element. The live region tells a screen reader the count after each press. The focus stays on the chip, so it does not jump. The pressed look is the ink fill, a change of lightness, and `aria-pressed` gives the state (SQ-5). The row that hides is `hidden`, so a screen reader skips it. The root is `hidden` until the behaviour `filters` binds, so no chip that does nothing shows (Q-4, WCAG 4.1.2). At 320 CSS px the chips wrap, so the page has no horizontal scroll |
 | DS-2 | The chips take the pairs of the [Button](Button.md). `color.text` on `color.fill.quiet` on the page: 15.28:1 light, 13.70:1 dark. On the surface: 14.04:1 light, 12.46:1 dark (C-5). `color.focus` on `color.page`: 4.52:1 light, 5.02:1 dark (L-4, C-5). `color.focus` on `color.surface`: 4.17:1 light, 4.62:1 dark (C-5). The live region: `color.muted` on `color.page` 6.09:1 light, 5.54:1 dark, and on `color.surface` 5.62:1 light, 5.10:1 dark (C-5). The pressed chip: `color.page` on `color.text`, 17.66:1 light and 16.44:1 dark (C-5, SQ-5). A story computes the pressed pair and checks 4.5:1 or more |
 | DS-3 | The style reads only the `--ui-*` variables of the table "Tokens" and of the Button. The FilterBar has no outer margin. The parent layout sets the gap to the DataTable (Q-3) |
-| DS-4 | The spec uses the terms FilterBar, DataTable, Button, `chip`, `pressed`, `filters`, label, slot, focus ring, hover, focus-visible and screen. The terms group and live region are proposals. See [Proposed terms](#proposed-terms). It uses no word of the do-not-use list |
+| DS-4 | The spec uses the terms FilterBar, DataTable, Table, Button, `chip`, `pressed`, `filters`, label, slot, focus ring, hover, focus-visible and screen. The terms group and live region are proposals. See [Proposed terms](#proposed-terms). It uses no word of the do-not-use list |
 | DS-5 | A chip shows the ring on `:focus-visible` only: `color.focus`, 2 px wide, 2 px outside the edge (L-4, K-2). The ring is an outline, so the chips do not move |
 | DS-6 | A chip is the control of L-3 (34 px, P 13 px, corner 8 px) on each screen, also on the mobile screen (Q-2), and 24 px wide or more (WCAG 2.5.8). The gap of 8 px keeps the chips apart |
 | DS-7 | The only motion is the 150 ms fade of the fill of a chip (K-2, M-3). Reduced motion stops it (M-5). A row that hides has no transition, because M-3 gives none |
@@ -117,8 +118,10 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 - A story puts the fixture `default` above a table with the `id` "orders" and 3 body rows, such as the fixture `default` of the [DataTable](DataTable.md).
 - The `data-values` of the 3 rows are, in order: "Pass late", "Fail", "Pass".
 - A test presses each chip and counts the rows with no `hidden`. All gives 3 rows, Pass gives 2 rows and Fail gives 1 row.
+- A story puts a FilterBar above a Table with a Button in each row, and checks the rows of each chip.
 - The test also reads the live region after each press, for example "2 of 3 orders" after Pass.
 - A test checks that the FilterBar has `hidden` in the server render, and has no `hidden` after the behaviour `filters` binds (Q-4).
+- A test checks that the FilterBar keeps `hidden` above a table with no `data-values`.
 
 ## Questions to the owner
 

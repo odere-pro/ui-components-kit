@@ -19,7 +19,6 @@ import Slider from '../../components/Slider/Slider.astro';
 import Table from '../../components/Table/Table.astro';
 import TextArea from '../../components/TextArea/TextArea.astro';
 import Toast from '../../components/Toast/Toast.astro';
-import FieldMessage from '../../compositions/shared/FieldMessage.astro';
 import StoreApp from '../shared/StoreApp.astro';
 import { firstDay, vans } from './checks.ts';
 import { care, checked, items, openOrders, places, steps } from './data.ts';
@@ -86,6 +85,7 @@ const plan = [
               label="From (required)"
               value=""
               options={places}
+              invalidLabel="Invalid."
               help="The van loads here"
               required
             />
@@ -96,6 +96,7 @@ const plan = [
               label="To (required)"
               value=""
               options={places}
+              invalidLabel="Invalid."
               help="The trip ends here"
               required
             />
@@ -106,6 +107,7 @@ const plan = [
               label="Day (required)"
               type="date"
               min={firstDay}
+              invalidLabel="Invalid."
               help={`${firstDay} or later`}
               required
             />
@@ -116,6 +118,7 @@ const plan = [
               label="Time (required)"
               type="time"
               value="08:00"
+              invalidLabel="Invalid."
               help="The van leaves then"
               required
             />
@@ -131,6 +134,7 @@ const plan = [
               options={items}
               emptyLabel="A new item"
               countLabel="Items in the list: {count}"
+              invalidLabel="Invalid."
               help="Choose one, or write a new one"
             />
           </AgentAura>
@@ -141,6 +145,7 @@ const plan = [
               type="number"
               min="1"
               max="40"
+              invalidLabel="Invalid."
               help="Add 1 box for each order"
               required
             />
@@ -173,6 +178,7 @@ const plan = [
               label="Kind of van"
               value="small"
               options={vans.map(({ value, label }) => ({ value, label }))}
+              invalidLabel="Invalid."
               help="The number is for an empty van"
             />
           </AgentAura>
@@ -198,6 +204,7 @@ const plan = [
             name="list"
             label="Packing list"
             accept=".pdf,.csv"
+            invalidLabel="Invalid."
             help="A PDF or CSV file of 5 MB or less"
             data-field="list"
           />
@@ -211,7 +218,6 @@ const plan = [
   </form>
   <Fragment slot="overlays">
     <Toast closeLabel="Close" />
-    <FieldMessage />
   </Fragment>
 </StoreApp>
 

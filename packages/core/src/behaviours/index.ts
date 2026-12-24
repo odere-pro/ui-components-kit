@@ -10,6 +10,7 @@ export * as emptyStart from './empty-start.ts';
 export * as errorRetry from './error-retry.ts';
 export * as dialogOpening from './dialog.ts';
 export * as filters from './filters.ts';
+export * as formMessages from './form-messages.ts';
 export * as diffDecisions from './diff-decisions.ts';
 export * as menuList from './menu.ts';
 export * as mode from './mode.ts';

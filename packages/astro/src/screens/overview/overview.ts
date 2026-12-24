@@ -1,7 +1,6 @@
 import { toastMessages } from '@odere-pro/core';
 import { bindExample, type Bind } from '../../compositions/shared/bind-example.ts';
-import { controlOf } from '../../compositions/shared/field-message.ts';
-import { find, giveTitleFocus } from '../../compositions/shared/find.ts';
+import { controlOf, find, giveTitleFocus } from '../../compositions/shared/find.ts';
 import { hrefOf } from '../shared/app.ts';
 
 const answers: Record<string, string> = {

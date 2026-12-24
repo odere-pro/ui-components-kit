@@ -1,8 +1,7 @@
 import { toastMessages } from '@odere-pro/core';
 import { bindExample, type Bind } from '../shared/bind-example.ts';
 import { checkFields, clearMessages, hasText, isWebAddress, type Fault } from '../shared/checks.ts';
-import { controlOf } from '../shared/field-message.ts';
-import { find } from '../shared/find.ts';
+import { controlOf, find } from '../shared/find.ts';
 import { isSending, showSending, submitOf } from '../shared/submit.ts';
 
 const checks = {

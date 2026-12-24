@@ -27,7 +27,7 @@ test('C-8 each component that fills a mark prints it when the browser prints no 
 test('C-8 the Legend key, the Badge mark, the ProgressBar and the box of a done task keep their colours in print', () => {
   for (const [name, selector] of [
     ['legend', '.ui-legend > li > [data-key]'],
-    ['badge', '.ui-badge > span'],
+    ['badge', ".ui-badge > span[aria-hidden='true']"],
     ['progress-bar', '.ui-progress-bar > progress'],
     ['list', ".ui-list > [data-task='done'] > span[aria-hidden]"],
   ] as const)

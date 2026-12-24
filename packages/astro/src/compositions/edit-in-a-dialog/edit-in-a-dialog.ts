@@ -1,8 +1,7 @@
 import { toastMessages } from '@odere-pro/core';
 import { bindExample } from '../shared/bind-example.ts';
 import { checkFields, clearMessages, hasText, isWebAddress } from '../shared/checks.ts';
-import { controlOf } from '../shared/field-message.ts';
-import { find } from '../shared/find.ts';
+import { controlOf, find } from '../shared/find.ts';
 
 const checks = {
   street: hasText('Write the street and the number.'),

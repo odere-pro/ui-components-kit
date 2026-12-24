@@ -31,6 +31,7 @@ const {
   ...attributes
 } = givenProps(optionGroup.props, Astro.props);
 const parts = formControlParts('option-group', { help, message, invalidLabel });
+const shown = parts.message ?? parts.emptyMessage;
 const root = rootAttributes(
   {
     class: 'ui-option-group',
@@ -57,6 +58,6 @@ const root = rootAttributes(
       disabled={option.disabled === true}
     />
   ))}
-  {parts.message !== undefined && <FormMessage {...parts.message} />}
+  {shown !== undefined && <FormMessage {...shown} />}
   {parts.help !== undefined && <p data-part="help" id={parts.help.id}>{parts.help.text}</p>}
 </fieldset>

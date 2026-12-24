@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { root, label, parts } = Astro.props;
-const { labelId, controlId, message, help } = parts;
+const { labelId, controlId, message = parts.emptyMessage, help } = parts;
 ---
 
 <div {...root}>

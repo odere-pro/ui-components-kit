@@ -1,7 +1,6 @@
 import { bindExample, type Bind } from '../shared/bind-example.ts';
 import { checkFields, hasText } from '../shared/checks.ts';
-import { controlOf } from '../shared/field-message.ts';
-import { find, giveTitleFocus } from '../shared/find.ts';
+import { controlOf, find, giveTitleFocus } from '../shared/find.ts';
 import { isSending, showSending, submitOf } from '../shared/submit.ts';
 
 export const LEAST_LENGTH = 12;

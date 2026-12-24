@@ -15,6 +15,7 @@ Bottom line: a CheckboxGroup asks 1 question and shows each answer as a [Checkbo
 - The root is a native `fieldset`, and its `legend` is the name of the group (Web Content Accessibility Guidelines (WCAG) 1.3.1). It has no ARIA role: the native role `group` is correct.
 - All Checkboxes have the same `name`. The form sends 1 value for each checked box, so the page reads them with `getAll(name)`. It sends nothing when no box is checked.
 - `aria-describedby` on the root names the message and the help text, the message first (WCAG 3.3.1).
+- A script shows a message with `formMessages.setMessage(control, text)` of the core package, and takes it away with no text. The part then has the same markup as with the prop `message`. It needs `invalidLabel`: the render then writes an empty message with `hidden`, and `aria-describedby` does not name it. Without a place for the message, the call throws an error.
 - The role `group` takes no `aria-invalid`, and no 1 box is wrong. So the word and the message say that the group is invalid.
 - The group sets no live region. After a failed send, the page moves the focus to the first box of the first invalid group.
 - Keyboard: each box is a tab stop. Space turns it on or off.
@@ -29,7 +30,7 @@ The page checks for at least 1 box:
 
 1. Write the need in the `label`, for example "Stores in the order (1 or more)" (K-4).
 2. On the server, refuse a form with no value and render the group again with `message` and `invalidLabel`. This works with no script.
-3. With a script, call `setCustomValidity` on the first box at the start and at each `change` of the group. Give it the message while no box is checked, and an empty text when 1 is. Then the browser stops the send, moves the focus to that box and shows the message.
+3. With a script, call `setCustomValidity` on the first box at the start and at each `change` of the group. Give it the message while no box is checked, and an empty text when 1 is. Then the browser stops the send, moves the focus to that box and shows the message. To show the message in the page, use a form with `novalidate` and call `formMessages.setMessage` with that box.
 
 The example of the package shows step 3.
 
@@ -40,7 +41,7 @@ The example of the package shows step 3.
 | root | `fieldset` | `root` | Holds the group |
 | label | `legend` | `label` | The visible name of the group, from the prop `label` |
 | row | [Checkbox](Checkbox.md) | None | 1 for each entry of `options`, in their order |
-| message | `p` | `message` | The error icon, the word and the message. Only with `message` |
+| message | `p` | `message` | The error icon, the word and the message. Only with `message`, or empty and `hidden` with only `invalidLabel` |
 | help | `p` | `help` | The help text. Only with `help` |
 
 - In the message, the `span` with the `data-part` `word` holds `invalidLabel`.
@@ -61,7 +62,7 @@ The example of the package shows step 3.
 | `values` | Array of `string` | No value | The values of the boxes that are checked at first |
 | `help` | `string` | No value | The help text under the options |
 | `message` | `string` | No value | What is wrong and what to do. It turns on the state invalid |
-| `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". Give it with each `message` (K-4) |
+| `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". Give it with each `message` (K-4). With no `message`, it gives a script the place for one |
 | `disabled` | `boolean` | No value | The native `disabled` of the `fieldset`. No option takes the focus, and the form sends none |
 
 - An attribute that is not a prop goes to the root `fieldset`. See [Attributes of the root](README.md#attributes-of-the-root).

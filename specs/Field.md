@@ -19,6 +19,7 @@ Bottom line: a Field is one form field: a visible label, a native `input`, and a
 - The `label` element has `for` with the id of the control. So a click on the label moves the focus to the control.
 - The help text and the message have an id. The control has `aria-describedby` with these ids, the message first.
 - With a `message`, the Field is invalid. The control has `aria-invalid="true"`. The message says what is wrong and what the user can do (K-5, Web Content Accessibility Guidelines (WCAG) 3.3.1, 3.3.3).
+- A script shows a message with `formMessages.setMessage(control, text)` of the core package, and takes it away with no text. The part then has the same markup as with the prop `message`. It needs `invalidLabel`: the render then writes an empty message with `hidden`, and `aria-describedby` does not name it. Without a place for the message, the call throws an error.
 - The Field sets no live region. After a failed send, the page moves the focus to the first invalid Field.
 - The Field writes no `style` attribute and no inline event handler.
 - Keyboard: Tab moves to the control. The keys inside it are those of the native element.
@@ -33,7 +34,7 @@ Bottom line: a Field is one form field: a visible label, a native `input`, and a
 | label | `label` | `label` | The visible name, from the prop `label` |
 | box | `div` | `box` | Holds the control |
 | control | `input` | `control` | The native element with the value |
-| message | `p` | `message` | The error icon, the word and the message of an invalid Field. Only with `message` |
+| message | `p` | `message` | The error icon, the word and the message of an invalid Field. Only with `message`, or empty and `hidden` with only `invalidLabel` |
 | help | `p` | `help` | The help text. Only with `help` |
 
 - In the message, the `span` with the `data-part` `word` holds `invalidLabel`.
@@ -55,7 +56,7 @@ Bottom line: a Field is one form field: a visible label, a native `input`, and a
 | `step` | `string` | No value | The native `step`: a number above 0 or `any`. For a time, in seconds |
 | `help` | `string` | No value | The help text under the control, for example the form of the value |
 | `message` | `string` | No value | What is wrong with the value and what to do. It turns on the state invalid |
-| `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". A `message` needs it |
+| `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". A `message` needs it. With no `message`, it gives a script the place for one |
 | `autocomplete` | `string` | No value | The native `autocomplete`. Data about the user needs it (WCAG 1.3.5) |
 | `required` | `boolean` | No value | The user must fill the control before the browser sends the form (Q-6) |
 | `disabled` | `boolean` | No value | The native `disabled` attribute |

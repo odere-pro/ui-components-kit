@@ -15,6 +15,7 @@ Bottom line: a Select is one form field with 1 choice. It is a native `select` w
 - It works in a native `form` with no script. The browser owns the value after the first render.
 - The `label` element has `for` with the id of the control. So a click on the label moves the focus to the control.
 - The control has `aria-describedby` with the ids of the message and the help text, the message first.
+- A script shows a message with `formMessages.setMessage(control, text)` of the core package, and takes it away with no text. The part then has the same markup as with the prop `message`. It needs `invalidLabel`: the render then writes an empty message with `hidden`, and `aria-describedby` does not name it. Without a place for the message, the call throws an error.
 - With a `message`, the control has `aria-invalid="true"`. The message says what is wrong and what the user can do (K-5, Web Content Accessibility Guidelines (WCAG) 3.3.1, 3.3.3).
 - The browser draws the open list and owns its keys. The library does not draw it (Q-1).
 - The Select writes no `style` attribute and no inline event handler. It has no script.
@@ -31,7 +32,7 @@ Bottom line: a Select is one form field with 1 choice. It is a native `select` w
 | box | `div` | `box` | Holds the control and the chevron |
 | control | `select` | `control` | The native element with the value |
 | chevron | An icon with `aria-hidden="true"` | `chevron` | Shows that the control opens: `chevron_down` at 16 px (M-2) |
-| message | `p` | `message` | The error icon, the word and the message of the invalid state. Only with `message` |
+| message | `p` | `message` | The error icon, the word and the message of the invalid state. Only with `message`, or empty and `hidden` with only `invalidLabel` |
 | help | `p` | `help` | The help text. Only with `help` |
 
 - In the message, the `span` with the `data-part` `word` holds `invalidLabel`.
@@ -52,7 +53,7 @@ Bottom line: a Select is one form field with 1 choice. It is a native `select` w
 | `value` | `string` | No value | The value of the first choice. With no value, the browser chooses the first option |
 | `help` | `string` | No value | The help text under the control |
 | `message` | `string` | No value | What is wrong with the value and what to do. It turns on the state invalid |
-| `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid." |
+| `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". With no `message`, it gives a script the place for one |
 | `autocomplete` | `string` | No value | The native `autocomplete`. Data about the user needs it (WCAG 1.3.5) |
 | `required` | `boolean` | No value | The user must choose an option with a value before the browser sends the form |
 | `disabled` | `boolean` | No value | The native `disabled` attribute |

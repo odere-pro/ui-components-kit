@@ -12,7 +12,7 @@ Bottom line: a Badge shows a short word in ink, such as the result of a test, wi
 
 - The user sees the result of a row at a glance. The word says the result, and the colour of the mark is a second cue (C-4, K-3).
 - A page uses it in a table row, in a list item or next to a heading.
-- The Badge shows the text of the prop `label` in one native `span` element.
+- The Badge is one native `span` element. It holds the mark and a `span` with the text of the prop `label`.
 - The Badge writes the tone to the attribute `data-tone`. With no `tone` prop, the tone is `neutral`.
 - The Badge writes no `style` attribute and no inline event handler.
 - The Badge is not a control. It has no keyboard use, and the Tab key passes over it.
@@ -24,7 +24,7 @@ Bottom line: a Badge shows a short word in ink, such as the result of a test, wi
 | Part | Definition |
 |---|---|
 | mark | The 5 × 5 px square in front of the label, in the colour of the tone (K-3). The tone `neutral` has no mark (K-3). See [Proposed terms](#proposed-terms) |
-| label | The visible text of the Badge, from the prop `label` |
+| label | The visible text of the Badge, from the prop `label`, in a `span` |
 
 - The Badge has no slot. The text comes from the prop `label` only.
 - The mark comes first, then the label (K-3: "Mark to word").
@@ -66,7 +66,8 @@ The component style reads only these `--ui-*` variables. Each variable is `--ui-
 
 - The Badge sets no height. The line of 19 px and the 1 px border above and below give 21 px for one line (K-3, L-3). Padding P is the inline padding.
 - The label is centred in the Badge (K-3).
-- A word that is wider than the space of the Badge breaks, so the page does not scroll to the side at 320 px (WCAG 1.4.10). A short label stays on one line.
+- A label wraps only between words. The least width of the Badge is its longest word, so a narrow column of a table grows to that word and the table scrolls in its own box.
+- The Badge is never wider than its container. Only a word that is longer than the container breaks inside the word, so the page does not scroll to the side at 320 px (WCAG 1.4.10).
 - The border is always there (L-4, K-3). If the Badge has a fill, the border is transparent (L-4).
 - The tone `neutral` has no mark, so its label starts at the padding P.
 - The Badge has no motion token. No rule of M-3 gives it a transition.

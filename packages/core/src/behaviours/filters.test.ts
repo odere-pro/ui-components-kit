@@ -155,6 +155,29 @@ describe('C-1 bindFilterBar finds its table by its id and shows the FilterBar', 
     expect(none.root.hidden).toBe(true);
   });
 
+  it('keeps the FilterBar hidden when no row of its table has filter values', () => {
+    const { root, buttons, status } = filterBar('orders');
+    const orders = table('orders', ['Pass', 'Fail']);
+    const rows = [...orders.querySelectorAll<HTMLElement>('tbody tr')];
+    for (const row of rows) delete row.dataset.values;
+    document.body.append(root, orders);
+    bindFilterBar(root);
+    expect(root.hidden).toBe(true);
+    buttons[1]?.click();
+    expect(shown(rows)).toBe(2);
+    expect(status.textContent).toBe('');
+  });
+
+  it('shows the FilterBar when 1 row has filter values, and when the table has no row yet', () => {
+    const { root } = filterBar('orders');
+    const orders = table('orders', ['Pass', '']);
+    delete orders.querySelector<HTMLElement>('tbody tr:last-child')?.dataset.values;
+    const later = filterBar('later');
+    document.body.append(root, orders, later.root, table('later', []));
+    bindFilterBars(document);
+    expect([root.hidden, later.root.hidden]).toEqual([false, false]);
+  });
+
   it('binds a root once, so a second bind adds no second listener', () => {
     const { root, buttons, status, rows } = page();
     bindFilterBar(root);

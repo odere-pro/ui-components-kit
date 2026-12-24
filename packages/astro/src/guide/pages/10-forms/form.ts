@@ -1,4 +1,4 @@
-import { errorRetry } from '@odere-pro/core';
+import { errorRetry, formMessages } from '@odere-pro/core';
 import { faultTexts, type FormState } from './form-data.ts';
 
 export type Answer = () => Promise<void>;
@@ -20,22 +20,6 @@ const answerSoon: Answer = () =>
 
 const isCorrect = (name: Name, value: string): boolean =>
   name === 'email' ? /^\S+@\S+\.\S+$/.test(value.trim()) : value.trim() !== '';
-
-export const setMessage = (root: ParentNode, name: string, shown: boolean): void => {
-  const control = one<HTMLInputElement>(root, `form [name="${name}"]`);
-  const field = control.closest('.ui-field');
-  const help = field?.querySelector('[data-part="help"]');
-  if (!field || !help) return;
-  field.querySelector('[data-part="message"]')?.remove();
-  control.setAttribute('aria-describedby', help.id);
-  control.removeAttribute('aria-invalid');
-  if (!shown) return;
-  const template = one<HTMLTemplateElement>(root, `template[data-message="${name}"]`);
-  const message = one(template.content, '[data-part="message"]').cloneNode(true) as HTMLElement;
-  help.before(message);
-  control.setAttribute('aria-invalid', 'true');
-  control.setAttribute('aria-describedby', `${message.id} ${help.id}`);
-};
 
 export const bindForm = (root: HTMLElement, answer: Answer = answerSoon): (() => void) => {
   const form = one<HTMLFormElement>(root, 'form');
@@ -65,8 +49,9 @@ export const bindForm = (root: HTMLElement, answer: Answer = answerSoon): (() =>
   };
 
   const check = (name: Name): boolean => {
-    const correct = isCorrect(name, one<HTMLInputElement>(form, `[name="${name}"]`).value);
-    setMessage(root, name, !correct);
+    const control = one<HTMLInputElement>(form, `[name="${name}"]`);
+    const correct = isCorrect(name, control.value);
+    formMessages.setMessage(control, correct ? undefined : faultTexts[name]);
     return correct;
   };
 

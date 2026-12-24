@@ -10,10 +10,13 @@ export const content = [
   { value: 'hold', label: 'Orders on hold' },
 ];
 
+export const invalidLabel = 'Invalid.';
+
 export const nameField = {
   label: 'Name of the report (required)',
   name: 'report',
   help: 'The team sees this name in the list, for example “Open orders”.',
+  invalidLabel,
   required: true,
 };
 
@@ -23,10 +26,9 @@ export const emailField = {
   type: 'email' as const,
   help: 'The report goes to this address.',
   autocomplete: 'email',
+  invalidLabel,
   required: true,
 };
-
-export const invalidLabel = 'Invalid.';
 
 export const faultTexts = {
   report: 'Write a name, so the team can find the report.',
@@ -46,7 +48,7 @@ export const formStates = [
     title: 'A value is not correct',
     shows: 'The word “Invalid.”, a message under the field and an edge in the error colour.',
     why: 'The message says what to do. The help text stays, and so does the value of the user.',
-    app: 'Check all fields. Set the prop message of each invalid Field, and move the focus to the first one.',
+    app: 'Check all fields. Give each invalid Field its message with formMessages.setMessage, and move the focus to the first one.',
   },
   {
     id: 'sending',

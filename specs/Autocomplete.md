@@ -21,6 +21,7 @@ Bottom line: an Autocomplete is one form field with a text and suggestions. The 
 - If no option matches, the card shows `emptyLabel`.
 - One polite live region says the number of options with `countLabel`, or `emptyLabel` (Web Content Accessibility Guidelines (WCAG) 4.1.3).
 - With `optionsOnly`, a text that is no option is invalid after the user leaves the input or sends the form. The control then shows `unknownMessage`, and the browser refuses the form. A text that differs only in case or accents becomes the option. With no script, only the server can check it.
+- A script shows a message with `formMessages.setMessage(control, text)` of the core package, and takes it away with no text. The part then has the same markup as with the prop `message`. It needs `invalidLabel`: the render then writes an empty message with `hidden`, and `aria-describedby` does not name it. Without a place for the message, the call throws an error.
 - The page can change the options at any time in the `datalist`, for example after a request to a server. The open list follows.
 - An option is a plain text, and the form sends that text.
 - The Autocomplete writes no `style` attribute and no inline event handler. The behaviour sets the place of the list with a property of the element.
@@ -51,7 +52,7 @@ Keyboard:
 | panel | `div` with `popover="manual"` | `panel` | The card with the list or the text for no match |
 | list | `div` with `role="listbox"` | `list` | The options that match. Its name is the label |
 | empty | `p` | `empty` | The text `emptyLabel`, when no option matches |
-| message | `p` | `message` | The error icon, the word and the message of the invalid state. Only with `message` |
+| message | `p` | `message` | The error icon, the word and the message of the invalid state. Only with `message`, or empty and `hidden` with only `invalidLabel` |
 | help | `p` | `help` | The help text. Only with `help` |
 
 - In the message, the `span` with the `data-part` `word` holds `invalidLabel`.
@@ -76,7 +77,7 @@ Keyboard:
 | `unknownMessage` | `string` | No value | The message for a text that is no option. With no value, `emptyLabel` takes its place. Only with `optionsOnly` |
 | `help` | `string` | No value | The help text under the control |
 | `message` | `string` | No value | What is wrong with the value and what to do. It turns on the state invalid |
-| `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid." |
+| `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". With no `message`, it gives a script the place for one |
 | `autocomplete` | `string` | No value | The native `autocomplete`. Data about the user needs it (WCAG 1.3.5). With no value, the behaviour sets `off`, so the list of the browser does not cover the list |
 | `required` | `boolean` | No value | The user must fill the control before the browser sends the form |
 | `disabled` | `boolean` | No value | The native `disabled` attribute |

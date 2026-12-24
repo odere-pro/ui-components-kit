@@ -27,6 +27,6 @@
 
   .ui-provenance-badge > span {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 }
