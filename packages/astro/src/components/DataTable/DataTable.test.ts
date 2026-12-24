@@ -59,7 +59,7 @@ describe('W22-5 DataTable renders the CSV text as a Table at build time', () => 
   it('shows a Badge with the tone of its key when the whole cell text is a key of badges', async () => {
     const html = await render(dataTable.fixtures.default);
     expect(html).toContain(
-      '<td><span class="ui-badge" data-tone="pass"><span aria-hidden="true"></span>Pass</span></td>',
+      '<td><span class="ui-badge" data-tone="pass"><span aria-hidden="true"></span><span>Pass</span></span></td>',
     );
     expect(html).toContain('data-tone="fail"');
     expect(html).toContain('<td>late</td>');

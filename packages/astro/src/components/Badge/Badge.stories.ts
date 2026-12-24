@@ -28,7 +28,7 @@ const shape = async ({ canvasElement }: Play) => {
 const marked = (token: string) => async (play: Play) => {
   await shape(play);
   await expect(getComputedStyle(box(play.canvasElement)).color).toBe(tokenRgb('--ui-color-text'));
-  const mark = firstOf<HTMLSpanElement>(play.canvasElement, '.ui-badge > span');
+  const mark = firstOf<HTMLSpanElement>(play.canvasElement, '.ui-badge > [aria-hidden]');
   const style = getComputedStyle(mark);
   await expect(mark.getAttribute('aria-hidden')).toBe('true');
   await expect(style.width).toBe('5px');
@@ -40,7 +40,7 @@ const marked = (token: string) => async (play: Play) => {
 const unmarked = async (play: Play) => {
   await shape(play);
   await expect(getComputedStyle(box(play.canvasElement)).color).toBe(tokenRgb('--ui-color-muted'));
-  await expect(play.canvasElement.querySelector('.ui-badge > span')).toBeNull();
+  await expect(play.canvasElement.querySelector('.ui-badge > [aria-hidden]')).toBeNull();
 };
 
 export default {

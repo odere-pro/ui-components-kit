@@ -22,6 +22,15 @@ export const browserFaults = [
     replace: '    max-block-size: none;',
   },
   {
+    id: 'badge-word',
+    layer: 'story',
+    on: 'components/Badge/',
+    fault: 'A Badge in a narrow table breaks inside a word',
+    file: style('badge'),
+    find: '    overflow-wrap: break-word;',
+    replace: '    overflow-wrap: anywhere;',
+  },
+  {
     id: 'skip-target',
     layer: 'story',
     on: 'components/Frame/',

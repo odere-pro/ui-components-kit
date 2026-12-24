@@ -88,7 +88,7 @@ export const rows = {
     [`${band}:not(summary *)`, 'color', 'CanvasText'],
     [`[data-sample]${band}`, '-webkit-text-fill-color', 'CanvasText'],
     [currentLink, 'border-image-source', 'linear-gradient(LinkText 0px, LinkText 0px)', 'focus'],
-    ['.ui-badge > span', 'background-color', 'CanvasText'],
+    ['.ui-badge > span[aria-hidden="true"]', 'background-color', 'CanvasText'],
     ['.ui-bar-chart [data-part="bar"]:not([data-marked])', 'fill', 'CanvasText'],
     ['.ui-bar-chart [data-part="bar"][data-marked]', 'fill', 'Highlight'],
     ['.ui-bar-chart [data-part="plot"]', 'border-bottom-color', 'CanvasText'],
