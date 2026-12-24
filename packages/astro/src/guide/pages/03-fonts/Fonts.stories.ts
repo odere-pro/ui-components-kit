@@ -40,7 +40,7 @@ export const TheButtonCopiesThe4LinesOfARole = {
       copied.push(text);
       return Promise.resolve();
     };
-    bindKit(canvasElement, { writer: { writeText } });
+    bindKit(canvasElement, { writer: { writeText }, resetMs: 60_000 });
     await userEvent.click(
       within(canvasElement).getByRole('button', { name: 'Copy the 4 lines of Large number' }),
     );

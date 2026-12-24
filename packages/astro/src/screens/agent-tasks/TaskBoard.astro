@@ -1,0 +1,63 @@
+---
+import { stateLabels } from '@odere-pro/core';
+import Button from '../../components/Button/Button.astro';
+import ButtonGroup from '../../components/ButtonGroup/ButtonGroup.astro';
+import EmptyState from '../../components/EmptyState/EmptyState.astro';
+import Section from '../../components/Section/Section.astro';
+import StatTiles from '../../components/StatTiles/StatTiles.astro';
+import TaskCard from '../../components/TaskCard/TaskCard.astro';
+import { tasks } from './data.ts';
+import { countIn, figuresOf, filterStates, inFiles, phases, sizeOf, stateOf } from './tasks.ts';
+
+const placed = tasks.map((task) => ({ task, phase: task.phases[0] }));
+const states = placed.map(({ phase }) => stateOf(phase));
+const texts = {
+  age: 'Age',
+  branch: 'Branch',
+  diffSize: 'Diff size',
+  added: 'Added',
+  removed: 'Removed',
+};
+---
+
+<div class="store-app" data-board>
+  <StatTiles tiles={figuresOf(placed)} />
+  <Section id="tasks" title="Tasks">
+    <div class="agent-tasks">
+      <div class="agent-tasks-filter" data-filter data-count="{shown} of {total} tasks">
+        <ButtonGroup label="Show the tasks with the state">
+          {filterStates.map((state) => (
+            <Button
+              label={`${state === '' ? 'All' : stateLabels[state]} ${String(countIn(states, state))}`}
+              variant="chip"
+              pressed={state === ''}
+              data-value={state}
+            />
+          ))}
+        </ButtonGroup>
+        <p class="example-small" role="status"></p>
+      </div>
+      <ul class="agent-tasks-list" role="list">
+        {placed.map(({ task, phase }) => <li data-task={task.id} data-values={stateOf(phase)}>
+          <TaskCard
+            title={task.title}
+            state={stateOf(phase)}
+            stateLabel={stateLabels[stateOf(phase)]}
+            age={task.age}
+            branch={task.branch}
+            {...sizeOf(task.files)}
+            filesChanged={task.files.length}
+            openLabel={phases[phase].open}
+            texts={{ ...texts, filesChanged: inFiles(task.files.length) }}
+          />
+        </li>)}
+      </ul>
+      <EmptyState
+        title="No task has this state"
+        text="The other tasks are still here."
+        buttonLabel="Show all tasks"
+        hidden
+      />
+    </div>
+  </Section>
+</div>

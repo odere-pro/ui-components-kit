@@ -67,16 +67,24 @@ const overlaps = (a: DOMRect, b: DOMRect): boolean => {
   return width > 2 && height > Math.min(a.height, b.height) * 0.4;
 };
 
-const overlappingTexts = (texts: Text[]): Finding[] =>
-  texts.flatMap((first, index) =>
+const boundsOf = ({ words }: Text): DOMRect => {
+  const { left, right, top, bottom } = edgesOf(words);
+  return new DOMRect(left, top, right - left, bottom - top);
+};
+
+const shareALayer = (first: Element, second: Element): boolean =>
+  scrollBoxOf(first) === scrollBoxOf(second) && sticksOver(first) === sticksOver(second);
+
+const overlappingTexts = (texts: Text[]): Finding[] => {
+  const bounds = texts.map(boundsOf);
+  return texts.flatMap((first, index) =>
     texts
       .slice(index + 1)
       .filter(
-        (second) =>
-          scrollBoxOf(first.parent) === scrollBoxOf(second.parent) &&
-          sticksOver(first.parent) === sticksOver(second.parent) &&
-          overlaps(boundsOf(first), boundsOf(second)) &&
-          first.words.some((a) => second.words.some((b) => overlaps(a, b))),
+        (second, step) =>
+          overlaps(bounds[index] as DOMRect, bounds[index + 1 + step] as DOMRect) &&
+          first.words.some((a) => second.words.some((b) => overlaps(a, b))) &&
+          shareALayer(first.parent, second.parent),
       )
       .map((second) => ({
         fault: 'texts are over each other',
@@ -84,10 +92,6 @@ const overlappingTexts = (texts: Text[]): Finding[] =>
         detail: `${first.label} and ${second.label}`,
       })),
   );
-
-const boundsOf = ({ words }: Text): DOMRect => {
-  const { left, right, top, bottom } = edgesOf(words);
-  return new DOMRect(left, top, right - left, bottom - top);
 };
 
 const pageScroll = (): Finding[] => {

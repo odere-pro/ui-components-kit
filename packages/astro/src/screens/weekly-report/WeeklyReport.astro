@@ -1,0 +1,193 @@
+---
+import '../../compositions/shared/example.css';
+import './weekly-report.css';
+import { checkmark16, document16, link16 } from '@odere-pro/icons';
+import { markdown } from '@odere-pro/core';
+import AppNav from '../../components/AppNav/AppNav.astro';
+import BulletChart from '../../components/BulletChart/BulletChart.astro';
+import Button from '../../components/Button/Button.astro';
+import Callout from '../../components/Callout/Callout.astro';
+import CopyButton from '../../components/CopyButton/CopyButton.astro';
+import DocLayout from '../../components/DocLayout/DocLayout.astro';
+import Figure from '../../components/Figure/Figure.astro';
+import Kicker from '../../components/Kicker/Kicker.astro';
+import LineChart from '../../components/LineChart/LineChart.astro';
+import Link from '../../components/Link/Link.astro';
+import List from '../../components/List/List.astro';
+import Markdown from '../../components/Markdown/Markdown.astro';
+import Part from '../../components/Part/Part.astro';
+import Popover from '../../components/Popover/Popover.astro';
+import ProvenanceBadge from '../../components/ProvenanceBadge/ProvenanceBadge.astro';
+import Quote from '../../components/Quote/Quote.astro';
+import Section from '../../components/Section/Section.astro';
+import StatTiles from '../../components/StatTiles/StatTiles.astro';
+import Table from '../../components/Table/Table.astro';
+import Toast from '../../components/Toast/Toast.astro';
+import Toc from '../../components/Toc/Toc.astro';
+import { orderHref, pagesFor } from '../shared/app.ts';
+import { kronor } from '../shared/orders.ts';
+import about from './about.md?raw';
+import cause from './cause.md?raw';
+import {
+  allStores,
+  chart,
+  late,
+  nextSteps,
+  sections,
+  storeRows,
+  target,
+  texts,
+  tiles,
+  titleOf,
+} from './data.ts';
+
+interface Props {
+  state?: 'approved' | 'draft';
+}
+
+const { state = 'approved' } = Astro.props;
+const approved = 'Approved by the head of stores, 2026-12-18';
+const words = markdown.fixtures.default.texts;
+---
+
+<div data-example="weekly-report" class="weekly-report">
+  <DocLayout
+    title="Weekly report"
+    kicker="Week 51, 2026"
+    leftLabel="Navigation"
+    rightLabel="Outline"
+    skipLabel="Skip to the report"
+  >
+    <AppNav
+      slot="left"
+      label="Pages"
+      appName="Store orders"
+      menuLabel="List of pages"
+      items={pagesFor('weekly-report')}
+    />
+    <div class="weekly-report-head">
+      <ProvenanceBadge label="Written by" agent="agent-2" />
+      <p class="example-small" data-approval={approved}>
+        {state === 'approved' ? approved : 'Not approved'}
+      </p>
+      <div class="example-actions">
+        <Button label="Print" value="print"><Fragment set:html={document16} /></Button>
+        <Popover label="Share">
+          <Fragment slot="icon" set:html={link16} />
+          <CopyButton
+            label="Copy the link"
+            done="Copied"
+            error="Select the link"
+            errorLabel="Error"
+          >
+            <pre><code>https://example.com/reports/2026-51</code></pre>
+          </CopyButton>
+        </Popover>
+      </div>
+    </div>
+    {state === 'draft' && <Callout
+      class="weekly-report-draft"
+      label="This report waits for you"
+      data-draft
+    >
+      <p>Read it, then approve it. The stores get it after that.</p>
+      <div class="example-actions">
+        <Button label="Approve the report" value="approve" seal>
+          <Fragment set:html={checkmark16} />
+        </Button>
+      </div>
+    </Callout>}
+    <Part id="report" number="1" kicker="" title={texts.title} lead={texts.lead} level={2}>
+      <Section id="numbers" title={titleOf('numbers')} level={3}>
+        <StatTiles tiles={tiles} />
+      </Section>
+      <Section id="days" title={titleOf('days')} level={3}>
+        <Figure caption={texts.days}><LineChart {...chart} /></Figure>
+      </Section>
+      <Section id="targets" title={titleOf('targets')} level={3}>
+        <Figure caption={texts.targets}><BulletChart {...target} /></Figure>
+      </Section>
+      <Section id="late" title={titleOf('late')} level={3}>
+        <Table caption="Late orders" captionHidden head={['Order']} rows={[]}>
+          <Fragment slot="rowsContent">
+            <thead>
+              <tr>
+                <th scope="col">Order</th>
+                <th scope="col">Store</th>
+                <th scope="col">Day</th>
+                <th scope="col" data-num>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {late.map(({ number, store, day, total }) => <tr>
+                <th scope="row"><Link href={orderHref(number)} label={number} /></th>
+                <td>{store}</td>
+                <td><time datetime={day}>{day}</time></td>
+                <td data-num>{kronor(total)}</td>
+              </tr>)}
+            </tbody>
+          </Fragment>
+        </Table>
+        <div class="weekly-report-text">
+          <ProvenanceBadge label="Written by" agent="agent-2" />
+          <Markdown class="weekly-report-agent" text={cause} texts={words} />
+        </div>
+        <div class="weekly-report-text">
+          <p>The manager of the store in Lund says:</p>
+          <Quote
+            text="The blanket is here, and the buyer asks for it each day. We only need a box to send it in."
+          />
+        </div>
+      </Section>
+      <Section id="stores" title={titleOf('stores')} level={3}>
+        <Table caption="Orders and sales of all stores" captionHidden head={['Store']} rows={[]}>
+          <Fragment slot="rowsContent">
+            <thead>
+              <tr>
+                <th scope="col">Store</th>
+                <th scope="col" data-num>Orders</th>
+                <th scope="col" data-num>Late</th>
+                <th scope="col" data-num>Sales</th>
+              </tr>
+            </thead>
+            <tbody>
+              {storeRows.map((row) => <tr>
+                <th scope="row">{row.label}</th>
+                <td data-num>{row.orders}</td>
+                <td data-num>{row.late}</td>
+                <td data-num>{row.sales}</td>
+              </tr>)}
+              <tr>
+                <th scope="row"><strong>{allStores.label}</strong></th>
+                <td data-num><strong>{allStores.orders}</strong></td>
+                <td data-num><strong>{allStores.late}</strong></td>
+                <td data-num><strong>{allStores.sales}</strong></td>
+              </tr>
+            </tbody>
+          </Fragment>
+        </Table>
+      </Section>
+      <Section id="next" title={titleOf('next')} level={3}>
+        <div class="weekly-report-text">
+          <ProvenanceBadge label="Written by" agent="agent-2" />
+          <List class="weekly-report-agent" numbered items={nextSteps} />
+        </div>
+      </Section>
+      <Section id="about" title={titleOf('about')} level={3}>
+        <Markdown text={about} texts={words} />
+      </Section>
+    </Part>
+    <div slot="right" class="weekly-report-outline">
+      <Kicker text="On this page" />
+      <Toc part="1" label="On this page" items={[...sections]} />
+    </div>
+  </DocLayout>
+  <Toast closeLabel="Close" />
+</div>
+
+<script>
+  import { bindOnPages } from '../../page-binds.ts';
+  import { weeklyReport } from './weekly-report.ts';
+
+  bindOnPages(() => weeklyReport(() => window.print())(document));
+</script>

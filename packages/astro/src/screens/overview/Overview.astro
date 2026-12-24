@@ -1,0 +1,116 @@
+---
+import './overview.css';
+import { bot16 } from '@odere-pro/icons';
+import BulletChart from '../../components/BulletChart/BulletChart.astro';
+import Button from '../../components/Button/Button.astro';
+import Card from '../../components/Card/Card.astro';
+import EmptyState from '../../components/EmptyState/EmptyState.astro';
+import ErrorNote from '../../components/ErrorNote/ErrorNote.astro';
+import Kicker from '../../components/Kicker/Kicker.astro';
+import LineChart from '../../components/LineChart/LineChart.astro';
+import Link from '../../components/Link/Link.astro';
+import ProvenanceBadge from '../../components/ProvenanceBadge/ProvenanceBadge.astro';
+import Section from '../../components/Section/Section.astro';
+import Select from '../../components/Select/Select.astro';
+import StatTiles from '../../components/StatTiles/StatTiles.astro';
+import Table from '../../components/Table/Table.astro';
+import Toast from '../../components/Toast/Toast.astro';
+import StoreApp from '../shared/StoreApp.astro';
+import { orderHref } from '../shared/app.ts';
+import { kronor } from '../shared/orders.ts';
+import { late, periods, views } from './data.ts';
+
+interface Props {
+  state?: 'ready' | 'first-day' | 'no-answer';
+}
+
+const { state = 'ready' } = Astro.props;
+const leads = {
+  ready: `${String(late.length)} orders are late. An agent found the reason.`,
+  'first-day': 'The app is ready for the first order.',
+  'no-answer': 'The numbers of this week did not come.',
+};
+---
+
+<StoreApp name="overview" current="overview" title="Overview" lead={leads[state]}>
+  {state === 'first-day' && (
+    <EmptyState
+      title="No orders yet"
+      text="The numbers, the charts and the late orders show here after the first order."
+      buttonLabel="Plan a delivery"
+      level={2}
+    />
+  )}
+  {state === 'no-answer' && (
+    <ErrorNote
+      errorLabel="Error."
+      message="The order service did not answer."
+      detail="The orders are safe. Only this page cannot read them now."
+      buttonLabel="Try again"
+      data-error
+    />
+  )}
+  <div class="store-app" data-numbers hidden={state !== 'ready'}>
+    <div class="overview-period">
+      <Select name="period" label="Period" value="week" options={periods} />
+    </div>
+    {views.map(({ period, tiles, chart, target }, index) => <div
+      class="store-app"
+      data-period={period}
+      hidden={index > 0}
+    >
+      <StatTiles tiles={tiles} />
+      <div class="store-app-pair">
+        <LineChart {...chart} />
+        <div class="store-app-block">
+          <Kicker text={target.title} aria-hidden="true" /><BulletChart {...target} />
+        </div>
+      </div>
+    </div>)}
+    <Section id="late" title="Late orders">
+      <div class="overview-late">
+        <Table caption="Late orders" captionHidden head={['Order']} rows={[]}>
+          <Fragment slot="rowsContent">
+            <thead>
+              <tr>
+                <th scope="col">Order</th>
+                <th scope="col">Store</th>
+                <th scope="col" data-wide>Day</th>
+                <th scope="col" data-num>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {late.map(({ number, store, day, total }) => <tr>
+                <th scope="row"><Link href={orderHref(number)} label={number} /></th>
+                <td>{store}</td>
+                <td data-wide><time datetime={day}>{day}</time></td>
+                <td data-num>{kronor(total)}</td>
+              </tr>)}
+            </tbody>
+          </Fragment>
+        </Table>
+        <Card
+          title="The 3 late orders wait for the same box"
+          text="Box M is out of stock in Lund, Uppsala and Umeå. Malmö has 40. The agent can move 12 of them today."
+        >
+          <ProvenanceBadge label="Written by" agent="agent-2" />
+          <Fragment slot="actions">
+            <Button label="Move 12 boxes" value="move" seal>
+              <Fragment set:html={bot16} />
+            </Button>
+            <Button label="Not now" value="later" />
+          </Fragment>
+        </Card>
+      </div>
+    </Section>
+  </div>
+  <Toast slot="overlays" closeLabel="Close" />
+</StoreApp>
+
+<script>
+  import { bindOnPages } from '../../page-binds.ts';
+  import { answerAfter } from '../../compositions/shared/server.ts';
+  import { overview } from './overview.ts';
+
+  bindOnPages(() => overview(answerAfter(1))(document));
+</script>
