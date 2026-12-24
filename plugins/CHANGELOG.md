@@ -10,6 +10,11 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### astro-kit 0.3.1: a gap that is still true
+
+- `astro-compose` gives a sort of the rows as the example of a gap. The facts now tell how to filter a table with a button in each row.
+- The facts of the test fixture name `formMessages.setMessage` for each form part.
+
 ### astro-kit 0.3.0: it knows the new form parts and overlays
 
 - `AK-01` finds a plain `textarea`, `blockquote` and `hr`, and an input of type `file`, `range` or `radio`.
