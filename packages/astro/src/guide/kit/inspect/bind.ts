@@ -24,7 +24,7 @@ export const bindInspect = (root: HTMLElement): (() => void) => {
   let look: Look | undefined;
   let frame = 0;
   let tallest = 0;
-  let width = 0;
+  let width = root.offsetWidth;
 
   const render = (): void => {
     const [first] = pieces;
