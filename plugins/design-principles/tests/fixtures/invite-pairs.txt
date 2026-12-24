@@ -1,4 +1,0 @@
-body text | #202020 | #ffffff
-note | #949494 | #ffffff
-button text | #ffffff | #1f5fbf
-field edge | #c8c8c8 | #ffffff | 3

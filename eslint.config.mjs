@@ -22,8 +22,6 @@ export default [
       'tmp/**',
       '.claude/**',
       'out/**',
-      'plugins/**',
-      '.venv/**',
     ],
   },
   js.configs.recommended,

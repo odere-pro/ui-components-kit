@@ -12,6 +12,3 @@ specs
 .claude
 .githooks
 out
-plugins
-.claude-plugin
-.venv

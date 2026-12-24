@@ -92,8 +92,6 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/faults.test.mjs` | Test of the fault check. It fails when the text of a fault is not in its file exactly 1 time, so a change of that line also changes the fault |
 | `scripts/fixture-check.mjs` | Packs each package, installs the tarballs in a temp copy of `fixtures/astro-app`, checks each entry and each named import, checks the types with `astro check`, builds the app and runs its browser tests in each browser of `FIXTURE_BROWSERS` (`chromium`, `webkit` or both, default `chromium`). `--if-changed` skips it when no package changed since `TURBO_SCM_BASE` (default `origin/main`). `--verify <app>` runs only the export check |
 | `scripts/fixture-check.test.mjs` | Test of the fixture check: a missing export fails it |
-| `scripts/plugins-changed.mjs` | Runs `make plugin all` only when a plugin, the marketplace list or a Python tool file changed since `TURBO_SCM_BASE`. When git does not know the base, it runs the check |
-| `scripts/plugins-changed.test.mjs` | Test of the plugin trigger: which paths count, and that the exit code is kept |
 | `scripts/release-dry-run.mjs` | The steps of the release (`STEPS`). With no option it runs the dry run in a temp copy. `--report` prints the versions, the changelog and the package contents. `--notes <tag>` prints the changelog entry of a tag. `--tags` prints the tag of each current version that git has |
 | `scripts/release-check.mjs` | Checks that the `repository` field of each package names this repo and its folder. `--environment <name>` asks GitHub, through `gh`, if the environment has a required reviewer |
 | `scripts/release-check.test.mjs` | Test of the release check, with temp folders and a fake `gh` |

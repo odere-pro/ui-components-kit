@@ -1,4 +1,4 @@
-GROUPS := dev test redline docs design spec token skill pkg plugin
+GROUPS := dev test redline docs design spec token skill pkg
 RESERVED := help check check-all
 
 TITLE_dev := Set up the workspace
@@ -37,24 +37,12 @@ TITLE_pkg := Check the packages before a release
 CMDS_pkg := pack size fixture fixture-changed fixture-webkit dry-run
 DEFAULT_pkg := pack
 
-TITLE_plugin := Check the Claude Code plugins
-CMDS_plugin := all changed setup fmt lint lints sources type test coverage skills standard new pii secrets validate evals facts tag
-DEFAULT_plugin := all
-
 ABOUT_BASE := the git ref to compare with, from TURBO_SCM_BASE in CI (empty: the script finds the base)
 ABOUT_TASKS := the turbo tasks to run on the affected packages
 ABOUT_SHARD := the part of the test files to run, such as 1/4 (empty: each file)
 ABOUT_FAULTS := the faults to run, by id or by layer, with commas (empty: each fault that needs no Docker)
 ABOUT_EVAL_RUNS := the runs of each eval case
 ABOUT_EVAL_ARGS := more options for claude plugin eval
-ABOUT_DEVKIT := the folder of a clone of odere-pro/agentic-dev-kit, which holds the lints
-ABOUT_SPEC := the file that describes a new skill
-ABOUT_PLUGIN := the plugin to run the evals of, such as astro-kit
-ABOUT_TAG := the eval cases to run: trigger or behaviour
-ABOUT_RUNS := the runs of each eval case of a plugin
-ABOUT_CASE := a glob for the names of the eval cases (empty: each case)
-ABOUT_SCAFFOLD := 1 runs the scaffold of each case and allows Bash, Edit and Write
-ABOUT_MAX_USD := the run stops at this cost
 ABOUT_SIZE_BUDGET_BYTES := the size budget of each package, in bytes
 
 help_line = grep -hE "^$(1)\.$(2):[^=]*\#\# " $(MAKEFILE_LIST) | sed 's/^[^\#]*\#\# //'

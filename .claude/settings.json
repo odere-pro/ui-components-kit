@@ -6,10 +6,10 @@
         "repo": "odere-pro/agentic-dev-kit"
       }
     },
-    "ui-components-kit": {
+    "ui-components-marketplace": {
       "source": {
         "source": "github",
-        "repo": "odere-pro/ui-components-kit"
+        "repo": "odere-pro/ui-components-marketplace"
       }
     }
   },
@@ -20,7 +20,9 @@
     "gateway-guard@agentic-dev-kit": true,
     "eval-kit@agentic-dev-kit": true,
     "team-build@agentic-dev-kit": true,
-    "storybook-kit@ui-components-kit": true
+    "astro-kit@ui-components-marketplace": true,
+    "design-principles@ui-components-marketplace": true,
+    "storybook-kit@ui-components-marketplace": true
   },
   "hooks": {
     "SessionStart": [
