@@ -134,6 +134,17 @@ describe('the sidebar shows which part is a component and which is a composition
     expect(problemWith(file, 'Components/Actions/Confirm a delete')).toMatch(/no component/);
   });
 
+  it('permits a whole screen in Examples only', () => {
+    const file = 'screens/overview/Overview.stories.ts';
+    expect(problemWith(file, 'Examples/Overview')).toBeUndefined();
+    expect(problemWith(file, 'Compositions/Data/Overview')).toMatch(
+      /whole screen.*'Examples\/<Name>'/,
+    );
+    expect(problemWith('compositions/row-menu/RowMenu.stories.ts', 'Examples/Row menu')).toMatch(
+      /not in the group/,
+    );
+  });
+
   it('refuses a story file with no title', () => {
     const file = 'components/Badge/Badge.stories.ts';
     expect(groupProblem(file, { ...sources, [file]: '' }, layoutNames)).toMatch(/found no title/);

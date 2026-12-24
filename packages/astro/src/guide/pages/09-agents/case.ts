@@ -1,7 +1,7 @@
 import { compose, errorRetry, previewDecisions, summary } from '@odere-pro/core';
 import { messages, workingTexts } from './case-data.ts';
 import { caseSteps, hints } from './case-steps.ts';
-import { bindLogToggle } from './log-toggle.ts';
+import { bindLogToggle } from '../../../compositions/shared/log-toggle.ts';
 
 const PLAY_MS = 6000;
 const LAST = caseSteps.length;

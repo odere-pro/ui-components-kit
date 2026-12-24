@@ -1,6 +1,6 @@
 import { reviewFlow, taskReview } from '@odere-pro/core';
 import { bindAuraExample } from './aura.ts';
-import { bindLogToggle } from './log-toggle.ts';
+import { bindLogToggle } from '../../../compositions/shared/log-toggle.ts';
 
 const bindReview = (root: HTMLElement): (() => void) => {
   const panel = root.querySelector<HTMLElement>('[data-review-panel]');
