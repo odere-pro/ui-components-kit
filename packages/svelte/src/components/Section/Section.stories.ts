@@ -1,0 +1,76 @@
+import { section } from '@odere-pro/core';
+import { expect } from 'storybook/test';
+import Section from './Section.svelte';
+import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import StoryText from '../../test/StoryText.svelte';
+
+type Play = { canvasElement: HTMLElement };
+
+const fixtures = section.fixtures;
+const slots = { default: { component: StoryText, props: { paragraphs } } };
+
+const body = async ({ canvasElement }: Play, title: 'h2' | 'h3') => {
+  const root = firstOf<HTMLElement>(canvasElement, 'section.ui-section');
+  const heading = firstOf<HTMLElement>(root, title);
+  const first = firstOf<HTMLElement>(root, 'p');
+  const style = getComputedStyle(heading);
+  await expect(style.color).toBe(tokenRgb('--ui-color-text'));
+  await expect(style.fontFamily).toMatch(/^Geist\b/);
+  await expect(style.fontWeight).toBe('500');
+  await expect(gapBetween(heading, first)).toBe(21);
+  await expect(getComputedStyle(first).maxWidth).toBe('672px');
+  await expect(first.getBoundingClientRect().width).toBeLessThanOrEqual(672);
+  await expect(getComputedStyle(root).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  await expect(getComputedStyle(root).borderTopStyle).toBe('none');
+  return style;
+};
+
+export default {
+  title: 'Layouts/Section',
+  id: 'layouts-section',
+  component: Section,
+};
+
+export const Default = {
+  args: { ...fixtures.default, slots },
+  play: async (play: Play) => {
+    const style = await body(play, 'h2');
+    await expect(style.fontSize).toBe('42px');
+    await expect(style.lineHeight).toBe('48px');
+  },
+};
+
+export const Long = {
+  args: { ...fixtures.long, slots },
+  play: async (play: Play) => {
+    await body(play, 'h2');
+    await reflowsAt(play.canvasElement, 320);
+    const heading = firstOf<HTMLElement>(play.canvasElement, 'h2');
+    await expect(heading.getBoundingClientRect().height).toBeGreaterThan(48);
+  },
+};
+
+export const InDocLayout = {
+  args: { ...fixtures.inDocLayout, slots },
+  play: async (play: Play) => {
+    const style = await body(play, 'h3');
+    await expect(style.fontSize).toBe('26px');
+    await expect(style.lineHeight).toBe('30px');
+  },
+};
+
+const onSurface = (fixture: object, title: 'h2' | 'h3') => ({
+  args: { ...fixture, slots },
+  play: async (play: Play) => {
+    play.canvasElement.style.background = 'var(--ui-color-surface)';
+    await expect(getComputedStyle(play.canvasElement).backgroundColor).toBe(
+      tokenRgb('--ui-color-surface'),
+    );
+    await body(play, title);
+  },
+});
+
+export const DefaultOnSurface = onSurface(fixtures.default, 'h2');
+export const LongOnSurface = onSurface(fixtures.long ?? fixtures.default, 'h2');
+export const InDocLayoutOnSurface = onSurface(fixtures.inDocLayout ?? fixtures.default, 'h3');

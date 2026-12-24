@@ -1,0 +1,135 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { ComponentEvents } from './events.ts';
+import { openTestPage, type TestPage } from './test/browser-page.ts';
+import type * as eventsPage from './test/events-page.ts';
+
+declare global {
+  interface Window {
+    testPage: typeof eventsPage;
+  }
+}
+
+type Step = string | readonly [field: string, text: string];
+type Case<Detail> = { steps: readonly Step[]; detail: Detail };
+type Cases = {
+  [Name in keyof ComponentEvents]: {
+    [Event in keyof ComponentEvents[Name]]: Case<ComponentEvents[Name][Event]>;
+  };
+};
+
+const button = (value: string): string => `button[data-value="${value}"]`;
+const press = (value: string): Case<null> => ({ steps: [button(value)], detail: null });
+const trigger = '[data-ui-search-dialog] > button';
+
+const cases: Cases = {
+  ChangePreview: { apply: press('apply'), discard: press('discard') },
+  Composer: {
+    send: {
+      steps: [['textarea', 'Count the orders'], button('send')],
+      detail: { text: 'Count the orders' },
+    },
+    stop: press('stop'),
+    attach: press('attach'),
+  },
+  Dialog: { confirm: press('confirm'), dismiss: press('dismiss') },
+  EmptyState: { start: press('start') },
+  ErrorNote: { retry: press('retry') },
+  InlineDiff: {
+    accept: { steps: [button('accept')], detail: { id: 'h1' } },
+    reject: { steps: [button('reject')], detail: { id: 'h1' } },
+    acceptAll: press('acceptAll'),
+    undo: { steps: [button('accept'), button('undo')], detail: { id: 'h1' } },
+  },
+  Menu: {
+    choose: {
+      steps: ['button[aria-haspopup="menu"]', '[role="menuitem"]'],
+      detail: { value: 'copy' },
+    },
+  },
+  ReviewPanel: {
+    showFile: {
+      steps: [button('src/report.test.ts')],
+      detail: { file: 'src/report.test.ts' },
+    },
+    commit: press('commit'),
+  },
+  SearchDialog: {
+    searchText: {
+      steps: [trigger, ['input', 'order']],
+      detail: { text: 'order', filter: '' },
+    },
+    choose: {
+      steps: [trigger, '[role="option"][data-value="new-order"]'],
+      detail: { value: 'new-order' },
+    },
+  },
+  TaskCard: { review: press('review') },
+  Toast: { action: press('action'), dismiss: press('dismiss') },
+  WorkSummary: { summaryToggle: { steps: ['button'], detail: { open: true } } },
+};
+
+const all = Object.entries(cases).flatMap(([name, events]) =>
+  Object.entries(events as Record<string, Case<unknown>>).map(
+    ([event, { steps, detail }]) => [name as keyof ComponentEvents, event, steps, detail] as const,
+  ),
+);
+
+describe('a listener in a prop of a component', () => {
+  let page: TestPage['page'];
+  let faults: string[];
+  let close: TestPage['close'];
+
+  beforeAll(async () => {
+    ({ page, faults, close } = await openTestPage('./events-page.ts'));
+  }, 90_000);
+
+  afterAll(() => close());
+
+  const heardAfter = async (
+    [name, event, steps]: (typeof all)[number],
+    listeners: readonly [string | undefined, string | undefined],
+  ) => {
+    await page.evaluate(([part, sent, by]) => window.testPage.show(part, sent, by), [
+      name,
+      event,
+      listeners,
+    ] as const);
+    for (const step of steps) {
+      if (typeof step === 'string') await page.locator(step).first().click();
+      else await page.locator(step[0]).first().fill(step[1]);
+    }
+    return page.evaluate(() => window.testPage.heardEvents());
+  };
+
+  it.each(all)(
+    'on %s hears %s 1 time, from the value that the prop has then',
+    async (...given) => {
+      const [, , , detail] = given;
+      const once = [{ by: 'second', detail }];
+      expect(await heardAfter(given, ['first', 'second'])).toEqual(once);
+      expect(await heardAfter(given, [undefined, 'second'])).toEqual(once);
+      expect(await heardAfter(given, ['first', undefined])).toEqual([]);
+      expect(faults).toEqual([]);
+    },
+    20_000,
+  );
+
+  it.each([true, false])(
+    'a button that comes after the Dialog opens it, also when it comes while open is %s',
+    async (open) => {
+      await heardAfter(['Dialog', 'confirm', [], null], [undefined, undefined]);
+      await page.evaluate((isOpen) => window.testPage.showLateOpener(isOpen), open);
+      if (open) await page.locator('dialog [data-value="dismiss"]').click();
+      const late = page.getByRole('button', { name: 'Late' });
+      await late.click();
+      expect(await page.locator('dialog').evaluate((root: HTMLDialogElement) => root.open)).toBe(
+        true,
+      );
+      await page.locator('dialog [data-value="dismiss"]').click();
+      expect(await late.evaluate((button) => button === document.activeElement)).toBe(true);
+      await late.evaluate((button) => button.remove());
+      expect(faults).toEqual([]);
+    },
+    20_000,
+  );
+});

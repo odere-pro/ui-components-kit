@@ -1,0 +1,121 @@
+import type { Component } from 'svelte';
+import { describe, expect, it } from 'vitest';
+import { renderHtml } from '../test/render-html.ts';
+import { agentParts, components, layouts, type Contract, type Field } from '@odere-pro/core';
+import { withPlaces } from '../test/made-ids.ts';
+import {
+  casesOf,
+  requiredPlaces,
+  valueAt,
+  withoutValue,
+  withValue,
+  type Case,
+  type Props,
+} from '../test/optional-props.ts';
+
+type SveltePart = Component<Record<string, unknown>>;
+
+const contracts: readonly Contract[] = [...components, ...layouts, ...agentParts];
+const files = import.meta.glob<{ default: SveltePart }>('./*/*.svelte', { eager: true });
+
+const REFUSED: Readonly<Record<string, string>> = {
+  'Figure.src': 'a picture from src needs alt text',
+  'Field.min': 'the type "text" has no min',
+  'Field.max': 'the type "text" has no max',
+  'Field.step': 'the type "text" has no step',
+  'List.items.0.checked': 'a task needs a word for its state',
+};
+
+const SAMPLES: Props = { 'ReviewPanel.currentFile': 'src/report.test.ts' };
+
+const emptyValues = [undefined, null, '', ' ', Number.NaN, [], {}];
+const emptyFor = (field: Field) =>
+  meaningOf(field) !== undefined ? [undefined, null] : emptyValues;
+
+const meaningOf = (field: Field) =>
+  field.type === 'string' || field.type === 'list' ? field.emptyMeans : undefined;
+
+const emptyRequired = (field: Field): unknown[] => {
+  if (field.type === 'list') return [[]];
+  if (field.type === 'number') return [Number.NaN];
+  if (field.type === 'shape' || field.type === 'map') return [{}];
+  if (field.type === 'boolean') return [];
+  return meaningOf(field) === undefined ? ['', ' '] : [''];
+};
+
+const render = async (contract: Contract, props: unknown): Promise<string> => {
+  const file = files[`./${contract.name}/${contract.name}.svelte`];
+  if (file === undefined) throw new Error(`${contract.name}: no component`);
+  try {
+    return withPlaces(await renderHtml(file.default, { props: { ...(props as Props) } }));
+  } catch (error) {
+    return String(error);
+  }
+};
+
+const cases = contracts.flatMap((contract) =>
+  casesOf(contract, SAMPLES).map((one) => [one.name, contract, one] as const),
+);
+
+const fullOf = (contract: Contract, { path }: Case): Props[] =>
+  (Object.values(contract.fixtures) as Props[])
+    .filter((fixture) => valueAt(fixture, path) !== undefined)
+    .slice(0, 1)
+    .map((fixture) => withoutValue(fixture, path));
+
+describe('an optional prop never breaks a part', () => {
+  it.each(cases)('%s: an empty value gives the markup of no value', async (_, contract, one) => {
+    for (const props of [one.bare, ...fullOf(contract, one)]) {
+      const without = await render(contract, props);
+      for (const empty of emptyFor(one.field))
+        expect(await render(contract, withValue(props, one.path, empty)), String(empty)).toBe(
+          without,
+        );
+    }
+  });
+
+  it.each(cases)('%s: the prop alone draws the part', async (name, contract, one) => {
+    const html = await render(contract, one.alone);
+    const refused = REFUSED[name];
+    if (refused !== undefined) return expect(html).toContain(refused);
+    expect(html).not.toMatch(/^\w*Error/);
+    expect(html).not.toMatch(/\b(undefined|null|NaN)\b/);
+    expect(await render(contract, one.bare)).not.toMatch(/^\w*Error/);
+  });
+});
+
+describe('a required prop with no value stops the build', () => {
+  const required = contracts.flatMap((contract) =>
+    requiredPlaces(contract.props)
+      .filter(({ path }) => valueAt(contract.fixtures.default, path) !== undefined)
+      .map(({ path, field }) => ({
+        name: `${contract.name}.${path.join('.')}`,
+        contract,
+        path,
+        field,
+      })),
+  );
+  const given = required.flatMap((one) =>
+    emptyRequired(one.field).map((empty) => ({ ...one, empty })),
+  );
+  const allowed = given.filter(({ field }) => meaningOf(field) !== undefined);
+  const refused = given.filter(({ field }) => meaningOf(field) === undefined);
+
+  it.each(required)('$name: no value', async ({ contract, path }) => {
+    const props = withValue(contract.fixtures.default, path, null);
+    expect(await render(contract, props)).toMatch(new RegExp(`^Error: ${contract.name}: `));
+  });
+
+  it.each(refused)('$name: the empty value $empty', async ({ contract, path, empty }) => {
+    const props = withValue(contract.fixtures.default, path, empty);
+    expect(await render(contract, props)).toMatch(new RegExp(`^Error: ${contract.name}: `));
+  });
+
+  it.each(allowed)('$name: an empty value draws the part', async ({ contract, path, empty }) => {
+    const alone = Object.entries(contract.fixtures.default).filter(
+      ([name]) => name === path[0] || contract.props[name]?.optional !== true,
+    );
+    const html = await render(contract, withValue(Object.fromEntries(alone), path, empty));
+    expect(html).not.toMatch(/^\w*Error/);
+  });
+});

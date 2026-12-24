@@ -1,0 +1,44 @@
+import type {
+  changePreviewEvents,
+  composerEvents,
+  dialogEvents,
+  emptyStateEvents,
+  errorNoteEvents,
+  inlineDiffEvents,
+  menuEvents,
+  reviewPanelEvents,
+  searchDialogEvents,
+  searchWindow,
+  summary,
+  taskCardEvents,
+  toastEvents,
+} from '@odere-pro/core';
+
+type Events<Names extends readonly string[], Details = unknown> = {
+  [Name in Names[number]]: Name extends keyof Details ? Details[Name] : null;
+};
+type Part = { id: string };
+type Choice = { value: string };
+
+export type ComponentEvents = {
+  ChangePreview: Events<typeof changePreviewEvents>;
+  Composer: Events<typeof composerEvents, { send: { text: string } }>;
+  Dialog: Events<typeof dialogEvents>;
+  EmptyState: Events<typeof emptyStateEvents>;
+  ErrorNote: Events<typeof errorNoteEvents>;
+  InlineDiff: Events<typeof inlineDiffEvents, { accept: Part; reject: Part; undo: Part }>;
+  Menu: Events<typeof menuEvents, { choose: Choice }>;
+  ReviewPanel: Events<typeof reviewPanelEvents, { showFile: { file: string } }>;
+  SearchDialog: Events<
+    typeof searchDialogEvents,
+    { searchText: searchWindow.SearchText; choose: Choice }
+  >;
+  TaskCard: Events<typeof taskCardEvents>;
+  Toast: Events<typeof toastEvents>;
+  WorkSummary: { summaryToggle: summary.SummaryToggle };
+};
+
+export type EventProps<Name extends keyof ComponentEvents> = {
+  [Event in keyof ComponentEvents[Name] & string as `on${Event}`]?:
+    ((event: CustomEvent<ComponentEvents[Name][Event]>) => void) | undefined;
+};

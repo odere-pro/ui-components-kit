@@ -1,0 +1,119 @@
+<script lang="ts">
+  import '@odere-pro/css/components/multi-select.css';
+  import './multi-select.css';
+  import {
+    formControlParts,
+    multiSelect,
+    multiSelectPanel,
+    multiSelectProblems,
+    multiSelectSummary,
+    partId,
+    type MultiSelectProps,
+  } from '@odere-pro/core';
+  import { givenProps } from '../../given-props.ts';
+  import { chevronDown16 } from '@odere-pro/icons';
+  import type { HTMLAttributes } from 'svelte/elements';
+  import { rootAttributes } from '../../root-attributes.ts';
+  import { checked } from '../../checked.ts';
+  import FormControl from '../../form/FormControl.svelte';
+  import { whileShown } from '../../while-shown.ts';
+  import Checkbox from '../Checkbox/Checkbox.svelte';
+
+  type Props = MultiSelectProps & Omit<HTMLAttributes<HTMLDivElement>, keyof MultiSelectProps>;
+
+  const uid = $props.id();
+  const props: Props = $props();
+  const {
+    label,
+    name,
+    options,
+    values = [],
+    noneLabel,
+    countLabel,
+    requiredMessage,
+    help,
+    message,
+    invalidLabel,
+    required,
+    disabled,
+    ...attributes
+  } = $derived(givenProps(multiSelect.props, checked('MultiSelect', props, multiSelectProblems)));
+  const parts = $derived(formControlParts('multi-select', { help, message, invalidLabel }, uid));
+  const summaryId = partId('multi-select', 'summary', uid);
+  const panelId = partId('multi-select', 'panel', uid);
+  const chosen = $derived(options.filter((option) => values.includes(option.value)));
+  const summary = $derived(
+    multiSelectSummary(
+      chosen.map((option) => option.label),
+      { noneLabel, countLabel },
+    ),
+  );
+  const demand = $derived(required === true ? (requiredMessage ?? '') : undefined);
+  const setup = $derived(JSON.stringify([options, noneLabel, countLabel, demand]));
+  const root = $derived(
+    rootAttributes(
+      {
+        class: 'ui-multi-select',
+        'data-part': 'root',
+        'data-ui-multi-select': '',
+        'data-ui-none': noneLabel,
+        'data-ui-count': countLabel,
+        'data-ui-required': demand,
+      },
+      attributes,
+    ),
+  );
+
+  const bind = (element: HTMLElement) => {
+    for (const box of element.querySelectorAll('input')) {
+      box.required = false;
+      box.setCustomValidity('');
+    }
+    return multiSelectPanel.bindMultiSelect(element);
+  };
+  const showValues = (control: HTMLElement) => {
+    const shown = control.querySelector('[data-part="summary"]');
+    if (shown && shown.textContent !== summary) shown.textContent = summary;
+    const first = control.parentElement?.querySelector('input');
+    const missing = chosen.length === 0 ? demand : undefined;
+    if (!first) return;
+    first.required = missing === '';
+    first.setCustomValidity(missing ?? '');
+  };
+</script>
+
+<FormControl {root} {label} {parts} behaviour={whileShown(bind, setup)}>
+  <button
+    type="button"
+    data-part="control"
+    id={parts.controlId}
+    popovertarget={panelId}
+    disabled={disabled === true}
+    data-invalid={parts.message === undefined ? undefined : ''}
+    aria-labelledby={`${parts.labelId} ${summaryId}`}
+    aria-describedby={parts.describedBy}
+    aria-controls={panelId}
+    {@attach showValues}
+  >
+    <span data-part="summary" id={summaryId}>{summary}</span>
+  </button><span data-part="chevron">{@html chevronDown16}</span>
+  <div
+    data-part="panel"
+    id={panelId}
+    role="group"
+    popover="auto"
+    tabindex="-1"
+    aria-labelledby={parts.labelId}
+    aria-describedby={parts.describedBy}
+  >
+    {#each options as option (option.value)}
+      <Checkbox
+        {name}
+        value={option.value}
+        label={option.label}
+        checked={values.includes(option.value)}
+        disabled={disabled === true}
+      />
+    {/each}
+  </div>
+</FormControl>

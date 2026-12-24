@@ -39,6 +39,7 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0025](0025-one-repo-for-the-library-and-the-plugins.md) | Keep the library and the plugins in one repo | Superseded by 0026 |
 | [0026](0026-the-plugins-have-their-own-repo.md) | Give the plugins their own repo, ui-components-marketplace | Accepted |
 | [0027](0027-run-the-measures-in-parts.md) | Run the measures in parts, in Vitest | Accepted |
+| [0028](0028-separate-libraries-equal-output.md) | Keep the libraries separate and compare what they draw | Accepted |
 
 ## Rules for a record
 

@@ -1,0 +1,28 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "typecheck": {
+      "dependsOn": ["^build", "build"]
+    },
+    "build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/docs/patterns/**",
+        "$TURBO_ROOT$/packages/core/advice/**",
+        "$TURBO_ROOT$/packages/tokens/names.md",
+        "$TURBO_ROOT$/packages/tokens/src/contrast.ts",
+        "$TURBO_ROOT$/specs/**"
+      ]
+    },
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/docs/patterns/**",
+        "$TURBO_ROOT$/packages/core/advice/**",
+        "$TURBO_ROOT$/packages/tokens/names.md",
+        "$TURBO_ROOT$/packages/tokens/src/contrast.ts",
+        "$TURBO_ROOT$/specs/**"
+      ]
+    }
+  }
+}

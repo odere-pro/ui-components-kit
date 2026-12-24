@@ -1,15 +1,18 @@
 import js from '@eslint/js';
 import astro from 'eslint-plugin-astro';
 import boundaries from 'eslint-plugin-boundaries';
+import svelte from 'eslint-plugin-svelte';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 
-const layers = ['tokens', 'css', 'core', 'markdown', 'testing', 'library'];
+const layers = ['tokens', 'css', 'core', 'markdown', 'testing', 'icons'];
+const libraries = ['astro', 'svelte', 'react'];
 
-const allowedFrom = (layer) => layers.slice(0, layers.indexOf(layer));
+const allowedFrom = (type) =>
+  libraries.includes(type) ? [...layers, type] : layers.slice(0, layers.indexOf(type) + 1);
 
 export default [
   {
@@ -27,9 +30,15 @@ export default [
   js.configs.recommended,
   ...tseslint.configs.recommended.map((config) => ({
     ...config,
-    files: ['**/*.{ts,tsx,mts,astro}'],
+    files: ['**/*.{ts,tsx,mts,astro,svelte}'],
   })),
   ...astro.configs.recommended,
+  ...svelte.configs.recommended,
+  {
+    files: ['**/*.svelte'],
+    languageOptions: { globals: globals.browser, parserOptions: { parser: tseslint.parser } },
+    rules: { 'svelte/no-at-html-tags': 'off', 'svelte/no-useless-mustaches': 'off' },
+  },
   {
     languageOptions: { globals: globals.node },
   },
@@ -38,7 +47,7 @@ export default [
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ['packages/**/*.{js,mjs,ts,tsx,astro}', 'test-kit/**/*.ts'],
+    files: ['packages/**/*.{js,mjs,ts,tsx,astro,svelte}', 'test-kit/**/*.ts'],
     plugins: { boundaries },
     settings: {
       'boundaries/root-path': root,
@@ -48,7 +57,8 @@ export default [
         { type: 'core', pattern: 'packages/core/**' },
         { type: 'markdown', pattern: 'packages/markdown/**' },
         { type: 'testing', pattern: 'test-kit/**' },
-        { type: 'library', pattern: 'packages/{astro,svelte,react,icons}/**' },
+        { type: 'icons', pattern: 'packages/icons/**' },
+        ...libraries.map((name) => ({ type: name, pattern: `packages/${name}/**` })),
       ],
     },
     rules: {
@@ -56,9 +66,9 @@ export default [
         'error',
         {
           default: 'disallow',
-          policies: layers.map((layer) => ({
+          policies: [...layers, ...libraries].map((layer) => ({
             from: { element: { type: layer } },
-            allow: { to: { element: { types: [layer, ...allowedFrom(layer)] } } },
+            allow: { to: { element: { types: allowedFrom(layer) } } },
           })),
         },
       ],

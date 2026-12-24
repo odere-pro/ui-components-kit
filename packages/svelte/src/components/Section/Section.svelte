@@ -1,0 +1,29 @@
+<script lang="ts">
+  import '@odere-pro/css/components/section.css';
+  import { section, sectionProblems, type SectionProps } from '@odere-pro/core';
+  import { givenProps } from '../../given-props.ts';
+  import type { Snippet } from 'svelte';
+  import type { HTMLAttributes } from 'svelte/elements';
+  import { rootAttributes } from '../../root-attributes.ts';
+  import { checked } from '../../checked.ts';
+
+  type Own = SectionProps & { children?: Snippet; titleContent?: Snippet };
+  type Props = Own & Omit<HTMLAttributes<HTMLElement>, keyof Own>;
+
+  const { children, titleContent, ...props }: Props = $props();
+  const {
+    id,
+    title,
+    level = 2,
+    ...attributes
+  } = $derived(givenProps(section.props, checked('Section', props, sectionProblems)));
+  const root = $derived(
+    rootAttributes({ class: 'ui-section', id, tabindex: -1, 'data-section': '' }, attributes),
+  );
+</script>
+
+<section {...root}>
+  <svelte:element this={level === 3 ? 'h3' : 'h2'}>
+    {#if titleContent}{@render titleContent()}{:else}{title}{/if}
+  </svelte:element>{@render children?.()}
+</section>

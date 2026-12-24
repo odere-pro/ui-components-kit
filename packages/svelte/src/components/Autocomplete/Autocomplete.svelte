@@ -1,0 +1,103 @@
+<script lang="ts">
+  import '@odere-pro/css/components/autocomplete.css';
+  import {
+    autocomplete as autocompleteContract,
+    autocompleteList,
+    autocompleteProblems,
+    formControlParts,
+    partId,
+    type AutocompleteProps,
+  } from '@odere-pro/core';
+  import { givenProps } from '../../given-props.ts';
+  import type { HTMLAttributes, HTMLInputAttributes } from 'svelte/elements';
+  import { rootAttributes } from '../../root-attributes.ts';
+  import { checked } from '../../checked.ts';
+  import FormControl from '../../form/FormControl.svelte';
+  import FormMessage from '../../form/FormMessage.svelte';
+  import { whileShown } from '../../while-shown.ts';
+
+  type Props = AutocompleteProps & Omit<HTMLAttributes<HTMLDivElement>, keyof AutocompleteProps>;
+
+  const isOnServer = typeof document === 'undefined';
+  const uid = $props.id();
+  const props: Props = $props();
+  const {
+    label,
+    name,
+    options,
+    value,
+    emptyLabel,
+    countLabel,
+    optionsOnly,
+    unknownMessage,
+    help,
+    message,
+    invalidLabel,
+    autocomplete,
+    required,
+    disabled,
+    ...attributes
+  } = $derived(
+    givenProps(autocompleteContract.props, checked('Autocomplete', props, autocompleteProblems)),
+  );
+  const parts = $derived(formControlParts('autocomplete', { help, message, invalidLabel }, uid));
+  const sourceId = partId('autocomplete', 'source', uid);
+  const listId = partId('autocomplete', 'list', uid);
+  const unknownText = $derived(optionsOnly === true ? (unknownMessage ?? emptyLabel) : undefined);
+  const root = $derived(
+    rootAttributes(
+      {
+        class: 'ui-autocomplete',
+        'data-part': 'root',
+        'data-ui-autocomplete': '',
+        'data-ui-count': countLabel,
+        'data-ui-unknown': unknownText,
+      },
+      attributes,
+    ),
+  );
+
+  const bind = (element: HTMLElement) => {
+    const input = element.querySelector('input');
+    if (autocomplete === undefined) input?.removeAttribute('autocomplete');
+    else input?.setAttribute('autocomplete', autocomplete);
+    return autocompleteList.bindAutocomplete(element);
+  };
+</script>
+
+<FormControl
+  {root}
+  {label}
+  {parts}
+  behaviour={whileShown(bind, [countLabel, unknownText, autocomplete])}
+>
+  <input
+    data-part="control"
+    id={parts.controlId}
+    type="text"
+    {name}
+    defaultValue={value ?? (isOnServer ? undefined : '')}
+    list={sourceId}
+    autocomplete={autocomplete as HTMLInputAttributes['autocomplete']}
+    required={required === true}
+    disabled={disabled === true}
+    aria-invalid={parts.message === undefined ? undefined : 'true'}
+    aria-describedby={parts.describedBy}
+  />
+  <datalist id={sourceId}>
+    {#each options as option (option)}<option value={option}></option>{/each}
+  </datalist>
+  <div data-part="panel" popover="manual">
+    <div data-part="list" id={listId} role="listbox" aria-labelledby={parts.labelId}></div>
+    <p data-part="empty" hidden>{emptyLabel}</p>
+  </div>
+  {#snippet messages()}
+    <div class="ui-visually-hidden" role="status"></div>
+    {#if unknownText !== undefined}<FormMessage
+        id={partId('autocomplete', 'unknown', uid)}
+        word={invalidLabel}
+        text={unknownText}
+        unknown
+      />{/if}
+  {/snippet}
+</FormControl>

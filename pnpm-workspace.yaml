@@ -1,6 +1,7 @@
 packages:
   - packages/*
   - test-kit
+  - e2e/*
 
 catalog:
   '@arethetypeswrong/cli': 0.18.6
@@ -14,6 +15,9 @@ catalog:
   '@storybook/addon-themes': 11.0.7
   '@storybook/addon-vitest': 11.0.7
   '@storybook/builder-vite': 11.0.7
+  '@storybook/svelte-vite': 11.0.7
+  '@sveltejs/package': 4.0.1
+  '@sveltejs/vite-plugin-svelte': 7.4.0
   '@tokens-studio/sd-transforms': 2.0.3
   '@types/node': 26.6.12
   '@vitest/browser': 5.1.2
@@ -23,9 +27,12 @@ catalog:
   eslint-plugin-astro: 3.2.3
   eslint-plugin-boundaries: 7.4.5
   eslint: 10.17.0
+  eslint-plugin-svelte: 3.24.1
   globals: 17.15.0
+  happy-dom: 21.0.4
   playwright: 1.66.1
   prettier-plugin-astro: 1.1.2
+  prettier-plugin-svelte: 4.2.0
   prettier: 3.10.3
   publint: 0.3.25
   size-limit: 14.3.0
@@ -33,6 +40,8 @@ catalog:
   style-dictionary: 5.8.1
   stylelint-config-standard: 41.1.0
   stylelint: 18.2.0
+  svelte-check: 4.8.2
+  svelte: 5.63.0
   turbo: 2.11.17
   typescript-eslint: 8.76.0
   typescript: 6.0.3

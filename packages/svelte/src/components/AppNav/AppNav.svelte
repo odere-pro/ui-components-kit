@@ -1,0 +1,65 @@
+<script lang="ts">
+  import '@odere-pro/css/components/app-nav.css';
+  import { appNav, appNavList, appNavProblems, partId, type AppNavProps } from '@odere-pro/core';
+  import { givenProps } from '../../given-props.ts';
+  import { navigation16 } from '@odere-pro/icons';
+  import type { Snippet } from 'svelte';
+  import type { HTMLAttributes } from 'svelte/elements';
+  import { rootAttributes } from '../../root-attributes.ts';
+  import { checked } from '../../checked.ts';
+  import { iconNamed, missingIcons } from '../../icon-named.ts';
+  import { whileShown } from '../../while-shown.ts';
+  import Button from '../Button/Button.svelte';
+
+  type Own = AppNavProps & { end?: Snippet };
+  type Props = Own & Omit<HTMLAttributes<HTMLElement>, keyof Own>;
+
+  const uid = $props.id();
+  const { end, ...props }: Props = $props();
+  const { label, appName, menuLabel, items, ...attributes } = $derived(
+    givenProps(
+      appNav.props,
+      checked('AppNav', props, (given) => [
+        ...appNavProblems(given),
+        ...missingIcons(givenProps(appNav.props, given).items ?? [], 20),
+      ]),
+    ),
+  );
+  const list = partId('app-nav', 'list', uid);
+  const current = $derived(items.find((item) => item.current === true));
+  const root = $derived(
+    rootAttributes(
+      { class: 'ui-app-nav', 'aria-label': label, 'data-part': 'root', 'data-ui-app-nav': '' },
+      attributes,
+    ),
+  );
+</script>
+
+<nav {...root} {@attach whileShown(appNavList.bindAppNav)}>
+  {#if appName !== undefined}<p data-part="app-name">{appName}</p>{/if}
+  <Button
+    label={menuLabel}
+    iconAlone
+    hidden
+    data-part="menu-button"
+    aria-expanded="false"
+    aria-controls={list}
+  >
+    {@html navigation16}
+  </Button>
+  {#if current}<p data-part="page-name" aria-hidden="true">{current.label}</p>{/if}
+  <ul id={list} role="list" data-part="list">
+    {#each items as item, i (i)}<li>
+        <a
+          href={item.href}
+          data-part="link"
+          aria-current={item.current === true ? 'page' : undefined}
+        >
+          {#if item.icon !== undefined}{@html iconNamed(item.icon, 20)}{/if}<span>
+            {item.label}
+          </span>
+        </a>
+      </li>{/each}
+  </ul>
+  {#if end}<div data-part="end">{@render end()}</div>{/if}
+</nav>

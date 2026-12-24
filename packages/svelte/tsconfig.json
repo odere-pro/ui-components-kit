@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node", "svelte"],
+    "allowImportingTsExtensions": true
+  },
+  "include": ["src", "facts", "examples", ".storybook", "visual", "measure", "*.ts"]
+}

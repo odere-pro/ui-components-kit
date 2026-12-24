@@ -1,0 +1,71 @@
+import type { Component } from 'svelte';
+import { withThemeByDataAttribute } from '@storybook/addon-themes';
+import classicCss from '@odere-pro/tokens/classic.css?inline';
+import { keepAttributes, paintFrame, scrollAtOnce, scrollToStart } from './canvas.ts';
+import { keepPlaceLinksInStory } from './links.ts';
+import { isMode } from './modes.ts';
+import { showProblemsAsNote } from './problem-note.ts';
+import { applyTheme, isTheme, themes } from './themes.ts';
+import { startComponentScripts } from '../src/test/component-scripts.ts';
+import StoryHost from '../src/test/StoryHost.svelte';
+import '@odere-pro/css/theme.css';
+
+const mode = import.meta.env.VITE_STORY_MODE;
+
+keepPlaceLinksInStory(document);
+showProblemsAsNote(document);
+
+type Context = { globals: Record<string, unknown>; component?: Component };
+
+const withPage = (story: () => unknown, { globals }: Context) => {
+  document.documentElement.dataset.mode = isMode(globals.theme) ? globals.theme : 'dark';
+  applyTheme(document, isTheme(globals.uiTheme) ? globals.uiTheme : 'default', classicCss);
+  paintFrame(window);
+  return story();
+};
+
+export default {
+  render: (args: Record<string, unknown>, { component }: Context) => ({
+    Component: StoryHost,
+    props: { component, args },
+  }),
+  decorators: [
+    withThemeByDataAttribute({
+      themes: { light: 'light', dark: 'dark' },
+      defaultTheme: 'dark',
+      attributeName: 'data-mode',
+    }),
+    withPage,
+  ],
+  globalTypes: {
+    uiTheme: {
+      description: 'The theme: default or classic',
+      toolbar: {
+        title: 'Theme',
+        icon: 'paintbrush',
+        items: themes.map((value) => ({
+          value,
+          title: value === 'classic' ? 'Classic' : 'Default',
+        })),
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { theme: isMode(mode) ? mode : 'dark', uiTheme: 'default' },
+  beforeEach: ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const restore = keepAttributes(canvasElement);
+    scrollAtOnce(window);
+    return () => {
+      restore();
+      canvasElement.replaceChildren();
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    };
+  },
+  afterEach: () => {
+    startComponentScripts();
+    return scrollToStart(window);
+  },
+  parameters: {
+    a11y: { test: 'error', options: { rules: { 'target-size': { enabled: true } } } },
+  },
+};

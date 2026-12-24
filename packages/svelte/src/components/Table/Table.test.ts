@@ -1,0 +1,130 @@
+import { describe, expect, it } from 'vitest';
+import { renderHtml, renderOnOnePage } from '../../test/render-html.ts';
+import { table } from '@odere-pro/core';
+import Table from './Table.svelte';
+import * as stories from './Table.stories.ts';
+
+const render = async (props: object | undefined) => {
+  return renderHtml(Table, { props: { ...props } });
+};
+
+const tagsOf = (html: string, tag: string) =>
+  html.match(new RegExp(`<${tag}[\\s>][^>]*>?`, 'g')) ?? [];
+
+describe('W22-1 Table renders a native table in a scroll box with a name', () => {
+  it('writes the scroll box as a region that the caption names', async () => {
+    const html = await render(table.fixtures.default);
+    const box = /<div[^>]*>/.exec(html)?.[0] ?? '';
+    expect(box).toContain('class="ui-table"');
+    expect(box).toContain('role="region"');
+    expect(box).toContain('tabindex="0"');
+    const id = /aria-labelledby="([^"]+)"/.exec(box)?.[1];
+    expect(id).toMatch(/^ui-table-caption-/);
+    expect(html).toContain(`<caption id="${id}">Orders of each day</caption>`);
+  });
+
+  it('gives each Table on a page its own caption id', async () => {
+    const props = table.fixtures.default;
+    const pages = await renderOnOnePage(Table, [{ props }, { props }]);
+    const [first, second] = pages.map((html) => /aria-labelledby="([^"]+)"/.exec(html)?.[1]);
+    expect(first).toMatch(/^ui-table-caption-/);
+    expect(first).not.toBe(second);
+  });
+
+  it('writes one header cell with scope="col" for each item of head', async () => {
+    const html = await render(table.fixtures.default);
+    const heads = tagsOf(html, 'th').filter((tag) => !tag.includes('scope="row"'));
+    expect(heads).toHaveLength(3);
+    for (const tag of heads) expect(tag).toContain('scope="col"');
+    expect(html).toMatch(/<thead><tr><th scope="col">Day<\/th>/);
+  });
+
+  it('writes data-num on each header cell and cell of a number column only', async () => {
+    const html = await render(table.fixtures.default);
+    expect(html).toMatch(/<th scope="col" data-num(="")?>Time \(h\)<\/th>/);
+    expect(html).toMatch(/<td data-num(="")?>2\.5<\/td>/);
+    expect(html).toMatch(/<th scope="row">Monday<\/th>/);
+    expect(tagsOf(html, 'td').filter((tag) => tag.includes('data-num'))).toHaveLength(2);
+  });
+
+  it('writes one row for each item of rows and one cell for each header cell', async () => {
+    const html = await render(table.fixtures.long);
+    expect(tagsOf(html, 'tr')).toHaveLength(13);
+    expect(tagsOf(html, 'th').filter((tag) => tag.includes('scope="row"'))).toHaveLength(12);
+    expect(tagsOf(html, 'td')).toHaveLength(36);
+  });
+
+  it('fills a short row with empty cells', async () => {
+    const html = await render({ caption: 'Days', head: ['Day', 'Time'], rows: [['Monday']] });
+    expect(html).toMatch(/<tr><th scope="row">Monday<\/th><td><\/td><\/tr>/);
+  });
+
+  it('writes the cells of the rowHeader column as th with scope="row" (Table Q-14)', async () => {
+    const html = await render({
+      caption: 'Days',
+      head: ['Time', 'Day'],
+      rows: [['2.5', 'Monday']],
+      numeric: [0],
+      rowHeader: 1,
+    });
+    expect(html).toMatch(/<tr><td data-num(="")?>2\.5<\/td><th scope="row">Monday<\/th><\/tr>/);
+  });
+
+  it('writes the id on the table element, and no id attribute with no id', async () => {
+    const withId = await render({ ...table.fixtures.default, id: 'days' });
+    expect(/<table[^>]*>/.exec(withId)?.[0]).toBe('<table id="days">');
+    expect(/<table[^>]*>/.exec(await render(table.fixtures.default))?.[0]).toBe('<table>');
+  });
+
+  it('writes data-compact only when compact is true (Table Q-1)', async () => {
+    expect(await render(table.fixtures.compact)).toMatch(/<div class="ui-table" data-compact[ =]/);
+    expect(await render(table.fixtures.default)).not.toContain('data-compact');
+    expect(await render({ ...table.fixtures.default, compact: false })).not.toContain(
+      'data-compact',
+    );
+  });
+
+  it('keeps the name of the table when the caption does not show', async () => {
+    const html = await render(table.fixtures.captionHidden);
+    const id = /aria-labelledby="([^"]+)"/.exec(html)?.[1];
+    expect(html).toContain(
+      `<caption id="${id}" data-hidden><span class="ui-visually-hidden">Orders</span></caption>`,
+    );
+  });
+
+  it('shows the slot rowsContent in place of the rows', async () => {
+    const rows = '<tbody><tr><th scope="row"><a href="/a">Monday</a></th></tr></tbody>';
+    const html = await renderHtml(Table, {
+      props: { caption: 'Days', head: ['Day'], rows: [['Monday']] },
+      slots: { rowsContent: rows },
+    });
+    expect(html).toContain(`</caption>${rows}</table>`);
+  });
+
+  it('writes no style attribute and no inline handler', async () => {
+    for (const fixture of Object.values(table.fixtures))
+      expect(await render(fixture)).not.toMatch(/\sstyle=|\son\w+=/);
+  });
+
+  it('refuses a long row, an empty caption and a bad number column', async () => {
+    await expect(render({ caption: 'Days', head: ['Day'], rows: [['a', 'b']] })).rejects.toThrow(
+      /row 1 has 2 values for 1 header cells/,
+    );
+    await expect(render({ caption: '', head: ['Day'], rows: [] })).rejects.toThrow(
+      /caption: the text is empty/,
+    );
+    await expect(
+      render({ caption: 'Days', head: ['Day'], rows: [], numeric: [3] }),
+    ).rejects.toThrow(/3 is not the index/);
+  });
+});
+
+describe('W22-1 the Table stories come from the core fixtures', () => {
+  it('has one story for each fixture, with the fixture as its args', () => {
+    const named = stories as unknown as Record<string, { args?: unknown }>;
+    for (const [name, fixture] of Object.entries(table.fixtures)) {
+      const story = named[name.charAt(0).toUpperCase() + name.slice(1)];
+      expect(story?.args, name).toEqual(fixture);
+    }
+  });
+});
