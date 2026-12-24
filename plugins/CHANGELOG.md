@@ -10,6 +10,12 @@ This file lists the changes of each plugin release. The owner sets the tags.
 
 ## Not released
 
+### storybook-kit 0.3.1: `states` follows shared props and taken names
+
+- `states` reads the args of a story that come from `const { fixtures } = card`. Before, it gave `not proven` for each of them.
+- `states` lists the props that a schema takes from another object with a spread, such as `...formControlProps`. Before, it left them out and did not say so.
+- A spread that code cannot follow is now named in the line `other props not read`.
+
 ### astro-kit 0.2.0: it uses the other 2 plugins
 
 - The plugin now needs `design-principles` and `storybook-kit`. An install brings both.
