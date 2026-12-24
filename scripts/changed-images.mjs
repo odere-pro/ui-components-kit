@@ -13,6 +13,12 @@ function git(root, args) {
   return result.stdout;
 }
 
+const COMMIT = /^[0-9a-f]{40}$/;
+
+export const leftOut = (root, base) =>
+  COMMIT.test(base) &&
+  spawnSync('git', ['-C', root, 'merge-base', base, 'HEAD'], { stdio: 'ignore' }).status !== 0;
+
 export function changedImages(root, base) {
   const before = git(root, ['merge-base', base, 'HEAD']).trim();
   const after = git(root, ['rev-parse', 'HEAD']).trim();
@@ -52,7 +58,15 @@ export function summary({ before, after, images }, source) {
 
 function main(env) {
   try {
-    const changed = changedImages(process.cwd(), env.TURBO_SCM_BASE || 'origin/main');
+    const base = env.TURBO_SCM_BASE || 'origin/main';
+    if (leftOut(process.cwd(), base)) {
+      const text = `the base commit ${base.slice(0, 8)} is not in this history, so there is no list`;
+      console.log(`changed-images: ${text}`);
+      if (env.GITHUB_STEP_SUMMARY)
+        appendFileSync(env.GITHUB_STEP_SUMMARY, `Changed baseline images: ${text}.\n`);
+      return 0;
+    }
+    const changed = changedImages(process.cwd(), base);
     console.log(`changed-images: ${changed.images.length} baseline images changed`);
     for (const image of changed.images) console.log(listed(image));
     if (env.GITHUB_STEP_SUMMARY) {

@@ -83,6 +83,15 @@ test('a base that git does not know exits 1', () => {
   assert.match(result.stderr, /changed-images: git merge-base failed/);
 });
 
+test('a base commit that a new history left out gives no list and exits 0', () => {
+  const file = join(root, 'left-out.md');
+  const result = run({ TURBO_SCM_BASE: 'c'.repeat(40), GITHUB_STEP_SUMMARY: file });
+  assert.equal(result.status, 0, result.stderr);
+  const text = 'the base commit cccccccc is not in this history, so there is no list';
+  assert.equal(result.stdout, `changed-images: ${text}\n`);
+  assert.equal(readFileSync(file, 'utf8'), `Changed baseline images: ${text}.\n`);
+});
+
 test('a long list shows 60 rows of pictures and names the others', () => {
   const images = Array.from({ length: 62 }, (_, index) => ({
     word: 'changed',
