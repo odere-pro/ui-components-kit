@@ -226,7 +226,7 @@ export const browserFaults = [
     fault: 'The Legend of the BarChart gives a bar the name of another mark',
     file: component('BarChart'),
     find: "{ key: 'context' as const, label: texts.budget },",
-    replace: "{ key: 'context' as const, label: texts.measuredKey ?? '' },",
+    replace: "{ key: 'context' as const, label: texts.target ?? 'Limit' },",
   },
   {
     id: 'number-side',

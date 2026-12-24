@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { makeCommands } from './ci-checks.mjs';
+import { faults } from './faults-data.mjs';
+import { groups, select } from './faults.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (file) => readFileSync(join(ROOT, file), 'utf8');
@@ -36,4 +38,16 @@ test('CI runs each part of the tests and of the measures', () => {
       [...Array(count).keys()].map((index) => index + 1),
     );
   }
+});
+
+test('the nightly run tries each known fault 1 time, and no job runs 2 groups at once', () => {
+  const [, before] = read('.github/workflows/nightly.yml').split(/^ +faults:\n(?= +- )/m);
+  const listed = [...before.split(/^ +steps:/m)[0].matchAll(/^ +- (\S+)$/gm)];
+  const jobs = [...listed.map(([, names]) => names), 'image'].map((names) => select(faults, names));
+  assert.ok(listed.length > 1);
+  for (const job of jobs) assert.equal(groups(job).length, 1);
+  assert.deepEqual(
+    jobs.flatMap((job) => job.map(({ id }) => id)).sort(),
+    faults.map(({ id }) => id).sort(),
+  );
 });
