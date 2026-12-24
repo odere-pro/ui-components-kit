@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { looks, setLook, setWidth, stopMotion, widths } from './looks.ts';
+import { ownPart } from './part.ts';
 import { storyIds } from './site.ts';
 import { startStorybook } from './storybook.ts';
 
@@ -49,7 +50,7 @@ type StoryTools = {
 };
 
 describe('each story shows with no measured fault', () => {
-  it.concurrent.for(storyIds)('%s', async (id) => {
+  it.concurrent.for(ownPart(storyIds))('%s', async (id) => {
     await withStory(id, async ({ page, look }) => {
       await look('as shown');
       for (const width of widths) {

@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Page } from 'playwright';
+import { ownPart } from './part.ts';
 import { storyIds } from './site.ts';
 import { startStorybook } from './storybook.ts';
 
@@ -43,30 +44,32 @@ const statesOf = async (ids: readonly string[], move: 'open' | 'select') => {
   const tools = await storybook.newPage({ colorScheme: 'light' });
   const states = new Map<string, State>();
   for (const [index, id] of ids.entries()) {
-    await (index === 0 ? tools.open(id) : tools[move](id));
+    if (move === 'open') await tools.open(id, { axe: false });
+    else await (index === 0 ? tools.open(id, { allStories: true }) : tools.select(id));
     states.set(id, await stateOf(tools.page));
   }
   return { states, problems: tools.problems };
 };
 
+const freshStates = async () => {
+  const parts = Array.from({ length: PAGES }, (_, page) =>
+    storyIds.filter((_, index) => index % PAGES === page),
+  );
+  const found = await Promise.all(parts.map((ids) => statesOf(ids, 'open')));
+  return new Map(found.flatMap(({ states }) => [...states]));
+};
+
 const directions = { forward: [...storyIds], back: [...storyIds].reverse() };
 
 describe('a story does not depend on the story before it', () => {
-  const fresh = new Map<string, State>();
-
-  beforeAll(async () => {
-    const parts = Array.from({ length: PAGES }, (_, page) =>
-      storyIds.filter((_, index) => index % PAGES === page),
-    );
-    for (const { states } of await Promise.all(parts.map((ids) => statesOf(ids, 'open'))))
-      for (const [id, state] of states) fresh.set(id, state);
-  }, LIMIT);
-
-  it.concurrent.for(Object.entries(directions))(
+  it.for(ownPart(Object.entries(directions)))(
     '%s through the sidebar',
     { timeout: LIMIT },
     async ([, ids]) => {
-      const { states, problems } = await statesOf(ids, 'select');
+      const [fresh, { states, problems }] = await Promise.all([
+        freshStates(),
+        statesOf(ids, 'select'),
+      ]);
       const changed = ids.filter(
         (id) => JSON.stringify(states.get(id)) !== JSON.stringify(fresh.get(id)),
       );
