@@ -1,0 +1,25 @@
+{
+  "name": "@odere-pro/parity",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Compares what the Astro and the Svelte library produce. Never published.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src"
+  },
+  "devDependencies": {
+    "@odere-pro/astro": "workspace:*",
+    "@odere-pro/svelte": "workspace:*",
+    "@sveltejs/vite-plugin-svelte": "catalog:",
+    "@types/node": "catalog:",
+    "astro": "catalog:",
+    "happy-dom": "catalog:",
+    "storybook": "catalog:",
+    "svelte": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

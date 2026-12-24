@@ -1,0 +1,12 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/astro/src/**",
+        "$TURBO_ROOT$/packages/svelte/src/**"
+      ]
+    }
+  }
+}
