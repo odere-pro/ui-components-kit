@@ -41,6 +41,7 @@ Later, each new component library adds its own plugin: `svelte-kit` and `react-k
 - `make plugin new SPEC=<file>`: make a skill at the skill standard.
 - `make plugin standard`: report each skill that is not at the standard.
 - `make plugin evals PLUGIN=<name>`: run the eval cases with a model. Ask the owner first. `PLUGIN=joined` runs the cases of `tests/evals/`, which load 2 plugins.
+- `make plugin facts`: copy the facts of the built `packages/astro` to the fixture of `astro-kit`. Run it after a component changes, and read each test that fails.
 - `make plugin tag`: tag each plugin at its manifest version. Only the owner pushes a tag.
 
 ## Map

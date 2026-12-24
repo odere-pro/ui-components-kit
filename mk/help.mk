@@ -38,7 +38,7 @@ CMDS_pkg := pack size fixture fixture-changed fixture-webkit dry-run
 DEFAULT_pkg := pack
 
 TITLE_plugin := Check the Claude Code plugins
-CMDS_plugin := all changed setup fmt lint lints sources type test coverage skills standard new pii secrets validate evals tag
+CMDS_plugin := all changed setup fmt lint lints sources type test coverage skills standard new pii secrets validate evals facts tag
 DEFAULT_plugin := all
 
 ABOUT_BASE := the git ref to compare with, from TURBO_SCM_BASE in CI (empty: the script finds the base)
