@@ -51,6 +51,19 @@ const statesOf = async (ids: readonly string[], move: 'open' | 'select') => {
   return { states, problems: tools.problems };
 };
 
+const linesOf = (state: State | undefined): string[] =>
+  Object.entries(state ?? {}).flatMap(([name, value]) =>
+    String(value)
+      .split('\n')
+      .map((line) => `${name}: ${line}`),
+  );
+
+const firstChange = (fresh: State | undefined, walked: State | undefined): string[] => {
+  const [before, after] = [linesOf(fresh), linesOf(walked)];
+  const at = [...before, ...after].findIndex((_, index) => before[index] !== after[index]);
+  return at === -1 ? [] : [`${before[at] ?? 'nothing'} is now ${after[at] ?? 'nothing'}`];
+};
+
 const freshStates = async () => {
   const parts = Array.from({ length: PAGES }, (_, page) =>
     storyIds.filter((_, index) => index % PAGES === page),
@@ -70,9 +83,10 @@ describe('a story does not depend on the story before it', () => {
         freshStates(),
         statesOf(ids, 'select'),
       ]);
-      const changed = ids.filter(
-        (id) => JSON.stringify(states.get(id)) !== JSON.stringify(fresh.get(id)),
+      const changed = ids.flatMap((id) =>
+        firstChange(fresh.get(id), states.get(id)).map((change) => `${id}: ${change}`),
       );
+      expect([fresh.size, states.size]).toEqual([ids.length, ids.length]);
       expect(problems).toEqual([]);
       expect(changed).toEqual([]);
     },
