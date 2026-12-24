@@ -18,6 +18,7 @@ Bottom line: a TextArea is one form field for a text of more than 1 line. It has
 - A browser that cannot grow it shows the native handle, and the user makes it higher. The text then scrolls inside it.
 - A click on the label moves the focus to the control.
 - With a `message`, the control has `aria-invalid="true"`. The message says what is wrong and what the user can do (K-5, Web Content Accessibility Guidelines (WCAG) 3.3.1, 3.3.3).
+- A script shows a message with `formMessages.setMessage(control, text)` of the core package, and takes it away with no text. The part then has the same markup as with the prop `message`. It needs `invalidLabel`: the render then writes an empty message with `hidden`, and `aria-describedby` does not name it. Without a place for the message, the call throws an error.
 - `aria-describedby` names the message and the help text, the message first.
 - Keyboard: Tab moves to the control and out of it. Enter writes a new line and does not send the form.
 - Screen reader: it reads the label, that the text can have more lines, the value and the text under the control.
@@ -31,7 +32,7 @@ Bottom line: a TextArea is one form field for a text of more than 1 line. It has
 | label | `label` | `label` | The visible name, from the prop `label` |
 | box | `div` | `box` | Holds the control |
 | control | `textarea` | `control` | The native element with the value |
-| message | `p` | `message` | The error icon, the word and the message of the invalid state. Only with `message` |
+| message | `p` | `message` | The error icon, the word and the message of the invalid state. Only with `message`, or empty and `hidden` with only `invalidLabel` |
 | help | `p` | `help` | The help text. Only with `help` |
 
 - In the message, the `span` with the `data-part` `word` holds `invalidLabel`.
@@ -48,7 +49,7 @@ Bottom line: a TextArea is one form field for a text of more than 1 line. It has
 | `rows` | `number`, 2 or more | 3 | The lines that show when it is empty (Q-1) |
 | `help` | `string` | No value | The help text under the control |
 | `message` | `string` | No value | What is wrong with the value and what to do. It turns on the state invalid |
-| `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid." |
+| `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". With no `message`, it gives a script the place for one |
 | `autocomplete` | `string` | No value | The native `autocomplete`, such as `street-address`. Data about the user needs it (WCAG 1.3.5) |
 | `required` | `boolean` | No value | The user must write a text before the browser sends the form. The label says so |
 | `disabled` | `boolean` | No value | The native `disabled` attribute |

@@ -18,6 +18,7 @@ Bottom line: a FileField is one form field for 1 or more files of the user. It i
 - The FileField works in a native `form` with no script. The `form` needs `method="post"` and `enctype="multipart/form-data"`, or only the name of the file goes to the server.
 - `accept` is a help for the user, not a check. The user can still choose another file, so the server checks the type and the size.
 - With a `message`, the control has `aria-invalid="true"`. The message says what is wrong and what the user can do (K-5, Web Content Accessibility Guidelines (WCAG) 3.3.1, 3.3.3).
+- A script shows a message with `formMessages.setMessage(control, text)` of the core package, and takes it away with no text. The part then has the same markup as with the prop `message`. It needs `invalidLabel`: the render then writes an empty message with `hidden`, and `aria-describedby` does not name it. Without a place for the message, the call throws an error.
 - `aria-describedby` names the message and the help text, the message first.
 - Keyboard: Tab moves to the control. Space opens the window of the system.
 - Screen reader: it reads the label, the button of the browser, the name of the file and the text under the control.
@@ -31,7 +32,7 @@ Bottom line: a FileField is one form field for 1 or more files of the user. It i
 | label | `label` | `label` | The visible name, from the prop `label` |
 | box | `div` | `box` | Holds the control |
 | control | `input` of the type `file` | `control` | The native element with its button and the name of the file |
-| message | `p` | `message` | The error icon, the word and the message of the invalid state. Only with `message` |
+| message | `p` | `message` | The error icon, the word and the message of the invalid state. Only with `message`, or empty and `hidden` with only `invalidLabel` |
 | help | `p` | `help` | The help text. Only with `help` |
 
 - In the message, the `span` with the `data-part` `word` holds `invalidLabel`.
@@ -49,7 +50,7 @@ Bottom line: a FileField is one form field for 1 or more files of the user. It i
 | `multiple` | `boolean` | No value | The user can choose more than 1 file |
 | `help` | `string` | No value | The help text under the control |
 | `message` | `string` | No value | What is wrong with the value and what to do. It turns on the state invalid |
-| `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid." |
+| `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". With no `message`, it gives a script the place for one |
 | `required` | `boolean` | No value | The user must choose a file before the browser sends the form. The label says so |
 | `disabled` | `boolean` | No value | The native `disabled` attribute |
 

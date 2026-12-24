@@ -16,6 +16,7 @@ Bottom line: an OptionGroup asks 1 question and shows each answer as an [Option]
 - The `fieldset` has `role="radiogroup"`. The native role `group` cannot tell a screen reader that a choice is required or invalid, and `radiogroup` can. The `legend` stays the name.
 - With `required`, each Option has the native `required`. 1 checked Option is then enough for the browser. The page writes in the `label` that a choice is required (K-4).
 - `aria-describedby` on the root names the message and the help text, the message first. With a `message`, the root has `aria-invalid="true"` (WCAG 3.3.1).
+- A script shows a message with `formMessages.setMessage(control, text)` of the core package, and takes it away with no text. The part then has the same markup as with the prop `message`. It needs `invalidLabel`: the render then writes an empty message with `hidden`, and `aria-describedby` does not name it. Without a place for the message, the call throws an error.
 - The group works in a native `form` with no script. The form sends `name` with the value of the checked Option, and nothing when none is checked.
 - With no `value`, no Option is checked. Do so when a first choice would push the user. The user cannot go back to no choice, so give an option such as "None" when that is an answer.
 - The group sets no live region. After a failed send, the page moves the focus to the first Option of the first invalid group.
@@ -30,7 +31,7 @@ Bottom line: an OptionGroup asks 1 question and shows each answer as an [Option]
 | root | `fieldset` with `role="radiogroup"` | `root` | Holds the group |
 | label | `legend` | `label` | The visible name of the group, from the prop `label` |
 | row | [Option](Option.md) | None | 1 for each entry of `options`, in their order |
-| message | `p` | `message` | The error icon, the word and the message. Only with `message` |
+| message | `p` | `message` | The error icon, the word and the message. Only with `message`, or empty and `hidden` with only `invalidLabel` |
 | help | `p` | `help` | The help text. Only with `help` |
 
 - In the message, the `span` with the `data-part` `word` holds `invalidLabel`.
@@ -51,7 +52,7 @@ Bottom line: an OptionGroup asks 1 question and shows each answer as an [Option]
 | `value` | `string` | No value | The value of the Option that is checked at first |
 | `help` | `string` | No value | The help text under the options |
 | `message` | `string` | No value | What is wrong and what to do. It turns on the state invalid |
-| `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". Give it with each `message` (K-4) |
+| `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". Give it with each `message` (K-4). With no `message`, it gives a script the place for one |
 | `required` | `boolean` | No value | The user must pick 1 option before the browser sends the form |
 | `disabled` | `boolean` | No value | The native `disabled` of the `fieldset`. No option takes the focus, and the form sends none |
 

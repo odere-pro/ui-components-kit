@@ -22,6 +22,7 @@ Bottom line: a MultiSelect is one form field with 0 or more choices in a small s
 - A page can check the form with `checkValidity()`. The browser then moves no focus, so the panel does not stay open.
 - The name of the button is the label and the summary, such as "Stores 2 stores". The panel is a `group` with the name of the label.
 - `aria-describedby` on the button and on the panel names the message and the help text, the message first (Web Content Accessibility Guidelines (WCAG) 3.3.1, 3.3.3).
+- A script shows a message with `formMessages.setMessage(control, text)` of the core package, and takes it away with no text. The part then has the same markup as with the prop `message`. It needs `invalidLabel`: the render then writes an empty message with `hidden`, and `aria-describedby` does not name it. Without a place for the message, the call throws an error.
 - The roles of the button and the panel take no `aria-invalid`, and no 1 box is wrong. So the word and the message say that the MultiSelect is invalid, as in a [CheckboxGroup](CheckboxGroup.md).
 - The MultiSelect writes no `style` attribute and no inline event handler. The behaviour sets the place of the panel with a property of the element.
 - The MultiSelect holds no fixed text. Each text comes from a prop.
@@ -48,7 +49,7 @@ Keyboard:
 | summary | `span` | `summary` | The short text of the choice, in the control |
 | chevron | An icon with `aria-hidden="true"` | `chevron` | Shows that the control opens: `chevron_down` at 16 px (M-2) |
 | panel | `div` with `role="group"` and `popover` | `panel` | The card with one [Checkbox](Checkbox.md) for each option |
-| message | `p` | `message` | The error icon, the word and the message of the invalid state. Only with `message` |
+| message | `p` | `message` | The error icon, the word and the message of the invalid state. Only with `message`, or empty and `hidden` with only `invalidLabel` |
 | help | `p` | `help` | The help text. Only with `help` |
 
 - In the message, the `span` with the `data-part` `word` holds `invalidLabel`.
@@ -70,7 +71,7 @@ Keyboard:
 | `countLabel` | `string`, required | None | The summary for 2 or more choices, with `{count}` for the number, such as "{count} stores" |
 | `help` | `string` | No value | The help text under the control |
 | `message` | `string` | No value | What is wrong with the value and what to do. It turns on the state invalid |
-| `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid." |
+| `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". With no `message`, it gives a script the place for one |
 | `required` | `boolean` | No value | The user must check 1 box or more |
 | `requiredMessage` | `string` | No value | The text that the browser shows when the user checks no box |
 | `disabled` | `boolean` | No value | The native `disabled` attribute on the button and on each check box. The form then sends no value |

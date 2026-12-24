@@ -3,25 +3,39 @@ import Button from '@odere-pro/astro/Button.astro';
 import Field from '@odere-pro/astro/Field.astro';
 ---
 
-<form id="store-form">
+<form id="store-form" novalidate>
   <Field
     label="Store name (required)"
     name="store"
     value="store 1"
     help="Letters, numbers and hyphens"
     invalidLabel="Invalid."
-    message="A store name has no spaces. Use a hyphen."
     required
   />
   <Button id="save-store" label="Save the store" seal />
 </form>
 
 <script>
+  import { formMessages } from '@odere-pro/core';
+
   const form = document.querySelector<HTMLFormElement>('#store-form');
-  if (form) {
+  const store = form?.querySelector<HTMLInputElement>('[name="store"]');
+  if (form && store) {
+    const check = () => {
+      const isCorrect = /^[\w-]+$/.test(store.value);
+      formMessages.setMessage(
+        store,
+        isCorrect ? undefined : 'Write a store name with no spaces. Use a hyphen.',
+      );
+      return isCorrect;
+    };
     document.getElementById('save-store')?.addEventListener('click', () => form.requestSubmit());
     form.addEventListener('submit', (event) => {
       event.preventDefault();
+      if (!check()) {
+        store.focus();
+        return;
+      }
       console.log('Send to the server here', new FormData(form).get('store'));
     });
   }

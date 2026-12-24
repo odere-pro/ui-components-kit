@@ -31,6 +31,15 @@ export const browserFaults = [
     replace: '    overflow-wrap: anywhere;',
   },
   {
+    id: 'message-from-script',
+    layer: 'story',
+    on: 'components/Field/',
+    fault: 'A script cannot show an error, because the form part has no place for a message',
+    file: 'packages/astro/src/form/FormControl.astro',
+    find: 'message = parts.emptyMessage, help',
+    replace: 'message, help',
+  },
+  {
     id: 'skip-target',
     layer: 'story',
     on: 'components/Frame/',

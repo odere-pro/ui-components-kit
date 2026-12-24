@@ -49,6 +49,22 @@ describe('the facts of this version', () => {
       expect(withoutCode(page(name)), name).toContain('<tr data-values="waiting">');
   });
 
+  it('name the call that shows an error in each form part', () => {
+    for (const name of [
+      'Autocomplete',
+      'CheckboxGroup',
+      'Field',
+      'FileField',
+      'MultiSelect',
+      'OptionGroup',
+      'Select',
+      'TextArea',
+    ])
+      expect(withoutCode(page(`${name}.md`)), name).toMatch(
+        /`invalidLabel`.*`formMessages\.setMessage\(control, text\)`/,
+      );
+  });
+
   it('hold no internal word', () => {
     const lines = [...files].flatMap(([name, text]) =>
       name.endsWith('.md')

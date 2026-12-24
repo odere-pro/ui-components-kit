@@ -21,12 +21,13 @@ timestamp: 2026-12-23T16:00:00Z
 
 - A control that sends the form. A Button does not send it, so call `form.requestSubmit()`.
 - For at least 1 answer, a check of the page. Call `setCustomValidity` on the first box while no box is checked, and check again on the server.
+- To show an error with no new page, set `invalidLabel` and call `formMessages.setMessage(control, text)` of `@odere-pro/core`. A call with no text takes the message away.
 
 ## Accessibility
 
 - `label` is the visible title, and a screen reader reads it as the name of the group.
 - Each box is a tab stop, and Space turns it on or off.
-- After a failed send, render the group with `message` and `invalidLabel`, and move the focus to its first box.
+- After a failed send, show the message, and move the focus to its first box.
 
 ## Mistakes
 

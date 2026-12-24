@@ -76,6 +76,25 @@ describe('the examples that the facts show', () => {
     });
 });
 
+describe('the example of the Field', () => {
+  test('a wrong value shows its message after the send, and a correct one takes it away', () =>
+    visit('/example/Field/', WIDE, async (page) => {
+      const store = page.getByRole('textbox', { name: 'Store name (required)' });
+      const send = page.getByRole('button', { name: 'Save the store' });
+      const message = page.getByText('Invalid. Write a store name with no spaces. Use a hyphen.');
+      assert.equal(await message.isVisible(), false);
+      await send.click();
+      await message.waitFor();
+      assert.equal(await store.getAttribute('aria-invalid'), 'true');
+      assert.equal(await store.evaluate((element) => element === document.activeElement), true);
+      assert.deepEqual(await faultsOf(page), CLEAN);
+      await store.fill('store-1');
+      await send.click();
+      await message.waitFor({ state: 'hidden' });
+      assert.equal(await store.getAttribute('aria-invalid'), null);
+    }));
+});
+
 describe('the pattern app screen', () => {
   test('the filter changes the rows and the count', () =>
     visit('/pattern-example/app-screen/', WIDE, async (page) => {

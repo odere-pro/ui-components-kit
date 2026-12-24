@@ -22,6 +22,7 @@ timestamp: 2026-12-23T15:10:00Z
 - `emptyLabel` and `countLabel`. The library holds no text. `{count}` in `countLabel` is the number of options.
 - For options from a server, a script that puts `option` elements in the `datalist` of the part. The open list follows.
 - With `optionsOnly`, a check on the server too. With no script, no check runs.
+- To show an error with no new page, set `invalidLabel` and call `formMessages.setMessage(control, text)` of `@odere-pro/core`. A call with no text takes the message away.
 
 ## Accessibility
 
