@@ -32,10 +32,12 @@ export const visiblePartsOf = (
 export const shownNames = (name: string): readonly string[] =>
   otherNames[name]?.map((other) => `${name} (${other})`) ?? [name];
 
-type Group = keyof typeof subgroups | 'Layouts';
+type Group = keyof typeof subgroups | 'Layouts' | 'Examples';
 type Place = { reason: string; group: Group; name?: string };
 
 const placeOf = (storyFile: string, sources: Sources, layouts: readonly string[]): Place => {
+  if (storyFile.startsWith('screens/'))
+    return { reason: 'A file of src/screens/ is a whole screen', group: 'Examples' };
   const name = /^components\/(\w+)\//.exec(storyFile)?.[1] ?? '';
   if (sources[fileOf(name)] === undefined)
     return {
@@ -67,13 +69,14 @@ export const groupProblem = (
     return `${storyFile}: found no title. Start the file export with "export default { title: '...'"`;
   const { reason, group, name: part = '<Name>' } = placeOf(storyFile, sources, layouts);
   const names = shownNames(part);
-  const start = group === 'Layouts' ? [group] : [group, '<Subgroup>'];
+  const noSubgroup = group === 'Layouts' || group === 'Examples';
+  const start = noSubgroup ? [group] : [group, '<Subgroup>'];
   const [top, ...rest] = title.split('/');
   const named = rest[start.length - 1];
   const fits = top === group && named !== undefined && (part === '<Name>' || names.includes(named));
   if (!fits)
     return `${storyFile}: the title '${title}' is not in the group of its level. ${reason}. Use the title ${names.map((name) => `'${[...start, name].join('/')}'`).join(' or ')}, and do not change the id`;
-  if (group === 'Layouts') return undefined;
+  if (noSubgroup) return undefined;
   const known: readonly string[] = subgroups[group];
   if (known.includes(rest[0] ?? '')) return undefined;
   return `${storyFile}: '${rest[0] ?? ''}' is not a subgroup of ${group}. Use 1 of ${known.join(', ')}, or add the new subgroup to .storybook/groups.ts`;

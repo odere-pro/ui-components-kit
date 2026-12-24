@@ -1,0 +1,32 @@
+---
+import '../../compositions/shared/example.css';
+import './store-app.css';
+import AppNav from '../../components/AppNav/AppNav.astro';
+import Frame from '../../components/Frame/Frame.astro';
+import PageTitle from '../../components/PageTitle/PageTitle.astro';
+import { pagesFor, type Screen } from './app.ts';
+
+interface Props {
+  name: string;
+  current: Screen;
+  title: string;
+  lead?: string;
+}
+
+const { name, current, title, lead } = Astro.props;
+---
+
+<div data-example={name}>
+  <Frame leftLabel="Navigation" skipLabel="Skip to the content">
+    <AppNav
+      slot="left"
+      label="Pages"
+      appName="Store orders"
+      menuLabel="List of pages"
+      items={pagesFor(current)}
+    />
+    <PageTitle slot="header" title={title} lead={lead} />
+    <div class="store-app"><slot /></div>
+  </Frame>
+  <slot name="overlays" />
+</div>

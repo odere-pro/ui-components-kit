@@ -1,0 +1,39 @@
+---
+import './agent-tasks.css';
+import { agentStates, stateLabels } from '@odere-pro/core';
+import { chevronLeft16 } from '@odere-pro/icons';
+import AgentState from '../../components/AgentState/AgentState.astro';
+import Button from '../../components/Button/Button.astro';
+import Toast from '../../components/Toast/Toast.astro';
+import StoreApp from '../shared/StoreApp.astro';
+import TaskBoard from './TaskBoard.astro';
+import TaskView from './TaskView.astro';
+import { tasks } from './data.ts';
+---
+
+<StoreApp
+  name="agent-tasks"
+  current="agent-tasks"
+  title="Agent tasks"
+  lead="5 agents work on the store app and the web shop. You decide on each change."
+>
+  <TaskBoard />
+  <div class="agent-tasks-open" data-open-task hidden>
+    <Button label="Back to the tasks" value="back"><Fragment set:html={chevronLeft16} /></Button>
+    {tasks.map((task) => (
+      <TaskView task={task} />
+    ))}
+  </div>
+  {agentStates.map((state) => <template data-agent-state={state}>
+    <AgentState state={state} label={stateLabels[state]} />
+  </template>)}
+  <Toast slot="overlays" closeLabel="Close" />
+</StoreApp>
+
+<script>
+  import { bindOnPages } from '../../page-binds.ts';
+  import { answerAfter } from '../../compositions/shared/server.ts';
+  import { agentTasks } from './agent-tasks.ts';
+
+  bindOnPages(() => agentTasks(answerAfter(2))(document));
+</script>

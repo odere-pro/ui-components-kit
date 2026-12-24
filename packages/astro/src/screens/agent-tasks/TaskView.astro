@@ -1,0 +1,73 @@
+---
+import { stateLabels } from '@odere-pro/core';
+import AgentLabel from '../../components/AgentLabel/AgentLabel.astro';
+import AgentState from '../../components/AgentState/AgentState.astro';
+import Button from '../../components/Button/Button.astro';
+import Card from '../../components/Card/Card.astro';
+import ErrorNote from '../../components/ErrorNote/ErrorNote.astro';
+import OptionGroup from '../../components/OptionGroup/OptionGroup.astro';
+import ProgressLog from '../../components/ProgressLog/ProgressLog.astro';
+import ProvenanceBadge from '../../components/ProvenanceBadge/ProvenanceBadge.astro';
+import Section from '../../components/Section/Section.astro';
+import WorkSummary from '../../components/WorkSummary/WorkSummary.astro';
+import TaskReview from './TaskReview.astro';
+import { failure, question } from './data.ts';
+import { logSteps, stateOf, summaryOf, type Phase, type Task } from './tasks.ts';
+
+interface Props {
+  task: Task;
+}
+
+const { task } = Astro.props;
+const { id, title, agent, steps, last = {} } = task;
+const words = { stateLabels, callLabels: { input: 'Input', output: 'Output' } };
+const first = task.phases[0];
+const open = (['question', 'error', 'working'] as const).filter((phase) =>
+  task.phases.includes(phase),
+);
+const logOf = (phase: Phase) => {
+  const step = last[phase];
+  return logSteps(steps, step && { step, state: stateOf(phase) });
+};
+---
+
+<Section id={`task-${id}`} title={title} data-view={id} hidden>
+  <div class="agent-task">
+    <p class="agent-task-line">
+      <AgentLabel agent={agent} label="Agent" />
+      <AgentState state={stateOf(first)} label={stateLabels[stateOf(first)]} />
+    </p>
+    {open.map((phase) => <div class="agent-task" data-phase={phase} hidden={phase !== first}>
+      {phase === 'question' && <Card title={question.title} text={question.text}>
+        <ProvenanceBadge label="Written by" agent={agent} />
+        <OptionGroup
+          label="Your answer"
+          name={`${id}-answer`}
+          value={question.options[0]?.value}
+          options={question.options}
+        />
+        <Button slot="actions" label="Send the answer" value="answer" seal />
+      </Card>}
+      {phase === 'working' && <p class="example-text" data-answer hidden />}
+      {phase === 'error' && <ErrorNote errorLabel="Error." {...failure} buttonLabel="Try again" />}
+      <ProgressLog
+        label={`Steps of ${agent}`}
+        state={stateOf(phase)}
+        steps={logOf(phase)}
+        open
+        {...words}
+      />
+    </div>)}
+    {task.phases.includes('done') && <div
+      class="agent-task"
+      data-phase="ready done"
+      hidden={!['ready', 'done'].includes(first)}
+    >
+      <TaskReview task={task} />
+      <div>
+        <WorkSummary {...summaryOf(task)} label="Steps" />
+        <ProgressLog label={`Steps of ${agent}`} state="done" steps={logSteps(steps)} {...words} />
+      </div>
+    </div>}
+  </div>
+</Section>
