@@ -18,6 +18,7 @@ This file lists the changes of each plugin release. The owner sets the tags.
 - `AK-08` finds a prop in lower case that moved to a different component, such as `options` on a Field.
 - `astro-build` shows the error of each form part at run time, and a form that Enter sends.
 - `astro-debug`, `astro-check`, `astro-test` and `astro-upgrade` know a prop with no effect, a file that does not reach the server, and the keys of a menu.
+- 3 new eval cases need the new parts. The old skills pass them too, so they show no gain. [The record](astro-kit/docs/astro-evals.md) tells why.
 
 ### storybook-kit 0.3.1: `states` follows shared props and taken names
 
