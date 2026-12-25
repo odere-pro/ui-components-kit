@@ -13,6 +13,8 @@
   "dependencies": {
     "@odere-pro/ui-components-kit-core": "file:tarballs/core.tgz",
     "@odere-pro/ui-components-kit-css": "file:tarballs/css.tgz",
+    "@odere-pro/ui-components-kit-icons": "file:tarballs/icons.tgz",
+    "@odere-pro/ui-components-kit-markdown": "file:tarballs/markdown.tgz",
     "@odere-pro/ui-components-kit-svelte": "file:tarballs/svelte.tgz",
     "svelte": "5.63.0"
   },

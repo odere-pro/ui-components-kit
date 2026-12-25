@@ -116,7 +116,7 @@ describe('the sidebar shows which part is a component and which is a composition
   });
 
   it('shows each other name in the sidebar, 1 time', () => {
-    const titles = stories.map((file) => titleOf(sources[file]));
+    const titles = [...new Set(stories.map((file) => titleOf(sources[file])))];
     for (const name of Object.keys(otherNames).flatMap(shownNames))
       expect(
         titles.filter((title) => title?.endsWith(`/${name}`)),

@@ -64,6 +64,12 @@ const file = (story: string, name: string): Exception => ({
 
 export const exceptions: readonly Exception[] = [
   {
+    story: 'components/CopyButton/example/CopyButtonExample.stories.ts',
+    astro: 'pnpm add @odere-pro/ui-components-kit-astro',
+    svelte: 'pnpm add @odere-pro/ui-components-kit-svelte',
+    reason: 'The command names the package of the library.',
+  },
+  {
     story: PRINCIPLES,
     astro: 'a set of Astro components',
     svelte: 'a set of Svelte components',

@@ -19,11 +19,15 @@ const known: ReadonlyMap<string, Known> = new Map(
     },
   ]),
 );
-const files = globSync('examples/**/*.svelte', { cwd: root }).sort();
+const files = globSync(['src/components/*/example/*.svelte', 'examples/patterns/*.svelte'], {
+  cwd: root,
+}).sort();
 
 describe('the examples', () => {
   it('are 1 for each component and 5 patterns', () => {
-    const names = contracts.map(({ name }) => `examples/${name}.svelte`).sort();
+    const names = contracts
+      .map(({ name }) => `src/components/${name}/example/${name}.svelte`)
+      .sort();
     expect(files.filter((file) => !file.includes('/patterns/'))).toEqual(names);
     expect(files.filter((file) => file.includes('/patterns/'))).toHaveLength(5);
   });

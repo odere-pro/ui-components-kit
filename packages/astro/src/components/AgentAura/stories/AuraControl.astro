@@ -1,0 +1,60 @@
+---
+import AgentAura from '../AgentAura.astro';
+import Button from '../../Button/Button.astro';
+import ButtonGroup from '../../ButtonGroup/ButtonGroup.astro';
+import AuraControlPart from './AuraControlPart.astro';
+import { auraControls, type AuraControlName } from './aura-controls.ts';
+
+interface Props {
+  control: AuraControlName;
+}
+
+const { control } = Astro.props;
+const { state, disables } = auraControls[control];
+const places = disables ? ['enabled', 'disabled'] : ['enabled'];
+---
+
+<div class="aura-control" data-aura-control={control} data-state={state}>
+  <div data-switches>
+    <ButtonGroup label="State of the control">
+      <Button label="Agent works" value="working" pressed />
+      <Button label="Focus" value="focus" pressed={false} />
+      {disables && <Button label="Disabled" value="disabled" pressed={false} />}
+    </ButtonGroup>
+  </div>
+  {places.map((place) => <div data-place={place} hidden={place === 'disabled'}>
+    {control === 'Composer' ? (
+      <AuraControlPart control={control} />
+    ) : (
+      <AgentAura stateLabel={state} working>
+        <AuraControlPart control={control} disabled={place === 'disabled'} />
+      </AgentAura>
+    )}
+  </div>)}
+  {control !== 'Composer' && <p data-words>{state}</p>}
+</div>
+
+<script>
+  import { bindAuraControl } from './aura-control.ts';
+  import { bindOnPages } from '../../../page-binds.ts';
+
+  bindOnPages(() => {
+    const pages = [...document.querySelectorAll<HTMLElement>('[data-aura-control]')];
+    const stops = pages.map(bindAuraControl);
+    return () => stops.forEach((stop) => stop());
+  });
+</script>
+
+<style>
+  .aura-control {
+    display: grid;
+    gap: var(--ui-space-6);
+    max-inline-size: 400px;
+    padding: var(--ui-space-5);
+  }
+
+  .aura-control > [data-words] {
+    margin: 0;
+    color: var(--ui-color-muted);
+  }
+</style>

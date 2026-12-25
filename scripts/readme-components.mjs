@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { globSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -45,9 +45,7 @@ export function loadComponents(root, library) {
     .map((file) => {
       const name = basename(file, '.md');
       const folder = join(root, `packages/${library}/src/components/${name}`);
-      const stories = readdirSync(folder)
-        .filter((entry) => entry.endsWith('.stories.ts'))
-        .sort();
+      const stories = globSync(['*.stories.ts', 'stories/*.stories.ts'], { cwd: folder }).sort();
       return {
         name,
         use: readDescription(readFileSync(join(advice, file), 'utf8')),

@@ -20,6 +20,7 @@ The libraries share no code, so nothing else sees a difference between them. [AD
 | `src/story-pairs.ts` | Finds the 2 files of a story by the same path |
 | `src/astro-side.ts`, `src/svelte-side.ts` | Render 1 story on the server of its framework |
 | `src/same-html.ts` | Writes HTML as an outline. It sorts the attributes, gives made ids a place number, and drops comments, scripts and the white space that a browser does not show |
+| `src/script-hooks.ts` | An example of Astro has a page script. The script finds an element by an `id` or a `data-` name, and Svelte needs none. This file reads these names from the 2 examples and takes them out of the outline of Astro. A name that no script reads stays |
 | `src/exceptions.ts` | Lists each text that must differ, such as a code sample: the story file, the 2 texts and the reason. A text that its story does not have fails the check |
 
 Run `pnpm --filter @odere-pro/ui-components-kit-parity run test`.

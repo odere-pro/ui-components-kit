@@ -9,7 +9,7 @@ import {
   toastMessages,
 } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { answerAfter, heldAnswer } from '../../compositions/shared/server.ts';
+import { answerAfter, heldAnswer } from '../../compositions/shared/fake-server.ts';
 import { keepPage, startExample, type Play } from '../../compositions/shared/story.ts';
 import AgentTasks from './AgentTasks.astro';
 import { agentTasks } from './agent-tasks.ts';

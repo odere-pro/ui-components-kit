@@ -16,15 +16,13 @@ The owner asked for 100% parity, and for 2 libraries that are completely separat
 
 | File | Role |
 |---|---|
-| `src/components/<Name>/` | The component `<Name>.svelte`, its stories and its render tests |
+| `src/components/<Name>/` | All files of 1 component. The `AGENTS.md` of the folder lists them. See [The folder of a component](#the-folder-of-a-component) |
 | `src/form/`, `src/list/`, `src/markdown/`, `src/diff/` | The inner parts of the components |
 | `src/compositions/`, `src/screens/`, `src/guide/`, `src/test/` | The files that only stories and tests use. The package does not ship them |
 | `src/checked.ts` | Throws `<Name>: <problems>` when the props have a problem |
 | `src/given-props.ts` | `givenProps` of `core`, and it keeps the symbol keys. Svelte gives `{@attach}` to a component under such a key. Import it in place of the one of `core` |
 | `src/root-attributes.ts` | `rootAttributes` of `core`, and it takes a `class` that is a list or an object, as an element of Svelte does |
 | `src/focus.ts` | Tells if a part holds the focus, and writes the status text. A component uses it when a prop takes away the button that the user pressed |
-| `src/components/Dialog/bind-with-openers.ts` | Binds the Dialog, and each button that opens it and comes later |
-| `src/components/Tooltip/bind-to-control.ts` | Binds the Tooltip again when the app draws its control again |
 | `src/changes.test.ts`, `src/test/changes-page.ts` | Change the props of a component on the page in Chromium, and check the focus, the status and the values. Add a case when a component keeps state |
 | `src/test/browser-page.ts` | Builds a page of a test and opens it in Chromium |
 | `src/events.ts` | The types of the events of each component. `EventProps<'Dialog'>` gives the props `onconfirm` and `ondismiss`. The names come from the lists of `core`. `core` has no type for most of the details, so they are here |
@@ -36,8 +34,9 @@ The owner asked for 100% parity, and for 2 libraries that are completely separat
 | `src/events.test.ts`, `src/test/events-page.ts` | Do the user action of each event in Chromium, and prove that the listener of the prop hears it 1 time, also after the prop changes. A new event with no case fails the type check |
 | `src/test/render-html.ts` | Gives the server HTML of a component to a render test |
 | `src/test/while-shown.ts` | Takes the place of `src/while-shown.ts` in Storybook (`test-binds.ts`), so that `stopComponentScripts` can stop each behaviour. `startComponentScripts` starts them again after each story, as the scripts of an Astro page do |
+| `own-parts.ts` | Lets an example import the package by its name in Storybook and in a test |
 | `build.ts` | Packs only the files that ship, because `svelte-package` reads each file of its input folder and fails on the types of the stories |
-| `facts/`, `examples/` | The generator of the facts for agents, and 1 example for each component and each pattern. [facts/AGENTS.md](facts/AGENTS.md) tells how |
+| `facts/`, `examples/patterns/` | The generator of the facts for agents, and 1 page for each pattern. [facts/AGENTS.md](facts/AGENTS.md) tells how |
 
 ### Commands
 
@@ -50,6 +49,31 @@ The owner asked for 100% parity, and for 2 libraries that are completely separat
 | `pnpm --filter @odere-pro/ui-components-kit-svelte run lint` | ESLint |
 | `pnpm --filter @odere-pro/ui-components-kit-svelte run build` | `build.ts` puts the code in `dist/src` and the types in `dist/types`. Then `facts/build.ts` writes `dist/facts` |
 | `pnpm --filter @odere-pro/ui-components-kit-svelte run storybook` | Storybook on port 6007. `.storybook/library-name.ts` gives the name of the library, which `manager.ts` shows at the top of the sidebar and first in the browser tab. The button "Run tests" tests the dark mode only, because Storybook gives the 2 test projects of light and dark the same name |
+
+## The folder of a component
+
+All files of a component are in `src/components/<Name>/`, as in [ADR 0030](../../docs/adr/0030-component-folder-and-code-to-copy.md).
+
+| Path | What it holds |
+|---|---|
+| `<Name>.svelte`, `<Name>.test.ts` | The component and its render tests |
+| `<Name>.stories.ts` | The stories, when 1 file is enough |
+| `stories/` | The stories and their helpers, when there are more files |
+| `example/` | The example: the code to copy for a first use, and its story |
+| `AGENTS.md` | The list of the files, what the component needs, and its facts |
+
+- `make docs guides` writes each `AGENTS.md` from the files and the imports. It keeps the text under "Facts". `make docs guides-check` fails when one is old, or when a file is missing or outside its folder.
+- `stories` in `.storybook/main.ts` lists the examples first, so a click on a component in the sidebar opens its example.
+- Only `<Name>.svelte` and its helpers ship. The package leaves out the stories, the tests, the example and the guide.
+- A helper that 2 or more components use is in `src/test/`.
+
+## The code to copy
+
+- Each story has the panel "Code". It shows the install line, the styles, the packages and components that the story needs, and the code to paste.
+- The code follows Controls. The code of a composition or a screen has all its files, and 1 command that writes them.
+- `src/test/copied-code.test.ts` renders the code of each story and compares it with the story. `make pkg fixture` checks the types of all the copied code, and opens each example, composition and screen in a real app.
+- A story of a new component gets this with no work. Write only `example/<Name>.svelte` and `example/<Name>Example.stories.ts`: copy the ones of another component.
+- Name no file of a composition or a screen `server.ts`: SvelteKit refuses to load such a file in the browser.
 
 ## Rules for a component
 

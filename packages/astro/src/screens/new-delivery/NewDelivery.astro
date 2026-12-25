@@ -223,7 +223,7 @@ const plan = [
 
 <script>
   import { bindOnPages } from '../../page-binds.ts';
-  import { answerAfter } from '../../compositions/shared/server.ts';
+  import { answerAfter } from '../../compositions/shared/fake-server.ts';
   import { newDelivery } from './new-delivery.ts';
 
   bindOnPages(() => newDelivery({ agent: answerAfter(1), server: answerAfter(1) })(document));

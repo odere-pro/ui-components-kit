@@ -112,12 +112,13 @@ describe('the parity of the images', () => {
     expect(reportOf(parity)).toContain('take it out of own-code.ts');
   });
 
-  it('lists the pages of the exceptions of the HTML check, and no other page', () => {
+  it('lists the pages with an image of the exceptions of the HTML check, and no other page', () => {
     const files = [...new Set(exceptions.map(({ story }) => story))];
-    const pages = files.map((file) => {
+    const pages = files.flatMap((file) => {
       const source = readFileSync(join(astroSrc, file), 'utf8');
+      if (source.includes("tags: ['visual-none']")) return [];
       const title = /^export default \{\s+title: '([^']+)'/m.exec(source)?.[1] ?? file;
-      return `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}__page`;
+      return [`${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}__page`];
     });
     expect([...ownCode].sort()).toEqual(pages.sort());
   });

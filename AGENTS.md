@@ -38,6 +38,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | fixture app | `make pkg fixture`: packs each package, installs the tarballs in `fixtures/astro-app` outside the workspace, builds it and tests it in Chromium (part of `make check-all`). `make pkg fixture-webkit` tests it in WebKit, and CI uses both. `make pkg fixture-changed` runs it only when a package changed (part of `make check`) |
 | release dry run | `make pkg dry-run`: the steps of the dry run of `release.yml` in a temp copy. It publishes nothing |
 | documents | `make docs all` |
+| guides of the component folders | `make docs guides` writes them, `make docs guides-check` (part of `make docs all`) fails when one is old |
 | standards register | `make docs standards` |
 | component list of the library READMEs | `make docs readme` writes it. `make test gates` fails when it is old |
 | skill standard | `make skill lint` (part of `make check`) |

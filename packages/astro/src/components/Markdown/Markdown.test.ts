@@ -3,8 +3,8 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { markdown } from '@odere-pro/ui-components-kit-core';
 import { parseMarkdown } from '@odere-pro/ui-components-kit-markdown';
 import Markdown from './Markdown.astro';
-import MarkdownOwn from '../../test/MarkdownOwn.astro';
-import * as stories from './Markdown.stories.ts';
+import MarkdownOwn from './stories/MarkdownOwn.astro';
+import * as stories from './stories/Markdown.stories.ts';
 
 const { texts } = markdown.fixtures.default;
 

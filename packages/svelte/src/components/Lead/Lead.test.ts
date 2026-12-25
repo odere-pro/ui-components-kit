@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
 import { lead } from '@odere-pro/ui-components-kit-core';
 import Lead from './Lead.svelte';
-import * as stories from './Lead.stories.ts';
+import * as stories from './stories/Lead.stories.ts';
 
 const render = async (props: object | undefined) => {
   return renderHtml(Lead, { props: { ...props } });

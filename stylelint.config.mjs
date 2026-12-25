@@ -7,6 +7,6 @@ export default {
     '**/storybook-static/**',
     'tmp/**',
     '.claude/evals/**',
-    'out/**',
+    '**/out/**',
   ],
 };

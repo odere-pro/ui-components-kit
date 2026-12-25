@@ -1,0 +1,35 @@
+---
+description: 'The folder of the SearchDialog for Astro: its files, what it needs and where its rules are.'
+tags: [astro, component]
+timestamp: 2026-12-25T23:45:00Z
+---
+
+# SearchDialog
+
+**Bottom line:** A search window over the page that a key shortcut or a button opens, with results in groups.
+
+## Why
+
+All files of the SearchDialog are in this folder: the code, the example, the stories and the tests. The rules that each library shares have 1 home outside it:
+
+- [The spec](../../../../../specs/SearchDialog.md): the props, the look, the behaviour and the cases
+- [The advice](../../../../core/advice/SearchDialog.md): when to use it, and the mistakes
+- [The Svelte version](../../../../svelte/src/components/SearchDialog): the same part, with the same files
+
+## How
+
+| File | Role |
+|---|---|
+| `SearchDialog.astro` | The component. An app gets this file |
+| `SearchDialog.stories.ts` | The states in Storybook, each with its check |
+| `SearchDialog.test.ts` | The tests of the HTML that it renders |
+| `example/SearchDialog.astro` | The example: the code to copy for a first use |
+| `example/SearchDialogExample.stories.ts` | Shows the example in Storybook |
+
+The component needs:
+
+- Other components: [Button](../Button), [Link](../Link), [VisuallyHidden](../VisuallyHidden)
+- Shared files: [icon-named.ts](../../icon-named.ts), [page-binds.ts](../../page-binds.ts)
+- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
+
+If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

@@ -108,7 +108,7 @@ The component style reads only `--ui-*` variables.
 | `working` | `{ stateLabel: "agent-2 is writing a summary", working: true }` | The aura |
 
 - The sidebar has 1 story for each control. The 3 buttons above the control turn the agent, the focus and the disabled state on and off. A control with no disabled state, such as the Menu and the Composer, has 2 buttons.
-- `src/test/aura-controls.ts` lists the controls of these stories. A new control gets a row there and a story.
+- `stories/aura-controls.ts` in the folder of the AgentAura lists the controls of these stories. A new control gets a row there and a story.
 - The other stories are checks and do not show in the sidebar. The story `Default` adds `working: true` to its fixture. The stories `On Page`, `On Card` and `On Side` measure the controls on each ground, in the 2 themes. The story `Starts` turns the state on and off with the attribute only.
 
 ## Questions to the owner

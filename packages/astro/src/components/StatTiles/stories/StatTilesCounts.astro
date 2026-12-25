@@ -1,0 +1,15 @@
+---
+import type { StatTilesProps } from '@odere-pro/ui-components-kit-core';
+import StatTiles from '../StatTiles.astro';
+
+interface Props {
+  counts: number[];
+  tile: StatTilesProps['tiles'][number];
+}
+
+const { counts, tile } = Astro.props;
+---
+
+{counts.map((count) => (
+  <StatTiles tiles={Array.from({ length: count }, () => tile)} />
+))}

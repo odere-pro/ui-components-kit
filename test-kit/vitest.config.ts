@@ -3,13 +3,22 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    include: ['src/**/*.test.ts'],
-    browser: {
-      enabled: true,
-      headless: true,
-      provider: playwright({}),
-      instances: [{ browser: 'chromium' }],
-      screenshotFailures: false,
-    },
+    projects: [
+      {
+        test: {
+          name: 'browser',
+          include: ['src/**/*.test.ts'],
+          exclude: ['src/**/*.node.test.ts'],
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright({}),
+            instances: [{ browser: 'chromium' }],
+            screenshotFailures: false,
+          },
+        },
+      },
+      { test: { name: 'node', include: ['src/**/*.node.test.ts'], environment: 'node' } },
+    ],
   },
 });

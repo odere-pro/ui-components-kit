@@ -8,7 +8,7 @@
   import ToolCallCard from '../../components/ToolCallCard/ToolCallCard.svelte';
   import VisuallyHidden from '../../components/VisuallyHidden/VisuallyHidden.svelte';
   import WorkSummary from '../../components/WorkSummary/WorkSummary.svelte';
-  import { answerAfter } from '../../compositions/shared/server.ts';
+  import { answerAfter } from '../../compositions/shared/fake-server.ts';
   import StoreApp from '../shared/StoreApp.svelte';
   import AgentMessage from './AgentMessage.svelte';
   import { assistant } from './assistant.ts';

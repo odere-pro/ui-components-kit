@@ -1,6 +1,6 @@
 import { appNavList, toastMessages } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { answerAfter, heldAnswer } from '../shared/server.ts';
+import { answerAfter, heldAnswer } from '../shared/fake-server.ts';
 import { keepPage, startExample, type Play } from '../shared/story.ts';
 import SettingsForm from './SettingsForm.svelte';
 import { settingsForm } from './settings-form.ts';

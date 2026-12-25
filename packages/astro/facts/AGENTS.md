@@ -28,7 +28,7 @@ An agent guesses the props of a component that it does not know. The facts come 
 ## Rules
 
 - The plugin `astro-kit` reads the file names, the headings and the keys of `theme.json`. A change of one needs a change of the plugin.
-- A new component needs `packages/core/advice/<Name>.md` and `examples/<Name>.astro`. A new pattern needs a page in `examples/patterns/`.
+- A new component needs `packages/core/advice/<Name>.md` and `src/components/<Name>/example/<Name>.astro`. A new pattern needs a page in `examples/patterns/`.
 - An advice file has the sections "Use it when", "Use something else when", "Accessibility" and "Mistakes". It has "Slots" when the component has a slot, with 1 line for each slot.
 - Advice holds no rule ID, no owner remark and no link to a file of this repo. The reader has only the package.
 - An example imports from `@odere-pro/ui-components-kit-astro`, as an app does.

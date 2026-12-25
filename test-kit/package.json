@@ -13,6 +13,9 @@
     "lint": "eslint src"
   },
   "devDependencies": {
+    "@odere-pro/ui-components-kit-core": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "playwright": "catalog:",
     "storybook": "catalog:",

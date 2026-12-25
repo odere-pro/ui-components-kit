@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { frame } from '@odere-pro/ui-components-kit-core';
 import Frame from './Frame.astro';
-import * as stories from './Frame.stories.ts';
+import * as stories from './stories/Frame.stories.ts';
 
 const slots = {
   left: '<ul><li>Start</li></ul>',

@@ -1,10 +1,32 @@
+import { globSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { outline } from './same-html.ts';
+import { outline, ROWS } from './same-html.ts';
 
 const grain = (id: string, link: string) =>
   `<svg><filter id="${id}"></filter><rect filter="url(#${link})"></rect></svg>`;
 
+const styles = new URL('../../../packages/css/styles/components/', import.meta.url);
+const css = globSync('*.css', { cwd: styles })
+  .map((file) => readFileSync(new URL(file, styles), 'utf8'))
+  .join('\n');
+
 describe('the outline of a page', () => {
+  it.each(ROWS)(
+    'drops the space between 2 items of %s, because the style makes it a row',
+    (row) => {
+      const at = css.indexOf(`\n  ${row} {`);
+      expect(css.slice(at, css.indexOf('}', at))).toContain('display: flex;');
+    },
+  );
+
+  it('drops no text of a row, and no space of another element', () => {
+    const group = (text: string) =>
+      outline(`<i class="ui-button-group"><b>a</b>${text}<b>b</b></i>`);
+    expect(group(' ')).toBe(group(''));
+    expect(group(' or ')).not.toBe(group(''));
+    expect(outline('<i><b>a</b> <b>b</b></i>')).not.toBe(outline('<i><b>a</b><b>b</b></i>'));
+  });
+
   it('is the same when only the made ids differ', () => {
     expect(outline(grain('ui-grain-1', 'ui-grain-1'))).toBe(
       outline(grain('ui-grain-s2', 'ui-grain-s2')),

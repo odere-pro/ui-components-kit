@@ -10,6 +10,7 @@ const FILES = {
   stories: { parts: 4, seconds: 65 },
   settings: { parts: 4, seconds: 50 },
   measures: { parts: 1, seconds: 40 },
+  controls: { parts: 2, seconds: 30 },
 };
 
 const projects = Object.entries(FILES).flatMap(([file, { parts, seconds }]) =>

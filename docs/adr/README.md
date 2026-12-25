@@ -41,6 +41,7 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0027](0027-run-the-measures-in-parts.md) | Run the measures in parts, in Vitest | Accepted |
 | [0028](0028-separate-libraries-equal-output.md) | Keep the libraries separate and compare what they draw | Accepted |
 | [0029](0029-package-names-and-one-version.md) | Name each package after the kit and give all of them 1 version | Accepted |
+| [0030](0030-component-folder-and-code-to-copy.md) | Keep all files of a component in its folder, and show code to copy in each story | Accepted |
 
 ## Rules for a record
 

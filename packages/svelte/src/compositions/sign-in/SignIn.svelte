@@ -8,7 +8,7 @@
   import Field from '../../components/Field/Field.svelte';
   import VisuallyHidden from '../../components/VisuallyHidden/VisuallyHidden.svelte';
   import { whileShown } from '../../while-shown.ts';
-  import { answerAfter } from '../shared/server.ts';
+  import { answerAfter } from '../shared/fake-server.ts';
   import { signIn } from './sign-in.ts';
 
   const bind = signIn(answerAfter(1));

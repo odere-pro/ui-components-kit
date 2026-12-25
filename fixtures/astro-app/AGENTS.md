@@ -16,7 +16,7 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 
 1. `scripts/fixture-check.mjs` builds the packages with turbo.
 2. It copies this folder to a temp folder outside the repo, so pnpm does not see the workspace.
-3. It copies the examples of `packages/astro/examples/` into the copy. Then it packs each package that `package.json` names to `tarballs/<name>.tgz` in the copy. `pnpm-workspace.yaml` overrides each `@odere-pro` package with its tarball, so a package that depends on another one also gets the tarball, not the registry version.
+3. It copies the pages of `packages/astro/examples/patterns/` and the code of the Code panel into the copy. Then it packs each package that `package.json` names to `tarballs/<name>.tgz` in the copy. `pnpm-workspace.yaml` overrides each `@odere-pro` package with its tarball, so a package that depends on another one also gets the tarball, not the registry version.
 4. It installs the app and loads each entry. Each entry must have an export, and each named import of `src/` must exist.
 5. It runs `astro check`, so the types of the packed components fit their use in the app. Then it runs `astro build` and checks `dist/index.html`.
 6. It installs each browser of `FIXTURE_BROWSERS` (`chromium` by default) for the pinned Playwright version, if the machine does not have it.
@@ -42,7 +42,7 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 | `src/pages/form-controls.astro` | A form with a Select, a required MultiSelect and an Autocomplete with `optionsOnly`, a MultiSelect in a Popover and an Autocomplete in a Dialog. A narrow MultiSelect has a choice of 2 lines. A second form has a Slider. It writes each sent form in `window.sent` |
 | `src/pages/frame/[page].astro` | 2 high pages with a Frame and the `ClientRouter`, for the scroll of a page change |
 | `src/pages/aura.astro` | A working AgentAura around a Button, a seal Button, a Field, a Field with a date, a Tooltip and a Link, and a working Composer |
-| `src/pages/example/[name].astro` | 1 page for each example of `packages/astro/examples/`. The check copies the examples to `src/examples/` of the temp copy |
+| `src/copied/`, `src/pages/copied/` | Only in the temp copy: the code of the Code panel for each story, and 1 page for each example, composition and screen. `test/copied.test.mjs` opens each page wide and on a phone |
 | `src/pages/pattern-example/` | Only in the temp copy: the pages of `packages/astro/examples/patterns/`, as an app would have them |
 | `src/pages/pattern/document.astro` | The pattern `docs/patterns/document-page.md`: 1 DocLayout with a PartNav, 2 Tocs, 2 Parts and 4 Sections |
 | `src/pages/pattern/app-screen/[theme].astro` | An app screen: a Frame with a PageTitle in its slot `header`. 1 page for each mode of each theme. The 2 pages of classic load `classic.css` in a style of the page |

@@ -1,3 +1,4 @@
+import { changeText, controlsOf, resetArgs, setArgs } from './change.ts';
 import { contrastFindings, forcedColourFindings } from './colour.ts';
 import { elementsOf, isDrawn, storyRoot, textsOf, type Finding } from './dom.ts';
 import { partFindings } from './parts.ts';
@@ -5,6 +6,10 @@ import { endMotion, framesAreDone, hearNoFrame, resultOf, sizesFollow } from './
 import { textFindings } from './text.ts';
 
 const measures = {
+  changeText,
+  controlsOf,
+  resetArgs,
+  setArgs,
   endMotion,
   resultOf,
   framesAreDone,

@@ -1,14 +1,13 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   browsersOf,
   changedFiles,
-  copyExamples,
   importedNames,
   packagesFor,
   touchesPackages,
@@ -146,7 +145,7 @@ test('R5-1 the fixture resolves each package of the scope, also a dependency of 
   }
 });
 
-test('the SvelteKit app declares 3 packages, hides the others and gets the tarball of each', () => {
+test('the SvelteKit app declares the packages of the install line, hides the others and gets the tarball of each', () => {
   const { found, problems } = packagesFor(ROOT, fileURLToPath(KIT));
   assert.deepEqual(problems, []);
   const names = found.map(({ name }) => name).sort();
@@ -171,6 +170,8 @@ test('the SvelteKit app declares 3 packages, hides the others and gets the tarba
     [
       '@odere-pro/ui-components-kit-core',
       '@odere-pro/ui-components-kit-css',
+      '@odere-pro/ui-components-kit-icons',
+      '@odere-pro/ui-components-kit-markdown',
       '@odere-pro/ui-components-kit-svelte',
     ],
   );
@@ -275,17 +276,4 @@ test('R5-4 --if-changed skips the check when no package changed since the base',
   });
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /the astro app, skipped/);
-});
-
-test('the fixture gets each example of a component and each pattern as a page', () => {
-  const app = temp('fixture-examples-');
-  copyExamples(ROOT, app);
-  const from = join(ROOT, 'packages/astro/examples');
-  const parts = readdirSync(from).filter((name) => name.endsWith('.astro'));
-  assert.ok(parts.length > 40);
-  assert.deepEqual(readdirSync(join(app, 'src/examples')).sort(), parts.sort());
-  assert.deepEqual(
-    readdirSync(join(app, 'src/pages/pattern-example')).sort(),
-    readdirSync(join(from, 'patterns')).sort(),
-  );
 });

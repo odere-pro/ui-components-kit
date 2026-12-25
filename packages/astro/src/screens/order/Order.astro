@@ -117,7 +117,7 @@ const lead = order ? leadOf(order) : 'The app does not know this number.';
 
 <script>
   import { bindOnPages } from '../../page-binds.ts';
-  import { answerAfter } from '../../compositions/shared/server.ts';
+  import { answerAfter } from '../../compositions/shared/fake-server.ts';
   import { orderPage } from './order.ts';
 
   bindOnPages(() => orderPage(answerAfter(1))(document));

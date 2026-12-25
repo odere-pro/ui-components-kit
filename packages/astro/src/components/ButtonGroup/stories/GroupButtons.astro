@@ -1,0 +1,14 @@
+---
+import type { ButtonProps } from '@odere-pro/ui-components-kit-core';
+import Button from '../../Button/Button.astro';
+
+interface Props {
+  buttons: ButtonProps[];
+}
+
+const { buttons } = Astro.props;
+---
+
+{buttons.map((button) => (
+  <Button {...button} />
+))}

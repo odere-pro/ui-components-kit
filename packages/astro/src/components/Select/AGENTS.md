@@ -1,0 +1,34 @@
+---
+description: 'The folder of the Select for Astro: its files, what it needs and where its rules are.'
+tags: [astro, component]
+timestamp: 2026-12-25T23:45:00Z
+---
+
+# Select
+
+**Bottom line:** A form field with 1 choice out of many, on the native select of the browser.
+
+## Why
+
+All files of the Select are in this folder: the code, the example, the stories and the tests. The rules that each library shares have 1 home outside it:
+
+- [The spec](../../../../../specs/Select.md): the props, the look, the behaviour and the cases
+- [The advice](../../../../core/advice/Select.md): when to use it, and the mistakes
+- [The Svelte version](../../../../svelte/src/components/Select): the same part, with the same files
+
+## How
+
+| File | Role |
+|---|---|
+| `Select.astro` | The component. An app gets this file |
+| `Select.stories.ts` | The states in Storybook, each with its check |
+| `Select.test.ts` | The tests of the HTML that it renders |
+| `example/Select.astro` | The example: the code to copy for a first use |
+| `example/SelectExample.stories.ts` | Shows the example in Storybook |
+
+The component needs:
+
+- Shared files: [form/FormControl.astro](../../form/FormControl.astro)
+- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
+
+If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

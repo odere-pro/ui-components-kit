@@ -1,6 +1,8 @@
 import type { Component } from 'svelte';
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
 import classicCss from '@odere-pro/ui-components-kit-tokens/classic.css?inline';
+import { withControls } from '@odere-pro/ui-components-kit-test-kit/code/controls.ts';
+import { showCode } from '@odere-pro/ui-components-kit-test-kit/code/show-code.ts';
 import { keepAttributes, paintFrame, scrollAtOnce, scrollToStart } from './canvas.ts';
 import { keepPlaceLinksInStory } from './links.ts';
 import { isMode } from './modes.ts';
@@ -24,6 +26,15 @@ const withPage = (story: () => unknown, { globals }: Context) => {
   return story();
 };
 
+const withCode = showCode({
+  library: 'svelte',
+  stories: import.meta.glob('../src/{components,compositions,screens}/**/*.stories.ts', {
+    query: '?story-code',
+    import: 'default',
+  }),
+  icons: () => import('@odere-pro/ui-components-kit-icons'),
+});
+
 export default {
   render: (args: Record<string, unknown>, { component }: Context) => ({
     Component: StoryHost,
@@ -36,7 +47,9 @@ export default {
       attributeName: 'data-mode',
     }),
     withPage,
+    withCode,
   ],
+  argTypesEnhancers: [withControls],
   globalTypes: {
     uiTheme: {
       description: 'The theme: default or classic',

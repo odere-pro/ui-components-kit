@@ -16,7 +16,10 @@ for (const library of ['astro', 'svelte'])
     const folder = `${ROOT}packages/${library}`;
     const readme = readFileSync(`${folder}/README.md`, 'utf8');
     const [first] = readme.matchAll(/^npm install (.+)$/gm);
-    const examples = globSync(`${folder}/examples/**/*.${library}`);
+    const examples = globSync([
+      `${folder}/src/components/*/example/*.${library}`,
+      `${folder}/examples/patterns/*.${library}`,
+    ]);
     const needed = new Set(
       examples.flatMap((path) => [...importedNames(readFileSync(path, 'utf8')).keys()]),
     );

@@ -8,7 +8,7 @@ import {
 } from 'playwright';
 import { build } from 'vite';
 import type { StoryResult } from './page/story.ts';
-import { ALL_STORIES, serveSite } from './site.ts';
+import { serveSite } from './site.ts';
 
 const bundleMeasures = async (): Promise<string> => {
   const entry = fileURLToPath(new URL('./page/index.ts', import.meta.url));
@@ -22,7 +22,7 @@ const bundleMeasures = async (): Promise<string> => {
   return bundle.output[0].code;
 };
 
-type OpenOptions = { axe?: boolean; allStories?: boolean };
+type OpenOptions = { axe?: boolean };
 
 export type StoryPage = {
   page: Page;
@@ -86,10 +86,9 @@ export const startStorybook = async () => {
     return {
       page,
       problems,
-      open: async (id, { axe = true, allStories = false } = {}) => {
+      open: async (id, { axe = true } = {}) => {
         const query = new URLSearchParams({ viewMode: 'story', id });
         if (!axe) query.set('globals', 'a11y.manual:!true');
-        if (allStories) query.set(ALL_STORIES, '');
         await page.goto(`${origin}/iframe.html?${query}`);
         await settle(id);
       },

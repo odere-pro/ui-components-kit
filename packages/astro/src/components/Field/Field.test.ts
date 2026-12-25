@@ -3,10 +3,10 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { field, fieldTypes } from '@odere-pro/ui-components-kit-core';
 import { errorCircle16 } from '@odere-pro/ui-components-kit-icons';
 import Field from './Field.astro';
-import * as textStories from './Field.stories.ts';
-import * as dateStories from './FieldDate.stories.ts';
-import * as numberStories from './FieldNumber.stories.ts';
-import * as searchStories from './FieldSearch.stories.ts';
+import * as textStories from './stories/Field.stories.ts';
+import * as dateStories from './stories/FieldDate.stories.ts';
+import * as numberStories from './stories/FieldNumber.stories.ts';
+import * as searchStories from './stories/FieldSearch.stories.ts';
 import { expectStories } from '../../test/render.ts';
 
 const { fixtures } = field;

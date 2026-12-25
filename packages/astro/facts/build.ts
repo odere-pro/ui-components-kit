@@ -22,6 +22,10 @@ const read = (path: string): string => {
 
 const contracts: readonly Contract[] = [...components, ...layouts, ...agentParts];
 
+const exampleOf = (name: string): string =>
+  `packages/astro/src/components/${name}/example/${name}.astro`;
+const patternOf = (name: string): string => `packages/astro/examples/patterns/${name}.astro`;
+
 const sourcesOf = (contract: Contract): Sources => {
   const { name } = contract;
   return {
@@ -29,7 +33,7 @@ const sourcesOf = (contract: Contract): Sources => {
     spec: read(`specs/${name}.md`),
     advice: read(`packages/core/advice/${name}.md`),
     source: read(`packages/astro/src/components/${name}/${name}.astro`),
-    example: read(`packages/astro/examples/${name}.astro`),
+    example: read(exampleOf(name)),
   };
 };
 
@@ -39,8 +43,8 @@ const patternNames = (): string[] =>
     .map((file) => basename(file, '.md'))
     .sort();
 
-const exampleProblem = (name: string, example: string): string[] =>
-  example === '' ? [`${name}: no example in packages/astro/examples/`] : [];
+const exampleProblem = (file: string, example: string): string[] =>
+  example === '' ? [`${file} does not exist`] : [];
 
 export const makeFacts = (version: string): Facts => {
   const problems: string[] = [];
@@ -50,13 +54,13 @@ export const makeFacts = (version: string): Facts => {
     .sort((a, b) => a.contract.name.localeCompare(b.contract.name));
   for (const sources of parts) {
     const { name } = sources.contract;
-    problems.push(...adviceProblems(sources), ...exampleProblem(name, sources.example));
+    problems.push(...adviceProblems(sources), ...exampleProblem(exampleOf(name), sources.example));
     files.set(`${name}.md`, componentPage(sources));
   }
   const patterns = patternNames().map((name) => {
     const doc = read(`docs/patterns/${name}.md`);
-    const example = read(`packages/astro/examples/patterns/${name}.astro`);
-    problems.push(...patternProblems(name, doc), ...exampleProblem(name, example));
+    const example = read(patternOf(name));
+    problems.push(...patternProblems(name, doc), ...exampleProblem(patternOf(name), example));
     files.set(`patterns/${name}.md`, patternPage(doc, example));
     return { file: name, title: patternTitle(doc), use: readDocument(doc).description };
   });

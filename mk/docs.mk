@@ -1,8 +1,8 @@
-.PHONY: docs.readme docs.standards docs.vocab docs.vocab-all docs.vocab-keep
+.PHONY: docs.readme docs.standards docs.guides docs.guides-check docs.vocab docs.vocab-all docs.vocab-keep
 
 PARAMS_docs.vocab := BASE
 
-docs.all: docs.standards
+docs.all: docs.standards docs.guides-check
 
 test.gates: docs.vocab
 
@@ -13,6 +13,12 @@ docs.standards: ## Check the standards register
 
 docs.readme: ## Write the component list in the README of each library again
 	node scripts/readme-components.mjs
+
+docs.guides: ## Write the guide of each component folder again
+	node scripts/component-guides.mjs
+
+docs.guides-check: ## Fail when the guide of a component folder is old
+	node scripts/component-guides.mjs --check
 
 docs.vocab: ## Check the vocabulary on the changed lines
 	node scripts/vocab-check.mjs $(BASE_OPT)

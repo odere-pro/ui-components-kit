@@ -15,7 +15,7 @@
   import StatTiles from '../../components/StatTiles/StatTiles.svelte';
   import Table from '../../components/Table/Table.svelte';
   import Toast from '../../components/Toast/Toast.svelte';
-  import { answerAfter } from '../../compositions/shared/server.ts';
+  import { answerAfter } from '../../compositions/shared/fake-server.ts';
   import StoreApp from '../shared/StoreApp.svelte';
   import { orderHref } from '../shared/app.ts';
   import { kronor } from '../shared/orders.ts';

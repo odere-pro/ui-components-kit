@@ -27,7 +27,8 @@ The layers go from the cheapest to the most expensive. [Record 0020](../adr/0020
 | tokens | `packages/tokens/src/*.test.ts` | Each value and the contrast of each pair | How a component uses the value |
 | css | `packages/css/src/*.test.ts` | The text of a shared rule and a print rule | The result of the rule on the screen |
 | render | `packages/<library>/src/components/<Name>/<Name>.test.ts` | The HTML of a component: roles, names, ids, states, text | Size, colour, focus |
-| story | `<Name>.stories.ts` with a `play` test | The computed style, the layout, the focus and axe, in light and dark | A real pointer, the script of the component, 2 components on a page |
+| story | `<Name>.stories.ts` or `stories/` in the folder of the component, with a `play` test | The computed style, the layout, the focus and axe, in light and dark | A real pointer, the script of the component, 2 components on a page |
+| copied code | `packages/<library>/src/test/copied-code.test.ts` | The code of the Code panel draws another page than its story | A type error, a missing package. `make pkg fixture` finds these |
 | measure | `packages/<library>/measure/` | In each story of the static Storybook: cut text, low contrast, a page that scrolls sideways, a hidden text in forced colours, a state that stays from the story before | If the look is the correct one |
 | page | `fixtures/astro-app/test/`, and `fixtures/sveltekit-app/test/` for the Svelte library | The packed components on a built page: scripts, a real pointer, a finger, page changes, print, forced colours | Small shifts of the look |
 | image | `packages/<library>/visual/baselines/` | Each change of the look of a story | A fault that is in the baseline too |

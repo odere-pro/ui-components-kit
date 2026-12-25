@@ -13,7 +13,7 @@
   import Select from '../../components/Select/Select.svelte';
   import Toast from '../../components/Toast/Toast.svelte';
   import { whileShown } from '../../while-shown.ts';
-  import { answerAfter } from '../shared/server.ts';
+  import { answerAfter } from '../shared/fake-server.ts';
   import { checked, days, languages, pages, readers, savedReaders } from './data.ts';
   import { settingsForm } from './settings-form.ts';
 

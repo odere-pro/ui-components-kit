@@ -16,7 +16,10 @@ const withoutCode = (text: string): string => text.replace(/^```[\s\S]*?^```$/gm
 const page = (name: string): string => files.get(name) ?? '';
 
 const examples = Object.entries(
-  import.meta.glob<{ default: AstroComponentFactory }>('../examples/**/*.astro', { eager: true }),
+  import.meta.glob<{ default: AstroComponentFactory }>(
+    ['../src/components/*/example/*.astro', '../examples/patterns/*.astro'],
+    { eager: true },
+  ),
 );
 
 describe('the facts of this version', () => {

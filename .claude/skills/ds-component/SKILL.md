@@ -13,11 +13,12 @@ Bottom line: the spec is the source. Write or read the spec first, then the styl
 2. Write the style as 1 CSS file in `packages/css`, with the class `.ui-<name>`. Use only `--ui-*` variables. Then run `node scripts/design-check.mjs <style file>`, and fix each finding with the skill `ds-design-drift`.
 3. Write the contract in `packages/core`: the prop types and the named fixtures. The fixture values equal the values in the spec. If you change one, change the other in the same change.
 4. Write the component in each library folder: `packages/astro/src/components/<Name>/<Name>.astro` and `packages/svelte/src/components/<Name>/<Name>.svelte`. The libraries share no code. Read the `AGENTS.md` of the package first.
-5. Write 1 story for each fixture and each variant in `<Name>.stories.ts` of each library, with the same names. Static Storybook builds have no live controls. For the other tests, use the skill `ds-test`: it picks the layer. If the component is part of a pattern in `docs/patterns/`, put it on the test page of that pattern.
-6. Run `pnpm --filter @odere-pro/ui-components-kit-astro run test`, `pnpm --filter @odere-pro/ui-components-kit-svelte run test` and `pnpm --filter @odere-pro/ui-components-kit-parity run test`. The story tests run in the light and the dark mode with the axe check. The last command compares the 2 libraries.
-7. Run the skill `ds-verify` for the rest of the checks.
-8. Ask the agents `ds-a11y-reviewer` and `ds-design-reviewer` for a review. After a change in 1 library, ask `ds-parity-checker`.
-9. Report in the shape of [templates/component-report.md](templates/component-report.md).
+5. Write 1 story for each fixture and each variant in each library, with the same names. All files of a component are in its folder: see "The folder of a component" in the `AGENTS.md` of the package. For the other tests, use the skill `ds-test`: it picks the layer. If the component is part of a pattern in `docs/patterns/`, put it on the test page of that pattern.
+6. Write the example in `example/<Name>.astro` and `example/<Name>.svelte`, with `example/<Name>Example.stories.ts` next to it. It is the code that a user copies first. Then run `make docs guides`.
+7. Run `pnpm --filter @odere-pro/ui-components-kit-astro run test`, `pnpm --filter @odere-pro/ui-components-kit-svelte run test` and `pnpm --filter @odere-pro/ui-components-kit-parity run test`. The story tests run in the light and the dark mode with the axe check. The last command compares the 2 libraries.
+8. Run the skill `ds-verify` for the rest of the checks.
+9. Ask the agents `ds-a11y-reviewer` and `ds-design-reviewer` for a review. After a change in 1 library, ask `ds-parity-checker`.
+10. Report in the shape of [templates/component-report.md](templates/component-report.md).
 
 ## Rules
 

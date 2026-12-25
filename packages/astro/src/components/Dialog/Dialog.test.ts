@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { dialog } from '@odere-pro/ui-components-kit-core';
 import Dialog from './Dialog.astro';
-import * as stories from './Dialog.stories.ts';
+import * as stories from './stories/Dialog.stories.ts';
 
 const { fixtures } = dialog;
 

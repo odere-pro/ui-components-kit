@@ -3,7 +3,7 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { popover } from '@odere-pro/ui-components-kit-core';
 import { info16 } from '@odere-pro/ui-components-kit-icons';
 import Popover from './Popover.astro';
-import * as stories from './Popover.stories.ts';
+import * as stories from './stories/Popover.stories.ts';
 
 const { fixtures } = popover;
 
