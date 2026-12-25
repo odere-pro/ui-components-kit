@@ -14,7 +14,12 @@ const config: StorybookConfig = {
     '../src/guide/**/*.stories.ts',
     ...(faultStories[process.env.A11Y_FAULT ?? ''] ?? []),
   ],
-  addons: ['@storybook/addon-a11y', '@storybook/addon-themes', '@storybook/addon-vitest'],
+  addons: [
+    '@odere-pro/ui-components-kit-test-kit/code/preset.ts',
+    '@storybook/addon-a11y',
+    '@storybook/addon-themes',
+    '@storybook/addon-vitest',
+  ],
   storySorts: [
     {
       method: 'alphabetical',

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '../../../test/markdown/by-hand.css';
+  import './by-hand.css';
   import { markdown } from '@odere-pro/ui-components-kit-core';
   import { parseMarkdown } from '@odere-pro/ui-components-kit-markdown';
   import Callout from '../../Callout/Callout.svelte';

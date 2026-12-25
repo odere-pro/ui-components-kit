@@ -1,5 +1,7 @@
+import { fileURLToPath } from 'node:url';
 import type { StorybookConfig } from '@storybook/svelte-vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { storyCode } from '@odere-pro/ui-components-kit-test-kit/code/plugin.ts';
 import { testBinds } from '../test-binds.ts';
 import { screenOrder, subgroups } from './groups.ts';
 
@@ -23,7 +25,12 @@ const config: StorybookConfig = {
     '../src/guide/**/*.stories.ts',
     ...(faultStories[process.env.A11Y_FAULT ?? ''] ?? []),
   ],
-  addons: ['@storybook/addon-a11y', '@storybook/addon-themes', '@storybook/addon-vitest'],
+  addons: [
+    '@odere-pro/ui-components-kit-test-kit/code/preset.ts',
+    '@storybook/addon-a11y',
+    '@storybook/addon-themes',
+    '@storybook/addon-vitest',
+  ],
   storySorts: [
     {
       method: 'alphabetical',
@@ -44,7 +51,16 @@ const config: StorybookConfig = {
   framework: { name: '@storybook/svelte-vite', options: { docgen: false } },
   viteFinal: (vite) => ({
     ...vite,
-    plugins: [testBinds(), svelte(), ...(vite.plugins ?? [])],
+    plugins: [storyCode({ library: 'svelte' }), testBinds(), svelte(), ...(vite.plugins ?? [])],
+    resolve: {
+      ...vite.resolve,
+      alias: [
+        {
+          find: /^@odere-pro\/ui-components-kit-svelte\/(\w+)\.svelte$/,
+          replacement: fileURLToPath(new URL('../src/components/$1/$1.svelte', import.meta.url)),
+        },
+      ],
+    },
     optimizeDeps: {
       ...vite.optimizeDeps,
       include: [...(vite.optimizeDeps?.include ?? []), ...markdownParts],
