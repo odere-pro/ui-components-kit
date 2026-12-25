@@ -542,9 +542,6 @@ importers:
         specifier: workspace:*
         version: link:../markdown
     devDependencies:
-      '@astrojs/check':
-        specifier: 'catalog:'
-        version: 0.9.12(prettier-plugin-astro@1.1.2(prettier@3.10.3))(prettier@3.10.3)(typescript@6.0.3)
       '@odere-pro/ui-components-kit-test-kit':
         specifier: workspace:*
         version: link:../../test-kit
@@ -578,9 +575,6 @@ importers:
       '@vitest/browser-playwright':
         specifier: 'catalog:'
         version: 5.1.2(playwright@1.66.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))(vitest@5.1.2)
-      astro:
-        specifier: 'catalog:'
-        version: 7.5.2(@types/node@26.6.12)(@typescript-eslint/types@8.76.0)(esbuild@0.28.2)(yaml@2.9.1)
       playwright:
         specifier: 'catalog:'
         version: 1.66.1

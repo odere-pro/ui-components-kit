@@ -69,7 +69,6 @@
     "svelte": "^5.57.0"
   },
   "devDependencies": {
-    "@astrojs/check": "catalog:",
     "@odere-pro/ui-components-kit-test-kit": "workspace:*",
     "@odere-pro/ui-components-kit-tokens": "workspace:*",
     "@storybook/addon-a11y": "catalog:",
@@ -81,7 +80,6 @@
     "@types/node": "catalog:",
     "@vitest/browser": "catalog:",
     "@vitest/browser-playwright": "catalog:",
-    "astro": "catalog:",
     "playwright": "catalog:",
     "storybook": "catalog:",
     "svelte": "catalog:",
