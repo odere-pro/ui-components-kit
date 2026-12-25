@@ -13,6 +13,8 @@ const IDS = [
 const BLOCKS =
   /^(?:address|article|aside|blockquote|dd|details|dialog|div|dl|dt|fieldset|figcaption|figure|footer|form|h[1-6]|header|hr|legend|li|main|nav|ol|p|pre|section|summary|table|tbody|td|tfoot|th|thead|tr|ul|template|datalist|option|select|optgroup)$/;
 
+export const ROWS = ['.ui-button-group', ".ui-card > [data-part='actions']"];
+
 const ON_OR_OFF = /^(?:multiple|required|disabled|checked|selected|hidden|open|readonly)$/;
 const ONLY_IN_ASTRO = /^(?:data-astro-cid-.*|slot)$/;
 const SVELTE_STYLE_SCOPE = /(?:^| )svelte-[a-z0-9]+(?= |$)/g;
@@ -72,9 +74,11 @@ const linesOf = (
     (node) => node.nodeType === 1 || (node.nodeType === 3 && node.textContent !== ''),
   );
   const pad = '  '.repeat(depth);
+  const isRow = parent.nodeType === 1 && (parent as Element).matches(ROWS.join());
   return nodes.flatMap((node, place) => {
     if (node.nodeType === 3) {
       const text = node.textContent ?? '';
+      if (isRow && text.trim() === '') return [];
       if (keep) return [`${pad}${JSON.stringify(text)}`];
       let short = text.replace(/[ \t\r\n]+/g, ' ');
       if (place === 0 || isBlock(nodes[place - 1])) short = short.replace(/^ /, '');

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { astroHtml, isFactory } from './astro-side.ts';
 import { withExceptions } from './exceptions.ts';
 import { outline } from './same-html.ts';
+import { hooksOf, withoutHooks } from './script-hooks.ts';
 import { astroSrc, drawnBy, readStories, storyFiles, svelteSrc } from './story-pairs.ts';
 import { svelteHtml } from './svelte-side.ts';
 
@@ -14,6 +15,7 @@ it('the 2 libraries have the same story files', () => {
 for (const path of storyFiles(astroSrc)) {
   const astro = await readStories(`${astroSrc}/${path}`);
   const svelte = await readStories(`${svelteSrc}/${path}`);
+  const hooks = hooksOf(path, astroSrc, svelteSrc);
   describe(`${path} is the same in the 2 libraries`, () => {
     it('has the same id, title and stories', () => {
       expect([svelte.default.id, svelte.default.title]).toEqual([
@@ -29,7 +31,8 @@ for (const path of storyFiles(astroSrc)) {
       if (!isFactory(first.component)) throw new Error(`${name} has no Astro component`);
       const html = outline(await astroHtml(first.component, first.args));
       expect(html).not.toBe('');
-      expect(outline(svelteHtml(second.component, second.args))).toBe(withExceptions(path, html));
+      const allowed = withExceptions(path, withoutHooks(hooks, html));
+      expect(outline(svelteHtml(second.component, second.args))).toBe(allowed);
     });
   });
 }
