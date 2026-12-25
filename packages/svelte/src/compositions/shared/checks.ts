@@ -1,4 +1,4 @@
-import { formMessages } from '@odere-pro/core';
+import { formMessages } from '@odere-pro/ui-components-kit-core';
 import { controlOf, type Control } from './find.ts';
 
 export type Check = (value: string) => string | undefined;

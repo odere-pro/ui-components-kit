@@ -1,7 +1,7 @@
-import { scrollspy, toc } from '@odere-pro/core';
+import { scrollspy, toc } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import Toc from './Toc.astro';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import {
   addParts,
   currentLine,
@@ -10,8 +10,8 @@ import {
   isCurrent,
   leavePage,
   scrollTo,
-} from '@odere-pro/test-kit/nav-page.ts';
-import { mediaRuleOf } from '@odere-pro/test-kit/motion.ts';
+} from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
+import { mediaRuleOf } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
 
 type Play = { canvasElement: HTMLElement };
 

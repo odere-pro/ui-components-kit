@@ -1,5 +1,5 @@
 import { expect, userEvent, waitFor } from 'storybook/test';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { bindKit } from './bind.ts';
 import InspectLooks from './example/InspectLooks.svelte';
 import { lookOf } from './live.ts';

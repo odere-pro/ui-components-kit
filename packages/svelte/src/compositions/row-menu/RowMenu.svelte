@@ -1,6 +1,6 @@
 <script lang="ts">
   import './row-menu.css';
-  import { arrowUndo16, moreHorizontal16 } from '@odere-pro/icons';
+  import { arrowUndo16, moreHorizontal16 } from '@odere-pro/ui-components-kit-icons';
   import Badge from '../../components/Badge/Badge.svelte';
   import Menu from '../../components/Menu/Menu.svelte';
   import Section from '../../components/Section/Section.svelte';

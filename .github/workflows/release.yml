@@ -49,7 +49,7 @@ jobs:
       - name: Check the repository field
         run: node scripts/release-check.mjs
       - name: Install Chromium for the story tests
-        run: pnpm --filter @odere-pro/astro exec playwright install --with-deps chromium
+        run: pnpm --filter @odere-pro/ui-components-kit-astro exec playwright install --with-deps chromium
       - name: All checks
         run: make check-all
       - name: Version the packages

@@ -1,5 +1,5 @@
 import { flushSync, mount, unmount, type Component } from 'svelte';
-import * as core from '@odere-pro/core';
+import * as core from '@odere-pro/ui-components-kit-core';
 import ChangePreview from '../components/ChangePreview/ChangePreview.svelte';
 import Composer from '../components/Composer/Composer.svelte';
 import Dialog from '../components/Dialog/Dialog.svelte';

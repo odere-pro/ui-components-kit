@@ -1,8 +1,12 @@
-import { mode, popoverPanel, progress, scrollspy } from '@odere-pro/core';
+import { mode, popoverPanel, progress, scrollspy } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { currentHrefs, scrollTo, scrollToShare } from '@odere-pro/test-kit/nav-page.ts';
-import { nextFrame, settled } from '@odere-pro/test-kit/wait.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import {
+  currentHrefs,
+  scrollTo,
+  scrollToShare,
+} from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
+import { nextFrame, settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { keepPage, startExample, type Play } from '../shared/story.ts';
 import ReadingProgress from './ReadingProgress.svelte';
 import { bindReadingProgress } from './reading-progress.ts';

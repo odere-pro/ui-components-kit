@@ -1,4 +1,4 @@
-import { givenProps as givenByContract } from '@odere-pro/core';
+import { givenProps as givenByContract } from '@odere-pro/ui-components-kit-core';
 
 export const attachmentsIn = (props: object): object =>
   Object.fromEntries(

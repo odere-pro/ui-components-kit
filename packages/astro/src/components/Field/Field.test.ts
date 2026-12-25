@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { field, fieldTypes } from '@odere-pro/core';
-import { errorCircle16 } from '@odere-pro/icons';
+import { field, fieldTypes } from '@odere-pro/ui-components-kit-core';
+import { errorCircle16 } from '@odere-pro/ui-components-kit-icons';
 import Field from './Field.astro';
 import * as textStories from './Field.stories.ts';
 import * as dateStories from './FieldDate.stories.ts';

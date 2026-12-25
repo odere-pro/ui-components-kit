@@ -10,7 +10,7 @@ File `.changeset/round-space-steps.md`:
 
 ````markdown
 ---
-'@odere-pro/tokens': patch
+'@odere-pro/ui-components-kit-tokens': patch
 ---
 
 Round each space step to a whole pixel, so that the borders line up.

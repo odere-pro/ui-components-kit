@@ -120,7 +120,7 @@ async function installApp(work) {
 
 function putInApp(work, app, file) {
   const [, name, ...rest] = file.split('/');
-  const installed = realpathSync(join(app, 'node_modules/@odere-pro', name));
+  const installed = realpathSync(join(app, 'node_modules/@odere-pro', `ui-components-kit-${name}`));
   const path = BUILT.has(name) ? 'dist' : join(...rest);
   rmSync(join(installed, path), { recursive: true, force: true });
   mkdirSync(dirname(join(installed, path)), { recursive: true });

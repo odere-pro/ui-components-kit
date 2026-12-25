@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { MarkdownNode } from '@odere-pro/markdown';
+  import type { MarkdownNode } from '@odere-pro/ui-components-kit-markdown';
   import type { Snippet } from 'svelte';
 
   type Props = { node: MarkdownNode; children?: Snippet };

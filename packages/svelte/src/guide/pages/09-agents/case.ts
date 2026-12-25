@@ -1,4 +1,4 @@
-import { compose, errorRetry, previewDecisions, summary } from '@odere-pro/core';
+import { compose, errorRetry, previewDecisions, summary } from '@odere-pro/ui-components-kit-core';
 import { messages, workingTexts } from './case-data.ts';
 import { caseSteps, hints } from './case-steps.ts';
 import { bindLogToggle } from '../../../compositions/shared/log-toggle.ts';

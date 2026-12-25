@@ -1,4 +1,4 @@
-import { aura } from '@odere-pro/core';
+import { aura } from '@odere-pro/ui-components-kit-core';
 import { find } from '../../compositions/shared/find.ts';
 import { placeOf, read, setHelp, write } from './fields.ts';
 import { steps } from './data.ts';

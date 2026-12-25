@@ -1,7 +1,7 @@
-import { kicker } from '@odere-pro/core';
+import { kicker } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import Kicker from './Kicker.svelte';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 
 type Play = { canvasElement: HTMLElement };
 

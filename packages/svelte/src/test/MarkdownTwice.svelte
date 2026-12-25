@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { markdown } from '@odere-pro/core';
+  import { markdown } from '@odere-pro/ui-components-kit-core';
   import Markdown from '../components/Markdown/Markdown.svelte';
 
   type Props = { withParts?: boolean };

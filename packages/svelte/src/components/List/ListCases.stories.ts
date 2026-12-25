@@ -1,5 +1,5 @@
 import { expect } from 'storybook/test';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import ListWithSlot from '../../test/ListWithSlot.svelte';
 
 type Play = { canvasElement: HTMLElement };

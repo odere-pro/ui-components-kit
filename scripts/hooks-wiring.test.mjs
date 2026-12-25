@@ -60,7 +60,7 @@ function prePush(input) {
 test('H-6 RL-4 pre-push refuses each tag ref before the checks run', () => {
   const branch = `refs/heads/a ${SHA} refs/heads/a ${SHA}\n`;
   const inputs = [
-    `refs/tags/@odere-pro/core@0.1.0 ${SHA} refs/tags/@odere-pro/core@0.1.0 ${SHA}\n`,
+    `refs/tags/@odere-pro/ui-components-kit-core@0.1.0 ${SHA} refs/tags/@odere-pro/ui-components-kit-core@0.1.0 ${SHA}\n`,
     `${branch}HEAD ${SHA} refs/tags/next ${SHA}\n`,
     `(delete) ${SHA} refs/tags/next ${SHA}`,
   ];

@@ -13,8 +13,9 @@ const commandsOf = (...parameters) => [
 ];
 const LIBRARIES = ['astro', 'svelte'];
 const START = 'pnpm exec turbo run test --affected';
-const only = (names) => names.map((name) => ` --filter=@odere-pro/${name}`).join('');
-const OTHERS = `${START}${LIBRARIES.map((name) => ` --filter='!@odere-pro/${name}'`).join('')}`;
+const only = (names) =>
+  names.map((name) => ` --filter=@odere-pro/ui-components-kit-${name}`).join('');
+const OTHERS = `${START}${LIBRARIES.map((name) => ` --filter='!@odere-pro/ui-components-kit-${name}'`).join('')}`;
 
 test('a part splits only the tests of the libraries, and part 1 runs each other package whole', () => {
   const both = `${START}${only(LIBRARIES)} -- --shard=`;

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { StatTilesProps } from '@odere-pro/core';
+  import type { StatTilesProps } from '@odere-pro/ui-components-kit-core';
   import Frame from '../components/Frame/Frame.svelte';
   import StatTiles from '../components/StatTiles/StatTiles.svelte';
 

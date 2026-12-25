@@ -1,15 +1,15 @@
 <script lang="ts">
-  import '@odere-pro/css/components/visually-hidden.css';
-  import '@odere-pro/css/components/work-summary.css';
+  import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
+  import '@odere-pro/ui-components-kit-css/components/work-summary.css';
   import {
     summary,
     workSummary,
     workSummaryItems,
     workSummaryProblems,
     type WorkSummaryProps,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { chevronRight16 } from '@odere-pro/icons';
+  import { chevronRight16 } from '@odere-pro/ui-components-kit-icons';
   import type { HTMLButtonAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { provenanceBadge } from '@odere-pro/core';
+import { provenanceBadge } from '@odere-pro/ui-components-kit-core';
 import ProvenanceBadge from './ProvenanceBadge.svelte';
 import * as stories from './ProvenanceBadge.stories.ts';
 

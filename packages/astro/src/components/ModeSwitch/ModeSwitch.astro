@@ -1,6 +1,6 @@
 ---
-import '@odere-pro/css/components/button.css';
-import '@odere-pro/css/components/mode-switch.css';
+import '@odere-pro/ui-components-kit-css/components/button.css';
+import '@odere-pro/ui-components-kit-css/components/mode-switch.css';
 import {
   modeSwitch,
   givenProps,
@@ -8,7 +8,7 @@ import {
   modeSwitchProblems,
   rootAttributes,
   type ModeSwitchProps,
-} from '@odere-pro/core';
+} from '@odere-pro/ui-components-kit-core';
 import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.astro';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -42,7 +42,7 @@ const root = rootAttributes({ class: 'ui-mode-switch', 'data-ui-mode': '' }, att
 </span>
 
 <script>
-  import { mode } from '@odere-pro/core';
+  import { mode } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   const env = mode.browserEnv(window);

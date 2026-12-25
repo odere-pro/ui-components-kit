@@ -1,5 +1,5 @@
 <script lang="ts">
-  import StatTiles from '@odere-pro/svelte/StatTiles.svelte';
+  import StatTiles from '@odere-pro/ui-components-kit-svelte/StatTiles.svelte';
 </script>
 
 <StatTiles

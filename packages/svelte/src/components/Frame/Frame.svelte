@@ -1,7 +1,7 @@
 <script lang="ts">
-  import '@odere-pro/css/theme.css';
-  import '@odere-pro/css/components/frame.css';
-  import { frame, frameProblems, type FrameProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/theme.css';
+  import '@odere-pro/ui-components-kit-css/components/frame.css';
+  import { frame, frameProblems, type FrameProps } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';

@@ -21,7 +21,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Slots
 
-- `default`: an icon before the label. Use a string of `@odere-pro/icons` with `set:html`.
+- `default`: an icon before the label. Use a string of `@odere-pro/ui-components-kit-icons` with `set:html`.
 - `labelContent`: a label with more than 1 text style. Give the same words in `label`.
 
 ## Accessibility

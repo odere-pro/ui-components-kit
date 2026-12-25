@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { popoverPanel } from '@odere-pro/core';
-  import { textBulletListLtr16 } from '@odere-pro/icons';
+  import { popoverPanel } from '@odere-pro/ui-components-kit-core';
+  import { textBulletListLtr16 } from '@odere-pro/ui-components-kit-icons';
   import ModeSwitch from '../../../../components/ModeSwitch/ModeSwitch.svelte';
   import PartNav from '../../../../components/PartNav/PartNav.svelte';
   import Popover from '../../../../components/Popover/Popover.svelte';

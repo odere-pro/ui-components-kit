@@ -1,4 +1,4 @@
-import type { AgentStateName, ProgressLogProps } from '@odere-pro/core';
+import type { AgentStateName, ProgressLogProps } from '@odere-pro/ui-components-kit-core';
 
 export const agent = 'agent-2';
 export const runTime = '1 min 1 s';

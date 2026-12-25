@@ -1,5 +1,5 @@
 ---
-'@odere-pro/astro': minor
+'@odere-pro/ui-components-kit-astro': minor
 ---
 
 The first release: the Astro components of the design library.

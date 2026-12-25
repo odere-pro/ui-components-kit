@@ -18,7 +18,7 @@ An Astro developer must not build Svelte or React. A shared Storybook would forc
 
 ## Decision
 
-Astro, Svelte and React each get a Storybook with a light and dark mode toolbar. Each Storybook renders the shared fixtures of `@odere-pro/core`, so the three show the same cases and the parity test pairs them by story id. The Astro Storybook uses a pinned community framework add-on. It gives one story for each variant, because a static build has no live controls.
+Astro, Svelte and React each get a Storybook with a light and dark mode toolbar. Each Storybook renders the shared fixtures of `@odere-pro/ui-components-kit-core`, so the three show the same cases and the parity test pairs them by story id. The Astro Storybook uses a pinned community framework add-on. It gives one story for each variant, because a static build has no live controls.
 
 ## Consequences
 

@@ -1,7 +1,7 @@
-import { dialogOpening, toastMessages } from '@odere-pro/core';
+import { dialogOpening, toastMessages } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
-import { settled } from '@odere-pro/test-kit/wait.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { keepPage, startExample, type Play } from '../shared/story.ts';
 import ConfirmADelete from './ConfirmADelete.svelte';
 import { bindConfirmADelete } from './confirm-a-delete.ts';

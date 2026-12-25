@@ -1,4 +1,4 @@
-import { filters } from '@odere-pro/core';
+import { filters } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, within } from 'storybook/test';
 import FilterBarOwnRows from '../../test/FilterBarOwnRows.svelte';
 

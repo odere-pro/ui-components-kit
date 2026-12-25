@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { link } from '@odere-pro/core';
-import { open16 } from '@odere-pro/icons';
+import { link } from '@odere-pro/ui-components-kit-core';
+import { open16 } from '@odere-pro/ui-components-kit-icons';
 import Link from './Link.svelte';
 import * as stories from './Link.stories.ts';
 

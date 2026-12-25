@@ -1,7 +1,7 @@
 ---
-'@odere-pro/astro': minor
-'@odere-pro/core': minor
-'@odere-pro/css': minor
+'@odere-pro/ui-components-kit-astro': minor
+'@odere-pro/ui-components-kit-core': minor
+'@odere-pro/ui-components-kit-css': minor
 ---
 
 The Table and the DataTable have a compact row and a hidden caption, and the DataTable has 3 kinds of a column.

@@ -4,7 +4,7 @@ import {
   stateLabels,
   toastMessages,
   type AgentStateName,
-} from '@odere-pro/core';
+} from '@odere-pro/ui-components-kit-core';
 import { bindExample, type Bind } from '../../compositions/shared/bind-example.ts';
 import { find, giveTitleFocus } from '../../compositions/shared/find.ts';
 import { bindLogToggle } from '../../compositions/shared/log-toggle.ts';

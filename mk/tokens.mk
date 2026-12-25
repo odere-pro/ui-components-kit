@@ -14,5 +14,5 @@ token.lint-all: ## Check that each var(--ui-*) on each line names a token
 	node scripts/token-lint.mjs --all
 
 token.test: ## Build packages/tokens/dist/tokens.css and run each test of the package
-	pnpm --filter @odere-pro/tokens run build
-	pnpm --filter @odere-pro/tokens exec vitest run
+	pnpm --filter @odere-pro/ui-components-kit-tokens run build
+	pnpm --filter @odere-pro/ui-components-kit-tokens exec vitest run

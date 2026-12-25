@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { PopoverProps } from '@odere-pro/core';
+  import type { PopoverProps } from '@odere-pro/ui-components-kit-core';
   import Popover from '../components/Popover/Popover.svelte';
   import PopoverForm from './PopoverForm.svelte';
 

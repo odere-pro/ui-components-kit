@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { optionGroup } from '@odere-pro/core';
-import { errorCircle16 } from '@odere-pro/icons';
+import { optionGroup } from '@odere-pro/ui-components-kit-core';
+import { errorCircle16 } from '@odere-pro/ui-components-kit-icons';
 import OptionGroup from './OptionGroup.svelte';
 import * as stories from './OptionGroup.stories.ts';
 

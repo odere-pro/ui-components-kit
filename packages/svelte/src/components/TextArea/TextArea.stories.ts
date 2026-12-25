@@ -1,7 +1,7 @@
-import { textArea } from '@odere-pro/core';
+import { textArea } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import TextArea from './TextArea.svelte';
-import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import {
   controlOf,
   disabledLook,

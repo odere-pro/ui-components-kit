@@ -4,7 +4,7 @@ tags: [svelte, storybook, testing]
 timestamp: 2026-12-24T12:54:00Z
 ---
 
-# @odere-pro/svelte
+# @odere-pro/ui-components-kit-svelte
 
 **Bottom line:** the Svelte 5 library. It has its own components, stories, tests and helpers, and it shares no code with `packages/astro`. It uses the foundation packages `tokens`, `css`, `core`, `icons` and `markdown`. The private package `e2e/parity` compares what the 2 libraries draw.
 
@@ -43,13 +43,13 @@ The owner asked for 100% parity, and for 2 libraries that are completely separat
 
 | Command | What it does |
 |---|---|
-| `pnpm --filter @odere-pro/svelte exec vitest run --project unit` | The render tests |
-| `pnpm --filter @odere-pro/svelte exec vitest run --project stories-dark <Name>` | The stories of 1 part in Chromium with axe. `stories-light` is the other mode |
-| `pnpm --filter @odere-pro/parity run test` | The outside check: the same stories, ids and HTML in the 2 libraries |
-| `pnpm --filter @odere-pro/svelte run typecheck` | `tsc`, then `svelte-check`, which fails on a warning |
-| `pnpm --filter @odere-pro/svelte run lint` | ESLint |
-| `pnpm --filter @odere-pro/svelte run build` | `build.ts` puts the code in `dist/src` and the types in `dist/types`. Then `facts/build.ts` writes `dist/facts` |
-| `pnpm --filter @odere-pro/svelte run storybook` | Storybook on port 6007 |
+| `pnpm --filter @odere-pro/ui-components-kit-svelte exec vitest run --project unit` | The render tests |
+| `pnpm --filter @odere-pro/ui-components-kit-svelte exec vitest run --project stories-dark <Name>` | The stories of 1 part in Chromium with axe. `stories-light` is the other mode |
+| `pnpm --filter @odere-pro/ui-components-kit-parity run test` | The outside check: the same stories, ids and HTML in the 2 libraries |
+| `pnpm --filter @odere-pro/ui-components-kit-svelte run typecheck` | `tsc`, then `svelte-check`, which fails on a warning |
+| `pnpm --filter @odere-pro/ui-components-kit-svelte run lint` | ESLint |
+| `pnpm --filter @odere-pro/ui-components-kit-svelte run build` | `build.ts` puts the code in `dist/src` and the types in `dist/types`. Then `facts/build.ts` writes `dist/facts` |
+| `pnpm --filter @odere-pro/ui-components-kit-svelte run storybook` | Storybook on port 6007 |
 
 ## Rules for a component
 

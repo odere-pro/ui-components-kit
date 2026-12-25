@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { legend } from '@odere-pro/core';
+import { legend } from '@odere-pro/ui-components-kit-core';
 import Legend from './Legend.astro';
 import * as stories from './Legend.stories.ts';
 

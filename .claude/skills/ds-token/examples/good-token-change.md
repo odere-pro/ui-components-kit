@@ -10,15 +10,15 @@ timestamp: 2026-12-21T12:54:24Z
 Token: color.seal (light set)
 Change: points to the primitive palette.english-red.deep in place of palette.english-red.base
 Why: the owner chose the deeper seal for light mode, so a white label passes (C-3, docs/references/taste.md)
-Packages that changed: @odere-pro/tokens
+Packages that changed: @odere-pro/ui-components-kit-tokens
 Changeset: .changeset/deeper-seal.md
 
 | Command | Exit code |
 |---|---|
 | `make check` | 0 |
 | contrast test | 0 |
-| `pnpm --filter @odere-pro/astro run test` | 0 |
-| `pnpm --filter @odere-pro/svelte run test` | 0 |
+| `pnpm --filter @odere-pro/ui-components-kit-astro run test` | 0 |
+| `pnpm --filter @odere-pro/ui-components-kit-svelte run test` | 0 |
 ````
 
 Why it is good:

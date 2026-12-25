@@ -115,5 +115,8 @@ test('M-9 turbo selects the affected tasks by their inputs, so a docs commit sel
   const tests = JSON.parse(plan)
     .tasks.filter((task) => task.task === 'test')
     .map((task) => task.package);
-  assert.deepEqual(tests.sort(), ['@odere-pro/css', '@odere-pro/tokens']);
+  assert.deepEqual(tests.sort(), [
+    '@odere-pro/ui-components-kit-css',
+    '@odere-pro/ui-components-kit-tokens',
+  ]);
 });

@@ -1,7 +1,7 @@
 import { globSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { agentParts, components, layouts, type Contract } from '@odere-pro/core';
+import { agentParts, components, layouts, type Contract } from '@odere-pro/ui-components-kit-core';
 import { eventsOf, listedSnippets } from './component.ts';
 import { exampleProblems, type Known } from './example-problems.ts';
 import { startExamples } from './example-server.ts';
@@ -49,7 +49,7 @@ describe('the examples on a server', () => {
 
 describe('a wrong example', () => {
   const page = (markup: string, name = 'Badge'): string =>
-    `<script lang="ts">\n  import ${name} from '@odere-pro/svelte/${name}.svelte';\n</script>\n\n${markup}\n`;
+    `<script lang="ts">\n  import ${name} from '@odere-pro/ui-components-kit-svelte/${name}.svelte';\n</script>\n\n${markup}\n`;
   const problems = (markup: string, name?: string): string[] =>
     exampleProblems(page(markup, name), 'Wrong.svelte', known);
 

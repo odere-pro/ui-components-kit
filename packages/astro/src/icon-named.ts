@@ -1,4 +1,4 @@
-import * as icons from '@odere-pro/icons';
+import * as icons from '@odere-pro/ui-components-kit-icons';
 
 type IconSize = 16 | 20;
 

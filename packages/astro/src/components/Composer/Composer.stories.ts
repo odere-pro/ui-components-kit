@@ -1,9 +1,9 @@
-import { compose, composer } from '@odere-pro/core';
+import { compose, composer } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import Composer from './Composer.astro';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
-import { mediaRuleOf, playSeconds } from '@odere-pro/test-kit/motion.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
+import { mediaRuleOf, playSeconds } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
 import { auraCorner, auraEnds, auraGap, auraIsGone, auraShows } from '../../test/aura.ts';
 
 type Play = { canvasElement: HTMLElement };

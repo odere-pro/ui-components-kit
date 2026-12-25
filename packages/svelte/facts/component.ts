@@ -1,4 +1,4 @@
-import type { Contract } from '@odere-pro/core';
+import type { Contract } from '@odere-pro/ui-components-kit-core';
 import { readDocument, readRows } from './markdown.ts';
 import { propRows } from './props.ts';
 import { svelteWords } from './svelte-words.ts';
@@ -87,7 +87,7 @@ export const componentPage = (sources: Sources): string => {
   return [
     `# ${name}`,
     description,
-    `\`import ${name} from '@odere-pro/svelte/${name}.svelte';\``,
+    `\`import ${name} from '@odere-pro/ui-components-kit-svelte/${name}.svelte';\``,
     ...part('Use it when', sections.get('Use it when')),
     ...part('Use something else when', sections.get('Use something else when')),
     ...part('Needs', sections.get('Needs')),

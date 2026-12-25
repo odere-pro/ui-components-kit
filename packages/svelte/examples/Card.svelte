@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Badge from '@odere-pro/svelte/Badge.svelte';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import Card from '@odere-pro/svelte/Card.svelte';
-  import Link from '@odere-pro/svelte/Link.svelte';
+  import Badge from '@odere-pro/ui-components-kit-svelte/Badge.svelte';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import Card from '@odere-pro/ui-components-kit-svelte/Card.svelte';
+  import Link from '@odere-pro/ui-components-kit-svelte/Link.svelte';
 </script>
 
 <h2>Runs of today</h2>

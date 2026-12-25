@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { dataTable } from '@odere-pro/core';
+import { dataTable } from '@odere-pro/ui-components-kit-core';
 import DataTable from './DataTable.svelte';
 import * as stories from './DataTable.stories.ts';
 

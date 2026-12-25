@@ -1,11 +1,11 @@
 <script lang="ts">
-  import '@odere-pro/css/components/text-area.css';
+  import '@odere-pro/ui-components-kit-css/components/text-area.css';
   import {
     formControlParts,
     textArea,
     textAreaProblems,
     type TextAreaProps,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { HTMLAttributes, HTMLTextareaAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

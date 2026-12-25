@@ -1,5 +1,5 @@
 ---
-description: "The semantic token names of @odere-pro/tokens: one row for each semantic path of tokens.json, with its role."
+description: "The semantic token names of @odere-pro/ui-components-kit-tokens: one row for each semantic path of tokens.json, with its role."
 tags: [tokens, names]
 timestamp: 2026-12-22T00:22:31Z
 ---

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import '@odere-pro/css/components/tooltip.css';
-  import { partId, tooltipProblems, type TooltipProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/tooltip.css';
+  import { partId, tooltipProblems, type TooltipProps } from '@odere-pro/ui-components-kit-core';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

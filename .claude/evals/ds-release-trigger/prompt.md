@@ -5,4 +5,4 @@ tags: [trigger]
 runs: 3
 ---
 
-Add a changeset for my fix in the @odere-pro/css package, and check the packages before a release.
+Add a changeset for my fix in the @odere-pro/ui-components-kit-css package, and check the packages before a release.

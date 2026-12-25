@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { copyButton } from '@odere-pro/core';
-import { checkmark16, copy16, errorCircle16 } from '@odere-pro/icons';
+import { copyButton } from '@odere-pro/ui-components-kit-core';
+import { checkmark16, copy16, errorCircle16 } from '@odere-pro/ui-components-kit-icons';
 import CopyButton from './CopyButton.svelte';
 import * as stories from './CopyButton.stories.ts';
 

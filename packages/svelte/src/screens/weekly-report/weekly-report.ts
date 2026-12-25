@@ -1,4 +1,4 @@
-import { toastMessages } from '@odere-pro/core';
+import { toastMessages } from '@odere-pro/ui-components-kit-core';
 import { bindExample, type Bind } from '../../compositions/shared/bind-example.ts';
 import { find, giveTitleFocus } from '../../compositions/shared/find.ts';
 

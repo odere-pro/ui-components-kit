@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { moreHorizontal16 } from '@odere-pro/icons';
-  import Menu from '@odere-pro/svelte/Menu.svelte';
+  import { moreHorizontal16 } from '@odere-pro/ui-components-kit-icons';
+  import Menu from '@odere-pro/ui-components-kit-svelte/Menu.svelte';
 </script>
 
 <Menu

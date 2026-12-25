@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { multiSelect } from '@odere-pro/core';
+import { multiSelect } from '@odere-pro/ui-components-kit-core';
 import MultiSelect from './MultiSelect.astro';
 import * as stories from './MultiSelect.stories.ts';
 import { expectStories, idOf } from '../../test/render.ts';

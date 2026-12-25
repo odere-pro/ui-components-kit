@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { stateLabels } from '@odere-pro/core';
+  import { stateLabels } from '@odere-pro/ui-components-kit-core';
   import Button from '../../components/Button/Button.svelte';
   import ButtonGroup from '../../components/ButtonGroup/ButtonGroup.svelte';
   import EmptyState from '../../components/EmptyState/EmptyState.svelte';

@@ -27,7 +27,7 @@ export const planCommands = (files) => {
       tool: 'turbo',
       flags: [
         ...['run', 'typecheck'],
-        ...[...libraries].sort().map((name) => `--filter=@odere-pro/${name}`),
+        ...[...libraries].sort().map((name) => `--filter=@odere-pro/ui-components-kit-${name}`),
         '--output-logs=errors-only',
       ],
       files: [],

@@ -1,6 +1,12 @@
 ---
-import '@odere-pro/css/components/badge.css';
-import { badge, givenProps, emptyText, rootAttributes, type BadgeProps } from '@odere-pro/core';
+import '@odere-pro/ui-components-kit-css/components/badge.css';
+import {
+  badge,
+  givenProps,
+  emptyText,
+  rootAttributes,
+  type BadgeProps,
+} from '@odere-pro/ui-components-kit-core';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = BadgeProps & Omit<HTMLAttributes<'span'>, keyof BadgeProps>;

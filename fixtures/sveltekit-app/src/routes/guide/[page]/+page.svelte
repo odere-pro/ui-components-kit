@@ -1,13 +1,13 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import { modeSwitch } from '@odere-pro/core';
-  import DocLayout from '@odere-pro/svelte/DocLayout.svelte';
-  import ModeSwitch from '@odere-pro/svelte/ModeSwitch.svelte';
-  import Part from '@odere-pro/svelte/Part.svelte';
-  import PartNav from '@odere-pro/svelte/PartNav.svelte';
-  import ProgressBar from '@odere-pro/svelte/ProgressBar.svelte';
-  import Section from '@odere-pro/svelte/Section.svelte';
-  import Toc from '@odere-pro/svelte/Toc.svelte';
+  import { modeSwitch } from '@odere-pro/ui-components-kit-core';
+  import DocLayout from '@odere-pro/ui-components-kit-svelte/DocLayout.svelte';
+  import ModeSwitch from '@odere-pro/ui-components-kit-svelte/ModeSwitch.svelte';
+  import Part from '@odere-pro/ui-components-kit-svelte/Part.svelte';
+  import PartNav from '@odere-pro/ui-components-kit-svelte/PartNav.svelte';
+  import ProgressBar from '@odere-pro/ui-components-kit-svelte/ProgressBar.svelte';
+  import Section from '@odere-pro/ui-components-kit-svelte/Section.svelte';
+  import Toc from '@odere-pro/ui-components-kit-svelte/Toc.svelte';
 
   const { data } = $props();
   let withParts = $state(true);

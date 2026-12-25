@@ -10,28 +10,29 @@ Developers and agents use the packages to build sites and apps with a consistent
 
 ## Packages
 
-The packages have the npm scope `@odere-pro`. The folder `packages/` holds these 6 packages now.
+Each package has the name `@odere-pro/ui-components-kit-<part>`, and all of them share 1 version. The folder `packages/` holds these 7 packages. For an app, install the library of your framework and the styles: `astro` and `css`, or `svelte` and `css`. npm brings the others.
 
 | Package | What it holds |
 |---|---|
-| `@odere-pro/tokens` | Design tokens in the DTCG form, compatible with Figma token tools |
-| `@odere-pro/css` | The theme and the styles of each component |
-| `@odere-pro/core` | Behaviour code and the contract of each component, with no framework |
-| `@odere-pro/icons` | The icon set |
-| `@odere-pro/markdown` | Reads Markdown into a safe tree that the components draw |
-| `@odere-pro/astro` | The Astro component library |
+| `@odere-pro/ui-components-kit-tokens` | Design tokens in the DTCG form, compatible with Figma token tools |
+| `@odere-pro/ui-components-kit-css` | The theme and the styles of each component |
+| `@odere-pro/ui-components-kit-core` | Behaviour code and the contract of each component, with no framework |
+| `@odere-pro/ui-components-kit-icons` | The icon set |
+| `@odere-pro/ui-components-kit-markdown` | Reads Markdown into a safe tree that the components draw |
+| `@odere-pro/ui-components-kit-astro` | The Astro component library |
+| `@odere-pro/ui-components-kit-svelte` | The Svelte component library, also for SvelteKit |
 
-The packages `@odere-pro/svelte` and `@odere-pro/react` are planned. They are not in `packages/` yet.
+The package `@odere-pro/ui-components-kit-react` is planned. It is not in `packages/` yet.
 
 ## Plugins
 
-The repo `odere-pro/ui-components-marketplace` holds the Claude Code plugins that teach an agent to use these components: `astro-kit`, `design-principles` and `storybook-kit`. They install from there, not from npm.
+The repo `odere-pro/ui-components-marketplace` holds the Claude Code plugins that teach an agent to use these components: `astro-kit`, `svelte-kit`, `design-principles` and `storybook-kit`. They install from there, not from npm.
 
 ## Status
 
-The repo is a pnpm workspace with Turborepo, strict TypeScript and lint tools. `@odere-pro/astro` has a Storybook 11 workbench with each component. No package is published yet.
+The repo is a pnpm workspace with Turborepo, strict TypeScript and lint tools. The Astro and the Svelte library each have a Storybook 11 workbench with each component.
 
-The owner starts each release from a manual workflow.
+The owner starts each release from a manual workflow. [The release guide](docs/guides/release.md) tells how a package gets to npm.
 
 ## Install
 
@@ -54,7 +55,7 @@ make check-all
 - `make check-all` runs the checks on each package and on each line.
 - `make pkg pack` checks the packed form of each package.
 
-The package tests of `@odere-pro/astro` run the stories in Chromium, in the light and the dark mode, with an accessibility check.
+The package tests of `@odere-pro/ui-components-kit-astro` run the stories in Chromium, in the light and the dark mode, with an accessibility check.
 
 ## Read more
 

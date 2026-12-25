@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { markdown } from '@odere-pro/core';
+  import { markdown } from '@odere-pro/ui-components-kit-core';
   import type { Snippet } from 'svelte';
   import Markdown from '../../components/Markdown/Markdown.svelte';
   import ProvenanceBadge from '../../components/ProvenanceBadge/ProvenanceBadge.svelte';

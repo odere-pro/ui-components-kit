@@ -1,6 +1,6 @@
 @layer reset, tokens, base, components;
 
-@import url('@odere-pro/tokens/tokens.css') layer(tokens);
+@import url('@odere-pro/ui-components-kit-tokens/tokens.css') layer(tokens);
 @import url('./theme/fonts.css');
 @import url('./theme/base.css');
 @import url('./theme/type.css');

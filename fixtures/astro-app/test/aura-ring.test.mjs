@@ -7,7 +7,7 @@ import { openBrowser, openPage } from './site.mjs';
 
 const SCALE = 2;
 const classic = await readFile(
-  fileURLToPath(import.meta.resolve('@odere-pro/tokens/classic.css')),
+  fileURLToPath(import.meta.resolve('@odere-pro/ui-components-kit-tokens/classic.css')),
   'utf8',
 );
 const FULL_LIGHT = '[data-ui-aura] *::after { opacity: 1 !important }';

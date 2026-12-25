@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { checkboxGroup } from '@odere-pro/core';
-import { errorCircle16 } from '@odere-pro/icons';
+import { checkboxGroup } from '@odere-pro/ui-components-kit-core';
+import { errorCircle16 } from '@odere-pro/ui-components-kit-icons';
 import CheckboxGroup from './CheckboxGroup.astro';
 import * as stories from './CheckboxGroup.stories.ts';
 

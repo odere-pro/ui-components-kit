@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { emptyState } from '@odere-pro/core';
-import { add16, play20 } from '@odere-pro/icons';
+import { emptyState } from '@odere-pro/ui-components-kit-core';
+import { add16, play20 } from '@odere-pro/ui-components-kit-icons';
 import EmptyState from './EmptyState.astro';
 import * as stories from './EmptyState.stories.ts';
 

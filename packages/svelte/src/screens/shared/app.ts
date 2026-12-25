@@ -1,4 +1,4 @@
-import type { AppNavProps } from '@odere-pro/core';
+import type { AppNavProps } from '@odere-pro/ui-components-kit-core';
 
 export const screens = [
   { name: 'overview', label: 'Overview', icon: 'home' },

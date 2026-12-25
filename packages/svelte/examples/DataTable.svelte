@@ -1,5 +1,5 @@
 <script lang="ts">
-  import DataTable from '@odere-pro/svelte/DataTable.svelte';
+  import DataTable from '@odere-pro/ui-components-kit-svelte/DataTable.svelte';
 
   const orders = `order,result,minutes
 order-1,Pass,12

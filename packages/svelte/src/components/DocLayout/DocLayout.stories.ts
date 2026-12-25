@@ -1,8 +1,8 @@
-import { docLayout } from '@odere-pro/core';
+import { docLayout } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import DocLayout from './DocLayout.svelte';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import DocParts from '../../test/DocParts.svelte';
 import StoryList from '../../test/StoryList.svelte';
 import StoryText from '../../test/StoryText.svelte';

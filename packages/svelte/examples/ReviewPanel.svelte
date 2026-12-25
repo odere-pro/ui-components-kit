@@ -1,6 +1,6 @@
 <script lang="ts">
-  import InlineDiff from '@odere-pro/svelte/InlineDiff.svelte';
-  import ReviewPanel from '@odere-pro/svelte/ReviewPanel.svelte';
+  import InlineDiff from '@odere-pro/ui-components-kit-svelte/InlineDiff.svelte';
+  import ReviewPanel from '@odere-pro/ui-components-kit-svelte/ReviewPanel.svelte';
 
   const buttons = { accept: 'Accept', reject: 'Reject', acceptAll: 'Accept all', undo: 'Undo' };
   const words = { accepted: 'Accepted', rejected: 'Rejected', removed: 'Removed', added: 'Added' };

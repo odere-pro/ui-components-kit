@@ -1,4 +1,4 @@
-import { agentParts, components, layouts, type Contract } from '@odere-pro/core';
+import { agentParts, components, layouts, type Contract } from '@odere-pro/ui-components-kit-core';
 
 export type Values = Record<string, unknown>;
 

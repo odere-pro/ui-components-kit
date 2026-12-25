@@ -1,17 +1,17 @@
-# @odere-pro/markdown
+# @odere-pro/ui-components-kit-markdown
 
-Reads Markdown into a safe tree of plain data. The `Markdown` component of `@odere-pro/astro` draws the tree with the components of the design library.
+The Markdown reader of [ui-components-kit](https://github.com/odere-pro/ui-components-kit). It reads Markdown into a safe tree of plain data. The `Markdown` component of `@odere-pro/ui-components-kit-astro` draws the tree with the components of the design library.
 
 ## Install
 
 ```bash
-npm install @odere-pro/markdown
+npm install @odere-pro/ui-components-kit-markdown
 ```
 
 ## Use
 
 ```js
-import { parseMarkdown } from '@odere-pro/markdown';
+import { parseMarkdown } from '@odere-pro/ui-components-kit-markdown';
 
 const tree = parseMarkdown('# Guide\n\nRead [the rules](rules.md).', {
   resolve: (address) => address.replace(/\.md$/, ''),

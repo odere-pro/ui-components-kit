@@ -1,4 +1,4 @@
-import * as library from '@odere-pro/icons';
+import * as library from '@odere-pro/ui-components-kit-icons';
 
 export type IconEntry = { readonly name: string; readonly job: string };
 

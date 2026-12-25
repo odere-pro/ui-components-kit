@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { agentAura } from '@odere-pro/core';
+import { agentAura } from '@odere-pro/ui-components-kit-core';
 import AgentAura from './AgentAura.svelte';
 import * as stories from './AgentAura.stories.ts';
 

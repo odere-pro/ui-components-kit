@@ -1,11 +1,14 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { agentParts, components, layouts } from '@odere-pro/core';
+import { agentParts, components, layouts } from '@odere-pro/ui-components-kit-core';
 import { followLink, goBack, openBrowser, openPage, pagesAtOnce } from './site.mjs';
 import { checks, works } from './scripts.mjs';
 
-const PACKAGE = new URL('../node_modules/@odere-pro/astro/src/components/', import.meta.url);
+const PACKAGE = new URL(
+  '../node_modules/@odere-pro/ui-components-kit-astro/src/components/',
+  import.meta.url,
+);
 const names = [...components, ...layouts, ...agentParts].map(({ name }) => name).sort();
 
 let browser;

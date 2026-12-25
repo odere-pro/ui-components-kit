@@ -2,7 +2,7 @@ import { globSync, readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderHtml } from '../../test/render-html.ts';
-import { parseMarkdown } from '@odere-pro/markdown';
+import { parseMarkdown } from '@odere-pro/ui-components-kit-markdown';
 import { describe, expect, it } from 'vitest';
 import MarkdownMapping from '../../compositions/markdown-mapping/MarkdownMapping.svelte';
 import * as stories from '../../compositions/markdown-mapping/MarkdownMapping.stories.ts';

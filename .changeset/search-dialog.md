@@ -1,7 +1,7 @@
 ---
-'@odere-pro/core': minor
-'@odere-pro/css': minor
-'@odere-pro/astro': minor
+'@odere-pro/ui-components-kit-core': minor
+'@odere-pro/ui-components-kit-css': minor
+'@odere-pro/ui-components-kit-astro': minor
 ---
 
 New component: SearchDialog, a search window over the page.

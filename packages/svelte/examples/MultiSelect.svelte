@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { EventHandler } from 'svelte/elements';
-  import MultiSelect from '@odere-pro/svelte/MultiSelect.svelte';
+  import MultiSelect from '@odere-pro/ui-components-kit-svelte/MultiSelect.svelte';
 
   const filter: EventHandler<Event, HTMLFormElement> = (event) =>
     console.log('Filter the report here', new FormData(event.currentTarget).getAll('store'));

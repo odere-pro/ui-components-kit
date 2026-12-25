@@ -13,7 +13,7 @@ const markdownParts = [
   'mdast-util-from-markdown',
   'mdast-util-gfm',
   'micromark-extension-gfm',
-].map((name) => `@odere-pro/markdown > ${name}`);
+].map((name) => `@odere-pro/ui-components-kit-markdown > ${name}`);
 
 const config: StorybookConfig = {
   stories: [

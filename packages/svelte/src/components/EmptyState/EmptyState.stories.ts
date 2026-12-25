@@ -1,9 +1,9 @@
-import { emptyStart, emptyState } from '@odere-pro/core';
-import { play20 } from '@odere-pro/icons';
+import { emptyStart, emptyState } from '@odere-pro/ui-components-kit-core';
+import { play20 } from '@odere-pro/ui-components-kit-icons';
 import { expect, userEvent } from 'storybook/test';
-import { printOn } from '@odere-pro/test-kit/colour.ts';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { gapBetween, reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import { printOn } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { gapBetween, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import StoryIcon from '../../test/StoryIcon.svelte';
 import EmptyState from './EmptyState.svelte';
 

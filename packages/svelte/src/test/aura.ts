@@ -1,7 +1,7 @@
-import { aura, compose } from '@odere-pro/core';
+import { aura, compose } from '@odere-pro/ui-components-kit-core';
 import { expect, waitFor } from 'storybook/test';
-import { channelsOf, contrastOf } from '@odere-pro/test-kit/computed.ts';
-import { colourOf } from '@odere-pro/test-kit/colour.ts';
+import { channelsOf, contrastOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { colourOf } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
 import { stopComponentScripts } from './component-scripts.ts';
 
 export const bindAuras = (canvas: HTMLElement): void => {

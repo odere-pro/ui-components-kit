@@ -1,7 +1,7 @@
 <script lang="ts">
-  import '@odere-pro/css/components/provenance-badge.css';
-  import { emptyText, type ProvenanceBadgeProps } from '@odere-pro/core';
-  import { sparkle16 } from '@odere-pro/icons';
+  import '@odere-pro/ui-components-kit-css/components/provenance-badge.css';
+  import { emptyText, type ProvenanceBadgeProps } from '@odere-pro/ui-components-kit-core';
+  import { sparkle16 } from '@odere-pro/ui-components-kit-icons';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';

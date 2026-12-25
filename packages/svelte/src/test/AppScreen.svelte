@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { FrameProps, PageTitleProps } from '@odere-pro/core';
+  import type { FrameProps, PageTitleProps } from '@odere-pro/ui-components-kit-core';
   import Frame from '../components/Frame/Frame.svelte';
   import PageTitle from '../components/PageTitle/PageTitle.svelte';
   import StoryList from './StoryList.svelte';

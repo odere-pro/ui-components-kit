@@ -1,4 +1,4 @@
-import type { AgentStateName } from '@odere-pro/core';
+import type { AgentStateName } from '@odere-pro/ui-components-kit-core';
 import { tokensOf } from '../../kit/tokens.ts';
 
 export const seal = [

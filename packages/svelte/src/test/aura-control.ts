@@ -1,4 +1,4 @@
-import { aura, compose } from '@odere-pro/core';
+import { aura, compose } from '@odere-pro/ui-components-kit-core';
 
 const CONTROLS = ['[data-part="control"]', 'textarea', 'input', 'select', 'button'];
 const NO_WORDS = 'No agent works';

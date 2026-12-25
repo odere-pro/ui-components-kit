@@ -1,6 +1,6 @@
-import { list } from '@odere-pro/core';
+import { list } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import List from './List.svelte';
 
 type Play = { canvasElement: HTMLElement };

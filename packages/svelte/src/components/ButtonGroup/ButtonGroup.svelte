@@ -1,6 +1,10 @@
 <script lang="ts">
-  import '@odere-pro/css/components/button-group.css';
-  import { buttonGroup, buttonGroupProblems, type ButtonGroupProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/button-group.css';
+  import {
+    buttonGroup,
+    buttonGroupProblems,
+    type ButtonGroupProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';

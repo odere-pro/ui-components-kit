@@ -1,8 +1,8 @@
-import { menuList, menu } from '@odere-pro/core';
+import { menuList, menu } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import MenuPlaces from '../../test/MenuPlaces.svelte';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
-import { settled } from '@odere-pro/test-kit/wait.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { stopComponentScripts } from '../../test/component-scripts.ts';
 
 type Play = { canvasElement: HTMLElement };

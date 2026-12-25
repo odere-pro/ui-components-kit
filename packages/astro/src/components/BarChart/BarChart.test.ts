@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { barChart, charts } from '@odere-pro/core';
+import { barChart, charts } from '@odere-pro/ui-components-kit-core';
 import BarChart from './BarChart.astro';
 import * as stories from './BarChart.stories.ts';
 

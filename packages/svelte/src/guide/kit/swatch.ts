@@ -1,4 +1,4 @@
-import { copy } from '@odere-pro/core';
+import { copy } from '@odere-pro/ui-components-kit-core';
 import { colourOf, inkOn, solidOf, type Look } from './tokens.ts';
 import { watchLook } from './live.ts';
 

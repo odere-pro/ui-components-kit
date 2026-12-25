@@ -18,7 +18,7 @@ Developers use Astro, SvelteKit or React. A wrapper or a compiled cross-framewor
 
 ## Decision
 
-Each component is built three times from one spec. The shared parts live once: tokens in `@odere-pro/tokens`, styles in `@odere-pro/css`, behaviours and component contracts in `@odere-pro/core`. A parity end-to-end test mounts the three versions and checks that they behave the same.
+Each component is built three times from one spec. The shared parts live once: tokens in `@odere-pro/ui-components-kit-tokens`, styles in `@odere-pro/ui-components-kit-css`, behaviours and component contracts in `@odere-pro/ui-components-kit-core`. A parity end-to-end test mounts the three versions and checks that they behave the same.
 
 ## Consequences
 

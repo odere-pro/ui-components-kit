@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { agentStateContract, agentStates } from '@odere-pro/core';
+import { agentStateContract, agentStates } from '@odere-pro/ui-components-kit-core';
 import AgentState from './AgentState.astro';
 import * as stories from './AgentState.stories.ts';
 

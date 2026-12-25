@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { docLayout } from '@odere-pro/core';
+import { docLayout } from '@odere-pro/ui-components-kit-core';
 import DocLayout from './DocLayout.svelte';
 import DocWithParts from '../../test/DocWithParts.svelte';
 import * as stories from './DocLayout.stories.ts';

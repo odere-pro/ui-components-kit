@@ -1,8 +1,13 @@
-import { filterBar, filters } from '@odere-pro/core';
+import { filterBar, filters } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import FilterBarTable from '../../test/FilterBarTable.svelte';
-import { channelsOf, contrastOf, firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { settled } from '@odere-pro/test-kit/wait.ts';
+import {
+  channelsOf,
+  contrastOf,
+  firstOf,
+  tokenRgb,
+} from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 
 type Play = { canvasElement: HTMLElement };
 

@@ -1,8 +1,8 @@
-import { field } from '@odere-pro/core';
+import { field } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import Field from './Field.astro';
-import { tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { gapBetween, reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import { tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { gapBetween, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import {
   controlOf,
   disabledLook,

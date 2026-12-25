@@ -1,9 +1,9 @@
 ---
-import '@odere-pro/css/theme.css';
-import ChangePreview from '@odere-pro/astro/ChangePreview.astro';
-import ChatBubble from '@odere-pro/astro/ChatBubble.astro';
-import Composer from '@odere-pro/astro/Composer.astro';
-import ProvenanceBadge from '@odere-pro/astro/ProvenanceBadge.astro';
+import '@odere-pro/ui-components-kit-css/theme.css';
+import ChangePreview from '@odere-pro/ui-components-kit-astro/ChangePreview.astro';
+import ChatBubble from '@odere-pro/ui-components-kit-astro/ChatBubble.astro';
+import Composer from '@odere-pro/ui-components-kit-astro/Composer.astro';
+import ProvenanceBadge from '@odere-pro/ui-components-kit-astro/ProvenanceBadge.astro';
 ---
 
 <!doctype html>
@@ -65,7 +65,7 @@ import ProvenanceBadge from '@odere-pro/astro/ProvenanceBadge.astro';
       </template>
     </main>
     <script>
-      import { compose } from '@odere-pro/core';
+      import { compose } from '@odere-pro/ui-components-kit-core';
 
       const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
       const composer = byId('composer');

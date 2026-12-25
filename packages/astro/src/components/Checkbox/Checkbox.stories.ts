@@ -1,10 +1,10 @@
-import { checkbox } from '@odere-pro/core';
+import { checkbox } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import Checkbox from './Checkbox.astro';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
-import { mediaRuleOf } from '@odere-pro/test-kit/motion.ts';
-import { settled } from '@odere-pro/test-kit/wait.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
+import { mediaRuleOf } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
+import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 
 type Play = { canvasElement: HTMLElement };
 

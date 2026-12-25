@@ -1,10 +1,10 @@
-import { toastMessages, toast } from '@odere-pro/core';
-import { arrowUndo16 } from '@odere-pro/icons';
+import { toastMessages, toast } from '@odere-pro/ui-components-kit-core';
+import { arrowUndo16 } from '@odere-pro/ui-components-kit-icons';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import Toast from './Toast.svelte';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { mediaRuleOf } from '@odere-pro/test-kit/motion.ts';
-import { settled } from '@odere-pro/test-kit/wait.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { mediaRuleOf } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
+import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import StoryIcon from '../../test/StoryIcon.svelte';
 import { stopComponentScripts } from '../../test/component-scripts.ts';
 

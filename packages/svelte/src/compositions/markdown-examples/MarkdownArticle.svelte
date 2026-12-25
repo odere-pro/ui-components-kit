@@ -1,7 +1,7 @@
 <script lang="ts">
-  import '@odere-pro/css/theme.css';
-  import { markdown } from '@odere-pro/core';
-  import { parseMarkdown } from '@odere-pro/markdown';
+  import '@odere-pro/ui-components-kit-css/theme.css';
+  import { markdown } from '@odere-pro/ui-components-kit-core';
+  import { parseMarkdown } from '@odere-pro/ui-components-kit-markdown';
   import DocLayout from '../../components/DocLayout/DocLayout.svelte';
   import Markdown from '../../components/Markdown/Markdown.svelte';
   import PartNav from '../../components/PartNav/PartNav.svelte';

@@ -1,8 +1,13 @@
-import { agentStateContract } from '@odere-pro/core';
+import { agentStateContract } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import AgentState from './AgentState.astro';
-import { channelsOf, contrastOf, firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { mediaRuleOf, playSeconds } from '@odere-pro/test-kit/motion.ts';
+import {
+  channelsOf,
+  contrastOf,
+  firstOf,
+  tokenRgb,
+} from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { mediaRuleOf, playSeconds } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
 
 type Play = { canvasElement: HTMLElement };
 

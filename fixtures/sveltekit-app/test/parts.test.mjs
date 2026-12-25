@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { checks, works } from './checks.mjs';
 import { followLink, goBack, names, openBrowser, pagesAtOnce, visit } from './site.mjs';
 
-const PACKAGE = new URL('../node_modules/@odere-pro/svelte/', import.meta.url);
+const PACKAGE = new URL('../node_modules/@odere-pro/ui-components-kit-svelte/', import.meta.url);
 const PARTS = new URL('dist/src/components/', PACKAGE);
 
 let browser;

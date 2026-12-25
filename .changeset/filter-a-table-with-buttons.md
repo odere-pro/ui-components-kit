@@ -1,6 +1,6 @@
 ---
-'@odere-pro/core': minor
-'@odere-pro/astro': minor
+'@odere-pro/ui-components-kit-core': minor
+'@odere-pro/ui-components-kit-astro': minor
 ---
 
 A FilterBar can filter a Table that has a Button or a Link in each row.

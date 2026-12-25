@@ -1,7 +1,7 @@
-import { searchDialog, searchWindow } from '@odere-pro/core';
+import { searchDialog, searchWindow } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { firstOf, tokenOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { settled } from '@odere-pro/test-kit/wait.ts';
+import { firstOf, tokenOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { stopComponentScripts } from '../../test/component-scripts.ts';
 import SearchDialog from './SearchDialog.astro';
 

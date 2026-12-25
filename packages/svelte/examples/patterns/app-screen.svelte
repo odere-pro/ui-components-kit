@@ -1,14 +1,14 @@
 <script lang="ts">
-  import '@odere-pro/css/theme.css';
-  import { add16 } from '@odere-pro/icons';
-  import AppNav from '@odere-pro/svelte/AppNav.svelte';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import DataTable from '@odere-pro/svelte/DataTable.svelte';
-  import EmptyState from '@odere-pro/svelte/EmptyState.svelte';
-  import FilterBar from '@odere-pro/svelte/FilterBar.svelte';
-  import Frame from '@odere-pro/svelte/Frame.svelte';
-  import PageTitle from '@odere-pro/svelte/PageTitle.svelte';
-  import StatTiles from '@odere-pro/svelte/StatTiles.svelte';
+  import '@odere-pro/ui-components-kit-css/theme.css';
+  import { add16 } from '@odere-pro/ui-components-kit-icons';
+  import AppNav from '@odere-pro/ui-components-kit-svelte/AppNav.svelte';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import DataTable from '@odere-pro/ui-components-kit-svelte/DataTable.svelte';
+  import EmptyState from '@odere-pro/ui-components-kit-svelte/EmptyState.svelte';
+  import FilterBar from '@odere-pro/ui-components-kit-svelte/FilterBar.svelte';
+  import Frame from '@odere-pro/ui-components-kit-svelte/Frame.svelte';
+  import PageTitle from '@odere-pro/ui-components-kit-svelte/PageTitle.svelte';
+  import StatTiles from '@odere-pro/ui-components-kit-svelte/StatTiles.svelte';
 
   const orders = [
     { order: 'order-1', result: 'Pass', minutes: 12 },

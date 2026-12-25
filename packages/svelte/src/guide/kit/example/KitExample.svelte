@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { copy16 } from '@odere-pro/icons';
+  import { copy16 } from '@odere-pro/ui-components-kit-icons';
   import Button from '../../../components/Button/Button.svelte';
   import Dialog from '../../../components/Dialog/Dialog.svelte';
   import KitContrast from '../KitContrast.svelte';

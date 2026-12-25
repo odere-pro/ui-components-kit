@@ -1,7 +1,7 @@
 <script lang="ts">
   import './reading-progress.css';
-  import { progress } from '@odere-pro/core';
-  import { textBulletListLtr16 } from '@odere-pro/icons';
+  import { progress } from '@odere-pro/ui-components-kit-core';
+  import { textBulletListLtr16 } from '@odere-pro/ui-components-kit-icons';
   import DocLayout from '../../components/DocLayout/DocLayout.svelte';
   import Kicker from '../../components/Kicker/Kicker.svelte';
   import Link from '../../components/Link/Link.svelte';

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { compose } from '@odere-pro/core';
+  import { compose } from '@odere-pro/ui-components-kit-core';
   import ChatBubble from '../../../../components/ChatBubble/ChatBubble.svelte';
   import Composer from '../../../../components/Composer/Composer.svelte';
   import ErrorNote from '../../../../components/ErrorNote/ErrorNote.svelte';

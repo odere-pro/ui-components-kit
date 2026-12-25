@@ -1,8 +1,8 @@
 ---
-'@odere-pro/astro': minor
-'@odere-pro/core': minor
-'@odere-pro/css': minor
-'@odere-pro/tokens': minor
+'@odere-pro/ui-components-kit-astro': minor
+'@odere-pro/ui-components-kit-core': minor
+'@odere-pro/ui-components-kit-css': minor
+'@odere-pro/ui-components-kit-tokens': minor
 ---
 
 The PageTitle is the one title of an app screen, over the ink mesh.

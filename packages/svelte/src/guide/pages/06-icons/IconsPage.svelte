@@ -7,7 +7,7 @@
     iconSizes,
     play16,
     play20,
-  } from '@odere-pro/icons';
+  } from '@odere-pro/ui-components-kit-icons';
   import AppNav from '../../../components/AppNav/AppNav.svelte';
   import Button from '../../../components/Button/Button.svelte';
   import List from '../../../components/List/List.svelte';

@@ -1,4 +1,4 @@
-import { tokenName, tokenVar } from '@odere-pro/tokens';
+import { tokenName, tokenVar } from '@odere-pro/ui-components-kit-tokens';
 import file from '../../../../tokens/tokens.json';
 import {
   composite,

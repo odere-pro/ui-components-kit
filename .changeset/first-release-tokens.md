@@ -1,5 +1,5 @@
 ---
-'@odere-pro/tokens': minor
+'@odere-pro/ui-components-kit-tokens': minor
 ---
 
 The first release: the design tokens as CSS variables with the prefix `--ui-`.

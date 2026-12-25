@@ -1,8 +1,8 @@
-import { frame } from '@odere-pro/core';
+import { frame } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import Frame from './Frame.svelte';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import StoryBar from '../../test/StoryBar.svelte';
 import StoryList from '../../test/StoryList.svelte';
 import StoryText from '../../test/StoryText.svelte';

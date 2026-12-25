@@ -21,7 +21,7 @@ timestamp: 2026-12-23T16:00:00Z
 
 - A control that sends the form. A Button does not send it, so call `form.requestSubmit()`.
 - For at least 1 answer, a check of the page. Call `setCustomValidity` on the first box while no box is checked, and check again on the server.
-- To show an error with no new page, set `invalidLabel` and call `formMessages.setMessage(control, text)` of `@odere-pro/core`. A call with no text takes the message away.
+- To show an error with no new page, set `invalidLabel` and call `formMessages.setMessage(control, text)` of `@odere-pro/ui-components-kit-core`. A call with no text takes the message away.
 
 ## Accessibility
 

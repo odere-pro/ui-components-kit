@@ -1,6 +1,6 @@
 <script lang="ts">
-  import '@odere-pro/css/components/kicker.css';
-  import { emptyText, type KickerProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/kicker.css';
+  import { emptyText, type KickerProps } from '@odere-pro/ui-components-kit-core';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { part } from '@odere-pro/core';
+  import { part } from '@odere-pro/ui-components-kit-core';
   import Part from '../components/Part/Part.svelte';
   import SectionPair from './SectionPair.svelte';
 

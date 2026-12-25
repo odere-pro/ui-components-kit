@@ -1,12 +1,13 @@
 import { block } from '../02-layout/code.ts';
 
-export const install = 'npm install @odere-pro/astro @odere-pro/css';
+export const install =
+  'npm install @odere-pro/ui-components-kit-astro @odere-pro/ui-components-kit-css';
 
 export const startCode = block([
   '---',
-  "import '@odere-pro/css/theme.css';",
-  "import Button from '@odere-pro/astro/Button.astro';",
-  "import Card from '@odere-pro/astro/Card.astro';",
+  "import '@odere-pro/ui-components-kit-css/theme.css';",
+  "import Button from '@odere-pro/ui-components-kit-astro/Button.astro';",
+  "import Card from '@odere-pro/ui-components-kit-astro/Card.astro';",
   '---',
   '',
   '<html lang="en">',

@@ -16,7 +16,7 @@ A story test checks the values that its author thought of. An image test needs a
 
 1. Run `make test measure`. It builds the static Storybook first.
 2. To run 1 of the 4 parts of CI, run `make test affected TASKS=measure SHARD=1/4`. CI runs the parts at the same time, because 1 job for all is too slow. Each part gets a share of the stories.
-3. To run 1 file again, run `pnpm --filter @odere-pro/astro exec vitest run --config measure/vitest.config.ts stories`. The build must be new.
+3. To run 1 file again, run `pnpm --filter @odere-pro/ui-components-kit-astro exec vitest run --config measure/vitest.config.ts stories`. The build must be new.
 4. To run 1 story, add `-t <story id>`.
 5. Read the finding: the width, the theme, the mode, the fault, the element and the text.
 6. Correct the cause in the style or the component. Do not add an exception here.

@@ -1,8 +1,8 @@
-import { bulletChart } from '@odere-pro/core';
+import { bulletChart } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import BulletChart from './BulletChart.astro';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
-import { colourOf, contrastOn, printOn } from '@odere-pro/test-kit/colour.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { colourOf, contrastOn, printOn } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
 
 type Play = { canvasElement: HTMLElement };
 

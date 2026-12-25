@@ -1,5 +1,5 @@
 ---
-import '@odere-pro/css/components/autocomplete.css';
+import '@odere-pro/ui-components-kit-css/components/autocomplete.css';
 import {
   autocompleteProblems,
   autocomplete as autocompleteContract,
@@ -8,7 +8,7 @@ import {
   partId,
   rootAttributes,
   type AutocompleteProps,
-} from '@odere-pro/core';
+} from '@odere-pro/ui-components-kit-core';
 import type { HTMLAttributes } from 'astro/types';
 import FormControl from '../../form/FormControl.astro';
 import FormMessage from '../../form/FormMessage.astro';
@@ -87,7 +87,7 @@ const root = rootAttributes(
 </FormControl>
 
 <script>
-  import { autocompleteList } from '@odere-pro/core';
+  import { autocompleteList } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => autocompleteList.bindAutocompletes(document));

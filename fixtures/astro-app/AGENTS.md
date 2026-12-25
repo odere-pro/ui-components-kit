@@ -99,5 +99,5 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 - A new package gets a row in `dependencies` (`file:tarballs/<name>.tgz`) and an import in `src/pages/index.astro`.
 - A new package also gets a row in `overrides` of `pnpm-workspace.yaml`. A test checks that each `@odere-pro` dependency has its override.
 - Astro, `@astrojs/check`, TypeScript and Playwright are pinned to the versions of the catalog in the root `pnpm-workspace.yaml`.
-- A new component gets an import in `src/components/Sample.astro`. The test "the samples hold each component of the package" compares the contracts of `@odere-pro/core` with the files of the package.
+- A new component gets an import in `src/components/Sample.astro`. The test "the samples hold each component of the package" compares the contracts of `@odere-pro/ui-components-kit-core` with the files of the package.
 - The app has no lock file, because the tarballs change on each build. pnpm resolves the dependencies of Astro again on each run, with `--prefer-offline`. `TODO.md` holds the open item.

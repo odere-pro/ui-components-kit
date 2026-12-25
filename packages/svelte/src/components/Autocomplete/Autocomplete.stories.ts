@@ -1,9 +1,9 @@
-import { autocomplete, autocompleteList } from '@odere-pro/core';
+import { autocomplete, autocompleteList } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, within } from 'storybook/test';
 import Autocomplete from './Autocomplete.svelte';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
-import { nextFrame, settled } from '@odere-pro/test-kit/wait.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
+import { nextFrame, settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { stopComponentScripts } from '../../test/component-scripts.ts';
 import {
   controlOf,

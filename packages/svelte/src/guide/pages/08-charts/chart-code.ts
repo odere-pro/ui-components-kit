@@ -1,5 +1,5 @@
 export const barCode = `<script lang="ts">
-  import BarChart from '@odere-pro/svelte/BarChart.svelte';
+  import BarChart from '@odere-pro/ui-components-kit-svelte/BarChart.svelte';
 
   const steps = [
     { label: 'Thu', value: 47 },
@@ -16,7 +16,7 @@ export const barCode = `<script lang="ts">
 />`;
 
 export const seriesCode = `<script lang="ts">
-  import Legend from '@odere-pro/svelte/Legend.svelte';
+  import Legend from '@odere-pro/ui-components-kit-svelte/Legend.svelte';
 </script>
 
 <svg role="img" aria-label="Runs of 2 agents. agent-1 has the most" viewBox="0 0 100 60">

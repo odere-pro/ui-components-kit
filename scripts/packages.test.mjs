@@ -17,7 +17,7 @@ const manifest = (name) => JSON.parse(readFileSync(url(`packages/${name}/package
 for (const name of names) {
   test(`F-3 ${name} has the scope, the publish config and the exports`, () => {
     const pkg = manifest(name);
-    assert.equal(pkg.name, `@odere-pro/${name}`);
+    assert.equal(pkg.name, `@odere-pro/ui-components-kit-${name}`);
     assert.deepEqual(pkg.publishConfig, { access: 'public', provenance: true });
     assert.ok(pkg.exports['.'].types);
     assert.ok(pkg.exports['.'].default);
@@ -55,7 +55,7 @@ for (const name of names) {
         assert.match(range, /^\d+\.\d+\.\d+$/);
         continue;
       }
-      assert.ok(dependency.startsWith('@odere-pro/'), dependency);
+      assert.ok(dependency.startsWith('@odere-pro/ui-components-kit-'), dependency);
       assert.match(range, /^workspace:/);
     }
   });

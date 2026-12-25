@@ -1,7 +1,7 @@
-import { table } from '@odere-pro/core';
+import { table } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import Table from './Table.svelte';
-import { firstOf, ruleOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { firstOf, ruleOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 
 type Play = { canvasElement: HTMLElement };
 

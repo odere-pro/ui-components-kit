@@ -1,8 +1,14 @@
 ---
-import '@odere-pro/css/components/button.css';
-import '@odere-pro/css/components/toast.css';
-import { toast, givenProps, rootAttributes, toastProblems, type ToastProps } from '@odere-pro/core';
-import { dismiss16 } from '@odere-pro/icons';
+import '@odere-pro/ui-components-kit-css/components/button.css';
+import '@odere-pro/ui-components-kit-css/components/toast.css';
+import {
+  toast,
+  givenProps,
+  rootAttributes,
+  toastProblems,
+  type ToastProps,
+} from '@odere-pro/ui-components-kit-core';
+import { dismiss16 } from '@odere-pro/ui-components-kit-icons';
 import type { HTMLAttributes } from 'astro/types';
 import Button from '../Button/Button.astro';
 
@@ -37,7 +43,7 @@ const root = rootAttributes(
 </div>
 
 <script>
-  import { toastMessages } from '@odere-pro/core';
+  import { toastMessages } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => toastMessages.bindToasts(document));

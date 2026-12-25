@@ -1,8 +1,8 @@
-import { frame, pageTitle } from '@odere-pro/core';
+import { frame, pageTitle } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import AppScreen from '../../test/AppScreen.svelte';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 
 type Play = { canvasElement: HTMLElement };
 

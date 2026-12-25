@@ -1,4 +1,4 @@
-import { reviewFlow, taskReview } from '@odere-pro/core';
+import { reviewFlow, taskReview } from '@odere-pro/ui-components-kit-core';
 import { bindAuraExample } from './aura.ts';
 import { bindLogToggle } from '../../../compositions/shared/log-toggle.ts';
 

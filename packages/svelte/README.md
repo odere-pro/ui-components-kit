@@ -1,11 +1,11 @@
-# @odere-pro/svelte
+# @odere-pro/ui-components-kit-svelte
 
-The Svelte components of the design library: controls, tables, charts, page layouts and parts for work with an agent. The package needs Svelte 5.57 or newer, and it works in SvelteKit.
+The Svelte components of [ui-components-kit](https://github.com/odere-pro/ui-components-kit): controls, tables, charts, page layouts and parts for work with an agent. The package needs Svelte 5.57 or newer, and it works in SvelteKit.
 
 ## Install
 
 ```bash
-npm install @odere-pro/svelte @odere-pro/css
+npm install @odere-pro/ui-components-kit-svelte @odere-pro/ui-components-kit-css
 ```
 
 ## Use
@@ -14,9 +14,9 @@ Import the theme once, for example in `src/routes/+layout.svelte`, then each com
 
 ```svelte
 <script>
-  import '@odere-pro/css/theme.css';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import Section from '@odere-pro/svelte/Section.svelte';
+  import '@odere-pro/ui-components-kit-css/theme.css';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import Section from '@odere-pro/ui-components-kit-svelte/Section.svelte';
 </script>
 
 <main>
@@ -26,7 +26,7 @@ Import the theme once, for example in `src/routes/+layout.svelte`, then each com
 </main>
 ```
 
-Each component imports its own style. A component throws an error with a message when its props have a problem, such as an empty label. The props are the same as in `@odere-pro/astro`. A slot of the Astro component is a snippet here, and the default slot is `children`.
+Each component imports its own style. A component throws an error with a message when its props have a problem, such as an empty label. The props are the same as in `@odere-pro/ui-components-kit-astro`. A slot of the Astro component is a snippet here, and the default slot is `children`.
 
 ## Events and attachments
 
@@ -50,11 +50,11 @@ The `Markdown` component draws the text of a Markdown file with the components o
 
 ```svelte
 <script>
-  import '@odere-pro/css/theme.css';
-  import { parseMarkdown } from '@odere-pro/markdown';
-  import DocLayout from '@odere-pro/svelte/DocLayout.svelte';
-  import Markdown from '@odere-pro/svelte/Markdown.svelte';
-  import Toc from '@odere-pro/svelte/Toc.svelte';
+  import '@odere-pro/ui-components-kit-css/theme.css';
+  import { parseMarkdown } from '@odere-pro/ui-components-kit-markdown';
+  import DocLayout from '@odere-pro/ui-components-kit-svelte/DocLayout.svelte';
+  import Markdown from '@odere-pro/ui-components-kit-svelte/Markdown.svelte';
+  import Toc from '@odere-pro/ui-components-kit-svelte/Toc.svelte';
   import text from '../docs/guide.md?raw';
 
   const tree = parseMarkdown(text, { resolve: (address) => address.replace(/\.md\b/, '') });
@@ -82,7 +82,14 @@ If the text has no sections, leave out the snippet `right`. With no Toc, give th
 
 ## Use it with an agent
 
-The package holds the facts of its components for a coding agent, in `node_modules/@odere-pro/svelte/dist/facts/`. Start with `index.md`. It lists each component with its use, then each pattern and the theme. The facts always fit the installed version.
+The package holds the facts of its components for a coding agent, in `node_modules/@odere-pro/ui-components-kit-svelte/dist/facts/`. Start with `index.md`. It lists each component with its use, then each pattern and the theme. The facts always fit the installed version.
+
+The Claude Code plugin `svelte-kit` reads them for you:
+
+```bash
+claude plugin marketplace add odere-pro/ui-components-marketplace
+claude plugin install svelte-kit@ui-components-marketplace --scope project
+```
 
 ## Page changes
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { buttonGroup } from '@odere-pro/core';
+import { buttonGroup } from '@odere-pro/ui-components-kit-core';
 import ButtonGroup from './ButtonGroup.astro';
 import * as stories from './ButtonGroup.stories.ts';
 

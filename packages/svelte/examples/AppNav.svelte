@@ -1,6 +1,6 @@
 <script lang="ts">
-  import AppNav from '@odere-pro/svelte/AppNav.svelte';
-  import Frame from '@odere-pro/svelte/Frame.svelte';
+  import AppNav from '@odere-pro/ui-components-kit-svelte/AppNav.svelte';
+  import Frame from '@odere-pro/ui-components-kit-svelte/Frame.svelte';
 
   const pages = [
     { label: 'Orders', href: '/orders/', icon: 'folder', current: true },

@@ -28,7 +28,7 @@ Bottom line: put the chat and the change next to each other. The chat holds the 
 
 1. The messages are an ordered list in a region with `role="log"`. The region is on the page from the start, so a screen reader hears each new message.
 2. The user sends a text. The Composer sends the event `send` with the text in `event.detail.text`.
-3. The page adds the message to the list and calls `compose.setWorking(composer, text)` of `@odere-pro/core`.
+3. The page adds the message to the list and calls `compose.setWorking(composer, text)` of `@odere-pro/ui-components-kit-core`.
 4. The page sends the text to the agent. The Composer sends `stop` when the user stops the agent.
 5. The answer comes. The page adds it to the list and calls `compose.setWorking(composer, undefined)`.
 6. The user decides on the change. The ChangePreview sends `apply` or `discard`, and the page does the work.

@@ -1,7 +1,12 @@
 <script lang="ts">
-  import '@odere-pro/css/components/visually-hidden.css';
-  import '@odere-pro/css/components/agent-aura.css';
-  import { agentAura, agentAuraProblems, aura, type AgentAuraProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
+  import '@odere-pro/ui-components-kit-css/components/agent-aura.css';
+  import {
+    agentAura,
+    agentAuraProblems,
+    aura,
+    type AgentAuraProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';

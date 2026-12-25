@@ -1,12 +1,13 @@
 import { block } from '../02-layout/code.ts';
 
-export const install = 'npm install @odere-pro/svelte @odere-pro/css';
+export const install =
+  'npm install @odere-pro/ui-components-kit-svelte @odere-pro/ui-components-kit-css';
 
 export const startCode = block([
   '<script lang="ts">',
-  "  import '@odere-pro/css/theme.css';",
-  "  import Button from '@odere-pro/svelte/Button.svelte';",
-  "  import Card from '@odere-pro/svelte/Card.svelte';",
+  "  import '@odere-pro/ui-components-kit-css/theme.css';",
+  "  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';",
+  "  import Card from '@odere-pro/ui-components-kit-svelte/Card.svelte';",
   '</script>',
   '',
   '<svelte:head>',

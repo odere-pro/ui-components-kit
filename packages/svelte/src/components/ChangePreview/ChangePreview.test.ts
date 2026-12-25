@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml, renderOnOnePage } from '../../test/render-html.ts';
-import { changePreview } from '@odere-pro/core';
-import { checkmark16 } from '@odere-pro/icons';
+import { changePreview } from '@odere-pro/ui-components-kit-core';
+import { checkmark16 } from '@odere-pro/ui-components-kit-icons';
 import ChangePreview from './ChangePreview.svelte';
 import * as stories from './ChangePreview.stories.ts';
 

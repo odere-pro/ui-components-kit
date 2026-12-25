@@ -1,8 +1,8 @@
-import { figure } from '@odere-pro/core';
+import { figure } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import Figure from './Figure.svelte';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import StoryIcon from '../../test/StoryIcon.svelte';
 
 type Play = { canvasElement: HTMLElement };

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import ButtonGroup from '@odere-pro/svelte/ButtonGroup.svelte';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import ButtonGroup from '@odere-pro/ui-components-kit-svelte/ButtonGroup.svelte';
 
   const columns = $state([
     { value: 'store', label: 'Store', shown: true },

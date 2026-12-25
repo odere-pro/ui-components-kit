@@ -1,8 +1,8 @@
-import { legend } from '@odere-pro/core';
+import { legend } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import Legend from './Legend.astro';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
-import { colourOf, contrastOn, printOn } from '@odere-pro/test-kit/colour.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { colourOf, contrastOn, printOn } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
 
 type Play = { canvasElement: HTMLElement };
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { MenuProps } from '@odere-pro/core';
+  import type { MenuProps } from '@odere-pro/ui-components-kit-core';
   import Menu from '../components/Menu/Menu.svelte';
 
   const props: MenuProps = $props();

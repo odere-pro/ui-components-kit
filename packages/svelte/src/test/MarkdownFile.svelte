@@ -1,7 +1,7 @@
 <script lang="ts">
   import './markdown/file.css';
-  import { markdown } from '@odere-pro/core';
-  import { parseMarkdown, type AddressUse } from '@odere-pro/markdown';
+  import { markdown } from '@odere-pro/ui-components-kit-core';
+  import { parseMarkdown, type AddressUse } from '@odere-pro/ui-components-kit-markdown';
   import CopyButton from '../components/CopyButton/CopyButton.svelte';
   import DocLayout from '../components/DocLayout/DocLayout.svelte';
   import Kicker from '../components/Kicker/Kicker.svelte';

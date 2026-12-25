@@ -1,12 +1,12 @@
 <script lang="ts">
-  import '@odere-pro/css/components/progress-bar.css';
+  import '@odere-pro/ui-components-kit-css/components/progress-bar.css';
   import {
     partId,
     progress,
     progressBar,
     progressBarProblems,
     type ProgressBarProps,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

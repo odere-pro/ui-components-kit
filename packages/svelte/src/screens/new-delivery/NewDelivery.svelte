@@ -1,6 +1,6 @@
 <script lang="ts">
   import './new-delivery.css';
-  import { arrowUndo16, bot16, stop16 } from '@odere-pro/icons';
+  import { arrowUndo16, bot16, stop16 } from '@odere-pro/ui-components-kit-icons';
   import AgentAura from '../../components/AgentAura/AgentAura.svelte';
   import AgentState from '../../components/AgentState/AgentState.svelte';
   import Autocomplete from '../../components/Autocomplete/Autocomplete.svelte';

@@ -1,8 +1,13 @@
 <script lang="ts">
-  import '@odere-pro/css/components/select.css';
-  import { formControlParts, select, selectProblems, type SelectProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/select.css';
+  import {
+    formControlParts,
+    select,
+    selectProblems,
+    type SelectProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { chevronDown16 } from '@odere-pro/icons';
+  import { chevronDown16 } from '@odere-pro/ui-components-kit-icons';
   import type { HTMLAttributes, HTMLSelectAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';

@@ -1,6 +1,6 @@
 import { expect } from 'storybook/test';
 import SectionPair from '../../test/SectionPair.astro';
-import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 
 type Play = { canvasElement: HTMLElement };
 

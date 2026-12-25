@@ -1,6 +1,6 @@
 import { expect, userEvent, waitFor } from 'storybook/test';
-import { firstOf, tokenOf } from '@odere-pro/test-kit/computed.ts';
-import { nextFrame } from '@odere-pro/test-kit/wait.ts';
+import { firstOf, tokenOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { nextFrame } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { bindKit } from './bind.ts';
 import InspectParts from './example/InspectParts.svelte';
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { markdown } from '@odere-pro/core';
-  import Markdown from '@odere-pro/svelte/Markdown.svelte';
+  import { markdown } from '@odere-pro/ui-components-kit-core';
+  import Markdown from '@odere-pro/ui-components-kit-svelte/Markdown.svelte';
 
   type Meeting = { meet?: () => Promise<void> };
 

@@ -1,6 +1,6 @@
 import { expect } from 'storybook/test';
-import { contrastOn, colourOf } from '@odere-pro/test-kit/colour.ts';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
+import { contrastOn, colourOf } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { auraGap, auraIsGone, auraShows, bindAuras } from '../../test/aura.ts';
 import AuraFocus from '../../test/AuraFocus.svelte';
 

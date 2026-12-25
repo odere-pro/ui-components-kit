@@ -1,6 +1,10 @@
 ---
-import '@odere-pro/css/components/legend.css';
-import { legendProblems, rootAttributes, type LegendProps } from '@odere-pro/core';
+import '@odere-pro/ui-components-kit-css/components/legend.css';
+import {
+  legendProblems,
+  rootAttributes,
+  type LegendProps,
+} from '@odere-pro/ui-components-kit-core';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = LegendProps & Omit<HTMLAttributes<'ul'>, keyof LegendProps>;

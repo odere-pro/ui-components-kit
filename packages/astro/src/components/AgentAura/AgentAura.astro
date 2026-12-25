@@ -1,13 +1,13 @@
 ---
-import '@odere-pro/css/components/visually-hidden.css';
-import '@odere-pro/css/components/agent-aura.css';
+import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
+import '@odere-pro/ui-components-kit-css/components/agent-aura.css';
 import {
   agentAura,
   givenProps,
   agentAuraProblems,
   rootAttributes,
   type AgentAuraProps,
-} from '@odere-pro/core';
+} from '@odere-pro/ui-components-kit-core';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = AgentAuraProps & Omit<HTMLAttributes<'div'>, keyof AgentAuraProps>;
@@ -36,7 +36,7 @@ const root = rootAttributes(
 </div>
 
 <script>
-  import { aura } from '@odere-pro/core';
+  import { aura } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => aura.bindAgentAuras(document));

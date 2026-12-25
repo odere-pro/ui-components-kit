@@ -1,4 +1,9 @@
-import { appNavList, emptyStart, errorRetry, toastMessages } from '@odere-pro/core';
+import {
+  appNavList,
+  emptyStart,
+  errorRetry,
+  toastMessages,
+} from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { answerAfter, heldAnswer } from '../../compositions/shared/server.ts';
 import { keepPage, startExample, type Play } from '../../compositions/shared/story.ts';

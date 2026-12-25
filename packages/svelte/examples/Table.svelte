@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Link from '@odere-pro/svelte/Link.svelte';
-  import Table from '@odere-pro/svelte/Table.svelte';
+  import Link from '@odere-pro/ui-components-kit-svelte/Link.svelte';
+  import Table from '@odere-pro/ui-components-kit-svelte/Table.svelte';
 
   const head = ['Report', 'Result', 'Time (min)'];
   const reports = [

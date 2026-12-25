@@ -1,8 +1,8 @@
 <script lang="ts">
-  import '@odere-pro/css/components/link.css';
-  import { link, linkProblems, type LinkProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/link.css';
+  import { link, linkProblems, type LinkProps } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { open16 } from '@odere-pro/icons';
+  import { open16 } from '@odere-pro/ui-components-kit-icons';
   import type { Snippet } from 'svelte';
   import type { HTMLAnchorAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

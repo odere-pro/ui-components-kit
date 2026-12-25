@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { textArea } from '@odere-pro/core';
+import { textArea } from '@odere-pro/ui-components-kit-core';
 import TextArea from './TextArea.svelte';
 import * as stories from './TextArea.stories.ts';
 import { expectStories, idOf } from '../../test/render.ts';

@@ -20,7 +20,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Needs
 
-- A control that opens it: a Button with the attribute `data-ui-dialog-open` and the `id` of the Dialog. A script can call `dialogOpening.openDialog(element)` of `@odere-pro/core`.
+- A control that opens it: a Button with the attribute `data-ui-dialog-open` and the `id` of the Dialog. A script can call `dialogOpening.openDialog(element)` of `@odere-pro/ui-components-kit-core`.
 - A listener for the event `confirm` that does the action. The Dialog only asks.
 
 ## Slots

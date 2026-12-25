@@ -1,6 +1,6 @@
 <script lang="ts">
   import './edit-in-a-dialog.css';
-  import { edit16 } from '@odere-pro/icons';
+  import { edit16 } from '@odere-pro/ui-components-kit-icons';
   import Button from '../../components/Button/Button.svelte';
   import Card from '../../components/Card/Card.svelte';
   import Dialog from '../../components/Dialog/Dialog.svelte';

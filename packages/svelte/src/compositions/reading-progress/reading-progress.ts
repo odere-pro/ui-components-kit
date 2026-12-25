@@ -1,4 +1,4 @@
-import { popoverPanel } from '@odere-pro/core';
+import { popoverPanel } from '@odere-pro/ui-components-kit-core';
 import { bindExample } from '../shared/bind-example.ts';
 import { find } from '../shared/find.ts';
 

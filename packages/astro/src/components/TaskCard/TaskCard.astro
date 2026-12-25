@@ -1,6 +1,6 @@
 ---
-import '@odere-pro/css/components/task-card.css';
-import '@odere-pro/css/components/visually-hidden.css';
+import '@odere-pro/ui-components-kit-css/components/task-card.css';
+import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
 import {
   taskCard,
   givenProps,
@@ -9,8 +9,8 @@ import {
   taskCardFiles,
   taskCardProblems,
   type TaskCardProps,
-} from '@odere-pro/core';
-import { branch16, chevronRight16, document16 } from '@odere-pro/icons';
+} from '@odere-pro/ui-components-kit-core';
+import { branch16, chevronRight16, document16 } from '@odere-pro/ui-components-kit-icons';
 import AgentState from '../AgentState/AgentState.astro';
 import Button from '../Button/Button.astro';
 import type { HTMLAttributes } from 'astro/types';
@@ -71,7 +71,7 @@ const root = rootAttributes(
 </article>
 
 <script>
-  import { taskReview } from '@odere-pro/core';
+  import { taskReview } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => taskReview.bindTaskCards(document));

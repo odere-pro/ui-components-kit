@@ -1,7 +1,7 @@
 {
-  "name": "@odere-pro/tokens",
+  "name": "@odere-pro/ui-components-kit-tokens",
   "version": "0.0.0",
-  "description": "Design tokens of the design library: the --ui- variable names.",
+  "description": "The design tokens of ui-components-kit: the --ui- variable names.",
   "keywords": [
     "design-tokens",
     "design-system",

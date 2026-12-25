@@ -1,6 +1,6 @@
 ---
-import '@odere-pro/css/components/button.css';
-import '@odere-pro/css/components/error-note.css';
+import '@odere-pro/ui-components-kit-css/components/button.css';
+import '@odere-pro/ui-components-kit-css/components/error-note.css';
 import {
   errorNote,
   givenProps,
@@ -8,8 +8,8 @@ import {
   partId,
   rootAttributes,
   type ErrorNoteProps,
-} from '@odere-pro/core';
-import { errorCircle20 } from '@odere-pro/icons';
+} from '@odere-pro/ui-components-kit-core';
+import { errorCircle20 } from '@odere-pro/ui-components-kit-icons';
 import Button from '../Button/Button.astro';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -47,7 +47,7 @@ const root = rootAttributes(
 </div>
 
 <script>
-  import { errorRetry } from '@odere-pro/core';
+  import { errorRetry } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => errorRetry.bindErrorNotes(document));

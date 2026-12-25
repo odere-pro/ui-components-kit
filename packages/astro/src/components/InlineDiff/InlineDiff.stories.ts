@@ -1,8 +1,8 @@
-import { diffDecisions, inlineDiff } from '@odere-pro/core';
+import { diffDecisions, inlineDiff } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import InlineDiff from './InlineDiff.astro';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { nextFrame } from '@odere-pro/test-kit/wait.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { nextFrame } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { swatchesStayWithTheirValue, swatchFills, swatchLook } from '../../test/swatches.ts';
 
 type Play = { canvasElement: HTMLElement };

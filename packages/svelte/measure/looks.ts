@@ -4,7 +4,7 @@ import { modes } from '../.storybook/modes.ts';
 import { CLASSIC_STYLE_ID, themes } from '../.storybook/themes.ts';
 
 const classicCss = readFileSync(
-  new URL(import.meta.resolve('@odere-pro/tokens/classic.css')),
+  new URL(import.meta.resolve('@odere-pro/ui-components-kit-tokens/classic.css')),
   'utf8',
 );
 

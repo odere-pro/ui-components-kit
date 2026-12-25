@@ -8,7 +8,7 @@
     optionGroup,
     select,
     textArea,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import Autocomplete from '../components/Autocomplete/Autocomplete.svelte';
   import CheckboxGroup from '../components/CheckboxGroup/CheckboxGroup.svelte';
   import Field from '../components/Field/Field.svelte';

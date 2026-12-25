@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { dataTable, type FilterBarProps } from '@odere-pro/core';
+  import { dataTable, type FilterBarProps } from '@odere-pro/ui-components-kit-core';
   import DataTable from '../components/DataTable/DataTable.svelte';
   import FilterBar from '../components/FilterBar/FilterBar.svelte';
 

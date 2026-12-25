@@ -1,4 +1,4 @@
-import { toastMessages } from '@odere-pro/core';
+import { toastMessages } from '@odere-pro/ui-components-kit-core';
 import { bindExample } from '../shared/bind-example.ts';
 import { checkFields, clearMessages, hasText, isWebAddress } from '../shared/checks.ts';
 import { controlOf, find } from '../shared/find.ts';

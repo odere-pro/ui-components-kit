@@ -1,5 +1,5 @@
 <script lang="ts">
-  import AgentLine from '@odere-pro/svelte/AgentLine.svelte';
+  import AgentLine from '@odere-pro/ui-components-kit-svelte/AgentLine.svelte';
 </script>
 
 <article>

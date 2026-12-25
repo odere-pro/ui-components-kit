@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { modeSwitch } from '@odere-pro/core';
+import { modeSwitch } from '@odere-pro/ui-components-kit-core';
 import ModeSwitch from './ModeSwitch.svelte';
 import * as stories from './ModeSwitch.stories.ts';
 

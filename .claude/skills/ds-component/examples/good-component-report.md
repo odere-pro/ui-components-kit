@@ -20,7 +20,7 @@ Spec: specs/badge.md
 Stories: 4, 1 for each fixture and each variant
 Tests: render finds a wrong role, story finds a low contrast, both seen to fail
 Pattern page: in no pattern
-Checks: `pnpm --filter @odere-pro/astro run test` 0, `pnpm --filter @odere-pro/svelte run test` 0, `pnpm --filter @odere-pro/parity run test` 0, `make check` 0
+Checks: `pnpm --filter @odere-pro/ui-components-kit-astro run test` 0, `pnpm --filter @odere-pro/ui-components-kit-svelte run test` 0, `pnpm --filter @odere-pro/ui-components-kit-parity run test` 0, `make check` 0
 Reviews: ds-a11y-reviewer pass, ds-design-reviewer pass
 Open: none
 ````

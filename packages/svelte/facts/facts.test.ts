@@ -1,7 +1,7 @@
 import { globSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { agentParts, components, layouts, type Contract } from '@odere-pro/core';
+import { agentParts, components, layouts, type Contract } from '@odere-pro/ui-components-kit-core';
 import { contrastRatio } from '../../tokens/src/contrast.ts';
 import { isShipped } from '../build.ts';
 import { makeFacts } from './build.ts';
@@ -59,7 +59,7 @@ describe('the facts of this version', () => {
 
   it('give the import line and the example of each component', () => {
     for (const name of names) {
-      const line = `import ${name} from '@odere-pro/svelte/${name}.svelte';`;
+      const line = `import ${name} from '@odere-pro/ui-components-kit-svelte/${name}.svelte';`;
       expect(page(`${name}.md`), name).toContain(`\`${line}\``);
       expect(page(`${name}.md`).split('```svelte')[1], name).toContain(line);
     }

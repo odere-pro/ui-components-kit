@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Figure from '@odere-pro/svelte/Figure.svelte';
-  import Legend from '@odere-pro/svelte/Legend.svelte';
+  import Figure from '@odere-pro/ui-components-kit-svelte/Figure.svelte';
+  import Legend from '@odere-pro/ui-components-kit-svelte/Legend.svelte';
 </script>
 
 <Figure caption="The orders of store 1 grow faster than the orders of store 2.">

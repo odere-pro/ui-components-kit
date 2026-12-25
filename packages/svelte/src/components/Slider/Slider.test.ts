@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { slider } from '@odere-pro/core';
+import { slider } from '@odere-pro/ui-components-kit-core';
 import Slider from './Slider.svelte';
 import * as stories from './Slider.stories.ts';
 import { expectStories, idOf } from '../../test/render.ts';

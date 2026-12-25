@@ -1,5 +1,5 @@
 import { expect } from 'storybook/test';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import ExamplePage from './ExamplePage.svelte';
 
 type Play = { canvasElement: HTMLElement };

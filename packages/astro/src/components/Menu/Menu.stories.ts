@@ -1,10 +1,10 @@
-import { menuList, menu } from '@odere-pro/core';
-import { moreHorizontal16 } from '@odere-pro/icons';
+import { menuList, menu } from '@odere-pro/ui-components-kit-core';
+import { moreHorizontal16 } from '@odere-pro/ui-components-kit-icons';
 import { expect, userEvent } from 'storybook/test';
 import Menu from './Menu.astro';
-import { firstOf, ruleOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { mediaRuleOf } from '@odere-pro/test-kit/motion.ts';
-import { settled } from '@odere-pro/test-kit/wait.ts';
+import { firstOf, ruleOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { mediaRuleOf } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
+import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import StoryIcon from '../../test/StoryIcon.astro';
 import { stopComponentScripts } from '../../test/component-scripts.ts';
 

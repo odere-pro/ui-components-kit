@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Callout from '@odere-pro/svelte/Callout.svelte';
+  import Callout from '@odere-pro/ui-components-kit-svelte/Callout.svelte';
 </script>
 
 <Callout label="Note">

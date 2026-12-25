@@ -1,9 +1,20 @@
-import { progress, progressBar, scrollspy } from '@odere-pro/core';
+import { progress, progressBar, scrollspy } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import ProgressBar from './ProgressBar.astro';
-import { channelsOf, contrastOf, firstOf, ruleOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { colourOf } from '@odere-pro/test-kit/colour.ts';
-import { addParts, leavePage, scrollTo, scrollToShare } from '@odere-pro/test-kit/nav-page.ts';
+import {
+  channelsOf,
+  contrastOf,
+  firstOf,
+  ruleOf,
+  tokenRgb,
+} from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { colourOf } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
+import {
+  addParts,
+  leavePage,
+  scrollTo,
+  scrollToShare,
+} from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
 
 type Play = { canvasElement: HTMLElement };
 

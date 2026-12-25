@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { checkboxGroup } from '@odere-pro/core';
-import { errorCircle16 } from '@odere-pro/icons';
+import { checkboxGroup } from '@odere-pro/ui-components-kit-core';
+import { errorCircle16 } from '@odere-pro/ui-components-kit-icons';
 import CheckboxGroup from './CheckboxGroup.svelte';
 import * as stories from './CheckboxGroup.stories.ts';
 

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { popoverPanel } from '@odere-pro/core';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import Field from '@odere-pro/svelte/Field.svelte';
-  import Popover from '@odere-pro/svelte/Popover.svelte';
+  import { popoverPanel } from '@odere-pro/ui-components-kit-core';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import Field from '@odere-pro/ui-components-kit-svelte/Field.svelte';
+  import Popover from '@odere-pro/ui-components-kit-svelte/Popover.svelte';
 
   const save = () => {
     const panel = document.getElementById('rename-run');

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { barChart, charts } from '@odere-pro/core';
+import { barChart, charts } from '@odere-pro/ui-components-kit-core';
 import BarChart from './BarChart.svelte';
 import * as stories from './BarChart.stories.ts';
 

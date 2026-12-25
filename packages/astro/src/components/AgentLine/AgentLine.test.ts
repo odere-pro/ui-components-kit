@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { agentLine } from '@odere-pro/core';
-import { bot16, errorCircle16 } from '@odere-pro/icons';
+import { agentLine } from '@odere-pro/ui-components-kit-core';
+import { bot16, errorCircle16 } from '@odere-pro/ui-components-kit-icons';
 import AgentLine from './AgentLine.astro';
 import * as stories from './AgentLine.stories.ts';
 

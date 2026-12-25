@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Quote from '@odere-pro/svelte/Quote.svelte';
+  import Quote from '@odere-pro/ui-components-kit-svelte/Quote.svelte';
 </script>
 
 <p>The rules of the store say:</p>

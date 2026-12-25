@@ -1,7 +1,7 @@
 ---
-'@odere-pro/astro': minor
-'@odere-pro/core': minor
-'@odere-pro/css': minor
+'@odere-pro/ui-components-kit-astro': minor
+'@odere-pro/ui-components-kit-core': minor
+'@odere-pro/ui-components-kit-css': minor
 ---
 
 Draw Markdown files with the components of the library.

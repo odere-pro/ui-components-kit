@@ -1,5 +1,5 @@
 {
-  "name": "@odere-pro/parity",
+  "name": "@odere-pro/ui-components-kit-parity",
   "version": "0.0.0",
   "private": true,
   "description": "Compares what the Astro and the Svelte library produce. Never published.",
@@ -10,8 +10,8 @@
     "lint": "eslint src"
   },
   "devDependencies": {
-    "@odere-pro/astro": "workspace:*",
-    "@odere-pro/svelte": "workspace:*",
+    "@odere-pro/ui-components-kit-astro": "workspace:*",
+    "@odere-pro/ui-components-kit-svelte": "workspace:*",
     "@sveltejs/vite-plugin-svelte": "catalog:",
     "@types/node": "catalog:",
     "astro": "catalog:",

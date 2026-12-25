@@ -1,6 +1,6 @@
 <script lang="ts">
-  import DataTable from '@odere-pro/svelte/DataTable.svelte';
-  import FilterBar from '@odere-pro/svelte/FilterBar.svelte';
+  import DataTable from '@odere-pro/ui-components-kit-svelte/DataTable.svelte';
+  import FilterBar from '@odere-pro/ui-components-kit-svelte/FilterBar.svelte';
 
   const orders = `order,result,minutes
 order-1,Pass,12

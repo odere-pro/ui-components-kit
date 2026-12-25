@@ -4,7 +4,7 @@ tags: [testing, storybook]
 timestamp: 2026-12-22T12:00:00Z
 ---
 
-# @odere-pro/test-kit
+# @odere-pro/ui-components-kit-test-kit
 
 **Bottom line:** the story checks that use no Astro, Svelte or React code. Each library imports them in its stories. The package is private and is never published.
 
@@ -26,11 +26,11 @@ The 3 libraries must prove the same look and behaviour, so they use the same che
 | `src/testing/page.ts` | The page of a test: `clearPage`, `addStyle` and `addHtml`. Only the tests use it |
 | `vitest.config.ts` | Runs the tests in Chromium |
 
-A library adds `"@odere-pro/test-kit": "workspace:*"` to its `devDependencies`. A story imports a file by its name, such as `@odere-pro/test-kit/colour.ts`.
+A library adds `"@odere-pro/ui-components-kit-test-kit": "workspace:*"` to its `devDependencies`. A story imports a file by its name, such as `@odere-pro/ui-components-kit-test-kit/colour.ts`.
 
 ## Tests
 
-Run `pnpm --filter @odere-pro/test-kit run test`. It needs the Chromium of the Astro package: see [`packages/astro/AGENTS.md`](../packages/astro/AGENTS.md).
+Run `pnpm --filter @odere-pro/ui-components-kit-test-kit run test`. It needs the Chromium of the Astro package: see [`packages/astro/AGENTS.md`](../packages/astro/AGENTS.md).
 
 - The tests run in a real browser. The helpers read boxes, scroll positions, media blocks, animations and the focus. A simulated page has no layout, so a test there checks only its own fake values.
 - A helper that always passes hides a defect in each library. So each check, such as `reflowsAt` or `focusRing`, has a test for each fault that it must find.

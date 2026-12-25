@@ -1,6 +1,6 @@
 <script lang="ts">
-  import '@odere-pro/css/components/option.css';
-  import { option, optionProblems, type OptionProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/option.css';
+  import { option, optionProblems, type OptionProps } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { HTMLLabelAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

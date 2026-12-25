@@ -1,7 +1,7 @@
 ---
-import { arrowUndo16 } from '@odere-pro/icons';
-import Button from '@odere-pro/astro/Button.astro';
-import Toast from '@odere-pro/astro/Toast.astro';
+import { arrowUndo16 } from '@odere-pro/ui-components-kit-icons';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import Toast from '@odere-pro/ui-components-kit-astro/Toast.astro';
 ---
 
 <Button id="close-order" label="Close the order" />
@@ -10,7 +10,7 @@ import Toast from '@odere-pro/astro/Toast.astro';
 </Toast>
 
 <script>
-  import { toastMessages } from '@odere-pro/core';
+  import { toastMessages } from '@odere-pro/ui-components-kit-core';
 
   const toast = document.getElementById('messages');
   document.getElementById('close-order')?.addEventListener('click', () => {

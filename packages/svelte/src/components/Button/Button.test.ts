@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { button } from '@odere-pro/core';
+import { button } from '@odere-pro/ui-components-kit-core';
 import Button from './Button.svelte';
 import * as stories from './Button.stories.ts';
 

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
 import { extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { agentParts, components, layouts } from '@odere-pro/core';
+import { agentParts, components, layouts } from '@odere-pro/ui-components-kit-core';
 import * as playwright from 'playwright';
 import { watchPage } from './watch.mjs';
 

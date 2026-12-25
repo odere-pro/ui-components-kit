@@ -1,5 +1,5 @@
 <script lang="ts">
-  import TaskCard from '@odere-pro/svelte/TaskCard.svelte';
+  import TaskCard from '@odere-pro/ui-components-kit-svelte/TaskCard.svelte';
 </script>
 
 <h2>Tasks</h2>

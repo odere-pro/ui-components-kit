@@ -1,13 +1,13 @@
 <script lang="ts">
-  import '@odere-pro/css/components/button.css';
-  import '@odere-pro/css/components/popover.css';
+  import '@odere-pro/ui-components-kit-css/components/button.css';
+  import '@odere-pro/ui-components-kit-css/components/popover.css';
   import {
     partId,
     popover,
     popoverPanel,
     popoverProblems,
     type PopoverProps,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';

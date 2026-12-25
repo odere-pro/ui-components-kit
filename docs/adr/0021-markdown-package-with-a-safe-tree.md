@@ -6,7 +6,7 @@ timestamp: 2026-12-22T14:00:00Z
 
 # ADR 0021: Read Markdown in its own package, into a safe tree
 
-Bottom line: the package `@odere-pro/markdown` reads a Markdown text into a tree of plain data. The Markdown component of each library draws the tree with the components of the design system. No step makes an HTML string. This record is Accepted.
+Bottom line: the package `@odere-pro/ui-components-kit-markdown` reads a Markdown text into a tree of plain data. The Markdown component of each library draws the tree with the components of the design system. No step makes an HTML string. This record is Accepted.
 
 ## Status
 
@@ -29,7 +29,7 @@ Accepted on 2026-12-22. The owner asked for a component that draws the Markdown 
 
 ## Decision
 
-- `@odere-pro/markdown` is a layer between `core` and the libraries. Its dependencies are `mdast-util-from-markdown`, `mdast-util-gfm` and `micromark-extension-gfm` (MIT), and `github-slugger` (ISC).
+- `@odere-pro/ui-components-kit-markdown` is a layer between `core` and the libraries. Its dependencies are `mdast-util-from-markdown`, `mdast-util-gfm` and `micromark-extension-gfm` (MIT), and `github-slugger` (ISC).
 - The tree has our own node types. The parser can change with no change in the libraries.
 - The tree holds data only. HTML of the text is dropped, and its text stays. Each address passes 1 check, with a list of the protocols that are allowed.
 - A picture of another site is a link until the page allows the host.
@@ -38,7 +38,7 @@ Accepted on 2026-12-22. The owner asked for a component that draws the Markdown 
 
 ## Consequences
 
-- A package that uses `@odere-pro/astro` also installs the parser. It runs at build time or on the server, so it adds nothing to the page.
+- A package that uses `@odere-pro/ui-components-kit-astro` also installs the parser. It runs at build time or on the server, so it adds nothing to the page.
 - Mermaid drawings, syntax colours and wiki links are not in the package. A page can add the first 2 with its own component.
 - A cell of a Table can now hold more than text. The Table and the Link have a slot for it.
 - An app that shows long texts of other people must limit the length, because the parser is slow with a very deep list.

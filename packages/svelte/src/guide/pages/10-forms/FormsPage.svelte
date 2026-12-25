@@ -201,7 +201,7 @@
           text: 'A Button of the library does not send a form by itself. So the script calls requestSubmit(). The hidden button makes the Enter key work.',
         },
         {
-          text: 'The script shows the message with formMessages.setMessage of @odere-pro/core, and a call with no text takes it away. The Field needs the prop invalidLabel for that.',
+          text: 'The script shows the message with formMessages.setMessage of @odere-pro/ui-components-kit-core, and a call with no text takes it away. The Field needs the prop invalidLabel for that.',
         },
       ]}
     />

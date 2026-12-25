@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { csvTable } from '@odere-pro/core';
-  import type { BlockNode } from '@odere-pro/markdown';
+  import { csvTable } from '@odere-pro/ui-components-kit-core';
+  import type { BlockNode } from '@odere-pro/ui-components-kit-markdown';
   import Callout from '../components/Callout/Callout.svelte';
   import CopyButton from '../components/CopyButton/CopyButton.svelte';
   import DataTable from '../components/DataTable/DataTable.svelte';

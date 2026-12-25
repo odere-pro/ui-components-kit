@@ -1,6 +1,6 @@
 <script lang="ts">
   import './copy.css';
-  import { copy16 } from '@odere-pro/icons';
+  import { copy16 } from '@odere-pro/ui-components-kit-icons';
   import type { Snippet } from 'svelte';
   import Button from '../../components/Button/Button.svelte';
   import VisuallyHidden from '../../components/VisuallyHidden/VisuallyHidden.svelte';

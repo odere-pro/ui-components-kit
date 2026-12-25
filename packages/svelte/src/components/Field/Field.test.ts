@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { field, fieldTypes } from '@odere-pro/core';
-import { errorCircle16 } from '@odere-pro/icons';
+import { field, fieldTypes } from '@odere-pro/ui-components-kit-core';
+import { errorCircle16 } from '@odere-pro/ui-components-kit-icons';
 import Field from './Field.svelte';
 import * as textStories from './Field.stories.ts';
 import * as dateStories from './FieldDate.stories.ts';

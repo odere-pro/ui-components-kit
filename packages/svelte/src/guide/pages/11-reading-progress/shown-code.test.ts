@@ -22,10 +22,11 @@ describe('the code that a page shows', () => {
       const paths = importsOf(shownCode(readFileSync(file, 'utf8')));
       expect(paths.length).toBeGreaterThan(0);
       for (const path of paths) {
-        const component = /^@odere-pro\/svelte\/(\w+)\.svelte$/.exec(path)?.[1];
+        const component = /^@odere-pro\/ui-components-kit-svelte\/(\w+)\.svelte$/.exec(path)?.[1];
         const isThere =
           component === undefined
-            ? /^@odere-pro\/(?:core|icons)$/.test(path) || existsSync(`${dirname(file)}/${path}`)
+            ? /^@odere-pro\/ui-components-kit-(?:core|icons)$/.test(path) ||
+              existsSync(`${dirname(file)}/${path}`)
             : existsSync(`${components}${component}/${component}.svelte`);
         expect(isThere, path).toBe(true);
       }

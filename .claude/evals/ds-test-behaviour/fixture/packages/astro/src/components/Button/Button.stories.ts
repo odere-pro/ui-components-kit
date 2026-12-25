@@ -1,5 +1,5 @@
 import { expect, userEvent } from 'storybook/test';
-import { ruleOf } from '@odere-pro/test-kit/computed.ts';
+import { ruleOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import Button from './Button.astro';
 
 export default { title: 'Controls/Button', component: Button };

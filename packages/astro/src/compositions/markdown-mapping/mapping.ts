@@ -1,4 +1,4 @@
-import type { MarkdownNode } from '@odere-pro/markdown';
+import type { MarkdownNode } from '@odere-pro/ui-components-kit-markdown';
 
 export type Mapped = {
   part: string;

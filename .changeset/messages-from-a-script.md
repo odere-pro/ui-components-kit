@@ -1,7 +1,7 @@
 ---
-'@odere-pro/core': minor
-'@odere-pro/css': patch
-'@odere-pro/astro': minor
+'@odere-pro/ui-components-kit-core': minor
+'@odere-pro/ui-components-kit-css': patch
+'@odere-pro/ui-components-kit-astro': minor
 ---
 
 A script can show an error in a form part with no new page.

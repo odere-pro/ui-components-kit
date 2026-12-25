@@ -1,6 +1,11 @@
 <script lang="ts">
-  import '@odere-pro/css/components/field.css';
-  import { field, fieldProblems, formControlParts, type FieldProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/field.css';
+  import {
+    field,
+    fieldProblems,
+    formControlParts,
+    type FieldProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { HTMLAttributes, HTMLInputAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

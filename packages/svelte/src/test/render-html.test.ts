@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { field, button } from '@odere-pro/core';
+import { field, button } from '@odere-pro/ui-components-kit-core';
 import Button from '../components/Button/Button.svelte';
 import Field from '../components/Field/Field.svelte';
 import { idOf } from './render.ts';

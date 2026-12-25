@@ -1,7 +1,7 @@
 <script lang="ts">
-  import AgentAura from '@odere-pro/svelte/AgentAura.svelte';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import Field from '@odere-pro/svelte/Field.svelte';
+  import AgentAura from '@odere-pro/ui-components-kit-svelte/AgentAura.svelte';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import Field from '@odere-pro/ui-components-kit-svelte/Field.svelte';
 
   let working = $state(false);
 

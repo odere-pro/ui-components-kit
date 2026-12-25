@@ -1,5 +1,5 @@
 export const barCode = `---
-import BarChart from '@odere-pro/astro/BarChart.astro';
+import BarChart from '@odere-pro/ui-components-kit-astro/BarChart.astro';
 
 const steps = [
   { label: 'Thu', value: 47 },
@@ -16,7 +16,7 @@ const steps = [
 />`;
 
 export const seriesCode = `---
-import Legend from '@odere-pro/astro/Legend.astro';
+import Legend from '@odere-pro/ui-components-kit-astro/Legend.astro';
 ---
 
 <svg role="img" aria-label="Runs of 2 agents. agent-1 has the most" viewBox="0 0 100 60">

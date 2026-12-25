@@ -1,8 +1,8 @@
 <script lang="ts">
-  import AppNav from '@odere-pro/svelte/AppNav.svelte';
-  import Frame from '@odere-pro/svelte/Frame.svelte';
-  import PageTitle from '@odere-pro/svelte/PageTitle.svelte';
-  import StatTiles from '@odere-pro/svelte/StatTiles.svelte';
+  import AppNav from '@odere-pro/ui-components-kit-svelte/AppNav.svelte';
+  import Frame from '@odere-pro/ui-components-kit-svelte/Frame.svelte';
+  import PageTitle from '@odere-pro/ui-components-kit-svelte/PageTitle.svelte';
+  import StatTiles from '@odere-pro/ui-components-kit-svelte/StatTiles.svelte';
 
   const pages = [
     { label: 'Orders', href: '/orders/', icon: 'folder', current: true },

@@ -23,7 +23,7 @@ timestamp: 2026-12-23T16:10:00Z
 - 1 SearchDialog on a page, in a place that always shows, such as the top bar. In a hidden part of the page, its keys do nothing.
 - `controlKey`: the text of the Control key, such as "Ctrl". With no text, the button does not show the keys. On a Mac, the button shows the sign of the Command key.
 - A listener for the event `choose` that does the action of a result with a `value`. A result with a `href` is a link and needs no script.
-- For results from a server: `remote`, `loadingText` and a listener for the event `searchText`. It gets `{ text, filter }`. Then call `searchWindow.showResults(root, groups, text)` of `@odere-pro/core`. An answer to an older text changes nothing. If the server does not answer, call `searchWindow.showMessage(root, message)`. The next opening asks again.
+- For results from a server: `remote`, `loadingText` and a listener for the event `searchText`. It gets `{ text, filter }`. Then call `searchWindow.showResults(root, groups, text)` of `@odere-pro/ui-components-kit-core`. An answer to an older text changes nothing. If the server does not answer, call `searchWindow.showMessage(root, message)`. The next opening asks again.
 - `icons`: the names of the icons that only results from a server use.
 
 ## Accessibility

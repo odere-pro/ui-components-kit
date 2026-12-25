@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { bulletChart, charts } from '@odere-pro/core';
+import { bulletChart, charts } from '@odere-pro/ui-components-kit-core';
 import BulletChart from './BulletChart.svelte';
 import * as stories from './BulletChart.stories.ts';
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { searchDialog } from '@odere-pro/core';
-import { document16 } from '@odere-pro/icons';
+import { searchDialog } from '@odere-pro/ui-components-kit-core';
+import { document16 } from '@odere-pro/ui-components-kit-icons';
 import SearchDialog from './SearchDialog.astro';
 import * as stories from './SearchDialog.stories.ts';
 

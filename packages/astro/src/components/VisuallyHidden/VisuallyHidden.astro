@@ -1,6 +1,10 @@
 ---
-import '@odere-pro/css/components/visually-hidden.css';
-import { rootAttributes, visuallyHiddenProblems, type VisuallyHiddenProps } from '@odere-pro/core';
+import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
+import {
+  rootAttributes,
+  visuallyHiddenProblems,
+  type VisuallyHiddenProps,
+} from '@odere-pro/ui-components-kit-core';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = VisuallyHiddenProps & Omit<HTMLAttributes<'span'>, keyof VisuallyHiddenProps>;

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { formMessages } from '@odere-pro/core';
-  import { errorCircle16 } from '@odere-pro/icons';
+  import { formMessages } from '@odere-pro/ui-components-kit-core';
+  import { errorCircle16 } from '@odere-pro/ui-components-kit-icons';
   import { untrack } from 'svelte';
 
   type Props = { id: string; word?: string | undefined; text?: string; unknown?: boolean };

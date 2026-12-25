@@ -1,10 +1,10 @@
-import { popover, popoverPanel } from '@odere-pro/core';
-import { info16 } from '@odere-pro/icons';
+import { popover, popoverPanel } from '@odere-pro/ui-components-kit-core';
+import { info16 } from '@odere-pro/ui-components-kit-icons';
 import { expect, userEvent } from 'storybook/test';
 import Popover from './Popover.astro';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { mediaRuleOf } from '@odere-pro/test-kit/motion.ts';
-import { nextFrame, settled } from '@odere-pro/test-kit/wait.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { mediaRuleOf } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
+import { nextFrame, settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import PopoverForm from '../../test/PopoverForm.astro';
 import StoryIcon from '../../test/StoryIcon.astro';
 import StoryText from '../../test/StoryText.astro';

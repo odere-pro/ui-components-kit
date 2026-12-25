@@ -1,9 +1,9 @@
 <script lang="ts">
-  import '@odere-pro/css/theme.css';
+  import '@odere-pro/ui-components-kit-css/theme.css';
   import { tick } from 'svelte';
-  import InlineDiff from '@odere-pro/svelte/InlineDiff.svelte';
-  import ReviewPanel from '@odere-pro/svelte/ReviewPanel.svelte';
-  import TaskCard from '@odere-pro/svelte/TaskCard.svelte';
+  import InlineDiff from '@odere-pro/ui-components-kit-svelte/InlineDiff.svelte';
+  import ReviewPanel from '@odere-pro/ui-components-kit-svelte/ReviewPanel.svelte';
+  import TaskCard from '@odere-pro/ui-components-kit-svelte/TaskCard.svelte';
 
   const tasks = [
     {

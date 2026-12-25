@@ -1,12 +1,12 @@
 <script lang="ts">
-  import '@odere-pro/css/components/option.css';
-  import '@odere-pro/css/components/option-group.css';
+  import '@odere-pro/ui-components-kit-css/components/option.css';
+  import '@odere-pro/ui-components-kit-css/components/option-group.css';
   import {
     formControlParts,
     optionGroup,
     optionGroupProblems,
     type OptionGroupProps,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { HTMLFieldsetAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

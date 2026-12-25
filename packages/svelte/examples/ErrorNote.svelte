@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ErrorNote from '@odere-pro/svelte/ErrorNote.svelte';
+  import ErrorNote from '@odere-pro/ui-components-kit-svelte/ErrorNote.svelte';
 </script>
 
 <ErrorNote

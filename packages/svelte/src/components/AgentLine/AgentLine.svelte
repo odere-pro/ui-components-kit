@@ -1,9 +1,13 @@
 <script lang="ts">
-  import '@odere-pro/css/components/visually-hidden.css';
-  import '@odere-pro/css/components/agent-line.css';
-  import { agentLine, agentLineProblems, type AgentLineProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
+  import '@odere-pro/ui-components-kit-css/components/agent-line.css';
+  import {
+    agentLine,
+    agentLineProblems,
+    type AgentLineProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { bot16, errorCircle16 } from '@odere-pro/icons';
+  import { bot16, errorCircle16 } from '@odere-pro/ui-components-kit-icons';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import '@odere-pro/css/components/visually-hidden.css';
-  import '@odere-pro/css/components/agent-line.css';
-  import '@odere-pro/css/components/change-preview.css';
+  import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
+  import '@odere-pro/ui-components-kit-css/components/agent-line.css';
+  import '@odere-pro/ui-components-kit-css/components/change-preview.css';
   import {
     changePreview,
     changePreviewProblems,
@@ -9,9 +9,9 @@
     partId,
     previewDecisions,
     type ChangePreviewProps,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { checkmark16 } from '@odere-pro/icons';
+  import { checkmark16 } from '@odere-pro/ui-components-kit-icons';
   import { tick, untrack } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { hasFocus, tell } from '../../focus.ts';

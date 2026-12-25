@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { EventHandler } from 'svelte/elements';
   import { on } from 'svelte/events';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import CheckboxGroup from '@odere-pro/svelte/CheckboxGroup.svelte';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import CheckboxGroup from '@odere-pro/ui-components-kit-svelte/CheckboxGroup.svelte';
 
   const stores = [
     { value: 'store-1', label: 'Store 1' },

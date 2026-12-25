@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { agentLabel } from '@odere-pro/core';
+import { agentLabel } from '@odere-pro/ui-components-kit-core';
 import AgentLabel from './AgentLabel.astro';
 import * as stories from './AgentLabel.stories.ts';
 

@@ -6,9 +6,9 @@ LIBRARY ?=
 ifneq ($(filter-out $(LIBRARIES) none,$(LIBRARY)),)
 $(error LIBRARY is $(LIBRARY), but it can be $(LIBRARIES) or none)
 endif
-EACH_LIBRARY = $(LIBRARIES:%=--filter=@odere-pro/%)
-NO_LIBRARY = $(LIBRARIES:%=--filter='!@odere-pro/%')
-ONE_LIBRARY = $(if $(LIBRARY),$(if $(filter none,$(LIBRARY)),$(NO_LIBRARY),--filter=@odere-pro/$(LIBRARY)))
+EACH_LIBRARY = $(LIBRARIES:%=--filter=@odere-pro/ui-components-kit-%)
+NO_LIBRARY = $(LIBRARIES:%=--filter='!@odere-pro/ui-components-kit-%')
+ONE_LIBRARY = $(if $(LIBRARY),$(if $(filter none,$(LIBRARY)),$(NO_LIBRARY),--filter=@odere-pro/ui-components-kit-$(LIBRARY)))
 SHARD_FILTER = $(if $(LIBRARY),$(ONE_LIBRARY),$(EACH_LIBRARY))
 PARAMS_test.affected := TASKS LIBRARY SHARD
 PARAMS_test.measure := LIBRARY
@@ -51,7 +51,7 @@ test.visual-changed: ## List each baseline image that changed since the merge ba
 	node scripts/changed-images.mjs
 
 test.visual-parity: ## Compare the baseline images of the Astro and the Svelte library
-	pnpm --filter=@odere-pro/parity exec node src/images/run.ts
+	pnpm --filter=@odere-pro/ui-components-kit-parity exec node src/images/run.ts
 
 pkg.pack: ## Run publint and attw on the packed form of each package
 	pnpm exec turbo run pack-check

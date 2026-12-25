@@ -1,9 +1,9 @@
 <script lang="ts">
-  import '@odere-pro/css/theme.css';
-  import ChangePreview from '@odere-pro/svelte/ChangePreview.svelte';
-  import ChatBubble from '@odere-pro/svelte/ChatBubble.svelte';
-  import Composer from '@odere-pro/svelte/Composer.svelte';
-  import ProvenanceBadge from '@odere-pro/svelte/ProvenanceBadge.svelte';
+  import '@odere-pro/ui-components-kit-css/theme.css';
+  import ChangePreview from '@odere-pro/ui-components-kit-svelte/ChangePreview.svelte';
+  import ChatBubble from '@odere-pro/ui-components-kit-svelte/ChatBubble.svelte';
+  import Composer from '@odere-pro/ui-components-kit-svelte/Composer.svelte';
+  import ProvenanceBadge from '@odere-pro/ui-components-kit-svelte/ProvenanceBadge.svelte';
 
   const messages = $state([
     { from: 'user', text: 'Why is the total too high?' },

@@ -1,4 +1,4 @@
-import type { Contract } from '@odere-pro/core';
+import type { Contract } from '@odere-pro/ui-components-kit-core';
 import { readDocument, readRows } from './markdown.ts';
 import { propRows } from './props.ts';
 import { isInternal, plain, table } from './text.ts';
@@ -76,7 +76,7 @@ export const componentPage = (sources: Sources): string => {
   return [
     `# ${name}`,
     description,
-    `\`import ${name} from '@odere-pro/astro/${name}.astro';\``,
+    `\`import ${name} from '@odere-pro/ui-components-kit-astro/${name}.astro';\``,
     ...part('Use it when', sections.get('Use it when')),
     ...part('Use something else when', sections.get('Use something else when')),
     ...part('Needs', sections.get('Needs')),

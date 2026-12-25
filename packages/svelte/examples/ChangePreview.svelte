@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ChangePreview from '@odere-pro/svelte/ChangePreview.svelte';
+  import ChangePreview from '@odere-pro/ui-components-kit-svelte/ChangePreview.svelte';
 </script>
 
 <ChangePreview

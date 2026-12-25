@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { agentParts, components, layouts, type Contract } from '@odere-pro/core';
+import { agentParts, components, layouts, type Contract } from '@odere-pro/ui-components-kit-core';
 
 type AstroComponent = Parameters<AstroContainer['renderToString']>[0];
 

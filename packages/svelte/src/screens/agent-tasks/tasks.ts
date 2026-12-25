@@ -1,4 +1,8 @@
-import type { AgentStateName, InlineDiffProps, ProgressLogProps } from '@odere-pro/core';
+import type {
+  AgentStateName,
+  InlineDiffProps,
+  ProgressLogProps,
+} from '@odere-pro/ui-components-kit-core';
 
 export const phases = {
   question: { state: 'waiting-for-input', open: 'Answer the question' },

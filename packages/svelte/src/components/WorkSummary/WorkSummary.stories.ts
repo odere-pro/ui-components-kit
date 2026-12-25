@@ -1,8 +1,8 @@
-import { summary, workSummary } from '@odere-pro/core';
+import { summary, workSummary } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import WorkSummary from './WorkSummary.svelte';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { mediaRuleOf } from '@odere-pro/test-kit/motion.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { mediaRuleOf } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
 
 type Play = { canvasElement: HTMLElement };
 

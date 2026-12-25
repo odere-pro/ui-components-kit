@@ -1,6 +1,6 @@
 import { expect, userEvent, waitFor } from 'storybook/test';
-import { firstOf, rgbOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { contrastOn } from '@odere-pro/test-kit/colour.ts';
+import { firstOf, rgbOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { contrastOn } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
 import { stopComponentScripts } from '../../test/component-scripts.ts';
 import { bindKit } from './bind.ts';
 import KitExample from './example/KitExample.svelte';

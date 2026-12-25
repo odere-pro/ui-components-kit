@@ -1,6 +1,6 @@
-import { copy, scrollspy } from '@odere-pro/core';
+import { copy, scrollspy } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { currentHrefs, leaveTheTarget } from '@odere-pro/test-kit/nav-page.ts';
+import { currentHrefs, leaveTheTarget } from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
 import { keepPage, startExample, type Play } from '../shared/story.ts';
 import MarkdownArticle from './MarkdownArticle.svelte';
 

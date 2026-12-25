@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { chatBubble } from '@odere-pro/core';
+import { chatBubble } from '@odere-pro/ui-components-kit-core';
 import ChatBubble from './ChatBubble.svelte';
 import * as stories from './ChatBubble.stories.ts';
 

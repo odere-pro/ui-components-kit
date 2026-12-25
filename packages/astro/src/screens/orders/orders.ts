@@ -1,4 +1,4 @@
-import { dialogOpening, toastMessages } from '@odere-pro/core';
+import { dialogOpening, toastMessages } from '@odere-pro/ui-components-kit-core';
 import { bindExample } from '../../compositions/shared/bind-example.ts';
 import { controlOf, find, giveTitleFocus } from '../../compositions/shared/find.ts';
 import { nextSteps, type RowState } from './data.ts';

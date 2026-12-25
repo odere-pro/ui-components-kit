@@ -16,10 +16,10 @@ Dependencies point one way. A package never imports from a package on its right.
 
 | Layer | Package | What it holds |
 |---|---|---|
-| Tokens | `@odere-pro/tokens` | The design values in the DTCG format. The build makes CSS variables, JavaScript and type files |
-| CSS | `@odere-pro/css` | The theme and one CSS file for each component. This is the one styling source of the 3 libraries |
-| Core | `@odere-pro/core` | Behaviour in TypeScript with no framework. The contract of each component: prop types and named fixtures |
-| Libraries | `@odere-pro/astro`, `@odere-pro/svelte`, `@odere-pro/react` | The components and layouts of one framework |
+| Tokens | `@odere-pro/ui-components-kit-tokens` | The design values in the DTCG format. The build makes CSS variables, JavaScript and type files |
+| CSS | `@odere-pro/ui-components-kit-css` | The theme and one CSS file for each component. This is the one styling source of the 3 libraries |
+| Core | `@odere-pro/ui-components-kit-core` | Behaviour in TypeScript with no framework. The contract of each component: prop types and named fixtures |
+| Libraries | `@odere-pro/ui-components-kit-astro`, `@odere-pro/ui-components-kit-svelte`, `@odere-pro/ui-components-kit-react` | The components and layouts of one framework |
 
 The folder `specs/` holds one spec for each component. A spec gives the purpose, the anatomy, the props, the states, the interaction, the accessibility rules, the tokens used and do and do not.
 
@@ -58,8 +58,8 @@ The library supports pages from left to right only.
 
 1. Write the spec in `specs/`, with the words of the project vocabulary.
 2. Add or change the tokens that the spec names.
-3. Write the CSS file of the component in `@odere-pro/css`. Use class names, `data-variant` and ARIA (Accessible Rich Internet Applications) state selectors.
-4. Write the contract in `@odere-pro/core`: the prop types and the named fixtures.
+3. Write the CSS file of the component in `@odere-pro/ui-components-kit-css`. Use class names, `data-variant` and ARIA (Accessible Rich Internet Applications) state selectors.
+4. Write the contract in `@odere-pro/ui-components-kit-core`: the prop types and the named fixtures.
 5. Build the component in each library: `.astro`, `.svelte` and `.tsx`. Each one uses the same CSS classes and the same behaviour code.
 6. Write one story for each fixture. A story has the same id in each library.
 7. Run the checks. The spec-coverage script reads each spec. It fails on a spec with no implementation, no story for a fixture or no test in a library.
@@ -75,8 +75,8 @@ Parity means that the 3 libraries give the same result for the same story id.
 
 ## Use the system
 
-1. Pick the package of your framework: `@odere-pro/astro`, `@odere-pro/svelte` or `@odere-pro/react`.
-2. Install it. Import the CSS of the theme once, at the root of the app: `@odere-pro/css/theme.css`. For the classic theme, import `@odere-pro/tokens/classic.css` after it, outside any cascade layer. Its blocks have the same selectors as `tokens.css`, and unlayered rules win over the `tokens` layer.
+1. Pick the package of your framework: `@odere-pro/ui-components-kit-astro`, `@odere-pro/ui-components-kit-svelte` or `@odere-pro/ui-components-kit-react`.
+2. Install it. Import the CSS of the theme once, at the root of the app: `@odere-pro/ui-components-kit-css/theme.css`. For the classic theme, import `@odere-pro/ui-components-kit-tokens/classic.css` after it, outside any cascade layer. Its blocks have the same selectors as `tokens.css`, and unlayered rules win over the `tokens` layer.
 3. Import a component and pass the props that its spec lists.
 4. Set the mode on the root element of the page.
 5. Use `--ui-*` variables for your own styles. Do not use raw values.

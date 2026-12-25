@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { textArea } from '@odere-pro/core';
+import { textArea } from '@odere-pro/ui-components-kit-core';
 import TextArea from './TextArea.astro';
 import * as stories from './TextArea.stories.ts';
 import { expectStories, idOf } from '../../test/render.ts';

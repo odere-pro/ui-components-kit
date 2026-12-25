@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml, renderOnOnePage } from '../../test/render-html.ts';
-import { inlineDiff } from '@odere-pro/core';
-import { checkmark16, dismiss16 } from '@odere-pro/icons';
+import { inlineDiff } from '@odere-pro/ui-components-kit-core';
+import { checkmark16, dismiss16 } from '@odere-pro/ui-components-kit-icons';
 import InlineDiff from './InlineDiff.svelte';
 import * as stories from './InlineDiff.stories.ts';
 

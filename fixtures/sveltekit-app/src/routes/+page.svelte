@@ -1,9 +1,9 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import * as core from '@odere-pro/core';
-  import * as css from '@odere-pro/css';
-  import * as svelte from '@odere-pro/svelte';
-  import Button from '@odere-pro/svelte/Button.svelte';
+  import * as core from '@odere-pro/ui-components-kit-core';
+  import * as css from '@odere-pro/ui-components-kit-css';
+  import * as svelte from '@odere-pro/ui-components-kit-svelte';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
   import { names } from '#lib/samples.ts';
 
   const entries = Object.entries({ core, css, svelte });

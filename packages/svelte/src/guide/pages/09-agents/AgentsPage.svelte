@@ -149,7 +149,7 @@
   <KitSection
     id="code"
     title="A chat to copy"
-    text="This file sends the task to your server, shows the aura while the agent works, and then shows the answer or an error. Change /api/agent to your own address. The object compose comes from @odere-pro/core, so install that package too."
+    text="This file sends the task to your server, shows the aura while the agent works, and then shows the answer or an error. Change /api/agent to your own address. The object compose comes from @odere-pro/ui-components-kit-core, so install that package too."
   >
     <CodeBlock code={chatCode} what="A chat with an agent" file="AgentChat.svelte" />
   </KitSection>

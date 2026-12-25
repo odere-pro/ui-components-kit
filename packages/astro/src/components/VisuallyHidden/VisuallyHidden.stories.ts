@@ -1,7 +1,7 @@
-import { visuallyHidden } from '@odere-pro/core';
+import { visuallyHidden } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import VisuallyHidden from './VisuallyHidden.astro';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 
 type Play = { canvasElement: HTMLElement };
 

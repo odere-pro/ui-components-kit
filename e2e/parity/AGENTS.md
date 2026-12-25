@@ -4,7 +4,7 @@ tags: [testing, storybook, parity]
 timestamp: 2026-12-24T12:54:00Z
 ---
 
-# @odere-pro/parity
+# @odere-pro/ui-components-kit-parity
 
 **Bottom line:** the only package that reads 2 libraries. It compares their output and gives no code to them. It is private and never published.
 
@@ -22,7 +22,7 @@ The libraries share no code, so nothing else sees a difference between them. [AD
 | `src/same-html.ts` | Writes HTML as an outline. It sorts the attributes, gives made ids a place number, and drops comments, scripts and the white space that a browser does not show |
 | `src/exceptions.ts` | Lists each text that must differ, such as a code sample: the story file, the 2 texts and the reason. A text that its story does not have fails the check |
 
-Run `pnpm --filter @odere-pro/parity run test`.
+Run `pnpm --filter @odere-pro/ui-components-kit-parity run test`.
 
 ## Rules
 

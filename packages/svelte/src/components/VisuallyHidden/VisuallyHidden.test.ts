@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { visuallyHidden } from '@odere-pro/core';
+import { visuallyHidden } from '@odere-pro/ui-components-kit-core';
 import VisuallyHidden from './VisuallyHidden.svelte';
 import * as stories from './VisuallyHidden.stories.ts';
 

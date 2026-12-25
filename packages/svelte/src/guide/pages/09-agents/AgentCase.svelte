@@ -1,6 +1,6 @@
 <script lang="ts">
   import './case.css';
-  import { arrowClockwise16, chevronRight16, play16 } from '@odere-pro/icons';
+  import { arrowClockwise16, chevronRight16, play16 } from '@odere-pro/ui-components-kit-icons';
   import Button from '../../../components/Button/Button.svelte';
   import { whileShown } from '../../../while-shown.ts';
   import CaseStage from './CaseStage.svelte';

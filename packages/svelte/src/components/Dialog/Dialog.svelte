@@ -1,7 +1,12 @@
 <script lang="ts">
-  import '@odere-pro/css/components/button.css';
-  import '@odere-pro/css/components/dialog.css';
-  import { dialog, dialogProblems, partId, type DialogProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/button.css';
+  import '@odere-pro/ui-components-kit-css/components/dialog.css';
+  import {
+    dialog,
+    dialogProblems,
+    partId,
+    type DialogProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLDialogAttributes } from 'svelte/elements';

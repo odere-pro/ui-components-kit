@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, vi } from 'vitest';
 import { commands, page } from 'vitest/browser';
-import classicCss from '@odere-pro/tokens/classic.css?inline';
+import classicCss from '@odere-pro/ui-components-kit-tokens/classic.css?inline';
 import { isMode } from '../.storybook/modes.ts';
 import { applyTheme, CLASSIC_STYLE_ID } from '../.storybook/themes.ts';
 import { shotsOf, type Shot } from './shots.ts';

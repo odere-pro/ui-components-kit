@@ -1,7 +1,7 @@
-import { mode, modeSwitch } from '@odere-pro/core';
+import { mode, modeSwitch } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import ModeSwitch from './ModeSwitch.astro';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { stopComponentScripts } from '../../test/component-scripts.ts';
 
 type Play = { canvasElement: HTMLElement };

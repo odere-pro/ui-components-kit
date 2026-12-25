@@ -1,7 +1,7 @@
 {
-  "name": "@odere-pro/svelte",
+  "name": "@odere-pro/ui-components-kit-svelte",
   "version": "0.0.0",
-  "description": "Svelte components of the design library.",
+  "description": "The Svelte components of ui-components-kit, a design system with the same components for Astro and Svelte.",
   "keywords": [
     "svelte",
     "svelte5",
@@ -60,18 +60,18 @@
     "pack-check": "publint --strict && attw --pack . --profile esm-only"
   },
   "dependencies": {
-    "@odere-pro/core": "workspace:*",
-    "@odere-pro/css": "workspace:*",
-    "@odere-pro/icons": "workspace:*",
-    "@odere-pro/markdown": "workspace:*"
+    "@odere-pro/ui-components-kit-core": "workspace:*",
+    "@odere-pro/ui-components-kit-css": "workspace:*",
+    "@odere-pro/ui-components-kit-icons": "workspace:*",
+    "@odere-pro/ui-components-kit-markdown": "workspace:*"
   },
   "peerDependencies": {
     "svelte": "^5.57.0"
   },
   "devDependencies": {
     "@astrojs/check": "catalog:",
-    "@odere-pro/test-kit": "workspace:*",
-    "@odere-pro/tokens": "workspace:*",
+    "@odere-pro/ui-components-kit-test-kit": "workspace:*",
+    "@odere-pro/ui-components-kit-tokens": "workspace:*",
     "@storybook/addon-a11y": "catalog:",
     "@storybook/addon-themes": "catalog:",
     "@storybook/addon-vitest": "catalog:",

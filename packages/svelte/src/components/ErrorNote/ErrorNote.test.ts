@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { errorNote } from '@odere-pro/core';
-import { errorCircle20, textBulletListLtr16 } from '@odere-pro/icons';
+import { errorNote } from '@odere-pro/ui-components-kit-core';
+import { errorCircle20, textBulletListLtr16 } from '@odere-pro/ui-components-kit-icons';
 import ErrorNote from './ErrorNote.svelte';
 import * as stories from './ErrorNote.stories.ts';
 

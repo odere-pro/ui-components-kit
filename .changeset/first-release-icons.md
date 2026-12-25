@@ -1,5 +1,5 @@
 ---
-'@odere-pro/icons': minor
+'@odere-pro/ui-components-kit-icons': minor
 ---
 
 The first release: 65 icons at 16 and 20 px, as SVG strings.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { modeSwitch } from '@odere-pro/core';
+import { modeSwitch } from '@odere-pro/ui-components-kit-core';
 import ModeSwitch from './ModeSwitch.astro';
 import * as stories from './ModeSwitch.stories.ts';
 

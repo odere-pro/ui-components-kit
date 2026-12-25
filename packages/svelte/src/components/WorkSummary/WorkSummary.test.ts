@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { workSummary } from '@odere-pro/core';
-import { chevronRight16 } from '@odere-pro/icons';
+import { workSummary } from '@odere-pro/ui-components-kit-core';
+import { chevronRight16 } from '@odere-pro/ui-components-kit-icons';
 import WorkSummary from './WorkSummary.svelte';
 import * as stories from './WorkSummary.stories.ts';
 

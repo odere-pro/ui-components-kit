@@ -1,7 +1,7 @@
 {
-  "name": "@odere-pro/core",
+  "name": "@odere-pro/ui-components-kit-core",
   "version": "0.0.0",
-  "description": "Framework-free logic of the design library components.",
+  "description": "The component logic of ui-components-kit, with no framework.",
   "keywords": [
     "design-system",
     "components",

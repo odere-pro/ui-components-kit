@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Link from '@odere-pro/svelte/Link.svelte';
+  import Link from '@odere-pro/ui-components-kit-svelte/Link.svelte';
 </script>
 
 <p>

@@ -1,6 +1,6 @@
 ---
-import '@odere-pro/css/components/toc.css';
-import { rootAttributes, tocProblems, type TocProps } from '@odere-pro/core';
+import '@odere-pro/ui-components-kit-css/components/toc.css';
+import { rootAttributes, tocProblems, type TocProps } from '@odere-pro/ui-components-kit-core';
 import Link from '../Link/Link.astro';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -22,7 +22,7 @@ const root = rootAttributes({ class: 'ui-toc', 'aria-label': label, 'data-toc': 
 </nav>
 
 <script>
-  import { scrollspy } from '@odere-pro/core';
+  import { scrollspy } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => scrollspy.bindPageScrollspy(window));

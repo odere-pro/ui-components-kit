@@ -1,6 +1,11 @@
 <script lang="ts">
-  import '@odere-pro/css/components/figure.css';
-  import { figure, figureProblems, partId, type FigureProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/figure.css';
+  import {
+    figure,
+    figureProblems,
+    partId,
+    type FigureProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';

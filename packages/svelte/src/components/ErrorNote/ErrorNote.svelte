@@ -1,15 +1,15 @@
 <script lang="ts">
-  import '@odere-pro/css/components/button.css';
-  import '@odere-pro/css/components/error-note.css';
+  import '@odere-pro/ui-components-kit-css/components/button.css';
+  import '@odere-pro/ui-components-kit-css/components/error-note.css';
   import {
     errorNote,
     errorNoteProblems,
     errorRetry,
     partId,
     type ErrorNoteProps,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { errorCircle20 } from '@odere-pro/icons';
+  import { errorCircle20 } from '@odere-pro/ui-components-kit-icons';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

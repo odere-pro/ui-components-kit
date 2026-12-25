@@ -1,5 +1,5 @@
 import { compile, parse, type AST } from 'svelte/compiler';
-import type { Contract, Field } from '@odere-pro/core';
+import type { Contract, Field } from '@odere-pro/ui-components-kit-core';
 
 export interface Known {
   readonly contract: Contract;
@@ -11,7 +11,7 @@ type Given = readonly [name: string, value: unknown];
 type Use = { name: string; props: Given[]; snippets: string[]; isSpread: boolean };
 type Node = AST.Fragment['nodes'][number];
 
-const PACKAGE = '@odere-pro/svelte/';
+const PACKAGE = '@odere-pro/ui-components-kit-svelte/';
 const NATIVE = /^(?:id|class|hidden|style|autocomplete|data-[\w-]+|aria-[\w-]+|onclick)$/;
 const DYNAMIC = Symbol('dynamic');
 

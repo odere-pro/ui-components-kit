@@ -1,11 +1,11 @@
-# @odere-pro/icons
+# @odere-pro/ui-components-kit-icons
 
-The icons of the design library: 65 icons at 16 and 20 px, as SVG strings. A bundler keeps only the icons that you import.
+The icons of [ui-components-kit](https://github.com/odere-pro/ui-components-kit): 65 icons at 16 and 20 px, as SVG strings. A bundler keeps only the icons that you import.
 
 ## Install
 
 ```bash
-npm install @odere-pro/icons
+npm install @odere-pro/ui-components-kit-icons
 ```
 
 ## Use
@@ -13,7 +13,7 @@ npm install @odere-pro/icons
 The name of an icon ends with its size:
 
 ```js
-import { copy16, iconSize } from '@odere-pro/icons';
+import { copy16, iconSize } from '@odere-pro/ui-components-kit-icons';
 
 const button = `<button type="button">${copy16} Copy</button>`;
 

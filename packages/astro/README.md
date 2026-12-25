@@ -1,11 +1,11 @@
-# @odere-pro/astro
+# @odere-pro/ui-components-kit-astro
 
-The Astro components of the design library: controls, tables, charts, page layouts and parts for work with an agent. The package needs Astro 7.
+The Astro components of [ui-components-kit](https://github.com/odere-pro/ui-components-kit): controls, tables, charts, page layouts and parts for work with an agent. The package needs Astro 7.
 
 ## Install
 
 ```bash
-npm install @odere-pro/astro @odere-pro/css
+npm install @odere-pro/ui-components-kit-astro @odere-pro/ui-components-kit-css
 ```
 
 ## Use
@@ -14,9 +14,9 @@ Import the theme once, then each component from its own path:
 
 ```astro
 ---
-import '@odere-pro/css/theme.css';
-import Button from '@odere-pro/astro/Button.astro';
-import Section from '@odere-pro/astro/Section.astro';
+import '@odere-pro/ui-components-kit-css/theme.css';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import Section from '@odere-pro/ui-components-kit-astro/Section.astro';
 ---
 
 <html lang="en">
@@ -42,11 +42,11 @@ The `Markdown` component draws the text of a Markdown file with the components o
 
 ```astro
 ---
-import '@odere-pro/css/theme.css';
-import { parseMarkdown } from '@odere-pro/markdown';
-import DocLayout from '@odere-pro/astro/DocLayout.astro';
-import Markdown from '@odere-pro/astro/Markdown.astro';
-import Toc from '@odere-pro/astro/Toc.astro';
+import '@odere-pro/ui-components-kit-css/theme.css';
+import { parseMarkdown } from '@odere-pro/ui-components-kit-markdown';
+import DocLayout from '@odere-pro/ui-components-kit-astro/DocLayout.astro';
+import Markdown from '@odere-pro/ui-components-kit-astro/Markdown.astro';
+import Toc from '@odere-pro/ui-components-kit-astro/Toc.astro';
 import text from '../../docs/guide.md?raw';
 
 const tree = parseMarkdown(text, { resolve: (address) => address.replace(/\.md\b/, '') });
@@ -74,13 +74,13 @@ With no Toc, give the text itself: `<Markdown text={text} texts={texts} />`. The
 
 ## Use it with an agent
 
-The package holds the facts of its components for a coding agent, in `node_modules/@odere-pro/astro/dist/facts/`. Start with `index.md`. It lists each component with its use, then each pattern and the theme. The facts always fit the installed version.
+The package holds the facts of its components for a coding agent, in `node_modules/@odere-pro/ui-components-kit-astro/dist/facts/`. Start with `index.md`. It lists each component with its use, then each pattern and the theme. The facts always fit the installed version.
 
 The Claude Code plugin `astro-kit` reads them for you:
 
 ```bash
-claude plugin marketplace add odere-pro/ui-components-kit
-claude plugin install astro-kit@ui-components-kit --scope project
+claude plugin marketplace add odere-pro/ui-components-marketplace
+claude plugin install astro-kit@ui-components-marketplace --scope project
 ```
 
 ## Page changes

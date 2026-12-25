@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml, renderOnOnePage } from '../../test/render-html.ts';
-import { reviewPanel } from '@odere-pro/core';
+import { reviewPanel } from '@odere-pro/ui-components-kit-core';
 import ReviewPanel from './ReviewPanel.svelte';
 import * as stories from './ReviewPanel.stories.ts';
 

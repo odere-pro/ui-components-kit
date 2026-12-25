@@ -1,7 +1,7 @@
-import { tooltip, tooltipHint } from '@odere-pro/core';
+import { tooltip, tooltipHint } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import Tooltip from './Tooltip.astro';
-import { firstOf, ruleOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { firstOf, ruleOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import Button from '../Button/Button.astro';
 import { stopComponentScripts } from '../../test/component-scripts.ts';
 

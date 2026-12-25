@@ -4,7 +4,7 @@ import type {
   ChangePreviewProps,
   ErrorNoteProps,
   ProgressLogProps,
-} from '@odere-pro/core';
+} from '@odere-pro/ui-components-kit-core';
 
 export const views = ['works', 'waits'] as const;
 export type View = (typeof views)[number];

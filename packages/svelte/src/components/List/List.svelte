@@ -1,6 +1,6 @@
 <script lang="ts">
-  import '@odere-pro/css/components/list.css';
-  import { list, listProblems, type ListProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/list.css';
+  import { list, listProblems, type ListProps } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';

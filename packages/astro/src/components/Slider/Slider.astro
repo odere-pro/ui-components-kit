@@ -1,5 +1,5 @@
 ---
-import '@odere-pro/css/components/slider.css';
+import '@odere-pro/ui-components-kit-css/components/slider.css';
 import {
   formControlParts,
   givenProps,
@@ -9,7 +9,7 @@ import {
   sliderProblems,
   sliderText,
   type SliderProps,
-} from '@odere-pro/core';
+} from '@odere-pro/ui-components-kit-core';
 import type { HTMLAttributes } from 'astro/types';
 import FormControl from '../../form/FormControl.astro';
 
@@ -60,7 +60,7 @@ const root = rootAttributes(
 /></FormControl>
 
 <script>
-  import { sliderValue } from '@odere-pro/core';
+  import { sliderValue } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => sliderValue.bindSliders(document));

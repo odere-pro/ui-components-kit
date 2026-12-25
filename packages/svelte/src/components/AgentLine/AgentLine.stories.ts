@@ -1,7 +1,7 @@
-import { agentLine } from '@odere-pro/core';
+import { agentLine } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import AgentLine from './AgentLine.svelte';
 
 type Play = { canvasElement: HTMLElement };

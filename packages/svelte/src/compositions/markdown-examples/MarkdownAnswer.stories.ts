@@ -1,4 +1,4 @@
-import { copy } from '@odere-pro/core';
+import { copy } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { keepPage, startExample, type Play } from '../shared/story.ts';
 import MarkdownAnswer from './MarkdownAnswer.svelte';

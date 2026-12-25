@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { checkmark16 } from '@odere-pro/icons';
+  import { checkmark16 } from '@odere-pro/ui-components-kit-icons';
   import VisuallyHidden from '../components/VisuallyHidden/VisuallyHidden.svelte';
 
   type Props = { done: boolean; label: string };

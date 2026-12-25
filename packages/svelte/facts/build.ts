@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { agentParts, components, layouts, type Contract } from '@odere-pro/core';
+import { agentParts, components, layouts, type Contract } from '@odere-pro/ui-components-kit-core';
 import { adviceProblems, componentPage, type Sources } from './component.ts';
 import { indexPage } from './index-page.ts';
 import { readDocument } from './markdown.ts';

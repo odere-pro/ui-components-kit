@@ -1,10 +1,10 @@
 ---
-import classic from '@odere-pro/tokens/classic.css?raw';
-import Button from '@odere-pro/astro/Button.astro';
-import Frame from '@odere-pro/astro/Frame.astro';
-import Kicker from '@odere-pro/astro/Kicker.astro';
-import Link from '@odere-pro/astro/Link.astro';
-import PageTitle from '@odere-pro/astro/PageTitle.astro';
+import classic from '@odere-pro/ui-components-kit-tokens/classic.css?raw';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import Frame from '@odere-pro/ui-components-kit-astro/Frame.astro';
+import Kicker from '@odere-pro/ui-components-kit-astro/Kicker.astro';
+import Link from '@odere-pro/ui-components-kit-astro/Link.astro';
+import PageTitle from '@odere-pro/ui-components-kit-astro/PageTitle.astro';
 
 export const getStaticPaths = () =>
   ['light', 'dark', 'classic-light', 'classic-dark'].map((theme) => ({ params: { theme } }));

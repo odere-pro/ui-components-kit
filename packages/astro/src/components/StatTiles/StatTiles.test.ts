@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { statTiles } from '@odere-pro/core';
+import { statTiles } from '@odere-pro/ui-components-kit-core';
 import StatTiles from './StatTiles.astro';
 import * as stories from './StatTiles.stories.ts';
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { EventHandler } from 'svelte/elements';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import Checkbox from '@odere-pro/svelte/Checkbox.svelte';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import Checkbox from '@odere-pro/ui-components-kit-svelte/Checkbox.svelte';
 
   const send: EventHandler<SubmitEvent, HTMLFormElement> = (event) => {
     event.preventDefault();

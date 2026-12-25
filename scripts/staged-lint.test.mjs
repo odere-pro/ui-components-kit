@@ -56,7 +56,7 @@ test('M-12 a staged Astro file goes to ESLint and Prettier, and starts the type 
   assert.deepEqual(plan[0].files, [file]);
   assert.deepEqual(plan[1].files, [file]);
   assert.ok(plan[2].flags.includes('typecheck'));
-  assert.ok(plan[2].flags.includes('--filter=@odere-pro/astro'));
+  assert.ok(plan[2].flags.includes('--filter=@odere-pro/ui-components-kit-astro'));
   assert.ok(!planCommands(['packages/core/src/a.ts']).some((item) => item.tool === 'turbo'));
 });
 
@@ -73,10 +73,10 @@ test('a staged Svelte file goes to ESLint and Prettier, and starts the type chec
     planCommands(files)
       .find((item) => item.tool === 'turbo')
       ?.flags.filter((flag) => flag.startsWith('--filter='));
-  assert.deepEqual(filters([file]), ['--filter=@odere-pro/svelte']);
+  assert.deepEqual(filters([file]), ['--filter=@odere-pro/ui-components-kit-svelte']);
   assert.deepEqual(filters([file, 'packages/astro/src/form/A.astro']), [
-    '--filter=@odere-pro/astro',
-    '--filter=@odere-pro/svelte',
+    '--filter=@odere-pro/ui-components-kit-astro',
+    '--filter=@odere-pro/ui-components-kit-svelte',
   ]);
   assert.equal(filters(['fixtures/sveltekit-app/src/routes/+page.svelte']), undefined);
 });

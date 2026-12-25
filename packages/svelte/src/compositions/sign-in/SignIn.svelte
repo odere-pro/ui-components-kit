@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '@odere-pro/css/theme.css';
+  import '@odere-pro/ui-components-kit-css/theme.css';
   import '../shared/example.css';
   import './sign-in.css';
   import Button from '../../components/Button/Button.svelte';

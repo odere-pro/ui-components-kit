@@ -11,15 +11,15 @@ export const WORDS: readonly (readonly [RegExp, string])[] = [
   [/\bThe build makes the table\b/g, 'The server makes the table'],
   [/^The page `[^`]+` is this pattern.*\n*/gm, ''],
   [
-    /call `formMessages\.setMessage\(control, text\)` of `@odere-pro\/core`\. A call with no text takes the message away\./g,
+    /call `formMessages\.setMessage\(control, text\)` of `@odere-pro\/ui-components-kit-core`\. A call with no text takes the message away\./g,
     'give the text to the prop `message` from `$state`. The value `undefined` takes the message away.',
   ],
   [
-    /A script that calls `toastMessages\.showToast\([^`]*\)` of `@odere-pro\/core`\./g,
+    /A script that calls `toastMessages\.showToast\([^`]*\)` of `@odere-pro\/ui-components-kit-core`\./g,
     'The prop `message` from `$state`. Set it to show the Toast. Set it to `undefined` in the listeners for `action` and `dismiss`.',
   ],
   [
-    /A script that calls `compose\.setWorking\([^`]*\)` of `@odere-pro\/core` when the agent starts\./g,
+    /A script that calls `compose\.setWorking\([^`]*\)` of `@odere-pro\/ui-components-kit-core` when the agent starts\./g,
     'The prop `working` from `$state`: a text when the agent starts, and `undefined` when it stops.',
   ],
   [
@@ -32,7 +32,7 @@ export const WORDS: readonly (readonly [RegExp, string])[] = [
     'Set the prop `working` to `true` when the agent starts, and to `false` when',
   ],
   [
-    /calls `compose\.setWorking\(composer, text\)` of `@odere-pro\/core`/g,
+    /calls `compose\.setWorking\(composer, text\)` of `@odere-pro\/ui-components-kit-core`/g,
     'sets the prop `working` of the Composer to a text',
   ],
   [/calls `compose\.setWorking\(composer, undefined\)`/g, 'sets the prop `working` to `undefined`'],

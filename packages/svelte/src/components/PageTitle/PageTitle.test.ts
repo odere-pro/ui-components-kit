@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml, renderOnOnePage } from '../../test/render-html.ts';
-import { pageTitle } from '@odere-pro/core';
+import { pageTitle } from '@odere-pro/ui-components-kit-core';
 import PageTitle from './PageTitle.svelte';
 import * as stories from './PageTitle.stories.ts';
 

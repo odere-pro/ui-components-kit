@@ -1,13 +1,17 @@
 <script lang="ts">
-  import '@odere-pro/css/components/markdown.css';
-  import { markdown, markdownProblems, type MarkdownProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/markdown.css';
+  import {
+    markdown,
+    markdownProblems,
+    type MarkdownProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import {
     groupSections,
     parseMarkdown,
     type MarkdownOptions,
     type MarkdownTree,
-  } from '@odere-pro/markdown';
+  } from '@odere-pro/ui-components-kit-markdown';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';

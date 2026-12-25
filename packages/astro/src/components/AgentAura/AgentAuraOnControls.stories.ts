@@ -1,7 +1,7 @@
-import { compose, menuList } from '@odere-pro/core';
+import { compose, menuList } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
-import { colourOf } from '@odere-pro/test-kit/colour.ts';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
+import { colourOf } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { auraGap, auraIsGone, auraShows } from '../../test/aura.ts';
 import { bindAuraControl, controlIn } from '../../test/aura-control.ts';
 import { auraControls, type AuraControlName } from '../../test/aura-controls.ts';

@@ -6,7 +6,7 @@ timestamp: 2026-12-20T19:30:00Z
 
 # ui-components-kit
 
-Bottom line: a library of design tokens, components and layouts for Astro, SvelteKit and React, published as `@odere-pro` packages. Read the team profile `tmp/plan/PROFILE.md` first, if your checkout has it.
+Bottom line: a library of design tokens, components and layouts for Astro, SvelteKit and React, published as the `@odere-pro/ui-components-kit-<part>` packages. Read the team profile `tmp/plan/PROFILE.md` first, if your checkout has it.
 
 ## Context layers
 

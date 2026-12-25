@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { agentStateContract, agentStates } from '@odere-pro/core';
+import { agentStateContract, agentStates } from '@odere-pro/ui-components-kit-core';
 import AgentState from './AgentState.svelte';
 import * as stories from './AgentState.stories.ts';
 

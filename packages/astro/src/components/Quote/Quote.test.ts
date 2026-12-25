@@ -1,5 +1,5 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { quote } from '@odere-pro/core';
+import { quote } from '@odere-pro/ui-components-kit-core';
 import { describe, expect, it } from 'vitest';
 import Quote from './Quote.astro';
 import * as stories from './Quote.stories.ts';

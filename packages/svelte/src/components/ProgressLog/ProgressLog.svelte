@@ -1,14 +1,19 @@
 <script lang="ts">
-  import '@odere-pro/css/components/progress-log.css';
-  import '@odere-pro/css/components/visually-hidden.css';
+  import '@odere-pro/ui-components-kit-css/components/progress-log.css';
+  import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
   import {
     progressLog,
     progressLogProblems,
     type AgentStateName,
     type ProgressLogProps,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { bot16, checkmark16, errorCircle16, questionCircle16 } from '@odere-pro/icons';
+  import {
+    bot16,
+    checkmark16,
+    errorCircle16,
+    questionCircle16,
+  } from '@odere-pro/ui-components-kit-icons';
   import type { HTMLOlAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';

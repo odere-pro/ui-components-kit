@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { part } from '@odere-pro/core';
+import { part } from '@odere-pro/ui-components-kit-core';
 import Part from './Part.svelte';
 import * as stories from './Part.stories.ts';
 

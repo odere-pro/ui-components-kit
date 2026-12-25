@@ -1,6 +1,6 @@
-import { agentAura } from '@odere-pro/core';
+import { agentAura } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import {
   auraCorner,
   auraEnds,

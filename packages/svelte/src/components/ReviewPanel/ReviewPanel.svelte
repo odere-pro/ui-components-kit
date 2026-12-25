@@ -1,13 +1,13 @@
 <script lang="ts">
-  import '@odere-pro/css/components/review-panel.css';
-  import '@odere-pro/css/components/visually-hidden.css';
+  import '@odere-pro/ui-components-kit-css/components/review-panel.css';
+  import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
   import {
     partId,
     reviewFlow,
     reviewPanel,
     reviewPanelProblems,
     type ReviewPanelProps,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import { tick, untrack, type Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';

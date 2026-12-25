@@ -1,7 +1,7 @@
 <script lang="ts">
   import './agent-tasks.css';
-  import { agentStates, stateLabels } from '@odere-pro/core';
-  import { chevronLeft16 } from '@odere-pro/icons';
+  import { agentStates, stateLabels } from '@odere-pro/ui-components-kit-core';
+  import { chevronLeft16 } from '@odere-pro/ui-components-kit-icons';
   import AgentState from '../../components/AgentState/AgentState.svelte';
   import Button from '../../components/Button/Button.svelte';
   import Toast from '../../components/Toast/Toast.svelte';

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import BarChart from '@odere-pro/svelte/BarChart.svelte';
-  import Figure from '@odere-pro/svelte/Figure.svelte';
+  import BarChart from '@odere-pro/ui-components-kit-svelte/BarChart.svelte';
+  import Figure from '@odere-pro/ui-components-kit-svelte/Figure.svelte';
 
   const runs = [
     { label: 'Mon', value: 42 },

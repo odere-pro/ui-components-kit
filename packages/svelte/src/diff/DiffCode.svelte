@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { colourValues } from '@odere-pro/core';
+  import { colourValues } from '@odere-pro/ui-components-kit-core';
 
   type Props = { text: string };
 

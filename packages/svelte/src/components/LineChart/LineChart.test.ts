@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { lineChart } from '@odere-pro/core';
+import { lineChart } from '@odere-pro/ui-components-kit-core';
 import LineChart from './LineChart.svelte';
 import * as stories from './LineChart.stories.ts';
 

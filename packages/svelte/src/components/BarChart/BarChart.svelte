@@ -1,6 +1,11 @@
 <script lang="ts">
-  import '@odere-pro/css/components/bar-chart.css';
-  import { barChartProblems, charts, drawnBarChart, type BarChartProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/bar-chart.css';
+  import {
+    barChartProblems,
+    charts,
+    drawnBarChart,
+    type BarChartProps,
+  } from '@odere-pro/ui-components-kit-core';
   import type { HTMLAttributes } from 'svelte/elements';
   import { attachmentsIn } from '../../given-props.ts';
   import { rootAttributes } from '../../root-attributes.ts';

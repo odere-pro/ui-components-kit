@@ -25,7 +25,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: make dev install
-      - run: pnpm --filter @odere-pro/astro exec playwright install --with-deps chromium
+      - run: pnpm --filter @odere-pro/ui-components-kit-astro exec playwright install --with-deps chromium
       - run: make check-all
         env:
           FIXTURE_BROWSERS: chromium,webkit
@@ -52,7 +52,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: make dev install
-      - run: pnpm --filter @odere-pro/astro exec playwright install --with-deps chromium
+      - run: pnpm --filter @odere-pro/ui-components-kit-astro exec playwright install --with-deps chromium
       - run: make test faults FAULTS=${{ matrix.layers }}
 
   visual:

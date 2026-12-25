@@ -1,8 +1,8 @@
-import { buttonGroup, type ButtonProps } from '@odere-pro/core';
+import { buttonGroup, type ButtonProps } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import ButtonGroup from './ButtonGroup.astro';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import GroupButtons from '../../test/GroupButtons.astro';
 
 type Play = { canvasElement: HTMLElement };

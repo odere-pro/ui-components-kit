@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { arrowUndo16 } from '@odere-pro/icons';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import Toast from '@odere-pro/svelte/Toast.svelte';
+  import { arrowUndo16 } from '@odere-pro/ui-components-kit-icons';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import Toast from '@odere-pro/ui-components-kit-svelte/Toast.svelte';
 
   let message: string | undefined = $state();
 </script>

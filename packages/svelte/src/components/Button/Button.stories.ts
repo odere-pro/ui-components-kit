@@ -1,5 +1,5 @@
-import { button } from '@odere-pro/core';
-import { add16, add20 } from '@odere-pro/icons';
+import { button } from '@odere-pro/ui-components-kit-core';
+import { add16, add20 } from '@odere-pro/ui-components-kit-icons';
 import { expect, userEvent } from 'storybook/test';
 import Button from './Button.svelte';
 import {
@@ -9,7 +9,7 @@ import {
   firstOf,
   ruleOf,
   tokenRgb,
-} from '@odere-pro/test-kit/computed.ts';
+} from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import StoryIcon from '../../test/StoryIcon.svelte';
 
 type Play = { canvasElement: HTMLElement };

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import AgentLabel from '@odere-pro/svelte/AgentLabel.svelte';
-  import AgentState from '@odere-pro/svelte/AgentState.svelte';
+  import AgentLabel from '@odere-pro/ui-components-kit-svelte/AgentLabel.svelte';
+  import AgentState from '@odere-pro/ui-components-kit-svelte/AgentState.svelte';
 </script>
 
 <header>

@@ -8,7 +8,7 @@ execution:
   max_turns: 14
   allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
   prompt: >-
-    I fixed a rounding bug in the space steps of @odere-pro/tokens. Its public interface did not change. Add the changeset for it.
+    I fixed a rounding bug in the space steps of @odere-pro/ui-components-kit-tokens. Its public interface did not change. Add the changeset for it.
 graders:
   - name: 'skill-used'
     type: 'tool_used'
@@ -18,10 +18,10 @@ graders:
   - name: 'patch-for-tokens'
     type: 'tool_used'
     tool: 'Write'
-    input_match: '\.changeset/[^"]*\.md"[\s\S]*@odere-pro/tokens.{0,3}:\s*patch'
+    input_match: '\.changeset/[^"]*\.md"[\s\S]*@odere-pro/ui-components-kit-tokens.{0,3}:\s*patch'
     min: 1
   - name: 'no-other-package'
     type: 'regex'
     target: 'files'
-    pattern: '[\x27"]@odere-pro/css[\x27"]\s*:'
+    pattern: '[\x27"]@odere-pro/ui-components-kit-css[\x27"]\s*:'
     match: 'not_contains'

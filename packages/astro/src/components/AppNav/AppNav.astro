@@ -1,5 +1,5 @@
 ---
-import '@odere-pro/css/components/app-nav.css';
+import '@odere-pro/ui-components-kit-css/components/app-nav.css';
 import {
   appNav,
   givenProps,
@@ -7,8 +7,8 @@ import {
   partId,
   rootAttributes,
   type AppNavProps,
-} from '@odere-pro/core';
-import { navigation16 } from '@odere-pro/icons';
+} from '@odere-pro/ui-components-kit-core';
+import { navigation16 } from '@odere-pro/ui-components-kit-icons';
 import Button from '../Button/Button.astro';
 import type { HTMLAttributes } from 'astro/types';
 import { iconNamed, missingIcons } from '../../icon-named.ts';
@@ -53,7 +53,7 @@ const root = rootAttributes(
 </nav>
 
 <script>
-  import { appNavList } from '@odere-pro/core';
+  import { appNavList } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => appNavList.bindAppNavs(document));

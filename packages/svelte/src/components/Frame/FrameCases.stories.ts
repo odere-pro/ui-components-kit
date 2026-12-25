@@ -1,7 +1,7 @@
-import { frame, partNav } from '@odere-pro/core';
+import { frame, partNav } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import Frame from './Frame.svelte';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import StoryList from '../../test/StoryList.svelte';
 import StoryText from '../../test/StoryText.svelte';
 import StoryBarList from '../../test/StoryBarList.svelte';

@@ -1,7 +1,7 @@
-import { taskCard, taskReview } from '@odere-pro/core';
+import { taskCard, taskReview } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import TaskCard from './TaskCard.svelte';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { baselineOf } from '../../test/baseline.ts';
 
 type Play = { canvasElement: HTMLElement };

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { partNav } from '@odere-pro/core';
+import { partNav } from '@odere-pro/ui-components-kit-core';
 import PartNav from './PartNav.svelte';
 import * as stories from './PartNav.stories.ts';
 

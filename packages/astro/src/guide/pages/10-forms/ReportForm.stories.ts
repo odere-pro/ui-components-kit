@@ -1,4 +1,4 @@
-import { errorRetry } from '@odere-pro/core';
+import { errorRetry } from '@odere-pro/ui-components-kit-core';
 import { expect, spyOn, userEvent, waitFor, within } from 'storybook/test';
 import { stopComponentScripts } from '../../../test/component-scripts.ts';
 import ReportForm from './example/ReportForm.astro';

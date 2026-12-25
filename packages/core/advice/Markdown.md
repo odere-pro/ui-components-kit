@@ -20,7 +20,7 @@ timestamp: 2026-12-23T12:30:00Z
 ## Needs
 
 - Each text of `texts`. The component has no text of its own.
-- For a title or a Toc: read the text with `parseMarkdown` of `@odere-pro/markdown`. Give the result to `tree` in place of `text`.
+- For a title or a Toc: read the text with `parseMarkdown` of `@odere-pro/ui-components-kit-markdown`. Give the result to `tree` in place of `text`.
 - For a Toc: the same `part` on the 2 components, and `tree.sections` as its `items`.
 - For the look of a `diff` block: the words `added` and `removed` in `texts`. Without them, the block shows as code.
 

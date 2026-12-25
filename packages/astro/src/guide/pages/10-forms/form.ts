@@ -1,4 +1,4 @@
-import { errorRetry, formMessages } from '@odere-pro/core';
+import { errorRetry, formMessages } from '@odere-pro/ui-components-kit-core';
 import { faultTexts, type FormState } from './form-data.ts';
 
 export type Answer = () => Promise<void>;

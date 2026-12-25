@@ -1,5 +1,11 @@
-import { appNavList, copy, popoverPanel, scrollspy, toastMessages } from '@odere-pro/core';
-import { currentHrefs, leaveTheTarget } from '@odere-pro/test-kit/nav-page.ts';
+import {
+  appNavList,
+  copy,
+  popoverPanel,
+  scrollspy,
+  toastMessages,
+} from '@odere-pro/ui-components-kit-core';
+import { currentHrefs, leaveTheTarget } from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { keepPage, startExample, type Play } from '../../compositions/shared/story.ts';
 import WeeklyReport from './WeeklyReport.svelte';

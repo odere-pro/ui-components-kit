@@ -9,7 +9,7 @@ export interface Index {
 const SHARED = [
   'Each component takes the native HTML attributes of its root element, such as `id`, `class` and `data-*`.',
   'Each row of "Slots" is a snippet prop with that name. The content between the tags of a component is the snippet `children`.',
-  'A component adds its own style and behaviour. Import the theme 1 time, in the root layout of the app: `import "@odere-pro/css/theme.css";`. The Frame and the DocLayout import it for you.',
+  'A component adds its own style and behaviour. Import the theme 1 time, in the root layout of the app: `import "@odere-pro/ui-components-kit-css/theme.css";`. The Frame and the DocLayout import it for you.',
   'A component holds no text of its own. Each text comes from a prop or a snippet.',
   'A component throws an error with a message when a prop has a problem, such as an empty label.',
   'A new value of a prop changes the page. So keep a value such as `working`, `message` or `open` in `$state`, in place of a script that changes the elements.',
@@ -25,7 +25,7 @@ const list = (rows: Index['components'], group: string): string =>
 
 export const indexPage = ({ version, components, patterns }: Index): string =>
   [
-    '# The components of @odere-pro/svelte',
+    '# The components of @odere-pro/ui-components-kit-svelte',
     `These files hold the facts of version ${version}. Read this index, pick the components, then read the file of each one before you write code.`,
     '## Rules for each component',
     SHARED.map((line) => `- ${line}`).join('\n'),

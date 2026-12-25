@@ -1,7 +1,7 @@
 ---
-import AgentAura from '@odere-pro/astro/AgentAura.astro';
-import Button from '@odere-pro/astro/Button.astro';
-import Field from '@odere-pro/astro/Field.astro';
+import AgentAura from '@odere-pro/ui-components-kit-astro/AgentAura.astro';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import Field from '@odere-pro/ui-components-kit-astro/Field.astro';
 ---
 
 <AgentAura id="title-aura" stateLabel="agent-2 writes a title">
@@ -15,7 +15,7 @@ import Field from '@odere-pro/astro/Field.astro';
 <Button id="write-title" label="Let the agent write" />
 
 <script>
-  import { aura } from '@odere-pro/core';
+  import { aura } from '@odere-pro/ui-components-kit-core';
 
   const title = document.getElementById('title-aura');
   const help = title?.querySelector('[data-part="help"]');

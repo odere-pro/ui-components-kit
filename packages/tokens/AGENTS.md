@@ -1,10 +1,10 @@
-# @odere-pro/tokens
+# @odere-pro/ui-components-kit-tokens
 
 Bottom line: the base layer of the library. It holds the design tokens. Every other package may import it. It imports no other package.
 
 ## Job
 
-Give each design token its name and its value. The token source is `packages/tokens/tokens.json` (ADR 0004). Edit that file to change a token. The values come from the rules of `docs/design/`. A style reads a token as a `--ui-*` variable. The build (`build.mjs`, Style Dictionary with the Tokens Studio transforms) writes `dist/tokens.css`: one `--ui-<path with dashes>` variable for each semantic token, for example `--ui-color-page`. It writes no primitive. A value that is the same in each mode goes in `:root`. Each mode gets a `[data-mode='<mode>']` block. Light and dark also get a `prefers-color-scheme` block for the root without `data-mode`. Without both, the dark values apply (S-4). Each mode block sets `color-scheme`. A `prefers-reduced-motion` block sets each duration to `0s` (M-5). Print is the third mode (C-8, ADR 0018): an `@media print` block, last in the file, sets the print values on the root and on each `data-mode`. Import it as `@odere-pro/tokens/tokens.css`. The build also writes `dist/classic.css` for the classic theme (C-9), with the same blocks: import `@odere-pro/tokens/classic.css` in its place.
+Give each design token its name and its value. The token source is `packages/tokens/tokens.json` (ADR 0004). Edit that file to change a token. The values come from the rules of `docs/design/`. A style reads a token as a `--ui-*` variable. The build (`build.mjs`, Style Dictionary with the Tokens Studio transforms) writes `dist/tokens.css`: one `--ui-<path with dashes>` variable for each semantic token, for example `--ui-color-page`. It writes no primitive. A value that is the same in each mode goes in `:root`. Each mode gets a `[data-mode='<mode>']` block. Light and dark also get a `prefers-color-scheme` block for the root without `data-mode`. Without both, the dark values apply (S-4). Each mode block sets `color-scheme`. A `prefers-reduced-motion` block sets each duration to `0s` (M-5). Print is the third mode (C-8, ADR 0018): an `@media print` block, last in the file, sets the print values on the root and on each `data-mode`. Import it as `@odere-pro/ui-components-kit-tokens/tokens.css`. The build also writes `dist/classic.css` for the classic theme (C-9), with the same blocks: import `@odere-pro/ui-components-kit-tokens/classic.css` in its place.
 
 ## Layers and sets
 
@@ -29,7 +29,7 @@ Each semantic token is an alias of one primitive. Each of the 6 themes in `$them
 
 ## Commands
 
-Run `pnpm --filter @odere-pro/tokens run <script>`: `build` runs `build.mjs`, then `tsc`, `typecheck` checks the types, `test` runs Vitest with coverage and needs `dist/tokens.css`, so run `build` first. Turbo does this for you. `make token test` runs both. To add or change a token, follow [docs/guides/change-a-token.md](../../docs/guides/change-a-token.md).
+Run `pnpm --filter @odere-pro/ui-components-kit-tokens run <script>`: `build` runs `build.mjs`, then `tsc`, `typecheck` checks the types, `test` runs Vitest with coverage and needs `dist/tokens.css`, so run `build` first. Turbo does this for you. `make token test` runs both. To add or change a token, follow [docs/guides/change-a-token.md](../../docs/guides/change-a-token.md).
 
 ## Files
 

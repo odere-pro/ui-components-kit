@@ -1,7 +1,7 @@
 <script lang="ts">
-  import '@odere-pro/css/components/button.css';
-  import '@odere-pro/css/components/dialog.css';
-  import '@odere-pro/css/components/search-dialog.css';
+  import '@odere-pro/ui-components-kit-css/components/button.css';
+  import '@odere-pro/ui-components-kit-css/components/dialog.css';
+  import '@odere-pro/ui-components-kit-css/components/search-dialog.css';
   import {
     partId,
     searchDialog,
@@ -10,9 +10,9 @@
     searchWindow,
     type GivenGroup,
     type SearchDialogProps,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { dismiss16, filters16 } from '@odere-pro/icons';
+  import { dismiss16, filters16 } from '@odere-pro/ui-components-kit-icons';
   import { tick, untrack } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { hasFocus } from '../../focus.ts';

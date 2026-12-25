@@ -80,7 +80,7 @@ const HOW = `\`theme.css\` puts the variables in a cascade layer, so a style of 
 
 - Give each colour for the dark and for the light mode. The first block is the dark mode, the 2 others are the light mode: 1 for the system setting and 1 for \`data-mode="light"\`.
 - The focus ring uses \`--ui-color-focus\`. Change it together with \`--ui-color-seal\`, as the example does.
-- A ready second theme is in \`@odere-pro/tokens/classic.css\`. Import it in the layer \`tokens\`.
+- A ready second theme is in \`@odere-pro/ui-components-kit-tokens/classic.css\`. Import it in the layer \`tokens\`.
 - Change the variables only. Do not write a style for a \`ui-\` class: a new version can change the class.`;
 
 const code = (text: string): string => `\`${text}\``;

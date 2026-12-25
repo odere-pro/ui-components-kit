@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { bulletChart, charts } from '@odere-pro/core';
+import { bulletChart, charts } from '@odere-pro/ui-components-kit-core';
 import BulletChart from './BulletChart.astro';
 import * as stories from './BulletChart.stories.ts';
 

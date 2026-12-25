@@ -21,7 +21,7 @@ The 3 versions must agree in:
 Rules:
 
 - A difference that the framework forces is not a fault when the rendered result is equal. Name it and say why.
-- Run `pnpm --filter @odere-pro/parity run test -t <Name>`. It compares the stories and the HTML of the Astro and the Svelte library. If both libraries have baseline images, run `make test visual-parity` too.
+- Run `pnpm --filter @odere-pro/ui-components-kit-parity run test -t <Name>`. It compares the stories and the HTML of the Astro and the Svelte library. If both libraries have baseline images, run `make test visual-parity` too.
 - The Astro and the Svelte library share no code. An import from one to the other is a fault.
 - Each finding gives: the libraries that differ, the location as `file:line` in each, what differs, and which version follows the spec.
 

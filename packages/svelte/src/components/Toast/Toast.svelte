@@ -1,9 +1,14 @@
 <script lang="ts">
-  import '@odere-pro/css/components/button.css';
-  import '@odere-pro/css/components/toast.css';
-  import { toast, toastMessages, toastProblems, type ToastProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/button.css';
+  import '@odere-pro/ui-components-kit-css/components/toast.css';
+  import {
+    toast,
+    toastMessages,
+    toastProblems,
+    type ToastProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { dismiss16 } from '@odere-pro/icons';
+  import { dismiss16 } from '@odere-pro/ui-components-kit-icons';
   import { untrack, type Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

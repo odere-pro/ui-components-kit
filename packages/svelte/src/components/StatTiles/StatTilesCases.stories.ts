@@ -1,4 +1,4 @@
-import { statTiles } from '@odere-pro/core';
+import { statTiles } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import StatTilesCounts from '../../test/StatTilesCounts.svelte';
 

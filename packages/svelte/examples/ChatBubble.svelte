@@ -1,6 +1,6 @@
 <script lang="ts">
-  import ChatBubble from '@odere-pro/svelte/ChatBubble.svelte';
-  import ProvenanceBadge from '@odere-pro/svelte/ProvenanceBadge.svelte';
+  import ChatBubble from '@odere-pro/ui-components-kit-svelte/ChatBubble.svelte';
+  import ProvenanceBadge from '@odere-pro/ui-components-kit-svelte/ProvenanceBadge.svelte';
 </script>
 
 <div role="log" aria-label="Messages">

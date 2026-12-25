@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { select } from '@odere-pro/core';
-import { chevronDown16 } from '@odere-pro/icons';
+import { select } from '@odere-pro/ui-components-kit-core';
+import { chevronDown16 } from '@odere-pro/ui-components-kit-icons';
 import Select from './Select.svelte';
 import * as stories from './Select.stories.ts';
 import { expectStories, idOf } from '../../test/render.ts';

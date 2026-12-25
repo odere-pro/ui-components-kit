@@ -1,7 +1,7 @@
-import { select } from '@odere-pro/core';
+import { select } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import Select from './Select.svelte';
-import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import {
   chevronLook,
   controlOf,

@@ -1,5 +1,5 @@
 import { renderHtml } from '../../test/render-html.ts';
-import { quote } from '@odere-pro/core';
+import { quote } from '@odere-pro/ui-components-kit-core';
 import { describe, expect, it } from 'vitest';
 import Quote from './Quote.svelte';
 import * as stories from './Quote.stories.ts';

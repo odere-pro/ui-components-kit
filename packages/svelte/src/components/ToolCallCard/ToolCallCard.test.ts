@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { toolCallCard } from '@odere-pro/core';
+import { toolCallCard } from '@odere-pro/ui-components-kit-core';
 import ToolCallCard from './ToolCallCard.svelte';
 import * as stories from './ToolCallCard.stories.ts';
 

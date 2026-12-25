@@ -69,7 +69,7 @@ Keyboard:
 | `choose` | `{ value }` | The user picks an entry that is not disabled |
 
 - The event is a Document Object Model (DOM) `CustomEvent` that bubbles. See [Events](README.md#events).
-- Core refuses less than 2 entries, 2 entries with the same `value`, and an entry with an empty `value` or `label`. The Astro component refuses the name of an icon that `@odere-pro/icons` does not have.
+- Core refuses less than 2 entries, 2 entries with the same `value`, and an entry with an empty `value` or `label`. The Astro component refuses the name of an icon that `@odere-pro/ui-components-kit-icons` does not have.
 
 ## States
 

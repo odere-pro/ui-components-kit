@@ -1,4 +1,4 @@
-import type { MarkdownProps } from '@odere-pro/core';
+import type { MarkdownProps } from '@odere-pro/ui-components-kit-core';
 
 export const texts: MarkdownProps['texts'] = {
   copy: { label: 'Copy', done: 'Copied', error: 'Select the text', errorLabel: 'Error' },
@@ -18,8 +18,10 @@ export const block = (lines: readonly string[], language = 'svelte'): string =>
 
 const script = (names: readonly string[], ...data: readonly string[]): string[] => [
   '<script lang="ts">',
-  "  import '@odere-pro/css/theme.css';",
-  ...names.map((name) => `  import ${name} from '@odere-pro/svelte/${name}.svelte';`),
+  "  import '@odere-pro/ui-components-kit-css/theme.css';",
+  ...names.map(
+    (name) => `  import ${name} from '@odere-pro/ui-components-kit-svelte/${name}.svelte';`,
+  ),
   ...(data.length === 0 ? [] : ['', ...data.map((line) => `  ${line}`)]),
   '</script>',
   '',

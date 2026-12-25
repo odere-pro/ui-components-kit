@@ -1,5 +1,5 @@
 <script lang="ts">
-  import VisuallyHidden from '@odere-pro/svelte/VisuallyHidden.svelte';
+  import VisuallyHidden from '@odere-pro/ui-components-kit-svelte/VisuallyHidden.svelte';
 </script>
 
 <p>

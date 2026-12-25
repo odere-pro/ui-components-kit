@@ -1,6 +1,6 @@
 <script lang="ts">
-  import '@odere-pro/css/components/part-nav.css';
-  import { partNavProblems, type PartNavProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/part-nav.css';
+  import { partNavProblems, type PartNavProps } from '@odere-pro/ui-components-kit-core';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';

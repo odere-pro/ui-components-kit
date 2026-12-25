@@ -1,7 +1,11 @@
 ---
-import '@odere-pro/css/components/provenance-badge.css';
-import { emptyText, rootAttributes, type ProvenanceBadgeProps } from '@odere-pro/core';
-import { sparkle16 } from '@odere-pro/icons';
+import '@odere-pro/ui-components-kit-css/components/provenance-badge.css';
+import {
+  emptyText,
+  rootAttributes,
+  type ProvenanceBadgeProps,
+} from '@odere-pro/ui-components-kit-core';
+import { sparkle16 } from '@odere-pro/ui-components-kit-icons';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = ProvenanceBadgeProps & Omit<HTMLAttributes<'span'>, keyof ProvenanceBadgeProps>;

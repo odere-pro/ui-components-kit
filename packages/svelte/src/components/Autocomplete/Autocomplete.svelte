@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '@odere-pro/css/components/autocomplete.css';
+  import '@odere-pro/ui-components-kit-css/components/autocomplete.css';
   import {
     autocomplete as autocompleteContract,
     autocompleteList,
@@ -7,7 +7,7 @@
     formControlParts,
     partId,
     type AutocompleteProps,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { HTMLAttributes, HTMLInputAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

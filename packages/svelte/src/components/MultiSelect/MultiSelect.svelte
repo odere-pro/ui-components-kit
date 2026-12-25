@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '@odere-pro/css/components/multi-select.css';
+  import '@odere-pro/ui-components-kit-css/components/multi-select.css';
   import './multi-select.css';
   import {
     formControlParts,
@@ -9,9 +9,9 @@
     multiSelectSummary,
     partId,
     type MultiSelectProps,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { chevronDown16 } from '@odere-pro/icons';
+  import { chevronDown16 } from '@odere-pro/ui-components-kit-icons';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';

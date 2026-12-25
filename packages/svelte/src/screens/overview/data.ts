@@ -1,4 +1,8 @@
-import type { BulletChartProps, LineChartProps, StatTilesProps } from '@odere-pro/core';
+import type {
+  BulletChartProps,
+  LineChartProps,
+  StatTilesProps,
+} from '@odere-pro/ui-components-kit-core';
 import { orders, sumOf } from '../shared/orders.ts';
 
 export const periods = [

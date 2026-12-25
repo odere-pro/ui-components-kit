@@ -19,12 +19,12 @@ timestamp: 2026-12-23T13:00:00Z
 
 ## Needs
 
-- For a form in the panel, a script that reads the values and then calls `popoverPanel.closePopover(root)` of `@odere-pro/core`.
+- For a form in the panel, a script that reads the values and then calls `popoverPanel.closePopover(root)` of `@odere-pro/ui-components-kit-core`.
 
 ## Slots
 
 - `default`: the content of the panel. Its blocks are 13 px apart.
-- `icon`: the icon of the button. Use a string of `@odere-pro/icons` with `set:html`.
+- `icon`: the icon of the button. Use a string of `@odere-pro/ui-components-kit-icons` with `set:html`.
 
 ## Accessibility
 

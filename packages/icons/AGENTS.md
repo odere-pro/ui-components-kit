@@ -1,4 +1,4 @@
-# @odere-pro/icons
+# @odere-pro/ui-components-kit-icons
 
 Bottom line: the icon package of the library. It gives the icon size scale (16 and 20 px) and 65 icons. Each icon set needs an open licence and a row in the licence table of the repo (RL-3) before it enters this package.
 
@@ -10,9 +10,9 @@ Give the icon sizes and the 65 icons of rule M-2 at 16 and 20 px, as tree-shakea
 
 | Command | What it does |
 |---|---|
-| `pnpm --filter @odere-pro/icons run build` | Builds `dist` with `tsc` |
-| `pnpm --filter @odere-pro/icons run typecheck` | Checks the types |
-| `pnpm --filter @odere-pro/icons run test` | Runs the tests with Vitest |
+| `pnpm --filter @odere-pro/ui-components-kit-icons run build` | Builds `dist` with `tsc` |
+| `pnpm --filter @odere-pro/ui-components-kit-icons run typecheck` | Checks the types |
+| `pnpm --filter @odere-pro/ui-components-kit-icons run test` | Runs the tests with Vitest |
 
 ## Files
 

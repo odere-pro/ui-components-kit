@@ -10,7 +10,7 @@ Write the file in `.changeset/` with a short name in kebab case. Replace each fi
 
 ````markdown
 ---
-'@odere-pro/<package>': <patch, minor or major>
+'@odere-pro/ui-components-kit-<package>': <patch, minor or major>
 ---
 
 <1 line for the changelog, in the words of the user of the package.>

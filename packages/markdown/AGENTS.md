@@ -4,7 +4,7 @@ tags: [markdown, agents]
 timestamp: 2026-12-22T14:00:00Z
 ---
 
-# @odere-pro/markdown
+# @odere-pro/ui-components-kit-markdown
 
 **Bottom line:** this package reads a Markdown text into a tree of plain data. The Markdown component of each library draws the tree with the components of the design system. The tree never holds HTML.
 
@@ -50,9 +50,9 @@ timestamp: 2026-12-22T14:00:00Z
 
 | Command | What it does |
 |---|---|
-| `pnpm --filter @odere-pro/markdown run build` | Builds `dist` with `tsc` |
-| `pnpm --filter @odere-pro/markdown run typecheck` | Checks the types |
-| `pnpm --filter @odere-pro/markdown run test` | Runs the tests with Vitest and the coverage limit |
+| `pnpm --filter @odere-pro/ui-components-kit-markdown run build` | Builds `dist` with `tsc` |
+| `pnpm --filter @odere-pro/ui-components-kit-markdown run typecheck` | Checks the types |
+| `pnpm --filter @odere-pro/ui-components-kit-markdown run test` | Runs the tests with Vitest and the coverage limit |
 
 ## Files
 

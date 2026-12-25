@@ -1,14 +1,14 @@
 ---
-import '@odere-pro/css/components/button.css';
-import '@odere-pro/css/components/copy-button.css';
+import '@odere-pro/ui-components-kit-css/components/button.css';
+import '@odere-pro/ui-components-kit-css/components/copy-button.css';
 import {
   copyButton,
   givenProps,
   copyButtonProblems,
   rootAttributes,
   type CopyButtonProps,
-} from '@odere-pro/core';
-import { checkmark16, copy16, errorCircle16 } from '@odere-pro/icons';
+} from '@odere-pro/ui-components-kit-core';
+import { checkmark16, copy16, errorCircle16 } from '@odere-pro/ui-components-kit-icons';
 import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.astro';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -47,7 +47,7 @@ const root = rootAttributes({ class: 'ui-copy-button', 'data-ui-copy': '' }, att
 </div>
 
 <script>
-  import { copy } from '@odere-pro/core';
+  import { copy } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => copy.bindCopyButtons(document, navigator.clipboard));

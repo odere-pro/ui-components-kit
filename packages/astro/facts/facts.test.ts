@@ -1,7 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 import { describe, expect, it } from 'vitest';
-import { agentParts, components, layouts, type Contract } from '@odere-pro/core';
+import { agentParts, components, layouts, type Contract } from '@odere-pro/ui-components-kit-core';
 import { contrastRatio } from '../../tokens/src/contrast.ts';
 import { makeFacts } from './build.ts';
 import { adviceProblems, slotsOf, type Sources } from './component.ts';

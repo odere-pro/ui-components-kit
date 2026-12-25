@@ -1,7 +1,17 @@
 {
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [],
+  "fixed": [
+    [
+      "@odere-pro/ui-components-kit-tokens",
+      "@odere-pro/ui-components-kit-css",
+      "@odere-pro/ui-components-kit-core",
+      "@odere-pro/ui-components-kit-icons",
+      "@odere-pro/ui-components-kit-markdown",
+      "@odere-pro/ui-components-kit-astro",
+      "@odere-pro/ui-components-kit-svelte"
+    ]
+  ],
   "linked": [],
   "access": "public",
   "baseBranch": "main",

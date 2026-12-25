@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Lead from '@odere-pro/svelte/Lead.svelte';
+  import Lead from '@odere-pro/ui-components-kit-svelte/Lead.svelte';
 </script>
 
 <header>

@@ -1,14 +1,14 @@
 ---
-import '@odere-pro/css/components/visually-hidden.css';
-import '@odere-pro/css/components/agent-line.css';
+import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
+import '@odere-pro/ui-components-kit-css/components/agent-line.css';
 import {
   agentLine,
   givenProps,
   agentLineProblems,
   rootAttributes,
   type AgentLineProps,
-} from '@odere-pro/core';
-import { bot16, errorCircle16 } from '@odere-pro/icons';
+} from '@odere-pro/ui-components-kit-core';
+import { bot16, errorCircle16 } from '@odere-pro/ui-components-kit-icons';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = AgentLineProps & Omit<HTMLAttributes<'p'>, keyof AgentLineProps>;

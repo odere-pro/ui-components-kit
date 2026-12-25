@@ -1,7 +1,7 @@
 {
-  "name": "@odere-pro/css",
+  "name": "@odere-pro/ui-components-kit-css",
   "version": "0.0.0",
-  "description": "Shared CSS of the design library: the layer order, the theme, the fonts and one style for each component.",
+  "description": "The styles of ui-components-kit: the layer order, the theme, the fonts and one style for each component.",
   "keywords": [
     "css",
     "design-system",
@@ -53,7 +53,7 @@
     "pack-check": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./layers.css ./theme.css"
   },
   "dependencies": {
-    "@odere-pro/tokens": "workspace:*"
+    "@odere-pro/ui-components-kit-tokens": "workspace:*"
   },
   "devDependencies": {
     "vitest": "catalog:"

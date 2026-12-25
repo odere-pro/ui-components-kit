@@ -1,6 +1,6 @@
 import { createAttachmentKey } from 'svelte/attachments';
 import { describe, expect, it } from 'vitest';
-import * as core from '@odere-pro/core';
+import * as core from '@odere-pro/ui-components-kit-core';
 import { givenProps } from './given-props.ts';
 
 const key = createAttachmentKey();

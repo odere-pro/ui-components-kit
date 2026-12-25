@@ -1,6 +1,6 @@
 export const slotCode = `---
-import { delete16 } from '@odere-pro/icons';
-import Button from '@odere-pro/astro/Button.astro';
+import { delete16 } from '@odere-pro/ui-components-kit-icons';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
 ---
 
 <Button label="Delete the run">
@@ -8,7 +8,7 @@ import Button from '@odere-pro/astro/Button.astro';
 </Button>`;
 
 export const menuCode = `---
-import Menu from '@odere-pro/astro/Menu.astro';
+import Menu from '@odere-pro/ui-components-kit-astro/Menu.astro';
 
 const items = [
   { value: 'share', label: 'Share', icon: 'share_ios' },

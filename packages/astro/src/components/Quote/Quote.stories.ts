@@ -1,6 +1,6 @@
-import { quote } from '@odere-pro/core';
+import { quote } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import Quote from './Quote.astro';
 
 type Play = { canvasElement: HTMLElement };

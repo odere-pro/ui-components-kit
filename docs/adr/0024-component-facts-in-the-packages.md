@@ -6,7 +6,7 @@ timestamp: 2026-12-23T12:00:00Z
 
 # ADR 0024: Ship the component facts in the packages, and keep the agent plugins in their own repo
 
-Bottom line: the build of `@odere-pro/astro` writes the facts about each component into the package. The plugins that teach an agent to use them are in the repo `ui-components-kit`. This record is Accepted.
+Bottom line: the build of `@odere-pro/ui-components-kit-astro` writes the facts about each component into the package. The plugins that teach an agent to use them are in the repo `ui-components-kit`. This record is Accepted.
 
 ## Status
 
@@ -29,7 +29,7 @@ Accepted on 2026-12-23. The owner chose the plugins, their own repo and the lice
 
 ## Decision
 
-- The build of `@odere-pro/astro` writes `dist/facts/`: 1 file for each component, 1 for each pattern, the theme and an index.
+- The build of `@odere-pro/ui-components-kit-astro` writes `dist/facts/`: 1 file for each component, 1 for each pattern, the theme and an index.
 - The facts have 3 sources. The contracts of `core` and the specs give the props. `packages/core/advice/` gives the advice that a person writes. `packages/astro/examples/` gives the examples.
 - The advice is in `core`, because the Svelte and the React library use the same text. Each library has its own examples.
 - The plugins `astro-kit`, `design-principles` and `storybook-kit` are in `ui-components-kit`. A skill reads the facts from the installed package.

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { TooltipProps } from '@odere-pro/core';
+  import type { TooltipProps } from '@odere-pro/ui-components-kit-core';
   import Button from '../components/Button/Button.svelte';
   import Tooltip from '../components/Tooltip/Tooltip.svelte';
 

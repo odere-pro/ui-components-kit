@@ -1,7 +1,7 @@
 ---
-import '@odere-pro/css/components/visually-hidden.css';
-import '@odere-pro/css/components/agent-line.css';
-import '@odere-pro/css/components/change-preview.css';
+import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
+import '@odere-pro/ui-components-kit-css/components/agent-line.css';
+import '@odere-pro/ui-components-kit-css/components/change-preview.css';
 import {
   changePreview,
   givenProps,
@@ -10,8 +10,8 @@ import {
   partId,
   rootAttributes,
   type ChangePreviewProps,
-} from '@odere-pro/core';
-import { checkmark16 } from '@odere-pro/icons';
+} from '@odere-pro/ui-components-kit-core';
+import { checkmark16 } from '@odere-pro/ui-components-kit-icons';
 import AgentLine from '../AgentLine/AgentLine.astro';
 import Button from '../Button/Button.astro';
 import DiffCode from '../../diff/DiffCode.astro';
@@ -86,7 +86,7 @@ const root = rootAttributes(
 </section>
 
 <script>
-  import { previewDecisions } from '@odere-pro/core';
+  import { previewDecisions } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => previewDecisions.bindChangePreviews(document));

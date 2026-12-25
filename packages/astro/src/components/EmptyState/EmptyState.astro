@@ -1,6 +1,6 @@
 ---
-import '@odere-pro/css/components/button.css';
-import '@odere-pro/css/components/empty-state.css';
+import '@odere-pro/ui-components-kit-css/components/button.css';
+import '@odere-pro/ui-components-kit-css/components/empty-state.css';
 import {
   emptyState,
   givenProps,
@@ -8,7 +8,7 @@ import {
   partId,
   rootAttributes,
   type EmptyStateProps,
-} from '@odere-pro/core';
+} from '@odere-pro/ui-components-kit-core';
 import Button from '../Button/Button.astro';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -43,7 +43,7 @@ const root = rootAttributes(
 </div>
 
 <script>
-  import { emptyStart } from '@odere-pro/core';
+  import { emptyStart } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => emptyStart.bindEmptyStates(document));

@@ -1,6 +1,6 @@
 import { flushSync, mount, tick, unmount, type Component } from 'svelte';
 import { createAttachmentKey } from 'svelte/attachments';
-import * as core from '@odere-pro/core';
+import * as core from '@odere-pro/ui-components-kit-core';
 import BarChart from '../components/BarChart/BarChart.svelte';
 import ChangePreview from '../components/ChangePreview/ChangePreview.svelte';
 import Field from '../components/Field/Field.svelte';

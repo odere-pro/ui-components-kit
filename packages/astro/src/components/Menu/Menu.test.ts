@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { menu } from '@odere-pro/core';
-import { link16, moreHorizontal16, shareIos16 } from '@odere-pro/icons';
+import { menu } from '@odere-pro/ui-components-kit-core';
+import { link16, moreHorizontal16, shareIos16 } from '@odere-pro/ui-components-kit-icons';
 import Menu from './Menu.astro';
 import * as stories from './Menu.stories.ts';
 

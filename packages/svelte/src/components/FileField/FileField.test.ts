@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { fileField } from '@odere-pro/core';
+import { fileField } from '@odere-pro/ui-components-kit-core';
 import FileField from './FileField.svelte';
 import * as stories from './FileField.stories.ts';
 import { expectStories, idOf } from '../../test/render.ts';

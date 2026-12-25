@@ -1,8 +1,8 @@
 <script lang="ts">
   import '../../compositions/shared/example.css';
   import './weekly-report.css';
-  import { markdown } from '@odere-pro/core';
-  import { checkmark16, document16, link16 } from '@odere-pro/icons';
+  import { markdown } from '@odere-pro/ui-components-kit-core';
+  import { checkmark16, document16, link16 } from '@odere-pro/ui-components-kit-icons';
   import AppNav from '../../components/AppNav/AppNav.svelte';
   import BulletChart from '../../components/BulletChart/BulletChart.svelte';
   import Button from '../../components/Button/Button.svelte';

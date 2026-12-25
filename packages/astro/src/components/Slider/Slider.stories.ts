@@ -1,8 +1,8 @@
-import { slider, sliderValue } from '@odere-pro/core';
+import { slider, sliderValue } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import Slider from './Slider.astro';
-import { tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { gapBetween, reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import { tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { gapBetween, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import { stopComponentScripts } from '../../test/component-scripts.ts';
 import { controlOf, disabledLook, focused, partOf, type Play } from '../../test/form-control.ts';
 

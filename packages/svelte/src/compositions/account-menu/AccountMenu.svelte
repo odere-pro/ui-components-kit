@@ -1,6 +1,6 @@
 <script lang="ts">
   import './account-menu.css';
-  import { person16 } from '@odere-pro/icons';
+  import { person16 } from '@odere-pro/ui-components-kit-icons';
   import Button from '../../components/Button/Button.svelte';
   import Kicker from '../../components/Kicker/Kicker.svelte';
   import Menu from '../../components/Menu/Menu.svelte';

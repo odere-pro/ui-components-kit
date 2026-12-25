@@ -1,4 +1,4 @@
-import { searchDialog } from '@odere-pro/core';
+import { searchDialog } from '@odere-pro/ui-components-kit-core';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { openTestPage, type TestPage } from './test/browser-page.ts';
 import type * as changesPage from './test/changes-page.ts';

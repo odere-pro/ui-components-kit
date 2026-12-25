@@ -1,7 +1,13 @@
 ---
-import '@odere-pro/css/theme.css';
-import '@odere-pro/css/components/frame.css';
-import { frame, givenProps, frameProblems, rootAttributes, type FrameProps } from '@odere-pro/core';
+import '@odere-pro/ui-components-kit-css/theme.css';
+import '@odere-pro/ui-components-kit-css/components/frame.css';
+import {
+  frame,
+  givenProps,
+  frameProblems,
+  rootAttributes,
+  type FrameProps,
+} from '@odere-pro/ui-components-kit-core';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = FrameProps & Omit<HTMLAttributes<'div'>, keyof FrameProps>;

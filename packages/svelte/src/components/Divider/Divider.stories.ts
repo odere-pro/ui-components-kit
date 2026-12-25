@@ -1,6 +1,6 @@
-import { divider } from '@odere-pro/core';
+import { divider } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import Divider from './Divider.svelte';
 
 type Play = { canvasElement: HTMLElement };

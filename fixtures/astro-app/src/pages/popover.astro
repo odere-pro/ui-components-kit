@@ -1,12 +1,12 @@
 ---
-import '@odere-pro/css/theme.css';
-import { copy16, info16 } from '@odere-pro/icons';
-import Button from '@odere-pro/astro/Button.astro';
-import Dialog from '@odere-pro/astro/Dialog.astro';
-import Field from '@odere-pro/astro/Field.astro';
-import Link from '@odere-pro/astro/Link.astro';
-import Popover from '@odere-pro/astro/Popover.astro';
-import Tooltip from '@odere-pro/astro/Tooltip.astro';
+import '@odere-pro/ui-components-kit-css/theme.css';
+import { copy16, info16 } from '@odere-pro/ui-components-kit-icons';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import Dialog from '@odere-pro/ui-components-kit-astro/Dialog.astro';
+import Field from '@odere-pro/ui-components-kit-astro/Field.astro';
+import Link from '@odere-pro/ui-components-kit-astro/Link.astro';
+import Popover from '@odere-pro/ui-components-kit-astro/Popover.astro';
+import Tooltip from '@odere-pro/ui-components-kit-astro/Tooltip.astro';
 ---
 
 <html lang="en">
@@ -46,7 +46,7 @@ import Tooltip from '@odere-pro/astro/Tooltip.astro';
       <Tooltip text="Adds the 3 files of the run" id="files"><Button label="Add files" /></Tooltip>
     </Dialog>
     <script>
-      import { popoverPanel } from '@odere-pro/core';
+      import { popoverPanel } from '@odere-pro/ui-components-kit-core';
 
       const form = document.getElementById('form') as HTMLElement;
       form

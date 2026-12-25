@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { InlineNode } from '@odere-pro/markdown';
+  import type { InlineNode } from '@odere-pro/ui-components-kit-markdown';
   import Link from '../components/Link/Link.svelte';
   import VisuallyHidden from '../components/VisuallyHidden/VisuallyHidden.svelte';
   import { ownOf, type DrawContext } from './draw.ts';

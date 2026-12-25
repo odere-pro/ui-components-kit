@@ -14,7 +14,7 @@ Bottom line: the spec is the source. Write or read the spec first, then the styl
 3. Write the contract in `packages/core`: the prop types and the named fixtures. The fixture values equal the values in the spec. If you change one, change the other in the same change.
 4. Write the component in each library folder: `packages/astro/src/components/<Name>/<Name>.astro` and `packages/svelte/src/components/<Name>/<Name>.svelte`. The libraries share no code. Read the `AGENTS.md` of the package first.
 5. Write 1 story for each fixture and each variant in `<Name>.stories.ts` of each library, with the same names. Static Storybook builds have no live controls. For the other tests, use the skill `ds-test`: it picks the layer. If the component is part of a pattern in `docs/patterns/`, put it on the test page of that pattern.
-6. Run `pnpm --filter @odere-pro/astro run test`, `pnpm --filter @odere-pro/svelte run test` and `pnpm --filter @odere-pro/parity run test`. The story tests run in the light and the dark mode with the axe check. The last command compares the 2 libraries.
+6. Run `pnpm --filter @odere-pro/ui-components-kit-astro run test`, `pnpm --filter @odere-pro/ui-components-kit-svelte run test` and `pnpm --filter @odere-pro/ui-components-kit-parity run test`. The story tests run in the light and the dark mode with the axe check. The last command compares the 2 libraries.
 7. Run the skill `ds-verify` for the rest of the checks.
 8. Ask the agents `ds-a11y-reviewer` and `ds-design-reviewer` for a review. After a change in 1 library, ask `ds-parity-checker`.
 9. Report in the shape of [templates/component-report.md](templates/component-report.md).

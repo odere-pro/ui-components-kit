@@ -1,6 +1,6 @@
 ---
-import Button from '@odere-pro/astro/Button.astro';
-import Field from '@odere-pro/astro/Field.astro';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import Field from '@odere-pro/ui-components-kit-astro/Field.astro';
 ---
 
 <form id="store-form" novalidate>
@@ -16,7 +16,7 @@ import Field from '@odere-pro/astro/Field.astro';
 </form>
 
 <script>
-  import { formMessages } from '@odere-pro/core';
+  import { formMessages } from '@odere-pro/ui-components-kit-core';
 
   const form = document.querySelector<HTMLFormElement>('#store-form');
   const store = form?.querySelector<HTMLInputElement>('[name="store"]');

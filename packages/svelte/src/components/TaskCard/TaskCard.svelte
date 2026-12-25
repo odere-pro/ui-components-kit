@@ -1,6 +1,6 @@
 <script lang="ts">
-  import '@odere-pro/css/components/task-card.css';
-  import '@odere-pro/css/components/visually-hidden.css';
+  import '@odere-pro/ui-components-kit-css/components/task-card.css';
+  import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
   import {
     partId,
     taskCard,
@@ -8,9 +8,9 @@
     taskCardProblems,
     taskReview,
     type TaskCardProps,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { branch16, chevronRight16, document16 } from '@odere-pro/icons';
+  import { branch16, chevronRight16, document16 } from '@odere-pro/ui-components-kit-icons';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';

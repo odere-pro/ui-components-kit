@@ -1,10 +1,10 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import { dialogOpening, toastMessages } from '@odere-pro/core';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import Dialog from '@odere-pro/svelte/Dialog.svelte';
-  import Menu from '@odere-pro/svelte/Menu.svelte';
-  import Toast from '@odere-pro/svelte/Toast.svelte';
+  import { dialogOpening, toastMessages } from '@odere-pro/ui-components-kit-core';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import Dialog from '@odere-pro/ui-components-kit-svelte/Dialog.svelte';
+  import Menu from '@odere-pro/ui-components-kit-svelte/Menu.svelte';
+  import Toast from '@odere-pro/ui-components-kit-svelte/Toast.svelte';
 
   const items = [
     { value: 'copy', label: 'Copy the link', icon: 'link' },

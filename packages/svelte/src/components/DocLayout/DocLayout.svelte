@@ -1,6 +1,10 @@
 <script lang="ts">
-  import '@odere-pro/css/components/doc-layout.css';
-  import { docLayout, docLayoutProblems, type DocLayoutProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/doc-layout.css';
+  import {
+    docLayout,
+    docLayoutProblems,
+    type DocLayoutProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';

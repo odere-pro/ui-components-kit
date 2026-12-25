@@ -1,4 +1,8 @@
-import { stateLabels, type ChangePreviewProps, type ProgressLogProps } from '@odere-pro/core';
+import {
+  stateLabels,
+  type ChangePreviewProps,
+  type ProgressLogProps,
+} from '@odere-pro/ui-components-kit-core';
 import { kronor, orders, stores } from '../shared/orders.ts';
 
 export const agent = 'agent-2';

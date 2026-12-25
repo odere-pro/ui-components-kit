@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { copy16 } from '@odere-pro/icons';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import Tooltip from '@odere-pro/svelte/Tooltip.svelte';
+  import { copy16 } from '@odere-pro/ui-components-kit-icons';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import Tooltip from '@odere-pro/ui-components-kit-svelte/Tooltip.svelte';
 </script>
 
 <Tooltip text="Copies the link of this run">

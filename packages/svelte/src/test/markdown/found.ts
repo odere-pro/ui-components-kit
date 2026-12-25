@@ -1,4 +1,4 @@
-import type { MarkdownNode, MarkdownTree, TableNode } from '@odere-pro/markdown';
+import type { MarkdownNode, MarkdownTree, TableNode } from '@odere-pro/ui-components-kit-markdown';
 
 type NodeType = MarkdownNode['type'];
 

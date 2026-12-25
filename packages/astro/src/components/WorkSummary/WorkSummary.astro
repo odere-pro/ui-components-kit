@@ -1,6 +1,6 @@
 ---
-import '@odere-pro/css/components/visually-hidden.css';
-import '@odere-pro/css/components/work-summary.css';
+import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
+import '@odere-pro/ui-components-kit-css/components/work-summary.css';
 import {
   workSummary,
   givenProps,
@@ -8,8 +8,8 @@ import {
   workSummaryItems,
   workSummaryProblems,
   type WorkSummaryProps,
-} from '@odere-pro/core';
-import { chevronRight16 } from '@odere-pro/icons';
+} from '@odere-pro/ui-components-kit-core';
+import { chevronRight16 } from '@odere-pro/ui-components-kit-icons';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = WorkSummaryProps & Omit<HTMLAttributes<'button'>, keyof WorkSummaryProps>;
@@ -39,7 +39,7 @@ const root = rootAttributes(
 </button>
 
 <script>
-  import { summary } from '@odere-pro/core';
+  import { summary } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => summary.bindSummaries(document));

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { add16, edit16, moreHorizontal16 } from '@odere-pro/icons';
+  import { add16, edit16, moreHorizontal16 } from '@odere-pro/ui-components-kit-icons';
   import Badge from '../../../components/Badge/Badge.svelte';
   import Button from '../../../components/Button/Button.svelte';
   import Dialog from '../../../components/Dialog/Dialog.svelte';

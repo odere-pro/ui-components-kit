@@ -1,4 +1,4 @@
-import { agentStates } from '@odere-pro/core';
+import { agentStates } from '@odere-pro/ui-components-kit-core';
 import { describe, expect, it } from 'vitest';
 import { tasks } from './data.ts';
 import { countIn, figuresOf, stateOf, summaryOf } from './tasks.ts';

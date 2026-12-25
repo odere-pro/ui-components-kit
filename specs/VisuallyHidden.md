@@ -20,7 +20,7 @@ Bottom line: VisuallyHidden keeps a text for a screen reader and does not show i
 - Never put a control or other content that can take the focus in it. The prop `text` is a string, so it cannot hold a control.
 - The import source has no variant that shows on focus. This spec has none.
 - The technique is behaviour, not a look: absolute position, a box of 1 px by 1 px, a negative margin of the same size, no padding, no border, `clip-path: inset(50%)`, `overflow` that clips the content, and no wrap.
-- Each library takes the class name and the CSS of the technique from the CSS package only. No library writes the CSS itself. The class is `ui-visually-hidden` in `@odere-pro/css/components/visually-hidden.css`. The fixture `default` renders `<span class="ui-visually-hidden">Opens in a new tab</span>`.
+- Each library takes the class name and the CSS of the technique from the CSS package only. No library writes the CSS itself. The class is `ui-visually-hidden` in `@odere-pro/ui-components-kit-css/components/visually-hidden.css`. The fixture `default` renders `<span class="ui-visually-hidden">Opens in a new tab</span>`.
 - The component has no prop `id`, `aria-live` or `class`. Its `span` takes them as other attributes ([Attributes of the root](README.md#attributes-of-the-root)). A live region wraps it: the parent writes its own `span` with `aria-live` and puts the VisuallyHidden output inside. CopyButton uses this pattern.
 - No wrap keeps the words apart for a screen reader in the small box.
 - The 1 px box is the size of the clip box. It is not a design value. DS-3 names it as its one exception, and the drift check allows it in this file only (Q-1).

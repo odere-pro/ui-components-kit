@@ -1,6 +1,10 @@
 ---
-import '@odere-pro/css/components/filter-bar.css';
-import { filterBarProblems, rootAttributes, type FilterBarProps } from '@odere-pro/core';
+import '@odere-pro/ui-components-kit-css/components/filter-bar.css';
+import {
+  filterBarProblems,
+  rootAttributes,
+  type FilterBarProps,
+} from '@odere-pro/ui-components-kit-core';
 import Button from '../Button/Button.astro';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -32,7 +36,7 @@ const root = rootAttributes(
 </div>
 
 <script>
-  import { filters } from '@odere-pro/core';
+  import { filters } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => filters.bindFilterBars(document));

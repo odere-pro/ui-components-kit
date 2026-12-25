@@ -1,6 +1,6 @@
 import type { Component, ComponentProps } from 'svelte';
-import Button from '@odere-pro/svelte/Button.svelte';
-import Dialog from '@odere-pro/svelte/Dialog.svelte';
+import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+import Dialog from '@odere-pro/ui-components-kit-svelte/Dialog.svelte';
 import { parts } from './parts.ts';
 
 type IsAny<T> = 0 extends 1 & T ? true : false;

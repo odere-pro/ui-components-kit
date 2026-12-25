@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { popover } from '@odere-pro/core';
-import { info16 } from '@odere-pro/icons';
+import { popover } from '@odere-pro/ui-components-kit-core';
+import { info16 } from '@odere-pro/ui-components-kit-icons';
 import Popover from './Popover.svelte';
 import * as stories from './Popover.stories.ts';
 

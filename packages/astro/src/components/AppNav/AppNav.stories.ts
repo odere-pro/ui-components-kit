@@ -1,10 +1,10 @@
-import { appNav } from '@odere-pro/core';
+import { appNav } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import AppNav from './AppNav.astro';
-import { firstOf, ruleOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { gapBetween, reflowsAt } from '@odere-pro/test-kit/layout.ts';
-import { mediaRuleOf } from '@odere-pro/test-kit/motion.ts';
-import { focusRing } from '@odere-pro/test-kit/nav-page.ts';
+import { firstOf, ruleOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { gapBetween, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
+import { mediaRuleOf } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
+import { focusRing } from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
 
 type Play = { canvasElement: HTMLElement };
 

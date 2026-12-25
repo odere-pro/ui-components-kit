@@ -1,7 +1,7 @@
 <script lang="ts">
-  import '@odere-pro/css/components/kicker.css';
-  import '@odere-pro/css/components/card.css';
-  import { card, cardProblems, partId, type CardProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/kicker.css';
+  import '@odere-pro/ui-components-kit-css/components/card.css';
+  import { card, cardProblems, partId, type CardProps } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';

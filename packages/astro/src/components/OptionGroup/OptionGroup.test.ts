@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { optionGroup } from '@odere-pro/core';
-import { errorCircle16 } from '@odere-pro/icons';
+import { optionGroup } from '@odere-pro/ui-components-kit-core';
+import { errorCircle16 } from '@odere-pro/ui-components-kit-icons';
 import OptionGroup from './OptionGroup.astro';
 import * as stories from './OptionGroup.stories.ts';
 

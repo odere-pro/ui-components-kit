@@ -1,6 +1,6 @@
 <script lang="ts">
   import './rules.css';
-  import { menuList } from '@odere-pro/core';
+  import { menuList } from '@odere-pro/ui-components-kit-core';
   import Button from '../../../components/Button/Button.svelte';
   import Dialog from '../../../components/Dialog/Dialog.svelte';
   import Menu from '../../../components/Menu/Menu.svelte';

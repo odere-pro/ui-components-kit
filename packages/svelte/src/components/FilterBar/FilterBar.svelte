@@ -1,6 +1,10 @@
 <script lang="ts">
-  import '@odere-pro/css/components/filter-bar.css';
-  import { filterBarProblems, filters as filtering, type FilterBarProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/filter-bar.css';
+  import {
+    filterBarProblems,
+    filters as filtering,
+    type FilterBarProps,
+  } from '@odere-pro/ui-components-kit-core';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';

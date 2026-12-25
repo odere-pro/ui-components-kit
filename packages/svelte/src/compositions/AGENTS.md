@@ -16,7 +16,7 @@ A story of 1 component does not show if the components work together. An example
 
 - An example uses the components with their public props. If a part cannot do what the example needs, write that in [TODO.md](TODO.md). Do not change the part for the example.
 - An example folder holds the Svelte file, its script, its stories, and its style or data if it needs them. The folder `shared/` holds what 2 or more examples use.
-- The script of an example does the work of the app: it checks, saves, deletes and undoes. The behaviours of `@odere-pro/core` do the rest.
+- The script of an example does the work of the app: it checks, saves, deletes and undoes. The behaviours of `@odere-pro/ui-components-kit-core` do the rest.
 - The root of an example starts its script with `{@attach whileShown(bind)}`. The script stops when the example leaves the page. `Example.svelte` takes the script as the prop `bind`.
 - `bindExample` takes the root of the example or an element around it. The attachment gives the root, and a story gives its canvas.
 - The scripts change the page directly. So the markup of an example reads only fixed data, and Svelte never draws over a change of the script.
@@ -35,7 +35,7 @@ A story of 1 component does not show if the components work together. An example
 ### Forms
 
 - A Button does not submit a form. `submitOf` calls `requestSubmit` on a press and on Enter in a field with 1 line.
-- `checkFields` of `shared/checks.ts` runs the checks and gives each message to `formMessages.setMessage` of `@odere-pro/core`. Each Field with a check has an `invalidLabel`.
+- `checkFields` of `shared/checks.ts` runs the checks and gives each message to `formMessages.setMessage` of `@odere-pro/ui-components-kit-core`. Each Field with a check has an `invalidLabel`.
 - The server is a promise in `shared/server.ts`. Sign in accepts a password from its length, so no file holds a password.
 
 ### Reading progress

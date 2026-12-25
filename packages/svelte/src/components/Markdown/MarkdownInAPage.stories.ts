@@ -1,8 +1,12 @@
-import { copy, scrollspy } from '@odere-pro/core';
+import { copy, scrollspy } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
-import { gapBetween } from '@odere-pro/test-kit/layout.ts';
-import { currentHrefs, focusRing, leaveTheTarget } from '@odere-pro/test-kit/nav-page.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { gapBetween } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
+import {
+  currentHrefs,
+  focusRing,
+  leaveTheTarget,
+} from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
 import MarkdownAsPage from '../../test/MarkdownAsPage.svelte';
 import { stopComponentScripts } from '../../test/component-scripts.ts';
 

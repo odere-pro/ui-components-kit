@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { add16, folder20 } from '@odere-pro/icons';
-  import EmptyState from '@odere-pro/svelte/EmptyState.svelte';
+  import { add16, folder20 } from '@odere-pro/ui-components-kit-icons';
+  import EmptyState from '@odere-pro/ui-components-kit-svelte/EmptyState.svelte';
 </script>
 
 <h2>Runs</h2>

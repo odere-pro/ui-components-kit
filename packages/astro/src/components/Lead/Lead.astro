@@ -1,6 +1,12 @@
 ---
-import '@odere-pro/css/components/lead.css';
-import { lead, givenProps, emptyText, rootAttributes, type LeadProps } from '@odere-pro/core';
+import '@odere-pro/ui-components-kit-css/components/lead.css';
+import {
+  lead,
+  givenProps,
+  emptyText,
+  rootAttributes,
+  type LeadProps,
+} from '@odere-pro/ui-components-kit-core';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = LeadProps & Omit<HTMLAttributes<'p'>, keyof LeadProps>;

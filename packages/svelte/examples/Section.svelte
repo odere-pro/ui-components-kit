@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Part from '@odere-pro/svelte/Part.svelte';
-  import Section from '@odere-pro/svelte/Section.svelte';
+  import Part from '@odere-pro/ui-components-kit-svelte/Part.svelte';
+  import Section from '@odere-pro/ui-components-kit-svelte/Section.svelte';
 </script>
 
 <main>

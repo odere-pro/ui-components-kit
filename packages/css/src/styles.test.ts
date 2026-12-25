@@ -42,8 +42,11 @@ test('W21-1 each rule of a component file sits in the components layer', () => {
 
 test('W21-1 the theme loads the tokens into the tokens layer', () => {
   const theme = text(join(styles, 'theme.css'));
-  assert.match(theme, /@import url\('@odere-pro\/tokens\/tokens\.css'\) layer\(tokens\);/);
-  assert.equal(pkg.dependencies?.['@odere-pro/tokens'], 'workspace:*');
+  assert.match(
+    theme,
+    /@import url\('@odere-pro\/ui-components-kit-tokens\/tokens\.css'\) layer\(tokens\);/,
+  );
+  assert.equal(pkg.dependencies?.['@odere-pro/ui-components-kit-tokens'], 'workspace:*');
 });
 
 test('W21-1 each export path of the package exists', () => {
@@ -82,7 +85,7 @@ test('T-1 each font file of a @font-face rule exists in the package', () => {
 
 test('DS-3 each variable is a variable of tokens.css and has no fallback', () => {
   const tokens = readFileSync(
-    fileURLToPath(import.meta.resolve('@odere-pro/tokens/tokens.css')),
+    fileURLToPath(import.meta.resolve('@odere-pro/ui-components-kit-tokens/tokens.css')),
     'utf8',
   );
   const defined = new Set([...tokens.matchAll(/^\s*(--ui-[\w-]+)\s*:/gm)].map((match) => match[1]));

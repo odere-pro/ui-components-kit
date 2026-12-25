@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Badge from '@odere-pro/svelte/Badge.svelte';
+  import Badge from '@odere-pro/ui-components-kit-svelte/Badge.svelte';
 </script>
 
 <ul>

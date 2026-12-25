@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { provenanceBadge } from '@odere-pro/core';
+import { provenanceBadge } from '@odere-pro/ui-components-kit-core';
 import ProvenanceBadge from './ProvenanceBadge.astro';
 import * as stories from './ProvenanceBadge.stories.ts';
 

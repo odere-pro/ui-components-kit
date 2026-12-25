@@ -22,7 +22,7 @@ timestamp: 2026-12-23T12:30:00Z
 - An InlineDiff for each file in the slot `changes`, with only 1 in view.
 - A listener for `showFile` that shows the InlineDiff of `event.detail.file`.
 - A listener for `commit` that does the commit. The panel then closes itself.
-- For a commit that takes time: `event.preventDefault()`, then `reviewFlow.closeReviewPanel(element)` of `@odere-pro/core`.
+- For a commit that takes time: `event.preventDefault()`, then `reviewFlow.closeReviewPanel(element)` of `@odere-pro/ui-components-kit-core`.
 
 ## Slots
 

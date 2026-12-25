@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { AppNavProps, FrameProps } from '@odere-pro/core';
-  import { filters16 } from '@odere-pro/icons';
+  import type { AppNavProps, FrameProps } from '@odere-pro/ui-components-kit-core';
+  import { filters16 } from '@odere-pro/ui-components-kit-icons';
   import AppNav from '../components/AppNav/AppNav.svelte';
   import Button from '../components/Button/Button.svelte';
   import Frame from '../components/Frame/Frame.svelte';

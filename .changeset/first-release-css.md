@@ -1,5 +1,5 @@
 ---
-'@odere-pro/css': minor
+'@odere-pro/ui-components-kit-css': minor
 ---
 
 The first release: the styles of each component, with no framework.

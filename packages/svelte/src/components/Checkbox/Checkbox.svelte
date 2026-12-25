@@ -1,8 +1,12 @@
 <script lang="ts">
-  import '@odere-pro/css/components/checkbox.css';
-  import { checkbox, checkboxProblems, type CheckboxProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/checkbox.css';
+  import {
+    checkbox,
+    checkboxProblems,
+    type CheckboxProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { checkmark16 } from '@odere-pro/icons';
+  import { checkmark16 } from '@odere-pro/ui-components-kit-icons';
   import type { HTMLLabelAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';

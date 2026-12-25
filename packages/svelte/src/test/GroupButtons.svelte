@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ButtonProps } from '@odere-pro/core';
+  import type { ButtonProps } from '@odere-pro/ui-components-kit-core';
   import Button from '../components/Button/Button.svelte';
 
   type Props = { buttons: ButtonProps[] };

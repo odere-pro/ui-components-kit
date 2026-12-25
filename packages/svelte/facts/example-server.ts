@@ -17,7 +17,7 @@ export const startExamples = async () => {
     resolve: {
       alias: [
         {
-          find: /^@odere-pro\/svelte\/(\w+)\.svelte$/,
+          find: /^@odere-pro\/ui-components-kit-svelte\/(\w+)\.svelte$/,
           replacement: `${root}src/components/$1/$1.svelte`,
         },
       ],

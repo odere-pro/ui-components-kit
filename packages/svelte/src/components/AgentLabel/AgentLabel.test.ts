@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { agentLabel } from '@odere-pro/core';
+import { agentLabel } from '@odere-pro/ui-components-kit-core';
 import AgentLabel from './AgentLabel.svelte';
 import * as stories from './AgentLabel.stories.ts';
 

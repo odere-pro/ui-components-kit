@@ -1,6 +1,6 @@
 <script lang="ts">
-  import BulletChart from '@odere-pro/svelte/BulletChart.svelte';
-  import Figure from '@odere-pro/svelte/Figure.svelte';
+  import BulletChart from '@odere-pro/ui-components-kit-svelte/BulletChart.svelte';
+  import Figure from '@odere-pro/ui-components-kit-svelte/Figure.svelte';
 </script>
 
 <Figure caption="The report page sends more requests than its budget.">

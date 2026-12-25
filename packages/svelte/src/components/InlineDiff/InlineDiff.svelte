@@ -1,15 +1,15 @@
 <script lang="ts">
-  import '@odere-pro/css/components/inline-diff.css';
-  import '@odere-pro/css/components/visually-hidden.css';
+  import '@odere-pro/ui-components-kit-css/components/inline-diff.css';
+  import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
   import {
     diffDecisions,
     inlineDiff,
     inlineDiffProblems,
     partId,
     type InlineDiffProps,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { checkmark16, dismiss16 } from '@odere-pro/icons';
+  import { checkmark16, dismiss16 } from '@odere-pro/ui-components-kit-icons';
   import { tick, untrack } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { hasFocus, tell } from '../../focus.ts';

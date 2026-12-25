@@ -1,6 +1,6 @@
 <script lang="ts">
   import './confirm-a-delete.css';
-  import { arrowUndo16, delete16 } from '@odere-pro/icons';
+  import { arrowUndo16, delete16 } from '@odere-pro/ui-components-kit-icons';
   import Button from '../../components/Button/Button.svelte';
   import Card from '../../components/Card/Card.svelte';
   import Dialog from '../../components/Dialog/Dialog.svelte';

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import Dialog from '@odere-pro/svelte/Dialog.svelte';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import Dialog from '@odere-pro/ui-components-kit-svelte/Dialog.svelte';
 </script>
 
 <Button label="Delete the run" data-ui-dialog-open="delete-run" />

@@ -1,7 +1,7 @@
 ---
-import '@odere-pro/css/components/button.css';
-import '@odere-pro/css/components/dialog.css';
-import '@odere-pro/css/components/search-dialog.css';
+import '@odere-pro/ui-components-kit-css/components/button.css';
+import '@odere-pro/ui-components-kit-css/components/dialog.css';
+import '@odere-pro/ui-components-kit-css/components/search-dialog.css';
 import {
   givenProps,
   partId,
@@ -10,8 +10,8 @@ import {
   searchDialogProblems,
   searchShortcut,
   type SearchDialogProps,
-} from '@odere-pro/core';
-import { dismiss16, filters16 } from '@odere-pro/icons';
+} from '@odere-pro/ui-components-kit-core';
+import { dismiss16, filters16 } from '@odere-pro/ui-components-kit-icons';
 import type { HTMLAttributes } from 'astro/types';
 import Button from '../Button/Button.astro';
 import Link from '../Link/Link.astro';
@@ -185,7 +185,7 @@ const root = rootAttributes(
 </div>
 
 <script>
-  import { searchWindow } from '@odere-pro/core';
+  import { searchWindow } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => searchWindow.bindSearchDialogs(document));

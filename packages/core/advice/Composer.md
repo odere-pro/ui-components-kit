@@ -19,7 +19,7 @@ timestamp: 2026-12-23T12:30:00Z
 ## Needs
 
 - A listener for `send`. It adds the message to the chat and sends `event.detail.text` to the agent.
-- A script that calls `compose.setWorking(element, text)` of `@odere-pro/core` when the agent starts.
+- A script that calls `compose.setWorking(element, text)` of `@odere-pro/ui-components-kit-core` when the agent starts.
 - The same call with `undefined` when the agent stops, also after an error.
 - With `stopLabel` or `attachLabel`, a listener for `stop` or `attach`. The page opens the file dialog.
 

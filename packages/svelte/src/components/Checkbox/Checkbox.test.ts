@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { checkbox } from '@odere-pro/core';
-import { checkmark16 } from '@odere-pro/icons';
+import { checkbox } from '@odere-pro/ui-components-kit-core';
+import { checkmark16 } from '@odere-pro/ui-components-kit-icons';
 import Checkbox from './Checkbox.svelte';
 import * as stories from './Checkbox.stories.ts';
 

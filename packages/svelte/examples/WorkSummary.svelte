@@ -1,6 +1,6 @@
 <script lang="ts">
-  import ProgressLog from '@odere-pro/svelte/ProgressLog.svelte';
-  import WorkSummary from '@odere-pro/svelte/WorkSummary.svelte';
+  import ProgressLog from '@odere-pro/ui-components-kit-svelte/ProgressLog.svelte';
+  import WorkSummary from '@odere-pro/ui-components-kit-svelte/WorkSummary.svelte';
 
   const texts = {
     filesRead: '{count} files read',

@@ -1,5 +1,5 @@
-import { firstOf, tokenOf } from '@odere-pro/test-kit/computed.ts';
-import { playSeconds } from '@odere-pro/test-kit/motion.ts';
+import { firstOf, tokenOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { playSeconds } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import ComponentRulesPage from './ComponentRulesPage.astro';
 

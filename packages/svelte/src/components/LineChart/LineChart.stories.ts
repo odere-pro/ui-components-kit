@@ -1,8 +1,8 @@
-import { lineChart } from '@odere-pro/core';
+import { lineChart } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
-import { colourOf, contrastOn, printOn } from '@odere-pro/test-kit/colour.ts';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
-import { gapBetween } from '@odere-pro/test-kit/layout.ts';
+import { colourOf, contrastOn, printOn } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { gapBetween } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import LineChart from './LineChart.svelte';
 
 type Play = { canvasElement: HTMLElement };

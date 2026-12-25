@@ -1,7 +1,7 @@
-import { dataTable } from '@odere-pro/core';
+import { dataTable } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import DataTable from './DataTable.svelte';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 
 type Play = { canvasElement: HTMLElement };
 

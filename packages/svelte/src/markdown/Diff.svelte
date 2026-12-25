@@ -1,7 +1,7 @@
 <script lang="ts">
-  import '@odere-pro/css/components/inline-diff.css';
-  import type { MarkdownTexts } from '@odere-pro/core';
-  import type { DiffNode } from '@odere-pro/markdown';
+  import '@odere-pro/ui-components-kit-css/components/inline-diff.css';
+  import type { MarkdownTexts } from '@odere-pro/ui-components-kit-core';
+  import type { DiffNode } from '@odere-pro/ui-components-kit-markdown';
   import CopyButton from '../components/CopyButton/CopyButton.svelte';
   import VisuallyHidden from '../components/VisuallyHidden/VisuallyHidden.svelte';
   import DiffCode from '../diff/DiffCode.svelte';

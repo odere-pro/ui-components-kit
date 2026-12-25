@@ -8,12 +8,12 @@
     "test": "node --test --test-concurrency=2"
   },
   "dependencies": {
-    "@odere-pro/astro": "file:tarballs/astro.tgz",
-    "@odere-pro/core": "file:tarballs/core.tgz",
-    "@odere-pro/css": "file:tarballs/css.tgz",
-    "@odere-pro/icons": "file:tarballs/icons.tgz",
-    "@odere-pro/markdown": "file:tarballs/markdown.tgz",
-    "@odere-pro/tokens": "file:tarballs/tokens.tgz",
+    "@odere-pro/ui-components-kit-astro": "file:tarballs/astro.tgz",
+    "@odere-pro/ui-components-kit-core": "file:tarballs/core.tgz",
+    "@odere-pro/ui-components-kit-css": "file:tarballs/css.tgz",
+    "@odere-pro/ui-components-kit-icons": "file:tarballs/icons.tgz",
+    "@odere-pro/ui-components-kit-markdown": "file:tarballs/markdown.tgz",
+    "@odere-pro/ui-components-kit-tokens": "file:tarballs/tokens.tgz",
     "astro": "7.5.2"
   },
   "devDependencies": {

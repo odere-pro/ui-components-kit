@@ -1,6 +1,6 @@
 <script lang="ts">
   import './overview.css';
-  import { bot16 } from '@odere-pro/icons';
+  import { bot16 } from '@odere-pro/ui-components-kit-icons';
   import BulletChart from '../../components/BulletChart/BulletChart.svelte';
   import Button from '../../components/Button/Button.svelte';
   import Card from '../../components/Card/Card.svelte';

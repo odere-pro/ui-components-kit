@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { taskCard } from '@odere-pro/core';
-import { branch16, chevronRight16, document16 } from '@odere-pro/icons';
+import { taskCard } from '@odere-pro/ui-components-kit-core';
+import { branch16, chevronRight16, document16 } from '@odere-pro/ui-components-kit-icons';
 import TaskCard from './TaskCard.astro';
 import * as stories from './TaskCard.stories.ts';
 

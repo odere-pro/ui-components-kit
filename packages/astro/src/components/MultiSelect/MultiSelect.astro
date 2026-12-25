@@ -1,5 +1,5 @@
 ---
-import '@odere-pro/css/components/multi-select.css';
+import '@odere-pro/ui-components-kit-css/components/multi-select.css';
 import {
   multiSelect,
   formControlParts,
@@ -9,8 +9,8 @@ import {
   partId,
   rootAttributes,
   type MultiSelectProps,
-} from '@odere-pro/core';
-import { chevronDown16 } from '@odere-pro/icons';
+} from '@odere-pro/ui-components-kit-core';
+import { chevronDown16 } from '@odere-pro/ui-components-kit-icons';
 import type { HTMLAttributes } from 'astro/types';
 import FormControl from '../../form/FormControl.astro';
 import Checkbox from '../Checkbox/Checkbox.astro';
@@ -93,7 +93,7 @@ const root = rootAttributes(
 >
 
 <script>
-  import { multiSelectPanel } from '@odere-pro/core';
+  import { multiSelectPanel } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => multiSelectPanel.bindMultiSelects(document));

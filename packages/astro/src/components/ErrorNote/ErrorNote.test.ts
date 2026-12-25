@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { errorNote } from '@odere-pro/core';
-import { errorCircle20, textBulletListLtr16 } from '@odere-pro/icons';
+import { errorNote } from '@odere-pro/ui-components-kit-core';
+import { errorCircle20, textBulletListLtr16 } from '@odere-pro/ui-components-kit-icons';
 import ErrorNote from './ErrorNote.astro';
 import * as stories from './ErrorNote.stories.ts';
 

@@ -370,10 +370,10 @@ importers:
 
   e2e/parity:
     devDependencies:
-      '@odere-pro/astro':
+      '@odere-pro/ui-components-kit-astro':
         specifier: workspace:*
         version: link:../../packages/astro
-      '@odere-pro/svelte':
+      '@odere-pro/ui-components-kit-svelte':
         specifier: workspace:*
         version: link:../../packages/svelte
       '@sveltejs/vite-plugin-svelte':
@@ -406,26 +406,26 @@ importers:
 
   packages/astro:
     dependencies:
-      '@odere-pro/core':
+      '@odere-pro/ui-components-kit-core':
         specifier: workspace:*
         version: link:../core
-      '@odere-pro/css':
+      '@odere-pro/ui-components-kit-css':
         specifier: workspace:*
         version: link:../css
-      '@odere-pro/icons':
+      '@odere-pro/ui-components-kit-icons':
         specifier: workspace:*
         version: link:../icons
-      '@odere-pro/markdown':
+      '@odere-pro/ui-components-kit-markdown':
         specifier: workspace:*
         version: link:../markdown
     devDependencies:
       '@astrojs/check':
         specifier: 'catalog:'
         version: 0.9.12(prettier-plugin-astro@1.1.2(prettier@3.10.3))(prettier@3.10.3)(typescript@6.0.3)
-      '@odere-pro/test-kit':
+      '@odere-pro/ui-components-kit-test-kit':
         specifier: workspace:*
         version: link:../../test-kit
-      '@odere-pro/tokens':
+      '@odere-pro/ui-components-kit-tokens':
         specifier: workspace:*
         version: link:../tokens
       '@storybook-astro/framework':
@@ -485,7 +485,7 @@ importers:
 
   packages/css:
     dependencies:
-      '@odere-pro/tokens':
+      '@odere-pro/ui-components-kit-tokens':
         specifier: workspace:*
         version: link:../tokens
     devDependencies:
@@ -529,26 +529,26 @@ importers:
 
   packages/svelte:
     dependencies:
-      '@odere-pro/core':
+      '@odere-pro/ui-components-kit-core':
         specifier: workspace:*
         version: link:../core
-      '@odere-pro/css':
+      '@odere-pro/ui-components-kit-css':
         specifier: workspace:*
         version: link:../css
-      '@odere-pro/icons':
+      '@odere-pro/ui-components-kit-icons':
         specifier: workspace:*
         version: link:../icons
-      '@odere-pro/markdown':
+      '@odere-pro/ui-components-kit-markdown':
         specifier: workspace:*
         version: link:../markdown
     devDependencies:
       '@astrojs/check':
         specifier: 'catalog:'
         version: 0.9.12(prettier-plugin-astro@1.1.2(prettier@3.10.3))(prettier@3.10.3)(typescript@6.0.3)
-      '@odere-pro/test-kit':
+      '@odere-pro/ui-components-kit-test-kit':
         specifier: workspace:*
         version: link:../../test-kit
-      '@odere-pro/tokens':
+      '@odere-pro/ui-components-kit-tokens':
         specifier: workspace:*
         version: link:../tokens
       '@storybook/addon-a11y':

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { EventHandler } from 'svelte/elements';
-  import Autocomplete from '@odere-pro/svelte/Autocomplete.svelte';
+  import Autocomplete from '@odere-pro/ui-components-kit-svelte/Autocomplete.svelte';
 
   const send: EventHandler<SubmitEvent, HTMLFormElement> = (event) => {
     event.preventDefault();

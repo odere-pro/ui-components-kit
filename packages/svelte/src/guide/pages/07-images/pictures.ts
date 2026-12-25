@@ -13,7 +13,7 @@ export const columnWidth = pixelsOf('width.measure');
 export const sharpWidth = 2 * columnWidth;
 
 export const figureCode = `<script lang="ts">
-  import Figure from '@odere-pro/svelte/Figure.svelte';
+  import Figure from '@odere-pro/ui-components-kit-svelte/Figure.svelte';
 </script>
 
 <Figure
@@ -23,7 +23,7 @@ export const figureCode = `<script lang="ts">
 />`;
 
 export const responsiveCode = `<script lang="ts">
-  import Figure from '@odere-pro/svelte/Figure.svelte';
+  import Figure from '@odere-pro/ui-components-kit-svelte/Figure.svelte';
 </script>
 
 <Figure caption="The hills north of the city, in December.">

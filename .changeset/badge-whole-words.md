@@ -1,6 +1,6 @@
 ---
-'@odere-pro/css': patch
-'@odere-pro/astro': patch
+'@odere-pro/ui-components-kit-css': patch
+'@odere-pro/ui-components-kit-astro': patch
 ---
 
 A Badge and a ProvenanceBadge wrap only between words, also in a narrow table.

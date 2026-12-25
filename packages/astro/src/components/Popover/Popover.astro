@@ -1,6 +1,6 @@
 ---
-import '@odere-pro/css/components/button.css';
-import '@odere-pro/css/components/popover.css';
+import '@odere-pro/ui-components-kit-css/components/button.css';
+import '@odere-pro/ui-components-kit-css/components/popover.css';
 import {
   popover,
   givenProps,
@@ -8,7 +8,7 @@ import {
   popoverProblems,
   rootAttributes,
   type PopoverProps,
-} from '@odere-pro/core';
+} from '@odere-pro/ui-components-kit-core';
 import type { HTMLAttributes } from 'astro/types';
 import Button from '../Button/Button.astro';
 
@@ -61,7 +61,7 @@ const root = rootAttributes(
 </div>
 
 <script>
-  import { popoverPanel } from '@odere-pro/core';
+  import { popoverPanel } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => popoverPanel.bindPopovers(document));

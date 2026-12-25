@@ -1,10 +1,10 @@
 ---
-import '@odere-pro/css/theme.css';
-import { moreHorizontal16 } from '@odere-pro/icons';
-import Button from '@odere-pro/astro/Button.astro';
-import Dialog from '@odere-pro/astro/Dialog.astro';
-import Menu from '@odere-pro/astro/Menu.astro';
-import Toast from '@odere-pro/astro/Toast.astro';
+import '@odere-pro/ui-components-kit-css/theme.css';
+import { moreHorizontal16 } from '@odere-pro/ui-components-kit-icons';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import Dialog from '@odere-pro/ui-components-kit-astro/Dialog.astro';
+import Menu from '@odere-pro/ui-components-kit-astro/Menu.astro';
+import Toast from '@odere-pro/ui-components-kit-astro/Toast.astro';
 
 const items = [
   { value: 'copy', label: 'Copy the link', icon: 'link' },
@@ -43,7 +43,7 @@ const items = [
     </Dialog>
     <Toast closeLabel="Close" id="toast" />
     <script>
-      import { dialogOpening, toastMessages } from '@odere-pro/core';
+      import { dialogOpening, toastMessages } from '@odere-pro/ui-components-kit-core';
 
       const part = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
       const heard: string[] = [];

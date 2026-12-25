@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { filterBar } from '@odere-pro/core';
+import { filterBar } from '@odere-pro/ui-components-kit-core';
 import FilterBar from './FilterBar.astro';
 import * as stories from './FilterBar.stories.ts';
 

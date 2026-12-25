@@ -1,7 +1,7 @@
 {
-  "name": "@odere-pro/markdown",
+  "name": "@odere-pro/ui-components-kit-markdown",
   "version": "0.0.0",
-  "description": "Reads Markdown into a safe tree that the components of the design library draw.",
+  "description": "The Markdown reader of ui-components-kit: it makes a safe tree that the components draw.",
   "keywords": [
     "markdown",
     "design-system",

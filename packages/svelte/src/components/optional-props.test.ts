@@ -1,7 +1,13 @@
 import type { Component } from 'svelte';
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../test/render-html.ts';
-import { agentParts, components, layouts, type Contract, type Field } from '@odere-pro/core';
+import {
+  agentParts,
+  components,
+  layouts,
+  type Contract,
+  type Field,
+} from '@odere-pro/ui-components-kit-core';
 import { withPlaces } from '../test/made-ids.ts';
 import {
   casesOf,

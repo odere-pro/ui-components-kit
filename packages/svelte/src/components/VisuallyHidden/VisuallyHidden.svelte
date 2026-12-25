@@ -1,6 +1,9 @@
 <script lang="ts">
-  import '@odere-pro/css/components/visually-hidden.css';
-  import { visuallyHiddenProblems, type VisuallyHiddenProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
+  import {
+    visuallyHiddenProblems,
+    type VisuallyHiddenProps,
+  } from '@odere-pro/ui-components-kit-core';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';

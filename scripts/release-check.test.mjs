@@ -19,7 +19,7 @@ const temp = () => {
 };
 
 const good = {
-  name: '@odere-pro/x',
+  name: '@odere-pro/ui-components-kit-x',
   repository: {
     type: 'git',
     url: 'git+https://github.com/odere-pro/ui-components-kit.git',
@@ -68,7 +68,7 @@ test('H-5 a package with no repository, another address or another folder fails'
   for (const manifest of bad) {
     const result = check(repo(manifest));
     assert.equal(result.status, 1, JSON.stringify(manifest));
-    assert.match(result.stderr, /release-check: @odere-pro\/x: /);
+    assert.match(result.stderr, /release-check: @odere-pro\/ui-components-kit-x: /);
   }
 });
 

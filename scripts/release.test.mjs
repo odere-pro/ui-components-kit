@@ -19,6 +19,18 @@ test('F-6 Changesets is set up for public packages on main', () => {
   assert.equal(JSON.parse(read('package.json')).devDependencies['@changesets/cli'], 'catalog:');
 });
 
+test('F-6 the public packages share 1 version, and the release ignores a private package', () => {
+  const { fixed, ignore } = JSON.parse(read('.changeset/config.json'));
+  const isPrivate = (name) => JSON.parse(read(`packages/${name}/package.json`)).private === true;
+  const names = (wanted) =>
+    packages
+      .filter((name) => isPrivate(name) === wanted)
+      .map((name) => `@odere-pro/ui-components-kit-${name}`);
+  assert.equal(fixed.length, 1);
+  assert.deepEqual([...fixed[0]].sort(), names(false).sort());
+  for (const name of names(true)) assert.ok(ignore.includes(name), name);
+});
+
 test('F-6 no script in the workspace publishes or versions a package', () => {
   const scripts = manifests.flatMap((pkg) => Object.values(pkg.scripts ?? {}));
   assert.equal(
@@ -54,7 +66,10 @@ test('F-6b the size budget covers each package and reads SIZE_BUDGET_BYTES', asy
   assert.match(read('mk/workspace.mk'), /^pkg\.size:/m);
   const entries = await budgets('override', '123');
   const covered = new Set(entries.map((entry) => entry.name.split(':')[0]));
-  assert.deepEqual([...covered].sort(), packages.map((name) => `@odere-pro/${name}`).sort());
+  assert.deepEqual(
+    [...covered].sort(),
+    packages.map((name) => `@odere-pro/ui-components-kit-${name}`).sort(),
+  );
   assert.ok(entries.every((entry) => entry.limit === '123 B'));
 });
 

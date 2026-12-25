@@ -1,4 +1,4 @@
-import { compose, errorRetry } from '@odere-pro/core';
+import { compose, errorRetry } from '@odere-pro/ui-components-kit-core';
 import { bindExample, type Bind } from '../../compositions/shared/bind-example.ts';
 import { find } from '../../compositions/shared/find.ts';
 import { bindLogToggle } from '../../compositions/shared/log-toggle.ts';

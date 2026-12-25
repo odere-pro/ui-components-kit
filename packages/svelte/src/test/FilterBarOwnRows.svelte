@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { FilterBarProps } from '@odere-pro/core';
+  import type { FilterBarProps } from '@odere-pro/ui-components-kit-core';
   import Badge from '../components/Badge/Badge.svelte';
   import Button from '../components/Button/Button.svelte';
   import FilterBar from '../components/FilterBar/FilterBar.svelte';

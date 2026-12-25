@@ -1,5 +1,5 @@
-import { formMessages } from '@odere-pro/core';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
+import { formMessages } from '@odere-pro/ui-components-kit-core';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { expect } from 'storybook/test';
 import FormMessages from '../../test/FormMessages.svelte';
 

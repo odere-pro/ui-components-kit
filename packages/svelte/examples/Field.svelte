@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { EventHandler } from 'svelte/elements';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import Field from '@odere-pro/svelte/Field.svelte';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import Field from '@odere-pro/ui-components-kit-svelte/Field.svelte';
 
   let message: string | undefined = $state();
 

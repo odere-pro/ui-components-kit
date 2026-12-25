@@ -11,7 +11,7 @@ Bottom line: the Markdown component reads a Markdown text and draws each part of
 ## Purpose
 
 - The page gives the text of a Markdown file in the prop `text`. The component draws the full text, with no work on the file.
-- It reads GitHub Flavored Markdown: tables, task lists, footnotes, callouts and front matter. The package `@odere-pro/markdown` does the reading ([ADR 0021](../docs/adr/0021-markdown-package-with-a-safe-tree.md)).
+- It reads GitHub Flavored Markdown: tables, task lists, footnotes, callouts and front matter. The package `@odere-pro/ui-components-kit-markdown` does the reading ([ADR 0021](../docs/adr/0021-markdown-package-with-a-safe-tree.md)).
 - It cannot correct a fault of the text: a skipped heading level, a picture with no alternative text or a vague link text. An HTML table or an HTML heading shows as plain text.
 - A link with no words takes its address as its name. The second code block under a heading has a number in its name.
 - It is safe with a text that nobody checked. The component writes no HTML of the text. A link with an address such as `javascript:` shows as its text only.

@@ -1,9 +1,14 @@
 <script lang="ts">
-  import '@odere-pro/css/components/button.css';
-  import '@odere-pro/css/components/copy-button.css';
-  import { copy, copyButton, copyButtonProblems, type CopyButtonProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/button.css';
+  import '@odere-pro/ui-components-kit-css/components/copy-button.css';
+  import {
+    copy,
+    copyButton,
+    copyButtonProblems,
+    type CopyButtonProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { checkmark16, copy16, errorCircle16 } from '@odere-pro/icons';
+  import { checkmark16, copy16, errorCircle16 } from '@odere-pro/ui-components-kit-icons';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

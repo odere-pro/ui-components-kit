@@ -1,8 +1,13 @@
 <script lang="ts">
-  import '@odere-pro/css/components/composer.css';
-  import { compose, composer, composerProblems, type ComposerProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/composer.css';
+  import {
+    compose,
+    composer,
+    composerProblems,
+    type ComposerProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { arrowUp16, attach16, sparkle16, stop16 } from '@odere-pro/icons';
+  import { arrowUp16, attach16, sparkle16, stop16 } from '@odere-pro/ui-components-kit-icons';
   import type { HTMLFormAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';

@@ -1,12 +1,12 @@
 <script lang="ts">
-  import '@odere-pro/css/components/checkbox.css';
-  import '@odere-pro/css/components/checkbox-group.css';
+  import '@odere-pro/ui-components-kit-css/components/checkbox.css';
+  import '@odere-pro/ui-components-kit-css/components/checkbox-group.css';
   import {
     checkboxGroup,
     checkboxGroupProblems,
     formControlParts,
     type CheckboxGroupProps,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { HTMLFieldsetAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

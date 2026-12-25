@@ -1,4 +1,4 @@
-import { rootAttributes as attributesOfRoot } from '@odere-pro/core';
+import { rootAttributes as attributesOfRoot } from '@odere-pro/ui-components-kit-core';
 
 const namesIn = (value: unknown): string[] => {
   if (typeof value === 'string' || typeof value === 'number') return value ? [String(value)] : [];

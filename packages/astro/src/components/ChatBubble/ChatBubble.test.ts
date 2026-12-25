@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { chatBubble } from '@odere-pro/core';
+import { chatBubble } from '@odere-pro/ui-components-kit-core';
 import ChatBubble from './ChatBubble.astro';
 import * as stories from './ChatBubble.stories.ts';
 

@@ -34,6 +34,6 @@ An agent guesses the props of a component that it does not know. The facts come 
 - An agent plugin reads the file names, the headings and the keys of `theme.json`. They are the same as those of the Astro package. The section "Slots" keeps its name and lists the snippet props.
 - A new component needs `packages/core/advice/<Name>.md` and `examples/<Name>.svelte`. A new pattern needs a page in `examples/patterns/`.
 - If a sentence of the advice is wrong for Svelte, add a rule to `svelte-words.ts`. A test fails when no source has the text of a rule.
-- An example imports from `@odere-pro/svelte`, as an app does. It keeps a changing value in `$state` and gives it to a prop.
+- An example imports from `@odere-pro/ui-components-kit-svelte`, as an app does. It keeps a changing value in `$state` and gives it to a prop.
 - A component sends its events as `CustomEvent`. An example listens with a prop, such as `onconfirm`. `src/events.ts` has the types.
 - Svelte reads `{count}` in a quoted attribute as code. Write `countLabel={'{count} stores'}`.

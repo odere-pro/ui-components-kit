@@ -1,4 +1,4 @@
-import type { Contract, Field, Shape } from '@odere-pro/core';
+import type { Contract, Field, Shape } from '@odere-pro/ui-components-kit-core';
 
 export interface PropRow {
   readonly name: string;

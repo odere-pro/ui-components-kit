@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Button from '@odere-pro/svelte/Button.svelte';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
   import type { Snippet } from 'svelte';
   import type { Values } from './samples.ts';
   import { anyPart } from './types.ts';

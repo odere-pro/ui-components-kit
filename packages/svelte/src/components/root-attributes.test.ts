@@ -1,7 +1,7 @@
 import type { Component } from 'svelte';
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../test/render-html.ts';
-import { agentParts, components, layouts, type Contract } from '@odere-pro/core';
+import { agentParts, components, layouts, type Contract } from '@odere-pro/ui-components-kit-core';
 
 type SveltePart = Component<Record<string, unknown>>;
 

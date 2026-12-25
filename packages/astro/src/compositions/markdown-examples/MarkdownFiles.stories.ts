@@ -1,6 +1,6 @@
 import { expect } from 'storybook/test';
 import MarkdownFile from '../../test/MarkdownFile.astro';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 
 type Play = { canvasElement: HTMLElement };
 

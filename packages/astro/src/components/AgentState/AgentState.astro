@@ -1,13 +1,13 @@
 ---
-import '@odere-pro/css/components/agent-state.css';
+import '@odere-pro/ui-components-kit-css/components/agent-state.css';
 import {
   agentStateContract,
   givenProps,
   agentStateProblems,
   rootAttributes,
   type AgentStateProps,
-} from '@odere-pro/core';
-import { errorCircle16 } from '@odere-pro/icons';
+} from '@odere-pro/ui-components-kit-core';
+import { errorCircle16 } from '@odere-pro/ui-components-kit-icons';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = AgentStateProps & Omit<HTMLAttributes<'span'>, keyof AgentStateProps>;

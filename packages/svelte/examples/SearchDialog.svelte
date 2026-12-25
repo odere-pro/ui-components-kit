@@ -1,5 +1,5 @@
 <script lang="ts">
-  import SearchDialog from '@odere-pro/svelte/SearchDialog.svelte';
+  import SearchDialog from '@odere-pro/ui-components-kit-svelte/SearchDialog.svelte';
 
   const groups = [
     {

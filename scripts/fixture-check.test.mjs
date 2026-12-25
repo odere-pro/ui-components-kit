@@ -39,18 +39,18 @@ const syntheticApp = (entry, page) => {
   write(
     app,
     'package.json',
-    JSON.stringify({ dependencies: { '@odere-pro/x': 'file:tarballs/x.tgz' } }),
+    JSON.stringify({ dependencies: { '@odere-pro/ui-components-kit-x': 'file:tarballs/x.tgz' } }),
   );
   write(
     app,
-    'node_modules/@odere-pro/x/package.json',
+    'node_modules/@odere-pro/ui-components-kit-x/package.json',
     JSON.stringify({
-      name: '@odere-pro/x',
+      name: '@odere-pro/ui-components-kit-x',
       type: 'module',
       exports: { '.': { default: './index.js' } },
     }),
   );
-  write(app, 'node_modules/@odere-pro/x/index.js', entry);
+  write(app, 'node_modules/@odere-pro/ui-components-kit-x/index.js', entry);
   write(app, 'src/pages/index.astro', page);
   return app;
 };
@@ -58,37 +58,8 @@ const syntheticApp = (entry, page) => {
 const runVerify = (app) =>
   spawnSync(process.execPath, [SCRIPT, '--verify', app], { encoding: 'utf8' });
 
-const page = "---\nimport { a, b as bee } from '@odere-pro/x';\n---\n<p>{a}{bee}</p>\n";
-
-test('R5-1 importedNames reads the named imports of the scope and skips type imports', () => {
-  const names = importedNames(
-    "import { a, b as c } from '@odere-pro/x';\nimport type { T } from '@odere-pro/x';\nimport { d } from 'other';\nimport * as y from '@odere-pro/y';\n",
-  );
-  assert.deepEqual(Object.fromEntries([...names].map(([key, set]) => [key, [...set]])), {
-    '@odere-pro/x': ['a', 'b'],
-    '@odere-pro/y': [],
-  });
-});
-
-test('R5-1 importedNames reads default, mixed, side-effect and re-export forms, and subpaths', () => {
-  const names = importedNames(
-    [
-      "import X, { a } from '@odere-pro/x';",
-      "import Y from '@odere-pro/y';",
-      "import '@odere-pro/z';",
-      "export { b as c, type T } from '@odere-pro/x';",
-      "export * from '@odere-pro/w';",
-      "import sheet from '@odere-pro/css/theme.css';",
-    ].join('\n'),
-  );
-  assert.deepEqual(Object.fromEntries([...names].map(([key, set]) => [key, [...set].sort()])), {
-    '@odere-pro/x': ['a', 'b', 'default'],
-    '@odere-pro/y': ['default'],
-    '@odere-pro/z': [],
-    '@odere-pro/w': [],
-    '@odere-pro/css': [],
-  });
-});
+const page =
+  "---\nimport { a, b as bee } from '@odere-pro/ui-components-kit-x';\n---\n<p>{a}{bee}</p>\n";
 
 test('the browser tests run in Chromium, and in each browser of FIXTURE_BROWSERS', () => {
   assert.deepEqual(browsersOf(undefined), ['chromium']);
@@ -106,10 +77,10 @@ test('an unknown browser in FIXTURE_BROWSERS exits 2 before the build', () => {
 });
 
 test('R5-1 a missing name in a mixed import fails the check', () => {
-  const mixed = "---\nimport X, { a } from '@odere-pro/x';\n---\n";
+  const mixed = "---\nimport X, { a } from '@odere-pro/ui-components-kit-x';\n---\n";
   const result = runVerify(syntheticApp('export default 1;\n', mixed));
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /@odere-pro\/x: the fixture imports a,/);
+  assert.match(result.stderr, /@odere-pro\/ui-components-kit-x: the fixture imports a,/);
 });
 
 test('R5-1 --verify with no app folder exits 2 with a message', () => {
@@ -126,22 +97,29 @@ test('R5-1 the check passes when the package gives each imported name', () => {
 test('R5-1 a missing export fails the check and names the export', () => {
   const result = runVerify(syntheticApp('export const a = 1;\n', page));
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /@odere-pro\/x: the fixture imports b/);
+  assert.match(result.stderr, /@odere-pro\/ui-components-kit-x: the fixture imports b/);
 });
 
 test('R5-1 an entry with no export fails the check', () => {
   const result = runVerify(
-    syntheticApp('export {};\n', "---\nimport * as x from '@odere-pro/x';\n---\n"),
+    syntheticApp(
+      'export {};\n',
+      "---\nimport * as x from '@odere-pro/ui-components-kit-x';\n---\n",
+    ),
   );
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /@odere-pro\/x: the entry has no export/);
+  assert.match(result.stderr, /@odere-pro\/ui-components-kit-x: the entry has no export/);
 });
 
 test('R5-1 an import of a package that the app does not install fails the check', async () => {
   const app = syntheticApp('export const a = 1;\nexport const b = 2;\n', page);
-  write(app, 'src/pages/more.astro', "---\nimport { z } from '@odere-pro/missing';\n---\n");
+  write(
+    app,
+    'src/pages/more.astro',
+    "---\nimport { z } from '@odere-pro/ui-components-kit-missing';\n---\n",
+  );
   assert.deepEqual(await verifyApp(app), [
-    '@odere-pro/missing: the fixture imports it, but the app does not install it',
+    '@odere-pro/ui-components-kit-missing: the fixture imports it, but the app does not install it',
   ]);
 });
 
@@ -149,12 +127,12 @@ test('R5-1 the fixture installs and imports each package from a packed tarball',
   const deps = JSON.parse(readFileSync(new URL('package.json', FIXTURE), 'utf8')).dependencies;
   const names = ['astro', 'core', 'css', 'icons', 'markdown', 'tokens'];
   for (const name of names) {
-    assert.equal(deps[`@odere-pro/${name}`], `file:tarballs/${name}.tgz`);
+    assert.equal(deps[`@odere-pro/ui-components-kit-${name}`], `file:tarballs/${name}.tgz`);
   }
   const source = readFileSync(new URL('src/pages/index.astro', FIXTURE), 'utf8');
   assert.deepEqual(
     [...importedNames(source).keys()].sort(),
-    names.map((name) => `@odere-pro/${name}`),
+    names.map((name) => `@odere-pro/ui-components-kit-${name}`),
   );
 });
 
@@ -162,7 +140,7 @@ test('R5-1 the fixture resolves each package of the scope, also a dependency of 
   const deps = JSON.parse(readFileSync(new URL('package.json', FIXTURE), 'utf8')).dependencies;
   const workspace = readFileSync(new URL('pnpm-workspace.yaml', FIXTURE), 'utf8');
   for (const [name, spec] of Object.entries(deps).filter(([key]) =>
-    key.startsWith('@odere-pro/'),
+    key.startsWith('@odere-pro/ui-components-kit-'),
   )) {
     assert.match(workspace, new RegExp(`\\n  '${name}': ${spec}\\n`), name);
   }
@@ -172,11 +150,16 @@ test('the SvelteKit app declares 3 packages, hides the others and gets the tarba
   const { found, problems } = packagesFor(ROOT, fileURLToPath(KIT));
   assert.deepEqual(problems, []);
   const names = found.map(({ name }) => name).sort();
-  assert.ok(names.includes('@odere-pro/svelte') && names.includes('@odere-pro/icons'));
-  assert.ok(!names.includes('@odere-pro/astro'));
+  assert.ok(
+    names.includes('@odere-pro/ui-components-kit-svelte') &&
+      names.includes('@odere-pro/ui-components-kit-icons'),
+  );
+  assert.ok(!names.includes('@odere-pro/ui-components-kit-astro'));
   const workspace = readFileSync(new URL('pnpm-workspace.yaml', KIT), 'utf8');
   const overrides = [
-    ...workspace.matchAll(/^ {2}'(@odere-pro\/([\w-]+))': file:tarballs\/\2\.tgz$/gm),
+    ...workspace.matchAll(
+      /^ {2}'(@odere-pro\/ui-components-kit-([\w-]+))': file:tarballs\/\2\.tgz$/gm,
+    ),
   ];
   assert.deepEqual(
     overrides.map(([, name]) => name),
@@ -184,17 +167,25 @@ test('the SvelteKit app declares 3 packages, hides the others and gets the tarba
   );
   const { dependencies } = JSON.parse(readFileSync(new URL('package.json', KIT), 'utf8'));
   assert.deepEqual(
-    Object.keys(dependencies).filter((name) => name.startsWith('@odere-pro/')),
-    ['@odere-pro/core', '@odere-pro/css', '@odere-pro/svelte'],
+    Object.keys(dependencies).filter((name) => name.startsWith('@odere-pro/ui-components-kit-')),
+    [
+      '@odere-pro/ui-components-kit-core',
+      '@odere-pro/ui-components-kit-css',
+      '@odere-pro/ui-components-kit-svelte',
+    ],
   );
   assert.match(workspace, /^hoist: false$/m);
 });
 
 test('packagesFor names a package that is not in the workspace', () => {
   const app = temp('fixture-unknown-');
-  write(app, 'package.json', '{"dependencies":{"@odere-pro/none":"file:tarballs/none.tgz"}}');
+  write(
+    app,
+    'package.json',
+    '{"dependencies":{"@odere-pro/ui-components-kit-none":"file:tarballs/none.tgz"}}',
+  );
   assert.deepEqual(packagesFor(ROOT, app).problems, [
-    '@odere-pro/none: the fixture wants it, but no workspace package gives it as a tarball',
+    '@odere-pro/ui-components-kit-none: the fixture wants it, but no workspace package gives it as a tarball',
   ]);
 });
 

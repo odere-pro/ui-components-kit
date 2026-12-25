@@ -1,6 +1,6 @@
 <script lang="ts">
-  import '@odere-pro/css/components/quote.css';
-  import { quote, quoteProblems, type QuoteProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/quote.css';
+  import { quote, quoteProblems, type QuoteProps } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLBlockquoteAttributes } from 'svelte/elements';

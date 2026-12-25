@@ -73,8 +73,8 @@
       ]}
     />
     <p>
-      These 2 files make a page that works on a wide screen and on a phone. Install @odere-pro/core
-      and @odere-pro/icons too.
+      These 2 files make a page that works on a wide screen and on a phone. Install
+      @odere-pro/ui-components-kit-core and @odere-pro/ui-components-kit-icons too.
     </p>
     <CodeBlock code={pageCode} what="The page of the handbook" file="Handbook.svelte" />
     <CodeBlock code={sideCode} what="The left column of the handbook" file="HandbookSide.svelte" />

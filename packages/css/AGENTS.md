@@ -1,19 +1,19 @@
-# @odere-pro/css
+# @odere-pro/ui-components-kit-css
 
 Bottom line: the shared CSS of the library: the cascade layer order, the theme, the self-hosted fonts and one style file for each component. It sits above `tokens` and below `core`. Each library imports these files and writes no style of its own.
 
 ## Job
 
-Give the layer order, the theme and the component styles. Each style reads only `--ui-*` variables of `@odere-pro/tokens/tokens.css` (DS-3).
+Give the layer order, the theme and the component styles. Each style reads only `--ui-*` variables of `@odere-pro/ui-components-kit-tokens/tokens.css` (DS-3).
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `pnpm --filter @odere-pro/css run build` | Builds `dist` with `tsc` |
-| `pnpm --filter @odere-pro/css run typecheck` | Checks the types |
-| `pnpm --filter @odere-pro/css run test` | Runs the tests with Vitest. They need the built `tokens.css` |
-| `pnpm --filter @odere-pro/css run pack-check` | `publint` and `attw` on the packed form |
+| `pnpm --filter @odere-pro/ui-components-kit-css run build` | Builds `dist` with `tsc` |
+| `pnpm --filter @odere-pro/ui-components-kit-css run typecheck` | Checks the types |
+| `pnpm --filter @odere-pro/ui-components-kit-css run test` | Runs the tests with Vitest. They need the built `tokens.css` |
+| `pnpm --filter @odere-pro/ui-components-kit-css run pack-check` | `publint` and `attw` on the packed form |
 | `node scripts/design-check.mjs <files>` | The design rules on the given style files |
 
 [docs/guides/test-a-component.md](../../docs/guides/test-a-component.md) tells which layer a test goes to, and how to prove it.

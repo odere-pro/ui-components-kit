@@ -18,7 +18,7 @@ Bottom line: run the smallest set of checks that covers the change. Then report 
 ## Rules
 
 - A check that you did not run is not green. Write it under "Not run", with the reason.
-- The story tests need Chromium: `pnpm --filter @odere-pro/astro exec playwright install chromium`.
+- The story tests need Chromium: `pnpm --filter @odere-pro/ui-components-kit-astro exec playwright install chromium`.
 - `make check` compares with `main`. In CI, `TURBO_SCM_BASE` gives the base.
 
 ## References and examples

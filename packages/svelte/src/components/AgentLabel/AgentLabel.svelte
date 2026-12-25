@@ -1,7 +1,7 @@
 <script lang="ts">
-  import '@odere-pro/css/components/agent-label.css';
-  import { emptyText, type AgentLabelProps } from '@odere-pro/core';
-  import { bot16 } from '@odere-pro/icons';
+  import '@odere-pro/ui-components-kit-css/components/agent-label.css';
+  import { emptyText, type AgentLabelProps } from '@odere-pro/ui-components-kit-core';
+  import { bot16 } from '@odere-pro/ui-components-kit-icons';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';

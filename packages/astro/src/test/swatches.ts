@@ -1,6 +1,6 @@
 import { expect } from 'storybook/test';
-import { colourOf, contrastOn } from '@odere-pro/test-kit/colour.ts';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
+import { colourOf, contrastOn } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 
 const all = (root: Element, selector: string) => [...root.querySelectorAll<HTMLElement>(selector)];
 

@@ -1,11 +1,11 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import Checkbox from '@odere-pro/svelte/Checkbox.svelte';
-  import Field from '@odere-pro/svelte/Field.svelte';
-  import MultiSelect from '@odere-pro/svelte/MultiSelect.svelte';
-  import Select from '@odere-pro/svelte/Select.svelte';
-  import Slider from '@odere-pro/svelte/Slider.svelte';
-  import TextArea from '@odere-pro/svelte/TextArea.svelte';
+  import Checkbox from '@odere-pro/ui-components-kit-svelte/Checkbox.svelte';
+  import Field from '@odere-pro/ui-components-kit-svelte/Field.svelte';
+  import MultiSelect from '@odere-pro/ui-components-kit-svelte/MultiSelect.svelte';
+  import Select from '@odere-pro/ui-components-kit-svelte/Select.svelte';
+  import Slider from '@odere-pro/ui-components-kit-svelte/Slider.svelte';
+  import TextArea from '@odere-pro/ui-components-kit-svelte/TextArea.svelte';
 
   const days = [
     { value: 'monday', label: 'Monday' },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { kicker } from '@odere-pro/core';
+import { kicker } from '@odere-pro/ui-components-kit-core';
 import Kicker from './Kicker.astro';
 import * as stories from './Kicker.stories.ts';
 

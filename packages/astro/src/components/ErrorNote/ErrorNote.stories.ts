@@ -1,8 +1,8 @@
-import { errorNote, errorRetry } from '@odere-pro/core';
+import { errorNote, errorRetry } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
-import { contrastOn, colourOf, printOn } from '@odere-pro/test-kit/colour.ts';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { gapBetween, reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import { contrastOn, colourOf, printOn } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { gapBetween, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import ErrorNote from './ErrorNote.astro';
 
 type Play = { canvasElement: HTMLElement };

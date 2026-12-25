@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { tooltip } from '@odere-pro/core';
+import { tooltip } from '@odere-pro/ui-components-kit-core';
 import Tooltip from './Tooltip.astro';
 import * as stories from './Tooltip.stories.ts';
 

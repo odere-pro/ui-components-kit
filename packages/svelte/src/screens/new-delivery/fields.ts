@@ -1,4 +1,4 @@
-import { formMessages } from '@odere-pro/core';
+import { formMessages } from '@odere-pro/ui-components-kit-core';
 import { find } from '../../compositions/shared/find.ts';
 import { names, type Fault, type PackingList, type Values } from './checks.ts';
 

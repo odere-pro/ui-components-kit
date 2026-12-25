@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { autocomplete } from '@odere-pro/core';
+import { autocomplete } from '@odere-pro/ui-components-kit-core';
 import Autocomplete from './Autocomplete.astro';
 import * as stories from './Autocomplete.stories.ts';
 import { expectStories, idOf } from '../../test/render.ts';

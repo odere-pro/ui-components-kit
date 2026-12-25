@@ -1,8 +1,14 @@
 <script lang="ts">
-  import '@odere-pro/css/components/app-nav.css';
-  import { appNav, appNavList, appNavProblems, partId, type AppNavProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/app-nav.css';
+  import {
+    appNav,
+    appNavList,
+    appNavProblems,
+    partId,
+    type AppNavProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { navigation16 } from '@odere-pro/icons';
+  import { navigation16 } from '@odere-pro/ui-components-kit-icons';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

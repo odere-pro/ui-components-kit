@@ -1,6 +1,6 @@
 import { globSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { layouts } from '@odere-pro/core';
+import { layouts } from '@odere-pro/ui-components-kit-core';
 import { describe, expect, it } from 'vitest';
 import { otherNames } from '../../.storybook/groups.ts';
 import { groupProblem, shownNames, titleOf, visiblePartsOf } from '../test/story-groups.ts';

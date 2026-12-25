@@ -1,4 +1,4 @@
-import { tooltipHint } from '@odere-pro/core';
+import { tooltipHint } from '@odere-pro/ui-components-kit-core';
 
 export const bindToControl = (root: HTMLElement): (() => void) => {
   let stop = tooltipHint.bindTooltip(root);

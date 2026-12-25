@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { composer } from '@odere-pro/core';
+import { composer } from '@odere-pro/ui-components-kit-core';
 import Composer from './Composer.svelte';
 import * as stories from './Composer.stories.ts';
 

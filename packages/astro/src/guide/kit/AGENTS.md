@@ -54,7 +54,7 @@ Copy the form from `example/KitExample.astro`: it shows each tool on 1 page, and
 - Do not name a prop `token`: the secret check of the git hook reads a long value of it as a secret.
 - A style of the kit must not reach a live example. Write `>` down to the element, and never `.kit-page svg`.
 - The story format takes 1 component for each file. A `component` on a story does nothing, so a second component needs a second story file.
-- The kit reads `tokens.json` and the contrast function by their paths, because `@odere-pro/tokens` exports neither.
+- The kit reads `tokens.json` and the contrast function by their paths, because `@odere-pro/ui-components-kit-tokens` exports neither.
 
 ### Checks
 

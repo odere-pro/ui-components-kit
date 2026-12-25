@@ -1,6 +1,6 @@
 <script lang="ts">
   import '../page.css';
-  import { copy16 } from '@odere-pro/icons';
+  import { copy16 } from '@odere-pro/ui-components-kit-icons';
   import Badge from '../../../components/Badge/Badge.svelte';
   import Button from '../../../components/Button/Button.svelte';
   import Card from '../../../components/Card/Card.svelte';

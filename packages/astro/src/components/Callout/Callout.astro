@@ -1,5 +1,5 @@
 ---
-import '@odere-pro/css/components/callout.css';
+import '@odere-pro/ui-components-kit-css/components/callout.css';
 import {
   callout,
   givenProps,
@@ -7,8 +7,14 @@ import {
   partId,
   rootAttributes,
   type CalloutProps,
-} from '@odere-pro/core';
-import { checkmark16, errorCircle16, info16, questionCircle16, warning16 } from '@odere-pro/icons';
+} from '@odere-pro/ui-components-kit-core';
+import {
+  checkmark16,
+  errorCircle16,
+  info16,
+  questionCircle16,
+  warning16,
+} from '@odere-pro/ui-components-kit-icons';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = CalloutProps & Omit<HTMLAttributes<'div'>, keyof CalloutProps>;

@@ -1,6 +1,10 @@
 <script lang="ts">
-  import '@odere-pro/css/components/stat-tiles.css';
-  import { statTiles, statTilesProblems, type StatTilesProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/stat-tiles.css';
+  import {
+    statTiles,
+    statTilesProblems,
+    type StatTilesProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

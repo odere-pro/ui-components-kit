@@ -8,7 +8,7 @@
     select,
     slider,
     textArea,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import Autocomplete from '../components/Autocomplete/Autocomplete.svelte';
   import Button from '../components/Button/Button.svelte';
   import Checkbox from '../components/Checkbox/Checkbox.svelte';

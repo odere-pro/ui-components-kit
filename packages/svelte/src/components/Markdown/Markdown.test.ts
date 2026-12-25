@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { markdown } from '@odere-pro/core';
-import { parseMarkdown } from '@odere-pro/markdown';
+import { markdown } from '@odere-pro/ui-components-kit-core';
+import { parseMarkdown } from '@odere-pro/ui-components-kit-markdown';
 import Markdown from './Markdown.svelte';
 import MarkdownOwn from '../../test/MarkdownOwn.svelte';
 import * as stories from './Markdown.stories.ts';

@@ -12,7 +12,7 @@ import type {
   summary,
   taskCardEvents,
   toastEvents,
-} from '@odere-pro/core';
+} from '@odere-pro/ui-components-kit-core';
 
 type Events<Names extends readonly string[], Details = unknown> = {
   [Name in Names[number]]: Name extends keyof Details ? Details[Name] : null;

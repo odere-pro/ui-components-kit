@@ -1,11 +1,11 @@
 <script lang="ts">
-  import '@odere-pro/css/theme.css';
-  import Badge from '@odere-pro/svelte/Badge.svelte';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import DataTable from '@odere-pro/svelte/DataTable.svelte';
-  import FilterBar from '@odere-pro/svelte/FilterBar.svelte';
-  import Section from '@odere-pro/svelte/Section.svelte';
-  import Table from '@odere-pro/svelte/Table.svelte';
+  import '@odere-pro/ui-components-kit-css/theme.css';
+  import Badge from '@odere-pro/ui-components-kit-svelte/Badge.svelte';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import DataTable from '@odere-pro/ui-components-kit-svelte/DataTable.svelte';
+  import FilterBar from '@odere-pro/ui-components-kit-svelte/FilterBar.svelte';
+  import Section from '@odere-pro/ui-components-kit-svelte/Section.svelte';
+  import Table from '@odere-pro/ui-components-kit-svelte/Table.svelte';
 
   const checks = `check,result,minutes
 links,Pass,2

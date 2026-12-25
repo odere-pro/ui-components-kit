@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { bot16 } from '@odere-pro/icons';
+  import { bot16 } from '@odere-pro/ui-components-kit-icons';
   import AgentAura from '../../components/AgentAura/AgentAura.svelte';
   import AgentState from '../../components/AgentState/AgentState.svelte';
   import Button from '../../components/Button/Button.svelte';

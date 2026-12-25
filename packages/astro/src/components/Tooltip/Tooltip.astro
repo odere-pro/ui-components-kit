@@ -1,6 +1,11 @@
 ---
-import '@odere-pro/css/components/tooltip.css';
-import { partId, rootAttributes, tooltipProblems, type TooltipProps } from '@odere-pro/core';
+import '@odere-pro/ui-components-kit-css/components/tooltip.css';
+import {
+  partId,
+  rootAttributes,
+  tooltipProblems,
+  type TooltipProps,
+} from '@odere-pro/ui-components-kit-core';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = TooltipProps & Omit<HTMLAttributes<'span'>, keyof TooltipProps>;
@@ -22,7 +27,7 @@ const root = rootAttributes(
 >
 
 <script>
-  import { tooltipHint } from '@odere-pro/core';
+  import { tooltipHint } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => tooltipHint.bindTooltips(document));

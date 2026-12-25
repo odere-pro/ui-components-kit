@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { agentLine } from '@odere-pro/core';
-import { bot16, errorCircle16 } from '@odere-pro/icons';
+import { agentLine } from '@odere-pro/ui-components-kit-core';
+import { bot16, errorCircle16 } from '@odere-pro/ui-components-kit-icons';
 import AgentLine from './AgentLine.svelte';
 import * as stories from './AgentLine.stories.ts';
 

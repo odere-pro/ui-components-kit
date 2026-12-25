@@ -1,7 +1,7 @@
-import { frame, partNav } from '@odere-pro/core';
+import { frame, partNav } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import Frame from './Frame.astro';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import StoryList from '../../test/StoryList.astro';
 import StoryText from '../../test/StoryText.astro';
 import StoryBarList from '../../test/StoryBarList.astro';

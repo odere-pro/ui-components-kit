@@ -13,7 +13,7 @@ export const columnWidth = pixelsOf('width.measure');
 export const sharpWidth = 2 * columnWidth;
 
 export const figureCode = `---
-import Figure from '@odere-pro/astro/Figure.astro';
+import Figure from '@odere-pro/ui-components-kit-astro/Figure.astro';
 ---
 
 <Figure
@@ -23,7 +23,7 @@ import Figure from '@odere-pro/astro/Figure.astro';
 />`;
 
 export const responsiveCode = `---
-import Figure from '@odere-pro/astro/Figure.astro';
+import Figure from '@odere-pro/ui-components-kit-astro/Figure.astro';
 ---
 
 <Figure caption="The hills north of the city, in December.">

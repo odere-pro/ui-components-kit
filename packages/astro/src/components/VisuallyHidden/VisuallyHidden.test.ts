@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { visuallyHidden } from '@odere-pro/core';
+import { visuallyHidden } from '@odere-pro/ui-components-kit-core';
 import VisuallyHidden from './VisuallyHidden.astro';
 import * as stories from './VisuallyHidden.stories.ts';
 

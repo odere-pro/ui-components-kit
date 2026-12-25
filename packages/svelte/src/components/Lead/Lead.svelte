@@ -1,6 +1,6 @@
 <script lang="ts">
-  import '@odere-pro/css/components/lead.css';
-  import { emptyText, lead, type LeadProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/lead.css';
+  import { emptyText, lead, type LeadProps } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

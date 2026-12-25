@@ -1,4 +1,4 @@
-import { toastMessages } from '@odere-pro/core';
+import { toastMessages } from '@odere-pro/ui-components-kit-core';
 
 const SHOWN_FOR = 700;
 

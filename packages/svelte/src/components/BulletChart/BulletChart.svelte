@@ -1,6 +1,11 @@
 <script lang="ts">
-  import '@odere-pro/css/components/bullet-chart.css';
-  import { bulletChart, bulletChartProblems, charts, type BulletChartProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/bullet-chart.css';
+  import {
+    bulletChart,
+    bulletChartProblems,
+    charts,
+    type BulletChartProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

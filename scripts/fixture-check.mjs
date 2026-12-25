@@ -14,7 +14,7 @@ import { basename, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const EXAMPLES = 'packages/astro/examples';
-const SCOPE = '@odere-pro/';
+const SCOPE = '@odere-pro/ui-components-kit-';
 const SOURCE = /\.(?:astro|svelte|[cm]?[jt]sx?)$/;
 const CHANGE =
   /^(?:packages|fixtures)\/|^scripts\/fixture-check\.mjs$|^pnpm-(?:lock|workspace)\.yaml$/;

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import CopyButton from '@odere-pro/svelte/CopyButton.svelte';
+  import CopyButton from '@odere-pro/ui-components-kit-svelte/CopyButton.svelte';
 </script>
 
 <CopyButton
@@ -9,5 +9,5 @@
   errorLabel="Error"
   description="the install command"
 >
-  <pre><code>pnpm add @odere-pro/svelte</code></pre>
+  <pre><code>pnpm add @odere-pro/ui-components-kit-svelte</code></pre>
 </CopyButton>

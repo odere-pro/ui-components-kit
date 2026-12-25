@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { progressBar } from '@odere-pro/core';
+import { progressBar } from '@odere-pro/ui-components-kit-core';
 import ProgressBar from './ProgressBar.svelte';
 import * as stories from './ProgressBar.stories.ts';
 

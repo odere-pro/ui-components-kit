@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Markdown from '@odere-pro/svelte/Markdown.svelte';
+  import Markdown from '@odere-pro/ui-components-kit-svelte/Markdown.svelte';
 
   const guide = `# Count the orders
 

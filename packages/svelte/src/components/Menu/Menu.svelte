@@ -1,7 +1,13 @@
 <script lang="ts">
-  import '@odere-pro/css/components/button.css';
-  import '@odere-pro/css/components/menu.css';
-  import { menu, menuList, menuProblems, partId, type MenuProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/button.css';
+  import '@odere-pro/ui-components-kit-css/components/menu.css';
+  import {
+    menu,
+    menuList,
+    menuProblems,
+    partId,
+    type MenuProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';

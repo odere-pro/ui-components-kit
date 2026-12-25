@@ -1,5 +1,5 @@
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { stopComponentScripts } from '../../../test/component-scripts.ts';
 import { holdLiveScreens } from '../../../test/live-screens.ts';
 import { bindKit } from '../../kit/bind.ts';

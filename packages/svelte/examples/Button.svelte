@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { add16 } from '@odere-pro/icons';
-  import Button from '@odere-pro/svelte/Button.svelte';
+  import { add16 } from '@odere-pro/ui-components-kit-icons';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
 </script>
 
 <Button label="Save the report" seal onclick={() => console.log('Save the report here')} />

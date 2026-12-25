@@ -1,7 +1,7 @@
 <script lang="ts">
-  import DocLayout from '@odere-pro/svelte/DocLayout.svelte';
-  import Part from '@odere-pro/svelte/Part.svelte';
-  import PartNav from '@odere-pro/svelte/PartNav.svelte';
+  import DocLayout from '@odere-pro/ui-components-kit-svelte/DocLayout.svelte';
+  import Part from '@odere-pro/ui-components-kit-svelte/Part.svelte';
+  import PartNav from '@odere-pro/ui-components-kit-svelte/PartNav.svelte';
 
   const parts = [
     { id: 'start', number: '1', label: 'Start', text: 'Install the tool.' },

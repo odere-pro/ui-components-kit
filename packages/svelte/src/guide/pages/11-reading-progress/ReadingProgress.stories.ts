@@ -1,6 +1,6 @@
-import { scrollspy } from '@odere-pro/core';
+import { scrollspy } from '@odere-pro/ui-components-kit-core';
 import { expect, waitFor, within } from 'storybook/test';
-import { scrollTo } from '@odere-pro/test-kit/nav-page.ts';
+import { scrollTo } from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
 import { stopComponentScripts } from '../../../test/component-scripts.ts';
 import ReadingProgressPage from './ReadingProgressPage.svelte';
 import { bindProgressPage } from './progress.ts';

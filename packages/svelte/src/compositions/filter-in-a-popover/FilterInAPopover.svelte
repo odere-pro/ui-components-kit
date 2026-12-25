@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { filter16 } from '@odere-pro/icons';
+  import { filter16 } from '@odere-pro/ui-components-kit-icons';
   import Badge from '../../components/Badge/Badge.svelte';
   import Button from '../../components/Button/Button.svelte';
   import CheckboxGroup from '../../components/CheckboxGroup/CheckboxGroup.svelte';

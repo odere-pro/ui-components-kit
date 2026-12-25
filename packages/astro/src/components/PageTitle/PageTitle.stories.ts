@@ -1,9 +1,9 @@
-import { pageTitle } from '@odere-pro/core';
+import { pageTitle } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import PageTitle from './PageTitle.astro';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { printOn } from '@odere-pro/test-kit/colour.ts';
-import { gapBetween, reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { printOn } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
+import { gapBetween, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 
 type Play = { canvasElement: HTMLElement };
 

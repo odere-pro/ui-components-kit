@@ -13,7 +13,7 @@ Bottom line: put each test in the cheapest layer that can see the fault. Then pu
 The Astro and the Svelte library share no code, so each has its own stories, tests and images ([record 0028](../adr/0028-separate-libraries-equal-output.md)). In this guide, `<library>` is `astro` or `svelte`.
 
 - A new or changed story goes in both libraries, with the same path, names and checks.
-- `pnpm --filter @odere-pro/parity run test` compares the stories and their HTML. It fails until both libraries have the change.
+- `pnpm --filter @odere-pro/ui-components-kit-parity run test` compares the stories and their HTML. It fails until both libraries have the change.
 - `make test visual-parity` compares the baseline images of the 2 libraries.
 - `LIBRARY=<library>` runs a command for 1 library only, for example `make test measure LIBRARY=svelte`.
 
@@ -81,9 +81,9 @@ The layers go from the cheapest to the most expensive. [Record 0020](../adr/0020
 
 | Layer | Command |
 |---|---|
-| core, tokens, css | `pnpm --filter @odere-pro/<package> exec vitest run <part of the file name>` |
-| render | `pnpm --filter @odere-pro/<library> exec vitest run --project unit <Name>` |
-| story | `A11Y_MODE=light pnpm --filter @odere-pro/<library> exec vitest run --project stories-light components/<Name>/` |
+| core, tokens, css | `pnpm --filter @odere-pro/ui-components-kit-<package> exec vitest run <part of the file name>` |
+| render | `pnpm --filter @odere-pro/ui-components-kit-<library> exec vitest run --project unit <Name>` |
+| story | `A11Y_MODE=light pnpm --filter @odere-pro/ui-components-kit-<library> exec vitest run --project stories-light components/<Name>/` |
 | measure | `make test measure LIBRARY=<library>` |
 | page | `make pkg fixture LIBRARY=<library>`, and `make pkg fixture-webkit LIBRARY=<library>` for the engine of Safari |
 | image | `make test visual LIBRARY=<library>`. It needs Docker |

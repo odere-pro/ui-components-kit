@@ -21,10 +21,10 @@ describe.each(Object.entries(samples))('the code sample %s', (_, block) => {
 
   it('imports the theme and only components of the library', () => {
     const [theme, ...used] = importsOf(code);
-    expect(theme?.[2]).toBe('@odere-pro/css/theme.css');
+    expect(theme?.[2]).toBe('@odere-pro/ui-components-kit-css/theme.css');
     expect(used.length).toBeGreaterThan(0);
     for (const [, name = '', path] of used) {
-      expect(path).toBe(`@odere-pro/svelte/${name}.svelte`);
+      expect(path).toBe(`@odere-pro/ui-components-kit-svelte/${name}.svelte`);
       expect(existsSync(`${components}/${name}/${name}.svelte`), name).toBe(true);
       expect(code).toContain(`<${name}`);
     }

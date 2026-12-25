@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { statTiles } from '@odere-pro/core';
+import { statTiles } from '@odere-pro/ui-components-kit-core';
 import StatTiles from './StatTiles.svelte';
 import * as stories from './StatTiles.stories.ts';
 

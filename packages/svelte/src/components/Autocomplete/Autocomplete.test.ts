@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { autocomplete } from '@odere-pro/core';
+import { autocomplete } from '@odere-pro/ui-components-kit-core';
 import Autocomplete from './Autocomplete.svelte';
 import * as stories from './Autocomplete.stories.ts';
 import { expectStories, idOf } from '../../test/render.ts';

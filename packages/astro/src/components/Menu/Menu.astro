@@ -1,6 +1,6 @@
 ---
-import '@odere-pro/css/components/button.css';
-import '@odere-pro/css/components/menu.css';
+import '@odere-pro/ui-components-kit-css/components/button.css';
+import '@odere-pro/ui-components-kit-css/components/menu.css';
 import {
   menu,
   givenProps,
@@ -8,7 +8,7 @@ import {
   partId,
   rootAttributes,
   type MenuProps,
-} from '@odere-pro/core';
+} from '@odere-pro/ui-components-kit-core';
 import type { HTMLAttributes } from 'astro/types';
 import Button from '../Button/Button.astro';
 import { iconNamed, missingIcons } from '../../icon-named.ts';
@@ -67,7 +67,7 @@ const root = rootAttributes(
 </div>
 
 <script>
-  import { menuList } from '@odere-pro/core';
+  import { menuList } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => menuList.bindMenus(document));

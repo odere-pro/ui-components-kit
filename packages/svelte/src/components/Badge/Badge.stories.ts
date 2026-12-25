@@ -1,7 +1,7 @@
-import { badge } from '@odere-pro/core';
+import { badge } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import Badge from './Badge.svelte';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 
 type Play = { canvasElement: HTMLElement };
 

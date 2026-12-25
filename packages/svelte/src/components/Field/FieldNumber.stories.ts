@@ -1,4 +1,4 @@
-import { field } from '@odere-pro/core';
+import { field } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import Field from './Field.svelte';
 import { controlOf, disabledLook, invalidLook, look, type Play } from '../../test/form-control.ts';

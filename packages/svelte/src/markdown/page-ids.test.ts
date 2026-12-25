@@ -1,4 +1,4 @@
-import { markdown } from '@odere-pro/core';
+import { markdown } from '@odere-pro/ui-components-kit-core';
 import { describe, expect, it } from 'vitest';
 import Markdown from '../components/Markdown/Markdown.svelte';
 import { renderHtml, renderOnOnePage } from '../test/render-html.ts';

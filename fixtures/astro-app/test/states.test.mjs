@@ -1,6 +1,6 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { agentParts, components, layouts } from '@odere-pro/core';
+import { agentParts, components, layouts } from '@odere-pro/ui-components-kit-core';
 import { openBrowser, openPage, pagesAtOnce } from './site.mjs';
 import { addStateTools, eachControl, ringOf, tabThrough } from './states.mjs';
 

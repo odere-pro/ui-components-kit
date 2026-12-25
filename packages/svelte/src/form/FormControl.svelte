@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { FormControlParts } from '@odere-pro/core';
+  import type { FormControlParts } from '@odere-pro/ui-components-kit-core';
   import type { Snippet } from 'svelte';
   import type { Attachment } from 'svelte/attachments';
   import FormMessage from './FormMessage.svelte';

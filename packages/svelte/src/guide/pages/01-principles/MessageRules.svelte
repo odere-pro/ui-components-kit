@@ -1,6 +1,6 @@
 <script lang="ts">
   import './principles.css';
-  import type { AgentStateName } from '@odere-pro/core';
+  import type { AgentStateName } from '@odere-pro/ui-components-kit-core';
   import AgentState from '../../../components/AgentState/AgentState.svelte';
   import ErrorNote from '../../../components/ErrorNote/ErrorNote.svelte';
   import KitRule from '../../kit/KitRule.svelte';

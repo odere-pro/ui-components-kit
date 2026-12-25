@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { checkbox } from '@odere-pro/core';
-import { checkmark16 } from '@odere-pro/icons';
+import { checkbox } from '@odere-pro/ui-components-kit-core';
+import { checkmark16 } from '@odere-pro/ui-components-kit-icons';
 import Checkbox from './Checkbox.astro';
 import * as stories from './Checkbox.stories.ts';
 

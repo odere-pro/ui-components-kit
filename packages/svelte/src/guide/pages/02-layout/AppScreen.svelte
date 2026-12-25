@@ -1,6 +1,6 @@
 <script lang="ts">
   import './screens.css';
-  import { add16, arrowDownload16 } from '@odere-pro/icons';
+  import { add16, arrowDownload16 } from '@odere-pro/ui-components-kit-icons';
   import AppNav from '../../../components/AppNav/AppNav.svelte';
   import Button from '../../../components/Button/Button.svelte';
   import DataTable from '../../../components/DataTable/DataTable.svelte';

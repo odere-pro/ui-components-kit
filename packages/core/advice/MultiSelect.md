@@ -20,7 +20,7 @@ timestamp: 2026-12-23T15:10:00Z
 
 - `noneLabel` and `countLabel`. The library holds no text. `{count}` in `countLabel` is the number of choices.
 - A server that reads each value with the same name, such as `form.getAll('store')`.
-- To show an error with no new page, set `invalidLabel` and call `formMessages.setMessage(control, text)` of `@odere-pro/core`. A call with no text takes the message away.
+- To show an error with no new page, set `invalidLabel` and call `formMessages.setMessage(control, text)` of `@odere-pro/ui-components-kit-core`. A call with no text takes the message away.
 
 ## Accessibility
 

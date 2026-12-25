@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ToolCallCard from '@odere-pro/svelte/ToolCallCard.svelte';
+  import ToolCallCard from '@odere-pro/ui-components-kit-svelte/ToolCallCard.svelte';
 </script>
 
 <ToolCallCard

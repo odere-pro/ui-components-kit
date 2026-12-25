@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Kicker from '@odere-pro/svelte/Kicker.svelte';
+  import Kicker from '@odere-pro/ui-components-kit-svelte/Kicker.svelte';
 </script>
 
 <header>

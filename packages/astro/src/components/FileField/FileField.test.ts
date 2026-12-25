@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { fileField } from '@odere-pro/core';
+import { fileField } from '@odere-pro/ui-components-kit-core';
 import FileField from './FileField.astro';
 import * as stories from './FileField.stories.ts';
 import { expectStories, idOf } from '../../test/render.ts';

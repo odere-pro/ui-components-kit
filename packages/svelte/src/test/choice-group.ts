@@ -1,6 +1,6 @@
 import { expect } from 'storybook/test';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { gapBetween } from '@odere-pro/test-kit/layout.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { gapBetween } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 
 const part = (root: Element, name: string) =>
   root.querySelector<HTMLElement>(`:scope > [data-part="${name}"]`);

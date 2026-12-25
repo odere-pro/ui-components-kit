@@ -1,6 +1,6 @@
 <script lang="ts">
   import './rule.css';
-  import { checkmark16, errorCircle16 } from '@odere-pro/icons';
+  import { checkmark16, errorCircle16 } from '@odere-pro/ui-components-kit-icons';
   import type { Snippet } from 'svelte';
 
   type Props = {

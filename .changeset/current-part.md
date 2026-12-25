@@ -1,7 +1,7 @@
 ---
-'@odere-pro/astro': patch
-'@odere-pro/core': minor
-'@odere-pro/css': minor
+'@odere-pro/ui-components-kit-astro': patch
+'@odere-pro/ui-components-kit-core': minor
+'@odere-pro/ui-components-kit-css': minor
 ---
 
 The navigation shows the current part more clearly.

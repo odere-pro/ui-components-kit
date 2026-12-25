@@ -1,7 +1,7 @@
 <script lang="ts">
-  import DocLayout from '@odere-pro/svelte/DocLayout.svelte';
-  import Part from '@odere-pro/svelte/Part.svelte';
-  import Section from '@odere-pro/svelte/Section.svelte';
+  import DocLayout from '@odere-pro/ui-components-kit-svelte/DocLayout.svelte';
+  import Part from '@odere-pro/ui-components-kit-svelte/Part.svelte';
+  import Section from '@odere-pro/ui-components-kit-svelte/Section.svelte';
 </script>
 
 <DocLayout title="The report guide" leftLabel="Guide">

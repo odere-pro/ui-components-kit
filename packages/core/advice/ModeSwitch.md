@@ -17,7 +17,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Needs
 
-- An inline script in the `head` with the text `mode.prePaint` of `@odere-pro/core`. It sets the saved mode before the page shows.
+- An inline script in the `head` with the text `mode.prePaint` of `@odere-pro/ui-components-kit-core`. It sets the saved mode before the page shows.
 
 ## Accessibility
 

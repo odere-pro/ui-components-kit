@@ -1,6 +1,6 @@
-import { popoverPanel } from '@odere-pro/core';
+import { popoverPanel } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, within } from 'storybook/test';
-import { settled } from '@odere-pro/test-kit/wait.ts';
+import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { keepPage, startExample, type Play } from '../shared/story.ts';
 import FilterInAPopover from './FilterInAPopover.svelte';
 import { bindFilterInAPopover } from './filter-in-a-popover.ts';

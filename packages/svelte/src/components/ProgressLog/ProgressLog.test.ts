@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { agentStates, progressLog } from '@odere-pro/core';
-import { bot16, checkmark16, errorCircle16, questionCircle16 } from '@odere-pro/icons';
+import { agentStates, progressLog } from '@odere-pro/ui-components-kit-core';
+import {
+  bot16,
+  checkmark16,
+  errorCircle16,
+  questionCircle16,
+} from '@odere-pro/ui-components-kit-icons';
 import ProgressLog from './ProgressLog.svelte';
 import * as stories from './ProgressLog.stories.ts';
 

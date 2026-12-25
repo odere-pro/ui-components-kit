@@ -1,5 +1,5 @@
 <script lang="ts">
-  import AgentState from '@odere-pro/svelte/AgentState.svelte';
+  import AgentState from '@odere-pro/ui-components-kit-svelte/AgentState.svelte';
 </script>
 
 <ul>

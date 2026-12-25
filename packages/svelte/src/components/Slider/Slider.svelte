@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '@odere-pro/css/components/slider.css';
+  import '@odere-pro/ui-components-kit-css/components/slider.css';
   import {
     formControlParts,
     slider,
@@ -8,7 +8,7 @@
     sliderText,
     sliderValue,
     type SliderProps,
-  } from '@odere-pro/core';
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

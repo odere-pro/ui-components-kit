@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { list } from '@odere-pro/core';
+  import { list } from '@odere-pro/ui-components-kit-core';
   import Link from '../components/Link/Link.svelte';
   import List from '../components/List/List.svelte';
 </script>

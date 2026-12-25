@@ -1,6 +1,6 @@
-import { previewDecisions } from '@odere-pro/core';
+import { previewDecisions } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { stopComponentScripts } from '../../../test/component-scripts.ts';
 import { bindApps, SHOW } from './app-view.ts';
 import ScreenStory from './ScreenStory.svelte';

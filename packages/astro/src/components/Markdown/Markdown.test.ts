@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { markdown } from '@odere-pro/core';
-import { parseMarkdown } from '@odere-pro/markdown';
+import { markdown } from '@odere-pro/ui-components-kit-core';
+import { parseMarkdown } from '@odere-pro/ui-components-kit-markdown';
 import Markdown from './Markdown.astro';
 import MarkdownOwn from '../../test/MarkdownOwn.astro';
 import * as stories from './Markdown.stories.ts';

@@ -1,4 +1,4 @@
-import { scrollspy } from '@odere-pro/core';
+import { scrollspy } from '@odere-pro/ui-components-kit-core';
 
 type Stop = () => void;
 

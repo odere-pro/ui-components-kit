@@ -1,1 +1,1 @@
-export { rootAttributes } from '@odere-pro/core';
+export { rootAttributes } from '@odere-pro/ui-components-kit-core';

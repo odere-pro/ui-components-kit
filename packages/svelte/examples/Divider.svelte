@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Divider from '@odere-pro/svelte/Divider.svelte';
+  import Divider from '@odere-pro/ui-components-kit-svelte/Divider.svelte';
 </script>
 
 <div class="topics">

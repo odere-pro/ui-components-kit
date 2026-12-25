@@ -1,9 +1,9 @@
-import { dialogOpening, dialog } from '@odere-pro/core';
+import { dialogOpening, dialog } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import Dialog from './Dialog.astro';
-import { firstOf, tokenOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { mediaRuleOf } from '@odere-pro/test-kit/motion.ts';
-import { settled } from '@odere-pro/test-kit/wait.ts';
+import { firstOf, tokenOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { mediaRuleOf } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
+import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { stopComponentScripts } from '../../test/component-scripts.ts';
 
 type Play = { canvasElement: HTMLElement };

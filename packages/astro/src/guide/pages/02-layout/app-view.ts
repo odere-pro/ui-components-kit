@@ -1,4 +1,4 @@
-import { compose } from '@odere-pro/core';
+import { compose } from '@odere-pro/ui-components-kit-core';
 import type { View } from './app-data.ts';
 
 export const SHOW = 'guide:show';

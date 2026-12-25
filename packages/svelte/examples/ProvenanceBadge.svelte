@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ProvenanceBadge from '@odere-pro/svelte/ProvenanceBadge.svelte';
+  import ProvenanceBadge from '@odere-pro/ui-components-kit-svelte/ProvenanceBadge.svelte';
 </script>
 
 <div>

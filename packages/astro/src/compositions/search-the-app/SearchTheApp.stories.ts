@@ -1,6 +1,6 @@
-import { searchWindow, toastMessages } from '@odere-pro/core';
+import { searchWindow, toastMessages } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { settled } from '@odere-pro/test-kit/wait.ts';
+import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { keepPage, startExample, type Play } from '../shared/story.ts';
 import SearchTheApp from './SearchTheApp.astro';
 import { bindSearchTheApp } from './search-the-app.ts';

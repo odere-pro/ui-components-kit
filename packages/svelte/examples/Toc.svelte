@@ -1,8 +1,8 @@
 <script lang="ts">
-  import DocLayout from '@odere-pro/svelte/DocLayout.svelte';
-  import Part from '@odere-pro/svelte/Part.svelte';
-  import Section from '@odere-pro/svelte/Section.svelte';
-  import Toc from '@odere-pro/svelte/Toc.svelte';
+  import DocLayout from '@odere-pro/ui-components-kit-svelte/DocLayout.svelte';
+  import Part from '@odere-pro/ui-components-kit-svelte/Part.svelte';
+  import Section from '@odere-pro/ui-components-kit-svelte/Section.svelte';
+  import Toc from '@odere-pro/ui-components-kit-svelte/Toc.svelte';
 
   const sections = [
     { id: 'install', label: 'Install', text: 'Install the tool.' },

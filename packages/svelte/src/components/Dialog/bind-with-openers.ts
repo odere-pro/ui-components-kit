@@ -1,4 +1,4 @@
-import { dialogOpening } from '@odere-pro/core';
+import { dialogOpening } from '@odere-pro/ui-components-kit-core';
 
 export const bindWithOpeners = (root: HTMLDialogElement): (() => void) => {
   const page = root.ownerDocument;

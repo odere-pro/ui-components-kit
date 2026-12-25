@@ -5,7 +5,7 @@ import {
   multiSelectPanel,
   sliderValue,
   toastMessages,
-} from '@odere-pro/core';
+} from '@odere-pro/ui-components-kit-core';
 import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test';
 import { answerAfter, heldAnswer } from '../../compositions/shared/server.ts';
 import { keepPage, startExample, type Play } from '../../compositions/shared/story.ts';

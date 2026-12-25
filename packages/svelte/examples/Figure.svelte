@@ -1,6 +1,6 @@
 <script lang="ts">
-  import BarChart from '@odere-pro/svelte/BarChart.svelte';
-  import Figure from '@odere-pro/svelte/Figure.svelte';
+  import BarChart from '@odere-pro/ui-components-kit-svelte/BarChart.svelte';
+  import Figure from '@odere-pro/ui-components-kit-svelte/Figure.svelte';
 
   const picture =
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Crect width='160' height='80' fill='gray'/%3E%3C/svg%3E";

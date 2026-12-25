@@ -1,9 +1,9 @@
-import { fileField } from '@odere-pro/core';
+import { fileField } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import FileField from './FileField.svelte';
-import { colourOf } from '@odere-pro/test-kit/colour.ts';
-import { tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import { colourOf } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
+import { tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import {
   controlOf,
   disabledLook,

@@ -1,4 +1,4 @@
-import { copy } from '@odere-pro/core';
+import { copy } from '@odere-pro/ui-components-kit-core';
 import { bindInspect } from './inspect/bind.ts';
 import { bindSwatch } from './swatch.ts';
 import { bindContrastRow, bindContrastStep } from './contrast-rows.ts';

@@ -1,6 +1,10 @@
 ---
-import '@odere-pro/css/components/part-nav.css';
-import { partNavProblems, rootAttributes, type PartNavProps } from '@odere-pro/core';
+import '@odere-pro/ui-components-kit-css/components/part-nav.css';
+import {
+  partNavProblems,
+  rootAttributes,
+  type PartNavProps,
+} from '@odere-pro/ui-components-kit-core';
 import Link from '../Link/Link.astro';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -25,7 +29,7 @@ const root = rootAttributes({ class: 'ui-part-nav', 'aria-label': label }, attri
 </nav>
 
 <script>
-  import { scrollspy } from '@odere-pro/core';
+  import { scrollspy } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => scrollspy.bindPageScrollspy(window));

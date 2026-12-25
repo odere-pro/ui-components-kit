@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { EventHandler } from 'svelte/elements';
-  import Button from '@odere-pro/svelte/Button.svelte';
-  import OptionGroup from '@odere-pro/svelte/OptionGroup.svelte';
+  import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
+  import OptionGroup from '@odere-pro/ui-components-kit-svelte/OptionGroup.svelte';
 
   const rhythms = [
     { value: 'day', label: 'Each day' },

@@ -1,13 +1,13 @@
 ---
-import '@odere-pro/css/components/composer.css';
+import '@odere-pro/ui-components-kit-css/components/composer.css';
 import {
   composer,
   givenProps,
   composerProblems,
   rootAttributes,
   type ComposerProps,
-} from '@odere-pro/core';
-import { arrowUp16, attach16, sparkle16, stop16 } from '@odere-pro/icons';
+} from '@odere-pro/ui-components-kit-core';
+import { arrowUp16, attach16, sparkle16, stop16 } from '@odere-pro/ui-components-kit-icons';
 import Button from '../Button/Button.astro';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -49,7 +49,7 @@ const root = rootAttributes(
 </form>
 
 <script>
-  import { compose } from '@odere-pro/core';
+  import { compose } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => compose.bindComposers(document));

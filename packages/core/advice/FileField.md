@@ -20,7 +20,7 @@ timestamp: 2026-12-23T19:40:00Z
 - A `form` with `method="post"` and `enctype="multipart/form-data"`. Without it, only the name of the file goes to the server.
 - A check of the type and the size on the server. `accept` only helps the user to find the file.
 - A control that sends the form. A Button does not send it, so call `form.requestSubmit()`.
-- To show an error with no new page, set `invalidLabel` and call `formMessages.setMessage(control, text)` of `@odere-pro/core`. A call with no text takes the message away.
+- To show an error with no new page, set `invalidLabel` and call `formMessages.setMessage(control, text)` of `@odere-pro/ui-components-kit-core`. A call with no text takes the message away.
 
 ## Accessibility
 

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import '@odere-pro/css/components/button.css';
-  import '@odere-pro/css/components/visually-hidden.css';
-  import { button, buttonProblems, type ButtonProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/button.css';
+  import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
+  import { button, buttonProblems, type ButtonProps } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLButtonAttributes } from 'svelte/elements';

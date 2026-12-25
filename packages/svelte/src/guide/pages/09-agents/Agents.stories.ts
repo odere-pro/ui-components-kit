@@ -1,4 +1,4 @@
-import { reviewFlow, summary, taskReview } from '@odere-pro/core';
+import { reviewFlow, summary, taskReview } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, within } from 'storybook/test';
 import { stopComponentScripts } from '../../../test/component-scripts.ts';
 import AgentsPage from './AgentsPage.svelte';

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Link from '@odere-pro/svelte/Link.svelte';
-  import List from '@odere-pro/svelte/List.svelte';
+  import Link from '@odere-pro/ui-components-kit-svelte/Link.svelte';
+  import List from '@odere-pro/ui-components-kit-svelte/List.svelte';
 </script>
 
 <List items={[{ text: 'Count the open orders.' }, { text: 'Write the report.' }]} numbered />

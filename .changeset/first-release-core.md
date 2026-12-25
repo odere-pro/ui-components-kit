@@ -1,5 +1,5 @@
 ---
-'@odere-pro/core': minor
+'@odere-pro/ui-components-kit-core': minor
 ---
 
 The first release: the contract of each component and the behaviour code, with no framework.

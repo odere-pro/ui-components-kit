@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Composer from '@odere-pro/svelte/Composer.svelte';
+  import Composer from '@odere-pro/ui-components-kit-svelte/Composer.svelte';
 
   let working: string | undefined = $state();
 </script>

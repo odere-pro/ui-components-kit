@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { arrowUp16 } from '@odere-pro/icons';
+  import { arrowUp16 } from '@odere-pro/ui-components-kit-icons';
   import AgentAura from '../components/AgentAura/AgentAura.svelte';
   import Button from '../components/Button/Button.svelte';
   import Checkbox from '../components/Checkbox/Checkbox.svelte';

@@ -1,4 +1,4 @@
-import { csvTable, type MarkdownTexts } from '@odere-pro/core';
+import { csvTable, type MarkdownTexts } from '@odere-pro/ui-components-kit-core';
 import {
   parseMarkdown,
   type DataTableNode,
@@ -8,7 +8,7 @@ import {
   type MarkdownOptions,
   type MarkdownTree,
   type TableNode,
-} from '@odere-pro/markdown';
+} from '@odere-pro/ui-components-kit-markdown';
 import type { Component, Snippet } from 'svelte';
 
 type NodeOf<Type, Node = MarkdownNode> = Node extends { type: infer Named }

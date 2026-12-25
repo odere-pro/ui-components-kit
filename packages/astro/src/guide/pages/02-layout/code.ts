@@ -1,4 +1,4 @@
-import type { MarkdownProps } from '@odere-pro/core';
+import type { MarkdownProps } from '@odere-pro/ui-components-kit-core';
 
 export const texts: MarkdownProps['texts'] = {
   copy: { label: 'Copy', done: 'Copied', error: 'Select the text', errorLabel: 'Error' },
@@ -16,9 +16,9 @@ export const texts: MarkdownProps['texts'] = {
 export const block = (lines: readonly string[], language = 'astro'): string =>
   [`\`\`\`${language}`, ...lines, '```'].join('\n');
 
-const load = "import '@odere-pro/css/theme.css';";
+const load = "import '@odere-pro/ui-components-kit-css/theme.css';";
 const use = (...names: readonly string[]): string[] =>
-  names.map((name) => `import ${name} from '@odere-pro/astro/${name}.astro';`);
+  names.map((name) => `import ${name} from '@odere-pro/ui-components-kit-astro/${name}.astro';`);
 
 export const appCode = block([
   '---',

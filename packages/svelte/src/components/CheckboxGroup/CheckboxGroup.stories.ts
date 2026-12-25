@@ -1,8 +1,8 @@
-import { checkboxGroup } from '@odere-pro/core';
+import { checkboxGroup } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import CheckboxGroup from './CheckboxGroup.svelte';
-import { firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { reflowsAt } from '@odere-pro/test-kit/layout.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import {
   checkedValues,
   disabledLook,

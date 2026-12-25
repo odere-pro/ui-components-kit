@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
-import { toast } from '@odere-pro/core';
-import { arrowUndo16, dismiss16 } from '@odere-pro/icons';
+import { toast } from '@odere-pro/ui-components-kit-core';
+import { arrowUndo16, dismiss16 } from '@odere-pro/ui-components-kit-icons';
 import Toast from './Toast.svelte';
 import * as stories from './Toast.stories.ts';
 

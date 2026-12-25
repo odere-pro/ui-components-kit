@@ -1,6 +1,12 @@
 ---
-import '@odere-pro/css/components/quote.css';
-import { givenProps, quote, quoteProblems, rootAttributes, type QuoteProps } from '@odere-pro/core';
+import '@odere-pro/ui-components-kit-css/components/quote.css';
+import {
+  givenProps,
+  quote,
+  quoteProblems,
+  rootAttributes,
+  type QuoteProps,
+} from '@odere-pro/ui-components-kit-core';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = QuoteProps & Omit<HTMLAttributes<'blockquote'>, keyof QuoteProps>;

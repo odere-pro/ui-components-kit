@@ -1,6 +1,6 @@
 <script lang="ts">
-  import '@odere-pro/css/components/part.css';
-  import { part, partProblems, type PartProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/part.css';
+  import { part, partProblems, type PartProps } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';

@@ -91,16 +91,16 @@ const blockedOf = (texts) => texts.filter((text) => findCommands(command(text)).
 test('H-6 RL-4 findCommands finds a publish with flags between the words', () => {
   const missed = missedOf([
     'pnpm_-r_publish',
-    'pnpm_--filter_@odere-pro/core_publish',
-    'pnpm_--filter=@odere-pro/core_publish_--access_public',
+    'pnpm_--filter_@odere-pro/ui-components-kit-core_publish',
+    'pnpm_--filter=@odere-pro/ui-components-kit-core_publish_--access_public',
     'pnpm_-C_packages/core_publish',
     'pnpm_recursive_publish',
-    'npm_-w_@odere-pro/core_publish',
+    'npm_-w_@odere-pro/ui-components-kit-core_publish',
     'npm_publ',
     'npx_-y_npm@latest_publish',
     '/usr/local/bin/npm_publish',
     'yarn_publish',
-    'yarn_workspace_@odere-pro/core_publish',
+    'yarn_workspace_@odere-pro/ui-components-kit-core_publish',
     'bun_publish',
     'pnpm_exec_changeset_publish',
     'npx_@changesets/cli@2_publish',
@@ -117,8 +117,8 @@ test('H-6 RL-4 findCommands finds a publish with flags between the words', () =>
 
 test('H-6 RL-4 findCommands finds each form of a tag push', () => {
   const missed = missedOf([
-    'git_push_origin_@odere-pro/core@0.1.0',
-    'git_push_origin_"@odere-pro/core@$VERSION"',
+    'git_push_origin_@odere-pro/ui-components-kit-core@0.1.0',
+    'git_push_origin_"@odere-pro/ui-components-kit-core@$VERSION"',
     'git_push_-u_origin_v1.0.0',
     'git_push_origin_main_v1.0.0',
     'git_push_origin_tag_next',

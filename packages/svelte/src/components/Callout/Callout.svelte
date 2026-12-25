@@ -1,6 +1,11 @@
 <script lang="ts">
-  import '@odere-pro/css/components/callout.css';
-  import { callout, calloutProblems, partId, type CalloutProps } from '@odere-pro/core';
+  import '@odere-pro/ui-components-kit-css/components/callout.css';
+  import {
+    callout,
+    calloutProblems,
+    partId,
+    type CalloutProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import {
     checkmark16,
@@ -8,7 +13,7 @@
     info16,
     questionCircle16,
     warning16,
-  } from '@odere-pro/icons';
+  } from '@odere-pro/ui-components-kit-icons';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';

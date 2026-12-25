@@ -1,6 +1,6 @@
 ---
-import '@odere-pro/css/components/button.css';
-import '@odere-pro/css/components/dialog.css';
+import '@odere-pro/ui-components-kit-css/components/button.css';
+import '@odere-pro/ui-components-kit-css/components/dialog.css';
 import {
   dialog,
   givenProps,
@@ -8,7 +8,7 @@ import {
   partId,
   rootAttributes,
   type DialogProps,
-} from '@odere-pro/core';
+} from '@odere-pro/ui-components-kit-core';
 import type { HTMLAttributes } from 'astro/types';
 import Button from '../Button/Button.astro';
 
@@ -48,7 +48,7 @@ const root = rootAttributes(
 </dialog>
 
 <script>
-  import { dialogOpening } from '@odere-pro/core';
+  import { dialogOpening } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => dialogOpening.bindDialogs(document));

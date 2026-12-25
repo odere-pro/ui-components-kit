@@ -1,7 +1,7 @@
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { firstOf } from '@odere-pro/test-kit/computed.ts';
-import { gapBetween } from '@odere-pro/test-kit/layout.ts';
-import { focusRing } from '@odere-pro/test-kit/nav-page.ts';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { gapBetween } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
+import { focusRing } from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
 import MarkdownTwice from '../../test/MarkdownTwice.astro';
 
 type Play = { canvasElement: HTMLElement };

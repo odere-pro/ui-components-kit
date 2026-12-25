@@ -1,5 +1,5 @@
 <script lang="ts">
-  import LineChart from '@odere-pro/svelte/LineChart.svelte';
+  import LineChart from '@odere-pro/ui-components-kit-svelte/LineChart.svelte';
 
   const latency = [
     { label: '8 December', value: 22 },

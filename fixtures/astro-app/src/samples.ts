@@ -1,4 +1,4 @@
-import { agentParts, components, layouts } from '@odere-pro/core';
+import { agentParts, components, layouts } from '@odere-pro/ui-components-kit-core';
 
 type Values = Record<string, unknown>;
 

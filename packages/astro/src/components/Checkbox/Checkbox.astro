@@ -1,13 +1,13 @@
 ---
-import '@odere-pro/css/components/checkbox.css';
+import '@odere-pro/ui-components-kit-css/components/checkbox.css';
 import {
   checkbox,
   givenProps,
   checkboxProblems,
   rootAttributes,
   type CheckboxProps,
-} from '@odere-pro/core';
-import { checkmark16 } from '@odere-pro/icons';
+} from '@odere-pro/ui-components-kit-core';
+import { checkmark16 } from '@odere-pro/ui-components-kit-icons';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = CheckboxProps & Omit<HTMLAttributes<'label'>, keyof CheckboxProps>;

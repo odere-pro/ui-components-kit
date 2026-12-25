@@ -1,8 +1,8 @@
 ---
-'@odere-pro/tokens': minor
-'@odere-pro/core': minor
-'@odere-pro/css': minor
-'@odere-pro/astro': minor
+'@odere-pro/ui-components-kit-tokens': minor
+'@odere-pro/ui-components-kit-core': minor
+'@odere-pro/ui-components-kit-css': minor
+'@odere-pro/ui-components-kit-astro': minor
 ---
 
 New component: Composer, the field where the user writes to an agent.

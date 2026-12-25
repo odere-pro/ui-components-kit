@@ -1,9 +1,19 @@
-import { diffDecisions, inlineDiff, reviewFlow, reviewPanel } from '@odere-pro/core';
+import {
+  diffDecisions,
+  inlineDiff,
+  reviewFlow,
+  reviewPanel,
+} from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import InlineDiff from '../InlineDiff/InlineDiff.svelte';
 import ReviewPanel from './ReviewPanel.svelte';
-import { channelsOf, contrastOf, firstOf, tokenRgb } from '@odere-pro/test-kit/computed.ts';
-import { nextFrame } from '@odere-pro/test-kit/wait.ts';
+import {
+  channelsOf,
+  contrastOf,
+  firstOf,
+  tokenRgb,
+} from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { nextFrame } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 
 type Play = { canvasElement: HTMLElement };
 

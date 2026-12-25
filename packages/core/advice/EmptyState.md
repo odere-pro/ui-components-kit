@@ -23,7 +23,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Slots
 
-- `icon`: a decorative icon of 20 px above the title. Use a string of `@odere-pro/icons` with `set:html`.
+- `icon`: a decorative icon of 20 px above the title. Use a string of `@odere-pro/ui-components-kit-icons` with `set:html`.
 - `buttonIcon`: an icon of 16 px in the button.
 
 ## Accessibility

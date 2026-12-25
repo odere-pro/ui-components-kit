@@ -20,12 +20,12 @@ timestamp: 2026-12-23T12:30:00Z
 ## Needs
 
 - 1 empty Toast at the end of the page, with only `closeLabel`. All messages use it.
-- A script that calls `toastMessages.showToast(element, { message, actionLabel })` of `@odere-pro/core`.
+- A script that calls `toastMessages.showToast(element, { message, actionLabel })` of `@odere-pro/ui-components-kit-core`.
 - A listener for the event `action` that does the undo. The Toast only closes.
 
 ## Slots
 
-- `buttonIcon`: the icon of the action, such as `arrowUndo16` of `@odere-pro/icons` with `set:html`.
+- `buttonIcon`: the icon of the action, such as `arrowUndo16` of `@odere-pro/ui-components-kit-icons` with `set:html`.
 
 ## Accessibility
 

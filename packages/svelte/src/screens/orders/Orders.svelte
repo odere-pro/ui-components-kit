@@ -7,7 +7,7 @@
     dismiss16,
     filter16,
     moreHorizontal16,
-  } from '@odere-pro/icons';
+  } from '@odere-pro/ui-components-kit-icons';
   import Badge from '../../components/Badge/Badge.svelte';
   import Button from '../../components/Button/Button.svelte';
   import ButtonGroup from '../../components/ButtonGroup/ButtonGroup.svelte';

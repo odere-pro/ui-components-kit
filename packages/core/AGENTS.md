@@ -1,4 +1,4 @@
-# @odere-pro/core
+# @odere-pro/ui-components-kit-core
 
 Bottom line: the framework-free logic of the library. It sits above `css`. The framework packages build on it.
 
@@ -10,9 +10,9 @@ Give small pure functions that the Astro, Svelte and React versions of a compone
 
 | Command | What it does |
 |---|---|
-| `pnpm --filter @odere-pro/core run build` | Builds `dist` with `tsc` |
-| `pnpm --filter @odere-pro/core run typecheck` | Checks the types |
-| `pnpm --filter @odere-pro/core run test` | Runs the tests with Vitest |
+| `pnpm --filter @odere-pro/ui-components-kit-core run build` | Builds `dist` with `tsc` |
+| `pnpm --filter @odere-pro/ui-components-kit-core run typecheck` | Checks the types |
+| `pnpm --filter @odere-pro/ui-components-kit-core run test` | Runs the tests with Vitest |
 | `make test coverage` | Runs the tests with v8 coverage. Each measure must be 90 or more. The scope is in the section Coverage scope |
 
 [docs/guides/test-a-component.md](../../docs/guides/test-a-component.md) tells which layer a test goes to, and how to prove it.
@@ -104,7 +104,7 @@ Each DOM behaviour returns a cleanup function. Most take a root element. `copy.b
 
 ## Use in a framework
 
-Astro, SvelteKit and React import the same names, for example `import { mode, components, layouts, agentParts } from '@odere-pro/core';`.
+Astro, SvelteKit and React import the same names, for example `import { mode, components, layouts, agentParts } from '@odere-pro/ui-components-kit-core';`.
 
 ## Rules
 

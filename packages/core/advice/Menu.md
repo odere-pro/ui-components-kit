@@ -23,7 +23,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Slots
 
-- `icon`: the icon of the button. Use a string of `@odere-pro/icons` with `set:html`.
+- `icon`: the icon of the button. Use a string of `@odere-pro/ui-components-kit-icons` with `set:html`.
 
 ## Accessibility
 
