@@ -14,7 +14,7 @@ A story mounts a part in the browser, from the source. It cannot find a file tha
 
 ## How
 
-1. `scripts/fixture-check.mjs` builds the packages, copies this folder to a temp folder and packs each package that the app needs, also the ones that only a package needs.
+1. `scripts/fixture-check.mjs` builds the packages, copies this folder to a temp folder and packs each package that the app needs, also the ones that only a package needs. It also copies the code of the Code panel into the copy.
 2. It installs the app. `hoist: false` hides each package that nobody declares, and `strictPeerDependencies` fails on a wrong peer.
 3. It loads each entry and checks each named import. Then `svelte-check` runs with `--fail-on-warnings`.
 4. `pnpm run build` builds 2 times: `dist` is the production build, and `dist/dev` has `NODE_ENV=development`. Only the second one holds each hydration warning of Svelte. The small adapter in `vite.config.js` writes each page at build time, so the server render is in the file. It also writes `dist/server.js`, the server of the production build.
@@ -41,6 +41,7 @@ A story mounts a part in the browser, from the source. It cannot find a file tha
 | `src/routes/texts` | 2 Markdown texts with the same headings, with an `await` between them. Only this page has the async mode of Svelte. SvelteKit 3.7 calls the first `afterNavigate` before such a page is mounted, so the page sets `data-visits` |
 | `src/routes/frame/[page]` | 2 high pages in a Frame of the layout. The main area, the target of the skip link, stays on a page change |
 | `src/routes/none` | No component |
+| `src/copied/`, `src/routes/copied/` | Only in the temp copy: the code of the Code panel for each story, and 1 route for each example, composition and screen. `test/copied.test.mjs` opens each one wide and on a phone, in both builds |
 
 | File of `src/lib` | Role |
 |---|---|

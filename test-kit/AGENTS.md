@@ -22,9 +22,10 @@ The 3 libraries must prove the same look and behaviour, so they use the same che
 | `src/motion.ts` | A rule inside a media block, and the play time of the animations of an element |
 | `src/nav-page.ts` | A page of parts and sections for the Toc, the PartNav and the ProgressBar stories, with its scroll steps and link checks |
 | `src/wait.ts` | `nextFrame` waits for 1 animation frame. `settled` waits until the animations of an element end |
+| `src/code/` | The panel "Code" of each Storybook, and the code that it shows. [src/code/AGENTS.md](src/code/AGENTS.md) tells how |
 | `src/<name>.test.ts` | The test of each helper file, with a case that passes and a case that must fail |
 | `src/testing/page.ts` | The page of a test: `clearPage`, `addStyle` and `addHtml`. Only the tests use it |
-| `vitest.config.ts` | Runs the tests in Chromium |
+| `vitest.config.ts` | Runs the tests in Chromium, and each `*.node.test.ts` in Node |
 
 A library adds `"@odere-pro/ui-components-kit-test-kit": "workspace:*"` to its `devDependencies`. A story imports a file by its name, such as `@odere-pro/ui-components-kit-test-kit/colour.ts`.
 

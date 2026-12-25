@@ -1,12 +1,15 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import { copyCode } from '@odere-pro/ui-components-kit-test-kit/code/copied.ts';
+import { installLine } from '@odere-pro/ui-components-kit-test-kit/code/setup.ts';
 import { shownHtml } from '@odere-pro/ui-components-kit-test-kit/code/same-html.ts';
 import { storyHtml } from './story-html.ts';
 
 type Part = Parameters<typeof storyHtml>[1];
 
+const README = readFileSync(new URL('../../README.md', import.meta.url), 'utf8');
 const FOLDER = fileURLToPath(new URL('../../out/copied-code', import.meta.url));
 const EXTRA = /<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<link\b[^>]*>/g;
 
@@ -36,4 +39,8 @@ describe('the code to copy draws the same page as its story', () => {
     const { default: Copy } = (await import(/* @vite-ignore */ file)) as { default: Part };
     expect(await htmlOf(Copy, {})).toBe(await htmlOf(component as Part, args));
   });
+});
+
+it('the install line of the panel is the one of the README', () => {
+  expect(installLine('astro', [])).toBe(/^npm install .+$/m.exec(README)?.[0]);
 });
