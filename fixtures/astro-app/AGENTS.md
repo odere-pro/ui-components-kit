@@ -77,6 +77,7 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 | `test/site.mjs` | The browser, the route to `dist` and the page changes |
 
 - The tests have at most as many busy pages as the machine has cores. `package.json` runs 2 test files at a time, and `pagesAtOnce` of `test/site.mjs` gives each file half of the cores. A test file that opens pages at the same time uses `pagesAtOnce`. With more pages, a page waits for the others and passes the limit of 3000 ms: first in WebKit on a CI machine. Do not make the limit longer and do not retry a test.
+- After the browser refuses a form, a test sends it with the keyboard: `press('Enter')` on the button. WebKit on Linux shows its own message for the refused control. When that message goes, the page sometimes draws no frame for 2 to 4 s. A Playwright `click` waits for 2 frames, so it passes the limit of 3000 ms. A key press waits for no frame. The test of the Slider sends a form with the mouse.
 - A new element in `/media/` makes the browser compute the styles of the whole page again. `test/media.mjs` thus reads each system colour only once. Its `hasMediaProblem` stops at the first row that fails, and it starts with the rows of the same component.
 - `test/states.test.mjs` opens its 4 copies of `/media/` one after the other, before its tests start, because it is the largest page.
 - A story sends simulated events, and they do not turn on `:hover` or `:active`. Only a Playwright pointer does, so a test of these states goes to `test/pointer.test.mjs`.

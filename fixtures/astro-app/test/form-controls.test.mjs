@@ -134,7 +134,7 @@ describe('K-4 the Autocomplete with the real keyboard and mouse', () => {
 describe('K-4 the controls in 1 form', () => {
   test('the browser refuses the form until each control has a value', () =>
     visit(async (page, press) => {
-      const send = () => page.locator('#send').click();
+      const send = () => page.locator('#send').press('Enter');
       const sent = () => page.evaluate(() => window.sent);
       await send();
       assert.equal(await page.evaluate(() => document.activeElement.name), 'day');
