@@ -1,8 +1,0 @@
-@layer reset, tokens, base, components;
-
-@layer components {
-  .ui-multi-select > [data-part='box'] > button[data-part='control'] {
-    block-size: auto;
-    padding-block: var(--ui-space-1);
-  }
-}

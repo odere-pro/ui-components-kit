@@ -1,6 +1,5 @@
 <script lang="ts">
   import '@odere-pro/ui-components-kit-css/components/multi-select.css';
-  import './multi-select.css';
   import {
     formControlParts,
     multiSelect,
