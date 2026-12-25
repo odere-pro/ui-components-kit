@@ -266,18 +266,3 @@ describe('the page with no script', () => {
       assert.equal(await page.locator('#copy input').isChecked(), true);
     }));
 });
-
-const GLIDE = 'theme/base.css scrolls smoothly, and SvelteKit does not ask for an instant scroll';
-
-test('the next page shows from its top at once', { todo: GLIDE }, () =>
-  visit(
-    browser,
-    '/none/',
-    async (page) => {
-      await page.evaluate(() => window.scrollTo({ top: 1000, behavior: 'instant' }));
-      await followLink(page, '/guide/one/');
-      assert.equal(await page.evaluate(() => scrollY), 0);
-    },
-    { reducedMotion: 'no-preference' },
-  ),
-);

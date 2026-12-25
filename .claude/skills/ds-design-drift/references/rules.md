@@ -835,8 +835,8 @@ The set has no 16 px drawing of share and terminal. At 16 px, share uses `share_
 | Menus and popovers | The menu grows from 92% and 6 px lower, with a small overshoot. It closes at once | 450 ms, `cubic-bezier(.34, 1.3, .64, 1)` |
 | Working text | A light band moves once across the words of each new step. No spinner | 2 s, linear |
 | Agent aura | See [agent-parts.md](../../../../docs/design/agent-parts.md) | 2 pulses that stop after 5 s, 450 ms fade |
-| Scroll to a target | The view scrolls smoothly | `scroll-behavior: smooth` |
-| Page change | The new page replaces the old one at once | No transition |
+| Scroll to a target | A link to a part of the same page scrolls the view smoothly | `scroll-behavior: smooth` |
+| Page change | The new page replaces the old one at once, and it starts at its place at once | No transition |
 
 - New content rises `distance.enter`. A menu grows from `scale.menu` and starts `distance.menu` lower.
 

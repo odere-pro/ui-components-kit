@@ -1,6 +1,6 @@
 {
   "name": "@odere-pro/ui-components-kit-css",
-  "version": "0.0.0",
+  "version": "0.3.0",
   "description": "The styles of ui-components-kit: the layer order, the theme, the fonts and one style for each component.",
   "keywords": [
     "css",

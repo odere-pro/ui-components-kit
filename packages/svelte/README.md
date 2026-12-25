@@ -5,8 +5,14 @@ The Svelte components of [ui-components-kit](https://github.com/odere-pro/ui-com
 ## Install
 
 ```bash
-npm install @odere-pro/ui-components-kit-svelte @odere-pro/ui-components-kit-css
+npm install @odere-pro/ui-components-kit-svelte @odere-pro/ui-components-kit-css @odere-pro/ui-components-kit-icons @odere-pro/ui-components-kit-core
 ```
+
+Your app installs each package that its files import:
+
+- `css` holds the theme and the fonts. Each app needs it.
+- `icons` holds the icons, for example for a Button with an icon.
+- `core` holds the behaviour code that your own scripts call, for example to open a Toast.
 
 ## Use
 
@@ -46,7 +52,13 @@ Call `event.preventDefault()` to keep the component as it is, for example until 
 
 ## Markdown
 
-The `Markdown` component draws the text of a Markdown file with the components of the library:
+The `Markdown` component draws the text of a Markdown file with the components of the library. To read the file, install 1 more package:
+
+```bash
+npm install @odere-pro/ui-components-kit-markdown
+```
+
+Then give its result to the component:
 
 ```svelte
 <script>

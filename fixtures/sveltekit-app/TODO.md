@@ -10,6 +10,6 @@ timestamp: 2026-12-24T13:34:00Z
 
 | Item | Why it is open | Who decides |
 |---|---|---|
-| Remove the `todo` mark of the test of the next page | `scroll-behavior: smooth` in `packages/css/styles/theme/base.css` makes each page change of SvelteKit glide to the top from the old place | The owner |
 | Show each example of `packages/svelte/examples` on a page, as the Astro app does | The folder `examples` is not in the package yet | The owner |
+| Remove the `todo` mark of the test of Back with the pointer on the link | In Safari, Back inside the same page glides while the pointer is on a link to a part of the page. Safari gives a clicked link no focus, so the styles use the pointer | The owner |
 | Pin the dependencies of the app | The app has no lock file, because the tarballs change on each build | The owner |

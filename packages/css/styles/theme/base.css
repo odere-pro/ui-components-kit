@@ -38,8 +38,20 @@
     letter-spacing: var(--ui-type-body-letter-spacing);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
     scrollbar-gutter: stable;
+  }
+
+  :root:where(
+    :has(:target:is(:focus, :not([tabindex], main))),
+    :has(:target):has(a[href^='#']:focus)
+  ) {
+    scroll-behavior: smooth;
+  }
+
+  @supports (hanging-punctuation: first) {
+    :root:where(:has(:target):has(a[href^='#']:hover)) {
+      scroll-behavior: smooth;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

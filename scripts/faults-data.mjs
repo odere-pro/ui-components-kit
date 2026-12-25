@@ -68,6 +68,14 @@ export const faults = [
     replace: 'text-decoration-line: none;',
   },
   {
+    id: 'page-glide',
+    layer: 'css',
+    fault: 'The next page of a SvelteKit app glides to its top from the old place',
+    file: 'packages/css/styles/theme/base.css',
+    find: '    scrollbar-gutter: stable;',
+    replace: '    scrollbar-gutter: stable;\n    scroll-behavior: smooth;',
+  },
+  {
     id: 'raw-colour',
     layer: 'render',
     on: 'components/ChangePreview/',

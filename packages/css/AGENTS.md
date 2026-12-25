@@ -35,7 +35,7 @@ Give the layer order, the theme and the component styles. Each style reads only 
 | `styles/layers.css` | The layer statement alone |
 | `styles/theme.css` | The theme: the tokens in the layer `tokens`, then the files of `styles/theme/` |
 | `styles/theme/fonts.css` | `@font-face` of Geist (variable, 100 to 900) and Fragment Mono (400) (T-1) |
-| `styles/theme/base.css` | The reset layer, the page ground, the body type role, greyscale smoothing, the scrollbar (M-4), reduced motion (M-5). The reset makes `hidden` win with `!important`, so a component class never shows a part that waits for its behaviour (JS-1) |
+| `styles/theme/base.css` | The reset layer, the page ground, the body type role, greyscale smoothing, the scrollbar (M-4), reduced motion (M-5), the smooth scroll to a part of the page (M-3). A script that scrolls with no `behavior`, such as the router of SvelteKit, must jump, so the rule needs a target and a link with the focus. Safari gives a clicked link no focus, so there the pointer on the link counts. The reset makes `hidden` win with `!important`, so a component class never shows a part that waits for its behaviour (JS-1) |
 | `styles/theme/type.css` | The type roles of T-2 on `h1` to `h6`, `small` and code |
 | `styles/theme/print.css` | Print: no motion. The print colours come from the print mode of `tokens.css` (C-8) |
 | `styles/components/<name>.css` | One style for each component, for example `button.css` |

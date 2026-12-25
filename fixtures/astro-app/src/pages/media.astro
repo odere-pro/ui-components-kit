@@ -10,7 +10,7 @@ import { fixturesOf, names } from '../samples';
     <title>Each fixture</title>
   </head>
   <body>
-    <p data-probe style="transition: color 1s; animation: probe 1s">Text.</p>
+    <p data-probe id="probe" style="transition: color 1s; animation: probe 1s">Text.</p>
     {names.map((name) => fixturesOf(name).map((values) => <Sample name={name} values={values} />))}
   </body>
 </html>

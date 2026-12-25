@@ -65,3 +65,5 @@ export const followLink = (page, href) =>
   );
 
 export const goBack = (page) => changePage(page, 'history.back()');
+
+export const goForward = (page) => changePage(page, 'history.forward()');

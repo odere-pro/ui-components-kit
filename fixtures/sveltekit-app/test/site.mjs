@@ -70,6 +70,8 @@ export const pressLink = (page) => changePage(page, () => page.locator('[data-ne
 
 export const goBack = (page) => changePage(page, () => page.evaluate(() => history.back()));
 
+export const goForward = (page) => changePage(page, () => page.evaluate(() => history.forward()));
+
 export const frames = (page) =>
   page.evaluate(
     () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
