@@ -36,10 +36,11 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 |---|---|
 | `src/pages/index.astro` | Each entry of each package, for the export check |
 | `src/pages/[visit]/[name].astro` | 2 of the same component, for each component of the package. `plain` has no router. `first` and `second` have the `ClientRouter` and a link to the other page |
-| `src/pages/media.astro` | Each fixture of each component, for the print, forced colours and reduced motion tests |
+| `src/pages/media.astro` | Each fixture of each component, for the print, forced colours and reduced motion tests. The media test opens it at `#probe`, because the page scrolls smoothly only with a target |
 | `src/pages/overlays.astro` | A Menu that opens a Dialog, a Dialog with a field and a Toast, with a page script as an app has it. It writes each event in `window.heard` |
 | `src/pages/popover.astro` | A Popover with a form of 2 fields, whose button closes the panel, a Popover with only text, and a Popover in a Dialog. 2 Tooltips next to each other, and 1 on a Link |
 | `src/pages/form-controls.astro` | A form with a Select, a required MultiSelect and an Autocomplete with `optionsOnly`, a MultiSelect in a Popover and an Autocomplete in a Dialog. A narrow MultiSelect has a choice of 2 lines. A second form has a Slider. It writes each sent form in `window.sent` |
+| `src/pages/frame/[page].astro` | 2 high pages with a Frame and the `ClientRouter`, for the scroll of a page change |
 | `src/pages/aura.astro` | A working AgentAura around a Button, a seal Button, a Field, a Field with a date, a Tooltip and a Link, and a working Composer |
 | `src/pages/example/[name].astro` | 1 page for each example of `packages/astro/examples/`. The check copies the examples to `src/examples/` of the temp copy |
 | `src/pages/pattern-example/` | Only in the temp copy: the pages of `packages/astro/examples/patterns/`, as an app would have them |
@@ -58,6 +59,7 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 |---|---|
 | `test/scripts.test.mjs` | Each component shows from the packed package with no page error. Each component script works on 2 of the same component, with no router, after a page change and after Back. The ModeSwitch restores the saved mode |
 | `test/scripts.mjs` | One check for each component with a script. A check uses the component as a user does and reads the result |
+| `test/scroll.test.mjs` | A page change with the `ClientRouter`, Back and forward start at their place at once. A link to a part of the page glides, and jumps with reduced motion |
 | `test/patterns.test.mjs` | The components work together on a real page: the current Part and Section at 1440 px and 390 px, the top bar over the text on a phone, the mode switch, and the review of 1 task from its card to the commit |
 | `test/examples.test.mjs` | Each example and each pattern page shows with no page error, no double id, no missing target and no sideways scroll, at 1440 and 390 px. The filter of the app screen, the filter of a Table with a button in each row, the send and stop of the agent chat, and the review of the agent task view work |
 | `test/app-screen.test.mjs` | The page title over the mesh, on the drawn pixels: C-5 behind the title and the lead, the grain, and the focus ring of the main slot, in the 4 themes at 1440, 900 and 390 px |

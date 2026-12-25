@@ -1,0 +1,32 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@odere-pro/ui-components-kit-css/theme.css';
+import Frame from '@odere-pro/ui-components-kit-astro/Frame.astro';
+import Section from '@odere-pro/ui-components-kit-astro/Section.astro';
+
+export const getStaticPaths = () => ['one', 'two'].map((page) => ({ params: { page } }));
+
+const { page } = Astro.params;
+const other = page === 'one' ? 'two' : 'one';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Page {page}</title>
+    <ClientRouter />
+  </head>
+  <body>
+    <Frame leftLabel="Pages" skipLabel="Skip to the text">
+      <Fragment slot="left">
+        <a data-next href={`/frame/${other}/`}>Next page</a>
+        <a data-part-link href="#last">Last section</a>
+      </Fragment>
+      <h1>Page {page}</h1>
+      <div style="block-size: 300vh"></div>
+      <Section id="last" title="Last section" level={2}>
+        <div style="block-size: 150vh"></div>
+      </Section>
+    </Frame>
+  </body>
+</html>

@@ -184,6 +184,15 @@ test('K-3 a Badge with 1 line is 21 px high: a line of 19 px and the 2 borders',
   );
 });
 
+test('M-3 only a page with a target scrolls smoothly, so a page change starts at once', () => {
+  const base = text(join(styles, 'theme', 'base.css'));
+  const rules = [...base.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, , body]) =>
+    body?.includes('scroll-behavior: smooth'),
+  );
+  assert.equal(rules.length, 2);
+  for (const [, selector] of rules) assert.match(selector ?? '', /:root:where\(\s*:has\(:target/);
+});
+
 test('M-4 the thumb is the line colour at rest and the subtle colour while the pointer is on the scroll area', () => {
   const rule = readFileSync(join(root, '..', '..', 'docs/design/component-rules.md'), 'utf8');
   assert.match(
@@ -201,5 +210,5 @@ test('M-4 the thumb is the line colour at rest and the subtle colour while the p
   );
   assert.equal(base.match(/scrollbar-color:/g)?.length, 2);
   assert.equal(base.match(/scrollbar-width:/g)?.length, 1);
-  assert.equal(base.match(/:hover/g)?.length, 1);
+  assert.equal(base.match(/\*:hover/g)?.length, 1);
 });

@@ -22,7 +22,7 @@ before(async () => {
 after(() => browser.close());
 
 const pageWith = async (setting) => {
-  const page = await openPage(browser, '/media/', setting);
+  const page = await openPage(browser, '/media/#probe', setting);
   await addMediaTools(page);
   if (!setting?.forcedColors) await openLayers(page);
   return page;

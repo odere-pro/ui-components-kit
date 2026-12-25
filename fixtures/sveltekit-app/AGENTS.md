@@ -39,6 +39,7 @@ A story mounts a part in the browser, from the source. It cannot find a file tha
 | `src/routes/form` | A form with 6 controls and a reset |
 | `src/routes/attach` | Each component with an attachment of the app |
 | `src/routes/texts` | 2 Markdown texts with the same headings, with an `await` between them. Only this page has the async mode of Svelte. SvelteKit 3.7 calls the first `afterNavigate` before such a page is mounted, so the page sets `data-visits` |
+| `src/routes/frame/[page]` | 2 high pages in a Frame of the layout. The main area, the target of the skip link, stays on a page change |
 | `src/routes/none` | No component |
 
 | File of `src/lib` | Role |
@@ -54,13 +55,14 @@ A story mounts a part in the browser, from the source. It cannot find a file tha
 | `test/parts.test.mjs` | The package imports only what it declares. Each component hydrates in both builds with the ids of the server, and the console stays empty. Each behaviour works after hydration, on the next page and after Back. It leaves no listener, observer or interval |
 | `test/change.test.mjs` | A component with changed props looks as a new one with these props, for each fixture. An attachment of the app runs |
 | `test/pages.test.mjs` | The guide, the overlays, the form with its reset, the ModeSwitch, and the pages with no script |
+| `test/scroll.test.mjs` | A page change, Back and forward start at their place at once, also after a skip link. A link to a part of the page glides, and jumps with reduced motion |
 | `test/requests.test.mjs` | 3 requests at the same time give the 2 Markdown texts the same ids as 1 request. Each request waits in the page until all 3 are there, so the renders overlap |
 | `test/checks.mjs` | 1 check for each component with a behaviour. It uses the component as a user does |
 | `test/watch.mjs` | Runs in the page before its scripts. It counts the listeners on the window, the document, `html`, `body` and media queries, the observers and the intervals |
 | `test/site.mjs` | The browser, the route to the build, the page changes and the check of the console |
 
 - `+layout.svelte` counts the page changes in `data-visits`. A test waits for that count, not for a time.
-- The tests use reduced motion, because a smooth scroll to the top still runs when the next page is ready. `TODO.md` tells more.
+- The tests use reduced motion, so that a jump to a part of the page needs no wait. Only `test/scroll.test.mjs` tests the smooth scroll.
 - `giveFocus` of core listens for the next key and then stops. The test of the listeners thus presses 1 key first.
 - The change test ignores 2 warnings of the development build. Chromium warns when a Field gets a new `type` before its new value. SvelteKit warns about `history.replaceState` of the scrollspy, because the built file no longer shows that the call is in a dependency.
 - The change test does not compare the text of a hidden element or of a status, because a behaviour writes it.
