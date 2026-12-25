@@ -3,7 +3,9 @@ import classicCss from '@odere-pro/ui-components-kit-tokens/classic.css?inline';
 import { withControls } from '@odere-pro/ui-components-kit-test-kit/code/controls.ts';
 import { showCode } from '@odere-pro/ui-components-kit-test-kit/code/show-code.ts';
 import { keepAttributes, paintFrame, scrollAtOnce, scrollToStart } from './canvas.ts';
+import { keepOpen } from './keep-open.ts';
 import { keepPlaceLinksInStory } from './links.ts';
+import { markEdited } from './live/edited.ts';
 import { isMode } from './modes.ts';
 import { showProblemsAsNote } from './problem-note.ts';
 import { applyTheme, isTheme, themes } from './themes.ts';
@@ -14,9 +16,17 @@ const mode = import.meta.env.VITE_STORY_MODE;
 keepPlaceLinksInStory(document);
 showProblemsAsNote(document);
 
-type Context = { globals: Record<string, unknown> };
+type Context = {
+  id: string;
+  args: object;
+  initialArgs: object;
+  globals: Record<string, unknown>;
+};
 
-const withPage = (story: () => unknown, { globals }: Context) => {
+const withPage = (story: () => unknown, context: Context) => {
+  const { globals, id } = context;
+  markEdited(context);
+  keepOpen(document, id);
   document.documentElement.dataset.mode = isMode(globals.theme) ? globals.theme : 'dark';
   applyTheme(document, isTheme(globals.uiTheme) ? globals.uiTheme : 'default', classicCss);
   paintFrame(window);

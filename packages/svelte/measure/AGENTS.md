@@ -27,6 +27,7 @@ A story test checks the values that its author thought of. An image test needs a
 | `walk.test.ts`     | Goes through all stories in 1 page, forward and back, as a click in the sidebar does                                                                    | A story whose size, colour or root differs from the same story in a new page       |
 | `settings.test.ts` | Opens each story in forced colours. Puts a word of 53 letters in the free texts at 320 px. Sets the focus on a current Link                             | A text that the forced colours hide, a word that leaves its box, a line that bends |
 | `measures.test.ts` | Plants 1 fault of each sort in a page                                                                                                                   | A measure that does not find its fault                                             |
+| `controls.test.ts` | Changes a text of the first story of each story file, as Controls does | A page or a code panel that does not follow the change, a property with no control, a Dialog that closes, a part that stops |
 
 | Fault                                                                      | Limit                                                                                                                      |
 | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -42,7 +43,7 @@ A story test checks the values that its author thought of. An image test needs a
 
 ## Speed
 
-- `vitest.config.ts` makes some Vitest projects from 1 test file: 4 for `stories`, 4 for `settings` and 2 for `walk`. `ownPart` gives each project its share of the stories. Vitest shards whole files, and a project with a file counts as 1 of them. `LongestFirst` starts the longest project first and gives each project to the shard with the least work. `seconds` in `FILES` is a rough length, and it decides only the order and the shard.
+- `vitest.config.ts` makes some Vitest projects from 1 test file: 4 for `stories`, 4 for `settings`, 2 for `walk` and 2 for `controls`. `ownPart` gives each project its share of the stories. Vitest shards whole files, and a project with a file counts as 1 of them. `LongestFirst` starts the longest project first and gives each project to the shard with the least work. `seconds` in `FILES` is a rough length, and it decides only the order and the shard.
 - `walk.test.ts` has 1 project for each direction. Do not cut a direction into parts: a story can change a story that comes much later.
 - An `open` with `axe: false` does not run axe. Use it only where the test does not read `problems`.
 - A behaviour starts when its part mounts, so no script loads after the end of a story. The measure waits for 2 frames only.

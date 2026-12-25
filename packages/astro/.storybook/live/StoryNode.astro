@@ -1,0 +1,21 @@
+---
+import { renderComponent, renderTemplate } from 'astro/runtime/server/index.js';
+
+const { node } = Astro.props;
+let component;
+
+if (node && typeof node === 'object' && !Array.isArray(node)) {
+  const slots = Object.fromEntries(
+    Object.entries(node.slots).map(([name, child]) => [
+      name,
+      () => renderTemplate`${renderComponent($$result, 'StoryNode', Astro.self, { node: child })}`,
+    ]),
+  );
+
+  component = renderComponent($$result, 'StoryComponent', node.Component, node.props, slots);
+}
+---
+
+{typeof node === 'string' && <Fragment set:html={node} />}
+{Array.isArray(node) && node.map((child) => <Astro.self node={child} />)}
+{component}

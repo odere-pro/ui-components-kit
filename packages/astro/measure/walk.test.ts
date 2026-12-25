@@ -45,7 +45,7 @@ const statesOf = async (ids: readonly string[], move: 'open' | 'select') => {
   const states = new Map<string, State>();
   for (const [index, id] of ids.entries()) {
     if (move === 'open') await tools.open(id, { axe: false });
-    else await (index === 0 ? tools.open(id, { allStories: true }) : tools.select(id));
+    else await (index === 0 ? tools.open(id) : tools.select(id));
     states.set(id, await stateOf(tools.page));
   }
   return { states, problems: tools.problems };

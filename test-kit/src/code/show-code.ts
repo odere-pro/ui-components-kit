@@ -29,9 +29,15 @@ const filesOf = async (
   { kind, name, files, parts }: LoadedCode,
   { args, initialArgs }: Story,
 ): Promise<readonly CodeFile[]> => {
-  if (kind === 'component') return snippetOf({ library, name, args, parts, icons: await icons() });
   const [first, ...rest] = files;
-  if (kind === 'page' || first === undefined) return files;
+  if (kind === 'component' || first === undefined)
+    return snippetOf({ library, name, args, parts, icons: await icons() });
+  if (kind === 'page') {
+    if (Object.keys(args).length === 0) return files;
+    const from = `./${first.name}`;
+    const used = snippetOf({ library, name, args, parts, icons: await icons(), from });
+    return [...new Map([...used, ...files].map((file) => [file.name, file])).values()];
+  }
   return [{ ...first, code: changedExample(first.code, name, initialArgs, args) }, ...rest];
 };
 

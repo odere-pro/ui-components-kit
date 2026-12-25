@@ -12,6 +12,7 @@ export type SnippetInput = {
   readonly args: Args;
   readonly parts: readonly NamedPart[];
   readonly icons: Readonly<Record<string, unknown>>;
+  readonly from?: string;
 };
 
 const isSame = (a: unknown, b: unknown): boolean => {
@@ -27,8 +28,15 @@ const without = (args: Args): Args =>
     Object.entries(args).filter(([key, value]) => key !== 'slots' && value !== undefined),
   );
 
-export const snippetOf = ({ library, name, args, parts, icons }: SnippetInput): CodeFile[] => {
-  const imports = new Map<string, string>([[name, pathOf(library, name)]]);
+export const snippetOf = ({
+  library,
+  name,
+  args,
+  parts,
+  icons,
+  from = pathOf(library, name),
+}: SnippetInput): CodeFile[] => {
+  const imports = new Map<string, string>([[name, from]]);
   const usedIcons = new Set<string>();
   const files = new Map<string, CodeFile>();
   const isAstro = library === 'astro';
