@@ -1,3 +1,4 @@
+import { withCountedIds } from '@odere-pro/ui-components-kit-test-kit/code/same-html.ts';
 import {
   markupOf,
   scriptsOf,
@@ -8,13 +9,6 @@ import {
 } from './story.ts';
 
 const WINDOW = 60;
-const ID = /\sid="(ui-[^"]+)"/g;
-const NAME = /\bui-[\w-]+/g;
-
-const withCountedIds = (html: string): string => {
-  const ids = [...html.matchAll(ID)].map(([, id]) => id);
-  return html.replace(NAME, (name) => (ids.includes(name) ? `#${ids.indexOf(name)}` : name));
-};
 
 const differenceOf = (live: string, real: string): string => {
   let at = 0;

@@ -1,7 +1,7 @@
-import { fileURLToPath } from 'node:url';
 import type { StorybookConfig } from '@storybook/svelte-vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { storyCode } from '@odere-pro/ui-components-kit-test-kit/code/plugin.ts';
+import { ownParts } from '../own-parts.ts';
 import { testBinds } from '../test-binds.ts';
 import { screenOrder, subgroups } from './groups.ts';
 
@@ -54,12 +54,7 @@ const config: StorybookConfig = {
     plugins: [storyCode({ library: 'svelte' }), testBinds(), svelte(), ...(vite.plugins ?? [])],
     resolve: {
       ...vite.resolve,
-      alias: [
-        {
-          find: /^@odere-pro\/ui-components-kit-svelte\/(\w+)\.svelte$/,
-          replacement: fileURLToPath(new URL('../src/components/$1/$1.svelte', import.meta.url)),
-        },
-      ],
+      alias: ownParts,
     },
     optimizeDeps: {
       ...vite.optimizeDeps,

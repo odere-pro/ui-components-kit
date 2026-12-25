@@ -1,0 +1,39 @@
+import { fileURLToPath } from 'node:url';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { describe, expect, it } from 'vitest';
+import { copyCode } from '@odere-pro/ui-components-kit-test-kit/code/copied.ts';
+import { shownHtml } from '@odere-pro/ui-components-kit-test-kit/code/same-html.ts';
+import { storyHtml } from './story-html.ts';
+
+type Part = Parameters<typeof storyHtml>[1];
+
+const FOLDER = fileURLToPath(new URL('../../out/copied-code', import.meta.url));
+const EXTRA = /<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<link\b[^>]*>/g;
+
+const container = await AstroContainer.create();
+const copied = await copyCode(
+  {
+    library: 'astro',
+    stories: import.meta.glob('../{components,compositions,screens}/**/*.stories.ts', {
+      query: '?story-code',
+      import: 'default',
+    }),
+    icons: () => import('@odere-pro/ui-components-kit-icons'),
+  },
+  Object.fromEntries(
+    Object.entries(
+      import.meta.glob('../{components,compositions,screens}/**/*.stories.ts', { eager: true }),
+    ).map(([path, module]) => [path.replace('../', '/src/'), module]),
+  ),
+  FOLDER,
+);
+
+const htmlOf = async (component: Part, args: Record<string, unknown>): Promise<string> =>
+  shownHtml((await storyHtml(container, component, args)).replace(EXTRA, ''));
+
+describe('the code to copy draws the same page as its story', () => {
+  it.each(copied)('$id', async ({ component, args, file }) => {
+    const { default: Copy } = (await import(/* @vite-ignore */ file)) as { default: Part };
+    expect(await htmlOf(Copy, {})).toBe(await htmlOf(component as Part, args));
+  });
+});
