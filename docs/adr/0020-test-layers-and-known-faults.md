@@ -29,7 +29,7 @@ An evaluation of the tests put 65 faults in the code. The tests found 58. Each o
 - 7 layers: core, tokens, css, render, story, page and image. [Test a component](../guides/test-a-component.md) tells which one to use.
 - A composition of components gets a page in `fixtures/astro-app/src/pages/pattern/`, because only that app uses the packed components, their scripts and a real pointer.
 - `scripts/faults-data.mjs` holds the known faults. `make test faults` puts each one in a temporary copy and runs the 1 layer that must find it.
-- The command runs by hand and each night. It takes minutes, and it tests the tests, not the change.
+- The command runs by hand and each night. It takes minutes, and it tests the tests, not the change. The nightly run has 1 job for each group of layers, and the jobs run at the same time.
 - CI runs the page layer in Chromium and WebKit. The stories run in Chromium only: the evaluation ran them in WebKit 1 time and found no difference.
 
 ## Consequences

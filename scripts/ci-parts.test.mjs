@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { makeCommands } from './ci-checks.mjs';
+import { LAYERS } from './faults-layers.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (file) => readFileSync(join(ROOT, file), 'utf8');
@@ -67,4 +68,13 @@ test('CI and the nightly run compare the images of each library in a job of its 
     assert.match(visual, /library: \[astro, svelte\]/, file);
     assert.match(visual, /name: visual-differences-\$\{\{ matrix\.library \}\}/, file);
   }
+});
+
+test('the nightly run checks the known faults of each layer in 1 job', () => {
+  const workflow = read('.github/workflows/nightly.yml');
+  const faults = workflow.slice(workflow.indexOf('  faults:'), workflow.indexOf('  visual:'));
+  const parts = /layers:\n((?: +- \S+\n)+)/.exec(faults)?.[1].match(/[\w-]+(?=[,\n])/g);
+  assert.match(faults, /make test faults FAULTS=\$\{\{ matrix\.layers \}\}/);
+  assert.match(workflow, /make test faults FAULTS=image/);
+  assert.deepEqual([...(parts ?? []), 'image'].sort(), [...LAYERS].sort());
 });
