@@ -1,6 +1,6 @@
 {
   "name": "@odere-pro/ui-components-kit-core",
-  "version": "0.0.0",
+  "version": "0.3.0",
   "description": "The component logic of ui-components-kit, with no framework.",
   "keywords": [
     "design-system",

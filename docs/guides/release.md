@@ -47,6 +47,7 @@ The 2 libraries depend on `core`, `css`, `icons` and `markdown`, and `css` depen
 ### The version
 
 - All public packages have the same version. The group `fixed` in `.changeset/config.json` holds them, and a test compares the group with `packages/`.
+- The first release is 0.4.0. Before it, each `package.json` has the version 0.3.0, and the changesets make 0.4.0 from it. npm never gets 0.3.0.
 - A private package is in the list `ignore` of the same file. The release does not change its version and keeps its changesets for later. No package of `packages/` is private now.
 - 1 changeset gives a new version to each package, also to a package with no change. The largest bump counts.
 - The plugins `astro-kit` and `svelte-kit` have the same major and minor number as the packages. Their patch number is their own.
