@@ -64,9 +64,22 @@ export const ICON_SOURCES = [
   ['wrench'],
   ['navigation'],
   ['globe'],
+  ['panel_bottom'],
+  ['options'],
+  ['book_open'],
+  ['text_align_left'],
+  ['data_pie'],
+  ['tag'],
+  ['organization'],
+  ['checkbox_checked'],
+  ['history'],
 ];
 
-export const SIXTEEN_PX_DRAWINGS = { share_ios: 'share', window_console: 'window_dev_tools' };
+export const SIXTEEN_PX_DRAWINGS = {
+  share_ios: 'share',
+  window_console: 'window_dev_tools',
+  panel_bottom: 'layout_row_two',
+};
 
 export const SIZES = [16, 20];
 

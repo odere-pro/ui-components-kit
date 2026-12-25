@@ -20,7 +20,7 @@ The verdicts and the words of the owner are in [taste.md](taste.md). The licence
 
 ## The 65 icons in the other sets
 
-The first 29 icons come from the screenshots of the owner. A script found each name in the full file list of each package on 2026-12-21. Lucide and Carbon also had all 65, so their names stay here for a later change of set. In the row of the search icon, each set uses the row name as the icon name. The project vocabulary does not allow that word as a code name, so the table does not repeat it.
+The library had 65 icons at that time. It got 9 more on 2026-12-25, only from Fluent System Icons ([taste.md](taste.md)). The first 29 icons come from the screenshots of the owner. A script found each name in the full file list of each package on 2026-12-21. Lucide and Carbon also had all 65, so their names stay here for a later change of set. In the row of the search icon, each set uses the row name as the icon name. The project vocabulary does not allow that word as a code name, so the table does not repeat it.
 
 | Icon | Group | Lucide | Carbon, 32 |
 |---|---|---|---|
