@@ -17,7 +17,7 @@ Give the Astro components. A page imports `@odere-pro/ui-components-kit-css/them
 | `make test measure`                                  | Measures each story of the static Storybook in Chromium. [measure/AGENTS.md](measure/AGENTS.md) tells how                                                 |
 | `make test visual`                                   | Compares each story with its baseline image in a Linux container                                                                                          |
 | `make test visual-update`                            | Writes the baseline images in the same container                                                                                                          |
-| `pnpm --filter @odere-pro/ui-components-kit-astro run storybook`       | Starts Storybook on port 6006                                                                                                                             |
+| `pnpm --filter @odere-pro/ui-components-kit-astro run storybook`       | Starts Storybook on port 6006. The button "Run tests" tests the dark mode only, because Storybook gives the 2 test projects of light and dark the same name |
 | `pnpm --filter @odere-pro/ui-components-kit-astro run build-storybook` | Builds the static Storybook in `storybook-static`                                                                                                         |
 
 The story tests need Chromium: `pnpm --filter @odere-pro/ui-components-kit-astro exec playwright install chromium`.

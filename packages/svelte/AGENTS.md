@@ -49,7 +49,7 @@ The owner asked for 100% parity, and for 2 libraries that are completely separat
 | `pnpm --filter @odere-pro/ui-components-kit-svelte run typecheck` | `tsc`, then `svelte-check`, which fails on a warning |
 | `pnpm --filter @odere-pro/ui-components-kit-svelte run lint` | ESLint |
 | `pnpm --filter @odere-pro/ui-components-kit-svelte run build` | `build.ts` puts the code in `dist/src` and the types in `dist/types`. Then `facts/build.ts` writes `dist/facts` |
-| `pnpm --filter @odere-pro/ui-components-kit-svelte run storybook` | Storybook on port 6007. `.storybook/library-name.ts` gives the name of the library, which `manager.ts` shows at the top of the sidebar and first in the browser tab |
+| `pnpm --filter @odere-pro/ui-components-kit-svelte run storybook` | Storybook on port 6007. `.storybook/library-name.ts` gives the name of the library, which `manager.ts` shows at the top of the sidebar and first in the browser tab. The button "Run tests" tests the dark mode only, because Storybook gives the 2 test projects of light and dark the same name |
 
 ## Rules for a component
 

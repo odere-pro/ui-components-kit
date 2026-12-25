@@ -56,7 +56,7 @@
     "visual:update": "node visual/run.ts update",
     "measure": "vitest run --config measure/vitest.config.ts",
     "lint": "eslint src facts examples .storybook visual measure",
-    "storybook": "storybook dev --port 6006",
+    "storybook": "A11Y_MODE=dark storybook dev --port 6006",
     "build-storybook": "storybook build --output-dir storybook-static",
     "pack-check": "publint --strict && attw --pack . --profile esm-only"
   },
