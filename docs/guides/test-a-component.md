@@ -62,7 +62,7 @@ The layers go from the cheapest to the most expensive. [Record 0020](../adr/0020
 5. Run only this layer, with the commands below. The test must pass.
 6. Put the fault in the source. Run the test again. It must fail, and its message must name the fault.
 7. Take the fault out with your editor. Run `git diff` to make sure that the source is the same as before.
-8. If no test found this fault before, add it to `scripts/faults-data.mjs`, or to `scripts/faults-svelte.mjs` for a Svelte file. Then run `make test faults FAULTS=<id>`.
+8. If no test found this fault before, add it to `scripts/faults-data.mjs`, or to `scripts/faults-svelte.mjs` for a Svelte file. Then run `make test faults FAULTS=<id>`. The component must still draw with the fault. If the fault stops it, the check proves nothing and fails.
 9. If the look of a story changed, run `make test visual-update` and look at each changed image.
 10. Run `make check`.
 

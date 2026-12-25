@@ -28,24 +28,33 @@ export function judge({ total, failed }) {
   return failed > 0 ? 'caught' : 'missed';
 }
 
-export function judgeImages(list, images) {
-  const of = (on) => images.filter((name) => name.includes(on));
-  const other = images.filter(
-    (name) => !GUIDE_PAGE.test(name) && !list.some(({ on }) => name.includes(on)),
-  );
-  return {
-    results: list.map((fault) => ({
+const isOf = (name, { on }) => name.toLowerCase().includes(on);
+
+export function judgeImages(list, images, broken = []) {
+  const results = list.map((fault) => {
+    const changed = images.filter((name) => isOf(name, fault)).length;
+    const stopped = broken.filter((story) => isOf(story, fault)).length;
+    if (stopped > 0)
+      return { fault, verdict: 'broken', detail: `${stopped} stories fail before their image` };
+    return {
       fault,
-      verdict: of(fault.on).length > 0 ? 'caught' : 'missed',
-      detail: `${of(fault.on).length} images differ`,
-    })),
-    other,
+      verdict: changed > 0 ? 'caught' : 'missed',
+      detail: `${changed} images differ`,
+    };
+  });
+  const isOther = (name) => !list.some((fault) => isOf(name, fault));
+  return {
+    results,
+    other: [
+      ...images.filter((name) => !GUIDE_PAGE.test(name) && isOther(name)),
+      ...broken.filter(isOther),
+    ],
   };
 }
 
 const NOTES = {
   missed: 'No test failed. Add a test that sees this fault',
-  broken: 'No test ran, so this proves nothing. The fault breaks the build or the setup',
+  broken: 'This proves nothing. The fault breaks the build, the setup or the story',
 };
 
 function print({ fault, verdict, detail }) {
@@ -84,11 +93,12 @@ export async function checkFaults(lab, list) {
 }
 
 async function checkImages(lab, list) {
-  const { images, output } = await changedStories(lab.work, list);
-  const { results, other } = judgeImages(list, images);
+  const { images, broken, output } = await changedStories(lab.work, list);
+  const { results, other } = judgeImages(list, images, broken);
   const bad = results.map(print).filter((code) => code === 1).length;
   if (bad > 0) console.error(output.slice(-2000));
-  if (other.length > 0) console.error(`faults: other images differ too: ${other.join(', ')}`);
+  if (other.length > 0)
+    console.error(`faults: other stories change or fail too: ${other.join(', ')}`);
   return bad + other.length;
 }
 
