@@ -94,7 +94,7 @@ import { checked, days, languages, pages, readers, savedReaders } from './data.t
 
 <script>
   import { bindOnPages } from '../../page-binds.ts';
-  import { answerAfter } from '../shared/server.ts';
+  import { answerAfter } from '../shared/fake-server.ts';
   import { settingsForm } from './settings-form.ts';
 
   bindOnPages(() => settingsForm(answerAfter(1))(document));

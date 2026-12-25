@@ -67,3 +67,10 @@ export const componentOf = (storyFile: string): Import => {
   if (found === undefined) throw new Error(`${storyFile} imports no component for its stories`);
   return found;
 };
+
+export const filesBehind = (storyFile: string): string[] => [
+  storyFile,
+  ...importsOf(storyFile)
+    .filter(({ file }) => /\.(?:astro|svelte)$/.test(file) && partNameOf(file) === undefined)
+    .flatMap(({ file }) => closureOf(file)),
+];

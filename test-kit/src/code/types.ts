@@ -1,9 +1,11 @@
 export type Library = 'astro' | 'svelte';
 
+export type StoryKind = 'component' | 'example' | 'page';
+
 export type CodeFile = { readonly name: string; readonly code: string };
 
 export type StoryCode = {
-  readonly kind: 'component' | 'example' | 'page';
+  readonly kind: StoryKind;
   readonly name: string;
   readonly files: readonly CodeFile[];
 };
@@ -18,6 +20,7 @@ export type NamedPart = {
 
 export type ShownCode = {
   readonly storyId: string;
+  readonly kind: StoryKind;
   readonly folder: string;
   readonly install: string;
   readonly layout: string;

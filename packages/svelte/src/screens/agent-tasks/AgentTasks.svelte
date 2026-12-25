@@ -5,7 +5,7 @@
   import AgentState from '../../components/AgentState/AgentState.svelte';
   import Button from '../../components/Button/Button.svelte';
   import Toast from '../../components/Toast/Toast.svelte';
-  import { answerAfter } from '../../compositions/shared/server.ts';
+  import { answerAfter } from '../../compositions/shared/fake-server.ts';
   import StoreApp from '../shared/StoreApp.svelte';
   import { agentTasks } from './agent-tasks.ts';
   import TaskBoard from './TaskBoard.svelte';

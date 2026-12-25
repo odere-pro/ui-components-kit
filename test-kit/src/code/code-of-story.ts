@@ -49,6 +49,7 @@ export const codeOfStory = async (
   const files = await filesOf(source, code, story);
   return {
     storyId: story.id,
+    kind: code.kind,
     folder: folderOf(code.name),
     install: installLine(source.library, files),
     layout: layoutLine,

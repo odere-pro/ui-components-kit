@@ -2,7 +2,7 @@ import { appNavList, aura, emptyStart, toastMessages } from '@odere-pro/ui-compo
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
-import { answerAfter, heldAnswer } from '../../compositions/shared/server.ts';
+import { answerAfter, heldAnswer } from '../../compositions/shared/fake-server.ts';
 import { keepPage, startExample, type Play } from '../../compositions/shared/story.ts';
 import { hrefOf } from '../shared/app.ts';
 import Order from './Order.astro';

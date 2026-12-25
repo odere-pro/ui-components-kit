@@ -57,7 +57,7 @@ import VisuallyHidden from '../../components/VisuallyHidden/VisuallyHidden.astro
 
 <script>
   import { bindOnPages } from '../../page-binds.ts';
-  import { answerAfter } from '../shared/server.ts';
+  import { answerAfter } from '../shared/fake-server.ts';
   import { signIn } from './sign-in.ts';
 
   bindOnPages(() => signIn(answerAfter(1))(document));

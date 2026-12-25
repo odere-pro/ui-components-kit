@@ -109,7 +109,7 @@ const leads = {
 
 <script>
   import { bindOnPages } from '../../page-binds.ts';
-  import { answerAfter } from '../../compositions/shared/server.ts';
+  import { answerAfter } from '../../compositions/shared/fake-server.ts';
   import { overview } from './overview.ts';
 
   bindOnPages(() => overview(answerAfter(1))(document));

@@ -122,7 +122,7 @@ const answers = [...replies, ...Object.entries(decisions).map(([name, text]) => 
 
 <script>
   import { bindOnPages } from '../../page-binds.ts';
-  import { answerAfter } from '../../compositions/shared/server.ts';
+  import { answerAfter } from '../../compositions/shared/fake-server.ts';
   import { assistant } from './assistant.ts';
 
   bindOnPages(() => assistant(answerAfter(2))(document));

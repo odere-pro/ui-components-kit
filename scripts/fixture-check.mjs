@@ -12,9 +12,8 @@ import {
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { copyCode, copyPatterns } from './fixture-copied.mjs';
 
-const EXAMPLES = 'packages/astro/src/components';
-const PATTERNS = 'packages/astro/examples/patterns';
 const SCOPE = '@odere-pro/ui-components-kit-';
 const SOURCE = /\.(?:astro|svelte|[cm]?[jt]sx?)$/;
 const CHANGE =
@@ -24,7 +23,7 @@ const MODULE =
 const BROWSERS = ['chromium', 'webkit'];
 const SKIP = new Set(['node_modules', 'dist', '.astro', '.svelte-kit', 'tarballs']);
 const APPS = {
-  astro: { dir: 'fixtures/astro-app', library: 'astro', prepare: copyExamples },
+  astro: { dir: 'fixtures/astro-app', library: 'astro', prepare: copyPatterns },
   sveltekit: { dir: 'fixtures/sveltekit-app', library: 'svelte', prepare: () => undefined },
 };
 
@@ -204,15 +203,6 @@ function packInto(root, app) {
   return problems;
 }
 
-export function copyExamples(root, app) {
-  const from = join(root, EXAMPLES);
-  for (const name of readdirSync(from)) {
-    const example = join(from, name, 'example', `${name}.astro`);
-    if (existsSync(example)) cpSync(example, join(app, 'src/examples', `${name}.astro`));
-  }
-  cpSync(join(root, PATTERNS), join(app, 'src/pages/pattern-example'), { recursive: true });
-}
-
 function testIn(browser, app) {
   const system = browser === 'webkit' && process.env.CI ? ['--with-deps'] : [];
   run('pnpm', ['exec', 'playwright', 'install', ...system, '--only-shell', browser], app);
@@ -221,7 +211,7 @@ function testIn(browser, app) {
 }
 
 async function fullCheck(root, name, keep, browsers) {
-  const { dir, prepare } = APPS[name];
+  const { dir, library, prepare } = APPS[name];
   const filters = otherApps(name).map(({ library }) => `--filter=!${SCOPE}${library}`);
   const work = mkdtempSync(join(tmpdir(), 'fixture-check-'));
   const app = join(work, 'app');
@@ -232,6 +222,7 @@ async function fullCheck(root, name, keep, browsers) {
       filter: (path) => !SKIP.has(basename(path)),
     });
     prepare(root, app);
+    copyCode(root, app, library);
     const problems = packInto(root, app);
     if (problems.length === 0) {
       run('pnpm', ['install', '--no-frozen-lockfile', '--prefer-offline'], app);

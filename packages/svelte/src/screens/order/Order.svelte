@@ -13,7 +13,7 @@
   import Table from '../../components/Table/Table.svelte';
   import TextArea from '../../components/TextArea/TextArea.svelte';
   import Toast from '../../components/Toast/Toast.svelte';
-  import { answerAfter } from '../../compositions/shared/server.ts';
+  import { answerAfter } from '../../compositions/shared/fake-server.ts';
   import StoreApp from '../shared/StoreApp.svelte';
   import { hrefOf } from '../shared/app.ts';
   import Proposal from './Proposal.svelte';

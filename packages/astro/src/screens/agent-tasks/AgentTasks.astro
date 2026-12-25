@@ -32,7 +32,7 @@ import { tasks } from './data.ts';
 
 <script>
   import { bindOnPages } from '../../page-binds.ts';
-  import { answerAfter } from '../../compositions/shared/server.ts';
+  import { answerAfter } from '../../compositions/shared/fake-server.ts';
   import { agentTasks } from './agent-tasks.ts';
 
   bindOnPages(() => agentTasks(answerAfter(2))(document));

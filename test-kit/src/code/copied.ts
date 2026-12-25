@@ -1,6 +1,7 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { storyNameFromExport, toId } from 'storybook/internal/csf';
+import type { StoryKind } from './types.ts';
 import { codeOfStory, type CodeSource, type Story } from './code-of-story.ts';
 
 type Args = Record<string, unknown>;
@@ -10,6 +11,7 @@ type StoryModule = Readonly<Record<string, unknown>> & {
 
 export type CopiedStory = {
   readonly id: string;
+  readonly kind: StoryKind;
   readonly component: unknown;
   readonly args: Args;
   readonly file: string;
@@ -32,7 +34,7 @@ export const copyCode = async (
   const stories = Object.entries(modules).flatMap(([file, module]) =>
     storiesOf(file, module as StoryModule),
   );
-  return Promise.all(
+  const copied = await Promise.all(
     stories.map(async ({ component, told }) => {
       const code = await codeOfStory(source, told);
       if (code === undefined) throw new Error(`${told.id} shows no code`);
@@ -40,7 +42,10 @@ export const copyCode = async (
       mkdirSync(own, { recursive: true });
       for (const { name, code: text } of code.files) writeFileSync(join(own, name), text);
       const first = join(own, code.files[0]?.name ?? '');
-      return { id: told.id, component, args: told.args, file: first };
+      return { id: told.id, kind: code.kind, component, args: told.args, file: first };
     }),
   );
+  const list = copied.map(({ id, kind, file }) => ({ id, kind, file: basename(file) }));
+  writeFileSync(join(folder, 'stories.json'), JSON.stringify(list));
+  return copied;
 };

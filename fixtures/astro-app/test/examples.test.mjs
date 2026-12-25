@@ -2,12 +2,12 @@ import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { CLEAN, faultsOf } from './faults.mjs';
 import { openBrowser, openPage, pagesAtOnce } from './site.mjs';
 
 const WIDE = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
 const folder = (name) => fileURLToPath(new URL(`../dist/${name}/`, import.meta.url));
-const examples = readdirSync(folder('example')).sort();
 const patterns = readdirSync(folder('pattern-example')).sort();
 
 let browser;
@@ -28,25 +28,10 @@ const visit = async (path, viewport, run) => {
   }
 };
 
-const faultsOf = (page) =>
-  page.evaluate(() => {
-    const ids = [...document.querySelectorAll('[id]')].map(({ id }) => id);
-    const twice = ids.filter((id, index) => ids.indexOf(id) !== index);
-    const names = ['aria-controls', 'aria-labelledby', 'aria-describedby', 'for'];
-    const missing = names.flatMap((name) =>
-      [...document.querySelectorAll(`[${name}]`)]
-        .flatMap((element) => element.getAttribute(name).split(/\s+/))
-        .filter((id) => id !== '' && document.getElementById(id) === null),
-    );
-    const { scrollWidth, clientWidth } = document.documentElement;
-    return { twice, missing, sideways: scrollWidth > clientWidth };
-  });
+const FIELD = '/copied/components-field-example--example/';
 
-const CLEAN = { twice: [], missing: [], sideways: false };
-
-describe('the examples that the facts show', { concurrency: pagesAtOnce }, () => {
-  test('there is a page for each example and each pattern', () => {
-    assert.ok(examples.length > 40);
+describe('the patterns that the facts show', { concurrency: pagesAtOnce }, () => {
+  test('there is a page for each pattern', () => {
     assert.deepEqual(patterns, [
       'agent-chat',
       'agent-task-view',
@@ -55,15 +40,6 @@ describe('the examples that the facts show', { concurrency: pagesAtOnce }, () =>
       'filter-a-table',
     ]);
   });
-
-  for (const name of examples)
-    test(`${name} shows with no fault, wide and on a phone`, async () => {
-      for (const viewport of [WIDE, PHONE])
-        await visit(`/example/${name}/`, viewport, async (page) => {
-          assert.ok(await page.locator('body *').count());
-          assert.deepEqual(await faultsOf(page), CLEAN);
-        });
-    });
 
   for (const name of patterns)
     test(`the pattern ${name} shows with no fault, wide and on a phone`, async () => {
@@ -78,7 +54,7 @@ describe('the examples that the facts show', { concurrency: pagesAtOnce }, () =>
 
 describe('the example of the Field', () => {
   test('a wrong value shows its message after the send, and a correct one takes it away', () =>
-    visit('/example/Field/', WIDE, async (page) => {
+    visit(FIELD, WIDE, async (page) => {
       const store = page.getByRole('textbox', { name: 'Store name (required)' });
       const send = page.getByRole('button', { name: 'Save the store' });
       const message = page.getByText('Invalid. Write a store name with no spaces. Use a hyphen.');

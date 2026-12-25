@@ -1,6 +1,6 @@
 import { appNavList, compose, previewDecisions, summary } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { answerAfter, heldAnswer } from '../../compositions/shared/server.ts';
+import { answerAfter, heldAnswer } from '../../compositions/shared/fake-server.ts';
 import { keepPage, startExample, type Play } from '../../compositions/shared/story.ts';
 import Assistant from './Assistant.astro';
 import { assistant } from './assistant.ts';

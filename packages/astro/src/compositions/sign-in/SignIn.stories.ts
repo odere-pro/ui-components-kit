@@ -1,5 +1,5 @@
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { answerAfter } from '../shared/server.ts';
+import { answerAfter } from '../shared/fake-server.ts';
 import { keepPage, startExample, type Play } from '../shared/story.ts';
 import SignIn from './SignIn.astro';
 import { LEAST_LENGTH, signIn } from './sign-in.ts';
