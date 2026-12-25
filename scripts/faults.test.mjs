@@ -6,7 +6,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { faults } from './faults-data.mjs';
-import { LAYERS, countNode, countVitest, namesOfFailed, withFault } from './faults-layers.mjs';
+import {
+  LAYERS,
+  brokenStories,
+  countNode,
+  countVitest,
+  namesOfFailed,
+  withFault,
+} from './faults-layers.mjs';
 import { checkFaults, groups, judge, judgeImages, select, stale } from './faults.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -148,4 +155,32 @@ test('an image fault needs a changed image of its component, and no other compon
     ['caught', 'missed'],
   );
   assert.deepEqual(other, ['x-link-actual.png']);
+});
+
+test('a story that fails before its image proves nothing, also when another image changed', () => {
+  const story = 'visual-dark (chromium)  src/components/BarChart/BarChart.stories.ts > Default';
+  const names = [fault('names', 'image', { on: 'barchart' })];
+  const { results, other } = judgeImages(names, ['x-barchart__one-actual.png'], [story]);
+  assert.equal(results[0].verdict, 'broken');
+  assert.deepEqual(other, []);
+  const link = 'visual-dark (chromium)  src/components/Link/Link.stories.ts > Default';
+  assert.deepEqual(judgeImages(names, [], [link]).other, [link]);
+});
+
+test('a story is broken when it fails with another error than a changed image', () => {
+  const heading = (name) => `\u001b[41m FAIL \u001b[49m visual-dark (chromium)  ${name}`;
+  const output = [
+    'Failed Tests 4',
+    heading('a.stories.ts > One'),
+    heading('a.stories.ts > Two'),
+    'Error: Legend: items[0].label: the text is empty',
+    heading('b.stories.ts > Page'),
+    'Error: expect(element).toMatchScreenshot()',
+    '',
+  ].join('\n');
+  assert.deepEqual(brokenStories(output), [
+    'visual-dark (chromium)  a.stories.ts > One',
+    'visual-dark (chromium)  a.stories.ts > Two',
+  ]);
+  assert.deepEqual(brokenStories('Test Files  266 passed'), []);
 });

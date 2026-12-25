@@ -13,6 +13,7 @@ import {
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { stripVTControlCharacters } from 'node:util';
 
 const BUILT = new Set(['core', 'icons', 'tokens']);
 const ASTRO = 'packages/astro';
@@ -186,6 +187,22 @@ export async function openLab(root) {
   return { work, test, inject, close };
 }
 
+export function brokenStories(output) {
+  const broken = new Set();
+  let names = [];
+  for (const block of stripVTControlCharacters(output)
+    .split(/^ FAIL +/m)
+    .slice(1)) {
+    const [name, ...body] = block.split('\n');
+    names.push(name.trim());
+    const error = body.join('\n').trim();
+    if (error === '') continue;
+    if (!error.includes('toMatchScreenshot')) for (const story of names) broken.add(story);
+    names = [];
+  }
+  return [...broken];
+}
+
 export async function changedStories(work, faults) {
   const nested = (left) => {
     if (left.length === 0) return run('node', ['visual/run.ts', 'compare'], join(work, ASTRO));
@@ -198,5 +215,5 @@ export async function changedStories(work, faults) {
   const out = join(visual, 'out');
   const names = existsSync(out) ? readdirSync(out, { recursive: true }) : [];
   const images = names.filter((name) => name.endsWith('-actual.png')).map((name) => basename(name));
-  return { images: [...new Set(images)], output };
+  return { images: [...new Set(images)], broken: brokenStories(output), output };
 }
