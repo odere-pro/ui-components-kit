@@ -1,6 +1,6 @@
 type Note = { part: string; problems: string[] };
 
-const RENDER_ERROR = 'Error rendering Astro component';
+const ERROR_SHOWN = 'sb-show-errordisplay';
 const REGION = 'problem-note-status';
 const PART_PROBLEM = /^(?!\w*Error:)([A-Z]\w+): (\w[\w.[\]-]*: .+)$/s;
 
@@ -41,19 +41,29 @@ const regionOf = (page: Document): HTMLElement => {
 };
 
 const calm = (page: Document): void => {
-  if (page.body === null) return;
-  for (const title of page.querySelectorAll('div > strong:first-child')) {
-    const box = title.parentElement;
-    const note = noteOf(box?.querySelector('pre')?.textContent ?? '');
-    if (box && note && title.textContent === RENDER_ERROR) box.replaceWith(drawNote(page, note));
+  const box = page.querySelector<HTMLElement>('.sb-errordisplay');
+  const native = box?.querySelector<HTMLElement>('.sb-errordisplay_main');
+  if (!box || !native) return;
+  const isShown = page.body.classList.contains(ERROR_SHOWN);
+  const note = isShown
+    ? noteOf(page.getElementById('error-message')?.textContent ?? '')
+    : undefined;
+  const drawn = note && drawNote(page, note);
+  const old = box.querySelector('[data-problem-note]');
+  if (old?.textContent !== drawn?.textContent) {
+    old?.remove();
+    if (drawn) box.append(drawn);
   }
-  const words = page.querySelector('[data-problem-note]')?.textContent ?? '';
+  native.style.display = drawn ? 'none' : '';
+  box.style.background = drawn ? 'var(--ui-color-page)' : '';
+  const words = drawn?.textContent ?? '';
   const region = regionOf(page);
   if (region.textContent !== words) region.textContent = words;
 };
 
 export const showProblemsAsNote = (page: Document): void => {
   new MutationObserver(() => calm(page)).observe(page.documentElement, {
+    attributeFilter: ['class'],
     childList: true,
     subtree: true,
   });
