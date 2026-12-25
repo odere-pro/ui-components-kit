@@ -84,6 +84,18 @@ const cities = { emptyLabel: 'No city matches.', countLabel: 'Cities: {count}' }
           countLabel="{count} stores"
         />
       </Popover>
+      <MultiSelect
+        id="long-choice"
+        style="inline-size: 260px"
+        label="Store for returns"
+        name="returns"
+        options={[
+          { value: 'harbour', label: 'Harbour store with a long name near the old bridge' },
+        ]}
+        values={['harbour']}
+        noneLabel="No store"
+        countLabel="{count} stores"
+      />
     </main>
     <Dialog id="filter" title="Filter" confirmLabel="Apply" cancelLabel="Cancel">
       <Autocomplete id="place" label="City" name="place" options={['Malmö', 'Oslo']} {...cities} />

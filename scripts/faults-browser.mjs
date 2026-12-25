@@ -256,4 +256,13 @@ export const browserFaults = [
     find: 'bindOnPages(() => emptyStart.bindEmptyStates(document));',
     replace: '',
   },
+  {
+    id: 'long-choice',
+    layer: 'page',
+    on: 'test/form-controls.test.mjs',
+    fault: 'A MultiSelect next to a Field cuts a choice of 2 lines',
+    file: style('multi-select'),
+    find: "> button[data-part='control'] {",
+    replace: "> [data-part='control'] {",
+  },
 ];

@@ -39,7 +39,7 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 | `src/pages/media.astro` | Each fixture of each component, for the print, forced colours and reduced motion tests |
 | `src/pages/overlays.astro` | A Menu that opens a Dialog, a Dialog with a field and a Toast, with a page script as an app has it. It writes each event in `window.heard` |
 | `src/pages/popover.astro` | A Popover with a form of 2 fields, whose button closes the panel, a Popover with only text, and a Popover in a Dialog. 2 Tooltips next to each other, and 1 on a Link |
-| `src/pages/form-controls.astro` | A form with a Select, a required MultiSelect and an Autocomplete with `optionsOnly`, a MultiSelect in a Popover and an Autocomplete in a Dialog. A second form has a Slider. It writes each sent form in `window.sent` |
+| `src/pages/form-controls.astro` | A form with a Select, a required MultiSelect and an Autocomplete with `optionsOnly`, a MultiSelect in a Popover and an Autocomplete in a Dialog. A narrow MultiSelect has a choice of 2 lines. A second form has a Slider. It writes each sent form in `window.sent` |
 | `src/pages/aura.astro` | A working AgentAura around a Button, a seal Button, a Field, a Field with a date, a Tooltip and a Link, and a working Composer |
 | `src/pages/example/[name].astro` | 1 page for each example of `packages/astro/examples/`. The check copies the examples to `src/examples/` of the temp copy |
 | `src/pages/pattern-example/` | Only in the temp copy: the pages of `packages/astro/examples/patterns/`, as an app would have them |

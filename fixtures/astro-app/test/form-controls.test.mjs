@@ -261,3 +261,16 @@ test('K-4 a disabled date keeps the 40% of each disabled control', () =>
     const { darkest, lightest } = await groundOf(page, box);
     assert.ok(contrast(darkest, lightest) > 2, `${darkest} on ${lightest}`);
   }));
+
+test('K-4 a MultiSelect next to a Field grows with a choice of 2 lines', () =>
+  visit(async (page) => {
+    const summary = page.locator('#long-choice [data-part="summary"]');
+    const lines = await summary.evaluate(
+      (text) => text.offsetHeight / parseFloat(getComputedStyle(text).lineHeight),
+    );
+    assert.ok(lines >= 2, `the choice has ${lines} lines`);
+    const text = await summary.boundingBox();
+    const control = await trigger(page, 'long-choice').boundingBox();
+    assert.ok(control.y <= text.y, 'the first line is cut');
+    assert.ok(control.y + control.height >= text.y + text.height, 'the last line is cut');
+  }));
