@@ -66,6 +66,7 @@ All files of a component are in `src/components/<Name>/`, as in [ADR 0030](../..
 | `AGENTS.md` | The list of the files, what the component needs, and its facts |
 
 - `make docs guides` writes each `AGENTS.md` from the files and the imports. It keeps the text under "Facts". `make docs guides-check` fails when one is old, or when a file is missing or outside its folder.
+- `stories` in `.storybook/main.ts` lists the examples first, so a click on a component in the sidebar opens its example.
 - Only `<Name>.astro` and its helpers ship. The package leaves out the stories, the tests, the example and the guide.
 - A helper that 2 or more components use is in `src/test/`.
 

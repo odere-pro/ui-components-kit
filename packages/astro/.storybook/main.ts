@@ -18,7 +18,9 @@ const config: StorybookConfig = {
       ? { ...vite, plugins: [liveRenderer, ...(vite.plugins ?? [])] }
       : vite,
   stories: [
-    '../src/components/**/*.stories.ts',
+    '../src/components/*/example/*.stories.ts',
+    '../src/components/*/*.stories.ts',
+    '../src/components/*/stories/*.stories.ts',
     '../src/compositions/**/*.stories.ts',
     '../src/screens/**/*.stories.ts',
     '../src/guide/**/*.stories.ts',
