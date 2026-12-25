@@ -1,5 +1,5 @@
 ---
-description: "How to add a changeset, see the next versions, run the release dry run, and the steps of the owner for a release."
+description: "How a package gets to npm: the names, the 1 version, the changesets, the dry run, and the steps of the owner for a release."
 tags: [guide, release]
 timestamp: 2026-12-21T16:00:00Z
 ---
@@ -7,6 +7,49 @@ timestamp: 2026-12-21T16:00:00Z
 # Release the packages
 
 Bottom line: a contributor adds a changeset with each package change and runs the dry run. Only the owner starts a release, from the manual workflow `release.yml`. No agent publishes a package or pushes a tag (red line RL-4 in [the standards register](../standards.md)).
+
+## How a package gets to npm
+
+A package goes to npm in 1 of 2 ways. The first way makes its name. The second way is for each release.
+
+| Way | When | Who starts it | Where it runs | Provenance |
+|---|---|---|---|---|
+| By hand, version 0.0.0 | 1 time for each new package | The owner, in a terminal, after `pnpm login` | The Mac of the owner | No |
+| The workflow `release.yml` | Each release | The owner, on GitHub | GitHub Actions, after the approval of the owner | Yes |
+
+npm lets a workflow publish a package only when the package exists. That is the one reason for the way by hand.
+
+A change takes this path to a user:
+
+1. A contributor adds a changeset with the change, and the pull request goes into `main`.
+2. The owner starts `release.yml` with `dry-run` on, and reads the report.
+3. The owner starts it again with `dry-run` off, and approves the environment `npm`.
+4. The workflow sets the versions, writes the changelogs, builds, and publishes each package.
+5. The workflow adds 1 tag and 1 GitHub release for each package.
+6. The plugins of `odere-pro/ui-components-marketplace` follow with their own release.
+
+### The packages and their names
+
+Each name is `@odere-pro/ui-components-kit-` and the name of the folder. The names show that the packages belong together ([ADR 0029](../adr/0029-package-names-and-one-version.md)).
+
+| Package | Who installs it |
+|---|---|
+| `@odere-pro/ui-components-kit-astro` | An Astro app |
+| `@odere-pro/ui-components-kit-svelte` | A Svelte or SvelteKit app. |
+| `@odere-pro/ui-components-kit-css` | Each app, for the theme and the fonts |
+| `@odere-pro/ui-components-kit-core` | An app that calls the behaviour code in its own scripts |
+| `@odere-pro/ui-components-kit-icons` | An app that draws an icon alone |
+| `@odere-pro/ui-components-kit-markdown` | An app that reads Markdown |
+| `@odere-pro/ui-components-kit-tokens` | An app that needs only the design values |
+
+The 2 libraries depend on `core`, `css`, `icons` and `markdown`, and `css` depends on `tokens`. npm installs these packages with the library. The packages `test-kit` and `parity` are private and never go to npm.
+
+### The version
+
+- All public packages have the same version. The group `fixed` in `.changeset/config.json` holds them, and a test compares the group with `packages/`.
+- A private package is in the list `ignore` of the same file. The release does not change its version and keeps its changesets for later. No package of `packages/` is private now.
+- 1 changeset gives a new version to each package, also to a package with no change. The largest bump counts.
+- The plugins `astro-kit` and `svelte-kit` have the same major and minor number as the packages. Their patch number is their own.
 
 ## Add a changeset
 
@@ -84,25 +127,37 @@ npm compares each value in upper and lower case.
 
 ### Publish version 0.0.0 by hand
 
-Version 0.0.0 only makes the name of each package on npm. The workflow then publishes 0.1.0 with provenance.
+Version 0.0.0 only makes the name of each package on npm. The workflow then publishes the first real version with provenance.
 
 1. Check out a clean and current `main`. Each `package.json` must have the version 0.0.0.
 2. Run `make dev install`, then `pnpm exec turbo run build`.
 3. Run `pnpm login`.
 4. Run `pnpm --recursive publish --access public --no-provenance`.
+5. Read the package page on npmjs.com. npm can show the placeholder `0.0.0-stage` or no page for about 5 minutes. Wait before you call it a fault.
+
+The command skips each version that npm has. You can thus run it again after a fault or for 1 more package.
 
 Do not leave out `--no-provenance`. npm makes provenance only in a workflow, and each package asks for it in `publishConfig`.
 
 Do not use `npm publish` for this step. It keeps the range `workspace:*` in the dependencies, and then no user can install the package.
 
+### Remove a wrong name
+
+The owner can remove a package from npm in the first 72 hours, when no other package on npm depends on it. Do not use a name that you removed for a new package. npm closes it for 24 hours, and a version number is never free again.
+
+1. Remove the libraries first, then `css`, then the other packages.
+2. If npm refuses, mark the package as deprecated. The text names the new package.
+
 ### Add a package after the first release
 
-The release skips a package with `"private": true`. A new library stays private until it is complete. The owner does these steps 1 time for such a package:
+A new library stays private until it is complete. The owner does these steps 1 time for such a package:
 
-1. Remove `"private": true` from its `package.json`, and merge the change.
+1. Remove `"private": true` from its `package.json`. Keep its version at 0.0.0. In `.changeset/config.json`, move its name from `ignore` to `fixed`. Merge the change.
 2. Run `make pkg pack`, `make pkg size` and `make pkg fixture`.
-3. Make the name of the package on npm with version 0.0.0. Follow the section before this one, for this package only.
+3. Make the name of the package on npm with version 0.0.0. Follow the section "Publish version 0.0.0 by hand".
 4. Add the trusted publisher to the package on npmjs.com, with the values of the table above.
+
+The next release gives the package the version of the group.
 
 ## Steps for each release
 
@@ -111,6 +166,7 @@ The release skips a package with `"private": true`. A new library stays private 
 3. On GitHub, open Actions, then Release, then Run workflow. Keep `dry-run` on. Read the job summary.
 4. If the summary is correct, start a new run with `dry-run` off. Approve the `publish` job when GitHub asks.
 5. Check the new versions on npmjs.com and the provenance mark of each package.
+6. In `odere-pro/ui-components-marketplace`, take the facts of the new version into `astro-kit` and `svelte-kit`. Give both the same major and minor number. The owner tags them.
 
 ## Continue a release that failed
 

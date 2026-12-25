@@ -25,6 +25,7 @@ The rules in this table have no exception. Each rule has a proof command.
 | RL-2: no tracked file and no commit message names the import source | The repo must stand alone | `CLAUDE.md` | `make redline source` | live |
 | RL-3: each third-party font, icon set and data set has a row in the licence register, with a licence of the list of open licences | A user must be free to ship the package | `AGENTS.md` | `make redline licences` | live |
 | RL-4: no agent publishes a package, pushes a tag or starts a release | A release is an owner decision | `AGENTS.md` | `make redline release` | live |
+| Each package has the name of the kit in front, and the public packages share 1 version | A user sees which packages belong together and fit | `docs/adr/0029-package-names-and-one-version.md` | `node --test scripts/release.test.mjs`, `node --test scripts/packages.test.mjs` | live |
 | The release dry run calls no publish command and no tag push, and `release.yml` gates each publish step on the input `dry-run` | The owner reads the report before a release, and a dry run cannot release | `docs/guides/release.md` | `node --test scripts/release-dry-run.test.mjs` | live |
 
 ## Process rules

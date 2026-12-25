@@ -21,7 +21,7 @@ Bottom line: this folder is the one place to read about the design system and th
 | [`guides/change-a-guide.md`](guides/change-a-guide.md) | How to add or change a guide so that the index, the links and the checks stay green, in the folder `guides/` | written |
 | [`guides/change-a-token.md`](guides/change-a-token.md) | How to add or change a design token, with the modes, the contrast test and the names, in the folder `guides/` | written |
 | [`guides/test-a-component.md`](guides/test-a-component.md) | How to test an Astro component: which layer finds which fault, the rules, and how to prove that a test can fail, in the folder `guides/` | written |
-| [`guides/release.md`](guides/release.md) | How to add a changeset, see the next versions and run the release dry run, and the steps of the owner for a release, in the folder `guides/` | written |
+| [`guides/release.md`](guides/release.md) | How a package gets to npm: the names, the 1 version, the changesets, the dry run, and the steps of the owner for a release, in the folder `guides/` | written |
 | [design/](design/README.md) | The design system in 11 sections, from the principles and the layout to forms and reading progress. The one home of each design rule | written, phase 2 |
 | [design/principles/](design/principles/README.md) | The principles of the look, and the UX and UI principles in 8 areas, each with a source | written, phase 2 |
 | [references/](references/README.md) | The research record: the verdicts of the owner, the sources, the rejected options and the licences | written, phase 2 |
