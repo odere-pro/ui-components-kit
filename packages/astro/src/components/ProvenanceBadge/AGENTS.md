@@ -1,0 +1,33 @@
+---
+description: 'The folder of the ProvenanceBadge for Astro: its files, what it needs and where its rules are.'
+tags: [astro, component]
+timestamp: 2026-12-25T23:45:00Z
+---
+
+# ProvenanceBadge
+
+**Bottom line:** A small mark that says which agent wrote the text under it, such as Written by agent-2.
+
+## Why
+
+All files of the ProvenanceBadge are in this folder: the code, the example, the stories and the tests. The rules that each library shares have 1 home outside it:
+
+- [The spec](../../../../../specs/ProvenanceBadge.md): the props, the look, the behaviour and the cases
+- [The advice](../../../../core/advice/ProvenanceBadge.md): when to use it, and the mistakes
+- [The Svelte version](../../../../svelte/src/components/ProvenanceBadge): the same part, with the same files
+
+## How
+
+| File | Role |
+|---|---|
+| `ProvenanceBadge.astro` | The component. An app gets this file |
+| `ProvenanceBadge.stories.ts` | The states in Storybook, each with its check |
+| `ProvenanceBadge.test.ts` | The tests of the HTML that it renders |
+| `example/ProvenanceBadge.astro` | The example: the code to copy for a first use |
+| `example/ProvenanceBadgeExample.stories.ts` | Shows the example in Storybook |
+
+The component needs:
+
+- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
+
+If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

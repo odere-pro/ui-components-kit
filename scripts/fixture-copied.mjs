@@ -6,29 +6,38 @@ const PATTERNS = 'packages/astro/examples/patterns';
 const COPIED = 'src/copied';
 const THEME = '@odere-pro/ui-components-kit-css/theme.css';
 
-const astroPage = (id, file) => `---
-import '${THEME}';
-import Copy from '../../copied/${id}/${file}';
----
+const importsFor = (id, file, up) => [
+  `import '${THEME}';`,
+  `import Copy from '${up}/copied/${id}/${file}';`,
+];
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>${id}</title>
-  </head>
-  <body><Copy /></body>
-</html>
-`;
+const astroPage = (id, file) =>
+  [
+    '---',
+    ...importsFor(id, file, '../..'),
+    '---',
+    '',
+    '<html lang="en">',
+    '  <head>',
+    '    <meta charset="utf-8" />',
+    '    <meta name="viewport" content="width=device-width" />',
+    `    <title>${id}</title>`,
+    '  </head>',
+    '  <body><Copy /></body>',
+    '</html>',
+    '',
+  ].join('\n');
 
-const sveltePage = (id, file) => `<script lang="ts">
-  import '${THEME}';
-  import Copy from '../../../copied/${id}/${file}';
-</script>
-
-<svelte:head><title>${id}</title></svelte:head>
-<Copy />
-`;
+const sveltePage = (id, file) =>
+  [
+    '<script lang="ts">',
+    ...importsFor(id, file, '../../..'),
+    '</script>',
+    '',
+    `<svelte:head><title>${id}</title></svelte:head>`,
+    '<Copy />',
+    '',
+  ].join('\n');
 
 const PAGES = {
   astro: { path: (id) => `src/pages/copied/${id}.astro`, text: astroPage },

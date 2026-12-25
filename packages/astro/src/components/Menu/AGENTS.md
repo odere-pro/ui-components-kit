@@ -1,0 +1,41 @@
+---
+description: 'The folder of the Menu for Astro: its files, what it needs and where its rules are.'
+tags: [astro, component]
+timestamp: 2026-12-25T23:45:00Z
+---
+
+# Menu
+
+**Bottom line:** A button that opens a short list of actions, for the actions that have no place of their own on the page.
+
+## Why
+
+All files of the Menu are in this folder: the code, the example, the stories and the tests. The rules that each library shares have 1 home outside it:
+
+- [The spec](../../../../../specs/Menu.md): the props, the look, the behaviour and the cases
+- [The advice](../../../../core/advice/Menu.md): when to use it, and the mistakes
+- [The Svelte version](../../../../svelte/src/components/Menu): the same part, with the same files
+
+## How
+
+| File | Role |
+|---|---|
+| `Menu.astro` | The component. An app gets this file |
+| `Menu.test.ts` | The tests of the HTML that it renders |
+| `example/Menu.astro` | The example: the code to copy for a first use |
+| `example/MenuExample.stories.ts` | Shows the example in Storybook |
+| `stories/Menu.stories.ts` | The states in Storybook, each with its check |
+| `stories/MenuPlaces.astro` | Used by the stories only |
+| `stories/MenuPlaces.stories.ts` | More cases in Storybook, each with its check |
+
+The component needs:
+
+- Other components: [Button](../Button)
+- Shared files: [icon-named.ts](../../icon-named.ts), [page-binds.ts](../../page-binds.ts)
+- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
+
+If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
+
+## Facts
+
+- `stories/MenuPlaces.astro` puts a Menu at 3 edges of the page.
