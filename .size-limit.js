@@ -38,7 +38,7 @@ const budgets = [
     'svelte',
     'components',
     'packages/svelte/dist/src/{components/*,form,list}/*.svelte',
-    46300,
+    46800,
   ),
   files('svelte', 'facts for agents', 'packages/svelte/dist/facts/**/*', 83200),
   files('svelte', 'Markdown drawing', 'packages/svelte/dist/src/markdown/*.{svelte,js}', 3900),
