@@ -10,9 +10,12 @@ const MARKDOWN = /\.(md|mdx)$/;
 const CODE = /\.(ts|tsx|js|jsx|mjs|cjs|svelte|astro|vue|css|scss|json)$/;
 export const SCOPE = ['.claude/agents/', '.claude/skills/', 'docs/', 'packages/', 'specs/'];
 const BAD_EXAMPLE = /^\.claude\/skills\/[^/]+\/examples\/bad-[^/]*$/;
+const CHANGELOG = /^packages\/[^/]+\/CHANGELOG\.md$/;
 
 export const inScope = (file) =>
-  SCOPE.some((prefix) => file.startsWith(prefix)) && !BAD_EXAMPLE.test(file);
+  SCOPE.some((prefix) => file.startsWith(prefix)) &&
+  !BAD_EXAMPLE.test(file) &&
+  !CHANGELOG.test(file);
 const PROP_HEADER = /^(props?|prop names?|names?)$/i;
 const TOKEN_PATH = /^[A-Za-z][A-Za-z0-9-]*(\.[A-Za-z0-9-]+)+$/;
 const SEPARATOR = /^[\s|:-]+$/;

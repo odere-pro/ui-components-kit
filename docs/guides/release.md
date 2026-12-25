@@ -126,6 +126,14 @@ If the environment `npm` does not exist, GitHub creates it with no reviewer when
 
 npm compares each value in upper and lower case.
 
+The npm CLI can add the trusted publisher too. Run `npm login`, then this command for each package. npm asks for a confirmation in the browser:
+
+```bash
+npm trust github @odere-pro/ui-components-kit-astro --repo odere-pro/ui-components-kit --file release.yml --env npm --allow-publish
+```
+
+`npm trust list <package>` shows the result. npm answers with the error E409 when the package has the publisher already.
+
 ### Publish version 0.0.0 by hand
 
 Version 0.0.0 only makes the name of each package on npm. The workflow then publishes the first real version with provenance.
@@ -134,7 +142,7 @@ Version 0.0.0 only makes the name of each package on npm. The workflow then publ
 2. Run `make dev install`, then `pnpm exec turbo run build`.
 3. Run `pnpm login`.
 4. Run `pnpm --recursive publish --access public --no-provenance`.
-5. Read the package page on npmjs.com. npm can show the placeholder `0.0.0-stage` or no page for about 5 minutes. Wait before you call it a fault.
+5. Read the package page on npmjs.com. npm can show the placeholder `0.0.0-stage` or no page for about 10 minutes. Wait before you call it a fault.
 
 The command skips each version that npm has. You can thus run it again after a fault or for 1 more package.
 
@@ -146,8 +154,11 @@ Do not use `npm publish` for this step. It keeps the range `workspace:*` in the 
 
 The owner can remove a package from npm in the first 72 hours, when no other package on npm depends on it. Do not use a name that you removed for a new package. npm closes it for 24 hours, and a version number is never free again.
 
-1. Remove the libraries first, then `css`, then the other packages.
-2. If npm refuses, mark the package as deprecated. The text names the new package.
+1. Run `npm login`.
+2. Run `npm unpublish <package> --force` for each package. Remove the libraries first, then `css`, then the other packages. npm asks for a confirmation in the browser.
+3. If npm refuses, mark the package as deprecated. The text names the new package.
+
+Do not use `pnpm unpublish` for this step. It accepts only a typed code from an authenticator app.
 
 ### Add a package after the first release
 
@@ -165,9 +176,14 @@ The next release gives the package the version of the group.
 1. Merge each pull request of the release into `main`.
 2. Run `make pkg dry-run` and read the report.
 3. On GitHub, open Actions, then Release, then Run workflow. Keep `dry-run` on. Read the job summary.
-4. If the summary is correct, start a new run with `dry-run` off. Approve the `publish` job when GitHub asks.
-5. Check the new versions on npmjs.com and the provenance mark of each package.
-6. In `odere-pro/ui-components-marketplace`, take the facts of the new version into `astro-kit` and `svelte-kit`. Give both the same major and minor number. The owner tags them.
+4. If the summary is correct, start a new run with `dry-run` off. The `verify` job takes about 15 minutes.
+5. When the run waits, open it on GitHub. Select "Review deployments", then `npm`, then "Approve and deploy".
+6. Check the new versions on npmjs.com and the provenance mark of each package. npm can need 5 minutes to show them.
+7. In `odere-pro/ui-components-marketplace`, take the facts of the new version into `astro-kit` and `svelte-kit`. Give both the same major and minor number. The owner tags them.
+
+Do not merge a pull request between the start of the run and its end. The run pushes the version commit to `main`, and GitHub refuses the push when `main` moved. If `main` moved, cancel the run and start a new one.
+
+GitHub starts no CI run for the version commit, because the workflow pushes it with its own token. The next pull request is the first check of that commit.
 
 ## Continue a release that failed
 

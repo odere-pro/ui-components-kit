@@ -97,6 +97,8 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/fixture-check.test.mjs` | Test of the fixture check: a missing export fails it |
 | `scripts/fixture-names.test.mjs` | Test of the import reader of the fixture check: each import form gives the right names |
 | `scripts/install-line.test.mjs` | Test of the README of each library: its first install line names each package that an example imports |
+| `scripts/readme-components.mjs` | Writes the component list in the README of each library: the name with a link to its story in the published Storybook, and the use from `packages/core/advice/` |
+| `scripts/readme-components.test.mjs` | Test of the component list: it is up to date, it is the same in each library, and the `homepage` of a library is its Storybook |
 | `scripts/release-dry-run.mjs` | The steps of the release (`STEPS`). With no option it runs the dry run in a temp copy. `--report` prints the versions, the changelog and the package contents. `--notes <tag>` prints the changelog entry of a tag. `--tags` prints the tag of each current version that git has |
 | `scripts/release-check.mjs` | Checks that the `repository` field of each package names this repo and its folder. `--environment <name>` asks GitHub, through `gh`, if the environment has a required reviewer |
 | `scripts/release-check.test.mjs` | Test of the release check, with temp folders and a fake `gh` |

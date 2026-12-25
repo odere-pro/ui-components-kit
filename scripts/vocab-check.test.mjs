@@ -269,11 +269,13 @@ test('VC-6 the repo passes the full check', () => {
   assert.equal(result.status, 0, result.stderr);
 });
 
-test('VC-7 inScope reads the 5 folders and skips the bad examples of a skill', () => {
+test('VC-7 inScope reads the 5 folders and skips the bad examples of a skill and the changelogs', () => {
   assert.equal(inScope('docs/a.md'), true);
   assert.equal(inScope('.claude/skills/ds-x/SKILL.md'), true);
   assert.equal(inScope('.claude/skills/ds-x/examples/good-name.md'), true);
   assert.equal(inScope('.claude/skills/ds-x/examples/bad-name.md'), false);
+  assert.equal(inScope('packages/astro/README.md'), true);
+  assert.equal(inScope('packages/astro/CHANGELOG.md'), false);
   assert.equal(inScope('scripts/a.mjs'), false);
   assert.equal(inScope('.claude/evals/x/prompt.md'), false);
 });

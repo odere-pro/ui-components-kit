@@ -77,7 +77,7 @@ The file [vocabulary-groups.csv](vocabulary-groups.csv) lists each group, what i
 
 ## What the check reads
 
-1. The check reads the folders of the list `SCOPE` in `scripts/vocab-check.mjs`. The scripts of the repo are not in the scope.
+1. The check reads the folders of the list `SCOPE` in `scripts/vocab-check.mjs`. The scripts of the repo and the `CHANGELOG.md` files of the packages are not in the scope. The release writes a changelog from the changesets.
 2. It finds the merge base of `HEAD` and `origin/main`, or `main` if `origin/main` is missing. `VOCAB_BASE=<ref>` sets another base. `TURBO_SCM_BASE` wins over it in `make`, and the `pre-push` hook sets `TURBO_SCM_BASE`.
 3. It reads the added lines of each changed file, and each line of an untracked file.
 4. If no merge base exists, it reads each line of each file and says why.

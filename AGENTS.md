@@ -39,6 +39,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | release dry run | `make pkg dry-run`: the steps of the dry run of `release.yml` in a temp copy. It publishes nothing |
 | documents | `make docs all` |
 | standards register | `make docs standards` |
+| component list of the library READMEs | `make docs readme` writes it. `make test gates` fails when it is old |
 | skill standard | `make skill lint` (part of `make check`) |
 | skill evals, with a model | `make skill evals` |
 | vocabulary, changed lines | `make docs vocab` (part of `make check`) |
