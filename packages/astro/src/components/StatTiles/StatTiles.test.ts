@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { statTiles } from '@odere-pro/ui-components-kit-core';
 import StatTiles from './StatTiles.astro';
-import * as stories from './StatTiles.stories.ts';
+import * as stories from './stories/StatTiles.stories.ts';
 
 const render = async (props: object | undefined) => {
   const container = await AstroContainer.create();

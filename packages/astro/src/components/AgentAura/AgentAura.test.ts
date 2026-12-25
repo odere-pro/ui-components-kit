@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { agentAura } from '@odere-pro/ui-components-kit-core';
 import AgentAura from './AgentAura.astro';
-import * as stories from './AgentAura.stories.ts';
+import * as stories from './stories/AgentAura.stories.ts';
 
 const { fixtures } = agentAura;
 

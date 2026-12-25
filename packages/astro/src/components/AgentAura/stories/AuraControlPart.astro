@@ -1,0 +1,47 @@
+---
+import {
+  autocomplete,
+  composer,
+  fileField,
+  menu,
+  multiSelect,
+  select,
+  slider,
+  textArea,
+} from '@odere-pro/ui-components-kit-core';
+import Autocomplete from '../../Autocomplete/Autocomplete.astro';
+import Button from '../../Button/Button.astro';
+import Checkbox from '../../Checkbox/Checkbox.astro';
+import Composer from '../../Composer/Composer.astro';
+import Field from '../../Field/Field.astro';
+import FileField from '../../FileField/FileField.astro';
+import Menu from '../../Menu/Menu.astro';
+import MultiSelect from '../../MultiSelect/MultiSelect.astro';
+import Option from '../../Option/Option.astro';
+import Select from '../../Select/Select.astro';
+import Slider from '../../Slider/Slider.astro';
+import TextArea from '../../TextArea/TextArea.astro';
+import type { AuraControlName } from './aura-controls.ts';
+
+interface Props {
+  control: AuraControlName;
+  disabled?: boolean;
+}
+
+const { control, disabled = false } = Astro.props;
+const own = { disabled, name: `${control}-${disabled ? 'disabled' : 'enabled'}` };
+---
+
+{control === 'Button' && <Button label="Write a summary" {disabled} />}
+{control === 'SealButton' && <Button label="Apply the change" seal {disabled} />}
+{control === 'Field' && <Field label="Title" value="Open orders" {...own} />}
+{control === 'TextArea' && <TextArea {...textArea.fixtures.default} {...own} />}
+{control === 'FileField' && <FileField {...fileField.fixtures.default} {...own} />}
+{control === 'Slider' && <Slider {...slider.fixtures.default} {...own} />}
+{control === 'Select' && <Select {...select.fixtures.default} {...own} />}
+{control === 'MultiSelect' && <MultiSelect {...multiSelect.fixtures.default} {...own} />}
+{control === 'Autocomplete' && <Autocomplete {...autocomplete.fixtures.default} {...own} />}
+{control === 'Checkbox' && <Checkbox label="Run the tests first" checked {...own} />}
+{control === 'Option' && <Option label="Each week" value="week" checked {...own} />}
+{control === 'Menu' && <Menu {...menu.fixtures.default} />}
+{control === 'Composer' && <Composer {...composer.fixtures.default} />}

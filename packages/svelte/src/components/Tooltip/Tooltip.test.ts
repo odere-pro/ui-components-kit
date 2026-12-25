@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
 import { tooltip } from '@odere-pro/ui-components-kit-core';
 import Tooltip from './Tooltip.svelte';
-import * as stories from './Tooltip.stories.ts';
+import * as stories from './stories/Tooltip.stories.ts';
 
 const { fixtures } = tooltip;
 

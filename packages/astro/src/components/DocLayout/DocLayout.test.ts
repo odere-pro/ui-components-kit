@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { docLayout } from '@odere-pro/ui-components-kit-core';
 import DocLayout from './DocLayout.astro';
-import DocWithParts from '../../test/DocWithParts.astro';
-import * as stories from './DocLayout.stories.ts';
+import DocWithParts from './stories/DocWithParts.astro';
+import * as stories from './stories/DocLayout.stories.ts';
 
 const slots = {
   left: '<ul><li>Start</li></ul>',

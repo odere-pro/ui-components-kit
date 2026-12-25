@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { renderHtml, renderOnOnePage } from '../../test/render-html.ts';
 import { pageTitle } from '@odere-pro/ui-components-kit-core';
 import PageTitle from './PageTitle.svelte';
-import * as stories from './PageTitle.stories.ts';
+import * as stories from './stories/PageTitle.stories.ts';
 
 const render = async (props: object | undefined) => {
   return renderHtml(PageTitle, { props: { ...props } });

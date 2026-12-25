@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
 import { part } from '@odere-pro/ui-components-kit-core';
 import Part from './Part.svelte';
-import * as stories from './Part.stories.ts';
+import * as stories from './stories/Part.stories.ts';
 
 const text = '<section class="ui-section" id="one"><h3>One</h3><p>Text.</p></section>';
 

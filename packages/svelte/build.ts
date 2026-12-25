@@ -3,7 +3,8 @@ import { cpSync, rmSync } from 'node:fs';
 import { relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const FOR_TESTS = /^(a11y-fault|compositions|guide|screens|test)(\/|$)|\.(stories|test)\.ts$/;
+const FOR_TESTS =
+  /^(a11y-fault|compositions|guide|screens|test)(\/|$)|\/(example|stories)(\/|$)|\.(stories|test)\.ts$|\.md$/;
 
 export const isShipped = (path: string): boolean => !FOR_TESTS.test(path);
 

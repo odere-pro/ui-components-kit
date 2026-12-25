@@ -3,7 +3,7 @@ import { list } from '@odere-pro/ui-components-kit-core';
 import { checkmark16 } from '@odere-pro/ui-components-kit-icons';
 import { describe, expect, it } from 'vitest';
 import List from './List.svelte';
-import * as stories from './List.stories.ts';
+import * as stories from './stories/List.stories.ts';
 
 const render = async (props: object, slots: Record<string, string> = {}): Promise<string> => {
   const html = await renderHtml(List, { props: { ...props }, slots });

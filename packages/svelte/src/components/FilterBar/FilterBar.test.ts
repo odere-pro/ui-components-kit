@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
 import { filterBar } from '@odere-pro/ui-components-kit-core';
 import FilterBar from './FilterBar.svelte';
-import * as stories from './FilterBar.stories.ts';
+import * as stories from './stories/FilterBar.stories.ts';
 
 const render = async (props: object | undefined) => {
   const html = await renderHtml(FilterBar, { props: { ...props } });

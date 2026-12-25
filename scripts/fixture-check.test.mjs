@@ -280,12 +280,13 @@ test('R5-4 --if-changed skips the check when no package changed since the base',
 test('the fixture gets each example of a component and each pattern as a page', () => {
   const app = temp('fixture-examples-');
   copyExamples(ROOT, app);
-  const from = join(ROOT, 'packages/astro/examples');
-  const parts = readdirSync(from).filter((name) => name.endsWith('.astro'));
+  const parts = readdirSync(join(ROOT, 'packages/astro/src/components'), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map(({ name }) => `${name}.astro`);
   assert.ok(parts.length > 40);
   assert.deepEqual(readdirSync(join(app, 'src/examples')).sort(), parts.sort());
   assert.deepEqual(
     readdirSync(join(app, 'src/pages/pattern-example')).sort(),
-    readdirSync(join(from, 'patterns')).sort(),
+    readdirSync(join(ROOT, 'packages/astro/examples/patterns')).sort(),
   );
 });

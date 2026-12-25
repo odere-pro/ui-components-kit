@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
 import { agentAura } from '@odere-pro/ui-components-kit-core';
 import AgentAura from './AgentAura.svelte';
-import * as stories from './AgentAura.stories.ts';
+import * as stories from './stories/AgentAura.stories.ts';
 
 const { fixtures } = agentAura;
 

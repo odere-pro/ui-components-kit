@@ -1,0 +1,16 @@
+---
+import { part } from '@odere-pro/ui-components-kit-core';
+import Frame from '../../Frame/Frame.astro';
+import Part from '../Part.astro';
+import SectionPair from '../../../test/SectionPair.astro';
+
+interface Props {
+  paragraphs: string[];
+}
+
+const { paragraphs } = Astro.props;
+---
+
+<Frame leftLabel="Site" rightLabel="On this page">
+  <Part {...part.fixtures.default}><SectionPair paragraphs={paragraphs} /></Part>
+</Frame>

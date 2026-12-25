@@ -1,0 +1,17 @@
+---
+import Button from '../../Button/Button.astro';
+
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<Button label="Pages" aria-expanded="true" aria-controls="story-bar-list" />
+<ul
+  id="story-bar-list"
+  style="position: absolute; inset-block-start: 55px; inset-inline: 0; margin: 0"
+>
+  {items.map((item) => <li>{item}</li>)}
+</ul>

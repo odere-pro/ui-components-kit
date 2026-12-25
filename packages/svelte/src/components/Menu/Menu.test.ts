@@ -3,7 +3,7 @@ import { renderHtml } from '../../test/render-html.ts';
 import { menu } from '@odere-pro/ui-components-kit-core';
 import { link16, moreHorizontal16, shareIos16 } from '@odere-pro/ui-components-kit-icons';
 import Menu from './Menu.svelte';
-import * as stories from './Menu.stories.ts';
+import * as stories from './stories/Menu.stories.ts';
 
 const { fixtures } = menu;
 

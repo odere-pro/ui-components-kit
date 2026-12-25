@@ -13,7 +13,8 @@ import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const EXAMPLES = 'packages/astro/examples';
+const EXAMPLES = 'packages/astro/src/components';
+const PATTERNS = 'packages/astro/examples/patterns';
 const SCOPE = '@odere-pro/ui-components-kit-';
 const SOURCE = /\.(?:astro|svelte|[cm]?[jt]sx?)$/;
 const CHANGE =
@@ -205,12 +206,11 @@ function packInto(root, app) {
 
 export function copyExamples(root, app) {
   const from = join(root, EXAMPLES);
-  const patterns = join(from, 'patterns');
-  cpSync(from, join(app, 'src/examples'), {
-    recursive: true,
-    filter: (path) => path !== patterns,
-  });
-  cpSync(patterns, join(app, 'src/pages/pattern-example'), { recursive: true });
+  for (const name of readdirSync(from)) {
+    const example = join(from, name, 'example', `${name}.astro`);
+    if (existsSync(example)) cpSync(example, join(app, 'src/examples', `${name}.astro`));
+  }
+  cpSync(join(root, PATTERNS), join(app, 'src/pages/pattern-example'), { recursive: true });
 }
 
 function testIn(browser, app) {

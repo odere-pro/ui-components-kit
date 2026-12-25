@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
 import { statTiles } from '@odere-pro/ui-components-kit-core';
 import StatTiles from './StatTiles.svelte';
-import * as stories from './StatTiles.stories.ts';
+import * as stories from './stories/StatTiles.stories.ts';
 
 const render = async (props: object | undefined) => {
   return renderHtml(StatTiles, { props: { ...props } });

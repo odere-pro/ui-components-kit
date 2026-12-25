@@ -1,0 +1,24 @@
+---
+import type { AppNavProps, FrameProps } from '@odere-pro/ui-components-kit-core';
+import { filters16 } from '@odere-pro/ui-components-kit-icons';
+import AppNav from '../AppNav.astro';
+import Button from '../../Button/Button.astro';
+import Frame from '../../Frame/Frame.astro';
+import StoryText from '../../../test/StoryText.astro';
+
+interface Props {
+  frame: FrameProps;
+  nav: AppNavProps;
+  paragraphs: string[];
+  end?: boolean;
+}
+
+const { frame, nav, paragraphs, end = false } = Astro.props;
+---
+
+<Frame {...frame}>
+  <AppNav slot="left" {...nav}>
+    {end && <Button slot="end" label="Filters" iconAlone><Fragment set:html={filters16} /></Button>}
+  </AppNav>
+  <StoryText paragraphs={paragraphs} />
+</Frame>

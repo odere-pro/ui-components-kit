@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
 import { card } from '@odere-pro/ui-components-kit-core';
 import Card from './Card.svelte';
-import * as stories from './Card.stories.ts';
+import * as stories from './stories/Card.stories.ts';
 
 const render = async (props: object, slots: Record<string, string> = {}) => {
   return renderHtml(Card, { props: { ...props }, slots });
