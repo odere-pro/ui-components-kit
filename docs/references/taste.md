@@ -1260,3 +1260,14 @@ The owner showed a page with a long text. Its side column shows the progress of 
 - K-11: the link of the current part in the PartNav and its number have the text colour. The other links stay muted. [components.md](../design/components.md) has the rule.
 - The line at the start of the current link stays, so colour is not the only sign (WCAG 1.4.1).
 - The verdict does not name the Toc. All links of a Toc have the text colour (K-11), so its current link has it too. The other links of a Toc are not muted.
+
+### Owner verdict on 9 more icons (2026-12-25)
+
+The owner gave a picture of an app and asked: "when U finish, check If you have those icons". The library had 9 of its 18 icons. The owner saw the 9 other icons next to the nearest drawings of Fluent System Icons.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| `panel_bottom`, `options`, `book_open`, `text_align_left`, `data_pie`, `tag`, `organization`, `checkbox_checked` and `history`, regular | want | "Yes, add the 9" |
+
+- M-2: the library has 74 icons. [icons.md](../design/icons.md) has the rule.
+- The set has no 16 px drawing of `panel_bottom`. At 16 px, `layout_row_two` takes its place: a square with a line in the middle.

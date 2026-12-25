@@ -1,5 +1,5 @@
 ---
-description: "The icons of the library: Fluent System Icons in the regular style, the 2 sizes and the 65 icon names."
+description: "The icons of the library: Fluent System Icons in the regular style, the 2 sizes and the 74 icon names."
 tags: [design, icons]
 timestamp: 2026-12-21T12:21:30Z
 ---
@@ -24,15 +24,15 @@ Bottom line: the library uses Fluent System Icons, the regular style, at 16 px i
 
 - Exception: an icon in a row of the `AppNav` is 20 px, also in a row of 34 px. The icons form a column that the eye scans.
 
-## The 65 icon names (M-2)
+## The 74 icon names (M-2)
 
 The name is the name in the package, at 20 px in the regular style. In the row of the search icon, the package uses the row name as the icon name. The project vocabulary does not allow that word as a code name, so the table does not repeat it.
 
-The set has no 16 px drawing of share and terminal. At 16 px, share uses `share_16_regular` and terminal uses `window_dev_tools_16_regular`. At 20 px, they use `share_ios_20_regular` and `window_console_20_regular`.
+The set has no 16 px drawing of share, terminal and panel bottom. At 16 px, share uses `share_16_regular`, terminal uses `window_dev_tools_16_regular` and panel bottom uses `layout_row_two_16_regular`. At 20 px, they use `share_ios_20_regular`, `window_console_20_regular` and `panel_bottom_20_regular`.
 
 | Group | Icon: package name |
 |---|---|
-| Navigation and app | sidebar left: `panel_left` · back: `chevron_left` · forward: `chevron_right` · chat search: `chat_bubbles_question` · code: `code` · share: `share_ios` · list: `text_bullet_list_ltr` · palette: `color` · bot: `bot` · capabilities: `shapes` · message: `chat` · artifacts: `document_copy` · scheduled job: `clock_alarm` · search: the row name · pin: `pin` · filter: `filter` · home: `home` · add: `add` · cloud download: `cloud_arrow_down` · more: `more_horizontal` · plug: `plug_connected` · open menu: `chevron_down` · microphone: `mic` · send: `arrow_up` · settings: `settings` · layout: `board` · chats: `chat_multiple` · switch: `arrow_swap` · sidebar right: `panel_right` |
+| Navigation and app | sidebar left: `panel_left` · back: `chevron_left` · forward: `chevron_right` · chat search: `chat_bubbles_question` · code: `code` · share: `share_ios` · list: `text_bullet_list_ltr` · palette: `color` · bot: `bot` · capabilities: `shapes` · message: `chat` · artifacts: `document_copy` · scheduled job: `clock_alarm` · search: the row name · pin: `pin` · filter: `filter` · home: `home` · add: `add` · cloud download: `cloud_arrow_down` · more: `more_horizontal` · plug: `plug_connected` · open menu: `chevron_down` · microphone: `mic` · send: `arrow_up` · settings: `settings` · layout: `board` · chats: `chat_multiple` · switch: `arrow_swap` · sidebar right: `panel_right` · panel bottom: `panel_bottom` · guide: `book_open` |
 | States and feedback | check: `checkmark` · close: `dismiss` · warning: `warning` · error: `error_circle` · info: `info` · help: `question_circle` · loading: `spinner_ios` · notification: `alert` |
-| Actions | edit: `edit` · delete: `delete` · copy: `copy` · download: `arrow_download` · open outside: `open` · refresh: `arrow_clockwise` · run: `play` · stop: `stop` · undo: `arrow_undo` · link: `link` · show: `eye` · hide: `eye_off` · attach: `attach` · sort: `arrow_sort` |
-| Objects and agents | terminal: `window_console` · file: `document` · folder: `folder` · user: `person` · lock: `lock_closed` · calendar: `calendar` · time: `clock` · branch: `branch` · database: `database` · chart: `data_bar_vertical` · sparkle: `sparkle` · tool: `wrench` · menu: `navigation` · globe: `globe` |
+| Actions | edit: `edit` · delete: `delete` · copy: `copy` · download: `arrow_download` · open outside: `open` · refresh: `arrow_clockwise` · run: `play` · stop: `stop` · undo: `arrow_undo` · link: `link` · show: `eye` · hide: `eye_off` · attach: `attach` · sort: `arrow_sort` · adjust: `options` |
+| Objects and agents | terminal: `window_console` · file: `document` · folder: `folder` · user: `person` · lock: `lock_closed` · calendar: `calendar` · time: `clock` · branch: `branch` · database: `database` · chart: `data_bar_vertical` · sparkle: `sparkle` · tool: `wrench` · menu: `navigation` · globe: `globe` · text: `text_align_left` · parts of a total: `data_pie` · category: `tag` · structure: `organization` · tasks: `checkbox_checked` · history: `history` |
