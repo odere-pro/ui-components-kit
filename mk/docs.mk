@@ -1,4 +1,4 @@
-.PHONY: docs.standards docs.vocab docs.vocab-all docs.vocab-keep
+.PHONY: docs.readme docs.standards docs.vocab docs.vocab-all docs.vocab-keep
 
 PARAMS_docs.vocab := BASE
 
@@ -10,6 +10,9 @@ check-all: docs.vocab-all
 
 docs.standards: ## Check the standards register
 	node scripts/standards-check.mjs
+
+docs.readme: ## Write the component list in the README of each library again
+	node scripts/readme-components.mjs
 
 docs.vocab: ## Check the vocabulary on the changed lines
 	node scripts/vocab-check.mjs $(BASE_OPT)

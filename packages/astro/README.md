@@ -2,6 +2,125 @@
 
 The Astro components of [ui-components-kit](https://github.com/odere-pro/ui-components-kit): controls, tables, charts, page layouts and parts for work with an agent. The package needs Astro 7.
 
+## Components
+
+<!-- components:start -->
+
+The package has 66 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/astro/), with its variants and states. Select a name to open that component.
+
+### Actions
+
+| Component | What it is for |
+|---|---|
+| [Button](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-button--default) | A control that starts an action on the page: save, delete, run, open a dialog. |
+| [ButtonGroup](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-button-group--default) | A named row of Buttons that belong together: the actions of 1 item, or Buttons that are on or off. |
+| [CopyButton](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-copybutton--default) | A button above a code block that copies its text and tells the user the result. |
+| [Link](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-link--default) | A text that takes the user to another page, another site or another place on the page. |
+| [ModeSwitch](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-modeswitch--default) | A button that changes the page between the dark mode and the light mode, and keeps the choice for the next visit. |
+
+### Forms
+
+| Component | What it is for |
+|---|---|
+| [Autocomplete](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-autocomplete--default) | A text field with suggestions that filter while the user types, for a list that is too long to read. |
+| [Checkbox](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-checkbox--default) | A box that turns one option of a form on or off, or picks many options of a group. |
+| [CheckboxGroup](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-checkbox-group--default) | A question with a short list of answers in a form, where the user picks as many as needed. |
+| [Field](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-field--default) | A form field for a short text, a number, a day or a time, with its label, help text and error message. |
+| [FileField](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-file-field--default) | A form field where the user chooses 1 or more files, on the native file input of the browser. |
+| [FilterBar](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-filterbar--default) | A row of chips that shows only the rows of a table with 1 value, and tells how many rows show. |
+| [MultiSelect](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-multi-select--default) | A form field for several choices in a small space: a button with a summary that opens a panel of check boxes. |
+| [Option](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-option--default) | A radio button with its label: 1 choice of a group that the page draws. |
+| [OptionGroup](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-option-group--default) | A question with a short list of answers in a form, where the user picks 1. |
+| [Select](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-select--default) | A form field with 1 choice out of many, on the native select of the browser. |
+| [Slider](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-slider--default) | A form field for a value on a scale, on the native range input of the browser, with the value next to the label. |
+| [TextArea](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-text-area--default) | A form field for a text of more than 1 line, on the native textarea of the browser. |
+
+### Dialogs and menus
+
+| Component | What it is for |
+|---|---|
+| [Dialog](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-dialog--default) | A question or a short form over the page, that the user must answer before the work goes on. |
+| [Menu](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-menu--default) | A button that opens a short list of actions, for the actions that have no place of their own on the page. |
+| [Popover](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-popover--default) | A button that opens a small panel with any content, while the page behind it stays in use. |
+| [SearchDialog](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-searchdialog--default) | A search window over the page that a key shortcut or a button opens, with results in groups. |
+| [Toast](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-toast--default) | A short message at the edge of the page that says an action is done, with a button to undo it. |
+| [Tooltip](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-tooltip--default) | A short text hint for one control, on hover and on keyboard focus. |
+
+### Navigation
+
+| Component | What it is for |
+|---|---|
+| [AppNav](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-appnav--default) | The links between the pages of an app: a list in the side column, and a top bar with a menu button on a phone. |
+| [PartNav](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-partnav--default) | A numbered list of links to the parts of a long page, that marks the part in view. |
+| [Toc](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-toc--default) | A list of links to the sections of 1 part of a document, that marks the section in view. |
+
+### Page layouts
+
+| Component | What it is for |
+|---|---|
+| [DocLayout](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/layouts-doclayout--default) | The layout of a document, a guide or a settings page: navigation on the left, the title and the text, and an optional outline on the right. |
+| [Frame](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/layouts-frame--default) | The outer layout of an app screen: navigation on the left, the content in the middle, and an optional column on the right. |
+| [Part](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/layouts-part--default) | A major unit of a long document, with a small label, a title and an opening sentence. |
+| [Section](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/layouts-section--default) | A topic inside a Part of a document, with a title that a link can go to. |
+
+### Content and text
+
+| Component | What it is for |
+|---|---|
+| [Callout](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-callout--default) | A note, a tip or a warning in a text that the reader must not miss. |
+| [Card](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-card--default) | A block that keeps the parts of one item together: a label, a title, a text, more content and its buttons. |
+| [Divider](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-divider--default) | A thin line between 2 topics of a text that have no heading between them. |
+| [Figure](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-figure--default) | A picture, a drawing or a chart in a page, with a caption under it. |
+| [Kicker](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-kicker--default) | A very short label above a heading that tells where the part sits, such as its number or its group. |
+| [Lead](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-lead--default) | One larger sentence under a heading that tells the reader the point of the page or the part. |
+| [List](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-list--default) | The items of a text: with bullets, with numbers, or with the box of a task. |
+| [Markdown](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-markdown--default) | The full text of a Markdown file, drawn with the parts of the library: tables, code, callouts, tasks and footnotes. |
+| [PageTitle](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-pagetitle--default) | The large title of an app screen, with 1 opening sentence, on a soft ink background. |
+| [Quote](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-quote--default) | The words of another text or another person, with a line at their start. |
+| [VisuallyHidden](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-visuallyhidden--default) | Words that only a screen reader reads, for a meaning that the page shows in another way. |
+
+### Tables and charts
+
+| Component | What it is for |
+|---|---|
+| [BarChart](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-barchart--default) | A bar for each step or day, with 1 marked bar that has the number: the peak, or the measured value against a target. |
+| [BulletChart](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-bulletchart--default) | A row for each measure, with a bar for the value now and a dashed line for its own target. |
+| [DataTable](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-datatable--default) | A table that a CSV text fills at build time, with a badge or an agent state for known cell texts, and rows that a FilterBar can filter. |
+| [Legend](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-legend--default) | The names of the colours and lines of a chart that you draw yourself. |
+| [LineChart](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-linechart--default) | A line for 1 value over time, with the number of today at its end. |
+| [StatTiles](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-stattiles--default) | A row of 2 to 6 main numbers, each with a name and a short text that explains it. |
+| [Table](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-table--default) | A short table whose cells you write in the page, with a caption and number columns. |
+
+### Status and messages
+
+| Component | What it is for |
+|---|---|
+| [Badge](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-badge--default) | A short word with a colour mark that tells the result of a row or an item: pass, fail, review, draft. |
+| [EmptyState](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-emptystate--default) | A block that takes the place of an empty list or view: it tells why there is no data, and one button starts the next step. |
+| [ErrorNote](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-errornote--default) | An error in the place where it happened: what went wrong, what the user can do, and an optional button to try again. |
+| [ProgressBar](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-progressbar--default) | A bar that shows how much of a task is done, or how much of a long page the reader has read. |
+
+### Work with an agent
+
+| Component | What it is for |
+|---|---|
+| [AgentAura](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-agentaura-control--button) | A line and a soft light around a control while an agent works on it. |
+| [AgentLabel](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/agent-parts-agentlabel--default) | The name of an agent with the bot icon and the word Agent, to show which agent does the work. |
+| [AgentLine](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/agent-parts-agentline--default) | A quiet line at the top of a card of an agent: the word Agent, the state in words and the run time. |
+| [AgentState](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/agent-parts-agentstate--default) | The state of an agent in words with a colour mark: working, waiting for input, error or done. |
+| [ChangePreview](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/agent-parts-changepreview--default) | A change that an agent plans, shown as a diff with Apply and Discard before anything happens. |
+| [ChatBubble](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-chatbubble--default) | A message of the user in a chat, with a fill that shows which words are their own. |
+| [Composer](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-composer--default) | The field under a chat where the user writes to an agent, sends the text and stops the agent. |
+| [InlineDiff](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/agent-parts-inlinediff--default) | The changed parts of 1 file, where the user accepts or rejects each part and can undo each decision. |
+| [ProgressLog](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/agent-parts-progresslog--default) | A list of the steps of an agent, where the user opens a step to see its tool call. |
+| [ProvenanceBadge](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/agent-parts-provenancebadge--default) | A small mark that says which agent wrote the text under it, such as Written by agent-2. |
+| [ReviewPanel](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/agent-parts-reviewpanel--default) | The review of 1 task of an agent: the changed files, the changes of the file in view, and a commit button. |
+| [TaskCard](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/agent-parts-taskcard--default) | A card for 1 task of an agent: its state, age, branch and diff size, with a button that opens the review. |
+| [ToolCallCard](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/agent-parts-toolcallcard--default) | One tool call of an agent with its state, its input and its output. |
+| [WorkSummary](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/agent-parts-worksummary--default) | One line that sums up the work of an agent: run time, files read, files changed and commands. It opens the log. |
+
+<!-- components:end -->
+
 ## Install
 
 ```bash

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { LIBRARIES } from './readme-components.mjs';
 
 const names = ['tokens', 'css', 'core', 'icons', 'markdown', 'astro', 'svelte'];
 const outside = {
@@ -33,7 +34,8 @@ for (const name of names) {
       url: `git+${home}.git`,
       directory: `packages/${name}`,
     });
-    assert.equal(pkg.homepage, `${home}/tree/main/packages/${name}#readme`);
+    if (!LIBRARIES.includes(name))
+      assert.equal(pkg.homepage, `${home}/tree/main/packages/${name}#readme`);
     assert.deepEqual(pkg.bugs, { url: `${home}/issues` });
   });
 

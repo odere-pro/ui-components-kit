@@ -14,7 +14,7 @@ CMDS_redline := all secrets source licences release
 DEFAULT_redline := all
 
 TITLE_docs := Check the documents
-CMDS_docs := all links standards vocab vocab-all vocab-keep
+CMDS_docs := all links readme standards vocab vocab-all vocab-keep
 DEFAULT_docs := all
 
 TITLE_design := Check the design rules
