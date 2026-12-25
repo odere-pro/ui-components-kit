@@ -12,6 +12,7 @@
   import { tick, untrack, type Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { hasFocus } from '../../focus.ts';
+  import { roundOf } from '../../new-change.svelte.ts';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
   import type { EventProps } from '../../events.ts';
@@ -59,6 +60,12 @@
       else button.removeAttribute('aria-current');
   };
   let element: HTMLElement | undefined = $state.raw();
+  const listed = $derived(JSON.stringify(files));
+  const round = roundOf({
+    change: () => JSON.stringify([task, listed]),
+    root: () => element,
+    isDecidedByUser: ({ dataset }) => !closed && dataset.closed !== undefined,
+  });
   $effect.pre(() => {
     const root = untrack(() => element);
     if (!closed || !root || root.dataset.closed !== undefined || !hasFocus(root)) return;
@@ -74,25 +81,27 @@
     </span>{removed}
   </span>{/snippet}
 
-<section
-  {...root}
-  bind:this={element}
-  {@attach whileShown(reviewFlow.bindReviewPanel, [files, closed])}
->
-  <h3 id={heading} tabindex="-1">{task}</h3>
-  <ul role="list" {@attach markCurrent}>
-    {#each files as entry (entry.file)}<li>
-        {#if !closed}<Button
-            label={`${entry.file} ${addedText} ${entry.added} ${removedText} ${entry.removed}`}
-            value={entry.file}
-            current={entry.file === current}
-            hidden
-          >
-            {#snippet labelContent()}{@render entryText(entry)}{/snippet}
-          </Button>{/if}<span data-ui-file-text>{@render entryText(entry)}</span>
-      </li>{/each}
-  </ul>
-  {#if !closed}<div data-ui-changes>{@render changes?.()}</div>{/if}
-  {#if !closed}<div data-ui-actions hidden><Button label={commitLabel} value="commit" /></div>{/if}
-  <p role="status" data-ui-status {@attach writeStatus}>{statusText}</p>
-</section>
+{#key round.count}<section
+    {...root}
+    bind:this={element}
+    {@attach whileShown(reviewFlow.bindReviewPanel, [listed, closed])}
+  >
+    <h3 id={heading} tabindex="-1">{task}</h3>
+    <ul role="list" {@attach markCurrent}>
+      {#each files as entry (entry.file)}<li>
+          {#if !closed}<Button
+              label={`${entry.file} ${addedText} ${entry.added} ${removedText} ${entry.removed}`}
+              value={entry.file}
+              current={entry.file === current}
+              hidden
+            >
+              {#snippet labelContent()}{@render entryText(entry)}{/snippet}
+            </Button>{/if}<span data-ui-file-text>{@render entryText(entry)}</span>
+        </li>{/each}
+    </ul>
+    {#if !closed}<div data-ui-changes>{@render changes?.()}</div>{/if}
+    {#if !closed}<div data-ui-actions hidden>
+        <Button label={commitLabel} value="commit" />
+      </div>{/if}
+    <p role="status" data-ui-status {@attach writeStatus}>{statusText}</p>
+  </section>{/key}

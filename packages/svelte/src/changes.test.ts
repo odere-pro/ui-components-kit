@@ -49,6 +49,9 @@ describe('a component that stays on the page while its props change', () => {
     const isValid = () => box.evaluate((input: HTMLInputElement) => input.checkValidity());
     expect(await isValid()).toBe(true);
     await change({ values: [] });
+    expect(await box.isChecked()).toBe(true);
+    expect(await isValid()).toBe(true);
+    await box.uncheck();
     expect(await isValid()).toBe(false);
     expect(faults).toEqual([]);
   });

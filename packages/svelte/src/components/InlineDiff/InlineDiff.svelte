@@ -11,6 +11,7 @@
   import { givenProps } from '../../given-props.ts';
   import { checkmark16, dismiss16 } from '@odere-pro/ui-components-kit-icons';
   import { tick, untrack } from 'svelte';
+  import { SvelteMap } from 'svelte/reactivity';
   import type { HTMLAttributes } from 'svelte/elements';
   import { hasFocus, tell } from '../../focus.ts';
   import { rootAttributes } from '../../root-attributes.ts';
@@ -66,6 +67,37 @@
   let element: HTMLElement | undefined = $state.raw();
   const decisionsOf = () => new Map(hunks.map(({ id, decision }) => [id, decision]));
   let last = untrack(decisionsOf);
+  const focusOn = (id: string) => {
+    const part = [...(element?.children ?? [])].find(
+      (child) => child instanceof HTMLElement && child.dataset.id === id,
+    );
+    const button = [...(part?.querySelectorAll('button') ?? [])].find((own) =>
+      own.checkVisibility(),
+    );
+    (button ?? (part as HTMLElement | undefined))?.focus();
+  };
+  const linesOf = () => new Map(hunks.map(({ id, lines }) => [id, JSON.stringify([file, lines])]));
+  const rounds = new SvelteMap<string, number>();
+  let lastLines = untrack(linesOf);
+  $effect.pre(() => {
+    const before = lastLines;
+    lastLines = linesOf();
+    untrack(() => {
+      if (!element) return;
+      const parts = [...element.querySelectorAll<HTMLElement>(':scope > [data-ui-hunk]')];
+      const old = hunks.flatMap(({ id, decision }) => {
+        const part = parts.find(({ dataset }) => dataset.id === id);
+        const isNew = before.has(id) && before.get(id) !== lastLines.get(id);
+        const isDecidedByUser = decision === last.get(id) && part?.dataset.decision !== decision;
+        return part && isNew && isDecidedByUser ? [{ id, part }] : [];
+      });
+      if (old.length === 0) return;
+      const held = old.find(({ part }) => hasFocus(part))?.id;
+      for (const { id } of old) rounds.set(id, (rounds.get(id) ?? 0) + 1);
+      tell(element, '');
+      if (held !== undefined) void tick().then(() => focusOn(held));
+    });
+  });
   $effect.pre(() => {
     const before = last;
     last = decisionsOf();
@@ -98,7 +130,7 @@
 </script>
 
 <div {...root} bind:this={element} {@attach whileShown(diffDecisions.bindInlineDiff)}>
-  {#each hunks as hunk, index (hunk.id)}
+  {#each hunks as hunk, index (`${rounds.get(hunk.id) ?? 0} ${hunk.id}`)}
     <div data-ui-hunk data-id={hunk.id} data-decision={hunk.decision} tabindex="-1">
       <div>
         {#if index === 0}<p><code>{file}</code></p>{/if}

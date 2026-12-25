@@ -40,6 +40,10 @@ export default [
     rules: { 'svelte/no-at-html-tags': 'off', 'svelte/no-useless-mustaches': 'off' },
   },
   {
+    files: ['**/*.svelte.ts'],
+    languageOptions: { parserOptions: { parser: tseslint.parser } },
+  },
+  {
     languageOptions: { globals: globals.node },
   },
   {

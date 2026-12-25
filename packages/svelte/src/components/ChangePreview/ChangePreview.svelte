@@ -15,6 +15,7 @@
   import { tick, untrack } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { hasFocus, tell } from '../../focus.ts';
+  import { roundOf } from '../../new-change.svelte.ts';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
   import type { EventProps } from '../../events.ts';
@@ -78,44 +79,49 @@
       tell(root, text);
     });
   });
-  let round = {};
+  const round = roundOf({
+    change: () => JSON.stringify([title, file, lines]),
+    root: () => element,
+    isDecidedByUser: ({ dataset }) => decision === undefined && dataset.decision !== undefined,
+  });
+  let open = {};
   const lastOpen = $derived.by(() => {
-    if (decision === undefined) round = {};
-    return round;
+    if (decision === undefined) open = {};
+    return open;
   });
 </script>
 
-<section
-  {...root}
-  bind:this={element}
-  {@attach whileShown(previewDecisions.bindChangePreview, lastOpen)}
->
-  {#if agentLine !== undefined}{#key decision}<AgentLine
-        label={agentLine.label}
-        state={agentState}
-        stateLabel={agentLine.stateLabels[agentState]}
-        {...agentLine.time === undefined ? {} : { time: agentLine.time }}
-      />{/key}{/if}
-  <header>
-    <h3 id={heading} tabindex="-1">{title}</h3>
-    {#if file !== undefined}<p><code>{file}</code></p>{/if}
-  </header>
-  <ol role="list">
-    {#each lines as line, i (i)}<li data-change={line.change}>
-        <span aria-hidden="true">{signs[line.change]}</span>{#if line.change !== 'same'}<span
-            class="ui-visually-hidden"
-          >
-            {spoken[line.change]}
-          </span>{/if}<DiffCode text={line.text} />
-      </li>{/each}
-  </ol>
-  {#if decision === undefined}<div data-ui-actions hidden>
-      <Button label={applyLabel} value="apply" seal describedBy={heading}>
-        {@html checkmark16}
-      </Button><Button label={discardLabel} value="discard" describedBy={heading} />
-    </div>{/if}
-  {#key decision}<p data-ui-word hidden={decision === undefined}>
-      {decision && word[decision]}
-    </p>{/key}
-  <p class="ui-visually-hidden" role="status" data-ui-status></p>
-</section>
+{#key round.count}<section
+    {...root}
+    bind:this={element}
+    {@attach whileShown(previewDecisions.bindChangePreview, lastOpen)}
+  >
+    {#if agentLine !== undefined}{#key decision}<AgentLine
+          label={agentLine.label}
+          state={agentState}
+          stateLabel={agentLine.stateLabels[agentState]}
+          {...agentLine.time === undefined ? {} : { time: agentLine.time }}
+        />{/key}{/if}
+    <header>
+      <h3 id={heading} tabindex="-1">{title}</h3>
+      {#if file !== undefined}<p><code>{file}</code></p>{/if}
+    </header>
+    <ol role="list">
+      {#each lines as line, i (i)}<li data-change={line.change}>
+          <span aria-hidden="true">{signs[line.change]}</span>{#if line.change !== 'same'}<span
+              class="ui-visually-hidden"
+            >
+              {spoken[line.change]}
+            </span>{/if}<DiffCode text={line.text} />
+        </li>{/each}
+    </ol>
+    {#if decision === undefined}<div data-ui-actions hidden>
+        <Button label={applyLabel} value="apply" seal describedBy={heading}>
+          {@html checkmark16}
+        </Button><Button label={discardLabel} value="discard" describedBy={heading} />
+      </div>{/if}
+    {#key decision}<p data-ui-word hidden={decision === undefined}>
+        {decision && word[decision]}
+      </p>{/key}
+    <p class="ui-visually-hidden" role="status" data-ui-status></p>
+  </section>{/key}

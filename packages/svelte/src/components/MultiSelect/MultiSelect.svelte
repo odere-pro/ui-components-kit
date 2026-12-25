@@ -42,12 +42,12 @@
   const summaryId = partId('multi-select', 'summary', uid);
   const panelId = partId('multi-select', 'panel', uid);
   const chosen = $derived(options.filter((option) => values.includes(option.value)));
-  const summary = $derived(
+  const summaryOf = (picked: typeof options) =>
     multiSelectSummary(
-      chosen.map((option) => option.label),
+      picked.map((option) => option.label),
       { noneLabel, countLabel },
-    ),
-  );
+    );
+  const summary = $derived(summaryOf(chosen));
   const demand = $derived(required === true ? (requiredMessage ?? '') : undefined);
   const setup = $derived(JSON.stringify([options, noneLabel, countLabel, demand]));
   const root = $derived(
@@ -72,10 +72,13 @@
     return multiSelectPanel.bindMultiSelect(element);
   };
   const showValues = (control: HTMLElement) => {
+    const boxes = [...(control.parentElement?.querySelectorAll('input') ?? [])];
+    const ticked = values && options.filter((_, index) => boxes[index]?.checked);
     const shown = control.querySelector('[data-part="summary"]');
-    if (shown && shown.textContent !== summary) shown.textContent = summary;
-    const first = control.parentElement?.querySelector('input');
-    const missing = chosen.length === 0 ? demand : undefined;
+    const text = summaryOf(ticked);
+    if (shown && shown.textContent !== text) shown.textContent = text;
+    const [first] = boxes;
+    const missing = ticked.length === 0 ? demand : undefined;
     if (!first) return;
     first.required = missing === '';
     first.setCustomValidity(missing ?? '');

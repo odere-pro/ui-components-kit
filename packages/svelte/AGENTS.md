@@ -29,6 +29,7 @@ The owner asked for 100% parity, and for 2 libraries that are completely separat
 | `src/test/browser-page.ts` | Builds a page of a test and opens it in Chromium |
 | `src/components/MultiSelect/multi-select.css` | It gives the button of the MultiSelect its height again, because a bundler can load a later copy of `shared/form-control.css` |
 | `src/events.ts` | The types of the events of each component. `EventProps<'Dialog'>` gives the props `onconfirm` and `ondismiss`. The names come from the lists of `core`. `core` has no type for most of the details, so they are here |
+| `src/new-change.svelte.ts`, `src/new-change.test.ts` | `roundOf` draws ChangePreview and ReviewPanel again when the app gives another change after a decision of the user. An equal change keeps the decision. InlineDiff does this for each hunk. The test also proves that the text of the MultiSelect equals the boxes that the form sends |
 | `src/while-shown.ts` | `{@attach whileShown(bind)}` binds a behaviour of `core` while the element is on the page |
 | `src/page-scrollspy.ts` | Counts the parts that use the 1 scrollspy of the page (PartNav, Toc, ProgressBar), and stops it when the last one leaves |
 | `src/markdown/page-ids.ts` | Keeps the ids of 2 Markdown texts on 1 page apart. On the server, the list of texts hangs on the abort signal of the render, so 2 requests share nothing. That needs Svelte 5.57 or newer. In the browser, a text gets its ids again when an earlier text leaves |
