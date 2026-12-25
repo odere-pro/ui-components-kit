@@ -97,10 +97,10 @@ Do not use `npm publish` for this step. It keeps the range `workspace:*` in the 
 
 ### Add a package after the first release
 
-The release skips a package with `"private": true`. `@odere-pro/svelte` is private until its library is complete. The owner does these steps 1 time for such a package:
+The release skips a package with `"private": true`. A new library stays private until it is complete. The owner does these steps 1 time for such a package:
 
 1. Remove `"private": true` from its `package.json`, and merge the change.
-2. Run `make pkg pack`, `make pkg size` and `make pkg fixture LIBRARY=svelte`.
+2. Run `make pkg pack`, `make pkg size` and `make pkg fixture`.
 3. Make the name of the package on npm with version 0.0.0. Follow the section before this one, for this package only.
 4. Add the trusted publisher to the package on npmjs.com, with the values of the table above.
 

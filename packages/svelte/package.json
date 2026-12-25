@@ -1,7 +1,6 @@
 {
   "name": "@odere-pro/svelte",
   "version": "0.0.0",
-  "private": true,
   "description": "Svelte components of the design library.",
   "keywords": [
     "svelte",
