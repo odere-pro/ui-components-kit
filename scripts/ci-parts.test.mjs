@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { makeCommands } from './ci-checks.mjs';
-import { LAYERS } from './faults-layers.mjs';
+import { faults } from './faults-data.mjs';
+import { groups, select } from './faults.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (file) => readFileSync(join(ROOT, file), 'utf8');
@@ -71,11 +72,16 @@ test('CI and the nightly run compare the images of each library in a job of its 
   }
 });
 
-test('the nightly run checks the known faults of each layer in 1 job', () => {
+test('the nightly run checks each known fault in 1 job, and no job runs 2 groups at once', () => {
   const workflow = read('.github/workflows/nightly.yml');
-  const faults = workflow.slice(workflow.indexOf('  faults:'), workflow.indexOf('  visual:'));
-  const parts = /layers:\n((?: +- \S+\n)+)/.exec(faults)?.[1].match(/[\w-]+(?=[,\n])/g);
-  assert.match(faults, /make test faults FAULTS=\$\{\{ matrix\.layers \}\}/);
+  const job = workflow.slice(workflow.indexOf('  faults:'), workflow.indexOf('  visual:'));
+  const parts = /matrix:\n +faults:\n((?: +- \S+\n)+)/.exec(job)?.[1].match(/[^\s-]\S*/g) ?? [];
+  assert.match(job, /make test faults FAULTS=\$\{\{ matrix\.faults \}\}/);
   assert.match(workflow, /make test faults FAULTS=image/);
-  assert.deepEqual([...(parts ?? []), 'image'].sort(), [...LAYERS].sort());
+  const jobs = [...parts, 'image'].map((part) => select(faults, part));
+  for (const list of jobs) assert.equal(groups(list).length, 1);
+  assert.deepEqual(
+    jobs.flatMap((list) => list.map(({ id }) => id)).sort(),
+    faults.map(({ id }) => id).sort(),
+  );
 });

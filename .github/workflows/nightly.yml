@@ -32,16 +32,17 @@ jobs:
       - run: make pkg pack
 
   faults:
-    name: Known faults (${{ matrix.layers }})
+    name: Known faults (${{ matrix.faults }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        layers:
+        faults:
           - core
           - tokens,css,render,story
-          - measure
+          - story-before
+          - forced-pressed-label,current-line
           - page
           - svelte-render,svelte-story
     steps:
@@ -53,7 +54,7 @@ jobs:
           cache: pnpm
       - run: make dev install
       - run: pnpm --filter @odere-pro/ui-components-kit-astro exec playwright install --with-deps chromium
-      - run: make test faults FAULTS=${{ matrix.layers }}
+      - run: make test faults FAULTS=${{ matrix.faults }}
 
   visual:
     name: Visual (${{ matrix.library }})
