@@ -6,7 +6,7 @@ The React components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 
 <!-- components:start -->
 
-The package has 20 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
+The package has 30 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -27,6 +27,11 @@ The package has 20 components. [See each one in the Storybook](https://odere-pro
 | Component | What it is for |
 |---|---|
 | [Dialog](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-dialog--default) | A question or a short form over the page, that the user must answer before the work goes on. |
+| [Menu](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-menu--default) | A button that opens a short list of actions, for the actions that have no place of their own on the page. |
+| [Popover](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-popover--default) | A button that opens a small panel with any content, while the page behind it stays in use. |
+| [SearchDialog](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-searchdialog--default) | A search window over the page that a key shortcut or a button opens, with results in groups. |
+| [Toast](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-toast--default) | A short message at the edge of the page that says an action is done, with a button to undo it. |
+| [Tooltip](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-tooltip--default) | A short text hint for one control, on hover and on keyboard focus. |
 
 ### Navigation
 
@@ -49,6 +54,7 @@ The package has 20 components. [See each one in the Storybook](https://odere-pro
 
 | Component | What it is for |
 |---|---|
+| [Figure](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-figure--default) | A picture, a drawing or a chart in a page, with a caption under it. |
 | [Kicker](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-kicker--default) | A very short label above a heading that tells where the part sits, such as its number or its group. |
 | [Lead](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-lead--default) | One larger sentence under a heading that tells the reader the point of the page or the part. |
 | [List](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-list--default) | The items of a text: with bullets, with numbers, or with the box of a task. |
@@ -59,6 +65,10 @@ The package has 20 components. [See each one in the Storybook](https://odere-pro
 
 | Component | What it is for |
 |---|---|
+| [BarChart](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-barchart--default) | A bar for each step or day, with 1 marked bar that has the number: the peak, or the measured value against a target. |
+| [BulletChart](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-bulletchart--default) | A row for each measure, with a bar for the value now and a dashed line for its own target. |
+| [Legend](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-legend--default) | The names of the colours and lines of a chart that you draw yourself. |
+| [LineChart](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-linechart--default) | A line for 1 value over time, with the number of today at its end. |
 | [StatTiles](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-stattiles--default) | A row of 2 to 6 main numbers, each with a name and a short text that explains it. |
 
 ### Work with an agent
