@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  TURBO_SCM_BASE: ${{ github.event_name == 'pull_request' && 'origin/main' || github.event.before }}
+  TURBO_SCM_BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
   TURBO_TELEMETRY_DISABLED: '1'
   STORYBOOK_DISABLE_TELEMETRY: '1'
 
@@ -118,6 +118,8 @@ jobs:
         run: make pkg fixture-changed
         env:
           FIXTURE_BROWSERS: ${{ matrix.browser }}
+      - if: matrix.task == 'pack-check' && matrix.part == 1
+        run: make pkg size
 
   visual:
     name: Visual (${{ matrix.library }} ${{ matrix.mode }})

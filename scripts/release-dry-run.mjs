@@ -56,7 +56,7 @@ export function changelogSection(text, version) {
   return (end === -1 ? rest : rest.slice(0, end)).join('\n').trim();
 }
 
-function packages(root) {
+export function packages(root) {
   const dir = join(root, 'packages');
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
@@ -69,8 +69,10 @@ function packages(root) {
         path: `packages/${name}`,
         name: manifest.name,
         version: manifest.version,
+        private: manifest.private === true,
       };
-    });
+    })
+    .filter((pkg) => !pkg.private);
 }
 
 function changelogOf(pkg) {
@@ -87,13 +89,25 @@ export function releaseNotes(root, tag) {
   return changelogOf({ ...pkg, version }) ?? `No changelog entry for ${tag}.`;
 }
 
-export function currentTags(root) {
+export function packageTags(root) {
   const existing = new Set(
     execFileSync('git', ['-C', root, 'tag', '--list'], { encoding: 'utf8' }).split('\n'),
   );
-  return packages(root)
-    .map((pkg) => `${pkg.name}@${pkg.version}`)
-    .filter((tag) => existing.has(tag));
+  const wanted = packages(root).map((pkg) => `${pkg.name}@${pkg.version}`);
+  return {
+    made: wanted.filter((tag) => existing.has(tag)),
+    missing: wanted.filter((tag) => !existing.has(tag)),
+  };
+}
+
+function tagsCommand(root, all) {
+  const { made, missing } = packageTags(root);
+  if (made.length === 0 || (all && missing.length > 0)) {
+    console.error(`release-dry-run: git has no tag for ${missing.join(', ') || 'any package'}`);
+    return 1;
+  }
+  if (!all) for (const tag of made) console.log(tag);
+  return 0;
 }
 
 function headVersion(root, path) {
@@ -196,10 +210,8 @@ export async function dryRun({ root, run = runCommand, skipChecks = false, keep 
 
 async function main(args) {
   const root = process.cwd();
-  if (args.includes('--tags')) {
-    for (const tag of currentTags(root)) console.log(tag);
-    return 0;
-  }
+  if (args.includes('--tags')) return tagsCommand(root, false);
+  if (args.includes('--check-tags')) return tagsCommand(root, true);
   const notes = args.indexOf('--notes');
   if (notes !== -1) {
     try {

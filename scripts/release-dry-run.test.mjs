@@ -133,20 +133,20 @@ test('L-18 --tags prints the tag of each current version that git has', () => {
     execFileSync('git', ['-C', root, '-c', 'user.name=t', '-c', 'user.email=t@t.t', ...args], {
       env,
     });
-  const tags = () => {
+  const tags = (status) => {
     const result = spawnSync(process.execPath, [SCRIPT, '--tags'], {
       cwd: root,
       env,
       encoding: 'utf8',
     });
-    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.status, status, result.stderr);
     return result.stdout;
   };
   git('-c', 'commit.gpgsign=false', 'commit', '-q', '-m', 'Start');
   git('tag', '--no-sign', '@odere-pro/ui-components-kit-x@0.0.9');
-  assert.equal(tags(), '');
+  assert.equal(tags(1), '');
   git('tag', '--no-sign', '@odere-pro/ui-components-kit-x@0.1.0');
-  assert.equal(tags(), '@odere-pro/ui-components-kit-x@0.1.0\n');
+  assert.equal(tags(0), '@odere-pro/ui-components-kit-x@0.1.0\n');
 });
 
 test('R5-2 changelogSection returns the lines of one version', () => {

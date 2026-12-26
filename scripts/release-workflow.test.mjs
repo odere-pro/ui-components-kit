@@ -53,7 +53,7 @@ test('R5-2 the publish job runs only for a tag, after verify, in the npm environ
 });
 
 test('T-1 the publish job changes no version and pushes nothing to main', () => {
-  assert.doesNotMatch(JOBS.publish, /changeset version|git (?:add|commit|config)|HEAD:main/);
+  assert.doesNotMatch(JOBS.publish, /changeset version|git (?:add|commit)|HEAD:main/);
   const pushes = JOBS.publish.match(/git push .+/g);
   assert.deepEqual(pushes, [tagPush]);
 });
@@ -72,9 +72,7 @@ test('T-1 each job checks the tag before the slow steps and before the publish',
 });
 
 test('R5-2 the tags and the release notes still go out after a partial publish', () => {
-  const after = steps(JOBS.publish).filter((step) =>
-    /git push origin "refs\/tags|gh release/.test(step),
-  );
+  const after = steps(JOBS.publish).filter((step) => step.includes('release-dry-run.mjs --tags'));
   assert.equal(after.length, 2);
   for (const step of after) {
     assert.match(step, /if: \$\{\{ !cancelled\(\) \}\}/);
@@ -89,6 +87,33 @@ test('L-18 the missing tags are made after a publish that passed and before the 
   const publish = list.findIndex((step) => findCommands(step).length > 0);
   assert.ok(publish !== -1 && publish < make && make < send);
   assert.doesNotMatch(list[make], /if:/);
+});
+
+test('T-2 git has a name before the publish, and the tags are checked before the push', () => {
+  const list = steps(JOBS.publish);
+  const at = (text) => list.findIndex((step) => step.includes(text));
+  const name = Math.min(at('git config user.name'), at('git config user.email'));
+  const check = at('release-dry-run.mjs --check-tags');
+  const publish = list.findIndex((step) => findCommands(step).length > 0);
+  assert.ok(name !== -1 && name < publish);
+  assert.ok(at('changeset git-tag') < check && check < at(tagPush));
+  assert.doesNotMatch(list[check], /if:|continue-on-error/);
+});
+
+test('T-2 the release of a package never takes the mark Latest', () => {
+  const creates = JOBS.publish.match(/gh release create "\$tag".+/g);
+  assert.equal(creates.length, 1);
+  assert.match(creates[0], / --latest=false(?: |$)/);
+});
+
+test('T-2 the last step writes 1 release for all packages, only when each step before it passed', () => {
+  const list = steps(JOBS.publish);
+  const last = list.at(-1);
+  assert.match(last, /node scripts\/release-notes\.mjs "\$GITHUB_REF_NAME"/);
+  assert.match(last, /gh release view "\$GITHUB_REF_NAME"/);
+  assert.match(last, /gh release create "\$GITHUB_REF_NAME" --verify-tag --latest /);
+  assert.doesNotMatch(last, /if:|continue-on-error/);
+  assert.equal(JOBS.publish.match(/gh release create/g).length, 2);
 });
 
 test('H-5 the publish job checks the repository field before the publish', () => {
