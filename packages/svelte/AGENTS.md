@@ -87,6 +87,13 @@ An app can write `bind:value`, `bind:values` or `bind:checked` on a form control
 - Svelte does not tell a component if its parent uses `bind:`. `twoWay` finds out at the first input of the user: it writes the value, then reads the prop again.
 - A value must still pass the check of the contract. If an app changes the options, it gives a value that is in them in the same step.
 
+## The state before the first paint
+
+`mode.prePaint` and `sideColumns.prePaint` of `core` are scripts as a text. They set the saved mode, and the saved side columns of a Frame with `sideControls`, before the first paint.
+
+- An app puts the text in the `head` of `src/app.html`. If its policy refuses inline scripts, it saves the text as a file in `static/` and loads it with `<script src>`.
+- Without the script, the Frame sets the saved widths when it starts in the browser.
+
 ## Rules for a component
 
 1. Never import a file of `packages/astro`. ESLint fails on it.

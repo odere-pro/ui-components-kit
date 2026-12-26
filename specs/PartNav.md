@@ -24,7 +24,8 @@ Bottom line: a PartNav is a list of links to the parts of a long page. Each row 
 - The contract has no prop that marks the current part. Each row has the attribute `data-part-link` with the number of its part. The behaviour `scrollspy` finds each Part by `main .ui-part[data-part]`, so the `data-part` of a chart or of StatTiles does not count. It writes `aria-current="location"` on the Link of the part in view (Q-5). The script of each library calls `scrollspy.bindPageScrollspy(window)`, which binds a page once.
 - After a jump, `scrollspy` marks the part that the user jumped to, also when the part is short. At the end of the page, it marks the last part. The [Toc](Toc.md) spec gives the rule.
 - `scrollspy` also writes the `id` of the section or the part in view into the address of the page. The [Toc](Toc.md) spec gives the rule.
-- A `current` Link also shows a 1 px line in `color.strong` at its start, 8 px from the text ([Link](Link.md) Q-2).
+- A `current` Link has no line at its start, so its text stays at the same place (Q-6). A Link of a Toc has the line ([Link](Link.md) Q-2).
+- With forced colours, the 2 text colours are the same. Then the `current` Link has an underline.
 - The build refuses props that break a rule of `partNavProblems` in the core package: an empty `label`, no part, an `id` or a `number` that 2 parts share, an `id` with a space or `#`, and an empty `number` or `label`.
 - Keyboard: Tab moves the focus to each Link in order. Enter follows the Link. The counter takes no focus.
 - The PartNav holds no fixed text. The label of the group and of each Link come from props.
@@ -61,7 +62,7 @@ Bottom line: a PartNav is a list of links to the parts of a long page. Each row 
 
 | State | When it applies |
 |---|---|
-| current | The part is in view. The behaviour `scrollspy` writes `aria-current="location"` on its Link. The Link shows the line of `current` ([Link](Link.md) Q-2). The Link and its counter have the text colour (K-11, Q-6) |
+| current | The part is in view. The behaviour `scrollspy` writes `aria-current="location"` on its Link. The Link and its counter have the text colour, and the text does not move (K-11, Q-6) |
 | hover | The pointer is on a Link. Its text has the text colour (K-11) |
 | focus-visible | A Link has the keyboard focus. The focus ring shows (L-4) |
 | mobile screen | On a screen with a coarse pointer, each row is 55 px. The page puts the list at the start of the content (Q-3) |
@@ -90,7 +91,7 @@ The style reads only `--ui-*` variables. The Link tokens are in [Link](Link.md).
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | A `nav` with a name holds an `ol` of native `a` elements. The `ol` gives the place of each row, so the counter is `aria-hidden`. The behaviour `scrollspy` writes `aria-current="location"` on the Link of the part in view (Q-5, WCAG 4.1.2). The `current` Link shows a line at its start, so colour is not the only sign (Link Q-2). Tab and Enter come from the native element. The list wraps at 320 CSS px with no horizontal scroll |
+| DS-1 | A `nav` with a name holds an `ol` of native `a` elements. The `ol` gives the place of each row, so the counter is `aria-hidden`. The behaviour `scrollspy` writes `aria-current="location"` on the Link of the part in view (Q-5, WCAG 4.1.2). In light and dark mode, only the text colour shows the `current` Link: the full text colour is 2.9:1 to the muted one. The owner chose this (Q-6). `aria-current` tells it to a screen reader, and forced colours add an underline. Tab and Enter come from the native element. The list wraps at 320 CSS px with no horizontal scroll |
 | DS-2 | The Link has `color.muted` at rest, and `color.text` on hover and when it is `current`. The counter of the current part has `color.text` too: `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, and on `color.surface` 16.29:1 light and 15.12:1 dark (C-5). `color.text` on `color.side` is 16.29:1 light and 17.32:1 dark (C-5). `color.muted` for the counter and the Link on `color.page` is 6.09:1 light and 5.54:1 dark, on `color.surface` 5.62:1 light and 5.10:1 dark, and on `color.side` 5.62:1 light and 5.84:1 dark (C-5, Q-4). `color.focus` on `color.page` is 4.52:1 light and 5.02:1 dark, and on `color.surface` 4.17:1 light and 4.62:1 dark (L-4, C-5). `color.focus` has the values of the seal (L-4), so the pair "seal on side" of C-5 gives it on `color.side`: 4.17:1 light and 5.29:1 dark |
 | DS-3 | The style reads only the `--ui-*` variables of the table "Tokens" and of the Link. It holds no raw colour, size or font value. The rule `@media (pointer: coarse)` sets the rows of a mobile screen (taste OQ-10). It holds no width |
 | DS-4 | The spec uses the terms PartNav, Toc, Frame, Link, `current`, `scrollspy`, label, slot, focus ring, hover, focus-visible and screen. The terms nav, list, row and counter are proposals. See [Proposed terms](#proposed-terms). It uses no word of the do-not-use list |
@@ -119,13 +120,13 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 
 | ID | Question | Options from the rules |
 |---|---|---|
-| SQ-2 | Closed. What is the look of a Link, and of `current`? | Owner answer, 2026-12-22: K-11 gives a Link of the PartNav its own look: the Label role, muted, no underline, and the text colour on hover. `current` is a 1 px line in `color.strong` at the start of the Link, 8 px from the text |
+| SQ-2 | Closed. What is the look of a Link, and of `current`? | Owner answer, 2026-12-22: K-11 gives a Link of the PartNav its own look: the Label role, muted, no underline, and the text colour on hover. `current` was a 1 px line in `color.strong` at the start of the Link, 8 px from the text. Q-6 removed it |
 | Q-1 | To confirm. No rule gives the row height of a PartNav on a wide screen | Built as the design guide, to confirm: 34 px from row to row, as a row of 21 px and a gap of 13 px |
 | Q-2 | Closed. What does the counter show, and how does it look? | Owner answer, 2026-12-22 (NV-2c, CT-3d): option A. Only the number of the part, from `parts[].number`, in the form "1". The contract drops `counter`. The counter has the Label role and `color.muted`, as its Link (K-11) |
 | Q-3 | Closed. S-5 turns the navigation into a top bar of 55 px. No rule says where the list of parts goes | Owner answer, 2026-12-22 (NV-2b): option A. The list sits at the start of the content, with rows of 55 px, and needs no script. The PartNav gives 55 px rows on a screen with a coarse pointer, the meaning of a mobile screen in taste OQ-10 |
 | Q-4 | Closed. C-5 has no pair for muted text on the side ground of dark mode (C-2). Can the counter sit in the side column? | Owner answer, 2026-12-22: option B. The counter in the side column uses `color.muted` (C-1, C-2: muted). C-5 gives the pair "muted on side": 5.62:1 light and 5.84:1 dark |
 | Q-5 | Closed. A Link of a PartNav points to a part of the same page, not to another page | Owner answer, 2026-12-22 (NV-1a): `scrollspy` writes `aria-current="location"`. The Link gives the `current` look to `page` and `location`. The current part is wired with `data-part-link` and `scrollspy`, with no static prop |
-| Q-6 | Closed. The current part had only the line at its start. Does its colour also change? | Owner answer, 2026-12-23: the current part has the full text colour and the other parts are muted, as on a page that the owner showed. The number has the colour of its Link. The line stays (K-11) |
+| Q-6 | Closed. The current part had only the line at its start. Does its colour also change? | Owner answer, 2026-12-23: the current part has the full text colour and the other parts are muted, as on a page that the owner showed. The number has the colour of its Link. Owner answer, 2026-12-26: "I do not like vertical line remove it". The line goes, in the PartNav only (K-11) |
 
 ## Proposed terms
 

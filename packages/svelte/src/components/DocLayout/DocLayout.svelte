@@ -16,12 +16,13 @@
   type Props = Own & Omit<HTMLAttributes<HTMLDivElement>, keyof Own>;
 
   const { children, left, right, ...props }: Props = $props();
-  const { title, kicker, leftLabel, rightLabel, skipLabel, ...attributes } = $derived(
+  const { title, kicker, leftLabel, rightLabel, skipLabel, sideControls, ...attributes } = $derived(
     givenProps(docLayout.props, checked('DocLayout', props, docLayoutProblems)),
   );
   const given = $derived({
     ...(rightLabel === undefined ? {} : { rightLabel }),
     ...(skipLabel === undefined ? {} : { skipLabel }),
+    ...(sideControls === undefined ? {} : { sideControls }),
     ...(left === undefined ? {} : { left }),
     ...(right === undefined ? {} : { right }),
   });

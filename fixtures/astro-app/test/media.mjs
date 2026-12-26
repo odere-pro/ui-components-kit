@@ -13,6 +13,14 @@ export const openLayers = (page) =>
     document.querySelector('.ui-dialog').showModal();
   });
 
+export const markPart = (page) =>
+  page
+    .locator('.ui-part-nav a')
+    .first()
+    .evaluate((link) => {
+      link.setAttribute('aria-current', 'location');
+    });
+
 export const problemsOf = (page, rows) => page.evaluate((list) => window.mediaProblems(list), rows);
 
 export const uncovered = (page, rows) =>
@@ -97,7 +105,10 @@ export const addMediaTools = (page) =>
       return color;
     };
     const check = ([selector, property, wanted, state]) => {
-      const value = wanted.replace(/\b(?:Canvas|Highlight|GrayText|LinkText)\w*/g, systemColour);
+      const value = wanted.replace(
+        /\b(?:Canvas|Highlight|GrayText|LinkText|ButtonText)\w*/g,
+        systemColour,
+      );
       const [element, pseudo] = selector.split('::');
       const elements = [...document.querySelectorAll(element)];
       const found = elements.map((element) => {

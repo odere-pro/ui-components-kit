@@ -1,0 +1,66 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import DocLayout from '@odere-pro/ui-components-kit-astro/DocLayout.astro';
+import Part from '@odere-pro/ui-components-kit-astro/Part.astro';
+import PartNav from '@odere-pro/ui-components-kit-astro/PartNav.astro';
+import ProgressBar from '@odere-pro/ui-components-kit-astro/ProgressBar.astro';
+
+export const getStaticPaths = () => ['one', 'two'].map((page) => ({ params: { page } }));
+
+const { page } = Astro.params;
+const parts = [
+  { id: 'start', number: '1', label: 'Start' },
+  { id: 'use', number: '2', label: 'Use it' },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Page {page}</title>
+    <script is:inline src="/side-columns.js"></script>
+    <ClientRouter />
+  </head>
+  <body>
+    <DocLayout
+      title={`Page ${page}`}
+      kicker="Guides"
+      leftLabel="Parts"
+      rightLabel="Notes"
+      sideControls
+    >
+      <Fragment slot="left">
+        <ProgressBar
+          value={0}
+          label="Read"
+          text="0% read"
+          variant="dotted"
+          template="{percent}% read"
+          detail="Part 1 of 2"
+          detailTemplate="Part {part} of {total}"
+        />
+        <PartNav label="Parts" parts={parts} />
+      </Fragment>
+      <p slot="right">Text.</p>
+      <a data-next href={page === 'one' ? '/side-controls/two/' : '/side-controls/one/'}
+        >Next page</a
+      >
+      {parts.map(({ id, number, label }) => <Part
+        {id}
+        {number}
+        kicker={`Part ${number}`}
+        title={label}
+        level={2}
+      >
+        <div class="long"></div>
+      </Part>)}
+    </DocLayout>
+  </body>
+</html>
+
+<style>
+  .long {
+    block-size: 150vh;
+  }
+</style>

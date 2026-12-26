@@ -18,7 +18,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 |---|---|
 | `src/components/<Name>/` | All files of 1 component, as in [ADR 0030](../../docs/adr/0030-component-folder-and-code-to-copy.md) |
 | `src/Icon.tsx` | Draws 1 icon of the package `icons`. An app gives it as the content of a slot |
-| `src/form/`, `src/list/` | The inner parts of the components |
+| `src/form/`, `src/frame/`, `src/list/` | The inner parts of the components |
 | `src/markdown/Blocks.tsx`, `Inlines.tsx`, `RichTable.tsx`, `Diff.tsx`, `draw.ts`, `draw.test.ts` | Draw the tree of a Markdown text |
 | `src/markdown/PageTexts.tsx`, `use-text-on-page.ts`, `page-ids.ts`, `page-ids.test.ts` | Keep the ids of 2 texts apart. See [The ids of a Markdown text](#the-ids-of-a-markdown-text) |
 | `src/markdown-ids.test.ts`, `src/test/markdown-pages.tsx` | Test the ids on the server, in the hydration and after each change in Chromium |
@@ -48,6 +48,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/form-values*.test.ts`, `src/test/form-values-page.tsx` | Do the user action of each form control in Chromium, and compare the control with the state of the app |
 | `src/events.test.ts`, `src/test/events-page.tsx` | Do the user action of each event. The listener hears it 1 time, also after the prop changes. A component with `useEvents` and no case fails |
 | `src/changes*.test.ts`, `src/test/changes-page.tsx` | Change the props of a component that stays on the page |
+| `src/frame-changes.test.ts` | The same cases for the side columns of a Frame |
 | `src/one-text.test.ts` | Draws each story of a component on the server. It fails when React puts `<!-- -->` between 2 texts |
 | `src/text-changes.test.ts`, `src/test/text-changes.tsx` | The same cases for the text, table and status components. They use the page of `changes-page.tsx` |
 | `own-parts.ts` | Lets an example import the package by its name in Storybook and in a test |

@@ -60,6 +60,7 @@ Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break 
 | S-3 | What the screen does not have | [layout.md](../../../../docs/design/layout.md) | auto: no glass |
 | S-4 | Modes | [colour.md](../../../../docs/design/colour.md) | manual |
 | S-5 | The screen on a phone | [layout.md](../../../../docs/design/layout.md) | manual |
+| S-6 | The width of a side column | [layout.md](../../../../docs/design/layout.md) | manual |
 
 ## P-1: Ink on paper
 
@@ -157,7 +158,7 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 ## L-2: Grid
 
 - The grid has 13 columns, a gutter of 21 px and a page margin of 55 px.
-- An app screen uses 3 parts for the navigation and 10 parts for the content. No gutter is between them, because the side colour divides them.
+- A side column of a screen does not use the 13 columns. S-6 gives its width, and the content takes the rest. No gutter is between them, because the side colour divides them.
 - The chat and the change use 2 equal columns.
 - A side text and its content can use 5 and 8 columns, because 8 ÷ 5 = 1.6. The chat does not use this split.
 - A line of body text has 672 px or less, about 65 characters.
@@ -682,9 +683,9 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - The underline is 1 px (L-4), 3 px (`space.1`) below the text.
 - On hover, the underline changes to the strong edge of L-4 in the 150 ms fade of M-3.
 - A Link has one look. It has no quiet look.
-- Exception: a link of the `PartNav` has the Label role in the muted colour and no underline, because its list shows that it is a link. On hover, it has the text colour. The link of the current part and its number have the text colour, and the links of the other parts stay muted.
+- Exception: a link of the `PartNav` has the Label role in the muted colour and no underline, because its list shows that it is a link. On hover, it has the text colour. The link of the current part and its number have the text colour, and the links of the other parts stay muted. The current link has no line at its start, so its text does not move. With forced colours it has an underline, because the 2 text colours are then the same.
 - Exception: a link of the `AppNav` has no underline and no line at its start. Its look is the navigation row of S-1 in [layout.md](../../../../docs/design/layout.md).
-- The Link to the current page has a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text (L-4 of [component-rules.md](../../../../docs/design/component-rules.md)).
+- Outside a `PartNav` and an `AppNav`, the Link to the current page or section has a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text (L-4 of [component-rules.md](../../../../docs/design/component-rules.md)).
 - A link that leaves the site shows the icon `open` (M-2) after its text: 16 px, 8 px from the text, in the text colour.
 - The target height is the line height of the type role of the text, and never under 24 px.
 - The focus ring of a Link has corners of 5 px (L-5 of [component-rules.md](../../../../docs/design/component-rules.md)).
@@ -860,7 +861,7 @@ When the system asks for less motion, these rules apply:
 
 | Part | Rule |
 |---|---|
-| Columns | The navigation takes 3 of 13 parts, and the content takes 10, with no gutter (L-2). The side column uses the side colour (C-1, C-2 of [colour.md](../../../../docs/design/colour.md)) over the full height of the page. A second side column is an option |
+| Columns | The side column has the width of S-6, and the content takes the rest, with no gutter (L-2). The side column uses the side colour (C-1, C-2 of [colour.md](../../../../docs/design/colour.md)) over the full height of the page. A second side column is an option |
 | Padding | The side column has 34 px above and below, and 13 px at its sides. The content has 34 px above, 55 px at its sides and 89 px below. Under a page title, it has 0 above, and 34 px on a phone |
 | Navigation row | 34 px high, corners of 8 px and 3 px between rows. The padding is 8 px at the sides, not the 13 px of a control (L-3 of [component-rules.md](../../../../docs/design/component-rules.md)), and 3 px above and below. The icon (M-1 of [icons.md](../../../../docs/design/icons.md)) sits 8 px from the label. The text is muted. A long label wraps. On hover, the row has the quiet fill and the text colour. The focus ring is inside the row, as the ring of a menu entry (L-4) |
 | Current page in the navigation | The page colour as the fill, the text colour and weight 500 |
@@ -924,3 +925,21 @@ A screen changes to these rules at the top bar step: a `Frame` width of less tha
 | `StatTiles` | 2 even columns. Each tile has 13 px above and below, and 5 px from the name to the figure |
 | Chat and change | The chat sits above the change |
 | Rows | 55 px |
+
+## S-6: The width of a side column
+
+A side column has a width that does not grow with the screen, so a larger screen gives more space to the content. A `Frame` and a `DocLayout` use this rule.
+
+- A side column is from 178 px to 377 px wide. The least width is `space.9` and `space.6`, 144 + 34. The largest width adds `space.9` and `space.7`, 144 + 55.
+- The left column starts at 35% of that range, and the right column at 10%. The tokens `side.left` and `side.right` hold these numbers. A column that the user can change reads `side.now.left` or `side.now.right`, which start at the same numbers. So the left column starts at 248 px and the right column at 198 px.
+- A screen can let the user change these widths and collapse a column. This is an option of the app, `sideControls`, because it saves the choice in the browser of the user.
+
+| Part of the option | Rule |
+|---|---|
+| Edge | A strip of 24 px over the full height of the screen, next to the side column. It shows a grip of 3 px by 34 px in the muted colour. On hover and with the focus, the grip has the text colour |
+| Change of the width | The user drags the edge, uses the arrow keys, Home and End, or presses the edge with no drag. A press goes to the next of 3 widths: the least, the middle and the largest |
+| Collapse | A button with an icon alone at the outer corner of each column (`panel_left` and `panel_right` of M-2 in [icons.md](../../../../docs/design/icons.md)). It is 8 px from the top and 13 px from the side. It stays at its place when the column goes. The column has 55 px above its content, not 34 px, while its button shows |
+| Saved choice | The width and the collapsed state of each column stay for the next visit. They are there before the first paint |
+| No controls | The top bar step (S-5), print and a page with no script. The right column has no controls while it is under the content |
+
+- A change of the width and a collapse have no motion (M-3 of [component-rules.md](../../../../docs/design/component-rules.md)).

@@ -2,6 +2,7 @@ import { frame, partNav } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import Frame from '../Frame.tsx';
 import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { keepSides, sideWidth } from '@odere-pro/ui-components-kit-test-kit/side-controls.ts';
 import StoryList from '../../../test/StoryList.tsx';
 import StoryText from '../../../test/StoryText.tsx';
 import StoryBarList from './StoryBarList.tsx';
@@ -38,10 +39,9 @@ const placesOf = async (canvas: HTMLElement, width: number) => {
   ].map((selector) => boxOf(canvas, selector));
   if (box === undefined || start === undefined || content === undefined)
     throw new Error('no Frame in the story');
-  const part = width / 13;
   const bar = width < 880;
   const at = (what: string) => `${what}, ${String(width)} px`;
-  await near(start.width, bar ? width : 3 * part, at('width of the left slot'));
+  await near(start.width, bar ? width : sideWidth(0.35), at('width of the left slot'));
   await near(start.top, box.top, at('top of the left slot'));
   await near(content.left, bar ? box.left : start.right, at('start of the main slot'));
   await near(content.top, bar ? start.bottom : box.top, at('top of the main slot'));
@@ -49,6 +49,7 @@ const placesOf = async (canvas: HTMLElement, width: number) => {
     await near(content.right, box.right, at('end of the main slot'));
   if (end === undefined) return;
   await near(end.right, box.right, at('end of the right slot'));
+  if (width >= 1266) await near(end.width, sideWidth(0.1), at('width of the right slot'));
   await near(end.top, width < 1266 ? content.bottom : box.top, at('top of the right slot'));
   await near(end.left, width < 1266 ? content.left : content.right, at('start of the right slot'));
 };
@@ -73,6 +74,19 @@ export const ShortTwoSides = {
 export const ShortOneSide = {
   args: { ...frame.fixtures.leftOnly, slots: { left, default: main(SHORT) } },
   play: places,
+};
+
+export const KeepsItsWidthWithNoControls = {
+  beforeEach: keepSides,
+  args: { ...frame.fixtures.default, slots: { left, default: main(SHORT), right } },
+  play: async (play: Play) => {
+    const page = document.documentElement;
+    for (const side of ['left', 'right']) {
+      page.style.setProperty(`--ui-side-now-${side}`, '1');
+      page.setAttribute(`data-${side}-collapsed`, '');
+    }
+    await places(play);
+  },
 };
 
 export const LongTwoSides = {

@@ -172,7 +172,7 @@ Each batch copies this pattern. Button is the reference: `src/components/Button/
 12. Exception: the MultiSelect and the Autocomplete render no `hidden`. The button of the MultiSelect opens its panel with `popovertarget` until the script binds, and the Autocomplete is an `input` with a native `datalist`.
 13. Add the export to the fixture app only if it is part of the contract of the package.
 
-A page with a ModeSwitch puts `<script is:inline set:html={mode.prePaint} />` in its `head`, so the stored mode is set before the first paint.
+A page with a ModeSwitch puts `<script is:inline set:html={mode.prePaint} />` in its `head`, so the stored mode is set before the first paint. A page with a Frame or a DocLayout with `sideControls` does the same with `sideColumns.prePaint`. The page `src/pages/side-controls/` of the fixture app loads that text as a file, for a policy that refuses inline scripts.
 
 ## Pages with the ClientRouter
 
@@ -180,7 +180,7 @@ Each component works on a page with the Astro `ClientRouter`, after a page chang
 
 - Astro runs a module script 1 time for each document. A page change keeps the document, so a script that binds only at its start does not see the new page.
 - `bindOnPages(bind)` in `src/page-binds.ts` binds at the start. It stops the bind at `astro:before-swap` and binds again at `astro:page-load`. The first load sends `astro:page-load` too, so the helper keeps 1 bind at a time.
-- The option `restore` runs at the start and at `astro:after-swap`, before the new page shows. The swap replaces the attributes of the `html` element. So the ModeSwitch puts the saved mode back there.
+- The option `restore` runs at the start and at `astro:after-swap`, before the new page shows. The swap replaces the attributes of the `html` element. So the ModeSwitch puts the saved mode back there, and the Frame puts the saved side columns back.
 - `core` does not know Astro, so the helper is in this package. The package ships it as a file for its own components. It is not an export.
 
 ## The format of a component
