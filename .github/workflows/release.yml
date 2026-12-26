@@ -89,12 +89,18 @@ jobs:
         run: pnpm exec turbo run build
       - name: Check the repository field
         run: node scripts/release-check.mjs
+      - name: Give git a name for the tags
+        run: |
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
       - name: Publish with provenance
         env:
           PNPM_CONFIG_PROVENANCE: 'true'
         run: pnpm exec changeset publish
       - name: Make the missing tags
         run: pnpm exec changeset git-tag
+      - name: Check that each package has its tag
+        run: node scripts/release-dry-run.mjs --check-tags
       - name: Push the new tags
         if: ${{ !cancelled() }}
         run: |
