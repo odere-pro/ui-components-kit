@@ -12,7 +12,7 @@ const read = (file) => readFileSync(join(ROOT, file), 'utf8');
 const commandsOf = (...parameters) => [
   ...makeCommands(ROOT, ['test', 'affected', 'TASKS=test', ...parameters]),
 ];
-const LIBRARIES = ['astro', 'svelte'];
+const LIBRARIES = ['astro', 'react', 'svelte'];
 const START = 'pnpm exec turbo run test --affected';
 const only = (names) =>
   names.map((name) => ` --filter=@odere-pro/ui-components-kit-${name}`).join('');
@@ -35,16 +35,16 @@ test('each library runs alone, and none runs the packages that are no library', 
   assert.throws(() => commandsOf('LIBRARY=vue'), /LIBRARY is vue/);
 });
 
-test('LIBRARY=react runs React alone, and none keeps the tests of React', () => {
-  assert.deepEqual(commandsOf('LIBRARY=react'), [`${START}${only(['react'])}`]);
-  const [none] = commandsOf('LIBRARY=none');
-  assert.doesNotMatch(none, /kit-react/);
-  for (const command of ['fixture', 'fixture-changed', 'fixture-webkit'])
+test('React has no fixture app yet, so the fixture commands leave it out', () => {
+  for (const command of ['fixture', 'fixture-changed', 'fixture-webkit']) {
+    const each = [...makeCommands(ROOT, ['pkg', command])];
+    assert.equal(each.length, LIBRARIES.length - 1, command);
     assert.throws(
       () => makeCommands(ROOT, ['pkg', command, 'LIBRARY=react']),
       /react has no fixture app/,
       command,
     );
+  }
 });
 
 test('pages-parity builds the 2 Storybooks, then compares their pages', () => {

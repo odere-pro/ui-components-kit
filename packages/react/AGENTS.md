@@ -51,7 +51,9 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/frame-changes.test.ts` | The same cases for the side columns of a Frame |
 | `src/one-text.test.ts` | Draws each story of a component on the server. It fails when React puts `<!-- -->` between 2 texts |
 | `src/text-changes.test.ts`, `src/test/text-changes.tsx` | The same cases for the text, table and status components. They use the page of `changes-page.tsx` |
+| `measure/` | The measures of each story of the static Storybook |
 | `own-parts.ts` | Lets an example import the package by its name in Storybook and in a test |
+| `.storybook/preparing.css` | Storybook hides the page when a story loads for more than 100 ms. That can happen at the moment when React starts the components, and then a part that measures itself has no size. This file keeps the size of the page, and the cover of Storybook stays on top |
 | `.storybook/main.ts` | The settings of Storybook. If a story imports a new package, add the package to `optimizeDeps.include`. Without this, Vite loads the tests again in the middle of a run, and a story gets 2 copies of React. An empty cache shows the fault, as in CI |
 | `build.ts` | Builds only the files that ship |
 
@@ -63,6 +65,7 @@ Run each command from this folder. Put `tmp/plan/heavy.sh` of the main checkout 
 |---|---|
 | `pnpm exec vitest run --project unit` | The render tests, the copied code, the hydration and the behaviour tests |
 | `pnpm exec vitest run --project stories-dark <Name>` | The stories of 1 component in Chromium with axe. `stories-light` is the other mode |
+| `make test measure LIBRARY=react` | Each story of the static Storybook in Chromium: cut text, low contrast, a page that scrolls sideways, and a story that depends on the one before it. `measure/AGENTS.md` tells how to run 1 part |
 | `pnpm run typecheck`, `pnpm run lint`, `pnpm run build` | The types, ESLint and the package |
 | `pnpm --filter @odere-pro/ui-components-kit-parity exec vitest run src/react.test.ts` | The outside check: the same story files, ids, names and HTML as Astro |
 | `pnpm run storybook` | Storybook on port 6008 |
