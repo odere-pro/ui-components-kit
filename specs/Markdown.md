@@ -107,6 +107,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | BarChart | None | It needs a value for each bar, and Markdown has no chart. Mermaid stays code |
 | BulletChart | None | As the BarChart |
 | LineChart | None | As the BarChart |
+| Diagram | None | It needs the role of each colour. A page can draw 1 with the prop `components` |
 | Legend | None | It needs a chart |
 | ProgressBar | None | It needs a value that changes |
 | Button | None | A text has no action. A Link goes to a page |

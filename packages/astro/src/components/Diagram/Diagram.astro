@@ -1,0 +1,24 @@
+---
+import '@odere-pro/ui-components-kit-css/components/diagram.css';
+import {
+  diagram,
+  diagramProblems,
+  givenProps,
+  partId,
+  svgTree,
+  type DiagramProps,
+} from '@odere-pro/ui-components-kit-core';
+import type { HTMLAttributes } from 'astro/types';
+import Drawing from '../../drawing/Drawing.astro';
+import Figure from '../Figure/Figure.astro';
+
+type Props = DiagramProps & Omit<HTMLAttributes<'figure'>, keyof DiagramProps>;
+
+const problems = diagramProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Diagram: ${problems.join('; ')}`);
+
+const { svg, colours, caption, ...attributes } = givenProps(diagram.props, Astro.props);
+const drawing = svgTree.drawingOf(svg, colours, partId('diagram', 'drawing'));
+---
+
+<Figure {...attributes} caption={caption}><Drawing node={drawing} /></Figure>

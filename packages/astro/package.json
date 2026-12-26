@@ -30,6 +30,7 @@
     "dist",
     "src/components/*/*.astro",
     "src/diff/*.astro",
+    "src/drawing/*.astro",
     "src/form/*.astro",
     "src/list/*.astro",
     "src/markdown/*.astro",

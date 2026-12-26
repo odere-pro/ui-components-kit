@@ -265,4 +265,13 @@ export const browserFaults = [
     find: "> button[data-part='control'] {",
     replace: "> [data-part='control'] {",
   },
+  {
+    id: 'diagram-colour',
+    layer: 'story',
+    on: 'components/Diagram/',
+    fault: 'The box of a part that fails has the colour of a part that works',
+    file: style('diagram'),
+    find: 'fill: var(--ui-color-diagram-fail-wash);',
+    replace: 'fill: var(--ui-color-diagram-pass-wash);',
+  },
 ];

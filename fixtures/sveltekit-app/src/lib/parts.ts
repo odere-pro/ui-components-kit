@@ -18,6 +18,7 @@ import CheckboxGroup from '@odere-pro/ui-components-kit-svelte/CheckboxGroup.sve
 import Composer from '@odere-pro/ui-components-kit-svelte/Composer.svelte';
 import CopyButton from '@odere-pro/ui-components-kit-svelte/CopyButton.svelte';
 import DataTable from '@odere-pro/ui-components-kit-svelte/DataTable.svelte';
+import Diagram from '@odere-pro/ui-components-kit-svelte/Diagram.svelte';
 import Dialog from '@odere-pro/ui-components-kit-svelte/Dialog.svelte';
 import Divider from '@odere-pro/ui-components-kit-svelte/Divider.svelte';
 import DocLayout from '@odere-pro/ui-components-kit-svelte/DocLayout.svelte';
@@ -86,6 +87,7 @@ export const parts = {
   Composer,
   CopyButton,
   DataTable,
+  Diagram,
   Dialog,
   Divider,
   DocLayout,

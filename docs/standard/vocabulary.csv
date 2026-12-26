@@ -22,6 +22,7 @@ Slider,component,"One form field for a value on a scale: a label, the value, a n
 Select,component,"One form field with 1 choice: a label, a native select with its options, and the text under it",SelectBox; ListBox
 MultiSelect,component,"One form field with several choices: a button with a summary that opens a panel with a Checkbox for each option",MultiPicker; CheckList
 Autocomplete,component,"One form field for a text with suggestions: an input with a list of options that match the text. Also the name of its behaviour",ComboBox; TypeAhead
+Diagram,component,"A drawing with boxes, lines and words, in the colours of the mode",Chart; Flowchart; Drawing
 Divider,component,"A thin line between 2 topics of a text. Also the middle dot between 2 parts of one line",HorizontalRule; RuleLine
 Figure,component,An image or a drawing with a caption,Image; Picture
 FilterBar,component,Chips that filter the rows of a table,Filters; ChipBar
@@ -191,11 +192,12 @@ subtle,token-role,The colour of the control edge and of icons: `color.subtle`. I
 shadow,token-role,"The shadow under a part that is on top of the page, of L-4: `shadow.soft` of a menu and a toast, `shadow.dialog` of a dialog",elevation; drop shadow
 scrim,token-role,The flat layer of C-10 between the page and an open dialog: `color.scrim`,backdrop colour
 line,token-role,The colour of a rule or a border: `color.line`,divider colour; stroke
-font,token-role,"The font of text: `font.sans` for all text, `font.mono` for code only",typeface stack
+font,token-role,"The font of text: `font.sans` for all text, `font.mono` for code only, `font.diagram` for the words in a Diagram",typeface stack
 type role,token-role,"One role of the type scale of T-2, with 4 values: `type.<role>.size`, `type.<role>.line-height`, `type.<role>.weight` and `type.<role>.letter-spacing`",text style; typography token
 fill,token-role,"The fill of a quiet control of K-1 and K-2: `color.fill.quiet`, `color.fill.quiet-hover` or `color.fill.quiet-pressed`",background fill; fill colour
 strong,token-role,The colour of the strong edge of L-4 around the selected item: `color.strong`,selection edge
 agent colour,token-role,The colour of an agent state and its wash: `color.agent.<state>` and `color.agent.<state>-wash`,status colour; tone colour
+diagram colour,token-role,"The colour of 1 role of a Diagram of C-11: `color.diagram.text`, `color.diagram.muted`, `color.diagram.line`, `color.diagram.ground`, `color.diagram.raised`, `color.diagram.pass`, `color.diagram.fail`, `color.diagram.model`, `color.diagram.pass-wash`, `color.diagram.fail-wash` or `color.diagram.model-wash`",
 accent,token-role,"The seal, the one accent colour: `color.seal`, and the text on it: `color.on-seal`. It is not for text",brand colour; highlight
 mode,token-role,"The state of the page colours: light, dark or print",theme (for dark or light); colour scheme
 theme,token-role,One full look: a set of token values,skin
@@ -216,6 +218,7 @@ progress,behaviour,The logic of a progress bar,loader
 diff-decisions,behaviour,"The logic of Accept, Reject, Undo and Accept all of an InlineDiff",approvals
 colour-values,behaviour,"The logic that finds the colour values in a line of code and splits the line at them",colour picker
 review-flow,behaviour,The logic of the file buttons and the commit button of a ReviewPanel,
+svg-tree,behaviour,"The logic that reads the SVG of a Diagram into a tree of data, and gives each colour its role",
 task-review,behaviour,The logic of the review button of a TaskCard,
 empty-start,behaviour,The logic of the button of an EmptyState,
 error-retry,behaviour,The logic of the button of an ErrorNote,

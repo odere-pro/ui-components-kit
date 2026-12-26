@@ -31,6 +31,7 @@ export * from './components/Card.ts';
 export * from './components/ChatBubble.ts';
 export * from './components/Checkbox.ts';
 export * from './components/CheckboxGroup.ts';
+export * from './components/Diagram.ts';
 export * from './components/Divider.ts';
 export * from './components/EmptyState.ts';
 export * from './components/ErrorNote.ts';
@@ -74,6 +75,7 @@ import { card } from './components/Card.ts';
 import { chatBubble } from './components/ChatBubble.ts';
 import { checkbox } from './components/Checkbox.ts';
 import { checkboxGroup } from './components/CheckboxGroup.ts';
+import { diagram } from './components/Diagram.ts';
 import { divider } from './components/Divider.ts';
 import { emptyState } from './components/EmptyState.ts';
 import { errorNote } from './components/ErrorNote.ts';
@@ -116,6 +118,7 @@ export const components = [
   chatBubble,
   checkbox,
   checkboxGroup,
+  diagram,
   divider,
   emptyState,
   errorNote,

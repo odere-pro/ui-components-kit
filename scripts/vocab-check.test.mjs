@@ -111,6 +111,16 @@ test('VC-2 code passes the value of the forced colours setting of the browser, a
   ]);
 });
 
+test('VC-2 code passes the native attributes stroke and stroke-width of an SVG element, and fails the word in each other place', () => {
+  const rows = ['term,group,definition,do_not_use', 'line,token-role,The colour of a rule,stroke'];
+  const own = loadVocab(rows.join('\n'), loadGroups(`${groupsText}token-role,A role,name\n`));
+  const wordsOf = (line) => checkCode(line, own, 'a.astro').map(({ word }) => word);
+  assert.deepEqual(wordsOf('<path d="M0 0" stroke="#666666" stroke-width="1.5"/>'), []);
+  assert.deepEqual(wordsOf('const stroke = 1;'), ['stroke']);
+  assert.deepEqual(wordsOf('<Card stroke="plain" />'), ['stroke']);
+  assert.deepEqual(wordsOf('<path stroke={stroke} />'), ['stroke']);
+});
+
 test('VC-2 code passes the native attribute selected of an option, and fails the word in each other place', () => {
   const rows = [
     'term,group,definition,do_not_use',

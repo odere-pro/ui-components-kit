@@ -37,7 +37,7 @@ A story test checks the values that its author thought of. An image test needs a
 | The contrast is too low                                                    | 4.5:1, or 3:1 for large text (WCAG 1.4.3). A disabled part, also with `aria-disabled`, and its label do not count          |
 | A control is too small                                                     | 24 px (WCAG 2.5.8). A Link in a sentence does not count. The target of a check box is its `label`                          |
 | An icon has no size or is empty, an image did not load, a part has no size | 4 px for an icon, 1 px for a part. An icon is an outer `svg` with a `viewBox`: a bar and the line of a chart are not icons |
-| A font did not load, a variable has no value                               | None                                                                                                                       |
+| A font did not load, a variable has no value                               | The words of a Diagram use the font of the system (C-11)                                                                   |
 | The story shows nothing                                                    | `stories.test.ts` names the stories that are empty by design                                                               |
 | The axe check of the story fails                                           | None. Storybook writes this result to its channel only                                                                     |
 

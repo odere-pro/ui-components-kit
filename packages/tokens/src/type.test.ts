@@ -36,7 +36,7 @@ test('TYPE-1 font.sans and font.mono are the fonts of T-1, each with one generic
   };
   assert.deepEqual(resolve('font.sans').$value, [font('All text'), 'sans-serif']);
   assert.deepEqual(resolve('font.mono').$value, [font('Code only'), 'monospace']);
-  assert.deepEqual(group('font').sort(), ['font.mono', 'font.sans']);
+  assert.deepEqual(group('font').sort(), ['font.diagram', 'font.mono', 'font.sans']);
 });
 
 test('TYPE-1 the built CSS holds the type and font variables', () => {

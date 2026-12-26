@@ -83,4 +83,14 @@ export const svelteFaults = [
     find: 'if (echo && isSame(now, echo.value)) return first;',
     replace: '',
   },
+  {
+    id: 'svelte-diagram-space',
+    layer: 'svelte-story',
+    on: 'components/Diagram/',
+    fault:
+      'The parts of a Diagram are HTML elements after a render in the browser, so nothing shows',
+    file: 'packages/svelte/src/drawing/Drawing.svelte',
+    find: '<svelte:options namespace="svg" />\n',
+    replace: '',
+  },
 ];

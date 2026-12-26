@@ -19,7 +19,7 @@ The [first design system guide](https://claude.ai/artifact/AmejiAwMbup7QHmDYDz2L
 | 1 | [principles/](principles/README.md) | The 7 principles of the library, and the UX and UI principles in 8 areas, each with a source | P-1 to P-7 |
 | 2 | [layout.md](layout.md) | Spacing, the grid, the app screen, the mesh and the screen on a phone | L-1, L-2, S-1, S-2, S-3, S-5 |
 | 3 | [type.md](type.md) | The fonts, the type roles, the page title and H1 | T-1 to T-3 |
-| 4 | [colour.md](colour.md) | The palettes of the 3 modes, the seal, the agent state colours, the contrast of each pair and how the mode changes | C-1 to C-10, S-4 |
+| 4 | [colour.md](colour.md) | The palettes of the 3 modes, the seal, the agent state colours, the contrast of each pair and how the mode changes | C-1 to C-11, S-4 |
 | 5 | [component-rules.md](component-rules.md) | The rules of all components: padding, borders, corners, states, motion and the scrollbar | L-3, L-4, L-5, K-2, M-3, M-4, M-5 |
 | 5 | [components.md](components.md) | The rules of one component: button, badge, field, error, card, table row, dialog, link, quote and callout | K-1, K-3 to K-8, K-11, K-13 |
 | 6 | [icons.md](icons.md) | The icon set, its sizes and names | M-1, M-2 |

@@ -59,6 +59,18 @@ describe('the measures find a planted fault', () => {
   });
 
   it.for([
+    ['in a Diagram', 'ui-diagram', 'system-ui', []],
+    ['outside a Diagram', '', 'system-ui', ['a font did not load']],
+    ['in a Diagram, for another font', 'ui-diagram', 'Nofont', ['a font did not load']],
+  ] as const)('permits the font of the system %s', async ([, part, font, faults]) => {
+    const text = `<p style="${page};font-family:${font}">Text</p>`;
+    const found = await (
+      await plant(`<div class="${part}">${text}</div>`)
+    ).evaluate(() => window.measures.look());
+    expect(found.map((finding) => finding.fault)).toEqual(faults);
+  });
+
+  it.for([
     ['a closed entry', '', 'overflow:hidden;max-width:40px', false],
     ['an open entry', 'open', 'overflow:hidden;max-width:40px', true],
     ['a box that hides nothing', '', 'overflow:visible;max-width:40px', true],

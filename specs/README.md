@@ -139,6 +139,7 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [Select](Select.md)                   | component | 4     |
 | [MultiSelect](MultiSelect.md)         | component | 4     |
 | [Autocomplete](Autocomplete.md)       | component | 4     |
+| [Diagram](Diagram.md)                 | component | 4     |
 
 ## Renamed fixtures
 
@@ -175,6 +176,7 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 | `color.agent.working-wash`, `color.agent.waiting-for-input-wash`, `color.agent.error-wash`, `color.agent.done-wash` | C-4                            | The wash of an agent state                                                                         |
 | `color.chart-context`                                                                                               | K-9                            | Grey ink at 45% of the text colour: the bars and lines of context of a chart                       |
 | `color.series.1` to `color.series.6`                                                                                | C-7                            | The 6 chart series colours, with a light value and a dark value. Print keeps the light value (C-8) |
+| `color.diagram.text`, `color.diagram.muted`, `color.diagram.line`, `color.diagram.ground`, `color.diagram.raised`, `color.diagram.pass`, `color.diagram.fail`, `color.diagram.model`, `color.diagram.pass-wash`, `color.diagram.fail-wash`, `color.diagram.model-wash` | C-11                           | The colour of 1 role of a Diagram, with a value for each mode                                      |
 
 - The token package has no tone colours. The agent colours replace them: only the square mark of a Badge takes the colour of its state (SQ-1, K-3).
 - The token package has no link colour. A Link has the text colour and an underline in the seal (SQ-2, K-11).

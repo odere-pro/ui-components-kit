@@ -7,7 +7,7 @@ Bottom line: each kind of rule has one home and one ID range. A change of a rule
 | A principle of the look | `docs/design/principles/README.md` | P-1 to P-7 | Each section that applies it |
 | A spacing step, the grid, a screen, the mesh, the phone | `docs/design/layout.md` | L-1, L-2, S-1, S-2, S-3, S-5 | The drift check (L-1, S-3) |
 | A font, a type size, a weight, a line height | `docs/design/type.md` | T-1 to T-3 | The drift check (T-1, T-2), `licences.md` for a new font |
-| A colour, the seal, a state colour, a contrast pair, the modes | `docs/design/colour.md` | C-1 to C-10, S-4 | The drift check (C-1, C-2, C-8), the contrast table (C-5), the theme in `packages/` |
+| A colour, the seal, a state colour, a contrast pair, the modes | `docs/design/colour.md` | C-1 to C-11, S-4 | The drift check (C-1, C-2, C-8), the contrast table (C-5), the theme in `packages/` |
 | The padding rule, a border, a corner, a button state, a motion time or curve, the scrollbar | `docs/design/component-rules.md` | L-3, L-4, L-5, K-2, M-3, M-4, M-5 | The drift check (L-4, L-5, K-2, M-3, M-5), the rules of the components (K-*) |
 | The look of one component | `docs/design/components.md` | K-1, K-3 to K-8, K-11, K-13 | The spec in `specs/`, the stories |
 | An icon | `docs/design/icons.md` | M-1, M-2 | `licences.md` for a new set |

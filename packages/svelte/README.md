@@ -6,7 +6,7 @@ The Svelte components of [ui-components-kit](https://github.com/odere-pro/ui-com
 
 <!-- components:start -->
 
-The package has 66 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/svelte/), with its variants and states. Select a name to open that component.
+The package has 67 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/svelte/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -69,6 +69,7 @@ The package has 66 components. [See each one in the Storybook](https://odere-pro
 |---|---|
 | [Callout](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-callout--default) | A note, a tip or a warning in a text that the reader must not miss. |
 | [Card](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-card--default) | A block that keeps the parts of one item together: a label, a title, a text, more content and its buttons. |
+| [Diagram](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-diagram--default) | A drawing with boxes, lines and words that follows the light and the dark mode. |
 | [Divider](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-divider--default) | A thin line between 2 topics of a text that have no heading between them. |
 | [Figure](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-figure--default) | A picture, a drawing or a chart in a page, with a caption under it. |
 | [Kicker](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-kicker--default) | A very short label above a heading that tells where the part sits, such as its number or its group. |

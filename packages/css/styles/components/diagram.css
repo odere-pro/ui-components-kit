@@ -1,0 +1,116 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-diagram {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    font-family: var(--ui-font-diagram);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-fill='text'] {
+    fill: var(--ui-color-diagram-text);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-fill='muted'] {
+    fill: var(--ui-color-diagram-muted);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-fill='line'] {
+    fill: var(--ui-color-diagram-line);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-fill='ground'] {
+    fill: var(--ui-color-diagram-ground);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-fill='raised'] {
+    fill: var(--ui-color-diagram-raised);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-fill='pass'] {
+    fill: var(--ui-color-diagram-pass);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-fill='fail'] {
+    fill: var(--ui-color-diagram-fail);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-fill='model'] {
+    fill: var(--ui-color-diagram-model);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-fill='pass-wash'] {
+    fill: var(--ui-color-diagram-pass-wash);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-fill='fail-wash'] {
+    fill: var(--ui-color-diagram-fail-wash);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-fill='model-wash'] {
+    fill: var(--ui-color-diagram-model-wash);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-stroke='text'] {
+    stroke: var(--ui-color-diagram-text);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-stroke='muted'] {
+    stroke: var(--ui-color-diagram-muted);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-stroke='line'] {
+    stroke: var(--ui-color-diagram-line);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-stroke='pass'] {
+    stroke: var(--ui-color-diagram-pass);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-stroke='fail'] {
+    stroke: var(--ui-color-diagram-fail);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-stroke='model'] {
+    stroke: var(--ui-color-diagram-model);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-stroke='ground'] {
+    stroke: var(--ui-color-diagram-ground);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-stroke='raised'] {
+    stroke: var(--ui-color-diagram-raised);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-stroke='pass-wash'] {
+    stroke: var(--ui-color-diagram-pass-wash);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-stroke='fail-wash'] {
+    stroke: var(--ui-color-diagram-fail-wash);
+  }
+
+  :is(.ui-diagram, .ui-diagram *)[data-stroke='model-wash'] {
+    stroke: var(--ui-color-diagram-model-wash);
+  }
+
+  @media (forced-colors: active) {
+    :is(.ui-diagram, .ui-diagram *)[data-fill] {
+      fill: CanvasText;
+    }
+
+    :is(.ui-diagram, .ui-diagram *):is(
+      [data-fill='ground'],
+      [data-fill='raised'],
+      [data-fill$='-wash']
+    ) {
+      fill: Canvas;
+    }
+
+    :is(.ui-diagram, .ui-diagram *)[data-stroke] {
+      stroke: CanvasText;
+    }
+  }
+}

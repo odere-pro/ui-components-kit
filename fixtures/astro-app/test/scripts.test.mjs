@@ -27,7 +27,7 @@ const visit = async (path, run) => {
 };
 
 test('L-10 the samples hold each component of the package', () => {
-  assert.equal(names.length, 66);
+  assert.equal(names.length, 67);
   assert.deepEqual(readdirSync(PACKAGE).sort(), names);
 });
 

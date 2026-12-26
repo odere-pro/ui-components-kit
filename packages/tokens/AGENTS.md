@@ -56,6 +56,7 @@ Run `pnpm --filter @odere-pro/ui-components-kit-tokens run <script>`: `build` ru
 | `src/mesh.test.ts` | Test of the mesh fields against S-2 and C-9, and of C-5 on the 2 strongest fields in the order that the browser draws them |
 | `src/series.test.ts` | Test of the chart series tokens against C-7 in each mode, and of their ratios against C-5 |
 | `src/overlay.test.ts` | Test of the shadow tokens against L-4 and of the scrim against C-10 in each mode, and of their CSS |
+| `src/diagram.test.ts` | Test of the diagram tokens against C-11 in each mode of both themes, of the share of each wash, and of the contrast that the rule names |
 | `src/print.test.ts` | Test of the print tokens against C-8, of the print pairs against C-5, and of the print block of the CSS |
 | `src/type.test.ts` | Test of the font and type tokens against T-1 and T-2, and of their CSS |
 | `src/motion.test.ts` | Test of the duration and easing tokens against M-3 |

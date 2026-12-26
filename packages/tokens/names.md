@@ -36,6 +36,17 @@ Bottom line: this table is the contract for the other packages. A test checks th
 | `color.agent.error-wash` | The wash of the state error |
 | `color.agent.done` | The colour of the state done |
 | `color.agent.done-wash` | The wash of the state done |
+| `color.diagram.text` | The names and the values in a Diagram. C-11 |
+| `color.diagram.muted` | The notes and the arrows of a Diagram. C-11 |
+| `color.diagram.line` | The edge of a plain box of a Diagram. Decoration only. C-11 |
+| `color.diagram.ground` | The ground of a Diagram. C-11 |
+| `color.diagram.raised` | A plain box of a Diagram. C-11 |
+| `color.diagram.pass` | The edge of a part that works in a Diagram. C-11 |
+| `color.diagram.fail` | The edge, the arrow or the words of a part that fails in a Diagram. C-11 |
+| `color.diagram.model` | The edge of a part that an AI model does in a Diagram. C-11 |
+| `color.diagram.pass-wash` | The box of a part that works in a Diagram. C-11 |
+| `color.diagram.fail-wash` | The box of a part that fails in a Diagram. C-11 |
+| `color.diagram.model-wash` | The box of a part that an AI model does in a Diagram. C-11 |
 | `space.1` | 3 px, L-1 |
 | `space.2` | 5 px, L-1 |
 | `space.3` | 8 px, L-1 |
@@ -82,6 +93,7 @@ Bottom line: this table is the contract for the other packages. A test checks th
 | `size.row.compact` | A compact table row: 34 px. K-7 |
 | `font.sans` | The font of all text: Geist. T-1 |
 | `font.mono` | The font of code only: Fragment Mono. T-1 |
+| `font.diagram` | The font of the words in a Diagram: the font of the system. C-11 |
 | `type.display.size` | The size of the Display role: 110 px. T-2 |
 | `type.display.line-height` | The line height of the Display role: 110 px. T-2 |
 | `type.display.weight` | The weight of the Display role: 300. T-2 |

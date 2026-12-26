@@ -52,6 +52,22 @@ export const faults = [
     replace: 'shortcut === undefined ||',
   },
   {
+    id: 'diagram-attribute',
+    layer: 'core',
+    fault: 'A Diagram draws an event handler and a link of its SVG',
+    file: behaviour('svg-tree'),
+    find: '  if (!ATTRIBUTES.has(name)) return `the attribute ${name} is not permitted`;\n',
+    replace: '',
+  },
+  {
+    id: 'diagram-shared-id',
+    layer: 'core',
+    fault: 'An arrow of the second Diagram on a page takes its head from the first',
+    file: behaviour('svg-tree'),
+    find: '`${key}-${places.get(id)}`',
+    replace: '`${places.get(id)}`',
+  },
+  {
     id: 'dark-line',
     layer: 'tokens',
     fault: 'The line colour of the dark mode changes by a small step',

@@ -1,0 +1,16 @@
+---
+import type { svgTree } from '@odere-pro/ui-components-kit-core';
+
+interface Props {
+  node: svgTree.DrawingElement;
+}
+
+const { node } = Astro.props;
+const Element = node.tag;
+---
+
+<Element {...node.attributes}
+  >{node.children.map((child) =>
+    typeof child === 'string' ? child : <Astro.self node={child} />,
+  )}</Element
+>

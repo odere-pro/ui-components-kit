@@ -31,6 +31,7 @@ Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break 
 | C-8 | Print mode | [colour.md](../../../../docs/design/colour.md) | manual |
 | C-9 | Classic theme | [colour.md](../../../../docs/design/colour.md) | manual |
 | C-10 | Scrim | [colour.md](../../../../docs/design/colour.md) | manual |
+| C-11 | Diagrams | [colour.md](../../../../docs/design/colour.md) | manual |
 | K-1 | Buttons | [components.md](../../../../docs/design/components.md) | manual |
 | K-2 | Button states | [component-rules.md](../../../../docs/design/component-rules.md) | auto: no shrink when pressed |
 | K-3 | Badge | [components.md](../../../../docs/design/components.md) | manual |
@@ -99,6 +100,7 @@ An error shows the error icon and the word, never a coloured row
 Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. Labels use Geist, not a monospace.
 
 - The classic theme (C-9) uses the same fonts, roles and weights.
+- A Diagram uses the font of the system for its words (C-11). The library ships no file for it.
 
 ## T-2: Roles
 
@@ -456,7 +458,8 @@ Print is ink on white paper. The seal is the one colour that stays. Print has no
 - Icons print in ink: the subtle role.
 - A selected item shows its state through the ink fill and the text, not through its edge.
 - Each chart series keeps its light value of C-7 in print. On the paper: indigo 12.17:1, cyan 3.59:1, teal 3.61:1, green 5.66:1, sand 3.59:1 and rose 3.66:1. Each is 3:1 or more. Charts are an exception to ink and the seal.
-- The swatch of a colour value keeps its colour in print, because the colour is its content (A-6 of [agent-parts.md](../../../../docs/design/agent-parts.md)). It is the second and last exception.
+- The swatch of a colour value keeps its colour in print, because the colour is its content (A-6 of [agent-parts.md](../../../../docs/design/agent-parts.md)). It is the second exception.
+- A Diagram keeps its light values of C-11 in print. It is the third and last exception.
 
 ## C-9: Classic theme
 
@@ -510,6 +513,33 @@ The scrim is the flat layer between the page and an open dialog. It is black at 
 - Both themes use the same shares.
 - The scrim has no contrast need, because it holds no text and no control.
 - Open: the owner chooses the 2 shares on a review board (Q-4 of `specs/Dialog.md`). Until then, the library uses the values of this table.
+
+## C-11: Diagrams
+
+A Diagram is a drawing with boxes, lines and words. It has its own colours in each mode, because a fixed light drawing is too bright on a dark page. Each colour of the source gets 1 of these roles.
+
+| Role | Light | Dark | Use |
+|---|---|---|---|
+| text | `#171717` | `#EDEDED` | Names and values |
+| muted | `#5F5F5F` | `#8A8A8A` | Notes, arrows and the lines between boxes |
+| line | `#B8B8B8` | `#4D4D4D` | The edge of a plain box and a helper line. Decoration only |
+| ground | `#FFFFFF` | `#171717` | The ground of the drawing |
+| raised | `#F3F3F2` | `#1F1F1F` | A plain box |
+| pass | `#187444` | `#5FBF87` | The edge of a part that works |
+| fail | `#C23A32` | `#E5675F` | The edge, the arrow or the words of a part that fails |
+| model | `#6B4FB3` | `#B39DDB` | The edge of a part that an AI model does |
+| pass wash | `#DFECE5` | `#212F27` | The box of a part that works |
+| fail wash | `#F6E3E2` | `#342221` | The box of a part that fails |
+| model wash | `#EAE6F4` | `#2D2A32` | The box of a part that an AI model does |
+
+- A wash is 14% of its colour on the ground.
+- Both themes use the same values, and print keeps the light values.
+- The words use the font of the system, because the author measured each box for it. `font.diagram` holds it. It is the one exception to T-1.
+- A colour is never the only sign. A word in the box or next to the arrow tells the state.
+- Text and muted text have 4.5:1 or more on the ground and on the raised box, in each mode. Text has it on each wash too.
+- Exception: muted text on a wash has less than 4.5:1 in the dark mode: 4.05:1 on pass, 4.36:1 on fail and 4.09:1 on model. The owner keeps the values. Use the role text on a wash in a new drawing.
+- Exception: fail as text on its own wash has 4.31:1 in the light mode. Use the role text there too.
+- The values come from the first site that used these drawings. The owner asked for the same look on 2026-12-26.
 
 ## K-1: Buttons
 

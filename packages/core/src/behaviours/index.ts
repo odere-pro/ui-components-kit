@@ -23,6 +23,7 @@ export * as scrollspy from './scrollspy.ts';
 export * as searchWindow from './search-dialog.ts';
 export * as sliderValue from './slider.ts';
 export * as summary from './summary.ts';
+export * as svgTree from './svg-tree.ts';
 export * as taskReview from './task-review.ts';
 export * as toastMessages from './toast.ts';
 export * as tooltipHint from './tooltip.ts';

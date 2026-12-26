@@ -44,6 +44,7 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0030](0030-component-folder-and-code-to-copy.md) | Keep all files of a component in its folder, and show code to copy in each story | Accepted |
 | [0031](0031-a-tag-starts-the-release.md) | Start a release with a version tag | Accepted |
 | [0032](0032-bind-the-svelte-form-controls.md) | Let an app bind the value of a Svelte form control | Accepted |
+| [0033](0033-read-a-diagram-in-core.md) | Read the SVG of a Diagram in core, with no dependency | Accepted |
 
 ## Rules for a record
 

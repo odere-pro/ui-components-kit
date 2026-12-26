@@ -1271,3 +1271,14 @@ The owner gave a picture of an app and asked: "when U finish, check If you have 
 
 - M-2: the library has 74 icons. [icons.md](../design/icons.md) has the rule.
 - The set has no 16 px drawing of `panel_bottom`. At 16 px, `layout_row_two` takes its place: a square with a line in the middle.
+
+### Owner verdict on the colours of a diagram (2026-12-26)
+
+The owner moves a site to this library. Its 8 diagrams have their own colours in the light and the dark mode. The options were the same colours as on the site, or the same drawing in the colours of the library.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The same shapes, font and colours as on the site, in both modes | want | "Make sure the diagrams will be drawn as in [the site]" |
+| The same drawing with the colours and the font of the library | not picked | — |
+
+- C-11 of [colour.md](../design/colour.md) has the 11 roles and their values.

@@ -39,7 +39,7 @@ test('T-15 each print token has the value of its row in C-8', () => {
   const colours = printPaths.filter(
     (path) =>
       !['color.chart-context', 'color.scrim'].includes(path) &&
-      !/^color\.(series|mesh)\./.test(path),
+      !/^color\.(series|mesh|diagram)\./.test(path),
   );
   assert.deepEqual(covered.sort(), colours.sort());
 });

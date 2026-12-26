@@ -57,7 +57,8 @@ const fontFindings = (texts: Text[]): Finding[] => {
   );
   return texts.flatMap(({ parent, label }) => {
     const family = plain(getComputedStyle(parent).fontFamily.split(',')[0] ?? '');
-    return loaded.has(family) ? [] : [find('a font did not load', parent, `${family} ${label}`)];
+    if (loaded.has(family) || (family === 'system-ui' && parent.closest('.ui-diagram'))) return [];
+    return [find('a font did not load', parent, `${family} ${label}`)];
   });
 };
 

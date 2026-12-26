@@ -18,6 +18,7 @@ Bottom line: Geist sets all text, and Fragment Mono sets code only. The classic 
 Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. Labels use Geist, not a monospace.
 
 - The classic theme (C-9) uses the same fonts, roles and weights.
+- A Diagram uses the font of the system for its words (C-11). The library ships no file for it.
 
 ## Roles (T-2)
 

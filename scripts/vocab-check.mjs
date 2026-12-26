@@ -26,6 +26,7 @@ const PLATFORM_MEMBER =
   /(?<![\w$.])(globalThis|window|document|navigator|location)(?:\??\.[A-Za-z_$][\w$]*)+/g;
 const FORCED_COLOURS = /(?<![\w$])forcedColors: 'active'/g;
 const NATIVE_OPTION = /(<option\b[^<>]*\s)selected(?=[\s=>])/g;
+const NATIVE_STROKE = /(?<=<[a-z]+\b[^<>]*\s)stroke(?:-width)?(?==")/g;
 const CLASS_NAME = /\.([A-Za-z_][\w-]*)/g;
 const STYLESHEET = /\.(css|scss)$/;
 
@@ -164,7 +165,8 @@ export function checkCode(text, vocab, file = '') {
       line = line
         .replace(PLATFORM_MEMBER, '$1')
         .replace(FORCED_COLOURS, '')
-        .replace(NATIVE_OPTION, '$1');
+        .replace(NATIVE_OPTION, '$1')
+        .replace(NATIVE_STROKE, '');
     line = line.replace(STRING, (whole, quote, content, colon) => {
       if (colon) {
         const entry = lookup(maps.name, content);
