@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { astroHtml, isFactory } from './astro-side.ts';
 import { asReact, reactExceptions, waitingStories } from './react-exceptions.ts';
@@ -9,7 +9,6 @@ import { hooksOf, withoutHooks } from './script-hooks.ts';
 import { astroSrc, drawnBy, reactSrc, readStories, storyFiles } from './story-pairs.ts';
 
 const namesOf = (file: object): string[] => Object.keys(file).filter((name) => name !== 'default');
-const partOf = (path: string): string => /^components\/(\w+)\//.exec(path)?.[1] ?? '';
 
 const manifest = JSON.parse(readFileSync(`${reactSrc}/../package.json`, 'utf8')) as {
   private?: boolean;
@@ -17,16 +16,10 @@ const manifest = JSON.parse(readFileSync(`${reactSrc}/../package.json`, 'utf8'))
 const astroFiles = storyFiles(astroSrc);
 const reactFiles = storyFiles(reactSrc);
 const waiting = waitingStories.map(({ story }) => story);
-const isBuilt = (path: string): boolean => {
-  if (/^(compositions|guide|screens)\//.test(path)) return existsSync(`${reactSrc}/${path}`);
-  const part = partOf(path);
-  return existsSync(`${reactSrc}/components/${part}/${part}.tsx`);
-};
-const wanted = manifest.private === true ? astroFiles.filter(isBuilt) : astroFiles;
 
 describe('the story files of React', () => {
-  it('has each story file of a part that React has', () => {
-    expect(reactFiles).toEqual(wanted.filter((path) => !waiting.includes(path)));
+  it('has each story file of Astro', () => {
+    expect(reactFiles).toEqual(astroFiles.filter((path) => !waiting.includes(path)));
   });
 
   it('lists only a story that waits, with a reason', () => {

@@ -24,6 +24,8 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/markdown-ids.test.ts`, `src/test/markdown-pages.tsx` | Test the ids on the server, in the hydration and after each change in Chromium |
 | `src/test/markdown/` | The Markdown files, the picture and the helpers of the stories of the Markdown |
 | `src/compositions/` | The example screens made of the components. The package does not ship them. Its `AGENTS.md` tells how an example works |
+| `src/screens/` | The 7 screens of an example app. The package does not ship them |
+| `src/screens.test.ts`, `src/test/screens-page.tsx` | Use each screen in StrictMode in Chromium, draw it again after a change of its script, then take it away |
 | `src/test/` | The files that only stories and tests use. The package does not ship them |
 | `src/checked.ts` | Throws `<Name>: <problems>` when the props have a problem |
 | `src/has-content.ts` | `hasContent` tells if a slot has content |
