@@ -1,0 +1,83 @@
+import { useLayoutEffect, useRef, type RefObject } from 'react';
+import type {
+  changePreviewEvents,
+  composerEvents,
+  dialogEvents,
+  emptyStateEvents,
+  errorNoteEvents,
+  inlineDiffEvents,
+  menuEvents,
+  reviewPanelEvents,
+  searchDialogEvents,
+  searchWindow,
+  summary,
+  taskCardEvents,
+  toastEvents,
+} from '@odere-pro/ui-components-kit-core';
+
+type Events<Names extends readonly string[], Details = unknown> = {
+  [Name in Names[number]]: Name extends keyof Details ? Details[Name] : null;
+};
+type Part = { id: string };
+type Choice = { value: string };
+
+export type ComponentEvents = {
+  ChangePreview: Events<typeof changePreviewEvents>;
+  Composer: Events<typeof composerEvents, { send: { text: string } }>;
+  Dialog: Events<typeof dialogEvents>;
+  EmptyState: Events<typeof emptyStateEvents>;
+  ErrorNote: Events<typeof errorNoteEvents>;
+  InlineDiff: Events<typeof inlineDiffEvents, { accept: Part; reject: Part; undo: Part }>;
+  Menu: Events<typeof menuEvents, { choose: Choice }>;
+  ReviewPanel: Events<typeof reviewPanelEvents, { showFile: { file: string } }>;
+  SearchDialog: Events<
+    typeof searchDialogEvents,
+    { searchText: searchWindow.SearchText; choose: Choice }
+  >;
+  TaskCard: Events<typeof taskCardEvents>;
+  Toast: Events<typeof toastEvents>;
+  WorkSummary: { summaryToggle: summary.SummaryToggle };
+};
+
+export type EventProps<Name extends keyof ComponentEvents> = {
+  [Event in keyof ComponentEvents[Name] & string as `on${Capitalize<Event>}`]?:
+    ((event: CustomEvent<ComponentEvents[Name][Event]>) => void) | undefined;
+};
+
+type Listener = (event: CustomEvent<never>) => void;
+type Listeners = Readonly<Record<string, Listener | undefined>>;
+
+const propOf = (name: string): string => `on${name.charAt(0).toUpperCase()}${name.slice(1)}`;
+
+export const takeEvents = <P extends object, const Name extends string>(
+  names: readonly Name[],
+  props: P,
+): { listeners: Listeners; others: Omit<P, `on${Capitalize<Name>}`> } => {
+  const taken = names.map((name) => [name, propOf(name)] as const);
+  const isTaken = (key: string) => taken.some(([, prop]) => prop === key);
+  return {
+    listeners: Object.fromEntries(
+      taken.map(([name, prop]) => [name, Reflect.get(props, prop) as Listener | undefined]),
+    ),
+    others: Object.fromEntries(Object.entries(props).filter(([key]) => !isTaken(key))) as Omit<
+      P,
+      `on${Capitalize<Name>}`
+    >,
+  };
+};
+
+export const useEvents = (root: RefObject<HTMLElement | null>, listeners: Listeners): void => {
+  const latest = useRef(listeners);
+  const names = Object.keys(listeners).join(' ');
+  useLayoutEffect(() => {
+    latest.current = listeners;
+  });
+  useLayoutEffect(() => {
+    const node = root.current;
+    if (node === null) return undefined;
+    const hear = (event: Event): void => latest.current[event.type]?.(event as CustomEvent<never>);
+    const heard = names.split(' ');
+    for (const name of heard) node.addEventListener(name, hear);
+    return () => heard.forEach((name) => node.removeEventListener(name, hear));
+  }, [root, names]);
+};
