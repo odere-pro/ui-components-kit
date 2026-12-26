@@ -1,10 +1,11 @@
+import { SCOPE } from './libraries.ts';
 import type { CodeFile, Library } from './types.ts';
 
-export const SCOPE = '@odere-pro/ui-components-kit-';
 const ALWAYS = ['css', 'icons', 'core'];
 const PACKAGE = /@odere-pro\/ui-components-kit-([a-z]+)/g;
 const PART =
-  /from\s+['"]@odere-pro\/ui-components-kit-(?:astro|svelte)\/(\w+)\.(?:astro|svelte)['"]/g;
+  /from\s+['"]@odere-pro\/ui-components-kit-(?:astro|svelte|react)\/(\w+)(?:\.(?:astro|svelte))?['"]/g;
+const HELPER = 'Icon';
 const STORY_LINK = /\?path=\/story\/|viewMode=story/;
 
 export const packagesIn = (files: readonly CodeFile[]): string[] => [
@@ -12,9 +13,9 @@ export const packagesIn = (files: readonly CodeFile[]): string[] => [
 ];
 
 export const partsIn = (files: readonly CodeFile[]): string[] =>
-  [
-    ...new Set(files.flatMap(({ code }) => [...code.matchAll(PART)].map(([, name = '']) => name))),
-  ].sort();
+  [...new Set(files.flatMap(({ code }) => [...code.matchAll(PART)].map(([, name = '']) => name)))]
+    .filter((name) => name !== HELPER)
+    .sort();
 
 export const installLine = (library: Library, files: readonly CodeFile[]): string => {
   const more = packagesIn(files).filter((name) => ![library, ...ALWAYS].includes(name));

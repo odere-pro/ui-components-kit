@@ -24,6 +24,7 @@
     "eslint": "catalog:",
     "eslint-plugin-astro": "catalog:",
     "eslint-plugin-boundaries": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
     "eslint-plugin-svelte": "catalog:",
     "globals": "catalog:",
     "prettier": "catalog:",

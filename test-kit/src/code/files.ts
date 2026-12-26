@@ -1,18 +1,20 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
-import { SCOPE } from './setup.ts';
+import { besideOf, importOf, PART_FILE } from './libraries.ts';
 import type { CodeFile, Library } from './types.ts';
 
 const PATH =
   /(^[ \t]*(?:import|export)\s(?:[^;'"]*?\sfrom\s+)?|\bimport\(\s*)(['"])(\.{1,2}\/[^'"?]+)(\?[^'"]*)?\2/gm;
-const PART = /\/src\/components\/(\w+)\/\1\.(?:astro|svelte)$/;
+const PART = /\/src\/components\/(\w+)\/\1\.(?:astro|svelte|tsx)$/;
+const ICON = /\/src\/(Icon)\.tsx$/;
 const COMPONENT = /\bcomponent:\s*(\w+)/;
 
 type Import = { readonly name: string; readonly file: string };
 
 const read = (file: string): string => readFileSync(file, 'utf8');
 
-export const partNameOf = (file: string): string | undefined => PART.exec(file)?.[1];
+export const partNameOf = (file: string): string | undefined =>
+  (PART.exec(file) ?? ICON.exec(file))?.[1];
 
 export const importsOf = (file: string): Import[] =>
   [...read(file).matchAll(/^\s*import (\w+) from ['"](\.[^'"?]+)['"];/gm)].map(
@@ -52,10 +54,11 @@ export const filesFrom = (entry: string, library: Library): CodeFile[] => {
       (all, start: string, quote: string, path: string, query = '') => {
         const target = resolve(dirname(file), path);
         const part = partNameOf(target);
-        if (part !== undefined)
-          return `${start}${quote}${SCOPE}${library}/${part}.${library}${quote}`;
+        if (part !== undefined) return `${start}${quote}${importOf(library, part)}${quote}`;
         const name = names.get(target);
-        return name === undefined ? all : `${start}${quote}./${name}${query}${quote}`;
+        return name === undefined
+          ? all
+          : `${start}${quote}${besideOf(library, name)}${query}${quote}`;
       },
     ),
   }));
@@ -71,6 +74,6 @@ export const componentOf = (storyFile: string): Import => {
 export const filesBehind = (storyFile: string): string[] => [
   storyFile,
   ...importsOf(storyFile)
-    .filter(({ file }) => /\.(?:astro|svelte)$/.test(file) && partNameOf(file) === undefined)
+    .filter(({ file }) => PART_FILE.test(file) && partNameOf(file) === undefined)
     .flatMap(({ file }) => closureOf(file)),
 ];

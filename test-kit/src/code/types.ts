@@ -1,4 +1,4 @@
-export type Library = 'astro' | 'svelte';
+export type Library = 'astro' | 'svelte' | 'react';
 
 export type StoryKind = 'component' | 'example' | 'page';
 

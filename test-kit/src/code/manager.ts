@@ -8,13 +8,14 @@ import { writeFilesCommand } from './write-files.ts';
 
 type Shown = Partial<ShownCode> & { readonly storyId: string };
 
-type Language = 'bash' | 'css' | 'html' | 'md' | 'typescript';
+type Language = 'bash' | 'css' | 'html' | 'md' | 'tsx' | 'typescript';
 
 const LANGUAGES: Readonly<Record<string, Language>> = {
   css: 'css',
   md: 'md',
   sh: 'bash',
   ts: 'typescript',
+  tsx: 'tsx',
 };
 const languageOf = (name: string): Language => LANGUAGES[name.split('.').at(-1) ?? ''] ?? 'html';
 

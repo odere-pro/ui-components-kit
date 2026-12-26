@@ -2,13 +2,13 @@ import { basename } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { componentOf, filesBehind, filesFrom, importsOf, partNameOf } from './files.ts';
+import { fileEnding, PART_FILE } from './libraries.ts';
 import { tagOf } from './tag.ts';
 import type { Library, StoryCode } from './types.ts';
 
 const QUERY = '?story-code';
-const EXAMPLE = /\/components\/(\w+)\/example\/\1\.(?:astro|svelte)$/;
+const EXAMPLE = /\/components\/(\w+)\/example\/\1\.(?:astro|svelte|tsx)$/;
 const EXAMPLE_STORY = /\/components\/(\w+)\/example\/\w+\.stories\.ts$/;
-const PART_FILE = /\.(?:astro|svelte)$/;
 
 const literalOf = (text: string): unknown => {
   if (text === '') return true;
@@ -33,10 +33,13 @@ export const withStoryProps = (source: string, name: string, library: Library): 
   if (tag === undefined) throw new Error(`The example of ${name} does not use ${name}`);
   const [before, after] = [source.slice(0, tag.end).trimEnd(), source.slice(tag.end)];
   if (library === 'astro') return `${before} {...Astro.props} ${after}`;
-  return `${before} {...storyProps} ${after}`.replace(
-    '</script>',
-    '  const storyProps = $props();\n</script>',
-  );
+  const shown = `${before} {...storyProps} ${after}`;
+  if (library === 'react')
+    return shown.replace(
+      /(?<=export default function \w+)\(\)/,
+      '(storyProps: Record<string, unknown>)',
+    );
+  return shown.replace('</script>', '  const storyProps = $props();\n</script>');
 };
 
 export const codeOf = (storyFile: string, library: Library): StoryCode => {
@@ -47,7 +50,7 @@ export const codeOf = (storyFile: string, library: Library): StoryCode => {
   const example = EXAMPLE.exec(file)?.[1];
   if (example === undefined) return { kind: 'page', name, files };
   const named = files.map((item, index) =>
-    index === 0 ? { ...item, name: `${example}Example.${library}` } : item,
+    index === 0 ? { ...item, name: `${example}Example${fileEnding(library)}` } : item,
   );
   return { kind: 'example', name: example, files: named };
 };
