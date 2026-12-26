@@ -24,7 +24,7 @@ timestamp: 2026-12-23T12:30:00Z
 ## Accessibility
 
 - `label` is the name of the navigation. Give it a different name from each other navigation on the page.
-- The script marks the link of the part in view with `aria-current`. The links also work with no script.
+- The script marks the link of the part in view with `aria-current`. The links also work with no script. The text colour alone shows it on the screen, so give the page a ProgressBar with a `detailTemplate` too.
 - The numbers are hidden from a screen reader, because the list already tells the place.
 
 ## Mistakes

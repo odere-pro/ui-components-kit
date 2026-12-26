@@ -71,11 +71,14 @@ export default function Columns() {
         </div>
       </div>
       <div className="layout-split">
-        <h3 className="layout-title">3 and 10: the navigation and the content</h3>
+        <h3 className="layout-title">
+          Side columns: their own width, and the rest for the content
+        </h3>
         <p>
-          The Frame makes this split, so you write no CSS for it. There is no space between the 2
-          sides, because the navigation has its own background. A Frame with the slot{' '}
-          <code>right</code> has 3, 7 and 3 columns on a wide screen.
+          The Frame makes this split, so you write no CSS for it. A side column does not grow with
+          the screen, so a larger screen gives more space to the content. There is no space between
+          the 2 sides, because the navigation has its own background. With <code>sideControls</code>
+          , the user can change the width of a side column and collapse it.
         </p>
       </div>
       <p>
