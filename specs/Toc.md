@@ -20,7 +20,7 @@ Bottom line: a Toc is a list of links to the sections of one part. The behaviour
 - After a jump, the target is at the top of the view. `scrollspy` marks that section, also when it is short and the next section is in view too. A jump is a press on a link to an `id`, a step in the history of the browser, or an address with a fragment that opens the page. While the page scrolls to the target, `scrollspy` marks the sections on the way.
 - Near the end of the page, a target cannot go to the top of the view. `scrollspy` marks it when the page cannot scroll nearer.
 - The next scroll of the user takes over: `scrollspy` marks the section in view again.
-- At the end of the page, `scrollspy` marks the last part and its last section, also when they are short.
+- At the end of the page, `scrollspy` marks the last part and its last section, also when they are short. A page with 1 px or less to scroll has no end: the start rule applies.
 - `scrollspy` also writes the `id` of the section in view into the address of the page, as a fragment. With no section in view, it writes the `id` of the part. After a jump, it writes the `id` of the target. It replaces the address and adds no entry to the history of the browser. It keeps the `history.state` of the page router, so Back still works.
 - At the top of the page, `scrollspy` removes a fragment that it wrote. It keeps a fragment that it did not write.
 - The 3 libraries never render `aria-current` on a Link of a Toc. Only `scrollspy` writes it, after mount.
