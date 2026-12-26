@@ -1,5 +1,12 @@
 # @odere-pro/ui-components-kit-core
 
+## 0.5.0
+
+### Patch Changes
+
+- 7767f02: The Toc no longer marks the last section on a page that fits the window. A hidden box of 1 px below the page was enough to cause it.
+- 58304ad: The Toc, the PartNav and the ProgressBar mark the section in view also when their content arrives later and the page keeps its height. Before, they showed no mark until the next scroll.
+
 ## 0.4.0
 
 ### Minor Changes

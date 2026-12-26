@@ -1,5 +1,11 @@
 # @odere-pro/ui-components-kit-css
 
+## 0.5.0
+
+### Patch Changes
+
+- @odere-pro/ui-components-kit-tokens@0.5.0
+
 ## 0.4.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@odere-pro/ui-components-kit-svelte",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "The Svelte components of ui-components-kit, a design system with the same components for Astro and Svelte.",
   "keywords": [
     "svelte",

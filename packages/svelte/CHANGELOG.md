@@ -1,5 +1,22 @@
 # @odere-pro/ui-components-kit-svelte
 
+## 0.5.0
+
+### Minor Changes
+
+- b800966: The form controls take `bind:value` (Field, TextArea, Select, Autocomplete, OptionGroup, Slider), `bind:values` (CheckboxGroup, MultiSelect) and `bind:checked` (Checkbox, Option). A control with no `bind:` works as before.
+
+### Patch Changes
+
+- 7894193: The README lists each component with its use, and links it to its page in the published Storybook. The home page of the package on npm is now the Storybook.
+- Updated dependencies [2615632]
+- Updated dependencies [7767f02]
+- Updated dependencies [58304ad]
+  - @odere-pro/ui-components-kit-icons@0.5.0
+  - @odere-pro/ui-components-kit-core@0.5.0
+  - @odere-pro/ui-components-kit-css@0.5.0
+  - @odere-pro/ui-components-kit-markdown@0.5.0
+
 ## 0.4.0
 
 ### Minor Changes
