@@ -29,14 +29,16 @@ describe('the story files of React', () => {
   });
 
   it('lists only an exception that a story needs, with a reason', async () => {
-    for (const { story, astro, react, reason } of reactExceptions) {
-      expect(reason.trim()).not.toBe('');
+    expect(reactExceptions.filter(({ reason }) => reason.trim() === '')).toEqual([]);
+    for (const story of new Set(reactExceptions.map((exception) => exception.story))) {
       const file = await readStories(`${reactSrc}/${story}`);
       const pages = namesOf(file).map((name) => {
         const { component, args } = drawnBy(file, name);
         return outline(reactHtml(component, args));
       });
-      expect(pages.some((page) => page.includes(react) && !page.includes(astro))).toBe(true);
+      const listed = reactExceptions.filter((exception) => exception.story === story);
+      for (const { astro, react } of listed)
+        expect(pages.some((page) => page.includes(react) && !page.includes(astro))).toBe(true);
     }
   });
 });
