@@ -29,6 +29,11 @@ const bound = (canvas: HTMLElement, isAllowed = true): string[] => {
 const swatch = (canvas: HTMLElement, colour: string) =>
   firstOf<HTMLElement>(canvas, `[data-kit-swatch="${colour}"]`);
 
+const leaveAtTheTop = async () => {
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  await waitFor(() => expect(document.querySelector('.ui-toc [aria-current]')).toBeNull());
+};
+
 const codesFit = async (canvas: HTMLElement) => {
   for (const root of all(canvas, '[data-kit-swatch]')) {
     const ground = firstOf<HTMLElement>(root, '[data-kit-code]');
@@ -113,6 +118,7 @@ export const SwatchCopies = {
     const small = firstOf<HTMLElement>(swatch(canvasElement, 'page'), 'button');
     await userEvent.click(small);
     await waitFor(() => expect(written).toHaveLength(3));
+    await leaveAtTheTop();
   },
 };
 
@@ -124,6 +130,7 @@ export const SwatchSaysThatItCannotCopy = {
     const code = firstOf<HTMLElement>(swatch(canvasElement, 'seal'), 'button');
     await userEvent.click(code);
     await waitFor(() => expect(code.textContent).toContain('Error'));
+    await leaveAtTheTop();
   },
 };
 
