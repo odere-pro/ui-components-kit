@@ -53,6 +53,11 @@ test('an app gets the code of each story 1 time, and a page for each example and
   );
   placeCode(from, app, 'svelte');
   assert.ok(existsSync(join(app, 'src/routes/copied/order--default/+page.svelte')));
+  placeCode(from, app, 'react');
+  assert.match(
+    readFileSync(join(app, 'src/pages/copied/order--default.tsx'), 'utf8'),
+    /import Copy from '..\/..\/copied\/order--default\/Order.astro';\n\nexport default function Page/,
+  );
 });
 
 test('the astro app gets each pattern as a page', () => {

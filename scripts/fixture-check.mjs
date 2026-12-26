@@ -25,6 +25,7 @@ const SKIP = new Set(['node_modules', 'dist', '.astro', '.svelte-kit', 'tarballs
 const APPS = {
   astro: { dir: 'fixtures/astro-app', library: 'astro', prepare: copyPatterns },
   sveltekit: { dir: 'fixtures/sveltekit-app', library: 'svelte', prepare: () => undefined },
+  react: { dir: 'fixtures/react-app', library: 'react', prepare: () => undefined },
 };
 
 function clauseNames(kind, clause) {

@@ -35,7 +35,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | size budget | `make pkg size` (part of `make check-all`, and 1 job of each pull request): `size-limit` on the bundled code, the styles, the fonts and the component files of each library. `.size-limit.js` holds the budgets. `SIZE_BUDGET_BYTES` sets 1 budget for all |
 | known faults | `make test faults`: puts each known fault in a temp copy and fails when no test finds it. `docs/guides/test-a-component.md` tells which test goes where |
 | workflow lint | `make dev ci-lint`: actionlint on `.github/workflows/` |
-| fixture app | `make pkg fixture`: packs each package, installs the tarballs in `fixtures/astro-app` outside the workspace, builds it and tests it in Chromium (part of `make check-all`). `make pkg fixture-webkit` tests it in WebKit, and CI uses both. `make pkg fixture-changed` runs it only when a package changed (part of `make check`) |
+| fixture app | `make pkg fixture`: packs each package, installs the tarballs in the fixture app of each library outside the workspace, builds it and tests it in Chromium (part of `make check-all`). `make pkg fixture-webkit` tests it in WebKit, and CI uses both. `make pkg fixture-changed` runs it only when a package changed (part of `make check`) |
 | release dry run | `make pkg dry-run`: the steps of the dry run of `release.yml` in a temp copy. It publishes nothing |
 | documents | `make docs all` |
 | guides of the component folders | `make docs guides` writes them, `make docs guides-check` (part of `make docs all`) fails when one is old |
@@ -77,7 +77,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | `stylelint.config.mjs` | Stylelint with the standard config |
 | `.prettierrc.json`, `.prettierignore` | The Prettier settings, and the files that Prettier does not check. `packages/astro/AGENTS.md` tells why `astroCompressHTML` is `none` |
 | `.size-limit.js` | The size budget of each package |
-| `fixtures/astro-app/`, `fixtures/sveltekit-app/` | The apps that install the packed tarballs. The `AGENTS.md` of each tells how the check works |
+| `fixtures/astro-app/`, `fixtures/sveltekit-app/`, `fixtures/react-app/` | The apps that install the packed tarballs. The `AGENTS.md` of each tells how the check works |
 | `e2e/compare/` | The private package with the page that shows the same story of each library side by side. `make dev compare` starts it |
 | `e2e/parity/` | The private package that compares what the Astro library and each other library draw. No library imports it |
 | `.changeset/` | The Changesets config and the pending changesets |

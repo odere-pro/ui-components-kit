@@ -6,6 +6,7 @@ SIZE_BUDGET_BYTES ?=
 
 FIXTURE_APP_astro := astro
 FIXTURE_APP_svelte := sveltekit
+FIXTURE_APP_react := react
 no_app = $(if $(filter-out none,$(LIBRARY)),$(if $(FIXTURE_APP_$(LIBRARY)),,$(error $(LIBRARY) has no fixture app)))
 fixture_check = $(no_app)$(foreach name,$(or $(filter $(LIBRARIES),$(LIBRARY)),$(foreach each,$(LIBRARIES),$(if $(FIXTURE_APP_$(each)),$(each)))),$(2)node scripts/fixture-check.mjs $(strip --app $(FIXTURE_APP_$(name)) $(1))$(newline))
 PARAMS_pkg.fixture := LIBRARY

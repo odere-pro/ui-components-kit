@@ -162,4 +162,39 @@ describe('a group with a value of the app', () => {
     await eventually(ticked, ['south']);
     expect(faults).toEqual([]);
   });
+
+  const shown = () =>
+    page
+      .locator('input, textarea, select')
+      .evaluateAll((all) =>
+        (all as HTMLInputElement[])
+          .filter(({ type, checked }) => checked || !/^(checkbox|radio)$/.test(type))
+          .map(({ value }) => value),
+      );
+
+  it.each([
+    ['Autocomplete', 'Oslo', ['Oslo']],
+    ['CheckboxGroup', ['south'], ['south']],
+    ['Field', 'Oslo', ['Oslo']],
+    ['MultiSelect', ['south'], ['south']],
+    ['Option', true, ['yes']],
+    ['OptionGroup', 'south', ['south']],
+    ['Select', 'south', ['south']],
+    ['TextArea', 'Oslo', ['Oslo']],
+  ] as const)(
+    '%s with no onChange shows the first value that comes after a start with no value',
+    async (name, value, expected) => {
+      await show(name, 'none');
+      await give(value);
+      expect(await shown()).toEqual(expected);
+      expect(faults).toEqual([]);
+    },
+  );
+
+  it('Field with no onChange and no first value keeps the text of the user', async () => {
+    await show('Field', 'none');
+    await page.locator('input').fill('typed');
+    await give('new');
+    expect(await shown()).toEqual(['typed']);
+  });
 });
