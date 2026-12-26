@@ -5,6 +5,8 @@ import * as core from '@odere-pro/ui-components-kit-core';
 import ChangePreview from '../components/ChangePreview/ChangePreview.tsx';
 import Composer from '../components/Composer/Composer.tsx';
 import Dialog from '../components/Dialog/Dialog.tsx';
+import EmptyState from '../components/EmptyState/EmptyState.tsx';
+import ErrorNote from '../components/ErrorNote/ErrorNote.tsx';
 import InlineDiff from '../components/InlineDiff/InlineDiff.tsx';
 import Menu from '../components/Menu/Menu.tsx';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.tsx';
@@ -25,6 +27,8 @@ const parts: Partial<Record<keyof ComponentEvents, Part>> = {
     { ...core.composer.fixtures.default, stopLabel: 'Stop', working: 'agent-2 reads' },
   ],
   Dialog: [Dialog, core.dialog.fixtures.default],
+  EmptyState: [EmptyState, core.emptyState.fixtures.default],
+  ErrorNote: [ErrorNote, core.errorNote.fixtures.default],
   InlineDiff: [InlineDiff, core.inlineDiff.fixtures.default],
   Menu: [Menu, core.menu.fixtures.default],
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],

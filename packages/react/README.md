@@ -6,14 +6,17 @@ The React components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 
 <!-- components:start -->
 
-The package has 50 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
+The package has 64 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
 | Component | What it is for |
 |---|---|
 | [Button](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-button--default) | A control that starts an action on the page: save, delete, run, open a dialog. |
+| [ButtonGroup](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-button-group--default) | A named row of Buttons that belong together: the actions of 1 item, or Buttons that are on or off. |
+| [CopyButton](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-copybutton--default) | A button above a code block that copies its text and tells the user the result. |
 | [Link](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-link--default) | A text that takes the user to another page, another site or another place on the page. |
+| [ModeSwitch](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-modeswitch--default) | A button that changes the page between the dark mode and the light mode, and keeps the choice for the next visit. |
 
 ### Forms
 
@@ -24,6 +27,7 @@ The package has 50 components. [See each one in the Storybook](https://odere-pro
 | [CheckboxGroup](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-checkbox-group--default) | A question with a short list of answers in a form, where the user picks as many as needed. |
 | [Field](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-field--default) | A form field for a short text, a number, a day or a time, with its label, help text and error message. |
 | [FileField](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-file-field--default) | A form field where the user chooses 1 or more files, on the native file input of the browser. |
+| [FilterBar](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-filterbar--default) | A row of chips that shows only the rows of a table with 1 value, and tells how many rows show. |
 | [MultiSelect](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-multi-select--default) | A form field for several choices in a small space: a button with a summary that opens a panel of check boxes. |
 | [Option](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-option--default) | A radio button with its label: 1 choice of a group that the page draws. |
 | [OptionGroup](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-option-group--default) | A question with a short list of answers in a form, where the user picks 1. |
@@ -63,11 +67,15 @@ The package has 50 components. [See each one in the Storybook](https://odere-pro
 
 | Component | What it is for |
 |---|---|
+| [Callout](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-callout--default) | A note, a tip or a warning in a text that the reader must not miss. |
+| [Card](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-card--default) | A block that keeps the parts of one item together: a label, a title, a text, more content and its buttons. |
+| [Divider](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-divider--default) | A thin line between 2 topics of a text that have no heading between them. |
 | [Figure](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-figure--default) | A picture, a drawing or a chart in a page, with a caption under it. |
 | [Kicker](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-kicker--default) | A very short label above a heading that tells where the part sits, such as its number or its group. |
 | [Lead](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-lead--default) | One larger sentence under a heading that tells the reader the point of the page or the part. |
 | [List](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-list--default) | The items of a text: with bullets, with numbers, or with the box of a task. |
 | [PageTitle](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-pagetitle--default) | The large title of an app screen, with 1 opening sentence, on a soft ink background. |
+| [Quote](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-quote--default) | The words of another text or another person, with a line at their start. |
 | [VisuallyHidden](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-visuallyhidden--default) | Words that only a screen reader reads, for a meaning that the page shows in another way. |
 
 ### Tables and charts
@@ -76,9 +84,20 @@ The package has 50 components. [See each one in the Storybook](https://odere-pro
 |---|---|
 | [BarChart](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-barchart--default) | A bar for each step or day, with 1 marked bar that has the number: the peak, or the measured value against a target. |
 | [BulletChart](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-bulletchart--default) | A row for each measure, with a bar for the value now and a dashed line for its own target. |
+| [DataTable](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-datatable--default) | A table that a CSV text fills at build time, with a badge or an agent state for known cell texts, and rows that a FilterBar can filter. |
 | [Legend](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-legend--default) | The names of the colours and lines of a chart that you draw yourself. |
 | [LineChart](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-linechart--default) | A line for 1 value over time, with the number of today at its end. |
 | [StatTiles](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-stattiles--default) | A row of 2 to 6 main numbers, each with a name and a short text that explains it. |
+| [Table](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-table--default) | A short table whose cells you write in the page, with a caption and number columns. |
+
+### Status and messages
+
+| Component | What it is for |
+|---|---|
+| [Badge](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-badge--default) | A short word with a colour mark that tells the result of a row or an item: pass, fail, review, draft. |
+| [EmptyState](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-emptystate--default) | A block that takes the place of an empty list or view: it tells why there is no data, and one button starts the next step. |
+| [ErrorNote](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-errornote--default) | An error in the place where it happened: what went wrong, what the user can do, and an optional button to try again. |
+| [ProgressBar](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-progressbar--default) | A bar that shows how much of a task is done, or how much of a long page the reader has read. |
 
 ### Work with an agent
 

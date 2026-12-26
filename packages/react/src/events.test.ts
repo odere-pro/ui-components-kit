@@ -31,6 +31,8 @@ const cases: Partial<Cases> = {
     attach: press('attach'),
   },
   Dialog: { confirm: press('confirm'), dismiss: press('dismiss') },
+  EmptyState: { start: press('start') },
+  ErrorNote: { retry: press('retry') },
   InlineDiff: {
     accept: { steps: [button('accept')], detail: { id: 'h1' } },
     reject: { steps: [button('reject')], detail: { id: 'h1' } },

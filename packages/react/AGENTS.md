@@ -22,7 +22,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/test/` | The files that only stories and tests use. The package does not ship them |
 | `src/checked.ts` | Throws `<Name>: <problems>` when the props have a problem |
 | `src/has-content.ts` | `hasContent` tells if a slot has content |
-| `src/use-root.ts` | `useRoot` keeps the root element and gives it to the `ref` of the app. `useShown` binds a behaviour of `core` while the root is on the page |
+| `src/use-root.ts` | `useRoot` keeps the root element and gives it to the `ref` of the app. `useShown` binds a behaviour of `core` while the root is on the page. When it binds again, it gives the focus back to the element that had it, if nothing else has the focus |
 | `src/events.ts` | `EventProps<'Dialog'>` gives the types of `onConfirm` and `onDismiss`. `takeEvents` takes these props out, and `useEvents` listens on the root |
 | `src/form/use-form-value.ts`, `src/form/controls.ts`, `src/form/values.ts` | The value of a form control. See [The form controls](#the-form-controls) |
 | `src/form/FormMessage.tsx` | The message of a form control. A script of `core` can write in it, so it keeps 1 text node |
@@ -39,6 +39,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/form-values*.test.ts`, `src/test/form-values-page.tsx` | Do the user action of each form control in Chromium, and compare the control with the state of the app |
 | `src/events.test.ts`, `src/test/events-page.tsx` | Do the user action of each event. The listener hears it 1 time, also after the prop changes. A component with `useEvents` and no case fails |
 | `src/changes*.test.ts`, `src/test/changes-page.tsx` | Change the props of a component that stays on the page |
+| `src/text-changes.test.ts`, `src/test/text-changes.tsx` | The same cases for the text, table and status components. They use the page of `changes-page.tsx` |
 | `own-parts.ts` | Lets an example import the package by its name in Storybook and in a test |
 | `build.ts` | Builds only the files that ship |
 

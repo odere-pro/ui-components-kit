@@ -16,6 +16,9 @@ import SearchDialog from '../components/SearchDialog/SearchDialog.tsx';
 import Slider from '../components/Slider/Slider.tsx';
 import Toast from '../components/Toast/Toast.tsx';
 import Tooltip, { type TooltipProps } from '../components/Tooltip/Tooltip.tsx';
+import { textParts } from './text-changes.tsx';
+
+export { copiedTexts, focusOutside, scrollToEnd, storeMode } from './text-changes.tsx';
 
 type Values = Record<string, unknown>;
 
@@ -73,6 +76,7 @@ const parts = {
   Slider: [Slider, { label: 'Distance', name: 'distance', value: 10, valueLabel: '{value} km' }],
   Toast: [Toast, core.toast.fixtures.default],
   Tooltip: [TooltipProbe, core.tooltip.fixtures.default],
+  ...textParts,
 } as const;
 
 export type PartName = keyof typeof parts;
