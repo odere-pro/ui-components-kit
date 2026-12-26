@@ -74,14 +74,9 @@ export const guideExceptions: readonly ReactException[] = [
   },
   {
     story: PRINCIPLES,
-    astro: [
-      ' Until then, copy how "',
-      '                  <code>',
-      '                    "fixtures/astro-app"',
-      '                  " in the repository installs them from files."',
-    ].join('\n'),
-    react: '"',
-    reason: 'React has no test app yet, so the sentence about it is not there.',
+    astro: 'fixtures/astro-app',
+    react: 'fixtures/react-app',
+    reason: 'Each library has its own test app.',
   },
   {
     story: PRINCIPLES,
