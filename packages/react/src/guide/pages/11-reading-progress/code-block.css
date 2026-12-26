@@ -1,0 +1,15 @@
+.code-block {
+  max-block-size: calc(3 * var(--ui-space-9));
+  overflow-y: auto;
+}
+
+.code-block:focus-visible {
+  outline: var(--ui-focus-width) solid var(--ui-color-focus);
+  outline-offset: var(--ui-focus-offset);
+}
+
+@media print {
+  .code-block {
+    max-block-size: none;
+  }
+}

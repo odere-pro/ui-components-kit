@@ -19,11 +19,14 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/components/<Name>/` | All files of 1 component, as in [ADR 0030](../../docs/adr/0030-component-folder-and-code-to-copy.md) |
 | `src/Icon.tsx` | Draws 1 icon of the package `icons`. An app gives it as the content of a slot |
 | `src/form/`, `src/list/` | The inner parts of the components |
-| `src/markdown/Blocks.tsx`, `Inlines.tsx`, `RichTable.tsx`, `Diff.tsx`, `draw.ts` | Draw the tree of a Markdown text |
+| `src/markdown/Blocks.tsx`, `Inlines.tsx`, `RichTable.tsx`, `Diff.tsx`, `draw.ts`, `draw.test.ts` | Draw the tree of a Markdown text |
 | `src/markdown/PageTexts.tsx`, `use-text-on-page.ts`, `page-ids.ts`, `page-ids.test.ts` | Keep the ids of 2 texts apart. See [The ids of a Markdown text](#the-ids-of-a-markdown-text) |
 | `src/markdown-ids.test.ts`, `src/test/markdown-pages.tsx` | Test the ids on the server, in the hydration and after each change in Chromium |
 | `src/test/markdown/` | The Markdown files, the picture and the helpers of the stories of the Markdown |
-| `src/compositions/markdown-mapping/` | 1 page for each part that a Markdown text draws: the source and the result. The package does not ship it |
+| `src/guide/` | The 11 pages of the design guide and their tools. The package does not ship them. Its `AGENTS.md` tells how to write a page |
+| `src/compositions/` | The example screens made of the components. The package does not ship them. Its `AGENTS.md` tells how an example works |
+| `src/screens/` | The 7 screens of an example app. The package does not ship them |
+| `src/screens.test.ts`, `src/test/screens-page.tsx` | Use each screen in StrictMode in Chromium, draw it again after a change of its script, then take it away |
 | `src/test/` | The files that only stories and tests use. The package does not ship them |
 | `src/checked.ts` | Throws `<Name>: <problems>` when the props have a problem |
 | `src/has-content.ts` | `hasContent` tells if a slot has content |
@@ -45,8 +48,10 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/form-values*.test.ts`, `src/test/form-values-page.tsx` | Do the user action of each form control in Chromium, and compare the control with the state of the app |
 | `src/events.test.ts`, `src/test/events-page.tsx` | Do the user action of each event. The listener hears it 1 time, also after the prop changes. A component with `useEvents` and no case fails |
 | `src/changes*.test.ts`, `src/test/changes-page.tsx` | Change the props of a component that stays on the page |
+| `src/one-text.test.ts` | Draws each story of a component on the server. It fails when React puts `<!-- -->` between 2 texts |
 | `src/text-changes.test.ts`, `src/test/text-changes.tsx` | The same cases for the text, table and status components. They use the page of `changes-page.tsx` |
 | `own-parts.ts` | Lets an example import the package by its name in Storybook and in a test |
+| `.storybook/main.ts` | The settings of Storybook. If a story imports a new package, add the package to `optimizeDeps.include`. Without this, Vite loads the tests again in the middle of a run, and a story gets 2 copies of React. An empty cache shows the fault, as in CI |
 | `build.ts` | Builds only the files that ship |
 
 ### Commands
@@ -98,6 +103,7 @@ Run each command from this folder. Put `tmp/plan/heavy.sh` of the main checkout 
 12. React writes `data-small` as `data-small="true"`. Write `data-small=""`.
 13. React has no scoped style. If the Astro file has a `<style>`, use the same style in a `style` prop, and list it with a reason in `e2e/parity/src/react-exceptions.ts`.
 14. The ref of React 19 can be a function that returns its cleanup. `useRoot` handles this. Do not use `forwardRef`.
+15. Draw the text between 2 elements as 1 text node. Write ``{`${added} `}``, not `{added}{' '}`. React makes 2 text nodes of the second form, and Chromium can draw them with other pixels than the 1 text node of Astro. The server HTML shows the fault as `<!-- -->`. A `{' '}` between 2 elements is correct.
 
 ## The ids of a Markdown text
 

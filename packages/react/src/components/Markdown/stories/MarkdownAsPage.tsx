@@ -103,7 +103,8 @@ export default function MarkdownAsPage({ byHand }: Props) {
           </Section>
           <Section id="third" title="Third">
             <p>
-              Text with a <Link href="#first" label="link" /> and{' '}
+              Text with a <Link href="#first" label="link" />
+              {' and '}
               <Link href="#inner" label="inner" />.
             </p>
             <p>

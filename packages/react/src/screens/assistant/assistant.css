@@ -1,0 +1,87 @@
+.assistant-title {
+  position: absolute;
+  margin: 0;
+}
+
+.assistant-chat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--ui-space-4);
+  min-block-size: calc(4 * var(--ui-space-9) + var(--ui-space-7));
+  max-block-size: max(
+    calc(4 * var(--ui-space-9) + var(--ui-space-7)),
+    calc(100dvh - 2 * var(--ui-space-7))
+  );
+  padding: var(--ui-space-5);
+  border: var(--ui-border-width) solid var(--ui-color-line);
+  border-radius: var(--ui-radius-large);
+  corner-shape: squircle;
+}
+
+.assistant-chat > [role='log'] {
+  overflow-y: auto;
+}
+
+.assistant-chat > [role='log']:focus-visible {
+  outline: var(--ui-focus-width) solid var(--ui-color-focus);
+  outline-offset: var(--ui-focus-offset);
+}
+
+.assistant-chat > .ui-composer {
+  scroll-margin-block-end: var(--ui-space-6);
+}
+
+.assistant-chat ol[role='list'] {
+  list-style: none;
+}
+
+.assistant-chat > [role='log'] > ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-5);
+  margin: 0;
+  padding: 0;
+}
+
+.assistant-answer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--ui-space-3);
+}
+
+.assistant-answer + .assistant-answer {
+  margin-block-start: calc(var(--ui-space-3) - var(--ui-space-5));
+}
+
+.assistant-answer > :not(.ui-provenance-badge) {
+  inline-size: 100%;
+}
+
+.assistant-answer > .ui-tool-call-card {
+  margin-block-end: var(--ui-space-2);
+}
+
+.assistant-answer > .ui-markdown {
+  color: var(--ui-color-muted);
+}
+
+@container ui-frame (width < 880px) {
+  .assistant-chat {
+    min-block-size: 0;
+    max-block-size: none;
+    padding: var(--ui-space-4);
+  }
+}
+
+@media print {
+  .assistant-chat {
+    min-block-size: 0;
+    max-block-size: none;
+  }
+
+  .assistant-chat > [role='log'] {
+    overflow: visible;
+  }
+}

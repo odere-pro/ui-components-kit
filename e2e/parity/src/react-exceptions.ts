@@ -1,10 +1,12 @@
 import { auraControls } from '../../../packages/react/src/components/AgentAura/stories/aura-controls.ts';
+import { guideExceptions } from './react-guide-exceptions.ts';
 
 export type ReactException = {
   readonly story: string;
   readonly astro: string;
   readonly react: string;
   readonly reason: string;
+  readonly everywhere?: boolean;
 };
 
 export type WaitingStory = { readonly story: string; readonly reason: string };
@@ -65,6 +67,7 @@ const auraStories: readonly ReactException[] = [
 
 export const reactExceptions: readonly ReactException[] = [
   ...auraStories,
+  ...guideExceptions,
   {
     story: 'components/ChatBubble/example/ChatBubbleExample.stories.ts',
     astro: '<ol role="list">',
@@ -133,9 +136,10 @@ export const asReact = (
 ): string =>
   listed
     .filter((exception) => exception.story === story)
-    .reduce((outline, { astro, react }) => {
+    .reduce((outline, { astro, react, everywhere }) => {
       const parts = outline.split(astro);
       if (parts.length === 1) return outline;
-      if (parts.length > 2) throw new Error(`${story} has the text ${astro} more than 1 time`);
+      if (parts.length > 2 && everywhere !== true)
+        throw new Error(`${story} has the text ${astro} more than 1 time`);
       return parts.join(react);
     }, astroOutline);

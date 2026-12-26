@@ -1,0 +1,69 @@
+.kit-body {
+  container: kit-body / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-5);
+}
+
+.kit-body > * {
+  min-inline-size: 0;
+  margin-block: 0;
+}
+
+.kit-body > :is(p, .ui-list) {
+  max-inline-size: var(--ui-width-measure);
+}
+
+.kit-body > p > code {
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-type-code-size);
+}
+
+.kit-page-outline {
+  display: grid;
+  gap: var(--ui-space-4);
+}
+
+.kit-page-bar,
+.kit-page-jump {
+  display: none;
+}
+
+@container ui-frame (width < 880px) {
+  .kit-page-outline {
+    display: none;
+  }
+
+  .kit-page-bar {
+    display: block;
+  }
+
+  .kit-page-jump {
+    display: grid;
+    gap: var(--ui-space-3);
+    margin-block-end: var(--ui-space-7);
+  }
+
+  .kit-page > .ui-frame > main > .ui-part > .ui-section + .ui-section {
+    margin-block-start: var(--ui-space-7);
+  }
+}
+
+@media print {
+  .kit-page-jump {
+    display: none;
+  }
+}
+
+.kit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-3);
+}
+
+.kit-parts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-5);
+  padding: var(--ui-space-5);
+}

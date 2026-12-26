@@ -1,0 +1,45 @@
+.rules-states > h3 {
+  margin: 0;
+  font-size: var(--ui-type-h4-size);
+  font-weight: var(--ui-type-h4-weight);
+  line-height: var(--ui-type-h4-line-height);
+}
+
+.rules-states > p {
+  max-inline-size: var(--ui-width-measure);
+  margin: var(--ui-space-5) 0;
+}
+
+.rules-states > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--ui-space-9)), 1fr));
+  gap: var(--ui-space-5);
+}
+
+.rules-states + .rules-states {
+  padding-block-start: var(--ui-space-5);
+  border-block-start: var(--ui-border-width) solid var(--ui-color-line);
+}
+
+.rules-state {
+  display: grid;
+  gap: var(--ui-space-3);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.rules-state > span {
+  color: var(--ui-color-muted);
+  font-size: var(--ui-type-small-size);
+  line-height: var(--ui-type-small-line-height);
+}
+
+.rules-state > [data-part-name='entry'] :is(.ui-menu > button, [role='menuitem'] + *) {
+  display: none;
+}
+
+.rules-state .ui-menu > [role='menu'] {
+  position: static;
+  display: block;
+  max-inline-size: 100%;
+}

@@ -1,0 +1,52 @@
+.agent-tasks,
+.agent-task,
+.agent-tasks-open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-5);
+}
+
+.agent-tasks-open {
+  gap: var(--ui-space-6);
+  scroll-margin-block-start: var(--ui-space-7);
+}
+
+.agent-tasks-open > .ui-section {
+  margin-block-start: 0;
+}
+
+.agent-tasks-open > .ui-button {
+  justify-self: start;
+}
+
+:is(.agent-task, .agent-tasks-open)[hidden] {
+  display: none;
+}
+
+.agent-tasks-filter {
+  display: grid;
+  gap: var(--ui-space-3);
+}
+
+.agent-tasks-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agent-task-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-4);
+  margin: 0;
+}
+
+@container ui-frame (width < 880px) {
+  .agent-tasks-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -176,7 +176,7 @@ export default function SearchDialog({ ref: page, ...props }: SearchDialogProps)
           <p data-part="hints">
             {hints.map((hint, i) => (
               <span key={i} data-part="hint">
-                {hint.label}{' '}
+                {`${hint.label} `}
                 <span data-part="keys">
                   {hint.keys.map((cap, j) => (
                     <kbd key={j}>{cap}</kbd>

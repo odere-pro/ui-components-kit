@@ -12,18 +12,21 @@ const TYPES: Record<string, string> = {
   '.woff2': 'font/woff2',
 };
 
-type Entry = { id: string; type: string };
-export type Site = { origin: string; stories: readonly string[]; stop: () => void };
+type Entry = { id: string; type: string; importPath: string };
+type Stories = ReadonlyMap<string, string>;
+export type Site = { origin: string; stories: Stories; stop: () => void };
 
 const isFile = (path: string) => statSync(path, { throwIfNoEntry: false })?.isFile() ?? false;
 
-const storiesOf = (folder: string): string[] => {
+const storiesOf = (folder: string): Stories => {
   const index = join(folder, 'index.json');
   if (!existsSync(index)) throw new Error(`${folder} has no Storybook. Build it first`);
   const { entries } = JSON.parse(readFileSync(index, 'utf8')) as { entries: Record<string, Entry> };
-  return Object.values(entries)
-    .filter(({ type }) => type === 'story')
-    .map(({ id }) => id);
+  return new Map(
+    Object.values(entries)
+      .filter(({ type }) => type === 'story')
+      .map(({ id, importPath }) => [id, importPath.replace('./src/', '')]),
+  );
 };
 
 export const serve = async (folder: string): Promise<Site> => {
