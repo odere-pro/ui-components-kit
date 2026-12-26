@@ -31,7 +31,7 @@ All files of the Frame are in this folder: the code, the example, the stories an
 
 The component needs:
 
-- Shared files: [checked.ts](../../checked.ts), [has-content.ts](../../has-content.ts)
+- Shared files: [checked.ts](../../checked.ts), [has-content.ts](../../has-content.ts), [markdown/PageTexts.tsx](../../markdown/PageTexts.tsx)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

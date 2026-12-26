@@ -1,12 +1,27 @@
+import { relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, type Page } from 'playwright';
-import { build } from 'vite';
+import { build, type Plugin } from 'vite';
 import { ownParts } from '../../own-parts.ts';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const outsideAsset = '?url&no-inline';
+
+const serverAssetAddress: Plugin = {
+  name: 'server-asset-address',
+  enforce: 'pre',
+  load(id) {
+    if (!id.endsWith(outsideAsset)) return null;
+    const file = relative(root, id.slice(0, -outsideAsset.length));
+    return `export default ${JSON.stringify(`/${file}?no-inline`)};`;
+  },
+};
 
 const bundle = async (entry: string): Promise<string> => {
   const result = await build({
     configFile: false,
     logLevel: 'error',
+    plugins: [serverAssetAddress],
     resolve: { alias: ownParts },
     define: { 'process.env.NODE_ENV': JSON.stringify('development') },
     build: { write: false, minify: false, lib: { entry, formats: ['iife'], name: 'testPage' } },

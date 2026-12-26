@@ -1,5 +1,6 @@
 import { createElement, type ComponentType } from 'react';
 import { renderToString } from 'react-dom/server';
+import { PageTexts } from '../markdown/PageTexts.tsx';
 import { plainHtml } from './plain-html.ts';
 import StoryHost from './StoryHost.tsx';
 
@@ -20,7 +21,11 @@ export const renderOnOnePage = (
 ): Promise<string[]> =>
   Promise.resolve().then(() =>
     renderToString(
-      pages.map((options, i) => createElement('data-page', { key: i }, hostOf(component, options))),
+      createElement(PageTexts, {
+        children: pages.map((options, i) =>
+          createElement('data-page', { key: i }, hostOf(component, options)),
+        ),
+      }),
     )
       .split('<data-page>')
       .slice(1)
