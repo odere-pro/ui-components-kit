@@ -45,6 +45,7 @@ If you change a file or an import, run `make docs guides`. It keeps the text und
 
 - `Markdown.tsx` starts with `'use client'`. `resolve` and `components` hold functions, so the part of an app that gives them starts with `'use client'` too.
 - `useTextOnPage` gives the tree to draw, and reads a text again only when the text, the prefix or an option changes. [ADR 0033](../../../../../docs/adr/0033-ids-of-a-text-in-react.md) tells how 2 texts share no id, and its 3 known limits.
+- `joinTexts` in `markdown/draw.ts` makes 1 text of the texts that stand side by side in the tree. React draws a text node for each text, and Chromium places the letters of 2 nodes in another way than those of 1. Astro writes 1 text. If the page gives its own part for `text`, the texts stay apart, as in Astro.
 - `Frame` puts `PageTexts` around its content, so the texts of its slots share 1 list.
 - `stories/MarkdownAsPage.tsx` draws the same page by hand or from Markdown, and 1 play test checks the 2. `stories/MarkdownTwice.tsx` puts 2 texts on 1 page.
 - `markdown/PageTexts.tsx` keeps its context under a global symbol. The code to copy of a story holds its own copy of this file, and that copy must share the context with the package. Only the context object is global. Each `PageTexts` has its own list of texts.

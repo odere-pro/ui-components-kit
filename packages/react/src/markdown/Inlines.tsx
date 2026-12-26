@@ -2,14 +2,15 @@ import type { InlineNode } from '@odere-pro/ui-components-kit-markdown';
 import { createElement } from 'react';
 import Link from '../components/Link/Link.tsx';
 import VisuallyHidden from '../components/VisuallyHidden/VisuallyHidden.tsx';
-import { ownOf, type DrawContext } from './draw.ts';
+import { joinTexts, ownOf, type DrawContext } from './draw.ts';
 
 type Props = { nodes: readonly InlineNode[]; context: DrawContext };
 
 const elements = { emphasis: 'em', strong: 'strong', deleted: 'del' } as const;
 
 export default function Inlines({ nodes, context }: Props) {
-  return nodes.map((node, i) => <Inline key={i} node={node} context={context} />);
+  const drawn = context.components.text === undefined ? joinTexts(nodes) : nodes;
+  return drawn.map((node, i) => <Inline key={i} node={node} context={context} />);
 }
 
 function Inline({ node, context }: { node: InlineNode; context: DrawContext }) {
