@@ -22,6 +22,23 @@ const press = (value: string): Case<null> => ({ steps: [button(value)], detail: 
 
 const cases: Partial<Cases> = {
   Dialog: { confirm: press('confirm'), dismiss: press('dismiss') },
+  Menu: {
+    choose: {
+      steps: ['button[aria-haspopup="menu"]', '[role="menuitem"]'],
+      detail: { value: 'copy' },
+    },
+  },
+  SearchDialog: {
+    searchText: {
+      steps: ['[data-ui-search-dialog] > button', ['input', 'order']],
+      detail: { text: 'order', filter: '' },
+    },
+    choose: {
+      steps: ['[data-ui-search-dialog] > button', '[role="option"][data-value="new-order"]'],
+      detail: { value: 'new-order' },
+    },
+  },
+  Toast: { action: press('action'), dismiss: press('dismiss') },
 };
 
 const all = Object.entries(cases).flatMap(([name, events]) =>

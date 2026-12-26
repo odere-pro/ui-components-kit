@@ -4,8 +4,38 @@ import { createRoot, type Root } from 'react-dom/client';
 import * as core from '@odere-pro/ui-components-kit-core';
 import Dialog from '../components/Dialog/Dialog.tsx';
 import Field from '../components/Field/Field.tsx';
+import Menu from '../components/Menu/Menu.tsx';
+import Popover, { type PopoverProps } from '../components/Popover/Popover.tsx';
+import SearchDialog from '../components/SearchDialog/SearchDialog.tsx';
+import Toast from '../components/Toast/Toast.tsx';
+import Tooltip, { type TooltipProps } from '../components/Tooltip/Tooltip.tsx';
 
 type Values = Record<string, unknown>;
+
+function TooltipProbe({ turn = 1, ...props }: TooltipProps & { turn?: number }) {
+  return (
+    <Tooltip {...props}>
+      <button key={turn} type="button">
+        Copy {turn}
+      </button>
+    </Tooltip>
+  );
+}
+
+function PopoverProbe({ turn = 1, ...props }: PopoverProps & { turn?: number }) {
+  return (
+    <Popover {...props}>
+      <p>Step {turn}</p>
+    </Popover>
+  );
+}
+
+let chosen: string[] = [];
+
+const menu = {
+  ...core.menu.fixtures.default,
+  onChoose: (event: CustomEvent<{ value: string }>) => chosen.push(event.detail.value),
+};
 
 const parts = {
   Dialog: [Dialog, core.dialog.fixtures.default],
@@ -13,6 +43,11 @@ const parts = {
     Field,
     { label: 'Name', name: 'name', invalidLabel: 'Invalid.', message: 'Write a name.' },
   ],
+  Menu: [Menu, menu],
+  Popover: [PopoverProbe, core.popover.fixtures.default],
+  SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
+  Toast: [Toast, core.toast.fixtures.default],
+  Tooltip: [TooltipProbe, core.tooltip.fixtures.default],
 } as const;
 
 export type PartName = keyof typeof parts;
@@ -40,8 +75,11 @@ export const show = (name: PartName, values: Values = {}): void => {
   root = createRoot(place);
   shown = name;
   given = values;
+  chosen = [];
   draw();
 };
+
+export const chosenValues = (): string[] => chosen;
 
 export const change = (values: Values): void => {
   given = { ...given, ...values };
