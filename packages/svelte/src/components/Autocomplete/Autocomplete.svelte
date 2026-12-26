@@ -12,6 +12,8 @@
   import type { HTMLAttributes, HTMLInputAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
+  import { textControl } from '../../form/controls.ts';
+  import { twoWay } from '../../two-way.svelte.ts';
   import FormControl from '../../form/FormControl.svelte';
   import FormMessage from '../../form/FormMessage.svelte';
   import { whileShown } from '../../while-shown.ts';
@@ -20,12 +22,18 @@
 
   const isOnServer = typeof document === 'undefined';
   const uid = $props.id();
-  const props: Props = $props();
+  let { value: held = $bindable(), value: given, ...rest }: Props = $props();
+  const bound = twoWay(
+    { given: () => given, held: () => held, write: (next) => (held = next) },
+    textControl,
+  );
+  const others = $derived(
+    checked('Autocomplete', { ...rest, value: given } as Props, autocompleteProblems) && rest,
+  );
   const {
     label,
     name,
     options,
-    value,
     emptyLabel,
     countLabel,
     optionsOnly,
@@ -37,9 +45,7 @@
     required,
     disabled,
     ...attributes
-  } = $derived(
-    givenProps(autocompleteContract.props, checked('Autocomplete', props, autocompleteProblems)),
-  );
+  } = $derived(givenProps(autocompleteContract.props, others));
   const parts = $derived(formControlParts('autocomplete', { help, message, invalidLabel }, uid));
   const sourceId = partId('autocomplete', 'source', uid);
   const listId = partId('autocomplete', 'list', uid);
@@ -69,6 +75,7 @@
   {root}
   {label}
   {parts}
+  follow={bound.follow}
   behaviour={whileShown(bind, [countLabel, unknownText, autocomplete])}
 >
   <input
@@ -76,7 +83,7 @@
     id={parts.controlId}
     type="text"
     {name}
-    defaultValue={value ?? (isOnServer ? undefined : '')}
+    defaultValue={bound.start ?? (isOnServer ? undefined : '')}
     list={sourceId}
     autocomplete={autocomplete as HTMLInputAttributes['autocomplete']}
     required={required === true}

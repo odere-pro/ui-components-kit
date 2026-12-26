@@ -27,19 +27,25 @@ export const snippetsOf = (source: string): string[] =>
 export const listedSnippets = (advice: string): string[] =>
   namesIn(svelteWords(readDocument(advice).sections.get('Slots') ?? ''), LISTED);
 
+const BINDABLE = /(\w+): \w+ = \$bindable\(\)/g;
+
+export const bindableOf = (source: string): string[] => namesIn(source, BINDABLE);
+
 const code = (text: string): string => `\`${text}\``;
 const bare = (text = ''): string => text.replaceAll('`', '').trim();
 const words = (text = ''): string => svelteWords(plain(text));
 
-const propTable = ({ contract, spec }: Sources): string => {
+const propTable = ({ contract, spec, source }: Sources): string => {
   const types = new Map(propRows(contract).map((row) => [row.name, row]));
+  const bindable = bindableOf(source);
   const rows = readRows(readDocument(spec).sections.get('Props') ?? '', 'Prop').map((row) => {
     const name = bare(row.Prop);
     const known = types.get(name);
     const type = known ? code(known.type) : words(row.Values);
+    const does = `${words(row.Definition)}${bindable.includes(name) ? `. Works with ${code(`bind:${name}`)}` : ''}`;
     const start = known ? known.fallback : words(row.Default);
     const value = known?.fallback === 'optional' ? words(row.Default) : start;
-    return [code(name), type, value === '' ? 'No value' : value, words(row.Definition)];
+    return [code(name), type, value === '' ? 'No value' : value, does];
   });
   return rows.length === 0 ? 'No props.' : table(['Prop', 'Type', 'Default', 'What it does'], rows);
 };

@@ -27,6 +27,8 @@ The owner asked for 100% parity, and for 2 libraries that are completely separat
 | `src/test/browser-page.ts` | Builds a page of a test and opens it in Chromium |
 | `src/events.ts` | The types of the events of each component. `EventProps<'Dialog'>` gives the props `onconfirm` and `ondismiss`. The names come from the lists of `core`. `core` has no type for most of the details, so they are here |
 | `src/new-change.svelte.ts`, `src/new-change.test.ts` | `roundOf` draws ChangePreview and ReviewPanel again when the app gives another change after a decision of the user. An equal change keeps the decision. InlineDiff does this for each hunk. The test also proves that the text of the MultiSelect equals the boxes that the form sends |
+| `src/two-way.svelte.ts`, `src/form/controls.ts` | `bind:value`, `bind:values` and `bind:checked` of the form controls. `twoWay` tells the first value from the value that the user gave, and `controls.ts` reads and writes the native elements. See [The form controls and bind](#the-form-controls-and-bind) |
+| `src/two-way.test.ts`, `src/test/two-way-page.ts` | Do the user action of each form control with `bind:` in Chromium, and prove that the app and the control have the same value. A form control with no `bind:` stays as it was |
 | `src/while-shown.ts` | `{@attach whileShown(bind)}` binds a behaviour of `core` while the element is on the page |
 | `src/page-scrollspy.ts` | Counts the parts that use the 1 scrollspy of the page (PartNav, Toc, ProgressBar), and stops it when the last one leaves |
 | `src/markdown/page-ids.ts` | Keeps the ids of 2 Markdown texts on 1 page apart. On the server, the list of texts hangs on the abort signal of the render, so 2 requests share nothing. That needs Svelte 5.57 or newer. In the browser, a text gets its ids again when an earlier text leaves |
@@ -75,16 +77,26 @@ All files of a component are in `src/components/<Name>/`, as in [ADR 0030](../..
 - A story of a new component gets this with no work. Write only `example/<Name>.svelte` and `example/<Name>Example.stories.ts`: copy the ones of another component.
 - Name no file of a composition or a screen `server.ts`: SvelteKit refuses to load such a file in the browser.
 
+## The form controls and bind
+
+An app can write `bind:value`, `bind:values` or `bind:checked` on a form control. [ADR 0032](../../docs/adr/0032-bind-the-svelte-form-controls.md) holds the decision.
+
+- `bind:` adds no prop. It makes a prop of the contract work in 2 directions, so the HTML stays equal to Astro.
+- Without `bind:`, the prop is only the first value, as in Astro. A new value of the app changes the first value and keeps the input of the user.
+- With `bind:`, a new value of the app shows at once. The last value that the app itself gave is the first value, and a form reset gives it back to the control and to the app.
+- Svelte does not tell a component if its parent uses `bind:`. `twoWay` finds out at the first input of the user: it writes the value, then reads the prop again.
+- A value must still pass the check of the contract. If an app changes the options, it gives a value that is in them in the same step.
+
 ## Rules for a component
 
 1. Never import a file of `packages/astro`. ESLint fails on it.
-2. Keep the props of the contract in `core`. Do not add, drop or rename a prop.
+2. Keep the props of the contract in `core`. Do not add, drop or rename a prop. For a form control, make the value of the user a `$bindable` prop with `twoWay`.
 3. Read the props with `$props()` and compute each value with `$derived`, so that a new prop value changes the page.
 4. A slot of the spec is a snippet prop with the same name. The default slot is `children`.
    A part tests if the snippet is given, not if it draws something. Svelte cannot read what a snippet draws. Give no `right` or `header` to Frame when it has no content.
 5. Make ids with `$props.id()` as the key: `partId('dialog', 'title', uid)` and `formControlParts('field', texts, uid)`. A counted id differs between the server and the browser.
 6. Bind a behaviour on the root with `{@attach whileShown(dialogOpening.bindDialog)}`. Use the function for 1 root, not the function for a whole page. If the behaviour reads children that a prop can change, give that data as the second argument.
-7. For a form control, write `defaultValue` and `defaultChecked`. Then a form reset gives the first value back.
+7. For a form control, write `defaultValue` and `defaultChecked` from `bound.start`. Then a form reset gives the first value back.
 8. Svelte keeps a line break between 2 inline elements as a space. Write them with no white space between them, `/><Button`, where the page must show no space. Write `{' '}` where it must.
 9. Do not use `{@const}` or a syntax that needs a Svelte newer than the `peerDependencies`.
 10. A new or changed story needs the same change in the Astro library. The outside check fails until both have it.

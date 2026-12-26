@@ -37,6 +37,7 @@ A story mounts a part in the browser, from the source. It cannot find a file tha
 | `src/routes/guide/[page]` | A DocLayout with PartNav, Toc, ProgressBar and ModeSwitch. The 2 guides are 1 route, so a link changes only the props |
 | `src/routes/overlays` | A Menu that opens a Dialog, a Dialog with a field and a Toast, with the state of the app |
 | `src/routes/form` | A form with 6 controls and a reset |
+| `src/routes/bind` | Each form control with `bind:value`, `bind:values` or `bind:checked`, and the values that the app has |
 | `src/routes/attach` | Each component with an attachment of the app |
 | `src/routes/texts` | 2 Markdown texts with the same headings, with an `await` between them. Only this page has the async mode of Svelte. SvelteKit 3.7 calls the first `afterNavigate` before such a page is mounted, so the page sets `data-visits` |
 | `src/routes/frame/[page]` | 2 high pages in a Frame of the layout. The main area, the target of the skip link, stays on a page change |
@@ -56,6 +57,7 @@ A story mounts a part in the browser, from the source. It cannot find a file tha
 | `test/parts.test.mjs` | The package imports only what it declares. Each component hydrates in both builds with the ids of the server, and the console stays empty. Each behaviour works after hydration, on the next page and after Back. It leaves no listener, observer or interval |
 | `test/change.test.mjs` | A component with changed props looks as a new one with these props, for each fixture. An attachment of the app runs |
 | `test/pages.test.mjs` | The guide, the overlays, the form with its reset, the ModeSwitch, and the pages with no script |
+| `test/bind.test.mjs` | With `bind:`, the app and each control have the same value: after an input, after a change of the app, after a reset, and for a text from before the scripts ran |
 | `test/scroll.test.mjs` | A page change, Back and forward start at their place at once, also after a skip link. A link to a part of the page glides, and jumps with reduced motion |
 | `test/requests.test.mjs` | 3 requests at the same time give the 2 Markdown texts the same ids as 1 request. Each request waits in the page until all 3 are there, so the renders overlap |
 | `test/checks.mjs` | 1 check for each component with a behaviour. It uses the component as a user does |

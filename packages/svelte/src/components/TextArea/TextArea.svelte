@@ -10,17 +10,25 @@
   import type { HTMLAttributes, HTMLTextareaAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
+  import { textControl } from '../../form/controls.ts';
+  import { twoWay } from '../../two-way.svelte.ts';
   import FormControl from '../../form/FormControl.svelte';
 
   type Props = TextAreaProps & Omit<HTMLAttributes<HTMLDivElement>, keyof TextAreaProps>;
 
   const isOnServer = typeof document === 'undefined';
   const uid = $props.id();
-  const props: Props = $props();
+  let { value: held = $bindable(), value: given, ...rest }: Props = $props();
+  const bound = twoWay(
+    { given: () => given, held: () => held, write: (next) => (held = next) },
+    textControl,
+  );
+  const others = $derived(
+    checked('TextArea', { ...rest, value: given } as Props, textAreaProblems) && rest,
+  );
   const {
     label,
     name,
-    value = '',
     rows = 3,
     help,
     message,
@@ -29,13 +37,14 @@
     required,
     disabled,
     ...attributes
-  } = $derived(givenProps(textArea.props, checked('TextArea', props, textAreaProblems)));
+  } = $derived(givenProps(textArea.props, others));
   const parts = $derived(formControlParts('text-area', { help, message, invalidLabel }, uid));
   const root = $derived(rootAttributes({ class: 'ui-text-area', 'data-part': 'root' }, attributes));
+  const value = $derived(bound.start ?? '');
   const serverText = $derived(value.startsWith('\n') ? `\n${value}` : value);
 </script>
 
-<FormControl {root} {label} {parts}>
+<FormControl {root} {label} {parts} follow={bound.follow}>
   <textarea
     data-part="control"
     id={parts.controlId}
