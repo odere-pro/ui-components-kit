@@ -12,6 +12,18 @@ const noScopedStyle =
 
 export const reactExceptions: readonly ReactException[] = [
   {
+    story: 'components/ChatBubble/example/ChatBubbleExample.stories.ts',
+    astro: '<ol role="list">',
+    react: '<ol role="list" style="padding:0;list-style:none">',
+    reason: noScopedStyle,
+  },
+  {
+    story: 'components/ChatBubble/example/ChatBubbleExample.stories.ts',
+    astro: '<p>\n        "The order list',
+    react: '<p style="color:var(--ui-color-muted)">\n        "The order list',
+    reason: noScopedStyle,
+  },
+  {
     story: 'components/Kicker/example/KickerExample.stories.ts',
     astro: '<header>',
     react: '<header style="display:grid;gap:var(--ui-space-3)">',

@@ -21,7 +21,31 @@ const button = (value: string): string => `button[data-value="${value}"]`;
 const press = (value: string): Case<null> => ({ steps: [button(value)], detail: null });
 
 const cases: Partial<Cases> = {
+  ChangePreview: { apply: press('apply'), discard: press('discard') },
+  Composer: {
+    send: {
+      steps: [['textarea', 'Count the orders'], button('send')],
+      detail: { text: 'Count the orders' },
+    },
+    stop: press('stop'),
+    attach: press('attach'),
+  },
   Dialog: { confirm: press('confirm'), dismiss: press('dismiss') },
+  InlineDiff: {
+    accept: { steps: [button('accept')], detail: { id: 'h1' } },
+    reject: { steps: [button('reject')], detail: { id: 'h1' } },
+    acceptAll: press('acceptAll'),
+    undo: { steps: [button('accept'), button('undo')], detail: { id: 'h1' } },
+  },
+  ReviewPanel: {
+    showFile: {
+      steps: [button('src/report.test.ts')],
+      detail: { file: 'src/report.test.ts' },
+    },
+    commit: press('commit'),
+  },
+  TaskCard: { review: press('review') },
+  WorkSummary: { summaryToggle: { steps: ['button'], detail: { open: true } } },
 };
 
 const all = Object.entries(cases).flatMap(([name, events]) =>

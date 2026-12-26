@@ -27,6 +27,9 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/form/use-form-value.ts`, `src/form/controls.ts`, `src/form/values.ts` | The value of a form control. See [The form controls](#the-form-controls) |
 | `src/form/FormMessage.tsx` | The message of a form control. A script of `core` can write in it, so it keeps 1 text node |
 | `src/focus.ts` | Tells if a part holds the focus, and writes the status text |
+| `src/new-change.tsx` | `BeforeChange` looks at the page before React changes it. `useRound` starts a part again when the app gives a new change after the decision of the user |
+| `src/new-change.test.ts` | Give a new change to a part that the user decided on. An equal change keeps the decision |
+| `src/diff/DiffCode.tsx` | Draws the code of 1 diff line, with a swatch before each colour |
 | `src/page-scrollspy.ts` | Counts the parts that use the 1 scrollspy of the page, and stops it when the last one leaves |
 | `src/while-shown.ts` | Binds a behaviour. In Storybook, `test-binds.ts` puts `src/test/while-shown.ts` in its place, so that a story can stop the scripts |
 | `src/test/StoryHost.tsx`, `src/test/slots.tsx` | Draw a story: they turn the `slots` of the args into props |
