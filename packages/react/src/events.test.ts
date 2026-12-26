@@ -22,6 +22,8 @@ const press = (value: string): Case<null> => ({ steps: [button(value)], detail: 
 
 const cases: Partial<Cases> = {
   Dialog: { confirm: press('confirm'), dismiss: press('dismiss') },
+  EmptyState: { start: press('start') },
+  ErrorNote: { retry: press('retry') },
 };
 
 const all = Object.entries(cases).flatMap(([name, events]) =>

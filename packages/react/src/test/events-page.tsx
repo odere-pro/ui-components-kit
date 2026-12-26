@@ -3,6 +3,8 @@ import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import * as core from '@odere-pro/ui-components-kit-core';
 import Dialog from '../components/Dialog/Dialog.tsx';
+import EmptyState from '../components/EmptyState/EmptyState.tsx';
+import ErrorNote from '../components/ErrorNote/ErrorNote.tsx';
 import type { ComponentEvents } from '../events.ts';
 
 type Values = Record<string, unknown>;
@@ -11,6 +13,8 @@ export type Heard = { by: string; detail: unknown };
 
 const parts: Partial<Record<keyof ComponentEvents, Part>> = {
   Dialog: [Dialog, core.dialog.fixtures.default],
+  EmptyState: [EmptyState, core.emptyState.fixtures.default],
+  ErrorNote: [ErrorNote, core.errorNote.fixtures.default],
 };
 
 let heard: Heard[] = [];
