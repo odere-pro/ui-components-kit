@@ -4,7 +4,10 @@ const cards = '.ui-card, .ui-change-preview, .ui-review-panel, .ui-task-card';
 const page = '.ui-app-nav a[aria-current="page"]';
 const pressed = '.ui-button[aria-pressed="true"]';
 const current = '.ui-review-panel > ul > li > .ui-button[aria-current="true"]';
-const currentLink = '.ui-link[aria-current="page"], .ui-link[aria-current="location"]';
+const currentLink =
+  '.ui-link[aria-current="page"], .ui-link[aria-current="location"]:not(.ui-part-nav *)';
+const currentPart = '.ui-part-nav .ui-link[aria-current="location"]';
+const grip = '.ui-frame > [role="separator"]';
 const swatch = '[data-ui-swatch]';
 const bar = '.ui-progress-bar > progress';
 const message = '.ui-chat-bubble > [data-part="bubble"]';
@@ -27,6 +30,8 @@ const hidden = [
   '.ui-dialog:modal',
   '.ui-frame > a',
   '.ui-frame > aside',
+  '.ui-frame > [data-part$="-toggle"]:not([hidden])',
+  '.ui-frame > [data-part$="-handle"]:not([hidden])',
   '.ui-inline-diff [data-ui-actions]:not([hidden])',
   '.ui-menu',
   '.ui-mode-switch',
@@ -88,6 +93,8 @@ export const rows = {
     [`${band}:not(summary *)`, 'color', 'CanvasText'],
     [`[data-sample]${band}`, '-webkit-text-fill-color', 'CanvasText'],
     [currentLink, 'border-image-source', 'linear-gradient(LinkText 0px, LinkText 0px)', 'focus'],
+    [currentPart, 'text-decoration-line', 'underline'],
+    [`${grip}::before`, 'background-color', 'ButtonText'],
     ['.ui-badge > span[aria-hidden="true"]', 'background-color', 'CanvasText'],
     ['.ui-bar-chart [data-part="bar"]:not([data-marked])', 'fill', 'CanvasText'],
     ['.ui-bar-chart [data-part="bar"][data-marked]', 'fill', 'Highlight'],
@@ -137,6 +144,7 @@ export const rows = {
     ['.ui-app-nav a', 'transition-property', 'none', 'bare'],
     ['.ui-link', 'transition-property', 'none', 'bare'],
     ['.ui-button', 'transition-property', 'none', 'bare'],
+    [grip, 'transition-property', 'none', 'bare'],
     [checkBox, 'transition-property', 'none', 'bare'],
     [radio, 'transition-property', 'none', 'bare'],
     [fileButton, 'transition-property', 'none', 'bare'],

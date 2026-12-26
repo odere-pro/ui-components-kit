@@ -52,6 +52,13 @@
     }
   }
 
+  @media (forced-colors: active) {
+    .ui-part-nav .ui-link[aria-current] {
+      text-decoration-line: underline;
+      text-decoration-color: LinkText;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ui-part-nav .ui-link {
       transition: none;

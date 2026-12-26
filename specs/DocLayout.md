@@ -50,6 +50,7 @@ Bottom line: a DocLayout is the frame of one document page: a Frame with a kicke
 | `leftLabel` | `string`, required | None | The name of the left slot. The DocLayout passes it to the Frame |
 | `rightLabel` | `string` | No value | The name of the right slot. The DocLayout passes it to the Frame. A right slot with content needs it |
 | `skipLabel` | `string` | No value | The text of the skip link. The DocLayout passes it to the Frame. Owner answer to Frame Q-4: option A |
+| `sideControls` | `boolean` | `false` | The user can resize and collapse each side slot. The DocLayout passes it to the Frame ([Frame](Frame.md), "Side controls") |
 
 - The prop names are the names of the core contract.
 - Core refuses an empty `title` and an empty `leftLabel` (`docLayoutProblems`).
@@ -98,7 +99,7 @@ The owner took the recommended option of each question on 2026-12-22. This table
 | DS-1 | The native `article` and `h1` elements. The page has one `h1`. A Part title is an `h2` and a Section title is an `h3` (Q-1), so the headings go down from the `h1` with no gap (T-3, WCAG 1.3.1). Part Q-8 asks how the level reaches them. The landmarks come from the [Frame](Frame.md). No ARIA role. A line of text has 672 px or less. The title and each heading wrap a long word (`overflow-wrap: anywhere`), so the page reflows at 320 CSS px (WCAG 1.4.10) |
 | DS-2 | `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, on `color.surface` 16.29:1 light and 15.12:1 dark (C-5). The title is large text, so it passes 3:1 as well. The DocLayout adds no other text colour |
 | DS-3 | The style reads only the variables of the section "Tokens" and those of the Frame. It holds no raw colour, size or font value. The size on the top bar step reads `type.h2.*` (Q-2 option B) |
-| DS-4 | The spec uses the terms DocLayout, Frame, Part, Section, Kicker, Lead, slot, screen, `leftLabel`, `rightLabel`, `kicker`, `title` and fixture |
+| DS-4 | The spec uses the terms DocLayout, Frame, Part, Section, Kicker, Lead, slot, screen, `leftLabel`, `rightLabel`, `sideControls`, `kicker`, `title` and fixture |
 | DS-5 | Not a control. The DocLayout has no focus ring |
 | DS-6 | Not a control. The DocLayout has no target size |
 | DS-7 | The DocLayout has no transition and no animation (M-3, M-5) |
@@ -110,8 +111,9 @@ The owner took the recommended option of each question on 2026-12-22. This table
 | `default` | `title: "A guide"`, `kicker: "Guides"`, `leftLabel: "Guides"`, `rightLabel: "On this page"`, 3 paragraphs in the slot, a short list in each side slot | The Kicker, the title and the 3 slots |
 | `noKicker` | `title: "A guide"`, `leftLabel: "Guides"`, `rightLabel: "On this page"`, no `kicker`, slots as `default` | No Kicker. The title is the first part of the `article` |
 | `long` | `title: "A guide with a long title that must wrap onto more than one line"`, `kicker: "The reference guides of the library"`, `leftLabel: "All the guides of the site"`, `rightLabel: "All the sections on this page"`, slots as `default` | A title and a Kicker that wrap |
-| `leftOnly` | `title: "A guide"`, `kicker: "Guides"`, `leftLabel: "Guides"`, the left slot and the text as `default`, no right slot | A document with no outline. The text takes 10 of 13 parts |
+| `leftOnly` | `title: "A guide"`, `kicker: "Guides"`, `leftLabel: "Guides"`, the left slot and the text as `default`, no right slot | A document with no outline. The text takes the rest of the width |
 | `skipLink` | As `default`, with `skipLabel: "Skip to the content"` | The skip link of the Frame |
+| `sideControls` | As `default`, with `sideControls: true` | The edge and the toggle of each side slot |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
@@ -122,7 +124,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `withParts` | As `default`, with the Part fixture `inDocLayout` and 2 Sections of level 3 in the slot | The headings go down from the `h1` with no gap: `h1`, `h2`, `h3`, `h3` |
 
 - Show each fixture in the dark mode and the light mode.
-- The fixture names `default`, `noKicker`, `long`, `leftOnly` and `skipLink` are the names of the core contract. The cases `narrow`, `word` and `withParts` are new.
+- The fixture names `default`, `noKicker`, `long`, `leftOnly`, `skipLink` and `sideControls` are the names of the core contract. The cases `narrow`, `word` and `withParts` are new.
 
 ## Questions to the owner
 

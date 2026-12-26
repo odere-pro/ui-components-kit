@@ -1,4 +1,4 @@
-import { defineContract, optional, string, type PropsOf } from '../schema.ts';
+import { boolean, defineContract, optional, string, type PropsOf } from '../schema.ts';
 import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 
@@ -11,6 +11,7 @@ export const docLayout = defineContract({
     rightLabel: optional(string()),
     kicker: optional(string()),
     skipLabel: optional(string()),
+    sideControls: optional(boolean()),
   },
   fixtures: {
     default: {
@@ -33,6 +34,13 @@ export const docLayout = defineContract({
       leftLabel: 'Guides',
       rightLabel: 'On this page',
       skipLabel: 'Skip to the content',
+    },
+    sideControls: {
+      title: 'A guide',
+      kicker: 'Guides',
+      leftLabel: 'Guides',
+      rightLabel: 'On this page',
+      sideControls: true,
     },
   },
 });

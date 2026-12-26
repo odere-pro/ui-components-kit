@@ -6,7 +6,7 @@ timestamp: 2026-12-21T10:16:34Z
 
 # Layout
 
-Bottom line: the golden ratio sets the layout of a page. Spacing uses Fibonacci steps, and the grid has 13 columns. An app screen has the navigation in 3 parts and the content in 10. One page title in Geist 300 sits over a soft ink mesh, and the chat and the change sit in 2 equal columns.
+Bottom line: the golden ratio sets the layout of a page. Spacing uses Fibonacci steps, and the grid has 13 columns. The side columns of a screen have their own width, and the content takes the rest. One page title in Geist 300 sits over a soft ink mesh, and the chat and the change sit in 2 equal columns.
 
 This file holds the space between blocks, the grid and the screens. The padding, the borders and the corners of a component are in [component-rules.md](component-rules.md).
 
@@ -32,7 +32,7 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 ## Grid (L-2)
 
 - The grid has 13 columns, a gutter of 21 px and a page margin of 55 px.
-- An app screen uses 3 parts for the navigation and 10 parts for the content. No gutter is between them, because the side colour divides them.
+- A side column of a screen does not use the 13 columns. S-6 gives its width, and the content takes the rest. No gutter is between them, because the side colour divides them.
 - The chat and the change use 2 equal columns.
 - A side text and its content can use 5 and 8 columns, because 8 ÷ 5 = 1.6. The chat does not use this split.
 - A line of body text has 672 px or less, about 65 characters.
@@ -42,7 +42,7 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 
 | Part | Rule |
 |---|---|
-| Columns | The navigation takes 3 of 13 parts, and the content takes 10, with no gutter (L-2). The side column uses the side colour (C-1, C-2 of [colour.md](colour.md)) over the full height of the page. A second side column is an option |
+| Columns | The side column has the width of S-6, and the content takes the rest, with no gutter (L-2). The side column uses the side colour (C-1, C-2 of [colour.md](colour.md)) over the full height of the page. A second side column is an option |
 | Padding | The side column has 34 px above and below, and 13 px at its sides. The content has 34 px above, 55 px at its sides and 89 px below. Under a page title, it has 0 above, and 34 px on a phone |
 | Navigation row | 34 px high, corners of 8 px and 3 px between rows. The padding is 8 px at the sides, not the 13 px of a control (L-3 of [component-rules.md](component-rules.md)), and 3 px above and below. The icon (M-1 of [icons.md](icons.md)) sits 8 px from the label. The text is muted. A long label wraps. On hover, the row has the quiet fill and the text colour. The focus ring is inside the row, as the ring of a menu entry (L-4) |
 | Current page in the navigation | The page colour as the fill, the text colour and weight 500 |
@@ -74,6 +74,24 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 - The grain is grey noise over the fields: 50% strength in the blend mode overlay. On the top bar step (S-5), the mesh has no grain.
 - With the grain, the title and the lead meet C-5 on each pixel behind them. A test measures it on the drawn page.
 - On the mesh, small text uses the text colour, not the muted colour. [colour.md](colour.md) gives the contrast.
+
+## The width of a side column (S-6)
+
+A side column has a width that does not grow with the screen, so a larger screen gives more space to the content. A `Frame` and a `DocLayout` use this rule.
+
+- A side column is from 178 px to 377 px wide. The least width is `space.9` and `space.6`, 144 + 34. The largest width adds `space.9` and `space.7`, 144 + 55.
+- The left column starts at 35% of that range, and the right column at 10%. The tokens `side.left` and `side.right` hold these numbers. A column that the user can change reads `side.now.left` or `side.now.right`, which start at the same numbers. So the left column starts at 248 px and the right column at 198 px.
+- A screen can let the user change these widths and collapse a column. This is an option of the app, `sideControls`, because it saves the choice in the browser of the user.
+
+| Part of the option | Rule |
+|---|---|
+| Edge | A strip of 24 px over the full height of the screen, next to the side column. It shows a grip of 3 px by 34 px in the muted colour. On hover and with the focus, the grip has the text colour |
+| Change of the width | The user drags the edge, uses the arrow keys, Home and End, or presses the edge with no drag. A press goes to the next of 3 widths: the least, the middle and the largest |
+| Collapse | A button with an icon alone at the outer corner of each column (`panel_left` and `panel_right` of M-2 in [icons.md](icons.md)). It is 8 px from the top and 13 px from the side. It stays at its place when the column goes. The column has 55 px above its content, not 34 px, while its button shows |
+| Saved choice | The width and the collapsed state of each column stay for the next visit. They are there before the first paint |
+| No controls | The top bar step (S-5), print and a page with no script. The right column has no controls while it is under the content |
+
+- A change of the width and a collapse have no motion (M-3 of [component-rules.md](component-rules.md)).
 
 ## What the screen does not have (S-3)
 

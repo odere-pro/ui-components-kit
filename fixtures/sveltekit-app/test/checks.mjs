@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { sideControlsWork } from './side-controls.mjs';
 import { frames } from './site.mjs';
 
 export async function scrollTo(page, target) {
@@ -103,6 +104,7 @@ export const checks = {
     assert.equal(await rows.count(), 2);
     await press(root, 'Pass');
   },
+  Frame: sideControlsWork,
   async InlineDiff(root) {
     assert.deepEqual(await heard(root, 'accept', () => press(root, 'accept')), [{ id: 'h1' }]);
     assert.equal(await root.locator('[data-ui-word]').innerText(), 'Accepted');

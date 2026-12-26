@@ -13,11 +13,11 @@ Bottom line: a Link takes the user to another page or to a place on the page, in
 - A Link takes the user to the address of its `href`.
 - The slot `labelContent` shows in place of the text of `label`, for a label with code or strong text. `label` then holds the same words as one plain text. The slot holds no control. It has one form in each library. Astro: the named slot. Svelte: the snippet. React: the prop, a React node.
 - The Link has one look, in a line of text and in a list of links, for example in a Toc. The variant `quiet` went (Q-8).
-- Exception: a Link of the [PartNav](PartNav.md) has the Label role, the muted colour and no underline (K-11). The Link of the current part has the text colour. The style of the PartNav sets it.
+- Exception: a Link of the [PartNav](PartNav.md) has the Label role, the muted colour and no underline (K-11). The Link of the current part has the text colour and no line at its start. The style of the PartNav sets it.
 - The Link is a native `a` element with the `href` and the text of `label`.
 - The label has the text colour, and the underline has the seal colour (K-11).
 - When `current` is true, the Link sets `aria-current="page"`. A screen reader then says that the link points to the current page. The Link stays in the tab order.
-- In a Toc or a PartNav, the behaviour `scrollspy` writes `aria-current="location"` on the Link of the part or section in view. The Link gives the same `current` look to `page` and `location`.
+- In a Toc or a PartNav, the behaviour `scrollspy` writes `aria-current="location"` on the Link of the part or section in view. The Link gives the same `current` look to `page` and `location`. A Link of a PartNav does not have that look.
 - When `external` is true, the Link sets `target="_blank"` and `rel="noopener"`. The address opens in a new tab.
 - When `external` is true, the Link adds the text of the prop `externalHint` after the label, for example "(opens in a new tab)". The text is the output of a VisuallyHidden component ([VisuallyHidden](VisuallyHidden.md)), inside the `a` element, after the label. The text starts with one space, so no visible space follows the icon. A screen reader reads it as part of the link name. The text does not show.
 - The VisuallyHidden output and the space before it render only when `external` is true and `externalHint` is not empty. Else the Link renders neither of them. With `external` false, the Link ignores `externalHint`.
@@ -59,7 +59,7 @@ Bottom line: a Link takes the user to another page or to a place on the page, in
 |---|---|
 | hover | The pointer is on the Link. The underline fades to `color.strong` in 150 ms. (Q-1) |
 | focus-visible | The Link has the keyboard focus. The focus ring shows (L-4) |
-| current | The Link points to the page that the user reads. `aria-current="page"` is set. A 1 px line in `color.strong` shows at the start of the Link, 8 px from the text. The weight does not change (Q-2). The line stays straight when the Link has the focus: only the focus ring has corners of 5 px (L-5) |
+| current | The Link points to the page that the user reads. `aria-current="page"` is set. A 1 px line in `color.strong` shows at the start of the Link, 8 px from the text. The weight does not change (Q-2). A Link of a PartNav has no line (PartNav Q-6). The line stays straight when the Link has the focus: only the focus ring has corners of 5 px (L-5) |
 | external | The Link leaves the site. It opens a new tab, shows the `open` icon and has the VisuallyHidden text (Q-3) |
 
 - A word that is longer than the line breaks (`overflow-wrap: break-word`), so the page reflows at 320 CSS px with no horizontal scroll (WCAG 1.4.10).

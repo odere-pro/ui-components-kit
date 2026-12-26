@@ -15,13 +15,14 @@ type Props = DocLayoutProps & Omit<HTMLAttributes<'div'>, keyof DocLayoutProps>;
 const problems = docLayoutProblems(Astro.props);
 if (problems.length > 0) throw new Error(`DocLayout: ${problems.join('; ')}`);
 
-const { title, kicker, leftLabel, rightLabel, skipLabel, ...attributes } = givenProps(
+const { title, kicker, leftLabel, rightLabel, skipLabel, sideControls, ...attributes } = givenProps(
   docLayout.props,
   Astro.props,
 );
 const labels = {
   ...(rightLabel === undefined ? {} : { rightLabel }),
   ...(skipLabel === undefined ? {} : { skipLabel }),
+  ...(sideControls === undefined ? {} : { sideControls }),
 };
 ---
 

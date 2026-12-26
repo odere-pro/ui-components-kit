@@ -247,3 +247,8 @@ result,anatomy,"One row of a SearchDialog: a link or an action, with an icon, a 
 shortcut,anatomy,"The key that opens a SearchDialog together with Cmd on a Mac and Ctrl elsewhere. A prop of a SearchDialog",hotkey; accelerator
 hints,anatomy,"The row at the end of a SearchDialog that names its keys. Each hint has a label and 1 key or more",keyboard legend
 marked result,state,"The result of a SearchDialog that Enter opens. The focus stays in the field",highlighted result
+edge,anatomy,"The strip next to a side slot of a Frame that changes its width with a drag, a key or a press",splitter; resizer
+toggle,anatomy,"The Button that collapses or opens a side slot of a Frame",hamburger
+sideControls,anatomy,"The edges and the toggles of a Frame. A prop of a Frame and a DocLayout turns them on",resizable; collapsible
+side width,token-role,"The width of a side slot at the start, from 0 to 1 of its range: `side.left` and `side.right`. `side.now.left` and `side.now.right` hold the width that the user chose",sidebar width
+side-columns,behaviour,"The logic that changes the width of a side slot, collapses it and keeps the choice of the user",split pane
