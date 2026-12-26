@@ -37,7 +37,12 @@ export default [
   {
     files: ['**/*.svelte'],
     languageOptions: { globals: globals.browser, parserOptions: { parser: tseslint.parser } },
-    rules: { 'svelte/no-at-html-tags': 'off', 'svelte/no-useless-mustaches': 'off' },
+    rules: {
+      'svelte/no-at-html-tags': 'off',
+      'svelte/no-useless-mustaches': 'off',
+      'prefer-const': 'off',
+      'svelte/prefer-const': 'error',
+    },
   },
   {
     files: ['**/*.svelte.ts'],

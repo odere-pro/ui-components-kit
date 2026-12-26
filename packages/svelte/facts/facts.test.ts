@@ -171,6 +171,25 @@ describe('the clean text', () => {
     expect(snippetsOf('  type Props = CardProps;')).toEqual([]);
   });
 
+  it('names each prop that takes bind, on the form controls only', () => {
+    const boundIn = (name: string) => page(`${name}.md`).matchAll(/Works with `bind:(\w+)`/g);
+    const bound = names.flatMap((name) =>
+      [...boundIn(name)].map(([, prop]) => `${name}.${String(prop)}`),
+    );
+    expect(bound.sort()).toEqual([
+      'Autocomplete.value',
+      'Checkbox.checked',
+      'CheckboxGroup.values',
+      'Field.value',
+      'MultiSelect.values',
+      'Option.checked',
+      'OptionGroup.value',
+      'Select.value',
+      'Slider.value',
+      'TextArea.value',
+    ]);
+  });
+
   it('turns the words of a slot and of the build into the words of Svelte', () => {
     expect(svelteWords('- `default`: the text. Put it in the left slot. The build stops.')).toBe(
       '- `children`: the text. Put it in the snippet `left`. The component throws an error.',

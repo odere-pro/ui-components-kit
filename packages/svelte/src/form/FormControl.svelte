@@ -12,14 +12,15 @@
     value?: Snippet;
     messages?: Snippet;
     behaviour?: Attachment<HTMLElement>;
+    follow?: Attachment<HTMLElement>;
   };
 
-  const { root, label, parts, children, value, messages, behaviour }: Props = $props();
+  const { root, label, parts, children, value, messages, behaviour, follow }: Props = $props();
   const { labelId, controlId, help } = $derived(parts);
   const message = $derived(parts.message ?? parts.emptyMessage);
 </script>
 
-<div {...root} {@attach behaviour}>
+<div {...root} {@attach behaviour} {@attach follow}>
   <label data-part="label" id={labelId} for={controlId}>{label}</label>{@render value?.()}
   <div data-part="box">{@render children()}</div>
   {@render messages?.()}

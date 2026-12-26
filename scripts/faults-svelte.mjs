@@ -73,4 +73,14 @@ export const svelteFaults = [
     find: '<main id="main" tabindex="-1">',
     replace: '<main id="main">',
   },
+  {
+    id: 'svelte-bind-first-value',
+    layer: 'svelte-render',
+    on: 'two-way.test.ts',
+    fault:
+      'With `bind:value`, each letter of the user becomes the first value, so a reset does nothing',
+    file: 'packages/svelte/src/two-way.svelte.ts',
+    find: 'if (echo && isSame(now, echo.value)) return first;',
+    replace: '',
+  },
 ];

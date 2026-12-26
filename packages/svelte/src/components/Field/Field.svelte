@@ -10,17 +10,25 @@
   import type { HTMLAttributes, HTMLInputAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
+  import { textControl } from '../../form/controls.ts';
+  import { twoWay } from '../../two-way.svelte.ts';
   import FormControl from '../../form/FormControl.svelte';
 
   type Props = FieldProps & Omit<HTMLAttributes<HTMLDivElement>, keyof FieldProps>;
 
   const isOnServer = typeof document === 'undefined';
   const uid = $props.id();
-  const props: Props = $props();
+  let { value: held = $bindable(), value: given, ...rest }: Props = $props();
+  const bound = twoWay(
+    { given: () => given, held: () => held, write: (next) => (held = next) },
+    textControl,
+  );
+  const others = $derived(
+    checked('Field', { ...rest, value: given } as Props, fieldProblems) && rest,
+  );
   const {
     label,
     name,
-    value,
     type = 'text',
     min,
     max,
@@ -32,18 +40,18 @@
     required,
     disabled,
     ...attributes
-  } = $derived(givenProps(field.props, checked('Field', props, fieldProblems)));
+  } = $derived(givenProps(field.props, others));
   const parts = $derived(formControlParts('field', { help, message, invalidLabel }, uid));
   const root = $derived(rootAttributes({ class: 'ui-field', 'data-part': 'root' }, attributes));
 </script>
 
-<FormControl {root} {label} {parts}>
+<FormControl {root} {label} {parts} follow={bound.follow}>
   <input
     data-part="control"
     id={parts.controlId}
     {type}
     {name}
-    defaultValue={value ?? (isOnServer ? undefined : '')}
+    defaultValue={bound.start ?? (isOnServer ? undefined : '')}
     {min}
     {max}
     {step}

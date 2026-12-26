@@ -29,7 +29,7 @@ All files of the OptionGroup are in this folder: the code, the example, the stor
 The component needs:
 
 - Other components: [Option](../Option)
-- Shared files: [checked.ts](../../checked.ts), [form/FormMessage.svelte](../../form/FormMessage.svelte), [given-props.ts](../../given-props.ts), [root-attributes.ts](../../root-attributes.ts)
+- Shared files: [checked.ts](../../checked.ts), [form/FormMessage.svelte](../../form/FormMessage.svelte), [form/controls.ts](../../form/controls.ts), [given-props.ts](../../given-props.ts), [root-attributes.ts](../../root-attributes.ts), [two-way.svelte.ts](../../two-way.svelte.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

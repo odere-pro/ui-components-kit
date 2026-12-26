@@ -14,6 +14,8 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
+  import { listControl } from '../../form/controls.ts';
+  import { twoWay } from '../../two-way.svelte.ts';
   import FormControl from '../../form/FormControl.svelte';
   import { whileShown } from '../../while-shown.ts';
   import Checkbox from '../Checkbox/Checkbox.svelte';
@@ -21,12 +23,18 @@
   type Props = MultiSelectProps & Omit<HTMLAttributes<HTMLDivElement>, keyof MultiSelectProps>;
 
   const uid = $props.id();
-  const props: Props = $props();
+  let { values: held = $bindable(), values: given, ...rest }: Props = $props();
+  const bound = twoWay(
+    { given: () => given, held: () => held, write: (next) => (held = next) },
+    listControl((root) => showSummary(root)),
+  );
+  const others = $derived(
+    checked('MultiSelect', { ...rest, values: given } as Props, multiSelectProblems) && rest,
+  );
   const {
     label,
     name,
     options,
-    values = [],
     noneLabel,
     countLabel,
     requiredMessage,
@@ -36,10 +44,11 @@
     required,
     disabled,
     ...attributes
-  } = $derived(givenProps(multiSelect.props, checked('MultiSelect', props, multiSelectProblems)));
+  } = $derived(givenProps(multiSelect.props, others));
   const parts = $derived(formControlParts('multi-select', { help, message, invalidLabel }, uid));
   const summaryId = partId('multi-select', 'summary', uid);
   const panelId = partId('multi-select', 'panel', uid);
+  const values = $derived(bound.start ?? []);
   const chosen = $derived(options.filter((option) => values.includes(option.value)));
   const summaryOf = (picked: typeof options) =>
     multiSelectSummary(
@@ -70,6 +79,10 @@
     }
     return multiSelectPanel.bindMultiSelect(element);
   };
+  const showSummary = (element: HTMLElement) => {
+    const control = element.querySelector<HTMLElement>('button[data-part="control"]');
+    if (control) showValues(control);
+  };
   const showValues = (control: HTMLElement) => {
     const boxes = [...(control.parentElement?.querySelectorAll('input') ?? [])];
     const ticked = values && options.filter((_, index) => boxes[index]?.checked);
@@ -84,7 +97,7 @@
   };
 </script>
 
-<FormControl {root} {label} {parts} behaviour={whileShown(bind, setup)}>
+<FormControl {root} {label} {parts} follow={bound.follow} behaviour={whileShown(bind, setup)}>
   <button
     type="button"
     data-part="control"

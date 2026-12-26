@@ -153,6 +153,31 @@ Import the theme once, for example in `src/routes/+layout.svelte`, then each com
 
 Each component imports its own style. A component throws an error with a message when its props have a problem, such as an empty label. The props are the same as in `@odere-pro/ui-components-kit-astro`. A slot of the Astro component is a snippet here, and the default slot is `children`.
 
+## Form controls and your data
+
+Write `bind:` to keep a form control and your data equal. A form reset gives the last value that your app itself gave:
+
+```svelte
+<script>
+  import Checkbox from '@odere-pro/ui-components-kit-svelte/Checkbox.svelte';
+  import Field from '@odere-pro/ui-components-kit-svelte/Field.svelte';
+
+  let name = $state('');
+  let copy = $state(false);
+</script>
+
+<Field label="Name" name="name" bind:value={name} />
+<Checkbox label="Send a copy" name="copy" value="yes" bind:checked={copy} />
+```
+
+| Binding | Form controls |
+|---|---|
+| `bind:value` | Field, TextArea, Select, Autocomplete, OptionGroup, Slider |
+| `bind:values` | CheckboxGroup, MultiSelect |
+| `bind:checked` | Checkbox, Option |
+
+With no `bind:`, the prop is only the first value. If you change the options, give a value that is in them in the same step.
+
 ## Events and attachments
 
 A component sends its own events, such as `confirm` of the Dialog and `choose` of the Menu. Listen with a prop that starts with `on`. The types give the detail of each event:
