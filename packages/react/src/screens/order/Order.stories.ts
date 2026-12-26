@@ -6,7 +6,7 @@ import { answerAfter, heldAnswer } from '../../compositions/shared/fake-server.t
 import { keepPage, startExample, type Play } from '../../compositions/shared/story.ts';
 import { hrefOf } from '../shared/app.ts';
 import Order from './Order.tsx';
-import { orderPage } from './order.ts';
+import { orderPage } from './order-script.ts';
 
 const start = async (canvas: HTMLElement, answer = answerAfter(1)) => {
   await startExample(

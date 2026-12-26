@@ -22,7 +22,7 @@ import StoreApp from '../shared/StoreApp.tsx';
 import { orderHref } from '../shared/app.ts';
 import { kronor } from '../shared/orders.ts';
 import { late, periods, views } from './data.ts';
-import { overview } from './overview.ts';
+import { overview } from './overview-script.ts';
 
 type Props = { state?: 'ready' | 'first-day' | 'no-answer' };
 

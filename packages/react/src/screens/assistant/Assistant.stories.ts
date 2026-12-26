@@ -3,7 +3,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { answerAfter, heldAnswer } from '../../compositions/shared/fake-server.ts';
 import { keepPage, startExample, type Play } from '../../compositions/shared/story.ts';
 import Assistant from './Assistant.tsx';
-import { assistant } from './assistant.ts';
+import { assistant } from './assistant-script.ts';
 
 const start = async (canvas: HTMLElement, answer = answerAfter(2)) => {
   await startExample(

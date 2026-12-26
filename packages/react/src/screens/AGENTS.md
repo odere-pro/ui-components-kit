@@ -16,11 +16,12 @@ An example of `src/compositions/` shows 1 task, such as a delete with Undo. A sc
 
 - `StoreApp.tsx` gives the Frame, the navigation, the page title and the prop `overlays`. A screen fills only the content.
 - A screen gives its script to the prop `bind` of StoreApp. StoreApp binds it with `useShown`, so it stops when the screen leaves the page or when a story calls `stopComponentScripts`. The weekly report has its own frame, so it does this on its own root.
+- A script does not have the name of its screen, such as `Order.tsx` with `order.ts`. The code to copy imports `./Order` with no ending, and a Mac then finds `order.ts`. So these scripts are `<screen>-script.ts`.
 - Keep `bind` outside the component. A new function in each render stops the script and starts it again.
 - The script changes texts, moves nodes and clones templates. So a screen has no React state and reads only fixed data. A screen whose content depends on a prop has this prop as its `key`: a new value draws a new screen and binds the script again.
 - The script can replace, add and remove a node inside the screen. React removes only the root of the screen when it leaves, so this gives no error.
 - React puts the children of a `<template>` outside its `content`. So a screen makes the HTML with `renderToStaticMarkup` when its file loads, and gives it as `dangerouslySetInnerHTML`. Do not call `renderToStaticMarkup` in a component: React can have only 1 render at a time.
-- That HTML has no behaviour. A script that clones a part with a behaviour binds the clone, as `assistant.ts` does for the ErrorNote.
+- That HTML has no behaviour. A script that clones a part with a behaviour binds the clone, as `assistant-script.ts` does for the ErrorNote.
 - A form control gets its first value as `defaultValue`. The script and the user own the value after that.
 - Write `{' '}` between 2 inline parts where Astro shows a space, because the outside check compares it.
 - `src/screens.test.ts` uses each screen in StrictMode in Chromium with a fake clock. React draws again after a change of the script, then the screen leaves the page with no error.

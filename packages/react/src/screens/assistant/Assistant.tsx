@@ -11,7 +11,7 @@ import { answerAfter } from '../../compositions/shared/fake-server.ts';
 import StoreApp from '../shared/StoreApp.tsx';
 import AgentMessage from './AgentMessage.tsx';
 import Messages from './Messages.tsx';
-import { assistant } from './assistant.ts';
+import { assistant } from './assistant-script.ts';
 import { agent, decisions, proposal } from './data.ts';
 import { replies } from './replies.ts';
 

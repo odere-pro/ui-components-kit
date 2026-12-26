@@ -9,7 +9,7 @@ import { answerAfter, heldAnswer } from '../../compositions/shared/fake-server.t
 import { keepPage, startExample, type Play } from '../../compositions/shared/story.ts';
 import { hrefOf } from '../shared/app.ts';
 import Overview from './Overview.tsx';
-import { overview } from './overview.ts';
+import { overview } from './overview-script.ts';
 
 const start = async (canvas: HTMLElement, answer = answerAfter(1)) => {
   await startExample(
