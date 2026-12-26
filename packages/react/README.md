@@ -6,7 +6,7 @@ The React components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 
 <!-- components:start -->
 
-The package has 64 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
+The package has 65 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -103,6 +103,7 @@ The package has 64 components. [See each one in the Storybook](https://odere-pro
 
 | Component | What it is for |
 |---|---|
+| [AgentAura](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-agentaura-control--button) | A line and a soft light around a control while an agent works on it. |
 | [AgentLabel](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-agentlabel--default) | The name of an agent with the bot icon and the word Agent, to show which agent does the work. |
 | [AgentLine](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-agentline--default) | A quiet line at the top of a card of an agent: the word Agent, the state in words and the run time. |
 | [AgentState](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-agentstate--default) | The state of an agent in words with a colour mark: working, waiting for input, error or done. |
