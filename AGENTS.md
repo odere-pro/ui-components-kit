@@ -80,7 +80,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | `fixtures/astro-app/`, `fixtures/sveltekit-app/` | The apps that install the packed tarballs. The `AGENTS.md` of each tells how the check works |
 | `e2e/parity/` | The private package that compares what the Astro and the Svelte library draw. No library imports it |
 | `.changeset/` | The Changesets config and the pending changesets |
-| `.github/workflows/` | `ci.yml` (each command of `make check`, `make test measure`, the package checks and the visual regression on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all`, `make test visual`), `release.yml` (the manual release, with a dry run by default) |
+| `.github/workflows/` | `ci.yml` (each command of `make check`, `make test measure`, the package checks and the visual regression on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all`, `make test visual`), `release.yml` (the release, which a version tag of the owner starts. A start by hand is a dry run) |
 | `packages/` | The packages `tokens`, `css`, `core`, `icons`, `markdown`, `astro` and `svelte`. Each has its own `AGENTS.md` |
 | `test-kit/` | The private package with the story checks that each library shares. It is never published |
 | `docs/design/` | The design system: one home for each design rule, in the 11 sections of the guide in Storybook. Its `AGENTS.md` tells how to read and change a rule |

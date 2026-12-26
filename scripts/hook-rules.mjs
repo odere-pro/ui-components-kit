@@ -61,7 +61,7 @@ export function decide(event, root, hashes, isIgnored) {
     const reasons = [];
     if (findCommands(command).length > 0) {
       reasons.push(
-        'RL-4: the command publishes a package, pushes a tag or starts a release. Only the manual release workflow that the owner starts does this.',
+        'RL-4: the command publishes a package, pushes a tag or starts a release. Only the release workflow does this, and the owner starts it with a tag.',
       );
     }
     if (COMMIT.test(command))

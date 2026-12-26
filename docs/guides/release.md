@@ -1,12 +1,12 @@
 ---
-description: "How a package gets to npm: the names, the 1 version, the changesets, the dry run, and the steps of the owner for a release."
+description: "How a package gets to npm: the names, the 1 version, the changesets, the dry run, and the tag of the owner that starts a release."
 tags: [guide, release]
 timestamp: 2026-12-21T16:00:00Z
 ---
 
 # Release the packages
 
-Bottom line: a contributor adds a changeset with each package change and runs the dry run. Only the owner starts a release, from the manual workflow `release.yml`. No agent publishes a package or pushes a tag (red line RL-4 in [the standards register](../standards.md)).
+Bottom line: a contributor adds a changeset with each package change and runs the dry run. Only the owner starts a release: a version tag, such as `v1.2.3`, starts the workflow `release.yml`. No agent publishes a package or pushes a tag (red line RL-4 in [the standards register](../standards.md)).
 
 ## How a package gets to npm
 
@@ -15,18 +15,19 @@ A package goes to npm in 1 of 2 ways. The first way makes its name. The second w
 | Way | When | Who starts it | Where it runs | Provenance |
 |---|---|---|---|---|
 | By hand, version 0.0.0 | 1 time for each new package | The owner, in a terminal, after `pnpm login` | The Mac of the owner | No |
-| The workflow `release.yml` | Each release | The owner, on GitHub | GitHub Actions, after the approval of the owner | Yes |
+| The workflow `release.yml` | Each release | The owner, with a version tag | GitHub Actions, after the approval of the owner | Yes |
 
 npm lets a workflow publish a package only when the package exists. That is the one reason for the way by hand.
 
 A change takes this path to a user:
 
 1. A contributor adds a changeset with the change, and the pull request goes into `main`.
-2. The owner starts `release.yml` with `dry-run` on, and reads the report.
-3. The owner starts it again with `dry-run` off, and approves the environment `npm`.
-4. The workflow sets the versions, writes the changelogs, builds, and publishes each package.
-5. The workflow adds 1 tag and 1 GitHub release for each package.
-6. The plugins of `odere-pro/ui-components-marketplace` follow with their own release.
+2. A pull request sets the versions and writes the changelogs. It goes into `main` when its checks are green.
+3. The owner sets the tag `v` and the version on `main`. The tag starts `release.yml`.
+4. The workflow compares the tag with the version of each package, and runs all checks.
+5. The owner approves the environment `npm`. The workflow builds and publishes each package.
+6. The workflow adds 1 tag and 1 GitHub release for each package.
+7. The plugins of `odere-pro/ui-components-marketplace` follow with their own release.
 
 ### The packages and their names
 
@@ -87,14 +88,27 @@ The dry run changes no file of the checkout. A test proves that it calls no publ
 
 ## The steps of release.yml
 
-The workflow runs only when a person starts it on `main`. The input `dry-run` is true by default. It has 2 jobs.
+2 events start the workflow. [ADR 0031](../adr/0031-a-tag-starts-the-release.md) tells why.
 
-| Job | Rights | Runs when | Steps |
-|---|---|---|---|
-| `verify` | Read only. The checkout keeps no token | Each run | With `dry-run` off, the check of the environment `npm`. Then the install, the check of the `repository` field, `make check-all`, `changeset version`, the build, `make pkg pack`, then the report of the versions, the changelog and the package contents to the job summary |
-| `publish` | Write to the repo, and an OpenID Connect (OIDC) token for npm | `dry-run` is off and `verify` passed. It waits for the approval of the environment `npm` | Install with no dependency scripts, `changeset version`, the build, the check of the `repository` field, then a commit of the versions to `main`, the publish with provenance, the missing tags, the push of the tags and one GitHub release for each tag |
+| Start | Who | What runs |
+|---|---|---|
+| A tag of the shape `v1.2.3` | The owner | `verify`, then `publish` after the approval |
+| Run workflow on `main`, by hand | The owner | `verify` only. This is the dry run on GitHub. It cannot publish |
 
-The commit stages only `.changeset/`, the `package.json` and the `CHANGELOG.md` files of the packages. The tags and the release notes go out also after a partial publish.
+A tag of 1 package, such as `@odere-pro/ui-components-kit-css@0.4.0`, starts nothing. Its name does not have the shape. GitHub also starts no run for a tag that a workflow pushes with its own token.
+
+| Job | Rights | Steps |
+|---|---|---|
+| `verify` | Read only. The checkout keeps no token | For a tag, the check of the tag and the check of the environment `npm`. Then the install, the check of the `repository` field, `make check-all`, `changeset version`, the build, `make pkg pack`, then the report of the versions, the changelog and the package contents to the job summary |
+| `publish` | Write to the repo, and an OpenID Connect (OIDC) token for npm. It waits for the approval of the environment `npm` | Install with no dependency scripts, the check of the tag, the build, the check of the `repository` field, the publish with provenance, the missing tags, the push of the tags and one GitHub release for each tag |
+
+`node scripts/release-tag.mjs <tag>` is the check of the tag. It stops the run in each of these cases:
+
+- The version of a public package is not the version of the tag.
+- A changeset waits in `.changeset/`. Then the version pull request is missing, or a later change came in.
+- The commit of the tag is not on `main`.
+
+The workflow changes no version and pushes no commit. So a merge into `main` during a run changes nothing in the release. The tags and the release notes go out also after a partial publish.
 
 The publish uses npm trusted publishing. The `publish` job gets a short-lived OIDC token from GitHub (`id-token: write`). The repo and the workflow hold no npm token.
 
@@ -108,11 +122,10 @@ Do these steps once, before the first release.
 
 1. Create the organisation `odere-pro` on npmjs.com.
 2. In the GitHub settings of the repo, add the environment `npm`. Add yourself as the required reviewer.
-3. Run `node scripts/release-check.mjs --environment npm`. It must print `passed` before the first run with `dry-run` off.
-4. Let the workflow push to `main`: the branch rules of `main` must let GitHub Actions push the version commit. The commit is not signed.
-5. Publish version 0.0.0 of each package by hand, as the next section tells. npm adds a trusted publisher only to a package that exists.
-6. On npmjs.com, add a trusted publisher to each package, with the values of the table below.
-7. Start the first release in less than 2 days. npm removes a trusted publisher that publishes nothing in that time.
+3. Run `node scripts/release-check.mjs --environment npm`. It must print `passed` before the first release.
+4. Publish version 0.0.0 of each package by hand, as the next section tells. npm adds a trusted publisher only to a package that exists.
+5. On npmjs.com, add a trusted publisher to each package, with the values of the table below.
+6. Start the first release in less than 2 days. npm removes a trusted publisher that publishes nothing in that time.
 
 If the environment `npm` does not exist, GitHub creates it with no reviewer when the `publish` job starts. Then no person approves the publish. The `verify` job does the same check as step 3 and stops the run.
 
@@ -173,25 +186,48 @@ The next release gives the package the version of the group.
 
 ## Steps for each release
 
+An agent can do steps 1 to 3. Only the owner does steps 4 to 6.
+
 1. Merge each pull request of the release into `main`.
-2. Run `make pkg dry-run` and read the report.
-3. On GitHub, open Actions, then Release, then Run workflow. Keep `dry-run` on. Read the job summary.
-4. If the summary is correct, start a new run with `dry-run` off. The `verify` job takes about 15 minutes.
-5. When the run waits, open it on GitHub. Select "Review deployments", then `npm`, then "Approve and deploy".
-6. Check the new versions on npmjs.com and the provenance mark of each package. npm can need 5 minutes to show them.
+2. Run `make pkg dry-run` and read the report. On GitHub, "Run workflow" of Release gives the same report.
+3. Open the version pull request, as the next section tells. Merge it when its checks are green.
+4. Set the version tag on `main`. Use the version of the pull request:
+
+   ```bash
+   gh api repos/odere-pro/ui-components-kit/git/refs -f ref=refs/tags/v1.2.3 -f sha="$(gh api repos/odere-pro/ui-components-kit/commits/main --jq .sha)"
+   ```
+
+5. The `verify` job takes about 15 minutes. When the run waits, open it on GitHub. Select "Review deployments", then `npm`, then "Approve and deploy".
+6. Check the new versions on npmjs.com and the provenance mark of each package. npm can need 10 minutes to show them.
 7. In `odere-pro/ui-components-marketplace`, take the facts of the new version into `astro-kit` and `svelte-kit`. Give both the same major and minor number. The owner tags them.
 
-Do not merge a pull request between the start of the run and its end. The run pushes the version commit to `main`, and GitHub refuses the push when `main` moved. If `main` moved, cancel the run and start a new one.
+A push of the tag from a checkout does not work: the `pre-push` hook refuses each tag, so that no agent can push one. The command of step 4 sets the tag on GitHub.
 
-GitHub starts no CI run for the version commit, because the workflow pushes it with its own token. The next pull request is the first check of that commit.
+### Open the version pull request
+
+1. Make a branch from a current `main`.
+2. Run `pnpm exec changeset version`. It sets the versions, writes the changelogs and removes the changesets.
+3. Commit the files of `.changeset/` and `packages/` with the message "Version the packages".
+4. Open the pull request, with the new version in its title.
+
+If a new changeset comes into `main` before the tag, open 1 more version pull request.
 
 ## Continue a release that failed
 
-If a step after the version commit fails, start a new run with `dry-run` off. The new run does only the work that is missing.
+| Where it stopped | What to do |
+|---|---|
+| The check of the tag | Remove the tag, correct `main` with a pull request, then set the tag again |
+| Another step of `verify`, by a fault in the code | Remove the tag, correct `main` with a pull request, then set the tag again |
+| A step of `publish`, or a fault of GitHub or npm | Select "Re-run failed jobs" on GitHub. The run uses the same commit and does only the work that is missing |
 
-- Do not merge a pull request before the new run. The new tags point at the last commit of `main`.
-- Do not use "Re-run jobs". It checks out the old commit, and the push to `main` fails.
-- `changeset version` finds no changeset and changes nothing.
+The owner removes a tag with this command:
+
+```bash
+gh api -X DELETE repos/odere-pro/ui-components-kit/git/refs/tags/v1.2.3
+```
+
+If npm already has 1 package of the version, do not remove the tag. A version number on npm is never free again. Run the failed jobs again, or release the next patch version.
+
 - `changeset publish` publishes only the versions that npm does not have. It makes a tag only for a version that it publishes in the same run.
 - `changeset git-tag` makes the tag of each version that has none, on GitHub too. It runs only after a publish step that passed.
 - The last step writes the GitHub release of each current tag that has none.

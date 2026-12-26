@@ -5,7 +5,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { findCommands, isManualOnly, scanRepo } from './redline-release.mjs';
+import { findCommands, isOwnerStarted, scanRepo } from './redline-release.mjs';
 import { clearGitEnv } from './git-env.mjs';
 
 clearGitEnv();
@@ -34,14 +34,34 @@ test('P0-1b RL-4 findCommands ignores a plain push', () => {
   assert.deepEqual(findCommands('git push origin main\nnpm install'), []);
 });
 
-test('P0-1b RL-4 isManualOnly accepts only workflow_dispatch', () => {
-  assert.equal(isManualOnly('name: r\non: workflow_dispatch\njobs: {}'), true);
-  assert.equal(isManualOnly('on: [workflow_dispatch]\n'), true);
-  assert.equal(isManualOnly('on:\n  workflow_dispatch:\n    inputs: {}\njobs:\n  a: {}\n'), true);
-  assert.equal(isManualOnly('on:\n  workflow_dispatch:\n  push:\n    branches: [main]\n'), false);
-  assert.equal(isManualOnly('on:\n  push:\n'), false);
-  assert.equal(isManualOnly('on: push\n'), false);
-  assert.equal(isManualOnly('name: x\n'), false);
+test('P0-1b RL-4 isOwnerStarted accepts a start by hand and no push of a branch', () => {
+  assert.equal(isOwnerStarted('name: r\non: workflow_dispatch\njobs: {}'), true);
+  assert.equal(isOwnerStarted('on: [workflow_dispatch]\n'), true);
+  assert.equal(isOwnerStarted('on:\n  workflow_dispatch:\n    inputs: {}\njobs:\n  a: {}\n'), true);
+  assert.equal(isOwnerStarted('on:\n  workflow_dispatch:\n  push:\n    branches: [main]\n'), false);
+  assert.equal(isOwnerStarted('on:\n  push:\n'), false);
+  assert.equal(isOwnerStarted('on: push\n'), false);
+  assert.equal(isOwnerStarted('name: x\n'), false);
+});
+
+test('T-1 RL-4 isOwnerStarted accepts a push of version tags only', () => {
+  const on = (push) => `on:\n  push:\n${push}  workflow_dispatch:\njobs:\n  a: {}\n`;
+  const version = "'v[0-9]+.[0-9]+.[0-9]+'";
+  assert.equal(isOwnerStarted(on(`    tags:\n      - ${version}\n`)), true);
+  const refused = [
+    "    tags:\n      - '**'\n",
+    "    tags:\n      - 'v*'\n",
+    `    tags:\n      - ${version}\n      - '@odere-pro/**'\n`,
+    `    tags:\n      - ${version}\n    branches: [main]\n`,
+    `    branches: [main]\n    tags:\n      - ${version}\n`,
+    `    tags: [${version}]\n`,
+    '    tags:\n',
+    '',
+  ];
+  assert.deepEqual(
+    refused.filter((push) => isOwnerStarted(on(push))),
+    [],
+  );
 });
 
 function repo(files) {

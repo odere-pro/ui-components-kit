@@ -29,6 +29,7 @@ const TAG_NAMES = [
   /^\$\{?(?:\w*_)?tag/i,
 ];
 const WRITE_FIELDS = new Set(['-f', '--raw-field', '-F', '--field', '--input']);
+const VERSION_TAGS = /^v\[0-9\]\+\.\[0-9\]\+\.\[0-9\]\+$/;
 const WORKFLOWS = '.github/workflows/';
 
 function publishes(args) {
@@ -103,6 +104,28 @@ export function findCommands(text) {
     .map((item) => item.line);
 }
 
+const bare = (text) => text.replace(/^["']|["']$/g, '');
+
+function blockUnder(lines, start) {
+  const width = (line) => line.length - line.trimStart().length;
+  const rest = lines.slice(start + 1).filter((line) => !/^\s*(?:#.*)?$/.test(line));
+  const end = rest.findIndex((line) => width(line) <= width(lines[start]));
+  return end === -1 ? rest : rest.slice(0, end);
+}
+
+function pushesOnlyVersionTags(text) {
+  const lines = text.split('\n');
+  const start = lines.findIndex((line) => /^["']?on["']?\s*:\s*$/.test(line));
+  const on = start === -1 ? [] : blockUnder(lines, start);
+  const push = on.findIndex((line) => /^\s+push:\s*$/.test(line));
+  const [head = '', ...tags] = push === -1 ? [] : blockUnder(on, push);
+  return (
+    /^\s+tags:\s*$/.test(head) &&
+    tags.length > 0 &&
+    tags.every((line) => VERSION_TAGS.test(bare(line.trim().replace(/^-\s+/, ''))))
+  );
+}
+
 function triggerNames(text) {
   const lines = text.split('\n');
   const start = lines.findIndex((line) => /^["']?on["']?\s*:/.test(line));
@@ -131,9 +154,12 @@ function triggerNames(text) {
   return names;
 }
 
-export function isManualOnly(text) {
+export function isOwnerStarted(text) {
   const names = triggerNames(text);
-  return names !== null && names.length > 0 && names.every((name) => name === 'workflow_dispatch');
+  if (names === null || names.length === 0) return false;
+  return names.every(
+    (name) => name === 'workflow_dispatch' || (name === 'push' && pushesOnlyVersionTags(text)),
+  );
 }
 
 export function scanRepo(root) {
@@ -145,7 +171,7 @@ export function scanRepo(root) {
     const lines = findCommands(text);
     if (lines.length === 0) continue;
     const isWorkflow = file.startsWith(WORKFLOWS) && /\.ya?ml$/.test(file);
-    if (isWorkflow && isManualOnly(text)) continue;
+    if (isWorkflow && isOwnerStarted(text)) continue;
     for (const line of lines) report.push(`${file}:${line}`);
   }
   return report;
@@ -154,7 +180,9 @@ export function scanRepo(root) {
 function main() {
   const report = scanRepo(process.cwd());
   for (const line of report)
-    console.error(`${line}: publish, tag push or release start outside a manual workflow`);
+    console.error(
+      `${line}: publish, tag push or release start outside a workflow that the owner starts`,
+    );
   return report.length === 0 ? 0 : 1;
 }
 
