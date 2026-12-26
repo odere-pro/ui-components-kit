@@ -1,5 +1,6 @@
 import type { Browser, Page } from 'playwright';
 import type { Look } from './looks.ts';
+import { animationNames, holdMotion } from './still.ts';
 
 export type Shown = { tree: string; image: Buffer; status: string };
 
@@ -24,29 +25,36 @@ const finishedStatus = (id: string): string | false => {
   return last?.storyId === id && last.status;
 };
 
-const holdMotion = (): void => {
-  const still = new CSSStyleSheet();
-  still.replaceSync('*, *::before, *::after, *::backdrop { animation: none !important; }');
-  document.adoptedStyleSheets.push(still);
-};
-
 export const openTab = async (browser: Browser): Promise<Page> => {
   const page = await browser.newPage();
-  await page.addInitScript(holdMotion);
+  await page.addInitScript(holdMotion, animationNames());
   return page;
 };
 
-const rest = async (): Promise<void> => {
-  const frames = async () => {
-    for (let frame = 0; frame < 2; frame += 1) await new Promise(requestAnimationFrame);
-  };
+const frames = async (): Promise<void> => {
+  for (let frame = 0; frame < 2; frame += 1) await new Promise(requestAnimationFrame);
+};
+
+const isMoving = (): boolean => {
+  const moving = document
+    .getAnimations()
+    .filter(
+      ({ effect, playState }) =>
+        playState !== 'finished' && Number.isFinite(effect?.getComputedTiming().endTime),
+    );
+  for (const animation of moving) animation.finish();
+  return moving.length > 0;
+};
+
+const pictures = async (): Promise<void> => {
   await document.fonts.ready;
   await Promise.allSettled([...document.images].map((image) => image.decode()));
-  await frames();
-  while (document.getAnimations().length > 0) {
-    for (const transition of document.getAnimations()) transition.finish();
-    await frames();
-  }
+};
+
+const rest = async (page: Page): Promise<void> => {
+  await page.evaluate(pictures);
+  await page.evaluate(frames);
+  while (await page.evaluate(isMoving)) await page.evaluate(frames);
 };
 
 export const showStory = async (
@@ -58,7 +66,7 @@ export const showStory = async (
   await page.setViewportSize({ width: look.width, height: HEIGHT });
   await page.goto(addressOf(origin, story, look));
   const finished = await page.waitForFunction(finishedStatus, story, { timeout: WAIT });
-  await page.evaluate(rest);
+  await rest(page);
   return {
     status: String(await finished.jsonValue()),
     tree: await page.locator('body').ariaSnapshot(),

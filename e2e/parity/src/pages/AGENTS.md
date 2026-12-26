@@ -24,9 +24,9 @@ React has no baseline images until its last step, so `src/images/` cannot compar
 | `run.ts`        | The command                                                                                                      |
 | `compare.ts`    | Opens the stories in 4 pairs of tabs, and finds the faults                                                       |
 | `looks.ts`      | The looks of a story: light and dark for each. The default story also has the classic theme and a page of 390 px |
-| `story-page.ts` | Opens 1 story, waits for its play test, ends each transition, then reads the tree and takes the image             |
+| `story-page.ts` | Opens 1 story, waits for its play test, ends each transition, then reads the tree and takes the image            |
 | `site.ts`       | Serves a static Storybook                                                                                        |
 
 - The 2 pages open at the same time in 1 browser, so the fonts and the engine are the same.
-- No animation runs. Chromium can keep the edge of a button that it drew in the opening animation of a dialog. Astro alone gave 2 images of the same dialog in 3 of 84 tries, and with no animation 1 image in 120 tries.
+- Each animation keeps its name and its time, because some play tests read them, but its keyframes are empty. Chromium can keep the edge of a button that it drew in the opening animation of a dialog: Astro alone gave 2 images of the same dialog in 3 of 84 tries. With empty keyframes it gave 1 image in 120 tries.
 - A transition stays, because some play tests read its time. They fail with reduced motion. The check ends each transition before it takes the image.
