@@ -1,4 +1,5 @@
-import { SCOPE } from './setup.ts';
+import { componentText, jsxOf } from './jsx.ts';
+import { besideOf, fileEnding, importOf, SCOPE } from './libraries.ts';
 import type { CodeFile, Library, NamedPart } from './types.ts';
 import { tagOf } from './tag.ts';
 import { attributeText, tagText } from './values.ts';
@@ -21,7 +22,6 @@ const isSame = (a: unknown, b: unknown): boolean => {
   return one !== undefined && one === other;
 };
 
-const pathOf = (library: Library, name: string): string => `${SCOPE}${library}/${name}.${library}`;
 const htmlText = (text: string): string => text.replace(/[{}]/g, (sign) => `{'${sign}'}`);
 const without = (args: Args): Args =>
   Object.fromEntries(
@@ -34,17 +34,22 @@ export const snippetOf = ({
   args,
   parts,
   icons,
-  from = pathOf(library, name),
+  from = importOf(library, name),
 }: SnippetInput): CodeFile[] => {
   const imports = new Map<string, string>([[name, from]]);
   const usedIcons = new Set<string>();
   const files = new Map<string, CodeFile>();
   const isAstro = library === 'astro';
+  const isReact = library === 'react';
 
   const iconText = (svg: unknown): string | undefined => {
     const icon = Object.keys(icons).find((key) => icons[key] === svg);
     if (icon === undefined) return undefined;
     usedIcons.add(icon);
+    if (isReact) {
+      imports.set('Icon', importOf(library, 'Icon'));
+      return `<Icon svg={${icon}} />`;
+    }
     return isAstro ? `<Fragment set:html={${icon}} />` : `{@html ${icon}}`;
   };
 
@@ -53,15 +58,15 @@ export const snippetOf = ({
     if (icon !== undefined) return `${indent}${icon}`;
     const known = parts.find(({ part }) => isSame(part, component));
     if (known === undefined) throw new Error(`${name}: a slot holds a part that no import names`);
-    if (known.files.length === 0) imports.set(known.name, pathOf(library, known.name));
-    else imports.set(known.name, `./${known.files[0]?.name}`);
+    if (known.files.length === 0) imports.set(known.name, importOf(library, known.name));
+    else imports.set(known.name, besideOf(library, known.files[0]?.name ?? ''));
     for (const file of known.files) files.set(file.name, file);
     return markup(known.name, { ...props, slots }, indent);
   };
 
   const contentText = (value: unknown, indent: string): string => {
     if (Array.isArray(value)) return value.map((item) => contentText(item, indent)).join('\n');
-    if (typeof value === 'string') return `${indent}${htmlText(value)}`;
+    if (typeof value === 'string') return `${indent}${isReact ? jsxOf(value) : htmlText(value)}`;
     const isSlot = typeof value === 'object' && value !== null && 'component' in value;
     return partText(isSlot ? value : { component: value }, indent);
   };
@@ -74,16 +79,33 @@ export const snippetOf = ({
       : `${indent}{#snippet ${slot}()}\n${content}\n${indent}{/snippet}`;
   };
 
+  const slotProp = (slot: string, value: unknown, indent: string): string => {
+    const isAlone = typeof value !== 'string' && !Array.isArray(value);
+    const inner = contentText(value, isAlone ? `${indent}  ` : `${indent}    `);
+    if (isAlone)
+      return inner.includes('\n')
+        ? `${slot}={\n${inner}\n${indent}}`
+        : `${slot}={${inner.trimStart()}}`;
+    return `${slot}={\n${indent}  <>\n${inner}\n${indent}  </>\n${indent}}`;
+  };
+
   const markup = (part: string, given: Args, indent: string): string => {
     const slots = Object.entries((given.slots ?? {}) as Args).filter(
       ([, value]) => value !== undefined,
     );
+    const isProp = ([slot]: [string, unknown]): boolean => isReact && slot !== 'default';
     return tagText(
       part,
-      Object.entries(without(given)).map(([key, value]) =>
-        attributeText(key, value, `${indent}  `),
-      ),
-      slots.map(([slot, value]) => slotText(slot, value, `${indent}  `)).join('\n'),
+      [
+        ...Object.entries(without(given)).map(([key, value]) =>
+          attributeText(key, value, `${indent}  `),
+        ),
+        ...slots.filter(isProp).map(([slot, value]) => slotProp(slot, value, `${indent}  `)),
+      ],
+      slots
+        .filter((slot) => !isProp(slot))
+        .map(([slot, value]) => slotText(slot, value, `${indent}  `))
+        .join('\n'),
       indent,
     );
   };
@@ -95,10 +117,18 @@ export const snippetOf = ({
       : []),
     ...[...imports].map(([part, path]) => `import ${part} from '${path}';`),
   ];
+  if (isReact)
+    return [
+      { name: `${name}Example.tsx`, code: componentText(`${name}Example`, lines, body) },
+      ...files.values(),
+    ];
   const head = isAstro
     ? `---\n${lines.join('\n')}\n---\n\n`
     : `<script lang="ts">\n${lines.map((line) => `  ${line}`).join('\n')}\n</script>\n\n`;
-  return [{ name: `${name}Example.${library}`, code: `${head}${body}\n` }, ...files.values()];
+  return [
+    { name: `${name}Example${fileEnding(library)}`, code: `${head}${body}\n` },
+    ...files.values(),
+  ];
 };
 
 export const changedExample = (source: string, name: string, start: Args, now: Args): string => {

@@ -1,8 +1,9 @@
-import { globSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { isPrivate } from './repo.mjs';
 
-export const LIBRARIES = ['astro', 'svelte'];
+export const LIBRARIES = ['astro', 'svelte', 'react'];
 export const START = '<!-- components:start -->';
 export const END = '<!-- components:end -->';
 const GROUPS = [
@@ -39,12 +40,15 @@ export function findStory(name, texts) {
 
 export function loadComponents(root, library) {
   const advice = join(root, 'packages/core/advice');
+  const components = join(root, `packages/${library}/src/components`);
+  const partial = isPrivate(root, library);
   return readdirSync(advice)
     .filter((file) => file.endsWith('.md'))
+    .filter((file) => !partial || existsSync(join(components, basename(file, '.md'))))
     .sort()
     .map((file) => {
       const name = basename(file, '.md');
-      const folder = join(root, `packages/${library}/src/components/${name}`);
+      const folder = join(components, name);
       const stories = globSync(['*.stories.ts', 'stories/*.stories.ts'], { cwd: folder }).sort();
       return {
         name,

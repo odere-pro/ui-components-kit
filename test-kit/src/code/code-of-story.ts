@@ -1,3 +1,4 @@
+import { besideOf } from './libraries.ts';
 import { installLine, layoutLine, needsOf } from './setup.ts';
 import { changedExample, snippetOf } from './snippet.ts';
 import type { CodeFile, Library, LoadedCode, ShownCode } from './types.ts';
@@ -18,7 +19,9 @@ export type CodeSource = {
 };
 
 const loaderOf = ({ stories }: CodeSource, fileName = '') => {
-  const path = fileName.slice(fileName.lastIndexOf('/src/') + '/src'.length);
+  const start = fileName.lastIndexOf('/src/');
+  if (start === -1) return undefined;
+  const path = fileName.slice(start + '/src'.length);
   return Object.entries(stories).find(([key]) => key.endsWith(path))?.[1];
 };
 
@@ -32,7 +35,7 @@ const filesOf = async (
     return snippetOf({ library, name, args, parts, icons: await icons() });
   if (kind === 'page') {
     if (Object.keys(args).length === 0) return files;
-    const from = `./${first.name}`;
+    const from = besideOf(library, first.name);
     const used = snippetOf({ library, name, args, parts, icons: await icons(), from });
     return [...new Map([...used, ...files].map((file) => [file.name, file])).values()];
   }

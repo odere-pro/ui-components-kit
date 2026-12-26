@@ -1,10 +1,11 @@
-.PHONY: dev.install test.affected test.lint check-all test.speed test.faults test.measure test.visual test.visual-update test.visual-changed test.visual-parity pkg.pack pkg.size dev.ci-lint
+.PHONY: dev.install test.affected test.lint check-all test.speed test.faults test.measure test.visual test.visual-update test.visual-changed test.visual-parity test.pages-parity pkg.pack pkg.size dev.ci-lint
 
 TASKS ?= lint typecheck test
 LIBRARIES := astro svelte
+LIBRARY_NAMES := $(sort $(LIBRARIES) react)
 LIBRARY ?=
-ifneq ($(filter-out $(LIBRARIES) none,$(LIBRARY)),)
-$(error LIBRARY is $(LIBRARY), but it can be $(LIBRARIES) or none)
+ifneq ($(filter-out $(LIBRARY_NAMES) none,$(LIBRARY)),)
+$(error LIBRARY is $(LIBRARY), but it can be $(LIBRARY_NAMES) or none)
 endif
 EACH_LIBRARY = $(LIBRARIES:%=--filter=@odere-pro/ui-components-kit-%)
 NO_LIBRARY = $(LIBRARIES:%=--filter='!@odere-pro/ui-components-kit-%')
@@ -52,6 +53,10 @@ test.visual-changed: ## List each baseline image that changed since the merge ba
 
 test.visual-parity: ## Compare the baseline images of the Astro and the Svelte library
 	pnpm --filter=@odere-pro/ui-components-kit-parity exec node src/images/run.ts
+
+test.pages-parity: ## Compare the page and the accessibility tree of each React story with Astro in Chromium
+	pnpm exec turbo run build-storybook --filter=@odere-pro/ui-components-kit-astro --filter=@odere-pro/ui-components-kit-react
+	pnpm --filter=@odere-pro/ui-components-kit-parity exec node src/pages/run.ts
 
 pkg.pack: ## Run publint and attw on the packed form of each package
 	pnpm exec turbo run pack-check

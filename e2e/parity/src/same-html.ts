@@ -19,7 +19,7 @@ const ON_OR_OFF = /^(?:multiple|required|disabled|checked|selected|hidden|open|r
 const ONLY_IN_ASTRO = /^(?:data-astro-cid-.*|slot)$/;
 const SVELTE_STYLE_SCOPE = /(?:^| )svelte-[a-z0-9]+(?= |$)/g;
 const ONLY_SVELTE_SCOPE = /^svelte-[a-z0-9]+$/;
-const COUNTER = /^(?:[a-z0-9]{1,2}|[0-9][a-z0-9]{2}|[sc][0-9]+)$/;
+const COUNTER = /^(?:[a-z0-9]{1,2}|[0-9][a-z0-9]{2}|[sc][0-9]+|_[Rr]_[a-z0-9]*_(?:H[a-z0-9]+)?)$/;
 const LINK_TO_ID = /url\(#([^)]+)\)/g;
 
 type Names = Map<string, string>;
@@ -99,7 +99,7 @@ const linesOf = (
 const withoutComments = (html: string): string => html.replace(/<!--[\s\S]*?-->/g, '');
 
 const TAG_OR_END = /<\/?[a-z](?:"[^"]*"|[^">])*>|>/gi;
-const LIBRARY_FOLDER = /\/packages\/(?:astro|svelte)\//g;
+const LIBRARY_FOLDER = /\/packages\/(?:astro|svelte|react)\//g;
 
 const joinText = (html: string): string =>
   html

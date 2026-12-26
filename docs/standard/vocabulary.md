@@ -73,6 +73,7 @@ The file [vocabulary-groups.csv](vocabulary-groups.csv) lists each group, what i
 - A word with a capital matches only with the same capitals. Then a variable in lower case does not match a PascalCase word.
 - A word in lower case matches each case.
 - A member of a platform object, such as `window`, is a name of the platform. So is the attribute that marks the chosen `option` of a native `select`. The check does not read them.
+- React has no `<style>` block, so a `.tsx` file sets the line of an SVG shape in a style object. The check passes the CSS name of its colour and of its width there, but only with a CSS value: a `var()`, `none`, `currentColor` or a number. A prop with one of these names still fails.
 - In CSS the check reads only custom properties and class names, because the property names belong to CSS.
 
 ## What the check reads

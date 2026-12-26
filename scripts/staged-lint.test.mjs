@@ -80,3 +80,19 @@ test('a staged Svelte file goes to ESLint and Prettier, and starts the type chec
   ]);
   assert.equal(filters(['fixtures/sveltekit-app/src/routes/+page.svelte']), undefined);
 });
+
+test('a staged .ts or .tsx file of React starts the type check of React only', () => {
+  for (const file of [
+    'packages/react/src/components/Badge/Badge.tsx',
+    'packages/react/src/checked.ts',
+  ]) {
+    const turbo = planCommands([file]).find((item) => item.tool === 'turbo');
+    assert.deepEqual(
+      turbo?.flags.filter((flag) => flag.startsWith('--filter=')),
+      ['--filter=@odere-pro/ui-components-kit-react'],
+      file,
+    );
+  }
+  for (const file of ['packages/react/README.md', 'fixtures/react/a.tsx'])
+    assert.ok(!planCommands([file]).some((item) => item.tool === 'turbo'), file);
+});

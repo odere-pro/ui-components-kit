@@ -1,0 +1,94 @@
+{
+  "name": "@odere-pro/ui-components-kit-react",
+  "version": "0.5.0",
+  "private": true,
+  "description": "The React components of ui-components-kit, a design system with the same components for Astro, Svelte and React.",
+  "keywords": [
+    "react",
+    "react19",
+    "nextjs",
+    "design-system",
+    "ui",
+    "components"
+  ],
+  "license": "MIT",
+  "homepage": "https://odere-pro.github.io/ui-components-kit/react/",
+  "bugs": {
+    "url": "https://github.com/odere-pro/ui-components-kit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/odere-pro/ui-components-kit.git",
+    "directory": "packages/react"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./Icon": {
+      "types": "./dist/Icon.d.ts",
+      "default": "./dist/Icon.js"
+    },
+    "./*": {
+      "types": "./dist/components/*/*.d.ts",
+      "default": "./dist/components/*/*.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "node build.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "lint": "eslint --no-error-on-unmatched-pattern src .storybook",
+    "storybook": "A11Y_MODE=dark storybook dev --port 6008",
+    "build-storybook": "storybook build --output-dir storybook-static",
+    "pack-check": "publint --strict && attw --pack . --profile esm-only"
+  },
+  "dependencies": {
+    "@odere-pro/ui-components-kit-core": "workspace:*",
+    "@odere-pro/ui-components-kit-css": "workspace:*",
+    "@odere-pro/ui-components-kit-icons": "workspace:*",
+    "@odere-pro/ui-components-kit-markdown": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@odere-pro/ui-components-kit-test-kit": "workspace:*",
+    "@odere-pro/ui-components-kit-tokens": "workspace:*",
+    "@storybook/addon-a11y": "catalog:",
+    "@storybook/addon-themes": "catalog:",
+    "@storybook/addon-vitest": "catalog:",
+    "@storybook/react-vite": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "@vitest/browser": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "html-react-parser": "catalog:",
+    "playwright": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "storybook": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

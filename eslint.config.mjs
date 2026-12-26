@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import astro from 'eslint-plugin-astro';
 import boundaries from 'eslint-plugin-boundaries';
+import reactHooks from 'eslint-plugin-react-hooks';
 import svelte from 'eslint-plugin-svelte';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -47,6 +48,10 @@ export default [
   {
     files: ['**/*.svelte.ts'],
     languageOptions: { parserOptions: { parser: tseslint.parser } },
+  },
+  {
+    ...reactHooks.configs.flat.recommended,
+    files: ['packages/react/**/*.{ts,tsx}'],
   },
   {
     languageOptions: { globals: globals.node },

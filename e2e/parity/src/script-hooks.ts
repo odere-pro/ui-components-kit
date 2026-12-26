@@ -25,11 +25,16 @@ export const withoutHooks = (hooks: readonly string[], astroOutline: string): st
     return parts.join('');
   }, astroOutline);
 
-export const hooksOf = (story: string, astroSrc: string, svelteSrc: string): string[] => {
+export const hooksOf = (
+  story: string,
+  astroSrc: string,
+  otherSrc: string,
+  ending = 'svelte',
+): string[] => {
   const [, folder, name] = EXAMPLE.exec(story) ?? [];
   if (folder === undefined || name === undefined) return [];
-  const files = [`${astroSrc}/${folder}${name}.astro`, `${svelteSrc}/${folder}${name}.svelte`];
+  const files = [`${astroSrc}/${folder}${name}.astro`, `${otherSrc}/${folder}${name}.${ending}`];
   if (!files.every((file) => existsSync(file))) return [];
-  const [astro = '', svelte = ''] = files.map((file) => readFileSync(file, 'utf8'));
-  return scriptHooks(astro, svelte);
+  const [astro = '', other = ''] = files.map((file) => readFileSync(file, 'utf8'));
+  return scriptHooks(astro, other);
 };

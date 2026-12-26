@@ -7,7 +7,7 @@ dev.hooks: ## Point git at the hooks in .githooks
 
 PARAMS_dev.storybook := LIBRARY
 
-dev.storybook: ## Start the Storybook of each library: Astro on port 6006, Svelte on port 6007
+dev.storybook: ## Start the Storybook of each library: Astro on port 6006, Svelte on port 6007, React on port 6008 with LIBRARY=react
 	pnpm --parallel $(SHARD_FILTER) run storybook
 
 dev.compare: ## Build the Storybook of each library and show them side by side on port 6010

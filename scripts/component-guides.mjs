@@ -1,9 +1,9 @@
 import { existsSync, globSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { folderProblems } from './component-folders.mjs';
+import { ENDINGS, folderProblems } from './component-folders.mjs';
 
-const LIBRARIES = { astro: 'Astro', svelte: 'Svelte' };
+const LIBRARIES = { astro: 'Astro', svelte: 'Svelte', react: 'React' };
 const SCOPE = '@odere-pro/ui-components-kit-';
 const FACTS = '## Facts';
 const CREATED = '2026-12-25T23:45:00Z';
@@ -35,19 +35,26 @@ const roleOf = (name, path, ext) => {
   return path.startsWith('stories/') ? 'Used by the stories only' : 'A helper of the component';
 };
 
-const importsOf = (file) =>
-  [...read(file).matchAll(IMPORT)].map(([, path]) =>
-    path.startsWith('.') ? resolve(dirname(file), path) : path,
-  );
+const ownFile = (source, part, ending) => {
+  const folder = join(source, 'components', part);
+  return existsSync(folder) ? join(folder, `${part}.${ending}`) : join(source, `${part}.${ending}`);
+};
 
-export const needsOf = (dir, name, ext) => {
-  const found = importsOf(join(dir, `${name}.${ext}`));
+export const needsOf = (dir, name, library) => {
+  const ending = ENDINGS[library];
   const source = resolve(dir, '../..');
-  const own = found.filter((path) => path.startsWith(source) && !path.startsWith(`${dir}/`));
-  const parts = own.filter((path) => path.startsWith(join(source, 'components')));
+  const own = `${SCOPE}${library}/`;
+  const file = join(dir, `${name}.${ending}`);
+  const found = [...read(file).matchAll(IMPORT)].map(([, path]) => {
+    if (path.startsWith('.')) return resolve(dirname(file), path);
+    const part = path.startsWith(own) ? path.slice(own.length) : '';
+    return /^\w+$/.test(part) ? ownFile(source, part, ending) : path;
+  });
+  const used = found.filter((path) => path.startsWith(source) && !path.startsWith(`${dir}/`));
+  const parts = used.filter((path) => path.startsWith(join(source, 'components')));
   return {
     parts: unique(parts.map((path) => path.split('/').at(-2))),
-    shared: unique(own.filter((path) => !parts.includes(path))),
+    shared: unique(used.filter((path) => !parts.includes(path))),
     packages: unique(
       found
         .filter((path) => path.startsWith(SCOPE))
@@ -94,7 +101,7 @@ export const guideOf = (root, library, name, facts = '') => {
     '',
     '| File | Role |',
     '|---|---|',
-    ...files.map((path) => `| \`${path}\` | ${roleOf(name, path, library)} |`),
+    ...files.map((path) => `| \`${path}\` | ${roleOf(name, path, ENDINGS[library])} |`),
     '',
     'The component needs:',
     '',

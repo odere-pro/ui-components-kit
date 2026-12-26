@@ -2,15 +2,15 @@ import { existsSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSections, tableRows } from './design-rules.mjs';
-import { readText } from './repo.mjs';
+import { isPrivate, readText } from './repo.mjs';
 import { parseCsv } from './vocab-data.mjs';
 import { checkProps } from './spec-props.mjs';
+import { ENDINGS } from './component-folders.mjs';
 import { changedFiles, defaultBase } from './vocab-diff.mjs';
 import { TOKEN_SOURCE, checkSpecTokens, checkTokens, exportedPaths } from './spec-tokens.mjs';
 
 const SPEC_GROUPS = new Set(['component', 'layout']);
 const NOT_SPECS = new Set(['README.md', '_template.md']);
-const LIBRARIES = { astro: 'astro', svelte: 'svelte', react: 'tsx' };
 const RULE_COLUMNS = ['Rule', 'Look and rule'];
 const RULE_ID = /\b[A-Z]-\d+\b/g;
 const QUESTION = /\bS?Q-\d+\b/;
@@ -117,12 +117,13 @@ const partsOf = (folder, end) =>
 
 export function checkLibraries(root, files) {
   const specs = files.map((file) => basename(file, '.md'));
-  return Object.entries(LIBRARIES).flatMap(([library, end]) => {
+  return Object.entries(ENDINGS).flatMap(([library, end]) => {
     const folder = `packages/${library}/src/components`;
     if (!existsSync(join(root, folder))) return [];
     const parts = partsOf(join(root, folder), end);
+    const wanted = isPrivate(root, library) ? [] : specs;
     return [
-      ...specs
+      ...wanted
         .filter((name) => !parts.includes(name))
         .map((name) => `${folder}/${name}/${name}.${end}: missing, specs/${name}.md has no part`),
       ...parts

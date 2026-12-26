@@ -3,10 +3,13 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { isPrivate } from './repo.mjs';
 
 const url = (path) => new URL(`../${path}`, import.meta.url);
 const read = (path) => readFileSync(url(path), 'utf8');
 const packages = readdirSync(url('packages')).filter((name) => !name.startsWith('.'));
+const ROOT = fileURLToPath(url('.'));
+const publicPackages = packages.filter((name) => !isPrivate(ROOT, name));
 const manifests = [
   JSON.parse(read('package.json')),
   ...packages.map((name) => JSON.parse(read(`packages/${name}/package.json`))),
@@ -21,10 +24,9 @@ test('F-6 Changesets is set up for public packages on main', () => {
 
 test('F-6 the public packages share 1 version, and the release ignores a private package', () => {
   const { fixed, ignore } = JSON.parse(read('.changeset/config.json'));
-  const isPrivate = (name) => JSON.parse(read(`packages/${name}/package.json`)).private === true;
   const names = (wanted) =>
     packages
-      .filter((name) => isPrivate(name) === wanted)
+      .filter((name) => isPrivate(ROOT, name) === wanted)
       .map((name) => `@odere-pro/ui-components-kit-${name}`);
   assert.equal(fixed.length, 1);
   assert.deepEqual([...fixed[0]].sort(), names(false).sort());
@@ -62,13 +64,13 @@ const budgets = async (query, bytes) => {
   return entries;
 };
 
-test('F-6b the size budget covers each package and reads SIZE_BUDGET_BYTES', async () => {
+test('F-6b the size budget covers each public package and reads SIZE_BUDGET_BYTES', async () => {
   assert.match(read('mk/workspace.mk'), /^pkg\.size:/m);
   const entries = await budgets('override', '123');
   const covered = new Set(entries.map((entry) => entry.name.split(':')[0]));
   assert.deepEqual(
     [...covered].sort(),
-    packages.map((name) => `@odere-pro/ui-components-kit-${name}`).sort(),
+    publicPackages.map((name) => `@odere-pro/ui-components-kit-${name}`).sort(),
   );
   assert.ok(entries.every((entry) => entry.limit === '123 B'));
 });
@@ -76,7 +78,7 @@ test('F-6b the size budget covers each package and reads SIZE_BUDGET_BYTES', asy
 test('M-13 the size budget bundles each entry and measures the styles, the fonts and the files of each library', async () => {
   const entries = await budgets('default');
   const paths = entries.map((entry) => entry.path);
-  for (const name of packages) {
+  for (const name of publicPackages) {
     const main = JSON.parse(read(`packages/${name}/package.json`)).exports['.'].default;
     const path = `packages/${name}/${main.replace('./', '')}`;
     assert.ok(
@@ -101,7 +103,7 @@ test('M-13 make check-all runs the size budget with the budget of each entry', (
     delete env[name];
   const run = (...args) =>
     execFileSync('make', ['-n', '--no-print-directory', ...args], {
-      cwd: fileURLToPath(url('.')),
+      cwd: ROOT,
       encoding: 'utf8',
       env,
     });

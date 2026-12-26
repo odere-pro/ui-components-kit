@@ -35,6 +35,28 @@ test('each library runs alone, and none runs the packages that are no library', 
   assert.throws(() => commandsOf('LIBRARY=vue'), /LIBRARY is vue/);
 });
 
+test('LIBRARY=react runs React alone, and none keeps the tests of React', () => {
+  assert.deepEqual(commandsOf('LIBRARY=react'), [`${START}${only(['react'])}`]);
+  const [none] = commandsOf('LIBRARY=none');
+  assert.doesNotMatch(none, /kit-react/);
+  for (const command of ['fixture', 'fixture-changed', 'fixture-webkit'])
+    assert.throws(
+      () => makeCommands(ROOT, ['pkg', command, 'LIBRARY=react']),
+      /react has no fixture app/,
+      command,
+    );
+});
+
+test('pages-parity builds the 2 Storybooks, then compares their pages', () => {
+  assert.deepEqual(
+    [...makeCommands(ROOT, ['test', 'pages-parity'])],
+    [
+      `pnpm exec turbo run build-storybook${only(['astro', 'react'])}`,
+      'pnpm --filter=@odere-pro/ui-components-kit-parity exec node src/pages/run.ts',
+    ],
+  );
+});
+
 test('a library that CI splits has no coverage limit, because 1 part never reaches it', () => {
   for (const name of LIBRARIES)
     assert.doesNotMatch(

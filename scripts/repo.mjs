@@ -39,3 +39,8 @@ export function readStaged(root, file) {
     return null;
   }
 }
+
+export function isPrivate(root, name) {
+  const manifest = readText(root, `packages/${name}/package.json`);
+  return manifest !== null && JSON.parse(manifest).private === true;
+}

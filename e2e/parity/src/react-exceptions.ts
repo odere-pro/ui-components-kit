@@ -1,0 +1,54 @@
+export type ReactException = {
+  readonly story: string;
+  readonly astro: string;
+  readonly react: string;
+  readonly reason: string;
+};
+
+export type WaitingStory = { readonly story: string; readonly reason: string };
+
+const noScopedStyle =
+  'Astro writes the style of this file in a scoped <style>. React has none, so the element holds the same style.';
+
+export const reactExceptions: readonly ReactException[] = [
+  {
+    story: 'components/Kicker/example/KickerExample.stories.ts',
+    astro: '<header>',
+    react: '<header style="display:grid;gap:var(--ui-space-3)">',
+    reason: noScopedStyle,
+  },
+  {
+    story: 'components/List/stories/ListCases.stories.ts',
+    astro: '<div data-small="">',
+    react:
+      '<div data-small="" style="margin-block-start:var(--ui-space-6);color:var(--ui-color-muted);font-size:var(--ui-type-small-size);line-height:var(--ui-type-small-line-height)">',
+    reason: noScopedStyle,
+  },
+  {
+    story: 'components/ProvenanceBadge/example/ProvenanceBadgeExample.stories.ts',
+    astro: '<p aria-describedby="summary-writer">',
+    react: '<p aria-describedby="summary-writer" style="color:var(--ui-color-muted)">',
+    reason: noScopedStyle,
+  },
+];
+
+export const waitingStories: readonly WaitingStory[] = [
+  {
+    story: 'components/Field/stories/FieldMessages.stories.ts',
+    reason: 'It shows the messages of all 8 form controls, and React has only the Field of them.',
+  },
+];
+
+export const asReact = (
+  story: string,
+  astroOutline: string,
+  listed: readonly ReactException[] = reactExceptions,
+): string =>
+  listed
+    .filter((exception) => exception.story === story)
+    .reduce((outline, { astro, react }) => {
+      const parts = outline.split(astro);
+      if (parts.length === 1) return outline;
+      if (parts.length > 2) throw new Error(`${story} has the text ${astro} more than 1 time`);
+      return parts.join(react);
+    }, astroOutline);

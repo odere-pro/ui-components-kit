@@ -6,7 +6,7 @@ import { stagedFiles } from './repo.mjs';
 const ESLINT = /\.(mjs|cjs|js|ts|tsx|mts|astro|svelte)$/;
 const STYLELINT = /\.css$/;
 const PRETTIER = /\.(mjs|cjs|js|ts|tsx|jsx|css|json|md|yml|yaml|astro|svelte)$/;
-const LIBRARY_PART = /^packages\/(astro|svelte)\/.*\.\1$/;
+const LIBRARY_PART = /^packages\/(?:(astro|svelte)\/.*\.\1|(react)\/.*\.tsx?)$/;
 
 export const planCommands = (files) => {
   const rules = [
@@ -21,7 +21,9 @@ export const planCommands = (files) => {
       files: files.filter((file) => pattern.test(file)),
     }))
     .filter((item) => item.files.length > 0);
-  const libraries = new Set(files.flatMap((file) => LIBRARY_PART.exec(file)?.[1] ?? []));
+  const libraries = new Set(
+    files.flatMap((file) => LIBRARY_PART.exec(file)?.slice(1).filter(Boolean) ?? []),
+  );
   if (libraries.size > 0)
     plan.push({
       tool: 'turbo',

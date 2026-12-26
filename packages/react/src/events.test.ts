@@ -1,0 +1,104 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { ComponentEvents } from './events.ts';
+import { openTestPage, type TestPage } from './test/browser-page.ts';
+import type * as eventsPage from './test/events-page.tsx';
+
+declare global {
+  interface Window {
+    testPage: typeof eventsPage;
+  }
+}
+
+type Step = string | readonly [field: string, text: string];
+type Case<Detail> = { steps: readonly Step[]; detail: Detail };
+type Cases = {
+  [Name in keyof ComponentEvents]: {
+    [Event in keyof ComponentEvents[Name]]: Case<ComponentEvents[Name][Event]>;
+  };
+};
+
+const button = (value: string): string => `button[data-value="${value}"]`;
+const press = (value: string): Case<null> => ({ steps: [button(value)], detail: null });
+
+const cases: Partial<Cases> = {
+  Dialog: { confirm: press('confirm'), dismiss: press('dismiss') },
+};
+
+const all = Object.entries(cases).flatMap(([name, events]) =>
+  Object.entries(events as Record<string, Case<unknown>>).map(
+    ([event, { steps, detail }]) => [name as keyof ComponentEvents, event, steps, detail] as const,
+  ),
+);
+
+const sources = import.meta.glob<string>('./components/*/*.tsx', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+});
+
+it('has a case for each component that sends an event', () => {
+  const senders = Object.entries(sources)
+    .filter(([, source]) => source.includes('useEvents('))
+    .map(([path]) => path.split('/')[2]);
+  expect(Object.keys(cases).sort()).toEqual(senders.sort());
+});
+
+describe('a listener in a prop of a component', () => {
+  let page: TestPage['page'];
+  let faults: string[];
+  let close: TestPage['close'];
+
+  beforeAll(async () => {
+    ({ page, faults, close } = await openTestPage('./events-page.tsx'));
+  }, 90_000);
+
+  afterAll(() => close());
+
+  const heardAfter = async (
+    [name, event, steps]: (typeof all)[number],
+    listeners: readonly [string | undefined, string | undefined],
+  ) => {
+    await page.evaluate(([part, sent, by]) => window.testPage.show(part, sent, by), [
+      name,
+      event,
+      listeners,
+    ] as const);
+    for (const step of steps) {
+      if (typeof step === 'string') await page.locator(step).first().click();
+      else await page.locator(step[0]).first().fill(step[1]);
+    }
+    return page.evaluate(() => window.testPage.heardEvents());
+  };
+
+  it.each(all)(
+    'on %s hears %s 1 time, from the value that the prop has then',
+    async (...given) => {
+      const [, , , detail] = given;
+      const once = [{ by: 'second', detail }];
+      expect(await heardAfter(given, ['first', 'second'])).toEqual(once);
+      expect(await heardAfter(given, [undefined, 'second'])).toEqual(once);
+      expect(await heardAfter(given, ['first', undefined])).toEqual([]);
+      expect(faults).toEqual([]);
+    },
+    20_000,
+  );
+
+  it.each([true, false])(
+    'a button that comes after the Dialog opens it, also when it comes while open is %s',
+    async (open) => {
+      await heardAfter(['Dialog', 'confirm', [], null], [undefined, undefined]);
+      await page.evaluate((isOpen) => window.testPage.showLateOpener(isOpen), open);
+      if (open) await page.locator('dialog [data-value="dismiss"]').click();
+      const late = page.getByRole('button', { name: 'Late' });
+      await late.click();
+      expect(await page.locator('dialog').evaluate((root: HTMLDialogElement) => root.open)).toBe(
+        true,
+      );
+      await page.locator('dialog [data-value="dismiss"]').click();
+      expect(await late.evaluate((button) => button === document.activeElement)).toBe(true);
+      await late.evaluate((button) => button.remove());
+      expect(faults).toEqual([]);
+    },
+    20_000,
+  );
+});
