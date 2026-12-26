@@ -44,6 +44,16 @@ const pictures = async (): Promise<void> => {
   await Promise.allSettled([...document.images].map((image) => image.decode()));
 };
 
+export type Rename = { from: string; to: string };
+
+const rename = ({ from, to }: Rename): void => {
+  const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (texts.nextNode()) {
+    const { nodeValue } = texts.currentNode;
+    if (nodeValue?.includes(from)) texts.currentNode.nodeValue = nodeValue.replaceAll(from, to);
+  }
+};
+
 const rest = async (page: Page): Promise<void> => {
   await page.evaluate(pictures);
   await page.evaluate(frames);
@@ -55,10 +65,12 @@ export const showStory = async (
   origin: string,
   story: string,
   look: Look,
+  words?: Rename,
 ): Promise<Shown> => {
   await page.setViewportSize({ width: look.width, height: HEIGHT });
   await page.goto(addressOf(origin, story, look));
   const finished = await page.waitForFunction(finishedStatus, story, { timeout: WAIT });
+  if (words !== undefined) await page.evaluate(rename, words);
   await rest(page);
   return {
     status: String(await finished.jsonValue()),

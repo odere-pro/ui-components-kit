@@ -10,6 +10,7 @@ const compare = async (): Promise<number> => {
       astro: pathOf('../../../../packages/astro/storybook-static'),
       other: pathOf('../../../../packages/react/storybook-static'),
       out: pathOf('../../out/pages'),
+      words: { from: 'ui-components-kit-astro', to: 'ui-components-kit-react' },
     },
     (story) => story.includes(name),
   );
