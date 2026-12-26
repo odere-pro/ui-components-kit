@@ -11,7 +11,7 @@ import StoreApp from '../shared/StoreApp.tsx';
 import { hrefOf } from '../shared/app.ts';
 import OrderContent from './OrderContent.tsx';
 import { leadOf, orderOf } from './data.ts';
-import { orderPage } from './order.ts';
+import { orderPage } from './order-script.ts';
 
 type Props = { number?: string };
 

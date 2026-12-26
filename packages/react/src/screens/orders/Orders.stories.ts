@@ -12,7 +12,7 @@ import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { keepPage, startExample, type Play } from '../../compositions/shared/story.ts';
 import { orderHref } from '../shared/app.ts';
 import Orders from './Orders.tsx';
-import { bindOrders } from './orders.ts';
+import { bindOrders } from './orders-script.ts';
 
 const start = async (canvas: HTMLElement) => {
   await startExample(

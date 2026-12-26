@@ -19,7 +19,7 @@ import StoreApp from '../shared/StoreApp.tsx';
 import { orders } from '../shared/orders.ts';
 import { lead, stateOptions, storeOptions } from './data.ts';
 import OrderRows from './OrderRows.tsx';
-import { bindOrders } from './orders.ts';
+import { bindOrders } from './orders-script.ts';
 
 const overlays = (
   <>
