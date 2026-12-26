@@ -28,5 +28,6 @@ React has no baseline images until its last step, so `src/images/` cannot compar
 | `site.ts`       | Serves a static Storybook                                                                                        |
 
 - The 2 pages open at the same time in 1 browser, so the fonts and the engine are the same.
+- An example can show the package name of its own library, such as an install command. Before the picture, the text `ui-components-kit-astro` of the Astro page becomes `ui-components-kit-react`. The rest of the page must be equal, and a React page that names the Astro package fails.
 - Chromium starts with `--disable-partial-raster`, so it always draws a whole tile. Without it, Chromium draws only the changed part again, and the rounded corner of a button can differ by 6 to 17 pixels from 1 picture to the next. Astro alone showed this in a Dialog and in a Toast. With the switch, each of 13 looks gave 1 image in all tries, the same in Astro and React.
 - A transition stays, because some play tests read its time. They fail with reduced motion. The check ends each transition before it takes the image.
