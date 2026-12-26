@@ -19,7 +19,9 @@ export type CodeSource = {
 };
 
 const loaderOf = ({ stories }: CodeSource, fileName = '') => {
-  const path = fileName.slice(fileName.lastIndexOf('/src/') + '/src'.length);
+  const start = fileName.lastIndexOf('/src/');
+  if (start === -1) return undefined;
+  const path = fileName.slice(start + '/src'.length);
   return Object.entries(stories).find(([key]) => key.endsWith(path))?.[1];
 };
 

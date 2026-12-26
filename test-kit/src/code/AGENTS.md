@@ -22,7 +22,7 @@ A user opens a story, changes a property and copies the code. The code must work
 |---|---|
 | `plugin.ts` | The Vite plugin. It also gives an example the props of its story |
 | `files.ts` | Reads the imports of a story and collects its files |
-| `code-of-story.ts` | Makes the code of 1 story from its files and its props |
+| `code-of-story.ts` | Makes the code of 1 story from its files and its props. A story with no file name, as in a test, has no code |
 | `snippet.ts`, `tag.ts`, `values.ts` | Write a tag, its props and its slots as Astro, Svelte or React text |
 | `jsx.ts` | Turns the HTML of a slot into JSX, and writes the React component file |
 | `libraries.ts` | The package name, the file ending and the import path of each library |
