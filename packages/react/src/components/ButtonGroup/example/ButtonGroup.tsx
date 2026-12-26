@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import Button from '@odere-pro/ui-components-kit-react/Button';
 import ButtonGroup from '@odere-pro/ui-components-kit-react/ButtonGroup';

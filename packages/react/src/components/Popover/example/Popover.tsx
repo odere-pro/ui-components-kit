@@ -1,3 +1,5 @@
+'use client';
+
 import { popoverPanel } from '@odere-pro/ui-components-kit-core';
 import Button from '@odere-pro/ui-components-kit-react/Button';
 import Field from '@odere-pro/ui-components-kit-react/Field';

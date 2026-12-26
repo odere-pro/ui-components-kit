@@ -1,3 +1,5 @@
+'use client';
+
 import type { SubmitEvent } from 'react';
 import Button from '@odere-pro/ui-components-kit-react/Button';
 import FileField from '@odere-pro/ui-components-kit-react/FileField';

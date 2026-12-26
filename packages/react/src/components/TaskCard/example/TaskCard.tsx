@@ -1,3 +1,5 @@
+'use client';
+
 import TaskCard from '@odere-pro/ui-components-kit-react/TaskCard';
 
 export default function TaskCardExample() {

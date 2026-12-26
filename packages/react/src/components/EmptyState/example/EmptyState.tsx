@@ -1,3 +1,5 @@
+'use client';
+
 import { add16, folder20 } from '@odere-pro/ui-components-kit-icons';
 import EmptyState from '@odere-pro/ui-components-kit-react/EmptyState';
 import Icon from '@odere-pro/ui-components-kit-react/Icon';

@@ -1,3 +1,5 @@
+'use client';
+
 import { moreHorizontal16 } from '@odere-pro/ui-components-kit-icons';
 import Icon from '@odere-pro/ui-components-kit-react/Icon';
 import Menu from '@odere-pro/ui-components-kit-react/Menu';

@@ -1,3 +1,5 @@
+'use client';
+
 import ErrorNote from '@odere-pro/ui-components-kit-react/ErrorNote';
 
 export default function ErrorNoteExample() {

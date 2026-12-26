@@ -10,4 +10,4 @@ timestamp: 2026-12-26T12:30:00Z
 
 | Item | Why it is open | Who decides |
 |---|---|---|
-| Make the package public, with its images, facts, size budget and test app | React has each component, composition, screen and guide page. The gates of a public package are the next step | The owner |
+| Put the package on npm and take `private` away | The images and the test app are not in `main` yet. Then the owner makes the name on npm and its trusted publisher | The owner |
