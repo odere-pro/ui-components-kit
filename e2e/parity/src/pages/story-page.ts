@@ -1,5 +1,7 @@
 import type { Page } from 'playwright';
+import { waitForFrames } from './live-frames.ts';
 import type { Look } from './looks.ts';
+import type { Rename } from './words.ts';
 
 export type Shown = { tree: string; image: Buffer; status: string };
 
@@ -39,18 +41,47 @@ const isMoving = (): boolean => {
   return moving.length > 0;
 };
 
+const dropScriptBetweenNeighbours = (): void => {
+  document.querySelector('.layout-steps + script')?.remove();
+};
+
+const startScripts = (): void => {
+  document.dispatchEvent(new Event('astro:page-load'));
+};
+
+const lookUpFonts = (): void => {
+  const style = document.createElement('style');
+  style.textContent = '@font-face { font-family: unused; src: local("unused"); }';
+  document.head.append(style);
+};
+
+const forgetHeights = (): void => {
+  for (const facts of document.querySelectorAll<HTMLElement>('[data-kit-facts]'))
+    facts.style.minBlockSize = '';
+};
+
 const pictures = async (): Promise<void> => {
   await document.fonts.ready;
   await Promise.allSettled([...document.images].map((image) => image.decode()));
 };
 
-export type Rename = { from: string; to: string };
-
-const rename = ({ from, to }: Rename): void => {
+const rename = (words: readonly Rename[]): void => {
   const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (texts.nextNode()) {
     const { nodeValue } = texts.currentNode;
-    if (nodeValue?.includes(from)) texts.currentNode.nodeValue = nodeValue.replaceAll(from, to);
+    const next = words.reduce((text, { from, to }) => text.replaceAll(from, to), nodeValue ?? '');
+    if (next !== nodeValue) texts.currentNode.nodeValue = next;
+  }
+};
+
+const scrollBack = async (): Promise<void> => {
+  for (const top of [window.scrollY === 1 ? 2 : 1, 0]) {
+    const before = window.scrollY;
+    const ended = new Promise((done) => {
+      document.addEventListener('scrollend', done, { once: true });
+    });
+    window.scrollTo({ top, behavior: 'instant' });
+    if (window.scrollY !== before) await ended;
   }
 };
 
@@ -60,21 +91,38 @@ const rest = async (page: Page): Promise<void> => {
   while (await page.evaluate(isMoving)) await page.evaluate(frames);
 };
 
+const showWholePage = async (page: Page, width: number): Promise<void> => {
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  if (height <= HEIGHT) return;
+  await page.setViewportSize({ width, height });
+  await page.waitForFunction((whole) => window.innerHeight === whole, height);
+  await rest(page);
+};
+
 export const showStory = async (
   page: Page,
   origin: string,
   story: string,
   look: Look,
-  words?: Rename,
+  words?: readonly Rename[],
 ): Promise<Shown> => {
   await page.setViewportSize({ width: look.width, height: HEIGHT });
   await page.goto(addressOf(origin, story, look));
   const finished = await page.waitForFunction(finishedStatus, story, { timeout: WAIT });
+  await page.evaluate(dropScriptBetweenNeighbours);
+  await page.evaluate(startScripts);
   if (words !== undefined) await page.evaluate(rename, words);
+  await waitForFrames(page, WAIT);
+  await page.evaluate(lookUpFonts);
   await rest(page);
+  await page.evaluate(scrollBack);
+  await page.evaluate(forgetHeights);
+  await rest(page);
+  const tree = await page.locator('body').ariaSnapshot();
+  await showWholePage(page, look.width);
   return {
     status: String(await finished.jsonValue()),
-    tree: await page.locator('body').ariaSnapshot(),
-    image: await page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' }),
+    tree,
+    image: await page.screenshot({ animations: 'disabled', caret: 'hide' }),
   };
 };

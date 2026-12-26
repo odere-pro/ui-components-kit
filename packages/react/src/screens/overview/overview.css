@@ -1,0 +1,9 @@
+.overview-period {
+  max-inline-size: var(--ui-width-dialog);
+}
+
+.overview-late {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-6);
+}

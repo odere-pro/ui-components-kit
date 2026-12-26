@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="377" height="150" viewBox="0 0 377 150" font-family="Arial, sans-serif" font-size="11">
+  <rect width="377" height="150" fill="hsl(0 0% 100%)" />
+  <g fill="hsl(0 0% 35%)">
+    <text x="20" y="28">Task</text>
+    <text x="210" y="28">Agent</text>
+    <text x="310" y="28">Time</text>
+  </g>
+  <g fill="hsl(0 0% 15%)">
+    <text x="20" y="64">Fix the link check</text>
+    <text x="210" y="64">agent-1</text>
+    <text x="310" y="64">1:05</text>
+    <text x="20" y="98">Update the report</text>
+    <text x="210" y="98">agent-2</text>
+    <text x="310" y="98">0:42</text>
+    <text x="20" y="132">Count the orders</text>
+    <text x="210" y="132">agent-1</text>
+    <text x="310" y="132">2:10</text>
+  </g>
+  <path d="M20 40H357M20 76H357M20 110H357" stroke="hsl(0 0% 80%)" />
+</svg>

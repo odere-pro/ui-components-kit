@@ -42,7 +42,8 @@ export default function ErrorNote({ buttonIcon, ref: page, ...props }: ErrorNote
           <Icon svg={errorCircle20} />
         </span>
         <p id={messageId} data-part="message">
-          <strong data-part="word">{errorLabel}</strong> {message}
+          <strong data-part="word">{errorLabel}</strong>
+          {` ${message}`}
         </p>
         {detail !== undefined && <p data-part="detail">{detail}</p>}
         {buttonLabel !== undefined && (

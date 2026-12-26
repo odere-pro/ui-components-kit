@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1344" height="830" viewBox="0 0 377 233">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="hsl(265 95% 62%)" />
+      <stop offset="1" stop-color="hsl(190 100% 55%)" />
+    </linearGradient>
+    <radialGradient id="ball" cx=".35" cy=".3">
+      <stop stop-color="hsl(0 0% 100%)" />
+      <stop offset=".4" stop-color="hsl(320 100% 70%)" />
+      <stop offset="1" stop-color="hsl(280 90% 35%)" />
+    </radialGradient>
+  </defs>
+  <rect width="377" height="233" fill="url(#sky)" />
+  <circle cx="120" cy="120" r="62" fill="url(#ball)" />
+  <circle cx="240" cy="90" r="38" fill="url(#ball)" />
+  <circle cx="285" cy="165" r="24" fill="url(#ball)" />
+</svg>

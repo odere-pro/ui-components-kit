@@ -1,0 +1,42 @@
+.markdown-readme,
+.markdown-answer {
+  padding: var(--ui-space-7) var(--ui-space-7) var(--ui-space-8);
+}
+
+.markdown-answer {
+  max-inline-size: var(--ui-width-measure);
+}
+
+.markdown-answer > h1 {
+  margin-block: 0;
+}
+
+.markdown-answer > h2 {
+  margin-block: var(--ui-space-6) var(--ui-space-5);
+}
+
+.markdown-answer [role='log'] > ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.markdown-answer [role='log'] .ui-provenance-badge {
+  margin-block-end: var(--ui-space-4);
+}
+
+@media (width < 880px) {
+  .markdown-readme,
+  .markdown-answer {
+    padding: var(--ui-space-5) var(--ui-space-5) var(--ui-space-6);
+  }
+
+  .markdown-answer > h1,
+  .markdown-readme > .ui-markdown > h1 {
+    font-size: var(--ui-type-h2-size);
+    line-height: var(--ui-type-h2-line-height);
+  }
+}

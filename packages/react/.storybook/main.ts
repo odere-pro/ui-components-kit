@@ -60,7 +60,7 @@ const config: StorybookConfig = {
     },
     optimizeDeps: {
       ...vite.optimizeDeps,
-      include: [...(vite.optimizeDeps?.include ?? []), ...markdownParts],
+      include: [...(vite.optimizeDeps?.include ?? []), 'react-dom/server', ...markdownParts],
     },
   }),
 };

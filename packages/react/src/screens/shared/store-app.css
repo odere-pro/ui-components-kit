@@ -1,0 +1,39 @@
+.store-app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-7);
+}
+
+.store-app-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-4);
+  align-content: start;
+}
+
+.store-app-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-6);
+  align-items: start;
+}
+
+:is(.store-app-block, .store-app-pair)[hidden] {
+  display: none;
+}
+
+@container ui-frame (width < 880px) {
+  .store-app {
+    gap: var(--ui-space-6);
+  }
+
+  .store-app-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container ui-frame (width < 440px) {
+  .store-app .ui-table [data-wide] {
+    display: none;
+  }
+}

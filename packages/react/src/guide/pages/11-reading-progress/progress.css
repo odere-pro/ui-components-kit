@@ -1,0 +1,68 @@
+.progress-example {
+  display: grid;
+  gap: var(--ui-space-4);
+  justify-items: start;
+}
+
+.progress-example > iframe {
+  inline-size: 100%;
+  block-size: calc(4 * var(--ui-space-9));
+  border: var(--ui-border-width) solid var(--ui-color-line);
+  border-radius: var(--ui-radius-large);
+  corner-shape: squircle;
+}
+
+.progress-example[data-phone] > iframe {
+  max-inline-size: calc(var(--ui-space-9) * 8 / 3);
+}
+
+.progress-example > iframe:focus-visible {
+  outline: var(--ui-focus-width) solid var(--ui-color-focus);
+  outline-offset: var(--ui-focus-offset);
+}
+
+.progress-part {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+  gap: var(--ui-space-5) var(--ui-space-6);
+  align-items: start;
+  padding-block: var(--ui-space-5);
+  border-block-start: var(--ui-border-width) solid var(--ui-color-line);
+}
+
+.progress-part > div {
+  min-inline-size: 0;
+}
+
+.progress-part h3 {
+  margin: 0;
+  font-size: var(--ui-type-h4-size);
+  font-weight: var(--ui-type-h4-weight);
+  line-height: var(--ui-type-h4-line-height);
+  letter-spacing: var(--ui-type-h4-letter-spacing);
+}
+
+.progress-part p {
+  margin: var(--ui-space-2) 0 0;
+}
+
+.progress-side {
+  padding: var(--ui-space-5);
+  background: var(--ui-color-side);
+}
+
+.progress-bar {
+  inline-size: 100%;
+}
+
+@container kit-body (width < 720px) {
+  .progress-part {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .progress-example {
+    display: none;
+  }
+}

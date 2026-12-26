@@ -1,0 +1,60 @@
+import { bot16 } from '@odere-pro/ui-components-kit-icons';
+import AgentAura from '../../components/AgentAura/AgentAura.tsx';
+import AgentState from '../../components/AgentState/AgentState.tsx';
+import Button from '../../components/Button/Button.tsx';
+import Card from '../../components/Card/Card.tsx';
+import ProvenanceBadge from '../../components/ProvenanceBadge/ProvenanceBadge.tsx';
+import Icon from '../../Icon.tsx';
+import { proposal } from './stages.ts';
+
+type Props = { store: string };
+
+export default function Proposal({ store }: Props) {
+  return (
+    <>
+      <Card
+        title="Take box M from Malmö"
+        text={proposal}
+        data-stage="late"
+        data-proposal
+        actions={
+          <>
+            <AgentAura stateLabel="agent-2 asks Malmö for 12 boxes">
+              <Button label="Move 12 boxes" value="moved" seal>
+                <Icon svg={bot16} />
+              </Button>
+            </AgentAura>
+            <Button label="Not now" value="later" />
+          </>
+        }
+      >
+        <ProvenanceBadge label="Written by" agent="agent-2" data-origin />
+        <AgentState
+          state="working"
+          label="Working"
+          step="agent-2 asks Malmö for 12 boxes"
+          data-work
+          hidden
+        />
+      </Card>
+      <Card
+        title="12 boxes are on the way"
+        text={`They leave Malmö today. ${store} packs this order when they come.`}
+        data-stage="moved"
+        hidden
+        actions={<Button label="Undo the move" value="back" />}
+      >
+        <ProvenanceBadge label="Written by" agent="agent-2" />
+      </Card>
+      <Card
+        title="The proposal waits"
+        text="The agent asks again tomorrow. The order stays late until then."
+        data-stage="later"
+        hidden
+        actions={<Button label="Show the proposal" value="back" />}
+      >
+        <ProvenanceBadge label="Written by" agent="agent-2" />
+      </Card>
+    </>
+  );
+}

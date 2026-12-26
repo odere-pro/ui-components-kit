@@ -1,0 +1,15 @@
+.edit-in-a-dialog-card {
+  max-inline-size: var(--ui-width-measure);
+}
+
+.edit-in-a-dialog-facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-4);
+  margin: 0;
+}
+
+.edit-in-a-dialog-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

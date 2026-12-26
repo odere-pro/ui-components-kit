@@ -65,6 +65,13 @@ export const numberColumns = (csv: string): Record<string, 'number'> => {
   );
 };
 
+export const joinTexts = (nodes: readonly InlineNode[]): InlineNode[] =>
+  nodes.reduce<InlineNode[]>((joined, node) => {
+    const last = joined.at(-1);
+    if (node.type !== 'text' || last?.type !== 'text') return [...joined, node];
+    return [...joined.slice(0, -1), { type: 'text', text: last.text + node.text }];
+  }, []);
+
 const targetsOf = (nodes: readonly InlineNode[]): string[] =>
   nodes.flatMap((node) => {
     if ('children' in node) return targetsOf(node.children);
