@@ -1,8 +1,6 @@
-'use client';
-
 import '@odere-pro/ui-components-kit-css/theme.css';
 import '@odere-pro/ui-components-kit-css/components/frame.css';
-import { useId, useLayoutEffect, type ComponentProps, type ReactNode } from 'react';
+import { useId, type ComponentProps, type ReactNode } from 'react';
 import {
   frame,
   frameProblems,
@@ -12,13 +10,10 @@ import {
   sideColumns,
   type FrameProps as ContractProps,
 } from '@odere-pro/ui-components-kit-core';
-import { panelLeft16, panelRight16 } from '@odere-pro/ui-components-kit-icons';
 import { checked } from '../../checked.ts';
 import { hasContent } from '../../has-content.ts';
-import Icon from '../../Icon.tsx';
 import { PageTexts } from '../../markdown/PageTexts.tsx';
-import { useRoot, useShown } from '../../use-root.ts';
-import Button from '../Button/Button.tsx';
+import { LeftToggle, RightToggle } from './SideToggles.tsx';
 
 type Own = ContractProps & {
   children?: ReactNode;
@@ -28,28 +23,14 @@ type Own = ContractProps & {
 };
 export type FrameProps = Own & Omit<ComponentProps<'div'>, keyof Own>;
 
-type ControlProps = { side: sideColumns.Side; label: string; column: string };
+type HandleProps = { side: sideColumns.Side; label: string; column: string };
 
-function Toggle({ side, label, column }: ControlProps) {
-  return (
-    <div data-part={`${side}-toggle`} hidden>
-      <Button label={label} iconAlone aria-expanded="true" aria-controls={column}>
-        <Icon svg={side === 'left' ? panelLeft16 : panelRight16} />
-      </Button>
-    </div>
-  );
-}
-
-function Handle({ side, label, column }: ControlProps) {
+function Handle({ side, label, column }: HandleProps) {
   const { tabindex, ...attributes } = sideColumns.handleAttributes(side, label, column);
   return <div {...attributes} tabIndex={tabindex} />;
 }
 
-const bindControls = (element: HTMLElement) =>
-  sideColumns.bindFrame(element, sideColumns.browserEnv(window));
-
-export default function Frame({ ref: page, children, header, left, right, ...props }: FrameProps) {
-  const { root, ref } = useRoot(page);
+export default function Frame({ children, header, left, right, ...props }: FrameProps) {
   const uid = useId();
   const twoSides = hasContent(right);
   const { leftLabel, rightLabel, skipLabel, sideControls, ...attributes } = givenProps(
@@ -59,16 +40,12 @@ export default function Frame({ ref: page, children, header, left, right, ...pro
   const controls = sideControls === true;
   const leftId = partId('frame', 'left', uid);
   const rightId = partId('frame', 'right', uid);
-  useLayoutEffect(() => {
-    if (controls) sideColumns.restoreSides(sideColumns.browserEnv(window));
-  }, [controls]);
-  useShown(root, bindControls, JSON.stringify([controls, twoSides]));
   const own = { className: 'ui-frame', 'data-ui-side-controls': controls ? '' : undefined };
   return (
     <PageTexts>
-      <div {...rootAttributes(own, attributes)} ref={ref}>
+      <div {...rootAttributes(own, attributes)}>
         {skipLabel !== undefined && <a href="#main">{skipLabel}</a>}
-        {controls && <Toggle side="left" label={leftLabel} column={leftId} />}
+        {controls && <LeftToggle label={leftLabel} column={leftId} twoSides={twoSides} />}
         <aside
           id={controls ? leftId : undefined}
           aria-label={leftLabel}
@@ -91,7 +68,7 @@ export default function Frame({ ref: page, children, header, left, right, ...pro
         {controls && twoSides && rightLabel !== undefined && (
           <>
             <Handle side="right" label={rightLabel} column={rightId} />
-            <Toggle side="right" label={rightLabel} column={rightId} />
+            <RightToggle label={rightLabel} column={rightId} />
           </>
         )}
         {twoSides && (
