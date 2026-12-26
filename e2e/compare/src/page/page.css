@@ -1,0 +1,161 @@
+@import url('@odere-pro/ui-components-kit-css/theme.css');
+
+:root {
+  scrollbar-gutter: auto;
+}
+
+body {
+  display: grid;
+  grid-template-columns: var(--list-width) minmax(0, 1fr);
+  block-size: 100dvh;
+  overflow: hidden;
+}
+
+nav {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-block-size: 0;
+  background: var(--ui-color-side);
+}
+
+#find {
+  margin: var(--ui-space-3);
+}
+
+#stories {
+  overflow-y: auto;
+  padding: 0 var(--ui-space-3) var(--ui-space-3);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+
+h2 {
+  margin-block: var(--ui-space-4) var(--ui-space-2);
+  color: var(--ui-color-muted);
+  overflow-wrap: anywhere;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select {
+  min-block-size: var(--ui-height-control);
+  padding-inline: var(--ui-space-3);
+  border: 1px solid var(--ui-color-subtle);
+  border-radius: var(--ui-radius-control);
+  background: var(--ui-color-surface);
+  color: var(--ui-color-text);
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+li button {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ui-space-3);
+  inline-size: 100%;
+  min-block-size: 28px;
+  border-color: transparent;
+  background: transparent;
+  text-align: start;
+}
+
+button:hover {
+  background: var(--ui-color-fill-quiet-hover);
+}
+
+button[aria-pressed='true'],
+button[aria-current='true'] {
+  background: var(--ui-color-strong);
+  color: var(--ui-color-page);
+}
+
+:is(button, input, select, a):focus-visible {
+  outline: 2px solid var(--ui-color-focus);
+  outline-offset: 2px;
+}
+
+li button:focus-visible {
+  outline-offset: -2px;
+}
+
+main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-block-size: 0;
+}
+
+main > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-3);
+  padding: var(--gap);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-3);
+}
+
+#sides {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--gap);
+  min-block-size: 0;
+  padding: 0 var(--gap) var(--gap);
+}
+
+section {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--gap);
+  min-block-size: 0;
+}
+
+section > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-3);
+  min-block-size: var(--ui-height-control);
+}
+
+section a {
+  color: inherit;
+}
+
+.room {
+  overflow: hidden;
+  outline: 1px solid var(--ui-color-subtle);
+  background: var(--ui-color-side);
+}
+
+.room p {
+  margin: 0;
+  padding: var(--ui-space-4);
+}
+
+iframe {
+  display: block;
+  margin-inline: auto;
+  border: 0;
+  transform-origin: 0 0;
+}

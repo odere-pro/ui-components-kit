@@ -37,7 +37,7 @@ A target is called as `make <group> [command] [PARAMETER=value ...]`. Its real n
 | `mk/redlines.mk` | `redline.all` and one target for each red line |
 | `mk/skills.mk` | `skill.lint` (added to `test.gates` and `check-all`) and `skill.evals` (`EVAL_RUNS`, `EVAL_ARGS`) |
 | `mk/docs.mk` | `docs.standards` (added to `docs.all`), `docs.vocab` (added to `test.gates`), `docs.vocab-all` (added to `check-all`), `docs.vocab-keep` and `docs.readme` |
-| `mk/hooks.mk` | `dev.hooks`: points git at `.githooks`. `dev.storybook` (`LIBRARY`): starts the Storybook of each library, Astro on port 6006 and Svelte on port 6007 |
+| `mk/hooks.mk` | `dev.hooks`: points git at `.githooks`. `dev.storybook` (`LIBRARY`): starts the Storybook of each library, Astro on port 6006 and Svelte on port 6007. `dev.compare`: builds the static Storybooks and starts the page of `e2e/compare` on port 6010 |
 | `mk/workspace.mk` | `dev.install`, `test.affected` (`TASKS`, `LIBRARY`, `SHARD` for 1 part of the tests or the measures, part of `check`), `test.lint` (part of `check` and `check-all`), `check-all`, `test.speed`, `test.faults` (`FAULTS`, not in `check`), `test.measure` (not in `check`; `ci.yml` runs it), `test.visual`, `test.visual-update`, `test.visual-changed`, `test.visual-parity` (compares the images of the 2 libraries), `pkg.pack`, `pkg.size` (`SIZE_BUDGET_BYTES`) and `dev.ci-lint` |
 | `mk/design.mk` | `design.changed` (added to `test.gates`, `BASE`), `design.all` (added to `check-all`), `design.refs` and `design.refs-check` (added to `docs.all`). It sets `BASE` and `BASE_OPT`, which `docs.vocab` also uses |
 | `mk/core.mk` | `test.coverage` (added to `check-all`) |

@@ -1,0 +1,23 @@
+{
+  "name": "@odere-pro/ui-components-kit-compare",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A page that shows the same story of each library side by side. Never published.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server/start.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@odere-pro/ui-components-kit-css": "workspace:*",
+    "vite": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "playwright": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -2,7 +2,7 @@ GROUPS := dev test redline docs design spec token skill pkg
 RESERVED := help check check-all
 
 TITLE_dev := Set up the workspace
-CMDS_dev := install hooks ci-lint storybook
+CMDS_dev := install hooks ci-lint storybook compare
 DEFAULT_dev := install
 
 TITLE_test := Run the package checks
