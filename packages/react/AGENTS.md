@@ -47,6 +47,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/form-values*.test.ts`, `src/test/form-values-page.tsx` | Do the user action of each form control in Chromium, and compare the control with the state of the app |
 | `src/events.test.ts`, `src/test/events-page.tsx` | Do the user action of each event. The listener hears it 1 time, also after the prop changes. A component with `useEvents` and no case fails |
 | `src/changes*.test.ts`, `src/test/changes-page.tsx` | Change the props of a component that stays on the page |
+| `src/one-text.test.ts` | Draws each story of a component on the server. It fails when React puts `<!-- -->` between 2 texts |
 | `src/text-changes.test.ts`, `src/test/text-changes.tsx` | The same cases for the text, table and status components. They use the page of `changes-page.tsx` |
 | `own-parts.ts` | Lets an example import the package by its name in Storybook and in a test |
 | `build.ts` | Builds only the files that ship |
@@ -100,6 +101,7 @@ Run each command from this folder. Put `tmp/plan/heavy.sh` of the main checkout 
 12. React writes `data-small` as `data-small="true"`. Write `data-small=""`.
 13. React has no scoped style. If the Astro file has a `<style>`, use the same style in a `style` prop, and list it with a reason in `e2e/parity/src/react-exceptions.ts`.
 14. The ref of React 19 can be a function that returns its cleanup. `useRoot` handles this. Do not use `forwardRef`.
+15. Draw the text between 2 elements as 1 text node. Write ``{`${added} `}``, not `{added}{' '}`. React makes 2 text nodes of the second form, and Chromium can draw them with other pixels than the 1 text node of Astro. The server HTML shows the fault as `<!-- -->`. A `{' '}` between 2 elements is correct.
 
 ## The ids of a Markdown text
 

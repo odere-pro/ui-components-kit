@@ -72,10 +72,10 @@ export default function TaskCard({ ref: page, ...props }: TaskCardProps) {
             <span>
               <span aria-hidden="true">+</span>
               <span className="ui-visually-hidden">{`${texts.added} `}</span>
-              {added} <span aria-hidden="true">−</span>
+              {`${String(added)} `}
+              <span aria-hidden="true">−</span>
               <span className="ui-visually-hidden">{`${texts.removed} `}</span>
-              {removed}
-              {files !== undefined && ` ${files}`}
+              {files === undefined ? removed : `${String(removed)} ${files}`}
             </span>
           </dd>
         </div>
