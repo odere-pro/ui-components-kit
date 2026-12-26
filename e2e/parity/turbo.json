@@ -6,7 +6,8 @@
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/packages/css/styles/components/**",
         "$TURBO_ROOT$/packages/astro/src/**",
-        "$TURBO_ROOT$/packages/svelte/src/**"
+        "$TURBO_ROOT$/packages/svelte/src/**",
+        "$TURBO_ROOT$/packages/react/src/**"
       ]
     }
   }

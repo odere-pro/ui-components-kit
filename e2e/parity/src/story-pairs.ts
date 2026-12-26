@@ -9,6 +9,7 @@ type StoryFile = { default: Story & { id?: string; title?: string } } & Record<s
 
 export const astroSrc = `${packages}/astro/src`;
 export const svelteSrc = `${packages}/svelte/src`;
+export const reactSrc = `${packages}/react/src`;
 
 export const storyFiles = (src: string): string[] =>
   globSync(`${src}/{components,compositions,screens,guide}/**/*.stories.ts`)
