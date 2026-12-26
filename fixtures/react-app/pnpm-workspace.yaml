@@ -1,0 +1,11 @@
+overrides:
+  '@odere-pro/ui-components-kit-core': file:tarballs/core.tgz
+  '@odere-pro/ui-components-kit-css': file:tarballs/css.tgz
+  '@odere-pro/ui-components-kit-icons': file:tarballs/icons.tgz
+  '@odere-pro/ui-components-kit-markdown': file:tarballs/markdown.tgz
+  '@odere-pro/ui-components-kit-react': file:tarballs/react.tgz
+  '@odere-pro/ui-components-kit-tokens': file:tarballs/tokens.tgz
+
+hoist: false
+autoInstallPeers: false
+strictPeerDependencies: true

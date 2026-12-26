@@ -39,12 +39,22 @@ test('LIBRARY=react runs React alone, and none keeps the tests of React', () => 
   assert.deepEqual(commandsOf('LIBRARY=react'), [`${START}${only(['react'])}`]);
   const [none] = commandsOf('LIBRARY=none');
   assert.doesNotMatch(none, /kit-react/);
-  for (const command of ['fixture', 'fixture-changed', 'fixture-webkit'])
-    assert.throws(
-      () => makeCommands(ROOT, ['pkg', command, 'LIBRARY=react']),
-      /react has no fixture app/,
-      command,
-    );
+});
+
+test('each library has a fixture app, and runs it alone or with the others', () => {
+  const apps = { astro: 'astro', react: 'react', svelte: 'sveltekit' };
+  const forms = {
+    fixture: (app) => `node scripts/fixture-check.mjs --app ${app}`,
+    'fixture-changed': (app) => `node scripts/fixture-check.mjs --app ${app} --if-changed`,
+    'fixture-webkit': (app) =>
+      `FIXTURE_BROWSERS=webkit node scripts/fixture-check.mjs --app ${app}`,
+  };
+  for (const [command, form] of Object.entries(forms)) {
+    const run = (...parameters) => [...makeCommands(ROOT, ['pkg', command, ...parameters])];
+    assert.deepEqual(run(), Object.values(apps).map(form), command);
+    for (const [library, app] of Object.entries(apps))
+      assert.deepEqual(run(`LIBRARY=${library}`), [form(app)], command);
+  }
 });
 
 test('pages-parity builds the 2 Storybooks, then compares their pages', () => {

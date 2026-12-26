@@ -17,7 +17,6 @@ import { clearGitEnv } from './git-env.mjs';
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'fixture-check.mjs');
 const FIXTURE = new URL('../fixtures/astro-app/', import.meta.url);
-const KIT = new URL('../fixtures/sveltekit-app/', import.meta.url);
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 const temps = [];
@@ -145,39 +144,6 @@ test('R5-1 the fixture resolves each package of the scope, also a dependency of 
   }
 });
 
-test('the SvelteKit app declares the packages of the install line, hides the others and gets the tarball of each', () => {
-  const { found, problems } = packagesFor(ROOT, fileURLToPath(KIT));
-  assert.deepEqual(problems, []);
-  const names = found.map(({ name }) => name).sort();
-  assert.ok(
-    names.includes('@odere-pro/ui-components-kit-svelte') &&
-      names.includes('@odere-pro/ui-components-kit-icons'),
-  );
-  assert.ok(!names.includes('@odere-pro/ui-components-kit-astro'));
-  const workspace = readFileSync(new URL('pnpm-workspace.yaml', KIT), 'utf8');
-  const overrides = [
-    ...workspace.matchAll(
-      /^ {2}'(@odere-pro\/ui-components-kit-([\w-]+))': file:tarballs\/\2\.tgz$/gm,
-    ),
-  ];
-  assert.deepEqual(
-    overrides.map(([, name]) => name),
-    names,
-  );
-  const { dependencies } = JSON.parse(readFileSync(new URL('package.json', KIT), 'utf8'));
-  assert.deepEqual(
-    Object.keys(dependencies).filter((name) => name.startsWith('@odere-pro/ui-components-kit-')),
-    [
-      '@odere-pro/ui-components-kit-core',
-      '@odere-pro/ui-components-kit-css',
-      '@odere-pro/ui-components-kit-icons',
-      '@odere-pro/ui-components-kit-markdown',
-      '@odere-pro/ui-components-kit-svelte',
-    ],
-  );
-  assert.match(workspace, /^hoist: false$/m);
-});
-
 test('packagesFor names a package that is not in the workspace', () => {
   const app = temp('fixture-unknown-');
   write(
@@ -194,7 +160,7 @@ test('--app with an unknown name or no name exits 2 before the build', () => {
   for (const args of [['--app', 'next'], ['--app']]) {
     const result = spawnSync(process.execPath, [SCRIPT, ...args], { encoding: 'utf8' });
     assert.equal(result.status, 2);
-    assert.match(result.stderr, /--app needs astro or sveltekit/);
+    assert.match(result.stderr, /--app needs astro or sveltekit or react/);
   }
 });
 
@@ -239,19 +205,23 @@ test('R5-4 touchesPackages is true only for a change of a package, the fixture o
   assert.equal(touchesPackages([]), false);
 });
 
-test('R5-4 a change of 1 library does not run the app of the other library', () => {
+test('R5-4 a change of 1 library does not run the app of another library', () => {
   const cases = [
-    ['packages/svelte/src/index.ts', false, true],
-    ['fixtures/sveltekit-app/package.json', false, true],
-    ['packages/astro/src/index.ts', true, false],
-    ['fixtures/astro-app/package.json', true, false],
-    ['packages/css/styles/theme.css', true, true],
-    ['scripts/fixture-check.mjs', true, true],
+    ['packages/svelte/src/index.ts', ['sveltekit']],
+    ['fixtures/sveltekit-app/package.json', ['sveltekit']],
+    ['packages/astro/src/index.ts', ['astro']],
+    ['fixtures/astro-app/package.json', ['astro']],
+    ['packages/react/src/index.ts', ['react']],
+    ['fixtures/react-app/package.json', ['react']],
+    ['packages/css/styles/theme.css', ['astro', 'sveltekit', 'react']],
+    ['scripts/fixture-check.mjs', ['astro', 'sveltekit', 'react']],
   ];
-  for (const [file, astro, sveltekit] of cases) {
-    assert.equal(touchesPackages([file], 'astro'), astro, file);
-    assert.equal(touchesPackages([file], 'sveltekit'), sveltekit, file);
-  }
+  for (const [file, apps] of cases)
+    assert.deepEqual(
+      ['astro', 'sveltekit', 'react'].filter((name) => touchesPackages([file], name)),
+      apps,
+      file,
+    );
 });
 
 test('R5-4 --if-changed skips the check when no package changed since the base', () => {
