@@ -24,6 +24,7 @@ The libraries share no code, so nothing else sees a difference between them. [AD
 | `src/script-hooks.ts` | An example of Astro has a page script. The script finds an element by an `id` or a `data-` name, and Svelte needs none. This file reads these names from the 2 examples and takes them out of the outline of Astro. A name that no script reads stays |
 | `src/exceptions.ts` | Lists each text that must differ, such as a code sample: the story file, the 2 texts and the reason. A text that its story does not have fails the check |
 | `src/react-exceptions.ts` | The same for React, and the stories that wait for a component. The list of waiting stories must be empty when React is public |
+| `src/react-guide-exceptions.ts` | The texts of the guide pages that name the framework or show its code. `ownMarkup` lists the 3 example stories whose HTML differs, because a React app keeps the state in React. The check fails when a listed story becomes equal |
 | `src/pages/` | Compares the look and the accessibility tree of each React story with Astro in Chromium |
 | `src/images/` | Compares the baseline images of Astro and Svelte |
 
@@ -32,5 +33,5 @@ Run `pnpm --filter @odere-pro/ui-components-kit-parity run test`.
 ## Rules
 
 - Do not weaken the outline to make a story pass. Correct the library.
-- An exception replaces 1 text of 1 story file. It never drops an element or a story, and its reason says what differs in the framework.
+- An exception replaces 1 text of 1 story file. It never drops an element or a story, and its reason says what differs in the framework. The list `ownMarkup` holds the only stories with their own HTML. `src/pages/` still compares their look.
 - A library never imports this package.

@@ -21,6 +21,8 @@ The reader is a developer who needs a rule, a value and a live example. A pictur
 - The order of the pages is the order of the sections of `docs/design/`. Record [0023](../../../../docs/adr/0023-guide-in-storybook-order.md) gives the decision.
 - The story tests, axe, `make test measure` and `make test visual` cover each page, as they cover a component. A story that only tests a behaviour has the tags `!dev` and `visual-none`.
 - A page with an `iframe` sets the axe option `iframes: false`. Each screen in a frame is a story, and its own check covers it. Without the option, axe waits for a frame that loads again, and it compares the landmarks of 2 screens as if they were 1 page.
+- A page shows the file of `pages/<NN-name>/example/` as it is, so a reader can copy it. Write it as React: state in `useState`, and no `<template>`. In the browser, React puts the children of a `<template>` next to its content, and a script that clones the content finds nothing.
+- An example keeps its style in a `<style>` with `href` and `precedence`. React 19 moves it to the head and draws it 1 time.
 
 ## Files
 

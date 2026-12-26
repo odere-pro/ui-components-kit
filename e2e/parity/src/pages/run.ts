@@ -18,6 +18,9 @@ const compare = async (): Promise<number> => {
   );
   for (const { story, look, detail } of faults) console.error(`${story} (${look}): ${detail}`);
   console.log(`pages: ${pages} compared with Astro, ${faults.length} differences`);
+  console.log(
+    `pages: ${ownPages.length} guide pages left out, each shows code of its own framework`,
+  );
   if (pages === 0) console.error(`pages: no story has the name ${name}`);
   return pages > 0 && faults.length === 0 ? 0 : 1;
 };

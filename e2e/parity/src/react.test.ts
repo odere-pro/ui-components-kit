@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { astroHtml, isFactory } from './astro-side.ts';
 import { asReact, reactExceptions, waitingStories } from './react-exceptions.ts';
+import { ownMarkup } from './react-guide-exceptions.ts';
 import { reactHtml } from './react-side.ts';
 import { outline } from './same-html.ts';
 import { hooksOf, withoutHooks } from './script-hooks.ts';
@@ -60,15 +61,16 @@ for (const path of reactFiles.filter((file) => astroFiles.includes(file))) {
       expect(namesOf(react)).toEqual(namesOf(astro));
     });
 
-    it.each(namesOf(astro))('%s draws the same HTML', async (name) => {
+    it.each(namesOf(astro))('%s draws the same HTML, or is listed with its own', async (name) => {
       const first = drawnBy(astro, name);
       const second = drawnBy(react, name);
       if (!isFactory(first.component)) throw new Error(`${name} has no Astro component`);
       const html = outline(await astroHtml(first.component, first.args));
       expect(html).not.toBe('');
-      expect(outline(reactHtml(second.component, second.args))).toBe(
-        asReact(path, withoutHooks(hooks, html)),
-      );
+      const drawn = outline(reactHtml(second.component, second.args));
+      const same = asReact(path, withoutHooks(hooks, html));
+      if (ownMarkup.some(({ story }) => story === path)) expect(drawn).not.toBe(same);
+      else expect(drawn).toBe(same);
     });
   });
 }

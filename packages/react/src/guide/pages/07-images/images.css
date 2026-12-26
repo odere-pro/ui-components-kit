@@ -1,0 +1,41 @@
+.images-example {
+  display: grid;
+  gap: var(--ui-space-4);
+  inline-size: 100%;
+}
+
+.images-example > * {
+  min-inline-size: 0;
+}
+
+.images-example > p {
+  margin: 0;
+}
+
+.images-example code {
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-type-code-size);
+  overflow-wrap: anywhere;
+}
+
+.images-narrow {
+  inline-size: 60%;
+}
+
+.images-modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ui-space-9)), 1fr));
+  gap: var(--ui-space-4);
+  inline-size: 100%;
+}
+
+.images-modes > div {
+  padding: var(--ui-space-4);
+  border-radius: var(--ui-radius-large);
+  background: var(--ui-color-page);
+  color: var(--ui-color-text);
+}
+
+.images-modes[data-inverted] > [data-mode='dark'] img {
+  filter: invert(1);
+}

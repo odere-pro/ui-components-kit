@@ -1,0 +1,116 @@
+.rules-motions {
+  display: grid;
+  gap: var(--ui-space-6);
+}
+
+.rules-motion {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(2 * var(--ui-space-9))), 1fr));
+  gap: var(--ui-space-4) var(--ui-space-6);
+}
+
+.rules-motion > [data-motion-box] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  min-inline-size: 0;
+  min-block-size: var(--ui-space-9);
+  padding: var(--ui-space-5);
+  border: var(--ui-border-width) solid var(--ui-color-line);
+  border-radius: var(--ui-radius-large);
+  corner-shape: squircle;
+}
+
+.rules-motion > [data-motion-box] > :not(.ui-menu) {
+  max-inline-size: 100%;
+}
+
+.rules-motion-list,
+.rules-motion > [data-motion-box] .ui-progress-log {
+  inline-size: 100%;
+}
+
+.rules-motion-list {
+  display: grid;
+  gap: var(--ui-space-4);
+  justify-items: center;
+}
+
+.rules-motion .ui-toast {
+  position: static;
+  max-block-size: none;
+}
+
+.rules-motion h3 {
+  margin: 0;
+  font-size: var(--ui-type-h4-size);
+  font-weight: var(--ui-type-h4-weight);
+  line-height: var(--ui-type-h4-line-height);
+}
+
+.rules-motion p {
+  margin: var(--ui-space-2) 0 var(--ui-space-4);
+}
+
+.rules-motion dl {
+  display: grid;
+  gap: var(--ui-space-2);
+  margin: 0 0 var(--ui-space-4);
+}
+
+.rules-motion dl > div {
+  display: grid;
+  grid-template-columns: var(--ui-space-9) minmax(0, 1fr);
+}
+
+.rules-motion dt {
+  color: var(--ui-color-muted);
+}
+
+.rules-motion dd {
+  margin: 0;
+}
+
+.rules-log {
+  inline-size: 100%;
+  block-size: var(--ui-space-9);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+.rules-log > p {
+  margin: 0;
+}
+
+.rules-log:focus-visible {
+  outline: var(--ui-focus-width) solid var(--ui-color-focus);
+  outline-offset: var(--ui-focus-offset);
+}
+
+.rules-system {
+  display: none;
+}
+
+[data-still] *,
+[data-reduced] * {
+  animation: none !important;
+}
+
+[data-reduced] * {
+  scroll-behavior: auto;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rules-log {
+    scroll-behavior: auto;
+  }
+
+  .rules-system {
+    display: block;
+    margin: 0;
+  }
+}

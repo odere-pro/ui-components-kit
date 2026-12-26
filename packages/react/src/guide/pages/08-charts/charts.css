@@ -1,0 +1,103 @@
+.charts-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(2 * var(--ui-space-9))), 1fr));
+  gap: var(--ui-space-6) var(--ui-space-5);
+}
+
+.charts-choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-3);
+  min-inline-size: 0;
+  padding-block-start: var(--ui-space-4);
+  border-block-start: var(--ui-border-width) solid var(--ui-color-line);
+}
+
+.charts-choice > :is(h3, p) {
+  margin: 0;
+}
+
+.charts-choice > h3 {
+  font-size: var(--ui-type-h3-size);
+  font-weight: var(--ui-type-h3-weight);
+  line-height: var(--ui-type-h3-line-height);
+  letter-spacing: var(--ui-type-h3-letter-spacing);
+}
+
+.charts-choice strong {
+  font-weight: var(--ui-type-h4-weight);
+}
+
+.charts-live {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  margin-block: var(--ui-space-4);
+}
+
+.charts-live > *,
+.charts-fill > * {
+  min-inline-size: 0;
+}
+
+.charts-fill {
+  display: grid;
+  gap: var(--ui-space-4);
+  inline-size: 100%;
+}
+
+.charts-fill[data-all-marked] [data-part='bar'] {
+  fill: var(--ui-color-seal);
+}
+
+.charts-series {
+  display: grid;
+  gap: var(--ui-space-4);
+  inline-size: 100%;
+}
+
+.charts-series > svg {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1.618;
+  border-block-end: var(--ui-border-width) solid var(--ui-color-subtle);
+  overflow: visible;
+}
+
+.charts-series path {
+  fill: none;
+  stroke: var(--ui-color-text);
+  stroke-width: var(--ui-border-width);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.charts-series [data-series='s1'] {
+  stroke: var(--ui-color-series-1);
+}
+
+.charts-series [data-series='s2'] {
+  stroke: var(--ui-color-series-2);
+}
+
+.charts-series [data-series='s3'] {
+  stroke: var(--ui-color-series-3);
+}
+
+.charts-series [data-series='s4'] {
+  stroke: var(--ui-color-series-4);
+}
+
+.charts-series [data-series='s5'] {
+  stroke: var(--ui-color-series-5);
+}
+
+.charts-series [data-series='s6'] {
+  stroke: var(--ui-color-series-6);
+}
+
+.charts-small {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(1.4 * var(--ui-space-9))), 1fr));
+  gap: var(--ui-space-6) var(--ui-space-5);
+}
