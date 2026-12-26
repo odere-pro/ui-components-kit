@@ -31,9 +31,15 @@ const copied = await copyCode(
 const htmlOf = (component: Component, props: object): string =>
   shownHtml(render(component, { props }).body);
 
+const loaded = copied.map((story) => ({
+  ...story,
+  copy: import(/* @vite-ignore */ story.file) as Promise<{ default: Component }>,
+}));
+await Promise.allSettled(loaded.map(({ copy }) => copy));
+
 describe('the code to copy draws the same page as its story', () => {
-  it.each(copied)('$id', async ({ component, args, file }) => {
-    const { default: Copy } = (await import(/* @vite-ignore */ file)) as { default: Component };
+  it.each(loaded)('$id', async ({ component, args, copy }) => {
+    const { default: Copy } = await copy;
     expect(htmlOf(Copy, {})).toBe(htmlOf(StoryHost as Component, { component, args }));
   });
 });

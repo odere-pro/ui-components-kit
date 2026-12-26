@@ -34,6 +34,7 @@ A user opens a story, changes a property and copies the code. The code must work
 
 - A test run stores each module. The plugin turns the store off for the modules that it makes from other files. Without that, a renamed file stays in the code.
 - This folder writes Astro and Svelte as text. It imports neither.
+- `copied-code.test.ts` loads all the copied files before its first case, and the Astro test also draws 1 page. The first import and the first drawing load many modules, and on a busy computer they can pass the time limit of 1 case.
 
 ## Checks
 

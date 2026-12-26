@@ -34,10 +34,22 @@ const copied = await copyCode(
 const htmlOf = async (component: Part, args: Record<string, unknown>): Promise<string> =>
   shownHtml((await storyHtml(container, component, args)).replace(EXTRA, ''));
 
+const loaded = copied.map((story) => ({
+  ...story,
+  copy: import(/* @vite-ignore */ story.file) as Promise<{ default: Part }>,
+}));
+await Promise.allSettled(loaded.map(({ copy }) => copy));
+
+const pagesOf = async ({ component, args, copy }: (typeof loaded)[number]) => ({
+  copied: await htmlOf((await copy).default, {}),
+  shown: await htmlOf(component as Part, args),
+});
+await Promise.allSettled(loaded.slice(0, 1).map(pagesOf));
+
 describe('the code to copy draws the same page as its story', () => {
-  it.each(copied)('$id', async ({ component, args, file }) => {
-    const { default: Copy } = (await import(/* @vite-ignore */ file)) as { default: Part };
-    expect(await htmlOf(Copy, {})).toBe(await htmlOf(component as Part, args));
+  it.each(loaded)('$id', async (story) => {
+    const pages = await pagesOf(story);
+    expect(pages.copied).toBe(pages.shown);
   });
 });
 
