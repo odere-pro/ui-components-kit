@@ -1,3 +1,5 @@
+'use client';
+
 import type { ChangeEvent } from 'react';
 import MultiSelect from '@odere-pro/ui-components-kit-react/MultiSelect';
 

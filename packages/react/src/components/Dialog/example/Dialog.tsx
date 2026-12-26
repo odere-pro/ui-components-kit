@@ -1,3 +1,5 @@
+'use client';
+
 import Button from '@odere-pro/ui-components-kit-react/Button';
 import Dialog from '@odere-pro/ui-components-kit-react/Dialog';
 

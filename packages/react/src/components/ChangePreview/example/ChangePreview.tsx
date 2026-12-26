@@ -1,3 +1,5 @@
+'use client';
+
 import ChangePreview from '@odere-pro/ui-components-kit-react/ChangePreview';
 
 export default function ChangePreviewExample() {

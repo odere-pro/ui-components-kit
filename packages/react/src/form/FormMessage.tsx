@@ -1,3 +1,5 @@
+'use client';
+
 import { useLayoutEffect, useRef } from 'react';
 import { formMessages } from '@odere-pro/ui-components-kit-core';
 import { errorCircle16 } from '@odere-pro/ui-components-kit-icons';

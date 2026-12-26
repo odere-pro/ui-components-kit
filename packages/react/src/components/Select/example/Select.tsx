@@ -1,3 +1,5 @@
+'use client';
+
 import type { SubmitEvent } from 'react';
 import Button from '@odere-pro/ui-components-kit-react/Button';
 import Select from '@odere-pro/ui-components-kit-react/Select';
