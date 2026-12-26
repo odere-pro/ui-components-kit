@@ -78,6 +78,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | `.prettierrc.json`, `.prettierignore` | The Prettier settings, and the files that Prettier does not check. `packages/astro/AGENTS.md` tells why `astroCompressHTML` is `none` |
 | `.size-limit.js` | The size budget of each package |
 | `fixtures/astro-app/`, `fixtures/sveltekit-app/` | The apps that install the packed tarballs. The `AGENTS.md` of each tells how the check works |
+| `e2e/compare/` | The private package with the page that shows the same story of each library side by side. `make dev compare` starts it |
 | `e2e/parity/` | The private package that compares what the Astro and the Svelte library draw. No library imports it |
 | `.changeset/` | The Changesets config and the pending changesets |
 | `.github/workflows/` | `ci.yml` (each command of `make check`, `make test measure`, the package checks and the visual regression on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all`, `make test visual`), `release.yml` (the release, which a version tag of the owner starts. A start by hand is a dry run) |

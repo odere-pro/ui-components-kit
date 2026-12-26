@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Compare the libraries</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/page/page.css" />
+  </head>
+  <body>
+    <nav aria-label="Stories">
+      <input id="find" type="search" placeholder="Find a story" aria-label="Find a story" />
+      <div id="stories"></div>
+    </nav>
+    <main>
+      <header>
+        <h1 id="story" aria-live="polite">Loading</h1>
+        <div class="tools">
+          <button id="back" type="button">Back</button>
+          <button id="next" type="button">Next</button>
+          <label
+            >Mode
+            <select id="mode"></select
+          ></label>
+          <label
+            >Theme
+            <select id="theme"></select
+          ></label>
+          <label
+            >Width
+            <select id="width"></select
+          ></label>
+          <span class="tools" role="group" aria-label="Your mark">
+            <button id="good" type="button" aria-pressed="false">Good</button>
+            <button id="fault" type="button" aria-pressed="false">Wrong</button>
+            <input id="note" placeholder="What is wrong?" aria-label="What is wrong?" />
+          </span>
+        </div>
+      </header>
+      <div id="sides"></div>
+    </main>
+    <script type="module" src="/src/page/main.ts"></script>
+  </body>
+</html>
