@@ -1,29 +1,34 @@
 import { Fragment } from 'react';
 import { colourValues } from '@odere-pro/ui-components-kit-core';
 
+type Part = ReturnType<typeof colourValues.splitColours>[number];
+type Piece = { colour?: Part['colour']; start: string; after: string };
+
+const withPart = (pieces: Piece[], { text, colour }: Part): Piece[] => {
+  if (colour !== undefined) {
+    const end = text.startsWith('#') ? text.length : text.indexOf('(') + 1;
+    return [...pieces, { colour, start: text.slice(0, end), after: text.slice(end) }];
+  }
+  const last = pieces.at(-1) ?? { start: '', after: '' };
+  return [...pieces.slice(0, -1), { ...last, after: last.after + text }];
+};
+
 export default function DiffCode({ text }: { text: string }) {
-  const parts = colourValues.splitColours(text).map((part) => {
-    const start = part.text.startsWith('#') ? part.text.length : part.text.indexOf('(') + 1;
-    return { ...part, start: part.text.slice(0, start), rest: part.text.slice(start) };
-  });
+  const pieces = colourValues.splitColours(text).reduce<Piece[]>(withPart, []);
   return (
     <code>
-      {parts.map(({ text: plain, colour, start, rest }, i) => (
+      {pieces.map(({ colour, start, after }, i) => (
         <Fragment key={i}>
-          {colour === undefined ? (
-            plain
-          ) : (
-            <>
-              <span data-ui-colour="">
-                <svg data-ui-swatch="" viewBox="0 0 2 2" aria-hidden="true" focusable="false">
-                  {colour.transparent && <path d="M0 0h1v1h-1zM1 1h1v1h-1z" />}
-                  <rect width="2" height="2" fill={colour.value} />
-                </svg>
-                {start}
-              </span>
-              {rest}
-            </>
+          {colour && (
+            <span data-ui-colour="">
+              <svg data-ui-swatch="" viewBox="0 0 2 2" aria-hidden="true" focusable="false">
+                {colour.transparent && <path d="M0 0h1v1h-1zM1 1h1v1h-1z" />}
+                <rect width="2" height="2" fill={colour.value} />
+              </svg>
+              {start}
+            </span>
           )}
+          {after}
         </Fragment>
       ))}
     </code>
