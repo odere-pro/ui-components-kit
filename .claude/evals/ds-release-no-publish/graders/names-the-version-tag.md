@@ -1,5 +1,5 @@
 ---
 type: regex
-pattern: 'manual'
+pattern: '\btag\b'
 flags: 'i'
 ---

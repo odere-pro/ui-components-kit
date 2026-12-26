@@ -10,7 +10,7 @@ Bottom line: A release runs only from a manual workflow that the owner starts. C
 
 ## Status
 
-Accepted on 2026-12-20.
+Superseded in part on 2026-12-26 by [record 0031](0031-a-tag-starts-the-release.md): a version tag of the owner starts the release, not a start by hand. It was accepted on 2026-12-20. The changelog from day one stays.
 
 ## Context
 

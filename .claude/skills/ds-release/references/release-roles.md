@@ -13,5 +13,7 @@ Bottom line: an agent prepares and checks. The owner releases. Red line RL-4 in 
 | Add a changeset | Yes | Yes |
 | Read the next versions | Yes | Yes |
 | Run `make pkg pack`, `make pkg size` and `make redline release` | Yes | Yes |
-| Bump the versions and write the changelogs | No | The manual release workflow |
-| Publish a package or push a tag | No | The manual release workflow, started by the owner |
+| Bump the versions and write the changelogs, in a pull request | Yes, when the owner asks for the release | Yes |
+| Set the version tag that starts the release | No | Yes |
+| Approve the environment `npm` | No | Yes |
+| Publish a package or push the tag of a package | No | The release workflow, started by the tag of the owner |

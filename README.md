@@ -32,7 +32,7 @@ The repo `odere-pro/ui-components-marketplace` holds the Claude Code plugins tha
 
 The repo is a pnpm workspace with Turborepo, strict TypeScript and lint tools. The Astro and the Svelte library each have a Storybook 11 workbench with each component.
 
-The owner starts each release from a manual workflow. [The release guide](docs/guides/release.md) tells how a package gets to npm.
+The owner starts each release with a version tag. [The release guide](docs/guides/release.md) tells how a package gets to npm.
 
 ## Install
 

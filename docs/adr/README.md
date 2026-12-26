@@ -16,7 +16,7 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0002](0002-storybook-per-library.md) | Use one Storybook 11 for each library | Accepted |
 | [0003](0003-import-everything-astro-first.md) | Import everything from the import source, Astro first | Accepted |
 | [0004](0004-code-first-tokens.md) | Keep tokens in code first, and compatible with Figma | Accepted |
-| [0005](0005-manual-release.md) | Release by hand first, with a changelog from day one | Accepted |
+| [0005](0005-manual-release.md) | Release by hand first, with a changelog from day one | Superseded in part by 0031 |
 | [0006](0006-self-hosted-visual-regression.md) | Run visual regression in CI, with no hosted service | Accepted |
 | [0007](0007-own-skills-and-agents.md) | Ship the skills and agents of the project in the repo | Accepted |
 | [0008](0008-affected-only-checks.md) | Run only the checks that a change touches | Accepted |
@@ -42,6 +42,7 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0028](0028-separate-libraries-equal-output.md) | Keep the libraries separate and compare what they draw | Accepted |
 | [0029](0029-package-names-and-one-version.md) | Name each package after the kit and give all of them 1 version | Accepted |
 | [0030](0030-component-folder-and-code-to-copy.md) | Keep all files of a component in its folder, and show code to copy in each story | Accepted |
+| [0031](0031-a-tag-starts-the-release.md) | Start a release with a version tag | Accepted |
 
 ## Rules for a record
 
