@@ -10,7 +10,7 @@ Developers and agents use the packages to build sites and apps with a consistent
 
 ## Packages
 
-Each package has the name `@odere-pro/ui-components-kit-<part>`, and all of them share 1 version. The folder `packages/` holds these 7 packages, and the React library `react`. React is a private library: it is not published until it has each component. For an app, install the library of your framework and the styles: `astro` and `css`, or `svelte` and `css`. npm brings the others.
+Each package has the name `@odere-pro/ui-components-kit-<part>`, and all of them share 1 version. The folder `packages/` holds these 7 packages, and the React library `react`. React is a private library: it has each component, but no release yet. For an app, install the library of your framework and the styles: `astro` and `css`, or `svelte` and `css`. npm brings the others.
 
 | Package | What it holds |
 |---|---|

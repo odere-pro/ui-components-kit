@@ -1,3 +1,5 @@
+import { auraControls } from '../../../packages/react/src/components/AgentAura/stories/aura-controls.ts';
+
 export type ReactException = {
   readonly story: string;
   readonly astro: string;
@@ -10,7 +12,59 @@ export type WaitingStory = { readonly story: string; readonly reason: string };
 const noScopedStyle =
   'Astro writes the style of this file in a scoped <style>. React has none, so the element holds the same style.';
 
+const auraGrid =
+  'display:grid;gap:var(--ui-space-5);padding:var(--ui-space-3);max-inline-size:360px';
+const auraPage =
+  'display:grid;gap:var(--ui-space-6);padding:var(--ui-space-6);max-inline-size:400px';
+
+const auraControlPage =
+  'display:grid;gap:var(--ui-space-6);max-inline-size:400px;padding:var(--ui-space-5)';
+
+const auraStories: readonly ReactException[] = [
+  ...[
+    ['page', auraPage],
+    ['surface', `${auraPage};background:var(--ui-color-surface)`],
+    ['side', `${auraPage};background:var(--ui-color-side)`],
+  ].map(([ground = '', style = '']) => ({
+    story: 'components/AgentAura/stories/AgentAuraControls.stories.ts',
+    astro: `<div class="aura-controls" data-ground="${ground}">`,
+    react: `<div class="aura-controls" data-ground="${ground}" style="${style}">`,
+    reason: noScopedStyle,
+  })),
+  {
+    story: 'components/AgentAura/stories/AgentAuraControls.stories.ts',
+    astro: '<div class="aura-row">',
+    react:
+      '<div class="aura-row" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-5)">',
+    reason: noScopedStyle,
+  },
+  ...[
+    'class="aura-focus"',
+    'data-case="no agent works"',
+    'data-case="an agent works"',
+    'data-case="an agent works, with the focus"',
+  ].map((name) => ({
+    story: 'components/AgentAura/stories/AgentAuraFocus.stories.ts',
+    astro: `<div ${name}>`,
+    react: `<div ${name} style="${auraGrid}">`,
+    reason: noScopedStyle,
+  })),
+  ...Object.entries(auraControls).map(([control, { state }]) => ({
+    story: 'components/AgentAura/stories/AgentAuraOnControls.stories.ts',
+    astro: `data-aura-control="${control}" data-state="${state}">`,
+    react: `data-aura-control="${control}" data-state="${state}" style="${auraControlPage}">`,
+    reason: noScopedStyle,
+  })),
+  {
+    story: 'components/AgentAura/stories/AgentAuraOnControls.stories.ts',
+    astro: '<p data-words="">',
+    react: '<p data-words="" style="margin:0;color:var(--ui-color-muted)">',
+    reason: noScopedStyle,
+  },
+];
+
 export const reactExceptions: readonly ReactException[] = [
+  ...auraStories,
   {
     story: 'components/ChatBubble/example/ChatBubbleExample.stories.ts',
     astro: '<ol role="list">',

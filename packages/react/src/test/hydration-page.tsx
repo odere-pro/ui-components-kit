@@ -30,6 +30,7 @@ export const hydrate = async (id: string, html: string): Promise<string[]> => {
   const place = document.createElement('div');
   document.body.replaceChildren(place);
   place.innerHTML = html;
+  document.head.replaceChildren(...place.querySelectorAll(':scope > link[rel="preload"]'));
   const before = [...place.childNodes];
   const faults: string[] = [];
   const root = hydrateRoot(place, story.page, {

@@ -6,7 +6,7 @@ The React components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 
 <!-- components:start -->
 
-The package has 64 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
+The package has 66 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -74,6 +74,7 @@ The package has 64 components. [See each one in the Storybook](https://odere-pro
 | [Kicker](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-kicker--default) | A very short label above a heading that tells where the part sits, such as its number or its group. |
 | [Lead](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-lead--default) | One larger sentence under a heading that tells the reader the point of the page or the part. |
 | [List](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-list--default) | The items of a text: with bullets, with numbers, or with the box of a task. |
+| [Markdown](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-markdown--default) | The full text of a Markdown file, drawn with the parts of the library: tables, code, callouts, tasks and footnotes. |
 | [PageTitle](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-pagetitle--default) | The large title of an app screen, with 1 opening sentence, on a soft ink background. |
 | [Quote](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-quote--default) | The words of another text or another person, with a line at their start. |
 | [VisuallyHidden](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-visuallyhidden--default) | Words that only a screen reader reads, for a meaning that the page shows in another way. |
@@ -103,6 +104,7 @@ The package has 64 components. [See each one in the Storybook](https://odere-pro
 
 | Component | What it is for |
 |---|---|
+| [AgentAura](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-agentaura-control--button) | A line and a soft light around a control while an agent works on it. |
 | [AgentLabel](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-agentlabel--default) | The name of an agent with the bot icon and the word Agent, to show which agent does the work. |
 | [AgentLine](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-agentline--default) | A quiet line at the top of a card of an agent: the word Agent, the state in words and the run time. |
 | [AgentState](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-agentstate--default) | The state of an agent in words with a colour mark: working, waiting for input, error or done. |

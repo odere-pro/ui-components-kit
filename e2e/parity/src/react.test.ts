@@ -17,6 +17,7 @@ const astroFiles = storyFiles(astroSrc);
 const reactFiles = storyFiles(reactSrc);
 const waiting = waitingStories.map(({ story }) => story);
 const isBuilt = (path: string): boolean => {
+  if (path.startsWith('compositions/')) return existsSync(`${reactSrc}/${path}`);
   const part = partOf(path);
   return existsSync(`${reactSrc}/components/${part}/${part}.tsx`);
 };
