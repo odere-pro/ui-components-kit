@@ -5,13 +5,14 @@ import { differenceOf } from '../images/difference.ts';
 import { readPng, writePng } from '../images/png.ts';
 import { looksOf, type Look } from './looks.ts';
 import { serve } from './site.ts';
-import { openTab, showStory, type Shown } from './story-page.ts';
+import { showStory, type Shown } from './story-page.ts';
 
 export type Fault = { story: string; look: string; detail: string };
 export type Result = { pages: number; faults: Fault[] };
 export type Folders = { astro: string; other: string; out: string };
 
 const TABS = 4;
+export const WHOLE_TILES = '--disable-partial-raster';
 
 const treeFault = (first: string, second: string): string[] => {
   if (first === second) return [];
@@ -50,14 +51,14 @@ export const comparePages = async (
 ): Promise<Result> => {
   rmSync(out, { recursive: true, force: true });
   const [first, second] = [await serve(astro), await serve(other)];
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: [WHOLE_TILES] });
   const queue: { story: string; look: Look }[] = second.stories
     .filter(isWanted)
     .flatMap((story) => looksOf(story).map((look) => ({ story, look })));
   const pages = queue.length;
   const faults: Fault[] = [];
   const work = async () => {
-    const tabs = await Promise.all([openTab(browser), openTab(browser)]);
+    const tabs = await Promise.all([browser.newPage(), browser.newPage()]);
     for (let next = queue.shift(); next !== undefined; next = queue.shift()) {
       const { story, look } = next;
       if (!first.stories.includes(story)) {

@@ -1,6 +1,5 @@
-import type { Browser, Page } from 'playwright';
+import type { Page } from 'playwright';
 import type { Look } from './looks.ts';
-import { animationNames, holdMotion } from './still.ts';
 
 export type Shown = { tree: string; image: Buffer; status: string };
 
@@ -23,12 +22,6 @@ const finishedStatus = (id: string): string | false => {
   const preview = Reflect.get(window, '__STORYBOOK_PREVIEW__') as Preview | undefined;
   const last = preview?.channel?.last('storyFinished')?.[0];
   return last?.storyId === id && last.status;
-};
-
-export const openTab = async (browser: Browser): Promise<Page> => {
-  const page = await browser.newPage();
-  await page.addInitScript(holdMotion, animationNames());
-  return page;
 };
 
 const frames = async (): Promise<void> => {
