@@ -70,7 +70,15 @@ jobs:
             part: 1
             browser: chromium
           - task: pack-check
-            library: all
+            library: astro
+            part: 2
+            browser: webkit
+          - task: pack-check
+            library: svelte
+            part: 2
+            browser: webkit
+          - task: pack-check
+            library: react
             part: 2
             browser: webkit
           - task: measure
@@ -135,6 +143,7 @@ jobs:
       - if: matrix.task == 'pack-check'
         run: make pkg fixture-changed
         env:
+          LIBRARY: ${{ matrix.library != 'all' && matrix.library || '' }}
           FIXTURE_BROWSERS: ${{ matrix.browser }}
       - if: matrix.task == 'pack-check' && matrix.part == 1
         run: make pkg size

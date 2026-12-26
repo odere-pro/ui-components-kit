@@ -66,6 +66,18 @@ test('a library that CI splits has no coverage limit, because 1 part never reach
     );
 });
 
+test('CI tests the app of each library in WebKit, each in its own job', () => {
+  const workflow = read('.github/workflows/ci.yml');
+  const jobs = workflow.matchAll(
+    /- task: pack-check\n +library: (\w+)\n +part: \d+\n +browser: webkit\n/g,
+  );
+  assert.deepEqual([...jobs].map(([, library]) => library).sort(), [...LIBRARIES].sort());
+  assert.match(
+    workflow,
+    /run: make pkg fixture-changed\n +env:\n +LIBRARY: \$\{\{ matrix\.library != 'all' && matrix\.library \|\| '' \}\}\n/,
+  );
+});
+
 test('CI runs each part of the tests and of the measures of each library', () => {
   const workflow = read('.github/workflows/ci.yml');
   for (const task of ['test', 'measure']) {
