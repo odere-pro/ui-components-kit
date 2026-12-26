@@ -58,6 +58,18 @@ test('T-2 the notes name the packages that have only the new version', () => {
   assert.doesNotMatch(notes, /tokens@|Old\./);
 });
 
+test('T-2 the notes leave out a private package, also with another version', () => {
+  const root = repo({ core: '### Patch Changes\n\n- abcdef1: A fix.' });
+  mkdirSync(join(root, 'packages/react'));
+  writeFileSync(
+    join(root, 'packages/react/package.json'),
+    JSON.stringify({ name: `${NAME}react`, version: '0.0.0', private: true }),
+  );
+  const notes = kitNotes(root, 'v0.2.0');
+  assert.match(notes, /^All 1 packages /);
+  assert.doesNotMatch(notes, /react/);
+});
+
 test('T-2 the notes stop for a tag that is not the version of each package', () => {
   const root = repo({ core: '### Patch Changes\n\n- abcdef1: A fix.' });
   for (const tag of ['v0.1.0', `${NAME}core@0.2.0`, undefined])

@@ -69,8 +69,10 @@ export function packages(root) {
         path: `packages/${name}`,
         name: manifest.name,
         version: manifest.version,
+        private: manifest.private === true,
       };
-    });
+    })
+    .filter((pkg) => !pkg.private);
 }
 
 function changelogOf(pkg) {
