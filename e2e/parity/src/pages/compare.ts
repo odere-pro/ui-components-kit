@@ -5,11 +5,11 @@ import { differenceOf } from '../images/difference.ts';
 import { readPng, writePng } from '../images/png.ts';
 import { looksOf, type Look } from './looks.ts';
 import { serve } from './site.ts';
-import { showStory, type Shown } from './story-page.ts';
+import { showStory, type Rename, type Shown } from './story-page.ts';
 
 export type Fault = { story: string; look: string; detail: string };
 export type Result = { pages: number; faults: Fault[] };
-export type Folders = { astro: string; other: string; out: string };
+export type Folders = { astro: string; other: string; out: string; words?: Rename };
 
 const TABS = 4;
 export const WHOLE_TILES = '--disable-partial-raster';
@@ -46,7 +46,7 @@ export const faultsOf = (first: Shown, second: Shown, path: string): string[] =>
 ];
 
 export const comparePages = async (
-  { astro, other, out }: Folders,
+  { astro, other, out, words }: Folders,
   isWanted: (story: string) => boolean = () => true,
 ): Promise<Result> => {
   rmSync(out, { recursive: true, force: true });
@@ -66,7 +66,7 @@ export const comparePages = async (
         continue;
       }
       const shown = await Promise.all([
-        showStory(tabs[0], first.origin, story, look),
+        showStory(tabs[0], first.origin, story, look, words),
         showStory(tabs[1], second.origin, story, look),
       ]);
       const path = join(out, look.name, story);

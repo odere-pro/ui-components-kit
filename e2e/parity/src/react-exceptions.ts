@@ -12,6 +12,30 @@ const noScopedStyle =
 
 export const reactExceptions: readonly ReactException[] = [
   {
+    story: 'components/ChatBubble/example/ChatBubbleExample.stories.ts',
+    astro: '<ol role="list">',
+    react: '<ol role="list" style="padding:0;list-style:none">',
+    reason: noScopedStyle,
+  },
+  {
+    story: 'components/ChatBubble/example/ChatBubbleExample.stories.ts',
+    astro: '<p>\n        "The order list',
+    react: '<p style="color:var(--ui-color-muted)">\n        "The order list',
+    reason: noScopedStyle,
+  },
+  {
+    story: 'components/CopyButton/example/CopyButtonExample.stories.ts',
+    astro: 'pnpm add @odere-pro/ui-components-kit-astro',
+    react: 'pnpm add @odere-pro/ui-components-kit-react',
+    reason: 'The command names the package of the library.',
+  },
+  {
+    story: 'components/Divider/example/DividerExample.stories.ts',
+    astro: '<div class="topics">',
+    react: '<div style="display:grid;gap:var(--ui-space-7)">',
+    reason: noScopedStyle,
+  },
+  {
     story: 'components/Kicker/example/KickerExample.stories.ts',
     astro: '<header>',
     react: '<header style="display:grid;gap:var(--ui-space-3)">',
@@ -46,12 +70,7 @@ export const reactExceptions: readonly ReactException[] = [
   },
 ];
 
-export const waitingStories: readonly WaitingStory[] = [
-  {
-    story: 'components/Field/stories/FieldMessages.stories.ts',
-    reason: 'It shows the messages of all 8 form controls, and React has only the Field of them.',
-  },
-];
+export const waitingStories: readonly WaitingStory[] = [];
 
 export const asReact = (
   story: string,

@@ -26,6 +26,7 @@ All files of the Field are in this folder: the code, the example, the stories an
 | `example/FieldExample.stories.ts` | Shows the example in Storybook |
 | `stories/Field.stories.ts` | The states in Storybook, each with its check |
 | `stories/FieldDate.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FieldMessages.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FieldNumber.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FieldSearch.stories.ts` | More cases in Storybook, each with its check |
 

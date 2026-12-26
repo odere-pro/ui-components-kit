@@ -22,19 +22,24 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/test/` | The files that only stories and tests use. The package does not ship them |
 | `src/checked.ts` | Throws `<Name>: <problems>` when the props have a problem |
 | `src/has-content.ts` | `hasContent` tells if a slot has content |
-| `src/use-root.ts` | `useRoot` keeps the root element and gives it to the `ref` of the app. `useShown` binds a behaviour of `core` while the root is on the page |
+| `src/use-root.ts` | `useRoot` keeps the root element and gives it to the `ref` of the app. `useShown` binds a behaviour of `core` while the root is on the page. When it binds again, it gives the focus back to the element that had it, if nothing else has the focus |
 | `src/events.ts` | `EventProps<'Dialog'>` gives the types of `onConfirm` and `onDismiss`. `takeEvents` takes these props out, and `useEvents` listens on the root |
 | `src/form/use-form-value.ts`, `src/form/controls.ts`, `src/form/values.ts` | The value of a form control. See [The form controls](#the-form-controls) |
 | `src/form/FormMessage.tsx` | The message of a form control. A script of `core` can write in it, so it keeps 1 text node |
 | `src/focus.ts` | Tells if a part holds the focus, and writes the status text |
+| `src/app-choices.test.ts` | Give the decision or the current file of the app to ChangePreview, InlineDiff and ReviewPanel, and look at the focus and the status |
+| `src/new-change.tsx` | `BeforeChange` looks at the page before React changes it. `useRound` starts a part again when the app gives a new change after the decision of the user |
+| `src/new-change.test.ts` | Give a new change to a part that the user decided on. An equal change keeps the decision |
+| `src/diff/DiffCode.tsx` | Draws the code of 1 diff line, with a swatch before each colour. The text after a colour stays 1 text node, because Chromium draws 2 nodes with other pixels |
 | `src/page-scrollspy.ts` | Counts the parts that use the 1 scrollspy of the page, and stops it when the last one leaves |
 | `src/while-shown.ts` | Binds a behaviour. In Storybook, `test-binds.ts` puts `src/test/while-shown.ts` in its place, so that a story can stop the scripts |
 | `src/test/StoryHost.tsx`, `src/test/slots.tsx` | Draw a story: they turn the `slots` of the args into props |
 | `src/test/react-warnings.ts`, `.storybook/warnings.ts` | A warning of React fails the render test or the story |
 | `src/hydration.test.ts` | Draws each story on the server, then hydrates it in Chromium in StrictMode. A warning, or a page that React draws again, fails |
-| `src/form-values.test.ts`, `src/test/form-values-page.tsx` | Do the user action of each form control in Chromium, and compare the control with the state of the app |
+| `src/form-values*.test.ts`, `src/test/form-values-page.tsx` | Do the user action of each form control in Chromium, and compare the control with the state of the app |
 | `src/events.test.ts`, `src/test/events-page.tsx` | Do the user action of each event. The listener hears it 1 time, also after the prop changes. A component with `useEvents` and no case fails |
-| `src/changes.test.ts`, `src/test/changes-page.tsx` | Change the props of a component that stays on the page |
+| `src/changes*.test.ts`, `src/test/changes-page.tsx` | Change the props of a component that stays on the page |
+| `src/text-changes.test.ts`, `src/test/text-changes.tsx` | The same cases for the text, table and status components. They use the page of `changes-page.tsx` |
 | `own-parts.ts` | Lets an example import the package by its name in Storybook and in a test |
 | `build.ts` | Builds only the files that ship |
 
@@ -94,6 +99,8 @@ Run each command from this folder. Put `tmp/plan/heavy.sh` of the main checkout 
 - `onChange` gets the event and the value: `onChange={(event, value) => setTown(value)}`. The code `onChange={(event) => setTown(event.target.value)}` also works. A checkbox gives `true` or `false`.
 - With `defaultValue`, the control keeps the input of the user. A `value` with no `onChange` works the same way, as in Astro.
 - A form reset gives the first value back to the control and to `onChange`.
+- A list has the order of the options. `src/form/in-order.ts` gives this order to the list of the app too, so an app can keep its own order.
+- If the app starts with no value and listens with `onChange`, a form reset gives no value again.
 - `useFormValue` listens to the native events `input` and `change`, because a behaviour of `core` sends them too. React does not control the input itself, so a new value does not move the caret.
 - The value of `useFormValue` goes to `defaultValue` or `defaultChecked` of the native element.
 - If a user types before the page is ready, `onChange` gives the text to the app after the hydration.

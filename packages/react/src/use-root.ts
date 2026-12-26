@@ -39,8 +39,19 @@ export const useShown = <T extends HTMLElement>(
   bind: Bind<T>,
   again?: string,
 ): void => {
-  useLayoutEffect(
-    () => (root.current === null ? undefined : bindShown(bind, root.current)),
-    [root, bind, again],
-  );
+  const focused = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const node = root.current;
+    if (node === null) return undefined;
+    const stop = bindShown(bind, node);
+    const { activeElement, body } = node.ownerDocument;
+    const isFree = activeElement === null || activeElement === body;
+    if (isFree && focused.current?.isConnected) focused.current.focus({ preventScroll: true });
+    focused.current = null;
+    return () => {
+      const holder = node.ownerDocument.activeElement;
+      focused.current = holder instanceof HTMLElement && node.contains(holder) ? holder : null;
+      stop();
+    };
+  }, [root, bind, again]);
 };

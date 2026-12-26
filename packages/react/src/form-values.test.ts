@@ -33,7 +33,7 @@ describe('a form control with a value of the app', () => {
   const text = () => page.locator('[data-part="control"]').inputValue();
   const box = (name: string) => page.locator('label', { hasText: name }).locator('input');
 
-  describe.each(['Field'] as const)('%s', (name) => {
+  describe.each(['Field', 'TextArea'] as const)('%s', (name) => {
     it('gives the text of the user to the app 1 time, and shows the text of the app', async () => {
       await show(name, 'value', 'first');
       expect(await text()).toBe('first');
@@ -82,6 +82,8 @@ describe('a form control with a value of the app', () => {
   it.each([
     ['Field', 'value'],
     ['Checkbox', 'checked'],
+    ['TextArea', 'value'],
+    ['Option', 'value'],
   ] as const)(
     '%s takes null as no value, and gives no value before the user does',
     async (name, way) => {
@@ -154,6 +156,130 @@ describe('a form control with a value of the app', () => {
     await box('Town').check();
     await reset();
     await eventually(now, false);
+    expect(faults).toEqual([]);
+  });
+
+  const chooseOther = () => page.locator('#other').check();
+
+  it('Option gives false when the user chooses another radio button of its name', async () => {
+    await show('Option', 'value', false);
+    await box('Town').check();
+    expect(await now()).toBe(true);
+    await chooseOther();
+    expect(await now()).toBe(false);
+    expect(await heard()).toEqual(['yes|true', 'yes|false']);
+    await give(true);
+    expect(await box('Town').isChecked()).toBe(true);
+    expect(faults).toEqual([]);
+  });
+
+  it('Option shows the old state when the app refuses it', async () => {
+    await show('Option', 'refuse', false);
+    await box('Town').click();
+    await eventually(() => box('Town').isChecked(), false);
+    expect(await now()).toBe(false);
+  });
+
+  it('Option keeps the choice of the user with a defaultValue, and gives it to onChange', async () => {
+    await show('Option', 'defaultValue', true);
+    await chooseOther();
+    expect(await box('Town').isChecked()).toBe(false);
+    expect(await heard()).toEqual(['false']);
+    await reset();
+    await eventually(() => box('Town').isChecked(), true);
+    await eventually(heard, ['false', 'true']);
+  });
+
+  it('Option gives the first state back after a reset of the form, also to the app', async () => {
+    await show('Option', 'value', false);
+    await box('Town').check();
+    await reset();
+    await eventually(now, false);
+    expect(await box('Town').isChecked()).toBe(false);
+  });
+
+  it('Option with no onChange keeps the choice of the user', async () => {
+    await show('Option', 'none', false);
+    await box('Town').check();
+    expect(await box('Town').isChecked()).toBe(true);
+    expect(await now()).toBe(false);
+  });
+
+  const choose = (option: string) => page.locator('select').selectOption(option);
+
+  it.each([undefined, null])(
+    'Select with %s as the value gives the app the option that shows, 1 time',
+    async (start) => {
+      await show('Select', 'value', start);
+      expect(await text()).toBe('north');
+      await eventually(now, 'north');
+      expect(await heard()).toEqual(['north|north']);
+      expect(faults).toEqual([]);
+    },
+  );
+
+  it('Select gives the choice of the user to the app 1 time, and shows the option of the app', async () => {
+    await show('Select', 'value', 'south');
+    expect(await text()).toBe('south');
+    await choose('west');
+    expect(await now()).toBe('west');
+    expect(await heard()).toEqual(['west|west']);
+    await give('north');
+    expect(await text()).toBe('north');
+    expect(faults).toEqual([]);
+  });
+
+  it('Select gives the last value of the app after a reset of the form, also to the app', async () => {
+    await show('Select', 'value');
+    await eventually(now, 'north');
+    await choose('west');
+    await give('south');
+    expect(await text()).toBe('south');
+    await choose('west');
+    await reset();
+    await eventually(text, 'south');
+    await eventually(now, 'south');
+    expect((await heard()).at(-1)).toBe('south|south');
+    expect(faults).toEqual([]);
+  });
+
+  it('Select shows the old option when the app refuses the choice', async () => {
+    await show('Select', 'refuse', 'south');
+    await choose('west');
+    await eventually(text, 'south');
+    expect(await now()).toBe('south');
+  });
+
+  it('Select keeps the choice of the user with a defaultValue, and gives it to onChange', async () => {
+    await show('Select', 'defaultValue', 'south');
+    expect(await text()).toBe('south');
+    await choose('west');
+    expect(await text()).toBe('west');
+    expect(await heard()).toEqual(['west']);
+    await reset();
+    await eventually(text, 'south');
+    await eventually(heard, ['west', 'south']);
+  });
+
+  it('Select with no onChange keeps the choice of the user', async () => {
+    await show('Select', 'none', 'south');
+    await choose('west');
+    await give('north');
+    expect(await text()).toBe('west');
+    await reset();
+    await eventually(text, 'north');
+  });
+
+  it('TextArea keeps a first line break after the hydration', async () => {
+    const html = renderToString(valuesPage.pageOf('TextArea', 'value', '\nNorth'));
+    expect(html).toContain('>\n\nNorth</textarea>');
+    await page.evaluate(
+      ([server, start]) =>
+        (window as unknown as ValuesWindow).testPage.hydrate(server, 'TextArea', 'value', start),
+      [html, '\nNorth'] as const,
+    );
+    expect(await text()).toBe('\nNorth');
+    expect(await heard()).toEqual([]);
     expect(faults).toEqual([]);
   });
 });

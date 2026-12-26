@@ -24,18 +24,19 @@ export const textControl: Control<string> = {
   },
 };
 
-export const rangeControl = (valueLabel: () => string | undefined): Control<number> => ({
+export const rangeControl: Control<number> = {
   read: (root) => controlIn<HTMLInputElement>(root)?.valueAsNumber,
   show: (root, next) => {
     const control = controlIn<HTMLInputElement>(root);
     const shown = root.querySelector('[data-part="value"]');
     if (!control || !shown || next === undefined) return;
     control.valueAsNumber = next;
-    const text = sliderText(control.value, valueLabel());
+    const { uiValueLabel } = root.dataset;
+    const text = sliderText(control.value, uiValueLabel);
     shown.textContent = text;
-    if (valueLabel() !== undefined) control.setAttribute('aria-valuetext', text);
+    if (uiValueLabel !== undefined) control.setAttribute('aria-valuetext', text);
   },
-});
+};
 
 export const tickControl = (hearsPage = false): Control<boolean> => ({
   hearsPage,

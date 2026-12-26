@@ -2,10 +2,18 @@ import { StrictMode, type ComponentType } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import * as core from '@odere-pro/ui-components-kit-core';
+import ChangePreview from '../components/ChangePreview/ChangePreview.tsx';
+import Composer from '../components/Composer/Composer.tsx';
 import Dialog from '../components/Dialog/Dialog.tsx';
+import EmptyState from '../components/EmptyState/EmptyState.tsx';
+import ErrorNote from '../components/ErrorNote/ErrorNote.tsx';
+import InlineDiff from '../components/InlineDiff/InlineDiff.tsx';
 import Menu from '../components/Menu/Menu.tsx';
+import ReviewPanel from '../components/ReviewPanel/ReviewPanel.tsx';
 import SearchDialog from '../components/SearchDialog/SearchDialog.tsx';
+import TaskCard from '../components/TaskCard/TaskCard.tsx';
 import Toast from '../components/Toast/Toast.tsx';
+import WorkSummary from '../components/WorkSummary/WorkSummary.tsx';
 import type { ComponentEvents } from '../events.ts';
 
 type Values = Record<string, unknown>;
@@ -13,10 +21,21 @@ type Part = readonly [component: ComponentType<never>, props: object];
 export type Heard = { by: string; detail: unknown };
 
 const parts: Partial<Record<keyof ComponentEvents, Part>> = {
+  ChangePreview: [ChangePreview, core.changePreview.fixtures.default],
+  Composer: [
+    Composer,
+    { ...core.composer.fixtures.default, stopLabel: 'Stop', working: 'agent-2 reads' },
+  ],
   Dialog: [Dialog, core.dialog.fixtures.default],
+  EmptyState: [EmptyState, core.emptyState.fixtures.default],
+  ErrorNote: [ErrorNote, core.errorNote.fixtures.default],
+  InlineDiff: [InlineDiff, core.inlineDiff.fixtures.default],
   Menu: [Menu, core.menu.fixtures.default],
+  ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
+  TaskCard: [TaskCard, core.taskCard.fixtures.default],
   Toast: [Toast, core.toast.fixtures.default],
+  WorkSummary: [WorkSummary, core.workSummary.fixtures.default],
 };
 
 let heard: Heard[] = [];

@@ -71,7 +71,7 @@ export const useFormValue = <T, E extends Native>(
       if (isSame(known.current, next)) return;
       known.current = next;
       const now = latest.current;
-      if (now.isControlled) setStart(asked);
+      if (now.onChange && (now.isControlled || now.given === undefined)) setStart(asked);
       now.onChange?.(eventOf(node, event) as ChangeEvent<E>, next as T);
       queueMicrotask(settle);
     };
