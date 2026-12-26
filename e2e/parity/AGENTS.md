@@ -17,7 +17,7 @@ The libraries share no code, so nothing else sees a difference between them. [AD
 | File | Role |
 |---|---|
 | `src/html.test.ts` | Astro against Svelte: compares the story files, the id, the title, the story names and the HTML of each story |
-| `src/react.test.ts` | Astro against React: the same comparison. While React is private, it compares only the components and the compositions that React has |
+| `src/react.test.ts` | Astro against React: the same comparison. While React is private, it compares only the components, the compositions and the screens that React has |
 | `src/story-pairs.ts` | Finds the 2 files of a story by the same path |
 | `src/astro-side.ts`, `src/svelte-side.ts`, `src/react-side.ts` | Render 1 story on the server of its framework |
 | `src/same-html.ts` | Writes HTML as an outline. It sorts the attributes, gives made ids a place number, and drops comments, scripts and the white space that a browser does not show |

@@ -1,0 +1,86 @@
+import { moreHorizontal16 } from '@odere-pro/ui-components-kit-icons';
+import Badge from '../../components/Badge/Badge.tsx';
+import Checkbox from '../../components/Checkbox/Checkbox.tsx';
+import Link from '../../components/Link/Link.tsx';
+import Menu from '../../components/Menu/Menu.tsx';
+import VisuallyHidden from '../../components/VisuallyHidden/VisuallyHidden.tsx';
+import Icon from '../../Icon.tsx';
+import { orderHref } from '../shared/app.ts';
+import { kronor, orders } from '../shared/orders.ts';
+import { entriesFor, rowStates } from './data.ts';
+
+export default function OrderRows() {
+  return (
+    <>
+      <thead>
+        <tr>
+          <th scope="col" data-choose="">
+            <Checkbox name="all" label="Choose all shown orders" />
+          </th>
+          <th scope="col">Order</th>
+          <th scope="col">Store</th>
+          <th scope="col" data-wide="detail">
+            Day
+          </th>
+          <th scope="col">State</th>
+          <th scope="col" data-wide="detail" data-num="">
+            Items
+          </th>
+          <th scope="col" data-wide="" data-num="">
+            Total
+          </th>
+          <th scope="col">
+            <VisuallyHidden text="Actions" />
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {orders.map(({ number, store, day, items, state, total }) => (
+          <tr
+            key={number}
+            data-order={number}
+            data-store={store}
+            data-state={state}
+            data-total={kronor(total)}
+          >
+            <td data-choose="">
+              <Checkbox name="order" value={number} label={`Choose order ${number}`} />
+            </td>
+            <th scope="row">
+              <Link href={orderHref(number)} label={number} />
+            </th>
+            <td>{store}</td>
+            <td data-wide="detail">
+              <time dateTime={day}>{day}</time>
+            </td>
+            <td>
+              {rowStates.map(({ value, label, tone }) => (
+                <Badge
+                  key={value}
+                  label={label}
+                  tone={tone}
+                  data-value={value}
+                  hidden={value !== state}
+                />
+              ))}
+            </td>
+            <td data-wide="detail" data-num="">
+              {items}
+            </td>
+            <td data-wide="" data-num="">
+              {kronor(total)}
+            </td>
+            <td data-row-menu="actions">
+              <Menu
+                label={`Actions of order ${number}`}
+                items={entriesFor(store)}
+                iconAlone
+                icon={<Icon svg={moreHorizontal16} />}
+              />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </>
+  );
+}
