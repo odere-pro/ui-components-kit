@@ -22,7 +22,6 @@ All files of the Frame are in this folder: the code, the example, the stories an
 |---|---|
 | `Frame.test.ts` | The tests of the HTML that it renders |
 | `Frame.tsx` | The component. An app gets this file |
-| `SideToggles.tsx` | A helper of the component |
 | `example/Frame.tsx` | The example: the code to copy for a first use |
 | `example/FrameExample.stories.ts` | Shows the example in Storybook |
 | `stories/Frame.stories.ts` | The states in Storybook, each with its check |
@@ -33,7 +32,7 @@ All files of the Frame are in this folder: the code, the example, the stories an
 
 The component needs:
 
-- Shared files: [checked.ts](../../checked.ts), [has-content.ts](../../has-content.ts), [markdown/PageTexts.tsx](../../markdown/PageTexts.tsx)
+- Shared files: [checked.ts](../../checked.ts), [frame/SideToggles.tsx](../../frame/SideToggles.tsx), [has-content.ts](../../has-content.ts), [markdown/PageTexts.tsx](../../markdown/PageTexts.tsx)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

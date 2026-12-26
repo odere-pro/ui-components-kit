@@ -11,9 +11,9 @@ import {
   type FrameProps as ContractProps,
 } from '@odere-pro/ui-components-kit-core';
 import { checked } from '../../checked.ts';
+import { LeftToggle, RightToggle } from '../../frame/SideToggles.tsx';
 import { hasContent } from '../../has-content.ts';
 import { PageTexts } from '../../markdown/PageTexts.tsx';
-import { LeftToggle, RightToggle } from './SideToggles.tsx';
 
 type Own = ContractProps & {
   children?: ReactNode;

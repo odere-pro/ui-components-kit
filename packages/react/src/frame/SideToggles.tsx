@@ -3,9 +3,9 @@
 import { useCallback, useLayoutEffect, useRef } from 'react';
 import { sideColumns } from '@odere-pro/ui-components-kit-core';
 import { panelLeft16, panelRight16 } from '@odere-pro/ui-components-kit-icons';
-import Icon from '../../Icon.tsx';
-import { useShown } from '../../use-root.ts';
-import Button from '../Button/Button.tsx';
+import Icon from '../Icon.tsx';
+import { useShown } from '../use-root.ts';
+import Button from '../components/Button/Button.tsx';
 
 type ToggleProps = { label: string; column: string };
 
