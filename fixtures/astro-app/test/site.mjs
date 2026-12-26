@@ -15,18 +15,18 @@ const TYPES = {
   '.woff2': 'font/woff2',
 };
 
-async function serve(route) {
+const serve = (headers) => async (route) => {
   const { pathname } = new URL(route.request().url());
   const file = pathname.endsWith('/') ? `${pathname}index.html` : pathname;
   try {
     await route.fulfill({
       body: await readFile(join(DIST, file)),
-      contentType: TYPES[extname(file)] ?? 'application/octet-stream',
+      headers: { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', ...headers },
     });
   } catch {
     await route.fulfill({ status: 404, body: '' });
   }
-}
+};
 
 export const pagesAtOnce = Math.max(1, Math.floor(availableParallelism() / FILES));
 
@@ -34,9 +34,9 @@ export const browserName = process.env.FIXTURE_BROWSER || 'chromium';
 
 export const openBrowser = () => playwright[browserName].launch();
 
-export async function openPage(browser, path, { media, ...options } = {}) {
+export async function openPage(browser, path, { media, headers, ...options } = {}) {
   const context = await browser.newContext(options);
-  await context.route(`${ORIGIN}/**`, serve);
+  await context.route(`${ORIGIN}/**`, serve(headers));
   const page = await context.newPage();
   page.setDefaultTimeout(3000);
   if (media) await page.emulateMedia({ media });

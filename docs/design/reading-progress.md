@@ -21,8 +21,8 @@ Bottom line: on a long page, the ProgressBar grows with the scroll, and the navi
 |---|---|---|
 | PartNav | The look of a link in the list of parts | K-11 of [components.md](components.md) |
 | Toc | The look of a link in the outline | K-11 of [components.md](components.md) |
-| Current part or section | The line at the start of its link. In the PartNav, also the text colour of the link and its number | K-11 of [components.md](components.md) |
-| Side column | Its place, its colour and its padding | S-1 of [layout.md](layout.md) |
+| Current part or section | In the Toc, the line at the start of its link. In the PartNav, the text colour of the link and its number, with no line | K-11 of [components.md](components.md) |
+| Side column | Its place, its colour and its padding | S-1 and S-6 of [layout.md](layout.md) |
 | Track and empty dots | The colour in each mode | C-1, C-2 and C-8 of [colour.md](colour.md) |
 
 The specs of the [PartNav](../../specs/PartNav.md), the [Toc](../../specs/Toc.md) and the [ProgressBar](../../specs/ProgressBar.md) give the behaviour that follows the scroll.

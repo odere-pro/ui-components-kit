@@ -21,6 +21,7 @@ export * as progress from './progress.ts';
 export * as reviewFlow from './review-flow.ts';
 export * as scrollspy from './scrollspy.ts';
 export * as searchWindow from './search-dialog.ts';
+export * as sideColumns from './side-columns.ts';
 export * as sliderValue from './slider.ts';
 export * as summary from './summary.ts';
 export * as taskReview from './task-review.ts';

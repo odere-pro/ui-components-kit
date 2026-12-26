@@ -9,6 +9,7 @@ import Popover, { type PopoverProps } from '../components/Popover/Popover.tsx';
 import SearchDialog from '../components/SearchDialog/SearchDialog.tsx';
 import Toast from '../components/Toast/Toast.tsx';
 import Tooltip, { type TooltipProps } from '../components/Tooltip/Tooltip.tsx';
+import Frame from '../components/Frame/Frame.tsx';
 
 type Values = Record<string, unknown>;
 
@@ -48,6 +49,7 @@ const parts = {
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
   Toast: [Toast, core.toast.fixtures.default],
   Tooltip: [TooltipProbe, core.tooltip.fixtures.default],
+  Frame: [Frame, { ...core.frame.fixtures.sideControls, left: 'Left', right: 'Right' }],
 } as const;
 
 export type PartName = keyof typeof parts;

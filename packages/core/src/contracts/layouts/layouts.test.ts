@@ -69,6 +69,16 @@ describe('W23-2 the names of the Frame', () => {
       'leftLabel: the text is empty',
     ]);
   });
+
+  it('refuses the side controls of a right slot with no name', () => {
+    const props = { leftLabel: 'Site', sideControls: true };
+    expect(frameProblems(props)).toEqual([]);
+    expect(frameProblems(props, true)).toEqual([
+      'rightLabel: the controls of the right slot have no name',
+    ]);
+    expect(frameProblems({ leftLabel: 'Site' }, true)).toEqual([]);
+    expect(frameProblems(frame.fixtures.sideControls, true)).toEqual([]);
+  });
 });
 
 describe('W23-4 the props of the DocLayout', () => {

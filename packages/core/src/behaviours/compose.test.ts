@@ -194,6 +194,25 @@ describe('CO-3 the page sets the working text', () => {
 });
 
 describe('CO-4 the field grows with its text', () => {
+  it('fits a given text again when the font loads, until it stops', () => {
+    const fonts = new EventTarget();
+    Object.defineProperty(document, 'fonts', { configurable: true, value: fonts });
+    try {
+      const root = mount();
+      const stop = bindComposer(root);
+      field(root).value = 'A text of the page';
+      const height = vi.spyOn(field(root), 'scrollHeight', 'get').mockReturnValue(52);
+      fonts.dispatchEvent(new Event('loadingdone'));
+      expect(field(root).style.blockSize).toBe('52px');
+      height.mockReturnValue(78);
+      stop();
+      fonts.dispatchEvent(new Event('loadingdone'));
+      expect(field(root).style.blockSize).toBe('52px');
+    } finally {
+      Reflect.deleteProperty(document, 'fonts');
+    }
+  });
+
   it('takes the height of its text on each input, and of an empty field after it sends', () => {
     const root = mount();
     bindComposer(root);

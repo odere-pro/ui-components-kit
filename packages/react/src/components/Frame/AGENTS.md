@@ -26,13 +26,15 @@ All files of the Frame are in this folder: the code, the example, the stories an
 | `example/FrameExample.stories.ts` | Shows the example in Storybook |
 | `stories/Frame.stories.ts` | The states in Storybook, each with its check |
 | `stories/FrameCases.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FrameControls.stories.ts` | More cases in Storybook, each with its check |
 | `stories/StoryBar.tsx` | Used by the stories only |
 | `stories/StoryBarList.tsx` | Used by the stories only |
 
 The component needs:
 
-- Shared files: [checked.ts](../../checked.ts), [has-content.ts](../../has-content.ts)
-- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
+- Other components: [Button](../Button)
+- Shared files: [Icon.tsx](../../Icon.tsx), [checked.ts](../../checked.ts), [has-content.ts](../../has-content.ts), [use-root.ts](../../use-root.ts)
+- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
 

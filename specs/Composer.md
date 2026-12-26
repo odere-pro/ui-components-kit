@@ -43,7 +43,7 @@ Bottom line: a Composer is the field where the user writes to an agent, with a b
 | stop | A quiet [Button](Button.md) | The parts of that spec | Stops the agent: the icon `stop` (M-2) |
 
 - The visible name of the field is its placeholder in the guide. A placeholder goes away, so the prop `label` gives the name with `aria-label`.
-- The field starts at one line, grows to 5 lines, then scrolls (A-5).
+- The field starts at one line, grows to 5 lines, then scrolls (A-5). It takes the height of its text again when the font of the page loads.
 - The working text keeps the space of one line when no agent works, so the box does not move (A-4).
 - The line of the aura takes the place of the control edge, inside the size of the box. So the Composer does not get wider while an agent works.
 - The Composer and the [AgentAura](AgentAura.md) read the same style of the aura, and the same `data-working` turns it on. `compose.setWorking` calls `aura.setWorking` of the core package, then shows the stop button. A page does not put an AgentAura around a Composer.

@@ -70,6 +70,23 @@ export const currentLine = async (link: HTMLElement) => {
   await expect(style.paddingInlineStart).toBe('8px');
 };
 
+const textStart = (link: HTMLElement): number => {
+  const text = document.createRange();
+  text.selectNodeContents(link);
+  return text.getBoundingClientRect().left;
+};
+
+export const currentInPlace = async (link: HTMLElement) => {
+  link.removeAttribute('aria-current');
+  const before = textStart(link);
+  link.setAttribute('aria-current', 'location');
+  await expect(textStart(link)).toBe(before);
+  const style = getComputedStyle(link);
+  await expect(style.borderInlineStartWidth).toBe('0px');
+  await expect(style.paddingInlineStart).toBe('0px');
+  await expect(style.color).toBe(tokenRgb('--ui-color-text'));
+};
+
 export const focusRing = async (link: HTMLElement) => {
   await expect(link).toHaveFocus();
   const style = getComputedStyle(link);

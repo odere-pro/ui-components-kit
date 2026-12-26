@@ -143,3 +143,7 @@ Bottom line: this table is the contract for the other packages. A test checks th
 | `distance.enter` | How far new content rises: 10 px. M-3 |
 | `distance.menu` | How much lower a menu starts: 6 px. M-3 |
 | `scale.menu` | The size a menu grows from: 0.92. M-3 |
+| `side.left` | The width of the left side column at the start, from 0 (the least width) to 1 (the largest width): 0.35. S-6 |
+| `side.right` | The width of the right side column at the start, from 0 to 1: 0.1. S-6 |
+| `side.now.left` | The width now of a left side column that the user can change, from 0 to 1. It starts at `side.left`, and a script changes its variable. S-6 |
+| `side.now.right` | The width now of a right side column that the user can change, from 0 to 1. It starts at `side.right`, and a script changes its variable. S-6 |

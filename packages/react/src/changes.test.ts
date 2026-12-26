@@ -252,4 +252,24 @@ describe('a component that stays on the page while its props change', () => {
     expect(await toast().count()).toBe(0);
     expect(faults).toEqual([]);
   });
+
+  it('a Frame keeps the choice of the user when its props change, and binds a new column', async () => {
+    const handle = (side: string) => page.locator(`[data-part="${side}-handle"]`);
+    const toggle = page.locator('[data-part="left-toggle"] button');
+    await show('Frame');
+    await handle('left').press('End');
+    await toggle.press('Enter');
+    await change({ leftLabel: 'Parts' });
+    expect(await handle('left').getAttribute('aria-label')).toBe('Parts');
+    expect(await handle('left').getAttribute('aria-valuenow')).toBe('100');
+    expect(await toggle.getAttribute('aria-expanded')).toBe('false');
+    await toggle.press('Enter');
+    expect(await toggle.getAttribute('aria-expanded')).toBe('true');
+    await change({ right: undefined });
+    expect(await handle('right').count()).toBe(0);
+    await change({ right: 'Back' });
+    await handle('right').press('End');
+    expect(await handle('right').getAttribute('aria-valuenow')).toBe('100');
+    expect(faults).toEqual([]);
+  });
 });
