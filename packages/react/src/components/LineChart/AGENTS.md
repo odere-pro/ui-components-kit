@@ -1,0 +1,35 @@
+---
+description: 'The folder of the LineChart for React: its files, what it needs and where its rules are.'
+tags: [react, component]
+timestamp: 2026-12-25T23:45:00Z
+---
+
+# LineChart
+
+**Bottom line:** A line for 1 value over time, with the number of today at its end.
+
+## Why
+
+All files of the LineChart are in this folder: the code, the example, the stories and the tests. The rules that each library shares have 1 home outside it:
+
+- [The spec](../../../../../specs/LineChart.md): the props, the look, the behaviour and the cases
+- [The advice](../../../../core/advice/LineChart.md): when to use it, and the mistakes
+- [The Astro version](../../../../astro/src/components/LineChart): the same part, with the same files
+
+## How
+
+| File | Role |
+|---|---|
+| `LineChart.stories.ts` | The states in Storybook, each with its check |
+| `LineChart.test.ts` | The tests of the HTML that it renders |
+| `LineChart.tsx` | The component. An app gets this file |
+| `example/LineChart.tsx` | The example: the code to copy for a first use |
+| `example/LineChartExample.stories.ts` | Shows the example in Storybook |
+
+The component needs:
+
+- Other components: [Kicker](../Kicker)
+- Shared files: [checked.ts](../../checked.ts)
+- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
+
+If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

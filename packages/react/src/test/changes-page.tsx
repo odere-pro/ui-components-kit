@@ -2,96 +2,56 @@ import { StrictMode, type ComponentType, type Ref } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import * as core from '@odere-pro/ui-components-kit-core';
-import CopyButton from '../components/CopyButton/CopyButton.tsx';
 import Dialog from '../components/Dialog/Dialog.tsx';
-import EmptyState from '../components/EmptyState/EmptyState.tsx';
-import ErrorNote from '../components/ErrorNote/ErrorNote.tsx';
 import Field from '../components/Field/Field.tsx';
-import FilterBar, { type FilterBarProps } from '../components/FilterBar/FilterBar.tsx';
-import ModeSwitch from '../components/ModeSwitch/ModeSwitch.tsx';
-import ProgressBar, { type ProgressBarProps } from '../components/ProgressBar/ProgressBar.tsx';
-import Table from '../components/Table/Table.tsx';
+import Menu from '../components/Menu/Menu.tsx';
+import Popover, { type PopoverProps } from '../components/Popover/Popover.tsx';
+import SearchDialog from '../components/SearchDialog/SearchDialog.tsx';
+import Toast from '../components/Toast/Toast.tsx';
+import Tooltip, { type TooltipProps } from '../components/Tooltip/Tooltip.tsx';
+import { textParts } from './text-changes.tsx';
+
+export { copiedTexts, scrollToEnd, storeMode } from './text-changes.tsx';
 
 type Values = Record<string, unknown>;
 
-const copied: string[] = [];
-Object.defineProperty(navigator, 'clipboard', {
-  configurable: true,
-  value: { writeText: async (text: string) => void copied.push(text) },
-});
-
-const stored = new Map<string, string>();
-Object.defineProperty(window, 'localStorage', {
-  configurable: true,
-  value: {
-    getItem: (key: string) => stored.get(key) ?? null,
-    setItem: (key: string, value: string) => void stored.set(key, value),
-  },
-});
-
-export type Order = { order: string; values: string };
-
-function FilterBarWithRows({ rows, ...props }: FilterBarProps & { rows: Order[] }) {
+function TooltipProbe({ turn = 1, ...props }: TooltipProps & { turn?: number }) {
   return (
-    <>
-      <FilterBar {...props} />
-      <Table
-        id={props.table}
-        caption="Orders"
-        head={['Order']}
-        rows={[]}
-        rowsContent={
-          <tbody>
-            {rows.map(({ order, values }) => (
-              <tr key={order} data-values={values}>
-                <th scope="row">{order}</th>
-              </tr>
-            ))}
-          </tbody>
-        }
-      />
-    </>
+    <Tooltip {...props}>
+      <button key={turn} type="button">
+        Copy {turn}
+      </button>
+    </Tooltip>
   );
 }
 
-function ProgressBarWithParts(props: ProgressBarProps) {
+function PopoverProbe({ turn = 1, ...props }: PopoverProps & { turn?: number }) {
   return (
-    <>
-      <ProgressBar {...props} />
-      <main>
-        {['1', '2'].map((number) => (
-          <section
-            key={number}
-            className="ui-part"
-            data-part={number}
-            style={{ minBlockSize: '150vh' }}
-          />
-        ))}
-      </main>
-    </>
+    <Popover {...props}>
+      <p>Step {turn}</p>
+    </Popover>
   );
 }
 
-const orders: Order[] = [
-  { order: '1', values: 'Pass' },
-  { order: '2', values: 'Fail' },
-];
+let chosen: string[] = [];
+
+const menu = {
+  ...core.menu.fixtures.default,
+  onChoose: (event: CustomEvent<{ value: string }>) => chosen.push(event.detail.value),
+};
 
 const parts = {
-  CopyButton: [
-    CopyButton,
-    { ...core.copyButton.fixtures.default, children: <pre>make check</pre> },
-  ],
   Dialog: [Dialog, core.dialog.fixtures.default],
-  EmptyState: [EmptyState, core.emptyState.fixtures.default],
-  ErrorNote: [ErrorNote, core.errorNote.fixtures.default],
   Field: [
     Field,
     { label: 'Name', name: 'name', invalidLabel: 'Invalid.', message: 'Write a name.' },
   ],
-  FilterBar: [FilterBarWithRows, { ...core.filterBar.fixtures.default, rows: orders }],
-  ModeSwitch: [ModeSwitch, core.modeSwitch.fixtures.default],
-  ProgressBar: [ProgressBarWithParts, core.progressBar.fixtures.default],
+  Menu: [Menu, menu],
+  Popover: [PopoverProbe, core.popover.fixtures.default],
+  SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
+  Toast: [Toast, core.toast.fixtures.default],
+  Tooltip: [TooltipProbe, core.tooltip.fixtures.default],
+  ...textParts,
 } as const;
 
 export type PartName = keyof typeof parts;
@@ -119,24 +79,16 @@ export const show = (name: PartName, values: Values = {}): void => {
   root = createRoot(place);
   shown = name;
   given = values;
+  chosen = [];
   draw();
 };
+
+export const chosenValues = (): string[] => chosen;
 
 export const change = (values: Values): void => {
   given = { ...given, ...values };
   draw();
 };
-
-export const showCode = (code: string | undefined, key?: string): void =>
-  change({ children: code === undefined ? undefined : <pre key={key}>{code}</pre> });
-
-export const storeMode = (value: core.mode.Mode): void =>
-  void stored.set(core.mode.MODE_KEY, value);
-
-export const scrollToEnd = (): void =>
-  window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
-
-export const copiedTexts = (): string[] => copied;
 
 export const leave = (): void => {
   root?.unmount();

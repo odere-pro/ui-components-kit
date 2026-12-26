@@ -5,6 +5,9 @@ import * as core from '@odere-pro/ui-components-kit-core';
 import Dialog from '../components/Dialog/Dialog.tsx';
 import EmptyState from '../components/EmptyState/EmptyState.tsx';
 import ErrorNote from '../components/ErrorNote/ErrorNote.tsx';
+import Menu from '../components/Menu/Menu.tsx';
+import SearchDialog from '../components/SearchDialog/SearchDialog.tsx';
+import Toast from '../components/Toast/Toast.tsx';
 import type { ComponentEvents } from '../events.ts';
 
 type Values = Record<string, unknown>;
@@ -15,6 +18,9 @@ const parts: Partial<Record<keyof ComponentEvents, Part>> = {
   Dialog: [Dialog, core.dialog.fixtures.default],
   EmptyState: [EmptyState, core.emptyState.fixtures.default],
   ErrorNote: [ErrorNote, core.errorNote.fixtures.default],
+  Menu: [Menu, core.menu.fixtures.default],
+  SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
+  Toast: [Toast, core.toast.fixtures.default],
 };
 
 let heard: Heard[] = [];
