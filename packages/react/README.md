@@ -6,7 +6,7 @@ The React components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 
 <!-- components:start -->
 
-The package has 65 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
+The package has 66 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
