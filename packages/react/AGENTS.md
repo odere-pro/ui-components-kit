@@ -34,7 +34,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/hydration.test.ts` | Draws each story on the server, then hydrates it in Chromium in StrictMode. A warning, or a page that React draws again, fails |
 | `src/form-values*.test.ts`, `src/test/form-values-page.tsx` | Do the user action of each form control in Chromium, and compare the control with the state of the app |
 | `src/events.test.ts`, `src/test/events-page.tsx` | Do the user action of each event. The listener hears it 1 time, also after the prop changes. A component with `useEvents` and no case fails |
-| `src/changes.test.ts`, `src/test/changes-page.tsx` | Change the props of a component that stays on the page |
+| `src/changes*.test.ts`, `src/test/changes-page.tsx` | Change the props of a component that stays on the page |
 | `own-parts.ts` | Lets an example import the package by its name in Storybook and in a test |
 | `build.ts` | Builds only the files that ship |
 

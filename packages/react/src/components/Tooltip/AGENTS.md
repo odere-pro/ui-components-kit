@@ -1,0 +1,42 @@
+---
+description: 'The folder of the Tooltip for React: its files, what it needs and where its rules are.'
+tags: [react, component]
+timestamp: 2026-12-25T23:45:00Z
+---
+
+# Tooltip
+
+**Bottom line:** A short text hint for one control, on hover and on keyboard focus.
+
+## Why
+
+All files of the Tooltip are in this folder: the code, the example, the stories and the tests. The rules that each library shares have 1 home outside it:
+
+- [The spec](../../../../../specs/Tooltip.md): the props, the look, the behaviour and the cases
+- [The advice](../../../../core/advice/Tooltip.md): when to use it, and the mistakes
+- [The Astro version](../../../../astro/src/components/Tooltip): the same part, with the same files
+
+## How
+
+| File | Role |
+|---|---|
+| `Tooltip.test.ts` | The tests of the HTML that it renders |
+| `Tooltip.tsx` | The component. An app gets this file |
+| `bind-to-control.ts` | A helper of the component |
+| `example/Tooltip.tsx` | The example: the code to copy for a first use |
+| `example/TooltipExample.stories.ts` | Shows the example in Storybook |
+| `stories/Tooltip.stories.ts` | The states in Storybook, each with its check |
+| `stories/TooltipPlaces.stories.ts` | More cases in Storybook, each with its check |
+| `stories/TooltipPlaces.tsx` | Used by the stories only |
+
+The component needs:
+
+- Shared files: [checked.ts](../../checked.ts), [use-root.ts](../../use-root.ts)
+- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
+
+If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
+
+## Facts
+
+- `stories/TooltipPlaces.tsx` puts a Tooltip at 3 edges of the page.
+- `bind-to-control.ts` binds the Tooltip again when the app draws its control again.
