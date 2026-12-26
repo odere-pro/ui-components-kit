@@ -27,6 +27,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/form/use-form-value.ts`, `src/form/controls.ts`, `src/form/values.ts` | The value of a form control. See [The form controls](#the-form-controls) |
 | `src/form/FormMessage.tsx` | The message of a form control. A script of `core` can write in it, so it keeps 1 text node |
 | `src/focus.ts` | Tells if a part holds the focus, and writes the status text |
+| `src/app-choices.test.ts` | Give the decision or the current file of the app to ChangePreview, InlineDiff and ReviewPanel, and look at the focus and the status |
 | `src/new-change.tsx` | `BeforeChange` looks at the page before React changes it. `useRound` starts a part again when the app gives a new change after the decision of the user |
 | `src/new-change.test.ts` | Give a new change to a part that the user decided on. An equal change keeps the decision |
 | `src/diff/DiffCode.tsx` | Draws the code of 1 diff line, with a swatch before each colour. The text after a colour stays 1 text node, because Chromium draws 2 nodes with other pixels |

@@ -37,6 +37,12 @@ const cases: Partial<Cases> = {
     acceptAll: press('acceptAll'),
     undo: { steps: [button('accept'), button('undo')], detail: { id: 'h1' } },
   },
+  Menu: {
+    choose: {
+      steps: ['button[aria-haspopup="menu"]', '[role="menuitem"]'],
+      detail: { value: 'copy' },
+    },
+  },
   ReviewPanel: {
     showFile: {
       steps: [button('src/report.test.ts')],
@@ -44,7 +50,18 @@ const cases: Partial<Cases> = {
     },
     commit: press('commit'),
   },
+  SearchDialog: {
+    searchText: {
+      steps: ['[data-ui-search-dialog] > button', ['input', 'order']],
+      detail: { text: 'order', filter: '' },
+    },
+    choose: {
+      steps: ['[data-ui-search-dialog] > button', '[role="option"][data-value="new-order"]'],
+      detail: { value: 'new-order' },
+    },
+  },
   TaskCard: { review: press('review') },
+  Toast: { action: press('action'), dismiss: press('dismiss') },
   WorkSummary: { summaryToggle: { steps: ['button'], detail: { open: true } } },
 };
 
