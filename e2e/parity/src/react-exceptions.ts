@@ -24,6 +24,12 @@ export const reactExceptions: readonly ReactException[] = [
       '<div data-small="" style="margin-block-start:var(--ui-space-6);color:var(--ui-color-muted);font-size:var(--ui-type-small-size);line-height:var(--ui-type-small-line-height)">',
     reason: noScopedStyle,
   },
+  {
+    story: 'components/ProvenanceBadge/example/ProvenanceBadgeExample.stories.ts',
+    astro: '<p aria-describedby="summary-writer">',
+    react: '<p aria-describedby="summary-writer" style="color:var(--ui-color-muted)">',
+    reason: noScopedStyle,
+  },
 ];
 
 export const waitingStories: readonly WaitingStory[] = [
