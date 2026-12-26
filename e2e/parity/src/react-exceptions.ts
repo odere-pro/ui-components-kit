@@ -32,12 +32,7 @@ export const reactExceptions: readonly ReactException[] = [
   },
 ];
 
-export const waitingStories: readonly WaitingStory[] = [
-  {
-    story: 'components/Field/stories/FieldMessages.stories.ts',
-    reason: 'It shows the messages of all 8 form controls, and React has only the Field of them.',
-  },
-];
+export const waitingStories: readonly WaitingStory[] = [];
 
 export const asReact = (
   story: string,
