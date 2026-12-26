@@ -59,6 +59,12 @@ jobs:
           - task: test
             library: svelte
             part: 2
+          - task: test
+            library: react
+            part: 1
+          - task: test
+            library: react
+            part: 2
           - task: pack-check
             library: all
             part: 1
@@ -90,6 +96,18 @@ jobs:
             part: 3
           - task: measure
             library: svelte
+            part: 4
+          - task: measure
+            library: react
+            part: 1
+          - task: measure
+            library: react
+            part: 2
+          - task: measure
+            library: react
+            part: 3
+          - task: measure
+            library: react
             part: 4
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

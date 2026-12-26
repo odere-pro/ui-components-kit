@@ -21,6 +21,7 @@ A user opens a story, changes a property and copies the code. The code must work
 | File | Role |
 |---|---|
 | `plugin.ts` | The Vite plugin. It also gives an example the props of its story |
+| `consts.ts` | Reads the constants above a React example, so that Controls shows their values. An app author writes data there in React, and in the tag in Astro and Svelte |
 | `files.ts` | Reads the imports of a story and collects its files |
 | `code-of-story.ts` | Makes the code of 1 story from its files and its props. A story with no file name, as in a test, has no code |
 | `snippet.ts`, `tag.ts`, `values.ts` | Write a tag, its props and its slots as Astro, Svelte or React text |
@@ -45,5 +46,5 @@ A user opens a story, changes a property and copies the code. The code must work
 |---|---|
 | `*.node.test.ts` | The text for each kind of prop, slot and file |
 | `packages/<library>/src/test/copied-code.test.ts` | The code of each story draws the same page as the story |
-| `packages/<library>/measure/controls.test.ts` | On the static site of Astro and of Svelte, a change in Controls changes the story and the code |
+| `packages/<library>/measure/controls.test.ts` | On the static site of each library, a change in Controls changes the story and the code |
 | `make pkg fixture` | The code installs, has correct types and runs in a real Astro and SvelteKit app |

@@ -1,6 +1,7 @@
 import { basename } from 'node:path';
 import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
+import { createContext, runInContext } from 'node:vm';
+import { constsOf, type Scope } from './consts.ts';
 import { componentOf, filesBehind, filesFrom, importsOf, partNameOf } from './files.ts';
 import { fileEnding, PART_FILE } from './libraries.ts';
 import { tagOf } from './tag.ts';
@@ -10,23 +11,37 @@ const QUERY = '?story-code';
 const EXAMPLE = /\/components\/(\w+)\/example\/\1\.(?:astro|svelte|tsx)$/;
 const EXAMPLE_STORY = /\/components\/(\w+)\/example\/\w+\.stories\.ts$/;
 
-const literalOf = (text: string): unknown => {
+const noFunction = (_key: string, value: unknown): unknown => {
+  if (typeof value === 'function') throw new Error('A control cannot hold a function');
+  return value;
+};
+
+const literalOf = (text: string, consts?: Scope): unknown => {
   if (text === '') return true;
   if (!text.startsWith('{')) return text.slice(1, -1);
   try {
-    const value: unknown = runInNewContext(`(${text.slice(1, -1)})`, {}, { timeout: 100 });
-    return typeof value === 'function' ? undefined : (JSON.parse(JSON.stringify(value)) as unknown);
+    const scope = consts ?? createContext({});
+    const value: unknown = runInContext(`(${text.slice(1, -1)})`, scope, { timeout: 100 });
+    if (typeof value === 'function') return undefined;
+    const json = consts === undefined ? JSON.stringify(value) : JSON.stringify(value, noFunction);
+    return JSON.parse(json) as unknown;
   } catch {
     return undefined;
   }
 };
 
-export const exampleArgs = (source: string, name: string): Record<string, unknown> =>
-  Object.fromEntries(
+export const exampleArgs = (
+  source: string,
+  name: string,
+  library?: Library,
+): Record<string, unknown> => {
+  const consts = library === 'react' ? constsOf(source) : undefined;
+  return Object.fromEntries(
     (tagOf(source, name)?.attributes ?? [])
-      .map(({ name: key, text }) => [key, literalOf(text)] as const)
+      .map(({ name: key, text }) => [key, literalOf(text, consts)] as const)
       .filter(([key, value]) => /^[a-z]\w*$/i.test(key) && key !== 'slot' && value !== undefined),
   );
+};
 
 export const withStoryProps = (source: string, name: string, library: Library): string => {
   const tag = tagOf(source, name);
@@ -97,7 +112,7 @@ export const storyCode = ({ library }: { library: Library }) => ({
     if (story === undefined) return undefined;
     const { file: shown } = componentOf(file);
     this.addWatchFile(shown);
-    const args = exampleArgs(readFileSync(shown, 'utf8'), story);
+    const args = exampleArgs(readFileSync(shown, 'utf8'), story, library);
     return `${readFileSync(file, 'utf8')}\nExample.args = ${JSON.stringify(args)};\n`;
   },
 });

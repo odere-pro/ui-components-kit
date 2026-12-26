@@ -1,11 +1,10 @@
 .PHONY: dev.install test.affected test.lint check-all test.speed test.faults test.measure test.visual test.visual-update test.visual-changed test.visual-parity test.pages-parity pkg.pack pkg.size dev.ci-lint
 
 TASKS ?= lint typecheck test
-LIBRARIES := astro svelte
-LIBRARY_NAMES := $(sort $(LIBRARIES) react)
+LIBRARIES := astro react svelte
 LIBRARY ?=
-ifneq ($(filter-out $(LIBRARY_NAMES) none,$(LIBRARY)),)
-$(error LIBRARY is $(LIBRARY), but it can be $(LIBRARY_NAMES) or none)
+ifneq ($(filter-out $(LIBRARIES) none,$(LIBRARY)),)
+$(error LIBRARY is $(LIBRARY), but it can be $(LIBRARIES) or none)
 endif
 EACH_LIBRARY = $(LIBRARIES:%=--filter=@odere-pro/ui-components-kit-%)
 NO_LIBRARY = $(LIBRARIES:%=--filter='!@odere-pro/ui-components-kit-%')
