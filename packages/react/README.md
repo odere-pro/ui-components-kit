@@ -159,7 +159,7 @@ Each component imports its own style. A component throws an error with a message
 
 ## Server render
 
-Each component renders on the server and hydrates in the browser. In an app with React Server Components, a Server Component can draw each component and give it text, data and content. A file that gives a function to a component, such as `onClick` or `onConfirm`, starts with `'use client'`.
+Each component renders in the browser, and on the server with `react-dom/server`. `hydrateRoot` then hydrates it in the browser. In an app with React Server Components, a Server Component can draw each component and give it text, data and content. A file that gives a function to a component, such as `onClick` or `onConfirm`, starts with `'use client'`.
 
 If your server loads the package without a bundler, tell your tool to bundle it, because Node cannot import a `.css` file. In Vite, write `ssr: { noExternal: [/^@odere-pro\/ui-components-kit-/] }`.
 
@@ -244,7 +244,7 @@ Call `event.preventDefault()` to keep the component as it is, for example until 
 
 ## Dark and light mode
 
-The ModeSwitch keeps the choice of the user for the next visit. If your server renders the page, set the saved mode before the page shows. Write this in the root layout:
+The ModeSwitch keeps the choice of the user for the next visit. If your server renders the page, set the saved mode before the page shows. Write this in the component that draws the `html` element:
 
 ```tsx
 import type { ReactNode } from 'react';

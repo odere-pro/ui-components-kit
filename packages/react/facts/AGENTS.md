@@ -38,4 +38,4 @@ An agent guesses the props of a component that it does not know. The facts come 
 - If a sentence of the advice is wrong for React, add a rule to `react-words.ts` or `script-words.ts`. A test fails when no source has the text of a rule.
 - An example imports from `@odere-pro/ui-components-kit-react`, as an app does. It keeps a changing value in `useState` and gives it to a prop.
 - An example with a listener or a hook starts with `'use client'`. Without it, the example fails in a Server Component.
-- The page of the pattern "document page" has no script for the saved mode. That script goes in the root layout, and only when a server renders the page. The page of the ModeSwitch tells how.
+- The page of the pattern "document page" has no script for the saved mode. That script goes in the component that draws the `html` element, and only when a server renders the page. The page of the ModeSwitch tells how.

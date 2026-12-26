@@ -9,7 +9,7 @@ export interface Index {
 const SHARED = [
   'Each component takes the attributes of its root element, such as `id`, `className` and `data-*`. The `ref` of a component gives its root element.',
   'Each row of "Slots" is a prop with that name. It takes any React content. The content between the tags of a component is the prop `children`.',
-  'A component adds its own style and behaviour. Import the theme 1 time, in the root layout of the app: `import "@odere-pro/ui-components-kit-css/theme.css";`. The Frame and the DocLayout import it for you.',
+  'A component adds its own style and behaviour. Import the theme 1 time, in the file that starts the app: `import "@odere-pro/ui-components-kit-css/theme.css";`. The Frame and the DocLayout import it for you.',
   'A component holds no text of its own. Each text comes from a prop.',
   'A component throws an error with a message when a prop has a problem, such as an empty label.',
   'A new value of a prop changes the page. So keep a value such as `working`, `message` or `open` in `useState`, in place of a script that changes the elements.',
