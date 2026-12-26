@@ -109,6 +109,8 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/release-dry-run.test.mjs` | Test that the dry run calls no publish command and no tag push, and of its report, `--tags` and `--notes` |
 | `scripts/release-package-tags.test.mjs` | Test that the tag steps of `release.yml` put each package tag on the origin, and stop when git makes none. It runs the text of the steps in a temp repo where git has no name |
 | `scripts/release-workflow.test.mjs` | Test that `release.yml` runs the steps of the dry run, starts from a version tag, and never publishes after a start by hand |
+| `scripts/release-notes.mjs` | Joins the changelogs of the packages for the GitHub release of a version tag. It gives an equal change 1 time, and fails when the tag is not the version of each package |
+| `scripts/release-notes.test.mjs` | Test of these notes, with temp folders |
 | `scripts/release-tag.mjs` | Checks the tag that starts a release: it equals the version of each public package, no changeset waits, and its commit is on `main` |
 | `scripts/release-tag.test.mjs` | Test of the tag check, with small git repos in a temp folder |
 | `scripts/figma-check.mjs`, `scripts/figma-check.test.mjs` | The test uses token files in a temp folder. The script checks `packages/tokens/tokens.json` against the DTCG and Tokens Studio multi-set form: each token has `$value` and `$type` (a group `$type` counts, and an object with no child token or group is a token), each set is in `$metadata.tokenSetOrder` and active in a theme of `$themes`, each alias `{a.b}` resolves in the sets of each theme, and no alias loops. When no path is given and the file is missing, it prints that the file is missing and exits 0 |

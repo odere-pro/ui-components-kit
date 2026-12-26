@@ -26,7 +26,7 @@ A change takes this path to a user:
 3. The owner sets the tag `v` and the version on `main`. The tag starts `release.yml`.
 4. The workflow compares the tag with the version of each package, and runs all checks.
 5. The owner approves the environment `npm`. The workflow builds and publishes each package.
-6. The workflow adds 1 tag and 1 GitHub release for each package.
+6. The workflow adds 1 tag and 1 GitHub release for each package, then 1 GitHub release for all packages.
 7. The plugins of `odere-pro/ui-components-marketplace` follow with their own release.
 
 ### The packages and their names
@@ -100,7 +100,7 @@ A tag of 1 package, such as `@odere-pro/ui-components-kit-css@0.4.0`, starts not
 | Job | Rights | Steps |
 |---|---|---|
 | `verify` | Read only. The checkout keeps no token | For a tag, the check of the tag and the check of the environment `npm`. Then the install, the check of the `repository` field, `make check-all`, `changeset version`, the build, `make pkg pack`, then the report of the versions, the changelog and the package contents to the job summary |
-| `publish` | Write to the repo, and an OpenID Connect (OIDC) token for npm. It waits for the approval of the environment `npm` | Install with no dependency scripts, the check of the tag, the build, the check of the `repository` field, a name for git, the publish with provenance, the missing tags, the check that each package has its tag, the push of the tags and one GitHub release for each tag |
+| `publish` | Write to the repo, and an OpenID Connect (OIDC) token for npm. It waits for the approval of the environment `npm` | Install with no dependency scripts, the check of the tag, the build, the check of the `repository` field, a name for git, the publish with provenance, the missing tags, the check that each package has its tag, the push of the tags, one GitHub release for each tag, and one GitHub release for all packages |
 
 `node scripts/release-tag.mjs <tag>` is the check of the tag. It stops the run in each of these cases:
 
@@ -108,7 +108,7 @@ A tag of 1 package, such as `@odere-pro/ui-components-kit-css@0.4.0`, starts not
 - A changeset waits in `.changeset/`. Then the version pull request is missing, or a later change came in.
 - The commit of the tag is not on `main`.
 
-The workflow changes no version and pushes no commit. So a merge into `main` during a run changes nothing in the release. The tags and the release notes go out also after a partial publish.
+The workflow changes no version and pushes no commit. So a merge into `main` during a run changes nothing in the release. The tags and the release notes of the packages go out also after a partial publish. The release for all packages goes out only when each step before it passed.
 
 The publish uses npm trusted publishing. The `publish` job gets a short-lived OIDC token from GitHub (`id-token: write`). The repo and the workflow hold no npm token.
 
@@ -201,11 +201,7 @@ An agent can do steps 1 to 3. Only the owner does steps 4 to 6.
 6. Check the new versions on npmjs.com and the provenance mark of each package. npm can need 10 minutes to show them.
 7. In `odere-pro/ui-components-marketplace`, take the facts of the new version into `astro-kit` and `svelte-kit`. Give both the same major and minor number. The owner tags them.
 
-The workflow writes no GitHub release for the version tag. Until the owner writes one, GitHub shows the release before it as "Latest". The owner writes it after step 6, with the notes for all packages in a file:
-
-```bash
-gh release create v1.2.3 --repo odere-pro/ui-components-kit --verify-tag --latest --title "ui-components-kit 1.2.3" --notes-file notes.md
-```
+The workflow writes the GitHub release of the version tag from the changelogs, and that release takes the mark "Latest". To see its text before the tag, run `node scripts/release-notes.mjs v1.2.3` with the version of the packages. The owner can edit the release on GitHub, and a new run does not change it.
 
 A push of the tag from a checkout does not work: the `pre-push` hook refuses each tag, so that no agent can push one. The command of step 4 sets the tag on GitHub.
 
@@ -237,4 +233,5 @@ If npm already has 1 package of the version, do not remove the tag. A version nu
 - `changeset publish` publishes only the versions that npm does not have. It makes a tag only for a version that it publishes in the same run.
 - `changeset git-tag` makes the tag of each version that has none, on GitHub too. It runs only after a publish step that passed.
 - Git needs a name to make these tags. With no name, Changesets makes no tag and reports success. `node scripts/release-dry-run.mjs --check-tags` stops the job in that case.
-- The last step writes the GitHub release of each current tag that has none. Such a release never takes the mark "Latest".
+- One step writes the GitHub release of each current package tag that has none. Such a release never takes the mark "Latest".
+- The last step writes the release of the version tag when it has none. `scripts/release-notes.mjs` joins the changelogs of the packages for it.

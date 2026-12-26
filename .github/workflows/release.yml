@@ -119,3 +119,10 @@ jobs:
             gh release view "$tag" > /dev/null 2>&1 ||
               gh release create "$tag" --verify-tag --latest=false --title "$tag" --notes-file "$RUNNER_TEMP/notes.md"
           done
+      - name: Write the release for all packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/release-notes.mjs "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --verify-tag --latest --title "ui-components-kit ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.md"
