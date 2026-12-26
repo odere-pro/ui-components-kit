@@ -120,3 +120,16 @@ test('T-2 --tags fails on an empty list, and prints the made tags after a partia
   assert.equal(partial.status, 0);
   assert.equal(partial.stdout.trim(), SECOND);
 });
+
+test('T-2 a private package needs no tag', () => {
+  const { repo } = releaseRepo();
+  mkdirSync(join(repo, 'packages/c'));
+  writeFileSync(
+    join(repo, 'packages/c/package.json'),
+    JSON.stringify({ name: '@x/c', version: '0.0.0', private: true }),
+  );
+  git(repo, 'tag', FIRST);
+  git(repo, 'tag', SECOND);
+  const result = script(repo, '--check-tags');
+  assert.equal(result.status, 0, result.stderr);
+});

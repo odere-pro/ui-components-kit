@@ -56,7 +56,7 @@ export function changelogSection(text, version) {
   return (end === -1 ? rest : rest.slice(0, end)).join('\n').trim();
 }
 
-function packages(root) {
+export function packages(root) {
   const dir = join(root, 'packages');
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
@@ -69,8 +69,10 @@ function packages(root) {
         path: `packages/${name}`,
         name: manifest.name,
         version: manifest.version,
+        private: manifest.private === true,
       };
-    });
+    })
+    .filter((pkg) => !pkg.private);
 }
 
 function changelogOf(pkg) {
