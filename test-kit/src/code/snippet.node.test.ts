@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { changedExample, snippetOf } from './snippet.ts';
+import type { Library } from './types.ts';
 import { valueText } from './values.ts';
 
 const add16 = '<svg viewBox="0 0 16 16"></svg>';
@@ -12,7 +13,7 @@ const parts = [
 ];
 const base = { name: 'Card', parts, icons: { add16 } };
 
-const codeOf = (library: 'astro' | 'svelte', args: Record<string, unknown>): string =>
+const codeOf = (library: Library, args: Record<string, unknown>): string =>
   snippetOf({ ...base, library, args })[0]?.code ?? '';
 
 test('a use without slots is 1 import and 1 tag, in the syntax of the library', () => {
@@ -61,6 +62,66 @@ test('a part that is not in the library comes with its file', () => {
   });
   expect(files.map(({ name }) => name)).toEqual(['CardExample.astro', 'StoryText.astro']);
   expect(files[0]?.code).toContain("import StoryText from './StoryText.astro';");
+});
+
+test('React gives a slot as a prop, HTML as JSX children, an event and the Icon part', () => {
+  const args = {
+    title: 'Orders',
+    onClose: () => undefined,
+    slots: {
+      default: '<p class="lead">Late {now}</p>',
+      icon: { component: Text, props: { svg: add16 } },
+      footer: '<label for="q">Note</label>',
+    },
+  };
+  expect(snippetOf({ ...base, library: 'react', args })).toEqual([
+    {
+      name: 'CardExample.tsx',
+      code: `import { add16 } from '@odere-pro/ui-components-kit-icons';
+import Card from '@odere-pro/ui-components-kit-react/Card';
+import Icon from '@odere-pro/ui-components-kit-react/Icon';
+
+export default function CardExample() {
+  return (
+    <Card
+      title="Orders"
+      onClose={(event) => console.log(event)}
+      icon={<Icon svg={add16} />}
+      footer={
+        <>
+          <label htmlFor="q">Note</label>
+        </>
+      }
+    >
+      <p className="lead">Late {'{'}now{'}'}</p>
+    </Card>
+  );
+}
+`,
+    },
+  ]);
+});
+
+test('a React slot prop holds a part alone with no fragment, and a list in a fragment', () => {
+  const badge = { component: Badge, props: { label: 'New' } };
+  expect(codeOf('react', { slots: { aside: badge } })).toContain(
+    'return <Card aside={<Badge label="New" />} />;',
+  );
+  expect(codeOf('react', { slots: { aside: [badge, badge] } })).toContain(
+    '<>\n          <Badge label="New" />\n          <Badge label="New" />\n        </>',
+  );
+});
+
+test('a React part that is not in the library is imported with no file ending', () => {
+  const file = { name: 'StoryText.tsx', code: 'export default null;\n' };
+  const files = snippetOf({
+    ...base,
+    parts: [{ part: Text, name: 'StoryText', files: [file] }],
+    library: 'react',
+    args: { slots: { default: { component: Text, props: {} } } },
+  });
+  expect(files.map(({ name }) => name)).toEqual(['CardExample.tsx', 'StoryText.tsx']);
+  expect(files[0]?.code).toContain("import StoryText from './StoryText';");
 });
 
 test('a part that no import names stops the snippet', () => {

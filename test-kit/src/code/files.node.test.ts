@@ -114,3 +114,59 @@ test('1 command writes each file with the same text', async () => {
   for (const { name, code } of files)
     expect(readFileSync(join(root, 'src/card', name), 'utf8')).toBe(code);
 });
+
+test('the React code imports library parts with no file ending, and local files by name', () => {
+  write('src/components/Card/Card.tsx', 'export default null;\n');
+  write('src/Icon.tsx', 'export default null;\n');
+  write('src/compositions/data.ts', 'export const rows = [];\n');
+  write('src/compositions/page.css', 'p {}\n');
+  const page = write(
+    'src/compositions/Page.tsx',
+    `import Card from '../components/Card/Card.tsx';
+import Icon from '../Icon.tsx';
+import { rows } from './data.ts';
+import './page.css';
+`,
+  );
+  const files = filesFrom(page, 'react');
+  expect(files.map(({ name }) => name)).toEqual(['Page.tsx', 'data.ts', 'page.css']);
+  expect(files[0]?.code).toBe(
+    `import Card from '@odere-pro/ui-components-kit-react/Card';
+import Icon from '@odere-pro/ui-components-kit-react/Icon';
+import { rows } from './data';
+import './page.css';
+`,
+  );
+});
+
+test('a React example takes the values of the controls as the props of its function', () => {
+  const source = 'export default function CardExample() {\n  return <Card title="A" />;\n}\n';
+  expect(withStoryProps(source, 'Card', 'react')).toBe(
+    'export default function CardExample(storyProps: Record<string, unknown>) {\n' +
+      '  return <Card title="A" {...storyProps} />;\n}\n',
+  );
+});
+
+test('a React example story shows the example under its own file name', () => {
+  write('src/components/Card/Card.tsx', 'export default null;\n');
+  write('src/components/Card/example/Card.tsx', 'export default null;\n');
+  const story = write(
+    'src/components/Card/example/CardExample.stories.ts',
+    storyOf('X', './Card.tsx'),
+  );
+  const code = codeOf(story, 'react');
+  expect(code.kind).toBe('example');
+  expect(code.files.map(({ name }) => name)).toEqual(['CardExample.tsx']);
+});
+
+test('the React setup lines name the React package, and Icon is not a needed component', () => {
+  const code = `import Button from '@odere-pro/ui-components-kit-react/Button';
+import Icon from '@odere-pro/ui-components-kit-react/Icon';`;
+  const files = [{ name: 'CardExample.tsx', code }];
+  expect(installLine('react', files)).toBe(
+    `npm install ${['react', 'css', 'icons', 'core']
+      .map((name) => `@odere-pro/ui-components-kit-${name}`)
+      .join(' ')}`,
+  );
+  expect(needsOf('Card', files)).toEqual(['Button. The code imports it.']);
+});
