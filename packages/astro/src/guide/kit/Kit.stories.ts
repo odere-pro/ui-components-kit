@@ -95,6 +95,7 @@ export const SwatchShowsItsColour = {
 export const SwatchCopies = {
   tags: testOnly,
   play: async ({ canvasElement }: Play) => {
+    await document.fonts.ready;
     const written = bound(canvasElement);
     const seal = swatch(canvasElement, 'seal');
     const [code, variable] = all(seal, 'button');
@@ -118,6 +119,7 @@ export const SwatchCopies = {
 export const SwatchSaysThatItCannotCopy = {
   tags: testOnly,
   play: async ({ canvasElement }: Play) => {
+    await document.fonts.ready;
     bound(canvasElement, false);
     const code = firstOf<HTMLElement>(swatch(canvasElement, 'seal'), 'button');
     await userEvent.click(code);
