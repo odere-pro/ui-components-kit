@@ -10,5 +10,5 @@ timestamp: 2026-12-26T12:30:00Z
 
 | Item | Why it is open | Who decides |
 |---|---|---|
-| Build the other components, then the compositions, the screens and the guide | This step built the base only | The plan of the owner |
-| Make the package public, with its images, facts, size budget and test app | A user needs each component first | The owner |
+| Build the other compositions, the screens and the guide | React has each component, and 1 composition: `markdown-mapping` | The plan of the owner |
+| Make the package public, with its images, facts, size budget and test app | The library has no guide yet | The owner |
