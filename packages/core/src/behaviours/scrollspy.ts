@@ -1,3 +1,4 @@
+import { watchContent } from './shared/new-content.ts';
 import { atPageEnd, scrollTarget } from './shared/scroll-target.ts';
 
 export type PartBox = { top: number; sections: number[] };
@@ -40,6 +41,8 @@ const SECTIONS = [
   ':scope > [data-section]',
   ':scope > .ui-markdown:not([data-part]) > [data-section]',
 ].join();
+
+const WATCHED = '[data-part], [data-section], [data-toc], [data-part-link], [data-ui-counter]';
 
 const jumpState = (
   jump: Element,
@@ -142,11 +145,13 @@ export function bindScrollspy(root: ParentNode, win: Window): () => void {
   win.addEventListener('focusout', onScroll);
   const height = new ResizeObserver(onScroll);
   height.observe(win.document.body);
+  const stopWatch = watchContent(win.document.body, WATCHED, onScroll);
   target.aim(win.location.href);
   update();
   return () => {
     win.cancelAnimationFrame(frame);
     height.disconnect();
+    stopWatch();
     win.removeEventListener('scroll', onScroll);
     win.removeEventListener('resize', update);
     win.removeEventListener('scrollend', onScrollEnd);
