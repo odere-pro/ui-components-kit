@@ -19,16 +19,25 @@ React has no baseline images until its last step, so `src/images/` cannot compar
 3. Read the report. `out/pages/<look>/` holds the 2 images and the difference.
 4. Correct React. Do not add a tolerance.
 
-| File            | Role                                                                                                             |
-| --------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `run.ts`        | The command                                                                                                      |
-| `compare.ts`    | Opens the stories in 4 pairs of tabs, and finds the faults                                                       |
-| `looks.ts`      | The looks of a story: light and dark for each. The default story also has the classic theme and a page of 390 px |
-| `story-page.ts` | Opens 1 story, waits for its play test, ends each transition, then reads the tree and takes the image            |
-| `site.ts`       | Serves a static Storybook                                                                                        |
+| File             | Role                                                                                                             |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `run.ts`         | The command                                                                                                      |
+| `compare.ts`     | Opens the stories in 4 pairs of tabs, and finds the faults                                                       |
+| `looks.ts`       | The looks of a story: light and dark for each. The default story also has the classic theme and a page of 390 px |
+| `story-page.ts`  | Opens 1 story, waits for its play test, ends each transition, then reads the tree and takes the image            |
+| `live-frames.ts` | Loads each `iframe` of a page and waits for its story                                                            |
+| `words.ts`       | Gives the texts that the Astro page takes from React: the listed exceptions and the name of the package          |
+| `site.ts`        | Serves a static Storybook                                                                                        |
 
 - The 2 pages open at the same time in 1 browser, so the fonts and the engine are the same.
-- An example can show the package name of its own library, such as an install command. Before the picture, the text `ui-components-kit-astro` of the Astro page becomes `ui-components-kit-react`. The rest of the page must be equal, and a React page that names the Astro package fails.
 - Chromium starts with `--disable-partial-raster`, so it always draws a whole tile. Without it, Chromium draws only the changed part again, and the rounded corner of a button can differ by 6 to 17 pixels from 1 picture to the next. Astro alone showed this in a Dialog and in a Toast. With the switch, each of 13 looks gave 1 image in all tries, the same in Astro and React.
 - A transition stays, because some play tests read its time. They fail with reduced motion. The check ends each transition before it takes the image.
-- The guide pages of `../images/own-code.ts` show code of their own framework, so their text and their height differ. The run leaves them out and prints their number. The HTML check covers them, with each text listed in `../react-guide-exceptions.ts`.
+- A guide page shows code of its own framework. Before the picture, each text that `../react-exceptions.ts` lists for the story file replaces the text of Astro. So the whole page must be equal, also the pages of `../images/own-code.ts`. `words.ts` gives the texts, and `run.ts` loads it with Vite, because the data of the pages imports pictures.
+- `leftOut` in `run.ts` lists each story that the check does not compare, with its reason. The HTML check still compares it.
+- The inspector of the guide keeps its tallest height. That height depends on the time when the font comes, so the check clears it before the picture.
+- A page can hold live screens in an `iframe` that loads late. `live-frames.ts` loads each one at once and waits for the end of its story.
+- Before the picture, the check adds 1 font that no text uses. Then Chromium looks up the fonts again and draws the text anew. The Storybook of Astro declares its font 2 times, so it does this by itself, and React does not. Without the extra font, the text of an open menu moved by less than 1 pixel.
+- The check makes the window as tall as the page, waits until the page rests, and then takes the picture. Do not use `fullPage` of Playwright: it changes the window while it takes the picture. The scrollspy answers to the new size with another current link, and half of the pictures came before that answer. The accessibility tree is read before, at the normal size.
+- Some play tests stop the scripts of the page. The Storybook of React starts them again after each test, and the Storybook of Astro does not. So the check sends the event `astro:page-load`, which starts them in Astro. A script that still runs does not start again.
+- The scrollspy keeps the place of the last jump until a scroll ends. So the check scrolls to 1 px and back to the top before it reads the page.
+- The page Layout has a known fault in Astro: a `<script>` stands between `.layout-steps` and the next `.kit-rule`, so the rule with `+` does not match and 34 px of space are missing. The check takes this 1 tag out. Delete `dropScriptBetweenNeighbours` when Astro is correct.

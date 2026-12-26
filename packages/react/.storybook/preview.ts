@@ -18,7 +18,6 @@ const mode = import.meta.env.VITE_STORY_MODE;
 keepPlaceLinksInStory(document);
 showProblemsAsNote(document);
 
-type Tagged = { tags: readonly string[] };
 type Context = { globals: Record<string, unknown>; component?: ComponentType };
 
 let warnings: ReturnType<typeof holdWarnings> | undefined;
@@ -77,9 +76,9 @@ export default {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     };
   },
-  afterEach: ({ tags }: Tagged) => {
+  afterEach: () => {
     warnings?.check();
-    if (tags.includes('dev')) startComponentScripts();
+    startComponentScripts();
     return scrollToStart(window);
   },
   parameters: {
