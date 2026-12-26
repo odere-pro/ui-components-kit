@@ -138,6 +138,8 @@ Your app installs each package that its files import:
 Import the theme once in the layout of your app, then each component from its own path:
 
 ```tsx
+'use client';
+
 import '@odere-pro/ui-components-kit-css/theme.css';
 import Button from '@odere-pro/ui-components-kit-react/Button';
 import Section from '@odere-pro/ui-components-kit-react/Section';
@@ -154,6 +156,10 @@ export default function Page() {
 ```
 
 Each component imports its own style. A component throws an error with a message when its props have a problem, such as an empty label. The props are the same as in `@odere-pro/ui-components-kit-astro`. A slot of the Astro component is a prop here, and it takes any React content. The default slot is `children`.
+
+## Server render
+
+Each component renders in the browser, and on the server with `react-dom/server`. `hydrateRoot` then hydrates it in the browser. In an app with React Server Components, a Server Component can draw each component and give it text, data and content. A file that gives a function to a component, such as `onClick` or `onConfirm`, starts with `'use client'`.
 
 If your server loads the package without a bundler, tell your tool to bundle it, because Node cannot import a `.css` file. In Vite, write `ssr: { noExternal: [/^@odere-pro\/ui-components-kit-/] }`.
 
@@ -180,6 +186,8 @@ export const AddButton = () => (
 Give `value` and `onChange` to keep a form control and your data equal. `onChange` gets the event, then the new value:
 
 ```tsx
+'use client';
+
 import { useState } from 'react';
 import Checkbox from '@odere-pro/ui-components-kit-react/Checkbox';
 import Field from '@odere-pro/ui-components-kit-react/Field';
@@ -207,8 +215,14 @@ export default function Order() {
 }
 ```
 
-- `defaultValue` and `defaultChecked` give only the first value. The browser then holds the value.
-- `value` or `checked` with no `onChange` is also only the first value.
+| Props that hold the value | Form controls |
+|---|---|
+| `value` or `defaultValue` | Field, TextArea, Select, Autocomplete, OptionGroup, Slider |
+| `values` or `defaultValues` | CheckboxGroup, MultiSelect |
+| `checked` or `defaultChecked` | Checkbox, Option |
+
+- `defaultValue`, `defaultValues` and `defaultChecked` give only the first value. The browser then holds the value.
+- `value`, `values` or `checked` with no `onChange` is also only the first value.
 - A form reset gives back the last value that your app itself gave, and it calls `onChange`.
 - The event is an event of the browser, not of React. `event.target` is the form control.
 
@@ -227,3 +241,81 @@ A component sends its own events, such as `confirm` of the Dialog. Listen with a
 ```
 
 Call `event.preventDefault()` to keep the component as it is, for example until your server answers. The `ref` of a component gives its root element.
+
+## Dark and light mode
+
+The ModeSwitch keeps the choice of the user for the next visit. If your server renders the page, set the saved mode before the page shows. Write this in the component that draws the `html` element:
+
+```tsx
+import type { ReactNode } from 'react';
+import { mode } from '@odere-pro/ui-components-kit-core';
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: mode.prePaint }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+The script writes `data-mode` on the `html` element before React starts. So this element needs `suppressHydrationWarning`.
+
+If a Frame or a DocLayout has `sideControls`, add a second `script` element with `sideColumns.prePaint` of the same package. It sets the saved widths of the side columns.
+
+## Markdown
+
+The `Markdown` component draws the text of a Markdown file with the components of the library. To read the file, install 1 more package:
+
+```bash
+npm install @odere-pro/ui-components-kit-markdown
+```
+
+Then give its result to the component:
+
+```tsx
+import '@odere-pro/ui-components-kit-css/theme.css';
+import { parseMarkdown } from '@odere-pro/ui-components-kit-markdown';
+import DocLayout from '@odere-pro/ui-components-kit-react/DocLayout';
+import Markdown from '@odere-pro/ui-components-kit-react/Markdown';
+import Toc from '@odere-pro/ui-components-kit-react/Toc';
+import text from '../docs/guide.md?raw';
+
+const tree = parseMarkdown(text, { resolve: (address) => address.replace(/\.md\b/, '') });
+const texts = {
+  copy: { label: 'Copy', done: 'Copied', error: 'Select the text', errorLabel: 'Error' },
+  externalHint: '(opens in a new tab)',
+  table: 'Table',
+  footnotes: 'Footnotes',
+  footnote: 'Footnote',
+  back: 'Back to the text',
+  done: 'Done:',
+  open: 'Open:',
+  added: 'Added',
+  removed: 'Removed',
+};
+
+export default function Guide() {
+  return (
+    <DocLayout
+      title={tree.title}
+      leftLabel="Guides"
+      rightLabel="On this page"
+      right={<Toc part="1" label="On this page" items={tree.sections} />}
+    >
+      <Markdown tree={tree} texts={texts} part="1" omitTitle />
+    </DocLayout>
+  );
+}
+```
+
+`?raw` is the way of Vite to import a text. In another tool, read the file with the tool that it has.
+
+If the text has no sections, leave out the prop `right`. With no Toc, give the text itself: `<Markdown text={text} texts={texts} />`. The component writes no HTML of the text, so it is safe with a file that you did not write.
+
+## Use it with an agent
+
+The package holds the facts of its components for a coding agent, in `node_modules/@odere-pro/ui-components-kit-react/dist/facts/`. Start with `index.md`. It lists each component with its use, then each pattern and the theme. The facts always fit the installed version.

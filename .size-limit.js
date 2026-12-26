@@ -42,6 +42,10 @@ const budgets = [
   ),
   files('svelte', 'facts for agents', 'packages/svelte/dist/facts/**/*', 84100),
   files('svelte', 'Markdown drawing', 'packages/svelte/dist/src/markdown/*.{svelte,js}', 3900),
+  code('react', 250),
+  files('react', 'components', 'packages/react/dist/{components/*,form,frame,list}/*.js', 48800),
+  files('react', 'facts for agents', 'packages/react/dist/facts/**/*', 90300),
+  files('react', 'Markdown drawing', 'packages/react/dist/markdown/*.js', 5100),
 ];
 
 export default budgets.map(({ bytes, ...entry }) => ({

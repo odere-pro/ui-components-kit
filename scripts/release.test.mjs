@@ -9,7 +9,6 @@ const url = (path) => new URL(`../${path}`, import.meta.url);
 const read = (path) => readFileSync(url(path), 'utf8');
 const packages = readdirSync(url('packages')).filter((name) => !name.startsWith('.'));
 const ROOT = fileURLToPath(url('.'));
-const publicPackages = packages.filter((name) => !isPrivate(ROOT, name));
 const manifests = [
   JSON.parse(read('package.json')),
   ...packages.map((name) => JSON.parse(read(`packages/${name}/package.json`))),
@@ -64,13 +63,13 @@ const budgets = async (query, bytes) => {
   return entries;
 };
 
-test('F-6b the size budget covers each public package and reads SIZE_BUDGET_BYTES', async () => {
+test('F-6b the size budget covers each package and reads SIZE_BUDGET_BYTES', async () => {
   assert.match(read('mk/workspace.mk'), /^pkg\.size:/m);
   const entries = await budgets('override', '123');
   const covered = new Set(entries.map((entry) => entry.name.split(':')[0]));
   assert.deepEqual(
     [...covered].sort(),
-    publicPackages.map((name) => `@odere-pro/ui-components-kit-${name}`).sort(),
+    packages.map((name) => `@odere-pro/ui-components-kit-${name}`).sort(),
   );
   assert.ok(entries.every((entry) => entry.limit === '123 B'));
 });
@@ -78,7 +77,7 @@ test('F-6b the size budget covers each public package and reads SIZE_BUDGET_BYTE
 test('M-13 the size budget bundles each entry and measures the styles, the fonts and the files of each library', async () => {
   const entries = await budgets('default');
   const paths = entries.map((entry) => entry.path);
-  for (const name of publicPackages) {
+  for (const name of packages) {
     const main = JSON.parse(read(`packages/${name}/package.json`)).exports['.'].default;
     const path = `packages/${name}/${main.replace('./', '')}`;
     assert.ok(
@@ -92,6 +91,7 @@ test('M-13 the size budget bundles each entry and measures the styles, the fonts
     'packages/tokens/dist/tokens.css',
     'packages/astro/src/{components/*,form,list}/*.astro',
     'packages/svelte/dist/src/{components/*,form,list}/*.svelte',
+    'packages/react/dist/{components/*,form,frame,list}/*.js',
   ])
     assert.ok(paths.includes(path), path);
   assert.ok(entries.every((entry) => /^[1-9]\d* B$/.test(entry.limit)));

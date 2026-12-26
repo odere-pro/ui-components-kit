@@ -1,3 +1,5 @@
+'use client';
+
 import SearchDialog from '@odere-pro/ui-components-kit-react/SearchDialog';
 
 const groups = [

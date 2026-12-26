@@ -40,7 +40,7 @@ The page `fixtures/astro-app/src/pages/pattern/agent-tasks.astro` is this patter
 - Show the state in words. A mark or a wash alone is never the only sign (A-2, C-4, DS-1).
 - Use the 4 agent states of the vocabulary and no other.
 - Make one ReviewPanel for each task.
-- Let the page, not the ReviewPanel, change files. The ReviewPanel sends no event of its own.
+- Let the page, not the ReviewPanel, change files. The ReviewPanel sends only the events `showFile` and `commit`.
 - Give a heading to each TaskCard and each ReviewPanel. Pick the level from the page outline.
 - Show the state `error` with its icon and the word, with no wash on the card (A-2, K-5).
 

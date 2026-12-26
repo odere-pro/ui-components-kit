@@ -1,3 +1,5 @@
+'use client';
+
 import InlineDiff from '@odere-pro/ui-components-kit-react/InlineDiff';
 
 const buttons = { accept: 'Accept', reject: 'Reject', acceptAll: 'Accept all', undo: 'Undo' };
