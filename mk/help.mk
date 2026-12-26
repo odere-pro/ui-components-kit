@@ -6,7 +6,7 @@ CMDS_dev := install hooks ci-lint storybook compare
 DEFAULT_dev := install
 
 TITLE_test := Run the package checks
-CMDS_test := affected gates scripts lint speed coverage faults measure visual visual-update visual-changed visual-parity
+CMDS_test := affected gates scripts lint speed coverage faults measure visual visual-update visual-changed visual-parity pages-parity
 DEFAULT_test := affected
 
 TITLE_redline := Run the red lines
@@ -39,7 +39,7 @@ DEFAULT_pkg := pack
 
 ABOUT_BASE := the git ref to compare with, from TURBO_SCM_BASE in CI (empty: the script finds the base)
 ABOUT_TASKS := the turbo tasks to run on the affected packages
-ABOUT_LIBRARY := the library to run, astro or svelte (empty: each package. none: only the packages that are no library)
+ABOUT_LIBRARY := the library to run, astro, react or svelte (empty: each package. none: only the packages that are no library)
 ABOUT_SHARD := the part of the test files to run, such as 1/4 (empty: each file)
 ABOUT_FAULTS := the faults to run, by id or by layer, with commas (empty: each fault that needs no Docker)
 ABOUT_EVAL_RUNS := the runs of each eval case

@@ -1,6 +1,6 @@
 ---
-description: 'The folder of the AppNav for Svelte: its files, what it needs and where its rules are.'
-tags: [svelte, component]
+description: 'The folder of the AppNav for React: its files, what it needs and where its rules are.'
+tags: [react, component]
 timestamp: 2026-12-25T23:45:00Z
 ---
 
@@ -18,24 +18,24 @@ All files of the AppNav are in this folder: the code, the example, the stories a
 
 ## How
 
-| File                               | Role                                          |
-| ---------------------------------- | --------------------------------------------- |
-| `AppNav.svelte`                    | The component. An app gets this file          |
-| `AppNav.test.ts`                   | The tests of the HTML that it renders         |
-| `example/AppNav.svelte`            | The example: the code to copy for a first use |
-| `example/AppNavExample.stories.ts` | Shows the example in Storybook                |
-| `stories/AppNav.stories.ts`        | The states in Storybook, each with its check  |
-| `stories/AppNavFramed.stories.ts`  | More cases in Storybook, each with its check  |
-| `stories/AppNavFramed.svelte`      | Used by the stories only                      |
+| File | Role |
+|---|---|
+| `AppNav.test.ts` | The tests of the HTML that it renders |
+| `AppNav.tsx` | The component. An app gets this file |
+| `example/AppNav.tsx` | The example: the code to copy for a first use |
+| `example/AppNavExample.stories.ts` | Shows the example in Storybook |
+| `stories/AppNav.stories.ts` | The states in Storybook, each with its check |
+| `stories/AppNavFramed.stories.ts` | More cases in Storybook, each with its check |
+| `stories/AppNavFramed.tsx` | Used by the stories only |
 
 The component needs:
 
 - Other components: [Button](../Button)
-- Shared files: [checked.ts](../../checked.ts), [given-props.ts](../../given-props.ts), [icon-named.ts](../../icon-named.ts), [root-attributes.ts](../../root-attributes.ts), [while-shown.ts](../../while-shown.ts)
+- Shared files: [Icon.tsx](../../Icon.tsx), [checked.ts](../../checked.ts), [has-content.ts](../../has-content.ts), [icon-named.ts](../../icon-named.ts), [use-root.ts](../../use-root.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
 
 ## Facts
 
-- `stories/AppNavFramed.svelte` puts an AppNav in the left slot of a Frame, with or without a control in its slot `end`. A story outside a Frame shows only the look of the side column.
+- `stories/AppNavFramed.tsx` puts an AppNav in the left slot of a Frame, with or without a control in its slot `end`. A story outside a Frame shows only the look of the side column.

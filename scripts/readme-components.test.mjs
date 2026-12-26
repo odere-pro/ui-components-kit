@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   LIBRARIES,
@@ -15,6 +17,7 @@ import {
   renderList,
   storybook,
 } from './readme-components.mjs';
+import { isPrivate } from './repo.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const manifest = (library) =>
@@ -39,10 +42,42 @@ for (const library of LIBRARIES) {
 }
 
 test('F-7 a component has the same name, use and story in each library', () => {
-  const [first, ...others] = LIBRARIES.map((library) => loadComponents(ROOT, library));
-  assert.ok(first.length > 60);
-  assert.equal(new Set(first.map(({ story }) => story)).size, first.length);
-  for (const other of others) assert.deepEqual(other, first);
+  const [first, ...others] = LIBRARIES;
+  const all = loadComponents(ROOT, first);
+  assert.ok(all.length > 60);
+  assert.equal(new Set(all.map(({ story }) => story)).size, all.length);
+  for (const library of others) {
+    const own = loadComponents(ROOT, library);
+    const names = new Set(own.map(({ name }) => name));
+    const wanted = isPrivate(ROOT, library) ? all.filter(({ name }) => names.has(name)) : all;
+    assert.deepEqual(own, wanted, library);
+  }
+});
+
+test('a private library lists only the components that it has, a public one each', () => {
+  const root = mkdtempSync(join(tmpdir(), 'readme-components-'));
+  const write = (path, text) => {
+    mkdirSync(dirname(join(root, path)), { recursive: true });
+    writeFileSync(join(root, path), text);
+  };
+  for (const name of ['Card', 'Chip'])
+    write(`packages/core/advice/${name}.md`, `---\ndescription: ${name}.\n---\n`);
+  write(
+    'packages/react/src/components/Card/Card.stories.ts',
+    meta('Components/Content/Card', 'card'),
+  );
+  write('packages/react/package.json', '{ "private": true }');
+  assert.deepEqual(
+    loadComponents(root, 'react').map(({ name }) => name),
+    ['Card'],
+  );
+  write('packages/react/package.json', '{}');
+  assert.throws(() => loadComponents(root, 'react'), /Chip/);
+  rmSync(root, { recursive: true, force: true });
+});
+
+test('the README of React is one of the lists', () => {
+  assert.deepEqual(LIBRARIES, ['astro', 'svelte', 'react']);
 });
 
 test('the link goes to the page of the component, not to a page of its checks', () => {

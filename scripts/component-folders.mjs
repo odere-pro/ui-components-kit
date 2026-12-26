@@ -1,8 +1,10 @@
 import { existsSync, globSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
+import { isPrivate } from './repo.mjs';
 
 const IMPORT = /(?:from|import)\s*['"](\.[^'"]+)['"]/g;
-const CODE = '{astro,svelte,ts}';
+const CODE = '{astro,svelte,ts,tsx}';
+export const ENDINGS = { astro: 'astro', svelte: 'svelte', react: 'tsx' };
 
 const missingIn = (dir, ext) => {
   const name = basename(dir);
@@ -42,6 +44,7 @@ const strayHelpers = (source) =>
 
 export const folderProblems = (root, library) => {
   const base = join(root, 'packages', library);
+  const ending = ENDINGS[library];
   const examples = join(base, 'examples');
   const outside = existsSync(examples)
     ? readdirSync(examples).filter((name) => name !== 'patterns')
@@ -49,8 +52,8 @@ export const folderProblems = (root, library) => {
   return [
     ...globSync('src/components/*/', { cwd: base })
       .sort()
-      .flatMap((dir) => missingIn(join(base, dir), library)),
+      .flatMap((dir) => missingIn(join(base, dir), ending)),
     ...outside.map((name) => `examples/${name} is outside the folder of its component`),
-    ...strayHelpers(join(base, 'src')),
+    ...(isPrivate(root, library) ? [] : strayHelpers(join(base, 'src'))),
   ].map((problem) => `packages/${library}: ${problem}`);
 };

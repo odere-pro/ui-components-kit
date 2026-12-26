@@ -1,6 +1,6 @@
 ---
-description: 'The folder of the DocLayout for Svelte: its files, what it needs and where its rules are.'
-tags: [svelte, component]
+description: 'The folder of the DocLayout for React: its files, what it needs and where its rules are.'
+tags: [react, component]
 timestamp: 2026-12-25T23:45:00Z
 ---
 
@@ -18,24 +18,24 @@ All files of the DocLayout are in this folder: the code, the example, the storie
 
 ## How
 
-| File                                  | Role                                          |
-| ------------------------------------- | --------------------------------------------- |
-| `DocLayout.svelte`                    | The component. An app gets this file          |
-| `DocLayout.test.ts`                   | The tests of the HTML that it renders         |
-| `example/DocLayout.svelte`            | The example: the code to copy for a first use |
-| `example/DocLayoutExample.stories.ts` | Shows the example in Storybook                |
-| `stories/DocLayout.stories.ts`        | The states in Storybook, each with its check  |
-| `stories/DocParts.svelte`             | Used by the stories only                      |
-| `stories/DocWithParts.svelte`         | Used by the stories only                      |
+| File | Role |
+|---|---|
+| `DocLayout.test.ts` | The tests of the HTML that it renders |
+| `DocLayout.tsx` | The component. An app gets this file |
+| `example/DocLayout.tsx` | The example: the code to copy for a first use |
+| `example/DocLayoutExample.stories.ts` | Shows the example in Storybook |
+| `stories/DocLayout.stories.ts` | The states in Storybook, each with its check |
+| `stories/DocParts.tsx` | Used by the stories only |
+| `stories/DocWithParts.tsx` | Used by the stories only |
 
 The component needs:
 
 - Other components: [Frame](../Frame), [Kicker](../Kicker)
-- Shared files: [checked.ts](../../checked.ts), [given-props.ts](../../given-props.ts)
+- Shared files: [checked.ts](../../checked.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
 
 ## Facts
 
-- `stories/DocParts.svelte` gives a Part of level 2 with 2 Sections of level 3. `stories/DocWithParts.svelte` puts it in a DocLayout for the render test.
+- `stories/DocParts.tsx` gives a Part of level 2 with 2 Sections of level 3. `stories/DocWithParts.tsx` puts it in a DocLayout for the render test.

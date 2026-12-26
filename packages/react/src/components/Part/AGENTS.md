@@ -1,6 +1,6 @@
 ---
-description: 'The folder of the Part for Svelte: its files, what it needs and where its rules are.'
-tags: [svelte, component]
+description: 'The folder of the Part for React: its files, what it needs and where its rules are.'
+tags: [react, component]
 timestamp: 2026-12-25T23:45:00Z
 ---
 
@@ -18,26 +18,26 @@ All files of the Part are in this folder: the code, the example, the stories and
 
 ## How
 
-| File                             | Role                                          |
-| -------------------------------- | --------------------------------------------- |
-| `Part.svelte`                    | The component. An app gets this file          |
-| `Part.test.ts`                   | The tests of the HTML that it renders         |
-| `example/Part.svelte`            | The example: the code to copy for a first use |
-| `example/PartExample.stories.ts` | Shows the example in Storybook                |
-| `stories/FramedPart.svelte`      | Used by the stories only                      |
-| `stories/Part.stories.ts`        | The states in Storybook, each with its check  |
-| `stories/PartCases.stories.ts`   | More cases in Storybook, each with its check  |
-| `stories/PartFramed.stories.ts`  | More cases in Storybook, each with its check  |
-| `stories/PartPair.svelte`        | Used by the stories only                      |
+| File | Role |
+|---|---|
+| `Part.test.ts` | The tests of the HTML that it renders |
+| `Part.tsx` | The component. An app gets this file |
+| `example/Part.tsx` | The example: the code to copy for a first use |
+| `example/PartExample.stories.ts` | Shows the example in Storybook |
+| `stories/FramedPart.tsx` | Used by the stories only |
+| `stories/Part.stories.ts` | The states in Storybook, each with its check |
+| `stories/PartCases.stories.ts` | More cases in Storybook, each with its check |
+| `stories/PartFramed.stories.ts` | More cases in Storybook, each with its check |
+| `stories/PartPair.tsx` | Used by the stories only |
 
 The component needs:
 
 - Other components: [Kicker](../Kicker), [Lead](../Lead)
-- Shared files: [checked.ts](../../checked.ts), [given-props.ts](../../given-props.ts), [root-attributes.ts](../../root-attributes.ts)
+- Shared files: [checked.ts](../../checked.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
 
 ## Facts
 
-- `stories/PartPair.svelte` renders 2 Parts for the cases of the spec. `stories/FramedPart.svelte` puts a Part in a Frame.
+- `stories/PartPair.tsx` renders 2 Parts for the cases of the spec. `stories/FramedPart.tsx` puts a Part in a Frame.

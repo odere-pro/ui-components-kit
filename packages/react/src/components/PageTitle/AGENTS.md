@@ -1,6 +1,6 @@
 ---
-description: 'The folder of the PageTitle for Svelte: its files, what it needs and where its rules are.'
-tags: [svelte, component]
+description: 'The folder of the PageTitle for React: its files, what it needs and where its rules are.'
+tags: [react, component]
 timestamp: 2026-12-25T23:45:00Z
 ---
 
@@ -18,24 +18,24 @@ All files of the PageTitle are in this folder: the code, the example, the storie
 
 ## How
 
-| File                                  | Role                                          |
-| ------------------------------------- | --------------------------------------------- |
-| `PageTitle.svelte`                    | The component. An app gets this file          |
-| `PageTitle.test.ts`                   | The tests of the HTML that it renders         |
-| `example/PageTitle.svelte`            | The example: the code to copy for a first use |
-| `example/PageTitleExample.stories.ts` | Shows the example in Storybook                |
-| `stories/AppScreen.svelte`            | Used by the stories only                      |
-| `stories/PageTitle.stories.ts`        | The states in Storybook, each with its check  |
-| `stories/PageTitleFramed.stories.ts`  | More cases in Storybook, each with its check  |
+| File | Role |
+|---|---|
+| `PageTitle.test.ts` | The tests of the HTML that it renders |
+| `PageTitle.tsx` | The component. An app gets this file |
+| `example/PageTitle.tsx` | The example: the code to copy for a first use |
+| `example/PageTitleExample.stories.ts` | Shows the example in Storybook |
+| `stories/AppScreen.tsx` | Used by the stories only |
+| `stories/PageTitle.stories.ts` | The states in Storybook, each with its check |
+| `stories/PageTitleFramed.stories.ts` | More cases in Storybook, each with its check |
 
 The component needs:
 
 - Other components: [Lead](../Lead)
-- Shared files: [checked.ts](../../checked.ts), [given-props.ts](../../given-props.ts), [root-attributes.ts](../../root-attributes.ts)
+- Shared files: [checked.ts](../../checked.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
 
 ## Facts
 
-- `stories/AppScreen.svelte` puts a PageTitle in the slot `header` of a Frame.
+- `stories/AppScreen.tsx` puts a PageTitle in the slot `header` of a Frame.

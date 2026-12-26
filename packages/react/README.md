@@ -5,6 +5,69 @@ The React components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 ## Components
 
 <!-- components:start -->
+
+The package has 20 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
+
+### Actions
+
+| Component | What it is for |
+|---|---|
+| [Button](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-button--default) | A control that starts an action on the page: save, delete, run, open a dialog. |
+| [Link](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-link--default) | A text that takes the user to another page, another site or another place on the page. |
+
+### Forms
+
+| Component | What it is for |
+|---|---|
+| [Checkbox](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-checkbox--default) | A box that turns one option of a form on or off, or picks many options of a group. |
+| [Field](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-field--default) | A form field for a short text, a number, a day or a time, with its label, help text and error message. |
+
+### Dialogs and menus
+
+| Component | What it is for |
+|---|---|
+| [Dialog](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-dialog--default) | A question or a short form over the page, that the user must answer before the work goes on. |
+
+### Navigation
+
+| Component | What it is for |
+|---|---|
+| [AppNav](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-appnav--default) | The links between the pages of an app: a list in the side column, and a top bar with a menu button on a phone. |
+| [PartNav](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-partnav--default) | A numbered list of links to the parts of a long page, that marks the part in view. |
+| [Toc](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-toc--default) | A list of links to the sections of 1 part of a document, that marks the section in view. |
+
+### Page layouts
+
+| Component | What it is for |
+|---|---|
+| [DocLayout](https://odere-pro.github.io/ui-components-kit/react/?path=/story/layouts-doclayout--default) | The layout of a document, a guide or a settings page: navigation on the left, the title and the text, and an optional outline on the right. |
+| [Frame](https://odere-pro.github.io/ui-components-kit/react/?path=/story/layouts-frame--default) | The outer layout of an app screen: navigation on the left, the content in the middle, and an optional column on the right. |
+| [Part](https://odere-pro.github.io/ui-components-kit/react/?path=/story/layouts-part--default) | A major unit of a long document, with a small label, a title and an opening sentence. |
+| [Section](https://odere-pro.github.io/ui-components-kit/react/?path=/story/layouts-section--default) | A topic inside a Part of a document, with a title that a link can go to. |
+
+### Content and text
+
+| Component | What it is for |
+|---|---|
+| [Kicker](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-kicker--default) | A very short label above a heading that tells where the part sits, such as its number or its group. |
+| [Lead](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-lead--default) | One larger sentence under a heading that tells the reader the point of the page or the part. |
+| [List](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-list--default) | The items of a text: with bullets, with numbers, or with the box of a task. |
+| [PageTitle](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-pagetitle--default) | The large title of an app screen, with 1 opening sentence, on a soft ink background. |
+| [VisuallyHidden](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-visuallyhidden--default) | Words that only a screen reader reads, for a meaning that the page shows in another way. |
+
+### Tables and charts
+
+| Component | What it is for |
+|---|---|
+| [StatTiles](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-stattiles--default) | A row of 2 to 6 main numbers, each with a name and a short text that explains it. |
+
+### Work with an agent
+
+| Component | What it is for |
+|---|---|
+| [AgentState](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-agentstate--default) | The state of an agent in words with a colour mark: working, waiting for input, error or done. |
+| [ProvenanceBadge](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-provenancebadge--default) | A small mark that says which agent wrote the text under it, such as Written by agent-2. |
+
 <!-- components:end -->
 
 ## Install

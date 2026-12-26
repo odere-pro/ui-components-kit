@@ -1,6 +1,6 @@
 ---
-description: 'The folder of the List for Svelte: its files, what it needs and where its rules are.'
-tags: [svelte, component]
+description: 'The folder of the List for React: its files, what it needs and where its rules are.'
+tags: [react, component]
 timestamp: 2026-12-25T23:45:00Z
 ---
 
@@ -18,23 +18,23 @@ All files of the List are in this folder: the code, the example, the stories and
 
 ## How
 
-| File                             | Role                                          |
-| -------------------------------- | --------------------------------------------- |
-| `List.svelte`                    | The component. An app gets this file          |
-| `List.test.ts`                   | The tests of the HTML that it renders         |
-| `example/List.svelte`            | The example: the code to copy for a first use |
-| `example/ListExample.stories.ts` | Shows the example in Storybook                |
-| `stories/List.stories.ts`        | The states in Storybook, each with its check  |
-| `stories/ListCases.stories.ts`   | More cases in Storybook, each with its check  |
-| `stories/ListWithSlot.svelte`    | Used by the stories only                      |
+| File | Role |
+|---|---|
+| `List.test.ts` | The tests of the HTML that it renders |
+| `List.tsx` | The component. An app gets this file |
+| `example/List.tsx` | The example: the code to copy for a first use |
+| `example/ListExample.stories.ts` | Shows the example in Storybook |
+| `stories/List.stories.ts` | The states in Storybook, each with its check |
+| `stories/ListCases.stories.ts` | More cases in Storybook, each with its check |
+| `stories/ListWithSlot.tsx` | Used by the stories only |
 
 The component needs:
 
-- Shared files: [checked.ts](../../checked.ts), [given-props.ts](../../given-props.ts), [list/TaskMark.svelte](../../list/TaskMark.svelte), [root-attributes.ts](../../root-attributes.ts)
+- Shared files: [checked.ts](../../checked.ts), [has-content.ts](../../has-content.ts), [list/TaskMark.tsx](../../list/TaskMark.tsx)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
 
 ## Facts
 
-- `stories/ListWithSlot.svelte` is a List with items in its slot, and a List in Small text.
+- `stories/ListWithSlot.tsx` is a List with items in its slot, and a List in Small text.

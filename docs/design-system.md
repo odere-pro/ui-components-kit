@@ -6,7 +6,7 @@ timestamp: 2026-12-20T21:00:00Z
 
 # Design system
 
-Bottom line: the design library is one design system with 3 native component libraries, for Astro, Svelte and React. One spec for each component is the source. The 3 libraries follow the spec and share the same tokens and styles.
+Bottom line: the design library is one design system with 3 native component libraries, for Astro, Svelte and React. One spec for each component is the source. The 3 libraries follow the spec and share the same tokens and styles. React is a private library: it has only a part of the components, and it is not published.
 
 ## Layers
 
@@ -71,7 +71,7 @@ Parity means that the 3 libraries give the same result for the same story id.
 - The parity test mounts the same story in the 3 built Storybooks.
 - It compares the Document Object Model (DOM), the accessibility tree and the screenshot.
 - A difference fails the check. The agent `ds-parity-checker` finds and reports differences.
-- Parity needs the Svelte and React libraries. Until they exist, the test runs on the libraries that exist.
+- Parity needs the Svelte and React libraries. Until they exist, the test runs on the libraries that exist. React is private, so a check compares only the components that it has.
 
 ## Use the system
 

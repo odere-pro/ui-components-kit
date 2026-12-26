@@ -1,6 +1,6 @@
 ---
-description: 'The folder of the Link for Svelte: its files, what it needs and where its rules are.'
-tags: [svelte, component]
+description: 'The folder of the Link for React: its files, what it needs and where its rules are.'
+tags: [react, component]
 timestamp: 2026-12-25T23:45:00Z
 ---
 
@@ -18,18 +18,18 @@ All files of the Link are in this folder: the code, the example, the stories and
 
 ## How
 
-| File                             | Role                                          |
-| -------------------------------- | --------------------------------------------- |
-| `Link.stories.ts`                | The states in Storybook, each with its check  |
-| `Link.svelte`                    | The component. An app gets this file          |
-| `Link.test.ts`                   | The tests of the HTML that it renders         |
-| `example/Link.svelte`            | The example: the code to copy for a first use |
-| `example/LinkExample.stories.ts` | Shows the example in Storybook                |
+| File | Role |
+|---|---|
+| `Link.stories.ts` | The states in Storybook, each with its check |
+| `Link.test.ts` | The tests of the HTML that it renders |
+| `Link.tsx` | The component. An app gets this file |
+| `example/Link.tsx` | The example: the code to copy for a first use |
+| `example/LinkExample.stories.ts` | Shows the example in Storybook |
 
 The component needs:
 
 - Other components: [VisuallyHidden](../VisuallyHidden)
-- Shared files: [checked.ts](../../checked.ts), [given-props.ts](../../given-props.ts), [root-attributes.ts](../../root-attributes.ts)
+- Shared files: [Icon.tsx](../../Icon.tsx), [checked.ts](../../checked.ts), [has-content.ts](../../has-content.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

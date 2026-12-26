@@ -32,7 +32,7 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/vocab-data.test.mjs` | Test of the vocabulary data |
 | `scripts/vocab-diff.mjs` | Finds the changed lines (`changedLines`) for the vocabulary check, the design check and the token lint, and the changed files (`changedFiles`) for the spec check. It compares with the merge base. The prefix settings of git do not change the result. When a git command fails, it stops with an error |
 | `scripts/vocab-diff.test.mjs` | Test of the changed lines and files, with temp repos |
-| `scripts/repo.mjs` | Shared helpers: tracked files, staged files and text read |
+| `scripts/repo.mjs` | Shared helpers: tracked files, staged files, text read and `isPrivate`, which tells if a package is private. A check of the public packages leaves a private one out |
 | `scripts/redline-secrets.mjs` | RL-1: finds secret-shaped content and tracked `.env` files. A value with no quotes counts when its key names a secret and the value has 16 or more characters with a letter and a digit |
 | `scripts/redline-secrets.test.mjs` | Test of RL-1 |
 | `scripts/redline-source.mjs` | RL-2: finds hashed terms in files and commit messages. `--hash "<term>"` prints a hash. The check fails when the hash file has no hash, or has a line that is not a hash or a comment |
@@ -43,8 +43,9 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/redline-release.mjs` | RL-4: finds publish commands, tag pushes and release starts (`gh release`, `gh workflow run`, `gh api`) outside a workflow that the owner starts, by hand or with a version tag. It reads each command as words, so an option between the words changes nothing. It does not scan Markdown files |
 | `scripts/shell-words.mjs` | Splits command text into words for RL-4: continued lines, quotes, substitutions and separators. The RL-4 test covers it |
 | `scripts/redline-release.test.mjs` | Test of RL-4 |
-| `scripts/spec-check.mjs` | The spec check: sections, rule IDs, index rows, coverage, DS rows, props and token parity. `--all` checks each spec, the coverage of the vocabulary, and that each library has a part for each spec and a spec for each part. `--changed` checks the specs that changed since the merge base with `--base <ref>` (default `origin/main`, then `main`) |
+| `scripts/spec-check.mjs` | The spec check: sections, rule IDs, index rows, coverage, DS rows, props and token parity. `--all` checks each spec, the coverage of the vocabulary, and that each library has a part for each spec and a spec for each part. A library with `"private": true` can miss a part. `--changed` checks the specs that changed since the merge base with `--base <ref>` (default `origin/main`, then `main`) |
 | `scripts/spec-check.test.mjs` | Test of the spec check, with temp folders only |
+| `scripts/spec-private.test.mjs` | Test that a private library can miss the part of a spec, and cannot have a part with no spec |
 | `scripts/spec-hover.test.mjs` | Compares each `:hover` rule of `packages/css/styles/` with the States of the spec: a part with a hover look says it, and a part with "No change" has none |
 | `scripts/spec-changed.test.mjs` | Test of `--changed`, with temp repos |
 | `scripts/spec-props.mjs` | The props check of `--props`. It loads `packages/core/src/contracts/index.ts` (Node strips the types) and takes each exported contract by its name. For a spec with a contract, the prop names, the kind, the required mark, the enum values, the default and the fixture names must equal the contract. The Values cell gives an enum value in backticks, or in quotes when the vocabulary does not permit it as a name, such as `"search"`. A Prop row that cites an owner question (`Q-n` or `SQ-n`) skips the name and value checks. With no contract index, it passes |
@@ -52,7 +53,7 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/spec-tokens.mjs` | The token parity check of `--tokens`. `TOKEN_SOURCE` is the token source that `packages/tokens/AGENTS.md` names. The exported paths are the paths of the sets that `$themes` enables, without the set name. A path of the token table of `specs/README.md` is exported or marked proposal, and a marked path is not exported. A spec path is exported or in that table. A group path, for example `type.button`, counts as exported when a token is under it. `expandRange` gives no items and 1 problem for a range of more than 100 items |
 | `scripts/speed-check.mjs` | Runs turbo twice and fails when the second run has a cache miss. `--from-file <file>` reads a saved summary |
 | `scripts/speed-check.test.mjs` | Test of the speed check |
-| `scripts/staged-lint.mjs` | Runs ESLint (`.mjs`, `.cjs`, `.js`, `.ts`, `.tsx`, `.mts`, `.astro`, `.svelte`), Stylelint and Prettier on the staged files only. A staged `.astro` file of `packages/astro` or `.svelte` file of `packages/svelte` also starts the type check of that package. It fails when git cannot list the files |
+| `scripts/staged-lint.mjs` | Runs ESLint (`.mjs`, `.cjs`, `.js`, `.ts`, `.tsx`, `.mts`, `.astro`, `.svelte`), Stylelint and Prettier on the staged files only. A staged `.astro` file of `packages/astro`, `.svelte` file of `packages/svelte` or `.ts` or `.tsx` file of `packages/react` also starts the type check of that package. It fails when git cannot list the files |
 | `scripts/staged-lint.test.mjs` | Test of the staged lint plan |
 | `scripts/redline-staged.mjs` | RL-1 and RL-2 on the staged files, or on a commit message with `--message <file>` |
 | `scripts/redline-staged.test.mjs` | Test of the staged check |
@@ -65,19 +66,20 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/pre-push-base.test.mjs` | Test of the base that `pre-push` gives to the checks, with a temp repo and 4 remotes |
 | `scripts/workspace.test.mjs` | Test of the workspace files |
 | `scripts/boundaries.test.mjs` | Test of the boundaries rule, from the repo root and from a package folder |
-| `scripts/packages.test.mjs` | Test of the package rules: scope, `publishConfig`, `repository`, keywords, `engines`, README, exports, no outside runtime dependency, Vitest |
-| `scripts/release.test.mjs` | Test of Changesets, `make pkg pack`, the size budget and the rule that no script publishes |
+| `scripts/packages.test.mjs` | Test of the package rules, for each package, `react` too: scope, `publishConfig`, `repository`, keywords, `engines`, README, exports, no outside runtime dependency, Vitest |
+| `scripts/release.test.mjs` | Test of Changesets, `make pkg pack`, the size budget and the rule that no script publishes. The size budget covers each public package |
 | `scripts/git-env.mjs` | Clears the `GIT_*` variables, so a test that makes a temp repo never acts on the repo of a git hook |
 | `scripts/git-env.test.mjs` | Test that the temp-repo tests leave the repo of `GIT_DIR` alone, and that `pre-push` clears the local git variables |
 | `scripts/ci-lint.mjs` | Lints each workflow file with actionlint. `NEW_RUNNERS` lists the GitHub runners that this actionlint does not know |
 | `scripts/ci-lint.test.mjs` | Test of the workflow lint and of the content of the 4 workflows |
 | `scripts/ci-checks.mjs` | Reads the commands of `make check` with `make -n` and the `run` lines of a workflow, and gives the commands that the workflow does not run |
 | `scripts/ci-checks.test.mjs` | Test that `ci.yml` runs each command of `make check`, that a checkout as in CI finds the merge base, and that a push to `main` cancels no run |
-| `scripts/ci-parts.test.mjs` | Test that `SHARD` splits only the libraries, that `LIBRARY` runs 1 of them alone, that part 1 runs the other packages whole, that `ci.yml` runs each part of each library, and that `nightly.yml` checks each known fault in 1 job. No job runs 2 groups of faults at once, because the page tests are then too slow for their limit on a machine with 4 cores |
+| `scripts/ci-parts.test.mjs` | Test that `SHARD` splits only the libraries, that `LIBRARY` runs 1 of them alone, also `react`, that the fixture commands stop for `react`, what `test pages-parity` runs, that part 1 runs the other packages whole, that `ci.yml` runs each part of each library, and that `nightly.yml` checks each known fault in 1 job. No job runs 2 groups of faults at once, because the page tests are then too slow for their limit on a machine with 4 cores |
 | `scripts/docs-inputs.mjs` | Finds each path of `docs/` in the code of a package that the inputs of its `test` task do not list |
 | `scripts/docs-inputs.test.mjs` | Test of the docs inputs, and of the tasks that a commit of `docs/` selects |
 | `scripts/astro-files.test.mjs` | Test of the lint, the layer rule, the format and the type check of the `.astro` files |
 | `scripts/svelte-files.test.mjs` | Test of the lint, the layer rule, the format, the type check and the shipped files of the Svelte package, and that the 2 libraries have the same commands |
+| `scripts/react-files.test.mjs` | Test of the lint, the layer rule, the rules of hooks, the shipped files, the commands and the Storybook port of the React package |
 | `scripts/design-rules.mjs` | Reads the rule sections of `docs/design/` by ID, and the allowed values of their tables: spacing, padding, border, corners, type, palette and motion |
 | `scripts/design-css.mjs` | Reads the CSS of a style file or of the `<style>` blocks of a component into declarations with line numbers, and finds the nearest palette colour |
 | `scripts/design-drift.mjs` | Finds each declaration value outside the rules, with the rule ID and the nearest allowed value |
@@ -96,12 +98,12 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/fixture-check.mjs` | Packs the packages that the app needs, installs the tarballs in a temp copy of the app, checks each entry and each named import, checks the types, builds the app and runs its browser tests in each browser of `FIXTURE_BROWSERS` (`chromium`, `webkit` or both, default `chromium`). `--app astro` is the default: `fixtures/astro-app` with `astro check`. `--app sveltekit` uses `fixtures/sveltekit-app` with `svelte-check`. `--if-changed` skips the app when none of its packages changed since `TURBO_SCM_BASE` (default `origin/main`). `--verify <app>` runs only the export check |
 | `scripts/fixture-check.test.mjs` | Test of the fixture check: a missing export fails it |
 | `scripts/fixture-copied.mjs`, `scripts/fixture-copied.test.mjs` | Puts the code of the Code panel in the temp copy of an app, with 1 page for each example, composition and screen. It takes the code from `copied-code.test.ts` of the library |
-| `scripts/component-guides.mjs`, `scripts/component-guides.test.mjs` | Writes the `AGENTS.md` of each component folder from its files and imports. `--check` fails when one is old |
-| `scripts/component-folders.mjs` | Finds a file of a component that is missing or outside its folder. `component-guides.mjs --check` runs it |
+| `scripts/component-guides.mjs`, `scripts/component-guides.test.mjs` | Writes the `AGENTS.md` of each component folder of Astro, Svelte and React from its files and imports. `--check` fails when one is old |
+| `scripts/component-folders.mjs` | Finds a file of a component that is missing or outside its folder. `ENDINGS` gives the file ending of each library. In a private library, a helper of `src/test/` can have 1 user, because the other components that use it are not built yet. `component-guides.mjs --check` runs it |
 | `scripts/fixture-names.test.mjs` | Test of the import reader of the fixture check: each import form gives the right names |
-| `scripts/install-line.test.mjs` | Test of the README of each library: its first install line names each package that an example imports |
-| `scripts/readme-components.mjs` | Writes the component list in the README of each library: the name with a link to its story in the published Storybook, and the use from `packages/core/advice/` |
-| `scripts/readme-components.test.mjs` | Test of the component list: it is up to date, it is the same in each library, and the `homepage` of a library is its Storybook |
+| `scripts/install-line.test.mjs` | Test of the README of each library, React too: its first install line names each package that an example imports |
+| `scripts/readme-components.mjs` | Writes the component list in the README of each library (a private library lists only the components that it has): the name with a link to its story in the published Storybook, and the use from `packages/core/advice/` |
+| `scripts/readme-components.test.mjs` | Test of the component list: it is up to date, it is the same in each library (a private library: for the components that it has), and the `homepage` of a library is its Storybook |
 | `scripts/release-dry-run.mjs` | The steps of the release (`STEPS`). With no option it runs the dry run in a temp copy. `--report` prints the versions, the changelog and the package contents. `--notes <tag>` prints the changelog entry of a tag. `--tags` prints the tag of each current version that git has |
 | `scripts/release-check.mjs` | Checks that the `repository` field of each package names this repo and its folder. `--environment <name>` asks GitHub, through `gh`, if the environment has a required reviewer |
 | `scripts/release-check.test.mjs` | Test of the release check, with temp folders and a fake `gh` |

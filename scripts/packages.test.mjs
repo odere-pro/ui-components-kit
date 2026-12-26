@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { LIBRARIES } from './readme-components.mjs';
 
-const names = ['tokens', 'css', 'core', 'icons', 'markdown', 'astro', 'svelte'];
+const names = ['tokens', 'css', 'core', 'icons', 'markdown', 'astro', 'svelte', 'react'];
 const outside = {
   markdown: [
     'github-slugger',

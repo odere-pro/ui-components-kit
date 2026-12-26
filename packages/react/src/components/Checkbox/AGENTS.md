@@ -1,6 +1,6 @@
 ---
-description: 'The folder of the Checkbox for Svelte: its files, what it needs and where its rules are.'
-tags: [svelte, component]
+description: 'The folder of the Checkbox for React: its files, what it needs and where its rules are.'
+tags: [react, component]
 timestamp: 2026-12-25T23:45:00Z
 ---
 
@@ -18,17 +18,17 @@ All files of the Checkbox are in this folder: the code, the example, the stories
 
 ## How
 
-| File                                 | Role                                          |
-| ------------------------------------ | --------------------------------------------- |
-| `Checkbox.stories.ts`                | The states in Storybook, each with its check  |
-| `Checkbox.svelte`                    | The component. An app gets this file          |
-| `Checkbox.test.ts`                   | The tests of the HTML that it renders         |
-| `example/Checkbox.svelte`            | The example: the code to copy for a first use |
-| `example/CheckboxExample.stories.ts` | Shows the example in Storybook                |
+| File | Role |
+|---|---|
+| `Checkbox.stories.ts` | The states in Storybook, each with its check |
+| `Checkbox.test.ts` | The tests of the HTML that it renders |
+| `Checkbox.tsx` | The component. An app gets this file |
+| `example/Checkbox.tsx` | The example: the code to copy for a first use |
+| `example/CheckboxExample.stories.ts` | Shows the example in Storybook |
 
 The component needs:
 
-- Shared files: [checked.ts](../../checked.ts), [form/controls.ts](../../form/controls.ts), [given-props.ts](../../given-props.ts), [root-attributes.ts](../../root-attributes.ts), [two-way.svelte.ts](../../two-way.svelte.ts)
+- Shared files: [Icon.tsx](../../Icon.tsx), [checked.ts](../../checked.ts), [form/controls.ts](../../form/controls.ts), [form/use-form-value.ts](../../form/use-form-value.ts), [use-root.ts](../../use-root.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
