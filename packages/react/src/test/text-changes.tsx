@@ -1,3 +1,4 @@
+import { Activity } from 'react';
 import * as core from '@odere-pro/ui-components-kit-core';
 import CopyButton, { type CopyButtonProps } from '../components/CopyButton/CopyButton.tsx';
 import EmptyState from '../components/EmptyState/EmptyState.tsx';
@@ -26,9 +27,15 @@ type Order = { order: string; values: string };
 
 type Code = { text: string | null; id?: string };
 
-function CopyButtonWithCode({ code, ...props }: CopyButtonProps & { code: Code }) {
+type CodeProps = CopyButtonProps & { code: Code; away?: boolean };
+
+function CopyButtonWithCode({ code, away = false, ...props }: CodeProps) {
   return (
-    <CopyButton {...props}>{code.text !== null && <pre key={code.id}>{code.text}</pre>}</CopyButton>
+    <Activity mode={away ? 'hidden' : 'visible'}>
+      <CopyButton {...props}>
+        {code.text !== null && <pre key={code.id}>{code.text}</pre>}
+      </CopyButton>
+    </Activity>
   );
 }
 
@@ -97,3 +104,10 @@ export const scrollToEnd = (): void =>
   window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
 
 export const copiedTexts = (): string[] => copied;
+
+export const focusOutside = (): void => {
+  const outside = document.createElement('button');
+  outside.textContent = 'Outside';
+  document.body.append(outside);
+  outside.focus();
+};

@@ -11,7 +11,7 @@ import Toast from '../components/Toast/Toast.tsx';
 import Tooltip, { type TooltipProps } from '../components/Tooltip/Tooltip.tsx';
 import { textParts } from './text-changes.tsx';
 
-export { copiedTexts, scrollToEnd, storeMode } from './text-changes.tsx';
+export { copiedTexts, focusOutside, scrollToEnd, storeMode } from './text-changes.tsx';
 
 type Values = Record<string, unknown>;
 

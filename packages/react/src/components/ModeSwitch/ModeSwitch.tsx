@@ -18,17 +18,7 @@ import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.tsx';
 export type ModeSwitchProps = ContractProps &
   Omit<ComponentProps<'span'>, keyof ContractProps | 'children'>;
 
-const focusedAtStop = new WeakSet<HTMLElement>();
-
-const bindSwitch = (root: HTMLElement) => {
-  const stop = mode.bindModeSwitch(root, mode.browserEnv(window));
-  const button = root.querySelector('button');
-  if (focusedAtStop.delete(root)) button?.focus();
-  return () => {
-    if (root.ownerDocument.activeElement === button) focusedAtStop.add(root);
-    stop();
-  };
-};
+const bindSwitch = (root: HTMLElement) => mode.bindModeSwitch(root, mode.browserEnv(window));
 
 export default function ModeSwitch({ ref: page, ...props }: ModeSwitchProps) {
   const { root, ref } = useRoot(page);

@@ -196,4 +196,45 @@ describe('a text or status component that stays on the page while its props chan
     expect(await detailLine()).toBe('Next');
     expect(faults).toEqual([]);
   });
+
+  const focused = () =>
+    page.evaluate(() => {
+      const { activeElement, body } = document;
+      return activeElement === body ? 'nothing' : activeElement?.textContent?.trim();
+    });
+  const focusOutside = () =>
+    page.evaluate(() => (window as unknown as ChangesWindow).testPage.focusOutside());
+  const rebinds = [
+    ['CopyButton', {}, { label: 'Copy it' }, 'Copy it'],
+    ['ErrorNote', { buttonLabel: 'Try again' }, { buttonLabel: 'Run it' }, 'Run it'],
+    ['FilterBar', {}, { count: '{shown}/{total} rows, {caption}' }, 'All'],
+    ['ModeSwitch', {}, { dark: 'Night', light: 'Night' }, 'Night'],
+  ] as const;
+
+  it.each(rebinds)('%s keeps the focus when it binds again', async (name, given, values, text) => {
+    await show(name, given);
+    await page.locator('button').first().focus();
+    await change(values);
+    expect(await focused()).toBe(text);
+    expect(faults).toEqual([]);
+  });
+
+  it.each(rebinds)('%s leaves the focus on a control outside it', async (name, given, values) => {
+    await show(name, given);
+    await focusOutside();
+    await change(values);
+    expect(await focused()).toBe('Outside');
+  });
+
+  it('a component that comes back takes no focus from a control that the user chose', async () => {
+    await show('CopyButton');
+    await copyButton().focus();
+    await change({ away: true });
+    expect(await copyButton().isVisible()).toBe(false);
+    await focusOutside();
+    await change({ away: false });
+    expect(await copyButton().isVisible()).toBe(true);
+    expect(await focused()).toBe('Outside');
+    expect(faults).toEqual([]);
+  });
 });
