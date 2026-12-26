@@ -11,10 +11,10 @@ const contracts: readonly Contract[] = [...components, ...layouts, ...agentParts
 const files = globSync(['src/components/*/example/*.tsx', 'examples/patterns/*.tsx'], {
   cwd: root,
 }).sort();
-const pages = import.meta.glob<{ default: ComponentType }>([
-  '../src/components/*/example/*.tsx',
-  '../examples/patterns/*.tsx',
-]);
+const pages = import.meta.glob<{ default: ComponentType }>(
+  ['../src/components/*/example/*.tsx', '../examples/patterns/*.tsx'],
+  { eager: true },
+);
 
 const draftOf = (markup: string, name = 'Badge'): string =>
   `import ${name} from '@odere-pro/ui-components-kit-react/${name}';\n\nexport const page = ${markup};\n`;
@@ -55,8 +55,8 @@ describe('the examples', () => {
     expect(formProblems(readFileSync(`${root}${file}`, 'utf8'))).toEqual([]);
   });
 
-  it.each(files)('%s renders on the server', async (file) => {
-    const page = await pages[`../${file}`]?.();
+  it.each(files)('%s renders on the server', (file) => {
+    const page = pages[`../${file}`];
     expect(page && renderToString(createElement(page.default))).toContain('ui-');
   });
 });
