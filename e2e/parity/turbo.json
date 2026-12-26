@@ -1,6 +1,18 @@
 {
   "extends": ["//"],
   "tasks": {
+    "visual": {
+      "dependsOn": ["@odere-pro/ui-components-kit-react#build"],
+      "passThroughEnv": ["DOCKER_*"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/astro/visual/baselines/**",
+        "$TURBO_ROOT$/packages/react/src/**",
+        "$TURBO_ROOT$/packages/react/.storybook/**",
+        "$TURBO_ROOT$/packages/react/visual/*",
+        "$TURBO_ROOT$/packages/react/visual/baselines/**"
+      ]
+    },
     "test": {
       "inputs": [
         "$TURBO_DEFAULT$",

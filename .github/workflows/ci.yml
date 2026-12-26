@@ -146,7 +146,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        library: [astro, svelte]
+        library: [astro, svelte, react]
         mode: [light, dark]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -164,7 +164,7 @@ jobs:
           key: turbo-visual-${{ matrix.library }}-${{ matrix.mode }}-${{ runner.os }}-${{ github.sha }}
           restore-keys: turbo-visual-${{ matrix.library }}-${{ matrix.mode }}-${{ runner.os }}-
       - run: make test visual-changed
-      - run: pnpm exec turbo run visual --affected --filter=@odere-pro/ui-components-kit-${{ matrix.library }} --cache-dir=.turbo/cache -- ${{ matrix.mode }}
+      - run: pnpm exec turbo run visual --affected --filter=@odere-pro/ui-components-kit-${{ matrix.library == 'react' && 'parity' || matrix.library }} --cache-dir=.turbo/cache -- ${{ matrix.mode }}
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

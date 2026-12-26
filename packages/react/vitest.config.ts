@@ -19,7 +19,7 @@ export default defineConfig({
         resolve: { alias: ownParts },
         test: {
           name: 'unit',
-          include: ['{.storybook,src}/**/*.test.{ts,tsx}'],
+          include: ['{.storybook,src,visual}/**/*.test.{ts,tsx}'],
           environment: 'node',
           setupFiles: ['./src/test/react-warnings.ts'],
         },

@@ -3,22 +3,24 @@ import { basename, dirname, join } from 'node:path';
 import { differenceOf, type Difference } from './difference.ts';
 import { readPng, writePng } from './png.ts';
 
-export type Folders = { astro: string; svelte: string; out: string };
+export type Side = { name: string; folder: string };
+export type Sides = { first: Side; second: Side; out: string };
 export type Pair = { path: string; difference: Difference };
 
 export type Parity = {
+  names: [string, string];
   same: string[];
   differ: Pair[];
   ownCode: Pair[];
   needsNoEntry: string[];
-  onlyAstro: string[];
-  onlySvelte: string[];
+  onlyFirst: string[];
+  onlySecond: string[];
 };
 
-const imagesOf = (folder: string, name: string): string[] =>
+const imagesOf = (folder: string, isAsked: (path: string) => boolean): string[] =>
   globSync('**/*.png', { cwd: folder })
     .map((path) => path.replace(/\.png$/, ''))
-    .filter((path) => path.includes(name))
+    .filter(isAsked)
     .sort();
 
 const notIn = (paths: string[], others: string[]): string[] => {
@@ -27,27 +29,37 @@ const notIn = (paths: string[], others: string[]): string[] => {
 };
 
 export const compareImages = (
-  { astro, svelte, out }: Folders,
-  name = '',
+  { first: one, second: two, out }: Sides,
+  isAsked: (path: string) => boolean = () => true,
   ownCode: readonly string[] = [],
 ): Parity => {
-  const [first, second] = [imagesOf(astro, name), imagesOf(svelte, name)];
-  for (const [library, images] of Object.entries({ Astro: first, Svelte: second }))
-    if (images.length === 0) throw new Error(`no ${library} image to compare`);
+  const [first, second] = [imagesOf(one.folder, isAsked), imagesOf(two.folder, isAsked)];
+  for (const [{ name }, images] of [
+    [one, first],
+    [two, second],
+  ] as const)
+    if (images.length === 0) throw new Error(`no ${name} image to compare`);
   rmSync(out, { recursive: true, force: true });
-  const onlyAstro = notIn(first, second);
+  const onlyFirst = notIn(first, second);
   const parity: Parity = {
+    names: [one.name, two.name],
     same: [],
     differ: [],
     ownCode: [],
     needsNoEntry: [],
-    onlyAstro,
-    onlySvelte: notIn(second, first),
+    onlyFirst,
+    onlySecond: notIn(second, first),
   };
-  for (const path of notIn(first, onlyAstro)) {
+  for (const path of notIn(first, onlyFirst)) {
     const isListed = ownCode.includes(basename(path));
-    const [one, two] = [join(astro, `${path}.png`), join(svelte, `${path}.png`)];
-    const files = [readFileSync(one), readFileSync(two)] as const;
+    const places = [one, two].map(({ name, folder }) => ({
+      name,
+      file: join(folder, `${path}.png`),
+    }));
+    const files = [
+      readFileSync(join(one.folder, `${path}.png`)),
+      readFileSync(join(two.folder, `${path}.png`)),
+    ] as const;
     const difference = files[0].equals(files[1])
       ? undefined
       : differenceOf(readPng(files[0]), readPng(files[1]));
@@ -57,8 +69,8 @@ export const compareImages = (
     }
     (isListed ? parity.ownCode : parity.differ).push({ path, difference });
     mkdirSync(dirname(join(out, path)), { recursive: true });
-    copyFileSync(one, join(out, `${path}-astro.png`));
-    copyFileSync(two, join(out, `${path}-svelte.png`));
+    for (const { name, file } of places)
+      copyFileSync(file, join(out, `${path}-${name.toLowerCase()}.png`));
     writeFileSync(join(out, `${path}-diff.png`), writePng(difference.picture));
   }
   return parity;

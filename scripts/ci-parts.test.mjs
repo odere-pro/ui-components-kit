@@ -89,7 +89,7 @@ test('CI and the nightly run compare the images of each library in a job of its 
   for (const file of ['ci.yml', 'nightly.yml']) {
     const workflow = read(`.github/workflows/${file}`);
     const visual = workflow.slice(workflow.indexOf('  visual:'));
-    assert.match(visual, /library: \[astro, svelte\]/, file);
+    assert.match(visual, /library: \[astro, svelte, react\]/, file);
     assert.match(visual, /name: visual-differences-\$\{\{ matrix\.library \}\}/, file);
   }
 });

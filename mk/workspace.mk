@@ -9,6 +9,7 @@ endif
 EACH_LIBRARY = $(LIBRARIES:%=--filter=@odere-pro/ui-components-kit-%)
 NO_LIBRARY = $(LIBRARIES:%=--filter='!@odere-pro/ui-components-kit-%')
 ONE_LIBRARY = $(if $(LIBRARY),$(if $(filter none,$(LIBRARY)),$(NO_LIBRARY),--filter=@odere-pro/ui-components-kit-$(LIBRARY)))
+IMAGES_OF = $(if $(filter react,$(LIBRARY)),--filter=@odere-pro/ui-components-kit-parity,$(ONE_LIBRARY))
 SHARD_FILTER = $(if $(LIBRARY),$(ONE_LIBRARY),$(EACH_LIBRARY))
 PARAMS_test.affected := TASKS LIBRARY SHARD
 PARAMS_test.measure := LIBRARY
@@ -42,10 +43,10 @@ test.measure: ## Measure each story of the static Storybook in Chromium
 	pnpm exec turbo run $(strip measure $(ONE_LIBRARY))
 
 test.visual: ## Compare each story with its baseline image in a Linux container (needs Docker)
-	pnpm exec turbo run $(strip visual $(ONE_LIBRARY))
+	pnpm exec turbo run $(strip visual $(IMAGES_OF))
 
 test.visual-update: ## Write the baseline images again in the same Linux container (needs Docker)
-	pnpm $(strip --recursive --workspace-concurrency=1 $(ONE_LIBRARY)) run visual:update
+	pnpm $(strip --recursive --workspace-concurrency=1 $(IMAGES_OF)) run visual:update
 
 test.visual-changed: ## List each baseline image that changed since the merge base, before and after
 	node scripts/changed-images.mjs

@@ -29,7 +29,7 @@ The Astro library has 134 story files with their checks, and 72 render tests. Th
 - ESLint fails when 1 library imports another library. `scripts/boundaries.test.mjs` proves the rule.
 - The foundation packages and the private `test-kit` stay the common base. They hold no Astro and no Svelte code.
 - `e2e/parity` is private and belongs to no library. It checks that both have the same story files, ids, titles and stories, and that each story draws the same HTML. Only this package reads both libraries.
-- Each library has its own baseline images. The outside check compares the 2 sets.
+- Each library has its own baseline images. The outside check compares the 2 sets. [Record 0034](0034-react-uses-the-images-of-astro.md) changes this point for React.
 
 ## Consequences
 
