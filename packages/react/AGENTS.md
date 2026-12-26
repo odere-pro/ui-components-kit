@@ -51,6 +51,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/one-text.test.ts` | Draws each story of a component on the server. It fails when React puts `<!-- -->` between 2 texts |
 | `src/text-changes.test.ts`, `src/test/text-changes.tsx` | The same cases for the text, table and status components. They use the page of `changes-page.tsx` |
 | `own-parts.ts` | Lets an example import the package by its name in Storybook and in a test |
+| `.storybook/main.ts` | The settings of Storybook. If a story imports a new package, add the package to `optimizeDeps.include`. Without this, Vite loads the tests again in the middle of a run, and a story gets 2 copies of React. An empty cache shows the fault, as in CI |
 | `build.ts` | Builds only the files that ship |
 
 ### Commands
