@@ -23,6 +23,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/markdown/PageTexts.tsx`, `use-text-on-page.ts`, `page-ids.ts`, `page-ids.test.ts` | Keep the ids of 2 texts apart. See [The ids of a Markdown text](#the-ids-of-a-markdown-text) |
 | `src/markdown-ids.test.ts`, `src/test/markdown-pages.tsx` | Test the ids on the server, in the hydration and after each change in Chromium |
 | `src/test/markdown/` | The Markdown files, the picture and the helpers of the stories of the Markdown |
+| `src/guide/` | The 11 pages of the design guide and their tools. The package does not ship them. Its `AGENTS.md` tells how to write a page |
 | `src/compositions/` | The example screens made of the components. The package does not ship them. Its `AGENTS.md` tells how an example works |
 | `src/screens/` | The 7 screens of an example app. The package does not ship them |
 | `src/screens.test.ts`, `src/test/screens-page.tsx` | Use each screen in StrictMode in Chromium, draw it again after a change of its script, then take it away |
