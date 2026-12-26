@@ -2,17 +2,23 @@ import { StrictMode, type ComponentType, type Ref } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import * as core from '@odere-pro/ui-components-kit-core';
+import Autocomplete from '../components/Autocomplete/Autocomplete.tsx';
 import Dialog from '../components/Dialog/Dialog.tsx';
 import Field from '../components/Field/Field.tsx';
+import MultiSelect from '../components/MultiSelect/MultiSelect.tsx';
+import Slider from '../components/Slider/Slider.tsx';
 
 type Values = Record<string, unknown>;
 
 const parts = {
+  Autocomplete: [Autocomplete, core.autocomplete.fixtures.default],
   Dialog: [Dialog, core.dialog.fixtures.default],
   Field: [
     Field,
     { label: 'Name', name: 'name', invalidLabel: 'Invalid.', message: 'Write a name.' },
   ],
+  MultiSelect: [MultiSelect, core.multiSelect.fixtures.default],
+  Slider: [Slider, { label: 'Distance', name: 'distance', value: 10, valueLabel: '{value} km' }],
 } as const;
 
 export type PartName = keyof typeof parts;
