@@ -12,6 +12,18 @@ const noScopedStyle =
 
 export const reactExceptions: readonly ReactException[] = [
   {
+    story: 'components/CopyButton/example/CopyButtonExample.stories.ts',
+    astro: 'pnpm add @odere-pro/ui-components-kit-astro',
+    react: 'pnpm add @odere-pro/ui-components-kit-react',
+    reason: 'The command names the package of the library.',
+  },
+  {
+    story: 'components/Divider/example/DividerExample.stories.ts',
+    astro: '<div class="topics">',
+    react: '<div style="display:grid;gap:var(--ui-space-7)">',
+    reason: noScopedStyle,
+  },
+  {
     story: 'components/Kicker/example/KickerExample.stories.ts',
     astro: '<header>',
     react: '<header style="display:grid;gap:var(--ui-space-3)">',
