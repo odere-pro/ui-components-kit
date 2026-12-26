@@ -1,3 +1,5 @@
+'use client';
+
 import type { SubmitEvent } from 'react';
 import Autocomplete from '@odere-pro/ui-components-kit-react/Autocomplete';
 

@@ -1,3 +1,5 @@
+'use client';
+
 import { add16 } from '@odere-pro/ui-components-kit-icons';
 import Button from '@odere-pro/ui-components-kit-react/Button';
 import Icon from '@odere-pro/ui-components-kit-react/Icon';
