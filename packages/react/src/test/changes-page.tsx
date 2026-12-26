@@ -2,15 +2,27 @@ import { StrictMode, type ComponentType, type Ref } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import * as core from '@odere-pro/ui-components-kit-core';
+import ChangePreview from '../components/ChangePreview/ChangePreview.tsx';
+import Composer from '../components/Composer/Composer.tsx';
 import Dialog from '../components/Dialog/Dialog.tsx';
 import Field from '../components/Field/Field.tsx';
+import InlineDiff from '../components/InlineDiff/InlineDiff.tsx';
 import Menu from '../components/Menu/Menu.tsx';
 import Popover, { type PopoverProps } from '../components/Popover/Popover.tsx';
+import ReviewPanel from '../components/ReviewPanel/ReviewPanel.tsx';
 import SearchDialog from '../components/SearchDialog/SearchDialog.tsx';
 import Toast from '../components/Toast/Toast.tsx';
 import Tooltip, { type TooltipProps } from '../components/Tooltip/Tooltip.tsx';
 
 type Values = Record<string, unknown>;
+
+const hunk = (id: string, decision?: string): Values => ({
+  id,
+  lines: [{ change: 'added', text: `const ${id} = 1;` }],
+  ...(decision === undefined ? {} : { decision }),
+});
+export const hunksWith = (...decisions: (string | undefined)[]): Values[] =>
+  decisions.map((decision, i) => hunk(`h${String(i + 1)}`, decision));
 
 function TooltipProbe({ turn = 1, ...props }: TooltipProps & { turn?: number }) {
   return (
@@ -38,13 +50,20 @@ const menu = {
 };
 
 const parts = {
+  ChangePreview: [ChangePreview, core.changePreview.fixtures.default],
+  Composer: [Composer, { ...core.composer.fixtures.working, working: undefined }],
   Dialog: [Dialog, core.dialog.fixtures.default],
   Field: [
     Field,
     { label: 'Name', name: 'name', invalidLabel: 'Invalid.', message: 'Write a name.' },
   ],
+  InlineDiff: [
+    InlineDiff,
+    { ...core.inlineDiff.fixtures.default, hunks: hunksWith(undefined, undefined) },
+  ],
   Menu: [Menu, menu],
   Popover: [PopoverProbe, core.popover.fixtures.default],
+  ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
   Toast: [Toast, core.toast.fixtures.default],
   Tooltip: [TooltipProbe, core.tooltip.fixtures.default],
@@ -95,6 +114,26 @@ export const setMessage = (text: string): void => {
   const control = document.querySelector('[data-part="control"]');
   if (control) core.formMessages.setMessage(control, text);
 };
+
+export const stopDefault = (event: string): void =>
+  document.body.addEventListener(event, (sent) => sent.preventDefault(), { once: true });
+
+let listening = { heard: 0, ref: { current: null as HTMLElement | null }, first: null as unknown };
+
+export const showListened = (name: PartName, event: string, values: Values = {}): void => {
+  const ref: { current: HTMLElement | null } = { current: null };
+  const state = { heard: 0, ref, first: null as unknown };
+  const prop = `on${event.charAt(0).toUpperCase()}${event.slice(1)}`;
+  show(name, { ...values, ref, [prop]: () => (state.heard += 1) });
+  state.first = ref.current;
+  listening = state;
+};
+
+export const listened = (): { heard: number; holdsRoot: boolean; isNew: boolean } => ({
+  heard: listening.heard,
+  holdsRoot: listening.ref.current === document.body.firstElementChild?.firstElementChild,
+  isNew: listening.ref.current !== listening.first,
+});
 
 export const openWithNewRef = (): string[] => {
   const seen: string[] = [];

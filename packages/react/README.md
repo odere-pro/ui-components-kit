@@ -6,7 +6,7 @@ The React components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 
 <!-- components:start -->
 
-The package has 30 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
+The package has 41 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -75,8 +75,19 @@ The package has 30 components. [See each one in the Storybook](https://odere-pro
 
 | Component | What it is for |
 |---|---|
+| [AgentLabel](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-agentlabel--default) | The name of an agent with the bot icon and the word Agent, to show which agent does the work. |
+| [AgentLine](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-agentline--default) | A quiet line at the top of a card of an agent: the word Agent, the state in words and the run time. |
 | [AgentState](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-agentstate--default) | The state of an agent in words with a colour mark: working, waiting for input, error or done. |
+| [ChangePreview](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-changepreview--default) | A change that an agent plans, shown as a diff with Apply and Discard before anything happens. |
+| [ChatBubble](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-chatbubble--default) | A message of the user in a chat, with a fill that shows which words are their own. |
+| [Composer](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-composer--default) | The field under a chat where the user writes to an agent, sends the text and stops the agent. |
+| [InlineDiff](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-inlinediff--default) | The changed parts of 1 file, where the user accepts or rejects each part and can undo each decision. |
+| [ProgressLog](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-progresslog--default) | A list of the steps of an agent, where the user opens a step to see its tool call. |
 | [ProvenanceBadge](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-provenancebadge--default) | A small mark that says which agent wrote the text under it, such as Written by agent-2. |
+| [ReviewPanel](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-reviewpanel--default) | The review of 1 task of an agent: the changed files, the changes of the file in view, and a commit button. |
+| [TaskCard](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-taskcard--default) | A card for 1 task of an agent: its state, age, branch and diff size, with a button that opens the review. |
+| [ToolCallCard](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-toolcallcard--default) | One tool call of an agent with its state, its input and its output. |
+| [WorkSummary](https://odere-pro.github.io/ui-components-kit/react/?path=/story/agent-parts-worksummary--default) | One line that sums up the work of an agent: run time, files read, files changed and commands. It opens the log. |
 
 <!-- components:end -->
 

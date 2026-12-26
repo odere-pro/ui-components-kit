@@ -31,6 +31,38 @@ describe('a component that stays on the page while its props change', () => {
   const say = (text: string) =>
     page.evaluate((given) => (window as unknown as ChangesWindow).testPage.setMessage(given), text);
   const message = () => page.locator('[data-part="message"]');
+  const composer = () =>
+    page.locator('.ui-composer').evaluate((form: HTMLFormElement) => ({
+      words: form.querySelector('[data-ui-working] > span')?.textContent,
+      stop: form.querySelector<HTMLElement>('button[data-value="stop"]')?.hidden === false,
+      text: form.querySelector('textarea')?.value,
+    }));
+
+  it('Composer shows the words and Stop while an agent works, and keeps the text', async () => {
+    const text = 'Count the orders';
+    await show('Composer');
+    await page.locator('textarea').fill(text);
+    expect(await composer()).toEqual({ words: '', stop: false, text });
+    await change({ working: 'agent-2 reads' });
+    expect(await composer()).toEqual({ words: 'agent-2 reads', stop: true, text });
+    await change({ working: undefined });
+    expect(await composer()).toEqual({ words: '', stop: false, text });
+    await change({ working: 'agent-2 counts' });
+    expect(await composer()).toEqual({ words: 'agent-2 counts', stop: true, text });
+    expect(faults).toEqual([]);
+  });
+
+  it('Composer moves the focus from Stop to the field when the agent stops', async () => {
+    await show('Composer', { working: 'agent-2 reads' });
+    const stop = page.locator('button[data-value="stop"]');
+    await stop.focus();
+    expect(await stop.evaluate((button) => button === document.activeElement)).toBe(true);
+    await change({ working: undefined });
+    expect(
+      await page.locator('textarea').evaluate((field) => field === document.activeElement),
+    ).toBe(true);
+    expect(faults).toEqual([]);
+  });
 
   it('a form part shows the new message of the app after a message of a script', async () => {
     await show('Field');
