@@ -102,10 +102,11 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/install-line.test.mjs` | Test of the README of each library: its first install line names each package that an example imports |
 | `scripts/readme-components.mjs` | Writes the component list in the README of each library: the name with a link to its story in the published Storybook, and the use from `packages/core/advice/` |
 | `scripts/readme-components.test.mjs` | Test of the component list: it is up to date, it is the same in each library, and the `homepage` of a library is its Storybook |
-| `scripts/release-dry-run.mjs` | The steps of the release (`STEPS`). With no option it runs the dry run in a temp copy. `--report` prints the versions, the changelog and the package contents. `--notes <tag>` prints the changelog entry of a tag. `--tags` prints the tag of each current version that git has |
+| `scripts/release-dry-run.mjs` | The steps of the release (`STEPS`). With no option it runs the dry run in a temp copy. `--report` prints the versions, the changelog and the package contents. `--notes <tag>` prints the changelog entry of a tag. `--tags` prints the tag of each current version that git has, and fails when it has none. `--check-tags` fails when 1 of them is missing |
 | `scripts/release-check.mjs` | Checks that the `repository` field of each package names this repo and its folder. `--environment <name>` asks GitHub, through `gh`, if the environment has a required reviewer |
 | `scripts/release-check.test.mjs` | Test of the release check, with temp folders and a fake `gh` |
 | `scripts/release-dry-run.test.mjs` | Test that the dry run calls no publish command and no tag push, and of its report, `--tags` and `--notes` |
+| `scripts/release-package-tags.test.mjs` | Test that the tag steps of `release.yml` put each package tag on the origin, and stop when git makes none. It runs the text of the steps in a temp repo where git has no name |
 | `scripts/release-workflow.test.mjs` | Test that `release.yml` runs the steps of the dry run, starts from a version tag, and never publishes after a start by hand |
 | `scripts/release-tag.mjs` | Checks the tag that starts a release: it equals the version of each public package, no changeset waits, and its commit is on `main` |
 | `scripts/release-tag.test.mjs` | Test of the tag check, with small git repos in a temp folder |

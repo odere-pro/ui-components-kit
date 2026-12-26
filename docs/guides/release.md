@@ -100,7 +100,7 @@ A tag of 1 package, such as `@odere-pro/ui-components-kit-css@0.4.0`, starts not
 | Job | Rights | Steps |
 |---|---|---|
 | `verify` | Read only. The checkout keeps no token | For a tag, the check of the tag and the check of the environment `npm`. Then the install, the check of the `repository` field, `make check-all`, `changeset version`, the build, `make pkg pack`, then the report of the versions, the changelog and the package contents to the job summary |
-| `publish` | Write to the repo, and an OpenID Connect (OIDC) token for npm. It waits for the approval of the environment `npm` | Install with no dependency scripts, the check of the tag, the build, the check of the `repository` field, the publish with provenance, the missing tags, the push of the tags and one GitHub release for each tag |
+| `publish` | Write to the repo, and an OpenID Connect (OIDC) token for npm. It waits for the approval of the environment `npm` | Install with no dependency scripts, the check of the tag, the build, the check of the `repository` field, a name for git, the publish with provenance, the missing tags, the check that each package has its tag, the push of the tags and one GitHub release for each tag |
 
 `node scripts/release-tag.mjs <tag>` is the check of the tag. It stops the run in each of these cases:
 
@@ -230,4 +230,5 @@ If npm already has 1 package of the version, do not remove the tag. A version nu
 
 - `changeset publish` publishes only the versions that npm does not have. It makes a tag only for a version that it publishes in the same run.
 - `changeset git-tag` makes the tag of each version that has none, on GitHub too. It runs only after a publish step that passed.
+- Git needs a name to make these tags. With no name, Changesets makes no tag and reports success. `node scripts/release-dry-run.mjs --check-tags` stops the job in that case.
 - The last step writes the GitHub release of each current tag that has none.
