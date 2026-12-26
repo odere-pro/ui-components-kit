@@ -264,6 +264,23 @@ test('VC-5 a vocabulary that breaks the schema stops the check with exit 2', () 
   assert.match(result.stderr, /group "widget"/);
 });
 
+test('VC-2 a style of a .tsx file passes a CSS stroke, and each other stroke fails', () => {
+  const rows = 'border,anatomy,A width,stroke width\nline,anatomy,A colour,stroke\n';
+  const lines = [
+    "const line = { fill: 'none', strokeWidth: 1.5 };",
+    "<path style={{ ...line, stroke: 'var(--ui-color-series-1)' }} />",
+    'type Props = { stroke: string; strokeWidth: number };',
+    "const look = { stroke: 'thick' };",
+    '<Chart stroke="none" />',
+    "<path style={{ stroke: 'var(--ui-glow)' }} />",
+  ];
+  const strokes = loadVocab(csvText + rows, loadGroups(groupsText));
+  const found = (file) => words(checkCode(lines.join('\n'), strokes, file));
+  const refused = ['3:name:stroke', '3:name:stroke width', '4:name:stroke', '5:name:stroke'];
+  assert.deepEqual(found('a.tsx'), [...refused, '6:path:glow']);
+  assert.deepEqual(found('a.ts').slice(0, 2), ['1:name:stroke width', '2:name:stroke']);
+});
+
 test('VC-6 the repo passes the full check', () => {
   const result = run(join(here, '..'), '--all');
   assert.equal(result.status, 0, result.stderr);
