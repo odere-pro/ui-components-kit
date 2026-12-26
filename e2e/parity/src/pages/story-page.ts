@@ -39,6 +39,12 @@ const isMoving = (): boolean => {
   return moving.length > 0;
 };
 
+const lookUpFonts = (): void => {
+  const style = document.createElement('style');
+  style.textContent = '@font-face { font-family: unused; src: local("unused"); }';
+  document.head.append(style);
+};
+
 const pictures = async (): Promise<void> => {
   await document.fonts.ready;
   await Promise.allSettled([...document.images].map((image) => image.decode()));
@@ -60,6 +66,14 @@ const rest = async (page: Page): Promise<void> => {
   while (await page.evaluate(isMoving)) await page.evaluate(frames);
 };
 
+const showWholePage = async (page: Page, width: number): Promise<void> => {
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  if (height <= HEIGHT) return;
+  await page.setViewportSize({ width, height });
+  await page.waitForFunction((whole) => window.innerHeight === whole, height);
+  await rest(page);
+};
+
 export const showStory = async (
   page: Page,
   origin: string,
@@ -71,10 +85,13 @@ export const showStory = async (
   await page.goto(addressOf(origin, story, look));
   const finished = await page.waitForFunction(finishedStatus, story, { timeout: WAIT });
   if (words !== undefined) await page.evaluate(rename, words);
+  await page.evaluate(lookUpFonts);
   await rest(page);
+  const tree = await page.locator('body').ariaSnapshot();
+  await showWholePage(page, look.width);
   return {
     status: String(await finished.jsonValue()),
-    tree: await page.locator('body').ariaSnapshot(),
-    image: await page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' }),
+    tree,
+    image: await page.screenshot({ animations: 'disabled', caret: 'hide' }),
   };
 };
