@@ -220,4 +220,18 @@ describe('the measures find a planted fault', () => {
     const found = await hidden.evaluate(() => window.measures.forcedColours());
     expect(found.map((finding) => finding.fault)).toEqual(['the forced colours hide the text']);
   });
+
+  it('a story keeps its size while Storybook covers it to load', async () => {
+    const { page, open } = await storybook.newPage();
+    await open('guide-00-kit--page', { axe: false });
+    const heights = await page.evaluate(() => {
+      const root = document.querySelector<HTMLElement>('#storybook-root');
+      const shown = root?.offsetHeight;
+      document.body.classList.replace('sb-show-main', 'sb-show-preparing-story');
+      const over = document.elementFromPoint(200, 200)?.closest('.sb-preparing-story');
+      return { shown, covered: root?.offsetHeight, isCovered: Boolean(over) };
+    });
+    expect(heights.shown).toBeGreaterThan(1000);
+    expect(heights).toMatchObject({ covered: heights.shown, isCovered: true });
+  });
 });

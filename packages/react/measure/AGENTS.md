@@ -21,13 +21,13 @@ A story test checks the values that its author thought of. An image test needs a
 5. Read the finding: the width, the theme, the mode, the fault, the element and the text.
 6. Correct the cause in the style or the component. Do not add an exception here.
 
-| Test               | What it does                                                                                                                                            | What fails                                                                         |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `stories.test.ts`  | Opens each story as shown, then at 320, 390, 768 and 1440 px in 2 themes and 2 modes | Each fault of the table below, a console error or warning, a failed request        |
-| `walk.test.ts`     | Goes through all stories in 1 page, forward and back, as a click in the sidebar does                                                                    | A story whose size, colour or root differs from the same story in a new page       |
-| `settings.test.ts` | Opens each story in forced colours. Puts a word of 53 letters in the free texts at 320 px. Sets the focus on a current Link                             | A text that the forced colours hide, a word that leaves its box, a line that bends |
-| `measures.test.ts` | Plants 1 fault of each sort in a page                                                                                                                   | A measure that does not find its fault                                             |
-| `controls.test.ts` | Changes a text of the first story of each story file, as Controls does | A page or a code panel that does not follow the change, a property with no control, a Dialog that closes, a part that stops |
+| Test               | What it does                                                                                                                | What fails                                                                                                                  |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `stories.test.ts`  | Opens each story as shown, then at 320, 390, 768 and 1440 px in 2 themes and 2 modes                                        | Each fault of the table below, a console error or warning, a failed request                                                 |
+| `walk.test.ts`     | Goes through all stories in 1 page, forward and back, as a click in the sidebar does                                        | A story whose size, colour or root differs from the same story in a new page                                                |
+| `settings.test.ts` | Opens each story in forced colours. Puts a word of 53 letters in the free texts at 320 px. Sets the focus on a current Link | A text that the forced colours hide, a word that leaves its box, a line that bends                                          |
+| `measures.test.ts` | Plants 1 fault of each sort in a page                                                                                       | A measure that does not find its fault                                                                                      |
+| `controls.test.ts` | Changes a text of the first story of each story file, as Controls does                                                      | A page or a code panel that does not follow the change, a property with no control, a Dialog that closes, a part that stops |
 
 | Fault                                                                      | Limit                                                                                                                      |
 | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -55,7 +55,7 @@ A story test checks the values that its author thought of. An image test needs a
 | -------------- | ----------------------------------------------------------------------------- |
 | `page/`        | The measures. They run in the page, with no import from the tests             |
 | `storybook.ts` | Starts the browser, opens a story, selects a story and waits until it is done |
-| `site.ts`      | Serves `storybook-static` and lists the ids of the stories |
+| `site.ts`      | Serves `storybook-static` and lists the ids of the stories                    |
 | `looks.ts`     | The widths, the themes and the modes                                          |
 | `part.ts`      | The share of the stories that 1 project measures                              |
 

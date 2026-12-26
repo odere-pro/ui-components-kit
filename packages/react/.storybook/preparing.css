@@ -1,0 +1,7 @@
+.sb-show-preparing-story:not(.sb-show-main) > #storybook-root {
+  display: block;
+}
+
+.sb-preparing-story {
+  z-index: 1;
+}
