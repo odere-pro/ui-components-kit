@@ -23,7 +23,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/markdown/PageTexts.tsx`, `use-text-on-page.ts`, `page-ids.ts`, `page-ids.test.ts` | Keep the ids of 2 texts apart. See [The ids of a Markdown text](#the-ids-of-a-markdown-text) |
 | `src/markdown-ids.test.ts`, `src/test/markdown-pages.tsx` | Test the ids on the server, in the hydration and after each change in Chromium |
 | `src/test/markdown/` | The Markdown files, the picture and the helpers of the stories of the Markdown |
-| `src/compositions/markdown-mapping/` | 1 page for each part that a Markdown text draws: the source and the result. The package does not ship it |
+| `src/compositions/` | The example screens made of the components. The package does not ship them. Its `AGENTS.md` tells how an example works |
 | `src/test/` | The files that only stories and tests use. The package does not ship them |
 | `src/checked.ts` | Throws `<Name>: <problems>` when the props have a problem |
 | `src/has-content.ts` | `hasContent` tells if a slot has content |

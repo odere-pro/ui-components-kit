@@ -1,0 +1,34 @@
+.search-the-app-bar {
+  position: sticky;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-3) var(--ui-space-5);
+  inset-block-start: 0;
+  box-sizing: border-box;
+  min-block-size: var(--ui-height-large);
+  padding: var(--ui-space-3) var(--ui-space-7);
+  background: var(--ui-color-side);
+}
+
+.search-the-app-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ui-space-9) * 1.5), 1fr));
+  gap: var(--ui-space-5);
+}
+
+.search-the-app-cards > * {
+  scroll-margin-block-start: var(--ui-space-9);
+}
+
+[data-less] .search-the-app-cards [data-part='text'] {
+  display: none;
+}
+
+@media (width < 880px) {
+  .search-the-app-bar {
+    padding-inline: var(--ui-space-5);
+  }
+}

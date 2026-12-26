@@ -22,6 +22,7 @@ A story of 1 component does not show if the components work together. An example
 - The scripts change the page directly. So the markup of an example has no state and reads only fixed data, and React never draws over a change of the script.
 - An example with a script starts with `'use client'`, because `bind` is a function and a Server Component cannot give it.
 - A form control gets its first value as `defaultValue`, `defaultValues` or `defaultChecked`. The script and the user own the value after that.
+- A script can move or hide a node that React drew, but it keeps the node in the same parent. `leaving.test.ts` does the action of each example, with StrictMode and without it. Then it draws the example again and takes it off the page. A lost change, an error or a node that stays fails.
 - The style of an example gives only the place of the parts. It reads the `--ui-*` variables.
 - A cell with `data-wide` leaves a Table when the example is narrower than 440 px. Use it for a column that the reader can do without on a phone. Keep a sum on 1 line with a no-break space.
 
@@ -61,4 +62,5 @@ A story of 1 component does not show if the components work together. An example
 | `reading-progress/` | A long document whose side column follows the reader |
 | `markdown-examples/` | A README, an article with a Toc and the answer of an agent, each from a Markdown file. The stories Files show 3 more files |
 | `markdown-mapping/` | 1 page for each part that a Markdown text draws: the source and the result. `mapping.ts` holds the data. To add a part, add a row there, a story with 1 line and a row in `specs/Markdown.md` |
+| `leaving.test.ts`, `leaving-page.tsx` | The test that each example leaves the page with no error |
 | `shared/` | The start of an example, the checks, the messages and the frame |
