@@ -80,6 +80,23 @@ test('the controls of an example start with the values that its tag has', () => 
   });
 });
 
+test('a React example also gives the constants of its file, but no function', () => {
+  const source = [
+    'const rows: Row[] = [',
+    "  { id: 'a', label: 'Orders' },",
+    '];',
+    'const ids = rows.map(({ id }) => id);',
+    'const run = (event: Event) => event.type;',
+    'const actions = [{ run: () => 1 }];',
+    'export default () => <Card rows={rows} ids={ids} run={run} actions={actions} open={open} />;',
+  ].join('\n');
+  expect(exampleArgs(source, 'Card', 'react')).toEqual({
+    rows: [{ id: 'a', label: 'Orders' }],
+    ids: ['a'],
+  });
+  expect(exampleArgs(source, 'Card', 'svelte')).toEqual({});
+});
+
 test('the story of an example takes the values of the controls, and other tags do not', () => {
   const astro = withStoryProps('<Button label="Open" />\n<Card title="A" />', 'Card', 'astro');
   expect(astro).toBe('<Button label="Open" />\n<Card title="A" {...Astro.props} />');

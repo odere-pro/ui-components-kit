@@ -54,7 +54,8 @@
     "build": "node build.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "lint": "eslint --no-error-on-unmatched-pattern src .storybook",
+    "measure": "vitest run --config measure/vitest.config.ts",
+    "lint": "eslint --no-error-on-unmatched-pattern src .storybook measure",
     "storybook": "A11Y_MODE=dark storybook dev --port 6008",
     "build-storybook": "storybook build --output-dir storybook-static",
     "pack-check": "publint --strict && attw --pack . --profile esm-only"

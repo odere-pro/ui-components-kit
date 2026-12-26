@@ -35,3 +35,4 @@ Run `pnpm --filter @odere-pro/ui-components-kit-parity run test`.
 - Do not weaken the outline to make a story pass. Correct the library.
 - An exception replaces 1 text of 1 story file. It never drops an element or a story, and its reason says what differs in the framework. The list `ownMarkup` holds the only stories with their own HTML. `src/pages/` still compares their look.
 - A library never imports this package.
+- A test has 30 s. One drawing of a large screen takes about 1 s alone, but over 5 s when the story tests of 3 libraries run at the same time. The limit finds a test that hangs. It does not measure the speed.
