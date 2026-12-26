@@ -15,7 +15,7 @@ Bottom line: a Toc is a list of links to the sections of one part. The behaviour
 - The Toc is a `nav` element with an `aria-label` from the prop `label`. It holds a `ul` with one `li` for each section.
 - Each row holds one Link ([Link](Link.md)), with its one look. The `href` of the Link is the `id` of the section, as a fragment.
 - The `nav` has the attribute `data-toc` with the value of `part`. The behaviour `scrollspy` hides a Toc whose part is not in view.
-- The behaviour `scrollspy` is in the core package. It gives the rule that finds the section in view. The script of each library calls `scrollspy.bindPageScrollspy(window)`, which binds a page once. The behaviour reads the page again at each update.
+- The behaviour `scrollspy` is in the core package. It gives the rule that finds the section in view. The script of each library calls `scrollspy.bindPageScrollspy(window)`, which binds a page once. The behaviour reads the page again at each update. A new Part, section or Toc on the page starts an update, also when the page keeps its height.
 - `scrollspy` writes `aria-current="location"` on the Link of the section in view and removes it from the other Links (Q-1). It marks the section in view only (Q-2).
 - After a jump, the target is at the top of the view. `scrollspy` marks that section, also when it is short and the next section is in view too. A jump is a press on a link to an `id`, a step in the history of the browser, or an address with a fragment that opens the page. While the page scrolls to the target, `scrollspy` marks the sections on the way.
 - Near the end of the page, a target cannot go to the top of the view. `scrollspy` marks it when the page cannot scroll nearer.
