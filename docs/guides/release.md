@@ -1,7 +1,7 @@
 ---
 description: "How a package gets to npm: the names, the 1 version, the changesets, the dry run, and the tag of the owner that starts a release."
 tags: [guide, release]
-timestamp: 2026-12-21T16:00:00Z
+timestamp: 2026-12-26T13:00:00Z
 ---
 
 # Release the packages
@@ -201,6 +201,12 @@ An agent can do steps 1 to 3. Only the owner does steps 4 to 6.
 6. Check the new versions on npmjs.com and the provenance mark of each package. npm can need 10 minutes to show them.
 7. In `odere-pro/ui-components-marketplace`, take the facts of the new version into `astro-kit` and `svelte-kit`. Give both the same major and minor number. The owner tags them.
 
+The workflow writes no GitHub release for the version tag. Until the owner writes one, GitHub shows the release before it as "Latest". The owner writes it after step 6, with the notes for all packages in a file:
+
+```bash
+gh release create v1.2.3 --repo odere-pro/ui-components-kit --verify-tag --latest --title "ui-components-kit 1.2.3" --notes-file notes.md
+```
+
 A push of the tag from a checkout does not work: the `pre-push` hook refuses each tag, so that no agent can push one. The command of step 4 sets the tag on GitHub.
 
 ### Open the version pull request
@@ -231,4 +237,4 @@ If npm already has 1 package of the version, do not remove the tag. A version nu
 - `changeset publish` publishes only the versions that npm does not have. It makes a tag only for a version that it publishes in the same run.
 - `changeset git-tag` makes the tag of each version that has none, on GitHub too. It runs only after a publish step that passed.
 - Git needs a name to make these tags. With no name, Changesets makes no tag and reports success. `node scripts/release-dry-run.mjs --check-tags` stops the job in that case.
-- The last step writes the GitHub release of each current tag that has none.
+- The last step writes the GitHub release of each current tag that has none. Such a release never takes the mark "Latest".

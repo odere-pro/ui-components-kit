@@ -102,6 +102,12 @@ test('T-2 git has a name before the publish, and the tags are checked before the
   assert.doesNotMatch(list[check], /if:|continue-on-error/);
 });
 
+test('T-2 the release of a package never takes the mark Latest', () => {
+  const creates = JOBS.publish.match(/gh release create .+/g);
+  assert.equal(creates.length, 1);
+  assert.match(creates[0], / --latest=false(?: |$)/);
+});
+
 test('H-5 the publish job checks the repository field before the publish', () => {
   const list = steps(JOBS.publish);
   const check = list.findIndex((step) => /run: node scripts\/release-check\.mjs$/m.test(step));
