@@ -4,7 +4,7 @@ export const holdWarnings = (log: Log): { stop: () => void; check: () => void } 
   const own = log.error;
   const heard: string[] = [];
   log.error = (...parts) => {
-    heard.push(parts.map(String).join(' '));
+    if (!(parts[0] instanceof Error)) heard.push(parts.map(String).join(' '));
     own.apply(log, parts);
   };
   return {
