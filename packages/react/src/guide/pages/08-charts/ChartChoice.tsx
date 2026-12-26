@@ -18,10 +18,12 @@ export default function ChartChoice({ question, component, use, avoid, children 
       </p>
       <div className="charts-live">{children}</div>
       <p>
-        <strong>Use</strong> {use}
+        <strong>Use</strong>
+        {` ${use}`}
       </p>
       <p>
-        <strong>Do not use</strong> {avoid}
+        <strong>Do not use</strong>
+        {` ${avoid}`}
       </p>
     </div>
   );

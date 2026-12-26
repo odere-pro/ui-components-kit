@@ -93,10 +93,7 @@ export default function ImagesPage() {
           text, this is <KitValue size="width.measure" /> or less, which holds about 90 letters in a
           line.
         </p>
-        <p>
-          A sharp screen draws 2 dots for each pixel. So save the file 2 times as wide as you show
-          it. For a picture in a text, that is {sharpWidth} px.
-        </p>
+        <p>{`A sharp screen draws 2 dots for each pixel. So save the file 2 times as wide as you show it. For a picture in a text, that is ${String(sharpWidth)} px.`}</p>
         <KitRule
           title="Keep the picture as wide as its text"
           text="The left and the right edge of the picture and of the text are then on the same line, and the page is calm."
@@ -138,7 +135,7 @@ export default function ImagesPage() {
             <div className="images-example">
               <Figure src={hills} alt={hillsAlt} />
               <p>
-                <code>alt="{hillsAlt}"</code>
+                <code>{`alt="${hillsAlt}"`}</code>
               </p>
             </div>
           }

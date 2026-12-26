@@ -36,9 +36,7 @@ export default function AgentCase() {
                 data-to={index + 1}
                 hidden={index > 0}
               >
-                <p>
-                  Step {index + 1} of {caseSteps.length}
-                </p>
+                <p>{`Step ${String(index + 1)} of ${String(caseSteps.length)}`}</p>
                 <h3>{title}</h3>
               </div>
             ))}

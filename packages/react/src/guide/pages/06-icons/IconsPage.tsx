@@ -53,7 +53,7 @@ export default function IconsPage() {
       >
         <div className="icons-sizes">
           <div>
-            <h3>{iconSizes.sm} px, next to a text</h3>
+            <h3>{`${String(iconSizes.sm)} px, next to a text`}</h3>
             <p>In a normal button, in a field and in a menu entry.</p>
             <div className="icons-row">
               <Button label="Edit">
@@ -65,7 +65,7 @@ export default function IconsPage() {
             </div>
           </div>
           <div>
-            <h3>{iconSizes.md} px, where the icon leads</h3>
+            <h3>{`${String(iconSizes.md)} px, where the icon leads`}</h3>
             <p>In a large button and in the page list at the side of an app.</p>
             <Button label="Start a run" large>
               <Icon svg={play20} />

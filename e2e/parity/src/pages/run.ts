@@ -1,10 +1,10 @@
 import { fileURLToPath } from 'node:url';
-import { ownCode } from '../images/own-code.ts';
 import { comparePages } from './compare.ts';
+import { wordsOf } from './words.ts';
 
 const pathOf = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
 const name = process.argv[2] ?? '';
-const ownPages = ownCode.map((page) => page.replace('__', '--'));
+const WAITS = 'guide-01-principles--page';
 
 const compare = async (): Promise<number> => {
   const { pages, faults } = await comparePages(
@@ -12,15 +12,13 @@ const compare = async (): Promise<number> => {
       astro: pathOf('../../../../packages/astro/storybook-static'),
       other: pathOf('../../../../packages/react/storybook-static'),
       out: pathOf('../../out/pages'),
-      words: { from: 'ui-components-kit-astro', to: 'ui-components-kit-react' },
+      words: wordsOf,
     },
-    (story) => story.includes(name) && !ownPages.includes(story),
+    (story) => story.includes(name) && story !== WAITS,
   );
   for (const { story, look, detail } of faults) console.error(`${story} (${look}): ${detail}`);
   console.log(`pages: ${pages} compared with Astro, ${faults.length} differences`);
-  console.log(
-    `pages: ${ownPages.length} guide pages left out, each shows code of its own framework`,
-  );
+  console.log(`pages: ${WAITS} is left out until React has a test app`);
   if (pages === 0) console.error(`pages: no story has the name ${name}`);
   return pages > 0 && faults.length === 0 ? 0 : 1;
 };

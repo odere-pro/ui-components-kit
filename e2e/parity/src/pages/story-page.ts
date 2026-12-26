@@ -1,5 +1,7 @@
 import type { Page } from 'playwright';
+import { waitForFrames } from './live-frames.ts';
 import type { Look } from './looks.ts';
+import type { Rename } from './words.ts';
 
 export type Shown = { tree: string; image: Buffer; status: string };
 
@@ -44,13 +46,12 @@ const pictures = async (): Promise<void> => {
   await Promise.allSettled([...document.images].map((image) => image.decode()));
 };
 
-export type Rename = { from: string; to: string };
-
-const rename = ({ from, to }: Rename): void => {
+const rename = (words: readonly Rename[]): void => {
   const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (texts.nextNode()) {
     const { nodeValue } = texts.currentNode;
-    if (nodeValue?.includes(from)) texts.currentNode.nodeValue = nodeValue.replaceAll(from, to);
+    const next = words.reduce((text, { from, to }) => text.replaceAll(from, to), nodeValue ?? '');
+    if (next !== nodeValue) texts.currentNode.nodeValue = next;
   }
 };
 
@@ -65,12 +66,13 @@ export const showStory = async (
   origin: string,
   story: string,
   look: Look,
-  words?: Rename,
+  words?: readonly Rename[],
 ): Promise<Shown> => {
   await page.setViewportSize({ width: look.width, height: HEIGHT });
   await page.goto(addressOf(origin, story, look));
   const finished = await page.waitForFunction(finishedStatus, story, { timeout: WAIT });
   if (words !== undefined) await page.evaluate(rename, words);
+  await waitForFrames(page, WAIT);
   await rest(page);
   return {
     status: String(await finished.jsonValue()),

@@ -88,9 +88,7 @@ export default function MotionSection() {
             aria-label="Log of the run"
           >
             {lines.map((line) => (
-              <p key={line}>
-                Step {line}: read store {line}
-              </p>
+              <p key={line}>{`Step ${String(line)}: read store ${String(line)}`}</p>
             ))}
           </div>
         </MotionDemo>

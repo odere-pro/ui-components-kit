@@ -220,8 +220,7 @@ export default function ChartsPage() {
       </KitSection>
       <KitSection id="series" title="More than 1 series">
         <p>
-          The library has no chart for more than 1 series yet: a BarChart and a LineChart show 1. If
-          you draw your own, take the {seriesKeys.length} series colours in their order. The page{' '}
+          {`The library has no chart for more than 1 series yet: a BarChart and a LineChart show 1. If you draw your own, take the ${String(seriesKeys.length)} series colours in their order. The page `}
           <Link href="./?path=/story/guide-04-colour--page" label="Colour" target="_top" /> shows
           them.
         </p>

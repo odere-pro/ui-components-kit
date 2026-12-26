@@ -35,10 +35,7 @@ export default function StatesSection() {
               Do not take the focus ring away with <code>outline: none</code>. It is{' '}
               <KitValue size="focus.width" /> wide on each control.
             </li>
-            <li>
-              Each change of colour takes {timeOf('duration.hover')}. A control keeps its size in
-              each state.
-            </li>
+            <li>{`Each change of colour takes ${timeOf('duration.hover')}. A control keeps its size in each state.`}</li>
           </>
         }
       />
