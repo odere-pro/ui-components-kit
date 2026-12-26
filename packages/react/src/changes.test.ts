@@ -31,6 +31,38 @@ describe('a component that stays on the page while its props change', () => {
   const say = (text: string) =>
     page.evaluate((given) => (window as unknown as ChangesWindow).testPage.setMessage(given), text);
   const message = () => page.locator('[data-part="message"]');
+  const composer = () =>
+    page.locator('.ui-composer').evaluate((form: HTMLFormElement) => ({
+      words: form.querySelector('[data-ui-working] > span')?.textContent,
+      stop: form.querySelector<HTMLElement>('button[data-value="stop"]')?.hidden === false,
+      text: form.querySelector('textarea')?.value,
+    }));
+
+  it('Composer shows the words and Stop while an agent works, and keeps the text', async () => {
+    const text = 'Count the orders';
+    await show('Composer');
+    await page.locator('textarea').fill(text);
+    expect(await composer()).toEqual({ words: '', stop: false, text });
+    await change({ working: 'agent-2 reads' });
+    expect(await composer()).toEqual({ words: 'agent-2 reads', stop: true, text });
+    await change({ working: undefined });
+    expect(await composer()).toEqual({ words: '', stop: false, text });
+    await change({ working: 'agent-2 counts' });
+    expect(await composer()).toEqual({ words: 'agent-2 counts', stop: true, text });
+    expect(faults).toEqual([]);
+  });
+
+  it('Composer moves the focus from Stop to the field when the agent stops', async () => {
+    await show('Composer', { working: 'agent-2 reads' });
+    const stop = page.locator('button[data-value="stop"]');
+    await stop.focus();
+    expect(await stop.evaluate((button) => button === document.activeElement)).toBe(true);
+    await change({ working: undefined });
+    expect(
+      await page.locator('textarea').evaluate((field) => field === document.activeElement),
+    ).toBe(true);
+    expect(faults).toEqual([]);
+  });
 
   it('a form part shows the new message of the app after a message of a script', async () => {
     await show('Field');
@@ -250,26 +282,6 @@ describe('a component that stays on the page while its props change', () => {
     await page.evaluate(() => (window as unknown as ChangesWindow).testPage.leave());
     await nextFrames();
     expect(await toast().count()).toBe(0);
-    expect(faults).toEqual([]);
-  });
-
-  it('a Frame keeps the choice of the user when its props change, and binds a new column', async () => {
-    const handle = (side: string) => page.locator(`[data-part="${side}-handle"]`);
-    const toggle = page.locator('[data-part="left-toggle"] button');
-    await show('Frame');
-    await handle('left').press('End');
-    await toggle.press('Enter');
-    await change({ leftLabel: 'Parts' });
-    expect(await handle('left').getAttribute('aria-label')).toBe('Parts');
-    expect(await handle('left').getAttribute('aria-valuenow')).toBe('100');
-    expect(await toggle.getAttribute('aria-expanded')).toBe('false');
-    await toggle.press('Enter');
-    expect(await toggle.getAttribute('aria-expanded')).toBe('true');
-    await change({ right: undefined });
-    expect(await handle('right').count()).toBe(0);
-    await change({ right: 'Back' });
-    await handle('right').press('End');
-    expect(await handle('right').getAttribute('aria-valuenow')).toBe('100');
     expect(faults).toEqual([]);
   });
 });

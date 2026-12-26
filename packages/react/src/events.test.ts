@@ -21,12 +21,36 @@ const button = (value: string): string => `button[data-value="${value}"]`;
 const press = (value: string): Case<null> => ({ steps: [button(value)], detail: null });
 
 const cases: Partial<Cases> = {
+  ChangePreview: { apply: press('apply'), discard: press('discard') },
+  Composer: {
+    send: {
+      steps: [['textarea', 'Count the orders'], button('send')],
+      detail: { text: 'Count the orders' },
+    },
+    stop: press('stop'),
+    attach: press('attach'),
+  },
   Dialog: { confirm: press('confirm'), dismiss: press('dismiss') },
+  EmptyState: { start: press('start') },
+  ErrorNote: { retry: press('retry') },
+  InlineDiff: {
+    accept: { steps: [button('accept')], detail: { id: 'h1' } },
+    reject: { steps: [button('reject')], detail: { id: 'h1' } },
+    acceptAll: press('acceptAll'),
+    undo: { steps: [button('accept'), button('undo')], detail: { id: 'h1' } },
+  },
   Menu: {
     choose: {
       steps: ['button[aria-haspopup="menu"]', '[role="menuitem"]'],
       detail: { value: 'copy' },
     },
+  },
+  ReviewPanel: {
+    showFile: {
+      steps: [button('src/report.test.ts')],
+      detail: { file: 'src/report.test.ts' },
+    },
+    commit: press('commit'),
   },
   SearchDialog: {
     searchText: {
@@ -38,7 +62,9 @@ const cases: Partial<Cases> = {
       detail: { value: 'new-order' },
     },
   },
+  TaskCard: { review: press('review') },
   Toast: { action: press('action'), dismiss: press('dismiss') },
+  WorkSummary: { summaryToggle: { steps: ['button'], detail: { open: true } } },
 };
 
 const all = Object.entries(cases).flatMap(([name, events]) =>
