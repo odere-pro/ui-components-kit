@@ -41,13 +41,8 @@ export default function WorkSummary({ ref: page, ...props }: WorkSummaryProps) {
       <span>
         {items.map((item, i) => (
           <Fragment key={i}>
-            {i > 0 && (
-              <>
-                {' '}
-                <span aria-hidden="true">·</span>{' '}
-              </>
-            )}
-            {item}
+            {i > 0 && <span aria-hidden="true">·</span>}
+            {`${i > 0 ? ' ' : ''}${item}${i < items.length - 1 ? ' ' : ''}`}
           </Fragment>
         ))}
       </span>
