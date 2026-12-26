@@ -60,14 +60,20 @@ const bindField = (root: HTMLElement, field: HTMLTextAreaElement): (() => void) 
     width = field.clientWidth;
     fit(field);
   });
+  const { fonts } = root.ownerDocument as Partial<Pick<Document, 'fonts'>>;
+  const onFonts = (): void => {
+    if (field.value !== '') fit(field);
+  };
+  fonts?.addEventListener('loadingdone', onFonts);
   root.addEventListener('keydown', onKey);
   root.addEventListener('click', onClick);
   root.addEventListener('submit', onSubmit);
   field.addEventListener('input', onInput);
   resized.observe(field);
-  if (field.value !== '') fit(field);
+  onFonts();
   return () => {
     resized.disconnect();
+    fonts?.removeEventListener('loadingdone', onFonts);
     root.removeEventListener('keydown', onKey);
     root.removeEventListener('click', onClick);
     root.removeEventListener('submit', onSubmit);

@@ -84,6 +84,7 @@ const follow = async (canvas: HTMLElement, link: string, id: string, bar = 0) =>
 
 const actsAsAPage = async ({ canvasElement }: Play) => {
   const copied: string[] = [];
+  await document.fonts.ready;
   start(canvasElement, 1440, copied);
   await expect(flowOf(canvasElement)).toEqual(flow);
   const headings = [...canvasElement.querySelectorAll('main :is(h1, h2, h3, h4)')];
@@ -139,6 +140,7 @@ export const FocusOnAHeading = {
   tags: ['visual-none'],
   args: { byHand: false },
   play: async ({ canvasElement }: Play) => {
+    await document.fonts.ready;
     start(canvasElement, 1440);
     await expect(firstOf(canvasElement, 'article.ui-markdown')).toHaveAccessibleName('The page');
     await follow(canvasElement, 'main a[href="#inner"]', 'inner');
@@ -154,6 +156,7 @@ export const UnderTheTopBar = {
   tags: ['visual-none'],
   args: { byHand: false },
   play: async ({ canvasElement }: Play) => {
+    await document.fonts.ready;
     start(canvasElement, 390);
     for (const id of ['third', 'inner', 'first']) {
       await follow(canvasElement, `main a[href="#${id}"]`, id, TOP_BAR);

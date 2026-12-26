@@ -10,17 +10,49 @@ const declarationsOf = (text: string, selector: string): string[] =>
     .filter((rule) => rule.selectors.includes(selector))
     .flatMap((rule) => rule.declarations);
 
-test('L-2 no gutter is between a side column and the content', () => {
+const RANGE = '(var(--ui-space-9) + var(--ui-space-7))';
+const widthOf = (side: string, less = ''): string =>
+  `calc(var(--ui-space-9) + var(--ui-space-6) + ${RANGE} * var(--ui-side-${side})${less})`;
+const plain = (texts: string[]): string[] =>
+  texts.map((text) => text.replace(/\( /g, '(').replace(/ \)/g, ')'));
+const wide = blockOf(css, '@container ui-frame (width >= 880px)');
+const widest = blockOf(css, '@container ui-frame (width >= 1266px)');
+
+test('L-2, S-6 a side column has its own width, and the content takes the rest with no gutter', () => {
   assert.ok(
-    declarationsOf(css, '.ui-frame').includes('grid-template-columns: repeat(13, minmax(0, 1fr))'),
+    plain(declarationsOf(css, '.ui-frame')).includes(
+      `grid-template-columns: minmax(0, ${widthOf('left')}) minmax(0, 1fr) minmax(0, ${widthOf('right')})`,
+    ),
   );
-  assert.doesNotMatch(css, /column-gap/);
+  assert.doesNotMatch(css, /column-gap|repeat\(13/);
+});
+
+test('S-6 a control shows only next to its column, and never on the top bar step or in print', () => {
+  for (const side of ['left', 'right'])
+    for (const part of ['toggle', 'handle'])
+      assert.ok(
+        declarationsOf(css, `.ui-frame > [data-part='${side}-${part}']`).includes('display: none'),
+        `${side} ${part}`,
+      );
+  assert.ok(
+    declarationsOf(wide, ".ui-frame > [data-part='left-handle']").includes('display: grid'),
+  );
+  assert.ok(
+    declarationsOf(widest, ".ui-frame > [data-part='right-handle']").includes('display: grid'),
+  );
+  assert.doesNotMatch(narrow, /data-part='(left|right)-/);
+});
+
+test('S-6 a saved collapse has no effect on a Frame with no control to undo it', () => {
+  for (const { selectors } of rulesOf(css))
+    for (const selector of selectors.filter((text) => text.includes('-collapsed]')))
+      assert.match(selector, /\.ui-frame\[data-ui-side-controls\]/);
 });
 
 test('S-1 the side ground is behind each side column, over each row of the Frame', () => {
   for (const [side, columns] of [
-    ['.ui-frame::before', '1 / -1 / span 3'],
-    [".ui-frame:has(> [data-slot='right'])::after", '11 / -1 / -1'],
+    ['.ui-frame::before', '1 / -1 / 2'],
+    [".ui-frame:has(> [data-slot='right'])::after", '3 / -1 / -1'],
   ] as const) {
     const [ground = ''] = css.split(`${side} {`).slice(1);
     const rule = ground.slice(0, ground.indexOf('}'));
@@ -46,7 +78,13 @@ test('M-4 the space of the scrollbar stays reserved, also in the top bar', () =>
 test('M-4 the space of the scrollbar is a part of the padding at the end side', () => {
   const side = declarationsOf(css, '.ui-frame > aside');
   assert.ok(side.includes('padding-inline: var(--ui-space-4) 0'));
-  assert.ok(side.includes('grid-template-columns: calc(100cqi * 3 / 13 - 2 * var(--ui-space-4))'));
+  for (const name of ['left', 'right'])
+    assert.ok(
+      plain(declarationsOf(css, `.ui-frame > [data-slot='${name}']`)).includes(
+        `grid-template-columns: ${widthOf(name, ' - 2 * var(--ui-space-4)')}`,
+      ),
+      name,
+    );
   const space = declarationsOf(narrow, ".ui-frame > [data-slot='left']::after");
   assert.ok(space.includes('inline-size: calc(2 * var(--ui-space-5) - 100cqi + 100%)'));
 });

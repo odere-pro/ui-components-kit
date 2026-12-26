@@ -1,14 +1,17 @@
 import '@odere-pro/ui-components-kit-css/theme.css';
 import '@odere-pro/ui-components-kit-css/components/frame.css';
-import type { ComponentProps, ReactNode } from 'react';
+import { useId, type ComponentProps, type ReactNode } from 'react';
 import {
   frame,
   frameProblems,
   givenProps,
+  partId,
   rootAttributes,
+  sideColumns,
   type FrameProps as ContractProps,
 } from '@odere-pro/ui-components-kit-core';
 import { checked } from '../../checked.ts';
+import { LeftToggle, RightToggle } from '../../frame/SideToggles.tsx';
 import { hasContent } from '../../has-content.ts';
 import { PageTexts } from '../../markdown/PageTexts.tsx';
 
@@ -20,18 +23,38 @@ type Own = ContractProps & {
 };
 export type FrameProps = Own & Omit<ComponentProps<'div'>, keyof Own>;
 
+type HandleProps = { side: sideColumns.Side; label: string; column: string };
+
+function Handle({ side, label, column }: HandleProps) {
+  const { tabindex, ...attributes } = sideColumns.handleAttributes(side, label, column);
+  return <div {...attributes} tabIndex={tabindex} />;
+}
+
 export default function Frame({ children, header, left, right, ...props }: FrameProps) {
-  const { leftLabel, rightLabel, skipLabel, ...attributes } = givenProps(
+  const uid = useId();
+  const twoSides = hasContent(right);
+  const { leftLabel, rightLabel, skipLabel, sideControls, ...attributes } = givenProps(
     frame.props,
-    checked('Frame', props, frameProblems),
+    checked('Frame', props, (given) => frameProblems(given, twoSides)),
   );
+  const controls = sideControls === true;
+  const leftId = partId('frame', 'left', uid);
+  const rightId = partId('frame', 'right', uid);
+  const own = { className: 'ui-frame', 'data-ui-side-controls': controls ? '' : undefined };
   return (
     <PageTexts>
-      <div {...rootAttributes({ className: 'ui-frame' }, attributes)}>
+      <div {...rootAttributes(own, attributes)}>
         {skipLabel !== undefined && <a href="#main">{skipLabel}</a>}
-        <aside aria-label={leftLabel} tabIndex={0} data-slot="left">
+        {controls && <LeftToggle label={leftLabel} column={leftId} twoSides={twoSides} />}
+        <aside
+          id={controls ? leftId : undefined}
+          aria-label={leftLabel}
+          tabIndex={0}
+          data-slot="left"
+        >
           {left}
         </aside>
+        {controls && <Handle side="left" label={leftLabel} column={leftId} />}
         <main id="main" tabIndex={-1}>
           {hasContent(header) ? (
             <>
@@ -42,8 +65,19 @@ export default function Frame({ children, header, left, right, ...props }: Frame
             children
           )}
         </main>
-        {hasContent(right) && (
-          <aside aria-label={rightLabel} tabIndex={0} data-slot="right">
+        {controls && twoSides && rightLabel !== undefined && (
+          <>
+            <Handle side="right" label={rightLabel} column={rightId} />
+            <RightToggle label={rightLabel} column={rightId} />
+          </>
+        )}
+        {twoSides && (
+          <aside
+            id={controls ? rightId : undefined}
+            aria-label={rightLabel}
+            tabIndex={0}
+            data-slot="right"
+          >
             {right}
           </aside>
         )}

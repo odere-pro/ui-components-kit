@@ -27,8 +27,8 @@
     corner-shape: squircle;
   }
 
-  .ui-link[aria-current='page'],
-  .ui-link[aria-current='location'] {
+  .ui-link[aria-current='page']:where(:not(.ui-part-nav *)),
+  .ui-link[aria-current='location']:where(:not(.ui-part-nav *)) {
     padding-inline-start: var(--ui-space-3);
     border-inline-start: var(--ui-border-width) solid var(--ui-color-strong);
   }

@@ -146,9 +146,9 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - The underline is 1 px (L-4), 3 px (`space.1`) below the text.
 - On hover, the underline changes to the strong edge of L-4 in the 150 ms fade of M-3.
 - A Link has one look. It has no quiet look.
-- Exception: a link of the `PartNav` has the Label role in the muted colour and no underline, because its list shows that it is a link. On hover, it has the text colour. The link of the current part and its number have the text colour, and the links of the other parts stay muted.
+- Exception: a link of the `PartNav` has the Label role in the muted colour and no underline, because its list shows that it is a link. On hover, it has the text colour. The link of the current part and its number have the text colour, and the links of the other parts stay muted. The current link has no line at its start, so its text does not move. With forced colours it has an underline, because the 2 text colours are then the same.
 - Exception: a link of the `AppNav` has no underline and no line at its start. Its look is the navigation row of S-1 in [layout.md](layout.md).
-- The Link to the current page has a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text (L-4 of [component-rules.md](component-rules.md)).
+- Outside a `PartNav` and an `AppNav`, the Link to the current page or section has a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text (L-4 of [component-rules.md](component-rules.md)).
 - A link that leaves the site shows the icon `open` (M-2) after its text: 16 px, 8 px from the text, in the text colour.
 - The target height is the line height of the type role of the text, and never under 24 px.
 - The focus ring of a Link has corners of 5 px (L-5 of [component-rules.md](component-rules.md)).

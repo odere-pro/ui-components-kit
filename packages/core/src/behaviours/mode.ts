@@ -1,6 +1,7 @@
 import { bindEach, bindOnce } from './shared/bind.ts';
 import { stopHeldKey } from './shared/held-key.ts';
 import { dropMessage, say } from './shared/status.ts';
+import { browserStorage, readStored, writeStored, type Store } from './shared/storage.ts';
 
 export type Mode = 'dark' | 'light';
 
@@ -21,7 +22,7 @@ export const prePaint = `try{var m=localStorage.getItem('${MODE_KEY}');if(m==='d
 export type ModeEnv = {
   root: HTMLElement;
   query: Pick<MediaQueryList, 'matches' | 'addEventListener' | 'removeEventListener'>;
-  storage: Pick<Storage, 'getItem' | 'setItem'> | undefined;
+  storage: Store | undefined;
 };
 
 const FIELDS = 'input, textarea, select, [contenteditable]';
@@ -49,23 +50,10 @@ export function isShortcut(event: KeyboardEvent, key: string): boolean {
 }
 
 export function restoreMode(env: Pick<ModeEnv, 'root' | 'storage'>): Mode | null {
-  let stored: string | null;
-  try {
-    stored = env.storage?.getItem(MODE_KEY) ?? null;
-  } catch {
-    return null;
-  }
+  const stored = readStored(env.storage, MODE_KEY);
   if (!isMode(stored)) return null;
   env.root.dataset.mode = stored;
   return stored;
-}
-
-function store(env: ModeEnv, mode: Mode): void {
-  try {
-    env.storage?.setItem(MODE_KEY, mode);
-  } catch {
-    return;
-  }
 }
 
 export type ModeOptions = { frame?: (run: () => void) => void };
@@ -91,7 +79,7 @@ export function bindModeSwitch(
     const toggle = (): void => {
       const next = nextMode(mode());
       env.root.dataset.mode = next;
-      store(env, next);
+      writeStored(env.storage, MODE_KEY, next);
       paint();
       say(status, data[next] ?? '', frame);
     };
@@ -123,16 +111,8 @@ export const bindModeSwitches = (
   options: ModeOptions = {},
 ): (() => void) => bindEach(scope, '[data-ui-mode]', (root) => bindModeSwitch(root, env, options));
 
-function safeStorage(win: Window): Storage | undefined {
-  try {
-    return win.localStorage;
-  } catch {
-    return undefined;
-  }
-}
-
 export const browserEnv = (win: Window): ModeEnv => ({
   root: win.document.documentElement,
   query: win.matchMedia('(prefers-color-scheme: light)'),
-  storage: safeStorage(win),
+  storage: browserStorage(win),
 });

@@ -59,6 +59,14 @@ export const SCRIPT_WORDS: readonly (readonly [RegExp, string])[] = [
     '- On a page that the server renders: `<script dangerouslySetInnerHTML={{ __html: mode.prePaint }} />` in the `head`, and `suppressHydrationWarning` on the `html` element. `mode` comes from `@odere-pro/ui-components-kit-core`. The script sets the saved mode before the page shows.\n- In an app with no server render, the ModeSwitch sets the saved mode when React draws it.',
   ],
   [
+    /- With `sideControls`, the script `sideColumns\.prePaint` of `@odere-pro\/ui-components-kit-core` in the `head`\. It sets the saved widths before the first paint\./g,
+    '- With `sideControls`, on a page that the server renders: `<script dangerouslySetInnerHTML={{ __html: sideColumns.prePaint }} />` in the `head`, and `suppressHydrationWarning` on the `html` element. `sideColumns` comes from `@odere-pro/ui-components-kit-core`. The script sets the saved widths before the first paint. In an app with no server render, the Frame sets them when React draws it.',
+  ],
+  [
+    /- `sideControls` and no `sideColumns\.prePaint` in the `head`\. The columns/g,
+    '- `sideControls` and no `sideColumns.prePaint` in the `head` of a page that the server renders. The columns',
+  ],
+  [
     /No script in the `head`\. A page with a saved mode/g,
     'No script in the `head` of a page that the server renders. A page with a saved mode',
   ],

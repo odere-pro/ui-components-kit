@@ -97,5 +97,6 @@ export const bindInspect = (root: HTMLElement): (() => void) => {
     changes.disconnect();
     sizes.disconnect();
     cancelAnimationFrame(frame);
+    facts.style.minBlockSize = '';
   };
 };

@@ -182,6 +182,15 @@ describe('the clean text', () => {
     );
   });
 
+  it('tells where the script of the side columns goes, and points at a section of the page', () => {
+    for (const text of [page('Frame.md'), page('DocLayout.md')]) {
+      expect(text).toContain('__html: sideColumns.prePaint');
+      expect(text).toContain('on the `html` element');
+      expect(text).toContain('collapse each side column.');
+      expect(text).not.toContain('Side controls');
+    }
+  });
+
   it('holds no rule for a text that no source has', () => {
     const text = globSync('{specs,packages/core/advice,docs/patterns}/*.md', { cwd: root })
       .map((file) => readFileSync(`${root}${file}`, 'utf8'))

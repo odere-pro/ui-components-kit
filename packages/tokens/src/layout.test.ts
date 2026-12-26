@@ -60,3 +60,24 @@ test('W23-1 the measure token is the largest line of body text of L-2', () => {
   assert.deepEqual(group('width'), ['width.measure', 'width.dialog']);
   assert.equal(resolve('width.measure').$value, px(measure[1]));
 });
+
+test('S-1 the side tokens are the start widths of the side columns', () => {
+  const rule = section(layout, '## The width of a side column (S-6)');
+  const width = /from (\d+) px to (\d+) px/.exec(rule);
+  const start =
+    /The left column starts at (\d+)% of that range, and the right column at (\d+)%/.exec(rule);
+  assert.ok(width && start, 'S-6 gives no width');
+  const step = (n: number): number => Number.parseInt(resolve(`space.${n}`).$value as string, 10);
+  assert.equal(step(9) + step(6), Number(width[1]));
+  assert.equal(2 * step(9) + step(8), Number(width[2]));
+  assert.deepEqual(group('side').sort(), [
+    'side.left',
+    'side.now.left',
+    'side.now.right',
+    'side.right',
+  ]);
+  for (const side of ['left', 'right'])
+    assert.equal(resolve(`side.now.${side}`).$value, resolve(`side.${side}`).$value);
+  assert.equal(Number(resolve('side.left').$value) * 100, Number(start[1]));
+  assert.equal(Number(resolve('side.right').$value) * 100, Number(start[2]));
+});

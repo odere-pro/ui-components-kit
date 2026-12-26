@@ -264,6 +264,8 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 The script writes `data-mode` on the `html` element before React starts. So this element needs `suppressHydrationWarning`.
 
+If a Frame or a DocLayout has `sideControls`, add a second `script` element with `sideColumns.prePaint` of the same package. It sets the saved widths of the side columns.
+
 ## Markdown
 
 The `Markdown` component draws the text of a Markdown file with the components of the library. To read the file, install 1 more package:

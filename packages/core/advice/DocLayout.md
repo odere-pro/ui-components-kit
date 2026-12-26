@@ -20,6 +20,8 @@ timestamp: 2026-12-23T12:30:00Z
 
 - A navigation in the slot `left`: a PartNav for the parts of the page, or an AppNav for the pages.
 - `rightLabel` when the slot `right` has content.
+- `sideControls` when the user must be able to resize or collapse the side columns. The browser keeps the choice in its local storage, in 4 keys that start with `odere-pro-`.
+- With `sideControls`, the script `sideColumns.prePaint` of `@odere-pro/ui-components-kit-core` in the `head`. It sets the saved widths before the first paint. If your policy refuses inline scripts, serve its text as a file and load it with `<script src>`.
 
 ## Slots
 
@@ -32,10 +34,13 @@ timestamp: 2026-12-23T12:30:00Z
 - `title` is the only `h1` of the page. A Part in the DocLayout has `level` 2, and a Section in it has `level` 3.
 - `leftLabel` and `rightLabel` name the side columns for a screen reader.
 - Set `skipLabel`, so a keyboard user can jump over the navigation.
+- With `sideControls`, `leftLabel` and `rightLabel` also name the edge and the button of each column.
 
 ## Mistakes
 
+- A text that must always show, such as a legal notice, in a side column with `sideControls`. It goes away when the user collapses the column. Put it in the default slot.
 - A second `h1` in the text. A Part writes an `h1` when you do not set its `level` to 2.
 - A Frame around the DocLayout, or a Frame in it. The page then has 2 `main` elements.
 - A PageTitle in a slot `header`. The DocLayout has no such slot, so the PageTitle does not show.
 - Content in the slot `right` and no `rightLabel`. The build stops.
+- `sideControls` and no `sideColumns.prePaint` in the `head`. The columns then change their width once after each load.

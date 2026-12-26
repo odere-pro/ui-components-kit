@@ -3,6 +3,7 @@ import { expect, userEvent } from 'storybook/test';
 import Frame from '../Frame.astro';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
+import { sideWidth } from '@odere-pro/ui-components-kit-test-kit/side-controls.ts';
 import StoryBar from './StoryBar.astro';
 import StoryList from '../../../test/StoryList.astro';
 import StoryText from '../../../test/StoryText.astro';
@@ -29,6 +30,8 @@ const main = {
   },
 };
 const slots = { left, default: main, right };
+const LEFT = sideWidth(0.35);
+const RIGHT = sideWidth(0.1);
 
 const parts = (root: HTMLElement) => ({
   frame: firstOf<HTMLElement>(root, '.ui-frame'),
@@ -71,16 +74,15 @@ const groundUnder = async (box: HTMLElement, side: 'before' | 'after') => {
   const ground = getComputedStyle(box, `::${side}`);
   await expect(ground.backgroundColor).toBe(tokenRgb('--ui-color-side'));
   await near(Number.parseFloat(ground.height), box.getBoundingClientRect().height);
-  await near(Number.parseFloat(ground.width), (box.getBoundingClientRect().width * 3) / 13);
+  await near(Number.parseFloat(ground.width), side === 'before' ? LEFT : RIGHT);
 };
 
 const columns = async (canvas: HTMLElement, sides: 1 | 2) => {
   canvas.style.inlineSize = '1440px';
   const { frame: box, left: start, main: content } = parts(canvas);
   const [frameBox, startBox, mainBox] = [box, start, content].map((e) => e.getBoundingClientRect());
-  const part = (frameBox?.width ?? 0) / 13;
-  await near(startBox?.width ?? 0, 3 * part);
-  await near(mainBox?.width ?? 0, (sides === 1 ? 10 : 7) * part);
+  await near(startBox?.width ?? 0, LEFT);
+  await near(mainBox?.width ?? 0, (frameBox?.width ?? 0) - LEFT - (sides === 1 ? 0 : RIGHT));
   await near(mainBox?.left ?? 0, startBox?.right ?? 0);
   await sideLook(start);
   await groundUnder(box, 'before');
@@ -218,7 +220,7 @@ export const Laptop = {
     canvasElement.style.inlineSize = '1000px';
     const { frame: box, left: start, main: content } = parts(canvasElement);
     const end = rightOf(canvasElement);
-    await near(start.getBoundingClientRect().width, 3000 / 13);
+    await near(start.getBoundingClientRect().width, LEFT);
     await near(content.getBoundingClientRect().left, start.getBoundingClientRect().right);
     await groundUnder(box, 'before');
     await expect(getComputedStyle(box, '::after').content).toBe('none');

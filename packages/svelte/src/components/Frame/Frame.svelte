@@ -1,33 +1,79 @@
 <script lang="ts">
   import '@odere-pro/ui-components-kit-css/theme.css';
   import '@odere-pro/ui-components-kit-css/components/frame.css';
-  import { frame, frameProblems, type FrameProps } from '@odere-pro/ui-components-kit-core';
+  import {
+    frame,
+    frameProblems,
+    partId,
+    sideColumns,
+    type FrameProps,
+  } from '@odere-pro/ui-components-kit-core';
+  import { panelLeft16, panelRight16 } from '@odere-pro/ui-components-kit-icons';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
+  import { whileShown } from '../../while-shown.ts';
+  import Button from '../Button/Button.svelte';
 
   type Own = FrameProps & { children?: Snippet; header?: Snippet; left?: Snippet; right?: Snippet };
   type Props = Own & Omit<HTMLAttributes<HTMLDivElement>, keyof Own>;
 
+  const uid = $props.id();
   const { children, header, left, right, ...props }: Props = $props();
-  const { leftLabel, rightLabel, skipLabel, ...attributes } = $derived(
-    givenProps(frame.props, checked('Frame', props, frameProblems)),
+  const { leftLabel, rightLabel, skipLabel, sideControls, ...attributes } = $derived(
+    givenProps(
+      frame.props,
+      checked('Frame', props, (given) => frameProblems(given, right !== undefined)),
+    ),
   );
-  const root = $derived(rootAttributes({ class: 'ui-frame' }, attributes));
+  const controls = $derived(sideControls === true);
+  const ids = $derived(
+    controls
+      ? { left: partId('frame', 'left', uid), right: partId('frame', 'right', uid) }
+      : { left: undefined, right: undefined },
+  );
+  const root = $derived(
+    rootAttributes(
+      { class: 'ui-frame', 'data-ui-side-controls': controls ? '' : undefined },
+      attributes,
+    ),
+  );
+  const bindControls = (element: HTMLElement) =>
+    sideColumns.bindFrame(element, sideColumns.browserEnv(window));
+
+  $effect.pre(() => {
+    if (controls) sideColumns.restoreSides(sideColumns.browserEnv(window));
+  });
 </script>
 
-<div {...root}>
+<div {...root} {@attach whileShown(bindControls, [controls, right])}>
   {#if skipLabel !== undefined}<a href="#main">{skipLabel}</a>{/if}
+  {#if controls}<div data-part="left-toggle" hidden>
+      <Button label={leftLabel} iconAlone aria-expanded="true" aria-controls={ids.left}>
+        {@html panelLeft16}
+      </Button>
+    </div>{/if}
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-  <aside aria-label={leftLabel} tabindex="0" data-slot="left">{@render left?.()}</aside>
+  <aside id={ids.left} aria-label={leftLabel} tabindex="0" data-slot="left">
+    {@render left?.()}
+  </aside>
+  {#if controls}<div {...sideColumns.handleAttributes('left', leftLabel, ids.left)}></div>{/if}
   <main id="main" tabindex="-1">
     {#if header}{@render header()}
       <div data-slot="content">{@render children?.()}</div>{:else}{@render children?.()}{/if}
   </main>
+  {#if controls && right && rightLabel !== undefined}<div
+      {...sideColumns.handleAttributes('right', rightLabel, ids.right)}
+    ></div>
+    <div data-part="right-toggle" hidden>
+      <Button label={rightLabel} iconAlone aria-expanded="true" aria-controls={ids.right}>
+        {@html panelRight16}
+      </Button>
+    </div>{/if}
   {#if right}<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-    <aside aria-label={rightLabel} tabindex="0" data-slot="right">
+    <aside id={ids.right} aria-label={rightLabel} tabindex="0" data-slot="right">
       {@render right()}
     </aside>{/if}
 </div>

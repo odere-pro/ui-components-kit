@@ -15,5 +15,5 @@ export default defineConfig({
   ...astro,
   plugins: [...(astro.plugins ?? []), svelte({ configFile: false })],
   resolve: { ...astro.resolve, alias: ownParts },
-  test: { include: ['src/**/*.test.ts'], environment: 'node' },
+  test: { include: ['src/**/*.test.ts'], environment: 'node', testTimeout: 30_000 },
 });

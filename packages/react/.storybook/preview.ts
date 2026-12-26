@@ -12,6 +12,7 @@ import { applyTheme, isTheme, themes } from './themes.ts';
 import { startComponentScripts } from '../src/test/component-scripts.ts';
 import StoryHost from '../src/test/StoryHost.tsx';
 import '@odere-pro/ui-components-kit-css/theme.css';
+import './preparing.css';
 
 const mode = import.meta.env.VITE_STORY_MODE;
 

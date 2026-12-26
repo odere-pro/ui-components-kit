@@ -32,7 +32,8 @@ const SLOT_WORDS: readonly Rule[] = [
   [/\bcomes from a prop or a slot\b/g, 'comes from a prop'],
   [/\bslot(?= `)/g, 'prop'],
   [/\bno such slot\b/g, 'no such prop'],
-  [/\beach side slot\b/g, 'each side prop'],
+  [/\beach side slot\b/g, 'each side column'],
+  [/ \((?:see|Frame,) "Side controls"\)/g, ' (see "Needs")'],
   [/\bthe slot\b/g, '`children`'],
 ];
 
