@@ -1,0 +1,17 @@
+.page-by-hand > *,
+.page-by-hand > .ui-section > * {
+  margin-block: 0;
+}
+
+.page-by-hand > :not(:first-child),
+.page-by-hand > .ui-section > :not(:first-child) {
+  margin-block-start: var(--ui-space-5);
+}
+
+.page-by-hand > .ui-section > h3:not(:first-child) {
+  margin-block-start: var(--ui-space-7);
+}
+
+.page-by-hand > .ui-section:not(:first-child) {
+  margin-block-start: var(--ui-space-8);
+}

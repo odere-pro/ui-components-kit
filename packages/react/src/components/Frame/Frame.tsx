@@ -10,6 +10,7 @@ import {
 } from '@odere-pro/ui-components-kit-core';
 import { checked } from '../../checked.ts';
 import { hasContent } from '../../has-content.ts';
+import { PageTexts } from '../../markdown/PageTexts.tsx';
 
 type Own = ContractProps & {
   children?: ReactNode;
@@ -25,26 +26,28 @@ export default function Frame({ children, header, left, right, ...props }: Frame
     checked('Frame', props, frameProblems),
   );
   return (
-    <div {...rootAttributes({ className: 'ui-frame' }, attributes)}>
-      {skipLabel !== undefined && <a href="#main">{skipLabel}</a>}
-      <aside aria-label={leftLabel} tabIndex={0} data-slot="left">
-        {left}
-      </aside>
-      <main id="main" tabIndex={-1}>
-        {hasContent(header) ? (
-          <>
-            {header}
-            <div data-slot="content">{children}</div>
-          </>
-        ) : (
-          children
-        )}
-      </main>
-      {hasContent(right) && (
-        <aside aria-label={rightLabel} tabIndex={0} data-slot="right">
-          {right}
+    <PageTexts>
+      <div {...rootAttributes({ className: 'ui-frame' }, attributes)}>
+        {skipLabel !== undefined && <a href="#main">{skipLabel}</a>}
+        <aside aria-label={leftLabel} tabIndex={0} data-slot="left">
+          {left}
         </aside>
-      )}
-    </div>
+        <main id="main" tabIndex={-1}>
+          {hasContent(header) ? (
+            <>
+              {header}
+              <div data-slot="content">{children}</div>
+            </>
+          ) : (
+            children
+          )}
+        </main>
+        {hasContent(right) && (
+          <aside aria-label={rightLabel} tabIndex={0} data-slot="right">
+            {right}
+          </aside>
+        )}
+      </div>
+    </PageTexts>
   );
 }

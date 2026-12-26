@@ -74,6 +74,7 @@ The package has 65 components. [See each one in the Storybook](https://odere-pro
 | [Kicker](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-kicker--default) | A very short label above a heading that tells where the part sits, such as its number or its group. |
 | [Lead](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-lead--default) | One larger sentence under a heading that tells the reader the point of the page or the part. |
 | [List](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-list--default) | The items of a text: with bullets, with numbers, or with the box of a task. |
+| [Markdown](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-markdown--default) | The full text of a Markdown file, drawn with the parts of the library: tables, code, callouts, tasks and footnotes. |
 | [PageTitle](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-pagetitle--default) | The large title of an app screen, with 1 opening sentence, on a soft ink background. |
 | [Quote](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-quote--default) | The words of another text or another person, with a line at their start. |
 | [VisuallyHidden](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-visuallyhidden--default) | Words that only a screen reader reads, for a meaning that the page shows in another way. |

@@ -1,0 +1,31 @@
+.markdown-file-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: var(--ui-space-7);
+  padding: var(--ui-space-6);
+  background: var(--ui-color-page);
+}
+
+.markdown-file-steps > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-5);
+  min-inline-size: 0;
+}
+
+.markdown-file-steps pre {
+  max-block-size: 34rem;
+  overflow-y: auto;
+}
+
+.markdown-file-page {
+  padding: var(--ui-space-5) var(--ui-space-6);
+  border-block: var(--ui-border-width) solid var(--ui-color-line);
+  background: var(--ui-color-page);
+}
+
+.markdown-file-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-4);
+}
