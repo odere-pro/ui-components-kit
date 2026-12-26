@@ -6,8 +6,18 @@ const TAG_OR_END = /<\/?[a-z](?:"[^"]*"|[^">])*>|[>"]/gi;
 const TEXT: Readonly<Record<string, string>> = { '>': '&gt;', '"': '&quot;' };
 const REACT_ONLY = /<!--[\s\S]*?-->|<link rel="preload"[^>]*>/g;
 const REACT_NAMES =
-  / (?:autoCapitalize|autoComplete|autoFocus|colSpan|contentEditable|crossOrigin|dateTime|encType|enterKeyHint|formAction|inputMode|maxLength|minLength|noValidate|readOnly|rowSpan|spellCheck|srcSet|tabIndex)(?=[=\s>/])/g;
+  / (?:autoCapitalize|autoComplete|autoFocus|colSpan|contentEditable|crossOrigin|dateTime|encType|enterKeyHint|formAction|inputMode|maxLength|minLength|noValidate|popoverTarget|readOnly|rowSpan|spellCheck|srcSet|tabIndex)(?=[=\s>/])/g;
 const KEEPS_EMPTY = /^(?:alt|value|href|src|id)$/;
+
+const INPUT_TYPE = /^<input\b[^<>]*? type="[^"]*"/;
+const HELD_BACK = [/ name="[^"]*"/, / value="[^"]*"/];
+
+const asWritten = (tag: string): string => {
+  if (!INPUT_TYPE.test(tag)) return tag;
+  const held = HELD_BACK.map((attribute) => attribute.exec(tag)?.[0] ?? '');
+  const rest = held.reduce((left, attribute) => left.replace(attribute, ''), tag);
+  return rest.replace(INPUT_TYPE, (start) => start + held.join(''));
+};
 
 export const plainHtml = (html: string): string =>
   html
@@ -17,7 +27,7 @@ export const plainHtml = (html: string): string =>
     .replace(AFTER_BLOCK, '$1')
     .replace(BEFORE_BLOCK, '>')
     .replace(/<[a-z][^<>]*>/g, (tag) =>
-      tag
+      asWritten(tag)
         .replace(REACT_NAMES, (name) => name.toLowerCase())
         .replace(/ ([\w-]+)=""/g, (all, name: string) =>
           KEEPS_EMPTY.test(name) ? all : ` ${name}`,

@@ -36,9 +36,9 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/test/StoryHost.tsx`, `src/test/slots.tsx` | Draw a story: they turn the `slots` of the args into props |
 | `src/test/react-warnings.ts`, `.storybook/warnings.ts` | A warning of React fails the render test or the story |
 | `src/hydration.test.ts` | Draws each story on the server, then hydrates it in Chromium in StrictMode. A warning, or a page that React draws again, fails |
-| `src/form-values.test.ts`, `src/test/form-values-page.tsx` | Do the user action of each form control in Chromium, and compare the control with the state of the app |
+| `src/form-values*.test.ts`, `src/test/form-values-page.tsx` | Do the user action of each form control in Chromium, and compare the control with the state of the app |
 | `src/events.test.ts`, `src/test/events-page.tsx` | Do the user action of each event. The listener hears it 1 time, also after the prop changes. A component with `useEvents` and no case fails |
-| `src/changes.test.ts`, `src/test/changes-page.tsx` | Change the props of a component that stays on the page |
+| `src/changes*.test.ts`, `src/test/changes-page.tsx` | Change the props of a component that stays on the page |
 | `own-parts.ts` | Lets an example import the package by its name in Storybook and in a test |
 | `build.ts` | Builds only the files that ship |
 
@@ -98,6 +98,8 @@ Run each command from this folder. Put `tmp/plan/heavy.sh` of the main checkout 
 - `onChange` gets the event and the value: `onChange={(event, value) => setTown(value)}`. The code `onChange={(event) => setTown(event.target.value)}` also works. A checkbox gives `true` or `false`.
 - With `defaultValue`, the control keeps the input of the user. A `value` with no `onChange` works the same way, as in Astro.
 - A form reset gives the first value back to the control and to `onChange`.
+- A list has the order of the options. `src/form/in-order.ts` gives this order to the list of the app too, so an app can keep its own order.
+- If the app starts with no value and listens with `onChange`, a form reset gives no value again.
 - `useFormValue` listens to the native events `input` and `change`, because a behaviour of `core` sends them too. React does not control the input itself, so a new value does not move the caret.
 - The value of `useFormValue` goes to `defaultValue` or `defaultChecked` of the native element.
 - If a user types before the page is ready, `onChange` gives the text to the app after the hydration.

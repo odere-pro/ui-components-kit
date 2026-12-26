@@ -6,7 +6,7 @@ The React components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 
 <!-- components:start -->
 
-The package has 41 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
+The package has 50 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -19,8 +19,17 @@ The package has 41 components. [See each one in the Storybook](https://odere-pro
 
 | Component | What it is for |
 |---|---|
+| [Autocomplete](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-autocomplete--default) | A text field with suggestions that filter while the user types, for a list that is too long to read. |
 | [Checkbox](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-checkbox--default) | A box that turns one option of a form on or off, or picks many options of a group. |
+| [CheckboxGroup](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-checkbox-group--default) | A question with a short list of answers in a form, where the user picks as many as needed. |
 | [Field](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-field--default) | A form field for a short text, a number, a day or a time, with its label, help text and error message. |
+| [FileField](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-file-field--default) | A form field where the user chooses 1 or more files, on the native file input of the browser. |
+| [MultiSelect](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-multi-select--default) | A form field for several choices in a small space: a button with a summary that opens a panel of check boxes. |
+| [Option](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-option--default) | A radio button with its label: 1 choice of a group that the page draws. |
+| [OptionGroup](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-option-group--default) | A question with a short list of answers in a form, where the user picks 1. |
+| [Select](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-select--default) | A form field with 1 choice out of many, on the native select of the browser. |
+| [Slider](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-slider--default) | A form field for a value on a scale, on the native range input of the browser, with the value next to the label. |
+| [TextArea](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-text-area--default) | A form field for a text of more than 1 line, on the native textarea of the browser. |
 
 ### Dialogs and menus
 

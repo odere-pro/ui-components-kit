@@ -2,15 +2,18 @@ import { StrictMode, type ComponentType, type Ref } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import * as core from '@odere-pro/ui-components-kit-core';
+import Autocomplete from '../components/Autocomplete/Autocomplete.tsx';
 import ChangePreview from '../components/ChangePreview/ChangePreview.tsx';
 import Composer from '../components/Composer/Composer.tsx';
 import Dialog from '../components/Dialog/Dialog.tsx';
 import Field from '../components/Field/Field.tsx';
 import InlineDiff from '../components/InlineDiff/InlineDiff.tsx';
 import Menu from '../components/Menu/Menu.tsx';
+import MultiSelect from '../components/MultiSelect/MultiSelect.tsx';
 import Popover, { type PopoverProps } from '../components/Popover/Popover.tsx';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.tsx';
 import SearchDialog from '../components/SearchDialog/SearchDialog.tsx';
+import Slider from '../components/Slider/Slider.tsx';
 import Toast from '../components/Toast/Toast.tsx';
 import Tooltip, { type TooltipProps } from '../components/Tooltip/Tooltip.tsx';
 
@@ -50,6 +53,7 @@ const menu = {
 };
 
 const parts = {
+  Autocomplete: [Autocomplete, core.autocomplete.fixtures.default],
   ChangePreview: [ChangePreview, core.changePreview.fixtures.default],
   Composer: [Composer, { ...core.composer.fixtures.working, working: undefined }],
   Dialog: [Dialog, core.dialog.fixtures.default],
@@ -62,9 +66,11 @@ const parts = {
     { ...core.inlineDiff.fixtures.default, hunks: hunksWith(undefined, undefined) },
   ],
   Menu: [Menu, menu],
+  MultiSelect: [MultiSelect, core.multiSelect.fixtures.default],
   Popover: [PopoverProbe, core.popover.fixtures.default],
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
+  Slider: [Slider, { label: 'Distance', name: 'distance', value: 10, valueLabel: '{value} km' }],
   Toast: [Toast, core.toast.fixtures.default],
   Tooltip: [TooltipProbe, core.tooltip.fixtures.default],
 } as const;
