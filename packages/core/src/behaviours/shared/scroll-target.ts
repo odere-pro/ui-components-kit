@@ -8,11 +8,12 @@ const NEAR = 1;
 
 const pixels = (value: string): number => Number.parseFloat(value) || 0;
 
-const roomBelow = (win: Window): number =>
-  win.document.documentElement.scrollHeight - win.innerHeight - win.scrollY;
+const scrollRoom = (win: Window): number =>
+  win.document.documentElement.scrollHeight - win.innerHeight;
 
-export const atPageEnd = (win: Window): boolean =>
-  win.document.documentElement.scrollHeight > win.innerHeight && roomBelow(win) <= NEAR;
+const roomBelow = (win: Window): number => scrollRoom(win) - win.scrollY;
+
+export const atPageEnd = (win: Window): boolean => scrollRoom(win) > NEAR && roomBelow(win) <= NEAR;
 
 const targetOf = (page: Document, address: string): HTMLElement | undefined => {
   try {

@@ -267,4 +267,10 @@ describe('C-1 scrollspy at the end of the page', () => {
     window.dispatchEvent(new Event('resize'));
     expect(current()).toEqual(['#a', '#a-text']);
   });
+
+  it('marks the first part on a page that is 1 px too long to fit', () => {
+    set(document.documentElement, 'scrollHeight', VIEW + 1);
+    window.dispatchEvent(new Event('resize'));
+    expect(current()).toEqual(['#a', '#a-text']);
+  });
 });
