@@ -1,8 +1,14 @@
 import { docLayout } from '@odere-pro/ui-components-kit-core';
-import { expect } from 'storybook/test';
+import { expect, userEvent } from 'storybook/test';
 import DocLayout from '../DocLayout.tsx';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
+import {
+  keepSides,
+  sideWidth,
+  startSideControls,
+} from '@odere-pro/ui-components-kit-test-kit/side-controls.ts';
+import { stopComponentScripts } from '../../../test/component-scripts.ts';
 import DocParts from './DocParts.tsx';
 import StoryList from '../../../test/StoryList.tsx';
 import StoryText from '../../../test/StoryText.tsx';
@@ -103,6 +109,22 @@ export const SkipLink = {
     await page(play);
     const link = firstOf<HTMLAnchorElement>(play.canvasElement, '.ui-frame > a');
     await expect(link.hash).toBe('#main');
+  },
+};
+
+export const SideControls = {
+  beforeEach: keepSides,
+  args: { ...fixtures.sideControls, slots },
+  play: async (play: Play) => {
+    stopComponentScripts();
+    startSideControls(play.canvasElement);
+    await page(play);
+    const handle = firstOf<HTMLElement>(play.canvasElement, '[data-part="right-handle"]');
+    await expect(handle).toHaveAccessibleName('On this page');
+    handle.focus();
+    await userEvent.keyboard('{End}');
+    const side = firstOf<HTMLElement>(play.canvasElement, 'aside[data-slot="right"]');
+    await expect(side.getBoundingClientRect().width).toBeCloseTo(sideWidth(1), 0);
   },
 };
 

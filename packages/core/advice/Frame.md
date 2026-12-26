@@ -21,6 +21,8 @@ timestamp: 2026-12-23T12:30:00Z
 - A navigation in the slot `left`, such as an AppNav.
 - A PageTitle in the slot `header`. It gives the page its `h1`.
 - `rightLabel` when the slot `right` has content.
+- `sideControls` when the user must be able to resize or collapse the side columns. The browser keeps the choice in its local storage, in 4 keys that start with `odere-pro-`.
+- With `sideControls`, the script `sideColumns.prePaint` of `@odere-pro/ui-components-kit-core` in the `head`. It sets the saved widths before the first paint. If your policy refuses inline scripts, serve its text as a file and load it with `<script src>`.
 
 ## Slots
 
@@ -34,10 +36,13 @@ timestamp: 2026-12-23T12:30:00Z
 - `leftLabel` and `rightLabel` name the side columns for a screen reader.
 - Set `skipLabel`, so a keyboard user can jump over the navigation to the content.
 - Each side column takes the focus, so the keyboard can scroll it.
+- With `sideControls`, `leftLabel` and `rightLabel` also name the edge and the button of each column.
 
 ## Mistakes
 
+- A text that must always show, such as a legal notice, in a side column with `sideControls`. It goes away when the user collapses the column. Put it in the default slot.
 - A second Frame or a `main` element in the content. The Frame renders the one `main` of the page.
 - Content in the slot `right` and no `rightLabel`. The build stops.
 - A PageTitle in the default slot. It gets the padding of the content and does not reach the edges.
 - A long list of Links in the slot `left`. The top bar of a phone cuts it. An AppNav opens as a list.
+- `sideControls` and no `sideColumns.prePaint` in the `head`. The columns then change their width once after each load.

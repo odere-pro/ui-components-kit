@@ -1271,3 +1271,20 @@ The owner gave a picture of an app and asked: "when U finish, check If you have 
 
 - M-2: the library has 74 icons. [icons.md](../design/icons.md) has the rule.
 - The set has no 16 px drawing of `panel_bottom`. At 16 px, `layout_row_two` takes its place: a square with a line in the middle.
+
+### Owner verdict on the side columns and the current part (2026-12-26)
+
+The owner gave 4 requests for the side columns of a long document page with a PartNav and a ProgressBar.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The 1 px line at the start of the current link in the PartNav | dislike | "I do not like vertical line remove it" |
+| The `dotted` ProgressBar in the side column | like | "use pixelated progressbar" |
+| Side columns of 3 of 13 parts, which grow with the screen | dislike | "sidebars can be shorter to give more space for main content" |
+| Side columns that the user can resize and collapse | want | "side bars can change width and collapse" |
+
+- K-11 of [components.md](../design/components.md): the current link of the PartNav has no line. This replaces the point of 2026-12-23 that the line stays.
+- The text colour and `aria-current` now mark the current part. The muted and the full text colour have a contrast of 2.9:1 to each other on the side ground. So a person who cannot see that difference has the counter of the ProgressBar and the headings. Forced colours add an underline.
+- The verdict names the PartNav only. The Toc and other lists of Links keep the line, because it is their only visible mark.
+- S-6 of [layout.md](../design/layout.md) has the widths and the controls. The start widths, 248 px and 198 px, come from the page of the request.
+- `dotted` is a look of the ProgressBar since 2026-12-22 (K-12). The default stays `plain`.

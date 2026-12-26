@@ -7,6 +7,7 @@ import ChangePreview from '../components/ChangePreview/ChangePreview.tsx';
 import Composer from '../components/Composer/Composer.tsx';
 import Dialog from '../components/Dialog/Dialog.tsx';
 import Field from '../components/Field/Field.tsx';
+import Frame from '../components/Frame/Frame.tsx';
 import InlineDiff from '../components/InlineDiff/InlineDiff.tsx';
 import Menu from '../components/Menu/Menu.tsx';
 import MultiSelect from '../components/MultiSelect/MultiSelect.tsx';
@@ -65,6 +66,7 @@ const parts = {
     Field,
     { label: 'Name', name: 'name', invalidLabel: 'Invalid.', message: 'Write a name.' },
   ],
+  Frame: [Frame, { ...core.frame.fixtures.sideControls, left: 'Left', right: 'Right' }],
   InlineDiff: [
     InlineDiff,
     { ...core.inlineDiff.fixtures.default, hunks: hunksWith(undefined, undefined) },

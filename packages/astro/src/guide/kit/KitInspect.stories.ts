@@ -1,6 +1,7 @@
 import { expect, userEvent, waitFor } from 'storybook/test';
 import { firstOf, tokenOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { nextFrame } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
+import { stopComponentScripts } from '../../test/component-scripts.ts';
 import { bindKit } from './bind.ts';
 import InspectParts from './example/InspectParts.astro';
 
@@ -186,3 +187,23 @@ export const SmallWidth = test(async (canvasElement) => {
     await expect(tool.scrollWidth).toBeLessThanOrEqual(tool.clientWidth);
   }
 });
+
+export const StartsAgainAtItsOwnHeight = {
+  tags: ['!dev', 'visual-none'],
+  play: async ({ canvasElement }: Play) => {
+    stopComponentScripts();
+    const facts = firstOf<HTMLElement>(dialogTool(canvasElement), '[data-kit-facts]');
+    canvasElement.style.inlineSize = '390px';
+    const stop = bindKit(canvasElement);
+    await waitFor(() => expect(facts.style.minBlockSize).not.toBe(''));
+    const narrow = facts.offsetHeight;
+    stop();
+    canvasElement.style.inlineSize = '1200px';
+    const leave = bindKit(canvasElement);
+    await nextFrame();
+    await nextFrame();
+    await expect(facts.offsetHeight).toBeLessThan(narrow);
+    leave();
+    await expect(facts.style.minBlockSize).toBe('');
+  },
+};

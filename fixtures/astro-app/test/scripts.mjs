@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { sideControlsWork } from './side-controls.mjs';
 
 const frame = (page) => page.evaluate(() => new Promise((done) => requestAnimationFrame(done)));
 
@@ -158,6 +159,7 @@ export const checks = {
     assert.equal(await rows.count(), 2);
     assert.equal(await root.locator('[role="status"]').innerText(), '2 of 3 rows in Each order');
   },
+  Frame: sideControlsWork,
   async InlineDiff(root) {
     const accept = root.locator('[data-value="accept"]');
     assert.deepEqual(await heard(root, 'accept', () => accept.click()), [{ id: 'h1' }]);

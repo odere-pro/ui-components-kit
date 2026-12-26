@@ -1,3 +1,4 @@
+import '@odere-pro/ui-components-kit-css/components/part.css';
 import './by-hand.css';
 import { markdown } from '@odere-pro/ui-components-kit-core';
 import { parseMarkdown } from '@odere-pro/ui-components-kit-markdown';

@@ -21,6 +21,7 @@ const own: Record<string, (copy: number) => Values> = {
   DataTable: (copy) => ({ id: `orders-${copy}` }),
   Dialog: (copy) => ({ id: `dialog-${copy}` }),
   FilterBar: (copy) => ({ table: `orders-${copy}` }),
+  Frame: () => ({ rightLabel: 'On this page', sideControls: true }),
   Part: (copy) => ({ id: `part-${copy}`, number: String(copy) }),
   PartNav: () => ({ parts }),
   ProgressBar: () => ({ detail: 'Part 1', detailTemplate: 'Part {part} of {total}' }),

@@ -5,25 +5,45 @@ import {
   frame,
   givenProps,
   frameProblems,
+  partId,
   rootAttributes,
+  sideColumns,
   type FrameProps,
 } from '@odere-pro/ui-components-kit-core';
+import { panelLeft16, panelRight16 } from '@odere-pro/ui-components-kit-icons';
+import Button from '../Button/Button.astro';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = FrameProps & Omit<HTMLAttributes<'div'>, keyof FrameProps>;
 
 const header = Astro.slots.has('header') ? (await Astro.slots.render('header')).trim() : '';
 const right = Astro.slots.has('right') ? (await Astro.slots.render('right')).trim() : '';
-const problems = frameProblems(Astro.props);
+const problems = frameProblems(Astro.props, right !== '');
 if (problems.length > 0) throw new Error(`Frame: ${problems.join('; ')}`);
 
-const { leftLabel, rightLabel, skipLabel, ...attributes } = givenProps(frame.props, Astro.props);
-const root = rootAttributes({ class: 'ui-frame' }, attributes);
+const { leftLabel, rightLabel, skipLabel, sideControls, ...attributes } = givenProps(
+  frame.props,
+  Astro.props,
+);
+const controls = sideControls === true;
+const ids = controls
+  ? { left: partId('frame', 'left'), right: partId('frame', 'right') }
+  : { left: undefined, right: undefined };
+const root = rootAttributes(
+  { class: 'ui-frame', 'data-ui-side-controls': controls ? '' : undefined },
+  attributes,
+);
 ---
 
 <div {...root}>
   {skipLabel !== undefined && <a href="#main">{skipLabel}</a>}
-  <aside aria-label={leftLabel} tabindex="0" data-slot="left"><slot name="left" /></aside>
+  {controls && <div data-part="left-toggle" hidden>
+    <Button label={leftLabel} iconAlone aria-expanded="true" aria-controls={ids.left}
+      ><Fragment set:html={panelLeft16}
+    /></Button>
+  </div>}
+  <aside id={ids.left} aria-label={leftLabel} tabindex="0" data-slot="left"><slot name="left" /></aside>
+  {controls && <div {...sideColumns.handleAttributes('left', leftLabel, ids.left)} />}
   <main id="main" tabindex="-1">
     {header === '' ? (
       <slot />
@@ -34,7 +54,27 @@ const root = rootAttributes({ class: 'ui-frame' }, attributes);
       </Fragment>
     )}
   </main>
-  {right !== '' && <aside aria-label={rightLabel} tabindex="0" data-slot="right">
+  {controls && rightLabel !== undefined && right !== '' && <Fragment>
+    <div {...sideColumns.handleAttributes('right', rightLabel, ids.right)} />
+    <div data-part="right-toggle" hidden>
+      <Button label={rightLabel} iconAlone aria-expanded="true" aria-controls={ids.right}
+        ><Fragment set:html={panelRight16}
+      /></Button>
+    </div>
+  </Fragment>}
+  {right !== '' && <aside id={ids.right} aria-label={rightLabel} tabindex="0" data-slot="right">
     <Fragment set:html={right} />
   </aside>}
 </div>
+
+<script>
+  import { sideColumns } from '@odere-pro/ui-components-kit-core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  const env = sideColumns.browserEnv(window);
+  bindOnPages(() => sideColumns.bindFrames(document, env), {
+    restore: () => {
+      if (document.querySelector('[data-ui-side-controls]')) sideColumns.restoreSides(env);
+    },
+  });
+</script>

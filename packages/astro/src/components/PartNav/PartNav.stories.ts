@@ -4,7 +4,7 @@ import PartNav from './PartNav.astro';
 import { firstOf, ruleOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import {
   addParts,
-  currentLine,
+  currentInPlace,
   focusRing,
   isCurrent,
   leavePage,
@@ -108,8 +108,7 @@ export const Current = {
   args: fixtures.default,
   play: async ({ canvasElement }: Play) => {
     const second = links(canvasElement)[1] as HTMLAnchorElement;
-    second.setAttribute('aria-current', 'location');
-    await currentLine(second);
+    await currentInPlace(second);
     await rowLook(canvasElement);
   },
 };
@@ -118,12 +117,11 @@ export const Keyboard = {
   args: fixtures.default,
   play: async ({ canvasElement }: Play) => {
     const [first, second] = links(canvasElement) as [HTMLAnchorElement, HTMLAnchorElement];
-    second.setAttribute('aria-current', 'location');
+    await currentInPlace(second);
     await userEvent.tab();
     await focusRing(first);
     await userEvent.tab();
     await focusRing(second);
-    await currentLine(second);
     const hover = ruleOf('.ui-part-nav .ui-link:hover');
     await expect(hover.color).toBe('var(--ui-color-text)');
     await expect(hover.length).toBe(1);
@@ -144,7 +142,7 @@ export const Scroll = {
       for (const link of links(canvasElement)) await settled(link);
       await rowLook(canvasElement);
       await expect(rows(canvasElement)[1]?.hasAttribute('aria-current')).toBe(false);
-      await currentLine(links(canvasElement)[1] as HTMLElement);
+      await currentInPlace(links(canvasElement)[1] as HTMLElement);
       await scrollTo('start');
       await isCurrent(nav(canvasElement), '#start');
     } finally {
@@ -170,8 +168,7 @@ export const OnSide = {
   play: async ({ canvasElement }: Play) => {
     canvasElement.style.background = 'var(--ui-color-side)';
     const second = links(canvasElement)[1] as HTMLAnchorElement;
-    second.setAttribute('aria-current', 'location');
-    await currentLine(second);
+    await currentInPlace(second);
     await rowLook(canvasElement);
   },
 };

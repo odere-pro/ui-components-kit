@@ -97,6 +97,30 @@ test.each([
   await expect(nav.currentLine(linkWith(style))).rejects.toThrow();
 });
 
+const IN_PLACE =
+  '.ui-link { color: #000; } .ui-link[aria-current] { color: var(--ui-color-text); }';
+const plainLink = (rule: string) => {
+  addStyle(`:root { --ui-color-text: #010203; } ${IN_PLACE} ${rule}`);
+  return firstOf<HTMLElement>(addHtml('<a class="ui-link" href="#one">1</a>'), 'a');
+};
+
+test('currentInPlace passes for a current link that changes only its colour', async () => {
+  const link = plainLink('');
+  await nav.currentInPlace(link);
+  expect(link.getAttribute('aria-current')).toBe('location');
+});
+
+test.each([
+  ['line', 'border-left: 1px solid #010203; margin-left: -1px'],
+  ['space', 'padding-left: 8px; margin-left: -8px'],
+  ['move', 'margin-left: 1px'],
+  ['colour', 'color: #000'],
+])('currentInPlace fails for a wrong %s', async (_, style) => {
+  await expect(
+    nav.currentInPlace(plainLink(`.ui-link[aria-current] { ${style} }`)),
+  ).rejects.toThrow();
+});
+
 test('focusRing passes for a link with the focus and its ring', async () => {
   await nav.focusRing(linkWith('outline: 2px solid #445566'));
 });

@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
 import { frame } from '@odere-pro/ui-components-kit-core';
 import Frame from './Frame.tsx';
-import * as stories from './stories/Frame.stories.ts';
+import * as frameStories from './stories/Frame.stories.ts';
+import * as controlStories from './stories/FrameControls.stories.ts';
 
 const slots = {
   left: '<ul><li>Start</li></ul>',
@@ -84,6 +85,65 @@ describe('W23-2 Frame renders the 3 slots in native landmarks', () => {
     expect(html).not.toContain('data-slot="content"');
   });
 
+  it('S-6 writes no control and no id of a side column without sideControls', async () => {
+    const { html } = await render(frame.fixtures.default);
+    expect(html).not.toMatch(/role="separator"|<button|data-ui-side-controls|<aside[^>]*\sid=/);
+  });
+
+  it('S-6 writes a hidden button and a hidden separator for each side column', async () => {
+    const { html } = await render(frame.fixtures.sideControls);
+    for (const [side, label, now] of [
+      ['left', 'Site', '35'],
+      ['right', 'On this page', '10'],
+    ]) {
+      const aside = html.match(new RegExp(`<aside[^>]*data-slot="${side}"[^>]*>`))?.[0] ?? '';
+      const id = /\sid="([^"]+)"/.exec(aside)?.[1] ?? 'none';
+      const box = html.split(`data-part="${side}-toggle"`)[1] ?? '';
+      expect(box).toMatch(/^[^>]*\shidden/);
+      const button = /<button[^>]*>[\s\S]*?<\/button>/.exec(box)?.[0] ?? '';
+      expect(button).toContain('aria-expanded="true"');
+      expect(button).toContain(`aria-controls="${id}"`);
+      expect(button).toContain(`>${label}</span>`);
+      const handle = html.match(new RegExp(`<div[^>]*data-part="${side}-handle"[^>]*>`))?.[0];
+      for (const text of [
+        'role="separator"',
+        'tabindex="0"',
+        `aria-label="${label}"`,
+        `aria-controls="${id}"`,
+        'aria-orientation="vertical"',
+        'aria-valuemin="0"',
+        'aria-valuemax="100"',
+        `aria-valuenow="${now}"`,
+      ])
+        expect(handle).toContain(text);
+      expect(handle).toMatch(/\shidden/);
+    }
+  });
+
+  it('S-6 puts each control next to its column, in the order of the focus', async () => {
+    const { html } = await render(frame.fixtures.sideControls);
+    const order = [...html.matchAll(/data-part="((?:left|right)-\w+)"|data-slot="(\w+)"|<(main)/g)];
+    expect(order.map(([, control, slot, main]) => control ?? slot ?? main)).toEqual([
+      'left-toggle',
+      'left',
+      'left-handle',
+      'main',
+      'right-handle',
+      'right-toggle',
+      'right',
+    ]);
+  });
+
+  it('S-6 writes only the left controls with no right slot, and refuses a right slot with no name', async () => {
+    const { right, ...one } = slots;
+    const props = { leftLabel: 'Site', sideControls: true };
+    const { html } = await render(props, one);
+    expect(html.match(/role="separator"/g)).toHaveLength(1);
+    await expect(render(props, { ...one, right })).rejects.toThrow(
+      /rightLabel: the controls of the right slot have no name/,
+    );
+  });
+
   it('writes no style attribute and no inline handler', async () => {
     const { right, ...one } = slots;
     for (const fixture of Object.values(frame.fixtures)) {
@@ -101,7 +161,10 @@ describe('W23-2 Frame renders the 3 slots in native landmarks', () => {
 
 describe('W23-2 the Frame stories come from the core fixtures', () => {
   it('has one story for each fixture, with the fixture in its args', () => {
-    const named = stories as unknown as Record<string, { args?: Record<string, unknown> }>;
+    const named = { ...frameStories, ...controlStories } as unknown as Record<
+      string,
+      { args?: Record<string, unknown> }
+    >;
     for (const [name, fixture] of Object.entries(frame.fixtures)) {
       const story = named[name.charAt(0).toUpperCase() + name.slice(1)];
       expect(story?.args, name).toMatchObject(fixture);
