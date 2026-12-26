@@ -53,6 +53,8 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `own-parts.ts` | Lets an example import the package by its name in Storybook and in a test |
 | `.storybook/main.ts` | The settings of Storybook. If a story imports a new package, add the package to `optimizeDeps.include`. Without this, Vite loads the tests again in the middle of a run, and a story gets 2 copies of React. An empty cache shows the fault, as in CI |
 | `build.ts` | Builds only the files that ship |
+| `facts/` | Writes the facts for agents in `dist/facts/`. Its `AGENTS.md` tells how |
+| `examples/patterns/` | 1 example page for each pattern of `docs/patterns/`. The facts show it |
 
 ### Commands
 
@@ -97,7 +99,7 @@ Run each command from this folder. Put `tmp/plan/heavy.sh` of the main checkout 
 6. Bind a behaviour with `useRoot` and `useShown`. If the behaviour reads children that a prop can change, give that data as text in the argument `again`, such as `JSON.stringify(items)`. An array is new in each render, so it binds too often.
 7. Call `useShown` before `useFormValue`. The behaviour must exist before the value goes to it.
 8. An event is a prop `on<Event>`, such as `onConfirm`. It takes the `CustomEvent` of the root, so `event.preventDefault()` works as in the 2 other libraries.
-9. Start the file with `'use client'` when it uses `useRoot`, `useFormValue` or `useEvents`. A component with no hook, or only `useId`, does not need it.
+9. Start the file with `'use client'` when it uses `useRoot`, `useFormValue`, `useEvents` or a hook of React such as `useRef`. An inner part such as `FormMessage` needs it too. A test in `facts/` finds a missing one. A component with no hook, or only `useId`, does not need it.
 10. A behaviour of `core` can change the page. Do not give React a node that `core` replaces. Keep 1 text node, as `FormMessage` does, or give the element a `key` that changes with the props.
 11. React drops a line break between 2 elements. Astro keeps it as a space. Write `{' '}` in an example or a story where Astro shows a space.
 12. React writes `data-small` as `data-small="true"`. Write `data-small=""`.
