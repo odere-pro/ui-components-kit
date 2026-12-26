@@ -17,7 +17,7 @@ const slots: Record<string, Record<string, ReactNode>> = {
   Dialog: { children: text },
   DocLayout: { children: text },
   Figure: { children: text },
-  Frame: { children: text },
+  Frame: { children: text, right: text },
   Part: { children: text },
   Popover: { children: text },
   Quote: { children: text },

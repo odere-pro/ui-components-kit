@@ -71,6 +71,8 @@ A story mounts a part in the browser, from the source. It cannot find a file tha
 | `test/parts.test.mjs` | The package imports only what it declares. Each component hydrates in both builds with the ids of the server, and the console stays empty. Each behaviour works after hydration, on the next page and after Back. It leaves no listener, observer or interval |
 | `test/change.test.mjs` | A component with changed props looks as a new one with these props, for each fixture. A `ref` of the app gets each root, and leaves with its page |
 | `test/pages.test.mjs` | The guide, the overlays, the form with its reset, the ModeSwitch, and the pages with no script |
+| `test/side-controls.test.mjs` | A new load gives the saved side columns of a Frame back. A page with no script has the first widths and no control |
+| `test/side-controls.mjs` | The check of the Frame for `test/checks.mjs`: a drag, a press, the keys and the toggle of each side, with the real pointer |
 | `test/values.test.mjs` | The app and each control have the same value: after an input, after a change of the app, after a reset, and for a text from before the scripts ran |
 | `test/scroll.test.mjs` | A page change, Back and forward start at their place at once, also after a skip link. A link to a part of the page glides, and jumps with reduced motion |
 | `test/requests.test.mjs` | 3 requests at the same time give the 2 Markdown texts the same ids as 1 request. Each request waits in its Suspense border, so the renders overlap |

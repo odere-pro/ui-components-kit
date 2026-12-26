@@ -38,10 +38,19 @@ test('L-10 the app shows each component of the package', () => {
   assert.deepEqual(readdirSync(PARTS).sort(), names);
 });
 
+const binds = (file, seen = new Set()) => {
+  if (seen.has(file.href)) return false;
+  seen.add(file.href);
+  const code = readFileSync(file, 'utf8');
+  if (/\buseShown\(/.test(code)) return true;
+  return [...code.matchAll(/from\s*['"](\.[^'"]+)['"]/g)]
+    .map(([, path]) => new URL(path, file))
+    .filter(({ pathname }) => !/\/components\/(\w+)\/\1\.js$/.test(pathname))
+    .some((next) => binds(next, seen));
+};
+
 test('M-21 each component with a behaviour has a check', () => {
-  const bound = names.filter((name) =>
-    readFileSync(new URL(`${name}/${name}.js`, PARTS), 'utf8').match(/\buse(?:Shown|Events)\(/),
-  );
+  const bound = names.filter((name) => binds(new URL(`${name}/${name}.js`, PARTS)));
   assert.deepEqual(Object.keys(checks).sort(), bound);
 });
 
