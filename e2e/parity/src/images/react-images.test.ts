@@ -62,6 +62,13 @@ it('fails when React has no picture of a story, or a story more than Astro', () 
   expect(compare().isEqual).toBe(false);
 });
 
+it('tells what to do when React has no image of its own pages, and still compares with Astro', () => {
+  rmSync(places.own, { recursive: true });
+  expect(compare().isEqual).toBe(false);
+  expect(compare().report).toContain('make test visual-update LIBRARY=react');
+  expect(compare().report).toContain('images: 2 same, 0 different');
+});
+
 it('looks only at the pictures of the mode that ran', () => {
   rmSync(join(places.taken, 'dark'), { recursive: true });
   expect(compare('light').isEqual).toBe(true);

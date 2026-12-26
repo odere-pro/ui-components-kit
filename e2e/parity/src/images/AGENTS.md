@@ -32,10 +32,10 @@ The HTML check does not see a style that does not load, a script that changes th
 
 `react.ts` compares the pictures of the React stories with the images of Astro. React has no full set of its own ([ADR 0034](../../../../docs/adr/0034-react-uses-the-images-of-astro.md)), so the script takes the pictures first, and that needs Docker. `packages/react/visual/AGENTS.md` tells how to correct a difference.
 
-| Command | Meaning |
-|---|---|
+| Command                            | Meaning                                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------------ |
 | `node src/images/react.ts compare` | Takes the pictures of both modes and compares them. Add `light` or `dark` for 1 mode |
-| `node src/images/react.ts update` | Takes the pictures and keeps those of the pages in `reactOwnCode` |
+| `node src/images/react.ts update`  | Takes the pictures and keeps those of the pages in `reactOwnCode`                    |
 
 ## Files
 
@@ -46,6 +46,6 @@ The HTML check does not see a style that does not load, a script that changes th
 | `difference.ts`   | Counts the pixels that differ and draws them                                                       |
 | `png.ts`          | Reads and writes a PNG file with the standard library of Node: 8 bits, RGB or RGBA, not interlaced |
 | `react.ts`        | The command for React                                                                              |
-| `react-images.ts` | Compares the pictures of React with Astro, and the pages with own code with their baselines         |
+| `react-images.ts` | Compares the pictures of React with Astro, and the pages with own code with their baselines        |
 | `own-code.ts`     | The pages that can differ. A test holds the list equal to the pages of `exceptions.ts`             |
 | `report.ts`       | Writes the report                                                                                  |
