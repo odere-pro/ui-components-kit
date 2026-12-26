@@ -6,7 +6,7 @@ timestamp: 2026-12-26T12:30:00Z
 
 # @odere-pro/ui-components-kit-react
 
-**Bottom line:** the React 19 library. It has its own components, stories, tests and helpers, and it shares no code with `packages/astro` and `packages/svelte`. It uses the foundation packages `tokens`, `css`, `core`, `icons` and `markdown`. The package is private until it has each component.
+**Bottom line:** the React 19 library. It has its own components, stories, tests and helpers, and it shares no code with `packages/astro` and `packages/svelte`. It uses the foundation packages `tokens`, `css`, `core`, `icons` and `markdown`. The package is private until its first release.
 
 ## Why
 
@@ -19,6 +19,11 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/components/<Name>/` | All files of 1 component, as in [ADR 0030](../../docs/adr/0030-component-folder-and-code-to-copy.md) |
 | `src/Icon.tsx` | Draws 1 icon of the package `icons`. An app gives it as the content of a slot |
 | `src/form/`, `src/list/` | The inner parts of the components |
+| `src/markdown/Blocks.tsx`, `Inlines.tsx`, `RichTable.tsx`, `Diff.tsx`, `draw.ts` | Draw the tree of a Markdown text |
+| `src/markdown/PageTexts.tsx`, `use-text-on-page.ts`, `page-ids.ts`, `page-ids.test.ts` | Keep the ids of 2 texts apart. See [The ids of a Markdown text](#the-ids-of-a-markdown-text) |
+| `src/markdown-ids.test.ts`, `src/test/markdown-pages.tsx` | Test the ids on the server, in the hydration and after each change in Chromium |
+| `src/test/markdown/` | The Markdown files, the picture and the helpers of the stories of the Markdown |
+| `src/compositions/markdown-mapping/` | 1 page for each part that a Markdown text draws: the source and the result. The package does not ship it |
 | `src/test/` | The files that only stories and tests use. The package does not ship them |
 | `src/checked.ts` | Throws `<Name>: <problems>` when the props have a problem |
 | `src/has-content.ts` | `hasContent` tells if a slot has content |
@@ -27,6 +32,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/form/use-form-value.ts`, `src/form/controls.ts`, `src/form/values.ts` | The value of a form control. See [The form controls](#the-form-controls) |
 | `src/form/FormMessage.tsx` | The message of a form control. A script of `core` can write in it, so it keeps 1 text node |
 | `src/focus.ts` | Tells if a part holds the focus, and writes the status text |
+| `src/aura-changes.test.ts` | Change `working`, the words and the control of an AgentAura that stays on the page |
 | `src/app-choices.test.ts` | Give the decision or the current file of the app to ChangePreview, InlineDiff and ReviewPanel, and look at the focus and the status |
 | `src/new-change.tsx` | `BeforeChange` looks at the page before React changes it. `useRound` starts a part again when the app gives a new change after the decision of the user |
 | `src/new-change.test.ts` | Give a new change to a part that the user decided on. An equal change keeps the decision |
@@ -35,7 +41,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/while-shown.ts` | Binds a behaviour. In Storybook, `test-binds.ts` puts `src/test/while-shown.ts` in its place, so that a story can stop the scripts |
 | `src/test/StoryHost.tsx`, `src/test/slots.tsx` | Draw a story: they turn the `slots` of the args into props |
 | `src/test/react-warnings.ts`, `.storybook/warnings.ts` | A warning of React fails the render test or the story |
-| `src/hydration.test.ts` | Draws each story on the server, then hydrates it in Chromium in StrictMode. A warning, or a page that React draws again, fails |
+| `src/hydration.test.ts` | Draws each story on the server, then hydrates it in Chromium in StrictMode. A warning, or a page that React draws again, fails. `src/test/browser-page.ts` gives an asset with `?url&no-inline` the same address in the browser as on the server. The preload link of an image goes to the head, as in a server page |
 | `src/form-values*.test.ts`, `src/test/form-values-page.tsx` | Do the user action of each form control in Chromium, and compare the control with the state of the app |
 | `src/events.test.ts`, `src/test/events-page.tsx` | Do the user action of each event. The listener hears it 1 time, also after the prop changes. A component with `useEvents` and no case fails |
 | `src/changes*.test.ts`, `src/test/changes-page.tsx` | Change the props of a component that stays on the page |
@@ -93,6 +99,16 @@ Run each command from this folder. Put `tmp/plan/heavy.sh` of the main checkout 
 12. React writes `data-small` as `data-small="true"`. Write `data-small=""`.
 13. React has no scoped style. If the Astro file has a `<style>`, use the same style in a `style` prop, and list it with a reason in `e2e/parity/src/react-exceptions.ts`.
 14. The ref of React 19 can be a function that returns its cleanup. `useRoot` handles this. Do not use `forwardRef`.
+
+## The ids of a Markdown text
+
+2 texts on 1 page share no id. A later text with an id of an earlier text gets a prefix such as `text-2-`. A text with a `tree` keeps its ids, and they do not count. A text with `idPrefix` keeps its prefix, and its ids count. [ADR 0033](../../docs/adr/0033-ids-of-a-text-in-react.md) holds the decision.
+
+There are 3 known limits:
+
+- The server HTML with no Frame can have the same id 2 times until the script runs. A page with no Frame gives `idPrefix` to the second text.
+- 2 texts in 2 `Suspense` borders can draw in another order on the server than in the browser. Give each one its `idPrefix`.
+- `resolve` and `components` hold functions, so a Server Component cannot give them. The part of the app that gives them starts with `'use client'`.
 
 ## The form controls
 

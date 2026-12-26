@@ -1,0 +1,46 @@
+.markdown-mapping {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-7);
+  padding: var(--ui-space-6) var(--ui-space-7) var(--ui-space-8);
+}
+
+.markdown-mapping > header > :is(h1, p) {
+  margin-block: 0;
+  max-inline-size: var(--ui-width-measure);
+}
+
+.markdown-mapping > header > h1 {
+  margin-block-start: var(--ui-space-3);
+}
+
+.markdown-mapping > header > h1 ~ p {
+  margin-block-start: var(--ui-space-5);
+}
+
+.markdown-mapping > [data-pair] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: var(--ui-space-7);
+}
+
+.markdown-mapping > [data-pair] > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-5);
+  min-inline-size: 0;
+}
+
+@media (width < 880px) {
+  .markdown-mapping {
+    padding: var(--ui-space-5) var(--ui-space-5) var(--ui-space-6);
+  }
+}
+
+@container (width < 880px) {
+  .markdown-mapping > header > h1 {
+    font-size: var(--ui-type-h2-size);
+    line-height: var(--ui-type-h2-line-height);
+  }
+}

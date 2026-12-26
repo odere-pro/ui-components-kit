@@ -16,6 +16,7 @@ import { panelLeft16, panelRight16 } from '@odere-pro/ui-components-kit-icons';
 import { checked } from '../../checked.ts';
 import { hasContent } from '../../has-content.ts';
 import Icon from '../../Icon.tsx';
+import { PageTexts } from '../../markdown/PageTexts.tsx';
 import { useRoot, useShown } from '../../use-root.ts';
 import Button from '../Button/Button.tsx';
 
@@ -64,44 +65,46 @@ export default function Frame({ ref: page, children, header, left, right, ...pro
   useShown(root, bindControls, JSON.stringify([controls, twoSides]));
   const own = { className: 'ui-frame', 'data-ui-side-controls': controls ? '' : undefined };
   return (
-    <div {...rootAttributes(own, attributes)} ref={ref}>
-      {skipLabel !== undefined && <a href="#main">{skipLabel}</a>}
-      {controls && <Toggle side="left" label={leftLabel} column={leftId} />}
-      <aside
-        id={controls ? leftId : undefined}
-        aria-label={leftLabel}
-        tabIndex={0}
-        data-slot="left"
-      >
-        {left}
-      </aside>
-      {controls && <Handle side="left" label={leftLabel} column={leftId} />}
-      <main id="main" tabIndex={-1}>
-        {hasContent(header) ? (
-          <>
-            {header}
-            <div data-slot="content">{children}</div>
-          </>
-        ) : (
-          children
-        )}
-      </main>
-      {controls && twoSides && rightLabel !== undefined && (
-        <>
-          <Handle side="right" label={rightLabel} column={rightId} />
-          <Toggle side="right" label={rightLabel} column={rightId} />
-        </>
-      )}
-      {twoSides && (
+    <PageTexts>
+      <div {...rootAttributes(own, attributes)} ref={ref}>
+        {skipLabel !== undefined && <a href="#main">{skipLabel}</a>}
+        {controls && <Toggle side="left" label={leftLabel} column={leftId} />}
         <aside
-          id={controls ? rightId : undefined}
-          aria-label={rightLabel}
+          id={controls ? leftId : undefined}
+          aria-label={leftLabel}
           tabIndex={0}
-          data-slot="right"
+          data-slot="left"
         >
-          {right}
+          {left}
         </aside>
-      )}
-    </div>
+        {controls && <Handle side="left" label={leftLabel} column={leftId} />}
+        <main id="main" tabIndex={-1}>
+          {hasContent(header) ? (
+            <>
+              {header}
+              <div data-slot="content">{children}</div>
+            </>
+          ) : (
+            children
+          )}
+        </main>
+        {controls && twoSides && rightLabel !== undefined && (
+          <>
+            <Handle side="right" label={rightLabel} column={rightId} />
+            <Toggle side="right" label={rightLabel} column={rightId} />
+          </>
+        )}
+        {twoSides && (
+          <aside
+            id={controls ? rightId : undefined}
+            aria-label={rightLabel}
+            tabIndex={0}
+            data-slot="right"
+          >
+            {right}
+          </aside>
+        )}
+      </div>
+    </PageTexts>
   );
 }

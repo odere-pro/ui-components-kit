@@ -9,6 +9,13 @@ const faultStories: Record<string, string[]> = {
   dark: ['../src/a11y-fault/DarkMode.stories.ts'],
 };
 
+const markdownParts = [
+  'github-slugger',
+  'mdast-util-from-markdown',
+  'mdast-util-gfm',
+  'micromark-extension-gfm',
+].map((name) => `@odere-pro/ui-components-kit-markdown > ${name}`);
+
 const config: StorybookConfig = {
   stories: [
     '../src/components/*/example/*.stories.ts',
@@ -50,6 +57,10 @@ const config: StorybookConfig = {
     resolve: {
       ...vite.resolve,
       alias: ownParts,
+    },
+    optimizeDeps: {
+      ...vite.optimizeDeps,
+      include: [...(vite.optimizeDeps?.include ?? []), ...markdownParts],
     },
   }),
 };
