@@ -1,5 +1,11 @@
 # @odere-pro/ui-components-kit-icons
 
+## 0.5.0
+
+### Minor Changes
+
+- 2615632: 9 more icons at 16 and 20 px: `panelBottom`, `options`, `bookOpen`, `textAlignLeft`, `dataPie`, `tag`, `organization`, `checkboxChecked` and `history`. The set now has 74 icons.
+
 ## 0.4.0
 
 ### Minor Changes

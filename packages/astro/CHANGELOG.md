@@ -1,5 +1,19 @@
 # @odere-pro/ui-components-kit-astro
 
+## 0.5.0
+
+### Patch Changes
+
+- 7894193: The README lists each component with its use, and links it to its page in the published Storybook. The home page of the package on npm is now the Storybook.
+- 38f375c: The examples in `dist/facts` work better after a paste: 2 parts on 1 line have a space between them, and the Button of the Tooltip shows its icon.
+- Updated dependencies [2615632]
+- Updated dependencies [7767f02]
+- Updated dependencies [58304ad]
+  - @odere-pro/ui-components-kit-icons@0.5.0
+  - @odere-pro/ui-components-kit-core@0.5.0
+  - @odere-pro/ui-components-kit-css@0.5.0
+  - @odere-pro/ui-components-kit-markdown@0.5.0
+
 ## 0.4.0
 
 ### Minor Changes
