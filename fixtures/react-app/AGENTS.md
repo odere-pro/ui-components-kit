@@ -18,7 +18,7 @@ A story mounts a part in the browser, from the source. It cannot find a file tha
 2. It installs the app. `hoist: false` hides each package that nobody declares, and `strictPeerDependencies` fails on a wrong peer.
 3. It loads each entry and checks each named import. Then `tsc` checks the types, also in the `.d.ts` files of the packages, because `skipLibCheck` is off.
 4. `pnpm run build` runs `build.js` 2 times: `dist` is the production build, and `dist/dev` has `NODE_ENV=development`. Only the second one prints each hydration warning of React.
-5. It runs `node --test` in each browser of `FIXTURE_BROWSERS`. A Playwright route gives the pages from the disk, so the tests need no port. `test/requests.test.mjs` calls the built server code in the same process.
+5. It runs `node --test` in each browser of `FIXTURE_BROWSERS`. A Playwright route gives the pages from the disk. The tests thus need no port. `test/requests.test.mjs` calls the built server code in the same process.
 
 | Command | What it does |
 |---|---|
@@ -84,6 +84,7 @@ A story mounts a part in the browser, from the source. It cannot find a file tha
 
 - React draws the state after an event of a component a moment later. A test waits for the new text and does not read it at once.
 - The styles glide to a target that has the focus. An app that scrolls on Back must thus remove the focus first, as `navigation.ts` does. SvelteKit does the same.
+- A second press on the link to the same part of the page also sends `popstate`, in WebKit with the state of the open entry. That is not Back, so `navigation.ts` leaves the page alone when the index is the same. On Linux, a scroll at that moment stops the glide. macOS does not show it.
 - The change test ignores 1 warning of Chromium. It comes when a Field gets a new `type` before its new value.
 - The change test does not compare the text of a hidden element or of a status, because a behaviour writes it.
 - A test with `todo` shows a known fault of a package. Remove the mark when the fault is corrected.
