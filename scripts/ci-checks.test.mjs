@@ -39,6 +39,17 @@ test('M-10 a new check that only make check runs is found', () => {
   ]);
 });
 
+test('CI-2 1 job of each pull request checks the size budget after its build', () => {
+  const job = CI.slice(CI.indexOf('\n  packages:\n'), CI.indexOf('\n  visual:\n'));
+  const steps = job.split(/\n {6}- /).slice(1);
+  const size = steps.findIndex((step) => /^if: .+\n {8}run: make pkg size$/.test(step.trimEnd()));
+  const build = steps.findIndex((step) => step.includes('make test affected TASKS='));
+  assert.ok(build !== -1 && build < size);
+  assert.match(steps[size], /^if: matrix\.task == 'pack-check' && matrix\.part == 1\n/);
+  assert.match(job, /- task: pack-check\n +library: all\n +part: 1\n/);
+  assert.doesNotMatch(steps[size], /continue-on-error/);
+});
+
 test('M-10 each check of changed lines gets the base that CI gives', () => {
   const commands = [...makeCommands(ROOT, ['test', 'gates'], { TURBO_SCM_BASE: 'abc123' })];
   const changed = commands.filter((command) =>
@@ -51,7 +62,7 @@ test('M-10 each check of changed lines gets the base that CI gives', () => {
 test('M-10 each job of ci.yml gets the full history and the base of its event', () => {
   assert.match(
     CI,
-    /TURBO_SCM_BASE: \$\{\{ github\.event_name == 'pull_request' && 'origin\/main' \|\| github\.event\.before \}\}/,
+    /TURBO_SCM_BASE: \$\{\{ github\.event_name == 'pull_request' && 'HEAD\^1' \|\| github\.event\.before \}\}/,
   );
   const checkouts = CI.match(/uses: actions\/checkout@\w+\n(?: {8}.*\n)*/g);
   assert.equal(checkouts.length, CI.match(/runs-on:/g).length);
@@ -102,10 +113,10 @@ function checkout(from, ref) {
 
 test('M-10 a pull request in CI checks only the lines of its branch', () => {
   const root = checkout(origin().cwd, 'refs/remotes/pull/1/merge');
-  const { files, note } = changedLines(root, { mode: 'base', base: 'origin/main' });
+  const { files, note } = changedLines(root, { mode: 'base', base: 'HEAD^1' });
   assert.equal(note, null);
   assert.deepEqual([...files], [['packages/a.css', new Set([2])]]);
-  assert.deepEqual(changedFiles(root, 'origin/main').files, ['packages/a.css']);
+  assert.deepEqual(changedFiles(root, 'HEAD^1').files, ['packages/a.css']);
 });
 
 test('M-10 a push to main in CI checks the lines of the push', () => {

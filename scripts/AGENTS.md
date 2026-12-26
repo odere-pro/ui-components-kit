@@ -72,7 +72,8 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/ci-lint.mjs` | Lints each workflow file with actionlint. `NEW_RUNNERS` lists the GitHub runners that this actionlint does not know |
 | `scripts/ci-lint.test.mjs` | Test of the workflow lint and of the content of the 4 workflows |
 | `scripts/ci-checks.mjs` | Reads the commands of `make check` with `make -n` and the `run` lines of a workflow, and gives the commands that the workflow does not run |
-| `scripts/ci-checks.test.mjs` | Test that `ci.yml` runs each command of `make check`, that a checkout as in CI finds the merge base, and that a push to `main` cancels no run |
+| `scripts/ci-base.test.mjs` | Test that a pull request selects each changed package with the base of `ci.yml`, also when `main` moved or took the branch. It runs turbo in small git repos in a temp folder |
+| `scripts/ci-checks.test.mjs` | Test that `ci.yml` runs each command of `make check` and the size budget, that a checkout as in CI finds the merge base, and that a push to `main` cancels no run |
 | `scripts/ci-parts.test.mjs` | Test that `SHARD` splits only the libraries, that `LIBRARY` runs 1 of them alone, that part 1 runs the other packages whole, that `ci.yml` runs each part of each library, and that `nightly.yml` checks each known fault in 1 job. No job runs 2 groups of faults at once, because the page tests are then too slow for their limit on a machine with 4 cores |
 | `scripts/docs-inputs.mjs` | Finds each path of `docs/` in the code of a package that the inputs of its `test` task do not list |
 | `scripts/docs-inputs.test.mjs` | Test of the docs inputs, and of the tasks that a commit of `docs/` selects |
