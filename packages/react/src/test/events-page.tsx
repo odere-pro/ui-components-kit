@@ -3,6 +3,9 @@ import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import * as core from '@odere-pro/ui-components-kit-core';
 import Dialog from '../components/Dialog/Dialog.tsx';
+import Menu from '../components/Menu/Menu.tsx';
+import SearchDialog from '../components/SearchDialog/SearchDialog.tsx';
+import Toast from '../components/Toast/Toast.tsx';
 import type { ComponentEvents } from '../events.ts';
 
 type Values = Record<string, unknown>;
@@ -11,6 +14,9 @@ export type Heard = { by: string; detail: unknown };
 
 const parts: Partial<Record<keyof ComponentEvents, Part>> = {
   Dialog: [Dialog, core.dialog.fixtures.default],
+  Menu: [Menu, core.menu.fixtures.default],
+  SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
+  Toast: [Toast, core.toast.fixtures.default],
 };
 
 let heard: Heard[] = [];

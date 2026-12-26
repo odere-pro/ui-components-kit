@@ -18,6 +18,20 @@ export const reactExceptions: readonly ReactException[] = [
     reason: noScopedStyle,
   },
   {
+    story: 'components/Legend/example/LegendExample.stories.ts',
+    astro: '<polyline class="store-1" points="0,80 100,60 200,40 300,10">',
+    react:
+      '<polyline class="store-1" points="0,80 100,60 200,40 300,10" style="fill:none;stroke-width:2;stroke:var(--ui-color-series-1)">',
+    reason: noScopedStyle,
+  },
+  {
+    story: 'components/Legend/example/LegendExample.stories.ts',
+    astro: '<polyline class="store-2" points="0,90 100,80 200,75 300,65">',
+    react:
+      '<polyline class="store-2" points="0,90 100,80 200,75 300,65" style="fill:none;stroke-width:2;stroke:var(--ui-color-series-2)">',
+    reason: noScopedStyle,
+  },
+  {
     story: 'components/List/stories/ListCases.stories.ts',
     astro: '<div data-small="">',
     react:
