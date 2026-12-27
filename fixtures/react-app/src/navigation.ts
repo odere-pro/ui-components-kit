@@ -61,6 +61,7 @@ export const startNavigation = (load: Load): void => {
       history.replaceState({ index }, '');
       return;
     }
+    if (next === index) return;
     keepPlace();
     index = next;
     void arrive(places.get(index));
