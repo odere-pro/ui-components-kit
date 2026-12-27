@@ -60,7 +60,8 @@ export default function Screens() {
               <li>
                 Put an AppNav in the prop <code>left</code>, because only the AppNav folds into the
                 bar. The bar cuts a longer list. Put a Toc in the prop <code>right</code>: on a
-                phone it goes under the text.
+                phone it goes under the text. An app with a few pages needs no column: its AppNav is
+                in <code>top</code>, as 1 line over the page.
               </li>
               <li>
                 Put your own columns under each other. The chat goes above the change, because the
