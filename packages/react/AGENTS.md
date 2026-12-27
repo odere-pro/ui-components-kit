@@ -133,4 +133,5 @@ There are 3 known limits:
 - If the app starts with no value and listens with `onChange`, a form reset gives no value again.
 - `useFormValue` listens to the native events `input` and `change`, because a behaviour of `core` sends them too. React does not control the input itself, so a new value does not move the caret.
 - The value of `useFormValue` goes to `defaultValue` or `defaultChecked` of the native element.
+- React keeps the `value` attribute of a check box when the app takes `value` away. The Checkbox removes the attribute itself, so the form sends `on` again.
 - If a user types before the page is ready, `onChange` gives the text to the app after the hydration.

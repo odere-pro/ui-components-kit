@@ -40,7 +40,9 @@ test('L-10 the app shows each component of the package', () => {
 
 test('M-21 each component with a behaviour has a check', () => {
   const bound = names.filter((name) =>
-    readFileSync(new URL(`${name}/${name}.svelte`, PARTS), 'utf8').includes('whileShown('),
+    /\bwhileShown\(|\bfilledLabel\b/.test(
+      readFileSync(new URL(`${name}/${name}.svelte`, PARTS), 'utf8'),
+    ),
   );
   assert.deepEqual(Object.keys(checks).sort(), bound);
 });

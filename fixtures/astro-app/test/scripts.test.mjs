@@ -33,7 +33,9 @@ test('L-10 the samples hold each component of the package', () => {
 
 test('M-21 each component with a script has a check', () => {
   const scripted = names.filter((name) =>
-    readFileSync(new URL(`${name}/${name}.astro`, PACKAGE), 'utf8').includes('<script>'),
+    /<script>|\bfilledLabel\b/.test(
+      readFileSync(new URL(`${name}/${name}.astro`, PACKAGE), 'utf8'),
+    ),
   );
   assert.deepEqual(Object.keys(checks).sort(), scripted);
 });

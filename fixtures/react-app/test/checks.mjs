@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { filledChecks, takesOver } from './filled.mjs';
 import { sideControlsWork } from './side-controls.mjs';
 import { frames } from './site.mjs';
 
@@ -39,6 +40,7 @@ const opensAndCloses = async (root, layer) => {
 };
 
 export const checks = {
+  ...filledChecks,
   async AgentAura(root) {
     const width = () =>
       root.evaluate((element) => {
@@ -60,12 +62,12 @@ export const checks = {
       assert.equal(await root.locator('ul').isVisible(), open);
     }
   },
-  async Autocomplete(root) {
+  Autocomplete: takesOver(async (root) => {
     await root.locator('input').fill('malmo');
     await root.locator('[role="option"]:visible').click();
     assert.equal(await root.locator('input').inputValue(), 'Malmö');
     assert.equal(await root.locator('[role="listbox"]').isVisible(), false);
-  },
+  }),
   async ChangePreview(root) {
     await sendsOne('apply')(root);
     assert.equal(await root.locator('[data-ui-word]').innerText(), 'Applied');
@@ -148,7 +150,7 @@ export const checks = {
     );
     assert.deepEqual([...new Set(await words())], [after]);
   },
-  async MultiSelect(root) {
+  MultiSelect: takesOver(async (root) => {
     const button = root.locator('button');
     await button.click();
     const before = await button.innerText();
@@ -156,7 +158,7 @@ export const checks = {
     assert.notEqual(await button.innerText(), before);
     await root.locator('[role="group"]').press('Escape');
     assert.equal(await root.locator('[role="group"]').isVisible(), false);
-  },
+  }),
   async PartNav(root, page) {
     for (const id of ['use', 'start']) {
       await scrollTo(page, id);
@@ -189,10 +191,10 @@ export const checks = {
     ]);
     assert.equal(await root.locator('dialog').isVisible(), false);
   },
-  async Slider(root) {
+  Slider: takesOver(async (root) => {
     await root.locator('input').fill('8');
     assert.equal(await root.locator('output').innerText(), '8');
-  },
+  }),
   TaskCard: sendsOne('review'),
   async Toast(root) {
     const undo = root.locator('[data-value="action"]');

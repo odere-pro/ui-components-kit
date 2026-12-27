@@ -1,7 +1,7 @@
 'use client';
 
 import '@odere-pro/ui-components-kit-css/components/checkbox.css';
-import type { ComponentProps } from 'react';
+import { useLayoutEffect, type ComponentProps } from 'react';
 import {
   checkbox,
   checkboxProblems,
@@ -55,6 +55,9 @@ export default function Checkbox({
     checkbox.props,
     props,
   );
+  useLayoutEffect(() => {
+    if (value === undefined) root.current?.querySelector('input')?.removeAttribute('value');
+  }, [root, value]);
   return (
     <label
       {...rootAttributes(

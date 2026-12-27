@@ -63,6 +63,7 @@ A story mounts a part in the browser, from the source. It cannot find a file tha
 | `test/scroll.test.mjs` | A page change, Back and forward start at their place at once, also after a skip link. A link to a part of the page glides, and jumps with reduced motion |
 | `test/requests.test.mjs` | 3 requests at the same time give the 2 Markdown texts the same ids as 1 request. Each request waits in the page until all 3 are there, so the renders overlap |
 | `test/checks.mjs` | 1 check for each component with a behaviour. It uses the component as a user does |
+| `test/filled.mjs` | The checks of the line that says who filled a form part. `takesOver` proves that the line shows, and that it goes away when the user changes the value |
 | `test/watch.mjs` | Runs in the page before its scripts. It counts the listeners on the window, the document, `html`, `body` and media queries, the observers and the intervals |
 | `test/site.mjs` | The browser, the route to the build, the page changes and the check of the console |
 

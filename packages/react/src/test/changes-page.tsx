@@ -4,6 +4,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import * as core from '@odere-pro/ui-components-kit-core';
 import Autocomplete from '../components/Autocomplete/Autocomplete.tsx';
 import ChangePreview from '../components/ChangePreview/ChangePreview.tsx';
+import Checkbox from '../components/Checkbox/Checkbox.tsx';
 import Composer from '../components/Composer/Composer.tsx';
 import Dialog from '../components/Dialog/Dialog.tsx';
 import Field from '../components/Field/Field.tsx';
@@ -66,6 +67,7 @@ const parts = {
     { ...core.autocomplete.fixtures.default, onChange: () => undefined },
   ],
   ChangePreview: [ChangePreview, core.changePreview.fixtures.default],
+  Checkbox: [Checkbox, core.checkbox.fixtures.default],
   Composer: [Composer, { ...core.composer.fixtures.working, working: undefined }],
   Dialog: [Dialog, core.dialog.fixtures.default],
   Field: [

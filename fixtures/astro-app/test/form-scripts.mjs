@@ -1,14 +1,16 @@
 import assert from 'node:assert/strict';
+import { filledChecks, takesOver } from './filled.mjs';
 
 export const formChecks = {
-  async Autocomplete(root) {
+  ...filledChecks,
+  Autocomplete: takesOver(async (root) => {
     const [input, list] = [root.locator('input'), root.locator('[role="listbox"]')];
     await input.fill('malmo');
     assert.equal(await list.isVisible(), true);
     await root.locator('[role="option"]:visible').click();
     assert.equal(await input.inputValue(), 'Malmö');
     assert.equal(await list.isVisible(), false);
-  },
+  }),
   async Checkbox(root) {
     const box = root.locator('input');
     const isSome = () => box.evaluate((element) => element.indeterminate);
@@ -32,20 +34,20 @@ export const formChecks = {
       }, name);
     assert.equal(await isReached(), true);
   },
-  async MultiSelect(root) {
+  MultiSelect: takesOver(async (root) => {
     const [button, panel] = [root.locator('button'), root.locator('[role="group"]')];
     await button.click();
     await panel.getByText('North').click();
     assert.equal(await button.innerText(), 'East');
     await panel.press('Escape');
     assert.equal(await panel.isVisible(), false);
-  },
-  async Slider(root) {
+  }),
+  Slider: takesOver(async (root) => {
     const control = root.locator('input');
     const value = root.locator('output');
     await control.fill('8');
     assert.equal(await value.innerText(), '8');
     await control.press('ArrowLeft');
     assert.equal(await value.innerText(), '7');
-  },
+  }),
 };
