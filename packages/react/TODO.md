@@ -10,4 +10,4 @@ timestamp: 2026-12-26T12:30:00Z
 
 | Item | Why it is open | Who decides |
 |---|---|---|
-| Put the package on npm and take `private` away | The images and the test app are not in `main` yet. Then the owner makes the name on npm and its trusted publisher | The owner |
+| Put the package on npm | The owner makes the name on npm with version 0.0.0, adds the trusted publisher, then starts the release | The owner |

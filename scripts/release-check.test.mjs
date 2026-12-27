@@ -34,13 +34,15 @@ const repo = (manifest) => {
   return root;
 };
 
-const fakeGh = (code, body) => {
+const fake = (command) => (code, body) => {
   const dir = temp();
   writeFileSync(join(dir, 'answer.json'), body);
-  writeFileSync(join(dir, 'gh'), `#!/bin/sh\ncat "${dir}/answer.json"\nexit ${code}\n`);
-  chmodSync(join(dir, 'gh'), 0o755);
+  writeFileSync(join(dir, command), `#!/bin/sh\ncat "${dir}/answer.json"\nexit ${code}\n`);
+  chmodSync(join(dir, command), 0o755);
   return dir;
 };
+const fakeGh = fake('gh');
+const fakeNpm = fake('npm');
 
 const check = (root, args = [], env = {}) =>
   spawnSync(process.execPath, [SCRIPT, ...args], {
@@ -110,4 +112,31 @@ test('H-5 --environment passes with a reviewer and fails when GitHub has no such
 
 test('H-5 --environment needs a name', () => {
   assert.equal(check(repo(good), ['--environment']).status, 2);
+});
+
+const names = (root, npm) =>
+  check(root, ['--names'], { PATH: `${npm}${delimiter}${process.env.PATH}` });
+
+test('R-7 the release goes on when npm has the name of each public package', () => {
+  const result = names(repo(good), fakeNpm(0, JSON.stringify(good.name)));
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('R-7 the release stops when npm does not have the name of a package', () => {
+  const result = names(repo(good), fakeNpm(1, '{ "error": { "code": "E404" } }'));
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /ui-components-kit-x is not on npm/);
+});
+
+test('R-7 the release stops when npm gives another error or no answer', () => {
+  const broken = names(repo(good), fakeNpm(1, '{ "error": { "code": "E503" } }'));
+  assert.equal(broken.status, 1);
+  assert.match(broken.stderr, /E503/);
+  assert.equal(names(repo(good), fakeNpm(0, '')).status, 1);
+});
+
+test('R-7 a repo with only private packages has no name to check', () => {
+  const result = names(repo({ ...good, private: true }), fakeNpm(0, '""'));
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /no public package/);
 });

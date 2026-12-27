@@ -23,6 +23,7 @@ All files of the Button are in this folder: the code, the example, the stories a
 | `Button.stories.ts` | The states in Storybook, each with its check |
 | `Button.test.ts` | The tests of the HTML that it renders |
 | `Button.tsx` | The component. An app gets this file |
+| `button-look.ts` | A helper of the component |
 | `example/Button.tsx` | The example: the code to copy for a first use |
 | `example/ButtonExample.stories.ts` | Shows the example in Storybook |
 

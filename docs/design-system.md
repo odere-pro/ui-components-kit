@@ -71,7 +71,7 @@ Parity means that the 3 libraries give the same result for the same story id.
 - The parity test mounts the same story in the 3 built Storybooks.
 - It compares the Document Object Model (DOM), the accessibility tree and the screenshot.
 - A difference fails the check. The agent `ds-parity-checker` finds and reports differences.
-- Parity needs the Svelte and React libraries. Until they exist, the test runs on the libraries that exist. React is private, so a check compares only the components that it has.
+- The package `e2e/parity` compares the Svelte and the React library with the Astro library.
 
 ## Use the system
 

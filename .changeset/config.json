@@ -9,12 +9,13 @@
       "@odere-pro/ui-components-kit-icons",
       "@odere-pro/ui-components-kit-markdown",
       "@odere-pro/ui-components-kit-astro",
-      "@odere-pro/ui-components-kit-svelte"
+      "@odere-pro/ui-components-kit-svelte",
+      "@odere-pro/ui-components-kit-react"
     ]
   ],
   "linked": [],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@odere-pro/ui-components-kit-react"]
+  "ignore": []
 }

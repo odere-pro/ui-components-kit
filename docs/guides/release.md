@@ -36,14 +36,15 @@ Each name is `@odere-pro/ui-components-kit-` and the name of the folder. The nam
 | Package | Who installs it |
 |---|---|
 | `@odere-pro/ui-components-kit-astro` | An Astro app |
-| `@odere-pro/ui-components-kit-svelte` | A Svelte or SvelteKit app. |
+| `@odere-pro/ui-components-kit-svelte` | A Svelte or SvelteKit app |
+| `@odere-pro/ui-components-kit-react` | A React 19 app |
 | `@odere-pro/ui-components-kit-css` | Each app, for the theme and the fonts |
 | `@odere-pro/ui-components-kit-core` | An app that calls the behaviour code in its own scripts |
 | `@odere-pro/ui-components-kit-icons` | An app that draws an icon alone |
 | `@odere-pro/ui-components-kit-markdown` | An app that reads Markdown |
 | `@odere-pro/ui-components-kit-tokens` | An app that needs only the design values |
 
-The 2 libraries depend on `core`, `css`, `icons` and `markdown`, and `css` depends on `tokens`. npm installs these packages with the library. The packages `test-kit` and `parity` are private and never go to npm.
+The 3 libraries depend on `core`, `css`, `icons` and `markdown`, and `css` depends on `tokens`. npm installs these packages with the library. The packages `test-kit` and `parity` are private and never go to npm.
 
 ### The version
 
@@ -81,7 +82,7 @@ The 2 libraries depend on `core`, `css`, `icons` and `markdown`, and `css` depen
 | `make pkg dry-run` | Runs `make dev install`, the check of the `repository` field and `make check-all` in the checkout. Then, in a temp copy, it runs `changeset version`, the build and `make pkg pack`, and prints the report |
 | `node scripts/release-dry-run.mjs --skip-checks` | The same, without `make check-all`. Use it for a fast look at the versions and the contents |
 | `node scripts/release-dry-run.mjs --keep` | Keeps the temp copy and prints its path |
-| `node scripts/release-check.mjs` | Checks the `repository` field of each package. `--environment npm` checks that the environment has a required reviewer |
+| `node scripts/release-check.mjs` | Checks the `repository` field of each package. `--environment npm` checks that the environment has a required reviewer. `--names` checks that npm has the name of each public package |
 | `make pkg fixture` | Packs each package, installs the tarballs in the fixture app of each library outside the workspace, and builds it. `LIBRARY=svelte` runs 1 app only |
 
 The dry run changes no file of the checkout. A test proves that it calls no publish command and no tag push: `node --test scripts/release-dry-run.test.mjs`.
@@ -99,14 +100,16 @@ A tag of 1 package, such as `@odere-pro/ui-components-kit-css@0.4.0`, starts not
 
 | Job | Rights | Steps |
 |---|---|---|
-| `verify` | Read only. The checkout keeps no token | For a tag, the check of the tag and the check of the environment `npm`. Then the install, the check of the `repository` field, `make check-all`, `changeset version`, the build, `make pkg pack`, then the report of the versions, the changelog and the package contents to the job summary |
-| `publish` | Write to the repo, and an OpenID Connect (OIDC) token for npm. It waits for the approval of the environment `npm` | Install with no dependency scripts, the check of the tag, the build, the check of the `repository` field, a name for git, the publish with provenance, the missing tags, the check that each package has its tag, the push of the tags, one GitHub release for each tag, and one GitHub release for all packages |
+| `verify` | Read only. The checkout keeps no token | For a tag, the check of the tag, the check of the environment `npm`, and the check of the names on npm. Then the install, the check of the `repository` field, `make check-all`, `changeset version`, the build, `make pkg pack`, then the report of the versions, the changelog and the package contents to the job summary |
+| `publish` | Write to the repo, and an OpenID Connect (OIDC) token for npm. It waits for the approval of the environment `npm` | Install with no dependency scripts, the check of the tag, the build, the check of the `repository` field, the check of the names on npm, a name for git, the publish with provenance, the missing tags, the check that each package has its tag, the push of the tags, one GitHub release for each tag, and one GitHub release for all packages |
 
 `node scripts/release-tag.mjs <tag>` is the check of the tag. It stops the run in each of these cases:
 
 - The version of a public package is not the version of the tag.
 - A changeset waits in `.changeset/`. Then the version pull request is missing, or a later change came in.
 - The commit of the tag is not on `main`.
+
+`node scripts/release-check.mjs --names` is the check of the names. It asks npm for each public package. If npm does not have a name, the run stops before the first package goes out. So a new library can wait on `main` for its name.
 
 The workflow changes no version and pushes no commit. So a merge into `main` during a run changes nothing in the release. The tags and the release notes of the packages go out also after a partial publish. The release for all packages goes out only when each step before it passed.
 
@@ -161,7 +164,7 @@ The command skips each version that npm has. You can thus run it again after a f
 
 Do not leave out `--no-provenance`. npm makes provenance only in a workflow, and each package asks for it in `publishConfig`.
 
-Do not use `npm publish` for this step. It keeps the range `workspace:*` in the dependencies, and then no user can install the package.
+Do not use `npm publish` in a folder of the checkout. It keeps the range `workspace:*` in the dependencies, and then no user can install the package.
 
 ### Remove a wrong name
 
@@ -175,14 +178,45 @@ Do not use `pnpm unpublish` for this step. It accepts only a typed code from an 
 
 ### Add a package after the first release
 
-A new library stays private until it is complete. The owner does these steps 1 time for such a package:
+A new library stays private until it is complete. Then it is public on `main`, and each release stops until npm has its name.
 
-1. Remove `"private": true` from its `package.json`. Keep its version at 0.0.0. In `.changeset/config.json`, move its name from `ignore` to `fixed`. Merge the change.
-2. Run `make pkg pack`, `make pkg size` and `make pkg fixture`.
-3. Make the name of the package on npm with version 0.0.0. Follow the section "Publish version 0.0.0 by hand".
-4. Add the trusted publisher to the package on npmjs.com, with the values of the table above.
+An agent can do these steps:
 
-The next release gives the package the version of the group.
+1. Remove `"private": true` from its `package.json`, and give it the version of the group. In `.changeset/config.json`, move its name from `ignore` to `fixed`.
+2. Add a changeset that tells that the library is new.
+3. Run `make pkg pack`, `make pkg size` and `make pkg fixture`. Then merge the change.
+
+Only the owner does the next steps, 1 time for each package. Version 0.0.0 comes from a copy, so no tracked file changes. The example is `react`.
+
+1. Check out a clean and current `main`. Run `make dev install`, then `pnpm exec turbo run build`.
+2. Pack the library. pnpm writes the real versions in the place of `workspace:*`:
+
+   ```bash
+   pnpm --filter @odere-pro/ui-components-kit-react pack --pack-destination "$PWD/tmp/first-version"
+   ```
+
+3. Unpack it, and give the copy the version 0.0.0 with no provenance:
+
+   ```bash
+   cd tmp/first-version && tar -xzf ./*.tgz && cd package && npm pkg set version=0.0.0 && npm pkg delete publishConfig.provenance
+   ```
+
+4. Run `npm login`.
+5. In the folder of the copy, see what npm would get. The version is 0.0.0, and no dependency has the range `workspace:*`:
+
+   ```bash
+   npm publish --access public --dry-run
+   ```
+
+6. Run the command of step 5 again without `--dry-run`.
+7. Add the trusted publisher:
+
+   ```bash
+   npm trust github @odere-pro/ui-components-kit-react --repo odere-pro/ui-components-kit --file release.yml --env npm --allow-publish
+   ```
+
+8. In the checkout, run `node scripts/release-check.mjs --names`. It must print `passed`. npm can need 10 minutes to show a new name.
+9. Start the release in less than 2 days. npm removes a trusted publisher that publishes nothing in that time.
 
 ## Steps for each release
 
