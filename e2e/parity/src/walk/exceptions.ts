@@ -37,12 +37,6 @@ export const exceptions: readonly WalkException[] = [
     story: 'components-copybutton-example--example',
     reason: 'The example shows the name of its own package, which is 1 letter longer.',
   },
-  {
-    library: 'svelte',
-    story: 'agent-parts-worksummary-example--example',
-    reason:
-      'A fault of the Svelte example: it gives the ProgressLog `hidden` and not `open`, so the log never shows.',
-  },
   ...['svelte', 'react'].map((library) => ({
     library,
     story: 'components-search-the-app--goes-to-a-store',
