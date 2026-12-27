@@ -155,5 +155,7 @@ const shown = { ...values, 'data-sample': name };
 <Component {...shown}
   >{holdsButton ? <Button label="Copy" /> : <Fragment set:html={content} />}{name === 'Card' && (
     <Button slot="actions" label="Open" />
-  )}{name === 'Frame' && values.rightLabel !== undefined && <p slot="right">Text.</p>}</Component
+  )}{name === 'Frame' && values.rightLabel !== undefined && <p slot="right">Text.</p>}{name ===
+    'Frame' &&
+    values.rightLabel === undefined && <p slot="top">Text.</p>}</Component
 >

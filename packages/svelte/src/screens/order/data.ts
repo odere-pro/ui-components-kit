@@ -9,16 +9,20 @@ const onOneLine = (day: string): string => day.replaceAll('-', '-\u2060');
 export const leadOf = ({ items, store, day }: Order): string =>
   `${items === 1 ? '1 item' : `${String(items)} items`} for a customer of ${store}, ordered on ${onOneLine(day)}.`;
 
-export const rowsOf = ({ number, items, total }: Order): string[][] => [
-  ...itemsOf(number).map(([product, pieces]) => {
+export const rowsOf = ({ number }: Order): string[][] =>
+  itemsOf(number).map(([product, pieces]) => {
     const { name, price } = catalogue[product];
     return [
       pieces === 1 ? name : `${name}, ${kronor(price)} each`,
       String(pieces),
       kronor(pieces * price),
     ];
-  }),
-  ['Total', String(items), kronor(total)],
+  });
+
+export const totalOf = ({ items, total }: Order): string[] => [
+  'Total',
+  String(items),
+  kronor(total),
 ];
 
 const messages: Record<string, string> = {

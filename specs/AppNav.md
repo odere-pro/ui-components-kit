@@ -144,7 +144,7 @@ These cases are not fixtures of the core contract:
 | `top` | As `default`, in the slot `top` of a Frame of 1440 px, with a ModeSwitch in the slot `end` | The side column laid flat |
 | `topMore` | As `moreLabel`, in the slot `top` of a Frame of 880 px | The links that do not fit are in the list "More" |
 | `topMoreOpen` | As `topMore`, after a click on "More" | The open list |
-| `topLong` | As `long`, with `moreLabel: "More"`, in the slot `top` of a Frame of 880 px | A current link that ends with "…" |
+| `topLong` | As `long` with a longer label, with `moreLabel: "More"`, in the slot `top` of a Frame of 880 px | A current link that ends with "…" |
 | `topNarrow` | As `topMore`, in a Frame of 390 px | The top bar of a phone, with each link in its list |
 | `topBarEnd` | As `long`, in a Frame of 390 px, with a Button in the slot `end` | A page name that ends with "…" |
 

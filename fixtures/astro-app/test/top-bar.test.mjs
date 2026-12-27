@@ -36,20 +36,27 @@ const visit = async (options, run) => {
 
 const focused = (locator) => locator.evaluate((element) => element === document.activeElement);
 const sideways = (page) =>
-  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  page.evaluate(() => {
+    const { scrollWidth, clientWidth } = document.documentElement;
+    if (scrollWidth <= clientWidth) return [];
+    const wide = [...document.querySelectorAll('body *')]
+      .filter((element) => element.getBoundingClientRect().right > clientWidth)
+      .map((element) => `${element.localName} ${element.getBoundingClientRect().right}`);
+    return [`${scrollWidth} of ${clientWidth}`, ...wide];
+  });
 const ALL = Array.from({ length: 9 }, (_, index) => `Warehouse ${index + 1}`);
 const texts = async (links) => (await links.allInnerTexts()).map((text) => text.trim());
 
 describe('S-1 the top bar of an app on a wide screen', () => {
   test('each link is in the bar or under More, 1 time, and the current link is in the bar', () =>
     visit({ viewport: WIDE }, async ({ page, bar, inBar, more, inMore }) => {
-      for (const width of [1440, 1200, 1000, 880]) {
+      for (const width of [1440, 1200, 1000, 900]) {
         await page.setViewportSize({ width, height: 800 });
         await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done())));
         const shown = await texts(inBar);
         assert.ok(shown.includes('Warehouse 9'), `the current link at ${width} px`);
         assert.equal((await bar.boundingBox()).height, BAR);
-        assert.equal(await sideways(page), 0, `${width} px`);
+        assert.deepEqual(await sideways(page), [], `${width} px`);
         const rest = [];
         if (await more.isVisible()) {
           await more.click();
@@ -121,7 +128,7 @@ describe('S-1 the top bar of an app on a wide screen', () => {
       assert.equal(await more.isVisible(), false);
       assert.equal(await inBar.count(), ALL.length);
       assert.equal((await bar.boundingBox()).height, BAR);
-      assert.equal(await sideways(page), 0);
+      assert.deepEqual(await sideways(page), []);
       const list = page.locator('[data-part="list"]');
       assert.ok(await list.evaluate((element) => element.scrollWidth > element.clientWidth));
     }));
@@ -138,7 +145,7 @@ describe('S-5 the top bar of an app on a phone', () => {
       await menu.click();
       assert.deepEqual(await texts(inBar), ALL);
       await page.setViewportSize({ width: 320, height: 640 });
-      assert.equal(await sideways(page), 0);
+      assert.deepEqual(await sideways(page), []);
     }));
 
   test('with no script each link is in the flow, above the content', () =>

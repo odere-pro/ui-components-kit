@@ -132,8 +132,8 @@ export const faults = [
     id: 'lost-focus',
     layer: 'core',
     fault: 'Escape closes the list of the AppNav and drops the focus',
-    file: behaviour('app-nav'),
-    find: '      button.focus();\n',
+    file: behaviour('shared/disclosure'),
+    find: '    button.focus();\n',
     replace: '',
   },
   {

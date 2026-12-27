@@ -75,7 +75,9 @@ export const Top = {
     await expect(firstOf(canvasElement, '.ui-frame > a')).toHaveFocus();
     await userEvent.tab();
     await focusRing(first);
-    firstOf<HTMLElement>(canvasElement, '[data-ui-mode] > button').focus();
+    const mode = firstOf<HTMLElement>(canvasElement, '[data-ui-mode] > button');
+    await waitFor(() => expect(mode).toBeVisible());
+    mode.focus();
     await userEvent.tab({ shift: true });
     await expect([...list.querySelectorAll('a')].at(-1)).toHaveFocus();
   },
@@ -141,15 +143,28 @@ export const TopMoreOpen = {
 };
 
 export const TopLong = {
-  args: { ...args, nav: { ...fixtures.long, moreLabel: 'More' } },
+  args: {
+    ...args,
+    nav: {
+      ...fixtures.long,
+      moreLabel: 'More',
+      items: fixtures.long?.items.map((item) =>
+        'current' in item
+          ? { ...item, label: `${item.label} and of the web shop in Sweden and Norway` }
+          : item,
+      ),
+    },
+  },
   play: async ({ canvasElement }: Play) => {
     const { bar, list, end } = at(canvasElement, 880);
+    await waitFor(() => expect(moreOf(canvasElement).more).toBeVisible());
     await inOneLine(bar);
     const current = firstOf<HTMLElement>(list, '[aria-current="page"]');
     const label = firstOf<HTMLElement>(current, 'span');
     await expect(boxOf(current).right).toBeLessThanOrEqual(boxOf(list).right + 0.5);
     await expect(boxOf(list).right).toBeLessThanOrEqual(boxOf(end).left);
     await expect(getComputedStyle(label).textOverflow).toBe('ellipsis');
+    await expect(label.scrollWidth).toBeGreaterThan(label.clientWidth);
     await expect(current).toHaveAccessibleName(label.textContent);
   },
 };
