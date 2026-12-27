@@ -5,6 +5,7 @@ import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
 import {
   useId,
   useLayoutEffect,
+  useRef,
   useState,
   type ComponentProps,
   type ReactNode,
@@ -75,7 +76,9 @@ function Panel({ given, changes, heading, listeners, ref: page }: PanelProps) {
     ...attributes
   } = given;
   const { root, ref } = useRoot(page);
-  useShown(root, reviewFlow.bindReviewPanel, JSON.stringify([files, closed]));
+  const listed = JSON.stringify(files);
+  const asked = useRef(currentFile);
+  useShown(root, reviewFlow.bindReviewPanel, JSON.stringify([listed, closed]));
   useEvents(root, listeners);
   const current = currentFile ?? files[0]?.file;
   const statusText = closed ? closedLabel : '';
@@ -85,11 +88,19 @@ function Panel({ given, changes, heading, listeners, ref: page }: PanelProps) {
     if (status && status.textContent !== statusText) status.textContent = statusText;
   }, [root, statusText]);
   useLayoutEffect(() => {
-    const buttons = root.current?.querySelectorAll<HTMLElement>(':scope > ul > li > button');
-    for (const button of buttons ?? [])
-      if (button.dataset.value === current) button.setAttribute('aria-current', 'true');
+    const buttons = [
+      ...(root.current?.querySelectorAll<HTMLElement>(':scope > ul > li > button') ?? []),
+    ];
+    const isNew = currentFile !== undefined && currentFile !== asked.current;
+    asked.current = currentFile;
+    const chosen = buttons.find(
+      (button) => button.ariaCurrent === 'true' && button.dataset.value !== current,
+    );
+    const shown = isNew ? current : (chosen?.dataset.value ?? current);
+    for (const button of buttons)
+      if (button.dataset.value === shown) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
-  }, [root, current]);
+  }, [root, current, currentFile, listed]);
   const own = {
     className: 'ui-review-panel',
     'data-ui-review-panel': '',
@@ -162,6 +173,14 @@ export default function ReviewPanel({ ref: page, changes, ...props }: ReviewPane
           const old = root.current;
           if (!now || old === null || old.dataset.closed !== undefined) return null;
           return hasFocus(old) || null;
+        }}
+        then={() => root.current?.querySelector<HTMLElement>(':scope > h3')?.focus()}
+      />
+      <BeforeChange
+        now={files}
+        look={(_, now) => {
+          const held = root.current?.querySelector<HTMLElement>(':scope > ul > li > button:focus');
+          return (held && !now.some(({ file }) => file === held.dataset.value)) || null;
         }}
         then={() => root.current?.querySelector<HTMLElement>(':scope > h3')?.focus()}
       />

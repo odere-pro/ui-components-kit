@@ -3,14 +3,14 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { deflateSync } from 'node:zlib';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { compareImages, type Folders } from './image-parity.ts';
+import { compareImages, type Sides } from './image-parity.ts';
 import { readPng, writePng, type Picture } from './png.ts';
 import { exceptions } from '../exceptions.ts';
 import { astroSrc } from '../story-pairs.ts';
 import { ownCode } from './own-code.ts';
 import { isEqual, reportOf } from './report.ts';
 
-let folders: Folders;
+let folders: Sides;
 let dir: string;
 
 const picture = (width: number, height: number, changes: Record<string, number[]> = {}) => {
@@ -22,20 +22,24 @@ const picture = (width: number, height: number, changes: Record<string, number[]
   return { width, height, rgba };
 };
 
-const save = (library: 'astro' | 'svelte', path: string, image: Picture) => {
-  const file = join(folders[library], `${path}.png`);
+const save = (library: 'first' | 'second', path: string, image: Picture) => {
+  const file = join(folders[library].folder, `${path}.png`);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, writePng(image));
 };
 
 const both = (path: string, first: Picture, second = first) => {
-  save('astro', path, first);
-  save('svelte', path, second);
+  save('first', path, first);
+  save('second', path, second);
 };
 
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'image-parity-'));
-  folders = { astro: join(dir, 'astro'), svelte: join(dir, 'svelte'), out: join(dir, 'out') };
+  folders = {
+    first: { name: 'Astro', folder: join(dir, 'astro') },
+    second: { name: 'Svelte', folder: join(dir, 'svelte') },
+    out: join(dir, 'out'),
+  };
 });
 
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
@@ -81,8 +85,8 @@ describe('the parity of the images', () => {
 
   it('fails on an image that only 1 library has', () => {
     both('light/a__default', picture(1, 1));
-    save('astro', 'light/b__long', picture(1, 1));
-    save('svelte', 'dark/c__default', picture(1, 1));
+    save('first', 'light/b__long', picture(1, 1));
+    save('second', 'dark/c__default', picture(1, 1));
     const parity = compareImages(folders);
     expect(isEqual(parity)).toBe(false);
     expect(reportOf(parity)).toContain(
@@ -93,21 +97,23 @@ describe('the parity of the images', () => {
   it('compares only the stories with a given name', () => {
     both('light/a__default', picture(1, 1));
     both('light/b__default', picture(1, 1), picture(2, 1));
-    expect(compareImages(folders, 'a__').same).toEqual(['light/a__default']);
-    expect(compareImages(folders, 'a__').differ).toEqual([]);
+    expect(compareImages(folders, (path) => path.includes('a__')).same).toEqual([
+      'light/a__default',
+    ]);
+    expect(compareImages(folders, (path) => path.includes('a__')).differ).toEqual([]);
   });
 
   it('lets a page differ only when it is in the list of the pages with own code', () => {
     both('light/a__page', picture(1, 1), picture(2, 1));
     expect(isEqual(compareImages(folders))).toBe(false);
-    const listed = compareImages(folders, '', ['a__page']);
+    const listed = compareImages(folders, undefined, ['a__page']);
     expect(isEqual(listed)).toBe(true);
     expect(reportOf(listed)).toContain('shows the code of its own library: 1 image(s)');
   });
 
   it('fails on a page of the list that is the same in the 2 libraries', () => {
     both('light/a__page', picture(1, 1));
-    const parity = compareImages(folders, '', ['a__page']);
+    const parity = compareImages(folders, undefined, ['a__page']);
     expect(isEqual(parity)).toBe(false);
     expect(reportOf(parity)).toContain('take it out of own-code.ts');
   });
@@ -124,9 +130,9 @@ describe('the parity of the images', () => {
   });
 
   it('stops when a library has no image, so that an empty folder never passes', () => {
-    save('astro', 'light/a__default', picture(1, 1));
+    save('first', 'light/a__default', picture(1, 1));
     expect(() => compareImages(folders)).toThrow('no Svelte image to compare');
-    expect(() => compareImages(folders, 'zzz')).toThrow('no Astro image to compare');
+    expect(() => compareImages(folders, () => false)).toThrow('no Astro image to compare');
   });
 });
 

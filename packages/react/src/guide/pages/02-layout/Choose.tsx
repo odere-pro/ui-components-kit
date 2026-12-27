@@ -15,7 +15,7 @@ export default function Choose() {
           <h3 className="layout-title">Frame: people work here</h3>
           <p>
             Use it for a list of runs, a dashboard, a chat with an agent. The large title sits on
-            the mesh in the slot <code>header</code>.
+            the mesh in the prop <code>header</code>.
           </p>
           <LiveScreen
             story="guide-02-layout-screens--app-screen"

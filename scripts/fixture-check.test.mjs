@@ -215,6 +215,7 @@ test('R5-4 a change of 1 library does not run the app of another library', () =>
     ['fixtures/react-app/package.json', ['react']],
     ['packages/css/styles/theme.css', ['astro', 'sveltekit', 'react']],
     ['scripts/fixture-check.mjs', ['astro', 'sveltekit', 'react']],
+    ['scripts/fixture-copied.mjs', ['astro', 'sveltekit', 'react']],
   ];
   for (const [file, apps] of cases)
     assert.deepEqual(

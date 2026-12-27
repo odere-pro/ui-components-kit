@@ -61,6 +61,16 @@ test('pages-parity builds the 2 Storybooks, then compares their pages', () => {
   );
 });
 
+test('walk-parity builds the 3 Storybooks, then walks the stories', () => {
+  assert.deepEqual(
+    [...makeCommands(ROOT, ['test', 'walk-parity', 'STORY=components-link'])],
+    [
+      `pnpm exec turbo run build-storybook${only(['astro', 'svelte', 'react'])}`,
+      'pnpm --filter=@odere-pro/ui-components-kit-parity exec node src/walk/run.ts components-link',
+    ],
+  );
+});
+
 test('a library that CI splits has no coverage limit, because 1 part never reaches it', () => {
   for (const name of LIBRARIES)
     assert.doesNotMatch(
@@ -68,6 +78,18 @@ test('a library that CI splits has no coverage limit, because 1 part never reach
       /--coverage/,
       name,
     );
+});
+
+test('CI tests the app of each library in WebKit, each in its own job', () => {
+  const workflow = read('.github/workflows/ci.yml');
+  const jobs = workflow.matchAll(
+    /- task: pack-check\n +library: (\w+)\n +part: \d+\n +browser: webkit\n/g,
+  );
+  assert.deepEqual([...jobs].map(([, library]) => library).sort(), [...LIBRARIES].sort());
+  assert.match(
+    workflow,
+    /run: make pkg fixture-changed\n +env:\n +LIBRARY: \$\{\{ matrix\.library != 'all' && matrix\.library \|\| '' \}\}\n/,
+  );
 });
 
 test('CI runs each part of the tests and of the measures of each library', () => {
@@ -93,7 +115,7 @@ test('CI and the nightly run compare the images of each library in a job of its 
   for (const file of ['ci.yml', 'nightly.yml']) {
     const workflow = read(`.github/workflows/${file}`);
     const visual = workflow.slice(workflow.indexOf('  visual:'));
-    assert.match(visual, /library: \[astro, svelte\]/, file);
+    assert.match(visual, /library: \[astro, svelte, react\]/, file);
     assert.match(visual, /name: visual-differences-\$\{\{ matrix\.library \}\}/, file);
   }
 });

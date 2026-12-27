@@ -9,11 +9,11 @@ const compare = (): number => {
   try {
     const parity = compareImages(
       {
-        astro: pathOf('../../../../packages/astro/visual/baselines'),
-        svelte: pathOf('../../../../packages/svelte/visual/baselines'),
+        first: { name: 'Astro', folder: pathOf('../../../../packages/astro/visual/baselines') },
+        second: { name: 'Svelte', folder: pathOf('../../../../packages/svelte/visual/baselines') },
         out: pathOf('../../out'),
       },
-      process.argv[2]?.replace('--', '__'),
+      (path) => path.includes(process.argv[2]?.replace('--', '__') ?? ''),
       ownCode,
     );
     console.log(reportOf(parity));
