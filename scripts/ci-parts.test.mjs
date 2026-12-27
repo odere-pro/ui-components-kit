@@ -61,6 +61,16 @@ test('pages-parity builds the 2 Storybooks, then compares their pages', () => {
   );
 });
 
+test('walk-parity builds the 3 Storybooks, then walks the stories', () => {
+  assert.deepEqual(
+    [...makeCommands(ROOT, ['test', 'walk-parity', 'STORY=components-link'])],
+    [
+      `pnpm exec turbo run build-storybook${only(['astro', 'svelte', 'react'])}`,
+      'pnpm --filter=@odere-pro/ui-components-kit-parity exec node src/walk/run.ts components-link',
+    ],
+  );
+});
+
 test('a library that CI splits has no coverage limit, because 1 part never reaches it', () => {
   for (const name of LIBRARIES)
     assert.doesNotMatch(

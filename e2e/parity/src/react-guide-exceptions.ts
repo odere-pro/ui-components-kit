@@ -110,6 +110,34 @@ export const guideExceptions: readonly ReactException[] = [
     'The script shows the message with formMessages.setMessage of @odere-pro/ui-components-kit-core, and a call with no text takes it away. The Field needs the prop invalidLabel for that.',
     'The Field shows a message when it gets the prop message, and undefined takes it away. The prop message needs the prop invalidLabel.',
   ),
+  words(LAYOUT, 'the mesh in the slot', 'the mesh in the prop'),
+  words(LAYOUT, 'Put an AppNav in the slot', 'Put an AppNav in the prop'),
+  words(LAYOUT, 'Put a Toc in the slot', 'Put a Toc in the prop'),
+  words(
+    IMAGES,
+    'the Figure stops the build when alt is missing',
+    'the Figure throws an error when alt is missing',
+  ),
+  words(
+    FORMS,
+    'Give each invalid Field its message with formMessages.setMessage,',
+    'Give each invalid Field its text in the prop message,',
+  ),
+  words(
+    AGENTS,
+    'start your agent and call compose.setWorking(composer, text).',
+    'start your agent and give the Composer a text in the prop working.',
+  ),
+  words(
+    AGENTS,
+    'Call compose.setWorking(composer, undefined).',
+    'Set the prop working of the Composer to undefined.',
+  ),
+  words(
+    AGENTS,
+    'Each event bubbles, so 1 listener on the chat is enough.',
+    'Each event is a prop of its component: for send, write onSend.',
+  ),
   words(
     AGENTS,
     'The object compose comes from @odere-pro/ui-components-kit-core, so install that package too.',

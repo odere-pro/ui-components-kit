@@ -26,6 +26,7 @@ The libraries share no code, so nothing else sees a difference between them. [AD
 | `src/react-exceptions.ts` | The same for React, and the stories that wait for a component. The list of waiting stories must be empty when React is public |
 | `src/react-guide-exceptions.ts` | The texts of the guide pages that name the framework or show its code. `ownMarkup` lists the 3 example stories whose HTML differs, because a React app keeps the state in React. The check fails when a listed story becomes equal |
 | `src/pages/` | Compares the look and the accessibility tree of each React story with Astro in Chromium |
+| `src/walk/` | Uses each story of the 3 libraries with the keyboard and the mouse, and compares each step |
 | `src/images/` | Compares the baseline images of Astro and Svelte |
 
 Run `pnpm --filter @odere-pro/ui-components-kit-parity run test`.

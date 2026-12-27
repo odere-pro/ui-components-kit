@@ -1,4 +1,4 @@
-.PHONY: dev.install test.affected test.lint check-all test.speed test.faults test.measure test.visual test.visual-update test.visual-changed test.visual-parity test.pages-parity pkg.pack pkg.size dev.ci-lint
+.PHONY: dev.install test.affected test.lint check-all test.speed test.faults test.measure test.visual test.visual-update test.visual-changed test.visual-parity test.pages-parity test.walk-parity pkg.pack pkg.size dev.ci-lint
 
 TASKS ?= lint typecheck test
 LIBRARIES := astro react svelte
@@ -57,6 +57,10 @@ test.visual-parity: ## Compare the baseline images of the Astro and the Svelte l
 test.pages-parity: ## Compare the page and the accessibility tree of each React story with Astro in Chromium
 	pnpm exec turbo run build-storybook --filter=@odere-pro/ui-components-kit-astro --filter=@odere-pro/ui-components-kit-react
 	pnpm --filter=@odere-pro/ui-components-kit-parity exec node src/pages/run.ts
+
+test.walk-parity: ## Walk each story of the 3 libraries with the keyboard and the mouse, and compare each step
+	pnpm exec turbo run build-storybook --filter=@odere-pro/ui-components-kit-astro --filter=@odere-pro/ui-components-kit-svelte --filter=@odere-pro/ui-components-kit-react
+	pnpm --filter=@odere-pro/ui-components-kit-parity exec node src/walk/run.ts $(STORY)
 
 pkg.pack: ## Run publint and attw on the packed form of each package
 	pnpm exec turbo run pack-check
