@@ -119,6 +119,35 @@ describe('the pattern chat with an agent', () => {
       assert.equal(await messages.count(), start + 1);
     }));
 
+  test('the text of the agent is muted, 8 px under its badge', () =>
+    visit('/pattern-example/agent-chat/', WIDE, async (page) => {
+      const look = await page.locator('.agent').evaluate((message) => {
+        const [badge, text] = message.children;
+        const muted = document.createElement('i');
+        muted.style.color = 'var(--ui-color-muted)';
+        message.append(muted);
+        const colours = [text, muted].map((part) => getComputedStyle(part).color);
+        const gap = text.getBoundingClientRect().top - badge.getBoundingClientRect().bottom;
+        return { isMuted: colours[0] === colours[1], gap: Math.round(gap) };
+      });
+      assert.deepEqual(look, { isMuted: true, gap: 8 });
+    }));
+
+  test('an agent that does not answer shows an ErrorNote in the messages', () =>
+    visit('/pattern-example/agent-chat/', WIDE, async (page) => {
+      await page.evaluate(() => {
+        AbortSignal.prototype.throwIfAborted = () => {
+          throw new Error('no answer');
+        };
+      });
+      await page.getByRole('textbox').fill('Count the open orders');
+      await page.keyboard.press('Enter');
+      const note = page.locator('#messages > li').last().locator('.ui-error-note');
+      await note.waitFor();
+      assert.match(await note.innerText(), /^Error\. The agent did not answer/);
+      assert.equal(await page.getByRole('button', { name: 'Stop the agent' }).isVisible(), false);
+    }));
+
   test('the chat and the change are 2 columns wide and 1 column on a phone', async () => {
     const columns = (page) =>
       page
@@ -137,6 +166,16 @@ describe('the pattern chat with an agent', () => {
 });
 
 describe('the pattern agent task view', () => {
+  test('2 cards are 21 px apart', () =>
+    visit('/pattern-example/agent-task-view/', WIDE, async (page) => {
+      const gap = await page
+        .locator('#tasks')
+        .evaluate(({ children: [first, second] }) =>
+          Math.round(second.getBoundingClientRect().top - first.getBoundingClientRect().bottom),
+        );
+      assert.equal(gap, 21);
+    }));
+
   test('a card opens the review of its own task', () =>
     visit('/pattern-example/agent-task-view/', WIDE, async (page) => {
       await page.getByRole('button', { name: 'Open the review' }).nth(1).click();

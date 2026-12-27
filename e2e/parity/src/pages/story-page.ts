@@ -41,10 +41,6 @@ const isMoving = (): boolean => {
   return moving.length > 0;
 };
 
-const dropScriptBetweenNeighbours = (): void => {
-  document.querySelector('.layout-steps + script')?.remove();
-};
-
 const startScripts = (): void => {
   document.dispatchEvent(new Event('astro:page-load'));
 };
@@ -109,7 +105,6 @@ export const showStory = async (
   await page.setViewportSize({ width: look.width, height: HEIGHT });
   await page.goto(addressOf(origin, story, look));
   const finished = await page.waitForFunction(finishedStatus, story, { timeout: WAIT });
-  await page.evaluate(dropScriptBetweenNeighbours);
   await page.evaluate(startScripts);
   if (words !== undefined) await page.evaluate(rename, words);
   await waitForFrames(page, WAIT);

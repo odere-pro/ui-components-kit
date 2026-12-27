@@ -50,7 +50,7 @@
         data-agent
       >
         <AgentState state="working" label="Working" step={wordsOf('from')} hidden />
-        <p class="example-small" role="status" data-result hidden></p>
+        <p class="example-small" role="status" data-result></p>
         {#snippet actions()}
           <Button label="Let agent-2 fill in the form" value="fill">{@html bot16}</Button><Button
             label="Stop agent-2"

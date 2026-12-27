@@ -13,8 +13,9 @@
     <h3>Install 2 packages in your SvelteKit app</h3>
     <KitCopy value={install} label="Copy the command" />
     <p>
-      The packages are not on npm yet, so this command works after the first release. Until then,
-      copy how <code>fixtures/sveltekit-app</code> in the repository installs them from files.
+      The command installs the newest version from npm. The folder <code>
+        fixtures/sveltekit-app
+      </code> of the repository is a small app that uses the packages.
     </p>
   </li>
   <li>

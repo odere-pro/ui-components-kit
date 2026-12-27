@@ -1,4 +1,6 @@
 import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { gapBetween } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import { stopComponentScripts } from '../../../test/component-scripts.ts';
 import { holdLiveScreens } from '../../../test/live-screens.ts';
 import { bindKit } from '../../kit/bind.ts';
@@ -24,6 +26,12 @@ export const Page = {
     holdLiveScreens(canvasElement);
     bindKit(canvasElement);
     bindGaps(canvasElement);
+    await expect(
+      gapBetween(
+        firstOf(canvasElement, '.layout-steps'),
+        firstOf(canvasElement, '.layout-steps ~ .kit-rule'),
+      ),
+    ).toBe(55);
     const steps = [...canvasElement.querySelectorAll<HTMLElement>('[data-gap]')];
     await expect(steps.map(({ dataset }) => dataset.gap)).toEqual(tokensOf('space'));
     for (const step of steps) {

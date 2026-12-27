@@ -5,6 +5,7 @@ const REFERENCES = new RegExp(
   'g',
 );
 const OF_RULE = new RegExp(String.raw`,? (?:of|from|in) ${ID}(?: and ${ID})*`, 'g');
+const SPEC_SECTION = / \((?:see|Frame,) "Side controls"\)/g;
 const INTERNAL = new RegExp(
   String.raw`\b${ID}\b|\bowner\b|import source|core contract|\bthis spec\b|tmp/plan|\.\./|\]\(`,
   'i',
@@ -18,6 +19,7 @@ export const plain = (text: string): string =>
     .replace(LINK, (_, label: string) => label.replace(/\.md$/, ''))
     .replace(REFERENCES, '')
     .replace(OF_RULE, '')
+    .replace(SPEC_SECTION, ' (see "Needs")')
     .split(SENTENCE)
     .filter((sentence) => !isInternal(sentence))
     .join(' ')

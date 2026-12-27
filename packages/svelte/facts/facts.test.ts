@@ -70,6 +70,15 @@ describe('the facts of this version', () => {
     expect(page('Table.md')).toContain('\n## Slots\n\n- `rowsContent`: ');
   });
 
+  it('point at a section of the page for the side columns', () => {
+    for (const name of ['Frame.md', 'DocLayout.md']) {
+      expect(page(name), name).toContain('collapse each side column.');
+      expect(page(name), name).toContain('(see "Needs")');
+      expect(page(name), name).toContain('\n## Needs\n');
+      expect(page(name), name).not.toContain('Side controls');
+    }
+  });
+
   it('hold no internal word', () => {
     const lines = [...files].flatMap(([name, text]) =>
       name.endsWith('.md')

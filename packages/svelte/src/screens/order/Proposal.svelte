@@ -12,14 +12,18 @@
   const { store }: Props = $props();
 </script>
 
-<Card title="Take box M from Malmö" text={proposal} data-stage="late" data-proposal>
-  <ProvenanceBadge label="Written by" agent="agent-2" data-origin /><AgentState
-    state="working"
-    label="Working"
-    step="agent-2 asks Malmö for 12 boxes"
-    data-work
-    hidden
-  />
+<Card title="Take box M from Malmö" data-stage="late" data-proposal>
+  <div class="store-app-agent-text">
+    <ProvenanceBadge label="Written by" agent="agent-2" data-origin />
+    <AgentState
+      state="working"
+      label="Working"
+      step="agent-2 asks Malmö for 12 boxes"
+      data-work
+      hidden
+    />
+    <p>{proposal}</p>
+  </div>
   {#snippet actions()}
     <AgentAura stateLabel="agent-2 asks Malmö for 12 boxes">
       <Button label="Move 12 boxes" value="moved" seal>{@html bot16}</Button>
@@ -27,21 +31,17 @@
     <Button label="Not now" value="later" />
   {/snippet}
 </Card>
-<Card
-  title="12 boxes are on the way"
-  text={`They leave Malmö today. ${store} packs this order when they come.`}
-  data-stage="moved"
-  hidden
->
-  <ProvenanceBadge label="Written by" agent="agent-2" />
+<Card title="12 boxes are on the way" data-stage="moved" hidden>
+  <div class="store-app-agent-text">
+    <ProvenanceBadge label="Written by" agent="agent-2" />
+    <p>They leave Malmö today. {store} packs this order when they come.</p>
+  </div>
   {#snippet actions()}<Button label="Undo the move" value="back" />{/snippet}
 </Card>
-<Card
-  title="The proposal waits"
-  text="The agent asks again tomorrow. The order stays late until then."
-  data-stage="later"
-  hidden
->
-  <ProvenanceBadge label="Written by" agent="agent-2" />
+<Card title="The proposal waits" data-stage="later" hidden>
+  <div class="store-app-agent-text">
+    <ProvenanceBadge label="Written by" agent="agent-2" />
+    <p>The agent asks again tomorrow. The order stays late until then.</p>
+  </div>
   {#snippet actions()}<Button label="Show the proposal" value="back" />{/snippet}
 </Card>
