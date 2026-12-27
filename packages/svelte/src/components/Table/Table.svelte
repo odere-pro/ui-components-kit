@@ -22,6 +22,7 @@
     id,
     numeric = [],
     rowHeader = 0,
+    total,
     ...attributes
   } = $derived(givenProps(table.props, checked('Table', props, tableProblems)));
   const captionId = partId('table', 'caption', uid);
@@ -61,6 +62,15 @@
                   {row[column] ?? ''}
                 </th>{:else}<td data-num={num(column)}>{row[column] ?? ''}</td>{/if}{/each}
           </tr>{/each}
-      </tbody>{/if}
+      </tbody>{/if}{#if total}<tfoot>
+        <tr>
+          {#each head.keys() as column (column)}{#if column === rowHeader}<th
+                scope="row"
+                data-num={num(column)}
+              >
+                {total[column]}
+              </th>{:else}<td data-num={num(column)}>{total[column] ?? ''}</td>{/if}{/each}
+        </tr>
+      </tfoot>{/if}
   </table>
 </div>

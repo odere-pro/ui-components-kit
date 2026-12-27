@@ -32,6 +32,11 @@ Bottom line: a Table is a native data table that shows the rows of its props, wi
 - Screen reader: it reads the caption as the name of the table, and the count of rows and columns. It reads the column name with each cell.
 - The header row scrolls with the rows. It does not stay at the top of the scroll box (Q-5).
 - In print, the scroll box shows each column (Q-15).
+- The prop `total` gives a total row at the end of the table (Q-18). The page computes each total. The Table adds no numbers.
+- The total row is in a `tfoot`, after the `tbody`. A FilterBar reads only the rows of the `tbody`, so it never hides the total row and never counts it.
+- The cell in the column of `rowHeader` names the total row. It is a `th` with `scope="row"`, so a screen reader reads "Total" with each sum.
+- With the slot `rowsContent`, the prop `total` still gives the total row. A page that needs a Link or code in the total row writes its own `tfoot` in the slot, and gives no `total`.
+- In print, the total row shows 1 time, at the end of the table. A browser repeats a `tfoot` on each page, and a total under a part of the rows is wrong.
 
 ## Anatomy
 
@@ -44,6 +49,7 @@ Bottom line: a Table is a native data table that shows the rows of its props, wi
 | row | One `tr` for each item of `rows`. It has a 1 px line under it, inside the row size (L-4, K-7) |
 | row header cell | A `th` with `scope="row"` in the column of `rowHeader`. It has the look of a cell. In a compact row, its weight is 500 (K-7, Q-14) |
 | cell | One `td` for each value of a row. Its text uses the type role Body, centred in the row (K-7, T-2) |
+| total row | One `tr` in the `tfoot`, from the prop `total`. All its cells have weight 500 (K-7, Q-18). It has no line of its own. The line of the last row is above it |
 | number column | A column whose index is in `numeric`. Its cells use tabular figures (T-1, K-7). Its cells and its header cell align to the end (Q-2) |
 | focus ring | The 2 px ring on the scroll box on `:focus-visible`, 2 px outside the edge (L-4) |
 
@@ -64,10 +70,12 @@ Bottom line: a Table is a native data table that shows the rows of its props, wi
 | `id` | `string` | No value | The id of the `table` element. A [FilterBar](FilterBar.md) finds the table with it, by its prop `table`. With no value, the `table` element has no `id` attribute |
 | `numeric` | `number[]` | `[]` | The indexes of the number columns. The first column has the index 0 |
 | `rowHeader` | `number` | `0` | The index of the column whose cells name each row. Each of those cells is a `th` with `scope="row"` (Q-14) |
+| `total` | `string[]` | No value | The values of the total row, one for each header cell, or fewer. With no value or an empty list, the Table has no total row (Q-18) |
 | `compact` | `boolean` | No value | The compact row of K-7: 34 px high, 13 px between columns and a row header cell of weight 500. With no value, each row is the comfortable row of 55 px (Q-1) |
 
 - A row with fewer values than header cells renders an empty `td` for each missing value. Then each row has one cell for each header cell.
 - `rows` can be empty, and a cell of a row or of the header row can be an empty text.
+- The total row follows the rule of a row: fewer values give empty cells, and more values are an error. The value in the column of `rowHeader` is required, because it names the total row.
 - A row with more values than header cells is an error. The component reports the error and renders no extra cell.
 - Each prop name is an approved term or a plain word. `captionHidden` is the term caption with the state hidden.
 - The core contract makes `caption` required (owner answer to Q-8, 2026-12-22).
@@ -101,7 +109,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2 | The text of each header cell: C-1 gives muted for labels. The caption (Q-3) |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | All text of the Table. The header cells do not use a monospace |
 | `type.body.*` | `--ui-type-body-*` | 16 px, line height 26 px, weight 400, letter spacing 0 | T-2, K-7 | The text of each cell, centred in the row |
-| `type.h4.weight` | `--ui-type-h4-weight` | 500 | K-7 | The weight of a row header cell in a compact row (Q-14) |
+| `type.h4.weight` | `--ui-type-h4-weight` | 500 | K-7 | The weight of a row header cell in a compact row (Q-14), and of each cell of the total row (Q-18) |
 | `type.label.*` | `--ui-type-label-*` | 13 px, line height 21 px, weight 500, letter spacing 0.08em, uppercase | T-2, K-7 | The text of each header cell |
 | `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2, K-10 | The caption, above the table (Q-3) |
 | No path | None | `font-variant-numeric: tabular-nums` | T-1, K-7 | Tabular figures in each cell |
@@ -114,6 +122,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 - The style sets the height of each row from the row size. The 1 px line is inside that height (L-4).
 - A compact row has no space above and under its text. No rule gives this value: see [Q-17](#questions-to-the-owner). So a cell with 2 lines of text is 53 px high.
+- The total row has the size and the column space of the other rows. In a compact table, it has 4 px above and under its text: the half of 34 px less the line height of 26 px. So a long name that wraps does not touch the line above it.
+- A sum in a number column of the total row stays on 1 line.
 - All text uses greyscale smoothing (T-2).
 - The header row is 30 px (Q-4). It has no ground of its own, because it does not stay in place (Q-5).
 - The Table has no outer space token. The parent layout sets the gap (L-3, Q-10).
@@ -138,6 +148,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `long` | `caption: "Orders of each day of a long month, with long values that wrap"`, `head: ["Day", "Result", "Time (h)", "Note"]`, 12 rows: `day-01` to `day-12`, `Fail` in each fourth row from the first and `Pass` in the others, a time from `1.5` to `2.6`, and the note `"A long note for day N that must wrap in a narrow column"`, `numeric: [2]` | Many rows, a long caption and a long cell. It shows the scroll box on a narrow screen. See Q-6 |
 | `compact` | The props of `default` and `compact: true` | Rows of 34 px, 13 px between columns and row header cells of weight 500 (Q-1, Q-14) |
 | `captionHidden` | `caption: "Orders"`, `captionHidden: true`, `head: ["Day", "Result", "Time (h)"]`, `rows: [["Monday", "Pass", "2.5"]]`, `numeric: [2]` | A table with a name that does not show |
+| `total` | `caption: "Items of order 2178"`, `head: ["Item", "Pieces", "Price"]`, `rows: [["Wool blanket, grey", "1", "549 kr"], ["Candle holder, brass", "1", "199 kr"]]`, `numeric: [1, 2]`, `total: ["Total", "2", "748 kr"]` | A total row in weight 500 at the end (Q-18) |
+| `totalCompact` | `caption: "Orders of each store"`, `head: ["Store", "Orders", "Total"]`, 4 rows, `numeric: [1, 2]`, `compact: true`, `total: ["Total of the 4 stores with an order this week", "14", "14 032 kr"]` | A total row of 34 px with a long name that wraps in a narrow column |
 
 - The fixtures keep the names of the import source. The example text is neutral.
 
@@ -162,8 +174,9 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Q-15 | Closed. The scroll box cuts the wide columns on paper. No rule covers print | Owner answer, 2026-12-22: option A. In print the scroll box shows each column, with no scroll |
 | Q-16 | Closed. A table of a Markdown text has no caption, and a Table needs a name | Owner answer, 2026-12-22: the heading above names the table for a screen reader, and nothing more shows. The prop `captionHidden` does this |
 | Q-17 | Open. No rule gives the space above and under the text of a compact row. With one line of text, the row size gives it. With 2 lines, the text touches the lines | Option A, built until the owner answers, as the design guide shows: 0 px. Option B: 3 px (`space.1`), so 2 lines of text do not touch the lines, and a row with one line of text stays 34 px |
+| Q-18 | Closed. The total of a table looked like one more item | Owner answer, 2026-12-27: option A, "Bold end". The total row has weight 500 and no line of its own. K-7 has the rule |
 
-- The core function `tableProblems` refuses an empty caption, an `id` that holds white space or `#`, an empty header row, a row with more values than header cells and a number column that is not the index of a header cell. The build fails with the problem.
+- The core function `tableProblems` refuses a total row with more values than header cells or with no name, an empty caption, an `id` that holds white space or `#`, an empty header row, a row with more values than header cells and a number column that is not the index of a header cell. The build fails with the problem.
 
 ## Proposed terms
 
@@ -171,4 +184,5 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 |---|---|---|
 | comfortable | variant | The default row size of a Table: 55 px, for most data. Do not use: normal (for a row), loose |
 | scroll box | anatomy | The box of a Table that scrolls to the side on a narrow screen. It is a tab stop with the caption as its name. Do not use: wrapper, container (for this box) |
+| total row | anatomy | The last row of a Table, in the `tfoot`, with the sums that the page gives. Do not use: footer row, summary row, sum row |
 | header row | anatomy | The first row of a Table, with the name of each column. Do not use: head row, thead (in prose) |

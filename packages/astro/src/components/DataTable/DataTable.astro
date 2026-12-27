@@ -27,6 +27,7 @@ const {
   agentStates = {},
   columns = {},
   filterColumns,
+  total,
   compact,
   captionHidden,
   ...attributes
@@ -83,5 +84,16 @@ const dataColumns = head.map((name) => {
         })}
       </tr>)}
     </tbody>
+    {total && <tfoot>
+      <tr>
+        {head.map((_, column) =>
+          column === 0 ? (
+            <th scope="row" data-column={dataColumns[column]}>{total[column]}</th>
+          ) : (
+            <td data-column={dataColumns[column]}>{total[column] ?? ''}</td>
+          ),
+        )}
+      </tr>
+    </tfoot>}
   </table>
 </div>

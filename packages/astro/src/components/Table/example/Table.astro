@@ -10,7 +10,13 @@ const reports = [
 const rows = reports.map(({ name, result, time }) => [name, result, time]);
 ---
 
-<Table caption="Reports of today" head={head} rows={rows} numeric={[2]} />
+<Table
+  caption="Reports of today"
+  head={head}
+  rows={rows}
+  numeric={[2]}
+  total={['Total of the 2 reports', '', '43']}
+/>
 
 <Table caption="Reports of today, with links" head={head} rows={rows} numeric={[2]}>
   <Fragment slot="rowsContent">

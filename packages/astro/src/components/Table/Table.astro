@@ -25,6 +25,7 @@ const {
   id,
   numeric = [],
   rowHeader = 0,
+  total,
   ...attributes
 } = givenProps(table.props, Astro.props);
 const captionId = partId('table', 'caption');
@@ -64,5 +65,16 @@ const num = (column: number) => (numeric.includes(column) ? '' : undefined);
         </tr>)}
       </tbody>
     </slot>
+    {total && <tfoot>
+      <tr>
+        {head.map((_, column) =>
+          column === rowHeader ? (
+            <th scope="row" data-num={num(column)}>{total[column]}</th>
+          ) : (
+            <td data-num={num(column)}>{total[column] ?? ''}</td>
+          ),
+        )}
+      </tr>
+    </tfoot>}
   </table>
 </div>

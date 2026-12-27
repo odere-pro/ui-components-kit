@@ -127,6 +127,25 @@ describe('W22-5 DataTable renders the CSV text as a Table at build time', () => 
     expect(tagsOf(html, 'th').filter((tag) => tag.includes('scope="row"'))).toHaveLength(12);
   });
 
+  it('writes the total row in a tfoot, with no filter values, no Badge and no AgentState', async () => {
+    const html = await render(dataTable.fixtures.total);
+    expect(html).toContain(
+      '</tbody><tfoot><tr><th scope="row">Total of the 2 towns</th><td data-column="number">2000</td></tr></tfoot></table>',
+    );
+    const words = await render({
+      caption: 'x',
+      csv: 'a,b,c\nx,Pass,done',
+      badges: { Pass: 'pass' },
+      agentStates: { done: 'done' },
+      filterColumns: ['b'],
+      total: ['Pass', 'Pass'],
+    });
+    expect(words).toContain(
+      '<tfoot><tr><th scope="row">Pass</th><td>Pass</td><td></td></tr></tfoot>',
+    );
+    expect(await render(dataTable.fixtures.plain)).not.toContain('tfoot');
+  });
+
   it('writes no style attribute and no inline handler', async () => {
     for (const fixture of Object.values(dataTable.fixtures))
       expect(await render(fixture)).not.toMatch(/\sstyle=|\son\w+=/);

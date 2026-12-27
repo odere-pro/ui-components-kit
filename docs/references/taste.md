@@ -1288,3 +1288,17 @@ The owner gave 4 requests for the side columns of a long document page with a Pa
 - The verdict names the PartNav only. The Toc and other lists of Links keep the line, because it is their only visible mark.
 - S-6 of [layout.md](../design/layout.md) has the widths and the controls. The start widths, 248 px and 198 px, come from the page of the request.
 - `dotted` is a look of the ProgressBar since 2026-12-22 (K-12). The default stays `plain`.
+
+### Owner verdict on the total row of a table (2026-12-27)
+
+A page showed 3 looks for a total row at the end of a Table, each with a comfortable and a compact table.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| A: bold end. The total has weight 500, and the row has no line of its own | want | "Implement all" |
+| B: an ink line above the total | not picked | — |
+| C: the last sum in the size of an H3, with a small name | not picked | — |
+
+- K-7 of [components.md](../design/components.md) has the rule.
+- "Implement all" is the answer to a page that recommended option A for this part.
+- B changes L-4, which keeps the ink line for a selected item. C uses 26 px in weight 500 for a number, and T-2 has that style for headings only.

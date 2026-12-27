@@ -11,7 +11,13 @@ const rows = reports.map(({ name, result, time }) => [name, result, time]);
 export default function TableExample() {
   return (
     <>
-      <Table caption="Reports of today" head={head} rows={rows} numeric={[2]} />
+      <Table
+        caption="Reports of today"
+        head={head}
+        rows={rows}
+        numeric={[2]}
+        total={['Total of the 2 reports', '', '43']}
+      />
 
       <Table
         caption="Reports of today, with links"
