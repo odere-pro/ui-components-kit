@@ -22,6 +22,7 @@ All files of the AgentAura are in this folder: the code, the example, the storie
 |---|---|
 | `AgentAura.svelte` | The component. An app gets this file |
 | `AgentAura.test.ts` | The tests of the HTML that it renders |
+| `bind-with-content.ts` | A helper of the component |
 | `example/AgentAura.svelte` | The example: the code to copy for a first use |
 | `example/AgentAuraExample.stories.ts` | Shows the example in Storybook |
 | `stories/AgentAura.stories.ts` | The states in Storybook, each with its check |
@@ -45,3 +46,4 @@ If you change a file or an import, run `make docs guides`. It keeps the text und
 ## Facts
 
 - The page of the aura stories holds 1 control, with 3 buttons for the agent, the focus and the disabled state. `stories/aura-controls.ts` lists the controls. A new control gets a row there and a story.
+- `bind-with-content.ts` fits the line again when a child of the AgentAura comes or goes.

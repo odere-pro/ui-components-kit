@@ -183,4 +183,15 @@ describe('a component that stays on the page while its props change', () => {
     );
     expect(faults).toEqual([]);
   });
+
+  it('the example of the WorkSummary shows and hides its log with a click', async () => {
+    await show('WorkSummaryExample');
+    const log = page.getByRole('list', { name: 'Steps of the agent' });
+    expect(await log.isVisible()).toBe(false);
+    await page.locator('.ui-work-summary').click();
+    expect(await log.isVisible()).toBe(true);
+    await page.locator('.ui-work-summary').click();
+    expect(await log.isVisible()).toBe(false);
+    expect(faults).toEqual([]);
+  });
 });

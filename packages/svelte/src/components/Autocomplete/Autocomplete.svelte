@@ -17,6 +17,7 @@
   import FormControl from '../../form/FormControl.svelte';
   import FormMessage from '../../form/FormMessage.svelte';
   import { whileShown } from '../../while-shown.ts';
+  import { keepUnknown } from './keep-unknown.ts';
 
   type Props = AutocompleteProps & Omit<HTMLAttributes<HTMLDivElement>, keyof AutocompleteProps>;
 
@@ -25,7 +26,13 @@
   let { value: held = $bindable(), value: given, ...rest }: Props = $props();
   const bound = twoWay(
     { given: () => given, held: () => held, write: (next) => (held = next) },
-    textControl,
+    {
+      ...textControl,
+      show: (root, next) => {
+        textControl.show(root, next);
+        keepUnknown(root, options);
+      },
+    },
   );
   const others = $derived(
     checked('Autocomplete', { ...rest, value: given } as Props, autocompleteProblems) && rest,
@@ -63,6 +70,10 @@
     ),
   );
 
+  const settle = $derived.by(() => {
+    const known = [...options];
+    return parts && ((element: HTMLElement) => keepUnknown(element, known));
+  });
   const bind = (element: HTMLElement) => {
     const input = element.querySelector('input');
     if (autocomplete === undefined) input?.removeAttribute('autocomplete');
@@ -76,6 +87,7 @@
   {label}
   {parts}
   follow={bound.follow}
+  {settle}
   behaviour={whileShown(bind, [countLabel, unknownText, autocomplete])}
 >
   <input

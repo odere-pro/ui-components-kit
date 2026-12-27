@@ -2,7 +2,6 @@
   import '@odere-pro/ui-components-kit-css/components/button.css';
   import '@odere-pro/ui-components-kit-css/components/copy-button.css';
   import {
-    copy,
     copyButton,
     copyButtonProblems,
     type CopyButtonProps,
@@ -15,6 +14,7 @@
   import { checked } from '../../checked.ts';
   import { whileShown } from '../../while-shown.ts';
   import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.svelte';
+  import { bindWithCode } from './bind-with-code.ts';
 
   type Own = CopyButtonProps & { children?: Snippet };
   type Props = Own & Omit<HTMLAttributes<HTMLDivElement>, keyof Own>;
@@ -26,10 +26,9 @@
   const root = $derived(
     rootAttributes({ class: 'ui-copy-button', 'data-ui-copy': '' }, attributes),
   );
-  const bindCopy = (element: HTMLElement) => copy.bindCopy(element, navigator.clipboard);
 </script>
 
-<div {...root} {@attach whileShown(bindCopy, [label, children])}>
+<div {...root} {@attach whileShown(bindWithCode, label)}>
   <button
     class="ui-button"
     type="button"

@@ -54,9 +54,17 @@
   const writeStatus = (status: HTMLElement) => {
     if (status.textContent !== statusText) status.textContent = statusText;
   };
+  let asked = untrack(() => currentFile);
   const markCurrent = (list: HTMLElement) => {
-    for (const button of list.querySelectorAll<HTMLElement>(':scope > li > button'))
-      if (button.dataset.value === current) button.setAttribute('aria-current', 'true');
+    const buttons = [...list.querySelectorAll<HTMLElement>(':scope > li > button')];
+    const isNew = currentFile !== undefined && currentFile !== asked;
+    asked = currentFile;
+    const chosen = buttons.find(
+      (button) => button.ariaCurrent === 'true' && button.dataset.value !== current,
+    );
+    const shown = isNew ? current : (listed && chosen?.dataset.value) || current;
+    for (const button of buttons)
+      if (button.dataset.value === shown) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
   };
   let element: HTMLElement | undefined = $state.raw();
@@ -70,6 +78,14 @@
     const root = untrack(() => element);
     if (!closed || !root || root.dataset.closed !== undefined || !hasFocus(root)) return;
     void tick().then(() => root.querySelector<HTMLElement>(':scope > h3')?.focus());
+  });
+  $effect.pre(() => {
+    const names = files.map(({ file }) => file);
+    untrack(() => {
+      const held = element?.querySelector<HTMLElement>(':scope > ul > li > button:focus');
+      if (!held || names.includes(held.dataset.value ?? '')) return;
+      void tick().then(() => element?.querySelector<HTMLElement>(':scope > h3')?.focus());
+    });
   });
 </script>
 
