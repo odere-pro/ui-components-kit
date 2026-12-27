@@ -23,6 +23,7 @@ import Divider from '@odere-pro/ui-components-kit-svelte/Divider.svelte';
 import DocLayout from '@odere-pro/ui-components-kit-svelte/DocLayout.svelte';
 import EmptyState from '@odere-pro/ui-components-kit-svelte/EmptyState.svelte';
 import ErrorNote from '@odere-pro/ui-components-kit-svelte/ErrorNote.svelte';
+import ErrorSummary from '@odere-pro/ui-components-kit-svelte/ErrorSummary.svelte';
 import Field from '@odere-pro/ui-components-kit-svelte/Field.svelte';
 import Figure from '@odere-pro/ui-components-kit-svelte/Figure.svelte';
 import FileField from '@odere-pro/ui-components-kit-svelte/FileField.svelte';
@@ -91,6 +92,7 @@ export const parts = {
   DocLayout,
   EmptyState,
   ErrorNote,
+  ErrorSummary,
   Field,
   Figure,
   FileField,

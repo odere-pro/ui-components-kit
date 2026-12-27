@@ -23,6 +23,7 @@ import Divider from '@odere-pro/ui-components-kit-react/Divider';
 import DocLayout from '@odere-pro/ui-components-kit-react/DocLayout';
 import EmptyState from '@odere-pro/ui-components-kit-react/EmptyState';
 import ErrorNote from '@odere-pro/ui-components-kit-react/ErrorNote';
+import ErrorSummary from '@odere-pro/ui-components-kit-react/ErrorSummary';
 import Field from '@odere-pro/ui-components-kit-react/Field';
 import Figure from '@odere-pro/ui-components-kit-react/Figure';
 import FileField from '@odere-pro/ui-components-kit-react/FileField';
@@ -91,6 +92,7 @@ export const parts = {
   DocLayout,
   EmptyState,
   ErrorNote,
+  ErrorSummary,
   Field,
   Figure,
   FileField,
