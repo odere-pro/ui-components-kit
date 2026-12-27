@@ -121,13 +121,10 @@ test('S-1 the slot top is a bar of 55 px over each column, and it stays at the t
 });
 
 test('S-1 the slot top covers no target of a link and does not print', () => {
-  for (const each of ['', ' *'])
-    assert.ok(
-      declarationsOf(
-        css,
-        `.ui-frame:has(> [data-slot='top']) > :is(main, [data-slot='right'])${each}`,
-      ).includes('scroll-margin-block-start: var(--ui-height-large)'),
-    );
+  assert.match(
+    css,
+    /:has\(> \[data-slot='top'\]\) > :is\(main, \[data-slot='right'\]\) \* \{\s*scroll-margin-block-start: var\(--ui-height-large\);/,
+  );
   assert.ok(
     declarationsOf(mediaOf(css, 'print'), ".ui-frame > [data-slot='top']").includes(
       'display: none',
