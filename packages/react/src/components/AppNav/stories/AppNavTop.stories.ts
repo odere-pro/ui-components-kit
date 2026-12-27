@@ -8,7 +8,7 @@ import { focusRing } from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
 type Play = { canvasElement: HTMLElement };
 
 const { fixtures } = appNav;
-const args = { frame: frame.fixtures.skipLink, nav: fixtures.default, paragraphs };
+const args = { nav: fixtures.default, frame: frame.fixtures.skipLink, paragraphs };
 const many = { ...args, nav: fixtures.moreLabel };
 
 const boxOf = (element: Element) => element.getBoundingClientRect();
@@ -143,18 +143,7 @@ export const TopMoreOpen = {
 };
 
 export const TopLong = {
-  args: {
-    ...args,
-    nav: {
-      ...fixtures.long,
-      moreLabel: 'More',
-      items: fixtures.long?.items.map((item) =>
-        'current' in item
-          ? { ...item, label: `${item.label} and of the web shop in Sweden and Norway` }
-          : item,
-      ),
-    },
-  },
+  args: { ...args, nav: { ...fixtures.long, moreLabel: 'More' } },
   play: async ({ canvasElement }: Play) => {
     const { bar, list, end } = at(canvasElement, 880);
     await waitFor(() => expect(moreOf(canvasElement).more).toBeVisible());
@@ -164,7 +153,14 @@ export const TopLong = {
     await expect(boxOf(current).right).toBeLessThanOrEqual(boxOf(list).right + 0.5);
     await expect(boxOf(list).right).toBeLessThanOrEqual(boxOf(end).left);
     await expect(getComputedStyle(label).textOverflow).toBe('ellipsis');
-    await expect(label.scrollWidth).toBeGreaterThan(label.clientWidth);
+    await expect(label.scrollWidth).toBe(label.clientWidth);
+    const text = label.textContent;
+    label.textContent = `${text} and of the web shop in Sweden and Norway`;
+    await waitFor(() => expect(label.scrollWidth).toBeGreaterThan(label.clientWidth));
+    await inOneLine(bar);
+    await expect(boxOf(list).right).toBeLessThanOrEqual(boxOf(end).left);
+    label.textContent = text;
+    await waitFor(() => expect(label.scrollWidth).toBe(label.clientWidth));
     await expect(current).toHaveAccessibleName(label.textContent);
   },
 };

@@ -4,6 +4,7 @@ import { person16 } from '@odere-pro/ui-components-kit-icons';
 import AppNav from '../../components/AppNav/AppNav.astro';
 import Button from '../../components/Button/Button.astro';
 import Frame from '../../components/Frame/Frame.astro';
+import Kicker from '../../components/Kicker/Kicker.astro';
 import Menu from '../../components/Menu/Menu.astro';
 import Section from '../../components/Section/Section.astro';
 import { entries, links, pages } from './data.ts';
@@ -16,6 +17,7 @@ import { entries, links, pages } from './data.ts';
         ><Fragment slot="icon" set:html={person16}
       /></Menu>
     </AppNav>
+    <Kicker slot="top" text="Store orders" data-app-name hidden />
     {pages.map(({ id, title, text, back }, index) => <Section
       id={`page-${id}`}
       title={title}

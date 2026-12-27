@@ -4,6 +4,7 @@
   import AppNav from '../../components/AppNav/AppNav.svelte';
   import Button from '../../components/Button/Button.svelte';
   import Frame from '../../components/Frame/Frame.svelte';
+  import Kicker from '../../components/Kicker/Kicker.svelte';
   import Menu from '../../components/Menu/Menu.svelte';
   import Section from '../../components/Section/Section.svelte';
   import { whileShown } from '../../while-shown.ts';
@@ -19,6 +20,7 @@
           <Menu label="Account" items={entries}>{#snippet icon()}{@html person16}{/snippet}</Menu>
         {/snippet}
       </AppNav>
+      <Kicker text="Store orders" data-app-name hidden />
     {/snippet}
     {#each pages as { id, title, text, back }, index (id)}
       <Section id={`page-${id}`} {title} data-page={id} hidden={index > 0}>

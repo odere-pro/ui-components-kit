@@ -43,4 +43,5 @@ timestamp: 2026-12-23T12:30:00Z
 - A control in the slot `end` that the user also needs on a wide screen, with the AppNav in the slot `left`. It does not show there. Put the AppNav in the slot `top`.
 - More than 2 tools in the slot `end`. On a phone they take the space of the page name.
 - Many links in the slot `top` with no `moreLabel`. The bar then scrolls to the side.
+- A label of more than 50 letters in the slot `top`. When its page is open, the label ends with "…", and no part of the page shows the full text.
 - Icons in the slot `top` with many links. They take the space of the texts.
