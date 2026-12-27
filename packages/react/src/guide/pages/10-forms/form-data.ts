@@ -48,7 +48,7 @@ export const formStates = [
     title: 'A value is not correct',
     shows: 'The word “Invalid.”, a message under the field and an edge in the error colour.',
     why: 'The message says what to do. The help text stays, and so does the value of the user.',
-    app: 'Check all fields. Give each invalid Field its message with formMessages.setMessage, and move the focus to the first one.',
+    app: 'Check all fields. Give each invalid Field its text in the prop message, and move the focus to the first one.',
   },
   {
     id: 'sending',

@@ -27,7 +27,7 @@ describe('the code that a page shows', () => {
         const isThere =
           component === undefined
             ? /^(?:react|react-dom|@odere-pro\/ui-components-kit-(?:core|icons))$/.test(path) ||
-              existsSync(`${dirname(file)}/${path}`)
+              existsSync(`${dirname(file)}/${path}.tsx`)
             : existsSync(`${components}${folder}${component}.tsx`);
         expect(isThere, path).toBe(true);
       }
