@@ -3,6 +3,7 @@
   import ChangePreview from '@odere-pro/ui-components-kit-svelte/ChangePreview.svelte';
   import ChatBubble from '@odere-pro/ui-components-kit-svelte/ChatBubble.svelte';
   import Composer from '@odere-pro/ui-components-kit-svelte/Composer.svelte';
+  import ErrorNote from '@odere-pro/ui-components-kit-svelte/ErrorNote.svelte';
   import ProvenanceBadge from '@odere-pro/ui-components-kit-svelte/ProvenanceBadge.svelte';
 
   const messages = $state([
@@ -28,7 +29,10 @@
       messages.push({ from: 'agent', text: await askAgent(text, own.signal) });
     } catch {
       if (!own.signal.aborted)
-        messages.push({ from: 'agent', text: 'I could not answer. Send it again.' });
+        messages.push({
+          from: 'error',
+          text: 'The agent did not answer. Send your message again.',
+        });
     } finally {
       if (run === own) working = undefined;
     }
@@ -52,6 +56,8 @@
             <li class={from}>
               {#if from === 'user'}
                 <ChatBubble author="You"><p>{text}</p></ChatBubble>
+              {:else if from === 'error'}
+                <ErrorNote errorLabel="Error." message={text} />
               {:else}
                 <ProvenanceBadge label="Written by" agent="agent-2" />
                 <p>{text}</p>
@@ -109,5 +115,16 @@
 
   .user {
     justify-self: end;
+  }
+
+  .agent {
+    display: grid;
+    justify-items: start;
+    gap: var(--ui-space-3);
+  }
+
+  .agent > p {
+    margin: 0;
+    color: var(--ui-color-muted);
   }
 </style>

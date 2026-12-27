@@ -7,8 +7,9 @@ import {
   toastMessages,
 } from '@odere-pro/ui-components-kit-core';
 import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { answerAfter, heldAnswer } from '../../compositions/shared/fake-server.ts';
-import { keepPage, startExample, type Play } from '../../compositions/shared/story.ts';
+import { keepPage, startExample, toastSays, type Play } from '../../compositions/shared/story.ts';
 import NewDelivery from './NewDelivery.tsx';
 import { steps } from './data.ts';
 import { newDelivery } from './new-delivery.ts';
@@ -97,8 +98,12 @@ export const AgentIsDone = {
   name: 'The agent is done',
   play: async ({ canvasElement }: Play) => {
     const canvas = await start(canvasElement, { agent: atOnce });
+    const status = firstOf<HTMLElement>(canvasElement, '[data-result]');
+    await expect(canvas.getAllByRole('status')).toContain(status);
+    await expect(status).toBeEmptyDOMElement();
     await press(canvas, 'Let agent-2 fill in the form');
-    await waitFor(() => expect(canvas.getByText(/agent-2 filled 11 fields/)).toBeVisible());
+    await waitFor(() => expect(status).toHaveTextContent('agent-2 filled 11 fields'));
+    await expect(status).toBeVisible();
     await expect(canvas.getAllByText('Filled by agent-2')).toHaveLength(steps.length);
     await expect(planText(canvas)).toEqual([
       'Malmö',
@@ -168,11 +173,7 @@ export const Sent = {
     await expect(canvas.getByRole('button', { name: 'Planning' })).toHaveFocus();
     await expect(canvas.getByText('The app plans the delivery')).toBeVisible();
     send();
-    await waitFor(() =>
-      expect(
-        canvas.getByText('The van leaves Malmö for Lund on 2026-12-21 at 08:00'),
-      ).toBeVisible(),
-    );
+    await toastSays(canvasElement, 'The van leaves Malmö for Lund on 2026-12-21 at 08:00');
     await expect(canvas.getByRole('heading', { name: 'New delivery' })).toHaveFocus();
     await expect(canvas.getByLabelText('From (required)')).toHaveValue('');
   },

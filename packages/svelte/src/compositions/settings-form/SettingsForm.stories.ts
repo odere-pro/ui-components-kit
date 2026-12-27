@@ -1,7 +1,7 @@
 import { appNavList, toastMessages } from '@odere-pro/ui-components-kit-core';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 import { answerAfter, heldAnswer } from '../shared/fake-server.ts';
-import { keepPage, startExample, type Play } from '../shared/story.ts';
+import { keepPage, startExample, toastSays, type Play } from '../shared/story.ts';
 import SettingsForm from './SettingsForm.svelte';
 import { settingsForm } from './settings-form.ts';
 
@@ -105,7 +105,7 @@ export const ChangedWhileSending = {
     await userEvent.selectOptions(language, 'en');
     await userEvent.click(finance);
     send();
-    await waitFor(() => expect(canvas.getByText('The settings are saved')).toBeVisible());
+    await toastSays(canvasElement, 'The settings are saved');
     await expect([name, language].map((field) => (field as HTMLInputElement).value)).toEqual([
       'Kungsholmen',
       'en',
@@ -130,7 +130,7 @@ export const Sent = {
     await expect(canvas.queryByRole('note')).toBeNull();
     await expect(web).toBeValid();
     send();
-    await waitFor(() => expect(canvas.getByText('The settings are saved')).toBeVisible());
+    await toastSays(canvasElement, 'The settings are saved');
     await expect(canvas.getByRole('button', { name: 'Save the settings' })).not.toHaveAttribute(
       'aria-disabled',
     );

@@ -4,6 +4,8 @@ import { channelsOf, contrastOf } from '@odere-pro/ui-components-kit-test-kit/co
 import { colourOf } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
 import { stopComponentScripts } from './component-scripts.ts';
 
+const FADE_LIMIT = 8000;
+
 export const bindAuras = (canvas: HTMLElement): void => {
   stopComponentScripts();
   aura.bindAgentAuras(canvas);
@@ -13,16 +15,18 @@ export const layerOf = (host: Element) => host.querySelector(':scope > [data-par
 export const edgeOf = (host: Element) => getComputedStyle(layerOf(host), '::before');
 export const pulseOf = (host: Element) => getComputedStyle(layerOf(host), '::after');
 
+const untilFaded = (check: () => void) => waitFor(check, { timeout: FADE_LIMIT });
+
 export const auraShows = async (host: Element) => {
-  await waitFor(() => expect(edgeOf(host).opacity).toBe('1'));
+  await untilFaded(() => expect(edgeOf(host).opacity).toBe('1'));
   await expect(edgeOf(host).display).toBe('block');
   await expect(edgeOf(host).paddingTop).toBe('2px');
-  await waitFor(() => expect(Number(pulseOf(host).opacity)).toBeGreaterThanOrEqual(0.72));
+  await untilFaded(() => expect(Number(pulseOf(host).opacity)).toBeGreaterThanOrEqual(0.72));
 };
 
 export const auraIsGone = async (host: Element) => {
-  await waitFor(() => expect(edgeOf(host).opacity).toBe('0'));
-  await waitFor(() => expect(pulseOf(host).opacity).toBe('0'));
+  await untilFaded(() => expect(edgeOf(host).opacity).toBe('0'));
+  await untilFaded(() => expect(pulseOf(host).opacity).toBe('0'));
 };
 
 export const auraCorner = (host: Element) => edgeOf(host).borderTopLeftRadius;

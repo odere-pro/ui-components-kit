@@ -44,7 +44,7 @@
 
 <main>
   <h1>Tasks of the agents</h1>
-  <div hidden={inReview !== undefined}>
+  <div class="tasks" hidden={inReview !== undefined}>
     {#each tasks as { id, title, state, stateLabel, age, branch, file } (id)}
       <TaskCard
         {title}
@@ -102,3 +102,10 @@
     </ReviewPanel>
   {/each}
 </main>
+
+<style>
+  .tasks {
+    display: grid;
+    gap: var(--ui-space-5);
+  }
+</style>

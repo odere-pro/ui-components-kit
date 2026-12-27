@@ -45,7 +45,7 @@ A story test checks the values that its author thought of. An image test needs a
 
 - `vitest.config.ts` makes some Vitest projects from 1 test file: 4 for `stories`, 4 for `settings`, 2 for `walk` and 2 for `controls`. `ownPart` gives each project its share of the stories. Vitest shards whole files, and a project with a file counts as 1 of them. `LongestFirst` starts the longest project first and gives each project to the shard with the least work. `seconds` in `FILES` is a rough length, and it decides only the order and the shard.
 - `walk.test.ts` has 1 project for each direction. Do not cut a direction into parts: a story can change a story that comes much later.
-- An `open` with `axe: false` does not run axe. Use it only where the test does not read `problems`.
+- An `open` with `axe: false` does not run axe. `problems` then holds each other problem, but no axe violation.
 - A behaviour starts when its part mounts, so no script loads after the end of a story. The measure waits for 2 frames only.
 - Storybook waits 100 ms before the end of each story, and the processor does nothing in that time. Thus more pages than cores are faster here.
 

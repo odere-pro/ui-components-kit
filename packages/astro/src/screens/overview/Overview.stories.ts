@@ -6,7 +6,13 @@ import {
 } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { answerAfter, heldAnswer } from '../../compositions/shared/fake-server.ts';
-import { keepPage, startExample, type Play } from '../../compositions/shared/story.ts';
+import {
+  isUnderBadge,
+  keepPage,
+  startExample,
+  toastSays,
+  type Play,
+} from '../../compositions/shared/story.ts';
 import { hrefOf } from '../shared/app.ts';
 import Overview from './Overview.astro';
 import { overview } from './overview.ts';
@@ -38,6 +44,7 @@ export const Default = {
     await expect(canvas.getByText('64 the 4 weeks before')).not.toBeVisible();
     const table = canvas.getByRole('table', { name: 'Late orders' });
     await expect(within(table).getAllByRole('row')).toHaveLength(4);
+    await isUnderBadge(canvas.getByText(/^Box M is out of stock in Lund/));
   },
 };
 
@@ -57,9 +64,7 @@ export const AgentHelps = {
   play: async ({ canvasElement }: Play) => {
     const canvas = await start(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: 'Move 12 boxes' }));
-    await waitFor(() =>
-      expect(canvas.getByText('12 boxes are on the way from Malmö')).toBeVisible(),
-    );
+    await toastSays(canvasElement, '12 boxes are on the way from Malmö');
     await expect(canvas.getByRole('heading', { name: 'Late orders' })).toHaveFocus();
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }));
     await expect(canvas.getByRole('button', { name: 'Move 12 boxes' })).toHaveFocus();

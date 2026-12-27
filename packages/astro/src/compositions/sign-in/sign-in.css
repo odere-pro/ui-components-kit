@@ -16,6 +16,6 @@
   gap: var(--ui-space-4);
 }
 
-.sign-in-form > [role='alert']:not(:has(> :not([hidden]))) {
+.sign-in-form > [role='alert']:has(> [hidden]) {
   position: absolute;
 }

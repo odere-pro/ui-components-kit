@@ -97,11 +97,14 @@
               </tbody>
             {/snippet}
           </Table>
-          <Card
-            title="The 3 late orders wait for the same box"
-            text="Box M is out of stock in Lund, Uppsala and Umeå. Malmö has 40. The agent can move 12 of them today."
-          >
-            <ProvenanceBadge label="Written by" agent="agent-2" />
+          <Card title="The 3 late orders wait for the same box">
+            <div class="store-app-agent-text">
+              <ProvenanceBadge label="Written by" agent="agent-2" />
+              <p>
+                Box M is out of stock in Lund, Uppsala and Umeå. Malmö has 40. The agent can move 12
+                of them today.
+              </p>
+            </div>
             {#snippet actions()}
               <Button label="Move 12 boxes" value="move" seal>{@html bot16}</Button><Button
                 label="Not now"

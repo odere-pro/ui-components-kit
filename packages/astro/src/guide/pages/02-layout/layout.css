@@ -25,7 +25,7 @@
 
 .layout-split + .layout-split,
 .layout-answers + .layout-title,
-.layout-steps + .kit-rule {
+.layout-steps ~ .kit-rule {
   margin-block-start: var(--ui-space-6);
 }
 

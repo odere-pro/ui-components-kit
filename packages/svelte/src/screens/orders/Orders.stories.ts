@@ -6,10 +6,10 @@ import {
   popoverPanel,
   toastMessages,
 } from '@odere-pro/ui-components-kit-core';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
-import { keepPage, startExample, type Play } from '../../compositions/shared/story.ts';
+import { keepPage, startExample, toastSays, type Play } from '../../compositions/shared/story.ts';
 import { orderHref } from '../shared/app.ts';
 import Orders from './Orders.svelte';
 import { bindOrders } from './orders.ts';
@@ -53,11 +53,6 @@ const filterLate = async (canvas: HTMLElement) => {
   const panel = within(canvas).getByRole('dialog', { name: 'Filter' });
   await settled(panel);
   await userEvent.click(within(panel).getByLabelText('Late'));
-};
-
-const says = async (canvas: HTMLElement, message: string) => {
-  await waitFor(() => expect(within(canvas).getByText(message)).toBeVisible());
-  await settled(firstOf(canvas, '.ui-toast'));
 };
 
 const undo = (canvas: HTMLElement) =>
@@ -115,7 +110,7 @@ export const MarkedAsSent = {
     await expect(rowOf(canvasElement, '2181').getByText('Sent')).toBeVisible();
     await expect(send).not.toBeVisible();
     await expect(triggerOf(canvasElement, '2184')).toHaveFocus();
-    await says(canvasElement, '2 orders are marked as sent');
+    await toastSays(canvasElement, '2 orders are marked as sent');
     await undo(canvasElement);
     await expect(rowOf(canvasElement, '2184').getByText('New')).toBeVisible();
     await expect(countOf(canvasElement)).toHaveTextContent('18 orders. 2 chosen');
@@ -146,7 +141,7 @@ export const Cancelled = {
     await pick(canvasElement, '2182', 'Cancel the order');
     const dialog = canvas.getByRole('dialog', { name: 'Cancel order 2182?' });
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel the order' }));
-    await says(canvasElement, 'Order 2182 is cancelled');
+    await toastSays(canvasElement, 'Order 2182 is cancelled');
     await expect(triggerOf(canvasElement, '2182')).toHaveFocus();
     await expect(rowOf(canvasElement, '2182').getByText('Cancelled')).toBeVisible();
     await undo(canvasElement);
@@ -154,7 +149,7 @@ export const Cancelled = {
     await expect(triggerOf(canvasElement, '2182')).toHaveFocus();
     await pick(canvasElement, '2184', 'Start packing');
     await expect(rowOf(canvasElement, '2184').getByText('Packing')).toBeVisible();
-    await says(canvasElement, 'Order 2184 is in packing');
+    await toastSays(canvasElement, 'Order 2184 is in packing');
   },
 };
 
