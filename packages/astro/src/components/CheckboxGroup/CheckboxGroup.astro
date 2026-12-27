@@ -10,6 +10,7 @@ import {
   type CheckboxGroupProps,
 } from '@odere-pro/ui-components-kit-core';
 import type { HTMLAttributes } from 'astro/types';
+import FilledLine from '../../form/FilledLine.astro';
 import FormMessage from '../../form/FormMessage.astro';
 import Checkbox from '../Checkbox/Checkbox.astro';
 
@@ -18,9 +19,19 @@ type Props = CheckboxGroupProps & Omit<HTMLAttributes<'fieldset'>, keyof Checkbo
 const problems = checkboxGroupProblems(Astro.props);
 if (problems.length > 0) throw new Error(`CheckboxGroup: ${problems.join('; ')}`);
 
-const { label, name, options, values, help, message, invalidLabel, disabled, ...attributes } =
-  givenProps(checkboxGroup.props, Astro.props);
-const parts = formControlParts('checkbox-group', { help, message, invalidLabel });
+const {
+  label,
+  name,
+  options,
+  values,
+  help,
+  message,
+  invalidLabel,
+  filledLabel,
+  disabled,
+  ...attributes
+} = givenProps(checkboxGroup.props, Astro.props);
+const parts = formControlParts('checkbox-group', { help, message, invalidLabel, filledLabel });
 const shown = parts.message ?? parts.emptyMessage;
 const root = rootAttributes(
   {
@@ -45,5 +56,6 @@ const root = rootAttributes(
     />
   ))}
   {shown !== undefined && <FormMessage {...shown} />}
+  {parts.filled !== undefined && <FilledLine {...parts.filled} />}
   {parts.help !== undefined && <p data-part="help" id={parts.help.id}>{parts.help.text}</p>}
 </fieldset>

@@ -125,6 +125,7 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [Tooltip](Tooltip.md)                 | component | 4     |
 | [Card](Card.md)                       | component | 4     |
 | [ErrorNote](ErrorNote.md)             | component | 4     |
+| [ErrorSummary](ErrorSummary.md)       | component | 4     |
 | [AgentLine](AgentLine.md)             | component | 4     |
 | [AgentAura](AgentAura.md)             | component | 4     |
 | [ChatBubble](ChatBubble.md)           | component | 4     |

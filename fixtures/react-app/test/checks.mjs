@@ -70,6 +70,14 @@ export const checks = {
     await sendsOne('apply')(root);
     assert.equal(await root.locator('[data-ui-word]').innerText(), 'Applied');
   },
+  async Checkbox(root) {
+    const box = root.locator('input');
+    const isSome = () => box.evaluate((element) => element.indeterminate);
+    assert.equal(await isSome(), true);
+    await box.click();
+    assert.equal(await isSome(), false);
+    assert.equal(await box.isChecked(), true);
+  },
   async Composer(root, page) {
     const field = root.locator('textarea');
     const sent = await heard(root, 'send', async () => {
@@ -97,6 +105,21 @@ export const checks = {
   },
   EmptyState: sendsOne('start'),
   ErrorNote: sendsOne('retry'),
+  async ErrorSummary(root, page, copy) {
+    const name = `store-${copy}`;
+    await root.evaluate((element, given) => {
+      element.after(Object.assign(document.createElement('input'), { name: given }));
+    }, name);
+    await root.locator('a').click();
+    const isReached = () =>
+      page.evaluate((given) => {
+        const { activeElement } = document;
+        const found = activeElement.getAttribute('name') === given;
+        if (found) activeElement.remove();
+        return found;
+      }, name);
+    assert.equal(await isReached(), true);
+  },
   async FilterBar(root, page, copy) {
     const rows = page.locator(`#orders-${copy} tbody tr:visible`);
     assert.equal(await rows.count(), 3);

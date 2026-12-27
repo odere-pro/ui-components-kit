@@ -46,6 +46,17 @@ export const tickControl = (hearsPage = false): Control<boolean> => ({
   },
 });
 
+export const someControl = (given: () => boolean | null | undefined): Control<boolean> => ({
+  read: (root) => {
+    if (controlIn<HTMLInputElement>(root)?.indeterminate) return true;
+    return given() === true ? false : (given() ?? undefined);
+  },
+  show: (root, next) => {
+    const control = controlIn<HTMLInputElement>(root);
+    if (control) control.indeterminate = next === true;
+  },
+});
+
 export const choiceControl: Control<string> = {
   read: (root) => boxesIn(root).find(({ checked }) => checked)?.value,
   show: (root, next) => {

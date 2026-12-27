@@ -1288,3 +1288,22 @@ The owner gave 4 requests for the side columns of a long document page with a Pa
 - The verdict names the PartNav only. The Toc and other lists of Links keep the line, because it is their only visible mark.
 - S-6 of [layout.md](../design/layout.md) has the widths and the controls. The start widths, 248 px and 198 px, come from the page of the request.
 - `dotted` is a look of the ProgressBar since 2026-12-22 (K-12). The default stays `plain`.
+
+### Owner verdict on 3 parts of a form (2026-12-27)
+
+The owner saw a page with 2 or 3 looks for each open part, each with its states and long texts. One look of each part had the mark "Recommended".
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Summary of the errors, A: a list with the full texts | want | "Implement all" |
+| Summary of the errors, B: 1 sentence that only names the fields | not picked | — |
+| Some chosen, A: a dash in a box full of ink | want | "Implement all" |
+| Some chosen, B: a small square in an empty box | not picked | — |
+| Field that an agent filled, A: a line under the field | want | "Implement all" |
+| Field that an agent filled, B: a mark in the field and a grey value | not picked | — |
+| Field that an agent filled, C: the old value and a button to undo | not picked | — |
+
+- "Implement all" means each part with its recommended option.
+- K-5 of [components.md](../design/components.md) has the rule of the summary. K-4 has the rules of the check box and of the filled field.
+- K-4 said before that a check box has no state for "some of the group". The verdict changes that point.
+- M-2 of [icons.md](../design/icons.md): the dash is the icon `subtract`, so the library has 75 icons.

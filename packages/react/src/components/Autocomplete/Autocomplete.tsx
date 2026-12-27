@@ -16,6 +16,7 @@ import { checked } from '../../checked.ts';
 import { textControl } from '../../form/controls.ts';
 import FormControl from '../../form/FormControl.tsx';
 import FormMessage from '../../form/FormMessage.tsx';
+import { useFilled } from '../../form/use-filled.ts';
 import { useFormValue, type OnChange } from '../../form/use-form-value.ts';
 import { useRoot, useShown } from '../../use-root.ts';
 
@@ -49,15 +50,17 @@ export default function Autocomplete({
   defaultValue,
   onChange,
   autocomplete: asked,
+  filledLabel,
   ref: page,
   ...props
 }: AutocompleteProps) {
   const uid = useId();
+  const [filled, filler] = useFilled(filledLabel);
   const { root, ref } = useRoot(page);
   const autocomplete = typeof asked === 'string' && asked.trim() ? asked : undefined;
   checked(
     'Autocomplete',
-    { ...props, autocomplete: asked, value: value ?? defaultValue },
+    { ...props, filledLabel, autocomplete: asked, value: value ?? defaultValue },
     autocompleteProblems,
   );
   const {
@@ -87,7 +90,11 @@ export default function Autocomplete({
   );
   useShown(root, bind, JSON.stringify([countLabel, unknownText]));
   const start = useFormValue(root, { value, defaultValue, onChange }, textControl);
-  const parts = formControlParts('autocomplete', { help, message, invalidLabel }, uid);
+  const parts = formControlParts(
+    'autocomplete',
+    { help, message, invalidLabel, filledLabel: filled },
+    uid,
+  );
   const sourceId = partId('autocomplete', 'source', uid);
   useLayoutEffect(() => {
     if (root.current) keepUnknown(root.current, options);
@@ -107,6 +114,7 @@ export default function Autocomplete({
       ref={ref}
       label={label}
       parts={parts}
+      filler={filler}
       messages={
         <>
           <div className="ui-visually-hidden" role="status" />

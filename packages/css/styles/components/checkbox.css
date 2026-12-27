@@ -1,6 +1,7 @@
 @layer reset, tokens, base, components;
 
 @import url('../shared/choice.css');
+@import url('./visually-hidden.css');
 
 @layer components {
   .ui-checkbox > input {
@@ -8,9 +9,14 @@
     corner-shape: squircle;
   }
 
-  .ui-checkbox > input:checked {
+  .ui-checkbox > input:checked,
+  .ui-checkbox > input:indeterminate {
     background: var(--ui-color-text);
     print-color-adjust: exact;
+  }
+
+  .ui-checkbox > input:indeterminate {
+    border-color: var(--ui-color-text);
   }
 
   .ui-checkbox > svg {
@@ -19,12 +25,20 @@
     pointer-events: none;
   }
 
-  .ui-checkbox > input:checked + svg {
+  .ui-checkbox > input:indeterminate + svg + svg,
+  .ui-checkbox > input:checked:not(:indeterminate) + svg {
     visibility: visible;
   }
 
+  .ui-checkbox[data-label-hidden] {
+    position: relative;
+    column-gap: 0;
+    padding-inline: var(--ui-space-2);
+  }
+
   @media (forced-colors: active) {
-    .ui-checkbox > input:checked + svg {
+    .ui-checkbox > input:indeterminate + svg + svg,
+    .ui-checkbox > input:checked:not(:indeterminate) + svg {
       visibility: hidden;
     }
   }

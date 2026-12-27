@@ -13,6 +13,7 @@
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
   import { textControl } from '../../form/controls.ts';
+  import { filledBy } from '../../form/filled-by.ts';
   import { twoWay } from '../../two-way.svelte.ts';
   import FormControl from '../../form/FormControl.svelte';
   import FormMessage from '../../form/FormMessage.svelte';
@@ -23,7 +24,16 @@
 
   const isOnServer = typeof document === 'undefined';
   const uid = $props.id();
-  let { value: held = $bindable(), value: given, ...rest }: Props = $props();
+  let {
+    value: held = $bindable(),
+    value: given,
+    filledLabel = $bindable(),
+    ...rest
+  }: Props = $props();
+  const filler = filledBy(
+    () => filledLabel,
+    (next) => (filledLabel = next),
+  );
   const bound = twoWay(
     { given: () => given, held: () => held, write: (next) => (held = next) },
     {
@@ -35,7 +45,14 @@
     },
   );
   const others = $derived(
-    checked('Autocomplete', { ...rest, value: given } as Props, autocompleteProblems) && rest,
+    checked(
+      'Autocomplete',
+      { ...rest, value: given, filledLabel } as Props,
+      autocompleteProblems,
+    ) && {
+      ...rest,
+      filledLabel,
+    },
   );
   const {
     label,
@@ -48,12 +65,15 @@
     help,
     message,
     invalidLabel,
+    filledLabel: filled,
     autocomplete,
     required,
     disabled,
     ...attributes
   } = $derived(givenProps(autocompleteContract.props, others));
-  const parts = $derived(formControlParts('autocomplete', { help, message, invalidLabel }, uid));
+  const parts = $derived(
+    formControlParts('autocomplete', { help, message, invalidLabel, filledLabel: filled }, uid),
+  );
   const sourceId = partId('autocomplete', 'source', uid);
   const listId = partId('autocomplete', 'list', uid);
   const unknownText = $derived(optionsOnly === true ? (unknownMessage ?? emptyLabel) : undefined);
@@ -87,6 +107,7 @@
   {label}
   {parts}
   follow={bound.follow}
+  {filler}
   {settle}
   behaviour={whileShown(bind, [countLabel, unknownText, autocomplete])}
 >

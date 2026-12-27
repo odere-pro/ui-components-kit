@@ -2,6 +2,7 @@ import { field } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import Field from '../Field.astro';
 import { tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { filledLook } from '@odere-pro/ui-components-kit-test-kit/filled-line.ts';
 import { gapBetween, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import {
   controlOf,
@@ -76,6 +77,22 @@ export const Disabled = {
   play: async (play: Play) => {
     await look(play);
     await disabledLook(play);
+  },
+};
+
+export const Filled = {
+  args: fixtures.filled,
+  play: async (play: Play) => {
+    await look(play);
+    await filledLook(play.canvasElement);
+  },
+};
+
+export const FilledInvalid = {
+  args: fixtures.filledInvalid,
+  play: async (play: Play) => {
+    await invalidLook(play);
+    await filledLook(play.canvasElement);
   },
 };
 

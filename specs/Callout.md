@@ -15,6 +15,7 @@ Bottom line: a Callout sets a short text apart from the text around it, with a l
 - The word tells what the text is. The icon repeats the word, so no meaning comes from the icon or from a colour alone (K-13).
 - The Callout is a `div` with `role="note"`. Its name is the text of `label`, by `aria-labelledby`.
 - The Callout is not a live region. A message that appears after an action needs a status text, not a Callout.
+- The errors of a form have their own component with this look: the [ErrorSummary](ErrorSummary.md).
 - The Callout is not a control. It takes no keyboard focus and has no keyboard use.
 - The content comes from the default slot. It can hold paragraphs, lists, code and other components. With no content, the Callout shows its word only.
 - The Callout holds no fixed text, no script and no `style` attribute.

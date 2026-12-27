@@ -25,6 +25,12 @@ Bottom line: a Field is one form field: a visible label, a native `input`, and a
 - Keyboard: Tab moves to the control. The keys inside it are those of the native element.
 - Screen reader: it reads the label, the value, the word for an invalid entry and the text under the control.
 - The Field holds no fixed text. Each text comes from a prop.
+- `filledLabel` shows who filled the value, for example an agent. The line is a part of the description of the control, after the message and before the help text. The user reads the value, who wrote it and the help text in one place. The [TextArea](TextArea.md), the [Slider](Slider.md), the [Select](Select.md), the [MultiSelect](MultiSelect.md), the [Autocomplete](Autocomplete.md), the [OptionGroup](OptionGroup.md) and the [CheckboxGroup](CheckboxGroup.md) have the same line.
+- The line goes away at the first `input` or `change` event of the control, because the value is now the value of the user. After a reset of the form, the first value comes back, and so does its line. If the page stops the reset, the line stays away. A change before the script of the page runs does not take the line away.
+- In Svelte, `bind:filledLabel` gives the page an empty value when the line goes away. In React, the page takes `filledLabel` away in `onChange`, and gives it again after a reset. If a page of Svelte or React keeps the same text, a second fill shows no line.
+- In Astro, a script shows the line with `filledLine.setFilled(control, text)` of the core package, and takes it away with no text. It needs the prop `filledLabel`, which can be empty. Set the value first: an `input` event after the call takes the line away.
+- The line is not a live region. The part that starts the agent says that the work is done, for example with an [AgentState](AgentState.md) or a [Toast](Toast.md). A line for each field would interrupt the user.
+- The [FileField](FileField.md) has no such line, because a script cannot choose a file. A [Checkbox](Checkbox.md) alone has no text under it, so it has none either.
 
 ## Anatomy
 
@@ -35,6 +41,7 @@ Bottom line: a Field is one form field: a visible label, a native `input`, and a
 | box | `div` | `box` | Holds the control |
 | control | `input` | `control` | The native element with the value |
 | message | `p` | `message` | The error icon, the word and the message of an invalid Field. Only with `message`, or empty and `hidden` with only `invalidLabel` |
+| filled | `p` | `filled` | The sparkle icon and the text of `filledLabel`. Only with `filledLabel`. With an empty `filledLabel`, it is empty and `hidden` |
 | help | `p` | `help` | The help text. Only with `help` |
 
 - In the message, the `span` with the `data-part` `word` holds `invalidLabel`.
@@ -55,6 +62,7 @@ Bottom line: a Field is one form field: a visible label, a native `input`, and a
 | `max` | `string` | No value | The largest value, as `min` |
 | `step` | `string` | No value | The native `step`: a number above 0 or `any`. For a time, in seconds |
 | `help` | `string` | No value | The help text under the control, for example the form of the value |
+| `filledLabel` | `string` | No value | Who filled the value, such as "Filled by agent-2" (K-4). An empty text gives a script the place for the line |
 | `message` | `string` | No value | What is wrong with the value and what to do. It turns on the state invalid |
 | `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". A `message` needs it. With no `message`, it gives a script the place for one |
 | `autocomplete` | `string` | No value | The native `autocomplete`. Data about the user needs it (WCAG 1.3.5) |
@@ -76,6 +84,7 @@ Bottom line: a Field is one form field: a visible label, a native `input`, and a
 | hover | The pointer is over the control | No change. No rule gives one (Q-5) |
 | focus-visible | The control has the keyboard focus | The 2 px ring in `color.focus`, 2 px outside the edge (L-4, K-2) |
 | invalid | `message` has a text | The error edge, the error icon and the word in front of the message (K-4, K-5) |
+| filled | `filledLabel` has a text, and the user did not change the value | A quiet line with the sparkle icon under the control (K-4) |
 | disabled | `disabled` is `true` | 40% opacity on the label and the control, no pointer, as a disabled button (K-2, Q-5). The help text keeps its colour, because the user can still read it |
 | print | The page prints | The edge is ink (C-8) |
 
@@ -88,7 +97,7 @@ The component style reads only `--ui-*` variables.
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, C-6 | The label, the value, the word and the message |
-| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text |
+| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text, the line of the agent |
 | `color.subtle` | `--ui-color-subtle` | The control edge | K-4, L-4 | The edge |
 | `color.agent.error` | `--ui-color-agent-error` | The error colour | K-4, C-4 | The edge and the icon of an invalid Field |
 | `color.focus` | `--ui-color-focus` | The focus ring | L-4 | The ring |
@@ -135,6 +144,8 @@ The component style reads only `--ui-*` variables.
 | `datetimeLocal` | `{ label: "End of the run", name: "end", type: "datetime-local", value: "2026-12-24T17:00" }` | The type `datetime-local` |
 | `required` | `{ label: "Branch (required)", name: "branch", required: true }` | The label says that the user must fill it |
 | `disabled` | `{ label: "Agent name", name: "agent", value: "agent-2", disabled: true }` | A Field that the user cannot use now |
+| `filled` | `{ label: "Boxes (required)", name: "boxes", type: "number", value: "7", required: true, filledLabel: "Filled by agent-2", help: "16 boxes fit in the van." }` | The line of the agent above the help text |
+| `filledInvalid` | `{ label: "Day (required)", name: "day", type: "date", value: "2026-12-13", required: true, invalidLabel: "Invalid.", message: "This day is in the past.", filledLabel: "Filled by agent-2", help: "The van leaves on this day." }` | The message, the line of the agent and the help text, in this order |
 | `long` | `{ label: "The name of the branch for the weekly report of each store", name: "branch", value: "a-branch-with-a-long-name-for-the-weekly-report-of-each-store", invalidLabel: "Invalid.", message: "The name has 61 characters. Use 50 characters or less, and no spaces." }` | A long label, value and message |
 
 ## Questions to the owner

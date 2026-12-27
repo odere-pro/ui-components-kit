@@ -73,6 +73,7 @@ export const ICON_SOURCES = [
   ['organization'],
   ['checkbox_checked'],
   ['history'],
+  ['subtract'],
 ];
 
 export const SIXTEEN_PX_DRAWINGS = {

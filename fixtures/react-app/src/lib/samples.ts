@@ -7,8 +7,12 @@ const contracts: readonly Contract[] = [...components, ...layouts, ...agentParts
 export const names = contracts.map(({ name }) => name).sort();
 
 const own: Record<string, (copy: number) => Values> = {
+  Checkbox: () => ({ indeterminate: true }),
   DataTable: (copy) => ({ id: `orders-${copy}` }),
   Dialog: (copy) => ({ id: `dialog-${copy}` }),
+  ErrorSummary: (copy) => ({
+    errors: [{ name: `store-${copy}`, text: 'Name: Give the store a name.' }],
+  }),
   FilterBar: (copy) => ({ table: `orders-${copy}` }),
   Frame: () => ({ rightLabel: 'On this page', sideControls: true }),
   Part: (copy) => ({ id: `part-${copy}`, number: String(copy) }),

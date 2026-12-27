@@ -22,6 +22,7 @@ Bottom line: a Select is one form field with 1 choice. It is a native `select` w
 - Keyboard: Tab moves to the control. The keys inside it are those of the native element.
 - Screen reader: it reads the label, the option, the word for an invalid entry and the text under the control.
 - The Select holds no fixed text. Each text comes from a prop.
+- `filledLabel` shows who filled the value, between the message and the help text. The line goes away when the user changes the value. The [Field](Field.md) tells how it works in each library.
 
 ## Anatomy
 
@@ -33,6 +34,7 @@ Bottom line: a Select is one form field with 1 choice. It is a native `select` w
 | control | `select` | `control` | The native element with the value |
 | chevron | An icon with `aria-hidden="true"` | `chevron` | Shows that the control opens: `chevron_down` at 16 px (M-2) |
 | message | `p` | `message` | The error icon, the word and the message of the invalid state. Only with `message`, or empty and `hidden` with only `invalidLabel` |
+| filled | `p` | `filled` | The sparkle icon and the text of `filledLabel`. Only with `filledLabel`. With an empty `filledLabel`, it is empty and `hidden` |
 | help | `p` | `help` | The help text. Only with `help` |
 
 - In the message, the `span` with the `data-part` `word` holds `invalidLabel`.
@@ -52,6 +54,7 @@ Bottom line: a Select is one form field with 1 choice. It is a native `select` w
 | `options[].label` | `string`, required | None | The visible text of the option |
 | `value` | `string` | No value | The value of the first choice. With no value, the browser chooses the first option |
 | `help` | `string` | No value | The help text under the control |
+| `filledLabel` | `string` | No value | Who filled the value, such as "Filled by agent-2" (K-4). An empty text gives a script the place for the line |
 | `message` | `string` | No value | What is wrong with the value and what to do. It turns on the state invalid |
 | `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". With no `message`, it gives a script the place for one |
 | `autocomplete` | `string` | No value | The native `autocomplete`. Data about the user needs it (WCAG 1.3.5) |
@@ -72,6 +75,7 @@ Bottom line: a Select is one form field with 1 choice. It is a native `select` w
 | focus-visible | The control has the keyboard focus | The 2 px ring in `color.focus`, 2 px outside the edge (L-4, K-2) |
 | open | The user opened the list | The list of the browser (Q-1) |
 | invalid | `message` has a text | The error edge, the error icon and the word in front of the message (K-4, K-5) |
+| filled | `filledLabel` has a text, and the user did not change the value | A quiet line with the sparkle icon under the control (K-4) |
 | disabled | `disabled` is `true` | 40% opacity on the label and the control, as the [Field](Field.md) (K-2, K-4). The help text keeps its colour |
 | print | The page prints | The edge is ink (C-8). The chevron stays |
 
@@ -82,7 +86,7 @@ The component style reads only `--ui-*` variables.
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, C-6 | The label, the value, the word and the message |
-| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text and the chevron |
+| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text, the line of the agent and the chevron |
 | `color.subtle` | `--ui-color-subtle` | The control edge | K-4, L-4 | The edge |
 | `color.agent.error` | `--ui-color-agent-error` | The error colour | K-4, C-4 | The edge and the icon of the invalid state |
 | `color.focus`, `focus.width`, `focus.offset` | `--ui-color-focus`, `--ui-focus-width`, `--ui-focus-offset` | 2 px wide, 2 px out | L-4 | The ring |
@@ -119,6 +123,7 @@ The component style reads only `--ui-*` variables.
 | `invalid` | `{ label: "Store (required)", name: "store", required: true, options: [{ value: "", label: "Choose a store" }, { value: "north", label: "North" }, { value: "south", label: "South" }], invalidLabel: "Invalid.", message: "Choose the store of the report.", help: "The report counts the orders of this store." }` | The error edge, the icon and the word, with the help text under the message |
 | `required` | `{ label: "Store (required)", name: "store", required: true, options: [{ value: "", label: "Choose a store" }, { value: "north", label: "North" }, { value: "south", label: "South" }] }` | The browser refuses the empty first option |
 | `disabled` | `{ label: "Model", name: "model", options: [{ value: "default", label: "Default" }, { value: "small", label: "Small" }, { value: "large", label: "Large" }], disabled: true }` | A Select that the user cannot use now |
+| `filled` | `{ label: "From (required)", name: "from", value: "malmo", options: [{ value: "malmo", label: "Malmö" }, { value: "lund", label: "Lund" }, { value: "uppsala", label: "Uppsala" }], required: true, filledLabel: "Filled by agent-2" }` | The line of the agent with no help text |
 | `long` | `{ label: "The store that gets the weekly report of the open orders", name: "store", value: "all", options: [{ value: "all", label: "Each store of the north, the south and the east of the country" }, { value: "north", label: "North" }] }` | A long label, and a long option that is cut in the closed control |
 
 ## Questions to the owner

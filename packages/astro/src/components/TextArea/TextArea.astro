@@ -24,12 +24,13 @@ const {
   help,
   message,
   invalidLabel,
+  filledLabel,
   autocomplete,
   required,
   disabled,
   ...attributes
 } = givenProps(textArea.props, Astro.props);
-const parts = formControlParts('text-area', { help, message, invalidLabel });
+const parts = formControlParts('text-area', { help, message, invalidLabel, filledLabel });
 const root = rootAttributes({ class: 'ui-text-area', 'data-part': 'root' }, attributes);
 const text = value.startsWith('\n') ? `\n${value}` : value;
 ---

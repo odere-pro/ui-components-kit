@@ -15,6 +15,7 @@
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
   import { rangeControl } from '../../form/controls.ts';
+  import { filledBy } from '../../form/filled-by.ts';
   import { twoWay } from '../../two-way.svelte.ts';
   import FormControl from '../../form/FormControl.svelte';
   import { whileShown } from '../../while-shown.ts';
@@ -22,7 +23,16 @@
   type Props = SliderProps & Omit<HTMLAttributes<HTMLDivElement>, keyof SliderProps>;
 
   const uid = $props.id();
-  let { value: held = $bindable(), value: given, ...rest }: Props = $props();
+  let {
+    value: held = $bindable(),
+    value: given,
+    filledLabel = $bindable(),
+    ...rest
+  }: Props = $props();
+  const filler = filledBy(
+    () => filledLabel,
+    (next) => (filledLabel = next),
+  );
   let last = untrack(() => given);
   const kept = $derived.by(() => (last = given ?? last));
   const bound = twoWay(
@@ -30,7 +40,10 @@
     rangeControl(() => valueLabel),
   );
   const others = $derived(
-    checked('Slider', { ...rest, value: kept } as Props, sliderProblems) && rest,
+    checked('Slider', { ...rest, value: kept, filledLabel } as Props, sliderProblems) && {
+      ...rest,
+      filledLabel,
+    },
   );
   const {
     label,
@@ -40,10 +53,11 @@
     step = sliderLimits.step,
     valueLabel,
     help,
+    filledLabel: filled,
     disabled,
     ...attributes
   } = $derived(givenProps(slider.props, others));
-  const parts = $derived(formControlParts('slider', { help }, uid));
+  const parts = $derived(formControlParts('slider', { help, filledLabel: filled }, uid));
   const start = $derived(bound.start ?? 0);
   const text = $derived(sliderText(start, valueLabel));
   const root = $derived(
@@ -70,6 +84,7 @@
   {label}
   {parts}
   follow={bound.follow}
+  {filler}
   behaviour={whileShown(bind, [start, min, max, step, valueLabel])}
 >
   {#snippet value()}<output data-part="value" for={parts.controlId} aria-live="off">

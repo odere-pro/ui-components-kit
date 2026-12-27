@@ -12,25 +12,53 @@
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
   import { listControl } from '../../form/controls.ts';
+  import { filledBy } from '../../form/filled-by.ts';
   import { twoWay } from '../../two-way.svelte.ts';
+  import FilledLine from '../../form/FilledLine.svelte';
   import FormMessage from '../../form/FormMessage.svelte';
   import Checkbox from '../Checkbox/Checkbox.svelte';
 
   type Props = CheckboxGroupProps & Omit<HTMLFieldsetAttributes, keyof CheckboxGroupProps>;
 
   const uid = $props.id();
-  let { values: held = $bindable(), values: given, ...rest }: Props = $props();
+  let {
+    values: held = $bindable(),
+    values: given,
+    filledLabel = $bindable(),
+    ...rest
+  }: Props = $props();
+  const filler = filledBy(
+    () => filledLabel,
+    (next) => (filledLabel = next),
+  );
   const bound = twoWay(
     { given: () => given, held: () => held, write: (next) => (held = next) },
     listControl(),
   );
   const others = $derived(
-    checked('CheckboxGroup', { ...rest, values: given } as Props, checkboxGroupProblems) && rest,
+    checked(
+      'CheckboxGroup',
+      { ...rest, values: given, filledLabel } as Props,
+      checkboxGroupProblems,
+    ) && {
+      ...rest,
+      filledLabel,
+    },
   );
-  const { label, name, options, help, message, invalidLabel, disabled, ...attributes } = $derived(
-    givenProps(checkboxGroup.props, others),
+  const {
+    label,
+    name,
+    options,
+    help,
+    message,
+    invalidLabel,
+    filledLabel: filled,
+    disabled,
+    ...attributes
+  } = $derived(givenProps(checkboxGroup.props, others));
+  const parts = $derived(
+    formControlParts('checkbox-group', { help, message, invalidLabel, filledLabel: filled }, uid),
   );
-  const parts = $derived(formControlParts('checkbox-group', { help, message, invalidLabel }, uid));
   const shown = $derived(parts.message ?? parts.emptyMessage);
   const root = $derived(
     rootAttributes(
@@ -57,5 +85,6 @@
     />
   {/each}
   {#if shown !== undefined}<FormMessage {...shown} />{/if}
+  {#if parts.filled !== undefined}<FilledLine {...parts.filled} {filler} />{/if}
   {#if parts.help !== undefined}<p data-part="help" id={parts.help.id}>{parts.help.text}</p>{/if}
 </fieldset>

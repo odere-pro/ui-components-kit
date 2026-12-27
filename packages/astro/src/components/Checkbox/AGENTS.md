@@ -21,13 +21,16 @@ All files of the Checkbox are in this folder: the code, the example, the stories
 | File | Role |
 |---|---|
 | `Checkbox.astro` | The component. An app gets this file |
-| `Checkbox.stories.ts` | The states in Storybook, each with its check |
 | `Checkbox.test.ts` | The tests of the HTML that it renders |
 | `example/Checkbox.astro` | The example: the code to copy for a first use |
 | `example/CheckboxExample.stories.ts` | Shows the example in Storybook |
+| `stories/Checkbox.stories.ts` | The states in Storybook, each with its check |
+| `stories/ChooseAll.astro` | Used by the stories only |
+| `stories/ChooseAll.stories.ts` | More cases in Storybook, each with its check |
 
 The component needs:
 
+- Shared files: [page-binds.ts](../../page-binds.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

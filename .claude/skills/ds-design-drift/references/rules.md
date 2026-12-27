@@ -51,7 +51,7 @@ Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break 
 | A-5 | The look of each part | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | A-6 | The swatch of a colour value | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | M-1 | Icons | [icons.md](../../../../docs/design/icons.md) | manual |
-| M-2 | The 74 icon names | [icons.md](../../../../docs/design/icons.md) | manual |
+| M-2 | The 75 icon names | [icons.md](../../../../docs/design/icons.md) | manual |
 | M-3 | Motion | [component-rules.md](../../../../docs/design/component-rules.md) | auto: motion times and curves |
 | M-4 | Scrollbar | [component-rules.md](../../../../docs/design/component-rules.md) | manual |
 | M-5 | Reduced motion | [component-rules.md](../../../../docs/design/component-rules.md) | auto: a reduced-motion rule next to each motion |
@@ -586,7 +586,10 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - A field has the same height for a finger as for a mouse.
 - A check box is 16 px. L-5 of [component-rules.md](../../../../docs/design/component-rules.md) gives its corners. Its row is as high as a field, with 8 px from the box to the label. The full row is the target.
 - A checked box is ink, not the seal. The check has the page colour.
-- A check box has no invalid state and no state for "some of the group".
+- A check box above a group shows "some chosen" when the user chose a part of the group. The box is ink, as a checked box, with a dash in the page colour in the place of the check. The dash is the icon `subtract` at 16 px (M-2).
+- A check box can hide its label when the place says what it does, such as a row of a table. The box then stands alone in its row of 34 px, 5 px from each side. A screen reader still reads the label.
+- A check box has no invalid state.
+- A field that an agent filled has one quiet line under it: the sparkle icon at 16 px, 5 px, and words such as "Filled by agent-2", in the Small role and the muted colour. The line sits below the message and above the help text, 5 px from each. The help text and the message stay. The line goes away when the user changes the value.
 - A menu and a toast are cards with a 1 px line and the soft shadow of L-4.
 - The list of a menu is as wide as its longest label, and 144 px (`space.9`) or more. An entry has no fill at rest, ink at 7% on hover and ink at 15% while pressed.
 - An entry for an action that the user cannot undo has the look of each other entry and is last in the list. The page asks with a dialog or gives an Undo.
@@ -604,6 +607,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - The button of an `ErrorNote` sits at the end side. In a container under 440 px, it goes 13 px below the text, and the detail stays.
 - A row with an error has no wash.
 - The message says what happened and what the user can do next.
+- A form with errors has a summary at its top. It is a Callout (K-13) with the error icon and a text such as "Error: 2 fields need a change". Under it is 1 link for each error, with the name of the field and its full message. The links are 3 px apart. With 0 errors, the summary is not there.
 
 ## K-6: Card
 
@@ -814,7 +818,7 @@ A line of a diff that holds a colour value shows the colour next to the value. S
 
 - Exception: an icon in a row of the `AppNav` is 20 px, also in a row of 34 px. The icons form a column that the eye scans.
 
-## M-2: The 74 icon names
+## M-2: The 75 icon names
 
 The name is the name in the package, at 20 px in the regular style. In the row of the search icon, the package uses the row name as the icon name. The project vocabulary does not allow that word as a code name, so the table does not repeat it.
 
@@ -823,7 +827,7 @@ The set has no 16 px drawing of share, terminal and panel bottom. At 16 px, shar
 | Group | Icon: package name |
 |---|---|
 | Navigation and app | sidebar left: `panel_left` · back: `chevron_left` · forward: `chevron_right` · chat search: `chat_bubbles_question` · code: `code` · share: `share_ios` · list: `text_bullet_list_ltr` · palette: `color` · bot: `bot` · capabilities: `shapes` · message: `chat` · artifacts: `document_copy` · scheduled job: `clock_alarm` · search: the row name · pin: `pin` · filter: `filter` · home: `home` · add: `add` · cloud download: `cloud_arrow_down` · more: `more_horizontal` · plug: `plug_connected` · open menu: `chevron_down` · microphone: `mic` · send: `arrow_up` · settings: `settings` · layout: `board` · chats: `chat_multiple` · switch: `arrow_swap` · sidebar right: `panel_right` · panel bottom: `panel_bottom` · guide: `book_open` |
-| States and feedback | check: `checkmark` · close: `dismiss` · warning: `warning` · error: `error_circle` · info: `info` · help: `question_circle` · loading: `spinner_ios` · notification: `alert` |
+| States and feedback | check: `checkmark` · some chosen: `subtract` · close: `dismiss` · warning: `warning` · error: `error_circle` · info: `info` · help: `question_circle` · loading: `spinner_ios` · notification: `alert` |
 | Actions | edit: `edit` · delete: `delete` · copy: `copy` · download: `arrow_download` · open outside: `open` · refresh: `arrow_clockwise` · run: `play` · stop: `stop` · undo: `arrow_undo` · link: `link` · show: `eye` · hide: `eye_off` · attach: `attach` · sort: `arrow_sort` · adjust: `options` |
 | Objects and agents | terminal: `window_console` · file: `document` · folder: `folder` · user: `person` · lock: `lock_closed` · calendar: `calendar` · time: `clock` · branch: `branch` · database: `database` · chart: `data_bar_vertical` · sparkle: `sparkle` · tool: `wrench` · menu: `navigation` · globe: `globe` · text: `text_align_left` · parts of a total: `data_pie` · category: `tag` · structure: `organization` · tasks: `checkbox_checked` · history: `history` |
 

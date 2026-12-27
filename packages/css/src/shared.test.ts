@@ -160,3 +160,73 @@ test('K-4 1 file holds the label, the help text and the message of each control 
   );
   assert.deepEqual(holders, ['form-text.css']);
 });
+
+const has = (rules: ReturnType<typeof alone>, selector: string, declaration: string) =>
+  rules.some(
+    (rule) => rule.selectors.includes(selector) && rule.declarations.includes(declaration),
+  );
+
+test('K-4 a Checkbox shows 1 mark on the ink: the check, or the dash when some are chosen', () => {
+  const css = componentText('checkbox');
+  const own = rulesOf(css);
+  const marks = [
+    '.ui-checkbox > input:indeterminate + svg + svg',
+    '.ui-checkbox > input:checked:not(:indeterminate) + svg',
+  ];
+  const box = '.ui-checkbox > input:indeterminate';
+  for (const declaration of [
+    'background: var(--ui-color-text)',
+    'border-color: var(--ui-color-text)',
+    'print-color-adjust: exact',
+  ])
+    assert.ok(has(own, box, declaration), declaration);
+  assert.ok(has(own, '.ui-checkbox > svg', 'visibility: hidden'));
+  const shown = own.filter((rule) => rule.declarations.includes('visibility: visible'));
+  assert.deepEqual(
+    shown.map((rule) => rule.selectors),
+    [marks],
+  );
+  const forced = rulesOf(blockOf(css, '@media (forced-colors: active)'));
+  for (const mark of marks) assert.ok(has(forced, mark, 'visibility: hidden'), mark);
+});
+
+test('K-4 the dash belongs to the Checkbox only, because an Option with no choice is indeterminate too', () => {
+  assert.ok(alone('option').every((rule) => !rule.selectors.join().includes('indeterminate')));
+});
+
+test('K-4 a Checkbox with a hidden label hides its text alone and keeps the place of the text', () => {
+  const rules = alone('checkbox');
+  assert.ok(has(rules, '.ui-visually-hidden', 'clip-path: inset(50%)'));
+  assert.ok(has(rules, '.ui-checkbox[data-label-hidden]', 'position: relative'));
+  assert.ok(has(rules, '.ui-checkbox[data-label-hidden]', 'padding-inline: var(--ui-space-2)'));
+});
+
+test('K-4 the line of an agent is quiet, and the error colour stays with the message', () => {
+  const formText = readFileSync(join(components, '../shared/form-text.css'), 'utf8');
+  const blocks = formText.split(/(?<=\})/).map((block) => block.replace(/\s+/g, ' '));
+  const muted = blocks.filter((block) => block.includes('color: var(--ui-color-muted)'));
+  const error = blocks.filter((block) => block.includes('color: var(--ui-color-agent-error)'));
+  assert.equal(muted.length, 1);
+  assert.match(muted[0] ?? '', /\[data-part='filled'\]/);
+  assert.equal(error.length, 1);
+  assert.doesNotMatch(error[0] ?? '', /filled/);
+});
+
+test('K-4 the first text that shows under a group has no space, also after 2 hidden texts', () => {
+  const css = readFileSync(join(components, '../shared/choice-group.css'), 'utf8');
+  assert.match(css, /> :not\(p\) \+ p\[hidden\] \+ p\[hidden\] \+ p \{\s*margin-block-start: 0;/);
+});
+
+test('K-5 an ErrorSummary is a Callout with links, and shows a ring when it takes the focus', () => {
+  const rules = alone('error-summary');
+  const line = 'border-inline-start: var(--ui-border-width) solid var(--ui-color-subtle)';
+  assert.ok(has(rules, '.ui-error-summary)', line));
+  assert.ok(rules.some((rule) => rule.selectors.includes('.ui-link')));
+  assert.ok(
+    has(
+      rules,
+      '.ui-error-summary:focus-visible',
+      'outline: var(--ui-focus-width) solid var(--ui-color-focus)',
+    ),
+  );
+});

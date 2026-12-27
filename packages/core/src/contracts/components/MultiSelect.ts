@@ -1,6 +1,6 @@
 import { defineContract, listOf, optional, shape, string, type PropsOf } from '../schema.ts';
 import { problemsOf } from '../given.ts';
-import { formControlProblems, formControlProps } from '../form-control.ts';
+import { filledProps, formControlProblems, formControlProps } from '../form-control.ts';
 import { emptyText, optionListProblems } from '../problems.ts';
 
 const options = [
@@ -22,6 +22,7 @@ export const multiSelect = defineContract({
   group: 'component',
   props: {
     ...formControlProps,
+    ...filledProps,
     options: listOf(shape({ value: string(), label: string() })),
     values: optional(listOf(string())),
     noneLabel: string(),
@@ -48,6 +49,12 @@ export const multiSelect = defineContract({
       requiredMessage: 'Choose 1 store or more.',
     },
     disabled: { ...base, values: ['north', 'east'], disabled: true },
+    filled: {
+      ...base,
+      values: ['north', 'east'],
+      filledLabel: 'Filled by agent-2',
+      help: 'The report counts the orders of these stores.',
+    },
     long: {
       ...base,
       label: 'The stores that get the weekly report of the open orders',

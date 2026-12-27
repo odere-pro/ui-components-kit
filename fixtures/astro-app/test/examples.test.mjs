@@ -71,6 +71,65 @@ describe('the example of the Field', () => {
     }));
 });
 
+const focusedName = (page) =>
+  page.evaluate(() => document.activeElement.getAttribute('name') ?? document.activeElement.role);
+
+describe('the example of the ErrorSummary', () => {
+  test('a send with errors gives the focus to the list, and each link goes to its field', () =>
+    visit('/copied/components-error-summary-example--example/', PHONE, async (page) => {
+      const summary = page.locator('.ui-error-summary');
+      const send = page.getByRole('button', { name: 'Save the store' });
+      assert.equal(await summary.isVisible(), false);
+      await send.click();
+      await page.getByRole('group', { name: 'Error: 2 fields need a change' }).waitFor();
+      await page.waitForFunction(() => document.activeElement.matches('.ui-error-summary'));
+      assert.deepEqual(await faultsOf(page), CLEAN);
+      await page.getByRole('link', { name: 'Email address: Write' }).click();
+      assert.equal(await focusedName(page), 'email');
+      await page.keyboard.type('agent@example.com');
+      await page.locator('[name="shop"]').fill('Store 1');
+      assert.equal(await focusedName(page), 'shop');
+      await send.click();
+      await summary.waitFor({ state: 'hidden' });
+    }));
+});
+
+describe('the example that chooses all', () => {
+  test('the box above the group shows none, some and all, and changes each box', () =>
+    visit('/copied/components-checkbox-choose-all--default/', WIDE, async (page) => {
+      const all = page.getByRole('checkbox', { name: 'All stores' });
+      const state = () => all.evaluate((box) => (box.indeterminate ? 'some' : box.checked));
+      const stores = page.getByRole('checkbox', { name: /^Store \d/ });
+      const chosen = () => stores.evaluateAll((boxes) => boxes.map((box) => box.checked));
+      assert.equal(await state(), 'some');
+      await all.click();
+      assert.equal(await state(), true);
+      assert.deepEqual(await chosen(), [true, true, true]);
+      await stores.first().click();
+      assert.equal(await state(), 'some');
+      await all.click();
+      await all.click();
+      assert.equal(await state(), false);
+      assert.deepEqual(await chosen(), [false, false, false]);
+    }));
+});
+
+describe('the example of a Field that an agent fills', () => {
+  test('the line shows with the value of the agent, and goes when the user changes it', () =>
+    visit('/copied/components-field-filled-by-agent--default/', WIDE, async (page) => {
+      const boxes = page.getByRole('spinbutton', { name: 'Boxes' });
+      const line = page.getByText('Filled by agent-2', { exact: true });
+      assert.equal(await line.isVisible(), false);
+      await page.getByRole('button', { name: 'Let agent-2 fill the form' }).click();
+      assert.equal(await boxes.inputValue(), '7');
+      assert.equal(await line.isVisible(), true);
+      assert.match(await page.getByRole('status').innerText(), /^Agent-2 filled 1 field\./);
+      await boxes.fill('8');
+      assert.equal(await line.isVisible(), false);
+      assert.equal(await page.getByText('16 boxes fit in the van.').isVisible(), true);
+    }));
+});
+
 describe('the pattern app screen', () => {
   test('the filter changes the rows and the count', () =>
     visit('/pattern-example/app-screen/', WIDE, async (page) => {

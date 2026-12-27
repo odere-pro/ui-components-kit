@@ -16,6 +16,14 @@ export const WORDS: readonly (readonly [RegExp, string])[] = [
     'give the text to the prop `message` from `$state`. The value `undefined` takes the message away.',
   ],
   [
+    /set `filledLabel`, which can be empty, and call `filledLine\.setFilled\([^`]*\)` of `@odere-pro\/ui-components-kit-core` after the new value\./g,
+    'set `filledLabel` together with the new value. With `bind:filledLabel`, the text gets empty when the user changes the value.',
+  ],
+  [
+    /a script that calls `errorLinks\.showErrors\([^`]*\)` of `@odere-pro\/ui-components-kit-core`\./g,
+    'give new values to the props `label` and `errors` from `$state`.',
+  ],
+  [
     /A script that calls `toastMessages\.showToast\([^`]*\)` of `@odere-pro\/ui-components-kit-core`\./g,
     'The prop `message` from `$state`. Set it to show the Toast. Set it to `undefined` in the listeners for `action` and `dismiss`.',
   ],

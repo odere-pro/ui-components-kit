@@ -25,8 +25,8 @@ const iconExports = Object.entries(exportsOf).filter(
 );
 
 describe('M-2 icon names', () => {
-  test('74 names, each with an SVG string at 16 and at 20 px', () => {
-    expect(ICON_SOURCES).toHaveLength(74);
+  test('75 names, each with an SVG string at 16 and at 20 px', () => {
+    expect(ICON_SOURCES).toHaveLength(75);
     expect(SIZES).toEqual([16, 20]);
     for (const entry of ICON_SOURCES) {
       for (const size of SIZES) {
@@ -36,23 +36,23 @@ describe('M-2 icon names', () => {
         expect(value as string).toMatch(/<\/svg>$/);
       }
     }
-    expect(iconExports).toHaveLength(148);
-    expect(new Set(iconExports.map(([name]) => name.replace(sizeSuffix, '$1'))).size).toBe(74);
+    expect(iconExports).toHaveLength(150);
+    expect(new Set(iconExports.map(([name]) => name.replace(sizeSuffix, '$1'))).size).toBe(75);
   });
 
   test('the names are the names of the design rule M-2', () => {
     const rule = readFileSync(join(repoRoot, 'docs', 'design', 'icons.md'), 'utf8');
-    const section = rule.split('## The 74 icon names (M-2)')[1].split('\n## ')[0];
+    const section = rule.split('## The 75 icon names (M-2)')[1].split('\n## ')[0];
     const rows = section.split('\n').filter((line) => line.startsWith('| '));
     const listed = [...rows.join('\n').matchAll(/`([a-z0-9_]+)`/g)].map((match) => match[1]);
     const ours = ICON_SOURCES.map((entry) => entry[0]).filter((source) => source !== 'search');
     expect(new Set(listed)).toEqual(new Set(ours));
-    expect(listed).toHaveLength(73);
+    expect(listed).toHaveLength(74);
   });
 
   test('M-2 names the 16 px swap of share, terminal and panel bottom', () => {
     const rule = readFileSync(join(repoRoot, 'docs', 'design', 'icons.md'), 'utf8');
-    const section = rule.split('## The 74 icon names (M-2)')[1].split('\n## ')[0];
+    const section = rule.split('## The 75 icon names (M-2)')[1].split('\n## ')[0];
     for (const file of Object.values(SWAPPED_FILES).flatMap((sizes) => Object.values(sizes))) {
       expect(section).toContain(`\`${file}\``);
     }
@@ -108,8 +108,8 @@ describe('package form', () => {
     expect(exportsOf.default).toBeUndefined();
     const source = readFileSync(join(here, 'icons.ts'), 'utf8');
     const declarations = source.match(/^export const [a-zA-Z0-9]+ =\s*'<svg [^']*<\/svg>';$/gm);
-    expect(declarations).toHaveLength(148);
-    expect(source.match(/^export /gm)).toHaveLength(148);
+    expect(declarations).toHaveLength(150);
+    expect(source.match(/^export /gm)).toHaveLength(150);
   });
 
   test('@fluentui/svg-icons is a dev dependency with an exact version', () => {

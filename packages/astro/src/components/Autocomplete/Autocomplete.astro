@@ -30,12 +30,13 @@ const {
   help,
   message,
   invalidLabel,
+  filledLabel,
   autocomplete,
   required,
   disabled,
   ...attributes
 } = givenProps(autocompleteContract.props, Astro.props);
-const parts = formControlParts('autocomplete', { help, message, invalidLabel });
+const parts = formControlParts('autocomplete', { help, message, invalidLabel, filledLabel });
 const sourceId = partId('autocomplete', 'source');
 const listId = partId('autocomplete', 'list');
 const unknownText = optionsOnly === true ? (unknownMessage ?? emptyLabel) : undefined;

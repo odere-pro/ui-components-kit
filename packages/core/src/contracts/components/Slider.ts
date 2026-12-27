@@ -1,6 +1,6 @@
 import { defineContract, number, optional, string, type PropsOf } from '../schema.ts';
 import { problemsOf } from '../given.ts';
-import { formControlProblems, formControlProps } from '../form-control.ts';
+import { filledProps, formControlProblems, formControlProps } from '../form-control.ts';
 
 const { label, name, help, disabled } = formControlProps;
 const PLACE = '{value}';
@@ -21,6 +21,7 @@ export const slider = defineContract({
     valueLabel: optional(string()),
     help,
     disabled,
+    ...filledProps,
   },
   fixtures: {
     default: {
@@ -40,6 +41,15 @@ export const slider = defineContract({
     },
     step: { label: 'Weight of the price', name: 'weight', value: 0.3, max: 1, step: 0.1 },
     disabled: { label: 'Agents at the same time', name: 'agents', value: 60, disabled: true },
+    filled: {
+      label: 'Space in the van',
+      name: 'space',
+      value: 45,
+      step: 5,
+      valueLabel: '{value}% of the van',
+      filledLabel: 'Filled by agent-2',
+      help: 'The rest of the van stays free for returns.',
+    },
     long: {
       label: 'The share of the late orders that the weekly report shows for each store',
       name: 'share',

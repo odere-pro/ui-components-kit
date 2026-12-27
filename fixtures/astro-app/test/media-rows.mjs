@@ -115,6 +115,7 @@ export const rows = {
     [radio, 'appearance', 'auto'],
     [fileButton, 'border-inline-end-width', '1px'],
     [`${checkBox}:checked + svg`, 'visibility', 'hidden'],
+    [`${checkBox}:indeterminate + svg + svg`, 'visibility', 'hidden'],
     ['.ui-legend [data-key]:not([data-key="target"])', 'outline-style', 'solid'],
     ['.ui-line-chart [data-part="guide"]', 'stroke', 'GrayText'],
     ['.ui-line-chart [data-part="line"]', 'stroke', 'CanvasText'],

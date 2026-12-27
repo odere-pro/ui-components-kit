@@ -34,7 +34,7 @@ test('the package imports only the packages that it declares', () => {
 });
 
 test('L-10 the app shows each component of the package', () => {
-  assert.equal(names.length, 66);
+  assert.equal(names.length, 67);
   assert.deepEqual(readdirSync(PARTS).sort(), names);
 });
 

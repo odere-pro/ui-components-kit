@@ -1,5 +1,6 @@
 ---
 import type { FormControlParts } from '@odere-pro/ui-components-kit-core';
+import FilledLine from './FilledLine.astro';
 import FormMessage from './FormMessage.astro';
 
 interface Props {
@@ -9,7 +10,7 @@ interface Props {
 }
 
 const { root, label, parts } = Astro.props;
-const { labelId, controlId, message = parts.emptyMessage, help } = parts;
+const { labelId, controlId, message = parts.emptyMessage, filled, help } = parts;
 ---
 
 <div {...root}>
@@ -18,5 +19,6 @@ const { labelId, controlId, message = parts.emptyMessage, help } = parts;
   <div data-part="box"><slot /></div>
   <slot name="messages" />
   {message !== undefined && <FormMessage {...message} />}
+  {filled !== undefined && <FilledLine {...filled} />}
   {help !== undefined && <p data-part="help" id={help.id}>{help.text}</p>}
 </div>

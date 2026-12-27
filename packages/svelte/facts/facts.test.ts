@@ -186,15 +186,24 @@ describe('the clean text', () => {
       [...boundIn(name)].map(([, prop]) => `${name}.${String(prop)}`),
     );
     expect(bound.sort()).toEqual([
+      'Autocomplete.filledLabel',
       'Autocomplete.value',
       'Checkbox.checked',
+      'Checkbox.indeterminate',
+      'CheckboxGroup.filledLabel',
       'CheckboxGroup.values',
+      'Field.filledLabel',
       'Field.value',
+      'MultiSelect.filledLabel',
       'MultiSelect.values',
       'Option.checked',
+      'OptionGroup.filledLabel',
       'OptionGroup.value',
+      'Select.filledLabel',
       'Select.value',
+      'Slider.filledLabel',
       'Slider.value',
+      'TextArea.filledLabel',
       'TextArea.value',
     ]);
   });

@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+
+export const formChecks = {
+  async Autocomplete(root) {
+    const [input, list] = [root.locator('input'), root.locator('[role="listbox"]')];
+    await input.fill('malmo');
+    assert.equal(await list.isVisible(), true);
+    await root.locator('[role="option"]:visible').click();
+    assert.equal(await input.inputValue(), 'Malmö');
+    assert.equal(await list.isVisible(), false);
+  },
+  async Checkbox(root) {
+    const box = root.locator('input');
+    const isSome = () => box.evaluate((element) => element.indeterminate);
+    assert.equal(await isSome(), true);
+    await box.click();
+    assert.equal(await isSome(), false);
+    assert.equal(await box.isChecked(), true);
+  },
+  async ErrorSummary(root, page, copy) {
+    const name = `store-${copy}`;
+    await root.evaluate((element, given) => {
+      element.after(Object.assign(document.createElement('input'), { name: given }));
+    }, name);
+    await root.locator('a').click();
+    const isReached = () =>
+      page.evaluate((given) => {
+        const { activeElement } = document;
+        const found = activeElement.getAttribute('name') === given;
+        if (found) activeElement.remove();
+        return found;
+      }, name);
+    assert.equal(await isReached(), true);
+  },
+  async MultiSelect(root) {
+    const [button, panel] = [root.locator('button'), root.locator('[role="group"]')];
+    await button.click();
+    await panel.getByText('North').click();
+    assert.equal(await button.innerText(), 'East');
+    await panel.press('Escape');
+    assert.equal(await panel.isVisible(), false);
+  },
+  async Slider(root) {
+    const control = root.locator('input');
+    const value = root.locator('output');
+    await control.fill('8');
+    assert.equal(await value.innerText(), '8');
+    await control.press('ArrowLeft');
+    assert.equal(await value.innerText(), '7');
+  },
+};

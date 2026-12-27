@@ -33,6 +33,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/use-root.ts` | `useRoot` keeps the root element and gives it to the `ref` of the app. `useShown` binds a behaviour of `core` while the root is on the page. When it binds again, it gives the focus back to the element that had it, if nothing else has the focus |
 | `src/events.ts` | `EventProps<'Dialog'>` gives the types of `onConfirm` and `onDismiss`. `takeEvents` takes these props out, and `useEvents` listens on the root |
 | `src/form/use-form-value.ts`, `src/form/controls.ts`, `src/form/values.ts` | The value of a form control. See [The form controls](#the-form-controls) |
+| `src/form/FilledLine.tsx`, `src/form/use-filled.ts` | The line that says who filled the control, for the 8 parts with `filledLabel`. `useFilled` keeps that the user changed the value until the app gives another text, so React and the script of `core` never write different texts. An app that fills the same control 2 times with the same text sets the prop to `''` in its `onChange` |
 | `src/form/FormMessage.tsx` | The message of a form control. A script of `core` can write in it, so it keeps 1 text node |
 | `src/focus.ts` | Tells if a part holds the focus, and writes the status text. The script of `core` writes its text 1 frame after a click, so `tell` writes the newest text again in that frame |
 | `src/aura-changes.test.ts` | Change `working`, the words and the control of an AgentAura that stays on the page |

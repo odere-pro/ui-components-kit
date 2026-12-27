@@ -27,6 +27,7 @@ timestamp: 2026-12-23T15:10:00Z
 - The name of the button is the label and the summary. Write a summary that makes sense after the label: "Stores 2 stores".
 - Space turns a box on or off, and the panel stays open. Escape closes it and keeps the choice.
 - With no script, the check boxes show on the page in place of the button.
+- A screen reader reads `filledLabel` with the control, before the `help`.
 
 ## Mistakes
 
@@ -36,3 +37,5 @@ timestamp: 2026-12-23T15:10:00Z
 - A check of `required` in the browser only. With no script, no check runs. Check it on the server too.
 - A `countLabel` with no `{count}`, or a value in `values` that is no option. The build stops.
 - A script that sets `checked` on a box. The summary changes only after a `change` event, so send one.
+- `filledLabel` for a value that the user wrote, or a `help` such as "Filled by agent-2". Write who filled the value in `filledLabel`, and keep the `help`.
+- The same `filledLabel` after the user changed the value. The line stays away until the text changes. Take it away with the change, and set it again when the agent fills the value again.

@@ -1,0 +1,23 @@
+---
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import Field from '@odere-pro/ui-components-kit-astro/Field.astro';
+---
+
+<form id="delivery-form">
+  <Field label="Boxes" name="boxes" type="number" filledLabel="" help="16 boxes fit in the van." />
+  <Button id="fill-boxes" label="Let agent-2 fill the form" />
+  <p id="fill-state" role="status"></p>
+</form>
+
+<script>
+  import { filledLine } from '@odere-pro/ui-components-kit-core';
+
+  const boxes = document.querySelector<HTMLInputElement>('#delivery-form [name="boxes"]');
+  const state = document.getElementById('fill-state');
+  document.getElementById('fill-boxes')?.addEventListener('click', () => {
+    if (!boxes || !state) return;
+    boxes.value = '7';
+    filledLine.setFilled(boxes, 'Filled by agent-2');
+    state.textContent = 'Agent-2 filled 1 field. Read it before you save.';
+  });
+</script>

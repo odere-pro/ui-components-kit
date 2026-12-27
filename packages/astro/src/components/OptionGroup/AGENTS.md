@@ -29,7 +29,7 @@ All files of the OptionGroup are in this folder: the code, the example, the stor
 The component needs:
 
 - Other components: [Option](../Option)
-- Shared files: [form/FormMessage.astro](../../form/FormMessage.astro)
+- Shared files: [form/FilledLine.astro](../../form/FilledLine.astro), [form/FormMessage.astro](../../form/FormMessage.astro)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
