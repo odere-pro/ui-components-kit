@@ -50,7 +50,7 @@ The package has 66 components. [See each one in the Storybook](https://odere-pro
 
 | Component | What it is for |
 |---|---|
-| [AppNav](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-appnav--default) | The links between the pages of an app: a list in the side column, and a top bar with a menu button on a phone. |
+| [AppNav](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-appnav--default) | The links between the pages of an app: a list in the side column or 1 line in a top bar, and a menu button on a phone. |
 | [PartNav](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-partnav--default) | A numbered list of links to the parts of a long page, that marks the part in view. |
 | [Toc](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-toc--default) | A list of links to the sections of 1 part of a document, that marks the section in view. |
 
@@ -59,7 +59,7 @@ The package has 66 components. [See each one in the Storybook](https://odere-pro
 | Component | What it is for |
 |---|---|
 | [DocLayout](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/layouts-doclayout--default) | The layout of a document, a guide or a settings page: navigation on the left, the title and the text, and an optional outline on the right. |
-| [Frame](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/layouts-frame--default) | The outer layout of an app screen: navigation on the left, the content in the middle, and an optional column on the right. |
+| [Frame](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/layouts-frame--default) | The outer layout of an app screen: navigation on the left or at the top, the content in the middle, and an optional column on the right. |
 | [Part](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/layouts-part--default) | A major unit of a long document, with a small label, a title and an opening sentence. |
 | [Section](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/layouts-section--default) | A topic inside a Part of a document, with a title that a link can go to. |
 
