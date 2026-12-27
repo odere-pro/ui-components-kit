@@ -32,3 +32,7 @@ The component needs:
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
+
+## Facts
+
+- If the app gives no value after a value, the Slider keeps its last value. With no value at the start, it stops with an error.

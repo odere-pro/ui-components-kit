@@ -37,15 +37,15 @@
   const base = partId('inline-diff', 'hunk', uid);
   const signs = { same: '', added: '+ ', removed: '- ' } as const;
   const reviewed = $derived(hunks.filter((hunk) => hunk.decision !== undefined).length);
-  const count = $derived(
+  const countOf = (decided: number) =>
     texts.count === undefined
       ? undefined
       : diffDecisions.countText(
           texts.count,
-          reviewedBefore + reviewed,
+          reviewedBefore + decided,
           reviewedBefore + hunks.length,
-        ),
-  );
+        );
+  const count = $derived(countOf(reviewed));
   const counted = $derived(count !== undefined);
   const wordOf = $derived({ accepted: texts.accepted, rejected: texts.rejected });
   const spoken = $derived({ same: '', added: texts.added, removed: texts.removed });
@@ -65,6 +65,9 @@
     ),
   );
   let element: HTMLElement | undefined = $state.raw();
+  const partsOf = (from: HTMLElement) => [
+    ...from.querySelectorAll<HTMLElement>(':scope > [data-ui-hunk]'),
+  ];
   const decisionsOf = () => new Map(hunks.map(({ id, decision }) => [id, decision]));
   let last = untrack(decisionsOf);
   const focusOn = (id: string) => {
@@ -84,7 +87,7 @@
     lastLines = linesOf();
     untrack(() => {
       if (!element) return;
-      const parts = [...element.querySelectorAll<HTMLElement>(':scope > [data-ui-hunk]')];
+      const parts = partsOf(element);
       const old = hunks.flatMap(({ id, decision }) => {
         const part = parts.find(({ dataset }) => dataset.id === id);
         const isNew = before.has(id) && before.get(id) !== lastLines.get(id);
@@ -103,7 +106,7 @@
     last = decisionsOf();
     const root = untrack(() => element);
     if (!root) return;
-    const parts = [...root.querySelectorAll<HTMLElement>(':scope > [data-ui-hunk]')];
+    const parts = partsOf(root);
     const changed = hunks.flatMap(({ id, decision }) => {
       const part = parts.find(({ dataset }) => dataset.id === id);
       const isNew = before.has(id) && before.get(id) !== decision;
@@ -124,7 +127,19 @@
     void tick().then(() => {
       const value = target?.decision === undefined ? 'accept' : 'undo';
       target?.part.querySelector<HTMLElement>(`button[data-value="${value}"]`)?.focus();
-      tell(root, [text, count].filter(Boolean).join('. '));
+      const decided = partsOf(root).filter(({ dataset }) => dataset.decision !== undefined);
+      tell(root, [text, countOf(decided.length)].filter(Boolean).join('. '));
+    });
+  });
+  $effect.pre(() => {
+    const now = hunks.map(({ id }) => id);
+    untrack(() => {
+      const parts = element ? partsOf(element) : [];
+      const place = parts.findIndex(hasFocus);
+      const held = parts[place]?.dataset.id;
+      if (held === undefined || now.includes(held)) return;
+      const next = now[Math.min(place, now.length - 1)];
+      if (next !== undefined) void tick().then(() => focusOn(next));
     });
   });
 </script>

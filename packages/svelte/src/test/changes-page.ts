@@ -1,6 +1,7 @@
 import { flushSync, mount, tick, unmount, type Component } from 'svelte';
 import { createAttachmentKey } from 'svelte/attachments';
 import * as core from '@odere-pro/ui-components-kit-core';
+import Autocomplete from '../components/Autocomplete/Autocomplete.svelte';
 import BarChart from '../components/BarChart/BarChart.svelte';
 import ChangePreview from '../components/ChangePreview/ChangePreview.svelte';
 import Field from '../components/Field/Field.svelte';
@@ -8,7 +9,13 @@ import InlineDiff from '../components/InlineDiff/InlineDiff.svelte';
 import MultiSelect from '../components/MultiSelect/MultiSelect.svelte';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.svelte';
 import SearchDialog from '../components/SearchDialog/SearchDialog.svelte';
+import Slider from '../components/Slider/Slider.svelte';
+import Toast from '../components/Toast/Toast.svelte';
+import WorkSummaryExample from '../components/WorkSummary/example/WorkSummary.svelte';
+import AuraProbe from './AuraProbe.svelte';
 import ChangesProbe from './ChangesProbe.svelte';
+import CopyProbe from './CopyProbe.svelte';
+import TooltipProbe from './TooltipProbe.svelte';
 
 type Values = Record<string, unknown>;
 
@@ -21,8 +28,11 @@ export const hunksWith = (...decisions: (string | undefined)[]): Values[] =>
   decisions.map((decision, i) => hunk(`h${String(i + 1)}`, decision));
 
 const parts = {
+  AgentAura: [AuraProbe, { stateLabel: 'The agent writes' }],
+  Autocomplete: [Autocomplete, core.autocomplete.fixtures.default],
   BarChart: [BarChart, core.barChart.fixtures.default],
   ChangePreview: [ChangePreview, core.changePreview.fixtures.default],
+  CopyButton: [CopyProbe, {}],
   Field: [
     Field,
     { label: 'Name', name: 'name', invalidLabel: 'Invalid.', message: 'Write a name.' },
@@ -34,7 +44,10 @@ const parts = {
   MultiSelect: [MultiSelect, core.multiSelect.fixtures.default],
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
-  Tooltip: [undefined, {}],
+  Slider: [Slider, { label: 'Distance', name: 'distance', value: 10, valueLabel: '{value} km' }],
+  Toast: [Toast, core.toast.fixtures.default],
+  Tooltip: [TooltipProbe, {}],
+  WorkSummaryExample: [WorkSummaryExample, {}],
 } as const;
 
 export type PartName = keyof typeof parts;
@@ -47,7 +60,7 @@ export const show = async (name: PartName, given: Values = {}): Promise<void> =>
   shown = mount(ChangesProbe, {
     target: document.body,
     props: {
-      component: component as Component<Values> | undefined,
+      component: component as unknown as Component<Values>,
       args: { ...args, ...given },
     },
   });

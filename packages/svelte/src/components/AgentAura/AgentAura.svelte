@@ -13,6 +13,7 @@
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
   import { whileShown } from '../../while-shown.ts';
+  import { bindWithContent } from './bind-with-content.ts';
 
   type Own = AgentAuraProps & { children?: Snippet };
   type Props = Own & Omit<HTMLAttributes<HTMLDivElement>, keyof Own>;
@@ -36,7 +37,7 @@
 
 <div
   {...root}
-  {@attach whileShown(aura.bindAgentAura)}
+  {@attach whileShown(bindWithContent)}
   {@attach (shown) => aura.writeWords(shown, stateLabel)}
 >
   {@render children?.()}<span class="ui-visually-hidden" role="status" data-ui-working>

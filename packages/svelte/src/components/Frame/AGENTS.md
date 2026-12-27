@@ -41,3 +41,4 @@ If you change a file or an import, run `make docs guides`. It keeps the text und
 ## Facts
 
 - `stories/StoryBar.svelte` puts 2 texts in the top bar. `stories/StoryBarList.svelte` puts a button with an open list in the top bar.
+- With a `header`, the content sits in its own `div`, and without one it does not. So Svelte mounts the content again when the `header` comes or goes, and the content loses its state. Give the `header` from the start.

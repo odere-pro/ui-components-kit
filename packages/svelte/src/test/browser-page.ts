@@ -2,12 +2,14 @@ import { fileURLToPath } from 'node:url';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { chromium, type Page } from 'playwright';
 import { build } from 'vite';
+import { ownParts } from '../../own-parts.ts';
 
 const bundle = async (entry: string): Promise<string> => {
   const result = await build({
     configFile: false,
     logLevel: 'error',
     plugins: [svelte({ configFile: false, compilerOptions: { runes: true, css: 'injected' } })],
+    resolve: { alias: ownParts },
     build: { write: false, minify: false, lib: { entry, formats: ['iife'], name: 'testPage' } },
   });
   const [output] = Array.isArray(result) ? result : [result];

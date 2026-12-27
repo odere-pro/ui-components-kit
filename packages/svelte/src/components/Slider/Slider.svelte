@@ -10,6 +10,7 @@
     type SliderProps,
   } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
+  import { untrack } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
@@ -22,12 +23,14 @@
 
   const uid = $props.id();
   let { value: held = $bindable(), value: given, ...rest }: Props = $props();
+  let last = untrack(() => given);
+  const kept = $derived.by(() => (last = given ?? last));
   const bound = twoWay(
-    { given: () => given, held: () => held, write: (next) => (held = next ?? given) },
+    { given: () => kept, held: () => held, write: (next) => (held = next ?? kept) },
     rangeControl(() => valueLabel),
   );
   const others = $derived(
-    checked('Slider', { ...rest, value: given } as Props, sliderProblems) && rest,
+    checked('Slider', { ...rest, value: kept } as Props, sliderProblems) && rest,
   );
   const {
     label,

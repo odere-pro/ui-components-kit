@@ -22,8 +22,10 @@ The owner asked for 100% parity, and for 2 libraries that are completely separat
 | `src/checked.ts` | Throws `<Name>: <problems>` when the props have a problem |
 | `src/given-props.ts` | `givenProps` of `core`, and it keeps the symbol keys. Svelte gives `{@attach}` to a component under such a key. Import it in place of the one of `core` |
 | `src/root-attributes.ts` | `rootAttributes` of `core`, and it takes a `class` that is a list or an object, as an element of Svelte does |
-| `src/focus.ts` | Tells if a part holds the focus, and writes the status text. A component uses it when a prop takes away the button that the user pressed |
+| `src/focus.ts` | Tells if a part holds the focus, and writes the status text. The script of `core` writes its text 1 frame after a click, so `tell` writes the newest text again in that frame. A component uses it when a prop takes away the button that the user pressed |
 | `src/changes.test.ts`, `src/test/changes-page.ts` | Change the props of a component on the page in Chromium, and check the focus, the status and the values. Add a case when a component keeps state |
+| `src/kept-state.test.ts` | Change the props while a panel is open, an error shows, or the user chose a file. The state and the focus stay |
+| `src/late-content.test.ts` | Give a CopyButton its code block and an AgentAura its content after the mount |
 | `src/test/browser-page.ts` | Builds a page of a test and opens it in Chromium |
 | `src/events.ts` | The types of the events of each component. `EventProps<'Dialog'>` gives the props `onconfirm` and `ondismiss`. The names come from the lists of `core`. `core` has no type for most of the details, so they are here |
 | `src/new-change.svelte.ts`, `src/new-change.test.ts` | `roundOf` draws ChangePreview and ReviewPanel again when the app gives another change after a decision of the user. An equal change keeps the decision. InlineDiff does this for each hunk. The test also proves that the text of the MultiSelect equals the boxes that the form sends |

@@ -33,3 +33,7 @@ The component needs:
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
+
+## Facts
+
+- The Toast shows a `message` 1 time. If the app sends the same text again, it must first set `message` to `undefined` in `ondismiss` and `onaction`.

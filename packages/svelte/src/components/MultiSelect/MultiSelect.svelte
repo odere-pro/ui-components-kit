@@ -57,7 +57,6 @@
     );
   const summary = $derived(summaryOf(chosen));
   const demand = $derived(required === true ? (requiredMessage ?? '') : undefined);
-  const setup = $derived(JSON.stringify([options, noneLabel, countLabel, demand]));
   const root = $derived(
     rootAttributes(
       {
@@ -73,11 +72,17 @@
   );
 
   const bind = (element: HTMLElement) => {
-    for (const box of element.querySelectorAll('input')) {
-      box.required = false;
-      box.setCustomValidity('');
-    }
-    return multiSelectPanel.bindMultiSelect(element);
+    const page = element.ownerDocument;
+    const show = () => showSummary(element);
+    const onReset = () => void requestAnimationFrame(show);
+    const stop = multiSelectPanel.bindMultiSelect(element);
+    element.addEventListener('change', show);
+    page.addEventListener('reset', onReset);
+    return () => {
+      element.removeEventListener('change', show);
+      page.removeEventListener('reset', onReset);
+      stop();
+    };
   };
   const showSummary = (element: HTMLElement) => {
     const control = element.querySelector<HTMLElement>('button[data-part="control"]');
@@ -89,15 +94,16 @@
     const shown = control.querySelector('[data-part="summary"]');
     const text = summaryOf(ticked);
     if (shown && shown.textContent !== text) shown.textContent = text;
-    const [first] = boxes;
     const missing = ticked.length === 0 ? demand : undefined;
-    if (!first) return;
-    first.required = missing === '';
-    first.setCustomValidity(missing ?? '');
+    for (const [index, box] of boxes.entries()) {
+      const asked = index === 0 ? missing : undefined;
+      box.required = asked === '';
+      box.setCustomValidity(asked ?? '');
+    }
   };
 </script>
 
-<FormControl {root} {label} {parts} follow={bound.follow} behaviour={whileShown(bind, setup)}>
+<FormControl {root} {label} {parts} follow={bound.follow} behaviour={whileShown(bind)}>
   <button
     type="button"
     data-part="control"
