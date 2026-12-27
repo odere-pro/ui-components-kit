@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 
-const EXAMPLE = /^(components\/(\w+)\/example\/)\w+Example\.stories\.ts$/;
+const EXAMPLE = /^(components\/\w+\/(?:example|stories)\/)(\w+?)(?:Example)?\.stories\.ts$/;
 const SCRIPT = /<script\b[^>]*>[\s\S]*?<\/script>/g;
 const HOOK = /\s(id="[^"]+"|data-[\w-]+(?==))/g;
 
