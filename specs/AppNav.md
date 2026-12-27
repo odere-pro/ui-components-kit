@@ -6,12 +6,17 @@ timestamp: 2026-12-22T12:50:00Z
 
 # AppNav
 
-Bottom line: an AppNav shows the links to the pages of an app and marks the current page. It is a list in the side column. On a phone it is a top bar with a button that opens the same list.
+Bottom line: an AppNav shows the links to the pages of an app and marks the current page. It is a list in the side column, or 1 line in the top bar of a wide window. On a phone it is a top bar with a button that opens the same list.
 
 ## Purpose
 
 - The user moves between the pages of the app and sees which page is open (S-1, S-5).
 - A page puts it in the left slot of the [Frame](Frame.md). The Frame gives the side ground, the padding of S-1 and the height of the top bar.
+- An app with a few pages puts it in the slot `top` of the Frame instead. The AppNav is then the side column laid flat (S-1, Q-12): the app name, the links in 1 line, and the slot `end` with the tools of the app, for example a [ModeSwitch](ModeSwitch.md) and a [Menu](Menu.md).
+- In the slot `top`, the links that do not fit go to the list of the button "More". The prop `moreLabel` gives its text. The current link always stays in the bar, and each list keeps the order of `items`.
+- The button "More" opens a list of links, not an ARIA menu. The links keep their role and their look (disclosure pattern of the ARIA Authoring Practices). Escape, a press on a link, a press outside and a focus that leaves the list close it, as the list of the phone.
+- The behaviour `app-nav` counts the links that fit. It counts again when the bar, the texts, the fonts or the current page change. If the link or the button with the focus goes away, the focus moves to the button "More", or to the first link when no "More" shows.
+- With no `moreLabel`, or with no script, the links that do not fit scroll to the side in the bar.
 - The navigation row, its hover state and the top bar of a phone are one component. They hold the same links, and the step of the Frame changes only their form.
 - The [PartNav](PartNav.md) links to the parts of one document. The AppNav links to the pages of an app.
 - The AppNav is a native `nav` element with a list of native links. A link works with no script.
@@ -36,13 +41,16 @@ Bottom line: an AppNav shows the links to the pages of an app and marks the curr
 | page name | `p` with `aria-hidden="true"` | `page-name` | The label of the current page in the top bar |
 | list | `ul` | `list` | The links |
 | link | `a` | `link` | One page: an optional icon and its label |
-| end slot | The slot `end` | None | One control at the end of the top bar |
+| more | `div` | `more` | The button "More" and its list. It shows only in the slot `top`, when a link does not fit |
+| more button | A quiet [Button](Button.md) with the icon `chevron_down` | `more-button` | Opens the list of the links that do not fit |
+| more list | `ul` | `more-list` | The links that do not fit, on a card as a menu (K-4) |
+| end slot | The slot `end` | `end` | The controls at the end of the bar |
 
 - The page name has `aria-hidden="true"`, because the current link and the `h1` give the same text.
 - A long label wraps. The row then grows from its least height (Q-7).
 - The list on the top bar step opens under the bar, over the page, on the side ground.
 - The open list scrolls inside the height of the viewport less the bar. The [Frame](Frame.md) does not cut a top bar that holds a button with `aria-expanded` (Q-9).
-- The app name shows only in the side column. The button, the page name and the slot `end` show only on the top bar step. With no current item, the bar has no page name.
+- The app name shows in the side column and in the slot `top` from 880 px. The button and the page name show only on the top bar step. The slot `end` shows on the top bar step, and in the slot `top` on each step. With no current item, the bar has no page name.
 - The page name ends with "…" when the bar has no space for it. The current link has the full text.
 
 ## Props
@@ -52,6 +60,7 @@ Bottom line: an AppNav shows the links to the pages of an app and marks the curr
 | `label` | `string`, required | None | The name of the navigation for a screen reader |
 | `appName` | `string` | No value | The name of the app above the list |
 | `menuLabel` | `string`, required | None | The label of the button that opens the list on the top bar step |
+| `moreLabel` | `string` | No value | The text of the button with the links that do not fit in the slot `top`, for example "More". It has no effect in the side column |
 | `items` | Array of `{ label, href, icon, current }`, required | None | The links, in their order |
 | `items[].label` | `string`, required | None | The name of the page |
 | `items[].href` | `string`, required | None | The address of the page |
@@ -69,6 +78,8 @@ Bottom line: an AppNav shows the links to the pages of an app and marks the curr
 | hover | The pointer is over a link | The quiet fill fades in 150 ms, and the text has `color.text` (M-3, C-6) |
 | focus-visible | A link has the keyboard focus | The 2 px ring in `color.focus`, from 2 px to 4 px inside the edge of the row, as an entry of a menu (S-1, L-4) |
 | current | The link has `aria-current="page"` | The page ground, `color.text` and weight 500 (Q-1) |
+| slot `top` | The AppNav is in the slot `top` and the Frame has 880 px or more | A bar of 55 px: the app name, the rows in 1 line and the slot `end` (S-1) |
+| more open | The user opened the list "More" | A card under the button, with rows of 34 px (K-4, S-1) |
 | top bar | The Frame is on its top bar step | A bar of 55 px with the button and the page name (S-5) |
 | open | The user opened the list on the top bar step | The list under the bar, with rows of 55 px (S-5, L-3) |
 | print | The page prints | No AppNav (C-8) |
@@ -91,6 +102,10 @@ The component style reads only `--ui-*` variables.
 | `space.1` | `--ui-space-1` | 3 px | L-1, S-1 | Between 2 links, and above and below the text of a link (Q-4) |
 | `space.3` | `--ui-space-3` | 8 px | L-3 | The padding of a link and the icon to the label (Q-4) |
 | `space.4` | `--ui-space-4` | 13 px | L-3, S-5 | The button to the page name in the bar, and the padding of the open list at its sides and below |
+| `space.6` | `--ui-space-6` | 34 px | S-1 | In the slot `top`: between the app name, the links and the slot `end` |
+| `space.9` | `--ui-space-9` | 144 px | L-1 | 2 times this value is the largest width of the app name in the bar and of the list "More" |
+| `color.surface`, `color.line`, `shadow.soft`, `radius.large` | `--ui-color-surface`, `--ui-color-line`, `--ui-shadow-soft`, `--ui-radius-large` | The card of a menu | K-4, L-4, L-5 | The list "More" |
+| `space.2` | `--ui-space-2` | 5 px | K-4 | The padding of the list "More" |
 | `space.5` | `--ui-space-5` | 21 px | L-1, L-3 | The app name to the list, and the padding of the bar at its sides |
 | `size.icon.alone` | `--ui-size-icon-alone` | 20 px | M-1 | The icon of a link. The drawing has the size, so the style does not read the variable (Q-2) |
 | `type.label.*`, `type.body.*`, `type.h4.*` | `--ui-type-label-*`, `--ui-type-body-*`, `--ui-type-h4-*` | The roles of T-2 | T-2 | The app name and the page name, a link, the current link |
@@ -115,6 +130,7 @@ The component style reads only `--ui-*` variables.
 | `default` | `{ label: "Pages", appName: "Runs", menuLabel: "List of pages", items: [{ label: "Home", href: "#home", icon: "home" }, { label: "Chats", href: "#chats", icon: "chat_multiple", current: true }, { label: "Files", href: "#files", icon: "folder" }, { label: "Settings", href: "#settings", icon: "settings" }] }` | 4 links with the second one current |
 | `noCurrent` | As `default`, with no `current` | A page that is not in the list |
 | `noIcons` | As `default`, with no `icon` | Labels only |
+| `moreLabel` | As `default`, with `moreLabel: "More"` and 7 items: Home, Orders of all stores (current), Deliveries, Returns, Customers, Reports and Settings, with no `icon` | More links than a bar of 880 px holds. In the side column, it looks as a list of 7 links |
 | `long` | As `default`, with the label "The weekly report of the open orders of each store" on the current link | A label that is longer than the column |
 
 These cases are not fixtures of the core contract:
@@ -124,6 +140,10 @@ These cases are not fixtures of the core contract:
 | `topBar` | As `default`, in a Frame of 390 px | The top bar, closed |
 | `topBarOpen` | As `topBar`, after a click on the button | The open list |
 | `wide` | As `default`, in a Frame of 1440 px | The list in the side column |
+| `top` | As `default`, in the slot `top` of a Frame of 1440 px, with a ModeSwitch in the slot `end` | The side column laid flat |
+| `topMore` | As `moreLabel`, in the slot `top` of a Frame of 880 px | The links that do not fit are in the list "More" |
+| `topMoreOpen` | As `topMore`, after a click on "More" | The open list |
+| `topNarrow` | As `topMore`, in a Frame of 390 px | The top bar of a phone, with each link in its list |
 | `topBarEnd` | As `long`, in a Frame of 390 px, with a Button in the slot `end` | A page name that ends with "…" |
 
 ## Questions to the owner
@@ -141,3 +161,12 @@ These cases are not fixtures of the core contract:
 | Q-9 | Closed. The Frame gave the top bar a height of 55 px and let it scroll. So it cut a list that opens under the bar | Owner answer, 2026-12-22: "accept recommended". The Frame does not cut a bar that holds a button with `aria-expanded` ([Frame](Frame.md) Q-17) |
 | Q-10 | To confirm. No answer names these looks of the phone: the padding, the gap and the corners of a row of 55 px, the padding of the list, its edge and the end of a long page name | Built, to confirm: 8 px in a row of 55 px, as in the side column, 13 px around the list, the side colour alone as its edge, and "…" after a long page name. In forced colours the list has a line below |
 | Q-11 | To confirm. A script that does not load leaves a phone with no button and no list | Built, to confirm: accepted, because the page then does not move when the script starts. The other option shows the list in the flow until the script starts. Then each page moves as it opens |
+| Q-12 | Closed. The library had no top bar for a wide window | Owner answer, 2026-12-27: option A, "Side column laid flat". The links look as in the side column, 3 px between them, and the links that do not fit are under "More" (S-1) |
+| Q-13 | To confirm. The answer does not say what happens to a current link that does not fit | Built, to confirm: the current link always stays in the bar, so the user sees which page is open |
+
+## Proposed terms
+
+| Term | Group | Definition |
+|---|---|---|
+| moreLabel | anatomy | The prop of an AppNav with the text of the button for the links that do not fit in the top bar. Do not use: overflowLabel |
+| top | anatomy | The slot of a Frame and a DocLayout for the top bar over the columns. Do not use: topbar, banner (for this slot) |

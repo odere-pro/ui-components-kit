@@ -1,0 +1,47 @@
+---
+import AppNav from '@odere-pro/ui-components-kit-astro/AppNav.astro';
+import Frame from '@odere-pro/ui-components-kit-astro/Frame.astro';
+import Link from '@odere-pro/ui-components-kit-astro/Link.astro';
+import ModeSwitch from '@odere-pro/ui-components-kit-astro/ModeSwitch.astro';
+
+const names = Array.from({ length: 9 }, (_, index) => `Warehouse ${index + 1}`);
+const items = names.map((label, index) => ({
+  label,
+  href: `#warehouse-${index + 1}`,
+  ...(index === 8 ? { current: true } : {}),
+}));
+---
+
+<html lang="en" data-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>The top bar</title>
+  </head>
+  <body>
+    <Frame leftLabel="Warehouses" skipLabel="Skip to the content">
+      <AppNav
+        slot="top"
+        label="Warehouses"
+        appName="Stock"
+        menuLabel="List of warehouses"
+        moreLabel="More"
+        items={items}
+      >
+        <ModeSwitch
+          slot="end"
+          dark="Dark"
+          light="Light"
+          toDark="Switch to dark mode"
+          toLight="Switch to light mode"
+        />
+      </AppNav>
+      <h1>Warehouses</h1>
+      <Link href="#warehouse-7" label="The warehouse of today" />
+      {names.map((name, index) => <section id={`warehouse-${index + 1}`}>
+        <h2>{name}</h2>
+        {Array.from({ length: 6 }, () => <p>The stock of the warehouse.</p>)}
+      </section>)}
+    </Frame>
+  </body>
+</html>

@@ -25,6 +25,7 @@ export const appNav = defineContract({
     label: string(),
     appName: optional(string()),
     menuLabel: string(),
+    moreLabel: optional(string()),
     items: listOf(
       shape({
         label: string(),
@@ -43,6 +44,19 @@ export const appNav = defineContract({
       items: items.map(({ label, href, current }) =>
         current === true ? { label, href, current } : { label, href },
       ),
+    },
+    moreLabel: {
+      ...texts,
+      moreLabel: 'More',
+      items: [
+        { label: 'Home', href: '#home' },
+        { label: 'Orders of all stores', href: '#orders', current: true },
+        { label: 'Deliveries', href: '#deliveries' },
+        { label: 'Returns', href: '#returns' },
+        { label: 'Customers', href: '#customers' },
+        { label: 'Reports', href: '#reports' },
+        { label: 'Settings', href: '#settings' },
+      ],
     },
     long: {
       ...texts,

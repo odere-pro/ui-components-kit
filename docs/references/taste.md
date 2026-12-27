@@ -1302,3 +1302,17 @@ A page showed 3 looks for a total row at the end of a Table, each with a comfort
 - K-7 of [components.md](../design/components.md) has the rule.
 - "Implement all" is the answer to a page that recommended option A for this part.
 - B changes L-4, which keeps the ink line for a selected item. C uses 26 px in weight 500 for a number, and T-2 has that style for headings only.
+
+### Owner verdict on the top bar of a wide window (2026-12-27)
+
+A page showed 3 looks for a top bar at the top of an app, each with an open account menu, and with more pages than fit.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| A: the side column laid flat, on the side colour, with the same navigation rows | want | "Implement all" |
+| B: on the page colour, with 1 line under the bar and an ink line under the current page | not picked | — |
+| C: place and tools: a bar over the content with the place of the page, next to the side column | not picked | — |
+
+- S-1 and S-5 of [layout.md](../design/layout.md) have the rule.
+- "Implement all" is the answer to a page that recommended option A for this part. Its reason: the links look the same in the side column, on a phone and in the bar.
+- C keeps the side column, so it does not help an app that has none.

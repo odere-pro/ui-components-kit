@@ -1,4 +1,4 @@
-import { docLayout } from '@odere-pro/ui-components-kit-core';
+import { appNav, docLayout } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import DocLayout from '../DocLayout.tsx';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
@@ -9,6 +9,7 @@ import {
   startSideControls,
 } from '@odere-pro/ui-components-kit-test-kit/side-controls.ts';
 import { stopComponentScripts } from '../../../test/component-scripts.ts';
+import AppNav from '../../AppNav/AppNav.tsx';
 import DocParts from './DocParts.tsx';
 import StoryList from '../../../test/StoryList.tsx';
 import StoryText from '../../../test/StoryText.tsx';
@@ -125,6 +126,22 @@ export const SideControls = {
     await userEvent.keyboard('{End}');
     const side = firstOf<HTMLElement>(play.canvasElement, 'aside[data-slot="right"]');
     await expect(side.getBoundingClientRect().width).toBeCloseTo(sideWidth(1), 0);
+  },
+};
+
+export const Top = {
+  tags: ['visual-narrow'],
+  args: {
+    ...fixtures.default,
+    slots: { ...slots, top: { component: AppNav, props: appNav.fixtures.default } },
+  },
+  play: async (play: Play) => {
+    const { title } = await page(play);
+    await wideTitle(title);
+    const bar = firstOf<HTMLElement>(play.canvasElement, '[data-slot="top"]');
+    await expect(bar.getBoundingClientRect().height).toBe(55);
+    const main = firstOf<HTMLElement>(play.canvasElement, 'main');
+    await expect(main.getBoundingClientRect().top).toBe(bar.getBoundingClientRect().bottom);
   },
 };
 

@@ -137,6 +137,14 @@ export const faults = [
     replace: '',
   },
   {
+    id: 'lost-page',
+    layer: 'core',
+    fault: 'The top bar puts the link of the current page under "More"',
+    file: behaviour('shared/app-nav-more'),
+    find: 'if (row && !isCurrent(row)) show',
+    replace: 'if (row) show',
+  },
+  {
     id: 'agent-done',
     layer: 'core',
     fault: 'The AgentLine of a ChangePreview still waits for input after the decision',

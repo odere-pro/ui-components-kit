@@ -85,6 +85,27 @@ describe('W23-2 Frame renders the 3 slots in native landmarks', () => {
     expect(html).not.toContain('data-slot="content"');
   });
 
+  it('S-1 puts the slot top in a header after the skip link, before the columns', async () => {
+    const top = '<nav>Pages</nav>';
+    const { html } = await render(frame.fixtures.skipLink, { ...slots, top });
+    expect(html).toMatch(
+      /<\/a>\s*<header data-slot="top">\s*<nav>Pages<\/nav>\s*<\/header>\s*<aside/,
+    );
+    expect(html.match(/<aside\b/g)).toHaveLength(2);
+    expect((await render(frame.fixtures.skipLink)).html).not.toContain('<header');
+  });
+
+  it('S-1 writes no left column and no left control with a top bar and no left slot', async () => {
+    const { default: main, right } = slots;
+    const top = '<nav>Pages</nav>';
+    const one = await render({ leftLabel: 'Site', sideControls: true }, { default: main, top });
+    expect(one.html).not.toMatch(/<aside\b|role="separator"|-toggle"/);
+    const two = await render(frame.fixtures.sideControls, { default: main, right, top });
+    expect(two.html.match(/<aside\b/g)).toHaveLength(1);
+    expect(two.html.match(/role="separator"/g)).toHaveLength(1);
+    expect(two.html).not.toMatch(/data-part="left-|data-slot="left"/);
+  });
+
   it('S-6 writes no control and no id of a side column without sideControls', async () => {
     const { html } = await render(frame.fixtures.default);
     expect(html).not.toMatch(/role="separator"|<button|data-ui-side-controls|<aside[^>]*\sid=/);

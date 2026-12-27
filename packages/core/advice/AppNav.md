@@ -1,5 +1,5 @@
 ---
-description: "The links between the pages of an app: a list in the side column, and a top bar with a menu button on a phone."
+description: "The links between the pages of an app: a list in the side column or 1 line in a top bar, and a menu button on a phone."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -10,6 +10,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - An app has 2 pages or more, and the user moves between them.
 - The page is a screen in a Frame. Put the AppNav in the slot `left` of the Frame.
+- The app has a few pages and needs no side column. Put the AppNav in the slot `top` of the Frame: the links are then in 1 line.
 
 ## Use something else when
 
@@ -21,20 +22,24 @@ timestamp: 2026-12-23T12:30:00Z
 
 - A Frame around it. The Frame changes the list to a top bar when the screen is narrow.
 - `current: true` on the item of the open page. Set it again for each page.
+- `moreLabel`, such as "More", when the AppNav is in the slot `top` and all its links can be wider than the bar. The links that do not fit go to a list under this button. The current page stays in the bar.
 
 ## Slots
 
-- `end`: one control at the end of the top bar, such as a Button with `iconAlone`. It shows only on the top bar.
+- `end`: the tools at the end of the top bar, such as a ModeSwitch or a Button with `iconAlone`. In the slot `top` of the Frame it shows at each width. In the slot `left` it shows only on a phone.
 
 ## Accessibility
 
 - `label` is the name of the navigation. `menuLabel` is the name of the button that opens the list on a phone.
 - A screen reader reads "current page" on the item with `current`.
 - Escape closes the open list, and the focus goes back to the button.
+- The Tab key goes through the links in the order of `items`, then to the button "More", then to the tools.
 
 ## Mistakes
 
 - An AppNav outside a Frame. It stays a list on a phone and never becomes a top bar.
 - 2 items with `current`, or an empty `items` list. The build stops.
 - An `icon` name that the library does not have. The build stops. Write a name such as `chat_multiple`, with no size.
-- A control in the slot `end` that the user also needs on a wide screen. It does not show there.
+- A control in the slot `end` that the user also needs on a wide screen, with the AppNav in the slot `left`. It does not show there. Put the AppNav in the slot `top`.
+- Many links in the slot `top` with no `moreLabel`. The bar then scrolls to the side.
+- Icons in the slot `top` with many links. They take the space of the texts.

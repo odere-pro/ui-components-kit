@@ -1,5 +1,5 @@
 ---
-description: "The outer layout of an app screen: navigation on the left, the content in the middle, and an optional column on the right."
+description: "The outer layout of an app screen: navigation on the left or at the top, the content in the middle, and an optional column on the right."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -18,7 +18,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Needs
 
-- A navigation in the slot `left`, such as an AppNav.
+- A navigation in the slot `left` or in the slot `top`, such as an AppNav.
 - A PageTitle in the slot `header`. It gives the page its `h1`.
 - `rightLabel` when the slot `right` has content.
 - `sideControls` when the user must be able to resize or collapse the side columns. The browser keeps the choice in its local storage, in 4 keys that start with `odere-pro-`.
@@ -27,7 +27,8 @@ timestamp: 2026-12-23T12:30:00Z
 ## Slots
 
 - `default`: the content of the page, in the `main` element.
-- `left`: the navigation. It is a top bar on a phone.
+- `top`: a bar over the full width that stays at the top, with an AppNav in it. With this slot and an empty slot `left`, the page has no left column.
+- `left`: the navigation. It is a top bar on a phone. With a slot `top`, it is a second bar on a phone, and it scrolls away.
 - `header`: a PageTitle over the full width of the main column, above the content.
 - `right`: more about the page, such as a Toc. On a narrow screen it goes under the content.
 
@@ -35,6 +36,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - `leftLabel` and `rightLabel` name the side columns for a screen reader.
 - Set `skipLabel`, so a keyboard user can jump over the navigation to the content.
+- The slot `top` is the banner of the page. The Tab key goes from the skip link to it, then to the left column.
 - Each side column takes the focus, so the keyboard can scroll it.
 - With `sideControls`, `leftLabel` and `rightLabel` also name the edge and the button of each column.
 
@@ -43,6 +45,7 @@ timestamp: 2026-12-23T12:30:00Z
 - A text that must always show, such as a legal notice, in a side column with `sideControls`. It goes away when the user collapses the column. Put it in the default slot.
 - A second Frame or a `main` element in the content. The Frame renders the one `main` of the page.
 - Content in the slot `right` and no `rightLabel`. The build stops.
+- The same AppNav in the slots `top` and `left`. Put the pages of the app in one of them.
 - A PageTitle in the default slot. It gets the padding of the content and does not reach the edges.
 - A long list of Links in the slot `left`. The top bar of a phone cuts it. An AppNav opens as a list.
 - `sideControls` and no `sideColumns.prePaint` in the `head`. The columns then change their width once after each load.

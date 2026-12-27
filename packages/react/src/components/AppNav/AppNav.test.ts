@@ -52,6 +52,21 @@ describe('S-1 AppNav renders the links to the pages of an app', () => {
     expect(await render(fixtures.default)).not.toContain('data-part="end"');
   });
 
+  it('S-1 writes a hidden button "More" with a hidden copy of each link, and marks 1 current page', async () => {
+    const html = await render(fixtures.moreLabel);
+    const [bar = '', more = ''] = html.split(/<div(?=[^>]*data-part="more")/);
+    const button = /<button(?=[^>]*data-part="more-button")[^>]*>/.exec(more)?.[0] ?? '';
+    const list = /<ul id="([^"]+)"/.exec(more)?.[1];
+    expect(more).toMatch(/^[^>]*\shidden/);
+    expect(button).toContain('aria-expanded="false"');
+    expect(button).toContain(`aria-controls="${String(list)}"`);
+    expect(more.match(/<li\b[^>]*\shidden/g)).toHaveLength(7);
+    expect(more).not.toContain('aria-current');
+    const hrefs = (part: string) => part.match(/href="[^"]+"/g);
+    expect(hrefs(more)).toEqual(hrefs(bar));
+    expect(await render(fixtures.default)).not.toMatch(/data-part="more/);
+  });
+
   it('refuses a wrong item and an icon that the library does not have', async () => {
     await expect(render({ ...fixtures.default, items: [] })).rejects.toThrow(/items: the list/);
     const items = [{ label: 'Home', href: '#home', icon: 'castle' }];
