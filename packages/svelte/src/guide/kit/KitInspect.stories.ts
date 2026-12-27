@@ -176,6 +176,11 @@ export const PartStillWorks = test(async (canvasElement) => {
   );
   await userEvent.click(box);
   await expect(box).not.toBeChecked();
+  const listed = all(toolOf(canvasElement, 'A check box'), '[data-kit-choice] option');
+  await expect(listed.map((option) => option.textContent)).toEqual([
+    'Checkbox',
+    'Checkbox: control',
+  ]);
 });
 
 export const SmallWidth = test(async (canvasElement) => {
