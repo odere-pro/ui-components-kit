@@ -20,7 +20,7 @@ export const addressOf = (origin: string, story: string, { mode, theme }: Look):
   return `${origin}/iframe.html?${query}`;
 };
 
-const finishedStatus = (id: string): string | false => {
+export const finishedStatus = (id: string): string | false => {
   const preview = Reflect.get(window, '__STORYBOOK_PREVIEW__') as Preview | undefined;
   const last = preview?.channel?.last('storyFinished')?.[0];
   return last?.storyId === id && last.status;

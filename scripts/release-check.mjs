@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,6 +32,31 @@ export function repositoryProblems(packages, repository) {
   });
 }
 
+const errorOf = (stdout) => {
+  try {
+    return JSON.parse(stdout).error?.code;
+  } catch {
+    return undefined;
+  }
+};
+
+const nameProblem = (name) => {
+  const { status, stdout } = spawnSync('npm', ['view', name, 'name', '--json'], {
+    encoding: 'utf8',
+  });
+  if (status === 0 && stdout.includes(name)) return [];
+  const code = errorOf(stdout ?? '');
+  return code === 'E404'
+    ? [`${name} is not on npm. The owner makes the name with version 0.0.0 first`]
+    : [`cannot read ${name} on npm: ${code ?? 'no answer'}`];
+};
+
+function nameProblems(packages) {
+  const open = packages.filter(({ manifest }) => manifest.private !== true);
+  if (open.length === 0) return ['packages/ holds no public package'];
+  return open.flatMap(({ manifest }) => nameProblem(manifest.name));
+}
+
 export function environmentProblems(environment, name) {
   const rules = environment?.protection_rules ?? [];
   const reviewed = rules.some(
@@ -59,6 +84,14 @@ function checkEnvironment(repository, name) {
   return environmentProblems(environment, name);
 }
 
+function problemsOf(args, repository) {
+  if (args.includes('--names')) return nameProblems(manifests(process.cwd()));
+  const at = args.indexOf('--environment');
+  return at === -1
+    ? repositoryProblems(manifests(process.cwd()), repository)
+    : checkEnvironment(repository, args[at + 1]);
+}
+
 function main(args) {
   const repository = process.env.GITHUB_REPOSITORY || REPOSITORY;
   const at = args.indexOf('--environment');
@@ -66,10 +99,7 @@ function main(args) {
     console.error('release-check: --environment needs a name');
     return 2;
   }
-  const problems =
-    at === -1
-      ? repositoryProblems(manifests(process.cwd()), repository)
-      : checkEnvironment(repository, args[at + 1]);
+  const problems = problemsOf(args, repository);
   for (const problem of problems) console.error(`release-check: ${problem}`);
   if (problems.length === 0) console.log('release-check: passed');
   return problems.length === 0 ? 0 : 1;

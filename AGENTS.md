@@ -6,7 +6,7 @@ timestamp: 2026-12-20T19:30:00Z
 
 # ui-components-kit
 
-Bottom line: a library of design tokens, components and layouts for Astro, SvelteKit and React, published as the `@odere-pro/ui-components-kit-<part>` packages. React is a private library until its first release. Read the team profile `tmp/plan/PROFILE.md` first, if your checkout has it.
+Bottom line: a library of design tokens, components and layouts for Astro, SvelteKit and React, published as the `@odere-pro/ui-components-kit-<part>` packages. Read the team profile `tmp/plan/PROFILE.md` first, if your checkout has it.
 
 ## Context layers
 
@@ -30,7 +30,8 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | all checks, each package | `make check-all`: script tests, `docs all`, `redline all`, `test lint`, then lint, typecheck and test of each package |
 | cache proof | `make test speed`: runs turbo twice and fails on a cache miss in the second run |
 | story measures | `make test measure`: opens each story of the static Storybook in Chromium. It fails on cut text, a page that scrolls sideways, low contrast, a missing font, a console error, or a story that depends on the story before it. `packages/astro/measure/AGENTS.md` lists each measure |
-| visual regression | `make test visual`: compares each story of the Astro and the Svelte library with its own baseline in a Linux container (needs Docker). `make test visual-update` writes the baselines, `make test visual-changed` lists the changed ones, and `make test visual-parity` compares the images of the 2 libraries. |
+| visual regression | `make test visual`: compares each story of the Astro and the Svelte library with its own baseline in a Linux container (needs Docker). `make test visual-update` writes the baselines, `make test visual-changed` lists the changed ones, and `make test visual-parity` compares the images of the 2 libraries. React has no full set: its stories are compared with the images of Astro ([ADR 0034](docs/adr/0034-react-uses-the-images-of-astro.md)). |
+| behaviour of the 3 libraries | `make test walk-parity`: uses each story of Astro, Svelte and React with the keyboard and the mouse, and compares each step. `STORY=<piece of a story id>` walks some stories |
 | package checks | `make pkg pack`: `publint` and `attw` on the packed form of each package |
 | size budget | `make pkg size` (part of `make check-all`, and 1 job of each pull request): `size-limit` on the bundled code, the styles, the fonts and the component files of each library. `.size-limit.js` holds the budgets. `SIZE_BUDGET_BYTES` sets 1 budget for all |
 | known faults | `make test faults`: puts each known fault in a temp copy and fails when no test finds it. `docs/guides/test-a-component.md` tells which test goes where |
@@ -82,7 +83,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | `e2e/parity/` | The private package that compares what the Astro library and each other library draw. No library imports it |
 | `.changeset/` | The Changesets config and the pending changesets |
 | `.github/workflows/` | `ci.yml` (each command of `make check`, `make test measure`, the package checks and the visual regression on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all`, `make test visual`), `release.yml` (the release, which a version tag of the owner starts. A start by hand is a dry run) |
-| `packages/` | The packages `tokens`, `css`, `core`, `icons`, `markdown`, `astro`, `svelte` and the private library `react`. Each has its own `AGENTS.md` |
+| `packages/` | The packages `tokens`, `css`, `core`, `icons`, `markdown`, `astro`, `svelte` and `react`. Each has its own `AGENTS.md` |
 | `test-kit/` | The private package with the story checks that each library shares. It is never published |
 | `docs/design/` | The design system: one home for each design rule, in the 11 sections of the guide in Storybook. Its `AGENTS.md` tells how to read and change a rule |
 | `docs/references/` | The research record: verdicts of the owner, sources, rejected options and `licences.md`. Its `AGENTS.md` tells how to run a review board |

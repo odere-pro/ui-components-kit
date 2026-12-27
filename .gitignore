@@ -34,6 +34,9 @@ __pycache__/
 .team-run/
 out/
 
+# Pictures of the React stories, compared and not kept
+packages/react/visual/taken/
+
 # Build output of turbo and Storybook
 .turbo/
 storybook-static/

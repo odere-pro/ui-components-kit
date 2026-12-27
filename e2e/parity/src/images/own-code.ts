@@ -8,3 +8,5 @@ export const ownCode: readonly string[] = [
   'guide-10-forms__page',
   'guide-11-reading-progress__page',
 ];
+
+export const reactOwnCode: readonly string[] = [...ownCode];

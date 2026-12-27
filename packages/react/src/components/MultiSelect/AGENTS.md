@@ -33,3 +33,7 @@ The component needs:
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
+
+## Facts
+
+- `core` reads the texts of the root 1 time. So the MultiSelect writes its summary and its check again after each change, with the texts of now. It does not bind again, because this closes an open panel.

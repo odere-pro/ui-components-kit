@@ -36,4 +36,4 @@ If you change a file or an import, run `make docs guides`. It keeps the text und
 ## Facts
 
 - The Slider binds its behaviour after `useFormValue`. The behaviour then writes the text of the value that shows, also when React wrote the text of a new first value.
-- If the app gives no value after a value, the Slider keeps its last value, as in Svelte.
+- If the app gives no value after a value, the Slider keeps its last value. The Slider of Svelte stops with an error there.

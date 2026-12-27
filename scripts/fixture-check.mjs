@@ -17,7 +17,7 @@ import { copyCode, copyPatterns } from './fixture-copied.mjs';
 const SCOPE = '@odere-pro/ui-components-kit-';
 const SOURCE = /\.(?:astro|svelte|[cm]?[jt]sx?)$/;
 const CHANGE =
-  /^(?:packages|fixtures)\/|^scripts\/fixture-check\.mjs$|^pnpm-(?:lock|workspace)\.yaml$/;
+  /^(?:packages|fixtures)\/|^scripts\/fixture-(?:check|copied)\.mjs$|^pnpm-(?:lock|workspace)\.yaml$/;
 const MODULE =
   /(?:^|[\s;])(import|export)\s+(type\s+)?([^;'"]*?)\s*from\s+['"](@odere-pro\/[\w.-]+)(\/[^'"]*)?['"]|(?:^|[\s;])import\s+['"](@odere-pro\/[\w.-]+)(?:\/[^'"]*)?['"]/g;
 const BROWSERS = ['chromium', 'webkit'];

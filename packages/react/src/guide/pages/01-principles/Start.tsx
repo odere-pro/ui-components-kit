@@ -12,7 +12,10 @@ export default function Start() {
       <li>
         <h3>Install 2 packages in your React app</h3>
         <KitCopy value={install} label="Copy the command" />
-        <p>The packages are not on npm yet, so this command works after the first release.</p>
+        <p>
+          The packages are not on npm yet, so this command works after the first release. Until
+          then, copy how <code>fixtures/react-app</code> in the repository installs them from files.
+        </p>
       </li>
       <li>
         <h3>Load the styles and use a component</h3>

@@ -137,7 +137,7 @@ export default function AgentsPage() {
       <KitSection
         id="events"
         title="Events that your app handles"
-        text="A component never does the work itself. It sends an event, and your app decides. Each event bubbles, so 1 listener on the chat is enough. Call event.preventDefault() to refuse a decision."
+        text="A component never does the work itself. It sends an event, and your app decides. Each event is a prop of its component: for send, write onSend. Call event.preventDefault() to refuse a decision."
       >
         <Table
           head={['Component', 'Event', 'What it carries', 'What your app does']}
