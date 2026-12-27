@@ -6,7 +6,7 @@ timestamp: 2026-12-26T12:30:00Z
 
 # @odere-pro/ui-components-kit-react
 
-**Bottom line:** the React 19 library. It has its own components, stories, tests and helpers, and it shares no code with `packages/astro` and `packages/svelte`. It uses the foundation packages `tokens`, `css`, `core`, `icons` and `markdown`. The package is private until its first release.
+**Bottom line:** the React 19 library. It has its own components, stories, tests and helpers, and it shares no code with `packages/astro` and `packages/svelte`. It uses the foundation packages `tokens`, `css`, `core`, `icons` and `markdown`.
 
 ## Why
 

@@ -10,7 +10,7 @@ Developers and agents use the packages to build sites and apps with a consistent
 
 ## Packages
 
-Each package has the name `@odere-pro/ui-components-kit-<part>`, and all of them share 1 version. The folder `packages/` holds these 7 packages, and the React library `react`. React is a private library: it has each component, but no release yet. For an app, install the library of your framework and the styles: `astro` and `css`, or `svelte` and `css`. npm brings the others.
+Each package has the name `@odere-pro/ui-components-kit-<part>`, and all of them share 1 version. The folder `packages/` holds these 8 packages. For an app, install the library of your framework and the styles: `astro` and `css`, `svelte` and `css`, or `react` and `css`. npm brings the others.
 
 | Package | What it holds |
 |---|---|
@@ -21,8 +21,7 @@ Each package has the name `@odere-pro/ui-components-kit-<part>`, and all of them
 | `@odere-pro/ui-components-kit-markdown` | Reads Markdown into a safe tree that the components draw |
 | `@odere-pro/ui-components-kit-astro` | The Astro component library |
 | `@odere-pro/ui-components-kit-svelte` | The Svelte component library, also for SvelteKit |
-
-The package `@odere-pro/ui-components-kit-react` is planned. It is not in `packages/` yet.
+| `@odere-pro/ui-components-kit-react` | The React component library, for React 19. New in the release after 0.5.0 |
 
 ## Plugins
 
@@ -30,7 +29,7 @@ The repo `odere-pro/ui-components-marketplace` holds the Claude Code plugins tha
 
 ## Status
 
-The repo is a pnpm workspace with Turborepo, strict TypeScript and lint tools. The Astro and the Svelte library each have a Storybook 11 workbench with each component. The private React library has a workbench with the components that it has.
+The repo is a pnpm workspace with Turborepo, strict TypeScript and lint tools. The Astro, the Svelte and the React library each have a Storybook 11 workbench with each component.
 
 The owner starts each release with a version tag. [The release guide](docs/guides/release.md) tells how a package gets to npm.
 

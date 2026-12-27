@@ -123,6 +123,19 @@ test('H-5 the publish job checks the repository field before the publish', () =>
   assert.ok(check !== -1 && check < publish);
 });
 
+test('R-7 each job stops before the publish when npm does not have a name', () => {
+  const check = /run: node scripts\/release-check\.mjs --names$/m;
+  const verify = steps(JOBS.verify);
+  const inVerify = verify.findIndex((step) => check.test(step));
+  assert.match(verify[inVerify], /if: github\.event_name == 'push'/);
+  assert.ok(inVerify < verify.findIndex((step) => step.includes('make check-all')));
+  const publish = steps(JOBS.publish);
+  const inPublish = publish.findIndex((step) => check.test(step));
+  const sends = publish.findIndex((step) => findCommands(step).length > 0);
+  assert.ok(inPublish !== -1 && inPublish < sends);
+  assert.doesNotMatch(publish[inPublish], /if:|continue-on-error/);
+});
+
 test('H-5 the verify job checks the environment only for a tag', () => {
   const step = steps(JOBS.verify).find((item) => item.includes('--environment npm'));
   assert.match(step, /if: github\.event_name == 'push'/);
