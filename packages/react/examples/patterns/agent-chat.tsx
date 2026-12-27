@@ -23,10 +23,12 @@ const work: CSSProperties = {
 };
 const chat: CSSProperties = { display: 'grid', gap: 'var(--ui-space-5)' };
 const list: CSSProperties = { ...chat, margin: 0, padding: 0, listStyle: 'none' };
-const agentText: CSSProperties = {
-  margin: 'var(--ui-space-3) 0 0',
-  color: 'var(--ui-color-muted)',
+const agentMessage: CSSProperties = {
+  display: 'grid',
+  justifyItems: 'start',
+  gap: 'var(--ui-space-3)',
 };
+const agentText: CSSProperties = { margin: 0, color: 'var(--ui-color-muted)' };
 
 const askAgent = async (text: string, signal: AbortSignal): Promise<string> => {
   await new Promise((done) => setTimeout(done, 1000));
@@ -82,7 +84,7 @@ export default function AgentChat() {
                     <ErrorNote errorLabel="Error." message={text} />
                   </li>
                 ) : (
-                  <li key={index}>
+                  <li key={index} style={agentMessage}>
                     <ProvenanceBadge label="Written by" agent="agent-2" />
                     <p style={agentText}>{text}</p>
                   </li>

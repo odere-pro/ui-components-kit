@@ -169,8 +169,8 @@ describe('the pattern agent task view', () => {
   test('2 cards are 21 px apart', () =>
     visit('/pattern-example/agent-task-view/', WIDE, async (page) => {
       const gap = await page
-        .locator('#tasks')
-        .evaluate(({ children: [first, second] }) =>
+        .locator('#tasks > article')
+        .evaluateAll(([first, second]) =>
           Math.round(second.getBoundingClientRect().top - first.getBoundingClientRect().bottom),
         );
       assert.equal(gap, 21);

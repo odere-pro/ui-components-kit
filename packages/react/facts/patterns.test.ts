@@ -35,12 +35,16 @@ describe('a pattern does the work of its user', () => {
       .poll(() => page.getByRole('status').allTextContents())
       .toContain('agent-2 reads the orders');
     await expect.poll(() => log.textContent(), { timeout: 3000 }).toContain('I read "Count again"');
-    const look = await page.getByText('I read "Count again"').evaluate((text) => ({
-      colour: getComputedStyle(text).color,
-      gap: getComputedStyle(text).marginTop,
-      before: text.previousElementSibling?.className,
-    }));
-    expect(look).toEqual({ colour: MUTED, gap: '8px', before: 'ui-provenance-badge' });
+    const look = await page.getByText('I read "Count again"').evaluate((text) => {
+      const badge = text.previousElementSibling as HTMLElement;
+      const gap = text.getBoundingClientRect().top - badge.getBoundingClientRect().bottom;
+      return {
+        colour: getComputedStyle(text).color,
+        gap: Math.round(gap),
+        before: badge.className,
+      };
+    });
+    expect(look).toEqual({ colour: MUTED, gap: 8, before: 'ui-provenance-badge' });
     expect(faults).toEqual([]);
   });
 

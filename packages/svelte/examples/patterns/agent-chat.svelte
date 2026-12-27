@@ -117,8 +117,14 @@
     justify-self: end;
   }
 
+  .agent {
+    display: grid;
+    justify-items: start;
+    gap: var(--ui-space-3);
+  }
+
   .agent > p {
-    margin: var(--ui-space-3) 0 0;
+    margin: 0;
     color: var(--ui-color-muted);
   }
 </style>
