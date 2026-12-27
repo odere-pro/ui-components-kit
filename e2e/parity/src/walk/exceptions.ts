@@ -37,13 +37,6 @@ export const exceptions: readonly WalkException[] = [
     story: 'components-copybutton-example--example',
     reason: 'The example shows the name of its own package, which is 1 letter longer.',
   },
-  ...['svelte', 'react'].map((library) => ({
-    library,
-    story: 'components-search-the-app--goes-to-a-store',
-    reason:
-      'The play test presses Enter in the frame in which the dialog writes its count, so the old count stays or not. Each library does both.',
-    sometimes: true as const,
-  })),
   {
     library: 'svelte',
     story: 'guide-00-kit-inspect--part-still-works',
