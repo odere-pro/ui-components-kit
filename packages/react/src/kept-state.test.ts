@@ -149,6 +149,19 @@ describe('a component keeps the state of its script and the focus of the user', 
     expect(faults).toEqual([]);
   });
 
+  it('InlineDiff says the newest count when the app decides in the moment of the click', async () => {
+    await show('InlineDiff', { hunks: await hunksWith(undefined, undefined) });
+    const said = await page.evaluate(async () => {
+      const { change: give, hunksWith: decide } = (window as unknown as ChangesWindow).testPage;
+      document.querySelector<HTMLElement>('[data-id="h1"] button[data-value="accept"]')?.click();
+      give({ hunks: decide(undefined, 'accepted') });
+      for (let frame = 0; frame < 3; frame += 1) await new Promise(requestAnimationFrame);
+      return document.querySelector('.ui-inline-diff > [data-ui-status]')?.textContent;
+    });
+    expect(said).toMatch(/2 \S+ 2/);
+    expect(faults).toEqual([]);
+  });
+
   it('InlineDiff gives the focus to the next hunk when the app takes a hunk away', async () => {
     const [one, two, three] = await hunksWith(undefined, undefined, undefined);
     await show('InlineDiff', { hunks: [one, two, three] });
