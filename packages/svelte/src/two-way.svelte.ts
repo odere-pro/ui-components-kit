@@ -65,6 +65,7 @@ export const twoWay = <T>(prop: Prop<T>, { read, show, hearsPage }: Control<T>):
     const before = copy(prop.given());
     const next = read(root);
     if (isSame(before, next)) return;
+    prop.held();
     prop.write(next);
     const after = copy(prop.given());
     isBound = isSame(copy(prop.held()), after);

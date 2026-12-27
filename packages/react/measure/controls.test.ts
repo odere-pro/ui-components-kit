@@ -27,6 +27,7 @@ const noText = new Set([
   'components-agentaura-focus--focus-alone',
   'components-card-cases--keep-their-width',
   'components-checkbox-choose-all--default',
+  'components-checkbox-in-a-table--default',
   'components-dialog-withfield--with-field',
   'components-error-summary-example--example',
   'components-field-filled-by-agent--default',

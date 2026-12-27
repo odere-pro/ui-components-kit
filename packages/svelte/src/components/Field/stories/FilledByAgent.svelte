@@ -13,7 +13,7 @@
   };
 </script>
 
-<form>
+<form style="display: grid; gap: var(--ui-space-5)">
   <Field
     label="Boxes"
     name="boxes"
@@ -22,6 +22,8 @@
     bind:filledLabel
     help="16 boxes fit in the van."
   />
-  <Button label="Let agent-2 fill the form" onclick={fill} />
+  <div>
+    <Button label="Let agent-2 fill the form" onclick={fill} />
+  </div>
   <p role="status">{status}</p>
 </form>

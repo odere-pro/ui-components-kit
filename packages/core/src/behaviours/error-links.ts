@@ -38,23 +38,28 @@ export function focusSummary(root: HTMLElement): void {
   if (!root.hidden) giveFocus(root);
 }
 
+const newLink = (list: Element): HTMLAnchorElement => {
+  const page = list.ownerDocument;
+  const item = page.createElement('li');
+  const link = page.createElement('a');
+  link.className = 'ui-link';
+  item.append(link);
+  list.append(item);
+  return link;
+};
+
 export function showErrors(root: HTMLElement, { label, errors }: ErrorSummaryProps): void {
-  const page = root.ownerDocument;
   const words = root.querySelector(':scope > [data-part="title"] > span');
   const list = root.querySelector(':scope > [data-part="list"]');
   if (!words || !list) throw new Error('showErrors: the element is not an ErrorSummary');
   words.textContent = label;
-  list.replaceChildren(
-    ...errors.map(({ name, text }) => {
-      const item = page.createElement('li');
-      const link = page.createElement('a');
-      link.className = 'ui-link';
-      link.setAttribute('href', errorHref(name));
-      link.textContent = text;
-      item.append(link);
-      return item;
-    }),
-  );
+  const links = [...list.querySelectorAll('a')];
+  for (const link of links.slice(errors.length)) link.closest('li')?.remove();
+  for (const [index, { name, text }] of errors.entries()) {
+    const link = links[index] ?? newLink(list);
+    link.setAttribute('href', errorHref(name));
+    link.textContent = text;
+  }
   root.hidden = errors.length === 0;
 }
 

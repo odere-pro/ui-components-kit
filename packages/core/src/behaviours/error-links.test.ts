@@ -52,6 +52,22 @@ describe('ErrorSummary: the list of the errors', () => {
     expect(summary().querySelector('b')).toBeNull();
   });
 
+  it('keeps a link that has the focus when the errors change', () => {
+    const errors = [
+      { name: 'store', text: 'Name: Give a name.' },
+      { name: 'size', text: 'Size: Choose 1.' },
+    ];
+    showErrors(summary(), { label: 'Error', errors });
+    const first = find<HTMLAnchorElement>('li > a');
+    first.focus();
+    showErrors(summary(), { label: 'Error', errors: errors.slice(1) });
+    expect(document.activeElement).toBe(first);
+    const links = [...summary().querySelectorAll('li > a.ui-link')];
+    expect(links.map((link) => [link.getAttribute('href'), link.textContent])).toEqual([
+      ['#size', 'Size: Choose 1.'],
+    ]);
+  });
+
   it('is not there with 0 errors', () => {
     showErrors(summary(), one('store'));
     showErrors(summary(), { label: 'Error', errors: [] });

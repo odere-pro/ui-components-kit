@@ -230,3 +230,34 @@ test('K-5 an ErrorSummary is a Callout with links, and shows a ring when it take
     ),
   );
 });
+
+test('L-2 a link of an ErrorSummary has a line of 672 px or less', () => {
+  const list = '.ui-error-summary > ul';
+  assert.ok(
+    has(rulesOf(componentText('error-summary')), list, 'max-inline-size: var(--ui-width-measure)'),
+  );
+});
+
+test('K-4 in an aura, the line of the agent is 5 px from the texts above and below it', () => {
+  const rules = rulesOf(componentText('agent-aura'));
+  const box = ".ui-agent-aura > * > [data-part='box']";
+  assert.ok(has(rules, `${box} ~ p`, 'margin-block-start: var(--ui-space-3)'));
+  for (const next of [
+    `${box} ~ p:not([hidden]) ~ [data-part='filled']`,
+    `${box} ~ [data-part='filled']:not([hidden]) ~ p`,
+  ])
+    assert.ok(has(rules, next, 'margin-block-start: var(--ui-space-2)'), next);
+});
+
+test('K-7 a check box alone adds no height to the row of a Table', () => {
+  const rules = rulesOf(componentText('table'));
+  const box = '.ui-checkbox[data-label-hidden]';
+  assert.ok(has(rules, `.ui-table tbody > tr > :has(> ${box})`, 'padding-block: 0'));
+  assert.ok(
+    has(
+      rules,
+      `.ui-table[data-compact] tbody > tr > * > ${box}`,
+      'min-block-size: calc(var(--ui-size-row-compact) - var(--ui-border-width))',
+    ),
+  );
+});

@@ -49,7 +49,7 @@ The behaviour `aura` of the core package reads the look of the content when the 
 - At each start, the behaviour puts the words in the status region again. So a screen reader reads them, also when the text is the same.
 - When the content has the `hidden` attribute, there is no aura.
 - With no script, the corner is 10 px, or 12 px around a seal button. The aura keeps 8 px of space to each content, so the line touches no text. Around a `button` and a box with its own label, it has no space.
-- The help text of a Field moves 3 px down, to 8 px, so that the focus ring does not touch it.
+- The help text of a Field moves 3 px down, to 8 px, so that the focus ring does not touch it. The line of `filledLabel` stays 5 px from the text above it and the text below it (K-4).
 - Around a seal button, 2 px of the ground are between the button and the line. So the line does not merge with the fill.
 
 ## Props

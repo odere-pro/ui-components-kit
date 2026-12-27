@@ -39,7 +39,7 @@ Bottom line: a Checkbox is a native check box with a label at its end side. The 
 | label | `span` | `label` | The text, from the prop `label`. With `labelHidden`, only a screen reader gets it |
 
 - A long label wraps. The box stays at the first line.
-- With `labelHidden`, the root has `data-label-hidden`. The box stands alone in the row of 34 px, with 5 px at each side. So the target is 26 by 34 px or more, and a table does not cut the focus ring.
+- With `labelHidden`, the root has `data-label-hidden`. The box stands alone in the row of 34 px, with 5 px at each side. So the target is 26 by 34 px or more, and a table does not cut the focus ring. In a cell of a Table, the box adds no height: the row stays 55 px, or 34 px with `compact` (K-7).
 - The Checkbox has no slot.
 
 ## Props

@@ -3,9 +3,11 @@ import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
 import Field from '@odere-pro/ui-components-kit-astro/Field.astro';
 ---
 
-<form id="delivery-form">
+<form style="display: grid; gap: var(--ui-space-5)" id="delivery-form">
   <Field label="Boxes" name="boxes" type="number" filledLabel="" help="16 boxes fit in the van." />
-  <Button id="fill-boxes" label="Let agent-2 fill the form" />
+  <div>
+    <Button id="fill-boxes" label="Let agent-2 fill the form" />
+  </div>
   <p id="fill-state" role="status"></p>
 </form>
 

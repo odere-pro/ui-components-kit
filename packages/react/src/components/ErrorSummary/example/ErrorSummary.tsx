@@ -26,7 +26,7 @@ export default function ErrorSummaryExample() {
   };
 
   return (
-    <form noValidate onSubmit={send}>
+    <form style={{ display: 'grid', gap: 'var(--ui-space-5)' }} noValidate onSubmit={send}>
       <ErrorSummary
         label={`Error: ${invalid.length} ${invalid.length === 1 ? 'field needs' : 'fields need'} a change`}
         errors={invalid.map(({ name, field, message }) => ({ name, text: `${field}: ${message}` }))}
@@ -48,11 +48,13 @@ export default function ErrorSummaryExample() {
         message={messageOf('email')}
         required
       />
-      <Button
-        label="Save the store"
-        seal
-        onClick={(event) => event.currentTarget.form?.requestSubmit()}
-      />
+      <div>
+        <Button
+          label="Save the store"
+          seal
+          onClick={(event) => event.currentTarget.form?.requestSubmit()}
+        />
+      </div>
     </form>
   );
 }

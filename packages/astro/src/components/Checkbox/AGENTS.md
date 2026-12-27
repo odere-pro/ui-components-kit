@@ -27,6 +27,8 @@ All files of the Checkbox are in this folder: the code, the example, the stories
 | `stories/Checkbox.stories.ts` | The states in Storybook, each with its check |
 | `stories/ChooseAll.astro` | Used by the stories only |
 | `stories/ChooseAll.stories.ts` | More cases in Storybook, each with its check |
+| `stories/InTable.astro` | Used by the stories only |
+| `stories/InTable.stories.ts` | More cases in Storybook, each with its check |
 
 The component needs:
 

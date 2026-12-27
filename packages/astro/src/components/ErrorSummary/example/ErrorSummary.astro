@@ -4,7 +4,7 @@ import ErrorSummary from '@odere-pro/ui-components-kit-astro/ErrorSummary.astro'
 import Field from '@odere-pro/ui-components-kit-astro/Field.astro';
 ---
 
-<form id="shop-form" novalidate>
+<form style="display: grid; gap: var(--ui-space-5)" id="shop-form" novalidate>
   <ErrorSummary id="shop-errors" label="Error: 0 fields need a change" errors={[]} />
   <Field label="Name (required)" name="shop" invalidLabel="Invalid." required />
   <Field
@@ -16,7 +16,9 @@ import Field from '@odere-pro/ui-components-kit-astro/Field.astro';
     invalidLabel="Invalid."
     required
   />
-  <Button id="save-shop" label="Save the store" seal />
+  <div>
+    <Button id="save-shop" label="Save the store" seal />
+  </div>
 </form>
 
 <script>

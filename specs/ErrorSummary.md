@@ -91,6 +91,7 @@ The look of the block comes from the style of the [Callout](Callout.md), and the
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `space.1` | `--ui-space-1` | 3 px | K-5, L-3 | Between 2 links |
+| `width.measure` | `--ui-width-measure` | 672 px | L-2 | The widest line of a link |
 | `color.focus`, `focus.width`, `focus.offset` | `--ui-color-focus`, `--ui-focus-width`, `--ui-focus-offset` | 2 px and 2 px | L-4 | The focus ring of the summary |
 
 ## Design rules

@@ -30,6 +30,11 @@
     margin-block-start: var(--ui-space-3);
   }
 
+  .ui-agent-aura > * > [data-part='box'] ~ p:not([hidden]) ~ [data-part='filled'],
+  .ui-agent-aura > * > [data-part='box'] ~ [data-part='filled']:not([hidden]) ~ p {
+    margin-block-start: var(--ui-space-2);
+  }
+
   .ui-agent-aura > :has(> [data-part='box'] > [data-part='control']:disabled) > [data-part='box'] {
     opacity: 1;
   }

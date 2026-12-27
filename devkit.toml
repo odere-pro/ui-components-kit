@@ -146,6 +146,7 @@ ste_keep = [
   "key",
   "kicker",
   "label",
+  "labelhidden",
   "labels",
   "large",
   "lead",

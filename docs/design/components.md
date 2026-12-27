@@ -74,7 +74,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - A check box is 16 px. L-5 of [component-rules.md](component-rules.md) gives its corners. Its row is as high as a field, with 8 px from the box to the label. The full row is the target.
 - A checked box is ink, not the seal. The check has the page colour.
 - A check box above a group shows "some chosen" when the user chose a part of the group. The box is ink, as a checked box, with a dash in the page colour in the place of the check. The dash is the icon `subtract` at 16 px (M-2).
-- A check box can hide its label when the place says what it does, such as a row of a table. The box then stands alone in its row of 34 px, 5 px from each side. A screen reader still reads the label.
+- A check box can hide its label when the place says what it does, such as a row of a table. The box then stands alone in its row of 34 px, 5 px from each side. In a row of a table, it adds no height (K-7). A screen reader still reads the label.
 - A check box has no invalid state.
 - A field that an agent filled has one quiet line under it: the sparkle icon at 16 px, 5 px, and words such as "Filled by agent-2", in the Small role and the muted colour. The line sits below the message and above the help text, 5 px from each. The help text and the message stay. The line goes away when the user changes the value.
 - A menu and a toast are cards with a 1 px line and the soft shadow of L-4.
@@ -94,7 +94,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - The button of an `ErrorNote` sits at the end side. In a container under 440 px, it goes 13 px below the text, and the detail stays.
 - A row with an error has no wash.
 - The message says what happened and what the user can do next.
-- A form with errors has a summary at its top. It is a Callout (K-13) with the error icon and a text such as "Error: 2 fields need a change". Under it is 1 link for each error, with the name of the field and its full message. The links are 3 px apart. With 0 errors, the summary is not there.
+- A form with errors has a summary at its top. It is a Callout (K-13) with the error icon and a text such as "Error: 2 fields need a change". Under it is 1 link for each error, with the name of the field and its full message. The links are 3 px apart, and a line is 672 px wide or less (L-2). With 0 errors, the summary is not there.
 
 ## Card (K-6)
 
@@ -122,6 +122,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - The caption is the name of the table. If a title directly above says the same, the caption is for screen readers only.
 - A cell with a number or a time sits at the end side. In a DataTable, a cell of the kind number is muted, and a cell of the kind code uses the Code role in the muted colour.
 - A cell with the state of an agent shows an `AgentState`.
+- A cell with a check box alone has no space above and below the box, so the row keeps its 55 px or its 34 px.
 
 ## Dialog (K-8)
 

@@ -26,7 +26,7 @@
   };
 </script>
 
-<form novalidate onsubmit={send}>
+<form style="display: grid; gap: var(--ui-space-5)" novalidate onsubmit={send}>
   <ErrorSummary
     {label}
     errors={invalid.map(({ name, field, message }) => ({ name, text: `${field}: ${message}` }))}
@@ -48,9 +48,11 @@
     message={messageOf('email')}
     required
   />
-  <Button
-    label="Save the store"
-    seal
-    onclick={(event) => event.currentTarget.form?.requestSubmit()}
-  />
+  <div>
+    <Button
+      label="Save the store"
+      seal
+      onclick={(event) => event.currentTarget.form?.requestSubmit()}
+    />
+  </div>
 </form>
