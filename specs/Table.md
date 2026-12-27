@@ -122,7 +122,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 - The style sets the height of each row from the row size. The 1 px line is inside that height (L-4).
 - A compact row has no space above and under its text. No rule gives this value: see [Q-17](#questions-to-the-owner). So a cell with 2 lines of text is 53 px high.
-- The total row has the size and the column space of the other rows. In a compact table, it has 4 px above and under its text: the half of 34 px less the line height of 26 px. So a long name that wraps does not touch the line above it.
+- The total row has the size and the column space of the other rows. In a compact table, it has 3 px (`space.1`) above and under its text, so a long name that wraps does not touch the line above it. With 1 line of text, the row stays 34 px high.
 - A sum in a number column of the total row stays on 1 line.
 - All text uses greyscale smoothing (T-2).
 - The header row is 30 px (Q-4). It has no ground of its own, because it does not stay in place (Q-5).
@@ -184,5 +184,6 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 |---|---|---|
 | comfortable | variant | The default row size of a Table: 55 px, for most data. Do not use: normal (for a row), loose |
 | scroll box | anatomy | The box of a Table that scrolls to the side on a narrow screen. It is a tab stop with the caption as its name. Do not use: wrapper, container (for this box) |
+| total | anatomy | The prop of a Table and a DataTable with the values of the total row. Do not use: footer, sum |
 | total row | anatomy | The last row of a Table, in the `tfoot`, with the sums that the page gives. Do not use: footer row, summary row, sum row |
 | header row | anatomy | The first row of a Table, with the name of each column. Do not use: head row, thead (in prose) |

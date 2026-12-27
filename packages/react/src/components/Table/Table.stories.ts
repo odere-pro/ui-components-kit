@@ -165,7 +165,7 @@ export const TotalCompact = {
     await expect(first.paddingRight).toBe('13px');
     canvasElement.style.inlineSize = '320px';
     await expect(heightOf(total)).toBeGreaterThan(34);
-    await expect((heightOf(total) - 8) % 26).toBe(0);
+    await expect((heightOf(total) - 6) % 26).toBe(0);
     for (const sum of total.querySelectorAll('td')) {
       const text = document.createRange();
       text.selectNodeContents(sum);

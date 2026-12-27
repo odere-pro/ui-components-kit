@@ -630,7 +630,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Total row | All cells in weight 500 and the text colour, as high as the other rows | The last row. It has no line of its own, so the table ends open under it |
 
 - The caption is the name of the table. If a title directly above says the same, the caption is for screen readers only.
-- A cell with a number or a time sits at the end side. In a DataTable, a cell of the kind number is muted, and a cell of the kind code uses the Code role in the muted colour.
+- A cell with a number or a time sits at the end side. In a DataTable, a cell of the kind number is muted, and a cell of the kind code uses the Code role in the muted colour. The total row has neither: all its cells have the text colour.
 - A cell with the state of an agent shows an `AgentState`.
 
 ## K-8: Dialog
@@ -867,7 +867,7 @@ When the system asks for less motion, these rules apply:
 | Navigation row | 34 px high, corners of 8 px and 3 px between rows. The padding is 8 px at the sides, not the 13 px of a control (L-3 of [component-rules.md](../../../../docs/design/component-rules.md)), and 3 px above and below. The icon (M-1 of [icons.md](../../../../docs/design/icons.md)) sits 8 px from the label. The text is muted. A long label wraps. On hover, the row has the quiet fill and the text colour. The focus ring is inside the row, as the ring of a menu entry (L-4) |
 | Current page in the navigation | The page colour as the fill, the text colour and weight 500 |
 | App name | The Label role in the text colour, 24 px above the first row: 21 px and the 3 px between rows |
-| Top bar | An option from 880 px: the side column laid flat, over the full width and on the side colour. It is 55 px high, with 55 px at its sides and 34 px between the app name, the navigation rows and the tools of the app. The rows are in 1 line with 3 px between them. The rows that do not fit are in the list of a quiet button, 13 px after the last row. The bar stays at the top of the screen, and the side columns start under it |
+| Top bar | An option from 880 px: the side column laid flat, over the full width and on the side colour. It is 55 px high, with 55 px at its sides and 34 px between the app name, the navigation rows and the tools of the app. The rows are in 1 line with 3 px between them. The rows that do not fit are in the list of a quiet button, 13 px after the last row. The list has the card of a menu (K-4 of [components.md](../../../../docs/design/components.md)) and opens at once, as the list of the phone. The row of the current page always stays in the bar, and it ends with "…" when it is too long. With no such button, the rows scroll to the side. The bar stays at the top of the screen, and the side columns start under it |
 | Page title | The Display role of [type.md](../../../../docs/design/type.md): Geist 300 at 110 px, once on the screen |
 | Space of the page title | 89 px above and below, 55 px at the sides and 13 px from the title to the lead. The actions of the page sit under it |
 | Behind the title | An ink mesh with grain (S-2). It reaches the edges of the content and fades into the page, with no hard boundary |
@@ -919,7 +919,7 @@ A screen changes to these rules at the top bar step: a `Frame` width of less tha
 
 | Part | Rule at 390 px |
 |---|---|
-| Navigation | A top bar of 55 px, on the side colour. A screen with the top bar of S-1 has this bar too, and its left column is then a second bar under it, which scrolls away with the page. It has a button with an icon alone, the name of the page 13 px after it, and 1 optional control at the end. The name has the Label role and the text colour, and it ends with "…" when it is too long |
+| Navigation | A top bar of 55 px, on the side colour. It has a button with an icon alone, the name of the page 13 px after it, and the optional tools at the end, 8 px apart. The name has the Label role and the text colour, and it ends with "…" when it is too long. A screen with the top bar of S-1 has this bar too. Its left column is then a second bar under it, which scrolls away with the page |
 | Open navigation | The button opens the list under the bar, over the page, with rows of 55 px and 13 px at its sides and below. The padding, the gap and the corners of a row stay 8 px. The list scrolls by itself. It closes on Escape, on a press of a link, on a press outside and when the focus leaves the `AppNav` |
 | Page title | The Title role: 42 px in weight 300. 34 px above and below, 21 px at the sides and 8 px from the title to the lead |
 | Document title | The H1 of a document takes the size and the line height of H2: 42 px on 48 px |
@@ -938,9 +938,9 @@ A side column has a width that does not grow with the screen, so a larger screen
 
 | Part of the option | Rule |
 |---|---|
-| Edge | A strip of 24 px over the full height of the screen, next to the side column. It shows a grip of 3 px by 34 px in the muted colour. On hover and with the focus, the grip has the text colour |
+| Edge | A strip of 24 px over the full height of the screen, less the top bar of S-1, next to the side column. It shows a grip of 3 px by 34 px in the muted colour. On hover and with the focus, the grip has the text colour |
 | Change of the width | The user drags the edge, uses the arrow keys, Home and End, or presses the edge with no drag. A press goes to the next of 3 widths: the least, the middle and the largest |
-| Collapse | A button with an icon alone at the outer corner of each column (`panel_left` and `panel_right` of M-2 in [icons.md](../../../../docs/design/icons.md)). It is 8 px from the top and 13 px from the side. It stays at its place when the column goes. The column has 55 px above its content, not 34 px, while its button shows |
+| Collapse | A button with an icon alone at the outer corner of each column (`panel_left` and `panel_right` of M-2 in [icons.md](../../../../docs/design/icons.md)). It is 8 px from the top or from the top bar of S-1, and 13 px from the side. It stays at its place when the column goes. The column has 55 px above its content, not 34 px, while its button shows |
 | Saved choice | The width and the collapsed state of each column stay for the next visit. They are there before the first paint |
 | No controls | The top bar step (S-5), print and a page with no script. The right column has no controls while it is under the content |
 

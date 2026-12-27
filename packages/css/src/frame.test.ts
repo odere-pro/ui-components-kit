@@ -132,12 +132,11 @@ test('S-1 the slot top covers no target of a link and does not print', () => {
   );
 });
 
-test('S-1 the links of a top bar wrap out of view only when a script counts them', () => {
+test('S-1 the links of a top bar wrap out of view only when the behaviour counts them', () => {
   const nav = blockOf(componentText('app-nav'), '@container ui-frame (width >= 880px)');
-  const cut = "[data-slot='top'] > .ui-app-nav:has(> [data-part='more']) > ul";
-  const scripted = blockOf(nav, '@media (scripting: enabled)');
-  assert.ok(declarationsOf(scripted, cut).includes('overflow: hidden'));
-  assert.ok(
-    declarationsOf(nav, "[data-slot='top'] > .ui-app-nav > ul").includes('overflow-x: auto'),
-  );
+  const list = (state: string) =>
+    declarationsOf(nav, `[data-slot='top'] > .ui-app-nav${state} > ul`);
+  assert.ok(list('[data-ui-fits]').includes('overflow: hidden'));
+  assert.ok(list('').includes('overflow-x: auto'));
+  assert.ok(!list('').includes('flex-wrap: wrap'));
 });

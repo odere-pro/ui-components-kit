@@ -1,18 +1,18 @@
 ---
-description: "The spec of the Frame: the columns of a page, the left slot, the main slot and the optional right slot."
+description: "The spec of the Frame: the columns of a page, the left slot, the main slot, the optional right slot and the optional top bar."
 tags: [spec]
 timestamp: 2026-12-21T18:47:53Z
 ---
 
 # Frame
 
-Bottom line: a Frame sets the columns of a page: the left slot, the main slot and an optional right slot. No gutter is between them. The user can resize and collapse the side slots, if the page sets `sideControls`. It loads the global theme.
+Bottom line: a Frame sets the columns of a page: the left slot, the main slot and an optional right slot. No gutter is between them. An optional top bar is over the columns. The user can resize and collapse the side slots, if the page sets `sideControls`. It loads the global theme.
 
 ## Purpose
 
 - The Frame gives each page the same ground: a navigation in the left slot and the content in the main slot. A page with an outline puts it in the right slot.
 - A page uses it as the outer layout. A DocLayout is a Frame with a document in its main slot ([DocLayout](DocLayout.md)).
-- The Frame renders a native `aside` for the left slot, a native `main` for the main slot and a native `aside` for the right slot, in that order. With no content in the right slot, no right `aside` renders (Q-13).
+- The Frame renders a native `aside` for the left slot, a native `main` for the main slot and a native `aside` for the right slot, in that order. With no content in the right slot, no right `aside` renders (Q-13). With a top bar and no content in the left slot, no left `aside` renders (Q-21).
 - Each `aside` has the name from a prop: `leftLabel` and `rightLabel`. The Frame holds no fixed text.
 - The Frame loads the global theme: the tokens, the type and the colours of the 2 modes. A page needs no other import for them.
 - Each library loads the theme in the same way. The Frame has one side-effect CSS import of the theme of the `css` package. It imports the theme once.
@@ -37,7 +37,7 @@ Bottom line: a Frame sets the columns of a page: the left slot, the main slot an
 - The Frame writes no `style` attribute and no inline event handler. With `sideControls`, the behaviour `side-columns` sets 2 variables on the `html` element from a script (`style.setProperty`). A strict Content Security Policy with Trusted Types allows this.
 - Keyboard: with no `sideControls`, the Frame is not a control. The Tab key goes through the skip link, the slot `top`, the left slot, the main slot and the right slot, in this order.
 - Each side slot is a stop of the Tab key, before the controls in it. A control in a slot keeps its own keyboard use.
-- Screen reader: it reads the 2 landmarks "complementary" with their names, and the landmark "main". With `skipLabel`, a link that skips the left slot comes first (Q-4).
+- Screen reader: it reads the landmark "banner" for a top bar, the 2 landmarks "complementary" with their names, and the landmark "main". With `skipLabel`, a link that skips the top bar and the left slot comes first (Q-4).
 - The import source also binds a panel of the theme to the Frame. This spec leaves it out, because it is not a layout part.
 
 ## Anatomy
@@ -183,7 +183,7 @@ The owner took the recommended option of each question on 2026-12-22. This table
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `aside` and `main` elements. Each `aside` has a name from its label prop and `tabindex="0"`, so the keyboard can scroll it (WCAG 2.1.1). With `sideControls`, a native `button` with `aria-expanded` and a `separator` with a value (WCAG 2.1.1, 2.5.7, 4.1.2). No other ARIA role. One `main` for each page. The reading order is the order of the focus: left slot, main slot, right slot. On the top bar step, the scroll margin at the top keeps a control with the focus out from under the top bar (WCAG 2.4.11). The page reflows at 320 CSS px with no horizontal scroll (WCAG 1.4.10). A link that skips the left slot: Q-4 |
+| DS-1 | The native `aside` and `main` elements. Each `aside` has a name from its label prop and `tabindex="0"`, so the keyboard can scroll it (WCAG 2.1.1). With `sideControls`, a native `button` with `aria-expanded` and a `separator` with a value (WCAG 2.1.1, 2.5.7, 4.1.2). No other ARIA role. One `main` for each page. A native `header` holds the slot `top`. The reading order is the order of the focus: slot `top`, left slot, main slot, right slot. On the top bar step, the scroll margin at the top keeps a control with the focus out from under the top bar (WCAG 2.4.11). The page reflows at 320 CSS px with no horizontal scroll (WCAG 1.4.10). A link that skips the left slot: Q-4 |
 | DS-2 | `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, on `color.surface` 16.29:1 light and 15.12:1 dark. `color.muted` on `color.page` 6.09:1 light and 5.54:1 dark, on `color.surface` 5.62:1 light and 5.10:1 dark. The side slots have `color.side` (Q-6). `color.text` on `color.side` is 16.29:1 light and 17.32:1 dark (C-5). `color.muted` on `color.side` is 5.62:1 light and 5.84:1 dark (C-5). `color.focus` has the values of the seal (L-4), so the pair "seal on side" of C-5 gives it: 4.17:1 light and 5.29:1 dark. The pairs above are the pairs of text and muted text on each ground of the Frame. [Q-10](#questions-to-the-owner) asks who sets the text colour of a side slot |
 | DS-3 | The style reads only the variables of the section "Tokens". It holds no raw colour or font value. The 2 widths of the container queries are numbers: Q-12 option A. The keywords of M-4 have no path |
 | DS-4 | The spec uses the terms Frame, DocLayout, PartNav, Toc, Link, VisuallyHidden, slot, header, screen, `leftLabel`, `rightLabel`, `skipLabel`, `sideControls`, `variant`, `tone`, hover, focus-visible, focus ring and fixture |

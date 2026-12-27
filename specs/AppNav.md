@@ -1,5 +1,5 @@
 ---
-description: "The spec of the AppNav: the links between the pages of an app, as a list in the side column and as a top bar on a phone."
+description: "The spec of the AppNav: the links between the pages of an app, as a list in the side column, as 1 line in a top bar and as a top bar on a phone."
 tags: [spec, component]
 timestamp: 2026-12-22T12:50:00Z
 ---
@@ -15,8 +15,8 @@ Bottom line: an AppNav shows the links to the pages of an app and marks the curr
 - An app with a few pages puts it in the slot `top` of the Frame instead. The AppNav is then the side column laid flat (S-1, Q-12): the app name, the links in 1 line, and the slot `end` with the tools of the app, for example a [ModeSwitch](ModeSwitch.md) and a [Menu](Menu.md).
 - In the slot `top`, the links that do not fit go to the list of the button "More". The prop `moreLabel` gives its text. The current link always stays in the bar, and each list keeps the order of `items`.
 - The button "More" opens a list of links, not an ARIA menu. The links keep their role and their look (disclosure pattern of the ARIA Authoring Practices). Escape, a press on a link, a press outside and a focus that leaves the list close it, as the list of the phone.
-- The behaviour `app-nav` counts the links that fit. It counts again when the bar, the texts, the fonts or the current page change. If the link or the button with the focus goes away, the focus moves to the button "More", or to the first link when no "More" shows.
-- With no `moreLabel`, or with no script, the links that do not fit scroll to the side in the bar.
+- The behaviour `app-nav` counts the links that fit. It counts again when the bar, a link, the texts, the tools, the fonts or the current page change. A link with the focus can move between the bar and the list. The focus then moves to the button "More", or to the same link in the bar. On a phone, it moves to the button of the phone.
+- With no `moreLabel`, or while the script does not run, the links that do not fit scroll to the side in the bar.
 - The navigation row, its hover state and the top bar of a phone are one component. They hold the same links, and the step of the Frame changes only their form.
 - The [PartNav](PartNav.md) links to the parts of one document. The AppNav links to the pages of an app.
 - The AppNav is a native `nav` element with a list of native links. A link works with no script.
@@ -52,6 +52,7 @@ Bottom line: an AppNav shows the links to the pages of an app and marks the curr
 - The open list scrolls inside the height of the viewport less the bar. The [Frame](Frame.md) does not cut a top bar that holds a button with `aria-expanded` (Q-9).
 - The app name shows in the side column and in the slot `top` from 880 px. The button and the page name show only on the top bar step. The slot `end` shows on the top bar step, and in the slot `top` on each step. With no current item, the bar has no page name.
 - The page name ends with "…" when the bar has no space for it. The current link has the full text.
+- In the slot `top`, a long app name wraps at 288 px, and a long current link ends with "…" when the bar has no space for it. A screen reader reads the full text. The other links go to the list "More".
 
 ## Props
 
@@ -100,10 +101,10 @@ The component style reads only `--ui-*` variables.
 | `height.large` | `--ui-height-large` | 55 px | S-5, L-3 | The top bar, and a link in the open list |
 | `radius.control` | `--ui-radius-control` | 8 px | L-5 | The corners of a link |
 | `space.1` | `--ui-space-1` | 3 px | L-1, S-1 | Between 2 links, and above and below the text of a link (Q-4) |
-| `space.3` | `--ui-space-3` | 8 px | L-3 | The padding of a link and the icon to the label (Q-4) |
-| `space.4` | `--ui-space-4` | 13 px | L-3, S-5 | The button to the page name in the bar, and the padding of the open list at its sides and below |
+| `space.3` | `--ui-space-3` | 8 px | L-3, S-5 | The padding of a link, the icon to the label (Q-4), between 2 tools, and the button "More" to its list |
+| `space.4` | `--ui-space-4` | 13 px | L-3, S-5 | The button to the page name in the bar, the last link to the button "More", and the padding of the open list at its sides and below |
 | `space.6` | `--ui-space-6` | 34 px | S-1 | In the slot `top`: between the app name, the links and the slot `end` |
-| `space.9` | `--ui-space-9` | 144 px | L-1 | 2 times this value is the largest width of the app name in the bar and of the list "More" |
+| `space.9` | `--ui-space-9` | 144 px | K-4 | The least width of the list "More". 2 times this value is the largest width of the app name in the bar and of the list (Q-14) |
 | `color.surface`, `color.line`, `shadow.soft`, `radius.large` | `--ui-color-surface`, `--ui-color-line`, `--ui-shadow-soft`, `--ui-radius-large` | The card of a menu | K-4, L-4, L-5 | The list "More" |
 | `space.2` | `--ui-space-2` | 5 px | K-4 | The padding of the list "More" |
 | `space.5` | `--ui-space-5` | 21 px | L-1, L-3 | The app name to the list, and the padding of the bar at its sides |
@@ -116,12 +117,12 @@ The component style reads only `--ui-*` variables.
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | The native `nav`, `ul` and `a`, with a name and `aria-current="page"` (WCAG 1.3.1, 4.1.2). A native `button` with `aria-expanded` on the top bar step. The order of the links is the same on each page (WCAG 3.2.3). The open list does not cover the focused control: it closes when the focus leaves it (WCAG 2.4.11). In forced colours, the current link has the colours of a selected item |
-| DS-2 | Muted text on the side: 5.62 and 5.84 to 1, and 6.39 and 4.77 to 1 in classic. `color.text` on the page fill: 16.00 to 1 or more in each theme (C-5). `color.text` on the quiet fill of the side: 11.76 to 1 or more. The focus ring on the side: 4.17 to 1 or more. The page fill on the side has only 1.04 to 1.14 to 1, so the weight and the text colour also mark the current link. The weight is not a colour (WCAG 1.4.1) |
+| DS-2 | Muted text on the side: 5.62 and 5.84 to 1, and 6.39 and 4.77 to 1 in classic. `color.text` on the page fill: 16.00 to 1 or more in each theme (C-5). `color.text` on the quiet fill of the side: 11.76 to 1 or more. The focus ring on the side: 4.17 to 1 or more. The page fill on the side has only 1.04 to 1.14 to 1, so the weight and the text colour also mark the current link. In the list "More", muted text on `color.surface`: 5.62 and 5.10 to 1, and `color.text`: 16.29 and 15.12 to 1 (C-5). The weight is not a colour (WCAG 1.4.1) |
 | DS-3 | The style uses only the variables of the section "Tokens" |
 | DS-4 | The spec uses the terms AppNav, appName, menuLabel, end, app-nav, current, hover, focus-visible and label |
 | DS-5 | Each link has a 2 px ring inside its edge, so the ring does not touch the next link (L-4). In forced colours, the ring of the current link has the text colour of a selected item |
 | DS-6 | A link is 34 px high in the side column and 55 px high in the open list (L-3). Each meets the 24 by 24 px of WCAG 2.2 criterion 2.5.8 |
-| DS-7 | The fade of the fill in 150 ms. The list opens at once. Reduced motion sets the fade to 0 s (M-5) |
+| DS-7 | The fade of the fill in 150 ms. The list of the phone and the list "More" open at once. Reduced motion sets the fade to 0 s (M-5) |
 
 ## Fixtures
 
@@ -143,6 +144,7 @@ These cases are not fixtures of the core contract:
 | `top` | As `default`, in the slot `top` of a Frame of 1440 px, with a ModeSwitch in the slot `end` | The side column laid flat |
 | `topMore` | As `moreLabel`, in the slot `top` of a Frame of 880 px | The links that do not fit are in the list "More" |
 | `topMoreOpen` | As `topMore`, after a click on "More" | The open list |
+| `topLong` | As `long`, with `moreLabel: "More"`, in the slot `top` of a Frame of 880 px | A current link that ends with "…" |
 | `topNarrow` | As `topMore`, in a Frame of 390 px | The top bar of a phone, with each link in its list |
 | `topBarEnd` | As `long`, in a Frame of 390 px, with a Button in the slot `end` | A page name that ends with "…" |
 
@@ -163,6 +165,7 @@ These cases are not fixtures of the core contract:
 | Q-11 | To confirm. A script that does not load leaves a phone with no button and no list | Built, to confirm: accepted, because the page then does not move when the script starts. The other option shows the list in the flow until the script starts. Then each page moves as it opens |
 | Q-12 | Closed. The library had no top bar for a wide window | Owner answer, 2026-12-27: option A, "Side column laid flat". The links look as in the side column, 3 px between them, and the links that do not fit are under "More" (S-1) |
 | Q-13 | To confirm. The answer does not say what happens to a current link that does not fit | Built, to confirm: the current link always stays in the bar, so the user sees which page is open |
+| Q-14 | To confirm. No rule gives the largest width of the app name in the bar and of the list "More" | Built, to confirm: 288 px, 2 times the least width of a menu |
 
 ## Proposed terms
 

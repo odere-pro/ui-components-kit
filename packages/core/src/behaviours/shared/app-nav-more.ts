@@ -1,3 +1,4 @@
+import { nextFrame } from '../frame.ts';
 import { bindDisclosure } from './disclosure.ts';
 
 type Parts = {
@@ -5,6 +6,7 @@ type Parts = {
   more: HTMLElement;
   button: HTMLButtonElement;
   rest: HTMLElement;
+  menu: HTMLElement | null;
 };
 
 function partsOf(root: HTMLElement): Parts | undefined {
@@ -14,13 +16,15 @@ function partsOf(root: HTMLElement): Parts | undefined {
   const more = find('more');
   const button = find<HTMLButtonElement>('more-button');
   const rest = find('more-list');
-  return list && more && button && rest ? { list, more, button, rest } : undefined;
+  return list && more && button && rest
+    ? { list, more, button, rest, menu: find('menu-button') }
+    : undefined;
 }
 
 const rowsOf = (list: HTMLElement) => [...list.children] as HTMLElement[];
 const isCurrent = (row: HTMLElement) => row.querySelector('[aria-current]') !== null;
 
-function fit({ list, more, rest }: Parts): void {
+function fit({ list, more, button, rest }: Parts): boolean {
   const rows = rowsOf(list);
   const twins = rowsOf(rest);
   const show = (index: number, inBar: boolean): void => {
@@ -36,33 +40,70 @@ function fit({ list, more, rest }: Parts): void {
   more.hidden = false;
   const isBar = getComputedStyle(more).display !== 'none';
   more.hidden = true;
-  if (!isBar || !wraps()) return;
+  if (!isBar || !wraps()) {
+    button.setAttribute('aria-expanded', 'false');
+    return isBar;
+  }
   more.hidden = false;
   for (let index = rows.length - 1; index >= 0 && wraps(); index -= 1) {
     const row = rows[index];
     if (row && !isCurrent(row)) show(index, false);
   }
+  return isBar;
+}
+
+function placeOf({ list, more, button, rest, menu }: Parts, focused: Element, isBar: boolean) {
+  if (!isBar) return focused !== menu && focused.getClientRects().length === 0 ? menu : null;
+  if (!focused.closest('[hidden]')) return null;
+  if (!more.hidden) return button;
+  const index = rowsOf(rest).findIndex((row) => row.contains(focused));
+  return rowsOf(list)[Math.max(index, 0)]?.querySelector('a') ?? null;
 }
 
 export function bindMore(root: HTMLElement): () => void {
   const parts = partsOf(root);
   if (!parts) return () => undefined;
-  const { list, more, button } = parts;
+  const { list, more } = parts;
   const page = root.ownerDocument;
+  const seen = new WeakSet<Element>();
+  let isBound = true;
+  let waits = false;
   const update = (): void => {
+    if (!isBound) return;
     const focused = page.activeElement;
-    fit(parts);
+    const isBar = fit(parts);
     if (!(focused instanceof HTMLElement) || !root.contains(focused)) return;
-    if (focused.closest('[hidden]'))
-      (more.hidden ? list.querySelector('a') : button)?.focus({ preventScroll: true });
+    const place = placeOf(parts, focused, isBar);
+    if (place) place.focus({ preventScroll: true });
     else if (focused !== page.activeElement) focused.focus({ preventScroll: true });
   };
   const sizes = new ResizeObserver(update);
-  const content = new MutationObserver(update);
+  const links = new ResizeObserver(() => {
+    if (waits) return;
+    waits = true;
+    nextFrame(() => {
+      waits = false;
+      update();
+    });
+  });
+  const watch = (): void => {
+    const boxes = [root, ...root.children].filter((box) => box !== list && box !== more);
+    const rows = rowsOf(list);
+    for (const box of [...boxes, ...rows]) {
+      if (seen.has(box)) continue;
+      seen.add(box);
+      (box.parentElement === list ? links : sizes).observe(box);
+    }
+  };
+  const content = new MutationObserver(() => {
+    watch();
+    update();
+  });
   const { fonts } = page as Partial<Pick<Document, 'fonts'>>;
-  const stop = bindDisclosure(more, button);
-  for (const box of [root, ...root.children]) if (box !== list && box !== more) sizes.observe(box);
-  content.observe(list, {
+  const stop = bindDisclosure(more, parts.button);
+  root.dataset.uiFits = '';
+  watch();
+  content.observe(root, {
     attributeFilter: ['aria-current'],
     characterData: true,
     childList: true,
@@ -71,10 +112,13 @@ export function bindMore(root: HTMLElement): () => void {
   fonts?.addEventListener('loadingdone', update);
   update();
   return () => {
+    isBound = false;
     sizes.disconnect();
+    links.disconnect();
     content.disconnect();
     fonts?.removeEventListener('loadingdone', update);
     stop();
+    delete root.dataset.uiFits;
     for (const row of rowsOf(list)) row.hidden = false;
     more.hidden = true;
   };

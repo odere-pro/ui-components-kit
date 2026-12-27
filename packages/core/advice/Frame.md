@@ -20,6 +20,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - A navigation in the slot `left` or in the slot `top`, such as an AppNav.
 - A PageTitle in the slot `header`. It gives the page its `h1`.
+- `leftLabel`, also when the page has a slot `top` and no left column. It then has no effect.
 - `rightLabel` when the slot `right` has content.
 - `sideControls` when the user must be able to resize or collapse the side columns. The browser keeps the choice in its local storage, in 4 keys that start with `odere-pro-`.
 - With `sideControls`, the script `sideColumns.prePaint` of `@odere-pro/ui-components-kit-core` in the `head`. It sets the saved widths before the first paint. If your policy refuses inline scripts, serve its text as a file and load it with `<script src>`.

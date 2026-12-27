@@ -101,6 +101,21 @@ describe('S-1 the top bar of an app on a wide screen', () => {
       assert.ok(top >= BAR - 1, `the target is at ${top}`);
     }));
 
+  test('Tab back to a control above the screen puts it under the bar, not behind it', () =>
+    visit({ viewport: LAPTOP }, async ({ page }) => {
+      const link = page.locator('main a').first();
+      await page.locator('#warehouse-9').evaluate((target) => {
+        target.tabIndex = -1;
+        target.focus();
+        target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      });
+      await page.keyboard.press(browserName === 'webkit' ? 'Alt+Shift+Tab' : 'Shift+Tab');
+      assert.equal(await focused(link), true);
+      await page.waitForFunction(() => document.activeElement.getBoundingClientRect().top >= 0);
+      const top = await link.evaluate((target) => target.getBoundingClientRect().top);
+      assert.ok(top >= BAR - 1, `the link is at ${top}`);
+    }));
+
   test('with no script the bar scrolls to the side, and the page does not', () =>
     visit({ viewport: LAPTOP, javaScriptEnabled: false }, async ({ page, bar, inBar, more }) => {
       assert.equal(await more.isVisible(), false);

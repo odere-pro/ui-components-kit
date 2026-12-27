@@ -3,13 +3,20 @@ import { bindAppNav } from './app-nav.ts';
 
 const LINK = 100;
 const stops: Array<() => void> = [];
-let resize: () => void = () => undefined;
+const sizes: FakeSizes[] = [];
+const resize = (box: Element) =>
+  sizes.filter(({ boxes }) => boxes.has(box)).forEach(({ tell }) => tell());
 
 class FakeSizes {
+  boxes = new Set<Element>();
+  tell: () => void;
   constructor(tell: () => void) {
-    resize = tell;
+    this.tell = tell;
+    sizes.push(this);
   }
-  observe = vi.fn();
+  observe(box: Element) {
+    this.boxes.add(box);
+  }
   unobserve = vi.fn();
   disconnect = vi.fn();
 }
@@ -83,6 +90,7 @@ describe('S-1 app-nav: the links that do not fit in the top bar go under "More"'
   beforeEach(() => vi.stubGlobal('ResizeObserver', FakeSizes));
   afterEach(() => {
     stops.splice(0).forEach((stop) => stop());
+    sizes.splice(0);
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     document.body.replaceChildren();
@@ -107,10 +115,10 @@ describe('S-1 app-nav: the links that do not fit in the top bar go under "More"'
   });
 
   it('counts again when the bar gets another width', () => {
-    const { layout, inBar, more } = bound(FIVE, 'one', { room: 300 });
+    const { layout, nav, inBar, more } = bound(FIVE, 'one', { room: 300 });
     expect(inBar()).toEqual(['one', 'two']);
     layout.room = 500;
-    resize();
+    resize(nav);
     expect(inBar()).toEqual(FIVE);
     expect(more.hidden).toBe(true);
   });
@@ -123,9 +131,9 @@ describe('S-1 app-nav: the links that do not fit in the top bar go under "More"'
   });
 
   it('shows each link in the side column and on a phone', () => {
-    const { layout, inBar, more } = bound(FIVE, 'one', { room: 300 });
+    const { layout, nav, inBar, more } = bound(FIVE, 'one', { room: 300 });
     layout.bar = false;
-    resize();
+    resize(nav);
     expect(inBar()).toEqual(FIVE);
     expect(more.hidden).toBe(true);
   });
@@ -143,14 +151,51 @@ describe('S-1 app-nav: the links that do not fit in the top bar go under "More"'
   });
 
   it('does not lose the focus when the link with the focus goes away', () => {
-    const { layout, list, button } = bound(FIVE, 'one', { room: 500 });
+    const { layout, nav, list, button } = bound(FIVE, 'one', { room: 500 });
     list.querySelector<HTMLElement>('[href="#five"]')?.focus();
     layout.room = 300;
-    resize();
+    resize(nav);
     expect(document.activeElement).toBe(button);
+  });
+
+  it('keeps the focus on the same link when it comes back from "More" to the bar', () => {
+    const { layout, nav, list, find } = bound(FIVE, 'one', { room: 300 });
+    find('[data-part="more-list"] [href="#four"]').focus();
     layout.room = 500;
-    resize();
-    expect(document.activeElement).toBe(list.querySelector('a'));
+    resize(nav);
+    expect(document.activeElement).toBe(list.querySelector('[href="#four"]'));
+  });
+
+  it('gives the focus to the button of the phone when the open list goes away', () => {
+    const { layout, nav, button, find } = bound(FIVE, 'one', { room: 300 });
+    const link = find('[data-part="more-list"] [href="#four"]');
+    button.click();
+    link.focus();
+    layout.bar = false;
+    vi.spyOn(link, 'getClientRects').mockReturnValue([] as unknown as DOMRectList);
+    resize(nav);
+    expect(document.activeElement).toBe(find('[data-part="menu-button"]'));
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('counts again when a link gets wider, such as with more space between the letters', async () => {
+    const { layout, list, inBar } = bound(FIVE, 'one', { room: 500 });
+    layout.room = 300;
+    resize(list.children[4] as Element);
+    await vi.waitFor(() => expect(inBar()).toEqual(['one', 'two']));
+  });
+
+  it('counts again when the app adds a tool or a link later', async () => {
+    const { layout, nav, list, inBar } = bound(FIVE, 'one', { room: 500 });
+    layout.room = 300;
+    const tools = document.createElement('div');
+    nav.append(tools);
+    await vi.waitFor(() => expect(inBar()).toEqual(['one', 'two']));
+    layout.room = 500;
+    resize(tools);
+    expect(inBar()).toEqual(FIVE);
+    list.lastElementChild?.remove();
+    await vi.waitFor(() => expect(inBar()).toHaveLength(4));
   });
 
   it('shows each link again and no "More" after the cleanup', () => {
@@ -158,5 +203,6 @@ describe('S-1 app-nav: the links that do not fit in the top bar go under "More"'
     bindAppNav(nav)();
     expect(inBar()).toEqual(FIVE);
     expect(more.hidden).toBe(true);
+    expect(nav.hasAttribute('data-ui-fits')).toBe(false);
   });
 });

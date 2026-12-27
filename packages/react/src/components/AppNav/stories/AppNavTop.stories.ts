@@ -3,6 +3,7 @@ import { expect, userEvent, waitFor } from 'storybook/test';
 import AppNavTop from './AppNavTop.tsx';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
+import { focusRing } from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -73,7 +74,7 @@ export const Top = {
     await userEvent.tab();
     await expect(firstOf(canvasElement, '.ui-frame > a')).toHaveFocus();
     await userEvent.tab();
-    await expect(first).toHaveFocus();
+    await focusRing(first);
     firstOf<HTMLElement>(canvasElement, '[data-ui-mode] > button').focus();
     await userEvent.tab({ shift: true });
     await expect([...list.querySelectorAll('a')].at(-1)).toHaveFocus();
@@ -129,13 +130,27 @@ export const TopMoreOpen = {
       true,
     );
     await userEvent.tab();
-    await expect(first).toHaveFocus();
+    await focusRing(first);
     await userEvent.keyboard('{Escape}');
-    await expect(more).toHaveFocus();
+    await focusRing(more);
     await expect(rest).not.toBeVisible();
     await userEvent.keyboard('{Enter}');
     await expect(rest).toBeVisible();
     await expect(boxOf(bar).height).toBe(55);
+  },
+};
+
+export const TopLong = {
+  args: { ...args, nav: { ...fixtures.long, moreLabel: 'More' } },
+  play: async ({ canvasElement }: Play) => {
+    const { bar, list, end } = at(canvasElement, 880);
+    await inOneLine(bar);
+    const current = firstOf<HTMLElement>(list, '[aria-current="page"]');
+    const label = firstOf<HTMLElement>(current, 'span');
+    await expect(boxOf(current).right).toBeLessThanOrEqual(boxOf(list).right + 0.5);
+    await expect(boxOf(list).right).toBeLessThanOrEqual(boxOf(end).left);
+    await expect(getComputedStyle(label).textOverflow).toBe('ellipsis');
+    await expect(current).toHaveAccessibleName(label.textContent);
   },
 };
 

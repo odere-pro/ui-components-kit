@@ -117,7 +117,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Total row | All cells in weight 500 and the text colour, as high as the other rows | The last row. It has no line of its own, so the table ends open under it |
 
 - The caption is the name of the table. If a title directly above says the same, the caption is for screen readers only.
-- A cell with a number or a time sits at the end side. In a DataTable, a cell of the kind number is muted, and a cell of the kind code uses the Code role in the muted colour.
+- A cell with a number or a time sits at the end side. In a DataTable, a cell of the kind number is muted, and a cell of the kind code uses the Code role in the muted colour. The total row has neither: all its cells have the text colour.
 - A cell with the state of an agent shows an `AgentState`.
 
 ## Dialog (K-8)

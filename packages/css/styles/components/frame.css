@@ -385,7 +385,9 @@
   }
 
   @container ui-frame (880px <= width < 1266px) {
-    :root[data-left-collapsed] .ui-frame[data-ui-side-controls] > [data-slot='right'] {
+    :root[data-left-collapsed]
+      .ui-frame[data-ui-side-controls]:has(> [data-slot='left'])
+      > [data-slot='right'] {
       padding-inline-start: var(--ui-space-7);
     }
   }
@@ -494,10 +496,33 @@
         block-size: auto;
         min-block-size: var(--ui-height-large);
       }
+
+      .ui-frame:has(> [data-slot='top']):has(> [data-slot='left'] [aria-expanded]) {
+        grid-template-rows: auto auto auto 1fr;
+      }
+
+      .ui-frame > [data-slot='top'] ~ [data-slot='left']:has([aria-expanded]) {
+        grid-row: 2;
+      }
+
+      .ui-frame > [data-slot='top'] ~ [data-slot='left']:has([aria-expanded]) ~ main {
+        grid-row: 3;
+      }
+
+      .ui-frame
+        > [data-slot='top']
+        ~ [data-slot='left']:has([aria-expanded])
+        ~ [data-slot='right'] {
+        grid-row: 4;
+      }
     }
   }
 
   @media (forced-colors: active) {
+    .ui-frame > [data-slot='top'] {
+      border-block-end: var(--ui-border-width) solid;
+    }
+
     .ui-frame > [data-part='left-handle']::before,
     .ui-frame > [data-part='right-handle']::before {
       background: ButtonText;

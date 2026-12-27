@@ -88,7 +88,7 @@
 
   .ui-table[data-compact] tfoot > tr > * {
     block-size: var(--ui-size-row-compact);
-    padding-block: calc((var(--ui-size-row-compact) - var(--ui-type-body-line-height)) / 2);
+    padding-block: var(--ui-space-1);
   }
 
   .ui-table[data-compact] tbody > tr > th {

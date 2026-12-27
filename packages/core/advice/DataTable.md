@@ -22,7 +22,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - `caption` is the name of the table for a screen reader. It is always required.
 - The first column names each row, so put the name or the id of the row there.
-- The first value of `total` names the total row for a screen reader. It is always required.
+- The first value of `total` names the total row for a screen reader. Do not leave it empty.
 - A wide table scrolls in its own box, and the keyboard can scroll it.
 
 ## Mistakes

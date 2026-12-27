@@ -41,5 +41,6 @@ timestamp: 2026-12-23T12:30:00Z
 - 2 items with `current`, or an empty `items` list. The build stops.
 - An `icon` name that the library does not have. The build stops. Write a name such as `chat_multiple`, with no size.
 - A control in the slot `end` that the user also needs on a wide screen, with the AppNav in the slot `left`. It does not show there. Put the AppNav in the slot `top`.
+- More than 2 tools in the slot `end`. On a phone they take the space of the page name.
 - Many links in the slot `top` with no `moreLabel`. The bar then scrolls to the side.
 - Icons in the slot `top` with many links. They take the space of the texts.
