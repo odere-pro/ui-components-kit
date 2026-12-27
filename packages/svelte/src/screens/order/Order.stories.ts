@@ -1,9 +1,14 @@
 import { appNavList, aura, emptyStart, toastMessages } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
-import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { answerAfter, heldAnswer } from '../../compositions/shared/fake-server.ts';
-import { keepPage, startExample, type Play } from '../../compositions/shared/story.ts';
+import {
+  isUnderBadge,
+  keepPage,
+  startExample,
+  toastSays,
+  type Play,
+} from '../../compositions/shared/story.ts';
 import { hrefOf } from '../shared/app.ts';
 import Order from './Order.svelte';
 import { orderPage } from './order.ts';
@@ -33,8 +38,7 @@ const taken = async (canvas: HTMLElement) => {
   await waitFor(() =>
     expect(page.getByRole('heading', { name: '12 boxes are on the way' })).toHaveFocus(),
   );
-  await waitFor(() => expect(page.getByText('12 boxes are on the way from Malmö')).toBeVisible());
-  await settled(firstOf(canvas, '.ui-toast'));
+  await toastSays(canvas, '12 boxes are on the way from Malmö');
   return page;
 };
 
@@ -58,6 +62,7 @@ export const Default = {
       'href',
       hrefOf('orders'),
     );
+    await isUnderBadge(canvas.getByText(/^Malmö has 40 of them/));
   },
 };
 
@@ -82,6 +87,7 @@ export const BoxOnTheWay = {
     await expect(canvas.getByText('Packing')).toBeVisible();
     await expect(canvas.getByText('Late')).not.toBeVisible();
     await expect(canvas.getByText('Box M sent from Malmö')).toBeVisible();
+    await isUnderBadge(canvas.getByText(/^They leave Malmö today/));
   },
 };
 
@@ -125,7 +131,7 @@ export const PackedAndSent = {
     await expect(canvas.getByRole('heading', { name: 'The van comes today' })).toHaveFocus();
     await userEvent.click(canvas.getByRole('button', { name: 'Mark as sent' }));
     await expect(canvas.getByText('Sent')).toBeVisible();
-    await waitFor(() => expect(canvas.getByText('Order 2184 is marked as sent')).toBeVisible());
+    await toastSays(canvasElement, 'Order 2184 is marked as sent');
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }));
     await expect(canvas.getByText('Packing')).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Mark as sent' })).toHaveFocus();

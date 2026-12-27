@@ -46,6 +46,10 @@
   list-style: none;
 }
 
+.new-delivery [data-result]:empty {
+  position: absolute;
+}
+
 .new-delivery [data-plan][data-empty] {
   color: var(--ui-color-muted);
 }

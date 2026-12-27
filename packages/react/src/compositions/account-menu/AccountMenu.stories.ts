@@ -1,4 +1,4 @@
-import { menuList } from '@odere-pro/ui-components-kit-core';
+import { appNavList, menuList } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, within } from 'storybook/test';
 import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { keepPage, startExample, type Play } from '../shared/story.ts';
@@ -6,7 +6,7 @@ import AccountMenu from './AccountMenu.tsx';
 import { bindAccountMenu } from './account-menu.ts';
 
 const start = async (canvas: HTMLElement) => {
-  await startExample(canvas, menuList.bindMenus, bindAccountMenu);
+  await startExample(canvas, appNavList.bindAppNavs, menuList.bindMenus, bindAccountMenu);
   return within(canvas);
 };
 

@@ -14,7 +14,6 @@ export default function Proposal({ store }: Props) {
     <>
       <Card
         title="Take box M from Malmö"
-        text={proposal}
         data-stage="late"
         data-proposal
         actions={
@@ -28,32 +27,39 @@ export default function Proposal({ store }: Props) {
           </>
         }
       >
-        <ProvenanceBadge label="Written by" agent="agent-2" data-origin />
-        <AgentState
-          state="working"
-          label="Working"
-          step="agent-2 asks Malmö for 12 boxes"
-          data-work
-          hidden
-        />
+        <div className="store-app-agent-text">
+          <ProvenanceBadge label="Written by" agent="agent-2" data-origin />
+          <AgentState
+            state="working"
+            label="Working"
+            step="agent-2 asks Malmö for 12 boxes"
+            data-work
+            hidden
+          />
+          <p>{proposal}</p>
+        </div>
       </Card>
       <Card
         title="12 boxes are on the way"
-        text={`They leave Malmö today. ${store} packs this order when they come.`}
         data-stage="moved"
         hidden
         actions={<Button label="Undo the move" value="back" />}
       >
-        <ProvenanceBadge label="Written by" agent="agent-2" />
+        <div className="store-app-agent-text">
+          <ProvenanceBadge label="Written by" agent="agent-2" />
+          <p>{`They leave Malmö today. ${store} packs this order when they come.`}</p>
+        </div>
       </Card>
       <Card
         title="The proposal waits"
-        text="The agent asks again tomorrow. The order stays late until then."
         data-stage="later"
         hidden
         actions={<Button label="Show the proposal" value="back" />}
       >
-        <ProvenanceBadge label="Written by" agent="agent-2" />
+        <div className="store-app-agent-text">
+          <ProvenanceBadge label="Written by" agent="agent-2" />
+          <p>The agent asks again tomorrow. The order stays late until then.</p>
+        </div>
       </Card>
     </>
   );

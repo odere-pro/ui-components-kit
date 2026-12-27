@@ -8,9 +8,9 @@ import {
   taskReview,
   toastMessages,
 } from '@odere-pro/ui-components-kit-core';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 import { answerAfter, heldAnswer } from '../../compositions/shared/fake-server.ts';
-import { keepPage, startExample, type Play } from '../../compositions/shared/story.ts';
+import { keepPage, startExample, toastSays, type Play } from '../../compositions/shared/story.ts';
 import AgentTasks from './AgentTasks.tsx';
 import { agentTasks } from './agent-tasks.ts';
 
@@ -84,14 +84,14 @@ export const CommitsTheChange = {
     await userEvent.click(page.getAllByRole('button', { name: 'Accept' })[0] ?? canvasElement);
     await press('Reject');
     await press('Commit');
-    await waitFor(() => expect(page.getByText('1 part still needs a decision')).toBeVisible());
+    await toastSays(canvasElement, '1 part still needs a decision');
     await expect(page.getByText(/export const deliveryDay/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Accept' })).toHaveFocus();
     await press('Accept');
     await press('Commit');
     await expect(page.getByRole('button', { name: 'Commits 2 parts' })).toBeVisible();
     send();
-    await waitFor(() => expect(page.getByText('2 parts committed to delivery-day')).toBeVisible());
+    await toastSays(canvasElement, '2 parts committed to delivery-day');
     await expect(card(delivery).getByText('Done')).toBeVisible();
     await expect(card(delivery).getByRole('button')).toHaveFocus();
     await expect(page.getByRole('button', { name: 'Done 2' })).toBeVisible();
@@ -139,7 +139,7 @@ export const AgentsGoOn = {
     await expect(page.getByRole('heading', { name: photos })).toHaveFocus();
     await expect(page.getByText('Make the last 14 photos')).toBeVisible();
     send();
-    await waitFor(() => expect(page.getByText('agent-5 is ready for your review')).toBeVisible());
+    await toastSays(canvasElement, 'agent-5 is ready for your review');
     await expect(page.getByRole('button', { name: 'Commit' })).toBeVisible();
     await press('Back to the tasks');
     await expect(card(photos).getByRole('button', { name: 'Open the review' })).toHaveFocus();

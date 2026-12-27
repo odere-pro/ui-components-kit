@@ -18,6 +18,18 @@
   align-items: start;
 }
 
+.store-app-agent-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-3);
+  justify-items: start;
+}
+
+.store-app-agent-text > p {
+  margin: 0;
+  color: var(--ui-color-muted);
+}
+
 :is(.store-app-block, .store-app-pair)[hidden] {
   display: none;
 }

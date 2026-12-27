@@ -74,6 +74,20 @@ export const guideExceptions: readonly ReactException[] = [
   },
   {
     story: PRINCIPLES,
+    astro:
+      'The command installs the newest version from npm. For a small app that uses the packages, look at ',
+    react:
+      'The packages are not on npm yet, so this command works after the first release. Until then, copy how ',
+    reason: 'React is private until its first release.',
+  },
+  {
+    story: PRINCIPLES,
+    astro: ' in the repository.',
+    react: ' in the repository installs them from files.',
+    reason: 'React is private until its first release.',
+  },
+  {
+    story: PRINCIPLES,
     astro: 'fixtures/astro-app',
     react: 'fixtures/react-app',
     reason: 'Each library has its own test app.',

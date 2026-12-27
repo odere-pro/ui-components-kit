@@ -1,4 +1,6 @@
 import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { gapBetween } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import { answerAfter } from '../shared/fake-server.ts';
 import { keepPage, startExample, type Play } from '../shared/story.ts';
 import SignIn from './SignIn.astro';
@@ -31,6 +33,10 @@ export const Default = {
     await expect(canvas.queryByRole('article', { name: 'You are signed in' })).toBeNull();
     await expect(canvas.getByRole('button', { name: 'Sign in' })).toBeVisible();
     await expect(canvas.getByText(/do not go together/)).not.toBeVisible();
+    await expect(canvas.getByRole('alert')).toBeInTheDocument();
+    await expect(
+      gapBetween(firstOf(canvasElement, 'header'), firstOf(canvasElement, '.ui-field')),
+    ).toBe(13);
   },
 };
 

@@ -22,9 +22,9 @@ export default function ProgressParts({ sections }: Props) {
         <div>
           <h3>PartNav: the list of all parts</h3>
           <p>
-            The reader sees the full page as a list. The part in view has the full text colour and a
-            line next to it, and the other parts are muted. Here, the parts are the sections of this
-            page. Press one to go there.
+            The reader sees the full page as a list. The link and the number of the part in view
+            have the text colour, and the other parts are muted. Here, the parts are the sections of
+            this page. Press one to go there.
           </p>
           <p>
             Use it in the left column of a long page with numbered parts. Do not use it for the

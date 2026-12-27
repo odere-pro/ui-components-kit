@@ -41,7 +41,7 @@ const tasks = [
   <body>
     <main>
       <h1>Tasks of the agents</h1>
-      <div id="tasks">
+      <div id="tasks" class="tasks">
         {tasks.map(({ id, title, state, stateLabel, age, branch, file }) => (
           <TaskCard
             data-task={id}
@@ -108,3 +108,10 @@ const tasks = [
     </script>
   </body>
 </html>
+
+<style>
+  .tasks {
+    display: grid;
+    gap: var(--ui-space-5);
+  }
+</style>

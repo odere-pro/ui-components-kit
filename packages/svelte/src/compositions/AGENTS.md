@@ -27,6 +27,7 @@ A story of 1 component does not show if the components work together. An example
 ### Stories
 
 - `startExample` stops each behaviour that `whileShown` started, then binds the behaviours to the canvas. `keepPage` stops them again after the story.
+- `toastSays` waits for the text of the Toast, then for the end of its motion, then checks that the reader sees it. Do not put `toBeVisible` of a Toast in a `waitFor`: its limit of 1 s is real time, so on a busy computer it ends before the motion does.
 - `bindExample` marks its root with `data-example-bound`, so a second bind of the same example does nothing. With 2 binds, Undo does nothing.
 - A press on a link to `#id` stays in the frame of the story: `.storybook/preview.ts` does that for each story. So a story can follow such a link in its `play`.
 - A story does what a user does and tests what the user sees. `toHaveTextContent` also reads a hidden text, so use `toBeVisible` for a message.

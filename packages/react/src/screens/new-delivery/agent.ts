@@ -44,7 +44,6 @@ export const agentOf = (
     fill.hidden = works || before.size === steps.length;
     back.hidden = works || before.size === 0;
     result.textContent = text;
-    result.hidden = text === '';
     onWork(works);
     if (wasInside) [stop, back, fill].find(({ hidden }) => !hidden)?.focus();
   };

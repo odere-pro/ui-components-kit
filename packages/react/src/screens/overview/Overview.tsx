@@ -119,7 +119,6 @@ export default function Overview({ state = 'ready' }: Props) {
             />
             <Card
               title="The 3 late orders wait for the same box"
-              text="Box M is out of stock in Lund, Uppsala and Umeå. Malmö has 40. The agent can move 12 of them today."
               actions={
                 <>
                   <Button label="Move 12 boxes" value="move" seal>
@@ -129,7 +128,13 @@ export default function Overview({ state = 'ready' }: Props) {
                 </>
               }
             >
-              <ProvenanceBadge label="Written by" agent="agent-2" />
+              <div className="store-app-agent-text">
+                <ProvenanceBadge label="Written by" agent="agent-2" />
+                <p>
+                  Box M is out of stock in Lund, Uppsala and Umeå. Malmö has 40. The agent can move
+                  12 of them today.
+                </p>
+              </div>
             </Card>
           </div>
         </Section>

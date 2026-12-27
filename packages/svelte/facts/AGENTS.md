@@ -23,11 +23,12 @@ An agent guesses the props of a component that it does not know. The facts come 
 | `pattern.ts` | The page of a pattern, from `docs/patterns/<name>.md` and `examples/patterns/<name>.svelte` |
 | `theme.ts` | `theme.md` and `theme.json`: each `--ui-` variable, its value in each mode, and the colour pairs with the contrast that each needs |
 | `index-page.ts` | `index.md`: the start page, with the rules for each component |
-| `markdown.ts`, `text.ts` | Read the sections of a Markdown file. `plain` drops the rule IDs, the links and the sentences about this repo |
+| `markdown.ts`, `text.ts` | Read the sections of a Markdown file. `plain` drops the rule IDs, the links and the sentences about this repo. It points to the section "Needs" in place of the section "Side controls", which only the spec has |
 | `example-problems.ts` | Compiles an example for the browser and the server, and compares each prop and each snippet with the contract. Only the tests use it |
 | `example-server.ts` | Renders an example with the components of `src/`. Only the tests use it |
 | `facts.test.ts` | Each contract has a page with each prop, no page has a word of another framework, and a wrong source gives a problem |
 | `examples.test.ts` | Each example compiles with no warning, fits the contracts and renders |
+| `patterns.test.ts`, `patterns-page.ts` | The chat and the task view do the work of their user in Chromium: an answer, an error and the review of a task |
 
 ## Rules
 

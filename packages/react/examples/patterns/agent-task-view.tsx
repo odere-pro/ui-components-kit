@@ -1,7 +1,7 @@
 'use client';
 
 import '@odere-pro/ui-components-kit-css/theme.css';
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { flushSync } from 'react-dom';
 import InlineDiff from '@odere-pro/ui-components-kit-react/InlineDiff';
 import ReviewPanel from '@odere-pro/ui-components-kit-react/ReviewPanel';
@@ -56,6 +56,8 @@ const diffTexts = {
   count: '{reviewed} of {total} parts reviewed',
 };
 
+const cards: CSSProperties = { display: 'grid', gap: 'var(--ui-space-5)' };
+
 export default function AgentTaskView() {
   const [inReview, setInReview] = useState<string>();
 
@@ -68,7 +70,7 @@ export default function AgentTaskView() {
     <main>
       <title>Tasks of the agents</title>
       <h1>Tasks of the agents</h1>
-      <div hidden={inReview !== undefined}>
+      <div style={cards} hidden={inReview !== undefined}>
         {tasks.map(({ id, title, state, stateLabel, age, branch, file }) => (
           <TaskCard
             key={id}
