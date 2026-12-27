@@ -10,7 +10,7 @@ import {
   ruleOf,
   tokenRgb,
 } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
-import { box, control, inkFill, large, quiet, seal, square } from './button-look.ts';
+import { box, control, inkFill, large, quiet, seal, square } from './stories/button-look.ts';
 import StoryIcon from '../../test/StoryIcon.tsx';
 
 type Play = { canvasElement: HTMLElement };
