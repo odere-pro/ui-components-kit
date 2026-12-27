@@ -51,7 +51,7 @@ export default function AgentPanel() {
         actions={actions}
       >
         <AgentState state="working" label="Working" step={wordsOf('from')} hidden />
-        <p className="example-small" role="status" data-result="" hidden />
+        <p className="example-small" role="status" data-result="" />
       </Card>
       <Table caption="The plan" head={['Part', 'Value']} rows={[]} rowsContent={planRows} />
     </div>

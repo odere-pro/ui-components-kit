@@ -69,7 +69,10 @@ const freshStates = async () => {
     storyIds.filter((_, index) => index % PAGES === page),
   );
   const found = await Promise.all(parts.map((ids) => statesOf(ids, 'open')));
-  return new Map(found.flatMap(({ states }) => [...states]));
+  return {
+    states: new Map(found.flatMap(({ states }) => [...states])),
+    problems: found.flatMap(({ problems }) => problems),
+  };
 };
 
 const directions = { forward: [...storyIds], back: [...storyIds].reverse() };
@@ -79,15 +82,14 @@ describe('a story does not depend on the story before it', () => {
     '%s through the sidebar',
     { timeout: LIMIT },
     async ([, ids]) => {
-      const [fresh, { states, problems }] = await Promise.all([
-        freshStates(),
-        statesOf(ids, 'select'),
-      ]);
+      const [fresh, walked] = await Promise.all([freshStates(), statesOf(ids, 'select')]);
       const changed = ids.flatMap((id) =>
-        firstChange(fresh.get(id), states.get(id)).map((change) => `${id}: ${change}`),
+        firstChange(fresh.states.get(id), walked.states.get(id)).map(
+          (change) => `${id}: ${change}`,
+        ),
       );
-      expect([fresh.size, states.size]).toEqual([ids.length, ids.length]);
-      expect(problems).toEqual([]);
+      expect([fresh.states.size, walked.states.size]).toEqual([ids.length, ids.length]);
+      expect({ fresh: fresh.problems, walked: walked.problems }).toEqual({ fresh: [], walked: [] });
       expect(changed).toEqual([]);
     },
   );

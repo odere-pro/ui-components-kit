@@ -14,8 +14,7 @@
 
 <Card title="Take box M from Malmö" data-stage="late" data-proposal>
   <div class="store-app-agent-text">
-    <ProvenanceBadge label="Written by" agent="agent-2" data-origin />
-    <AgentState
+    <ProvenanceBadge label="Written by" agent="agent-2" data-origin /><AgentState
       state="working"
       label="Working"
       step="agent-2 asks Malmö for 12 boxes"

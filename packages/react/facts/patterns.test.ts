@@ -4,6 +4,12 @@ import type * as patternsPage from './patterns-page.tsx';
 
 type PatternsWindow = Window & { testPage: typeof patternsPage };
 
+const MUTED = 'rgb(1, 2, 3)';
+const theme = `
+  :root { --ui-space-3: 8px; --ui-space-5: 21px; --ui-color-muted: ${MUTED}; }
+  [hidden] { display: none !important; }
+`;
+
 describe('a pattern does the work of its user', () => {
   let page: TestPage['page'];
   let faults: string[];
@@ -14,6 +20,7 @@ describe('a pattern does the work of its user', () => {
   beforeAll(async () => {
     const entry = new URL('./patterns-page.tsx', import.meta.url).href;
     ({ page, faults, close } = await openTestPage(entry));
+    await page.addStyleTag({ content: theme });
   }, 90_000);
   afterAll(() => close());
   beforeEach(() => void (faults.length = 0));
@@ -28,6 +35,12 @@ describe('a pattern does the work of its user', () => {
       .poll(() => page.getByRole('status').allTextContents())
       .toContain('agent-2 reads the orders');
     await expect.poll(() => log.textContent(), { timeout: 3000 }).toContain('I read "Count again"');
+    const look = await page.getByText('I read "Count again"').evaluate((text) => ({
+      colour: getComputedStyle(text).color,
+      gap: getComputedStyle(text).marginTop,
+      before: text.previousElementSibling?.className,
+    }));
+    expect(look).toEqual({ colour: MUTED, gap: '8px', before: 'ui-provenance-badge' });
     expect(faults).toEqual([]);
   });
 
@@ -42,8 +55,33 @@ describe('a pattern does the work of its user', () => {
     expect(faults).toEqual([]);
   });
 
+  it('agent-chat shows an ErrorNote when the agent does not answer', async () => {
+    await show('AgentChat');
+    await page.evaluate(() => {
+      const { throwIfAborted } = AbortSignal.prototype;
+      AbortSignal.prototype.throwIfAborted = () => {
+        AbortSignal.prototype.throwIfAborted = throwIfAborted;
+        throw new Error('no answer');
+      };
+    });
+    await page.getByRole('textbox').fill('Count again');
+    await page.getByRole('textbox').press('Enter');
+    const note = page.getByRole('log').locator('.ui-error-note');
+    await expect
+      .poll(() => note.textContent().catch(() => ''), { timeout: 3000 })
+      .toContain('The agent did not answer. Send your message again.');
+    expect(await page.locator('[data-working]').count()).toBe(0);
+    expect(faults).toEqual([]);
+  });
+
   it('agent-task-view opens the review of the task and moves the focus to its title', async () => {
     await show('AgentTaskView');
+    const boxes = await page
+      .getByRole('article')
+      .evaluateAll((cards) =>
+        cards.map((card) => card.getBoundingClientRect().toJSON() as DOMRect),
+      );
+    expect(Math.round((boxes[1]?.top ?? 0) - (boxes[0]?.bottom ?? 0))).toBe(21);
     await page.getByRole('button', { name: 'Open the review' }).first().click();
     const title = page.getByRole('heading', { name: 'Count only the open orders' });
     await expect.poll(() => title.evaluate((node) => node === document.activeElement)).toBe(true);

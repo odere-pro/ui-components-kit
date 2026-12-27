@@ -187,6 +187,7 @@ describe('the clean text', () => {
       expect(text).toContain('__html: sideColumns.prePaint');
       expect(text).toContain('on the `html` element');
       expect(text).toContain('collapse each side column.');
+      expect(text).toContain('(see "Needs")');
       expect(text).not.toContain('Side controls');
     }
   });

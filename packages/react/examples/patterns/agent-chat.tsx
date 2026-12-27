@@ -5,9 +5,10 @@ import { useRef, useState, type CSSProperties } from 'react';
 import ChangePreview from '@odere-pro/ui-components-kit-react/ChangePreview';
 import ChatBubble from '@odere-pro/ui-components-kit-react/ChatBubble';
 import Composer from '@odere-pro/ui-components-kit-react/Composer';
+import ErrorNote from '@odere-pro/ui-components-kit-react/ErrorNote';
 import ProvenanceBadge from '@odere-pro/ui-components-kit-react/ProvenanceBadge';
 
-type Message = { from: 'user' | 'agent'; text: string };
+type Message = { from: 'user' | 'agent' | 'error'; text: string };
 
 const firstMessages: Message[] = [
   { from: 'user', text: 'Why is the total too high?' },
@@ -22,6 +23,10 @@ const work: CSSProperties = {
 };
 const chat: CSSProperties = { display: 'grid', gap: 'var(--ui-space-5)' };
 const list: CSSProperties = { ...chat, margin: 0, padding: 0, listStyle: 'none' };
+const agentText: CSSProperties = {
+  margin: 'var(--ui-space-3) 0 0',
+  color: 'var(--ui-color-muted)',
+};
 
 const askAgent = async (text: string, signal: AbortSignal): Promise<string> => {
   await new Promise((done) => setTimeout(done, 1000));
@@ -45,7 +50,8 @@ export default function AgentChat() {
     try {
       add({ from: 'agent', text: await askAgent(text, own.signal) });
     } catch {
-      if (!own.signal.aborted) add({ from: 'agent', text: 'I could not answer. Send it again.' });
+      if (!own.signal.aborted)
+        add({ from: 'error', text: 'The agent did not answer. Send your message again.' });
     } finally {
       if (run.current === own) setWorking(undefined);
     }
@@ -71,10 +77,14 @@ export default function AgentChat() {
                       <p>{text}</p>
                     </ChatBubble>
                   </li>
+                ) : from === 'error' ? (
+                  <li key={index}>
+                    <ErrorNote errorLabel="Error." message={text} />
+                  </li>
                 ) : (
                   <li key={index}>
                     <ProvenanceBadge label="Written by" agent="agent-2" />
-                    <p>{text}</p>
+                    <p style={agentText}>{text}</p>
                   </li>
                 ),
               )}
