@@ -47,7 +47,7 @@ export default function Proposal({ store }: Props) {
       >
         <div className="store-app-agent-text">
           <ProvenanceBadge label="Written by" agent="agent-2" />
-          <p>They leave Malmö today. {store} packs this order when they come.</p>
+          <p>{`They leave Malmö today. ${store} packs this order when they come.`}</p>
         </div>
       </Card>
       <Card
