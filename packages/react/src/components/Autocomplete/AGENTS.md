@@ -32,3 +32,7 @@ The component needs:
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
+
+## Facts
+
+- React writes the `aria-describedby` and the `aria-invalid` of the input when a prop changes. `keepUnknown` then links the message of an unknown text again.

@@ -1,0 +1,199 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { openTestPage, type TestPage } from './test/browser-page.ts';
+import type * as changesPage from './test/changes-page.tsx';
+
+type ChangesWindow = Window & { testPage: typeof changesPage };
+
+describe('a component keeps the state of its script and the focus of the user', () => {
+  let page: TestPage['page'];
+  let faults: string[];
+  let close: TestPage['close'];
+
+  beforeAll(async () => {
+    ({ page, faults, close } = await openTestPage('./changes-page.tsx'));
+  }, 90_000);
+  afterAll(() => close());
+  beforeEach(() => {
+    faults.length = 0;
+  });
+
+  const show = (name: changesPage.PartName, given = {}) =>
+    page.evaluate(
+      ([part, args]) => (window as unknown as ChangesWindow).testPage.show(part, args),
+      [name, given] as const,
+    );
+  const change = (values: object) =>
+    page.evaluate(
+      (given) => (window as unknown as ChangesWindow).testPage.change({ ...given }),
+      values,
+    );
+  const focused = () =>
+    page.evaluate(() => {
+      const { activeElement: held } = document;
+      const part = held?.closest<HTMLElement>('[data-id]')?.dataset.id ?? '';
+      return `${held?.tagName ?? ''} ${part}`.trim();
+    });
+  const attribute = (selector: string, name: string) =>
+    page.locator(selector).first().getAttribute(name);
+
+  const regions = (north: string) => [
+    { value: 'a', label: north },
+    { value: 'b', label: 'South' },
+  ];
+
+  it('MultiSelect stays open with its focus after new labels and texts', async () => {
+    await show('MultiSelect', {
+      options: regions('North'),
+      values: [],
+      countLabel: '{count} regions',
+      required: true,
+      requiredMessage: 'Choose',
+    });
+    await page.locator('button[data-part="control"]').click();
+    await page.getByRole('checkbox', { name: 'North' }).check();
+    await change({
+      options: regions('North (3)'),
+      countLabel: '{count} places',
+      noneLabel: 'No place',
+      requiredMessage: 'Choose 1 place',
+    });
+    const box = page.getByRole('checkbox', { name: 'North (3)' });
+    expect(await box.evaluate((input) => input === document.activeElement)).toBe(true);
+    expect(await page.locator('[data-part="panel"]').isVisible()).toBe(true);
+    const summary = async () => (await page.locator('[data-part="summary"]').textContent())?.trim();
+    expect(await summary()).toBe('North (3)');
+    await page.getByRole('checkbox', { name: 'South' }).check();
+    await box.uncheck();
+    await page.getByRole('checkbox', { name: 'South' }).uncheck();
+    expect(await summary()).toBe('No place');
+    expect(await box.evaluate((input: HTMLInputElement) => input.validationMessage)).toBe(
+      'Choose 1 place',
+    );
+    expect(faults).toEqual([]);
+  });
+
+  const city = {
+    options: ['Oslo', 'Rome'],
+    optionsOnly: true,
+    unknownMessage: 'Choose a city of the list.',
+    invalidLabel: 'Invalid.',
+    help: 'The city of the store',
+  };
+  const writeWrong = async (text: string) => {
+    await page.locator('input').fill(text);
+    await page.locator('input').press('Tab');
+    await expect.poll(() => page.locator('[data-ui-unknown] > span').isVisible()).toBe(true);
+  };
+  const unknownId = () => attribute('[data-part="message"][data-ui-unknown]', 'id');
+
+  it('Autocomplete keeps the link to its error when the message and the help change', async () => {
+    await show('Autocomplete', city);
+    await writeWrong('Pariss');
+    const id = await unknownId();
+    for (const values of [
+      { message: 'Write a city.' },
+      { help: undefined },
+      { message: undefined },
+    ]) {
+      await change(values);
+      expect((await attribute('input', 'aria-describedby'))?.split(' ')[0]).toBe(id);
+      expect(await attribute('input', 'aria-invalid')).toBe('true');
+      expect(await page.locator('[data-part="message"]:visible').count()).toBe(1);
+    }
+    expect(faults).toEqual([]);
+  });
+
+  it.each([
+    ['a value of the list', { value: 'Rome' }],
+    ['the text as an option', { options: ['Oslo', 'Pariss'] }],
+  ])('Autocomplete takes its error away when the app gives %s', async (_, values) => {
+    await show('Autocomplete', city);
+    await writeWrong('Pariss');
+    await change(values);
+    const input = page.locator('input');
+    expect(await input.evaluate((control: HTMLInputElement) => control.validationMessage)).toBe('');
+    expect(await page.locator('[data-part="message"]:visible').count()).toBe(0);
+    expect(await attribute('input', 'aria-invalid')).toBeNull();
+    expect(faults).toEqual([]);
+  });
+
+  it('Tooltip keeps its hint next to a new description of the control', async () => {
+    await show('Tooltip', { describedBy: 'first' });
+    const hint = await attribute('[role="tooltip"]', 'id');
+    const describedBy = () => attribute('.ui-tooltip > button', 'aria-describedby');
+    expect(await describedBy()).toBe(`first ${hint}`);
+    await page.locator('.ui-tooltip > button').hover();
+    await change({ describedBy: 'second' });
+    await expect.poll(describedBy).toBe(`second ${hint}`);
+    expect(await page.locator('[role="tooltip"]').isVisible()).toBe(true);
+    await change({ describedBy: undefined });
+    await expect.poll(describedBy).toBe(hint);
+    expect(faults).toEqual([]);
+  });
+
+  const hunksWith = (...decisions: (string | undefined)[]) =>
+    page.evaluate(
+      (given) =>
+        (window as unknown as ChangesWindow).testPage.hunksWith(
+          ...given.map((decision) => decision ?? undefined),
+        ),
+      decisions,
+    );
+
+  it('InlineDiff says the count of each decision, also of the user', async () => {
+    await show('InlineDiff', { hunks: await hunksWith(undefined, undefined) });
+    await page.locator('[data-id="h1"] button[data-value="accept"]').click();
+    await change({ hunks: await hunksWith(undefined, 'accepted') });
+    const said = await page.locator('.ui-inline-diff > [data-ui-status]').textContent();
+    expect(said).toMatch(/2 \S+ 2/);
+    expect(faults).toEqual([]);
+  });
+
+  it('InlineDiff gives the focus to the next hunk when the app takes a hunk away', async () => {
+    const [one, two, three] = await hunksWith(undefined, undefined, undefined);
+    await show('InlineDiff', { hunks: [one, two, three] });
+    await page.locator('[data-id="h2"] button[data-value="accept"]').focus();
+    await change({ hunks: [one, three] });
+    await expect.poll(focused).toBe('BUTTON h3');
+    await change({ hunks: [one] });
+    await expect.poll(focused).toBe('BUTTON h1');
+    expect(faults).toEqual([]);
+  });
+
+  const files = (...names: string[]) => names.map((file) => ({ file, added: 1, removed: 0 }));
+  const marked = () =>
+    page
+      .locator('.ui-review-panel li > button[aria-current]')
+      .evaluateAll((all) => all.map((one) => (one as HTMLElement).dataset.value));
+
+  it('ReviewPanel keeps the mark on the file that the user chose', async () => {
+    await show('ReviewPanel', { files: files('b.ts', 'c.ts'), currentFile: undefined });
+    expect(await marked()).toEqual(['b.ts']);
+    await change({ files: files('a.ts', 'b.ts', 'c.ts') });
+    expect(await marked()).toEqual(['a.ts']);
+    await page.locator('button[data-value="c.ts"]').click();
+    await change({ files: files('0.ts', 'a.ts', 'c.ts') });
+    expect(await marked()).toEqual(['c.ts']);
+    await change({ files: files('0.ts', 'a.ts') });
+    expect(await marked()).toEqual(['0.ts']);
+    await change({ currentFile: 'a.ts' });
+    expect(await marked()).toEqual(['a.ts']);
+    expect(faults).toEqual([]);
+  });
+
+  it('ReviewPanel gives the focus to its title when the app takes the file away', async () => {
+    await show('ReviewPanel', { files: files('a.ts', 'b.ts'), currentFile: undefined });
+    await page.locator('button[data-value="b.ts"]').focus();
+    await change({ files: files('a.ts') });
+    await expect.poll(focused).toBe('H3');
+    expect(faults).toEqual([]);
+  });
+
+  it('Select with no onChange shows the new value of a new list', async () => {
+    const list = (...values: string[]) => values.map((value) => ({ value, label: value }));
+    await show('Select', { options: list('a', 'b'), value: 'a' });
+    await change({ options: list('c', 'd'), value: 'd' });
+    expect(await page.locator('select').inputValue()).toBe('d');
+    expect(faults).toEqual([]);
+  });
+});

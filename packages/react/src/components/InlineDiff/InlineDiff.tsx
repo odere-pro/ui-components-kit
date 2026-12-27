@@ -65,14 +65,15 @@ export default function InlineDiff({ ref: page, ...props }: InlineDiffProps) {
   const [rounds, setRounds] = useState<ReadonlyMap<string, number>>(new Map());
   const base = partId('inline-diff', 'hunk', uid);
   const reviewed = hunks.filter((hunk) => hunk.decision !== undefined).length;
-  const count =
+  const countOf = (decided: number) =>
     texts.count === undefined
       ? undefined
       : diffDecisions.countText(
           texts.count,
-          reviewedBefore + reviewed,
+          reviewedBefore + decided,
           reviewedBefore + hunks.length,
         );
+  const count = countOf(reviewed);
   const counted = count !== undefined;
   const wordOf = { accepted: texts.accepted, rejected: texts.rejected };
   const spoken = { same: '', added: texts.added, removed: texts.removed };
@@ -225,7 +226,8 @@ export default function InlineDiff({ ref: page, ...props }: InlineDiffProps) {
               ?.querySelector<HTMLElement>(`button[data-value="${value}"]`)
               ?.focus();
           }
-          tell(node, [text, count].filter(Boolean).join('. '));
+          const decided = partsOf(node).filter(({ dataset }) => dataset.decision !== undefined);
+          tell(node, [text, countOf(decided.length)].filter(Boolean).join('. '));
         }}
       />
       <BeforeChange
@@ -238,6 +240,16 @@ export default function InlineDiff({ ref: page, ...props }: InlineDiffProps) {
             ([id, round]) => before.get(id) !== round && hasFocus(partOf(parts, id) ?? null),
           );
           return held?.[0] ?? null;
+        }}
+        then={(id) => queueMicrotask(() => focusOn(root.current, id))}
+      />
+      <BeforeChange
+        now={hunks}
+        look={(before, now) => {
+          const parts = root.current === null ? [] : partsOf(root.current);
+          const place = before.findIndex(({ id }) => hasFocus(partOf(parts, id)));
+          const isGone = place !== -1 && !now.some(({ id }) => id === before[place]?.id);
+          return isGone ? (now[Math.min(place, now.length - 1)]?.id ?? null) : null;
         }}
         then={(id) => queueMicrotask(() => focusOn(root.current, id))}
       />

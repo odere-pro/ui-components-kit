@@ -38,19 +38,26 @@ const showChoice = (root: HTMLElement): void => {
   const shown = root.querySelector('[data-part="summary"]');
   const text = multiSelectSummary(ticked, { noneLabel: uiNone, countLabel: uiCount });
   if (shown && shown.textContent !== text) shown.textContent = text;
-  const [first] = boxes;
-  if (!first) return;
   const missing = ticked.length === 0 ? uiRequired : undefined;
-  first.required = missing === '';
-  first.setCustomValidity(missing ?? '');
+  for (const [index, box] of boxes.entries()) {
+    const demand = index === 0 ? missing : undefined;
+    box.required = demand === '';
+    box.setCustomValidity(demand ?? '');
+  }
 };
 
 const bind = (root: HTMLElement): (() => void) => {
-  for (const box of root.querySelectorAll('input')) {
-    box.required = false;
-    box.setCustomValidity('');
-  }
-  return multiSelectPanel.bindMultiSelect(root);
+  const page = root.ownerDocument;
+  const show = (): void => showChoice(root);
+  const onReset = (): void => void requestAnimationFrame(show);
+  const stop = multiSelectPanel.bindMultiSelect(root);
+  root.addEventListener('change', show);
+  page.addEventListener('reset', onReset);
+  return () => {
+    root.removeEventListener('change', show);
+    page.removeEventListener('reset', onReset);
+    stop();
+  };
 };
 
 const list = listControl(showChoice);
@@ -80,7 +87,7 @@ export default function MultiSelect({
     ...attributes
   } = givenProps(multiSelect.props, props);
   const demand = required === true ? (requiredMessage ?? '') : undefined;
-  useShown(root, bind, JSON.stringify([options, noneLabel, countLabel, demand]));
+  useShown(root, bind);
   const start =
     useFormValue(
       root,
