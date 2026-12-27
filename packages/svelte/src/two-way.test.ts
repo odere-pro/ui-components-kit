@@ -131,6 +131,22 @@ describe('a form control with bind', () => {
     expect(await text()).toBe('Malmö');
   });
 
+  it('Autocomplete takes its error away when the app gives a value of the list', async () => {
+    const error = page.locator('[data-part="message"]:visible');
+    const problem = () =>
+      page.locator('input').evaluate((input: HTMLInputElement) => input.validationMessage);
+    await show('Autocomplete', 'value', 'Oslo');
+    await page.locator('input').fill('Pariss');
+    await page.locator('input').blur();
+    await eventually(() => error.count(), 1);
+    await give('Rome');
+    expect(await error.count()).toBe(1);
+    await give('Malmö');
+    expect([await text(), await problem(), await error.count()]).toEqual(['Malmö', '', 0]);
+    expect(await page.locator('input').getAttribute('aria-invalid')).toBeNull();
+    expect(faults).toEqual([]);
+  });
+
   it('Select gives the option that shows, also when the app gave none', async () => {
     await show('Select', 'value');
     expect(await now()).toBe('north');
@@ -159,6 +175,19 @@ describe('a form control with bind', () => {
     await reset();
     await eventually(now, 10);
     await eventually(shown, '10 km');
+  });
+
+  it('Slider keeps its last value when the app gives no value', async () => {
+    await show('Slider', 'value', 10);
+    await page.locator('input').focus();
+    await page.keyboard.press('ArrowRight');
+    await give(undefined);
+    expect(await text()).toBe('11');
+    await page.keyboard.press('ArrowRight');
+    expect(await now()).toBe(12);
+    await give(20);
+    expect(await text()).toBe('20');
+    expect(faults).toEqual([]);
   });
 
   it('Checkbox gives true and false', async () => {

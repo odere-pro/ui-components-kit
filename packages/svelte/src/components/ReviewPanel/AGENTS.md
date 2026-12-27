@@ -33,3 +33,8 @@ The component needs:
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
+
+## Facts
+
+- With no `currentFile`, the file that the user chose keeps its mark when the list of the files changes.
+- If the app takes away the file that has the focus, the title gets the focus.

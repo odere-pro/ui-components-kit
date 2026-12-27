@@ -33,3 +33,8 @@ The component needs:
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
+
+## Facts
+
+- The text that a screen reader says counts the decisions on the page, also those that the app did not store.
+- If the app takes away the hunk that has the focus, the next hunk gets the focus. After the last hunk, the one before it gets the focus.

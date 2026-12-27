@@ -23,6 +23,7 @@ All files of the CopyButton are in this folder: the code, the example, the stori
 | `CopyButton.stories.ts` | The states in Storybook, each with its check |
 | `CopyButton.svelte` | The component. An app gets this file |
 | `CopyButton.test.ts` | The tests of the HTML that it renders |
+| `bind-with-code.ts` | A helper of the component |
 | `example/CopyButton.svelte` | The example: the code to copy for a first use |
 | `example/CopyButtonExample.stories.ts` | Shows the example in Storybook |
 
@@ -33,3 +34,7 @@ The component needs:
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
+
+## Facts
+
+- `bind-with-code.ts` shows the button when a code block comes after the mount, and hides it when the block goes.

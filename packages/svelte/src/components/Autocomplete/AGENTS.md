@@ -25,6 +25,7 @@ All files of the Autocomplete are in this folder: the code, the example, the sto
 | `Autocomplete.test.ts` | The tests of the HTML that it renders |
 | `example/Autocomplete.svelte` | The example: the code to copy for a first use |
 | `example/AutocompleteExample.stories.ts` | Shows the example in Storybook |
+| `keep-unknown.ts` | A helper of the component |
 
 The component needs:
 
@@ -32,3 +33,8 @@ The component needs:
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
+
+## Facts
+
+- Svelte writes the `aria-describedby` and the `aria-invalid` of the input when a message or the help comes or goes. `keep-unknown.ts` then links the error of an unknown text again.
+- When the app gives a value of the list, or the text as a new option, `keep-unknown.ts` takes the error away.

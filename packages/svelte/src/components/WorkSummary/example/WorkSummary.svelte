@@ -36,5 +36,5 @@
   steps={[{ id: 'test', title: 'Run the tests', state: 'done', duration: '0:21', call }]}
   {stateLabels}
   callLabels={{ input: 'Input', output: 'Output' }}
-  hidden={!open}
+  {open}
 />
