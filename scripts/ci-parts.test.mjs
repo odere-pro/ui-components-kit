@@ -35,15 +35,19 @@ test('each library runs alone, and none runs the packages that are no library', 
   assert.throws(() => commandsOf('LIBRARY=vue'), /LIBRARY is vue/);
 });
 
-test('React has no fixture app yet, so the fixture commands leave it out', () => {
-  for (const command of ['fixture', 'fixture-changed', 'fixture-webkit']) {
-    const each = [...makeCommands(ROOT, ['pkg', command])];
-    assert.equal(each.length, LIBRARIES.length - 1, command);
-    assert.throws(
-      () => makeCommands(ROOT, ['pkg', command, 'LIBRARY=react']),
-      /react has no fixture app/,
-      command,
-    );
+test('each library has a fixture app, and runs it alone or with the others', () => {
+  const apps = { astro: 'astro', react: 'react', svelte: 'sveltekit' };
+  const forms = {
+    fixture: (app) => `node scripts/fixture-check.mjs --app ${app}`,
+    'fixture-changed': (app) => `node scripts/fixture-check.mjs --app ${app} --if-changed`,
+    'fixture-webkit': (app) =>
+      `FIXTURE_BROWSERS=webkit node scripts/fixture-check.mjs --app ${app}`,
+  };
+  for (const [command, form] of Object.entries(forms)) {
+    const run = (...parameters) => [...makeCommands(ROOT, ['pkg', command, ...parameters])];
+    assert.deepEqual(run(), Object.values(apps).map(form), command);
+    for (const [library, app] of Object.entries(apps))
+      assert.deepEqual(run(`LIBRARY=${library}`), [form(app)], command);
   }
 });
 

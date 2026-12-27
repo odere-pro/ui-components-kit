@@ -1,0 +1,27 @@
+{
+  "name": "fixture-react-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "NODE_ENV=production node build.js && NODE_ENV=development node build.js",
+    "test": "node --test --test-concurrency=2"
+  },
+  "dependencies": {
+    "@odere-pro/ui-components-kit-core": "file:tarballs/core.tgz",
+    "@odere-pro/ui-components-kit-css": "file:tarballs/css.tgz",
+    "@odere-pro/ui-components-kit-icons": "file:tarballs/icons.tgz",
+    "@odere-pro/ui-components-kit-markdown": "file:tarballs/markdown.tgz",
+    "@odere-pro/ui-components-kit-react": "file:tarballs/react.tgz",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "playwright": "1.66.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.4"
+  }
+}

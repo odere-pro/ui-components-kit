@@ -39,9 +39,20 @@ const sveltePage = (id, file) =>
     '',
   ].join('\n');
 
+const reactPage = (id, file) =>
+  [
+    ...importsFor(id, file, '../..'),
+    '',
+    'export default function Page() {',
+    '  return <Copy />;',
+    '}',
+    '',
+  ].join('\n');
+
 const PAGES = {
   astro: { path: (id) => `src/pages/copied/${id}.astro`, text: astroPage },
   svelte: { path: (id) => `src/routes/copied/${id}/+page.svelte`, text: sveltePage },
+  react: { path: (id) => `src/pages/copied/${id}.tsx`, text: reactPage },
 };
 
 const textOf = (folder) =>

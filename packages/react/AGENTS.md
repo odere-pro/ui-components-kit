@@ -125,7 +125,7 @@ There are 3 known limits:
 
 - With `value` and `onChange`, the state of the app is the value. If the app keeps the old value, the control shows the old value again.
 - `onChange` gets the event and the value: `onChange={(event, value) => setTown(value)}`. The code `onChange={(event) => setTown(event.target.value)}` also works. A checkbox gives `true` or `false`.
-- With `defaultValue`, the control keeps the input of the user. A `value` with no `onChange` works the same way, as in Astro.
+- With `defaultValue`, the control keeps the input of the user. A `value` with no `onChange` works the same way, as in Astro. A new `value` shows until the user changes the control, also when the first `value` comes late.
 - A form reset gives the first value back to the control and to `onChange`.
 - A list has the order of the options. `src/form/in-order.ts` gives this order to the list of the app too, so an app can keep its own order.
 - If the app starts with no value and listens with `onChange`, a form reset gives no value again.

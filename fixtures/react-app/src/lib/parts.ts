@@ -1,0 +1,135 @@
+import AgentAura from '@odere-pro/ui-components-kit-react/AgentAura';
+import AgentLabel from '@odere-pro/ui-components-kit-react/AgentLabel';
+import AgentLine from '@odere-pro/ui-components-kit-react/AgentLine';
+import AgentState from '@odere-pro/ui-components-kit-react/AgentState';
+import AppNav from '@odere-pro/ui-components-kit-react/AppNav';
+import Autocomplete from '@odere-pro/ui-components-kit-react/Autocomplete';
+import Badge from '@odere-pro/ui-components-kit-react/Badge';
+import BarChart from '@odere-pro/ui-components-kit-react/BarChart';
+import BulletChart from '@odere-pro/ui-components-kit-react/BulletChart';
+import Button from '@odere-pro/ui-components-kit-react/Button';
+import ButtonGroup from '@odere-pro/ui-components-kit-react/ButtonGroup';
+import Callout from '@odere-pro/ui-components-kit-react/Callout';
+import Card from '@odere-pro/ui-components-kit-react/Card';
+import ChangePreview from '@odere-pro/ui-components-kit-react/ChangePreview';
+import ChatBubble from '@odere-pro/ui-components-kit-react/ChatBubble';
+import Checkbox from '@odere-pro/ui-components-kit-react/Checkbox';
+import CheckboxGroup from '@odere-pro/ui-components-kit-react/CheckboxGroup';
+import Composer from '@odere-pro/ui-components-kit-react/Composer';
+import CopyButton from '@odere-pro/ui-components-kit-react/CopyButton';
+import DataTable from '@odere-pro/ui-components-kit-react/DataTable';
+import Dialog from '@odere-pro/ui-components-kit-react/Dialog';
+import Divider from '@odere-pro/ui-components-kit-react/Divider';
+import DocLayout from '@odere-pro/ui-components-kit-react/DocLayout';
+import EmptyState from '@odere-pro/ui-components-kit-react/EmptyState';
+import ErrorNote from '@odere-pro/ui-components-kit-react/ErrorNote';
+import Field from '@odere-pro/ui-components-kit-react/Field';
+import Figure from '@odere-pro/ui-components-kit-react/Figure';
+import FileField from '@odere-pro/ui-components-kit-react/FileField';
+import FilterBar from '@odere-pro/ui-components-kit-react/FilterBar';
+import Frame from '@odere-pro/ui-components-kit-react/Frame';
+import InlineDiff from '@odere-pro/ui-components-kit-react/InlineDiff';
+import Kicker from '@odere-pro/ui-components-kit-react/Kicker';
+import Lead from '@odere-pro/ui-components-kit-react/Lead';
+import Legend from '@odere-pro/ui-components-kit-react/Legend';
+import LineChart from '@odere-pro/ui-components-kit-react/LineChart';
+import Link from '@odere-pro/ui-components-kit-react/Link';
+import List from '@odere-pro/ui-components-kit-react/List';
+import Markdown from '@odere-pro/ui-components-kit-react/Markdown';
+import Menu from '@odere-pro/ui-components-kit-react/Menu';
+import ModeSwitch from '@odere-pro/ui-components-kit-react/ModeSwitch';
+import MultiSelect from '@odere-pro/ui-components-kit-react/MultiSelect';
+import Option from '@odere-pro/ui-components-kit-react/Option';
+import OptionGroup from '@odere-pro/ui-components-kit-react/OptionGroup';
+import PageTitle from '@odere-pro/ui-components-kit-react/PageTitle';
+import Part from '@odere-pro/ui-components-kit-react/Part';
+import PartNav from '@odere-pro/ui-components-kit-react/PartNav';
+import Popover from '@odere-pro/ui-components-kit-react/Popover';
+import ProgressBar from '@odere-pro/ui-components-kit-react/ProgressBar';
+import ProgressLog from '@odere-pro/ui-components-kit-react/ProgressLog';
+import ProvenanceBadge from '@odere-pro/ui-components-kit-react/ProvenanceBadge';
+import Quote from '@odere-pro/ui-components-kit-react/Quote';
+import ReviewPanel from '@odere-pro/ui-components-kit-react/ReviewPanel';
+import SearchDialog from '@odere-pro/ui-components-kit-react/SearchDialog';
+import Section from '@odere-pro/ui-components-kit-react/Section';
+import Select from '@odere-pro/ui-components-kit-react/Select';
+import Slider from '@odere-pro/ui-components-kit-react/Slider';
+import StatTiles from '@odere-pro/ui-components-kit-react/StatTiles';
+import Table from '@odere-pro/ui-components-kit-react/Table';
+import TaskCard from '@odere-pro/ui-components-kit-react/TaskCard';
+import TextArea from '@odere-pro/ui-components-kit-react/TextArea';
+import Toast from '@odere-pro/ui-components-kit-react/Toast';
+import Toc from '@odere-pro/ui-components-kit-react/Toc';
+import ToolCallCard from '@odere-pro/ui-components-kit-react/ToolCallCard';
+import Tooltip from '@odere-pro/ui-components-kit-react/Tooltip';
+import VisuallyHidden from '@odere-pro/ui-components-kit-react/VisuallyHidden';
+import WorkSummary from '@odere-pro/ui-components-kit-react/WorkSummary';
+
+export const parts = {
+  AgentAura,
+  AgentLabel,
+  AgentLine,
+  AgentState,
+  AppNav,
+  Autocomplete,
+  Badge,
+  BarChart,
+  BulletChart,
+  Button,
+  ButtonGroup,
+  Callout,
+  Card,
+  ChangePreview,
+  ChatBubble,
+  Checkbox,
+  CheckboxGroup,
+  Composer,
+  CopyButton,
+  DataTable,
+  Dialog,
+  Divider,
+  DocLayout,
+  EmptyState,
+  ErrorNote,
+  Field,
+  Figure,
+  FileField,
+  FilterBar,
+  Frame,
+  InlineDiff,
+  Kicker,
+  Lead,
+  Legend,
+  LineChart,
+  Link,
+  List,
+  Markdown,
+  Menu,
+  ModeSwitch,
+  MultiSelect,
+  Option,
+  OptionGroup,
+  PageTitle,
+  Part,
+  PartNav,
+  Popover,
+  ProgressBar,
+  ProgressLog,
+  ProvenanceBadge,
+  Quote,
+  ReviewPanel,
+  SearchDialog,
+  Section,
+  Select,
+  Slider,
+  StatTiles,
+  Table,
+  TaskCard,
+  TextArea,
+  Toast,
+  Toc,
+  ToolCallCard,
+  Tooltip,
+  VisuallyHidden,
+  WorkSummary,
+};

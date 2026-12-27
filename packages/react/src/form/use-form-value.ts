@@ -41,6 +41,7 @@ export const useFormValue = <T, E extends Native>(
   const isControlled = onChange !== undefined && value !== undefined;
   const [start, setStart] = useState<Start<T>>({ given, first: given, isAsked: false });
   const known = useRef(given);
+  const isTouched = useRef(false);
   const latest = useRef({ given, isControlled, onChange });
   if (!isSame(start.given, given)) setStart(after(start, given));
 
@@ -49,10 +50,11 @@ export const useFormValue = <T, E extends Native>(
     latest.current = { given, isControlled, onChange };
     const node = root.current;
     if (node === null || isSame(before.given, given)) return;
-    const shown = control.read(node);
-    if (!isControlled && !before.isControlled && !isSame(shown, before.given)) return;
+    const isKept =
+      before.given === undefined ? isTouched.current : !isSame(known.current, before.given);
+    if (!isControlled && !before.isControlled && isKept) return;
     known.current = given;
-    if (!isSame(shown, given)) control.show(node, given);
+    if (!isSame(control.read(node), given)) control.show(node, given);
   });
 
   useLayoutEffect(() => {
@@ -67,6 +69,7 @@ export const useFormValue = <T, E extends Native>(
       if (!isSame(control.read(node), now.given)) control.show(node, now.given);
     };
     const send = (event?: Event): void => {
+      isTouched.current = event !== undefined;
       const next = control.read(node);
       if (isSame(known.current, next)) return;
       known.current = next;

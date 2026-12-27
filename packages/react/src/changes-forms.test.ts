@@ -45,6 +45,13 @@ describe('a form control with a script that stays on the page while its props ch
     expect(faults).toEqual([]);
   });
 
+  it('Slider with no onChange shows a new value that comes with new limits', async () => {
+    await show('Slider');
+    await change({ value: 0.3, max: 1, step: 0.1 });
+    expect(await slid()).toEqual(['0.3', '0.3 km', '0.3 km']);
+    expect(faults).toEqual([]);
+  });
+
   it.each(['undefined', 'null'])(
     'Slider keeps its value when the app gives %s after a value',
     async (given) => {
