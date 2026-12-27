@@ -20,7 +20,7 @@ export const caseSteps: readonly CaseStep[] = [
     why: 'The text of the user goes to the right side. The aura and the line above the field say at once that the agent works.',
     event: 'send',
     handle:
-      'Read the text from event.detail.text. Add a ChatBubble, start your agent and call compose.setWorking(composer, text). The code at the end of this page shows it.',
+      'Read the text from event.detail.text. Add a ChatBubble, start your agent and give the Composer a text in the prop working. The code at the end of this page shows it.',
   },
   {
     title: 'The log grows',
@@ -36,7 +36,7 @@ export const caseSteps: readonly CaseStep[] = [
     why: 'The aura stops, because the agent does nothing until the user answers. The badge says who wrote the text.',
     event: 'No event',
     handle:
-      'Set the state of the step to waiting-for-input. Call compose.setWorking(composer, undefined).',
+      'Set the state of the step to waiting-for-input. Set the prop working of the Composer to undefined.',
   },
   {
     title: 'The user answers, and the agent goes on',

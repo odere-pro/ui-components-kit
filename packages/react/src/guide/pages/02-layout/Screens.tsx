@@ -58,8 +58,8 @@ export default function Screens() {
           itemsContent={
             <>
               <li>
-                Put an AppNav in the slot <code>left</code>, because only the AppNav folds into the
-                bar. The bar cuts a longer list. Put a Toc in the slot <code>right</code>: on a
+                Put an AppNav in the prop <code>left</code>, because only the AppNav folds into the
+                bar. The bar cuts a longer list. Put a Toc in the prop <code>right</code>: on a
                 phone it goes under the text.
               </li>
               <li>

@@ -60,6 +60,6 @@ Run `pnpm --filter @odere-pro/ui-components-kit-compare run test`.
 
 ## Rules
 
-- React is in the list. When `packages/react` has a script `build-storybook`, it is on the page with no other change.
+- A library of `src/libraries.ts` is on the page when its package has the script `build-storybook`.
 - A library never imports this package.
 - The page is a tool of the repo, not an example of the design. It takes its colours, its type and its sizes from the tokens.

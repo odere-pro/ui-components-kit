@@ -66,11 +66,11 @@ test('the package ships its components and no file of a story or a test', async 
   assert.deepEqual(files, ['CHANGELOG.md', 'dist']);
 });
 
-test('each command that React has is a command of Astro, and its tests run the same way', () => {
+test('each command that React has is a command of Astro, but for the pictures that Astro checks', () => {
   const astro = manifest('astro').scripts;
   assert.deepEqual(
     Object.keys(scripts).filter((name) => !(name in astro)),
-    [],
+    ['visual:take'],
   );
   for (const name of ['test', 'pack-check']) assert.equal(scripts[name], astro[name], name);
   assert.match(scripts.typecheck, /^tsc .*--noEmit/);

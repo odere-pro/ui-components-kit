@@ -14,6 +14,7 @@ import MultiSelect from '../components/MultiSelect/MultiSelect.tsx';
 import Popover, { type PopoverProps } from '../components/Popover/Popover.tsx';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.tsx';
 import SearchDialog from '../components/SearchDialog/SearchDialog.tsx';
+import Select from '../components/Select/Select.tsx';
 import Slider from '../components/Slider/Slider.tsx';
 import Toast from '../components/Toast/Toast.tsx';
 import Tooltip, { type TooltipProps } from '../components/Tooltip/Tooltip.tsx';
@@ -32,10 +33,12 @@ const hunk = (id: string, decision?: string): Values => ({
 export const hunksWith = (...decisions: (string | undefined)[]): Values[] =>
   decisions.map((decision, i) => hunk(`h${String(i + 1)}`, decision));
 
-function TooltipProbe({ turn = 1, ...props }: TooltipProps & { turn?: number }) {
+type TooltipProbeProps = TooltipProps & { turn?: number; describedBy?: string };
+
+function TooltipProbe({ turn = 1, describedBy, ...props }: TooltipProbeProps) {
   return (
     <Tooltip {...props}>
-      <button key={turn} type="button">
+      <button key={turn} type="button" aria-describedby={describedBy}>
         Copy {turn}
       </button>
     </Tooltip>
@@ -58,7 +61,10 @@ const menu = {
 };
 
 const parts = {
-  Autocomplete: [Autocomplete, core.autocomplete.fixtures.default],
+  Autocomplete: [
+    Autocomplete,
+    { ...core.autocomplete.fixtures.default, onChange: () => undefined },
+  ],
   ChangePreview: [ChangePreview, core.changePreview.fixtures.default],
   Composer: [Composer, { ...core.composer.fixtures.working, working: undefined }],
   Dialog: [Dialog, core.dialog.fixtures.default],
@@ -76,6 +82,7 @@ const parts = {
   Popover: [PopoverProbe, core.popover.fixtures.default],
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
+  Select: [Select, core.select.fixtures.default],
   Slider: [Slider, { label: 'Distance', name: 'distance', value: 10, valueLabel: '{value} km' }],
   Toast: [Toast, core.toast.fixtures.default],
   Tooltip: [TooltipProbe, core.tooltip.fixtures.default],

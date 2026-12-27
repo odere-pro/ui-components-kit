@@ -40,3 +40,4 @@ If you change a file or an import, run `make docs guides`. It keeps the text und
 
 - `stories/TooltipPlaces.tsx` puts a Tooltip at 3 edges of the page.
 - `bind-to-control.ts` binds the Tooltip again when the app draws its control again.
+- When the app gives the control a new `aria-describedby`, `bind-to-control.ts` adds the id of the hint again.

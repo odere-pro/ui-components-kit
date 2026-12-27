@@ -101,6 +101,16 @@ describe('an AgentAura that stays on the page while its props change', () => {
     expect(faults).toEqual([]);
   });
 
+  it('says the words when the agent starts with a new content, also after an older one', async () => {
+    await show({ stateLabel: 'agent-2 writes' });
+    await change({ content: 'checkbox' });
+    await expect.poll(async () => (await edge()).noEdge).toBe(true);
+    await spoken();
+    await change({ content: 'button', working: true });
+    await expect.poll(heard).toEqual(['agent-2 writes']);
+    expect(faults).toEqual([]);
+  });
+
   it('keeps the focus and the text of the control inside', async () => {
     await show({ content: 'field' });
     const input = page.locator('input');

@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
+    "visual": "node src/images/react.ts compare",
+    "visual:update": "node src/images/react.ts update",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint src"
   },

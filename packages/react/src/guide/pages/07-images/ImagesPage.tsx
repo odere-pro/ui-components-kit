@@ -150,7 +150,7 @@ export default function ImagesPage() {
         />
         <KitRule
           title="Leave the text of a decorative picture empty"
-          text="With an empty alt, a screen reader passes over the picture. Do not leave the attribute out: the Figure stops the build when alt is missing."
+          text="With an empty alt, a screen reader passes over the picture. Do not leave the attribute out: the Figure throws an error when alt is missing."
           use="An empty text for a picture that gives no information."
           avoid="A text that makes a person listen to something with no use."
           useExample={

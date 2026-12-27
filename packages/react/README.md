@@ -131,7 +131,7 @@ Your app installs each package that its files import:
 
 - `css` holds the theme and the fonts. Each app needs it.
 - `icons` holds the icons, for example for a Button with an icon.
-- `core` holds the behaviour code that your own scripts call, for example to open a Toast.
+- `core` holds the behaviour code that your own scripts call, for example to close a Popover.
 
 ## Use
 

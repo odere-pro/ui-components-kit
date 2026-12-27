@@ -87,7 +87,7 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 - `test/states.test.mjs` opens its 4 copies of `/media/` one after the other, before its tests start, because it is the largest page.
 - A story sends simulated events, and they do not turn on `:hover` or `:active`. Only a Playwright pointer does, so a test of these states goes to `test/pointer.test.mjs`.
 - A fault between 2 components does not show in the tests of 1 component. A test of a composition goes to a page in `src/pages/pattern/` and to `test/patterns.test.mjs`.
-- CI has 1 job for each browser, and the nightly run sets `FIXTURE_BROWSERS=chromium,webkit`. `make check` on a machine uses only Chromium, so nobody must download WebKit for a commit.
+- CI has 1 job for Chromium, with each app, and 1 job for each app in WebKit, because the 3 apps together come near the limit of the job. The nightly run sets `FIXTURE_BROWSERS=chromium,webkit`. `make check` on a machine uses only Chromium, so nobody must download WebKit for a commit.
 - The states test leaves out a `listbox` and an `option`. The focus stays in their combobox, so they never have a ring.
 - WebKit has no forced colours. The test "each part has its value" of that setting has the only skip, and the skip names the reason. Do not skip a test for another cause.
 - Chromium keeps space for its scrollbar, so at a viewport of 880 px the Frame is under 880 px. A test of the wide screen uses 900 px.

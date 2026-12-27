@@ -5,7 +5,6 @@ import { comparePages } from './compare.ts';
 const pathOf = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
 const name = process.argv[2] ?? '';
 const leftOut: Readonly<Record<string, string>> = {
-  'guide-01-principles--page': 'Astro names its test app, and React has none yet',
   'guide-00-kit-inspect--part-still-works':
     'React writes the name of an input again after a click, so the inspector reads its pieces again',
   'guide-10-forms--the-server-refuses':

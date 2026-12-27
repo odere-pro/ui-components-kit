@@ -45,6 +45,7 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0031](0031-a-tag-starts-the-release.md) | Start a release with a version tag | Accepted |
 | [0032](0032-bind-the-svelte-form-controls.md) | Let an app bind the value of a Svelte form control | Accepted |
 | [0033](0033-ids-of-a-text-in-react.md) | Keep the ids of 2 Markdown texts apart in React | Accepted |
+| [0034](0034-react-uses-the-images-of-astro.md) | Compare the React stories with the images of Astro | Accepted |
 
 ## Rules for a record
 

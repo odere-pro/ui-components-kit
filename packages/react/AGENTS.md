@@ -34,7 +34,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/events.ts` | `EventProps<'Dialog'>` gives the types of `onConfirm` and `onDismiss`. `takeEvents` takes these props out, and `useEvents` listens on the root |
 | `src/form/use-form-value.ts`, `src/form/controls.ts`, `src/form/values.ts` | The value of a form control. See [The form controls](#the-form-controls) |
 | `src/form/FormMessage.tsx` | The message of a form control. A script of `core` can write in it, so it keeps 1 text node |
-| `src/focus.ts` | Tells if a part holds the focus, and writes the status text |
+| `src/focus.ts` | Tells if a part holds the focus, and writes the status text. The script of `core` writes its text 1 frame after a click, so `tell` writes the newest text again in that frame |
 | `src/aura-changes.test.ts` | Change `working`, the words and the control of an AgentAura that stays on the page |
 | `src/app-choices.test.ts` | Give the decision or the current file of the app to ChangePreview, InlineDiff and ReviewPanel, and look at the focus and the status |
 | `src/new-change.tsx` | `BeforeChange` looks at the page before React changes it. `useRound` starts a part again when the app gives a new change after the decision of the user |
@@ -51,6 +51,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/frame-changes.test.ts` | The same cases for the side columns of a Frame |
 | `src/one-text.test.ts` | Draws each story of a component on the server. It fails when React puts `<!-- -->` between 2 texts |
 | `src/text-changes.test.ts`, `src/test/text-changes.tsx` | The same cases for the text, table and status components. They use the page of `changes-page.tsx` |
+| `visual/` | The pictures of each story in a Linux container, compared with the images of Astro. Its `AGENTS.md` tells how |
 | `measure/` | The measures of each story of the static Storybook |
 | `own-parts.ts` | Lets an example import the package by its name in Storybook and in a test |
 | `.storybook/preparing.css` | Storybook hides the page when a story loads for more than 100 ms. That can happen at the moment when React starts the components, and then a part that measures itself has no size. This file keeps the size of the page, and the cover of Storybook stays on top |
