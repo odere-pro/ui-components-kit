@@ -1,7 +1,6 @@
 {
   "name": "@odere-pro/ui-components-kit-react",
   "version": "0.5.0",
-  "private": true,
   "description": "The React components of ui-components-kit, a design system with the same components for Astro, Svelte and React.",
   "keywords": [
     "react",
