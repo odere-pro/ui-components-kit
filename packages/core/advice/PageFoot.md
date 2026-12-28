@@ -14,6 +14,7 @@ timestamp: 2026-12-29T00:40:00Z
 ## Use something else when
 
 - The row shows what runs in an app: use a StatusBar.
+- The links go to the part before and the part after: use a PartEnd.
 
 ## Needs
 

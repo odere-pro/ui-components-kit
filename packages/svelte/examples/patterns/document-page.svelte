@@ -5,6 +5,8 @@
   import ModeSwitch from '@odere-pro/ui-components-kit-svelte/ModeSwitch.svelte';
   import PageFoot from '@odere-pro/ui-components-kit-svelte/PageFoot.svelte';
   import Part from '@odere-pro/ui-components-kit-svelte/Part.svelte';
+  import PartEnd from '@odere-pro/ui-components-kit-svelte/PartEnd.svelte';
+  import PartMenu from '@odere-pro/ui-components-kit-svelte/PartMenu.svelte';
   import PartNav from '@odere-pro/ui-components-kit-svelte/PartNav.svelte';
   import Section from '@odere-pro/ui-components-kit-svelte/Section.svelte';
   import Toc from '@odere-pro/ui-components-kit-svelte/Toc.svelte';
@@ -29,6 +31,16 @@
       ],
     },
   ];
+
+  const ends = parts.map((part, i) => {
+    const before = parts[i - 1];
+    const after = parts[i + 1];
+    return {
+      part,
+      previous: before && { href: `#${before.id}`, label: `Previous: ${before.label}` },
+      next: after && { href: `#${after.id}`, label: `Next: ${after.label}` },
+    };
+  });
 
   const version = {
     text: 'Built from commit {version} of {date}',
@@ -57,13 +69,19 @@
       />
     {/each}
   {/snippet}
-  {#each parts as { id, number, label, sections } (id)}
+  {#each ends as { part: { id, number, label, sections }, previous, next } (id)}
     <Part {id} {number} kicker={`Part ${number}`} title={label} level={2}>
+      <PartMenu
+        label="On this page"
+        navLabel={`On this page: ${label}`}
+        items={sections.map(({ id, label }) => ({ id, label }))}
+      />
       {#each sections as section (section.id)}
         <Section id={section.id} title={section.label} level={3}>
           <p>{section.text}</p>
         </Section>
       {/each}
+      <PartEnd label={`After: ${label}`} {previous} {next} />
     </Part>
   {/each}
   <PageFoot name="A guide" {version} topLabel="Back to top" topHref="#main" />

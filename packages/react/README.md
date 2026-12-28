@@ -6,7 +6,7 @@ The React components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 
 <!-- components:start -->
 
-The package has 78 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
+The package has 80 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -57,8 +57,8 @@ The package has 78 components. [See each one in the Storybook](https://odere-pro
 |---|---|
 | [AppNav](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-appnav--default) | The links between the pages of an app: a list in the side column or 1 line in a top bar, and a menu button on a phone. |
 | [Breadcrumbs](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-breadcrumbs--default) | The path from the top of an app to the current page, where each level above the page is a link. |
-| [PartMenu](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-partmenu--default) | A closed list of the sections of 1 part, for a screen with no column for the outline. |
 | [PartEnd](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-partend--default) | The links at the end of a part of a text: the part before, the part after and the source. |
+| [PartMenu](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-partmenu--default) | A closed list of the sections of 1 part, for a screen with no column for the outline. |
 | [PartNav](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-partnav--default) | A numbered list of links to the parts of a long page, that marks the part in view. |
 | [Toc](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-toc--default) | A list of links to the sections of 1 part of a document, that marks the section in view. |
 
