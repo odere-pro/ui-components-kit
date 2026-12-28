@@ -19,6 +19,7 @@ import Section from '../Section/Section.astro';
 import Blocks from '../../markdown/Blocks.astro';
 import Inlines from '../../markdown/Inlines.astro';
 import {
+  headingLinkName,
   readOnPage,
   sourceProblems,
   withoutTitle,
@@ -75,7 +76,11 @@ const root = rootAttributes(
     heading === undefined ? (
       <Blocks nodes={children} context={context} />
     ) : (
-      <Section id={heading.id} title={heading.label} level={level + 1}
+      <Section
+        id={heading.id}
+        title={heading.label}
+        level={level + 1}
+        linkLabel={headingLinkName(heading, context)}
         ><Inlines slot="titleContent" nodes={heading.children} context={context} /><Blocks
           nodes={children}
           context={context}

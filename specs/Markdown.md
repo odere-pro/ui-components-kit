@@ -25,7 +25,7 @@ Bottom line: the Markdown component reads a Markdown text and draws each part of
 - A short ID or a short file name stays on 1 line. It does not break at its hyphen (Q-18). See [Short IDs and file names](#short-ids-and-file-names).
 - A cell of a table with 32 characters or less stays on 1 line. The component counts the text of the cell with no Markdown signs, and writes `data-short` ([Table](Table.md) Q-19).
 - Code in a line has the font, the size and the weight of its text. It is in italics and has the colour `color.code.option` (T-1, Q-20). A code block keeps the Code role.
-- With `texts.headingLink`, each heading of level 2 and 3 has the heading link of the [Section](Section.md) (Q-21). The text holds `{heading}`, such as "Link to {heading}".
+- With `texts.headingLink`, each heading of level 2 and 3 has the heading link of the [Section](Section.md) (Q-21). The level is the one of the text, also with `level: 2`. The text holds `{heading}`, such as "Link to {heading}".
 - A command that the reader can run is a code block, or an [InlineCommand](InlineCommand.md) when it is in a sentence. Markdown does not tell a command from other code, so a page in Astro gives its own component for `code`.
 - Markdown has no form for the keys of the keyboard, and the component drops the tag `<kbd>`. A page that shows keys writes a native `kbd`.
 - The component holds no fixed text. The prop `texts` gives each one.
@@ -50,12 +50,13 @@ The component puts a short ID or a short file name of a text in a `span` with th
 
 | Form | What it is | Example |
 |---|---|---|
-| ID | Capital letters and digits, then 1 or more groups of a hyphen, optional capital letters and digits | `R-M10`, `WCAG-2-4` |
+| ID | A capital letter, then capital letters and digits, then 1 or more groups of a hyphen, optional capital letters and digits | `R-M10`, `WCAG-2-4` |
 | File name | A name with a hyphen, a dot and an ending of 2 to 5 small letters | `write-a-spec.md` |
 
 - Each form has 24 characters or less. A longer one can break, so a phone of 320 px does not scroll to the side.
 - A part of a path or of a longer word is not a short ID. `docs/write-a-spec.md` can break.
 - Code in a line, a code block and an address keep their own wrap.
+- In an `h1`, an `h2` and an `h3`, a short ID goes to the next line as 1 piece. It breaks only when it is wider than the line, so a large title does not scroll the page of a phone to the side.
 - The limit of 24 characters is one constant of the package `markdown`. It is not a token (Q-18).
 
 ### What draws each part
@@ -228,7 +229,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | `done`, `open` | The state of a task, for a screen reader |
 | `added`, `removed` | The word before a changed line of a `diff` block, for a screen reader. Optional. Without the 2 words, a `diff` block shows as code with its signs |
 
-- The core function `markdownProblems` refuses an empty word in `texts`, a `level` other than 1 or 2 and an `idPrefix` that is not an id. The build stops with the problem. With no `text` and no `tree`, the component draws no block.
+- The core function `markdownProblems` refuses an empty word in `texts`, a `texts.headingLink` with no `{heading}`, a `level` other than 1 or 2 and an `idPrefix` that is not an id. The build stops with the problem. With no `text` and no `tree`, the component draws no block.
 
 ## States
 

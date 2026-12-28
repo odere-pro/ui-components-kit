@@ -63,7 +63,7 @@ describe('Markdown draws each element with a component of the library', () => {
     );
     expect(html).toContain('<th scope="col">A</th><th scope="col" data-num>B</th>');
     expect(html).toContain(
-      '<tr><th scope="row"><a class="ui-link" href="/x"><code>x</code></a></th><td data-num>2</td></tr>',
+      '<tr><th scope="row" data-short><a class="ui-link" href="/x"><code>x</code></a></th><td data-num data-short>2</td></tr>',
     );
   });
 
@@ -80,8 +80,46 @@ describe('Markdown draws each element with a component of the library', () => {
   it('draws a CopyButton over the code, with the heading in its name', async () => {
     const html = await inside('## Run\n\n```html\n<b>\n```');
     expect(html).toContain('data-ui-copy');
-    expect(html).toContain('<pre><code>&lt;b&gt;</code></pre>');
+    expect(html).toContain('<pre><code class="language-html">&lt;b&gt;</code></pre>');
     expect(html).toMatch(/Copy<\/span>\s*<span class="ui-visually-hidden">Run<\/span>/);
+  });
+
+  it('Q-17 gives the code of a block the class of its language', async () => {
+    const html = await inside('```Bash title\na\n```\n\n```a"b\nb\n```\n\n```\nc\n```');
+    expect(html).toContain('<code class="language-bash">a</code>');
+    expect(html).toContain('<code>b</code>');
+    expect(html).toContain('<code>c</code>');
+    expect(await inside('```csv\nA,\n```')).toContain('<code class="language-csv">A,</code>');
+  });
+
+  it('Q-18 keeps a short ID on 1 line and changes no word', async () => {
+    expect(await inside('Read **R-M10** and docs/write-a-spec.md, R-M11.')).toBe(
+      '<p>Read <strong><span data-unbroken>R-M10</span></strong> and docs/write-a-spec.md, <span data-unbroken>R-M11</span>.</p>',
+    );
+  });
+
+  it('Table Q-19 marks a cell of 32 characters, counted with no Markdown signs', async () => {
+    const [short, long] = ['a'.repeat(32), 'b'.repeat(33)];
+    const html = await inside(`| A | B |\n|---|---|\n| **${short}** | ${long} |`);
+    expect(html).toContain(`<th scope="row" data-short><strong>${short}</strong></th>`);
+    expect(html).toContain(`<td>${long}</td>`);
+    expect(html).toContain('<th scope="col">A</th>');
+  });
+
+  it('Q-21 puts a heading link after a title of level 2 and 3, only with its text', async () => {
+    const text = '# A\n\n## Use `$&`\n\n### C\n\n#### D';
+    const names = async (words: object) =>
+      [
+        ...((await inside(text, { texts: { ...texts, ...words } })) ?? '').matchAll(
+          /<a class="ui-link" href="([^"]*)" aria-label="([^"]*)" data-part="heading-link">#<\/a><\/(h\d)>/g,
+        ),
+      ].map((match) => match.slice(1));
+    expect(await names({ headingLink: 'Link to {heading}' })).toEqual([
+      ['#use-', 'Link to Use $&amp;', 'h2'],
+      ['#c', 'Link to C', 'h3'],
+    ]);
+    expect(await names({})).toEqual([]);
+    expect(await names({ headingLink: '' })).toEqual([]);
   });
 
   it('draws the anchor of the text as an empty target', async () => {
@@ -173,7 +211,9 @@ describe('Markdown takes a text or a tree', () => {
     const { added, ...without } = texts;
     expect(added).toBe('Added');
     for (const words of [without, { ...texts, added: '' }])
-      expect(await render({ text, texts: words })).toContain('<pre><code>-a\n+b</code></pre>');
+      expect(await render({ text, texts: words })).toContain(
+        '<pre><code class="language-diff">-a\n+b</code></pre>',
+      );
   });
 
   it('marks a csv column as numbers only when each cell is a number', async () => {

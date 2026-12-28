@@ -21,8 +21,9 @@
     outline: none;
   }
 
-  .ui-markdown:focus-visible > :is(h1, h2):not(:is(h1, h2) ~ *),
-  .ui-markdown:focus-visible:not(:has(> :is(h1, h2))) {
+  .ui-markdown:focus-visible > :is(h1, h2):not(:is(h1, h2, header:has(> :is(h1, h2))) ~ *),
+  .ui-markdown:focus-visible > header > :is(h1, h2),
+  .ui-markdown:focus-visible:not(:has(> :is(h1, h2), > header > :is(h1, h2))) {
     outline: var(--ui-focus-width) solid var(--ui-color-focus);
     outline-offset: var(--ui-focus-offset);
   }
@@ -100,9 +101,24 @@
     overflow-wrap: anywhere;
   }
 
-  .ui-markdown :is(h1, h2, h3, h4, h5, h6) code {
-    font-size: inherit;
-    line-height: inherit;
+  .ui-markdown code:not(pre *, .ui-inline-diff *) {
+    color: var(--ui-color-code-option);
+    font: inherit;
+    font-style: italic;
+  }
+
+  .ui-markdown .ui-link code:not(pre *, .ui-inline-diff *) {
+    color: inherit;
+  }
+
+  .ui-markdown [data-unbroken] {
+    white-space: nowrap;
+  }
+
+  .ui-markdown :is(h1, h2, h3) [data-unbroken] {
+    display: inline-block;
+    max-inline-size: 100%;
+    white-space: normal;
   }
 
   .ui-markdown .ui-table {

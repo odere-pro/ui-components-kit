@@ -1,0 +1,49 @@
+---
+import '@odere-pro/ui-components-kit-css/components/inline-command.css';
+import {
+  givenProps,
+  inlineCommand,
+  inlineCommandProblems,
+  rootAttributes,
+  type InlineCommandProps,
+} from '@odere-pro/ui-components-kit-core';
+import { checkmark16, errorCircle16 } from '@odere-pro/ui-components-kit-icons';
+import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = InlineCommandProps & Omit<HTMLAttributes<'code'>, keyof InlineCommandProps>;
+
+const problems = inlineCommandProblems(Astro.props);
+if (problems.length > 0) throw new Error(`InlineCommand: ${problems.join('; ')}`);
+
+const { command, label, done, error, errorLabel, ...attributes } = givenProps(
+  inlineCommand.props,
+  Astro.props,
+);
+const root = rootAttributes(
+  {
+    class: 'ui-inline-command',
+    'data-part': 'root',
+    'data-ui-inline-command': '',
+    'data-done': done,
+    'data-error': error,
+    'data-error-label': errorLabel,
+  },
+  attributes,
+);
+---
+
+<code {...root}
+  ><VisuallyHidden text={`${label} `} hidden /><code data-part="command">{command.trim()}</code
+  ><span data-part="icon" aria-hidden="true"
+    ><Fragment set:html={checkmark16 + errorCircle16}
+  /></span
+  ><span data-part="result"></span></code
+><VisuallyHidden text="" data-part="live" aria-live="polite" />
+
+<script>
+  import { copy } from '@odere-pro/ui-components-kit-core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => copy.bindInlineCommands(document, navigator.clipboard));
+</script>

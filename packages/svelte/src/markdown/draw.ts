@@ -3,6 +3,7 @@ import {
   parseMarkdown,
   type DataTableNode,
   type HeadingLevel,
+  type HeadingNode,
   type InlineNode,
   type MarkdownNode,
   type MarkdownOptions,
@@ -39,6 +40,14 @@ const LAST_LEVEL = 6;
 
 export const levelOf = (level: HeadingLevel, context: DrawContext): HeadingLevel =>
   Math.min(LAST_LEVEL, level + context.level - 1) as HeadingLevel;
+
+export const headingLinkName = (
+  { level, label }: HeadingNode,
+  { texts }: DrawContext,
+): string | undefined =>
+  texts.headingLink && (level === 2 || level === 3)
+    ? texts.headingLink.replace('{heading}', () => label)
+    : undefined;
 
 export const tableName = (table: TableNode | DataTableNode, texts: MarkdownTexts): string => {
   if (table.caption !== '') return table.caption;

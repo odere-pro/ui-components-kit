@@ -107,8 +107,8 @@ rejected,state,"A hunk that the user rejected, or a planned change that the user
 decided,state,"A hunk with a decision, accepted or rejected. It shows the word of the decision and Undo",
 working,agent-state,"An open state: the agent does its task and needs nothing from a person. A component that waits for data is `loading`, not `working`",busy; running
 waiting for input,agent-state,An open state: the agent has stopped and a person must answer before it goes on,blocked; paused; idle
-error,agent-state,A closed state: the agent has stopped because the task failed and it cannot go on alone. Also the result of a failed copy of a CopyButton,failed; crashed; broken
-done,agent-state,A closed state: the agent has finished the task and has no more work. Also the result of a good copy of a CopyButton,complete; finished; success
+error,agent-state,A closed state: the agent has stopped because the task failed and it cannot go on alone. Also the result of a failed copy of a CopyButton or an InlineCommand,failed; crashed; broken
+done,agent-state,A closed state: the agent has finished the task and has no more work. Also the result of a good copy of a CopyButton or an InlineCommand,complete; finished; success
 author,anatomy,"The word that says who wrote a message, for a screen reader. A prop of a ChatBubble",
 box,anatomy,"The part of a Field, a TextArea, a FileField, a Slider, a Select, a MultiSelect, an Autocomplete, a TagField or a Composer that holds the control",
 chevron,anatomy,The icon that shows that a control opens,
@@ -139,7 +139,7 @@ unknownMessage,anatomy,The message of an Autocomplete with optionsOnly for a tex
 doneLabel,anatomy,"The state of a task of a List that is done, for a screen reader",
 openLabel,anatomy,"The state of a task of a List that is open, for a screen reader. In a Figure, the label of the open button",
 open button,anatomy,"The Button of a Figure that opens its drawing in a window of the full screen",zoom button; lightbox
-errorLabel,anatomy,"The word in front of the text of an error, for example ""Error"" (K-5). A prop of a CopyButton and of an ErrorNote",error prefix
+errorLabel,anatomy,"The word in front of the text of an error, for example ""Error"" (K-5). A prop of a CopyButton, an InlineCommand and an ErrorNote",error prefix
 describedBy,anatomy,"The `id` of each element that describes a Button. The Button writes it as `aria-describedby`. A prop of a Button",description id
 hidden,state,"The native attribute that keeps a Button off the page and out of the accessibility tree until the page or a behaviour removes it. A prop of a Button",invisible
 open,state,"A Menu, a Dialog, a Popover, a MultiSelect, an Autocomplete, a Tooltip or a Toast that shows its content. Also a toggle with `aria-expanded=""true""`",
@@ -277,6 +277,7 @@ status-items,behaviour,The logic of the Buttons of a StatusBar,
 page-choice,behaviour,The logic of the controls of a Pager,
 SearchDialog,component,"A search window on top of the page with a field, filters and results in groups. A key shortcut or a button opens it. Also the name of its behaviour",SearchModal; Spotlight; QuickOpen
 Kbd,component,The keys of 1 shortcut as small key signs,KeyCap; Shortcut
+InlineCommand,component,A command in a sentence that the user copies with one press,CopyLink; InlineCopy
 result,anatomy,"One row of a SearchDialog: a link or an action, with an icon, a muted context and an end text as options",hit; search item
 shortcut,anatomy,"The key that opens a SearchDialog together with Cmd on a Mac and Ctrl elsewhere. A prop of a SearchDialog",hotkey; accelerator
 hints,anatomy,"The row at the end of a SearchDialog that names its keys. Each hint has a label and 1 key or more",keyboard legend

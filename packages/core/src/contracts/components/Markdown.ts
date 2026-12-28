@@ -23,6 +23,7 @@ const textFields = {
   open: string(),
   added: optional(string()),
   removed: optional(string()),
+  headingLink: optional(string()),
 } as const;
 
 const texts = {
@@ -144,6 +145,8 @@ export const markdownProblems = problemsOf(markdown.props, (props) => {
       'texts.',
     ),
   );
+  if (props.texts.headingLink && !props.texts.headingLink.includes('{heading}'))
+    problems.push('texts.headingLink: the text has no {heading}');
   if (props.level !== undefined && !(markdownLevels as readonly number[]).includes(props.level))
     problems.push(`level: the title of a text is an h1 or an h2, not an h${String(props.level)}`);
   if (props.idPrefix !== undefined) problems.push(...elementIdProblems('idPrefix', props.idPrefix));

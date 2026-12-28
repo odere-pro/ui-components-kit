@@ -153,6 +153,16 @@ export const checks = {
     assert.deepEqual(await heard(root, 'accept', () => press(root, 'accept')), [{ id: 'h1' }]);
     assert.equal(await root.locator('[data-ui-word]').innerText(), 'Accepted');
   },
+  async InlineCommand(root, page) {
+    await page.evaluate(() => {
+      window.written = [];
+      navigator.clipboard.writeText = async (text) => void window.written.push(text);
+    });
+    assert.equal(await root.evaluate((element) => element.tagName), 'BUTTON');
+    await root.click();
+    assert.deepEqual(await page.evaluate(() => window.written), ['make check']);
+    assert.equal(await root.getAttribute('data-state'), 'done');
+  },
   async Kbd(root) {
     const isMac = await root.evaluate(() => /mac|iphone|ipad|ipod/i.test(navigator.platform));
     const signs = await root.locator('kbd:visible').allInnerTexts();

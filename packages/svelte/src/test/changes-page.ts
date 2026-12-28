@@ -7,6 +7,7 @@ import BarChart from '../components/BarChart/BarChart.svelte';
 import ChangePreview from '../components/ChangePreview/ChangePreview.svelte';
 import Checkbox from '../components/Checkbox/Checkbox.svelte';
 import Field from '../components/Field/Field.svelte';
+import InlineCommand from '../components/InlineCommand/InlineCommand.svelte';
 import InlineDiff from '../components/InlineDiff/InlineDiff.svelte';
 import Kbd from '../components/Kbd/Kbd.svelte';
 import MultiSelect from '../components/MultiSelect/MultiSelect.svelte';
@@ -55,6 +56,7 @@ const parts = {
     FigureProbe,
     { caption: 'Figure 3: the 3 steps.', openLabel: 'Open large', closeLabel: 'Close' },
   ],
+  InlineCommand: [InlineCommand, core.inlineCommand.fixtures.default],
   InlineDiff: [
     InlineDiff,
     { ...core.inlineDiff.fixtures.default, hunks: hunksWith(undefined, undefined) },

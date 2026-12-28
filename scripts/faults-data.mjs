@@ -55,6 +55,14 @@ export const faults = [
     replace: '    background: var(--ui-color-fill-quiet);',
   },
   {
+    id: 'broken-id',
+    layer: 'css',
+    fault: 'A short ID of a Markdown text, such as R-M10, breaks at its hyphen',
+    file: style('markdown'),
+    find: '    white-space: nowrap;\n',
+    replace: '',
+  },
+  {
     id: 'page-glide',
     layer: 'css',
     fault: 'The next page of a SvelteKit app glides to its top from the old place',

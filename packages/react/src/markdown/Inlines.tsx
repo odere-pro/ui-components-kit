@@ -20,7 +20,7 @@ function Inline({ node, context }: { node: InlineNode; context: DrawContext }) {
   if (Own) return createElement(Own, { node, texts }, inner || undefined);
   switch (node.type) {
     case 'text':
-      return node.text;
+      return node.unbroken ? <span data-unbroken="">{node.text}</span> : node.text;
     case 'code':
       return <code>{node.text}</code>;
     case 'anchor':

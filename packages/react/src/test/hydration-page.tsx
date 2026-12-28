@@ -24,6 +24,12 @@ export const stories = Object.entries(files).flatMap(([file, { default: meta, ..
   })),
 );
 
+const isCommandButton = (before: Node, now: Node | undefined): boolean =>
+  before instanceof HTMLElement &&
+  before.matches('code[data-ui-inline-command]') &&
+  now instanceof HTMLElement &&
+  now.matches('button[data-ui-inline-command]');
+
 export const hydrate = async (id: string, html: string): Promise<string[]> => {
   const story = stories.find((one) => one.id === id);
   if (story === undefined) throw new Error(`${id}: no story`);
@@ -38,7 +44,10 @@ export const hydrate = async (id: string, html: string): Promise<string[]> => {
     onUncaughtError: (error) => faults.push(`uncaught: ${String(error)}`),
   });
   await new Promise((done) => setTimeout(done, 5));
-  const isKept = before.every((node, i) => node === place.childNodes[i]);
+  const isKept = before.every((node, i) => {
+    const now = place.childNodes[i];
+    return node === now || isCommandButton(node, now);
+  });
   if (!isKept) faults.push('React drew the page again');
   root.unmount();
   if (place.childNodes.length > 0) faults.push('a node stays after the component leaves');

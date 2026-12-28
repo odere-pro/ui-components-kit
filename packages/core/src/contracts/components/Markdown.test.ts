@@ -35,6 +35,14 @@ describe('Markdown: each text of the component comes from the page', () => {
     ]);
   });
 
+  it('Q-21 takes the name of the heading link, and refuses a name with no {heading}', () => {
+    expect(markdownProblems({ texts: { ...texts, headingLink: 'Link to {heading}' } })).toEqual([]);
+    expect(markdownProblems({ texts: { ...texts, headingLink: '' } })).toEqual([]);
+    expect(markdownProblems({ texts: { ...texts, headingLink: 'Link' } })).toEqual([
+      'texts.headingLink: the text has no {heading}',
+    ]);
+  });
+
   it('refuses a level that leaves no level for a Section', () => {
     expect(markdownProblems({ texts, level: 3 })).toEqual([
       'level: the title of a text is an h1 or an h2, not an h3',
