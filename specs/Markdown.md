@@ -131,6 +131,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | Badge | None | A badge of a README is a picture with a link. It has no tone in the text |
 | StatTiles | None | It needs a value and a label for each tile |
 | BarChart | None | It needs a value for each bar, and Markdown has no chart. Mermaid stays code |
+| BarList | None | It needs a value for each row. A list of Markdown has only texts |
 | BulletChart | None | As the BarChart |
 | LineChart | None | As the BarChart |
 | Legend | None | It needs a chart |

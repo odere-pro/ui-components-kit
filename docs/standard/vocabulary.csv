@@ -1,6 +1,7 @@
 term,group,definition,do_not_use
 Badge,component,"A short state label: a word, and a square mark in the colour of its tone",Tag; Pill; Status
 BarChart,component,"One bar for each step, with one marked bar in the seal and a target as an option",Histogram; ColumnChart
+BarList,component,"Named rows with a horizontal bar and a number, against the largest value or a limit of each row",BarTable; RankList
 BulletChart,component,One bullet bar for each row,GaugeChart; MeterRow
 Button,component,A button with a plain look or a chip look,Btn; Action
 ButtonGroup,component,"A named row of Buttons that belong together: actions, or Buttons with `pressed`",ButtonBar; SegmentedControl
@@ -69,6 +70,7 @@ caption,anatomy,The text of a table or a figure,label (for a table)
 focus ring,anatomy,"The ring on `:focus-visible`: its colour `color.focus`, its width `focus.width` and its offset `focus.offset`",glow; outline halo
 aura,anatomy,The agent aura: the edge and the pulse around a control while an agent works on it (A-4),glow (for an agent); halo (for an agent)
 target,anatomy,"The goal value of a chart, drawn dashed",goal line
+limit,anatomy,"The value of a full bar for 1 row of a BarList. The term target is for the dashed line of a BarChart",
 series,anatomy,"One data line of a chart, in one of the colours `color.series.1` to `color.series.6` of C-7. A line of context is grey ink: see context",category colour
 key,anatomy,"One entry of a Legend: `s1` to `s6`, `context`, `measured` or `target`",swatch (for a Legend)
 measured,anatomy,The key of a Legend and the bar of a chart for the measured value,
@@ -139,13 +141,13 @@ tile,anatomy,"One entry of StatTiles: a name and a value, with a verdict, a deta
 name,anatomy,"The text that tells what a value of StatTiles measures. In a form, the native name of the value of a control",
 value,anatomy,"The large number of one tile of StatTiles, in the type role Figure. In a form, what a control sends. In a Slider, also the part next to the label that shows it",
 detail,anatomy,"The text under a value of StatTiles, under the bar of a ProgressBar or under the message of an ErrorNote that explains it",
-track,anatomy,"The full length of a ProgressBar or a Slider, from its minimum to its maximum. In the look dotted, its empty dots have the colour `color.track`",
+track,anatomy,"The full length of a ProgressBar or a Slider, from its minimum to its maximum, or of a bar with a limit in a BarList. In the look dotted, its empty dots have the colour `color.track`",
 filled part,anatomy,The part of the track of a ProgressBar or a Slider from its minimum to its value,
 thumb,anatomy,The round part of a Slider that the user moves along the track,knob; handle (of a Slider)
 verdict,anatomy,"The Badge of a tile of StatTiles that says if the value meets its goal",rating (of a tile); status (of a tile)
 base,anatomy,"The text of a tile of StatTiles that puts the value in context: the value before, the goal or both",
 mark,anatomy,"The small shape in front of a label, in the colour of the tone of a Badge or of the key of a Legend. A Toast has it in the colour of the state done",
-bar,anatomy,"The square mark of a value in a BarChart or a BulletChart. Its length gives the value",
+bar,anatomy,"The square mark of a value in a BarChart, a BulletChart or a BarList. Its length gives the value",
 axis,anatomy,"The base line at 0 of the scale of a BarChart or of one row of a BulletChart",
 plot,anatomy,"The part of a BarChart that holds the bars, the number and the target, over the axis. In a LineChart, the part that holds the guides, the line and the dot",
 number,anatomy,"The value of a bar of a BarChart, with the unit on the marked bar, or the value and the unit of a row of a BulletChart, as text. In a LineChart, the current value and its word",
@@ -189,7 +191,7 @@ space,size,"The one spacing scale for padding, gaps and margins: `space.1` to `s
 radius,size,"The corner radius of L-5: `radius.small`, `radius.control`, `radius.large` or `radius.dialog`",border radius scale; corner size
 height,size,"The height of a control of L-3: `height.small`, `height.control` or `height.large`. `height.small` is for display only",control size
 border,size,The width of each border of L-4: `border.width`,stroke width
-row,size,"One line of a table or of a BulletChart. `size.row.comfortable` and `size.row.compact` of K-7 give its height",row height scale
+row,size,"One line of a table, of a BulletChart or of a BarList. `size.row.comfortable` and `size.row.compact` of K-7 give its height",row height scale
 measure,size,The width of a line of text: `width.measure`,line length
 least width,size,The smallest width of a dialog on a wide page: `width.dialog`,min width
 ground,token-role,"The colour behind text: `color.page`, `color.surface`, `color.side` or `color.mesh-spot`",backdrop; background layer

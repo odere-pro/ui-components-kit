@@ -18,6 +18,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The rows come from a data file or a CSV text: use a DataTable.
 - The user filters rows that hold only text: use a DataTable with a FilterBar.
 - The reader compares amounts: use a BarChart.
+- Each row has only a name and 1 amount to compare: use a BarList.
 - There are 2 to 6 main numbers: use StatTiles.
 
 ## Slots

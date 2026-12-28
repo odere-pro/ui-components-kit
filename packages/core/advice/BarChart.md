@@ -15,7 +15,8 @@ timestamp: 2026-12-23T12:30:00Z
 
 - The value changes over time and the direction matters: use a LineChart.
 - Each value has its own target or its own unit: use a BulletChart.
-- The reader needs the number of each of more than 12 bars: use a Table. Up to 12 bars, each bar shows its number. Over 12, only the marked bar does.
+- Each thing has 2 or more exact numbers: use a Table.
+- The bars have long names or lead to a page, or more than 12 bars each need a number: use a BarList.
 
 ## Accessibility
 

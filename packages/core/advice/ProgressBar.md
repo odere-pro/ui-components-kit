@@ -16,6 +16,7 @@ timestamp: 2026-12-23T12:30:00Z
 - An agent works and the steps have names: use a ProgressLog or an AgentState.
 - You do not know how long the work takes: write the state in words. The bar has no look for that.
 - A value has a target that it can pass: use a BulletChart.
+- Several named things each use a part of a limit: use a BarList.
 
 ## Accessibility
 

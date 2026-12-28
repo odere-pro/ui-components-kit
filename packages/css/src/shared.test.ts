@@ -32,6 +32,7 @@ const users = {
   'clip-path: inset(50%)': {
     'visually-hidden': '.ui-visually-hidden',
     kbd: '.ui-visually-hidden',
+    'bar-list': '.ui-visually-hidden',
     'bar-chart': ".ui-bar-chart > [data-part='data']",
     'bullet-chart': ".ui-bullet-chart > [data-part='data']",
     'line-chart': ".ui-line-chart > [data-part='data']",

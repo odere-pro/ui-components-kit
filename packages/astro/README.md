@@ -6,7 +6,7 @@ The Astro components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 
 <!-- components:start -->
 
-The package has 68 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/astro/), with its variants and states. Select a name to open that component.
+The package has 69 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/astro/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -86,6 +86,7 @@ The package has 68 components. [See each one in the Storybook](https://odere-pro
 | Component | What it is for |
 |---|---|
 | [BarChart](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-barchart--default) | A bar for each step or day, with a number on each bar and 1 marked bar: the peak, or the measured value against a target. |
+| [BarList](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-barlist--default) | Named rows, each with a bar and its number, to compare several things or to see how much of each limit is used. |
 | [BulletChart](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-bulletchart--default) | A row for each measure, with a bar for the value now and a dashed line for its own target. |
 | [DataTable](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-datatable--default) | A table that a CSV text fills at build time, with a badge or an agent state for known cell texts, and rows that a FilterBar can filter. |
 | [Legend](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-legend--default) | The names of the colours and lines of a chart that you draw yourself. |

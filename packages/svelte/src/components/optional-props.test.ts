@@ -32,6 +32,7 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Field.step': 'the type "text" has no step',
   'TaskCard.agent': 'the name of an agent needs its hidden word',
   'List.items.0.checked': 'a task needs a word for its state',
+  'BarList.rows.0.tone': 'a tone needs a note',
 };
 
 const SAMPLES: Props = {

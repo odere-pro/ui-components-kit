@@ -119,6 +119,14 @@ export const faults = [
     replace: '{<span data-part="number">{column.number ?? column.cell}</span>}',
   },
   {
+    id: 'bar-below-zero',
+    layer: 'core',
+    fault: 'A row of a BarList with a value below 0 shows a bar',
+    file: 'packages/core/src/contracts/bar-list-rows.ts',
+    find: 'value < 0 || ',
+    replace: '',
+  },
+  {
     id: 'tile-verdict',
     layer: 'render',
     on: 'components/StatTiles/',
