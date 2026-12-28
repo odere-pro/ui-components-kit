@@ -25,7 +25,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | Gate | Command |
 |---|---|
 | all checks, affected only | `make check`: `test gates`, `test lint`, `test affected`, then `pkg fixture-changed`. CI runs the same commands in parallel jobs |
-| repo checks | `make test gates` (part of `make check`): script tests, `docs all`, `redline all`, and the changed-line checks of the design, the specs, the tokens, the vocabulary and the skills |
+| repo checks | `make test gates` (part of `make check`, and the `pre-push` hook runs it): script tests, `docs all`, `redline all`, and the changed-line checks of the design, the specs, the tokens, the vocabulary and the skills |
 | repo lint | `make test lint` (part of `make check` and `make check-all`): ESLint, Stylelint and Prettier on the repo, also on the `.astro` files |
 | all checks, each package | `make check-all`: script tests, `docs all`, `redline all`, `test lint`, then lint, typecheck and test of each package |
 | cache proof | `make test speed`: runs turbo twice and fails on a cache miss in the second run |

@@ -59,13 +59,14 @@ test('M-10 each check of changed lines gets the base that CI gives', () => {
   for (const command of changed) assert.match(command, /--base "abc123"/);
 });
 
-test('M-10 each job of ci.yml gets the full history and the base of its event', () => {
+test('M-10 each job of ci.yml that runs a check gets the full history and the base of its event', () => {
   assert.match(
     CI,
     /TURBO_SCM_BASE: \$\{\{ github\.event_name == 'pull_request' && 'HEAD\^1' \|\| github\.event\.before \}\}/,
   );
   const checkouts = CI.match(/uses: actions\/checkout@\w+\n(?: {8}.*\n)*/g);
-  assert.equal(checkouts.length, CI.match(/runs-on:/g).length);
+  const working = CI.replace(/^ {2}passed:\n(?: {4}.*\n)+/m, '');
+  assert.equal(checkouts.length, working.match(/runs-on:/g).length);
   for (const checkout of checkouts) assert.match(checkout, /fetch-depth: 0/);
 });
 

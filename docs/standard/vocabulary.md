@@ -16,7 +16,7 @@ Use the term in a spec, a prop, a token path, a Figma file and a guide. The chec
 | You name a thing | Find the term in `vocabulary.csv`. If no term fits, add a row first |
 | An agent writes a file | The Claude Code hook stops a `Write`, `Edit` or `MultiEdit` that adds a "Do not use" word. It reads only the lines that the change adds |
 | You commit | The pre-commit hook checks the staged lines |
-| You push, and CI runs | `make check` checks the lines that the branch adds since `main` of the remote |
+| You push, and CI runs | `make test gates` checks the lines that the branch adds since `main` of the remote |
 | You change a CSV file of the vocabulary | Run `make docs vocab-keep`. Then `make check` checks each line of each file, because a new "Do not use" word can be anywhere |
 | Each night | `make check-all` checks each line of each file |
 
