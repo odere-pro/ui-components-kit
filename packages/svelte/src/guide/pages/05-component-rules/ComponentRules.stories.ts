@@ -1,5 +1,6 @@
 import { firstOf, tokenOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { playSeconds } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
+import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import ComponentRulesPage from './ComponentRulesPage.svelte';
 
@@ -39,8 +40,10 @@ const press = (demo: HTMLElement) =>
 
 const isReady = async ({ canvasElement }: Play) => {
   const area = firstOf<HTMLElement>(canvasElement, '[data-motion-area]');
-  const close = firstOf<HTMLElement>(area, '[data-ui-toast] button[data-value="dismiss"]');
+  const toast = firstOf<HTMLElement>(area, '[data-ui-toast]');
+  const close = firstOf<HTMLElement>(toast, 'button[data-value="dismiss"]');
   await waitFor(() => expect(area).toHaveAttribute('data-ready'), forScript);
+  await settled(toast);
   await waitFor(() => expect(close).toBeVisible(), forScript);
 };
 

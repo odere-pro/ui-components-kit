@@ -81,7 +81,7 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 | `columns` | `Record<string, ColumnKind>`: a plain object from the text of a header cell to `text`, `number` or `code` | An empty object, `{}` | The kind of each column ([Q-5](#questions-to-the-owner)) |
 | `filterColumns` | A list of `string`: the names of header cells ([Q-9](#questions-to-the-owner)) | An empty list | The columns that give the filter values of each row |
 | `compact` | `boolean` | No value | The compact row of K-7, as the prop of [Table.md](Table.md) ([Q-4](#questions-to-the-owner)) |
-| `total` | `string[]` | No value | The values of the total row, one for each header cell, or fewer. The first value names the row and is required. With no value or an empty list, the DataTable has no total row |
+| `total` | `string[]` | No value | The values of the total row, one for each header cell, or fewer. The first value names the row, and an empty name is an error. With no value or an empty list, the DataTable has no total row |
 | `captionHidden` | `boolean` | No value | Hides the caption from view, as the prop of [Table.md](Table.md). Use it only if a title directly above says the same (K-7) |
 
 - The prop gives the filter values only, not a Badge. The objects `badges` and `agentStates` act on each body cell of each column.

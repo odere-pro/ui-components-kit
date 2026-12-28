@@ -172,4 +172,26 @@ describe('the comparison page', () => {
     await list.getByText('Wrong').waitFor();
     expect(await page.getByLabel('What is wrong?').inputValue()).toBe('Too big');
   });
+
+  test('the last mark wins when the note before it is saved late', async () => {
+    const list = page.getByRole('navigation');
+    await page.getByRole('button', { name: 'Good', exact: true }).click();
+    await list.getByText('Good').waitFor();
+    let isFirst = true;
+    const marks: unknown[] = [];
+    await page.route('**/marks', async (route) => {
+      const isLate = isFirst;
+      isFirst = false;
+      if (isLate) await new Promise((done) => setTimeout(done, 500));
+      marks.push((route.request().postDataJSON() as { mark?: string }).mark);
+      await route.continue();
+    });
+    await page.getByLabel('What is wrong?').fill('Too small');
+    await page.getByRole('button', { name: 'Wrong', exact: true }).click();
+    await expect.poll(() => marks).toEqual(['good', 'fault']);
+    await list.getByText('Wrong').waitFor();
+    await page.reload();
+    await list.getByText('Wrong').waitFor();
+    expect(await page.getByLabel('What is wrong?').inputValue()).toBe('Too small');
+  });
 });

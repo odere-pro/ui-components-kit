@@ -134,13 +134,19 @@ const start = async (): Promise<void> => {
     void load();
   };
 
-  const save = async (next: Mark): Promise<void> => {
+  let lastSave: Promise<unknown> = Promise.resolve();
+
+  const save = (next: Mark): Promise<void> => {
     const libraries = compared().filter((name) => data.built.includes(name));
     const body: NewMark = { id: story.id, libraries, ...next };
-    const saved = await fetch('/marks', { method: 'POST', body: JSON.stringify(body) });
-    if (!saved.ok) throw new Error('The mark is not saved');
-    data.marks = (await saved.json()) as Data['marks'];
-    render();
+    const saved = lastSave.then(async () => {
+      const answer = await fetch('/marks', { method: 'POST', body: JSON.stringify(body) });
+      if (!answer.ok) throw new Error('The mark is not saved');
+      data.marks = (await answer.json()) as Data['marks'];
+      render();
+    });
+    lastSave = saved.catch(() => undefined);
+    return saved;
   };
 
   const toggle = (mark: 'good' | 'fault') => {
