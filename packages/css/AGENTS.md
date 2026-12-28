@@ -39,6 +39,7 @@ Give the layer order, the theme and the component styles. Each style reads only 
 | `src/page-title.test.ts` | Tests of the tall mesh of a PageTitle (S-2): its height, the colour of the lead on it (C-6), and the content of the Frame that paints above it |
 | `src/part-menu.test.ts` | Tests of the PartMenu: the width of the Frame where it does not show (S-6), print (C-8), the height of a row (L-3), no rule for its trigger, the variables of its spec (DS-3), and the space that the Part gives under it (L-1) |
 | `src/part-nav.test.ts` | Tests of K-11: the current link of a PartNav has no line, each other current Link has it, and forced colours add an underline |
+| `src/part-end.test.ts` | Tests of the PartEnd: the row and its wrap (L-1), the sides and the direction of the icons (M-1, M-2), the touch screen (S-5), print (C-8), the 55 px that a Part gives it (L-3) and the variables of its spec (DS-3) |
 | `src/titles.test.ts` | Tests of the titles of a Part and a Section: the muted number, and the heading link (K-11), which hides only on a device with hover and does not print |
 | `src/breadcrumbs.test.ts` | Tests of the Breadcrumbs: the links with no line (K-11), the target on a touch screen (L-3), the full path in print (C-8), the wrap between 2 levels and the variables of the spec (DS-3) |
 | `src/disclosure.test.ts` | Tests of the Disclosure: the ink fill of an open trigger, also in print and in forced colours (K-1), no change on hover (K-2), 1 chevron and no native triangle, the target on a touch screen (L-3) and the variables of its spec (DS-3) |

@@ -169,6 +169,15 @@ export const faults = [
     replace: '{false && <>',
   },
   {
+    id: 'part-end-space',
+    layer: 'story',
+    on: 'components/PartEnd/',
+    fault: 'A PartEnd stands directly under the text of its Part',
+    file: style('part'),
+    find: '.ui-part > .ui-part-end:last-child',
+    replace: '.ui-part > .ui-part-end:first-child',
+  },
+  {
     id: 'point-table',
     layer: 'render',
     on: 'components/LineChart/',

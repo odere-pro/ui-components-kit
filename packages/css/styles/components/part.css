@@ -72,6 +72,10 @@
     max-inline-size: var(--ui-width-text);
   }
 
+  .ui-part > .ui-part-end:last-child {
+    margin-block-start: var(--ui-space-7);
+  }
+
   @container ui-frame (width < 880px) {
     .ui-part > header > h1 {
       font-size: var(--ui-type-h2-size);
