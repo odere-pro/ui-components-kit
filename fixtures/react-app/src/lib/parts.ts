@@ -30,6 +30,7 @@ import FileField from '@odere-pro/ui-components-kit-react/FileField';
 import FilterBar from '@odere-pro/ui-components-kit-react/FilterBar';
 import Frame from '@odere-pro/ui-components-kit-react/Frame';
 import InlineDiff from '@odere-pro/ui-components-kit-react/InlineDiff';
+import Kbd from '@odere-pro/ui-components-kit-react/Kbd';
 import Kicker from '@odere-pro/ui-components-kit-react/Kicker';
 import Lead from '@odere-pro/ui-components-kit-react/Lead';
 import Legend from '@odere-pro/ui-components-kit-react/Legend';
@@ -99,6 +100,7 @@ export const parts = {
   FilterBar,
   Frame,
   InlineDiff,
+  Kbd,
   Kicker,
   Lead,
   Legend,

@@ -170,6 +170,14 @@ export const faults = [
     replace: '',
   },
   {
+    id: 'mac-keys',
+    layer: 'core',
+    fault: 'A Kbd shows the keys of a Mac on each other computer',
+    file: behaviour('key-signs'),
+    find: 'const mac = onMac();',
+    replace: 'const mac = !onMac();',
+  },
+  {
     id: 'lost-focus',
     layer: 'core',
     fault: 'Escape closes the list of the AppNav and drops the focus',

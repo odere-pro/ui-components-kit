@@ -8,6 +8,7 @@ import ChangePreview from '../components/ChangePreview/ChangePreview.svelte';
 import Checkbox from '../components/Checkbox/Checkbox.svelte';
 import Field from '../components/Field/Field.svelte';
 import InlineDiff from '../components/InlineDiff/InlineDiff.svelte';
+import Kbd from '../components/Kbd/Kbd.svelte';
 import MultiSelect from '../components/MultiSelect/MultiSelect.svelte';
 import OptionGroup from '../components/OptionGroup/OptionGroup.svelte';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.svelte';
@@ -47,6 +48,7 @@ const parts = {
     InlineDiff,
     { ...core.inlineDiff.fixtures.default, hunks: hunksWith(undefined, undefined) },
   ],
+  Kbd: [Kbd, core.kbd.fixtures.default],
   MultiSelect: [MultiSelect, core.multiSelect.fixtures.default],
   OptionGroup: [OptionGroup, core.optionGroup.fixtures.disabledOption],
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],

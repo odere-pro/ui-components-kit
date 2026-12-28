@@ -134,6 +134,11 @@ export const checks = {
     assert.deepEqual(await heard(root, 'accept', () => press(root, 'accept')), [{ id: 'h1' }]);
     assert.equal(await root.locator('[data-ui-word]').innerText(), 'Accepted');
   },
+  async Kbd(root) {
+    const isMac = await root.evaluate(() => /mac|iphone|ipad|ipod/i.test(navigator.platform));
+    const signs = await root.locator('kbd:visible').allInnerTexts();
+    assert.deepEqual(signs, isMac ? ['⌘', 'K'] : ['Ctrl', 'K']);
+  },
   async Menu(root) {
     await root.locator('button').first().click();
     assert.deepEqual(await heard(root, 'choose', () => press(root, 'pin')), [{ value: 'pin' }]);

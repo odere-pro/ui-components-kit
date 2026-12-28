@@ -22,6 +22,7 @@ const own: Record<string, (copy: number) => Values> = {
   Field: filled,
   FilterBar: (copy) => ({ table: `orders-${copy}` }),
   Frame: () => ({ rightLabel: 'On this page', sideControls: true }),
+  Kbd: () => ({ macKeys: ['⌘', 'K'], macLabel: 'Command K' }),
   MultiSelect: filled,
   OptionGroup: filled,
   Part: (copy) => ({ id: `part-${copy}`, number: String(copy) }),

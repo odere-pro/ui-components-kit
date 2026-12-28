@@ -1,0 +1,63 @@
+---
+import '@odere-pro/ui-components-kit-css/components/kbd.css';
+import {
+  givenProps,
+  kbd,
+  kbdProblems,
+  rootAttributes,
+  type KbdProps,
+} from '@odere-pro/ui-components-kit-core';
+import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = KbdProps & Omit<HTMLAttributes<'span'>, keyof KbdProps>;
+
+const problems = kbdProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Kbd: ${problems.join('; ')}`);
+
+const { keys, label, macKeys, macLabel, joinText, ...attributes } = givenProps(
+  kbd.props,
+  Astro.props,
+);
+const sets =
+  macKeys === undefined
+    ? [{ signs: keys, words: label, mac: undefined }]
+    : [
+        { signs: keys, words: label, mac: 'false' },
+        { signs: macKeys, words: macLabel, mac: 'true' },
+      ];
+const root = rootAttributes(
+  {
+    class: 'ui-kbd',
+    'data-part': 'root',
+    ...(macKeys === undefined ? {} : { 'data-ui-kbd': '' }),
+  },
+  attributes,
+);
+---
+
+<span {...root}
+  >{sets.map(({ signs, words, mac }) => <span
+    data-part="keys"
+    data-ui-mac={mac}
+    hidden={mac === 'true'}
+  >
+    {words !== undefined && <VisuallyHidden text={words} />}
+    {signs.map((key, at) => <Fragment>
+      {at > 0 && joinText !== undefined && <Fragment
+        >{words === undefined && ' '}<span
+          data-part="join"
+          aria-hidden={words === undefined ? undefined : 'true'}
+          >{joinText}</span
+        >{words === undefined && ' '}</Fragment
+      >}<kbd data-part="sign" aria-hidden={words === undefined ? undefined : 'true'}>{key}</kbd>
+    </Fragment>)}
+  </span>)}</span
+>
+
+<script>
+  import { keySigns } from '@odere-pro/ui-components-kit-core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => keySigns.bindKbds(document));
+</script>

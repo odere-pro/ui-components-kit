@@ -9,6 +9,7 @@ import { bindDialog } from './dialog.ts';
 import { bindFilledLines } from './filled-line.ts';
 import { bindFilters } from './filters.ts';
 import { bindInlineDiff } from './diff-decisions.ts';
+import { bindKbd } from './key-signs.ts';
 import { bindMenu } from './menu.ts';
 import { bindModeSwitches, type ModeEnv } from './mode.ts';
 import { bindChangePreview } from './preview-decisions.ts';
@@ -181,5 +182,18 @@ describe('C-1 each DOM behaviour takes a root element and returns a cleanup func
     expect(live.length).toBeGreaterThan(0);
     cleanup?.();
     expect(live.map(({ type }) => type)).toEqual([]);
+  });
+
+  it('keySigns adds no listener and puts the sets back', () => {
+    vi.spyOn(navigator, 'platform', 'get').mockReturnValue('MacIntel');
+    const added = vi.spyOn(EventTarget.prototype, 'addEventListener');
+    const root = el('span');
+    root.innerHTML = '<span data-ui-mac="false"></span><span data-ui-mac="true" hidden></span>';
+    const sets = [...root.children] as HTMLElement[];
+    const cleanup = bindKbd(root);
+    expect(sets.map((set) => set.hidden)).toEqual([true, false]);
+    expect(added).not.toHaveBeenCalled();
+    cleanup();
+    expect(sets.map((set) => set.hidden)).toEqual([false, true]);
   });
 });

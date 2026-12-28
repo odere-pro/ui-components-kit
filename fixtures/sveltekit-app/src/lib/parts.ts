@@ -30,6 +30,7 @@ import FileField from '@odere-pro/ui-components-kit-svelte/FileField.svelte';
 import FilterBar from '@odere-pro/ui-components-kit-svelte/FilterBar.svelte';
 import Frame from '@odere-pro/ui-components-kit-svelte/Frame.svelte';
 import InlineDiff from '@odere-pro/ui-components-kit-svelte/InlineDiff.svelte';
+import Kbd from '@odere-pro/ui-components-kit-svelte/Kbd.svelte';
 import Kicker from '@odere-pro/ui-components-kit-svelte/Kicker.svelte';
 import Lead from '@odere-pro/ui-components-kit-svelte/Lead.svelte';
 import Legend from '@odere-pro/ui-components-kit-svelte/Legend.svelte';
@@ -99,6 +100,7 @@ export const parts = {
   FilterBar,
   Frame,
   InlineDiff,
+  Kbd,
   Kicker,
   Lead,
   Legend,

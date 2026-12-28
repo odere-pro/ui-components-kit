@@ -37,6 +37,7 @@ export * from './components/ErrorNote.ts';
 export * from './components/ErrorSummary.ts';
 export * from './components/Composer.ts';
 export * from './components/Field.ts';
+export * from './components/Kbd.ts';
 export * from './components/Dialog.ts';
 export * from './components/Legend.ts';
 export * from './components/LineChart.ts';
@@ -81,6 +82,7 @@ import { errorNote } from './components/ErrorNote.ts';
 import { errorSummary } from './components/ErrorSummary.ts';
 import { composer } from './components/Composer.ts';
 import { field } from './components/Field.ts';
+import { kbd } from './components/Kbd.ts';
 import { dialog } from './components/Dialog.ts';
 import { legend } from './components/Legend.ts';
 import { lineChart } from './components/LineChart.ts';
@@ -124,6 +126,7 @@ export const components = [
   errorSummary,
   composer,
   field,
+  kbd,
   textArea,
   fileField,
   dialog,

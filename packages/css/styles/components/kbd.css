@@ -1,0 +1,54 @@
+@layer reset, tokens, base, components;
+
+@import url('./visually-hidden.css');
+
+@layer components {
+  .ui-kbd {
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  .ui-kbd > [data-part='keys'] {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--ui-space-1);
+    white-space: nowrap;
+  }
+
+  .ui-kbd > [data-part='keys'] > [data-part='sign'],
+  .ui-kbd > [data-part='keys'] > [data-part='join'] {
+    color: var(--ui-color-muted);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+  }
+
+  .ui-kbd > [data-part='keys'] > [data-part='sign'] {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: var(--ui-height-small);
+    min-block-size: var(--ui-height-small);
+    block-size: var(--ui-height-small);
+    padding-inline: calc(var(--ui-space-2) - var(--ui-border-width));
+    border: var(--ui-border-width) solid var(--ui-color-line);
+    border-radius: var(--ui-radius-small);
+    corner-shape: squircle;
+  }
+
+  .ui-kbd > [data-part='keys'] > [data-part='join'] {
+    margin-inline: calc(var(--ui-space-2) - var(--ui-space-1));
+  }
+
+  @media (forced-colors: active) {
+    .ui-kbd > [data-part='keys'] > [data-part='sign'] {
+      border-color: CanvasText;
+    }
+  }
+}
