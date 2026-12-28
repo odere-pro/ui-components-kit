@@ -1,7 +1,7 @@
 ---
 description: 'The page that shows the same story of each library side by side, for a check by eye.'
 tags: [testing, storybook, parity]
-timestamp: 2026-12-28T02:56:00Z
+timestamp: 2026-12-26T01:20:00Z
 ---
 
 # @odere-pro/ui-components-kit-compare

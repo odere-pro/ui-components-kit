@@ -1,7 +1,7 @@
 ---
 description: 'The browser renderer of the static Astro Storybook: how a change in Controls shows with no server, and the check that it draws the same HTML as Astro.'
 tags: [astro, storybook]
-timestamp: 2026-12-28T02:56:00Z
+timestamp: 2026-12-25T23:30:00Z
 ---
 
 # live
