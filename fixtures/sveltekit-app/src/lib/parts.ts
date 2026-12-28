@@ -48,6 +48,7 @@ import MultiSelect from '@odere-pro/ui-components-kit-svelte/MultiSelect.svelte'
 import Option from '@odere-pro/ui-components-kit-svelte/Option.svelte';
 import OptionGroup from '@odere-pro/ui-components-kit-svelte/OptionGroup.svelte';
 import PageTitle from '@odere-pro/ui-components-kit-svelte/PageTitle.svelte';
+import Pager from '@odere-pro/ui-components-kit-svelte/Pager.svelte';
 import Part from '@odere-pro/ui-components-kit-svelte/Part.svelte';
 import PartNav from '@odere-pro/ui-components-kit-svelte/PartNav.svelte';
 import Popover from '@odere-pro/ui-components-kit-svelte/Popover.svelte';
@@ -124,6 +125,7 @@ export const parts = {
   Option,
   OptionGroup,
   PageTitle,
+  Pager,
   Part,
   PartNav,
   Popover,

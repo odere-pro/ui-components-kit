@@ -26,8 +26,8 @@ describe('C-2a contracts of the 15 components that are not charts', () => {
     expect(plainComponents.every((c) => c.group === 'component')).toBe(true);
   });
 
-  it('keeps the 5 charts and the other 38 components apart from the 15', () => {
-    expect(components).toHaveLength(58);
+  it('keeps the 5 charts and the other 39 components apart from the 15', () => {
+    expect(components).toHaveLength(59);
   });
 
   it('has one contract for each component term', () => {

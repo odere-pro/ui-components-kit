@@ -17,6 +17,7 @@ timestamp: 2026-12-23T16:10:00Z
 - The user filters the rows of a table on the page: use a FilterBar.
 - The user writes a value of a form: use a Field.
 - The results need pictures, prices or many facts: make a page for them, and give its address in `searchPage`.
+- The user reads a long list page by page: use a Pager.
 
 ## Needs
 

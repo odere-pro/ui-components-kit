@@ -119,6 +119,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | Toc | Page | `tree.sections` is its `items`. A list of links in the text stays a list, because the text can add words to it |
 | DocLayout | Page | `tree.title` is its `title`, with `omitTitle` on the Markdown |
 | PartNav | Page | `tree.title` is the `label` of a link to the `id` of the root |
+| Pager | None | A Markdown text shows each row of its table. A page can put a Pager under a list of its own |
 | PartMenu | Page | `tree.sections` is its `items`, as for the Toc. It shows them on a small screen |
 | Part | None | The root behaves as a Part. A Part needs a kicker, and Markdown has none |
 | PartEnd | None | It links to the part before and the part after. A file does not know its place between other files |

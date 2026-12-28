@@ -113,6 +113,7 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [Markdown](Markdown.md)               | component | 4     |
 | [FilterBar](FilterBar.md)             | component | 3     |
 | [PartNav](PartNav.md)                 | component | 3     |
+| [Pager](Pager.md)                     | component | 5     |
 | [Toc](Toc.md)                         | component | 3     |
 | [DocLayout](DocLayout.md)             | layout    | 3     |
 | [Frame](Frame.md)                     | layout    | 3     |

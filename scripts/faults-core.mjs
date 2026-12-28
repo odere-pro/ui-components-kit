@@ -122,6 +122,14 @@ export const coreFaults = [
     replace: 'const mac = !onMac();',
   },
   {
+    id: 'pager-last-page',
+    layer: 'core',
+    fault: 'A second press on "Next" on the last page of a Pager asks for a page that is not there',
+    file: behaviour('page-choice'),
+    find: 'if (!button || isOff(button) || ',
+    replace: 'if (!button || ',
+  },
+  {
     id: 'filter-address',
     layer: 'core',
     fault: 'A link to a row does nothing while a chip hides the row',

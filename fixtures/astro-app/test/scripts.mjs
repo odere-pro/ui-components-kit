@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { auraWorks } from './aura-works.mjs';
 import { formChecks } from './form-scripts.mjs';
-import { frame, listChecks } from './list-scripts.mjs';
+import { frame, heard, listChecks } from './list-scripts.mjs';
 import { sideControlsWork } from './side-controls.mjs';
 
 export const scrollTo = async (page, target) => {
@@ -14,15 +14,6 @@ export const scrollTo = async (page, target) => {
     window.dispatchEvent(new Event('scroll'));
   }, target);
   await frame(page);
-};
-
-const heard = async (root, type, act) => {
-  await root.evaluate((element, name) => {
-    element.heard = [];
-    element.addEventListener(name, (event) => element.heard.push(event.detail));
-  }, type);
-  await act();
-  return root.evaluate((element) => element.heard);
 };
 
 export const currentOf = (root) =>

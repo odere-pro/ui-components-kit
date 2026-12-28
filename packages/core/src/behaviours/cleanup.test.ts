@@ -21,6 +21,7 @@ import { bindRowNotes } from './row-notes.ts';
 import { bindScrollspy } from './scrollspy.ts';
 import { bindStatusBars } from './status-items.ts';
 import { bindSummaries } from './summary.ts';
+import { bindPager } from './page-choice.ts';
 import { bindTabs } from './tab-list.ts';
 import { bindTaskCard } from './task-review.ts';
 import { bindToast } from './toast.ts';
@@ -65,6 +66,7 @@ const binders: Record<string, Binder> = {
     root.innerHTML = '<footer data-ui-status-bar><button data-value="log"></button></footer>';
     return bindStatusBars(root);
   },
+  pageChoice: (root) => bindPager(root),
   tabList: (root) => {
     root.innerHTML =
       '<div role="tablist" data-part="row" hidden><div data-part="item"><button role="tab" data-part="tab"></button></div></div>';

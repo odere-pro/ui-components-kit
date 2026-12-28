@@ -11,6 +11,7 @@ import InlineDiff from '../components/InlineDiff/InlineDiff.svelte';
 import Kbd from '../components/Kbd/Kbd.svelte';
 import MultiSelect from '../components/MultiSelect/MultiSelect.svelte';
 import OptionGroup from '../components/OptionGroup/OptionGroup.svelte';
+import Pager from '../components/Pager/Pager.svelte';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.svelte';
 import SearchDialog from '../components/SearchDialog/SearchDialog.svelte';
 import Slider from '../components/Slider/Slider.svelte';
@@ -63,6 +64,7 @@ const parts = {
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
   StatusBar: [StatusBar, core.statusBar.fixtures.default],
+  Pager: [Pager, core.pager.fixtures.default],
   Tabs: [Tabs, { ...core.tabs.fixtures.closable }],
   TaskList: [
     TaskListProbe,
