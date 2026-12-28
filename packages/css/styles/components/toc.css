@@ -1,5 +1,7 @@
 @layer reset, tokens, base, components;
 
+@import url('../shared/side-line.css');
+
 @layer components {
   .ui-toc > ul {
     display: flex;

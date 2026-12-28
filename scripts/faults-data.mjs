@@ -39,6 +39,14 @@ export const faults = [
     replace: "  .ui-button[aria-expanded='mixed'],\n  .ui-button[aria-expanded='true']:hover",
   },
   {
+    id: 'two-line-item',
+    layer: 'css',
+    fault: 'A long label of the Toc takes 2 lines in a side column',
+    file: 'packages/css/styles/shared/side-line.css',
+    find: '      white-space: nowrap;\n',
+    replace: '',
+  },
+  {
     id: 'page-glide',
     layer: 'css',
     fault: 'The next page of a SvelteKit app glides to its top from the old place',

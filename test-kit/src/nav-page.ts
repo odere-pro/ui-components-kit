@@ -100,3 +100,37 @@ export const hoverKeepsLine = async () => {
   await expect(hover.textDecorationColor).toBe('var(--ui-color-strong)');
   await expect(hover.length).toBe(1);
 };
+
+const RING = 4;
+
+const cutsItsContent = (box: Element): boolean => getComputedStyle(box).overflowX !== 'visible';
+
+export const ringInView = async (link: HTMLElement) => {
+  link.focus();
+  await focusRing(link);
+  const own = link.getBoundingClientRect();
+  for (let box = link.parentElement; box !== null; box = box.parentElement) {
+    if (!cutsItsContent(box)) continue;
+    const edge = box.getBoundingClientRect();
+    await expect(own.left - RING, `start of the ring in ${box.tagName}`).toBeGreaterThanOrEqual(
+      edge.left,
+    );
+    await expect(own.right + RING, `end of the ring in ${box.tagName}`).toBeLessThanOrEqual(
+      edge.right,
+    );
+  }
+};
+
+export const onOneLine = async (link: HTMLElement) => {
+  const text = link.textContent.trim();
+  await expect(getComputedStyle(link).textOverflow).toBe('ellipsis');
+  await expect(getComputedStyle(link).whiteSpace).toBe('nowrap');
+  await expect(link).toHaveAttribute('title', text);
+  await expect(link).toHaveAccessibleName(text);
+  await expect(link.getBoundingClientRect().height).toBeGreaterThanOrEqual(24);
+};
+
+export const cutOnOneLine = async (link: HTMLElement) => {
+  await onOneLine(link);
+  await expect(link.scrollWidth, link.title).toBeGreaterThan(link.clientWidth);
+};

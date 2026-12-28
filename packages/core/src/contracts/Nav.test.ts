@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { partNav, partNavProblems, toc, tocProblems } from './index.ts';
+import { partNav, partNavProblems, toc, tocProblems, tocText } from './index.ts';
 
 const tocBase = toc.fixtures.default ?? { part: '', label: '', items: [] };
 const navBase = partNav.fixtures.default ?? { label: '', parts: [] };
@@ -30,6 +30,13 @@ describe('W23-2 Toc: the rules that the props type cannot hold', () => {
       'items: the id "first steps" is not the id of an element',
       'items: the label of "first steps" is empty',
     ]);
+  });
+});
+
+describe('Q-5 Toc: the text of a link', () => {
+  it('starts with the number of the section and 1 space', () => {
+    expect(tocText({ label: 'Install', number: '1.1' })).toBe('1.1 Install');
+    expect(tocText({ label: 'Install' })).toBe('Install');
   });
 });
 
