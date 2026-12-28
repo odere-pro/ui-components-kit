@@ -2,11 +2,11 @@ import { toastMessages } from '@odere-pro/ui-components-kit-core';
 import { bindExample, type Bind } from '../../compositions/shared/bind-example.ts';
 import { showSummary } from '../../compositions/shared/checks.ts';
 import { find, giveTitleFocus } from '../../compositions/shared/find.ts';
-import { isSending, showSending, submitOf } from '../../compositions/shared/submit.ts';
+import { isSending, showSending, submitIn } from '../../compositions/shared/submit.ts';
 import { agentOf } from './agent.ts';
 import { faultsOf, spaceIn, type Fault } from './checks.ts';
 import { labels } from './data.ts';
-import { packingListOf, placeOf, setFault, valuesOf } from './fields.ts';
+import { packingListOf, setFault, valuesOf } from './fields.ts';
 
 type Answer = () => Promise<void>;
 
@@ -39,7 +39,7 @@ const showFaults = (root: HTMLElement, faults: Fault[]): void => {
 
 export const newDelivery = ({ agent: thinks, server }: { agent: Answer; server: Answer }): Bind =>
   bindExample('new-delivery', (root, signal) => {
-    const submit = submitOf(root, signal);
+    const submit = submitIn(root);
     const { button, form } = submit;
     const parts = root.querySelectorAll<HTMLElement>('[data-agent], .new-delivery-fields');
     const listen = (target: HTMLElement, type: string, run: (event: Event) => void): void =>
@@ -54,10 +54,10 @@ export const newDelivery = ({ agent: thinks, server }: { agent: Answer; server: 
       const { from, to, day, time } = valuesOf(root);
       button.focus();
       for (const part of parts) part.inert = true;
-      showSending(submit, { sending: 'Planning', status: 'The app plans the delivery' });
+      showSending(submit, 'The app plans the delivery');
       await server();
       if (signal.aborted) return;
-      showSending(submit, undefined);
+      showSending(submit);
       for (const part of parts) part.inert = false;
       form.reset();
       agent.keep();
@@ -74,9 +74,6 @@ export const newDelivery = ({ agent: thinks, server }: { agent: Answer; server: 
       const faults = faultsOf(valuesOf(root), packingListOf(root));
       showFaults(root, faults);
       if (faults.length === 0) void send();
-    });
-    listen(placeOf(root, 'item'), 'keydown', (event) => {
-      if (event.defaultPrevented) event.stopPropagation();
     });
     listen(form, 'input', ({ target }) => {
       const field = (target as HTMLElement).closest<HTMLElement>('[data-field]')?.dataset.field;

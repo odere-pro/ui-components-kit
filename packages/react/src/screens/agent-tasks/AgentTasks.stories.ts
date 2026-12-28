@@ -3,6 +3,7 @@ import {
   diffDecisions,
   emptyStart,
   errorRetry,
+  filters,
   reviewFlow,
   summary,
   taskReview,
@@ -27,6 +28,7 @@ const start = async (canvas: HTMLElement, answer = answerAfter(2)) => {
     diffDecisions.bindInlineDiffs,
     emptyStart.bindEmptyStates,
     errorRetry.bindErrorNotes,
+    filters.bindFilterBars,
     reviewFlow.bindReviewPanels,
     summary.bindSummaries,
     taskReview.bindTaskCards,
@@ -53,8 +55,9 @@ export default {
 
 export const Default = {
   play: async ({ canvasElement }: Play) => {
-    const { page, press } = await start(canvasElement);
+    const { page, card, press } = await start(canvasElement);
     await expect(page.getAllByRole('article')).toHaveLength(6);
+    await expect(card(photos).getByText('agent-5')).toBeVisible();
     await press('Waiting for input 2');
     await expect(page.getAllByRole('article')).toHaveLength(2);
     await expect(page.getByText('2 of 6 tasks')).toBeVisible();

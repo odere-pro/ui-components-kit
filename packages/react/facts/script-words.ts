@@ -12,6 +12,14 @@ export const SCRIPT_WORDS: readonly (readonly [RegExp, string])[] = [
     'give new values to the props `label` and `errors` from your state.',
   ],
   [
+    /call `buttonSending\.setSending\(button, true\)` of `@odere-pro\/ui-components-kit-core`, and then `false`\. In the event `submit`, `event\.submitter` is the Button\./g,
+    'set the prop `sending` to `true` from your state, and to `false` when the answer comes.',
+  ],
+  [
+    /call `stateChange\.setAgentState\([^`]*\)` of `@odere-pro\/ui-components-kit-core`\. `places` can be a list of \w+ and \w+ together\./g,
+    'give the new values to the props from your state. A TaskCard and an AgentState can read the same value.',
+  ],
+  [
     /A script that calls `toastMessages\.showToast\([^`]*\)` of `@odere-pro\/ui-components-kit-core`\./g,
     'The prop `message` from your state. Set it to show the Toast. Set it to `undefined` in `onAction` and `onDismiss`.',
   ],

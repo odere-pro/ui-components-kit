@@ -118,7 +118,6 @@ export const guideExceptions: readonly ReactException[] = [
   example(PROGRESS, '11-reading-progress/example/HandbookSide'),
   file(PROGRESS, 'Handbook'),
   file(PROGRESS, 'HandbookSide'),
-  words(FORMS, 'So the script calls requestSubmit().', 'So its onClick calls requestSubmit().'),
   words(
     FORMS,
     'The script shows the message with formMessages.setMessage of @odere-pro/ui-components-kit-core, and a call with no text takes it away. The Field needs the prop invalidLabel for that.',

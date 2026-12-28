@@ -1,16 +1,19 @@
 ---
-description: "The spec of the Button: a native button that never submits a form, with the variants plain and chip, the props seal, large and iconAlone, an icon slot, a slot for rich label content and an optional pressed state."
+description: "The spec of the Button: a native button with the variants plain and chip, the props seal, large and iconAlone, an icon slot, a slot for rich label content, an optional pressed state, an optional submit and other words while the app sends."
 tags: [spec, component]
 timestamp: 2026-12-21T14:00:00Z
 ---
 
 # Button
 
-Bottom line: a Button is a native button with a text label that runs one task on the page and never submits a form.
+Bottom line: a Button is a native button with a text label that runs one task on the page. With the prop `submit` it submits its form.
 
 ## Purpose
 
-- A Button runs one task on the page when the user activates it. It is `type="button"`, so it never submits a form.
+- A Button runs one task on the page when the user activates it. It is `type="button"`, so it submits no form.
+- With the prop `submit`, the Button is `type="submit"`: it submits the form that it is in, with no script. Enter in a one-line field of the form also submits it, and the browser checks the fields first.
+- A submit Button is a `plain` Button with no `pressed` and no `current`: it is not a toggle and not an item in a list. It can have `seal`. The core contract refuses the other cases.
+- While the app sends, the Button shows other words, such as "Saving the order" (K-2). The prop `sendingLabel` gives the words and the prop `sending` shows them. See [While the app sends](#while-the-app-sends).
 - The variant `plain` is a single button, for example the button of a CopyButton. The variant `chip` is one chip of a FilterBar.
 - The prop `seal` turns on the seal look (K-1). One seal button for each page does the most important action. An open dialog has one more seal button for its main action (C-3). Every other Button is quiet (K-1).
 - Only a `plain` Button takes `seal`, and a seal Button takes no `pressed` value (Q-11, Q-13). The core contract refuses the other cases, and a Button with an empty label.
@@ -31,6 +34,7 @@ Bottom line: a Button is a native button with a text label that runs one task on
 | Part | Definition |
 |---|---|
 | label | The visible text of the Button, from the prop `label`. It is also the accessible name. If the slot `labelContent` is filled, both come from the slot |
+| sending label | The words that show in place of the label while the app sends, from the prop `sendingLabel`. Both labels are in the same place, and only one is visible |
 | label content | An optional slot `labelContent` that shows in place of the text of `label`, for a label with more than one text style. For example, a file name in the mono font and its counts |
 | icon | An optional icon in the default slot, before the label (Q-5). 16 px in the control and 20 px in the large control (M-1). It has `aria-hidden="true"`, so the label stays the name |
 | focus ring | The 2 px ring on `:focus-visible`, 2 px outside the edge (L-4, K-2) |
@@ -52,6 +56,9 @@ Bottom line: a Button is a native button with a text label that runs one task on
 | `variant` | `plain` or `chip` | `plain` | The named look of the Button. Both variants stay as they are (K-1) |
 | `seal` | `boolean` | `false` | Turns on the seal look of K-1. With `false`, a Button is a quiet button (K-1). Only on a `plain` Button, and never with `pressed` (Q-11, Q-13) |
 | `large` | `boolean` | `false` | The large control of K-1 and L-3: 55 px high (Q-4) |
+| `submit` | `boolean` | `false` | The Button submits the form that it is in: `type="submit"`. Only on a `plain` Button, and never with `pressed` or `current` |
+| `sendingLabel` | `string` | No value | The words that the Button shows while the app sends, such as "Saving the order". With this prop, the Button is as wide as the longer one of its 2 labels, also at rest. Only on a `plain` Button, and never with `pressed` or `iconAlone` |
+| `sending` | `boolean` | `false` | The app sends now. The Button shows `sendingLabel` and ignores each press. It needs `sendingLabel` |
 | `iconAlone` | `boolean` | `false` | Shows only the icon of the slot, in a square control of 34 by 34 px, or 55 by 55 px with `large`. The label is only for a screen reader (K-1, M-1) |
 | `pressed` | `boolean` | No value | Sets `aria-pressed`. Use it only for a toggle |
 | `value` | `string` | No value | Sets `data-value`, for a behaviour that reads the value |
@@ -60,6 +67,8 @@ Bottom line: a Button is a native button with a text label that runs one task on
 | `current` | `boolean` | No value | Sets `aria-current="true"`: the Button of the item that the user sees now, in a list of buttons. The look does not change: the part that holds the list gives the look. Never with `pressed` and never on a seal Button (BT-6) |
 | `hidden` | `boolean` | No value | Sets the native `hidden` attribute. The Button is not on the page and not in the accessibility tree until the page or a behaviour removes the attribute (BT-6) |
 
+- `value` stays `data-value` on a submit Button. The form does not send it. In the event `submit`, `event.submitter` is the Button, so a form with 2 submit Buttons reads `event.submitter.dataset.value`.
+- The native attributes `form`, `formaction` and `formnovalidate` work, as each other attribute of the page.
 - The import source has no `current` and no `hidden` on its Button. Both write a native attribute, so a part can compose a Button in a list of items.
 - The import source has no `describedBy`. It writes the native attribute `aria-describedby`, so a part that composes a Button can point at its own text.
 - `label`, `variant`, `pressed` and `value` keep their import source names. Each is an approved term or a plain word.
@@ -75,10 +84,21 @@ Bottom line: a Button is a native button with a text label that runs one task on
 | focus-visible | The Button has the keyboard focus | A 2 px ring in the focus colour, 2 px outside the edge. The layout does not move (K-2, L-4) |
 | pressed | `pressed` is `true`: the user has turned on the toggle | An ink fill, as the checked box of K-4 (K-1), with the label in `color.page` (Q-9). The same for a `chip` and a `plain` toggle (Q-12). Hover and hold do not change it (Q-10). In forced colours, the fill and the text have the system colours of a selected text, the edge is `ButtonBorder` and the focus ring is `CanvasText` |
 | disabled | `disabled` is `true` | 40% opacity, no pointer (K-2) |
+| sending | `sending` is `true` | The words of `sendingLabel` in place of the label. The fill stays, also on hover and while the user holds the Button down. The size does not change (K-2) |
 
 - K-2 also gives a look while the user holds the Button down. Seal button: 94% brightness. Quiet button: ink at 15%.
 - The vocabulary has no term for that state, and `pressed` means "turned on". See "Proposed terms".
 - A Button never gets smaller when the user holds it down (K-2). Do not use a scale transform.
+
+## While the app sends
+
+- The label is a grid with 2 `span` elements in 1 cell: the label, then the words with `data-part="sending"`. The one that does not apply has `visibility: hidden`, so it keeps its width and a screen reader does not read it.
+- `sending` writes `data-sending` and `aria-disabled="true"`. It does not write the native `disabled`, because a disabled Button loses the focus. The focus stays, and the accessible name is now the new words.
+- A press, Enter and Space do nothing while the app sends, and Enter in a field does not submit the form again. A Button of the page cannot stop `form.requestSubmit()` in the code of the app.
+- In Svelte and React, the app sets the prop `sending`. A page of Astro calls `buttonSending.setSending(button, true)` of the core package, and then `false` when the answer comes. The call needs a Button with a `sendingLabel`.
+- An Astro page that draws the Button with `sending` shows the state, but only the call stops the presses, because the Button of Astro has no script.
+- A screen reader reads the new name when the user reads the Button. Not each screen reader tells a new name at once, so the page tells the result in a `role="status"`, such as a [Toast](Toast.md) (WCAG 4.1.3).
+- With the slot `labelContent`, the content is the first of the 2 labels.
 
 ## Tokens
 
@@ -115,7 +135,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `<button type="button">`. No ARIA role. `aria-pressed` only for a toggle. `aria-describedby` only from `describedBy`. `aria-current="true"` only from `current`, and never with `aria-pressed`: a current item is not a toggle. `hidden` removes the Button from the page and from the tab order: the rule `[hidden]` in `@layer reset` of `packages/css/styles/theme/base.css` sets `display: none !important`, which wins over the `inline-flex` of the Button. The page that uses the Button puts an element with each `id` on the page: the contract cannot see the page, so the story of the part checks the description. Tab, Enter and Space come from the native element. The label is the accessible name. The pressed look is a change of lightness, not of hue. The ink fill against the quiet fill is 15.28:1 light and 13.70:1 dark on the page (C-5). So colour is not its only sign, and `aria-pressed` gives the state to a screen reader. The icon has `aria-hidden="true"`. With `disabled`, the native `disabled` attribute removes the Button from the tab order. A screen reader reads it as unavailable |
+| DS-1 | The native `<button type="button">`, or `<button type="submit">` with `submit`. No ARIA role. `aria-pressed` only for a toggle. `aria-describedby` only from `describedBy`. `aria-current="true"` only from `current`, and never with `aria-pressed`: a current item is not a toggle. `hidden` removes the Button from the page and from the tab order: the rule `[hidden]` in `@layer reset` of `packages/css/styles/theme/base.css` sets `display: none !important`, which wins over the `inline-flex` of the Button. The page that uses the Button puts an element with each `id` on the page: the contract cannot see the page, so the story of the part checks the description. Tab, Enter and Space come from the native element. The label is the accessible name. The pressed look is a change of lightness, not of hue. The ink fill against the quiet fill is 15.28:1 light and 13.70:1 dark on the page (C-5). So colour is not its only sign, and `aria-pressed` gives the state to a screen reader. The icon has `aria-hidden="true"`. With `disabled`, the native `disabled` attribute removes the Button from the tab order. A screen reader reads it as unavailable |
 | DS-2 | Test these pairs in each mode: `color.text` on `color.fill.quiet` (C-5: 15.28, 14.04, 13.70 and 12.46 to 1), the label on the seal (`color.on-seal` on `color.seal`: 4.97 and 5.44 to 1), `color.focus` on `color.page` and on `color.surface` (4.52, 4.17, 5.02 and 4.62 to 1). The label on the ink fill is `color.page` on `color.text`: 17.66:1 light and 16.44:1 dark (C-5, Q-9). C-5 has no row for text on ink at 11% and 15% or for the seal at 106% and 94%. The test must compute them. Code computed the light seal at 106% (`#C85200`) with a white label at 4.50:1, at the limit of 4.5:1 |
 | DS-3 | The style uses only the variables of the section "Tokens". The brightness of K-2 and the 40% opacity are raw values in the style, as the owner chose (Q-6) |
 | DS-4 | The spec uses the terms Button, `plain`, `chip`, `pressed`, `current`, `hidden`, label, focus ring, CopyButton, FilterBar and `filters`. 1 term is missing: see "Proposed terms" |
@@ -138,6 +158,9 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `plainPressed` | `label: "Pin"`, `pressed: true` | A `plain` toggle that is pressed: the ink fill (Q-12) |
 | `disabled` | `label: "Save"`, `disabled: true` | The state `disabled` |
 | `long` | `label: "Save the full text of the note and go back to the list of notes"` | A long label that wraps, at least 34 px high (Q-7) |
+| `submit` | `label: "Save the name"`, `submit: true`, `seal: true` | The Button that submits its form: `type="submit"` |
+| `readyToSend` | `label: "Save the order"`, `sendingLabel: "Saving the order"`, `submit: true`, `seal: true` | A Button that can send, at rest: the label shows, and the Button is as wide as the longer words |
+| `sending` | The props of `readyToSend`, `sending: true` | The Button while the app sends |
 | `described` | `label: "Accept"`, `describedBy: "change-1"` | A Button that a text with the `id` `change-1` describes: `aria-describedby="change-1"` |
 | `current` | `label: "Button.astro"`, `current: true` | The Button of the file that the user sees now: `aria-current="true"` |
 | `hidden` | `label: "Save"`, `hidden: true` | A Button that a behaviour shows later: the native `hidden` attribute |
@@ -148,6 +171,10 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 - The story `LongWord` shows 1 word of 53 letters at 320 px: the word breaks and the page does not scroll to the side.
 - The story `LabelContent` fills the slot `labelContent` and checks the accessible name. A Button with no `labelContent` shows the text of `label`.
 - The tests check the 3 values of `pressed` in each library: `default` writes no `aria-pressed`, `chip` writes `aria-pressed="false"` and `pressed` writes `aria-pressed="true"`.
+- The tests check `submit`: `submit` writes `type="submit"`, `default` writes `type="button"`, and `submit` with `variant: "chip"`, `pressed` or `current` is a problem.
+- The story `Submit` presses the Button and presses Enter in a field, and the form submits 1 time each. An empty required field stops it.
+- The story `ReadyToSend` measures the width before and after, and checks the name, the focus and that a press sends the form only 1 time.
+- The tests check `sending`: no words, a `chip`, a toggle and `iconAlone` are each a problem.
 - The tests check `describedBy`: `described` writes `aria-describedby="change-1"`, `default` writes no `aria-describedby`, and an empty `describedBy` writes no `aria-describedby`.
 - The tests check `current` and `hidden`: `current` writes `aria-current="true"`, `hidden` writes `hidden`, `default` writes neither, and `current` with `pressed` or `seal` is a problem.
 
@@ -171,6 +198,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Q-12 | K-1 gives the ink fill to a chip that is turned on. `pressed` is also allowed on a `plain` Button, and no rule gives its turned-on look | A: the ink fill of K-1, as a chip. B: `pressed` only on a `chip`. Answered A, 2026-12-22: the ink fill, as a chip |
 | Q-13 | K-1 gives the seal look to the most important action of a page. No rule says if a `chip` can take it | A: the seal prop only on a `plain` Button. B: a `chip` can also take it. Answered A, 2026-12-22: the seal prop only on a `plain` Button |
 | Q-14 | M-1 asks for a text label with an icon alone. The Button always showed its label | See [Composer](Composer.md) Q-1. Answered A, 2026-12-22 ("Accept recommended"): the prop `iconAlone` |
+| Q-15 | No rule gives the look of a Button while the app sends its form. [forms.md](../docs/design/forms.md) lists it as open | A (recommended): the label changes to a text of the app, such as "Saving the order", and nothing moves. B: the label stays, and the icon `spinner_ios` turns before it. It needs a rule for the motion. Answered A, 2026-12-27: new words, and the Button is as wide as its longer label |
 
 ## Proposed terms
 

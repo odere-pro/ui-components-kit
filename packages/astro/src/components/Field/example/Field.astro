@@ -12,7 +12,7 @@ import Field from '@odere-pro/ui-components-kit-astro/Field.astro';
     invalidLabel="Invalid."
     required
   />
-  <Button id="save-store" label="Save the store" seal />
+  <Button label="Save the store" submit seal />
 </form>
 
 <script>
@@ -29,7 +29,6 @@ import Field from '@odere-pro/ui-components-kit-astro/Field.astro';
       );
       return isCorrect;
     };
-    document.getElementById('save-store')?.addEventListener('click', () => form.requestSubmit());
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!check()) {

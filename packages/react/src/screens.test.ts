@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { steps } from './screens/new-delivery/data.ts';
-import { openTestPage, type TestPage } from './test/browser-page.ts';
+import { addButtonStyle, openTestPage, type TestPage } from './test/browser-page.ts';
 import type * as screensPage from './test/screens-page.tsx';
 
 type ScreensWindow = Window & { testPage: typeof screensPage };
@@ -13,6 +13,7 @@ describe('a screen in StrictMode, after its script changed the page', () => {
 
   beforeAll(async () => {
     ({ page, faults, close } = await openTestPage('./screens-page.tsx'));
+    await addButtonStyle(page);
     await page.clock.install();
   }, 90_000);
   afterAll(() => close());

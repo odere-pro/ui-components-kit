@@ -1,9 +1,20 @@
-import { listOf, mayBeEmpty, shape, string, type Infer, type Shape } from './schema.ts';
+import {
+  listOf,
+  mayBeEmpty,
+  optional,
+  shape,
+  string,
+  type Infer,
+  type InferGiven,
+  type Shape,
+} from './schema.ts';
 import { problemsOf } from './given.ts';
 import { elementIdProblems, emptyText } from './problems.ts';
 
 export const filterBarProps = {
-  table: string(),
+  table: optional(string()),
+  list: optional(string()),
+  searchField: optional(string()),
   label: string(),
   count: string(),
   filters: listOf(
@@ -13,11 +24,23 @@ export const filterBarProps = {
 
 export type FilterBarProps = Infer<typeof filterBarProps>;
 
+const partProblems = ({
+  table,
+  list,
+  searchField,
+}: InferGiven<typeof filterBarProps>): string[] => {
+  const problems = Object.entries({ table, list, searchField }).flatMap(([prop, id]) =>
+    id === undefined ? [] : elementIdProblems(prop, id),
+  );
+  if (table === undefined && list === undefined)
+    problems.push('table: the FilterBar has no table and no list to filter');
+  if (table !== undefined && list !== undefined)
+    problems.push('list: a FilterBar filters a table or a list, not the 2');
+  return problems;
+};
+
 export const filterBarProblems = problemsOf(filterBarProps, (props) => {
-  const problems = [
-    ...elementIdProblems('table', props.table),
-    ...emptyText(props, ['label', 'count']),
-  ];
+  const problems = [...partProblems(props), ...emptyText(props, ['label', 'count'])];
   if (props.count.trim() !== '' && !props.count.includes('{caption}'))
     problems.push('count: the text has no {caption}, so 2 FilterBars on one page read the same');
   const [first] = props.filters;

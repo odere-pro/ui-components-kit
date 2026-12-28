@@ -196,7 +196,7 @@ export default function FormsPage() {
         <List
           items={[
             {
-              text: 'A Button of the library does not send a form by itself. So its onClick calls requestSubmit(). The hidden button makes the Enter key work.',
+              text: 'The Button has the prop submit, so a press and the Enter key send the form. While the app sends, it shows its sendingLabel and ignores each press.',
             },
             {
               text: 'The Field shows a message when it gets the prop message, and undefined takes it away. The prop message needs the prop invalidLabel.',

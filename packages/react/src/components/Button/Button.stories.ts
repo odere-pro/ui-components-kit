@@ -10,6 +10,7 @@ import {
   ruleOf,
   tokenRgb,
 } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { readyToSend, sending, submits } from './stories/button-form.ts';
 import { box, control, inkFill, large, quiet, seal, square } from './stories/button-look.ts';
 import StoryIcon from '../../test/StoryIcon.tsx';
 
@@ -51,6 +52,12 @@ export const Classic = {
 };
 
 export const Plain = { args: fixtures.plain, play: quiet };
+
+export const Submit = { args: fixtures.submit, play: submits };
+
+export const ReadyToSend = { args: fixtures.readyToSend, play: readyToSend };
+
+export const Sending = { args: fixtures.sending, play: sending };
 
 export const Described = {
   args: fixtures.described,

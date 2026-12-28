@@ -34,7 +34,7 @@
           />
         </div>
         {#snippet actions()}
-          <Button label="Create the report" value="submit" seal hidden /><span
+          <Button label="Create the report" sendingLabel="Sending" submit seal hidden /><span
             class="guide-form-status"
             role="status"
             data-form-status

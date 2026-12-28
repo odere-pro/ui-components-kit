@@ -17,9 +17,5 @@
     help="A CSV file of 5 MB or less"
     required
   />
-  <Button
-    label="Send the list"
-    seal
-    onclick={(event) => event.currentTarget.form?.requestSubmit()}
-  />
+  <Button label="Send the list" submit seal />
 </form>

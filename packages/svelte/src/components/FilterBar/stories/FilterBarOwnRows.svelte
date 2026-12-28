@@ -14,7 +14,7 @@
 </script>
 
 <FilterBar {...props} />
-<Table id={props.table} caption="Orders" head={['Order', 'State', 'Action']} rows={[]}>
+<Table id={props.table ?? ''} caption="Orders" head={['Order', 'State', 'Action']} rows={[]}>
   {#snippet rowsContent()}
     <thead>
       <tr>

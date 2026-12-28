@@ -15,7 +15,7 @@ export default function FilterBarOwnRows(props: FilterBarProps) {
     <>
       <FilterBar {...props} />
       <Table
-        id={props.table}
+        id={props.table ?? ''}
         caption="Orders"
         head={['Order', 'State', 'Action']}
         rows={[]}

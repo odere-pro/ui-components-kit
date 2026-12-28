@@ -23,7 +23,7 @@ timestamp: 2026-12-23T12:30:00Z
 ## Needs
 
 - A `fieldset` with a `legend` around the boxes of one group.
-- A control that sends the form. A Button does not send it, so call `form.requestSubmit()`.
+- A Button with `submit`, which sends the form.
 
 ## Accessibility
 

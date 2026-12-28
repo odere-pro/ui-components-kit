@@ -18,7 +18,7 @@ Bottom line: show each task of an agent as a [TaskCard](../../specs/TaskCard.md)
 
 | Part | Job |
 |---|---|
-| [TaskCard](../../specs/TaskCard.md) | One task: state, age, title, branch, diff size and a quiet button to open the review (K-1, A-5) |
+| [TaskCard](../../specs/TaskCard.md) | One task: state, age, title, agent (an option), branch, diff size and a quiet button to open the review (K-1, A-5) |
 | [AgentState](../../specs/AgentState.md) | The state in words with a mark (A-2, C-4): `working`, `waiting for input`, `error` or `done` |
 | [ReviewPanel](../../specs/ReviewPanel.md) | The one review of a task. A commit closes it |
 | [InlineDiff](../../specs/InlineDiff.md) | One changed file, in the slot `changes` of the ReviewPanel |

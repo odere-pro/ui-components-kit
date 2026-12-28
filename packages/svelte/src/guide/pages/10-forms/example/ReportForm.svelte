@@ -17,17 +17,18 @@
     { value: 'friday', label: 'Friday' },
   ];
 
+  let sending = $state(false);
+
   const start = (root: HTMLElement) => {
     const form = root.querySelector('form');
     const name = root.querySelector<HTMLInputElement>('input[name="report"]');
     const help = name?.closest('.ui-field')?.querySelector('[data-part="help"]');
     const message = root.querySelector('template')?.content.querySelector('[data-part="message"]');
-    const button = root.querySelector<HTMLElement>('button[data-value="send"]');
+    const button = root.querySelector<HTMLElement>('button[type="submit"]');
     const status = root.querySelector('[data-status]');
     const error = root.querySelector<HTMLElement>('[data-error]');
     const sent = root.querySelector<HTMLElement>('[data-sent]');
     if (!form || !name || !help || !message || !button || !status || !error || !sent) return;
-    let sending = false;
 
     const check = () => {
       const correct = name.value.trim() !== '';
@@ -40,8 +41,7 @@
 
     const showSending = (on: boolean) => {
       sending = on;
-      button.setAttribute('aria-disabled', String(on));
-      status.textContent = on ? 'Sending' : '';
+      status.textContent = on ? 'This takes a moment.' : '';
     };
 
     const send = async () => {
@@ -65,7 +65,6 @@
     name.addEventListener('input', () => {
       if (name.getAttribute('aria-invalid') === 'true') check();
     });
-    button.addEventListener('click', () => form.requestSubmit());
     error.addEventListener('retry', () => {
       button.focus();
       form.requestSubmit();
@@ -86,12 +85,12 @@
         />
       </div>
       {#snippet actions()}
-        <Button label="Create the report" value="send" seal /><span role="status" data-status
+        <Button label="Create the report" sendingLabel="Sending" {sending} submit seal /><span
+          role="status"
+          data-status
         ></span>
       {/snippet}
     </Card>
-    <!-- svelte-ignore a11y_consider_explicit_label -->
-    <button type="submit" hidden></button>
   </form>
   <div data-sent tabindex="-1" hidden>
     <Callout label="The report is made" icon="check">

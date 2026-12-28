@@ -76,11 +76,12 @@
       <div class="example-actions">
         <Button label="Put back the saved values" value="reset" /><Button
           label="Save the settings"
-          value="submit"
+          sendingLabel="Saving"
+          submit
           seal
           hidden
         />
-        <p class="example-small" role="status" data-sending></p>
+        <p class="example-small" role="status" data-sending-status></p>
       </div>
     </form>
   </DocLayout>

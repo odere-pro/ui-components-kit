@@ -90,12 +90,16 @@ export const Invalid = {
 export const Sending = {
   play: async ({ canvasElement }: Play) => {
     const canvas = await start(canvasElement, heldAnswer().answer);
+    const button = canvas.getByRole('button', { name: 'Save the settings' });
+    await document.fonts.ready;
+    const { width } = button.getBoundingClientRect();
     await save(canvasElement);
     await expect(canvas.getByText('The app saves the settings')).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Saving' })).toHaveAttribute(
       'aria-disabled',
       'true',
     );
+    await expect(button.getBoundingClientRect().width).toBe(width);
   },
 };
 

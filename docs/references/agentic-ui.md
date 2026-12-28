@@ -26,6 +26,13 @@ The verdicts are in [taste.md](taste.md). The general principles are in [../desi
 | Give each task its own workspace, branch, diff and review step | [Conductor](https://www.conductor.build/docs) | `TaskCard` |
 | Mark AI text apart from the text of the user | [iA Writer](https://ia.net/writer) | `ProvenanceBadge` and a text style for AI text in `Message` |
 
+## Avoid
+
+| Option | Why |
+|---|---|
+| The name of the agent next to the age of a `TaskCard` | The owner chose a line above the branch on 2026-12-27 |
+| An `AgentLabel` at the head of a `TaskCard` | The owner chose a line above the branch on 2026-12-27 |
+
 ## Open questions
 
 | Question | Who decides | Proposed answer |

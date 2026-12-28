@@ -49,6 +49,7 @@ The first light seal `#C23B22` was 7° in hue from the error colour `#AB544D`. T
 | A second button with a border, or with text only (B2, B3) | The owner disliked them |
 | One seal colour for both modes (S1, S2) | The owner disliked them |
 | Button labels in Geist 500 or 400 (W1, W3) | The owner disliked them |
+| An icon that turns before the label of a button that sends | The owner chose new words on 2026-12-27. M-3 has no spinner |
 | An arc of colour that runs around the composer | The owner said that it felt clunky |
 
 ## Parts added after R-7

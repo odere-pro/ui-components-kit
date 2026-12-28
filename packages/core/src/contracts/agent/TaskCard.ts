@@ -1,4 +1,12 @@
-import { defineContract, number, optional, shape, string, type PropsOf } from '../schema.ts';
+import {
+  defineContract,
+  number,
+  optional,
+  shape,
+  string,
+  type InferGiven,
+  type PropsOf,
+} from '../schema.ts';
 import { problemsOf } from '../given.ts';
 import { countProblems, emptyText } from '../problems.ts';
 import { agentState, stateLabels } from './states.ts';
@@ -22,6 +30,8 @@ const base = {
 
 const card = { ...base, filesChanged: 2 };
 
+const withAgent = { ...card, texts: { ...card.texts, agent: 'Agent' } };
+
 export const taskCard = defineContract({
   name: 'TaskCard',
   group: 'component',
@@ -30,6 +40,7 @@ export const taskCard = defineContract({
     state: agentState(),
     stateLabel: string(),
     age: string(),
+    agent: optional(string()),
     branch: string(),
     added: number(),
     removed: number(),
@@ -37,6 +48,7 @@ export const taskCard = defineContract({
     openLabel: string(),
     texts: shape({
       age: string(),
+      agent: optional(string()),
       branch: string(),
       diffSize: string(),
       added: string(),
@@ -54,6 +66,18 @@ export const taskCard = defineContract({
     },
     error: { ...card, state: 'error', stateLabel: stateLabels.error },
     done: { ...base, state: 'done', stateLabel: stateLabels.done },
+    agent: {
+      ...withAgent,
+      agent: 'agent-2',
+      state: 'waiting-for-input',
+      stateLabel: stateLabels['waiting-for-input'],
+    },
+    longAgent: {
+      ...withAgent,
+      agent: 'the-agent-that-writes-the-weekly-report-of-each-store',
+      state: 'working',
+      stateLabel: stateLabels.working,
+    },
     long: {
       ...card,
       title: 'Count only the open orders of each store and write the totals into the weekly report',
@@ -91,9 +115,15 @@ const filesProblems = ({ filesChanged, texts }: Files): string[] => {
   ];
 };
 
+const agentProblems = ({ agent, texts }: InferGiven<typeof taskCard.props>): string[] =>
+  agent !== undefined && texts.agent === undefined
+    ? ['texts.agent: the name of an agent needs its hidden word']
+    : [];
+
 export const taskCardProblems = problemsOf(taskCard.props, (props) => [
   ...emptyText(props, ['title', 'stateLabel', 'age', 'branch', 'openLabel']),
   ...emptyText(props.texts, ['age', 'branch', 'diffSize', 'added', 'removed'], 'texts.'),
   ...countProblems(props, ['added', 'removed']),
   ...filesProblems(props),
+  ...agentProblems(props),
 ]);
