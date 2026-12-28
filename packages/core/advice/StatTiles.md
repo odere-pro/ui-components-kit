@@ -10,6 +10,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - The user reads the main numbers of a screen first, such as orders, returns and errors.
 - A number needs its context. Write the value before and the goal in `base`.
+- A number has a goal. Give the tile a `verdict`, such as "Goal met", so the reader does not compare the 2 numbers.
 
 ## Use something else when
 
@@ -19,12 +20,13 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Accessibility
 
-- A screen reader reads the name of each tile, then the value, the `detail` and the `base`.
+- A screen reader reads the name of each tile, then the value, the `verdict`, the `detail` and the `base`.
 - `value` is a text, so write the unit in it: "92%" or "1.2 s".
-- The tiles have no colour for good or bad. Say it in words in `detail` or `base`.
+- The `label` of a `verdict` says in words if the value meets its goal. The colour of the `tone` only helps.
 
 ## Mistakes
 
 - A number that is not formatted. The component shows the text as you give it, so write "2,140" and not "2140".
 - An empty `detail` or `base`. The build stops. Leave the field out.
+- A `verdict` that the page did not compute. The component does not compare the value with the goal, because a goal can be a least or a largest value.
 - An empty `tiles` list. Nothing shows. Use an EmptyState to tell the user why.

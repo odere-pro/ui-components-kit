@@ -34,7 +34,10 @@ const REFUSED: Readonly<Record<string, string>> = {
   'List.items.0.checked': 'a task needs a word for its state',
 };
 
-const SAMPLES: Props = { 'ReviewPanel.currentFile': 'src/report.test.ts' };
+const SAMPLES: Props = {
+  'ReviewPanel.currentFile': 'src/report.test.ts',
+  'StatTiles.tiles.0.verdict': { label: 'Goal met', tone: 'pass' },
+};
 
 const NEEDED: Readonly<Record<string, Props>> = { FilterBar: { table: 'orders' } };
 const NEEDS: Needs = {

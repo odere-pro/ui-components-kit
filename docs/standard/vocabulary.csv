@@ -134,13 +134,14 @@ open,state,"A Menu, a Dialog, a Popover, a MultiSelect, an Autocomplete, a Toolt
 closed,state,"A Menu, a Dialog, a Popover, a MultiSelect, an Autocomplete or a Tooltip that does not show its content",
 rowHeader,anatomy,"The prop of a Table that gives the index of the column whose cells name each row. Each of those cells is a `th` with `scope=""row""`. The default is 0",
 root,anatomy,"The outer element of a component, which holds its other parts",
-tile,anatomy,"One entry of StatTiles: a name and a value, with a detail and a base as options",
+tile,anatomy,"One entry of StatTiles: a name and a value, with a verdict, a detail and a base as options",
 name,anatomy,"The text that tells what a value of StatTiles measures. In a form, the native name of the value of a control",
 value,anatomy,"The large number of one tile of StatTiles, in the type role Figure. In a form, what a control sends. In a Slider, also the part next to the label that shows it",
 detail,anatomy,"The text under a value of StatTiles, under the bar of a ProgressBar or under the message of an ErrorNote that explains it",
 track,anatomy,"The full length of a ProgressBar or a Slider, from its minimum to its maximum. In the look dotted, its empty dots have the colour `color.track`",
 filled part,anatomy,The part of the track of a ProgressBar or a Slider from its minimum to its value,
 thumb,anatomy,The round part of a Slider that the user moves along the track,knob; handle (of a Slider)
+verdict,anatomy,"The Badge of a tile of StatTiles that says if the value meets its goal",rating (of a tile); status (of a tile)
 base,anatomy,"The text of a tile of StatTiles that puts the value in context: the value before, the goal or both",
 mark,anatomy,"The small shape in front of a label, in the colour of the tone of a Badge or of the key of a Legend. A Toast has it in the colour of the state done",
 bar,anatomy,"The square mark of a value in a BarChart or a BulletChart. Its length gives the value",

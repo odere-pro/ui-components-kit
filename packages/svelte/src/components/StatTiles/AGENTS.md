@@ -32,6 +32,7 @@ All files of the StatTiles are in this folder: the code, the example, the storie
 
 The component needs:
 
+- Other components: [Badge](../Badge)
 - Shared files: [checked.ts](../../checked.ts), [given-props.ts](../../given-props.ts), [root-attributes.ts](../../root-attributes.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 

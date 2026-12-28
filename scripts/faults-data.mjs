@@ -111,6 +111,15 @@ export const faults = [
     replace: '{<span data-part="number">{column.number ?? column.cell}</span>}',
   },
   {
+    id: 'tile-verdict',
+    layer: 'render',
+    on: 'components/StatTiles/',
+    fault: 'The verdict of a tile has no tone, so "Goal not met" looks neutral',
+    file: component('StatTiles'),
+    find: '<Badge {...tile.verdict} />',
+    replace: '<Badge label={tile.verdict.label} />',
+  },
+  {
     id: 'link-rel',
     layer: 'render',
     on: 'components/Link/',

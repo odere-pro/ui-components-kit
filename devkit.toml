@@ -275,6 +275,7 @@ ste_keep = [
   "valuelabel",
   "values",
   "variant",
+  "verdict",
   "visuallyhidden",
   "waiting for input",
   "word",

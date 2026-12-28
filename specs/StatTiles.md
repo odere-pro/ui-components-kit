@@ -14,6 +14,7 @@ Bottom line: StatTiles shows the main values of a page in one row between 2 line
 - An app screen puts it under the page title and the lead (S-1). A document page can also use it.
 - Each tile has a name and a value. A detail and a base are options (Q-11). The order is the name, the value, the detail and the base.
 - The base puts the value in context, for example the value before and the goal.
+- A tile can have a verdict: a [Badge](Badge.md) under the value that says if the value meets its goal, such as "Goal met" (Q-13). The reader does not compare the 2 numbers. The page decides the verdict, because a goal can be a least or a largest value.
 - The page formats each value before it gives the value to StatTiles. StatTiles does not change the text.
 - StatTiles holds no logic and no fixed text. Each text comes from the prop `tiles`.
 - StatTiles writes no style attribute and no inline handler.
@@ -32,13 +33,14 @@ Bottom line: StatTiles shows the main values of a page in one row between 2 line
 | name | `name` | A `dt`: the text that tells what the value measures, from the field `name` |
 | value | `value` | A `dd`: the large number, from the field `value` |
 | detail | `detail` | A `dd`: the text under the value that explains it, from the field `detail`. Without the field, the tile has no such part |
+| verdict | `verdict` | A `dd` with a [Badge](Badge.md), 8 px under the value and before the detail, from the field `verdict`. Without the field, the tile has no such part (Q-13) |
 | base | `base` | A `dd`: the text that puts the value in context, from the field `base`. Without the field, the tile has no such part |
 
 - Each part has the attribute `data-part` with the name of the column `data-part`. The name is the same in the 3 libraries. A test and a story find a part by this name.
 - The row has a 1 px line above it and a 1 px line under it, in the line colour (S-1, L-4).
 - The row has no line between 2 tiles. S-1 gives only the 2 lines.
 - A tile has no fill, no border and no corner. S-3 gives no bento tiles, and L-4 gives a fill or a visible border, not both. The card of K-6 does not apply.
-- The vocabulary has the terms root, tile, name, value, detail and base (owner answer, 2026-12-22).
+- The vocabulary has the terms root, tile, name, value, detail and base (owner answer, 2026-12-22), and verdict (Q-13).
 
 ## Props
 
@@ -54,6 +56,7 @@ Each tile object has these fields:
 | `value` | `string`, required | None | The value, formatted by the page, with its unit |
 | `detail` | `string`, optional (Q-11) | No value | The text that explains the value |
 | `base` | `string`, optional (Q-11) | No value | The value before, the goal or both |
+| `verdict` | `{ label: string, tone: "pass", "fail", "warn" or "neutral" }`, optional (Q-13) | No value | The Badge of the tile. `label` says the verdict in words, so the colour is not the only sign (WCAG 1.4.1) |
 
 - Each prop and field keeps the name of the import source. No name breaks the vocabulary.
 - StatTiles has no prop for a seal mark (Q-1).
@@ -97,7 +100,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | DS-1 | The native `dl`, with one `div` for each tile, the name in `dt` and the value, the detail and the base in `dd` (Q-4). No ARIA attribute. A long text wraps, so no text is cut at 320 px (WCAG 1.4.10, Q-8). A screen reader reads the name, the value, the detail and the base of each tile in order. StatTiles takes no focus and has no keyboard use. StatTiles has no seal mark, so colour is never a sign (S-1, Q-1) |
 | DS-2 | Test these pairs in each mode. `color.text` on `color.page`: 17.66 and 16.44 to 1. On `color.surface`: 16.29 and 15.12 to 1. `color.muted` on `color.page`: 6.09 and 5.54 to 1. On `color.surface`: 5.62 and 5.10 to 1. The line colour is decoration and has no need (C-5) |
 | DS-3 | The style uses only the variables of the section "Tokens" |
-| DS-4 | The spec uses the terms StatTiles, Kicker, line, text, mode, screen, breakpoint and fixture. It also uses the anatomy terms root, tile, name, value, detail and base of the vocabulary. It names `color.seal` only to say that StatTiles does not use it. The term StatTiles stays (Q-2) |
+| DS-4 | The spec uses the terms StatTiles, Kicker, line, text, mode, screen, breakpoint and fixture. It also uses the anatomy terms root, tile, name, value, verdict, detail and base of the vocabulary. It names `color.seal` only to say that StatTiles does not use it. The term StatTiles stays (Q-2) |
 | DS-5 | Not a control. StatTiles has no focus ring. If a tile links somewhere, the link shows the focus ring of L-4 |
 | DS-6 | Not a control. StatTiles has no target size. If a tile links somewhere, the link takes the target size of a Link alone: see the row DS-6 of [Link](Link.md). The question Q-4 of that spec gives its height and its token |
 | DS-7 | StatTiles has no transition and no animation (M-3, M-5) |
@@ -128,6 +131,7 @@ These cases are not fixtures of the core contract. A story sets them.
 |---|---|---|
 | `longWord` | 2, 4 and 5 tiles with the name "Internationalization" | At 1440, 390 and 320 px, a name that is wider than its tile breaks and does not cover the next name (Q-8) |
 | `longestWord` | As `longWord`, with a name of 49 letters | The same for a very long word |
+| `verdict` | As `default`, with `verdict: { label: "Goal met", tone: "pass" }` in tile 1 and `{ label: "Goal not met", tone: "fail" }` in a third tile | 2 Badges, and a tile with none. The values of the 3 tiles stay on 1 line (Q-13) |
 
 ## Questions to the owner
 
@@ -145,12 +149,15 @@ These cases are not fixtures of the core contract. A story sets them.
 | Q-10 | Closed. Q-7 gives the roles of the detail and the base. No rule and no answer gives the role of the name | Owner answer, 2026-12-22: option A. The name is Label of T-2, uppercase, in `color.muted` |
 | Q-11 | To confirm. S-1 asks for one line of figures. Are the detail and the base required? | Built as the design guide, to confirm: no. `detail` and `base` are optional. Without them, a tile has a name and a value only |
 | Q-12 | To confirm. No rule gave the space of a tile on a phone | Built as the design guide, to confirm (S-5): 13 px above and below each tile, no gap between the rows, and 5 px from the name to the value |
+| Q-13 | Closed. The reader had to compare each value with its goal in the base | Owner answer, 2026-12-28: "Accept all". The optional field `verdict`, a Badge under the value |
 
 - S-1 gives one row, or 2 even columns on a narrow screen. The library has no breakpoint token. For each count of 2 to 8 tiles, the style computes the width of one row: 144 px (`space.9`) for each tile and 21 px (`space.5`) for each gap. At that width or more, the tiles are one row. Under it, they are 2 even columns. With 1 tile, the tile fills the row. With more than 8 tiles, the row always has 2 even columns. This gives one row of 6 tiles at 1000 px, and 2 even columns at 960 px, 390 px, 320 px and 280 px. The 2 lines of S-1 are only above and under the whole block.
 - The core function `statTilesProblems` refuses a tile with an empty name or value, and names the tile. With no detail or no base, the tile leaves the part out. So no `dd` is empty. The build fails with the problem.
 
 ## Proposed terms
 
-None. The vocabulary has each term of this spec.
+| Term | Group | Definition |
+|---|---|---|
+| verdict | anatomy | The Badge of a tile of StatTiles that says if the value meets its goal |
 
 - S-1 and T-2 call the large number a figure. The vocabulary term Figure is an image or a drawing with a caption. The spec says "value" for the number, and keeps "Figure" only as the name of the T-2 role and of `type.figure.*`.
