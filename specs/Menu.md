@@ -76,7 +76,7 @@ Keyboard:
 | State | When it applies | Look and rule |
 |---|---|---|
 | closed | The first state | Only the trigger shows, as a quiet button (K-1) |
-| open | The user opened the list | The list grows from 92% and 6 px lower (M-3). The card has a 1 px line and a soft shadow (K-4) |
+| open | The user opened the list | The list grows from 92% and 6 px lower (M-3). The card has a 1 px line and a soft shadow (K-4). The trigger has the ink fill (K-1, Q-8) |
 | hover | The pointer is over an entry | Ink at 7% fades in (K-4, M-3) |
 | focus-visible | An entry has the keyboard focus | The 2 px ring in `color.focus`, inside the edge of the entry (L-4, Q-3) |
 | pressed | The user holds an entry down | Ink at 15% (K-4). While the focus ring shows, ink at 7%, so the ring keeps 3:1 (L-4) |
@@ -129,6 +129,7 @@ The component style reads only `--ui-*` variables.
 | `long` | `{ label: "More", items: [{ value: "report", label: "Send the weekly report of each store to the team", icon: "share_ios" }, { value: "stop", label: "Stop", icon: "stop" }] }` | A label that wraps |
 
 - The stories show each fixture open. The story `Closed` shows the trigger alone, after the user picked an entry.
+- The tests check the trigger in each library (Q-8). It has the ink fill while the list is open. It has the quiet fill after a choice, Escape or a press outside.
 - The story `AtTheEnd` shows a list with no space below it and no space at its end side.
 
 ## Questions to the owner
@@ -142,3 +143,4 @@ The component style reads only `--ui-*` variables.
 | Q-5 | No rule gives the width. The guide has 233 px in one place and 189 px in another | A: the width of the longest label, with 144 px (`space.9`) as the least width. B: a fixed width of 233 px. Answered A, 2026-12-22 ("Accept recommended"): K-4 |
 | Q-6 | No rule says how an action that the user cannot undo looks in the list | A: the same look, last in the list. The page asks with a [Dialog](Dialog.md) or gives an Undo. B: the error colour on the icon. Answered A, 2026-12-22 ("Accept recommended"): K-4. A state colour shows the state of an agent (C-4) |
 | Q-7 | A Menu often has a trigger with an icon alone. The [Button](Button.md) always shows its label | See [Composer](Composer.md) Q-1. Answered A, 2026-12-22 ("Accept recommended"): the Button has the prop `iconAlone` |
+| Q-8 | The trigger had the same look with the list open and closed | A: the ink fill of K-1 while the list is open. B: the quiet fill. Answered A, 2026-12-27: "all toggle buttons must have toggle state", with the option "Ink fill when on" |

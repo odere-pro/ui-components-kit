@@ -64,7 +64,7 @@ Keyboard:
 | State | When it applies | Look and rule |
 |---|---|---|
 | closed | The first state | Only the trigger shows, as a quiet button (K-1) |
-| open | The user opened the panel | The panel grows from 92% and 6 px lower (M-3). The card has a 1 px line and a soft shadow, as a menu (K-4) |
+| open | The user opened the panel | The panel grows from 92% and 6 px lower (M-3). The card has a 1 px line and a soft shadow, as a menu (K-4). The trigger has the ink fill (K-1, Q-3) |
 | focus-visible | The panel has the keyboard focus, because it has no form field | The 2 px ring in `color.focus` (L-4) |
 | print | The page prints | No Popover (C-8) |
 
@@ -111,7 +111,7 @@ These cases are not fixtures of the core contract:
 
 | Case | Props | What it shows |
 |---|---|---|
-| `keyboard` | As `default` | Tab through the controls in their order, Escape, and the focus back on the trigger |
+| `keyboard` | As `default` | Tab through the controls in their order, Escape, and the focus back on the trigger. The trigger has the ink fill only while the panel is open (Q-3) |
 | `atTheEnd` | As `default`, at the end side of the last line of the viewport | A panel above its trigger, 8 px inside the viewport |
 
 ## Questions to the owner
@@ -120,3 +120,4 @@ These cases are not fixtures of the core contract:
 |---|---|---|
 | Q-1 | L-3 gives a popover its padding and its corners. L-4 lets only a menu, a toast and a dialog have a shadow, and names no line for a popover | A: the line and the soft shadow of a menu, and L-4 and K-4 name the popover. B: only the shadow. The component has A |
 | Q-2 | No rule gives the width of a popover | A: as wide as its content, and 420 px (`width.dialog`) at most. B: a fixed width for each popover. The component has A |
+| Q-3 | The trigger had the same look with the panel open and closed | A: the ink fill of K-1 while the panel is open. B: the quiet fill. Answered A, 2026-12-27: "all toggle buttons must have toggle state", with the option "Ink fill when on" |

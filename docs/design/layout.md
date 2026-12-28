@@ -59,9 +59,11 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 
 ## The mesh (S-2)
 
-- The mesh is behind the page title of an app screen only. A document, a guide or a settings page has no mesh.
+- The mesh is behind the page title of an app screen, and behind the landing area of a document site. Each other document, guide or settings page has no mesh.
+- A landing area is the first area of a document site, before part 1. A site has 1 or none. Only there, the mesh can be tall: it goes on behind the content under the title. It is as high as the window.
 - Print has no mesh (C-8 of [colour.md](colour.md)).
 - The mesh holds only the page title and the lead. So no seal sits on the mesh.
+- A tall mesh also has content on it. That content has no seal button. A text under 24 px has the text colour, or it is in a card with its own fill. A link is in such a card, because its line is the seal.
 - The mesh is 3 radial fields on the side colour. Each one is an ellipse that follows the box of the mesh. In print and in forced colours it does not show.
 
 | Field | Colour | Strength | Centre | Clear at |
@@ -86,9 +88,9 @@ A side column has a width that does not grow with the screen, so a larger screen
 
 | Part of the option | Rule |
 |---|---|
-| Edge | A strip of 24 px over the full height of the screen, less the top bar of S-1, next to the side column. It shows a grip of 3 px by 34 px in the muted colour. On hover and with the focus, the grip has the text colour |
+| Edge | A strip of 24 px over the full height of the screen, less the top bar of S-1, next to the side column. It shows a grip of 3 px by 34 px in the muted colour. On hover and with the focus, the grip has the text colour. The focus ring shows for the keyboard only, not after a press or a drag |
 | Change of the width | The user drags the edge, uses the arrow keys, Home and End, or presses the edge with no drag. A press goes to the next of 3 widths: the least, the middle and the largest |
-| Collapse | A button with an icon alone at the outer corner of each column (`panel_left` and `panel_right` of M-2 in [icons.md](icons.md)). It is 8 px from the top or from the top bar of S-1, and 13 px from the side. It stays at its place when the column goes. The column has 55 px above its content, not 34 px, while its button shows |
+| Collapse | A button with an icon alone at the outer corner of each column (`panel_left` and `panel_right` of M-2 in [icons.md](icons.md)). It is 8 px from the top or from the top bar of S-1, and 13 px from the side. It stays at its place when the column goes, above each part of the content. It has the ink fill of K-1 in [components.md](components.md) while the column shows. The column has 55 px above its content, not 34 px, while its button shows |
 | Saved choice | The width and the collapsed state of each column stay for the next visit. They are there before the first paint |
 | No controls | The top bar step (S-5), print and a page with no script. The right column has no controls while it is under the content |
 
@@ -96,7 +98,10 @@ A side column has a width that does not grow with the screen, so a larger screen
 
 ## What the screen does not have (S-3)
 
-- No glass: no panel blurs the content behind it.
+- No glass: no panel blurs the content behind it. The top bar of a phone is the one exception.
+- The glass of the top bar has the side colour at 60%, a blur of 8 px (`space.3`) and a saturation of 160%. A line in the line colour is under it.
+- Each text and icon on the glass has the text colour, not the muted colour. Then it has 4.5:1 or more on each content behind it: 5.85:1 on black in light mode and 4.53:1 on white in dark mode. Muted text has 1.53:1 at worst.
+- The bar has its full colour, with no blur, while a part of it has the keyboard focus or an open list. It also has it with `prefers-reduced-transparency`, in forced colours and in a browser with no blur.
 - No bento tiles: no grid of tiles in mixed sizes.
 - No coloured rows: a row with an error shows its icon and its word.
 

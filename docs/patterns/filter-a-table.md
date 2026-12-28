@@ -30,6 +30,17 @@ Bottom line: put a [FilterBar](../../specs/FilterBar.md) above a DataTable, and 
 3. The user presses a chip. The behaviour `filters` takes each row out of view that does not hold the chip value.
 4. The FilterBar writes the count of shown rows and the caption of the table in its live region, so a screen reader hears the result and the table that changed.
 
+## Groups of rows
+
+A long table of commands or files has groups, for example 43 commands in 6 groups.
+
+1. Give the table a column with the name of the group. Do not put a row with a title between the rows: a filter then leaves titles with no rows.
+2. Give each group 1 chip, and write the value of the group in `data-values` of each of its rows.
+3. If the user copies a command from each row, put a [CopyButton](../../specs/CopyButton.md) with `labelHidden` in the cell. Give each one its own `description`.
+4. If a row has a note, use the note of the [Table](../../specs/Table.md) (Q-21 of that spec).
+
+On a phone, the table scrolls in its own box. A row is not a stack there (Q-25 of the Table).
+
 ## Examples
 
 | Example | What it shows |

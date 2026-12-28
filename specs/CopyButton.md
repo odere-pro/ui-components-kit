@@ -1,19 +1,25 @@
 ---
-description: "The spec of the CopyButton: a quiet button over a code block that copies the code and tells the result in its label."
+description: "The spec of the CopyButton: a quiet button in a code block that copies the code and tells the result in its label."
 tags: [spec, component]
 timestamp: 2026-12-21T14:00:00Z
 ---
 
 # CopyButton
 
-Bottom line: the CopyButton is a quiet button over the code block of its slot, and it copies the text of that code block.
+Bottom line: the CopyButton is a quiet button in the top right corner of the code block of its slot, and it copies the text of that code block.
 
 ## Purpose
 
 - The user copies a command or a piece of code with one press.
 - A page uses it around each code block that a user can copy, for example a command in a guide.
 - The button copies the text of the first `pre` element of the slot. The behaviour `copy` removes the empty lines at the start and the white space at the end. It keeps the indent of the first line, so the lines of the code stay aligned.
+- The code can have colours. The page or its highlighter puts parts of the code in `span` elements with the attribute `data-code`: `option`, `name`, `string` or `comment` (C-11, Q-10).
+- The library has no highlighter. It gives the colours only, so it gets no new dependency. A `span` with no `data-code` keeps the text colour (Q-10).
+- The `span` elements do not change the copied text, because the behaviour reads the text of the `pre` element.
 - When the copy works, the label shows the text of `done`.
+- With `language`, the block shows the name of its language on its top edge, such as "bash" (Q-12). It is a text for the reader. The button does not copy it.
+- With `labelHidden`, the button shows only its icon, and the label is for a screen reader. Use it for a command in a cell of a [Table](Table.md) (Q-13). The result still shows: the icon changes, and the live region reads the text. When the copy fails, the label shows, because it tells the user what to do.
+- The text to copy has no part that the reader must replace, such as `<name>`. The page writes a true example. A test of the page checks it, not the component.
 - When the browser has no copy API, or refuses the write, the label shows the text of the failed copy. That text tells the user to select the text and copy it with the keyboard.
 - The label returns to the text of `label` 1500 ms after a good copy. The delay is an option of the behaviour `copy`, not a prop.
 - Each press and each result cancels the delay of the press before it, so each result shows for its full time. The text of `error` stays until the next press (Q-6, WCAG 2.2.1).
@@ -32,7 +38,8 @@ Bottom line: the CopyButton is a quiet button over the code block of its slot, a
 |---|---|
 | slot | The place for the code block. The CopyButton holds the slot, the button and the live region |
 | code block | The `pre` element in the slot. The behaviour `copy` reads its text |
-| button | A native `button` element with `type="button"`, in a row above the code block, at the right, 8 px (`space.3`) above its edge, so it never covers code (Q-1) |
+| button | A native `button` element with `type="button"`, in the top right corner of the code block, 8 px (`space.3`) inside its edge. The code keeps free space at its end for the longer of `label` and `done`. The text of a failed copy is longer, and the user must then select the code. So while the copy failed, the button is in a row under the block, at the end, and the code gets that space back. The button never covers code (Q-1, Q-11) |
+| language | A `span` with `data-part="language"` on the top edge of the block, at its start, on the colour of the ground. Only with `language` (Q-12) |
 | icon | The `copy` icon before the label. After a good copy, the `checkmark` icon. After a failed copy, the `error_circle` icon (M-2, Q-2). The icon has `aria-hidden="true"` |
 | label | The visible text of the button: the text of `label`, of `done`, or of `errorLabel`, a colon, one space and `error` |
 | description | A VisuallyHidden component after the label and one space, with the text of `description`. Only when `description` is not empty |
@@ -48,6 +55,8 @@ Bottom line: the CopyButton is a quiet button over the code block of its slot, a
 | `error` | `string` | None: required | The text of the label when the copy fails. It tells the user what to do next (K-5) |
 | `errorLabel` | `string` | None: required | The word in front of `error` when the copy fails, for example "Error" (K-5, Q-2). The fixtures use the label of the agent state `error` |
 | `description` | `string` | None | A longer name of the button, for example the name of the code. A screen reader reads it after the label. Use it when a page has more than one CopyButton (Q-7, WCAG 2.4.6) |
+| `language` | `string` | No value | The name of the language on the edge of the block (Q-12) |
+| `labelHidden` | `boolean` | `false` | The button shows only its icon. The label is for a screen reader (Q-13) |
 
 - The spec called the text of the failed copy `error`, in place of the prop name of the import source. The vocabulary lists that name as a "Do not use" word for `error`.
 - `done` and `error` are the 2 closed agent states of the vocabulary. Their definitions also name the result of one copy (Q-4).
@@ -78,6 +87,10 @@ The component style reads only `--ui-*` variables. The look of the button is the
 | `color.fill.quiet-hover` | `--ui-color-fill-quiet-hover` | Ink at 11% | K-2 | The fill on hover |
 | `color.fill.quiet-pressed` | `--ui-color-fill-quiet-pressed` | Ink at 15% | K-2 | The fill while the user presses the button |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The label and the code text |
+| `color.code.option` | `--ui-color-code-option` | C-11 gives each mode | C-11 | An option of a command, such as `--all`. Proposal (Q-10) |
+| `color.code.name` | `--ui-color-code-name` | C-11 gives each mode | C-11 | A key, a keyword or the name of a variable. Proposal (Q-10) |
+| `color.code.string` | `--ui-color-code-string` | C-11 gives each mode | C-11 | A string or a value. Proposal (Q-10) |
+| `color.code.comment` | `--ui-color-code-comment` | C-11 gives each mode | C-11 | A comment. Proposal (Q-10) |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2, M-1, K-1 | The icon: a quiet button has a muted icon |
 | `color.line` | `--ui-color-line` | Light `#D5D4D0`, dark `#333333` | L-4 | The edge of the code block. It has no fill (L-4) |
 | `color.focus` | `--ui-color-focus` | Light `#BD4D00`, dark `#D96629` | L-4, K-2 | The focus ring |
@@ -95,7 +108,9 @@ The component style reads only `--ui-*` variables. The look of the button is the
 | `font.mono` | `--ui-font-mono` | Fragment Mono | T-1 | The code text |
 | `type.code.*` | `--ui-type-code-*` | 13 px, line height 26 px, weight 400, letter spacing 0 | T-2 | The code text |
 | `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms, `cubic-bezier(.4, 0, .2, 1)` | M-3, K-2 | The fade of the fill between states |
-| `space.3` | `--ui-space-3` | 8 px | L-1 | The gap from the button row to the code block (Q-1) |
+| `space.3` | `--ui-space-3` | 8 px | L-3 | From the edge of the code block to the button, at the top and at the end (Q-11). The start of the language (Q-12) |
+| `type.small.*` | `--ui-type-small-*` | 13 px | T-2 | The language, in `color.muted` (Q-12) |
+| `color.page` | `--ui-color-page` | The ground | C-1, C-2 | Behind the language, so the edge does not cross it. On a Card, it is `color.surface` (Q-12) |
 
 ## Design rules
 
@@ -125,13 +140,20 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 
 | Case | Props | Shows |
 |---|---|---|
-| `wideCode` | As `default` | A `pre` element with the text `node scripts/spec-check.mjs specs/Badge.md specs/Button.md specs/CopyButton.md specs/Kicker.md specs/Lead.md specs/Link.md`: one line wider than the code block. The code block wraps the line (Q-3), and the button covers no code (Q-1) |
+| `wideCode` | As `default` | A `pre` element with the text `node scripts/spec-check.mjs specs/Badge.md specs/Button.md specs/CopyButton.md specs/Kicker.md specs/Lead.md specs/Link.md`: one line wider than the code block. The code block wraps the line (Q-3), and the button covers no code, also with the label of `error` (Q-1, Q-11) |
 | `writeRefused` | As `default` | A `pre` element with the text `make check`. The test makes the write fail, so the label shows "Error: Select the text" |
 | `noCode` | As `default` | A `p` element with the text `make check`, and no `pre`. The behaviour does not bind, so the button stays hidden (Q-9). The content of the slot stays at the start |
 | `copied` | As `default` | A `pre` element with the text `make check`. The test presses the button, so the label shows "Copied" |
 | `longCopied` | As `long` | A `pre` element with the text `make check`. The test presses the button, so the label shows "The command is ready to paste" |
+| `codeColours` | As `default` | A `pre` element with the 2 lines `# Check one spec` and `make spec one NAME="Badge" --quiet`. 4 `span` elements have the 4 values of `data-code`: the comment, `NAME`, `"Badge"` and `--quiet`. The words `make spec one` have the text colour (Q-10) |
+| `twoButtons` | 2 CopyButtons with the props of `default`. The `description` is "the check command" in the first and "the build command" in the second | Each button has its own name for a screen reader (Q-7) |
+| `oneLine` | As `default` | The block is 52 px high. The button is 8 px from its top and its end, and 10 px from its bottom (Q-11) |
+| `language` | As `default`, `language: "bash"` | The word "bash" on the top edge. The copied text does not hold it (Q-12) |
+| `inCell` | As `default`, `labelHidden: true`, in a cell of a Table | The button with its icon alone, at 34 by 34 px. The name for a screen reader is "Copy" (Q-13) |
 
 - `default` and `long` keep the fixture names of the import source, so a story has the same id in each library.
+- The tests check `codeColours` in each library and each mode: the contrast of each colour is 4.5:1 or more, and the copied text has no markup. In forced colours, each part has the text colour of the system.
+- The tests check `twoButtons` in each library: the 2 accessible names are different. A page with 2 or more CopyButtons gives each one a `description` (WCAG 2.4.6).
 - The text of `error` says what to do next (K-5). Each fixture sets `errorLabel` to "Error".
 - The column "Slot" and the column "Shows" of a case give a tree of elements, not an HTML string. Each story builds that tree in the syntax of its library, with the same elements and the same text, and passes it as the slot: the default slot in Astro, the `children` snippet in Svelte and the `children` prop in React.
 
@@ -139,7 +161,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 
 | ID | Question | Options |
 |---|---|---|
-| Q-1 | No rule gives the place of the button over the code block: the corner and the offset | A: top right corner, 8 px (`space.3`) inside the edge, 1 step in of the control row of L-3. B: top right corner, 13 px (`space.4`) inside the edge, the padding P of the code block (L-3), so the button aligns with the code. C: a row above the code block, at the right, 8 px (`space.3`) above the edge (L-1), so the button never covers code. Answered C, 2026-12-22: a row above the code block, at the right |
+| Q-1 | No rule gives the place of the button over the code block: the corner and the offset | A: top right corner, 8 px (`space.3`) inside the edge, 1 step in of the control row of L-3. B: top right corner, 13 px (`space.4`) inside the edge, the padding P of the code block (L-3), so the button aligns with the code. C: a row above the code block, at the right, 8 px (`space.3`) above the edge (L-1), so the button never covers code. Answered C, 2026-12-22: a row above the code block, at the right. Replaced by Q-11, 2026-12-28 |
 | Q-2 | K-5 and P-7 ask for the error icon and the word "Error" before an error message. Does this apply to the result `error` of a copy? | A: yes, the label shows the `error_circle` icon (M-2) and the word "Error" before the text of `fallback`. B: no, the label shows the `copy` icon and the text of `fallback` only, because that text tells the user what to do next (K-5). Answered A, 2026-12-22, later sheet (CB-2): the `error_circle` icon and the word "Error" before the text, as K-5. The word comes from the prop `errorLabel` |
 | Q-3 | No rule gives the overflow of a long line of code. The reflow row of the accessibility principles lets only a Table scroll in its own box | A: the code block wraps its lines, as the reflow row asks. B: the code block scrolls in its own box, and the reflow row adds the code block as a second exception. Then the box needs `tabindex="0"`, a role and a name, so that a keyboard user can scroll it (WCAG 2.1.1). Answered A, 2026-12-22: the code block wraps |
 | Q-4 | The props `done` and `error` use the 2 closed agent states of the vocabulary for the result of one copy | A: keep `done` and `error`, and add the copy result to the 2 definitions. B: add 2 new terms for the copy result to the vocabulary, then rename the 2 props. C: keep `done`, and keep `fallback`, the name of the core contract, for the text of the failed copy. Answered A, 2026-12-22: keep `done` and `error` |
@@ -148,6 +170,10 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-7 | A page with more than one CopyButton has more than one button with the name of `label` (WCAG 2.4.6) | A: an optional prop for a longer name or a description of the code. B: no prop. The page gives each `label` its own text. Answered A, 2026-12-22: the optional prop `description` |
 | Q-8 | No rule says if the label, the icon and the live text come from the state of the framework or from the behaviour | A: the behaviour owns them, and each library renders the first markup only. B: each library keeps them in its own state. Answered A, 2026-12-22: the behaviour owns them |
 | Q-9 | Before the behaviour binds, or with no `pre` in the slot, the button does nothing (WCAG 4.1.2). [ModeSwitch](ModeSwitch.md) Q-6 asks the same | A: each library renders the button with the `hidden` attribute, and the behaviour removes it when it binds. B: the button shows, as in the import source. Answered A, 2026-12-22: hidden until the behaviour binds |
+| Q-10 | Code had 1 colour, and a reader could not see the options and the values of a long command. No rule gave colours for code | A: colour tokens in the library, and the app brings the highlighter. B: a highlighter in the library. C: no colours. Answered A, 2026-12-27: "Colour tokens in the kit". A command keeps the text colour, because C-3 permits no seal text. The owner confirmed the values of C-11 on 2026-12-28: "correct" |
+| Q-11 | Closed. The button had a row of its own above the block. That row took space, and it was not clear which block it copies | Owner answer, 2026-12-28: "copy button must be in the code block". This replaces C of Q-1. The place is option A of Q-1: 8 px inside the edge. The site had 5 px, and 8 px is within 1 px of the middle of a block with 1 line |
+| Q-12 | Closed. A page has blocks in 3 languages, and the reader could not tell them apart | Owner answer, 2026-12-28: "Accept all". The prop `language`, a small word on the top edge |
+| Q-13 | Closed. A Copy label in each row of a table repeats 43 times | Owner answer, 2026-12-28: "Accept all". The prop `labelHidden`, with the icon alone |
 
 - [SQ-4](README.md#questions-to-the-owner) is answered (2026-12-21, K-1). The CopyButton has the quiet look, so it needs no prop for it.
 

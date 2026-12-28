@@ -20,7 +20,11 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 | Quiet | Ink at 7% of its background: the quiet fill | Transparent | Every other action. A muted icon |
 
 - A separate prop turns on the seal look. The variants `plain` and `chip` stay as they are.
-- A chip or a `plain` Button that is turned on has an ink fill, as the checked box of K-4. Its label has the page colour.
+- A toggle is a button with 2 states. A toggle that turns something on and off has `aria-pressed`. A toggle that opens and closes a part has `aria-expanded`. No button has the 2 attributes.
+- A toggle that is on or open has an ink fill, as the checked box of K-4. Its label and its icon have the page colour. A toggle that is off or closed has the quiet fill.
+- The ink fill does not change on hover or while the user holds the button. It stays in print. In forced colours, it has the system colours of a selected text.
+- The toggles with `aria-pressed` are a chip, a `plain` Button with a pressed state and the ModeSwitch.
+- The toggles with `aria-expanded` are the buttons of a side column, a Menu, a Popover, a MultiSelect, an AppNav and a WorkSummary. A field with a list, such as the Autocomplete, is not a button.
 
 | Part | Control | Large control | Note |
 |---|---|---|---|
@@ -121,6 +125,13 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Total row | All cells in weight 500 and the text colour, as high as the other rows | The last row. It has no line of its own, so the table ends open under it |
 
 - The caption is the name of the table. If a title directly above says the same, the caption is for screen readers only.
+- A body cell with a text of 32 characters or less stays on 1 line. A longer cell wraps at the width of its column.
+- A header cell stays on 1 line.
+- A table can keep its header row at the top of the window. This is an option, and it works while the table is not wider than its container. The header row then has the colour of its ground.
+- A long cell, over 32 characters, is 144 px (`space.9`) wide or more.
+- A body row has the surface colour on hover. It helps the eye to stay on the line.
+- A row can open a note under it with a press. That row has a chevron in its first cell, the surface colour on hover and a focus ring inside its edge. It needs no button.
+- The cells of a row align on their first line of text. A row with 1 line of text keeps it in the centre.
 - A cell with a number or a time sits at the end side. In a DataTable, a cell of the kind number is muted, and a cell of the kind code uses the Code role in the muted colour. The total row has neither: all its cells have the text colour.
 - A cell with the state of an agent shows an `AgentState`.
 - A cell with a check box alone has no space above and below the box, so the row keeps its 55 px or its 34 px.
@@ -142,6 +153,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 
 - A dialog has one seal button for its main action and a quiet button to cancel (C-3).
 - From 880 px to about 1240 px, 5 columns are narrower than 420 px, and 279 px at 880 px is too narrow for a question with 2 buttons. Open: the owner confirms the least width (Q-6 of `specs/Dialog.md`).
+- Exception: the window of a `Figure` that shows its drawing large. It is as large as the viewport less 13 px at each side, with a padding of 13 px.
 - A dialog is in the centre of the viewport, also on a phone. The library has no sheet at the bottom edge.
 - When the user cannot undo the action, the first focus is on the button that cancels. The look does not change.
 
@@ -153,7 +165,9 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - On hover, the underline changes to the strong edge of L-4 in the 150 ms fade of M-3.
 - A Link has one look. It has no quiet look.
 - Exception: a link of the `PartNav` has the Label role in the muted colour and no underline, because its list shows that it is a link. On hover, it has the text colour. The link of the current part and its number have the text colour, and the links of the other parts stay muted. The current link has no line at its start, so its text does not move. With forced colours it has an underline, because the 2 text colours are then the same.
+- Exception: the sign `#` after a heading, which goes to that heading, has the muted colour and no underline. It shows on hover and with the keyboard focus, and always on a device with no hover.
 - Exception: a link of the `AppNav` has no underline and no line at its start. Its look is the navigation row of S-1 in [layout.md](layout.md).
+- In a side column of 880 px screens and wider, a link of a `PartNav` or a `Toc` stays on 1 line. A longer one ends with "…", and a pointer shows its full text.
 - Outside a `PartNav` and an `AppNav`, the Link to the current page or section has a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text (L-4 of [component-rules.md](component-rules.md)).
 - A link that leaves the site shows the icon `open` (M-2) after its text: 16 px, 8 px from the text, in the text colour.
 - The target height is the line height of the type role of the text, and never under 24 px.

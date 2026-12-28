@@ -31,6 +31,7 @@ Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break 
 | C-8 | Print mode | [colour.md](../../../../docs/design/colour.md) | manual |
 | C-9 | Classic theme | [colour.md](../../../../docs/design/colour.md) | manual |
 | C-10 | Scrim | [colour.md](../../../../docs/design/colour.md) | manual |
+| C-11 | Code colours | [colour.md](../../../../docs/design/colour.md) | manual |
 | K-1 | Buttons | [components.md](../../../../docs/design/components.md) | manual |
 | K-2 | Button states | [component-rules.md](../../../../docs/design/component-rules.md) | auto: no shrink when pressed |
 | K-3 | Badge | [components.md](../../../../docs/design/components.md) | manual |
@@ -97,6 +98,8 @@ An error shows the error icon and the word, never a coloured row
 | All text: headings, body, labels, tables, buttons | Geist | 100 to 900, variable | Tabular figures for tables and figures |
 | Code only: file names, commands, diffs | Fragment Mono | 400 | It joins `=>` and `!=` into symbols in code |
 
+Code in a sentence, a heading or a cell is not set in Fragment Mono. It has the font, the size and the weight of its text, in italics, with the colour of an option (C-11 of [colour.md](../../../../docs/design/colour.md)). Fragment Mono is for a code block, a diff and a cell of the kind code.
+
 Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. Labels use Geist, not a monospace.
 
 - The classic theme (C-9) uses the same fonts, roles and weights.
@@ -135,6 +138,7 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 - An app screen has one Display title, over the mesh of [layout.md](../../../../docs/design/layout.md). The lead under it is 26 px in weight 300.
 - On a phone, the title of an app screen takes the Title role.
 - A document, a guide or a settings page has no mesh. Its title is H1, and its headings go down from there.
+- The landing area of a document site is the exception (S-2 of [layout.md](../../../../docs/design/layout.md)). It has the Display title and the lead of an app screen. The parts under it start at H2.
 
 ## L-1: Spacing
 
@@ -427,7 +431,7 @@ A chart gives each series one of 6 colours, in the order of this table. Each col
 | 5 | sand | `#988730` | `#DDCC77` |
 | 6 | rose | `#CC6677` | `#CC6677` |
 
-- A series colour is a mark, not text. The label of its key in the Legend names the series.
+- A series colour is a mark, not text. The label of its key in the Legend names the series. C-11 gives the colours of code, which are text.
 - A series colour is not the seal and not an agent state colour (C-3, C-4). A series can be near the hue of a state colour: sand and waiting for input, rose and error, green and done. The Legend label names the series, so the colour shows no state.
 - The values come from set D of board R-8. [The colour references](../../../../docs/references/colour.md) give the source values and the method.
 
@@ -512,6 +516,33 @@ The scrim is the flat layer between the page and an open dialog. It is black at 
 - The scrim has no contrast need, because it holds no text and no control.
 - Open: the owner chooses the 2 shares on a review board (Q-4 of `specs/Dialog.md`). Until then, the library uses the values of this table.
 
+## C-11: Code colours
+
+A part of a code block can have a colour. Each colour is text, so each one has 4.5:1 or more on the page, the surface and the side of its mode.
+
+| Part | Token | Light | Dark | Print |
+|---|---|---|---|---|
+| option | `color.code.option` | `#332288` | `#88CCEE` | `#0D0D0D` |
+| name | `color.code.name` | `#332288` | `#DDCC77` | `#0D0D0D` |
+| string | `color.code.string` | `#117733` | `#44AA99` | `#0D0D0D` |
+| comment | `color.code.comment` | `#5C5C5A` | `#8F8F8F` | `#5C5C5A` |
+
+Code computed each ratio with the formula of C-5.
+
+| Part | Light: page | Light: surface and side | Dark: page | Dark: surface | Dark: side | Print: paper |
+|---|---|---|---|---|---|---|
+| option | 11.06:1 | 10.20:1 | 10.17:1 | 9.35:1 | 10.72:1 | 19.44:1 |
+| name | 11.06:1 | 10.20:1 | 11.08:1 | 10.19:1 | 11.67:1 | 19.44:1 |
+| string | 5.14:1 | 4.74:1 | 6.36:1 | 5.85:1 | 6.70:1 | 19.44:1 |
+| comment | 6.09:1 | 5.62:1 | 5.54:1 | 5.10:1 | 5.84:1 | 6.70:1 |
+
+- Code in a sentence has the colour of an option, for each word of it (T-1 of [type.md](../../../../docs/design/type.md)). Its italics are the second sign.
+- In a code block, a command and each other word have the text colour. Code never has the seal, because C-3 permits no seal text.
+- The colour is a help, not a sign. The code has the same meaning in 1 colour, so an option and a name can have the same colour in light mode.
+- Print is ink (C-8), so only a comment has another colour on paper.
+- In forced colours, all code has the text colour of the system.
+- The owner confirmed the values on 2026-12-28. They are the values of the site that asked for the colours, but print is ink here (Q-10 of `specs/CopyButton.md`).
+
 ## K-1: Buttons
 
 There are 2 kinds of button. Both kinds have the same height and the same text position, because each has a 1 px border.
@@ -522,7 +553,11 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 | Quiet | Ink at 7% of its background: the quiet fill | Transparent | Every other action. A muted icon |
 
 - A separate prop turns on the seal look. The variants `plain` and `chip` stay as they are.
-- A chip or a `plain` Button that is turned on has an ink fill, as the checked box of K-4. Its label has the page colour.
+- A toggle is a button with 2 states. A toggle that turns something on and off has `aria-pressed`. A toggle that opens and closes a part has `aria-expanded`. No button has the 2 attributes.
+- A toggle that is on or open has an ink fill, as the checked box of K-4. Its label and its icon have the page colour. A toggle that is off or closed has the quiet fill.
+- The ink fill does not change on hover or while the user holds the button. It stays in print. In forced colours, it has the system colours of a selected text.
+- The toggles with `aria-pressed` are a chip, a `plain` Button with a pressed state and the ModeSwitch.
+- The toggles with `aria-expanded` are the buttons of a side column, a Menu, a Popover, a MultiSelect, an AppNav and a WorkSummary. A field with a list, such as the Autocomplete, is not a button.
 
 | Part | Control | Large control | Note |
 |---|---|---|---|
@@ -637,6 +672,13 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Total row | All cells in weight 500 and the text colour, as high as the other rows | The last row. It has no line of its own, so the table ends open under it |
 
 - The caption is the name of the table. If a title directly above says the same, the caption is for screen readers only.
+- A body cell with a text of 32 characters or less stays on 1 line. A longer cell wraps at the width of its column.
+- A header cell stays on 1 line.
+- A table can keep its header row at the top of the window. This is an option, and it works while the table is not wider than its container. The header row then has the colour of its ground.
+- A long cell, over 32 characters, is 144 px (`space.9`) wide or more.
+- A body row has the surface colour on hover. It helps the eye to stay on the line.
+- A row can open a note under it with a press. That row has a chevron in its first cell, the surface colour on hover and a focus ring inside its edge. It needs no button.
+- The cells of a row align on their first line of text. A row with 1 line of text keeps it in the centre.
 - A cell with a number or a time sits at the end side. In a DataTable, a cell of the kind number is muted, and a cell of the kind code uses the Code role in the muted colour. The total row has neither: all its cells have the text colour.
 - A cell with the state of an agent shows an `AgentState`.
 - A cell with a check box alone has no space above and below the box, so the row keeps its 55 px or its 34 px.
@@ -658,6 +700,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 
 - A dialog has one seal button for its main action and a quiet button to cancel (C-3).
 - From 880 px to about 1240 px, 5 columns are narrower than 420 px, and 279 px at 880 px is too narrow for a question with 2 buttons. Open: the owner confirms the least width (Q-6 of `specs/Dialog.md`).
+- Exception: the window of a `Figure` that shows its drawing large. It is as large as the viewport less 13 px at each side, with a padding of 13 px.
 - A dialog is in the centre of the viewport, also on a phone. The library has no sheet at the bottom edge.
 - When the user cannot undo the action, the first focus is on the button that cancels. The look does not change.
 
@@ -673,10 +716,10 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - The visible title of a line chart uses the Label role in the muted colour, 13 px above the plot. It names the unit.
 - A chart has a width to height ratio of 1.618 to 1. Chart bars are square.
 - The bars of a BarChart share its width, with a gap of 8 px (`space.3`) between them. A label has no padding at its sides.
-- A BarChart marks one value. Only the marked bar has a number, directly above it. A target and its Legend are an option.
+- A BarChart marks one value. Each bar has its number directly above it. The number of the marked bar has weight 500 and the text colour, and each other number has the muted colour. With more than 12 bars, only the marked bar has its number. The key of the target in the Legend ends with the value of the target. A target and its Legend are an option.
 - Exception to the ratio: the labels of a BarChart are HTML text that wraps under its bars. Each line of a label adds one line height of its type role to the height.
 - The target is a dashed line of 1 px in the text colour. The dash and the gap are open.
-- The label and the number of a chart use the Small role. The label uses the muted colour, and the number uses the text colour.
+- The label and the number of a chart use the Small role. The label uses the muted colour, and the number uses the text colour. A number of a BarChart that is not the marked one uses the muted colour.
 
 ## K-10: Pictures
 
@@ -693,7 +736,9 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - On hover, the underline changes to the strong edge of L-4 in the 150 ms fade of M-3.
 - A Link has one look. It has no quiet look.
 - Exception: a link of the `PartNav` has the Label role in the muted colour and no underline, because its list shows that it is a link. On hover, it has the text colour. The link of the current part and its number have the text colour, and the links of the other parts stay muted. The current link has no line at its start, so its text does not move. With forced colours it has an underline, because the 2 text colours are then the same.
+- Exception: the sign `#` after a heading, which goes to that heading, has the muted colour and no underline. It shows on hover and with the keyboard focus, and always on a device with no hover.
 - Exception: a link of the `AppNav` has no underline and no line at its start. Its look is the navigation row of S-1 in [layout.md](../../../../docs/design/layout.md).
+- In a side column of 880 px screens and wider, a link of a `PartNav` or a `Toc` stays on 1 line. A longer one ends with "…", and a pointer shows its full text.
 - Outside a `PartNav` and an `AppNav`, the Link to the current page or section has a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text (L-4 of [component-rules.md](../../../../docs/design/component-rules.md)).
 - A link that leaves the site shows the icon `open` (M-2) after its text: 16 px, 8 px from the text, in the text colour.
 - The target height is the line height of the type role of the text, and never under 24 px.
@@ -780,7 +825,7 @@ The line has 3:1 or more at its weakest point (C-6 of [colour.md](../../../../do
 - The `AgentLine` of a `ChangePreview` says that the agent waits for input until the user decides. Then it says done.
 - `ProgressLog` has no fill and no border around it, so it stays quiet next to the conversation. Each row has a 1 px line in the line colour under it.
 - A row of `ProgressLog` has the icon of its state, its title, its command and its time. In a row that is working or done, the word of the state is for a screen reader only. A row that waits for input or has an error shows its word next to the icon (A-2). The time sits at the end side. A long title ends with "…", and the open row shows the full title.
-- `WorkSummary` is one muted line, and the whole line is the control. It starts with a chevron and the time. A middle dot divides the counts.
+- `WorkSummary` is one muted line, and the whole line is the control. While its log is open, the line has the ink fill of K-1 in [components.md](../../../../docs/design/components.md). It starts with a chevron and the time. A middle dot divides the counts.
 - A diff shows a removed line on the error wash and an added line on the done wash. A removed line has a line through its code. Each keeps its sign with no line through it, so the colour is not the only cue. A line with no change is muted.
 - In `InlineDiff`, the file name is muted. The quiet buttons of a part sit in the line of its file name, above the diff. They are 5 px (`space.2`) apart. Under a 1 px line, the count of the reviewed parts sits at the start side and "Accept all" at the end side.
 - Accept, Reject, "Accept all", Apply and the button of the `TaskCard` have a 16 px icon before the label.
@@ -888,9 +933,11 @@ When the system asks for less motion, these rules apply:
 
 ## S-2: The mesh
 
-- The mesh is behind the page title of an app screen only. A document, a guide or a settings page has no mesh.
+- The mesh is behind the page title of an app screen, and behind the landing area of a document site. Each other document, guide or settings page has no mesh.
+- A landing area is the first area of a document site, before part 1. A site has 1 or none. Only there, the mesh can be tall: it goes on behind the content under the title. It is as high as the window.
 - Print has no mesh (C-8 of [colour.md](../../../../docs/design/colour.md)).
 - The mesh holds only the page title and the lead. So no seal sits on the mesh.
+- A tall mesh also has content on it. That content has no seal button. A text under 24 px has the text colour, or it is in a card with its own fill. A link is in such a card, because its line is the seal.
 - The mesh is 3 radial fields on the side colour. Each one is an ellipse that follows the box of the mesh. In print and in forced colours it does not show.
 
 | Field | Colour | Strength | Centre | Clear at |
@@ -907,7 +954,10 @@ When the system asks for less motion, these rules apply:
 
 ## S-3: What the screen does not have
 
-- No glass: no panel blurs the content behind it.
+- No glass: no panel blurs the content behind it. The top bar of a phone is the one exception.
+- The glass of the top bar has the side colour at 60%, a blur of 8 px (`space.3`) and a saturation of 160%. A line in the line colour is under it.
+- Each text and icon on the glass has the text colour, not the muted colour. Then it has 4.5:1 or more on each content behind it: 5.85:1 on black in light mode and 4.53:1 on white in dark mode. Muted text has 1.53:1 at worst.
+- The bar has its full colour, with no blur, while a part of it has the keyboard focus or an open list. It also has it with `prefers-reduced-transparency`, in forced colours and in a browser with no blur.
 - No bento tiles: no grid of tiles in mixed sizes.
 - No coloured rows: a row with an error shows its icon and its word.
 
@@ -920,6 +970,7 @@ When the system asks for less motion, these rules apply:
 - Light and dark set the CSS property `color-scheme` to their own mode, so the parts that the browser draws follow the mode. Print sets `color-scheme` to `light`.
 - When the page prints, the print values of C-8 apply, whatever `data-mode` says.
 - A picture keeps its own tones in both modes.
+- The `ModeSwitch` is a toggle with one label, such as "Dark mode". It is pressed in the dark mode and has the look of K-1 in [components.md](../../../../docs/design/components.md).
 - The one-letter shortcut of `ModeSwitch` works only while `ModeSwitch` has focus (WCAG 2.1.4).
 
 ## S-5: The screen on a phone
@@ -947,9 +998,9 @@ A side column has a width that does not grow with the screen, so a larger screen
 
 | Part of the option | Rule |
 |---|---|
-| Edge | A strip of 24 px over the full height of the screen, less the top bar of S-1, next to the side column. It shows a grip of 3 px by 34 px in the muted colour. On hover and with the focus, the grip has the text colour |
+| Edge | A strip of 24 px over the full height of the screen, less the top bar of S-1, next to the side column. It shows a grip of 3 px by 34 px in the muted colour. On hover and with the focus, the grip has the text colour. The focus ring shows for the keyboard only, not after a press or a drag |
 | Change of the width | The user drags the edge, uses the arrow keys, Home and End, or presses the edge with no drag. A press goes to the next of 3 widths: the least, the middle and the largest |
-| Collapse | A button with an icon alone at the outer corner of each column (`panel_left` and `panel_right` of M-2 in [icons.md](../../../../docs/design/icons.md)). It is 8 px from the top or from the top bar of S-1, and 13 px from the side. It stays at its place when the column goes. The column has 55 px above its content, not 34 px, while its button shows |
+| Collapse | A button with an icon alone at the outer corner of each column (`panel_left` and `panel_right` of M-2 in [icons.md](../../../../docs/design/icons.md)). It is 8 px from the top or from the top bar of S-1, and 13 px from the side. It stays at its place when the column goes, above each part of the content. It has the ink fill of K-1 in [components.md](../../../../docs/design/components.md) while the column shows. The column has 55 px above its content, not 34 px, while its button shows |
 | Saved choice | The width and the collapsed state of each column stay for the next visit. They are there before the first paint |
 | No controls | The top bar step (S-5), print and a page with no script. The right column has no controls while it is under the content |
 

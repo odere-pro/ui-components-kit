@@ -34,7 +34,7 @@ Link,component,"A link in the text colour, with an underline in the seal colour 
 List,component,"The items of a text, with bullets, numbers or the box of a task. Also the card with the entries of a Menu or the options of an Autocomplete",BulletList; ItemList
 Markdown,component,A Markdown text that the components of the library draw,MarkdownRenderer; MarkdownView
 Menu,component,A button that opens a short list of actions. Also the name of its behaviour,Dropdown; ContextMenu
-ModeSwitch,component,The button that switches between the dark mode and the light mode,ThemeToggle; ThemeSwitch
+ModeSwitch,component,The toggle that turns the dark mode of the page on and off,ThemeToggle; ThemeSwitch
 Option,component,"A native radio button with its label: 1 choice of an OptionGroup",RadioButton; RadioItem
 OptionGroup,component,"A title and a list of Options, for 1 choice",RadioGroup; RadioList
 PartNav,component,"The links to the parts, with a counter",Sidebar; PageNav
@@ -80,7 +80,7 @@ sign,anatomy,The character in front of a diff line that says if the line is remo
 undo,anatomy,"The quiet button of a hunk with a decision that puts the hunk back, with no dialog first. Also the name of its text prop and of its event",
 word of the decision,anatomy,"The text that says accepted or rejected, in a hunk or a ChangePreview with a decision",
 status region,anatomy,The visually hidden region with `role="status"` that reads one message after each decision,
-pressed,state,A Button that the user has turned on,active; selected; toggled
+pressed,state,A Button or a ModeSwitch that the user has turned on,active; selected; toggled
 current,state,"A Link that points to the page or the place in the page that the user reads, or a Button of the item that the user sees now in a list of buttons",active; selected
 external,state,A Link that leaves the site,outbound; offsite
 externalHint,anatomy,"The text that a screen reader reads after the label of an external Link, in a VisuallyHidden component. A prop of a Link. Give it when `external` is true",new window text
@@ -130,7 +130,7 @@ openLabel,anatomy,"The state of a task of a List that is open, for a screen read
 errorLabel,anatomy,"The word in front of the text of an error, for example ""Error"" (K-5). A prop of a CopyButton and of an ErrorNote",error prefix
 describedBy,anatomy,"The `id` of each element that describes a Button. The Button writes it as `aria-describedby`. A prop of a Button",description id
 hidden,state,"The native attribute that keeps a Button off the page and out of the accessibility tree until the page or a behaviour removes it. A prop of a Button",invisible
-open,state,"A Menu, a Dialog, a Popover, a MultiSelect, an Autocomplete, a Tooltip or a Toast that shows its content",
+open,state,"A Menu, a Dialog, a Popover, a MultiSelect, an Autocomplete, a Tooltip or a Toast that shows its content. Also a toggle with `aria-expanded=""true""`",
 closed,state,"A Menu, a Dialog, a Popover, a MultiSelect, an Autocomplete or a Tooltip that does not show its content",
 rowHeader,anatomy,"The prop of a Table that gives the index of the column whose cells name each row. Each of those cells is a `th` with `scope=""row""`. The default is 0",
 root,anatomy,"The outer element of a component, which holds its other parts",
@@ -256,7 +256,11 @@ shortcut,anatomy,"The key that opens a SearchDialog together with Cmd on a Mac a
 hints,anatomy,"The row at the end of a SearchDialog that names its keys. Each hint has a label and 1 key or more",keyboard legend
 marked result,state,"The result of a SearchDialog that Enter opens. The focus stays in the field",highlighted result
 edge,anatomy,"The strip next to a side slot of a Frame that changes its width with a drag, a key or a press",splitter; resizer
-toggle,anatomy,"The Button that collapses or opens a side slot of a Frame",hamburger
+toggle,anatomy,"A button with 2 states: on and off with `aria-pressed`, or open and closed with `aria-expanded`. In a Frame, the Button that collapses or opens a side slot",hamburger
 sideControls,anatomy,"The edges and the toggles of a Frame. A prop of a Frame and a DocLayout turns them on",resizable; collapsible
 side width,token-role,"The width of a side slot at the start, from 0 to 1 of its range: `side.left` and `side.right`. `side.now.left` and `side.now.right` hold the width that the user chose",sidebar width
 side-columns,behaviour,"The logic that changes the width of a side slot, collapses it and keeps the choice of the user",split pane
+ink fill,token-role,"The fill of a toggle that is on or open (K-1): the text colour, with the label in the page colour",
+code colour,token-role,"The colour of a part of a code block (C-11): `color.code.option`, `color.code.name`, `color.code.string` or `color.code.comment`",syntax theme
+short cell,anatomy,"A body cell of a Table or a DataTable with a text of 32 characters or less. It has `data-short` and stays on 1 line",
+short ID,anatomy,"An ID or a file name of 24 characters or less in a Markdown text. It has `data-unbroken` and stays on 1 line",

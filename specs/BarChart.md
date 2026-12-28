@@ -1,12 +1,12 @@
 ---
-description: "The spec of the BarChart: one square bar for each step, one marked bar in the seal with its number, and a target as an option."
+description: "The spec of the BarChart: one square bar for each step, one marked bar in the seal, a number on each bar, and a target as an option."
 tags: [spec, component]
 timestamp: 2026-12-22T18:00:00Z
 ---
 
 # BarChart
 
-Bottom line: a BarChart shows one value for each step and marks the one value that matters. The marked bar has the seal and the only visible number. A target is an option.
+Bottom line: a BarChart shows one value for each step and marks the one value that matters. Each bar shows its number. The marked bar has the seal, and its number is stronger. A target is an option.
 
 ## Purpose
 
@@ -27,14 +27,17 @@ Bottom line: a BarChart shows one value for each step and marks the one value th
 - The largest of the values, the target and `measured` takes 78% of the height of the plot. So the number has free space above its bar.
 - Each other height is in proportion, rounded to a whole percent of the plot. The hidden table gives the exact value.
 - Each bar has a least height of 3 px (`space.1`, CF-2). So a value of 0 still shows a thin bar.
-- Only the marked bar has a visible number, 5 px above it (K-9). The number is the value in the format `general` of the behaviour `charts`, then the unit, then `texts.marked`, with a space between them. The unit and `texts.marked` are options.
-- The target line never crosses the number. If the target is 1% to 15% of the plot height above the marked bar, the number sits 5 px above the target line.
+- Each bar has a visible number, 5 px above it (K-9, Q-14). The number is the value in the format `general` of the behaviour `charts`.
+- The number of the marked bar also has the unit, then `texts.marked`, with a space between them. The unit and `texts.marked` are options. The other numbers have no unit, so they fit on a narrow bar.
+- A number stays in the column of its bar, so it never covers the number next to it. The text after the number of the marked bar wraps on more lines above the bar.
+- A chart with more than 12 bars shows only the number of the marked bar (Q-17).
+- The target line never crosses a number. If the target is 1% to 15% of the plot height above a bar, its number sits 5 px above the target line.
 - The marked bar is the one value of K-9, so it is the one seal bar: `color.seal` (K-9, C-3, P-2). Each other bar is grey ink: `color.chart-context` (K-9).
-- Only the marked bar has a number. So colour is not the only sign of the marked bar (WCAG 1.4.1).
+- The number of the marked bar has weight 500 and `color.text`. Each other number has weight 400 and `color.muted`. So colour is not the only sign of the marked bar (WCAG 1.4.1).
 - The colour of a bar does not change when the value passes the target. The reader compares the end of the bar with the target line.
 - The chart has an axis line and no guides.
 - The label of a step is HTML text, not SVG text. It wraps under its bar. The chart grows by one line height of its type role (T-2) for each line of a label.
-- With a target, the BarChart renders the Legend component of [Legend](Legend.md) with 3 items: `{ key: "context", label: texts.budget }`, `{ key: "measured", label: texts.measuredKey }` and `{ key: "target", label: texts.target }`. The labels come from the text props of the BarChart. Do not add a second Legend.
+- With a target, the BarChart renders the Legend component of [Legend](Legend.md) with 3 items: `{ key: "context", label: texts.budget }`, `{ key: "measured", label: texts.measuredKey }` and `{ key: "target", label: texts.target }`. The label of the target ends with the target and its unit, such as "Target 2 s" (Q-15). The labels come from the text props of the BarChart. Do not add a second Legend.
 - The key `context` is the grey key of the bars that are not the marked bar. The key `measured` is the marked bar. The BarChart uses no key `s1`.
 - The BarChart writes no `style` attribute and no inline event handler.
 - Keyboard: the BarChart is not a control. The Tab key passes over it.
@@ -49,10 +52,10 @@ Bottom line: a BarChart shows one value for each step and marks the one value th
 | root | `div` | `root` | The one wrapper element. It holds the plot, the labels, the VisuallyHidden table and, with a target, the Legend |
 | plot | `div` with `aria-hidden="true"` | `plot` | The drawing: one step for each bar, then the target. Its width to height ratio is 1.618 to 1 (K-9) |
 | axis | The lower border of the plot | None | The base line at 0 of the plot |
-| step | `div` | `step` | One column of the plot. It holds the bar. The step of the marked bar also holds the number |
+| step | `div` | `step` | One column of the plot. It holds the bar. It also holds the number |
 | bar | `svg` with one `rect` | `bar` | The square bar of one value, in the grey of K-9. The `height` of the `svg` is a percent of the plot |
 | marked bar | The bar with `data-marked` | `bar` | The one bar in the seal (K-9, C-3): the step with the index `marked`, or the measured bar |
-| number | `span` | `number` | The value, the unit and `texts.marked` as HTML text, directly above the marked bar. A number wider than its bar goes over the space of the bars next to it, up to 3 columns. On the first and the last bar, it goes to the inside of the plot |
+| number | `span` | `number` | The value as HTML text, directly above its bar and in the column of the bar. On the marked bar, it also has the unit and `texts.marked` (Q-14) |
 | target | `line` in an `svg` | `target` | The goal value, drawn dashed across the full width of the plot |
 | labels | `div` with `aria-hidden="true"` | `labels` | The row of the labels under the axis, in the same columns as the steps: see Q-10 |
 | label | `span` | `label` | The name of the step, from `steps[].label`, under its bar. The label of the measured bar is `texts.measured`. It wraps |
@@ -72,7 +75,7 @@ Bottom line: a BarChart shows one value for each step and marks the one value th
 | `steps` | Array of `{ label, value }`, required | None | One bar for each step |
 | `steps[].label` | `string`, required | None | The name of the step |
 | `steps[].value` | `number`, required | None | The budget of the step. It sets the height of the bar |
-| `marked` | `number`, optional | The last step, when there is no `measured` | The index of the marked step in `steps`. The first step has the index 0. That bar has the seal and the number |
+| `marked` | `number`, optional | The last step, when there is no `measured` | The index of the marked step in `steps`. The first step has the index 0. That bar has the seal and the strong number |
 | `measured` | `number`, optional | No value | The measured value of a budget chart, for example 1.6 against a target of 2. It adds the measured bar at the end, and that bar is the marked bar |
 | `target` | `number`, optional | No value | The goal value for each step. It sets the place of the target line, and the Legend shows |
 | `unit` | `string`, optional | No value | The unit after each number, for example "s". Without it, a number has no unit, for example when the heading of the chart names it |
@@ -110,7 +113,7 @@ The component style reads only `--ui-*` variables. Each variable is `--ui-` plus
 | `color.chart-context` | `--ui-color-chart-context` | Grey ink: 45% of the text colour, in each mode | K-9 (owner answer, 2026-12-21) | Each bar that is not the marked bar. Q-2 is closed |
 | `color.seal` | `--ui-color-seal` | Light `#BD4D00`, dark `#D96629` | C-3, K-9, P-2 | The marked bar, the one value. Never for text (C-3) |
 | `color.subtle` | `--ui-color-subtle` | Light `#868583`, dark `#6D6D6D` | L-4, K-9 | The axis line |
-| `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The target line. The number |
+| `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The target line. The number of the marked bar |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2 | The label |
 | `border.width` | `--ui-border-width` | 1 px | L-4, K-9 | The axis line and the target line |
 | None | None | Square, no radius | L-5, K-9 | The corners of each bar |
@@ -133,7 +136,7 @@ The component style reads only `--ui-*` variables. Each variable is `--ui-` plus
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The plot and the labels have `aria-hidden="true"`. A VisuallyHidden table gives the data: its caption is `title`, and it has one row for each bar (label, value with unit, and with a target the target with unit). Each cell comes from a prop. Colour is never the only sign: only the marked bar has a number, the bar is a filled shape, and the target is dashed (WCAG 1.4.1). The label is HTML text and wraps (WCAG 1.4.10). The mark of each Legend key is `aria-hidden="true"`, and a screen reader reads the label of the key ([Legend](Legend.md)). Not in the tab order |
+| DS-1 | The plot and the labels have `aria-hidden="true"`. A VisuallyHidden table gives the data: its caption is `title`, and it has one row for each bar (label, value with unit, and with a target the target with unit). Each cell comes from a prop. Colour is never the only sign: only the number of the marked bar has weight 500, the bar is a filled shape, and the target is dashed (WCAG 1.4.1). The label is HTML text and wraps (WCAG 1.4.10). The mark of each Legend key is `aria-hidden="true"`, and a screen reader reads the label of the key ([Legend](Legend.md)). Not in the tab order |
 | DS-2 | Each bar and the target are marks: 3:1 against `color.page` and `color.surface` in each mode. Grey ink at 45% (`color.chart-context` on `color.page` and on `color.surface`, K-9) passes: 3.05:1 on the light page, 3.01:1 on the light surface, 4.24:1 on the dark page and 4.12:1 on the dark surface (owner answer, 2026-12-21, WCAG 1.4.11). `color.seal` on `color.page` and on `color.surface` passes (C-5: 4.52, 4.17, 5.02 and 4.62 to 1). The target in `color.text` on `color.page` passes (17.66 and 16.44 to 1). The axis in `color.subtle` on `color.page` and on `color.surface` passes (L-4: 3.35, 3.46, 3.09 and 3.19 to 1). The label and the number need 4.5:1: `color.muted` and `color.text` on `color.page` and on `color.surface` pass (C-5). A test computes each mark pair in the light mode and in the dark mode. The marks are the bar, the marked bar, the target and the axis, on `color.page` and on `color.surface`. The case `surface` shows the chart on `color.surface`. In print (C-8), the grey has 3.11:1 on the paper (K-9), the seal 4.97:1 and the ink target 19.44:1 (C-5) |
 | DS-3 | The style uses only the variables of the section "Tokens". The 45% grey ink uses `--ui-color-chart-context` (K-9). The ratio of 1.618 has no token: K-9 gives it. The scale is a constant of core (CT-5b) |
 | DS-4 | The spec uses the terms BarChart, BulletChart, Legend, Figure, VisuallyHidden, caption, key, target, label and `charts`. The props `marked` and `measured` are terms of the vocabulary. The props `budget` and `measuredKey` use plain words and the terms measured and key. The keys `context` and `measured` are in the definition of key. The terms step, bar, axis, context, root, plot, number, labels and data are in the vocabulary (Owner answer, 2026-12-22, wave 2). A changed definition of label is a proposal: see [Proposed terms](#proposed-terms) |
@@ -157,6 +160,9 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Case | Props | Shows |
 |---|---|---|
 | `one` | As `default`, with one step `{ label: "Fetch", value: 0 }` | A value of 0: a thin bar of the least height |
+| `manyBars` | 13 steps with the values 1 to 13 | Only the marked bar has a number. With 12 steps, each bar has one (Q-17) |
+| `numbers` | As `marked`, in a frame of 320 px | 7 numbers. No number covers another one. Only the number of `Fri` has weight 500 (Q-14) |
+| `targetValue` | As `default`, `unit: "s"` | The Legend shows "Target 2 s". The header of the target column in the hidden table stays "Target" (Q-15) |
 | `markedWithTarget` | As `marked`, with `target: 66`, `unit: "runs"`, `texts.target: "Limit"` and `texts.measuredKey: "Friday, the peak"` | A chart of values with a target and its Legend. The number sits above the target line |
 | `surface` | The props of `default`. The story puts the chart on a ground in `color.surface` | The marks and the text on the surface ground, for the contrast test of DS-2 |
 
@@ -190,9 +196,17 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-11 | To confirm. BC-N1. Where does the number go, and what if the target line crosses it | Owner answer, 2026-12-22, wave 2: option A, a row of numbers above the plot. K-9 replaces it, as the design guide shows: only the marked bar has a number, directly above it. The number stays HTML text, so it keeps its size on a narrow screen. If the target line is just above the marked bar, the number sits above the line, so the line never crosses it |
 | Q-12 | To confirm. BC-edge. The first and the last bar sat 10.5 px from the edge of the plot | Option A of 2026-12-22 followed the old bar gap. K-9 replaces it, as the design guide shows: the bars share the width, so the first and the last bar touch the edges of the plot |
 | Q-13 | To confirm. Can any one bar be the marked bar, and is the target an option? | Built as the design guide, to confirm (K-9): yes. The prop `marked` gives the index of the step, as in the [BulletChart](BulletChart.md). `target` is an option, and the Legend shows only with it. With no `marked`, the measured bar stays the marked bar |
+| Q-14 | Closed. K-9 gave a number to the marked bar only. The reader wants the number of each bar, and a site wrote it in each label | Owner answer, 2026-12-28: each bar shows its number. It is the default and needs no prop. K-9 has the rule. This replaces the part of Q-11 that gives a number to the marked bar only |
+| Q-15 | Closed. The target line had no number. The reader took the number of the marked bar for the target | Owner answer, 2026-12-28: "Accept all". The key `target` of the Legend ends with the target and its unit, such as "Target 2 s". Core writes it with `withUnit` |
+| Q-16 | Closed. Is the [BulletChart](BulletChart.md) the better part for a budget chart? | No. A BulletChart needs a target for each row. In a budget chart, the steps have a budget each, and 1 target is for the total. Use a BulletChart when each step has its own measured value and its own target. This follows from the 2 specs and needs no answer of the owner |
+| Q-17 | Closed. With many bars, the numbers do not fit in their columns | Owner answer, 2026-12-28: "Accept all". Over 12 bars, only the marked bar has its number. The hidden table has each value |
 
 ## Proposed terms
 
 | Term | Group | Definition |
 |---|---|---|
 | label (changed definition) | anatomy | The visible text of a control, of a Badge, of a key of a Legend or of a chart step. The Badge spec proposes the first part |
+
+## A measured value in words
+
+`texts.measured` says that the bar is measured, such as "Render, measured". So the reader does not take the measured bar for a budget. The fixtures `default` and `overTarget` show it.
