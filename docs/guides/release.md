@@ -103,6 +103,8 @@ A tag of 1 package, such as `@odere-pro/ui-components-kit-css@0.4.0`, starts not
 | `verify` | Read only. The checkout keeps no token | For a tag, the check of the tag, the check of the environment `npm`, and the check of the names on npm. Then the install, the check of the `repository` field, `make check-all`, `changeset version`, the build, `make pkg pack`, then the report of the versions, the changelog and the package contents to the job summary |
 | `publish` | Write to the repo, and an OpenID Connect (OIDC) token for npm. It waits for the approval of the environment `npm` | Install with no dependency scripts, the check of the tag, the build, the check of the `repository` field, the check of the names on npm, a name for git, the publish with provenance, the missing tags, the check that each package has its tag, the push of the tags, one GitHub release for each tag, and one GitHub release for all packages |
 
+`make check-all` runs with `TURBO_CONCURRENCY` set to 1 in `verify` and in the nightly run. So the machine of GitHub tests 1 library at a time. With the 3 libraries at the same time, a long story passes its limit of 15 s.
+
 `node scripts/release-tag.mjs <tag>` is the check of the tag. It stops the run in each of these cases:
 
 - The version of a public package is not the version of the tag.

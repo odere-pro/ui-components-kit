@@ -29,6 +29,7 @@ jobs:
       - run: make check-all
         env:
           FIXTURE_BROWSERS: chromium,webkit
+          TURBO_CONCURRENCY: '1'
       - run: make pkg pack
 
   faults:
