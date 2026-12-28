@@ -12,6 +12,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use something else when
 
+- The command is short and in a sentence: use an InlineCommand.
 - The code is in a Markdown file: use a Markdown. It puts a CopyButton on each code block.
 - The text to copy is not on the page: use a Button with your own script.
 

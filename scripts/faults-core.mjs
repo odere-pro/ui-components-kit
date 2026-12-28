@@ -193,4 +193,12 @@ export const coreFaults = [
     find: '      agentIsDone(root);\n',
     replace: '',
   },
+  {
+    id: 'copied-label',
+    layer: 'core',
+    fault: 'An InlineCommand copies the word of its label with the command',
+    file: behaviour('copy'),
+    find: 'command.textContent.trim()',
+    replace: 'button.textContent.trim()',
+  },
 ];

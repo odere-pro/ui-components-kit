@@ -32,6 +32,7 @@ const users = {
   'clip-path: inset(50%)': {
     'visually-hidden': '.ui-visually-hidden',
     kbd: '.ui-visually-hidden',
+    'inline-command': '.ui-visually-hidden',
     'copy-button':
       ".ui-copy-button[data-label-hidden] > button:not([data-state='error']) > [data-ui-copy-label]",
     'bar-list': '.ui-visually-hidden',

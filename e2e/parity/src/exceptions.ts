@@ -62,6 +62,13 @@ const file = (story: string, name: string): Exception => ({
   reason: fileName,
 });
 
+const language = (story: string): Exception => ({
+  story,
+  astro: 'language-astro',
+  svelte: 'language-svelte',
+  reason: ownCode,
+});
+
 export const exceptions: readonly Exception[] = [
   {
     story: 'components/CopyButton/example/CopyButtonExample.stories.ts',
@@ -94,6 +101,8 @@ export const exceptions: readonly Exception[] = [
     reason: 'The command names the package of the library.',
   },
   code(PRINCIPLES, codeOf(astroStart.startCode), codeOf(svelteStart.startCode)),
+  language(PRINCIPLES),
+  language(LAYOUT),
   code(LAYOUT, codeOf(astroLayout.appCode), codeOf(svelteLayout.appCode)),
   code(LAYOUT, codeOf(astroLayout.documentCode), codeOf(svelteLayout.documentCode)),
   code(LAYOUT, codeOf(astroLayout.partCode), codeOf(svelteLayout.partCode)),

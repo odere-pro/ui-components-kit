@@ -15,7 +15,8 @@ timestamp: 2026-12-28T19:42:03Z
 ## Use something else when
 
 - The user presses it to start the action: use a Button. A Kbd is a text, and it listens to no key.
-- The text is a command that the user copies: use a CopyButton. It shows the command as a code block.
+- The text is a command in a sentence that the user copies: use an InlineCommand.
+- The text is a command that the user copies from a code block: use a CopyButton.
 - The word is a result, such as "Pass": use a Badge.
 - The keys are those of a search window: use the prop `hints` of the SearchDialog. It draws them.
 

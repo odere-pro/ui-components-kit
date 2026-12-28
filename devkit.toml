@@ -153,6 +153,7 @@ ste_keep = [
   "hunk",
   "iconalone",
   "ink fill",
+  "inlinecommand",
   "inlinediff",
   "invalid",
   "invalidlabel",

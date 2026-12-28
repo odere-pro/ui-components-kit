@@ -5,6 +5,7 @@ import Disclosure from '../components/Disclosure/Disclosure.tsx';
 import EmptyState from '../components/EmptyState/EmptyState.tsx';
 import ErrorNote from '../components/ErrorNote/ErrorNote.tsx';
 import FilterBar, { type FilterBarProps } from '../components/FilterBar/FilterBar.tsx';
+import InlineCommand from '../components/InlineCommand/InlineCommand.tsx';
 import Kbd from '../components/Kbd/Kbd.tsx';
 import ModeSwitch from '../components/ModeSwitch/ModeSwitch.tsx';
 import ProgressBar, { type ProgressBarProps } from '../components/ProgressBar/ProgressBar.tsx';
@@ -99,6 +100,7 @@ export const textParts = {
   EmptyState: [EmptyState, core.emptyState.fixtures.default],
   ErrorNote: [ErrorNote, core.errorNote.fixtures.default],
   FilterBar: [FilterBarWithRows, { ...core.filterBar.fixtures.default, rows: orders }],
+  InlineCommand: [InlineCommand, core.inlineCommand.fixtures.default],
   Kbd: [Kbd, core.kbd.fixtures.default],
   ModeSwitch: [ModeSwitch, core.modeSwitch.fixtures.default],
   Pager: [Pager, core.pager.fixtures.default],

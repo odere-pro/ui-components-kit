@@ -92,7 +92,7 @@ The component style reads only `--ui-*` variables.
 | `border.width` | `--ui-border-width` | 1 px | L-4 | The dotted line |
 | `space.1` | `--ui-space-1` | 3 px | K-11 | From the text to the dotted line |
 | `space.2` | `--ui-space-2` | 5 px | L-1 | From the command to the icon |
-| `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The icon |
+| `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The icon. No token yet (SQ-6): the icon carries its own size |
 | `radius.small` | `--ui-radius-small` | 5 px | L-5 | The corners of the focus ring |
 | `color.focus`, `focus.width`, `focus.offset` | `--ui-color-focus`, `--ui-focus-width`, `--ui-focus-offset` | 2 px and 2 px | L-4 | The focus ring |
 | `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms | M-3 | The fade of the line |
@@ -145,4 +145,4 @@ These cases are not fixtures of the core contract:
 
 | Term | Group | Definition |
 |---|---|---|
-| InlineCommand | component | A command in a sentence that the user copies with one press. Do not use: CopyLink, InlineCopy |
+| InlineCommand | component | A command in a sentence that the user copies with one press |

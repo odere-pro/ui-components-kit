@@ -52,6 +52,23 @@ describe('a text or status component that stays on the page while its props chan
     expect(faults).toEqual([]);
   });
 
+  it('an InlineCommand copies the new command and keeps the focus after the props change', async () => {
+    await show('InlineCommand');
+    const command = page.locator('button.ui-inline-command');
+    await command.focus();
+    await command.press('Enter');
+    await expect.poll(lastCopied).toBe('make check');
+    await expect.poll(() => command.getAttribute('data-state')).toBe('done');
+    await change({ command: 'make test', label: 'Take', done: 'Taken' });
+    expect(await command.getAttribute('data-state')).toBeNull();
+    expect((await command.textContent())?.trim()).toBe('Take make test');
+    expect(await command.evaluate((node) => node === document.activeElement)).toBe(true);
+    await command.press('Enter');
+    await expect.poll(lastCopied).toBe('make test');
+    await expect.poll(() => page.locator('[data-part="live"]').textContent()).toBe('Taken');
+    expect(faults).toEqual([]);
+  });
+
   it('a CopyButton keeps its result when the same code block stays', async () => {
     await show('CopyButton');
     await press();

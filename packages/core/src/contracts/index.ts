@@ -45,6 +45,7 @@ export * from './components/Composer.ts';
 export * from './components/Breadcrumbs.ts';
 export * from './components/Field.ts';
 export * from './components/Kbd.ts';
+export * from './components/InlineCommand.ts';
 export * from './components/Dialog.ts';
 export * from './components/Legend.ts';
 export * from './components/LineChart.ts';
@@ -98,6 +99,7 @@ import { errorSummary } from './components/ErrorSummary.ts';
 import { composer } from './components/Composer.ts';
 import { breadcrumbs } from './components/Breadcrumbs.ts';
 import { field } from './components/Field.ts';
+import { inlineCommand } from './components/InlineCommand.ts';
 import { kbd } from './components/Kbd.ts';
 import { dialog } from './components/Dialog.ts';
 import { legend } from './components/Legend.ts';
@@ -151,6 +153,7 @@ export const components = [
   breadcrumbs,
   field,
   kbd,
+  inlineCommand,
   textArea,
   fileField,
   dialog,
