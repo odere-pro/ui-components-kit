@@ -39,7 +39,7 @@ describe('Markdown Q-18: a short ID and a short file name stay on 1 line', () =>
   });
 
   it.each([
-    'docs/write-a-spec.md',
+    'notes/write-a-spec.md',
     'R-M10/R-M11',
     'R-M10b and preR-M10',
     'well-known and up-to-date',
