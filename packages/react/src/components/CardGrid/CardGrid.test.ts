@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { cardGrid } from '@odere-pro/ui-components-kit-core';
 import { renderHtml } from '../../test/render-html.ts';
 import { expectStories } from '../../test/render.ts';
-import CardGrid from '../../test/StoryCards.tsx';
+import CardGrid from './stories/StoryCards.tsx';
 import * as stories from './CardGrid.stories.ts';
 
 const { fixtures } = cardGrid;

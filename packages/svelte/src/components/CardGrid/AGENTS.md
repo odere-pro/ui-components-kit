@@ -25,6 +25,7 @@ All files of the CardGrid are in this folder: the code, the example, the stories
 | `CardGrid.test.ts` | The tests of the HTML that it renders |
 | `example/CardGrid.svelte` | The example: the code to copy for a first use |
 | `example/CardGridExample.stories.ts` | Shows the example in Storybook |
+| `stories/StoryCards.svelte` | Used by the stories only |
 
 The component needs:
 

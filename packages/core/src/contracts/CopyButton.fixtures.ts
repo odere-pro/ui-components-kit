@@ -22,4 +22,11 @@ export const copyButtonFixtures = {
     error: 'Select the text of the command and copy it with the keyboard',
     errorLabel: stateLabels.error,
   },
+  labelHidden: {
+    label: 'Copy',
+    done: 'Copied',
+    error: 'Select the text',
+    errorLabel: stateLabels.error,
+    labelHidden: true,
+  },
 } satisfies Fixtures<CopyButtonProps>;

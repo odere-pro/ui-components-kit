@@ -9,7 +9,7 @@ const contractOf = new Map(contracts.map((contract) => [contract.name, contract]
 const parts = [...componentFiles];
 
 const reactNames: Readonly<Record<string, string>> = { tabindex: 'tabIndex' };
-const nativeProps = ['id', 'href', 'hidden', 'disabled', 'start'];
+const nativeProps = ['id', 'href', 'hidden', 'disabled', 'start', 'open'];
 
 const rootOf = async (component: ReactPart, props: object): Promise<Map<string, string>> => {
   const html = await renderHtml(component, { props: { ...props } });

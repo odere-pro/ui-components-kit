@@ -34,5 +34,5 @@ timestamp: 2026-12-28T23:10:00Z
 ## Mistakes
 
 - A listener for `toggle` on a parent. The event does not bubble, so listen on the Disclosure.
-- A page that writes `open` again after each change. After the first render, the browser owns the state. In Svelte, use `bind:open`.
+- A page that writes `open` again after each change. After the first render, the browser owns the state.
 - A text that must print in a closed block. It stays closed on paper.

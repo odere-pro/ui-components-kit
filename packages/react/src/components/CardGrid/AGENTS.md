@@ -25,6 +25,7 @@ All files of the CardGrid are in this folder: the code, the example, the stories
 | `CardGrid.tsx` | The component. An app gets this file |
 | `example/CardGrid.tsx` | The example: the code to copy for a first use |
 | `example/CardGridExample.stories.ts` | Shows the example in Storybook |
+| `stories/StoryCards.tsx` | Used by the stories only |
 
 The component needs:
 

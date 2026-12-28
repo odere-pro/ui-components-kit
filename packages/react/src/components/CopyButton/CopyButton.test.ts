@@ -57,7 +57,7 @@ describe('W21-11 CopyButton renders a hidden quiet button, the code block and a 
   });
 
   it('marks a hidden label on the root and keeps the text of the label', async () => {
-    const html = await render({ ...copyButton.fixtures.default, labelHidden: true });
+    const html = await render(copyButton.fixtures.labelHidden);
     expect(html).toContain('<div class="ui-copy-button" data-ui-copy data-label-hidden>');
     expect(html).toContain('<span data-ui-copy-label>Copy</span></button>');
   });
