@@ -182,6 +182,7 @@ ste_keep = [
   "number",
   "number-place",
   "open",
+  "open button",
   "openlabel",
   "option",
   "optiongroup",

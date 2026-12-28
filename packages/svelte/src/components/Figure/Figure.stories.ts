@@ -1,8 +1,10 @@
 import { figure } from '@odere-pro/ui-components-kit-core';
-import { expect } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import Figure from './Figure.svelte';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
+import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
+import { startComponentScripts } from '../../test/component-scripts.ts';
 import StoryIcon from '../../test/StoryIcon.svelte';
 
 type Play = { canvasElement: HTMLElement };
@@ -96,6 +98,92 @@ export const Drawing = {
     await expect(svg).toHaveAccessibleName('The 3 steps of one order');
     await expect(getComputedStyle(svg).borderTopWidth).toBe('0px');
     await expect(play.canvasElement.querySelector('img')).toBeNull();
+  },
+};
+
+const slots = { default: { component: StoryIcon, props: { svg: drawing } } };
+const box = (element: Element) => element.getBoundingClientRect();
+
+const drawnIn = async (canvas: HTMLElement, place: string) => {
+  await waitFor(() =>
+    expect(canvas.querySelectorAll(`[data-part='${place}'] svg[role='img']`)).toHaveLength(1),
+  );
+  await expect(canvas.querySelectorAll('#figure-drawing-title')).toHaveLength(1);
+};
+
+export const OpenLarge = {
+  args: {
+    caption: 'Figure 3: the 3 steps.',
+    openLabel: 'Open large',
+    closeLabel: 'Close',
+    slots,
+  },
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.minBlockSize = '868px';
+    startComponentScripts();
+    const button = within(canvasElement).getByRole('button', { name: 'Open large' });
+    const layer = firstOf<HTMLDialogElement>(canvasElement, 'dialog');
+    const caption = firstOf<HTMLElement>(canvasElement, 'figcaption');
+    await expect(box(button).top - box(caption).bottom).toBe(8);
+    await expect(box(button).width).toBeLessThan(box(caption).width);
+    await drawnIn(canvasElement, 'place');
+    const height = box(root(canvasElement)).height;
+    await userEvent.click(button);
+    await expect(layer.matches(':modal')).toBe(true);
+    await settled(layer);
+    await drawnIn(canvasElement, 'view');
+    await expect(box(root(canvasElement)).height).toBe(height);
+    await expect(layer).toHaveAccessibleName('Figure 3: the 3 steps.');
+    const pageWidth = box(document.documentElement).width;
+    const { left, top, width, height: tall } = box(layer);
+    await expect([left, top]).toEqual([13, 13]);
+    await expect([width, tall]).toEqual([pageWidth - 26, window.innerHeight - 26]);
+    const svg = firstOf(canvasElement, "svg[role='img']");
+    await expect(box(svg).width).toBe(width - 26);
+    await expect(layer.scrollHeight).toBeLessThanOrEqual(layer.clientHeight);
+    const close = within(layer).getByRole('button', { name: 'Close' });
+    await expect(close).toHaveFocus();
+    await userEvent.click(close);
+    await expect(layer.open).toBe(false);
+    await drawnIn(canvasElement, 'place');
+    await expect(button).toHaveFocus();
+    await userEvent.click(button);
+    layer.dispatchEvent(new Event('cancel', { cancelable: true }));
+    await expect(layer.open).toBe(false);
+    await drawnIn(canvasElement, 'place');
+    await expect(button).toHaveFocus();
+    await userEvent.click(button);
+    await settled(layer);
+    await drawnIn(canvasElement, 'view');
+  },
+};
+
+export const Wide = {
+  args: fixtures.wide,
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '390px';
+    const scroller = within(canvasElement).getByRole('group', {
+      name: String(fixtures.wide?.caption),
+    });
+    await expect(box(firstOf(scroller, 'img')).width).toBe(864);
+    await expect(getComputedStyle(firstOf(scroller, 'img')).borderTopLeftRadius).toBe('13px');
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(390);
+  },
+};
+
+export const WideDrawing = {
+  args: { caption: 'Figure 3: the 3 steps.', wide: true, slots },
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '390px';
+    const scroller = within(canvasElement).getByRole('group', { name: 'Figure 3: the 3 steps.' });
+    await expect(scroller.tabIndex).toBe(0);
+    await expect(box(firstOf(scroller, 'svg')).width).toBe(864);
+    await expect(box(scroller).width).toBeLessThanOrEqual(390);
+    await expect(scroller.scrollWidth).toBe(864);
+    scroller.scrollLeft = 100;
+    await expect(scroller.scrollLeft).toBe(100);
+    scroller.scrollLeft = 0;
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(390);
   },
 };
 

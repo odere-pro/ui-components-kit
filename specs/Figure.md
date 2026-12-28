@@ -29,7 +29,7 @@ Bottom line: a Figure shows one picture or one drawing in a native `figure` elem
 - With `wide`, the drawing keeps a width of 864 px or more, so its text stays large enough to read. In a narrower container, it scrolls to the side in its own box. The box has `role="group"`, `tabindex="0"` and the name of the caption, so a keyboard user can scroll it (WCAG 2.1.1). The page does not scroll to the side (Q-10).
 - A drawing with links to parts of the page is hard to use for a person who cannot see it or press a small box. So the page puts a list or a Table under it, with 1 Link for each box.
 - The Figure holds no logic. It writes no style attribute and no inline handler.
-- Keyboard: the Figure is not a control. It takes no focus, and Tab moves past it. A control inside the slot keeps its own keyboard use.
+- Keyboard: the Figure is not a control. With no `openLabel` and no `wide`, it takes no focus, and Tab moves past it. A control inside the slot keeps its own keyboard use.
 - Screen reader: it reads the role "figure", the alt text of the picture, then the caption. The `figcaption` gives the accessible name of the figure through `aria-labelledby`. With no caption, the figure has no name.
 
 ## Anatomy
@@ -84,7 +84,10 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2: muted, K-10 | The colour of the caption |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | The font of the caption |
 | `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2: Small | The caption (Q-1) |
-| `space.4` | `--ui-space-4` | 13 px | K-10, L-1 | The gap from the picture to the caption (Q-2) |
+| `space.4` | `--ui-space-4` | 13 px | K-10, L-1, K-8 | The gap from the picture to the caption (Q-2). The space around the window, its padding, and the gap from its Button to the drawing (Q-9) |
+| `space.3` | `--ui-space-3` | 8 px | L-1 | The gap from the caption to the open button (Q-9) |
+| `space.9` | `--ui-space-9` | 144 px | L-1 | 6 times this step is 864 px, the least width of a wide drawing (Q-10) |
+| `focus.width`, `focus.offset`, `color.focus` | `--ui-focus-width`, `--ui-focus-offset`, `--ui-color-focus` | 2 px, 2 px and the focus colour | L-4 | The focus ring of the scroll box (Q-10) |
 
 - The caption uses greyscale smoothing (T-2).
 - A long word in the caption wraps, so the page reflows at 320 CSS px with no horizontal scroll (WCAG 1.4.10).
@@ -100,8 +103,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | DS-2 | The caption: `color.muted` on `color.page` 6.09:1 light and 5.54:1 dark, on `color.surface` 5.62:1 light and 5.10:1 dark (C-5). The need is 4.5:1, because the caption is not large text in the Small role of Q-1. The border uses the line colour: 1.35:1 light and 1.42:1 dark. It is decoration only, so it has no contrast need (L-4, C-5) |
 | DS-3 | The style reads only the variables of the section "Tokens". It holds no raw colour, size or font value |
 | DS-4 | The spec uses the terms Figure, slot, caption, BarChart, BulletChart, `variant`, `tone` and fixture. It writes "border" for the frame of K-10, because Frame is a layout term |
-| DS-5 | Not a control. The Figure has no focus ring. A control inside the slot shows its own focus ring |
-| DS-6 | Not a control. The Figure has no target size |
+| DS-5 | Not a control. The Figure has no focus ring. A control inside the slot shows its own focus ring. The scroll box of a wide drawing takes the focus, so it has the ring of L-4 |
+| DS-6 | Not a control. The Figure has no target size. The open button and the close Button have the size of a [Button](Button.md) |
 | DS-7 | The Figure has no transition and no animation (M-3, M-5). A drawing in the slot meets M-5 itself |
 
 ## Fixtures
@@ -111,6 +114,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `default` | `src`: a grey SVG of 160 by 80 px as a data address, `alt: "The steps of one order"`, `caption: "Figure 1: the steps."` | A picture with its border and a caption |
 | `noCaption` | `src`: the same grey SVG, `alt: "A drawing with no caption"` | No `figcaption` |
 | `long` | `src`: the same grey SVG, `alt: "A drawing of the steps of one order from the cart to the door"`, `caption: "Figure 2: the steps of one order. The order goes through each step in turn, and each step writes its result before the next step starts."` | A long caption that wraps on more than one line |
+| `wide` | `src`: the same grey SVG, `alt: "The steps of one order, from the cart to the door"`, `caption: "Figure 5: the steps in detail."`, `wide: true` | A picture of 864 px or more in its scroll box (Q-10) |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
@@ -149,4 +153,4 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 
 | Term | Group | Definition |
 |---|---|---|
-| open button | anatomy | The Button of a Figure that opens its drawing in a window of the full screen. Do not use: zoom button, lightbox |
+| open button | anatomy | The Button of a Figure that opens its drawing in a window of the full screen |

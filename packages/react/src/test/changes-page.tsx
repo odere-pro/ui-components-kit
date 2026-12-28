@@ -8,6 +8,7 @@ import Checkbox from '../components/Checkbox/Checkbox.tsx';
 import Composer from '../components/Composer/Composer.tsx';
 import Dialog from '../components/Dialog/Dialog.tsx';
 import Field from '../components/Field/Field.tsx';
+import Figure, { type FigureProps } from '../components/Figure/Figure.tsx';
 import Frame from '../components/Frame/Frame.tsx';
 import InlineDiff from '../components/InlineDiff/InlineDiff.tsx';
 import Menu from '../components/Menu/Menu.tsx';
@@ -48,6 +49,16 @@ function TooltipProbe({ turn = 1, describedBy, ...props }: TooltipProbeProps) {
   );
 }
 
+function FigureProbe({ turn = 1, ...props }: FigureProps & { turn?: number }) {
+  return (
+    <Figure {...props}>
+      <svg role="img" aria-labelledby="steps-title" viewBox="0 0 160 99">
+        <title id="steps-title">{`Step ${String(turn)}`}</title>
+      </svg>
+    </Figure>
+  );
+}
+
 function PopoverProbe({ turn = 1, ...props }: PopoverProps & { turn?: number }) {
   return (
     <Popover {...props}>
@@ -75,6 +86,10 @@ const parts = {
   Field: [
     Field,
     { label: 'Name', name: 'name', invalidLabel: 'Invalid.', message: 'Write a name.' },
+  ],
+  Figure: [
+    FigureProbe,
+    { caption: 'Figure 3: the 3 steps.', openLabel: 'Open large', closeLabel: 'Close' },
   ],
   Frame: [Frame, { ...core.frame.fixtures.sideControls, left: 'Left', right: 'Right' }],
   InlineDiff: [

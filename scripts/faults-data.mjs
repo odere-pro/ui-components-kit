@@ -52,6 +52,14 @@ export const faults = [
     replace: 'shortcut === undefined ||',
   },
   {
+    id: 'drawing-lost',
+    layer: 'core',
+    fault: 'The drawing of a Figure stays in the window after the window closes',
+    file: behaviour('large-figure'),
+    find: '      draw(false);\n',
+    replace: '',
+  },
+  {
     id: 'dark-line',
     layer: 'tokens',
     fault: 'The line colour of the dark mode changes by a small step',

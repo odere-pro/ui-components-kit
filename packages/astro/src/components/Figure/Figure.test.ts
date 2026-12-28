@@ -58,6 +58,41 @@ describe('W22-2 Figure renders a native figure with a picture or a drawing', () 
       expect(await render(fixture)).not.toMatch(/\sstyle=|\son\w+=/);
   });
 
+  it('Q-9 writes the open button, hidden, and an empty window with the name of the caption', async () => {
+    const caption = 'Figure 3: the 3 steps.';
+    const props = { caption, openLabel: 'Open large', closeLabel: 'Close' };
+    const html = await render(props, drawing);
+    expect(html.split(drawing)).toHaveLength(2);
+    expect(html.indexOf(drawing)).toBeLessThan(html.indexOf('<figcaption'));
+    const button = /<button[^>]*data-part="open"[^>]*>/.exec(html)?.[0] ?? '';
+    expect(button).toMatch(/\shidden/);
+    expect(button).toContain('aria-haspopup="dialog"');
+    const layer = /<dialog[^>]*>/.exec(html)?.[0] ?? '';
+    expect(layer).toContain(`aria-label="${caption}"`);
+    expect(layer).not.toMatch(/\sopen/);
+    expect(html).toContain('<div data-part="view"></div>');
+    expect(html).not.toMatch(/\sstyle=|\son\w+=/);
+  });
+
+  it('Q-10 puts a wide drawing in a group that takes the focus and has the name of the caption', async () => {
+    const html = await render({ caption: 'Figure 3: the 3 steps.', wide: true }, drawing);
+    const box = /<div[^>]*data-part="scroll-box"[^>]*>/.exec(html)?.[0] ?? '';
+    for (const text of ['role="group"', 'tabindex="0"', 'aria-label="Figure 3: the 3 steps."'])
+      expect(box).toContain(text);
+    expect(html).not.toMatch(/<dialog|<button/);
+  });
+
+  it('adds no box, no button and no window with neither prop', async () => {
+    const html = await render({ caption: 'Figure 3.', closeLabel: 'Close', wide: false }, drawing);
+    expect(html).not.toMatch(/<div|<dialog|<button|data-ui-figure/);
+  });
+
+  it('refuses openLabel with no caption', async () => {
+    await expect(render({ openLabel: 'Open large', closeLabel: 'Close' })).rejects.toThrow(
+      /Figure: caption: a Figure with openLabel needs a caption/,
+    );
+  });
+
   it('refuses a picture from src with no alt', async () => {
     await expect(render({ src: 'a.png' })).rejects.toThrow(/picture from src needs alt text/);
   });

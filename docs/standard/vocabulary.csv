@@ -126,7 +126,8 @@ emptyLabel,anatomy,The text in the list of an Autocomplete when no option matche
 optionsOnly,anatomy,The prop of an Autocomplete that says that only the text of an option counts,
 unknownMessage,anatomy,The message of an Autocomplete with optionsOnly for a text that is no option,
 doneLabel,anatomy,"The state of a task of a List that is done, for a screen reader",
-openLabel,anatomy,"The state of a task of a List that is open, for a screen reader",
+openLabel,anatomy,"The state of a task of a List that is open, for a screen reader. In a Figure, the label of the open button",
+open button,anatomy,"The Button of a Figure that opens its drawing in a window of the full screen",zoom button; lightbox
 errorLabel,anatomy,"The word in front of the text of an error, for example ""Error"" (K-5). A prop of a CopyButton and of an ErrorNote",error prefix
 describedBy,anatomy,"The `id` of each element that describes a Button. The Button writes it as `aria-describedby`. A prop of a Button",description id
 hidden,state,"The native attribute that keeps a Button off the page and out of the accessibility tree until the page or a behaviour removes it. A prop of a Button",invisible

@@ -28,6 +28,8 @@ All files of the Figure are in this folder: the code, the example, the stories a
 
 The component needs:
 
-- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
+- Other components: [Button](../Button)
+- Shared files: [page-binds.ts](../../page-binds.ts)
+- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

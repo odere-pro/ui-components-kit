@@ -20,6 +20,7 @@ import AuraProbe from './AuraProbe.svelte';
 import ChangesProbe from './ChangesProbe.svelte';
 import TaskListProbe from './TaskListProbe.svelte';
 import CopyProbe from './CopyProbe.svelte';
+import FigureProbe from './FigureProbe.svelte';
 import TooltipProbe from './TooltipProbe.svelte';
 
 type Values = Record<string, unknown>;
@@ -43,6 +44,10 @@ const parts = {
   Field: [
     Field,
     { label: 'Name', name: 'name', invalidLabel: 'Invalid.', message: 'Write a name.' },
+  ],
+  Figure: [
+    FigureProbe,
+    { caption: 'Figure 3: the 3 steps.', openLabel: 'Open large', closeLabel: 'Close' },
   ],
   InlineDiff: [
     InlineDiff,

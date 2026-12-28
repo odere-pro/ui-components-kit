@@ -29,7 +29,10 @@ const SAMPLES: Props = {
 };
 
 const NEEDED: Readonly<Record<string, Props>> = { FilterBar: { table: 'orders' } };
+const large = { caption: 'The steps', closeLabel: 'Close' };
 const NEEDS: Needs = {
+  'Figure.openLabel': { alone: large, bare: large },
+  'Figure.wide': { alone: { caption: 'The steps' }, bare: { caption: 'The steps' } },
   'Button.sending': {
     alone: { sendingLabel: 'Saving' },
     bare: { sendingLabel: 'Saving' },
