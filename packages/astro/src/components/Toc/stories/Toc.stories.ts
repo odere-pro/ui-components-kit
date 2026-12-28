@@ -1,6 +1,6 @@
 import { scrollspy, toc } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
-import Toc from './Toc.svelte';
+import Toc from '../Toc.astro';
 import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import {
   addParts,
@@ -115,6 +115,21 @@ export const Touch = {
     await expect(rule.getPropertyValue('min-block-size')).toBe('var(--ui-height-large)');
     const root = getComputedStyle(document.documentElement);
     await expect(root.getPropertyValue('--ui-height-large').trim()).toBe('55px');
+  },
+};
+
+export const Numbered = {
+  args: {
+    ...fixtures.default,
+    items: [
+      { id: 'install', label: 'Install', number: '1.1' },
+      { id: 'first-steps', label: 'First steps', number: '1.2' },
+    ],
+  },
+  play: async ({ canvasElement }: Play) => {
+    const [first, second] = links(canvasElement);
+    await expect(first).toHaveAccessibleName('1.1 Install');
+    await expect(second).toHaveAccessibleName('1.2 First steps');
   },
 };
 

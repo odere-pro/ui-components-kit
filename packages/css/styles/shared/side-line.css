@@ -1,0 +1,17 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  @container ui-frame (width >= 880px) {
+    .ui-frame > aside .ui-toc .ui-link,
+    .ui-frame > aside .ui-part-nav .ui-link {
+      display: inline-block;
+      box-sizing: border-box;
+      max-inline-size: 100%;
+      padding-block: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      vertical-align: bottom;
+    }
+  }
+}

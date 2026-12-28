@@ -20,11 +20,12 @@ All files of the PartNav are in this folder: the code, the example, the stories 
 
 | File | Role |
 |---|---|
-| `PartNav.stories.ts` | The states in Storybook, each with its check |
 | `PartNav.test.ts` | The tests of the HTML that it renders |
 | `PartNav.tsx` | The component. An app gets this file |
 | `example/PartNav.tsx` | The example: the code to copy for a first use |
 | `example/PartNavExample.stories.ts` | Shows the example in Storybook |
+| `stories/PartNav.stories.ts` | The states in Storybook, each with its check |
+| `stories/PartNavFramed.stories.ts` | More cases in Storybook, each with its check |
 
 The component needs:
 

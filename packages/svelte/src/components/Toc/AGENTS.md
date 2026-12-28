@@ -20,16 +20,17 @@ All files of the Toc are in this folder: the code, the example, the stories and 
 
 | File | Role |
 |---|---|
-| `Toc.stories.ts` | The states in Storybook, each with its check |
 | `Toc.svelte` | The component. An app gets this file |
 | `Toc.test.ts` | The tests of the HTML that it renders |
 | `example/Toc.svelte` | The example: the code to copy for a first use |
 | `example/TocExample.stories.ts` | Shows the example in Storybook |
+| `stories/Toc.stories.ts` | The states in Storybook, each with its check |
+| `stories/TocFramed.stories.ts` | More cases in Storybook, each with its check |
 
 The component needs:
 
 - Other components: [Link](../Link)
-- Shared files: [checked.ts](../../checked.ts), [page-scrollspy.ts](../../page-scrollspy.ts), [root-attributes.ts](../../root-attributes.ts), [while-shown.ts](../../while-shown.ts)
+- Shared files: [checked.ts](../../checked.ts), [given-props.ts](../../given-props.ts), [page-scrollspy.ts](../../page-scrollspy.ts), [root-attributes.ts](../../root-attributes.ts), [while-shown.ts](../../while-shown.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

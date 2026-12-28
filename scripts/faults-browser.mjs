@@ -56,6 +56,15 @@ export const browserFaults = [
     replace: ".ui-link[aria-current='location']",
   },
   {
+    id: 'tall-part-row',
+    layer: 'story',
+    on: 'components/PartNav/',
+    fault: 'In a side column, the rows of a PartNav are more than 34 px apart',
+    file: style('part-nav'),
+    find: '      margin-block: calc(-1 * var(--ui-space-1));\n',
+    replace: '',
+  },
+  {
     id: 'sticky-side',
     layer: 'story',
     on: 'components/Frame/',

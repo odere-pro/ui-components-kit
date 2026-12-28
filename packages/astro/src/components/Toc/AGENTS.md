@@ -21,10 +21,11 @@ All files of the Toc are in this folder: the code, the example, the stories and 
 | File | Role |
 |---|---|
 | `Toc.astro` | The component. An app gets this file |
-| `Toc.stories.ts` | The states in Storybook, each with its check |
 | `Toc.test.ts` | The tests of the HTML that it renders |
 | `example/Toc.astro` | The example: the code to copy for a first use |
 | `example/TocExample.stories.ts` | Shows the example in Storybook |
+| `stories/Toc.stories.ts` | The states in Storybook, each with its check |
+| `stories/TocFramed.stories.ts` | More cases in Storybook, each with its check |
 
 The component needs:
 

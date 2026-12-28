@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
 import { toc } from '@odere-pro/ui-components-kit-core';
 import Toc from './Toc.svelte';
-import * as stories from './Toc.stories.ts';
+import * as stories from './stories/Toc.stories.ts';
 
 const render = async (props: object | undefined) => {
   const html = await renderHtml(Toc, { props: { ...props } });
@@ -29,6 +29,15 @@ describe('W23-2 Toc renders a named nav with a list of section Links', () => {
     expect(links[0]).toContain('href="#install"');
     expect(links[1]).toContain('href="#first-steps"');
     expect(html).toMatch(/>First steps<\/a>/);
+  });
+
+  it('Q-5 starts a label with its number, and Q-6 gives the full label in the title', async () => {
+    const [install, steps] = fixtures.default.items;
+    const items = [{ ...install, number: '1.1' }, steps];
+    const { html, links } = await render({ ...fixtures.default, items });
+    expect(html).toMatch(/>1\.1 Install<\/a>/);
+    expect(links[0]).toContain('title="1.1 Install"');
+    expect(links[1]).toContain('title="First steps"');
   });
 
   it('writes no aria-current: only the behaviour scrollspy writes it', async () => {
