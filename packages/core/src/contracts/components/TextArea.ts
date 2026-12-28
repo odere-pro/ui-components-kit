@@ -1,6 +1,6 @@
 import { defineContract, number, optional, string, type PropsOf } from '../schema.ts';
 import { problemsOf } from '../given.ts';
-import { formControlProblems, formControlProps } from '../form-control.ts';
+import { filledProps, formControlProblems, formControlProps } from '../form-control.ts';
 
 const LEAST_ROWS = 2;
 
@@ -9,6 +9,7 @@ export const textArea = defineContract({
   group: 'component',
   props: {
     ...formControlProps,
+    ...filledProps,
     value: optional(string()),
     rows: optional(number()),
     autocomplete: optional(string()),
@@ -40,6 +41,13 @@ export const textArea = defineContract({
       name: 'question',
       value: 'Which stores have open orders?',
       disabled: true,
+    },
+    filled: {
+      label: 'Note to the driver',
+      name: 'note',
+      value: 'Use the door at the back. Call the store first.',
+      filledLabel: 'Filled by agent-2',
+      help: 'The driver reads this before the trip.',
     },
     long: {
       label: 'What the weekly report must answer for each store of the country',

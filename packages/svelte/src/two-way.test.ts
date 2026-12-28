@@ -244,6 +244,20 @@ describe('a form control with bind', () => {
     expect(await ticked()).toEqual([]);
   });
 
+  it.each(['CheckboxGroup', 'MultiSelect'] as const)(
+    '%s lets the user untick a box that the app ticked',
+    async (name) => {
+      await show(name, 'values', []);
+      if (name === 'MultiSelect') await openPanel();
+      await give(['north', 'south', 'west']);
+      await box('North').uncheck();
+      await box('South').uncheck();
+      await eventually(now, ['west']);
+      await eventually(ticked, ['west']);
+      expect(faults).toEqual([]);
+    },
+  );
+
   it('CheckboxGroup gives the first list back after a reset', async () => {
     await show('CheckboxGroup', 'values', ['west']);
     await box('North').check();

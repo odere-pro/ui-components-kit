@@ -1,0 +1,48 @@
+---
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import ErrorSummary from '@odere-pro/ui-components-kit-astro/ErrorSummary.astro';
+import Field from '@odere-pro/ui-components-kit-astro/Field.astro';
+---
+
+<form style="display: grid; gap: var(--ui-space-5)" id="shop-form" novalidate>
+  <ErrorSummary id="shop-errors" label="Error: 0 fields need a change" errors={[]} />
+  <Field label="Name (required)" name="shop" invalidLabel="Invalid." required />
+  <Field
+    label="Email address (required)"
+    name="email"
+    type="email"
+    autocomplete="email"
+    help="The store gets each report here."
+    invalidLabel="Invalid."
+    required
+  />
+  <div>
+    <Button id="save-shop" label="Save the store" seal />
+  </div>
+</form>
+
+<script>
+  import { errorLinks, formMessages } from '@odere-pro/ui-components-kit-core';
+
+  const form = document.querySelector<HTMLFormElement>('#shop-form');
+  const summary = document.getElementById('shop-errors');
+  if (form && summary) {
+    const checks = [
+      { name: 'shop', field: 'Name', message: 'Give the store a name.' },
+      { name: 'email', field: 'Email address', message: 'Write the full address, with an @.' },
+    ];
+    document.getElementById('save-shop')?.addEventListener('click', () => form.requestSubmit());
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const errors = checks.flatMap(({ name, field, message }) => {
+        const control = form.querySelector<HTMLInputElement>(`[name="${name}"]`);
+        const isCorrect = control?.validity.valid !== false;
+        if (control) formMessages.setMessage(control, isCorrect ? undefined : message);
+        return isCorrect ? [] : [{ name, text: `${field}: ${message}` }];
+      });
+      const label = `Error: ${errors.length} ${errors.length === 1 ? 'field needs' : 'fields need'} a change`;
+      errorLinks.showErrors(summary, { label, errors });
+      if (errors.length === 0) console.log('Send to the server here', new FormData(form));
+    });
+  }
+</script>

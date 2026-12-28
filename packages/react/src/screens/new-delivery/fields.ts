@@ -1,4 +1,4 @@
-import { formMessages } from '@odere-pro/ui-components-kit-core';
+import { filledLine, formMessages } from '@odere-pro/ui-components-kit-core';
 import { find } from '../../compositions/shared/find.ts';
 import { names, type Fault, type PackingList, type Values } from './checks.ts';
 
@@ -36,17 +36,14 @@ export const valuesOf = (root: ParentNode): Values =>
 export const packingListOf = (root: ParentNode): PackingList | undefined =>
   controlIn(placeOf(root, 'list')).files?.[0];
 
-export const giveFocus = (root: ParentNode, name: string): void => {
-  const place = placeOf(root, name);
-  const choices = choicesOf(place);
-  (choices.find(({ checked }) => checked) ?? choices[0] ?? controlIn(place)).focus();
-};
-
 export const setHelp = (place: HTMLElement, text?: string): void => {
   const help = find(partOf(place), ':scope > [data-part="help"]');
   help.dataset.own ??= help.textContent ?? '';
   help.textContent = text ?? help.dataset.own;
 };
+
+export const setFilled = (place: HTMLElement, text?: string): void =>
+  filledLine.setFilled(partOf(place), text);
 
 export const setFault = (root: ParentNode, name: Fault['name'], text?: string): void =>
   formMessages.setMessage(partOf(placeOf(root, name)), text);

@@ -18,6 +18,7 @@ import { checked } from '../../checked.ts';
 import { listControl } from '../../form/controls.ts';
 import FormControl from '../../form/FormControl.tsx';
 import { inOrder } from '../../form/in-order.ts';
+import { useFilled } from '../../form/use-filled.ts';
 import { useFormValue, type OnChange } from '../../form/use-form-value.ts';
 import Icon from '../../Icon.tsx';
 import { useRoot, useShown } from '../../use-root.ts';
@@ -66,12 +67,18 @@ export default function MultiSelect({
   values,
   defaultValues,
   onChange,
+  filledLabel,
   ref: page,
   ...props
 }: MultiSelectProps) {
   const uid = useId();
+  const [filled, filler] = useFilled(filledLabel);
   const { root, ref } = useRoot(page);
-  checked('MultiSelect', { ...props, values: values ?? defaultValues }, multiSelectProblems);
+  checked(
+    'MultiSelect',
+    { ...props, filledLabel, values: values ?? defaultValues },
+    multiSelectProblems,
+  );
   const {
     label,
     name,
@@ -101,7 +108,11 @@ export default function MultiSelect({
   useLayoutEffect(() => {
     if (root.current) showChoice(root.current);
   });
-  const parts = formControlParts('multi-select', { help, message, invalidLabel }, uid);
+  const parts = formControlParts(
+    'multi-select',
+    { help, message, invalidLabel, filledLabel: filled },
+    uid,
+  );
   const summaryId = partId('multi-select', 'summary', uid);
   const panelId = partId('multi-select', 'panel', uid);
   const summary = multiSelectSummary(
@@ -124,6 +135,7 @@ export default function MultiSelect({
       ref={ref}
       label={label}
       parts={parts}
+      filler={filler}
     >
       <button
         type="button"

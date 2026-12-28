@@ -4,9 +4,11 @@ import * as core from '@odere-pro/ui-components-kit-core';
 import Autocomplete from '../components/Autocomplete/Autocomplete.svelte';
 import BarChart from '../components/BarChart/BarChart.svelte';
 import ChangePreview from '../components/ChangePreview/ChangePreview.svelte';
+import Checkbox from '../components/Checkbox/Checkbox.svelte';
 import Field from '../components/Field/Field.svelte';
 import InlineDiff from '../components/InlineDiff/InlineDiff.svelte';
 import MultiSelect from '../components/MultiSelect/MultiSelect.svelte';
+import OptionGroup from '../components/OptionGroup/OptionGroup.svelte';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.svelte';
 import SearchDialog from '../components/SearchDialog/SearchDialog.svelte';
 import Slider from '../components/Slider/Slider.svelte';
@@ -32,6 +34,7 @@ const parts = {
   Autocomplete: [Autocomplete, core.autocomplete.fixtures.default],
   BarChart: [BarChart, core.barChart.fixtures.default],
   ChangePreview: [ChangePreview, core.changePreview.fixtures.default],
+  Checkbox: [Checkbox, core.checkbox.fixtures.default],
   CopyButton: [CopyProbe, {}],
   Field: [
     Field,
@@ -42,6 +45,7 @@ const parts = {
     { ...core.inlineDiff.fixtures.default, hunks: hunksWith(undefined, undefined) },
   ],
   MultiSelect: [MultiSelect, core.multiSelect.fixtures.default],
+  OptionGroup: [OptionGroup, core.optionGroup.fixtures.disabledOption],
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
   Slider: [Slider, { label: 'Distance', name: 'distance', value: 10, valueLabel: '{value} km' }],

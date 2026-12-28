@@ -8,7 +8,7 @@ import {
   type PropsOf,
 } from '../schema.ts';
 import { problemsOf } from '../given.ts';
-import { formControlProblems, formControlProps } from '../form-control.ts';
+import { filledProps, formControlProblems, formControlProps } from '../form-control.ts';
 import { optionListProblems } from '../problems.ts';
 
 const options = [
@@ -28,6 +28,7 @@ export const select = defineContract({
   group: 'component',
   props: {
     ...formControlProps,
+    ...filledProps,
     options: listOf(shape({ value: mayBeEmpty(string(), 'no choice yet'), label: string() })),
     value: optional(string()),
     autocomplete: optional(string()),
@@ -50,6 +51,18 @@ export const select = defineContract({
     },
     required: { ...store, options: stores },
     disabled: { label: 'Model', name: 'model', options, disabled: true },
+    filled: {
+      label: 'From (required)',
+      name: 'from',
+      value: 'malmo',
+      options: [
+        { value: 'malmo', label: 'Malmö' },
+        { value: 'lund', label: 'Lund' },
+        { value: 'uppsala', label: 'Uppsala' },
+      ],
+      required: true,
+      filledLabel: 'Filled by agent-2',
+    },
     long: {
       label: 'The store that gets the weekly report of the open orders',
       name: 'store',

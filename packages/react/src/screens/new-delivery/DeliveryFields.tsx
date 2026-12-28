@@ -35,6 +35,7 @@ function Trip() {
             defaultValue=""
             options={places}
             invalidLabel="Invalid."
+            filledLabel=""
             help="The van loads here"
             required
           />
@@ -46,6 +47,7 @@ function Trip() {
             defaultValue=""
             options={places}
             invalidLabel="Invalid."
+            filledLabel=""
             help="The trip ends here"
             required
           />
@@ -57,6 +59,7 @@ function Trip() {
             type="date"
             min={firstDay}
             invalidLabel="Invalid."
+            filledLabel=""
             help={`${firstDay} or later`}
             required
           />
@@ -68,6 +71,7 @@ function Trip() {
             type="time"
             defaultValue="08:00"
             invalidLabel="Invalid."
+            filledLabel=""
             help="The van leaves then"
             required
           />
@@ -89,6 +93,7 @@ function Goods() {
             emptyLabel="A new item"
             countLabel="Items in the list: {count}"
             invalidLabel="Invalid."
+            filledLabel=""
             help="Choose one, or write a new one"
           />
         </Place>
@@ -100,6 +105,7 @@ function Goods() {
             min="1"
             max="40"
             invalidLabel="Invalid."
+            filledLabel=""
             help="Add 1 box for each order"
             required
           />
@@ -111,6 +117,7 @@ function Goods() {
             options={openOrders}
             noneLabel="No order"
             countLabel="{count} orders"
+            filledLabel=""
             help="Each order that is not sent"
           />
         </Place>
@@ -119,6 +126,7 @@ function Goods() {
             name="care"
             label="The driver must know"
             options={care}
+            filledLabel=""
             help="Shows on the phone of the driver"
           />
         </Place>
@@ -138,6 +146,7 @@ function Van() {
             defaultValue="small"
             options={vans.map(({ value, label }) => ({ value, label }))}
             invalidLabel="Invalid."
+            filledLabel=""
             help="The number is for an empty van"
           />
         </Place>
@@ -148,6 +157,7 @@ function Van() {
             defaultValue={100}
             step={10}
             valueLabel="{value}%"
+            filledLabel=""
             help="Other goods can fill a part"
           />
         </Place>
@@ -161,7 +171,13 @@ function Driver() {
     <Section id="driver" title="For the driver">
       <div className="new-delivery-rows">
         <Place className="new-delivery-wide" name="note">
-          <TextArea name="note" label="Note" rows={3} help="Stops, doors and who to ask for" />
+          <TextArea
+            name="note"
+            label="Note"
+            rows={3}
+            filledLabel=""
+            help="Stops, doors and who to ask for"
+          />
         </Place>
         <FileField
           className="new-delivery-wide"

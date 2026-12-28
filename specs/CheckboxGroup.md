@@ -21,6 +21,7 @@ Bottom line: a CheckboxGroup asks 1 question and shows each answer as a [Checkbo
 - Keyboard: each box is a tab stop. Space turns it on or off.
 - Screen reader: it reads the legend, the message and the help text at the first box, then the label and the state.
 - The group writes no `style` attribute and no inline event handler. It holds no fixed text.
+- `filledLabel` shows who filled the value, between the message and the help text. The line goes away when the user changes the value. The [Field](Field.md) tells how it works in each library.
 
 ### A choice of at least 1
 
@@ -42,6 +43,7 @@ The example of the package shows step 3.
 | label | `legend` | `label` | The visible name of the group, from the prop `label` |
 | row | [Checkbox](Checkbox.md) | None | 1 for each entry of `options`, in their order |
 | message | `p` | `message` | The error icon, the word and the message. Only with `message`, or empty and `hidden` with only `invalidLabel` |
+| filled | `p` | `filled` | The sparkle icon and the text of `filledLabel`. Only with `filledLabel`. With an empty `filledLabel`, it is empty and `hidden` |
 | help | `p` | `help` | The help text. Only with `help` |
 
 - In the message, the `span` with the `data-part` `word` holds `invalidLabel`.
@@ -61,6 +63,7 @@ The example of the package shows step 3.
 | `options[].disabled` | `boolean` | No value | The user cannot pick this option now |
 | `values` | Array of `string` | No value | The values of the boxes that are checked at first |
 | `help` | `string` | No value | The help text under the options |
+| `filledLabel` | `string` | No value | Who filled the value, such as "Filled by agent-2" (K-4). An empty text gives a script the place for the line |
 | `message` | `string` | No value | What is wrong and what to do. It turns on the state invalid |
 | `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". Give it with each `message` (K-4). With no `message`, it gives a script the place for one |
 | `disabled` | `boolean` | No value | The native `disabled` of the `fieldset`. No option takes the focus, and the form sends none |
@@ -77,6 +80,7 @@ The example of the package shows step 3.
 | default | The user can pick | The rows of the Checkbox (K-4) |
 | focus-visible | A control has the keyboard focus | The ring of the Checkbox (L-4) |
 | invalid | `message` has a text | The error icon and the word in front of the message (K-4, K-5). The boxes do not change (Q-2) |
+| filled | `filledLabel` has a text, and the user did not change the value | A quiet line with the sparkle icon under the control (K-4) |
 | disabled | `disabled` is `true` | 40% opacity on the legend and the rows, no pointer (K-2, K-4). The help text keeps its colour, because the user can still read it |
 | print | The page prints | The controls keep their marks (C-8) |
 
@@ -89,7 +93,7 @@ The component style reads only `--ui-*` variables. `styles/shared/choice-group.c
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The legend, the word and the message |
-| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text |
+| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text, the line of the agent |
 | `color.agent.error` | `--ui-color-agent-error` | The error colour | C-4, K-5 | The error icon |
 | `space.2` | `--ui-space-2` | 5 px | K-4, L-3 | The icon to the word, and the message to the help text |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | All text |
@@ -121,6 +125,7 @@ The options are "Store 1" (`store-1`), "Store 2" (`store-2`) and "Store 3" (`sto
 | `invalid` | `label: "Stores in the order (1 or more)"`, `message: "No store is chosen. Choose 1 store or more."`, a help text | The icon and the word, above the help text |
 | `disabled` | `label: "Stores in the backup"`, `values: ["store-2"]`, `disabled: true`, a help text | A group that the user cannot use now |
 | `disabledOption` | `label: "Stores in the forecast"`, `values: ["store-1"]`, "Store 1" with `disabled: true` | 1 box that the user cannot change |
+| `filled` | `label: "The driver must know"`, `values: ["call"]`, `filledLabel: "Filled by delivery-planner-for-the-northern-stores"` | The line of an agent with a long name, under the boxes |
 | `long` | A long `label`, option, `message` and `help` | Each text wraps at 320 px |
 
 ## Questions to the owner

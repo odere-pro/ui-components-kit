@@ -1,7 +1,7 @@
 @layer reset, tokens, base, components;
 
 @layer components {
-  .ui-callout {
+  :is(.ui-callout, .ui-error-summary) {
     display: flex;
     flex-direction: column;
     gap: var(--ui-space-3);
@@ -16,16 +16,16 @@
     letter-spacing: var(--ui-type-body-letter-spacing);
   }
 
-  .ui-callout > * {
+  :is(.ui-callout, .ui-error-summary) > * {
     min-inline-size: 0;
     margin-block: 0;
   }
 
-  .ui-callout > p {
+  :is(.ui-callout, .ui-error-summary) > p {
     overflow-wrap: anywhere;
   }
 
-  .ui-callout > p:first-child {
+  :is(.ui-callout, .ui-error-summary) > p:first-child {
     display: flex;
     gap: var(--ui-space-3);
     font-size: var(--ui-type-h4-size);
@@ -36,17 +36,17 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  .ui-callout > p:first-child > svg {
+  :is(.ui-callout, .ui-error-summary) > p:first-child > svg {
     flex: none;
     margin-block-start: calc((var(--ui-type-h4-line-height) - var(--ui-type-h4-size)) / 2);
   }
 
-  .ui-callout > p:first-child > span {
+  :is(.ui-callout, .ui-error-summary) > p:first-child > span {
     min-inline-size: 0;
   }
 
   @media print {
-    .ui-callout > p:first-child {
+    :is(.ui-callout, .ui-error-summary) > p:first-child {
       break-after: avoid;
     }
   }

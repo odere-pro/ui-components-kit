@@ -15,6 +15,7 @@
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
   import { listControl } from '../../form/controls.ts';
+  import { filledBy } from '../../form/filled-by.ts';
   import { twoWay } from '../../two-way.svelte.ts';
   import FormControl from '../../form/FormControl.svelte';
   import { whileShown } from '../../while-shown.ts';
@@ -23,13 +24,29 @@
   type Props = MultiSelectProps & Omit<HTMLAttributes<HTMLDivElement>, keyof MultiSelectProps>;
 
   const uid = $props.id();
-  let { values: held = $bindable(), values: given, ...rest }: Props = $props();
+  let {
+    values: held = $bindable(),
+    values: given,
+    filledLabel = $bindable(),
+    ...rest
+  }: Props = $props();
+  const filler = filledBy(
+    () => filledLabel,
+    (next) => (filledLabel = next),
+  );
   const bound = twoWay(
     { given: () => given, held: () => held, write: (next) => (held = next) },
     listControl((root) => showSummary(root)),
   );
   const others = $derived(
-    checked('MultiSelect', { ...rest, values: given } as Props, multiSelectProblems) && rest,
+    checked(
+      'MultiSelect',
+      { ...rest, values: given, filledLabel } as Props,
+      multiSelectProblems,
+    ) && {
+      ...rest,
+      filledLabel,
+    },
   );
   const {
     label,
@@ -41,11 +58,14 @@
     help,
     message,
     invalidLabel,
+    filledLabel: filled,
     required,
     disabled,
     ...attributes
   } = $derived(givenProps(multiSelect.props, others));
-  const parts = $derived(formControlParts('multi-select', { help, message, invalidLabel }, uid));
+  const parts = $derived(
+    formControlParts('multi-select', { help, message, invalidLabel, filledLabel: filled }, uid),
+  );
   const summaryId = partId('multi-select', 'summary', uid);
   const panelId = partId('multi-select', 'panel', uid);
   const values = $derived(bound.start ?? []);
@@ -103,7 +123,7 @@
   };
 </script>
 
-<FormControl {root} {label} {parts} follow={bound.follow} behaviour={whileShown(bind)}>
+<FormControl {root} {label} {parts} follow={bound.follow} {filler} behaviour={whileShown(bind)}>
   <button
     type="button"
     data-part="control"

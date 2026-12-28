@@ -12,6 +12,7 @@ Checkbox,component,A native check box with its label,CheckBox; TickBox
 CheckboxGroup,component,"A title and a list of Checkboxes, for more than 1 choice",CheckList; CheckboxList
 EmptyState,component,"The block in the place of a view that has no data, with one button for the next step",BlankSlate; NoData
 ErrorNote,component,"An error at its place on the page, with its icon, its word, a message and one quiet button",ErrorBanner; ErrorAlert
+ErrorSummary,component,"The errors of a form in 1 Callout at its top, with a link to each field",ErrorList; ValidationSummary
 CopyButton,component,A copy button over a code block,ClipboardButton; CopyIcon
 DataTable,component,A table that a CSV text fills,CsvTable; Grid
 Dialog,component,A window on top of the page that asks one question and that the user must answer or close. Also the name of its behaviour,Modal; Popup; Lightbox
@@ -108,9 +109,11 @@ stopLabel,anatomy,The name of the button of a Composer that stops the agent,
 attachLabel,anatomy,The name of the button of a Composer that opens the file dialog of the page,
 isNew,anatomy,The prop of a ChatBubble that says that the page added the message after the load,
 checked,state,"A Checkbox or an Option that the user has turned on. In a List, a task that is done",
+some chosen,state,"A Checkbox above a group where a part of the options is on. It shows a dash. The prop and the native name are `indeterminate`",partly checked
 help,anatomy,"The text under the control of a Field, a TextArea, a FileField, a Slider, a Select, a MultiSelect, an Autocomplete, an OptionGroup or a CheckboxGroup that tells how to fill it",helper text
 message,anatomy,"The text of an error: what happened and what the user can do next. In a chat, one text of the user or of an agent. In a Toast, the text that it shows",
 invalidLabel,anatomy,"The word in front of the message of an invalid Field, TextArea, FileField, Select, MultiSelect, Autocomplete, OptionGroup or CheckboxGroup, for example ""Invalid."" (K-4). A prop of each",
+filledLabel,anatomy,"The line under a control that says which agent filled it, for example ""Filled by agent-2"" (K-4). A prop of each form part with a value",aiLabel
 options,anatomy,"The choices of a Select, a MultiSelect, an OptionGroup or a CheckboxGroup, or the suggestions of an Autocomplete",
 values,anatomy,The values of the options that are chosen in a MultiSelect or a CheckboxGroup when the page loads,
 noneLabel,anatomy,The text on the button of a MultiSelect with no choice,
@@ -230,6 +233,7 @@ example,concept,"A sample output of a skill. A good example follows the skill, a
 trigger,concept,"An evaluation case that shows that a plain request loads a skill or starts an agent. In a spec, the trigger is also the Button that opens the list of a Menu, the panel of a Popover or a MultiSelect, or the window of a SearchDialog",scheduled task (for an evaluation case)
 columns,concept,"The prop of a DataTable that gives the kind of a column: `text`, `number` or `code`",
 agentStates,concept,The prop of a DataTable that maps a cell text to an agent state. The cell then shows an AgentState,
+labelHidden,concept,The prop of a Checkbox that hides the label from view and keeps it for a screen reader,
 captionHidden,concept,The prop of a Table and of a DataTable that hides the caption from view and keeps it for a screen reader,
 compact,concept,The prop of a Table and of a DataTable that gives the compact row of K-7,dense (for a row)
 filterColumns,concept,The prop of a DataTable that names the columns whose cells give the filter values of each row,tagColumns

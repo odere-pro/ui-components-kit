@@ -13,6 +13,7 @@ const partsOf = (root: Element, from: string) => [
 
 const markupOf = (part: HTMLElement): string => {
   const copy = part.cloneNode(true) as HTMLElement;
+  for (const script of copy.querySelectorAll('script')) script.remove();
   const elements = [copy, ...copy.querySelectorAll('*')];
   const ids = elements.map(({ id }) => id).filter((id) => id !== '');
   const idsOf = (value: string) =>

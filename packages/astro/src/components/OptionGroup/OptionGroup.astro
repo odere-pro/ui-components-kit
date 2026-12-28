@@ -10,6 +10,7 @@ import {
   type OptionGroupProps,
 } from '@odere-pro/ui-components-kit-core';
 import type { HTMLAttributes } from 'astro/types';
+import FilledLine from '../../form/FilledLine.astro';
 import FormMessage from '../../form/FormMessage.astro';
 import Option from '../Option/Option.astro';
 
@@ -26,11 +27,12 @@ const {
   help,
   message,
   invalidLabel,
+  filledLabel,
   required,
   disabled,
   ...attributes
 } = givenProps(optionGroup.props, Astro.props);
-const parts = formControlParts('option-group', { help, message, invalidLabel });
+const parts = formControlParts('option-group', { help, message, invalidLabel, filledLabel });
 const shown = parts.message ?? parts.emptyMessage;
 const root = rootAttributes(
   {
@@ -59,5 +61,6 @@ const root = rootAttributes(
     />
   ))}
   {shown !== undefined && <FormMessage {...shown} />}
+  {parts.filled !== undefined && <FilledLine {...parts.filled} />}
   {parts.help !== undefined && <p data-part="help" id={parts.help.id}>{parts.help.text}</p>}
 </fieldset>

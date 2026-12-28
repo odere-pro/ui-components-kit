@@ -1,4 +1,4 @@
-import { searchDialog } from '@odere-pro/ui-components-kit-core';
+import { optionGroup, searchDialog } from '@odere-pro/ui-components-kit-core';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { openTestPage, type TestPage } from './test/browser-page.ts';
 import type * as changesPage from './test/changes-page.ts';
@@ -53,6 +53,31 @@ describe('a component that stays on the page while its props change', () => {
     expect(await isValid()).toBe(true);
     await box.uncheck();
     expect(await isValid()).toBe(false);
+    expect(faults).toEqual([]);
+  });
+
+  it.each(['undefined', 'null'])(
+    'Checkbox sends "on" again when the app gives %s after a value',
+    async (given) => {
+      await show('Checkbox', { value: '2184' });
+      const box = page.locator('input');
+      expect(await box.inputValue()).toBe('2184');
+      await change({ value: given === 'null' ? null : undefined });
+      expect(await box.getAttribute('value')).toBeNull();
+      expect(await box.inputValue()).toBe('on');
+      await change({ value: '2185' });
+      expect(await box.inputValue()).toBe('2185');
+      expect(faults).toEqual([]);
+    },
+  );
+
+  it('OptionGroup shows the choice of the app after a new name and new options', async () => {
+    await show('OptionGroup');
+    const { options } = optionGroup.fixtures.default;
+    await change({ name: 'plan', value: 'day', options });
+    expect(await page.locator('input:checked').inputValue()).toBe('day');
+    await change({ name: 'other', value: 'week' });
+    expect(await page.locator('input:checked').inputValue()).toBe('week');
     expect(faults).toEqual([]);
   });
 

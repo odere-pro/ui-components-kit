@@ -12,19 +12,32 @@
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
   import { textControl } from '../../form/controls.ts';
+  import { filledBy } from '../../form/filled-by.ts';
   import { twoWay } from '../../two-way.svelte.ts';
   import FormControl from '../../form/FormControl.svelte';
 
   type Props = SelectProps & Omit<HTMLAttributes<HTMLDivElement>, keyof SelectProps>;
 
   const uid = $props.id();
-  let { value: held = $bindable(), value: given, ...rest }: Props = $props();
+  let {
+    value: held = $bindable(),
+    value: given,
+    filledLabel = $bindable(),
+    ...rest
+  }: Props = $props();
+  const filler = filledBy(
+    () => filledLabel,
+    (next) => (filledLabel = next),
+  );
   const bound = twoWay(
     { given: () => given, held: () => held, write: (next) => (held = next) },
     textControl,
   );
   const others = $derived(
-    checked('Select', { ...rest, value: given } as Props, selectProblems) && rest,
+    checked('Select', { ...rest, value: given, filledLabel } as Props, selectProblems) && {
+      ...rest,
+      filledLabel,
+    },
   );
   const {
     label,
@@ -33,16 +46,19 @@
     help,
     message,
     invalidLabel,
+    filledLabel: filled,
     autocomplete,
     required,
     disabled,
     ...attributes
   } = $derived(givenProps(select.props, others));
-  const parts = $derived(formControlParts('select', { help, message, invalidLabel }, uid));
+  const parts = $derived(
+    formControlParts('select', { help, message, invalidLabel, filledLabel: filled }, uid),
+  );
   const root = $derived(rootAttributes({ class: 'ui-select', 'data-part': 'root' }, attributes));
 </script>
 
-<FormControl {root} {label} {parts} follow={bound.follow}>
+<FormControl {root} {label} {parts} follow={bound.follow} {filler}>
   <select
     data-part="control"
     id={parts.controlId}

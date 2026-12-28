@@ -63,6 +63,20 @@ describe('a form control with a script that stays on the page while its props ch
     },
   );
 
+  it.each(['undefined', 'null'])(
+    'Checkbox sends "on" again when the app gives %s after a value',
+    async (given) => {
+      await show('Checkbox', { value: '2184' });
+      expect(await page.locator('input').inputValue()).toBe('2184');
+      await change({ value: given === 'null' ? null : undefined });
+      expect(await page.locator('input').getAttribute('value')).toBeNull();
+      expect(await page.locator('input').inputValue()).toBe('on');
+      await change({ value: '2185' });
+      expect(await page.locator('input').inputValue()).toBe('2185');
+      expect(faults).toEqual([]);
+    },
+  );
+
   it('Autocomplete takes a new autocomplete, and gives the native list back', async () => {
     await show('Autocomplete');
     const input = await page.locator('input').elementHandle();

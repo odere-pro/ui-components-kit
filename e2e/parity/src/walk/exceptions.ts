@@ -7,25 +7,7 @@ export type WalkException = {
   sometimes?: true;
 };
 
-const INSPECTORS = [
-  'each-piece-has-its-name',
-  'keyboard',
-  'numbers-stay-next-to-the-component',
-  'part-still-works',
-  'parts',
-  'pointer',
-  'small-width',
-  'switched-off',
-  'the-list-stays-when-the-part-changes',
-];
-
 export const exceptions: readonly WalkException[] = [
-  ...INSPECTORS.map((name) => ({
-    library: 'react',
-    story: `guide-00-kit-inspect--${name}`,
-    reason:
-      'React writes the name of an input again after a click, so the inspector reads its pieces again.',
-  })),
   {
     library: 'react',
     story: 'components-multi-select--required',
@@ -36,13 +18,6 @@ export const exceptions: readonly WalkException[] = [
     library: 'svelte',
     story: 'components-copybutton-example--example',
     reason: 'The example shows the name of its own package, which is 1 letter longer.',
-  },
-  {
-    library: 'svelte',
-    story: 'guide-00-kit-inspect--part-still-works',
-    reason:
-      'The play test changes 2 inspected parts just before the walk starts, and the inspector reads its pieces again a frame later.',
-    sometimes: true,
   },
 ];
 

@@ -31,11 +31,12 @@ const {
   help,
   message,
   invalidLabel,
+  filledLabel,
   required,
   disabled,
   ...attributes
 } = givenProps(multiSelect.props, Astro.props);
-const parts = formControlParts('multi-select', { help, message, invalidLabel });
+const parts = formControlParts('multi-select', { help, message, invalidLabel, filledLabel });
 const summaryId = partId('multi-select', 'summary');
 const panelId = partId('multi-select', 'panel');
 const chosen = options.filter((option) => values.includes(option.value));

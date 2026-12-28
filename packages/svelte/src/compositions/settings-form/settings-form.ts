@@ -1,7 +1,13 @@
 import { toastMessages } from '@odere-pro/ui-components-kit-core';
 import { bindExample, type Bind } from '../shared/bind-example.ts';
-import { checkFields, clearMessages, hasText, isWebAddress, type Fault } from '../shared/checks.ts';
-import { controlOf, find } from '../shared/find.ts';
+import {
+  checkFields,
+  clearMessages,
+  hasText,
+  isWebAddress,
+  showSummary,
+} from '../shared/checks.ts';
+import { find } from '../shared/find.ts';
 import { isSending, showSending, submitOf } from '../shared/submit.ts';
 
 const checks = {
@@ -10,25 +16,10 @@ const checks = {
   'report-name': hasText('Give the report a name.'),
 };
 
-const names: Record<string, string> = {
+const labels = {
   'store-name': 'Name',
   web: 'Web address',
   'report-name': 'Name of the report',
-};
-
-const showSummary = (root: HTMLElement, faults: Fault[]): void => {
-  const summary = find(root, '[data-summary]');
-  summary.hidden = faults.length === 0;
-  find(summary, ':scope > p > span').textContent =
-    faults.length === 1
-      ? '1 field needs a change'
-      : `${String(faults.length)} fields need a change`;
-  for (const item of summary.querySelectorAll<HTMLElement>('[data-fault]')) {
-    const fault = faults.find(({ name }) => name === item.dataset.fault);
-    item.hidden = fault === undefined;
-    if (fault) find(item, 'a').textContent = `${names[fault.name] ?? ''}: ${fault.text}`;
-  }
-  if (faults.length > 0) summary.focus();
 };
 
 const keeperOf = (control: Element): (() => void) => {
@@ -69,18 +60,8 @@ export const settingsForm = (answer: () => Promise<void>): Bind =>
         event.preventDefault();
         if (isSending(submit)) return;
         const faults = checkFields(root, checks);
-        showSummary(root, faults);
+        showSummary(root, faults, labels);
         if (faults.length === 0) void send();
-      },
-      { signal },
-    );
-    find(form, '[data-summary]').addEventListener(
-      'click',
-      (event) => {
-        const item = (event.target as HTMLElement).closest<HTMLElement>('[data-fault]');
-        if (item === null) return;
-        event.preventDefault();
-        controlOf(root, item.dataset.fault ?? '').focus();
       },
       { signal },
     );
@@ -90,7 +71,7 @@ export const settingsForm = (answer: () => Promise<void>): Bind =>
         if (isSending(submit)) return;
         form.reset();
         clearMessages(root, checks);
-        showSummary(root, []);
+        showSummary(root, [], labels);
       },
       { signal },
     );

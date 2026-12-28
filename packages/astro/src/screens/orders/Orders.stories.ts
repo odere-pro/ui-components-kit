@@ -91,7 +91,12 @@ export const LateOrders = {
     await userEvent.keyboard('{Escape}');
     await expect(canvas.getByRole('button', { name: 'Filter' })).toHaveFocus();
     await expect(countOf(canvasElement)).toHaveTextContent('3 of 18 orders: Late');
-    await userEvent.click(canvas.getByLabelText('Choose all shown orders'));
+    const all = canvas.getByLabelText('Choose all shown orders');
+    await userEvent.click(canvas.getByLabelText('Choose order 2178'));
+    await expect(all).toBePartiallyChecked();
+    await userEvent.click(all);
+    await expect(all).toBeChecked();
+    await expect(all).not.toBePartiallyChecked();
     await expect(countOf(canvasElement)).toHaveTextContent('3 of 18 orders: Late. 3 chosen');
     await expect(canvas.getByRole('button', { name: 'Mark as sent' })).toBeVisible();
   },
@@ -114,6 +119,7 @@ export const MarkedAsSent = {
     await undo(canvasElement);
     await expect(rowOf(canvasElement, '2184').getByText('New')).toBeVisible();
     await expect(countOf(canvasElement)).toHaveTextContent('18 orders. 2 chosen');
+    await expect(canvas.getByLabelText('Choose all shown orders')).toBePartiallyChecked();
     await userEvent.click(canvas.getByRole('button', { name: 'Clear the choice' }));
     await expect(canvas.getByLabelText('Choose order 2184')).toHaveFocus();
     await expect(send).not.toBeVisible();

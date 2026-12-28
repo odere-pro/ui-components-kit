@@ -4,18 +4,17 @@ import '../shared/example.css';
 import './settings-form.css';
 import AppNav from '../../components/AppNav/AppNav.tsx';
 import Button from '../../components/Button/Button.tsx';
-import Callout from '../../components/Callout/Callout.tsx';
 import Checkbox from '../../components/Checkbox/Checkbox.tsx';
 import CheckboxGroup from '../../components/CheckboxGroup/CheckboxGroup.tsx';
 import DocLayout from '../../components/DocLayout/DocLayout.tsx';
+import ErrorSummary from '../../components/ErrorSummary/ErrorSummary.tsx';
 import Field from '../../components/Field/Field.tsx';
-import Link from '../../components/Link/Link.tsx';
 import Section from '../../components/Section/Section.tsx';
 import Select from '../../components/Select/Select.tsx';
 import Toast from '../../components/Toast/Toast.tsx';
 import { useRoot, useShown } from '../../use-root.ts';
 import { answerAfter } from '../shared/fake-server.ts';
-import { checked, days, languages, pages, readers, savedReaders } from './data.ts';
+import { days, languages, pages, readers, savedReaders } from './data.ts';
 import { settingsForm } from './settings-form.ts';
 
 const bind = settingsForm(answerAfter(1));
@@ -34,19 +33,10 @@ export default function SettingsForm() {
         }
       >
         <form className="settings-form" noValidate>
-          <Callout icon="error" label="Fields to change" data-summary tabIndex={-1} hidden>
-            <ul className="settings-form-faults">
-              {checked.map((name) => (
-                <li key={name} data-fault={name} hidden>
-                  <Link href={`#field-${name}`} label="Field to change" />
-                </li>
-              ))}
-            </ul>
-          </Callout>
+          <ErrorSummary label="Error: 0 fields need a change" errors={[]} />
           <Section id="store" title="The store">
             <div className="settings-form-fields">
               <Field
-                id="field-store-name"
                 name="store-name"
                 label="Name (required)"
                 defaultValue="Södermalm"
@@ -55,7 +45,6 @@ export default function SettingsForm() {
                 required
               />
               <Field
-                id="field-web"
                 name="web"
                 label="Web address (required)"
                 defaultValue="https://example.com/sodermalm"
@@ -70,7 +59,6 @@ export default function SettingsForm() {
           <Section id="report" title="The weekly report">
             <div className="settings-form-fields">
               <Field
-                id="field-report-name"
                 name="report-name"
                 label="Name of the report (required)"
                 defaultValue="Open orders"

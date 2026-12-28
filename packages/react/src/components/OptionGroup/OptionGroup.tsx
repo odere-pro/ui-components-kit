@@ -13,7 +13,9 @@ import {
 } from '@odere-pro/ui-components-kit-core';
 import { checked } from '../../checked.ts';
 import { choiceControl } from '../../form/controls.ts';
+import FilledLine from '../../form/FilledLine.tsx';
 import FormMessage from '../../form/FormMessage.tsx';
+import { useFilled } from '../../form/use-filled.ts';
 import { useFormValue, type OnChange } from '../../form/use-form-value.ts';
 import { useRoot } from '../../use-root.ts';
 import Option from '../Option/Option.tsx';
@@ -28,16 +30,26 @@ export default function OptionGroup({
   value,
   defaultValue,
   onChange,
+  filledLabel,
   ref: page,
   ...props
 }: OptionGroupProps) {
   const uid = useId();
+  const [filled, filler] = useFilled(filledLabel);
   const { root, ref } = useRoot<HTMLFieldSetElement>(page);
   const start = useFormValue(root, { value, defaultValue, onChange }, choiceControl);
-  checked('OptionGroup', { ...props, value: value ?? defaultValue }, optionGroupProblems);
+  checked(
+    'OptionGroup',
+    { ...props, filledLabel, value: value ?? defaultValue },
+    optionGroupProblems,
+  );
   const { label, name, options, help, message, invalidLabel, required, disabled, ...attributes } =
     givenProps(optionGroup.props, props);
-  const parts = formControlParts('option-group', { help, message, invalidLabel }, uid);
+  const parts = formControlParts(
+    'option-group',
+    { help, message, invalidLabel, filledLabel: filled },
+    uid,
+  );
   const shown = parts.message ?? parts.emptyMessage;
   return (
     <fieldset
@@ -68,6 +80,7 @@ export default function OptionGroup({
         />
       ))}
       {shown !== undefined && <FormMessage {...shown} />}
+      {parts.filled !== undefined && <FilledLine {...parts.filled} filler={filler} />}
       {parts.help !== undefined && (
         <p data-part="help" id={parts.help.id}>
           {parts.help.text}

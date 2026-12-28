@@ -71,6 +71,7 @@ export const bindInspect = (root: HTMLElement): (() => void) => {
   part.addEventListener('close', openAgain, { ...on, capture: true });
   part.addEventListener('pointerover', point, on);
   part.addEventListener('focusin', point, on);
+  part.addEventListener('change', refresh, on);
   part.addEventListener('transitionend', later, on);
   toggle.addEventListener('change', render, on);
   select.addEventListener('change', choose, on);

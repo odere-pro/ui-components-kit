@@ -67,7 +67,7 @@
       .ui-option-group,
       .ui-checkbox-group
     )
-    > [data-part='help'] {
+    > :is([data-part='help'], [data-part='filled']) {
     color: var(--ui-color-muted);
   }
 
@@ -82,7 +82,7 @@
       .ui-option-group,
       .ui-checkbox-group
     )
-    > [data-part='message'] {
+    > :is([data-part='message'], [data-part='filled']) {
     display: flex;
     gap: var(--ui-space-2);
   }
@@ -98,11 +98,10 @@
       .ui-option-group,
       .ui-checkbox-group
     )
-    > [data-part='message']
+    > :is([data-part='message'], [data-part='filled'])
     > svg {
     flex: none;
     block-size: 1lh;
-    color: var(--ui-color-agent-error);
   }
 
   :is(
@@ -117,6 +116,22 @@
       .ui-checkbox-group
     )
     > [data-part='message']
+    > svg {
+    color: var(--ui-color-agent-error);
+  }
+
+  :is(
+      .ui-field,
+      .ui-text-area,
+      .ui-file-field,
+      .ui-slider,
+      .ui-select,
+      .ui-multi-select,
+      .ui-autocomplete,
+      .ui-option-group,
+      .ui-checkbox-group
+    )
+    > :is([data-part='message'], [data-part='filled'])
     > span {
     min-inline-size: 0;
   }

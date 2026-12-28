@@ -9,6 +9,7 @@ import {
   type PropsOf,
 } from '../schema.ts';
 import { problemsOf } from '../given.ts';
+import { filledProps } from '../form-control.ts';
 import { emptyText, optionListProblems } from '../problems.ts';
 
 const options = [
@@ -32,6 +33,7 @@ export const optionGroup = defineContract({
     ),
     value: optional(string()),
     help: optional(string()),
+    ...filledProps,
     message: optional(string()),
     invalidLabel: optional(string()),
     required: optional(boolean()),
@@ -69,6 +71,14 @@ export const optionGroup = defineContract({
       name: 'forecast',
       value: 'month',
       options: [{ value: 'day', label: 'Each day', disabled: true }, ...options.slice(1)],
+    },
+    filled: {
+      label: 'Send the plan',
+      name: 'plan',
+      value: 'day',
+      options,
+      filledLabel: 'Filled by agent-2',
+      help: 'The plan comes at 08:00.',
     },
     long: {
       label: 'When the agent sends the weekly report of the open orders to the team of each store',

@@ -1,5 +1,5 @@
-import { appNavList, toastMessages } from '@odere-pro/ui-components-kit-core';
-import { expect, userEvent, within } from 'storybook/test';
+import { appNavList, errorLinks, toastMessages } from '@odere-pro/ui-components-kit-core';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { answerAfter, heldAnswer } from '../shared/fake-server.ts';
 import { keepPage, startExample, toastSays, type Play } from '../shared/story.ts';
 import SettingsForm from './SettingsForm.svelte';
@@ -9,6 +9,7 @@ const start = async (canvas: HTMLElement, answer = answerAfter(1)) => {
   await startExample(
     canvas,
     appNavList.bindAppNavs,
+    errorLinks.bindErrorSummaries,
     toastMessages.bindToasts,
     settingsForm(answer),
   );
@@ -19,6 +20,9 @@ const write = async (field: HTMLElement, text: string) => {
   await userEvent.clear(field);
   if (text !== '') await userEvent.type(field, text);
 };
+
+const summaryIn = (canvas: HTMLElement) =>
+  within(canvas).queryByRole('group', { name: /^Error: / });
 
 const save = (canvas: HTMLElement) =>
   userEvent.click(within(canvas).getByRole('button', { name: 'Save the settings' }));
@@ -40,7 +44,7 @@ export default {
 export const Default = {
   play: async ({ canvasElement }: Play) => {
     const canvas = await start(canvasElement);
-    await expect(canvas.queryByRole('note')).toBeNull();
+    await expect(summaryIn(canvasElement)).toBeNull();
     for (const name of ['Name (required)', 'Web address (required)'])
       await expect(canvas.getByLabelText(name)).toBeRequired();
     await expect(canvas.getByLabelText('Language')).toHaveValue('sv');
@@ -57,7 +61,7 @@ export const PutBack = {
     await userEvent.click(canvas.getByRole('button', { name: 'Put back the saved values' }));
     await expect(name).toHaveValue('Södermalm');
     await expect(canvas.getByLabelText('The finance team')).not.toBeChecked();
-    await expect(canvas.queryByRole('note')).toBeNull();
+    await expect(summaryIn(canvasElement)).toBeNull();
   },
 };
 
@@ -66,9 +70,13 @@ export const Invalid = {
   play: async ({ canvasElement }: Play) => {
     const canvas = await start(canvasElement);
     await withFaults(canvasElement);
-    const summary = canvas.getByRole('note', { name: '2 fields need a change' });
-    await expect(summary).toHaveFocus();
-    await expect(within(summary).getAllByRole('link')).toHaveLength(2);
+    const summary = canvas.getByRole('group', { name: 'Error: 2 fields need a change' });
+    await waitFor(() => expect(summary).toHaveFocus());
+    const links = within(summary).getAllByRole('link');
+    await expect(links.map((link) => link.textContent)).toEqual([
+      'Name: Give the store a name.',
+      'Web address: Write the full address, with https:// at the start.',
+    ]);
     await expect(canvas.getByLabelText('Web address (required)')).toHaveAccessibleDescription(
       'Invalid. Write the full address, with https:// at the start. The page of the store in the web shop',
     );
@@ -127,7 +135,7 @@ export const Sent = {
     const web = canvas.getByLabelText('Web address (required)');
     await write(web, 'https://example.com/vasastan');
     await userEvent.keyboard('{Enter}');
-    await expect(canvas.queryByRole('note')).toBeNull();
+    await expect(summaryIn(canvasElement)).toBeNull();
     await expect(web).toBeValid();
     send();
     await toastSays(canvasElement, 'The settings are saved');

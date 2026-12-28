@@ -29,6 +29,7 @@ timestamp: 2026-12-23T15:10:00Z
 - The focus stays in the input. The arrow keys mark an option, Enter takes it, and Escape closes the list.
 - A screen reader hears the number of options after each change.
 - The filter ignores the case and the accents.
+- A screen reader reads `filledLabel` with the control, before the `help`.
 
 ## Mistakes
 
@@ -37,3 +38,5 @@ timestamp: 2026-12-23T15:10:00Z
 - An option with a value that differs from its text. The form sends the text. Look the value up on the server, or use a Select.
 - `options` with the same text 2 times. The build stops.
 - An option as an action or a link. Use a Menu or a Link.
+- `filledLabel` for a value that the user wrote, or a `help` such as "Filled by agent-2". Write who filled the value in `filledLabel`, and keep the `help`.
+- The same `filledLabel` after the user changed the value. The line stays away until the text changes. Take it away with the change, and set it again when the agent fills the value again.

@@ -13,6 +13,7 @@ import {
 import { checked } from '../../checked.ts';
 import { textControl } from '../../form/controls.ts';
 import FormControl from '../../form/FormControl.tsx';
+import { useFilled } from '../../form/use-filled.ts';
 import { useFormValue, type OnChange } from '../../form/use-form-value.ts';
 import { useRoot } from '../../use-root.ts';
 
@@ -22,11 +23,19 @@ type Own = ContractProps & {
 };
 export type FieldProps = Own & Omit<ComponentProps<'div'>, keyof Own | 'children'>;
 
-export default function Field({ value, defaultValue, onChange, ref: page, ...props }: FieldProps) {
+export default function Field({
+  value,
+  defaultValue,
+  onChange,
+  filledLabel,
+  ref: page,
+  ...props
+}: FieldProps) {
   const uid = useId();
+  const [filled, filler] = useFilled(filledLabel);
   const { root, ref } = useRoot(page);
   const start = useFormValue(root, { value, defaultValue, onChange }, textControl);
-  checked('Field', { ...props, value: value ?? defaultValue }, fieldProblems);
+  checked('Field', { ...props, filledLabel, value: value ?? defaultValue }, fieldProblems);
   const {
     label,
     name,
@@ -42,13 +51,18 @@ export default function Field({ value, defaultValue, onChange, ref: page, ...pro
     disabled,
     ...attributes
   } = givenProps(field.props, props);
-  const parts = formControlParts('field', { help, message, invalidLabel }, uid);
+  const parts = formControlParts(
+    'field',
+    { help, message, invalidLabel, filledLabel: filled },
+    uid,
+  );
   return (
     <FormControl
       root={rootAttributes({ className: 'ui-field', 'data-part': 'root' }, attributes)}
       ref={ref}
       label={label}
       parts={parts}
+      filler={filler}
     >
       <input
         data-part="control"

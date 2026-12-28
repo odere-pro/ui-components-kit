@@ -28,6 +28,7 @@ timestamp: 2026-12-23T22:00:00Z
 - The keys are those of the browser: an arrow key moves the value 1 step, and Home and End go to the ends.
 - A screen reader reads `label`, then the value with the text of `valueLabel`, then `help`.
 - Write the ends of the scale in `help` when they are important, such as "1 to 8".
+- A screen reader reads `filledLabel` with the control, before the `help`.
 
 ## Mistakes
 
@@ -35,3 +36,5 @@ timestamp: 2026-12-23T22:00:00Z
 - A `valueLabel` with no `{value}`. The build stops.
 - A request to the server at each `input` event. Listen to `change`: the browser sends it when the user lets go.
 - `min` or `max` as the only check. The server must check the value too.
+- `filledLabel` for a value that the user wrote, or a `help` such as "Filled by agent-2". Write who filled the value in `filledLabel`, and keep the `help`.
+- The same `filledLabel` after the user changed the value. The line stays away until the text changes. Take it away with the change, and set it again when the agent fills the value again.

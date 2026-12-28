@@ -2,6 +2,7 @@ import { checkboxGroup } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import CheckboxGroup from './CheckboxGroup.svelte';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { filledLook } from '@odere-pro/ui-components-kit-test-kit/filled-line.ts';
 import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import {
   checkedValues,
@@ -76,6 +77,14 @@ export const DisabledOption = {
     const states = inputsOf(canvas).map(({ disabled }) => disabled);
     await expect(states).toEqual([true, false, false]);
     await expect(getComputedStyle(firstOf(canvas, 'legend')).opacity).toBe('1');
+  },
+};
+
+export const Filled = {
+  args: fixtures.filled,
+  play: async ({ canvasElement: canvas }: Play) => {
+    await groupLook(canvas);
+    await filledLook(canvas);
   },
 };
 

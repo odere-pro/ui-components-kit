@@ -1,11 +1,12 @@
 import { toastMessages } from '@odere-pro/ui-components-kit-core';
 import { bindExample, type Bind } from '../../compositions/shared/bind-example.ts';
+import { showSummary } from '../../compositions/shared/checks.ts';
 import { find, giveTitleFocus } from '../../compositions/shared/find.ts';
 import { isSending, showSending, submitOf } from '../../compositions/shared/submit.ts';
 import { agentOf } from './agent.ts';
 import { faultsOf, spaceIn, type Fault } from './checks.ts';
-import { checked } from './data.ts';
-import { giveFocus, packingListOf, placeOf, setFault, valuesOf } from './fields.ts';
+import { labels } from './data.ts';
+import { packingListOf, placeOf, setFault, valuesOf } from './fields.ts';
 
 type Answer = () => Promise<void>;
 
@@ -31,20 +32,9 @@ const showPlan = (root: HTMLElement): void => {
 };
 
 const showFaults = (root: HTMLElement, faults: Fault[]): void => {
-  for (const name of checked as Fault['name'][])
+  for (const name of Object.keys(labels) as Fault['name'][])
     setFault(root, name, faults.find((fault) => fault.name === name)?.text);
-  const summary = find(root, '[data-summary]');
-  summary.hidden = faults.length === 0;
-  find(summary, ':scope > p > span').textContent =
-    faults.length === 1
-      ? '1 field needs a change'
-      : `${String(faults.length)} fields need a change`;
-  for (const item of summary.querySelectorAll<HTMLElement>('[data-fault]')) {
-    const fault = faults.find(({ name }) => name === item.dataset.fault);
-    item.hidden = fault === undefined;
-    if (fault) find(item, 'a').textContent = fault.text;
-  }
-  if (faults.length > 0) summary.focus();
+  showSummary(root, faults, labels);
 };
 
 export const newDelivery = ({ agent: thinks, server }: { agent: Answer; server: Answer }): Bind =>
@@ -92,12 +82,6 @@ export const newDelivery = ({ agent: thinks, server }: { agent: Answer; server: 
       const field = (target as HTMLElement).closest<HTMLElement>('[data-field]')?.dataset.field;
       if (field !== undefined) agent.keepOwn(field);
       showPlan(root);
-    });
-    listen(find(form, '[data-summary]'), 'click', (event) => {
-      const item = (event.target as HTMLElement).closest<HTMLElement>('[data-fault]');
-      if (item === null) return;
-      event.preventDefault();
-      giveFocus(root, item.dataset.fault ?? '');
     });
     listen(find(form, '[data-agent]'), 'click', ({ target }) => {
       const { value } =

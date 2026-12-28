@@ -1,0 +1,35 @@
+---
+import Checkbox from '@odere-pro/ui-components-kit-astro/Checkbox.astro';
+import CheckboxGroup from '@odere-pro/ui-components-kit-astro/CheckboxGroup.astro';
+
+const stores = [
+  { value: 'store-1', label: 'Store 1' },
+  { value: 'store-2', label: 'Store 2' },
+  { value: 'store-3', label: 'Store 3' },
+];
+---
+
+<Checkbox id="all-stores" label="All stores" name="all-stores" indeterminate />
+<CheckboxGroup
+  id="some-stores"
+  label="Stores in the report"
+  name="store"
+  options={stores}
+  values={['store-1']}
+/>
+
+<script>
+  const all = document.querySelector<HTMLInputElement>('#all-stores input');
+  const group = document.getElementById('some-stores');
+  if (all && group) {
+    const boxes = [...group.querySelectorAll('input')];
+    group.addEventListener('change', () => {
+      const count = boxes.filter((box) => box.checked).length;
+      all.checked = count === boxes.length;
+      all.indeterminate = count > 0 && count < boxes.length;
+    });
+    all.addEventListener('change', () => {
+      for (const box of boxes) box.checked = all.checked;
+    });
+  }
+</script>

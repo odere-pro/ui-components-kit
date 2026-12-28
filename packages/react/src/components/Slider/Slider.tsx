@@ -16,6 +16,7 @@ import {
 import { checked } from '../../checked.ts';
 import { rangeControl } from '../../form/controls.ts';
 import FormControl from '../../form/FormControl.tsx';
+import { useFilled } from '../../form/use-filled.ts';
 import { useFormValue, type OnChange } from '../../form/use-form-value.ts';
 import { useRoot, useShown } from '../../use-root.ts';
 
@@ -30,17 +31,19 @@ export default function Slider({
   value,
   defaultValue,
   onChange,
+  filledLabel,
   ref: page,
   ...props
 }: SliderProps) {
   const uid = useId();
+  const [filled, filler] = useFilled(filledLabel);
   const { root, ref } = useRoot(page);
   const [last, setLast] = useState(value);
   if (value !== undefined && value !== null && !Object.is(value, last)) setLast(value);
   const kept = value ?? last;
   checked(
     'Slider',
-    { ...props, value: (kept ?? defaultValue) as ContractProps['value'] },
+    { ...props, filledLabel, value: (kept ?? defaultValue) as ContractProps['value'] },
     sliderProblems,
   );
   const {
@@ -56,7 +59,7 @@ export default function Slider({
   } = givenProps(slider.props, props);
   const shown = useFormValue(root, { value: kept, defaultValue, onChange }, rangeControl) ?? 0;
   useShown(root, sliderValue.bindSlider, JSON.stringify([shown, min, max, step, valueLabel]));
-  const parts = formControlParts('slider', { help }, uid);
+  const parts = formControlParts('slider', { help, filledLabel: filled }, uid);
   const text = sliderText(shown, valueLabel);
   return (
     <FormControl
@@ -72,6 +75,7 @@ export default function Slider({
       ref={ref}
       label={label}
       parts={parts}
+      filler={filler}
       value={
         <output data-part="value" htmlFor={parts.controlId} aria-live="off">
           {text}

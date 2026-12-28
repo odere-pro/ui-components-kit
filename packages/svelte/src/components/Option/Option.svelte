@@ -28,9 +28,9 @@
   <input
     data-part="control"
     type="radio"
+    defaultChecked={bound.start === true}
     {name}
     {value}
-    defaultChecked={bound.start === true}
     required={required === true}
     disabled={disabled === true}
   /><span data-part="label">{label}</span>

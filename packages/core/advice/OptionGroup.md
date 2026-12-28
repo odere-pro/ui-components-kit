@@ -27,6 +27,7 @@ timestamp: 2026-12-23T16:00:00Z
 - `label` is the visible title, and a screen reader reads it as the name of the group.
 - Tab moves to the checked option, and the arrow keys move the choice.
 - After a failed send, show the message, and move the focus to its first option.
+- A screen reader reads `filledLabel` with the control, before the `help`.
 
 ## Mistakes
 
@@ -34,3 +35,5 @@ timestamp: 2026-12-23T16:00:00Z
 - No option for "none" when that is an answer. The user cannot clear a choice.
 - 2 groups with the same `name` in 1 form. The browser takes them as 1 group.
 - A `message` with no `invalidLabel`. The word, such as "Invalid.", tells the state without the colour of the icon.
+- `filledLabel` for a value that the user wrote, or a `help` such as "Filled by agent-2". Write who filled the value in `filledLabel`, and keep the `help`.
+- The same `filledLabel` after the user changed the value. The line stays away until the text changes. Take it away with the change, and set it again when the agent fills the value again.

@@ -2,6 +2,7 @@ import { slider, sliderValue } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import Slider from './Slider.tsx';
 import { tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { filledLook } from '@odere-pro/ui-components-kit-test-kit/filled-line.ts';
 import { gapBetween, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import { stopComponentScripts } from '../../test/component-scripts.ts';
 import { controlOf, disabledLook, focused, partOf, type Play } from '../../test/form-control.ts';
@@ -81,6 +82,14 @@ export const Disabled = {
     await look(play, '60');
     await disabledLook(play);
     await expect(getComputedStyle(partOf(play.canvasElement, 'value')).opacity).toBe('1');
+  },
+};
+
+export const Filled = {
+  args: fixtures.filled,
+  play: async (play: Play) => {
+    await look(play, '45% of the van');
+    await filledLook(play.canvasElement);
   },
 };
 

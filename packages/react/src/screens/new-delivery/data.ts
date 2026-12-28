@@ -33,7 +33,16 @@ export const care = [
   { value: 'call', label: 'Call the store first' },
 ];
 
-export const checked = ['from', 'to', 'day', 'time', 'item', 'boxes', 'van', 'list'];
+export const labels = {
+  from: 'From',
+  to: 'To',
+  day: 'Day',
+  time: 'Time',
+  item: 'Item',
+  boxes: 'Boxes',
+  van: 'Kind of van',
+  list: 'Packing list',
+};
 
 type Step = { name: keyof Values; words: string; value: string[] };
 

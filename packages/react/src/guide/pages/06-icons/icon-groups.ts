@@ -89,6 +89,7 @@ export const iconGroups: readonly IconGroup[] = [
     text: 'Next to a word that says the same, because an icon alone does not explain a state. The spinner is not for an agent at work: its words move.',
     icons: entries({
       checkmark: 'Done',
+      subtract: 'Some chosen',
       warning: 'Warning',
       error_circle: 'Error',
       info: 'Information',
