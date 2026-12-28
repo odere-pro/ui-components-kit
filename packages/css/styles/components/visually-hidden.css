@@ -2,6 +2,7 @@
 
 @layer components {
   .ui-visually-hidden,
+  .ui-copy-button[data-label-hidden] > button:not([data-state='error']) > [data-ui-copy-label],
   .ui-bar-chart > [data-part='data'],
   .ui-bullet-chart > [data-part='data'],
   .ui-line-chart > [data-part='data'] {

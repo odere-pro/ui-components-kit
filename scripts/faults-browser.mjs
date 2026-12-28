@@ -92,6 +92,15 @@ export const browserFaults = [
     replace: '    flex-direction: column;\n    align-items: flex-end;',
   },
   {
+    id: 'copy-over-code',
+    layer: 'story',
+    on: 'components/CopyButton/',
+    fault: 'The button of a CopyButton covers the code',
+    file: style('copy-button'),
+    find: '    grid-area: 1 / 1;\n    min-inline-size: 0;',
+    replace: '    grid-area: 1 / 1 / 2 / -1;\n    min-inline-size: 0;',
+  },
+  {
     id: 'story-before',
     layer: 'measure',
     on: 'measure/walk.test.ts',

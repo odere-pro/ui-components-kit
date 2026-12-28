@@ -22,12 +22,14 @@ export type CopyButtonProps = Own & Omit<ComponentProps<'div'>, keyof Own>;
 
 export default function CopyButton({ children, ref: page, ...props }: CopyButtonProps) {
   const { root, ref } = useRoot(page);
-  const { label, done, error, errorLabel, description, ...attributes } = givenProps(
-    copyButton.props,
-    checked('CopyButton', props, copyButtonProblems),
-  );
+  const { label, done, error, errorLabel, description, language, labelHidden, ...attributes } =
+    givenProps(copyButton.props, checked('CopyButton', props, copyButtonProblems));
   useShown(root, bindWithCode, label);
-  const own = { className: 'ui-copy-button', 'data-ui-copy': '' };
+  const own = {
+    className: 'ui-copy-button',
+    'data-ui-copy': '',
+    'data-label-hidden': labelHidden === true ? '' : undefined,
+  };
   return (
     <div {...rootAttributes(own, attributes)} ref={ref}>
       <button
@@ -53,6 +55,7 @@ export default function CopyButton({ children, ref: page, ...props }: CopyButton
           </>
         )}
       </button>
+      {language !== undefined && <span data-part="language">{language}</span>}
       {children}
       <span data-ui-copy-live="" aria-live="polite">
         <VisuallyHidden text="" />

@@ -18,7 +18,7 @@ CheckboxGroup,component,"A title and a list of Checkboxes, for more than 1 choic
 EmptyState,component,"The block in the place of a view that has no data, with one button for the next step",BlankSlate; NoData
 ErrorNote,component,"An error at its place on the page, with its icon, its word, a message and one quiet button",ErrorBanner; ErrorAlert
 ErrorSummary,component,"The errors of a form in 1 Callout at its top, with a link to each field",ErrorList; ValidationSummary
-CopyButton,component,A copy button over a code block,ClipboardButton; CopyIcon
+CopyButton,component,A copy button in the corner of a code block,ClipboardButton; CopyIcon
 DataTable,component,A table that a CSV text fills,CsvTable; Grid
 Dialog,component,A window on top of the page that asks one question and that the user must answer or close. Also the name of its behaviour,Modal; Popup; Lightbox
 Field,component,"One form field: a label, a native input, and the text under it",TextField; FormField
