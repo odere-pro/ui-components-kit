@@ -34,16 +34,17 @@ const moreOf = (canvas: HTMLElement) => ({
   rest: firstOf<HTMLElement>(canvas, '[data-part="more-list"]'),
 });
 
-const inOneLine = async (bar: HTMLElement) => {
-  await expect(boxOf(bar).height).toBe(55);
-  await expect(bar.scrollWidth).toBeLessThanOrEqual(bar.clientWidth);
-  const middle = boxOf(bar).top + 27.5;
-  for (const link of bar.querySelectorAll('a')) {
-    if (!link.checkVisibility()) continue;
-    await expect(boxOf(link).height).toBe(34);
-    await expect(boxOf(link).top + 17).toBeCloseTo(middle, 0);
-  }
-};
+const inOneLine = (bar: HTMLElement) =>
+  waitFor(async () => {
+    await expect(boxOf(bar).height).toBe(55);
+    await expect(bar.scrollWidth).toBeLessThanOrEqual(bar.clientWidth);
+    const middle = boxOf(bar).top + 27.5;
+    for (const link of bar.querySelectorAll('a')) {
+      if (!link.checkVisibility()) continue;
+      await expect(boxOf(link).height).toBe(34);
+      await expect(boxOf(link).top + 17).toBeCloseTo(middle, 0);
+    }
+  });
 
 export default {
   title: 'Compositions/Navigation/AppNav/In a top bar',
@@ -113,6 +114,7 @@ export const TopMoreOpen = {
     const { bar, list } = at(canvasElement, 880);
     const { more, rest } = moreOf(canvasElement);
     await waitFor(() => expect(more).toBeVisible());
+    await inOneLine(bar);
     more.focus();
     await userEvent.keyboard('{Enter}');
     await expect(more).toHaveAttribute('aria-expanded', 'true');
