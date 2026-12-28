@@ -1,4 +1,12 @@
 export function watchPage() {
+  const heard = [];
+  window.lastEvents = () => heard.slice(-20);
+  for (const type of ['focusin', 'focusout', 'input', 'toggle'])
+    document.addEventListener(
+      type,
+      ({ target }) => heard.push(`${Math.round(performance.now())} ms ${type} ${target.nodeName}`),
+      true,
+    );
   const live = new Map();
   const add = (label, key) => live.set(key, label);
   const places = () => [

@@ -11,7 +11,13 @@ import {
 } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, within } from 'storybook/test';
 import { answerAfter, heldAnswer } from '../../compositions/shared/fake-server.ts';
-import { keepPage, startExample, toastSays, type Play } from '../../compositions/shared/story.ts';
+import {
+  isUnderBadge,
+  keepPage,
+  startExample,
+  toastSays,
+  type Play,
+} from '../../compositions/shared/story.ts';
 import AgentTasks from './AgentTasks.tsx';
 import { agentTasks } from './agent-tasks.ts';
 
@@ -108,6 +114,7 @@ export const AgentAsks = {
     const { page, card } = await start(canvasElement);
     await userEvent.click(card(cart).getByRole('button', { name: 'Answer the question' }));
     await expect(page.getByRole('heading', { name: /cart of a guest stay/ })).toBeVisible();
+    await isUnderBadge(page.getByText(/^A guest has no account/));
     await expect(page.getByRole('radio', { name: /30 days/ })).toBeChecked();
     await expect(page.getByRole('button', { name: 'Send the answer' })).toBeVisible();
   },
