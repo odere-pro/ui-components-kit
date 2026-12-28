@@ -32,7 +32,8 @@ The rules in this table have no exception. Each rule has a proof command.
 
 | Rule | Why | Source | Check | State |
 |---|---|---|---|---|
-| Run `make check` before each commit and each push | One gate gives one proof that the repo is green | `AGENTS.md` | `make check` | live |
+| Run `make check` before each commit | One gate gives one proof that the repo is green | `AGENTS.md` | `make check` | live |
+| A push runs only the light checks, and the job `CI passed` waits for each other job of `ci.yml` | A slow hook makes people skip it | `docs/adr/0035-light-checks-before-a-push.md` | `node --test scripts/hooks-wiring.test.mjs`, `node --test scripts/ci-passed.test.mjs` | live |
 | Each Markdown link resolves | A broken link sends a reader to nothing | `docs/README.md` | `make docs all` | live |
 | Each guide has a row in the docs index | A reader finds each guide from one place | `docs/README.md` | `make docs standards` | live |
 | Each rule row of this register names a command or a check | A rule with no check is a wish | `docs/standards.md` | `make docs standards` | live |

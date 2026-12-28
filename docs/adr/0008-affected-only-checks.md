@@ -10,7 +10,7 @@ Bottom line: Checks and CI/CD run only the work that a change touches or affects
 
 ## Status
 
-Accepted on 2026-12-20.
+Superseded in part on 2026-12-28 by [record 0035](0035-light-checks-before-a-push.md): the full affected run is in CI, not on pre-push. It was accepted on 2026-12-20. The rest stays.
 
 ## Context
 

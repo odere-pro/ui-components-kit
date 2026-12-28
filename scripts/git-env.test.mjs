@@ -39,9 +39,9 @@ test('HOOK-ENV the temp-repo tests leave the repo of GIT_DIR alone, as in a git 
   assert.equal(result.status, 0, String(result.stdout));
 });
 
-test('HOOK-ENV pre-push clears the local git variables before make check', () => {
+test('HOOK-ENV pre-push clears the local git variables before the checks', () => {
   const hook = execFileSync('cat', ['.githooks/pre-push'], { cwd: ROOT, encoding: 'utf8' });
   const clear = hook.indexOf('git rev-parse --local-env-vars');
   assert.ok(clear >= 0);
-  assert.ok(clear < hook.indexOf('make --no-print-directory check'));
+  assert.ok(clear < hook.indexOf('\nmake '));
 });
