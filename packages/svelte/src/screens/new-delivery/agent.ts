@@ -1,6 +1,6 @@
 import { aura } from '@odere-pro/ui-components-kit-core';
 import { find } from '../../compositions/shared/find.ts';
-import { placeOf, read, setHelp, write } from './fields.ts';
+import { placeOf, read, setFilled, setHelp, write } from './fields.ts';
 import { steps } from './data.ts';
 
 type Agent = {
@@ -65,7 +65,7 @@ export const agentOf = (
     if (isStopped(now) || own.has(name)) return;
     before.set(name, read(place));
     put(name, value);
-    setHelp(place, 'Filled by agent-2');
+    setFilled(place, 'Filled by agent-2');
   };
 
   return {
@@ -92,13 +92,13 @@ export const agentOf = (
     putBack: () => {
       for (const [name, value] of before) {
         put(name, value);
-        setHelp(placeOf(root, name));
+        setFilled(placeOf(root, name));
       }
       before.clear();
       show('Your own values are back.');
     },
     keep: () => {
-      for (const name of before.keys()) setHelp(placeOf(root, name));
+      for (const name of before.keys()) setFilled(placeOf(root, name));
       before.clear();
       show('');
     },
@@ -106,7 +106,7 @@ export const agentOf = (
       if (isWriting) return;
       own.add(name);
       if (!before.delete(name)) return;
-      setHelp(placeOf(root, name));
+      setFilled(placeOf(root, name));
       if (!run) show(before.size === 0 ? '' : (result.textContent ?? ''));
     },
   };

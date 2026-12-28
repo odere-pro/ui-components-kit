@@ -72,6 +72,7 @@ export const bindOrders = bindExample('orders', (root, signal) => {
       ...(chosen === 0 ? [] : [`${String(chosen)}\u00a0chosen`]),
     ].join('. ');
     all.checked = open.length > 0 && chosen === open.length;
+    all.indeterminate = chosen > 0 && chosen < open.length;
     all.disabled = open.length === 0;
     find(root, '[data-actions]').hidden = chosen === 0;
     find(root, 'button[data-value="clear"]').hidden = words.length === 0 || shown.length === 0;

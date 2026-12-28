@@ -62,7 +62,7 @@
           <thead>
             <tr>
               <th scope="col" data-choose>
-                <Checkbox name="all" label="Choose all shown orders" />
+                <Checkbox name="all" label="Choose all shown orders" labelHidden />
               </th>
               <th scope="col">Order</th>
               <th scope="col">Store</th>
@@ -82,7 +82,12 @@
                 data-total={kronor(total)}
               >
                 <td data-choose>
-                  <Checkbox name="order" value={number} label={`Choose order ${number}`} />
+                  <Checkbox
+                    name="order"
+                    value={number}
+                    label={`Choose order ${number}`}
+                    labelHidden
+                  />
                 </td>
                 <th scope="row"><Link href={orderHref(number)} label={number} /></th>
                 <td>{store}</td>
