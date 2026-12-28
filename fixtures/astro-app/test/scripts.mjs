@@ -235,6 +235,15 @@ export const checks = {
     assert.equal(await results.count(), 6);
     await page.keyboard.press('Escape');
   },
+  async Table(root, page) {
+    const fits = async (width) => {
+      await root.evaluate((element, value) => (element.style.inlineSize = value), width);
+      await frame(page);
+      return root.evaluate((element) => element.hasAttribute('data-fits'));
+    };
+    assert.equal(await fits('60px'), false);
+    assert.equal(await fits(''), true);
+  },
   async TaskCard(root) {
     const review = root.locator('[data-value="review"]');
     assert.equal((await heard(root, 'review', () => review.click())).length, 1);

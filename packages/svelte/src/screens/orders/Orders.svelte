@@ -81,7 +81,7 @@
                 data-state={state}
                 data-total={kronor(total)}
               >
-                <td data-choose>
+                <td data-short data-choose>
                   <Checkbox
                     name="order"
                     value={number}
@@ -89,17 +89,17 @@
                     labelHidden
                   />
                 </td>
-                <th scope="row"><Link href={orderHref(number)} label={number} /></th>
-                <td>{store}</td>
-                <td data-wide="detail"><time datetime={day}>{day}</time></td>
-                <td>
+                <th scope="row" data-short><Link href={orderHref(number)} label={number} /></th>
+                <td data-short>{store}</td>
+                <td data-short data-wide="detail"><time datetime={day}>{day}</time></td>
+                <td data-short>
                   {#each rowStates as { value, label, tone } (value)}
                     <Badge {label} {tone} data-value={value} hidden={value !== state} />
                   {/each}
                 </td>
-                <td data-wide="detail" data-num>{items}</td>
-                <td data-wide data-num>{kronor(total)}</td>
-                <td data-row-menu="actions">
+                <td data-short data-wide="detail" data-num>{items}</td>
+                <td data-short data-wide data-num>{kronor(total)}</td>
+                <td data-short data-row-menu="actions">
                   <Menu label={`Actions of order ${number}`} items={entriesFor(store)} iconAlone>
                     {#snippet icon()}{@html moreHorizontal16}{/snippet}
                   </Menu>

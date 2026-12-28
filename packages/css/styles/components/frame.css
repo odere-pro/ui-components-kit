@@ -277,6 +277,17 @@
     scroll-margin-block-start: var(--ui-height-large);
   }
 
+  .ui-frame:has(> [data-slot='top']) > main .ui-table[data-fits] > table > thead th {
+    inset-block-start: var(--ui-height-large);
+  }
+
+  .ui-frame:has(> [data-slot='top']) > main .ui-table[data-fits] > table > tbody :is(tr, tr *) {
+    scroll-margin-block-start: calc(
+      var(--ui-height-large) + var(--ui-type-label-line-height) + var(--ui-space-3) +
+        var(--ui-border-width)
+    );
+  }
+
   .ui-frame:not(:has(> [data-slot='left']))::before {
     display: none;
   }
@@ -453,6 +464,17 @@
     .ui-frame > :is(main, [data-slot='right']),
     .ui-frame > :is(main, [data-slot='right']) * {
       scroll-margin-block-start: var(--ui-height-large);
+    }
+
+    .ui-frame:has(> [data-slot='left']) > main .ui-table[data-fits] > table > thead th {
+      inset-block-start: var(--ui-height-large);
+    }
+
+    .ui-frame:has(> [data-slot='left']) > main .ui-table[data-fits] > table > tbody :is(tr, tr *) {
+      scroll-margin-block-start: calc(
+        var(--ui-height-large) + var(--ui-type-label-line-height) + var(--ui-space-3) +
+          var(--ui-border-width)
+      );
     }
 
     @media (scripting: none) {

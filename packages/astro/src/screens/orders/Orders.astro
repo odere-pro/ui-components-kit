@@ -76,7 +76,7 @@ import { entriesFor, lead, rowStates, stateOptions, storeOptions } from './data.
               data-state={state}
               data-total={kronor(total)}
             >
-              <td data-choose>
+              <td data-short data-choose>
                 <Checkbox
                   name="order"
                   value={number}
@@ -84,17 +84,17 @@ import { entriesFor, lead, rowStates, stateOptions, storeOptions } from './data.
                   labelHidden
                 />
               </td>
-              <th scope="row"><Link href={orderHref(number)} label={number} /></th>
-              <td>{store}</td>
-              <td data-wide="detail"><time datetime={day}>{day}</time></td>
-              <td>
+              <th scope="row" data-short><Link href={orderHref(number)} label={number} /></th>
+              <td data-short>{store}</td>
+              <td data-short data-wide="detail"><time datetime={day}>{day}</time></td>
+              <td data-short>
                 {rowStates.map(({ value, label, tone }) => (
                   <Badge label={label} tone={tone} data-value={value} hidden={value !== state} />
                 ))}
               </td>
-              <td data-wide="detail" data-num>{items}</td>
-              <td data-wide data-num>{kronor(total)}</td>
-              <td data-row-menu="actions">
+              <td data-short data-wide="detail" data-num>{items}</td>
+              <td data-short data-wide data-num>{kronor(total)}</td>
+              <td data-short data-row-menu="actions">
                 <Menu label={`Actions of order ${number}`} items={entriesFor(store)} iconAlone>
                   <Fragment slot="icon" set:html={moreHorizontal16} />
                 </Menu>

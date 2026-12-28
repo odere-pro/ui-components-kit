@@ -16,6 +16,7 @@ import { bindChangePreview } from './preview-decisions.ts';
 import { bindPopover } from './popover.ts';
 import { watchProgress } from './progress.ts';
 import { bindReviewPanel } from './review-flow.ts';
+import { bindRowNotes } from './row-notes.ts';
 import { bindScrollspy } from './scrollspy.ts';
 import { bindSummaries } from './summary.ts';
 import { bindTaskCard } from './task-review.ts';
@@ -64,6 +65,12 @@ const binders: Record<string, Binder> = {
   previewDecisions: (root) => bindChangePreview(root),
   diffDecisions: (root) => bindInlineDiff(root),
   reviewFlow: (root) => bindReviewPanel(root),
+  rowNotes: (root) => {
+    root.className = 'ui-table';
+    root.innerHTML =
+      '<table><tbody data-closed-label="Closed" data-open-label="Open"><tr><th>1</th></tr><tr data-part="detail-row"><td></td></tr></tbody></table>';
+    return bindRowNotes(root);
+  },
   progress: (root) => {
     root.append(el('div', { 'data-ui-progress': '' }));
     return watchProgress(root, window);
@@ -135,8 +142,8 @@ describe('C-1 each DOM behaviour takes a root element and returns a cleanup func
     document.body.replaceChildren();
   });
 
-  it('covers the 21 DOM behaviours', () => {
-    expect(Object.keys(binders)).toHaveLength(21);
+  it('covers the 22 DOM behaviours', () => {
+    expect(Object.keys(binders)).toHaveLength(22);
   });
 
   it.each(Object.keys(binders))('%s removes each listener that it added', (name) => {

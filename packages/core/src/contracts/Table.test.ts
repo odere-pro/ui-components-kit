@@ -41,6 +41,10 @@ describe('W22-1 Table: a required caption and the rules of its rows', () => {
     expect(table.props.compact).toEqual({ type: 'boolean', optional: true });
   });
 
+  it('has the option stickyHead (Table Q-22)', () => {
+    expect(table.props.stickyHead).toEqual({ type: 'boolean', optional: true });
+  });
+
   it('has an optional rowHeader column index (Table Q-14)', () => {
     expect(table.props.rowHeader).toEqual({ type: 'number', optional: true });
   });

@@ -137,6 +137,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `color.line` | `--ui-color-line` | Light `#D5D4D0`, dark `#333333` | L-4, K-7, C-1, C-2 | The header line, the row lines and the scrollbar thumb. Decoration only. Not an ink line |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The text of each cell |
 | `color.surface` | `--ui-color-surface` | The surface | M-3 | A body row, on hover (Q-21, Q-24) |
+| `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms | M-3 | The fade of the fill of a row (Q-24) |
+| `height.large` | `--ui-height-large` | 55 px | S-5 | In the style of the [Frame](Frame.md): the place of a header row that stays under its top bar (Q-22) |
 | `color.page` | `--ui-color-page` | The ground | C-1, C-2 | Behind a header row that stays in place. On a Card, it is `color.surface` (Q-22) |
 | `space.9` | `--ui-space-9` | 144 px | L-1 | The least width of a long cell (Q-23) |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2 | The text of each header cell: C-1 gives muted for labels. The caption (Q-3) |
@@ -172,7 +174,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | DS-4 | The spec uses the terms Table, DataTable, FilterBar, caption, focus ring, focus-visible, slot, line, text, ground and space. Proposed terms are at the end |
 | DS-5 | On `:focus-visible`, the scroll box shows a 2 px outline in `color.focus` with an offset of 2 px (L-4). Do not remove the outline with no ring in its place |
 | DS-6 | The scroll box is the one control of the Table, with each row that has a note. Such a row is 34 px high or more. A Link in a cell is an inline target. The scroll box is as large as the Table, so it is larger than 24 by 24 px. The scrollbar is a control of the browser, so WCAG 2.5.8 does not apply to its thumb |
-| DS-7 | The Table has no transition and no animation. Reduced motion has nothing to stop (M-5) |
+| DS-7 | The fill of a row on hover is the only transition, with the fade of M-3. With reduced motion, the fill changes with no fade (M-5) |
 
 ## Fixtures
 
@@ -184,6 +186,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `captionHidden` | `caption: "Orders"`, `captionHidden: true`, `head: ["Day", "Result", "Time (h)"]`, `rows: [["Monday", "Pass", "2.5"]]`, `numeric: [2]` | A table with a name that does not show |
 | `total` | `caption: "Items of order 2178"`, `head: ["Item", "Pieces", "Price"]`, `rows: [["Wool blanket, grey", "1", "549 kr"], ["Candle holder, brass", "1", "199 kr"]]`, `numeric: [1, 2]`, `total: ["Total", "2", "748 kr"]` | A total row in weight 500 at the end (Q-18) |
 | `totalCompact` | `caption: "Orders of each store"`, `head: ["Store", "Orders", "Total"]`, 4 rows, `numeric: [1, 2]`, `compact: true`, `total: ["Total of the 4 stores with an order this week", "14", "14 032 kr"]` | A total row of 34 px with a long name that wraps in a narrow column |
+| `stickyHead` | The caption, the `head` and the `numeric` of `default`, `stickyHead: true`, and 40 rows: `day-01` to `day-40`, `Fail` in each fourth row from the first and `Pass` in the others, and a time from `1.5` to `5.4`. A story shows it in a frame of 1000 px and of 320 px | At 1000 px, the header row stays at the top of the window, and no row shows through it. At 320 px, the table scrolls in its box, and the header row scrolls with the rows (Q-22) |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
@@ -192,7 +195,6 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `shortCells` | `caption: "Checks of each rule"`, `head: ["Rule", "Result", "Note"]`, `rows: [["R-M10", "Not checked", "A note of 32 characters is short"], ["R-M11", "Pass", "A note of 33 characters can wrap."]]`, in a frame of 390 px | The first 5 short cells and the note of 32 characters stay on 1 line. The note of 33 characters wraps (Q-19) |
 | `shortCellsSlot` | The words of `shortCells` in the slot `rowsContent`, with a Link in the first cell of each row | The page writes `data-short`. The look is the look of `shortCells` |
 | `firstLine` | As `shortCells`, with `head: ["Rule of the project", "Result", "Note"]` | The header cell stays on 1 line. The 3 cells of the second row align on their first line (Q-20) |
-| `stickyHead` | As `default` with 40 rows, `stickyHead: true`, in a frame of 1000 px and of 320 px | At 1000 px, the header row stays at the top of the window, and no row shows through it. At 320 px, the table scrolls in its box, and the header row scrolls with the rows (Q-22) |
 | `longCell` | As `shortCells`, with 4 short columns and 1 long cell, in a frame of 320 px | The long cell is 144 px wide or more. The page does not scroll to the side (Q-23) |
 | `rowHover` | As `default`. The test puts the pointer on a row | The row has `color.surface`. Each text in it has 4.5:1 or more (Q-24) |
 | `rowNote` | 3 rows in the slot `rowsContent`, each with a note, under a FilterBar | A press on the row and Enter on the row open the note under it. A second press closes it, and a second note closes the first. Escape closes it, and the focus is on the row. The hidden text says the state. A press on a Link in the row opens no note. The count of the FilterBar is 3 (Q-21) |

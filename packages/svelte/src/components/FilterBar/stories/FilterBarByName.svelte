@@ -27,9 +27,9 @@
       </thead>
       <tbody>
         {#each orders as { customer, order, state, label, tone } (order)}<tr data-values={state}>
-            <th scope="row">{customer}</th>
-            <td>{order}</td>
-            <td><Badge {label} {tone} /></td>
+            <th scope="row" data-short>{customer}</th>
+            <td data-short>{order}</td>
+            <td data-short><Badge {label} {tone} /></td>
           </tr>{/each}
       </tbody>
     {/snippet}

@@ -15,6 +15,7 @@
     corner-shape: squircle;
     background: var(--ui-color-surface);
     color: var(--ui-color-text);
+    white-space: normal;
     box-shadow: var(--ui-shadow-soft);
     transform-origin: 0 0;
   }
