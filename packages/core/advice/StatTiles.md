@@ -16,6 +16,7 @@ timestamp: 2026-12-23T12:30:00Z
 - There are many numbers or rows: use a Table or a DataTable.
 - The reader compares amounts: use a BarChart.
 - The number changes over time and the direction matters: use a LineChart.
+- Each part has its own content, such as a chart or a table: use a CardGrid.
 
 ## Accessibility
 

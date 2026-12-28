@@ -173,6 +173,7 @@ describe('the clean text', () => {
       'type Part = { left?: ReactNode };',
     ].join('\n');
     expect(slotsOf(source)).toEqual(['actions', 'children']);
+    expect(slotsOf('type Own = { card?: (item: Item) => ReactNode };')).toEqual(['card']);
     expect(slotsOf('type CardProps = ContractProps;')).toEqual([]);
   });
 

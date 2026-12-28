@@ -148,6 +148,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | Kbd | None | Markdown has no mark for a key. Code in a line does not say that it is a key |
 | AppNav | None | It is the navigation of the app |
 | Breadcrumbs | None | They show the place of a page in the app. A file does not know its place between other files |
+| CardGrid | None | It arranges the parts of an overview of an app. A file has its parts in the order of its text |
 | FilterBar | None | It needs the filters of the page. A page can put a DataTable of its own next to it |
 | Field | None | Markdown has no form |
 | Option | None | As the Field |

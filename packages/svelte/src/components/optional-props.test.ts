@@ -38,7 +38,15 @@ const REFUSED: Readonly<Record<string, string>> = {
 const SAMPLES: Props = { 'ReviewPanel.currentFile': 'src/report.test.ts' };
 
 const NEEDED: Readonly<Record<string, Props>> = { FilterBar: { table: 'orders' } };
+const CARD_TEXTS = {
+  earlierLabel: 'Move {card} earlier',
+  laterLabel: 'Move {card} later',
+  removeLabel: 'Remove {card}',
+  movedText: '{card}: {place} of {total}',
+  removedText: '{card} is removed',
+};
 const NEEDS: Needs = {
+  'CardGrid.arrange': { alone: CARD_TEXTS, bare: CARD_TEXTS },
   'Button.sending': {
     alone: { sendingLabel: 'Saving' },
     bare: { sendingLabel: 'Saving' },

@@ -2,6 +2,7 @@ import { StrictMode, type ComponentType } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import * as core from '@odere-pro/ui-components-kit-core';
+import CardGrid from '../components/CardGrid/CardGrid.tsx';
 import ChangePreview from '../components/ChangePreview/ChangePreview.tsx';
 import Composer from '../components/Composer/Composer.tsx';
 import Dialog from '../components/Dialog/Dialog.tsx';
@@ -21,6 +22,7 @@ type Part = readonly [component: ComponentType<never>, props: object];
 export type Heard = { by: string; detail: unknown };
 
 const parts: Partial<Record<keyof ComponentEvents, Part>> = {
+  CardGrid: [CardGrid, { ...core.cardGrid.fixtures.arrange }],
   ChangePreview: [ChangePreview, core.changePreview.fixtures.default],
   Composer: [
     Composer,

@@ -21,6 +21,7 @@ import Toast from '../components/Toast/Toast.tsx';
 import Tooltip, { type TooltipProps } from '../components/Tooltip/Tooltip.tsx';
 import { agentParts } from './agent-changes.tsx';
 import { auraParts } from './aura-changes.tsx';
+import { cardParts } from './card-changes.tsx';
 import { textParts } from './text-changes.tsx';
 
 export { setAgentState } from './agent-changes.tsx';
@@ -92,6 +93,7 @@ const parts = {
   Tooltip: [TooltipProbe, core.tooltip.fixtures.default],
   ...agentParts,
   ...auraParts,
+  ...cardParts,
   ...textParts,
 } as const;
 

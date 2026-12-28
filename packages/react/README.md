@@ -6,7 +6,7 @@ The React components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 
 <!-- components:start -->
 
-The package has 69 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
+The package has 70 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -71,6 +71,7 @@ The package has 69 components. [See each one in the Storybook](https://odere-pro
 |---|---|
 | [Callout](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-callout--default) | A note, a tip or a warning in a text that the reader must not miss. |
 | [Card](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-card--default) | A block that keeps the parts of one item together: a label, a title, a text, more content and its buttons. |
+| [CardGrid](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-card-grid--default) | An even grid that puts independent cards next to each other, and lets the user move and remove them. |
 | [Divider](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-divider--default) | A thin line between 2 topics of a text that have no heading between them. |
 | [Figure](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-figure--default) | A picture, a drawing or a chart in a page, with a caption under it. |
 | [Kbd](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-kbd--default) | The keys of a shortcut as small key signs, such as ⌘ K, next to the action that they start. |

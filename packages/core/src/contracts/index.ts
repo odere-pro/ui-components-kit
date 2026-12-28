@@ -28,6 +28,8 @@ export * from './components/BulletChart.ts';
 export * from './components/ButtonGroup.ts';
 export * from './components/Callout.ts';
 export * from './components/Card.ts';
+export * from './components/CardGrid.ts';
+export * from './moved-items.ts';
 export * from './components/ChatBubble.ts';
 export * from './components/Checkbox.ts';
 export * from './components/CheckboxGroup.ts';
@@ -74,6 +76,7 @@ import { bulletChart } from './components/BulletChart.ts';
 import { buttonGroup } from './components/ButtonGroup.ts';
 import { callout } from './components/Callout.ts';
 import { card } from './components/Card.ts';
+import { cardGrid } from './components/CardGrid.ts';
 import { chatBubble } from './components/ChatBubble.ts';
 import { checkbox } from './components/Checkbox.ts';
 import { checkboxGroup } from './components/CheckboxGroup.ts';
@@ -119,6 +122,7 @@ export const components = [
   buttonGroup,
   callout,
   card,
+  cardGrid,
   chatBubble,
   checkbox,
   checkboxGroup,

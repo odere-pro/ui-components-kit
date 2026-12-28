@@ -12,6 +12,14 @@ const filled = () => ({ filledLabel: 'Filled by agent-2' });
 
 const own: Record<string, (copy: number) => Values> = {
   Autocomplete: filled,
+  CardGrid: () => ({
+    arrange: true,
+    earlierLabel: 'Move {card} earlier',
+    laterLabel: 'Move {card} later',
+    removeLabel: 'Remove {card}',
+    movedText: '{card} is now {place} of {total}',
+    removedText: '{card} is removed',
+  }),
   Checkbox: () => ({ indeterminate: true }),
   CheckboxGroup: filled,
   DataTable: (copy) => ({ id: `orders-${copy}` }),

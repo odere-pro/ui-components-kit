@@ -1,5 +1,9 @@
 export const WORDS: readonly (readonly [RegExp, string])[] = [
   [/^- `default`:/gm, '- `children`:'],
+  [
+    /^- `\{value\}`: the content of 1 card\. The name of the slot is the `value` of the item\./gm,
+    '- `card`: the content of 1 card. The snippet gets the item.',
+  ],
   [/\bdefault slot\b/g, 'snippet `children`'],
   [/\b(left|right) slot\b/g, 'snippet `$1`'],
   [/`set:html`/g, '`{@html}`'],

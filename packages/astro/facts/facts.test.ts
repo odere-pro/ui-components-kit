@@ -172,5 +172,6 @@ describe('the clean text', () => {
   it('finds a slot in the markup and a slot that the code renders', () => {
     const source = 'Astro.slots.render(\'right\') <slot /> <slot name="left" />';
     expect(slotsOf(source)).toEqual(['default', 'left', 'right']);
+    expect(slotsOf('await Astro.slots.render(value)')).toEqual(['{value}']);
   });
 });

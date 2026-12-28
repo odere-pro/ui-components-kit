@@ -6,6 +6,9 @@ Button,component,A button with a plain look or a chip look,Btn; Action
 ButtonGroup,component,"A named row of Buttons that belong together: actions, or Buttons with `pressed`",ButtonBar; SegmentedControl
 Callout,component,"A short block apart from the text, with a line, an icon and a word",Admonition; NoteBox
 Card,component,"A filled block for one item, with a title, a text and buttons",Tile; ContentBox
+CardGrid,component,An even grid of cards that the user can put in another order,Dashboard; Masonry; TileGrid
+wide,variant,A card that takes the full row of a CardGrid,
+arrange,state,A CardGrid in which the user can move and remove the cards,edit mode
 ChatBubble,component,One message of the user in the chat with an agent,MessageBubble; SpeechBubble
 Composer,component,"The field where the user writes to an agent, with a button to send",PromptBox; ChatInput
 Checkbox,component,A native check box with its label,CheckBox; TickBox
@@ -262,6 +265,7 @@ toggle,anatomy,"A button with 2 states: on and off with `aria-pressed`, or open 
 sideControls,anatomy,"The edges and the toggles of a Frame. A prop of a Frame and a DocLayout turns them on",resizable; collapsible
 side width,token-role,"The width of a side slot at the start, from 0 to 1 of its range: `side.left` and `side.right`. `side.now.left` and `side.now.right` hold the width that the user chose",sidebar width
 side-columns,behaviour,"The logic that changes the width of a side slot, collapses it and keeps the choice of the user",split pane
+card-moves,behaviour,The logic that moves and removes the cards of a CardGrid,
 key-signs,behaviour,The logic that shows the keys of a Mac on a Mac,
 ink fill,token-role,"The fill of a toggle that is on or open (K-1): the text colour, with the label in the page colour",
 code colour,token-role,"The colour of a part of a code block (C-11): `color.code.option`, `color.code.name`, `color.code.string` or `color.code.comment`",syntax theme

@@ -24,6 +24,7 @@ Bottom line: build a screen of an app with a [Frame](../../specs/Frame.md). The 
 | [PageTitle](../../specs/PageTitle.md) | The `h1` and a short lead, in the slot `header` |
 | [StatTiles](../../specs/StatTiles.md) | 2 to 6 figures that the user reads first |
 | [DataTable](../../specs/DataTable.md) | The rows of the work. A [FilterBar](../../specs/FilterBar.md) above it filters them |
+| [CardGrid](../../specs/CardGrid.md) | The independent parts of an overview, in place of the rows |
 | [EmptyState](../../specs/EmptyState.md) | Takes the place of the table when there is no row yet |
 | [ErrorNote](../../specs/ErrorNote.md) | Takes the place of the table when the data did not load |
 

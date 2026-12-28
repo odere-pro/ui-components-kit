@@ -15,6 +15,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - The page is a document, a guide or a settings page: use a DocLayout. It has a Frame in it.
 - You group the parts of one item on a screen: use a Card.
+- You put independent parts next to each other in the content: use a CardGrid in the Frame.
 
 ## Needs
 

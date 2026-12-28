@@ -12,6 +12,7 @@ import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
 import ButtonGroup from '@odere-pro/ui-components-kit-svelte/ButtonGroup.svelte';
 import Callout from '@odere-pro/ui-components-kit-svelte/Callout.svelte';
 import Card from '@odere-pro/ui-components-kit-svelte/Card.svelte';
+import CardGrid from '@odere-pro/ui-components-kit-svelte/CardGrid.svelte';
 import ChangePreview from '@odere-pro/ui-components-kit-svelte/ChangePreview.svelte';
 import ChatBubble from '@odere-pro/ui-components-kit-svelte/ChatBubble.svelte';
 import Checkbox from '@odere-pro/ui-components-kit-svelte/Checkbox.svelte';
@@ -83,6 +84,7 @@ export const parts = {
   ButtonGroup,
   Callout,
   Card,
+  CardGrid,
   ChangePreview,
   ChatBubble,
   Checkbox,

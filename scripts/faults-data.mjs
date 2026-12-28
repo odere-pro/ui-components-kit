@@ -187,6 +187,14 @@ export const faults = [
     replace: '@container ui-breadcrumbs (width < 44px)',
   },
   {
+    id: 'lost-card',
+    layer: 'core',
+    fault: 'A removed card of a CardGrid drops the focus',
+    file: behaviour('card-moves'),
+    find: '      if (button) giveFocus(button);\n',
+    replace: '',
+  },
+  {
     id: 'lost-focus',
     layer: 'core',
     fault: 'Escape closes the list of the AppNav and drops the focus',

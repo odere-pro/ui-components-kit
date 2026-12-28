@@ -12,6 +12,7 @@ import Button from '@odere-pro/ui-components-kit-react/Button';
 import ButtonGroup from '@odere-pro/ui-components-kit-react/ButtonGroup';
 import Callout from '@odere-pro/ui-components-kit-react/Callout';
 import Card from '@odere-pro/ui-components-kit-react/Card';
+import CardGrid from '@odere-pro/ui-components-kit-react/CardGrid';
 import ChangePreview from '@odere-pro/ui-components-kit-react/ChangePreview';
 import ChatBubble from '@odere-pro/ui-components-kit-react/ChatBubble';
 import Checkbox from '@odere-pro/ui-components-kit-react/Checkbox';
@@ -83,6 +84,7 @@ export const parts = {
   ButtonGroup,
   Callout,
   Card,
+  CardGrid,
   ChangePreview,
   ChatBubble,
   Checkbox,

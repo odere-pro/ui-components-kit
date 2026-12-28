@@ -2,6 +2,7 @@ export * as appNavList from './app-nav.ts';
 export * as aura from './aura.ts';
 export * as autocompleteList from './autocomplete.ts';
 export * as buttonSending from './button-sending.ts';
+export * as cardMoves from './card-moves.ts';
 export * as charts from './charts.ts';
 export * as colourValues from './colour-values.ts';
 export * as compose from './compose.ts';
