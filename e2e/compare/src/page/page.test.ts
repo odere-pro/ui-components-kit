@@ -194,4 +194,26 @@ describe('the comparison page', () => {
     await list.getByText('Wrong').waitFor();
     expect(await page.getByLabel('What is wrong?').inputValue()).toBe('Too small');
   });
+
+  test('a slow press on Wrong after a new note keeps the mark, and the next press removes it', async () => {
+    const wrong = page.getByRole('button', { name: 'Wrong', exact: true });
+    const note = page.getByLabel('What is wrong?');
+    await page.getByRole('button', { name: 'Next' }).click();
+    expect(await wrong.getAttribute('aria-pressed')).toBe('false');
+    await note.fill('Too wide');
+    await wrong.hover();
+    const saved = page.waitForResponse('**/marks');
+    await page.mouse.down();
+    await saved;
+    await expect.poll(() => wrong.getAttribute('aria-pressed')).toBe('true');
+    const savedAgain = page.waitForResponse('**/marks');
+    await page.mouse.up();
+    await savedAgain;
+    await page.reload();
+    await side('Svelte').waitFor();
+    expect(await wrong.getAttribute('aria-pressed')).toBe('true');
+    expect(await note.inputValue()).toBe('Too wide');
+    await wrong.press('Enter');
+    await expect.poll(() => wrong.getAttribute('aria-pressed')).toBe('false');
+  });
 });
