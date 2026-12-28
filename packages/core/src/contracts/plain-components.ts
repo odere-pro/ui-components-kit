@@ -98,7 +98,6 @@ export const link = defineContract({
 export const modeSwitch = defineContract({
   name: 'ModeSwitch',
   group: 'component',
-  iconLabels: ['toDark', 'toLight'],
   props: modeSwitchProps,
   fixtures: modeSwitchFixtures,
 });

@@ -1,6 +1,5 @@
 import { bindEach, bindOnce } from './shared/bind.ts';
 import { stopHeldKey } from './shared/held-key.ts';
-import { dropMessage, say } from './shared/status.ts';
 import { browserStorage, readStored, writeStored, type Store } from './shared/storage.ts';
 
 export type Mode = 'dark' | 'light';
@@ -40,8 +39,6 @@ export function currentMode(root: HTMLElement, prefersLight: boolean): Mode {
 export const keyShortcuts = (shortcut: string | undefined): string =>
   (shortcut || SHORTCUT).toUpperCase();
 
-export const modeName = (label: string, action: string): string => `${label}: ${action}`;
-
 export function isShortcut(event: KeyboardEvent, key: string): boolean {
   if (event.altKey || event.ctrlKey || event.metaKey) return false;
   const target = event.target;
@@ -56,32 +53,18 @@ export function restoreMode(env: Pick<ModeEnv, 'root' | 'storage'>): Mode | null
   return stored;
 }
 
-export type ModeOptions = { frame?: (run: () => void) => void };
-
-export function bindModeSwitch(
-  root: HTMLElement,
-  env: ModeEnv,
-  { frame }: ModeOptions = {},
-): () => void {
+export function bindModeSwitch(root: HTMLElement, env: ModeEnv): () => void {
   return bindOnce(root, () => {
     const button = root.querySelector<HTMLButtonElement>('button');
     if (!button) return undefined;
-    const data = button.dataset;
-    const status = root.querySelector<HTMLElement>('[role="status"] > span');
     const shortcut = keyShortcuts(button.getAttribute('aria-keyshortcuts') ?? undefined);
     const mode = (): Mode => currentMode(env.root, env.query.matches);
-    const paint = (): void => {
-      const dark = mode() === 'dark';
-      const shown = (dark ? data.dark : data.light) ?? '';
-      button.textContent = shown;
-      button.setAttribute('aria-label', modeName(shown, (dark ? data.toLight : data.toDark) ?? ''));
-    };
+    const paint = (): void => button.setAttribute('aria-pressed', String(mode() === 'dark'));
     const toggle = (): void => {
       const next = nextMode(mode());
       env.root.dataset.mode = next;
       writeStored(env.storage, MODE_KEY, next);
       paint();
-      say(status, data[next] ?? '', frame);
     };
     const onKey = (event: KeyboardEvent): void => {
       stopHeldKey(event);
@@ -96,7 +79,6 @@ export function bindModeSwitch(
     button.hidden = false;
     return () => {
       pageMode.disconnect();
-      dropMessage(status);
       env.query.removeEventListener('change', paint);
       button.removeEventListener('click', toggle);
       button.removeEventListener('keydown', onKey);
@@ -105,11 +87,8 @@ export function bindModeSwitch(
   });
 }
 
-export const bindModeSwitches = (
-  scope: ParentNode,
-  env: ModeEnv,
-  options: ModeOptions = {},
-): (() => void) => bindEach(scope, '[data-ui-mode]', (root) => bindModeSwitch(root, env, options));
+export const bindModeSwitches = (scope: ParentNode, env: ModeEnv): (() => void) =>
+  bindEach(scope, '[data-ui-mode]', (root) => bindModeSwitch(root, env));
 
 export const browserEnv = (win: Window): ModeEnv => ({
   root: win.document.documentElement,

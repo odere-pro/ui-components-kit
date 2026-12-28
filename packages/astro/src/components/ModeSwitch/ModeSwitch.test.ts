@@ -11,22 +11,17 @@ const render = async (props: object | undefined) => {
   return { html, tag };
 };
 
-describe('W21-12 ModeSwitch renders a hidden quiet button and a status region', () => {
-  it('writes the dark label, its name, the shortcut and the 4 texts, with the button hidden', async () => {
+describe('W21-12 ModeSwitch renders a hidden toggle with 1 label', () => {
+  it('Q-10 writes the label, the pressed state and the shortcut, with the button hidden', async () => {
     const { html, tag } = await render(modeSwitch.fixtures.default);
     expect(html).toContain('<span class="ui-mode-switch" data-ui-mode>');
     expect(tag).toContain('class="ui-button"');
     expect(tag).toContain('type="button"');
     expect(tag).toContain('data-variant="plain"');
-    expect(tag).toContain('data-dark="Dark"');
-    expect(tag).toContain('data-light="Light"');
-    expect(tag).toContain('data-to-dark="Switch to dark mode"');
-    expect(tag).toContain('data-to-light="Switch to light mode"');
+    expect(tag).toContain('aria-pressed="true"');
     expect(tag).toContain('aria-keyshortcuts="T"');
-    expect(tag).toContain('aria-label="Dark: Switch to light mode"');
     expect(tag).toMatch(/\shidden[\s>]/);
-    expect(tag).not.toContain('aria-pressed');
-    expect(html).toContain('>Dark</button>');
+    expect(html).toMatch(/>\s*Dark mode\s*<\/button>/);
   });
 
   it('writes the shortcut prop in capitals', async () => {
@@ -34,14 +29,15 @@ describe('W21-12 ModeSwitch renders a hidden quiet button and a status region', 
     expect(tag).toContain('aria-keyshortcuts="M"');
   });
 
-  it('writes a status region with an empty VisuallyHidden span', async () => {
+  it('Q-10 writes no second name and no status region', async () => {
     const { html } = await render(modeSwitch.fixtures.default);
-    expect(html).toContain('<span role="status"><span class="ui-visually-hidden"></span></span>');
+    expect(html).not.toContain('aria-label');
+    expect(html).not.toContain('role="status"');
   });
 
-  it('refuses an empty text and a long shortcut', async () => {
+  it('refuses an empty label and a long shortcut', async () => {
     const fixture = modeSwitch.fixtures.default;
-    await expect(render({ ...fixture, light: '' })).rejects.toThrow(/light: the text is empty/);
+    await expect(render({ ...fixture, label: '' })).rejects.toThrow(/label: the text is empty/);
     await expect(render({ ...fixture, shortcut: 'mm' })).rejects.toThrow(/one character/);
   });
 });

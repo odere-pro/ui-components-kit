@@ -28,7 +28,6 @@ All files of the ModeSwitch are in this folder: the code, the example, the stori
 
 The component needs:
 
-- Other components: [VisuallyHidden](../VisuallyHidden)
 - Shared files: [checked.ts](../../checked.ts), [use-root.ts](../../use-root.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 

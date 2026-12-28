@@ -30,12 +30,7 @@ const parts = [
 const navigation = (
   <>
     <PartNav label="Parts" parts={parts.map(({ id, number, label }) => ({ id, number, label }))} />
-    <ModeSwitch
-      dark="Dark"
-      light="Light"
-      toDark="Switch to dark mode"
-      toLight="Switch to light mode"
-    />
+    <ModeSwitch label="Dark mode" />
   </>
 );
 

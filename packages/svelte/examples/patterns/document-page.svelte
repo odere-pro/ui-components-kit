@@ -38,12 +38,7 @@
 <DocLayout title="A guide" kicker="Guides" leftLabel="Parts" rightLabel="Sections">
   {#snippet left()}
     <PartNav label="Parts" parts={parts.map(({ id, number, label }) => ({ id, number, label }))} />
-    <ModeSwitch
-      dark="Dark"
-      light="Light"
-      toDark="Switch to dark mode"
-      toLight="Switch to light mode"
-    />
+    <ModeSwitch label="Dark mode" />
   {/snippet}
   {#snippet right()}
     {#each parts as { id, number, label, sections } (id)}

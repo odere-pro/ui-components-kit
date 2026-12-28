@@ -138,7 +138,7 @@ describe('a text or status component that stays on the page while its props chan
   const modeButton = () => page.locator('.ui-mode-switch > button');
   const modeText = async () => [
     await modeButton().textContent(),
-    await modeButton().getAttribute('aria-label'),
+    await modeButton().getAttribute('aria-pressed'),
   ];
   const pageMode = () => page.evaluate(() => document.documentElement.dataset.mode);
 
@@ -146,16 +146,16 @@ describe('a text or status component that stays on the page while its props chan
     await page.evaluate(() => (window as unknown as ChangesWindow).testPage.storeMode('light'));
     await show('ModeSwitch');
     expect(await pageMode()).toBe('light');
-    expect(await modeText()).toEqual(['Light', 'Light: Switch to dark mode']);
+    expect(await modeText()).toEqual(['Dark mode', 'false']);
     await modeButton().focus();
-    await change({ dark: 'Night', light: 'Day', toDark: 'Go dark' });
-    expect(await modeText()).toEqual(['Day', 'Day: Go dark']);
+    await change({ label: 'Night mode' });
+    expect(await modeText()).toEqual(['Night mode', 'false']);
     expect(await modeButton().isVisible()).toBe(true);
     expect(await modeButton().evaluate((button) => button === document.activeElement)).toBe(true);
     await change({ shortcut: 'm' });
     await page.keyboard.press('m');
     expect(await pageMode()).toBe('dark');
-    expect(await modeButton().textContent()).toBe('Night');
+    expect(await modeText()).toEqual(['Night mode', 'true']);
     expect(faults).toEqual([]);
   });
 
@@ -209,7 +209,7 @@ describe('a text or status component that stays on the page while its props chan
     ['CopyButton', {}, { label: 'Copy it' }, 'Copy it'],
     ['ErrorNote', { buttonLabel: 'Try again' }, { buttonLabel: 'Run it' }, 'Run it'],
     ['FilterBar', {}, { count: '{shown}/{total} rows, {caption}' }, 'All'],
-    ['ModeSwitch', {}, { dark: 'Night', light: 'Night' }, 'Night'],
+    ['ModeSwitch', {}, { label: 'Night mode', shortcut: 'n' }, 'Night mode'],
   ] as const;
 
   it.each(rebinds)('%s keeps the focus when it binds again', async (name, given, values, text) => {

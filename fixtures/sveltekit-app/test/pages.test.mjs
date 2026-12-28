@@ -211,7 +211,7 @@ describe('the ModeSwitch', () => {
         await page.reload();
         await page.waitForFunction(() => document.documentElement.dataset.visits === '1');
         assert.equal(await mode(page), saved);
-        assert.equal((await button(page).innerText()).toLowerCase(), saved);
+        assert.equal(await button(page).getAttribute('aria-pressed'), String(saved === 'dark'));
       }
     }));
 
@@ -222,7 +222,7 @@ describe('the ModeSwitch', () => {
       await followLink(page, '/none/');
       assert.equal(await mode(page), saved);
       await goBack(page);
-      assert.equal((await button(page).innerText()).toLowerCase(), saved);
+      assert.equal(await button(page).getAttribute('aria-pressed'), String(saved === 'dark'));
     }));
 });
 

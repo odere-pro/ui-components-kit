@@ -42,6 +42,14 @@ export const coreFaults = [
     replace: '',
   },
   {
+    id: 'mode-not-pressed',
+    layer: 'core',
+    fault: 'The ModeSwitch is not pressed in the dark mode',
+    file: behaviour('mode'),
+    find: "String(mode() === 'dark')",
+    replace: "String(mode() === 'light')",
+  },
+  {
     id: 'pressed-edge',
     layer: 'core',
     fault: 'The edge of a side column keeps a focus ring after a drag with the mouse',

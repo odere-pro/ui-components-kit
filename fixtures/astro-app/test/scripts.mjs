@@ -135,12 +135,15 @@ export const checks = {
   },
   async ModeSwitch(root, page) {
     const mode = () => page.evaluate(() => document.documentElement.dataset.mode);
-    const words = () => page.locator('[data-ui-mode] > button').allInnerTexts();
-    const before = (await words())[0];
-    const after = before === 'Dark' ? 'Light' : 'Dark';
+    const pressed = () =>
+      page
+        .locator('[data-ui-mode] > button')
+        .evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-pressed')));
+    const wasDark = (await pressed())[0] === 'true';
     await root.locator('button').click();
-    assert.equal(await mode(), after.toLowerCase());
-    assert.deepEqual(await words(), [after, after]);
+    assert.equal(await mode(), wasDark ? 'light' : 'dark');
+    assert.deepEqual(await pressed(), [String(!wasDark), String(!wasDark)]);
+    assert.equal(await root.locator('button').innerText(), 'Dark mode');
   },
   async PartNav(root, page) {
     await scrollTo(page, 'use');

@@ -164,15 +164,18 @@ export const checks = {
     assert.equal(await root.locator('[role="menu"]').isVisible(), false);
   },
   async ModeSwitch(root, page) {
-    const words = () => page.locator('[data-ui-mode] > button').allInnerTexts();
-    const [before] = await words();
-    const after = before === 'Dark' ? 'Light' : 'Dark';
+    const pressed = () =>
+      page
+        .locator('[data-ui-mode] > button')
+        .evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-pressed')));
+    const wasDark = (await pressed())[0] === 'true';
     await root.locator('button').click();
     assert.equal(
       await page.evaluate(() => document.documentElement.dataset.mode),
-      after.toLowerCase(),
+      wasDark ? 'light' : 'dark',
     );
-    assert.deepEqual([...new Set(await words())], [after]);
+    assert.deepEqual([...new Set(await pressed())], [String(!wasDark)]);
+    assert.equal(await root.locator('button').innerText(), 'Dark mode');
   },
   MultiSelect: takesOver(async (root) => {
     const button = root.locator('button');
