@@ -84,6 +84,16 @@ export const LongCopied = {
   },
 };
 
+export const LabelHidden = {
+  tags: ['visual-none'],
+  args: { ...fixtures.labelHidden, slots: { default: code } },
+  play: async ({ canvasElement }: Play) => {
+    await bound(canvasElement, accepting);
+    await expect(button(canvasElement).getBoundingClientRect().width).toBe(34);
+    await expect(button(canvasElement)).toHaveAccessibleName('Copy');
+  },
+};
+
 export const WideCode = {
   args: {
     ...fixtures.default,

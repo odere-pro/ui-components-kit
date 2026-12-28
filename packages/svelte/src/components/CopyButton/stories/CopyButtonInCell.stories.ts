@@ -13,7 +13,7 @@ export default {
 };
 
 export const InCell = {
-  args: { texts: { ...copyButton.fixtures.default, labelHidden: true } },
+  args: { texts: copyButton.fixtures.labelHidden },
   play: async ({ canvasElement }: Play) => {
     await bound(canvasElement, refusing);
     const { width, height } = button(canvasElement).getBoundingClientRect();
