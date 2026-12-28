@@ -20,6 +20,7 @@ import { bindReviewPanel } from './review-flow.ts';
 import { bindRowNotes } from './row-notes.ts';
 import { bindScrollspy } from './scrollspy.ts';
 import { bindSummaries } from './summary.ts';
+import { bindPager } from './page-choice.ts';
 import { bindTabs } from './tab-list.ts';
 import { bindTaskCard } from './task-review.ts';
 import { bindToast } from './toast.ts';
@@ -60,6 +61,7 @@ const binders: Record<string, Binder> = {
     return bindFilters(root, [el('tr')]);
   },
   scrollspy: (root) => bindScrollspy(root, window),
+  pageChoice: (root) => bindPager(root),
   tabList: (root) => {
     root.innerHTML =
       '<div role="tablist" data-part="row" hidden><div data-part="item"><button role="tab" data-part="tab"></button></div></div>';
@@ -156,8 +158,8 @@ describe('C-1 each DOM behaviour takes a root element and returns a cleanup func
     document.body.replaceChildren();
   });
 
-  it('covers the 24 DOM behaviours', () => {
-    expect(Object.keys(binders)).toHaveLength(24);
+  it('covers the 25 DOM behaviours', () => {
+    expect(Object.keys(binders)).toHaveLength(25);
   });
 
   it.each(Object.keys(binders))('%s removes each listener that it added', (name) => {

@@ -14,6 +14,7 @@ timestamp: 2026-12-23T12:30:00Z
 - A long table loses its column names on a scroll. Set `stickyHead`.
 - A row has more detail than its cells can hold. Put a note in the next row of the slot.
 - The user filters rows that hold a Button or a Link. Put a FilterBar above it, and write `data-values` on each row of the slot.
+- The list has more rows than 1 page shows. Put a Pager under the Table.
 
 ## Use something else when
 

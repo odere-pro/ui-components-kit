@@ -256,6 +256,26 @@ describe('a text or status component that stays on the page while its props chan
     expect(faults).toEqual([]);
   });
 
+  it('a Pager keeps the focus and the element of the pressed page, and shows a new size', async () => {
+    await show('Pager');
+    const six = page.getByRole('button', { name: 'Page 6' });
+    await six.click();
+    await six.evaluate((button) => (button.dataset.kept = ''));
+    await change({ page: 6, loading: true });
+    await change({ page: 6, range: '501 to 600 of 1,140', loading: false });
+    expect(await page.locator('[data-kept]:focus').getAttribute('aria-current')).toBe('page');
+    expect(await page.locator('li').allTextContents()).toHaveLength(9);
+    await page.getByRole('button', { name: 'Next' }).click();
+    await change({ page: 12 });
+    expect((await focused())?.trim()).toBe('Next');
+    await page.locator('select').selectOption('200');
+    await change({ page: 3, pages: 6, size: 200 });
+    expect(await page.locator('select').inputValue()).toBe('200');
+    await change({ size: 50 });
+    expect(await page.locator('select').inputValue()).toBe('50');
+    expect(faults).toEqual([]);
+  });
+
   it('Tabs keep the focus and the choice of the user when the app gives new items', async () => {
     const items = tabs.fixtures.closable?.items ?? [];
     const currentTab = () => page.locator('[aria-selected="true"]').textContent();

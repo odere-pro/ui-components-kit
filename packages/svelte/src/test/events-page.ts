@@ -8,6 +8,7 @@ import EmptyState from '../components/EmptyState/EmptyState.svelte';
 import ErrorNote from '../components/ErrorNote/ErrorNote.svelte';
 import InlineDiff from '../components/InlineDiff/InlineDiff.svelte';
 import Menu from '../components/Menu/Menu.svelte';
+import Pager from '../components/Pager/Pager.svelte';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.svelte';
 import SearchDialog from '../components/SearchDialog/SearchDialog.svelte';
 import Tabs from '../components/Tabs/Tabs.svelte';
@@ -33,6 +34,7 @@ const parts: Record<keyof ComponentEvents, Part> = {
   ErrorNote: [ErrorNote, { ...core.errorNote.fixtures.default, buttonLabel: 'Run again' }],
   InlineDiff: [InlineDiff, core.inlineDiff.fixtures.default],
   Menu: [Menu, core.menu.fixtures.default],
+  Pager: [Pager, core.pager.fixtures.default],
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
   Tabs: [Tabs, { ...core.tabs.fixtures.closable }],

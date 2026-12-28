@@ -62,6 +62,11 @@ const NEEDS: Needs = {
   'Figure.openLabel': { alone: large, bare: large },
   'Figure.wide': { alone: { caption: 'The steps' }, bare: { caption: 'The steps' } },
   'CardGrid.arrange': { alone: CARD_TEXTS, bare: CARD_TEXTS },
+  'Pager.sizes': { alone: { sizeLabel: 'Rows' }, bare: { sizeLabel: 'Rows' } },
+  'Pager.size': {
+    alone: { sizes: [100], sizeLabel: 'Rows' },
+    bare: { sizes: [100], sizeLabel: 'Rows' },
+  },
   'Button.sending': {
     alone: { sendingLabel: 'Saving' },
     bare: { sendingLabel: 'Saving' },

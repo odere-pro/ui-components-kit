@@ -10,6 +10,7 @@ import EmptyState from '../components/EmptyState/EmptyState.tsx';
 import ErrorNote from '../components/ErrorNote/ErrorNote.tsx';
 import InlineDiff from '../components/InlineDiff/InlineDiff.tsx';
 import Menu from '../components/Menu/Menu.tsx';
+import Pager from '../components/Pager/Pager.tsx';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.tsx';
 import SearchDialog from '../components/SearchDialog/SearchDialog.tsx';
 import Tabs from '../components/Tabs/Tabs.tsx';
@@ -34,6 +35,7 @@ const parts: Partial<Record<keyof ComponentEvents, Part>> = {
   ErrorNote: [ErrorNote, core.errorNote.fixtures.default],
   InlineDiff: [InlineDiff, core.inlineDiff.fixtures.default],
   Menu: [Menu, core.menu.fixtures.default],
+  Pager: [Pager, core.pager.fixtures.default],
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
   Tabs: [Tabs, { ...core.tabs.fixtures.closable }],

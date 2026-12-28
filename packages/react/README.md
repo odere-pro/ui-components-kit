@@ -6,7 +6,7 @@ The React components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 
 <!-- components:start -->
 
-The package has 72 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
+The package has 73 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -94,6 +94,7 @@ The package has 72 components. [See each one in the Storybook](https://odere-pro
 | [DataTable](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-datatable--default) | A table that a CSV text fills at build time, with a badge or an agent state for known cell texts, and rows that a FilterBar can filter. |
 | [Legend](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-legend--default) | The names of the colours and lines of a chart that you draw yourself. |
 | [LineChart](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-linechart--default) | A line for 1 value over time, with the number of today at its end. |
+| [Pager](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-pager--default) | The controls under a long list that go to its previous, next or a numbered page, with the range on the screen. |
 | [StatTiles](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-stattiles--default) | A row of 2 to 6 main numbers, each with a name and a short text that explains it. |
 | [Table](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-table--default) | A short table whose cells you write in the page, with a caption and number columns. |
 

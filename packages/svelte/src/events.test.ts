@@ -60,6 +60,10 @@ const cases: Cases = {
     },
     commit: press('commit'),
   },
+  Pager: {
+    changePage: { steps: ['[data-part="next"]'], detail: { page: 6 } },
+    changeSize: { steps: [['select', '200']], detail: { size: 200 } },
+  },
   SearchDialog: {
     searchText: {
       steps: [trigger, ['input', 'order']],
@@ -107,6 +111,7 @@ describe('a listener in a prop of a component', () => {
     ] as const);
     for (const step of steps) {
       if (typeof step === 'string') await page.locator(step).first().click();
+      else if (step[0] === 'select') await page.locator('select').first().selectOption(step[1]);
       else await page.locator(step[0]).first().fill(step[1]);
     }
     return page.evaluate(() => window.testPage.heardEvents());

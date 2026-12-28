@@ -20,6 +20,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The user picks a value in a form: use a Select.
 - The user picks an action: use a Menu.
 - Each name shows another view, not fewer rows: use Tabs.
+- The list is only too long, and the user reads all of it: use a Pager.
 
 ## Needs
 

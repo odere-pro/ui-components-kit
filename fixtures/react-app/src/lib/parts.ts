@@ -47,6 +47,7 @@ import MultiSelect from '@odere-pro/ui-components-kit-react/MultiSelect';
 import Option from '@odere-pro/ui-components-kit-react/Option';
 import OptionGroup from '@odere-pro/ui-components-kit-react/OptionGroup';
 import PageTitle from '@odere-pro/ui-components-kit-react/PageTitle';
+import Pager from '@odere-pro/ui-components-kit-react/Pager';
 import Part from '@odere-pro/ui-components-kit-react/Part';
 import PartNav from '@odere-pro/ui-components-kit-react/PartNav';
 import Popover from '@odere-pro/ui-components-kit-react/Popover';
@@ -121,6 +122,7 @@ export const parts = {
   Option,
   OptionGroup,
   PageTitle,
+  Pager,
   Part,
   PartNav,
   Popover,

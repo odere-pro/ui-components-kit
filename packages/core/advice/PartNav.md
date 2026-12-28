@@ -16,6 +16,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The links go to the sections of 1 part: use a Toc.
 - The links go to the pages of an app: use an AppNav.
 - The steps show how far a task is: use a ProgressBar.
+- The numbers are the pages of a list of rows: use a Pager.
 
 ## Needs
 

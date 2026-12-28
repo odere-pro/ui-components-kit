@@ -42,6 +42,7 @@ ModeSwitch,component,The toggle that turns the dark mode of the page on and off,
 Option,component,"A native radio button with its label: 1 choice of an OptionGroup",RadioButton; RadioItem
 OptionGroup,component,"A title and a list of Options, for 1 choice",RadioGroup; RadioList
 PartNav,component,"The links to the parts, with a counter",Sidebar; PageNav
+Pager,component,The controls that move through the pages of a long list,Pagination; PageControl
 Breadcrumbs,component,"The path from the top of the app to the current page, as links",Trail
 Popover,component,"A button that opens a small panel next to it, with any content. The page behind it stays in use",Flyout; HoverCard
 ProgressBar,component,A native progress bar,Meter; Loader
@@ -155,6 +156,9 @@ bar,anatomy,"The square mark of a value in a BarChart, a BulletChart or a BarLis
 axis,anatomy,"The base line at 0 of the scale of a BarChart or of one row of a BulletChart",
 plot,anatomy,"The part of a BarChart that holds the bars, the number and the target, over the axis. In a LineChart, the part that holds the guides, the line and the dot",
 number,anatomy,"The value of a bar of a BarChart, with the unit on the marked bar, or the value and the unit of a row of a BulletChart, as text. In a LineChart, the current value and its word",
+range,anatomy,The text of a Pager that tells which rows are on the screen,
+gap,anatomy,"The sign ""…"" of a Pager for the pages that do not show",
+size,anatomy,The number of rows on each page of a Pager. Also its prop,
 labels,anatomy,"The row of the labels of a BarChart, under the axis",
 rows,anatomy,"The grid of a BulletChart that holds the label, the `svg` and the number of each row. In a TextArea, the number of lines that show when it is empty",
 data,anatomy,"The part of a chart that holds its VisuallyHidden table",
@@ -263,6 +267,7 @@ menuLabel,anatomy,The label of the button that opens the list of an AppNav on th
 end,anatomy,The slot of an AppNav for one control at the end of the top bar,
 app-nav,behaviour,The logic that opens and closes the list of an AppNav on the top bar step,
 tab-list,behaviour,"The logic of the keys, the focus and the panels of the Tabs",
+page-choice,behaviour,The logic of the controls of a Pager,
 SearchDialog,component,"A search window on top of the page with a field, filters and results in groups. A key shortcut or a button opens it. Also the name of its behaviour",SearchModal; Spotlight; QuickOpen
 Kbd,component,The keys of 1 shortcut as small key signs,KeyCap; Shortcut
 result,anatomy,"One row of a SearchDialog: a link or an action, with an icon, a muted context and an end text as options",hit; search item

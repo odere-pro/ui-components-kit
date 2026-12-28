@@ -183,6 +183,12 @@ export const checks = {
     await root.locator('[role="group"]').press('Escape');
     assert.equal(await root.locator('[role="group"]').isVisible(), false);
   }),
+  Pager: async (root) => {
+    const next = root.locator('[data-part="next"]');
+    assert.deepEqual(await heard(root, 'changePage', () => next.click()), [{ page: 6 }]);
+    const choose = () => root.locator('select').selectOption('200');
+    assert.deepEqual(await heard(root, 'changeSize', choose), [{ size: 200 }]);
+  },
   async PartNav(root, page) {
     for (const id of ['use', 'start']) {
       await scrollTo(page, id);
