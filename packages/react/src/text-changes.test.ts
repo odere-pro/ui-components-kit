@@ -270,4 +270,24 @@ describe('a text or status component that stays on the page while its props chan
     expect(await page.locator('[role="tab"][tabindex="0"]').count()).toBe(1);
     expect(faults).toEqual([]);
   });
+
+  it('a Disclosure keeps the state of the user until the app gives a new one', async () => {
+    const isOpen = () => page.locator('details').evaluate((root: HTMLDetailsElement) => root.open);
+    await show('Disclosure', { open: true });
+    await page.locator('summary').focus();
+    for (const [key, open] of [
+      ['Enter', false],
+      ['Space', true],
+      ['Enter', false],
+    ] as const) {
+      await page.keyboard.press(key);
+      expect([await isOpen(), await focused()]).toEqual([open, 'How the total is counted']);
+    }
+    await change({ label: 'How the store counts' });
+    expect(await isOpen()).toBe(false);
+    await change({ open: false });
+    await change({ open: true });
+    expect(await isOpen()).toBe(true);
+    expect(faults).toEqual([]);
+  });
 });

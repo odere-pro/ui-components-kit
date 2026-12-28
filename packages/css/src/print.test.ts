@@ -20,7 +20,7 @@ test('C-8 each component that fills a mark prints it when the browser prints no 
   );
   for (const name of ['badge', 'legend', 'progress-bar', 'agent-state', 'button'])
     assert.ok(marked.includes(name), name);
-  for (const name of marked.filter((name) => name !== 'toast'))
+  for (const name of marked.filter((name) => !['toast', 'status-bar'].includes(name)))
     assert.match(componentText(name), /print-color-adjust: exact;/, name);
 });
 

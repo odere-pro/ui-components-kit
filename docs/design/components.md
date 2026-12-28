@@ -24,7 +24,7 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 - A toggle that is on or open has an ink fill, as the checked box of K-4. Its label and its icon have the page colour. A toggle that is off or closed has the quiet fill.
 - The ink fill does not change on hover or while the user holds the button. It stays in print. In forced colours, it has the system colours of a selected text.
 - The toggles with `aria-pressed` are a chip, a `plain` Button with a pressed state and the ModeSwitch.
-- The toggles with `aria-expanded` are the buttons of a side column, a Menu, a Popover, a MultiSelect, an AppNav and a WorkSummary. A field with a list, such as the Autocomplete, is not a button.
+- The toggles with `aria-expanded` are the buttons of a side column, a Menu, a Popover, a MultiSelect, an AppNav and a WorkSummary, and the Buttons of a StatusBar. The label of a Disclosure is a toggle too. It is a native `summary`, so the browser tells if it is open, and it has no `aria-expanded`. A field with a list, such as the Autocomplete, is not a button.
 
 | Part | Control | Large control | Note |
 |---|---|---|---|

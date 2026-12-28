@@ -21,7 +21,7 @@ Bottom line: this folder holds one spec for each component, layout and agent par
 - The root takes each attribute that is not a prop. See [Attributes of the root](#attributes-of-the-root).
 - An id that a component makes is the same in each build. See [Ids](#ids).
 - One core behaviour owns the client state of a component, for example the label, the icon and the live text of a CopyButton. Each library renders only the first markup. For the mode, core gives one script that runs before the first paint.
-- A part that works only with a core behaviour has the `hidden` attribute. The behaviour removes it when it binds. So a page never shows a control that does nothing. Exception: the [WorkSummary](WorkSummary.md) is a control and shows with no script, because the page owns `open` and must handle its event.
+- A part that works only with a core behaviour has the `hidden` attribute. The behaviour removes it when it binds. So a page never shows a control that does nothing. Exception: the [WorkSummary](WorkSummary.md) and the Buttons of a [StatusBar](StatusBar.md) are controls and show with no script, because the page owns `open` or `expanded` and must handle the event.
 - A component holds no fixed text of its own. Each visible or spoken text comes from a prop or a slot.
 - The slot of a spec is the default slot in Astro, the `children` snippet in Svelte and the `children` prop in React. A spec uses no render prop. A spec that needs a named slot gives its form in each library, as the Button, the Frame, the DocLayout and the ReviewPanel do. Exception: the content of a CardGrid is a snippet or a function that gets the item.
 
@@ -139,6 +139,8 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [Composer](Composer.md)               | component | 4     |
 | [Toast](Toast.md)                     | component | 4     |
 | [Popover](Popover.md)                 | component | 4     |
+| [Disclosure](Disclosure.md)           | component | 5     |
+| [StatusBar](StatusBar.md)             | component | 5     |
 | [SearchDialog](SearchDialog.md)                 | component | 4     |
 | [Tooltip](Tooltip.md)                 | component | 4     |
 | [Card](Card.md)                       | component | 4     |

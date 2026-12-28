@@ -22,6 +22,7 @@ import Composer from '@odere-pro/ui-components-kit-react/Composer';
 import CopyButton from '@odere-pro/ui-components-kit-react/CopyButton';
 import DataTable from '@odere-pro/ui-components-kit-react/DataTable';
 import Dialog from '@odere-pro/ui-components-kit-react/Dialog';
+import Disclosure from '@odere-pro/ui-components-kit-react/Disclosure';
 import Divider from '@odere-pro/ui-components-kit-react/Divider';
 import DocLayout from '@odere-pro/ui-components-kit-react/DocLayout';
 import EmptyState from '@odere-pro/ui-components-kit-react/EmptyState';
@@ -60,6 +61,7 @@ import Section from '@odere-pro/ui-components-kit-react/Section';
 import Select from '@odere-pro/ui-components-kit-react/Select';
 import Slider from '@odere-pro/ui-components-kit-react/Slider';
 import StatTiles from '@odere-pro/ui-components-kit-react/StatTiles';
+import StatusBar from '@odere-pro/ui-components-kit-react/StatusBar';
 import Table from '@odere-pro/ui-components-kit-react/Table';
 import Tabs from '@odere-pro/ui-components-kit-react/Tabs';
 import TaskCard from '@odere-pro/ui-components-kit-react/TaskCard';
@@ -96,6 +98,7 @@ export const parts = {
   CopyButton,
   DataTable,
   Dialog,
+  Disclosure,
   Divider,
   DocLayout,
   EmptyState,
@@ -134,6 +137,7 @@ export const parts = {
   Select,
   Slider,
   StatTiles,
+  StatusBar,
   Table,
   Tabs,
   TaskCard,

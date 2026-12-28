@@ -2,6 +2,14 @@ import { behaviour } from './faults-paths.mjs';
 
 export const coreFaults = [
   {
+    id: 'silent-status-bar',
+    layer: 'core',
+    fault: 'A press on the text in a Button of a StatusBar sends no event',
+    file: behaviour('status-items'),
+    find: "target.closest<HTMLButtonElement>('button[data-value]')",
+    replace: "target.querySelector<HTMLButtonElement>('button[data-value]')",
+  },
+  {
     id: 'held-key',
     layer: 'core',
     fault: 'A held Space repeats the action of a button',

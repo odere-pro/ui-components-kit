@@ -20,6 +20,7 @@ timestamp: 2026-12-28T21:40:00Z
 - The user picks an answer in a form: use an OptionGroup.
 - The user compares the views: show each one in a Section, 1 below the other.
 - The views are steps in an order: give each step a page of its own.
+- There is only 1 block of more detail: use a Disclosure.
 
 ## Needs
 

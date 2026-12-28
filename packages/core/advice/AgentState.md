@@ -17,6 +17,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The share of the work that is done is known: use a ProgressBar.
 - The page lists each step of the agent: use a ProgressLog.
 - The state is for a card with a quieter look: use an AgentLine.
+- The row tells how the app is, not what 1 agent does: use a StatusBar.
 
 ## Needs
 

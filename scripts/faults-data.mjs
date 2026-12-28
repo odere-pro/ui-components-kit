@@ -47,6 +47,14 @@ export const faults = [
     replace: '',
   },
   {
+    id: 'open-label',
+    layer: 'css',
+    fault: 'The label of an open Disclosure has the look of a closed one',
+    file: style('disclosure'),
+    find: '    background: var(--ui-color-text);',
+    replace: '    background: var(--ui-color-fill-quiet);',
+  },
+  {
     id: 'page-glide',
     layer: 'css',
     fault: 'The next page of a SvelteKit app glides to its top from the old place',

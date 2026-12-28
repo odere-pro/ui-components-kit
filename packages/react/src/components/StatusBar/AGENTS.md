@@ -1,0 +1,34 @@
+---
+description: 'The folder of the StatusBar for React: its files, what it needs and where its rules are.'
+tags: [react, component]
+timestamp: 2026-12-25T23:45:00Z
+---
+
+# StatusBar
+
+**Bottom line:** A quiet row at the bottom of each screen of an app that tells what runs and which part has a fault.
+
+## Why
+
+All files of the StatusBar are in this folder: the code, the example, the stories and the tests. The rules that each library shares have 1 home outside it:
+
+- [The spec](../../../../../specs/StatusBar.md): the props, the look, the behaviour and the cases
+- [The advice](../../../../core/advice/StatusBar.md): when to use it, and the mistakes
+- [The Astro version](../../../../astro/src/components/StatusBar): the same part, with the same files
+
+## How
+
+| File | Role |
+|---|---|
+| `StatusBar.test.ts` | The tests of the HTML that it renders |
+| `StatusBar.tsx` | The component. An app gets this file |
+| `example/StatusBar.tsx` | The example: the code to copy for a first use |
+| `example/StatusBarExample.stories.ts` | Shows the example in Storybook |
+| `stories/StatusBar.stories.ts` | The states in Storybook, each with its check |
+
+The component needs:
+
+- Shared files: [checked.ts](../../checked.ts), [events.ts](../../events.ts), [use-root.ts](../../use-root.ts)
+- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
+
+If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

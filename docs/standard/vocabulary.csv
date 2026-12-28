@@ -1,5 +1,6 @@
 term,group,definition,do_not_use
 Badge,component,"A short state label: a word, and a square mark in the colour of its tone",Tag; Pill; Status
+StatusBar,component,1 row at the bottom of an app that shows how its parts are,FooterBar; InfoBar
 BarChart,component,"One bar for each step, with one marked bar in the seal and a target as an option",Histogram; ColumnChart
 BarList,component,"Named rows with a horizontal bar and a number, against the largest value or a limit of each row",BarTable; RankList
 BulletChart,component,One bullet bar for each row,GaugeChart; MeterRow
@@ -44,6 +45,7 @@ OptionGroup,component,"A title and a list of Options, for 1 choice",RadioGroup; 
 PartNav,component,"The links to the parts, with a counter",Sidebar; PageNav
 Breadcrumbs,component,"The path from the top of the app to the current page, as links",Trail
 Popover,component,"A button that opens a small panel next to it, with any content. The page behind it stays in use",Flyout; HoverCard
+Disclosure,component,A label that opens and closes 1 block of content in the page,Accordion; Expander; Collapse
 ProgressBar,component,A native progress bar,Meter; Loader
 Quote,component,"The words of another text, with a line at their start",PullQuote; QuoteBlock
 StatTiles,component,Large value tiles,Cards; Metrics
@@ -86,6 +88,7 @@ sign,anatomy,The character in front of a diff line that says if the line is remo
 undo,anatomy,"The quiet button of a hunk with a decision that puts the hunk back, with no dialog first. Also the name of its text prop and of its event",
 word of the decision,anatomy,"The text that says accepted or rejected, in a hunk or a ChangePreview with a decision",
 status region,anatomy,The visually hidden region with `role="status"` that reads one message after each decision,
+announce,anatomy,The text that a screen reader hears when it changes. A prop of a StatusBar,
 pressed,state,A Button or a ModeSwitch that the user has turned on,active; selected; toggled
 current,state,"A Link that points to the page or the place in the page that the user reads, or a Button of the item that the user sees now in a list of buttons",active; selected
 external,state,A Link that leaves the site,outbound; offsite
@@ -244,7 +247,7 @@ composition,concept,"A part of the library that renders 1 or more other visible 
 control,concept,"An element that a user operates, such as a button, a link or a field",UI component (for a native element)
 path,concept,"A token path such as `color.page`, or a file path",trajectory (for a token path or a file path)
 example,concept,"A sample output of a skill. A good example follows the skill, and a bad example breaks it",evaluation case (for a sample output)
-trigger,concept,"An evaluation case that shows that a plain request loads a skill or starts an agent. In a spec, the trigger is also the Button that opens the list of a Menu, the panel of a Popover or a MultiSelect, or the window of a SearchDialog",scheduled task (for an evaluation case)
+trigger,concept,"An evaluation case that shows that a plain request loads a skill or starts an agent. In a spec, the trigger is also the Button that opens the list of a Menu, the panel of a Popover or a MultiSelect, or the window of a SearchDialog, and the label of a Disclosure",scheduled task (for an evaluation case)
 columns,concept,"The prop of a DataTable that gives the kind of a column: `text`, `number` or `code`",
 agentStates,concept,The prop of a DataTable that maps a cell text to an agent state. The cell then shows an AgentState,
 labelHidden,concept,The prop of a Checkbox that hides the label from view and keeps it for a screen reader,
@@ -264,6 +267,7 @@ menuLabel,anatomy,The label of the button that opens the list of an AppNav on th
 end,anatomy,The slot of an AppNav for one control at the end of the top bar,
 app-nav,behaviour,The logic that opens and closes the list of an AppNav on the top bar step,
 tab-list,behaviour,"The logic of the keys, the focus and the panels of the Tabs",
+status-items,behaviour,The logic of the Buttons of a StatusBar,
 SearchDialog,component,"A search window on top of the page with a field, filters and results in groups. A key shortcut or a button opens it. Also the name of its behaviour",SearchModal; Spotlight; QuickOpen
 Kbd,component,The keys of 1 shortcut as small key signs,KeyCap; Shortcut
 result,anatomy,"One row of a SearchDialog: a link or an action, with an icon, a muted context and an end text as options",hit; search item
