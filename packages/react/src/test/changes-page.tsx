@@ -18,6 +18,7 @@ import ReviewPanel from '../components/ReviewPanel/ReviewPanel.tsx';
 import SearchDialog from '../components/SearchDialog/SearchDialog.tsx';
 import Select from '../components/Select/Select.tsx';
 import Slider from '../components/Slider/Slider.tsx';
+import TagField from '../components/TagField/TagField.tsx';
 import Toast from '../components/Toast/Toast.tsx';
 import Tooltip, { type TooltipProps } from '../components/Tooltip/Tooltip.tsx';
 import { agentParts } from './agent-changes.tsx';
@@ -104,6 +105,7 @@ const parts = {
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
   Select: [Select, core.select.fixtures.default],
   Slider: [Slider, { label: 'Distance', name: 'distance', value: 10, valueLabel: '{value} km' }],
+  TagField: [TagField, core.tagField.fixtures.default],
   Toast: [Toast, core.toast.fixtures.default],
   Tooltip: [TooltipProbe, core.tooltip.fixtures.default],
   ...agentParts,

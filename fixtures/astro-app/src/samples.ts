@@ -49,6 +49,15 @@ const own: Record<string, (copy: number) => Values> = {
   Select: filled,
   Slider: filled,
   Table: () => ({ stickyHead: true }),
+  TagField: () => ({
+    label: 'Cities',
+    values: ['Malmö'],
+    addLabel: 'Add',
+    removeLabel: 'Remove {entry}',
+    addedText: '{entry} is added',
+    removedText: '{entry} is removed',
+    knownText: '{entry} is in the list already',
+  }),
   Tabs: (copy) => ({
     items: [
       { value: 'facts', label: 'Facts', panel: `facts-${copy}` },

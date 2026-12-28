@@ -13,6 +13,7 @@
     children: Snippet;
     value?: Snippet;
     messages?: Snippet;
+    after?: Snippet;
     behaviour?: Attachment<HTMLElement>;
     follow?: Attachment<HTMLElement>;
     settle?: Attachment<HTMLElement>;
@@ -26,6 +27,7 @@
     children,
     value,
     messages,
+    after,
     behaviour,
     follow,
     settle,
@@ -42,4 +44,5 @@
   {#if message !== undefined}<FormMessage {...message} />{/if}
   {#if filled !== undefined && filler}<FilledLine {...filled} {filler} />{/if}
   {#if help !== undefined}<p data-part="help" id={help.id}>{help.text}</p>{/if}
+  {@render after?.()}
 </div>

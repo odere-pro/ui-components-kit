@@ -14,6 +14,7 @@ timestamp: 2026-12-23T15:10:00Z
 
 - The list has only a few options, and the page has the space: use a CheckboxGroup. The user then sees each option with no press.
 - The user picks 1 option: use a Select.
+- A word that is not in the list is permitted: use a TagField.
 - The panel holds more than check boxes: use a Popover.
 
 ## Needs

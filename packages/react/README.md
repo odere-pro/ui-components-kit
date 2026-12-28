@@ -6,7 +6,7 @@ The React components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 
 <!-- components:start -->
 
-The package has 75 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
+The package has 76 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -36,6 +36,7 @@ The package has 75 components. [See each one in the Storybook](https://odere-pro
 | [OptionGroup](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-option-group--default) | A question with a short list of answers in a form, where the user picks 1. |
 | [Select](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-select--default) | A form field with 1 choice out of many, on the native select of the browser. |
 | [Slider](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-slider--default) | A form field for a value on a scale, on the native range input of the browser, with the value next to the label. |
+| [TagField](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-tagfield--default) | A form field where the user adds several short texts, also new ones, and removes each one with a press. |
 | [TextArea](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-text-area--default) | A form field for a text of more than 1 line, on the native textarea of the browser. |
 
 ### Dialogs and menus

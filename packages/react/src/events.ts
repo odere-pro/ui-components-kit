@@ -5,6 +5,7 @@ import type {
   changePreviewEvents,
   composerEvents,
   dialogEvents,
+  entryList,
   emptyStateEvents,
   errorNoteEvents,
   inlineDiffEvents,
@@ -16,6 +17,7 @@ import type {
   statusBarEvents,
   summary,
   tabsEvents,
+  tagFieldEvents,
   taskCardEvents,
   toastEvents,
 } from '@odere-pro/ui-components-kit-core';
@@ -46,6 +48,10 @@ export type ComponentEvents = {
   >;
   StatusBar: Events<typeof statusBarEvents, { chooseItem: Choice }>;
   Tabs: Events<typeof tabsEvents, { chooseTab: Choice; closeTab: Choice }>;
+  TagField: Events<
+    typeof tagFieldEvents,
+    { addEntry: entryList.EntryChange; removeEntry: entryList.EntryChange }
+  >;
   TaskCard: Events<typeof taskCardEvents>;
   Toast: Events<typeof toastEvents>;
   WorkSummary: { summaryToggle: summary.SummaryToggle };

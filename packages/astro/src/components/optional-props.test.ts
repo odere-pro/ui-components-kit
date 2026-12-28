@@ -52,6 +52,7 @@ const SAMPLES: Props = {
 
 const NEEDED: Readonly<Record<string, Props>> = { FilterBar: { table: 'orders' } };
 const large = { caption: 'The steps', closeLabel: 'Close' };
+const LIST_TEXTS = { emptyLabel: 'No city matches.', countLabel: '{count} cities' };
 const CARD_TEXTS = {
   earlierLabel: 'Move {card} earlier',
   laterLabel: 'Move {card} later',
@@ -62,6 +63,7 @@ const CARD_TEXTS = {
 const NEEDS: Needs = {
   'Figure.openLabel': { alone: large, bare: large },
   'Figure.wide': { alone: { caption: 'The steps' }, bare: { caption: 'The steps' } },
+  'TagField.suggestions': { alone: LIST_TEXTS, bare: LIST_TEXTS },
   'CardGrid.arrange': { alone: CARD_TEXTS, bare: CARD_TEXTS },
   'Pager.sizes': { alone: { sizeLabel: 'Rows' }, bare: { sizeLabel: 'Rows' } },
   'Pager.size': {

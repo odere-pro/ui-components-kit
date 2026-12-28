@@ -17,6 +17,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The user sends a file: use a FileField.
 - The user picks 1 option of a short list: use a Select. For more than one option, use a MultiSelect.
 - The text is often one of a known list: use an Autocomplete.
+- The user gives several short texts in 1 field: use a TagField.
 - The user turns an option on or off: use a Checkbox.
 - The user writes a message to an agent: use a Composer.
 - The user filters the rows of a table: use a FilterBar.

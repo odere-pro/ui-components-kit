@@ -81,6 +81,13 @@ const cases: Cases = {
     chooseTab: { steps: ['[role="tab"][data-value="stores"]'], detail: { value: 'stores' } },
     closeTab: { steps: ['[data-part="close"]'], detail: { value: 'prices' } },
   },
+  TagField: {
+    addEntry: {
+      steps: [['[data-part="control"]', ' Lund '], '[data-part="add"]'],
+      detail: { value: 'Lund' },
+    },
+    removeEntry: { steps: ['[data-part="entry"] > button'], detail: { value: 'Deliveries' } },
+  },
   TaskCard: { review: press('review') },
   Toast: { action: press('action'), dismiss: press('dismiss') },
   WorkSummary: { summaryToggle: { steps: ['button'], detail: { open: true } } },

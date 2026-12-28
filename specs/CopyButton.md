@@ -134,8 +134,8 @@ The component style reads only `--ui-*` variables. The look of the button is the
 |---|---|---|---|---|
 | `default` | Copy | Copied | Select the text | A `pre` element with the text `make check` |
 | `described` | Copy | Copied | Select the text | A `pre` element with the text `make check`. `description` is "the check command" |
+| `labelHidden` | Copy | Copied | Select the text | A `pre` element with the text `make check`. `labelHidden` is `true` |
 | `long` | Copy the command | The command is ready to paste | Select the text of the command and copy it with the keyboard | A `pre` element with the text `make check` |
-| `labelHidden` | Copy | Copied | Select the text | A `pre` element with the text `make check`. `labelHidden` is `true`, so the button shows its icon alone at 34 by 34 px (Q-13) |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 

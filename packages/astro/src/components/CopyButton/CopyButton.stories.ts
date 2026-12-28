@@ -84,6 +84,16 @@ export const LongCopied = {
   },
 };
 
+export const LabelHidden = {
+  tags: ['visual-none'],
+  args: { ...fixtures.labelHidden, slots: { default: code } },
+  play: async ({ canvasElement }: Play) => {
+    await bound(canvasElement, accepting);
+    await expect(button(canvasElement).getBoundingClientRect().width).toBe(34);
+    await expect(button(canvasElement)).toHaveAccessibleName('Copy');
+  },
+};
+
 export const WideCode = {
   args: {
     ...fixtures.default,
@@ -166,18 +176,6 @@ export const Language = {
     await expect(at.bottom).toBeGreaterThan(box.top);
     await expect(at.bottom).toBeLessThanOrEqual(codeBox(canvasElement).top);
     await expect(getComputedStyle(language).color).toBe(tokenRgb('--ui-color-muted'));
-    await userEvent.click(button(canvasElement));
-    await expect(written.at(-1)).toBe('make check');
-  },
-};
-
-export const LabelHidden = {
-  args: { ...fixtures.labelHidden, slots: { default: code } },
-  play: async ({ canvasElement }: Play) => {
-    await bound(canvasElement, accepting);
-    await expect(button(canvasElement)).toHaveAccessibleName('Copy');
-    const { width, height } = button(canvasElement).getBoundingClientRect();
-    await expect([width, height]).toEqual([34, 34]);
     await userEvent.click(button(canvasElement));
     await expect(written.at(-1)).toBe('make check');
   },

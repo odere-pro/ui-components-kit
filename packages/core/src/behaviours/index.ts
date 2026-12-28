@@ -10,6 +10,7 @@ export * as copy from './copy.ts';
 export * as csvTable from './csv-table.ts';
 export * as emptyStart from './empty-start.ts';
 export * as checkboxState from './checkbox-state.ts';
+export * as entryList from './entry-list.ts';
 export * as errorLinks from './error-links.ts';
 export * as errorRetry from './error-retry.ts';
 export * as dialogOpening from './dialog.ts';

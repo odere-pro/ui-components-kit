@@ -71,7 +71,7 @@ A required prop with no value or an empty value stops the build. A text with no 
 
 The DOM `CustomEvent` that a core behaviour sends is the one source of events. It bubbles, and the page listens to it in each library.
 
-- A component has no event props. Exception: the CardGrid, the ChangePreview, the InlineDiff, the ReviewPanel, the TaskCard and the WorkSummary have callback props in Svelte and React.
+- A component has no event props. Exception: the CardGrid, the ChangePreview, the InlineDiff, the ReviewPanel, the TagField, the TaskCard and the WorkSummary have callback props in Svelte and React.
 - Svelte: the callback prop is `on<event>`, for example `onshowFile`. React: it is `on<Event>`, for example `onShowFile`. Astro has no callback prop.
 - The library listens to the `CustomEvent` on the root and calls the callback prop with it. It sends no second event. So the page reads `detail`, and calls `preventDefault()` on an event that can be cancelled.
 - The name of an event is in camelCase, for example `acceptAll`.
@@ -162,6 +162,7 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [Select](Select.md)                   | component | 4     |
 | [MultiSelect](MultiSelect.md)         | component | 4     |
 | [Autocomplete](Autocomplete.md)       | component | 4     |
+| [TagField](TagField.md)               | component | 5     |
 | [PartMenu](PartMenu.md)               | component | 5     |
 | [PartEnd](PartEnd.md)                 | component | 5     |
 | [PageFoot](PageFoot.md)               | component | 5     |

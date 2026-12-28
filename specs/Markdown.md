@@ -165,6 +165,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | Select | None | As the Field |
 | MultiSelect | None | As the Field |
 | Autocomplete | None | As the Field |
+| TagField | None | As the Field |
 | Composer | None | As the Field |
 | EmptyState | None | An empty text draws an empty root. The page knows why it is empty |
 | ErrorNote | None | It needs an action that tries again. `> [!ERROR]` is a Callout |

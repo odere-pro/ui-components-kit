@@ -17,6 +17,7 @@ import SearchDialog from '../components/SearchDialog/SearchDialog.svelte';
 import Slider from '../components/Slider/Slider.svelte';
 import StatusBar from '../components/StatusBar/StatusBar.svelte';
 import Tabs from '../components/Tabs/Tabs.svelte';
+import TagField from '../components/TagField/TagField.svelte';
 import Toast from '../components/Toast/Toast.svelte';
 import WorkSummaryExample from '../components/WorkSummary/example/WorkSummary.svelte';
 import AuraProbe from './AuraProbe.svelte';
@@ -76,6 +77,7 @@ const parts = {
     },
   ],
   Slider: [Slider, { label: 'Distance', name: 'distance', value: 10, valueLabel: '{value} km' }],
+  TagField: [TagField, core.tagField.fixtures.default],
   Toast: [Toast, core.toast.fixtures.default],
   Tooltip: [TooltipProbe, {}],
   WorkSummaryExample: [WorkSummaryExample, {}],

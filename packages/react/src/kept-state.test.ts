@@ -235,4 +235,29 @@ describe('a component keeps the state of its script and the focus of the user', 
     expect(await order()).toEqual(['sales', 'orders']);
     expect(faults).toEqual([]);
   });
+
+  it('TagField keeps the entries of the user, and follows new values of the page', async () => {
+    await show('TagField');
+    const entries = () => page.locator('[data-part="entry"] > button').allInnerTexts();
+    const field = page.locator('input[data-part="control"]');
+    await field.fill('Lund');
+    await field.press('Enter');
+    const list = ['Deliveries', 'Returns', 'Opening hours', 'Lund'];
+    expect(await entries()).toEqual(list);
+    await change({ help: 'A new help text', required: true });
+    expect(await entries()).toEqual(list);
+    expect(await field.evaluate((input) => (input as HTMLInputElement).required)).toBe(false);
+    expect(await field.inputValue()).toBe('');
+    await change({ values: ['Stock'], name: 'word' });
+    expect(await entries()).toEqual(['Stock']);
+    const names = () =>
+      page
+        .locator('input')
+        .evaluateAll((all) => all.map((input) => (input as HTMLInputElement).name));
+    expect(await names()).toEqual(['', 'word']);
+    await page.locator('[data-part="entry"] > button').click();
+    expect(await field.evaluate((input) => input === document.activeElement)).toBe(true);
+    expect(await field.evaluate((input) => (input as HTMLInputElement).required)).toBe(true);
+    expect(faults).toEqual([]);
+  });
 });

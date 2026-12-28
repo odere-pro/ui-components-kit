@@ -68,6 +68,7 @@ export * from './components/Slider.ts';
 export * from './components/StatTiles.ts';
 export * from './components/StatusBar.ts';
 export * from './components/Tabs.ts';
+export * from './components/TagField.ts';
 export * from './components/Toast.ts';
 export * from './components/Tooltip.ts';
 export * from './layouts/Frame.ts';
@@ -119,6 +120,7 @@ import { textArea } from './components/TextArea.ts';
 import { statTiles } from './components/StatTiles.ts';
 import { statusBar } from './components/StatusBar.ts';
 import { tabs } from './components/Tabs.ts';
+import { tagField } from './components/TagField.ts';
 import { toast } from './components/Toast.ts';
 import { tooltip } from './components/Tooltip.ts';
 import { frame } from './layouts/Frame.ts';
@@ -170,6 +172,7 @@ export const components = [
   statTiles,
   statusBar,
   tabs,
+  tagField,
   toast,
   tooltip,
 ] as const;

@@ -65,6 +65,7 @@ import StatTiles from '@odere-pro/ui-components-kit-react/StatTiles';
 import StatusBar from '@odere-pro/ui-components-kit-react/StatusBar';
 import Table from '@odere-pro/ui-components-kit-react/Table';
 import Tabs from '@odere-pro/ui-components-kit-react/Tabs';
+import TagField from '@odere-pro/ui-components-kit-react/TagField';
 import TaskCard from '@odere-pro/ui-components-kit-react/TaskCard';
 import TextArea from '@odere-pro/ui-components-kit-react/TextArea';
 import Toast from '@odere-pro/ui-components-kit-react/Toast';
@@ -142,6 +143,7 @@ export const parts = {
   StatusBar,
   Table,
   Tabs,
+  TagField,
   TaskCard,
   TextArea,
   Toast,
