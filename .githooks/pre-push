@@ -19,4 +19,4 @@ if [ -z "$TURBO_SCM_BASE" ]; then
   fi
   export TURBO_SCM_BASE
 fi
-make --no-print-directory check
+make -j4 --no-print-directory test gates

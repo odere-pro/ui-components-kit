@@ -181,3 +181,13 @@ jobs:
           path: packages/*/visual/out
           if-no-files-found: ignore
           retention-days: 7
+
+  passed:
+    name: CI passed
+    if: always()
+    needs: [gates, packages, visual]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
+        run: exit 1

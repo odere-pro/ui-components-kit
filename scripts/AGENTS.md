@@ -62,7 +62,7 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/hook-redlines.test.mjs` | Test of the Claude Code hook |
 | `scripts/vocab-edit.mjs` | DS-4 for the Claude Code hook: the vocabulary check on the lines that an edit adds |
 | `scripts/vocab-edit.test.mjs` | Test of the vocabulary check of the hook |
-| `scripts/hooks-wiring.test.mjs` | Test that the git hooks and the settings call scripts that exist |
+| `scripts/hooks-wiring.test.mjs` | Test that the git hooks and the settings call scripts that exist, and that `pre-push` runs only the light checks |
 | `scripts/pre-push-base.test.mjs` | Test of the base that `pre-push` gives to the checks, with a temp repo and 4 remotes |
 | `scripts/workspace.test.mjs` | Test of the workspace files |
 | `scripts/boundaries.test.mjs` | Test of the boundaries rule, from the repo root and from a package folder |
@@ -75,6 +75,7 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/ci-checks.mjs` | Reads the commands of `make check` with `make -n` and the `run` lines of a workflow, and gives the commands that the workflow does not run |
 | `scripts/ci-base.test.mjs` | Test that a pull request selects each changed package with the base of `ci.yml`, also when `main` moved or took the branch. It runs turbo in small git repos in a temp folder |
 | `scripts/ci-checks.test.mjs` | Test that `ci.yml` runs each command of `make check` and the size budget, that a checkout as in CI finds the merge base, and that a push to `main` cancels no run |
+| `scripts/ci-passed.test.mjs` | Test that the job `CI passed` waits for each other job of `ci.yml`, always runs, and fails when a job did not succeed. GitHub takes a skipped required check as passed, so the job must run also after a cancelled run |
 | `scripts/ci-parts.test.mjs` | Test that `SHARD` splits only the libraries, that `LIBRARY` runs 1 of them alone, also `react`, that the fixture commands stop for `react`, what `test pages-parity` runs, that part 1 runs the other packages whole, that `ci.yml` runs each part of each library, and that `nightly.yml` checks each known fault in 1 job. No job runs 2 groups of faults at once, because the page tests are then too slow for their limit on a machine with 4 cores |
 | `scripts/docs-inputs.mjs` | Finds each path of `docs/` in the code of a package that the inputs of its `test` task do not list |
 | `scripts/docs-inputs.test.mjs` | Test of the docs inputs, and of the tasks that a commit of `docs/` selects |

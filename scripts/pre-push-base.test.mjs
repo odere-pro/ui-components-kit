@@ -58,7 +58,7 @@ function pushBase(cwd, remote, base = '') {
   });
   assert.equal(result.status, 0, result.stderr);
   const [, used, args] = /^base=(\S*) (.*)$/m.exec(result.stdout + result.stderr);
-  assert.match(args, /\bcheck$/);
+  assert.match(args, /\btest gates$/);
   return used;
 }
 
