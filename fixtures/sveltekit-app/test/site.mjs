@@ -78,6 +78,31 @@ export const frames = (page) =>
     () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
   );
 
+const factsOf = () => ({
+  now: `${Math.round(performance.now())} ms`,
+  visits: document.documentElement.dataset.visits,
+  active: document.activeElement?.outerHTML.slice(0, 160),
+  hasFocus: document.hasFocus(),
+  fields: [...document.querySelectorAll('input, textarea, select')].map(({ value }) => value),
+  openLayers: [...document.querySelectorAll(':popover-open, dialog[open]')].map(({ id }) => id),
+  lastEvents: window.lastEvents?.(),
+});
+
+const WAIT_FOR_FACTS = 3000;
+
+async function withFacts(error, page, problems) {
+  let timer;
+  const none = new Promise((done) => {
+    timer = setTimeout(done, WAIT_FOR_FACTS, 'the page does not answer');
+  });
+  const facts = await Promise.race([page.evaluate(factsOf).catch(String), none]);
+  clearTimeout(timer);
+  return new Error(
+    `${error.message}\nThe page at the fault: ${JSON.stringify(facts, null, 2)}\nIts console: ${JSON.stringify(problems)}`,
+    { cause: error },
+  );
+}
+
 export async function visit(browser, path, run, { build = 'dist', expected, ...options } = {}) {
   const context = await browser.newContext({ reducedMotion: 'reduce', ...options });
   try {
@@ -93,7 +118,11 @@ export async function visit(browser, path, run, { build = 'dist', expected, ...o
     if (options.javaScriptEnabled !== false) await page.addInitScript(watchPage);
     await page.goto(`${ORIGIN}${path}`);
     if (options.javaScriptEnabled !== false) await arrived(page, 1);
-    await run(page);
+    try {
+      await run(page);
+    } catch (error) {
+      throw await withFacts(error, page, problems);
+    }
     assert.deepEqual(
       problems.filter((problem) => !expected?.test(problem)),
       [],
