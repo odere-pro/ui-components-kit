@@ -1,6 +1,6 @@
 import { beforeEach, expect, test } from 'vitest';
 import { addHtml, addStyle, clearPage } from './testing/page.ts';
-import { fillsQuiet, fillsWithInk } from './toggle.ts';
+import { fillsQuiet, fillsWithInk, looksQuiet } from './toggle.ts';
 
 beforeEach(clearPage);
 
@@ -39,4 +39,9 @@ test('fillsQuiet fails for a closed button that keeps the ink fill', async () =>
 
 test('fillsQuiet fails for an open button', async () => {
   await expect(fillsQuiet(button('plain', true))).rejects.toThrow();
+});
+
+test('looksQuiet reads the fill alone, also of an open button', () => {
+  expect(looksQuiet(button('plain', true))).toBe(true);
+  expect(looksQuiet(button('inked', true))).toBe(false);
 });

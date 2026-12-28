@@ -121,7 +121,10 @@ function bindSide(side: Side, parts: SideParts, { root, storage }: SideEnv): () 
     paint();
   };
 
+  const forgetPress = (): void => handle.removeAttribute('data-pointer');
+
   const onKey = (event: KeyboardEvent): void => {
+    forgetPress();
     const value = keyValue(event, shareOf(root, side), wider());
     if (value === undefined) return;
     event.preventDefault();
@@ -131,6 +134,7 @@ function bindSide(side: Side, parts: SideParts, { root, storage }: SideEnv): () 
   const onDown = (event: PointerEvent): void => {
     if (event.button !== 0) return;
     event.preventDefault();
+    handle.setAttribute('data-pointer', '');
     handle.focus();
     handle.setPointerCapture(event.pointerId);
     drag?.abort();
@@ -164,6 +168,7 @@ function bindSide(side: Side, parts: SideParts, { root, storage }: SideEnv): () 
   toggle.addEventListener('click', onToggle, { signal });
   handle.addEventListener('keydown', onKey, { signal });
   handle.addEventListener('pointerdown', onDown, { signal });
+  handle.addEventListener('blur', forgetPress, { signal });
   const pageState = new MutationObserver(paint);
   pageState.observe(root, {
     attributes: true,
@@ -176,6 +181,7 @@ function bindSide(side: Side, parts: SideParts, { root, storage }: SideEnv): () 
     life.abort();
     drag?.abort();
     pageState.disconnect();
+    forgetPress();
     box.hidden = true;
     handle.hidden = true;
   };

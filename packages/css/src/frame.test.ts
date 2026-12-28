@@ -49,6 +49,49 @@ test('S-6 a saved collapse has no effect on a Frame with no control to undo it',
       assert.match(selector, /\.ui-frame\[data-ui-side-controls\]/);
 });
 
+const SAVED = '.ui-frame[data-ui-side-controls]';
+
+test('S-6 an edge shows no outline after a press, also not the one of the browser', () => {
+  const pressed = ".ui-frame > [data-part$='-handle'][data-pointer]";
+  assert.deepEqual(declarationsOf(css, pressed), ['outline: none']);
+  assert.ok(
+    css.indexOf(pressed) > css.indexOf(".ui-frame > [data-part='right-handle']:focus-visible {"),
+  );
+});
+
+test('S-6, K-1 the toggle of a saved collapsed column has the quiet fill before its script runs', () => {
+  for (const side of ['left', 'right']) {
+    const toggle = `:root[data-${side}-collapsed] ${SAVED} > [data-part='${side}-toggle'] > .ui-button[aria-expanded='true']`;
+    assert.deepEqual(declarationsOf(css, toggle), [
+      'background: var(--ui-color-fill-quiet)',
+      'color: var(--ui-color-text)',
+      'forced-color-adjust: auto',
+    ]);
+    assert.deepEqual(declarationsOf(css, `${toggle} > svg`), ['color: var(--ui-color-muted)']);
+  }
+});
+
+test('S-6 no layer of the main slot is above the toggle of a collapsed column', () => {
+  for (const [block, side] of [
+    [wide, 'left'],
+    [widest, 'right'],
+  ] as const) {
+    const main = `:root[data-${side}-collapsed] ${SAVED} > main`;
+    assert.ok(declarationsOf(block, main).includes('isolation: isolate'), side);
+    assert.ok(
+      declarationsOf(css, `.ui-frame > [data-part='${side}-toggle']`).includes('z-index: 1'),
+      side,
+    );
+  }
+});
+
+test('C-8 no edge and no toggle prints', () => {
+  assert.match(
+    mediaOf(css, 'print'),
+    /\.ui-frame > :is\(\[data-part\$='-toggle'\], \[data-part\$='-handle'\]\) \{\s*display: none;/,
+  );
+});
+
 test('S-1 the side ground is behind each side column, over each row of the Frame', () => {
   for (const [side, columns] of [
     ['.ui-frame::before', '1 / -1 / 2'],

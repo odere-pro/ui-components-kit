@@ -30,6 +30,7 @@ All files of the Frame are in this folder: the code, the example, the stories an
 | `stories/FrameTop.stories.ts` | More cases in Storybook, each with its check |
 | `stories/StoryBar.svelte` | Used by the stories only |
 | `stories/StoryBarList.svelte` | Used by the stories only |
+| `stories/StoryNotice.svelte` | Used by the stories only |
 
 The component needs:
 
@@ -41,5 +42,5 @@ If you change a file or an import, run `make docs guides`. It keeps the text und
 
 ## Facts
 
-- `stories/StoryBar.svelte` puts 2 texts in the top bar. `stories/StoryBarList.svelte` puts a button with an open list in the top bar.
+- `stories/StoryBar.svelte` puts 2 texts in the top bar. `stories/StoryBarList.svelte` puts a button with an open list in the top bar. `stories/StoryNotice.svelte` puts a bar with a notice at the top of the main slot, and it stays there.
 - With a `header`, the content sits in its own `div`, and without one it does not. So Svelte mounts the content again when the `header` comes or goes, and the content loses its state. Give the `header` from the start.

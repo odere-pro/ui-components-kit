@@ -213,6 +213,7 @@ describe('WCAG 2.5.7 side-columns: the pointer changes the width', () => {
     const frame = bound();
     point(frame.handle('left'), 'pointerdown', 500, 2);
     point(frame.handle('left'), 'pointerup', 500, 2);
+    expect(frame.handle('left').hasAttribute('data-pointer')).toBe(false);
     expect(frame.now('left')).toBe('35');
     const column = frame.root.querySelector('aside') as HTMLElement;
     column.getBoundingClientRect = () => ({ width: 0 }) as DOMRect;
@@ -228,6 +229,30 @@ describe('WCAG 2.5.7 side-columns: the pointer changes the width', () => {
     stop();
     point(frame.handle('left'), 'pointermove', 600);
     expect(share('left')).toBe('0.35');
+  });
+});
+
+describe('S-6 side-columns: an edge knows a press from a key', () => {
+  it('marks the edge from the press until the next key', () => {
+    const { handle } = bound();
+    point(handle('left'), 'pointerdown', 500);
+    expect(document.activeElement).toBe(handle('left'));
+    point(handle('left'), 'pointerup', 600);
+    expect(handle('left').hasAttribute('data-pointer')).toBe(true);
+    expect(handle('right').hasAttribute('data-pointer')).toBe(false);
+    press(handle('left'), 'ArrowRight');
+    expect(handle('left').hasAttribute('data-pointer')).toBe(false);
+  });
+
+  it('removes the mark when the focus leaves, and when it is no longer bound', () => {
+    const { root, handle, toggle } = addFrame();
+    const stop = bindFrame(root, fakeEnv());
+    for (const leave of [() => toggle('left').focus(), stop]) {
+      point(handle('left'), 'pointerdown', 500);
+      expect(handle('left').hasAttribute('data-pointer')).toBe(true);
+      leave();
+      expect(handle('left').hasAttribute('data-pointer')).toBe(false);
+    }
   });
 });
 
