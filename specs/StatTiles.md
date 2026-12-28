@@ -56,7 +56,6 @@ Each tile object has these fields:
 | `value` | `string`, required | None | The value, formatted by the page, with its unit |
 | `detail` | `string`, optional (Q-11) | No value | The text that explains the value |
 | `base` | `string`, optional (Q-11) | No value | The value before, the goal or both |
-| `verdict` | `{ label: string, tone: "pass", "fail", "warn" or "neutral" }`, optional (Q-13) | No value | The Badge of the tile. `label` says the verdict in words, so the colour is not the only sign (WCAG 1.4.1) |
 
 - Each prop and field keeps the name of the import source. No name breaks the vocabulary.
 - StatTiles has no prop for a seal mark (Q-1).
@@ -112,6 +111,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `default` | 2 tiles. Tile 1: `name: "Orders on time"`, `value: "92%"`, `detail: "The share of orders that arrive on the day"`, `base: "Before: 85% · Goal: 90% or more"`. Tile 2: `name: "Returns"`, `value: "3%"`, `detail: "6 of 200 orders came back"`, `base: "Before: 5% · Goal: 4% or less"` | A short row: each text of a tile, and the base next to the value |
 | `long` | 6 tiles: see the table "The tiles of `long`" | Long names and texts that wrap, so the tiles grow in height (Q-8), and 2 even columns on a narrow screen (Q-5) |
 | `short` | 4 tiles with a name and a value only: `Runs` "2,140", `Median` "1.2 s", `Errors` "1" and `Agents` "4" | One line of figures with no detail and no base (S-1, Q-11) |
+| `verdict` | `{ label: string, tone: "pass", "fail", "warn" or "neutral" }`, optional (Q-13) | No value | The Badge of the tile. `label` says the verdict in words, so the colour is not the only sign (WCAG 1.4.1) |
 
 The tiles of `long`:
 
