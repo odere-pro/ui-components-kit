@@ -26,7 +26,7 @@ timestamp: 2026-12-28T23:30:00Z
 - With `href`: an address with `{page}` in it, such as "/orders?page={page}". It works with no script.
 - With no `href`: code that listens to `changePage`, loads the rows and gives the new `page` and `range`. Set `loading` while it waits.
 - With `sizes`: `sizeLabel`, and code that listens to `changeSize`. It gives the new `size`, and the page that holds the first row of the old range, or page 1.
-- With no `href` in an Astro page: ask the server for the Pager of the new page. Then give its `nav` to `pageChoice.showPage(root, next)` of `@odere-pro/ui-components-kit-core`. The focus and the status region stay.
+- With no `href` too: a script that asks the server for the Pager of the new page, and gives its `nav` to `pageChoice.showPage(root, next)` of `@odere-pro/ui-components-kit-core`. The focus and the status region stay.
 
 ## Accessibility
 

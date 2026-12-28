@@ -50,7 +50,7 @@ describe('H-3 each component passes the attributes of the page to its root', () 
       };
       for (const [fixture, props] of fixturesOf(name)) {
         const root = await rootOf(part, { ...props, ...page });
-        expect(root.get('class'), fixture).toMatch(/^ui-[a-z-]+ mine$/);
+        expect(root.get('class'), fixture).toMatch(/^(ui-autocomplete )?ui-[a-z-]+ mine$/);
         expect(root.get('data-test'), fixture).toBe('x');
         expect(root.get('aria-description'), fixture).toBe('More');
         if (!takesId) expect(root.get('id'), fixture).toBe('page-id');

@@ -1,5 +1,9 @@
 export const SCRIPT_WORDS: readonly (readonly [RegExp, string])[] = [
   [
+    /a script that asks the server for the Pager of the new page, and gives its `nav` to `pageChoice\.showPage\([^`]*\)` of `@odere-pro\/ui-components-kit-core`\./g,
+    'the new `page` and `range` from your state, on the same Pager.',
+  ],
+  [
     /call `formMessages\.setMessage\(control, text\)` of `@odere-pro\/ui-components-kit-core`\. A call with no text takes the message away\./g,
     'give the text to the prop `message` from your state. The value `undefined` takes the message away.',
   ],

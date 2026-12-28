@@ -163,8 +163,8 @@ describe('C-1 each DOM behaviour takes a root element and returns a cleanup func
     document.body.replaceChildren();
   });
 
-  it('covers the 25 DOM behaviours', () => {
-    expect(Object.keys(binders)).toHaveLength(25);
+  it('covers the 26 DOM behaviours', () => {
+    expect(Object.keys(binders)).toHaveLength(26);
   });
 
   it.each(Object.keys(binders))('%s removes each listener that it added', (name) => {
