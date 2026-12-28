@@ -76,7 +76,7 @@ agent,anatomy,The prop of AgentLabel and ProvenanceBadge that holds the name of 
 hunk,anatomy,"One group of changed lines of an InlineDiff, with its own Accept and Reject. A-1 calls it a part",
 diff line,anatomy,"One removed line, one added line or one same line of an InlineDiff or a ChangePreview",
 swatch,anatomy,"The small square in front of a colour value in a diff line, in the colour of the value (A-6)",colour chip; colour dot; preview square
-sign,anatomy,The character in front of a diff line that says if the line is removed or added. A same line has no sign text,
+sign,anatomy,The character in front of a diff line that says if the line is removed or added. A same line has no sign text. Also 1 key of a Kbd,
 undo,anatomy,"The quiet button of a hunk with a decision that puts the hunk back, with no dialog first. Also the name of its text prop and of its event",
 word of the decision,anatomy,"The text that says accepted or rejected, in a hunk or a ChangePreview with a decision",
 status region,anatomy,The visually hidden region with `role="status"` that reads one message after each decision,
@@ -251,6 +251,7 @@ menuLabel,anatomy,The label of the button that opens the list of an AppNav on th
 end,anatomy,The slot of an AppNav for one control at the end of the top bar,
 app-nav,behaviour,The logic that opens and closes the list of an AppNav on the top bar step,
 SearchDialog,component,"A search window on top of the page with a field, filters and results in groups. A key shortcut or a button opens it. Also the name of its behaviour",SearchModal; Spotlight; QuickOpen
+Kbd,component,The keys of 1 shortcut as small key signs,KeyCap; Shortcut
 result,anatomy,"One row of a SearchDialog: a link or an action, with an icon, a muted context and an end text as options",hit; search item
 shortcut,anatomy,"The key that opens a SearchDialog together with Cmd on a Mac and Ctrl elsewhere. A prop of a SearchDialog",hotkey; accelerator
 hints,anatomy,"The row at the end of a SearchDialog that names its keys. Each hint has a label and 1 key or more",keyboard legend
@@ -260,6 +261,7 @@ toggle,anatomy,"A button with 2 states: on and off with `aria-pressed`, or open 
 sideControls,anatomy,"The edges and the toggles of a Frame. A prop of a Frame and a DocLayout turns them on",resizable; collapsible
 side width,token-role,"The width of a side slot at the start, from 0 to 1 of its range: `side.left` and `side.right`. `side.now.left` and `side.now.right` hold the width that the user chose",sidebar width
 side-columns,behaviour,"The logic that changes the width of a side slot, collapses it and keeps the choice of the user",split pane
+key-signs,behaviour,The logic that shows the keys of a Mac on a Mac,
 ink fill,token-role,"The fill of a toggle that is on or open (K-1): the text colour, with the label in the page colour",
 code colour,token-role,"The colour of a part of a code block (C-11): `color.code.option`, `color.code.name`, `color.code.string` or `color.code.comment`",syntax theme
 short cell,anatomy,"A body cell of a Table or a DataTable with a text of 32 characters or less. It has `data-short` and stays on 1 line",

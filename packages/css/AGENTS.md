@@ -32,6 +32,7 @@ Give the layer order, the theme and the component styles. Each style reads only 
 | `src/part-nav.test.ts` | Tests of K-11: the current link of a PartNav has no line, each other current Link has it, and forced colours add an underline |
 | `src/diff-lines.test.ts` | Tests of A-5: the washes, the box, the muted file name and count, that an empty line of an InlineDiff takes no space, and the swatch of A-6 |
 | `src/shared.test.ts` | Tests that each component file works alone with its imports, that the Checkbox and the Option share their row, and that the 2 copies of the working band are the same |
+| `src/kbd.test.ts` | Tests of the Kbd: the sign with a 1 px line (L-4), a set on 1 line (L-3), the edge in forced colours and in print, the variables of its spec (DS-3) and that a set with `hidden` does not show |
 | `src/test/read.ts` | The helper that reads a style file for the tests. The build leaves it out |
 | `styles/layers.css` | The layer statement alone |
 | `styles/theme.css` | The theme: the tokens in the layer `tokens`, then the files of `styles/theme/` |

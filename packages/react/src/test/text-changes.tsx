@@ -4,6 +4,7 @@ import CopyButton, { type CopyButtonProps } from '../components/CopyButton/CopyB
 import EmptyState from '../components/EmptyState/EmptyState.tsx';
 import ErrorNote from '../components/ErrorNote/ErrorNote.tsx';
 import FilterBar, { type FilterBarProps } from '../components/FilterBar/FilterBar.tsx';
+import Kbd from '../components/Kbd/Kbd.tsx';
 import ModeSwitch from '../components/ModeSwitch/ModeSwitch.tsx';
 import ProgressBar, { type ProgressBarProps } from '../components/ProgressBar/ProgressBar.tsx';
 import Table from '../components/Table/Table.tsx';
@@ -93,6 +94,7 @@ export const textParts = {
   EmptyState: [EmptyState, core.emptyState.fixtures.default],
   ErrorNote: [ErrorNote, core.errorNote.fixtures.default],
   FilterBar: [FilterBarWithRows, { ...core.filterBar.fixtures.default, rows: orders }],
+  Kbd: [Kbd, core.kbd.fixtures.default],
   ModeSwitch: [ModeSwitch, core.modeSwitch.fixtures.default],
   ProgressBar: [ProgressBarWithParts, core.progressBar.fixtures.default],
 } as const;

@@ -6,7 +6,7 @@ The Astro components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 
 <!-- components:start -->
 
-The package has 67 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/astro/), with its variants and states. Select a name to open that component.
+The package has 68 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/astro/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -72,6 +72,7 @@ The package has 67 components. [See each one in the Storybook](https://odere-pro
 | [Card](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-card--default) | A block that keeps the parts of one item together: a label, a title, a text, more content and its buttons. |
 | [Divider](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-divider--default) | A thin line between 2 topics of a text that have no heading between them. |
 | [Figure](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-figure--default) | A picture, a drawing or a chart in a page, with a caption under it. |
+| [Kbd](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-kbd--default) | The keys of a shortcut as small key signs, such as ⌘ K, next to the action that they start. |
 | [Kicker](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-kicker--default) | A very short label above a heading that tells where the part sits, such as its number or its group. |
 | [Lead](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-lead--default) | One larger sentence under a heading that tells the reader the point of the page or the part. |
 | [List](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-list--default) | The items of a text: with bullets, with numbers, or with the box of a task. |

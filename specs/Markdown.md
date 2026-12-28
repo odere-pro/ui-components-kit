@@ -145,6 +145,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | SearchDialog | None | It needs the pages of the app. The page can use `tree.headings` as its data |
 | Toast | None | It needs an event of the app |
 | InlineCommand | None | Code in a line can be a name or a value. Markdown does not say that it is a command to copy |
+| Kbd | None | Markdown has no mark for a key. Code in a line does not say that it is a key |
 | AppNav | None | It is the navigation of the app |
 | FilterBar | None | It needs the filters of the page. A page can put a DataTable of its own next to it |
 | Field | None | Markdown has no form |

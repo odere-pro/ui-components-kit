@@ -219,4 +219,21 @@ describe('a component that stays on the page while its props change', () => {
     expect(await log.isVisible()).toBe(false);
     expect(faults).toEqual([]);
   });
+
+  it('a Kbd shows the keys of a Mac on a Mac, also when macKeys comes, changes and goes', async () => {
+    await page.evaluate(() =>
+      Object.defineProperty(navigator, 'platform', { configurable: true, get: () => 'MacIntel' }),
+    );
+    const signs = () => page.locator('.ui-kbd kbd:visible').allTextContents();
+    await show('Kbd');
+    expect(await signs()).toEqual(['Ctrl', 'K']);
+    await change({ macKeys: ['⌘', 'K'], macLabel: 'Command K' });
+    expect(await signs()).toEqual(['⌘', 'K']);
+    await change({ keys: ['Ctrl', 'J'], macKeys: ['⌘', 'J'] });
+    expect(await signs()).toEqual(['⌘', 'J']);
+    await change({ macKeys: undefined, macLabel: undefined });
+    expect(await signs()).toEqual(['Ctrl', 'J']);
+    await page.evaluate(() => Reflect.deleteProperty(navigator, 'platform'));
+    expect(faults).toEqual([]);
+  });
 });
