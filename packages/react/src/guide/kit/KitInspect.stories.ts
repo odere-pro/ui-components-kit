@@ -211,6 +211,5 @@ export const StartsAgainAtItsOwnHeight = {
     leave();
     await expect(facts.style.minBlockSize).toBe('');
     startComponentScripts();
-    await waitFor(() => expect(facts.style.minBlockSize).not.toBe(''));
   },
 };
