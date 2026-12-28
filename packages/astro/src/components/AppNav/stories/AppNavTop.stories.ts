@@ -1,4 +1,4 @@
-import { appNav, appNavList, frame } from '@odere-pro/ui-components-kit-core';
+import { appNav, appNavList, frame, mode } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import AppNavTop from './AppNavTop.astro';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
@@ -21,6 +21,7 @@ const at = (canvas: HTMLElement, width: number) => {
   canvas.style.inlineSize = `${String(width)}px`;
   const nav = firstOf<HTMLElement>(canvas, '[data-ui-app-nav]');
   if (!nav.hasAttribute('data-ui-bound')) appNavList.bindAppNavs(canvas);
+  mode.bindModeSwitches(canvas, mode.browserEnv(window));
   return {
     bar: firstOf<HTMLElement>(canvas, '[data-slot="top"]'),
     list: firstOf<HTMLElement>(canvas, '[data-part="list"]'),
@@ -75,9 +76,9 @@ export const Top = {
     await expect(firstOf(canvasElement, '.ui-frame > a')).toHaveFocus();
     await userEvent.tab();
     await focusRing(first);
-    const mode = firstOf<HTMLElement>(canvasElement, '[data-ui-mode] > button');
-    await waitFor(() => expect(mode).toBeVisible());
-    mode.focus();
+    const tool = firstOf<HTMLElement>(end, 'button');
+    await expect(tool).toBeVisible();
+    tool.focus();
     await userEvent.tab({ shift: true });
     await expect([...list.querySelectorAll('a')].at(-1)).toHaveFocus();
   },
