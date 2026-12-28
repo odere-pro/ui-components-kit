@@ -222,7 +222,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `empty` | `leftLabel` and `rightLabel` as `default`, no content in the left slot and the right slot | The left column keeps its width. No right `aside` renders, and the main slot takes the rest |
 | `scroll` | As `default`, with 60 rows in the left slot and 60 paragraphs in the main slot | The left slot scrolls and stays in view. The side ground goes over the full height of the page |
 | `laptop` | As `default`, in a frame of 1000 px | The right slot under the main slot, and the main slot over the rest of the width (Q-2) |
-| `wideOnlyMenu` | As `rightWideOnly`, with a PartMenu in the main slot, in a frame of 1265 px and of 1266 px | At 1265 px, the PartMenu shows and the right slot does not. At 1266 px, the right slot shows and the PartMenu does not (Q-28) |
+| `wideOnlyMenu` | As `rightWideOnly`, with a PartMenu in the main slot, in a frame of 1265 px and of 1266 px | At 1265 px, the PartMenu shows and the right slot does not. At 1266 px, the right slot shows and the PartMenu does not (Q-28). The story `Compositions/Navigation/PartMenu/In a Frame` shows it |
 | `narrow` | As `default`, in a frame of 390 px | The mobile screen: the top bar of 55 px and the main slot under it (S-5) |
 | `header` | As `leftOnly`, with a PageTitle in the slot `header` | The mesh reaches the edges of the main slot, and the text of the content lines up with the title. The stories `Compositions/Content/PageTitle/In a Frame` show it |
 | `top` | As `default`, with an AppNav in the slot `top` | The top bar over the 2 side slots, which start under it and stay in view (Q-21) |

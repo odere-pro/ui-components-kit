@@ -53,6 +53,7 @@ export * from './components/List.ts';
 export * from './components/Markdown.ts';
 export * from './components/MultiSelect.ts';
 export * from './components/PageTitle.ts';
+export * from './components/PartMenu.ts';
 export * from './components/Pager.ts';
 export * from './pager-items.ts';
 export * from './components/Menu.ts';
@@ -108,6 +109,7 @@ import { list } from './components/List.ts';
 import { markdown } from './components/Markdown.ts';
 import { multiSelect } from './components/MultiSelect.ts';
 import { pageTitle } from './components/PageTitle.ts';
+import { partMenu } from './components/PartMenu.ts';
 import { pager } from './components/Pager.ts';
 import { menu } from './components/Menu.ts';
 import { option } from './components/Option.ts';
@@ -163,6 +165,7 @@ export const components = [
   markdown,
   multiSelect,
   pageTitle,
+  partMenu,
   pager,
   menu,
   option,

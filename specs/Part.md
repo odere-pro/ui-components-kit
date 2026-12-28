@@ -85,7 +85,7 @@ The style reads only `--ui-*` variables. The Kicker and the Lead have their own 
 | `border.width` | `--ui-border-width` | 1 px | L-4 | The width of the divider |
 | `space.3` | `--ui-space-3` | 8 px | L-1: a label above its heading | The gap from the Kicker to the title. Kicker Q-2 says if the Kicker or the Part sets it |
 | `space.5` | `--ui-space-5` | 21 px | L-1: a heading above its text | The gap from the title to the Lead. Lead Q-1 says if the Lead or the Part sets it |
-| `space.6` | `--ui-space-6` | 34 px | L-1 | The gap from the head to the first Section. Q-7 option B |
+| `space.6` | `--ui-space-6` | 34 px | L-1 | The gap from the head to the first Section, and from a [PartMenu](PartMenu.md) to the first Section. Q-7 option B |
 | `space.7` or `space.8` | `--ui-space-7` or `--ui-space-8` | 55 px or 89 px | L-1: between groups, between sections | The space above the divider: see Q-2 |
 | `space.6` or `space.7` | `--ui-space-6` or `--ui-space-7` | 34 px or 55 px | No rule: Q-2 | The space under the divider. It depends on Q-2 |
 | `width.text` | `--ui-width-text` | 100%. A page can set `var(--ui-width-measure)`, 672 px (Q-9) | L-2, T-2 | The largest width of a paragraph, a list, a quote and a definition list |

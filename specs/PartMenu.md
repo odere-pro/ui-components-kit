@@ -125,10 +125,10 @@ These cases are not fixtures of the core contract:
 |---|---|---|
 | Q-1 | Closed. Under 1266 px, the right slot goes under the main slot (Frame Q-2). With a PartMenu, the page then has the outline 2 times | Owner answer, 2026-12-28: "Accept all". The page sets `rightWideOnly` on the [Frame](Frame.md) (Q-28 of that spec). The right slot then does not show under 1266 px, so the outline is there 1 time |
 | Q-2 | Closed. The Toc says that the list sits at the start of the content on a phone (Toc Q-3). Does the PartMenu replace that? | Owner answer, 2026-12-28: "Accept all". Yes, for a page with Parts. The [Toc](Toc.md) keeps its rule for each other page |
-| Q-3 | Closed. A Disclosure is in work in another change. It has the same trigger | Owner answer, 2026-12-28: "Accept all". The PartMenu uses the Disclosure when the library has it. Until then, it has its own trigger |
+| Q-3 | Closed. The Disclosure has the same trigger | Owner answer, 2026-12-28: "Accept all". The PartMenu uses the [Disclosure](Disclosure.md). Its `nav` is the content of the Disclosure |
 
 ## Proposed terms
 
 | Term | Group | Definition |
 |---|---|---|
-| PartMenu | component | A closed list of the sections of 1 part, at the start of the part. Do not use: MiniToc, Jump menu |
+| PartMenu | component | A closed list of the sections of 1 part, at the start of the part |
