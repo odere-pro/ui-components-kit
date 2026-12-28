@@ -26,6 +26,11 @@ Bottom line: this folder is the one place to read about the design system and th
 | [design/principles/](design/principles/README.md) | The principles of the look, and the UX and UI principles in 8 areas, each with a source | written, phase 2 |
 | [references/](references/README.md) | The research record: the verdicts of the owner, the sources, the rejected options and the licences | written, phase 2 |
 | [patterns/](patterns/README.md) | UX patterns that use the components, with do and do not: filter a table, document page, agent task view | written, phase 3 |
+| [live-docs/](live-docs/README.md) | Live docs sites: the index of the 4 documents | written |
+| [`live-docs/spec.md`](live-docs/spec.md) | The spec of a live docs site: its parts, their behaviour, the content rules, the data and the acceptance checks | written |
+| [`live-docs/clean-room.md`](live-docs/clean-room.md) | How to build a live docs site from the spec, the packages and the skill alone, and how to compare the result | written |
+| [`live-docs/coverage.md`](live-docs/coverage.md) | The component for each part of a live docs site, and what the kit still needs | written |
+| [`live-docs/best-practices.md`](live-docs/best-practices.md) | The best practices for live docs, each with a reason and a check | written |
 | `guides/` | How to add a component, add a theme and use a library | planned, phases 1 to 5 |
 | [`adr/`](adr/README.md) | The architecture decision records | written, phase 1 |
 
