@@ -97,6 +97,20 @@ test('C-8 the WorkSummary prints its line and no chevron, because the line holds
   assert.ok(declared(css, `[data-mode='print'] ${chevron}`, 'display: none'));
 });
 
+test('K-1 the open WorkSummary keeps its ink fill in print and has system colours in forced colours', () => {
+  const css = componentText('work-summary');
+  const open = ".ui-work-summary[aria-expanded='true']";
+  for (const line of [
+    'background: var(--ui-color-text)',
+    'color: var(--ui-color-page)',
+    'print-color-adjust: exact',
+  ])
+    assert.ok(declared(css, open, line), line);
+  const forced = mediaOf(css, '(forced-colors: active)');
+  for (const line of ['background: Highlight', 'color: HighlightText'])
+    assert.ok(declared(forced, open, line), line);
+});
+
 test('C-8 the ReviewPanel prints its file buttons, because they hold the names and the counts', () => {
   const hidden = rulesOf(componentText('review-panel')).filter((rule) =>
     rule.declarations.includes('display: none'),
