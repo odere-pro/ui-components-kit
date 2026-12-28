@@ -88,18 +88,30 @@ describe('a change in Controls shows on the static site, and the code follows', 
 });
 
 describe('a part still works after a change in Controls', () => {
-  it('a Dialog that is open stays open and shows the new title', async () => {
-    const id = 'components-dialog-example--example';
-    await withStory(id, async (page) => {
+  const newTitleOnOpenDialog = (prepare: (page: StoryPage) => Promise<unknown>) =>
+    withStory('components-dialog-example--example', async (page) => {
+      await prepare(page);
       await page.getByRole('button', { name: 'Delete the run' }).click();
       const dialog = page.getByRole('dialog');
       await dialog.waitFor();
-      await page.evaluate((story) => window.measures.setArgs(story, { title: 'Delete it?' }), id);
+      await page.evaluate(() =>
+        window.measures.setArgs('components-dialog-example--example', { title: 'Delete it?' }),
+      );
       await page.getByRole('dialog', { name: 'Delete it?' }).waitFor();
       await dialog.getByRole('button', { name: 'Cancel' }).click();
       await dialog.waitFor({ state: 'hidden' });
     });
-  });
+
+  it('a Dialog that is open stays open and shows the new title', () =>
+    newTitleOnOpenDialog(async () => undefined));
+
+  it('a Dialog stays open when the new HTML comes after the loading note', () =>
+    newTitleOnOpenDialog((page) =>
+      page.route('**/astro-live/entry.js', async (route) => {
+        await page.locator('[data-storybook-astro-loading]').waitFor();
+        await route.continue();
+      }),
+    ));
 
   it('a part that comes with the change works too', async () => {
     const id = 'components-markdown--default';
