@@ -138,6 +138,14 @@ export const coreFaults = [
     replace: '',
   },
   {
+    id: 'lost-typed-entry',
+    layer: 'core',
+    fault: 'A text that the user typed in a TagField and did not add is not in the sent form',
+    file: behaviour('entry-list'),
+    find: '      if (event.target === input.form) addTexts([input.value]);\n',
+    replace: '',
+  },
+  {
     id: 'lost-focus',
     layer: 'core',
     fault: 'Escape closes the list of the AppNav and drops the focus',

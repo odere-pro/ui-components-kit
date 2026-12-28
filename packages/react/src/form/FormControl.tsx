@@ -12,6 +12,7 @@ type Props = {
   children: ReactNode;
   value?: ReactNode;
   messages?: ReactNode;
+  after?: ReactNode;
   filler?: Filler;
 };
 
@@ -23,6 +24,7 @@ export default function FormControl({
   children,
   value,
   messages,
+  after,
   filler,
 }: Props) {
   const { labelId, controlId, filled, help } = parts;
@@ -42,6 +44,7 @@ export default function FormControl({
           {help.text}
         </p>
       )}
+      {after}
     </div>
   );
 }

@@ -1,0 +1,108 @@
+---
+import '@odere-pro/ui-components-kit-css/components/tag-field.css';
+import {
+  entriesText,
+  entryText,
+  formControlParts,
+  givenProps,
+  partId,
+  rootAttributes,
+  tagField,
+  tagFieldProblems,
+  type TagFieldProps,
+} from '@odere-pro/ui-components-kit-core';
+import { dismiss16 } from '@odere-pro/ui-components-kit-icons';
+import type { HTMLAttributes } from 'astro/types';
+import FormControl from '../../form/FormControl.astro';
+import Button from '../Button/Button.astro';
+
+type Props = TagFieldProps & Omit<HTMLAttributes<'div'>, keyof TagFieldProps>;
+
+const problems = tagFieldProblems(Astro.props);
+if (problems.length > 0) throw new Error(`TagField: ${problems.join('; ')}`);
+
+const {
+  label,
+  name,
+  addLabel,
+  removeLabel,
+  addedText,
+  removedText,
+  knownText,
+  values = [],
+  suggestions,
+  emptyLabel,
+  countLabel,
+  help,
+  message,
+  invalidLabel,
+  required,
+  disabled,
+  ...attributes
+} = givenProps(tagField.props, Astro.props);
+const parts = formControlParts('tag-field', { help, message, invalidLabel });
+const sourceId = partId('tag-field', 'source');
+const listId = partId('tag-field', 'list');
+const isDisabled = disabled === true;
+const root = rootAttributes(
+  {
+    class: 'ui-autocomplete ui-tag-field',
+    'data-part': 'root',
+    'data-ui-tag-field': '',
+    'data-name': name,
+    'data-required': required === true ? '' : undefined,
+    'data-remove': removeLabel,
+    'data-added': addedText,
+    'data-removed': removedText,
+    'data-known': knownText,
+    'data-ui-count': countLabel,
+  },
+  attributes,
+);
+---
+
+<FormControl root={root} label={label} parts={parts}><input
+    data-part="control"
+    id={parts.controlId}
+    type="text"
+    name={name}
+    value={entriesText(values)}
+    list={suggestions === undefined ? undefined : sourceId}
+    required={required === true}
+    disabled={isDisabled}
+    aria-invalid={parts.message === undefined ? undefined : 'true'}
+    aria-describedby={parts.describedBy}
+  /><Button label={addLabel} data-part="add" disabled={isDisabled} hidden />
+  {suggestions !== undefined && <Fragment>
+    <datalist id={sourceId}>
+      {suggestions.map((text) => (
+        <option value={text}></option>
+      ))}
+    </datalist>
+    <div data-part="panel" popover="manual">
+      <div data-part="list" id={listId} role="listbox" aria-labelledby={parts.labelId}></div>
+      <p data-part="empty" hidden>{emptyLabel}</p>
+    </div>
+  </Fragment>}
+  <p slot="messages" class="ui-visually-hidden" role="status" data-part="status"></p>
+  <ul slot="after" role="list" data-part="entries" aria-labelledby={parts.labelId} hidden>
+    {values.map((text) => <li data-part="entry">
+      <Button
+        label={text}
+        variant="chip"
+        aria-label={entryText(removeLabel, text)}
+        disabled={isDisabled}
+        ><Fragment set:html={dismiss16}
+      /></Button
+      ><input type="hidden" value={text} disabled={isDisabled} />
+    </li>)}
+  </ul>
+</FormControl>
+
+<script>
+  import { entryList } from '@odere-pro/ui-components-kit-core';
+  import { dismiss16 } from '@odere-pro/ui-components-kit-icons';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => entryList.bindEntryLists(document, dismiss16));
+</script>

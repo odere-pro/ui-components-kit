@@ -6,6 +6,9 @@ export type OptionListSetup = {
   open?: () => void;
 };
 
+export const isComposed = (event: KeyboardEvent): boolean =>
+  event.isComposing || event.keyCode === INPUT_METHOD;
+
 export type OptionMove = 'first' | 'last' | 'next' | 'previous';
 
 export type OptionList = {
@@ -107,7 +110,7 @@ export function bindOptionList({
   };
 
   const onKey = (event: KeyboardEvent): void => {
-    if (event.defaultPrevented || event.isComposing || event.keyCode === INPUT_METHOD) return;
+    if (event.defaultPrevented || isComposed(event)) return;
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     const to = ARROWS[event.key];
     if (to) {

@@ -6,7 +6,7 @@ The Svelte components of [ui-components-kit](https://github.com/odere-pro/ui-com
 
 <!-- components:start -->
 
-The package has 72 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/svelte/), with its variants and states. Select a name to open that component.
+The package has 73 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/svelte/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -35,6 +35,7 @@ The package has 72 components. [See each one in the Storybook](https://odere-pro
 | [OptionGroup](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-option-group--default) | A question with a short list of answers in a form, where the user picks 1. |
 | [Select](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-select--default) | A form field with 1 choice out of many, on the native select of the browser. |
 | [Slider](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-slider--default) | A form field for a value on a scale, on the native range input of the browser, with the value next to the label. |
+| [TagField](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-tagfield--default) | A form field where the user adds several short texts, also new ones, and removes each one with a press. |
 | [TextArea](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-text-area--default) | A form field for a text of more than 1 line, on the native textarea of the browser. |
 
 ### Dialogs and menus

@@ -11,6 +11,7 @@ import Menu from '../components/Menu/Menu.svelte';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.svelte';
 import SearchDialog from '../components/SearchDialog/SearchDialog.svelte';
 import Tabs from '../components/Tabs/Tabs.svelte';
+import TagField from '../components/TagField/TagField.svelte';
 import TaskCard from '../components/TaskCard/TaskCard.svelte';
 import Toast from '../components/Toast/Toast.svelte';
 import WorkSummary from '../components/WorkSummary/WorkSummary.svelte';
@@ -36,6 +37,7 @@ const parts: Record<keyof ComponentEvents, Part> = {
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
   Tabs: [Tabs, { ...core.tabs.fixtures.closable }],
+  TagField: [TagField, core.tagField.fixtures.default],
   TaskCard: [TaskCard, core.taskCard.fixtures.default],
   Toast: [Toast, core.toast.fixtures.default],
   WorkSummary: [WorkSummary, core.workSummary.fixtures.default],

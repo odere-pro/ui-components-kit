@@ -62,6 +62,7 @@ import Slider from '@odere-pro/ui-components-kit-svelte/Slider.svelte';
 import StatTiles from '@odere-pro/ui-components-kit-svelte/StatTiles.svelte';
 import Table from '@odere-pro/ui-components-kit-svelte/Table.svelte';
 import Tabs from '@odere-pro/ui-components-kit-svelte/Tabs.svelte';
+import TagField from '@odere-pro/ui-components-kit-svelte/TagField.svelte';
 import TaskCard from '@odere-pro/ui-components-kit-svelte/TaskCard.svelte';
 import TextArea from '@odere-pro/ui-components-kit-svelte/TextArea.svelte';
 import Toast from '@odere-pro/ui-components-kit-svelte/Toast.svelte';
@@ -136,6 +137,7 @@ export const parts = {
   StatTiles,
   Table,
   Tabs,
+  TagField,
   TaskCard,
   TextArea,
   Toast,

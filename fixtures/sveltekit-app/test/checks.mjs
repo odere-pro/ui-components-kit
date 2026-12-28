@@ -225,6 +225,16 @@ export const checks = {
     assert.deepEqual(await heard(root, 'chooseTab', send), [{ value: 'stock' }]);
     assert.equal(await root.locator('[aria-selected="true"]').innerText(), 'STOCK');
   },
+  async TagField(root) {
+    const input = root.locator('[data-part="control"]');
+    const entries = root.locator('[data-part="entry"] > button');
+    await input.fill(' Lund ');
+    await input.press('Enter');
+    assert.deepEqual(await entries.allInnerTexts(), ['Malmö', 'Lund']);
+    assert.equal(await input.inputValue(), '');
+    await entries.first().click();
+    assert.deepEqual(await entries.allInnerTexts(), ['Lund']);
+  },
   TaskCard: sendsOne('review'),
   async Toast(root) {
     const undo = root.locator('[data-value="action"]');

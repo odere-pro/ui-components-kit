@@ -13,6 +13,7 @@ import Menu from '../components/Menu/Menu.tsx';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.tsx';
 import SearchDialog from '../components/SearchDialog/SearchDialog.tsx';
 import Tabs from '../components/Tabs/Tabs.tsx';
+import TagField from '../components/TagField/TagField.tsx';
 import TaskCard from '../components/TaskCard/TaskCard.tsx';
 import Toast from '../components/Toast/Toast.tsx';
 import WorkSummary from '../components/WorkSummary/WorkSummary.tsx';
@@ -37,6 +38,7 @@ const parts: Partial<Record<keyof ComponentEvents, Part>> = {
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
   Tabs: [Tabs, { ...core.tabs.fixtures.closable }],
+  TagField: [TagField, core.tagField.fixtures.default],
   TaskCard: [TaskCard, core.taskCard.fixtures.default],
   Toast: [Toast, core.toast.fixtures.default],
   WorkSummary: [WorkSummary, core.workSummary.fixtures.default],

@@ -27,6 +27,7 @@ Slider,component,"One form field for a value on a scale: a label, the value, a n
 Select,component,"One form field with 1 choice: a label, a native select with its options, and the text under it",SelectBox; ListBox
 MultiSelect,component,"One form field with several choices: a button with a summary that opens a panel with a Checkbox for each option",MultiPicker; CheckList
 Autocomplete,component,"One form field for a text with suggestions: an input with a list of options that match the text. Also the name of its behaviour",ComboBox; TypeAhead
+TagField,component,A form field where the user adds several short texts,
 Divider,component,"A thin line between 2 topics of a text. Also the middle dot between 2 parts of one line",HorizontalRule; RuleLine
 Figure,component,An image or a drawing with a caption,Image; Picture
 FilterBar,component,Chips that filter the rows of a table or the cards of a list,Filters; ChipBar
@@ -105,7 +106,7 @@ waiting for input,agent-state,An open state: the agent has stopped and a person 
 error,agent-state,A closed state: the agent has stopped because the task failed and it cannot go on alone. Also the result of a failed copy of a CopyButton,failed; crashed; broken
 done,agent-state,A closed state: the agent has finished the task and has no more work. Also the result of a good copy of a CopyButton,complete; finished; success
 author,anatomy,"The word that says who wrote a message, for a screen reader. A prop of a ChatBubble",
-box,anatomy,"The part of a Field, a TextArea, a FileField, a Slider, a Select, a MultiSelect, an Autocomplete or a Composer that holds the control",
+box,anatomy,"The part of a Field, a TextArea, a FileField, a Slider, a Select, a MultiSelect, an Autocomplete, a TagField or a Composer that holds the control",
 chevron,anatomy,The icon that shows that a control opens,
 word,anatomy,"The text that says a state in 1 word in front of a message, for example ""Invalid."" in a Field or ""Error."" in an ErrorNote",
 bubble,anatomy,The ground of a message in a ChatBubble,
@@ -118,15 +119,15 @@ attachLabel,anatomy,The name of the button of a Composer that opens the file dia
 isNew,anatomy,The prop of a ChatBubble that says that the page added the message after the load,
 checked,state,"A Checkbox or an Option that the user has turned on. In a List, a task that is done",
 some chosen,state,"A Checkbox above a group where a part of the options is on. It shows a dash. The prop and the native name are `indeterminate`",partly checked
-help,anatomy,"The text under the control of a Field, a TextArea, a FileField, a Slider, a Select, a MultiSelect, an Autocomplete, an OptionGroup or a CheckboxGroup that tells how to fill it",helper text
+help,anatomy,"The text under the control of a Field, a TextArea, a FileField, a Slider, a Select, a MultiSelect, an Autocomplete, a TagField, an OptionGroup or a CheckboxGroup that tells how to fill it",helper text
 message,anatomy,"The text of an error: what happened and what the user can do next. In a chat, one text of the user or of an agent. In a Toast, the text that it shows",
-invalidLabel,anatomy,"The word in front of the message of an invalid Field, TextArea, FileField, Select, MultiSelect, Autocomplete, OptionGroup or CheckboxGroup, for example ""Invalid."" (K-4). A prop of each",
+invalidLabel,anatomy,"The word in front of the message of an invalid Field, TextArea, FileField, Select, MultiSelect, Autocomplete, TagField, OptionGroup or CheckboxGroup, for example ""Invalid."" (K-4). A prop of each",
 filledLabel,anatomy,"The line under a control that says which agent filled it, for example ""Filled by agent-2"" (K-4). A prop of each form part with a value",aiLabel
 options,anatomy,"The choices of a Select, a MultiSelect, an OptionGroup or a CheckboxGroup, or the suggestions of an Autocomplete",
-values,anatomy,The values of the options that are chosen in a MultiSelect or a CheckboxGroup when the page loads,
+values,anatomy,"The values of the options that are chosen in a MultiSelect or a CheckboxGroup, or the entries of a TagField, when the page loads",
 noneLabel,anatomy,The text on the button of a MultiSelect with no choice,
 valueLabel,anatomy,"The text that gives the value of a Slider, with `{value}` in the place of the number",
-countLabel,anatomy,"The text that gives a number, with `{count}` in its place: the choices of a MultiSelect, or the options that match in an Autocomplete",
+countLabel,anatomy,"The text that gives a number, with `{count}` in its place: the choices of a MultiSelect, or the options that match in an Autocomplete or a TagField",
 requiredMessage,anatomy,The text that the browser shows when a MultiSelect needs a choice and has none,
 emptyLabel,anatomy,The text in the list of an Autocomplete when no option matches,
 optionsOnly,anatomy,The prop of an Autocomplete that says that only the text of an option counts,
@@ -174,7 +175,7 @@ stateLabel,anatomy,The word of the state of an agent that a component shows,
 marked,anatomy,"The prop that gives the index of the one step of a BarChart or the one row of a BulletChart in the seal, and its text `texts.marked`",
 outputIsCode,anatomy,"The prop of a ToolCallCard that says if its output is code. Code is in the mono font, other text in the sans font",
 panel,anatomy,"The card of a Popover with the content of its slot, or the card of a MultiSelect with its check boxes. Also the content that 1 tab of the Tabs shows",
-entry,anatomy,"One action in the list of a Menu: a label, with an icon as an option",
+entry,anatomy,"One action in the list of a Menu: a label, with an icon as an option. In a TagField, 1 text that the user added",
 action,anatomy,"The one quiet button of a Toast that acts on its message, such as Undo. Also the name of its event",
 main,anatomy,The seal button of a Dialog that does the action. It sends `confirm`,
 cancel,anatomy,The quiet button of a Dialog that closes it with no action. It sends `dismiss`,
@@ -182,7 +183,7 @@ destructive,anatomy,The prop of a Dialog that says that the user cannot undo the
 variant,variant,"A named look of one component, for example `plain` or `chip` of a Button",kind; flavour; type (for a look)
 plain,variant,"The variant of a Button with no chip look, or of a ProgressBar with a solid bar",basic; flat
 dotted,variant,The variant of a ProgressBar with a grid of dots in its track and in its filled part,
-chip,variant,"The variant of a Button with the small pressable look, used in a FilterBar",pill; tag; pill button
+chip,variant,"The variant of a Button with the small pressable look, used in a FilterBar and for an entry of a TagField",pill; tag; pill button
 quiet,variant,"The low-emphasis look of the quiet button of K-1, with its fill `color.fill.quiet`",muted link
 tone,variant,"The state of a Badge that sets the colour of its mark: `pass`, `fail`, `warn` or `neutral`",status colour; kind
 seal,variant,"The look of the one Button of a page, or of an open dialog, that does its most important action: the seal fill of K-1. A prop of a `plain` Button, never with `pressed`",primary; call to action; accent button
@@ -275,6 +276,7 @@ sideControls,anatomy,"The edges and the toggles of a Frame. A prop of a Frame an
 side width,token-role,"The width of a side slot at the start, from 0 to 1 of its range: `side.left` and `side.right`. `side.now.left` and `side.now.right` hold the width that the user chose",sidebar width
 side-columns,behaviour,"The logic that changes the width of a side slot, collapses it and keeps the choice of the user",split pane
 card-moves,behaviour,The logic that moves and removes the cards of a CardGrid,
+entry-list,behaviour,The logic that adds and removes the entries of a TagField,
 key-signs,behaviour,The logic that shows the keys of a Mac on a Mac,
 ink fill,token-role,"The fill of a toggle that is on or open (K-1): the text colour, with the label in the page colour",
 code colour,token-role,"The colour of a part of a code block (C-11): `color.code.option`, `color.code.name`, `color.code.string` or `color.code.comment`",syntax theme

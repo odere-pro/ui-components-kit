@@ -5,6 +5,7 @@ import type {
   changePreviewEvents,
   composerEvents,
   dialogEvents,
+  entryList,
   emptyStateEvents,
   errorNoteEvents,
   inlineDiffEvents,
@@ -14,6 +15,7 @@ import type {
   searchWindow,
   summary,
   tabsEvents,
+  tagFieldEvents,
   taskCardEvents,
   toastEvents,
 } from '@odere-pro/ui-components-kit-core';
@@ -42,6 +44,10 @@ export type ComponentEvents = {
     { searchText: searchWindow.SearchText; choose: Choice }
   >;
   Tabs: Events<typeof tabsEvents, { chooseTab: Choice; closeTab: Choice }>;
+  TagField: Events<
+    typeof tagFieldEvents,
+    { addEntry: entryList.EntryChange; removeEntry: entryList.EntryChange }
+  >;
   TaskCard: Events<typeof taskCardEvents>;
   Toast: Events<typeof toastEvents>;
   WorkSummary: { summaryToggle: summary.SummaryToggle };

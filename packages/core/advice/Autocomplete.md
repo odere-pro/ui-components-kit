@@ -15,6 +15,7 @@ timestamp: 2026-12-23T15:10:00Z
 
 - The user can read the full list, and only its options are permitted: use a Select.
 - The user picks more than one option: use a MultiSelect.
+- The user gives several texts, and a new one is permitted: use a TagField.
 - No list exists: use a Field.
 
 ## Needs
