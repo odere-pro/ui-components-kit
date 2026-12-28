@@ -101,7 +101,7 @@ A side column has a width that does not grow with the screen, so a larger screen
 
 - No glass: no panel blurs the content behind it. The top bar of a phone is the one exception.
 - The glass of the top bar has the side colour at 60%, a blur of 8 px (`space.3`) and a saturation of 160%. A line in the line colour is under it.
-- Each text and icon on the glass has the text colour, not the muted colour. Then it has 4.5:1 or more on each content behind it: 5.85:1 on black in light mode and 4.53:1 on white in dark mode. Muted text has 1.53:1 at worst.
+- Each text and icon on the glass has the text colour, not the muted colour. Then it has 4.5:1 or more on each content behind it: 5.85:1 on black in light mode and 4.53:1 on white in dark mode. Muted text has 1.53:1 at worst. The classic theme in dark mode is an exception of the owner: its text has 3.72:1 on white.
 - The bar has its full colour, with no blur, while a part of it has the keyboard focus or an open list. It also has it with `prefers-reduced-transparency`, in forced colours and in a browser with no blur.
 - No bento tiles: no grid of tiles in mixed sizes.
 - No coloured rows: a row with an error shows its icon and its word.

@@ -132,7 +132,7 @@ These cases are not fixtures of the core contract:
 | Q-9 | To confirm. No rule gave the padding, the gap and the grain of the PageTitle on a phone | Built as the design guide, to confirm: 34 px above and below, 21 px at the sides, a gap of 8 px and no grain (S-2, S-5) |
 | Q-10 | Closed. The owner asked for a title "like a little landing page then sections" on a page with documents, and to "make the glowing area bigger" (2026-12-28). S-2 gave the mesh to an app screen only, and T-3 gave a document the H1 | Owner answer, 2026-12-28: "Landing areas only". The landing area of a document site has a PageTitle, with a tall mesh as an option. S-2 and T-3 have the exception. An app screen keeps the mesh of the title and the lead |
 | Q-11 | Closed. The owner did not give the height of the tall mesh. On the site it was 1150 px, about 1 window | Owner answer, 2026-12-28: "Accept all". The height of the window, so it follows each screen (S-2) |
-| Q-12 | To confirm. On a tall mesh, the seal field goes down behind the lead. In classic dark, the muted lead then has 2.78:1 on the drawn pixels, under the 3:1 of large text | Built to confirm: the lead on a tall mesh has `color.text`, as on the mobile screen (C-6). The other option is a tall mesh with no grain: the muted lead then has 3.46:1 |
+| Q-12 | Closed. On a tall mesh, the seal field goes down behind the lead. In classic dark, the muted lead then has 2.78:1 on the drawn pixels, under the 3:1 of large text | Owner answer, 2026-12-29: "OK". The lead on a tall mesh has `color.text`, as on the mobile screen (C-6). The option not taken is a tall mesh with no grain: the muted lead then has 3.46:1 |
 
 ## Text on the tall mesh
 
