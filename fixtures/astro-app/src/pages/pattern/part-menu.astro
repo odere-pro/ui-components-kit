@@ -1,0 +1,34 @@
+---
+import Frame from '@odere-pro/ui-components-kit-astro/Frame.astro';
+import Link from '@odere-pro/ui-components-kit-astro/Link.astro';
+import Part from '@odere-pro/ui-components-kit-astro/Part.astro';
+import PartMenu from '@odere-pro/ui-components-kit-astro/PartMenu.astro';
+import Section from '@odere-pro/ui-components-kit-astro/Section.astro';
+import Toc from '@odere-pro/ui-components-kit-astro/Toc.astro';
+
+const sections = [
+  { id: 'count', label: 'Count the stock' },
+  { id: 'order', label: 'Order goods' },
+  { id: 'check', label: 'Check a delivery' },
+];
+---
+
+<html lang="en" data-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>The sections of a part</title>
+  </head>
+  <body>
+    <Frame leftLabel="Parts" rightLabel="Outline" rightWideOnly>
+      <Link slot="left" href="#start" label="Start" />
+      <Part id="start" number="1" kicker="Part 1" title="Start">
+        <PartMenu label="On this page" navLabel="On this page: Start" items={sections} />
+        {sections.map(({ id, label }) => <Section id={id} title={label}>
+          <p>Do this 1 time each week.</p>
+        </Section>)}
+      </Part>
+      <Toc slot="right" part="1" label="Sections of Start" items={sections} />
+    </Frame>
+  </body>
+</html>

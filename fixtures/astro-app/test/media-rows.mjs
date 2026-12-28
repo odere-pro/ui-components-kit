@@ -38,6 +38,7 @@ const hidden = [
   '.ui-menu',
   '.ui-mode-switch',
   '.ui-page-title > [data-part="mesh"]',
+  '.ui-part-menu',
   '.ui-popover',
   '.ui-multi-select [data-part="panel"]:popover-open',
   '.ui-autocomplete [data-part="panel"]',

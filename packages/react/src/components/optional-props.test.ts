@@ -38,6 +38,7 @@ const REFUSED: Readonly<Record<string, string>> = {
 const SAMPLES: Props = {
   'ReviewPanel.currentFile': 'src/report.test.ts',
   'Markdown.texts.headingLink': 'Link to {heading}',
+  'PartMenu.items.0.items': [{ id: 'shelf', label: 'Shelf' }],
   'StatTiles.tiles.0.verdict': { label: 'Goal met', tone: 'pass' },
 };
 

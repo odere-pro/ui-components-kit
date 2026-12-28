@@ -209,6 +209,7 @@ ste_keep = [
   "pagetitle",
   "panel",
   "part",
+  "partmenu",
   "partnav",
   "path",
   "pending",

@@ -51,6 +51,7 @@ import OptionGroup from '@odere-pro/ui-components-kit-react/OptionGroup';
 import PageTitle from '@odere-pro/ui-components-kit-react/PageTitle';
 import Pager from '@odere-pro/ui-components-kit-react/Pager';
 import Part from '@odere-pro/ui-components-kit-react/Part';
+import PartMenu from '@odere-pro/ui-components-kit-react/PartMenu';
 import PartNav from '@odere-pro/ui-components-kit-react/PartNav';
 import Popover from '@odere-pro/ui-components-kit-react/Popover';
 import ProgressBar from '@odere-pro/ui-components-kit-react/ProgressBar';
@@ -130,6 +131,7 @@ export const parts = {
   PageTitle,
   Pager,
   Part,
+  PartMenu,
   PartNav,
   Popover,
   ProgressBar,

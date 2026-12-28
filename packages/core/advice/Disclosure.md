@@ -18,6 +18,7 @@ timestamp: 2026-12-28T23:10:00Z
 - The text is an error: use an ErrorNote.
 - The content opens on top of the page, next to its control: use a Popover.
 - The label opens a list of actions: use a Menu.
+- The label opens the list of the sections of a part: use a PartMenu.
 - The block holds the steps of an agent: use a ProgressLog.
 - The user switches between several views of the same rank: use Tabs.
 

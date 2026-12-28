@@ -55,6 +55,14 @@ export const faults = [
     replace: '    background: var(--ui-color-fill-quiet);',
   },
   {
+    id: 'second-outline',
+    layer: 'css',
+    fault: 'A wide page has the outline 2 times: in the Toc and in a PartMenu',
+    file: style('part-menu'),
+    find: '@container ui-frame (width >= 1266px)',
+    replace: '@container ui-frame (width >= 2000px)',
+  },
+  {
     id: 'broken-id',
     layer: 'css',
     fault: 'A short ID of a Markdown text, such as R-M10, breaks at its hyphen',

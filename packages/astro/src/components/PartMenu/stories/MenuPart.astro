@@ -1,0 +1,19 @@
+---
+import type { PartMenuProps } from '@odere-pro/ui-components-kit-core';
+import Part from '../../Part/Part.astro';
+import Section from '../../Section/Section.astro';
+import PartMenu from '../PartMenu.astro';
+
+interface Props {
+  menu: PartMenuProps;
+}
+
+const { menu } = Astro.props;
+---
+
+<Part id="start" number="1" kicker="Part 1" title="Start">
+  <PartMenu {...menu} />
+  {menu.items.map(({ id, label }) => <Section id={id} title={label}>
+    <p>The steps for the store.</p>
+  </Section>)}
+</Part>

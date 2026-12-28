@@ -87,7 +87,10 @@ export const casesOf = (contract: Contract, samples: Props = {}, needs: Needs = 
     const { path, field } = place;
     const name = `${contract.name}.${path.join('.')}`;
     const shown = fixtures.find((fixture) => valueAt(fixture, path) !== undefined);
-    const kept = bareOf(contract.props, shown ?? contract.fixtures.default, path);
+    const base = bareOf(contract.props, shown ?? contract.fixtures.default, path);
+    const list = path.slice(0, -2);
+    const held = shown ? undefined : samples[[contract.name, ...list].join('.')];
+    const kept = held === undefined ? base : (withValue(base, list, held) as Props);
     const alone = shown ? kept : withValue(kept, path, samples[name] ?? sampleOf(field));
     const bare = shown ? withoutValue(kept, path) : kept;
     return {

@@ -29,6 +29,10 @@
     margin-block-end: var(--ui-space-6);
   }
 
+  .ui-part > .ui-part-menu + .ui-section {
+    margin-block-start: var(--ui-space-6);
+  }
+
   .ui-part > header > :is(h1, h2) {
     margin: 0;
     color: var(--ui-color-text);
