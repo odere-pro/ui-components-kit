@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
 import { formChecks } from './form-scripts.mjs';
+import { frame, listChecks } from './list-scripts.mjs';
 import { sideControlsWork } from './side-controls.mjs';
-
-const frame = (page) => page.evaluate(() => new Promise((done) => requestAnimationFrame(done)));
 
 export const scrollTo = async (page, target) => {
   await page.evaluate((to) => {
@@ -48,6 +47,7 @@ const tooWide = (page) =>
 
 export const checks = {
   ...formChecks,
+  ...listChecks,
   async AgentAura(root, page) {
     const apart = { out: '-10px', corner: '10px' };
     const looks = (style) =>
@@ -242,15 +242,6 @@ export const checks = {
     await page.keyboard.press('Backspace');
     assert.equal(await results.count(), 6);
     await page.keyboard.press('Escape');
-  },
-  async Table(root, page) {
-    const fits = async (width) => {
-      await root.evaluate((element, value) => (element.style.inlineSize = value), width);
-      await frame(page);
-      return root.evaluate((element) => element.hasAttribute('data-fits'));
-    };
-    assert.equal(await fits('60px'), false);
-    assert.equal(await fits(''), true);
   },
   async Tabs(root, page) {
     const send = async () => {

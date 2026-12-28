@@ -5,6 +5,7 @@ import {
   givenProps,
   dataTableProblems,
   dataTableRows,
+  isShortCell,
   partId,
   rootAttributes,
   type DataTableProps,
@@ -28,6 +29,7 @@ const {
   columns = {},
   filterColumns,
   total,
+  stickyHead,
   compact,
   captionHidden,
   ...attributes
@@ -38,6 +40,7 @@ const root = rootAttributes(
   {
     class: 'ui-table',
     'data-compact': compact === true ? '' : undefined,
+    'data-ui-sticky-head': stickyHead === true ? '' : undefined,
     role: 'region',
     tabindex: 0,
     'aria-labelledby': captionId,
@@ -46,6 +49,7 @@ const root = rootAttributes(
 );
 const valueOf = <Value,>(map: Record<string, Value>, key: string) =>
   key !== '' && Object.hasOwn(map, key) ? map[key] : undefined;
+const short = (text = '') => (isShortCell(text) ? '' : undefined);
 const dataColumns = head.map((name) => {
   const dataColumn = valueOf(columns, name);
   return dataColumn === 'text' ? undefined : dataColumn;
@@ -77,9 +81,9 @@ const dataColumns = head.map((name) => {
             text
           );
           return column === 0 && text !== '' ? (
-            <th scope="row" data-column={dataColumn}>{content}</th>
+            <th scope="row" data-column={dataColumn} data-short={short(text)}>{content}</th>
           ) : (
-            <td data-column={dataColumn}>{content}</td>
+            <td data-column={dataColumn} data-short={short(text)}>{content}</td>
           );
         })}
       </tr>)}
@@ -88,12 +92,22 @@ const dataColumns = head.map((name) => {
       <tr>
         {head.map((_, column) =>
           column === 0 ? (
-            <th scope="row" data-column={dataColumns[column]}>{total[column]}</th>
+            <th scope="row" data-column={dataColumns[column]} data-short={short(total[column])}>
+              {total[column]}
+            </th>
           ) : (
-            <td data-column={dataColumns[column]}>{total[column] ?? ''}</td>
+            <td data-column={dataColumns[column]} data-short={short(total[column])}>
+              {total[column] ?? ''}
+            </td>
           ),
         )}
       </tr>
     </tfoot>}
   </table>
 </div>
+{stickyHead === true && <script>
+  import { stickyHeads } from '@odere-pro/ui-components-kit-core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => stickyHeads.bindStickyHeads(document));
+</script>}

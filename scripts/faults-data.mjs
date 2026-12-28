@@ -83,6 +83,15 @@ export const faults = [
     replace: '<Badge label={tile.verdict.label} />',
   },
   {
+    id: 'data-table-long-cell',
+    layer: 'render',
+    on: 'components/DataTable/',
+    fault: 'A cell of a DataTable with more than 32 characters stays on 1 line',
+    file: component('DataTable'),
+    find: "(isShortCell(text) ? '' : undefined)",
+    replace: "(text === '' ? undefined : '')",
+  },
+  {
     id: 'link-rel',
     layer: 'render',
     on: 'components/Link/',

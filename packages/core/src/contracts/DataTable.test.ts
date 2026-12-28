@@ -32,6 +32,7 @@ describe('W22-5 DataTable: the rules that the props type cannot hold', () => {
       'columns',
       'filterColumns',
       'total',
+      'stickyHead',
       'compact',
       'captionHidden',
     ]);

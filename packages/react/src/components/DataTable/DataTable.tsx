@@ -1,3 +1,5 @@
+'use client';
+
 import '@odere-pro/ui-components-kit-css/components/table.css';
 import { useId, type ComponentProps } from 'react';
 import {
@@ -5,11 +7,14 @@ import {
   dataTableProblems,
   dataTableRows,
   givenProps,
+  isShortCell,
   partId,
   rootAttributes,
+  stickyHeads,
   type DataTableProps as ContractProps,
 } from '@odere-pro/ui-components-kit-core';
 import { checked } from '../../checked.ts';
+import { useRoot, useShown } from '../../use-root.ts';
 import AgentState from '../AgentState/AgentState.tsx';
 import Badge from '../Badge/Badge.tsx';
 import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.tsx';
@@ -20,7 +25,11 @@ export type DataTableProps = ContractProps &
 const valueOf = <Value,>(map: Record<string, Value>, key: string) =>
   key !== '' && Object.hasOwn(map, key) ? map[key] : undefined;
 
-export default function DataTable(props: DataTableProps) {
+const nothing = () => () => undefined;
+const short = (text = '') => (isShortCell(text) ? '' : undefined);
+
+export default function DataTable({ ref: page, ...props }: DataTableProps) {
+  const { root: box, ref } = useRoot(page);
   const captionId = partId('data-table', 'caption', useId());
   const {
     csv,
@@ -31,6 +40,7 @@ export default function DataTable(props: DataTableProps) {
     columns = {},
     filterColumns,
     total,
+    stickyHead,
     compact,
     captionHidden,
     ...attributes
@@ -40,12 +50,14 @@ export default function DataTable(props: DataTableProps) {
     {
       className: 'ui-table',
       'data-compact': compact === true ? '' : undefined,
+      'data-ui-sticky-head': stickyHead === true ? '' : undefined,
       role: 'region',
       tabIndex: 0,
       'aria-labelledby': captionId,
     },
     attributes,
   );
+  useShown(box, stickyHead === true ? stickyHeads.bindStickyHead : nothing);
   const dataColumns = head.map((name) => {
     const dataColumn = valueOf(columns, name);
     return dataColumn === 'text' ? undefined : dataColumn;
@@ -57,7 +69,7 @@ export default function DataTable(props: DataTableProps) {
     return tone ? <Badge label={text} tone={tone} /> : text;
   };
   return (
-    <div {...root}>
+    <div {...root} ref={ref}>
       <table id={id}>
         <caption id={captionId} data-hidden={captionHidden === true ? '' : undefined}>
           {captionHidden === true ? <VisuallyHidden text={caption} /> : caption}
@@ -77,11 +89,16 @@ export default function DataTable(props: DataTableProps) {
               {head.map((_, column) => {
                 const text = cells[column] ?? '';
                 return column === 0 && text !== '' ? (
-                  <th key={column} scope="row" data-column={dataColumns[column]}>
+                  <th
+                    key={column}
+                    scope="row"
+                    data-column={dataColumns[column]}
+                    data-short={short(text)}
+                  >
                     {content(text)}
                   </th>
                 ) : (
-                  <td key={column} data-column={dataColumns[column]}>
+                  <td key={column} data-column={dataColumns[column]} data-short={short(text)}>
                     {content(text)}
                   </td>
                 );
@@ -94,11 +111,20 @@ export default function DataTable(props: DataTableProps) {
             <tr>
               {head.map((_, column) =>
                 column === 0 ? (
-                  <th key={column} scope="row" data-column={dataColumns[column]}>
+                  <th
+                    key={column}
+                    scope="row"
+                    data-column={dataColumns[column]}
+                    data-short={short(total[column])}
+                  >
                     {total[column]}
                   </th>
                 ) : (
-                  <td key={column} data-column={dataColumns[column]}>
+                  <td
+                    key={column}
+                    data-column={dataColumns[column]}
+                    data-short={short(total[column])}
+                  >
                     {total[column] ?? ''}
                   </td>
                 ),

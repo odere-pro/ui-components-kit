@@ -146,6 +146,7 @@ The style reads only `--ui-*` variables. The DataTable has the look of the Table
 | `compact` | The props of `default` and `compact: true` | Rows of 34 px with a Badge (Q-4) |
 | `captionHidden` | The props of `plain` and `captionHidden: true` | No caption in view. The table keeps its name |
 | `total` | The props of `plain`, `columns: { people: "number" }` and `total: ["Total of the 2 towns", "2000"]` | A total row in weight 500 at the end. Its number is in the text colour |
+| `stickyHead` | `caption: "Result of each order"`, a `csv` with the header `order,result,minutes` and 40 rows: `order-01` to `order-40`, `Fail` in each fourth row from the first and `Pass` in the others, and `9` to `48` minutes, `badges` as in `default`, `columns: { minutes: "number" }`, `stickyHead: true` | The header row stays at the top of the window, as the fixture `stickyHead` of [Table.md](Table.md) (Q-16) |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 

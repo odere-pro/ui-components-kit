@@ -39,6 +39,16 @@ const opensAndCloses = async (root, layer) => {
   assert.equal(await layer.isVisible(), false);
 };
 
+const headStays = async (root, page) => {
+  const fits = async (width) => {
+    await root.evaluate((element, value) => (element.style.inlineSize = value), width);
+    await frames(page);
+    return root.evaluate((element) => element.hasAttribute('data-fits'));
+  };
+  assert.equal(await fits('60px'), false);
+  assert.equal(await fits(''), true);
+};
+
 export const checks = {
   ...filledChecks,
   async AgentAura(root) {
@@ -107,6 +117,7 @@ export const checks = {
     await root.locator('button[data-state="done"]').waitFor();
     assert.deepEqual(await page.evaluate(() => window.written), ['make check']);
   },
+  DataTable: headStays,
   async Dialog(root, page, copy) {
     await page.locator(`[data-ui-dialog-open="dialog-${copy}"]`).click();
     assert.equal(await root.evaluate((element) => element.matches(':modal')), true);
@@ -208,15 +219,7 @@ export const checks = {
     await root.locator('input').fill('8');
     assert.equal(await root.locator('output').innerText(), '8');
   }),
-  async Table(root, page) {
-    const fits = async (width) => {
-      await root.evaluate((element, value) => (element.style.inlineSize = value), width);
-      await frames(page);
-      return root.evaluate((element) => element.hasAttribute('data-fits'));
-    };
-    assert.equal(await fits('60px'), false);
-    assert.equal(await fits(''), true);
-  },
+  Table: headStays,
   async Tabs(root, page) {
     const send = async () => {
       await root.locator('[role="tab"]').first().click();
