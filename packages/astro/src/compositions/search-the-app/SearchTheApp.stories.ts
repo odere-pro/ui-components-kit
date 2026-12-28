@@ -25,6 +25,11 @@ const opened = async (canvas: HTMLElement) => {
   return { layer, inLayer: within(layer) };
 };
 
+const searched = async (layer: HTMLElement, text: string) => {
+  await userEvent.type(within(layer).getByRole('combobox'), text);
+  await waitFor(() => expect(within(layer).getByRole('status')).toHaveTextContent('Results: 1'));
+};
+
 export default {
   title: 'Compositions/Overlays/Examples/Search the app',
   id: 'components-search-the-app',
@@ -69,7 +74,7 @@ export const GoesToAStore = {
     const canvas = await start(canvasElement);
     const { layer, inLayer } = await opened(canvasElement);
     await userEvent.click(inLayer.getByRole('button', { name: 'Stores' }));
-    await userEvent.type(inLayer.getByRole('combobox'), 'upp');
+    await searched(layer, 'upp');
     await userEvent.keyboard('{Enter}');
     await expect(layer).not.toBeVisible();
     await waitFor(() => expect(canvas.getByRole('heading', { name: 'Uppsala' })).toHaveFocus());
@@ -84,8 +89,9 @@ export const GoesToAStore = {
 export const StartsAnAction = {
   play: async ({ canvasElement }: Play) => {
     const canvas = await start(canvasElement);
-    await opened(canvasElement);
-    await userEvent.keyboard('less{Enter}');
+    const { layer } = await opened(canvasElement);
+    await searched(layer, 'less');
+    await userEvent.keyboard('{Enter}');
     await expect(canvas.queryByText('Closed this week')).not.toBeVisible();
     await waitFor(() =>
       expect(canvas.getByRole('status')).toHaveTextContent('The cards show less'),
