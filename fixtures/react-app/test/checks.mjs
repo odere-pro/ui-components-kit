@@ -200,6 +200,14 @@ export const checks = {
     await root.locator('input').fill('8');
     assert.equal(await root.locator('output').innerText(), '8');
   }),
+  async Tabs(root, page) {
+    const send = async () => {
+      await root.locator('[role="tab"]').first().click();
+      await page.keyboard.press('ArrowRight');
+    };
+    assert.deepEqual(await heard(root, 'chooseTab', send), [{ value: 'stock' }]);
+    assert.equal(await root.locator('[aria-selected="true"]').innerText(), 'STOCK');
+  },
   TaskCard: sendsOne('review'),
   async Toast(root) {
     const undo = root.locator('[data-value="action"]');

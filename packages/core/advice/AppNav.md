@@ -17,6 +17,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The links go to the parts of one long document: use a PartNav.
 - The links go to the sections of one part: use a Toc.
 - The page has one link in a text: use a Link.
+- The links go to sister pages under 1 page of the app: use Tabs with `href`.
 
 ## Needs
 

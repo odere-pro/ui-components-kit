@@ -11,6 +11,7 @@ import type {
   searchDialogEvents,
   searchWindow,
   summary,
+  tabsEvents,
   taskCardEvents,
   toastEvents,
 } from '@odere-pro/ui-components-kit-core';
@@ -34,6 +35,7 @@ export type ComponentEvents = {
     typeof searchDialogEvents,
     { searchText: searchWindow.SearchText; choose: Choice }
   >;
+  Tabs: Events<typeof tabsEvents, { chooseTab: Choice; closeTab: Choice }>;
   TaskCard: Events<typeof taskCardEvents>;
   Toast: Events<typeof toastEvents>;
   WorkSummary: { summaryToggle: summary.SummaryToggle };

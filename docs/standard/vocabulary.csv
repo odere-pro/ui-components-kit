@@ -165,7 +165,7 @@ buttonIcon,anatomy,"The slot for the icon of the button of an EmptyState, an Err
 stateLabel,anatomy,The word of the state of an agent that a component shows,
 marked,anatomy,"The prop that gives the index of the one step of a BarChart or the one row of a BulletChart in the seal, and its text `texts.marked`",
 outputIsCode,anatomy,"The prop of a ToolCallCard that says if its output is code. Code is in the mono font, other text in the sans font",
-panel,anatomy,"The card of a Popover with the content of its slot, or the card of a MultiSelect with its check boxes",
+panel,anatomy,"The card of a Popover with the content of its slot, or the card of a MultiSelect with its check boxes. Also the content that 1 tab of the Tabs shows",
 entry,anatomy,"One action in the list of a Menu: a label, with an icon as an option",
 action,anatomy,"The one quiet button of a Toast that acts on its message, such as Undo. Also the name of its event",
 main,anatomy,The seal button of a Dialog that does the action. It sends `confirm`,
@@ -246,10 +246,14 @@ mesh,anatomy,"The soft ink pattern behind the title and the lead of a PageTitle 
 grain,anatomy,The grey noise over the mesh of a PageTitle (S-2),film noise
 header,anatomy,"The slot of a Frame above its padded content, for a PageTitle",
 AppNav,component,"The links between the pages of an app, as a list in the side column and as a top bar on a phone",
+Tabs,component,"A row of names that shows 1 of several panels, or links to sister pages",TabBar; TabStrip
+tab,anatomy,1 name in the Tabs,
+closable,state,A tab that the user can close,removable
 appName,anatomy,The prop of an AppNav with the name of the app above the list,
 menuLabel,anatomy,The label of the button that opens the list of an AppNav on the top bar step,
 end,anatomy,The slot of an AppNav for one control at the end of the top bar,
 app-nav,behaviour,The logic that opens and closes the list of an AppNav on the top bar step,
+tab-list,behaviour,"The logic of the keys, the focus and the panels of the Tabs",
 SearchDialog,component,"A search window on top of the page with a field, filters and results in groups. A key shortcut or a button opens it. Also the name of its behaviour",SearchModal; Spotlight; QuickOpen
 Kbd,component,The keys of 1 shortcut as small key signs,KeyCap; Shortcut
 result,anatomy,"One row of a SearchDialog: a link or an action, with an icon, a muted context and an end text as options",hit; search item

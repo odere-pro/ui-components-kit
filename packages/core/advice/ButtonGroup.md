@@ -17,6 +17,7 @@ timestamp: 2026-12-23T16:00:00Z
 - The user picks more than 1 answer in a form: use a CheckboxGroup.
 - The buttons filter a table: use a FilterBar. It has its own script.
 - There are more than about 5 actions: put the less important ones in a Menu.
+- The buttons switch between views in 1 place: use Tabs.
 
 ## Slots
 

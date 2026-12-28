@@ -161,6 +161,7 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [PageFoot](PageFoot.md)               | component | 5     |
 | [InlineCommand](InlineCommand.md)     | component | 5     |
 | [Kbd](Kbd.md)                         | component | 5     |
+| [Tabs](Tabs.md)                       | component | 5     |
 
 ## Renamed fixtures
 

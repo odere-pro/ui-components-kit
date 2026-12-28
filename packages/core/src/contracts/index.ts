@@ -57,6 +57,7 @@ export * from './components/field-limits.ts';
 export * from './components/FileField.ts';
 export * from './components/Slider.ts';
 export * from './components/StatTiles.ts';
+export * from './components/Tabs.ts';
 export * from './components/Toast.ts';
 export * from './components/Tooltip.ts';
 export * from './layouts/Frame.ts';
@@ -101,6 +102,7 @@ import { select } from './components/Select.ts';
 import { slider } from './components/Slider.ts';
 import { textArea } from './components/TextArea.ts';
 import { statTiles } from './components/StatTiles.ts';
+import { tabs } from './components/Tabs.ts';
 import { toast } from './components/Toast.ts';
 import { tooltip } from './components/Tooltip.ts';
 import { frame } from './layouts/Frame.ts';
@@ -145,6 +147,7 @@ export const components = [
   select,
   slider,
   statTiles,
+  tabs,
   toast,
   tooltip,
 ] as const;

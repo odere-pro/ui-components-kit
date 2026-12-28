@@ -14,6 +14,7 @@ import {
   type Props,
 } from '../test/optional-props.ts';
 
+const NO_VIEW = 'an item needs a panel or a href';
 const REFUSED: Readonly<Record<string, string>> = {
   'Figure.src': 'a picture from src needs alt text',
   'Field.min': 'the type "text" has no min',
@@ -21,6 +22,13 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Field.step': 'the type "text" has no step',
   'TaskCard.agent': 'the name of an agent needs its hidden word',
   'List.items.0.checked': 'a task needs a word for its state',
+  'Tabs.items.0.panel': NO_VIEW,
+  'Tabs.items.0.href': NO_VIEW,
+  'Tabs.items.0.icon': NO_VIEW,
+  'Tabs.items.0.count': NO_VIEW,
+  'Tabs.items.0.closable': NO_VIEW,
+  'Tabs.current': NO_VIEW,
+  'Tabs.closeHint': NO_VIEW,
 };
 
 const SAMPLES: Props = { 'ReviewPanel.currentFile': 'src/report.test.ts' };

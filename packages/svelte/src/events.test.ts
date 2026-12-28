@@ -63,6 +63,10 @@ const cases: Cases = {
       detail: { value: 'new-order' },
     },
   },
+  Tabs: {
+    chooseTab: { steps: ['[role="tab"][data-value="stores"]'], detail: { value: 'stores' } },
+    closeTab: { steps: ['[data-part="close"]'], detail: { value: 'prices' } },
+  },
   TaskCard: { review: press('review') },
   Toast: { action: press('action'), dismiss: press('dismiss') },
   WorkSummary: { summaryToggle: { steps: ['button'], detail: { open: true } } },

@@ -68,8 +68,13 @@ const hasFullText = (element: Element): boolean => {
     .some(({ textContent }) => textContent?.trim() === name?.textContent?.trim());
 };
 
+const hasFullTitle = (element: Element): boolean => {
+  const named = element.closest<HTMLElement>('[title]');
+  return named !== null && named.title.trim() === named.textContent?.trim();
+};
+
 const shortenedBoxOf = (element: Element): Element | undefined =>
-  element.closest('details:not([open]) > summary') || hasFullText(element)
+  element.closest('details:not([open]) > summary') || hasFullText(element) || hasFullTitle(element)
     ? ancestorsOf(element).find((e) => {
         const { textOverflow, overflowX } = getComputedStyle(e);
         return textOverflow === 'ellipsis' && overflowX !== 'visible';

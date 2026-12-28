@@ -18,6 +18,7 @@ import { watchProgress } from './progress.ts';
 import { bindReviewPanel } from './review-flow.ts';
 import { bindScrollspy } from './scrollspy.ts';
 import { bindSummaries } from './summary.ts';
+import { bindTabs } from './tab-list.ts';
 import { bindTaskCard } from './task-review.ts';
 import { bindToast } from './toast.ts';
 import { bindTooltip } from './tooltip.ts';
@@ -57,6 +58,11 @@ const binders: Record<string, Binder> = {
     return bindFilters(root, [el('tr')]);
   },
   scrollspy: (root) => bindScrollspy(root, window),
+  tabList: (root) => {
+    root.innerHTML =
+      '<div role="tablist" data-part="row" hidden><div data-part="item"><button role="tab" data-part="tab"></button></div></div>';
+    return bindTabs(root);
+  },
   taskReview: (root) => {
     root.innerHTML = '<button data-value="review" hidden></button>';
     return bindTaskCard(root);
@@ -135,8 +141,8 @@ describe('C-1 each DOM behaviour takes a root element and returns a cleanup func
     document.body.replaceChildren();
   });
 
-  it('covers the 21 DOM behaviours', () => {
-    expect(Object.keys(binders)).toHaveLength(21);
+  it('covers the 22 DOM behaviours', () => {
+    expect(Object.keys(binders)).toHaveLength(22);
   });
 
   it.each(Object.keys(binders))('%s removes each listener that it added', (name) => {
