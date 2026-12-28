@@ -36,6 +36,8 @@ The page does not follow an edit of a component. Stop it and run `make dev compa
 | Width | The width of each story. A story that is wider than its side is drawn smaller |
 | Good, Wrong, and the note | A mark belongs to the story and to the libraries on the page, so a mark for Astro and Svelte says nothing about React |
 
+The page saves 1 mark at a time, so the last click wins. A click on Wrong after a new note sends 2 marks at the same moment. Without the queue, the server can get them in the other order.
+
 The browser keeps the choice, and the address keeps the story. The marks are in `tmp/compare/marks.json` of the main checkout, so they stay when a worktree goes away.
 
 With the keyboard, the list is 1 stop of the Tab key. The arrow keys, Home and End move in it, and Enter opens a story. The arrow key down goes from the search field to the list.
