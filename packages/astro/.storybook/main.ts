@@ -1,4 +1,6 @@
 import type { StorybookConfig } from '@storybook-astro/framework';
+import { advicePlugin } from '@odere-pro/ui-components-kit-test-kit/advice/plugin.ts';
+import { makeFacts } from '../facts/build.ts';
 import { screenOrder, subgroups } from './groups.ts';
 import { liveRenderer } from './live/plugins.ts';
 
@@ -12,11 +14,17 @@ type DocsProvider = { options?: Record<string, unknown> };
 const experimental_docgenProvider = (known: DocsProvider[] = []): DocsProvider[] =>
   known.map((entry) => ({ ...entry, options: { ...entry.options, prerendered: false } }));
 
+const advice = () => advicePlugin(() => makeFacts('').files);
+
 const config: StorybookConfig = {
-  viteFinal: (vite, { configType }) =>
-    configType === 'PRODUCTION'
-      ? { ...vite, plugins: [liveRenderer, ...(vite.plugins ?? [])] }
-      : vite,
+  viteFinal: (vite, { configType }) => ({
+    ...vite,
+    plugins: [
+      ...(configType === 'PRODUCTION' ? [liveRenderer] : []),
+      advice(),
+      ...(vite.plugins ?? []),
+    ],
+  }),
   stories: [
     '../src/components/*/example/*.stories.ts',
     '../src/components/*/*.stories.ts',
@@ -27,6 +35,7 @@ const config: StorybookConfig = {
     ...(faultStories[process.env.A11Y_FAULT ?? ''] ?? []),
   ],
   addons: [
+    '@odere-pro/ui-components-kit-test-kit/advice/preset.ts',
     '@odere-pro/ui-components-kit-test-kit/code/preset.ts',
     '@storybook/addon-a11y',
     '@storybook/addon-themes',
