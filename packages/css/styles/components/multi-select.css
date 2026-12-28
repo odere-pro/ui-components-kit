@@ -16,6 +16,19 @@
     overflow-wrap: anywhere;
   }
 
+  .ui-multi-select > [data-part='box'] > button[data-part='control'][aria-expanded='true'] {
+    background: var(--ui-color-text);
+    color: var(--ui-color-page);
+    print-color-adjust: exact;
+  }
+
+  .ui-multi-select
+    > [data-part='box']
+    > button[data-part='control'][aria-expanded='true']
+    + [data-part='chevron'] {
+    color: var(--ui-color-page);
+  }
+
   .ui-multi-select > [data-part='box'] > [data-part='panel'] {
     inline-size: max-content;
     max-inline-size: min(var(--ui-width-dialog), 100% - var(--ui-space-3) * 2);
@@ -61,6 +74,24 @@
 
     .ui-multi-select > [data-part='box'] > [data-part='panel'] > :has(:disabled) {
       opacity: 1;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ui-multi-select > [data-part='box'] > button[data-part='control'][aria-expanded='true'] {
+      forced-color-adjust: none;
+      border-color: ButtonBorder;
+      outline-color: CanvasText;
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    .ui-multi-select
+      > [data-part='box']
+      > button[data-part='control'][aria-expanded='true']
+      + [data-part='chevron'] {
+      forced-color-adjust: none;
+      color: HighlightText;
     }
   }
 
