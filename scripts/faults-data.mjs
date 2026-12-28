@@ -60,6 +60,15 @@ export const faults = [
     replace: '"20": { "$type": "color", "$value": "#383838" }',
   },
   {
+    id: 'short-text',
+    layer: 'css',
+    fault:
+      'The text of a Section keeps the limit of 672 px, so it is narrower than a table next to it',
+    file: style('section'),
+    find: 'max-inline-size: var(--ui-width-text);',
+    replace: 'max-inline-size: var(--ui-width-measure);',
+  },
+  {
     id: 'removed-line',
     layer: 'css',
     fault: 'A removed line of a diff is not struck through',

@@ -61,7 +61,7 @@
   }
 
   .ui-part > :is(p, ul, ol, blockquote, dl) {
-    max-inline-size: var(--ui-width-measure);
+    max-inline-size: var(--ui-width-text);
   }
 
   @container ui-frame (width < 880px) {

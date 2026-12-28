@@ -28,8 +28,8 @@ const main = {
   },
 };
 const slots = { left, default: main, right };
-const LEFT = sideWidth(0.35);
-const RIGHT = sideWidth(0.1);
+const LEFT = sideWidth(0.5);
+const RIGHT = sideWidth(0.65);
 
 const parts = (root: HTMLElement) => ({
   frame: firstOf<HTMLElement>(root, '.ui-frame'),
@@ -113,7 +113,7 @@ export const SideControls = {
     await expect(saved.get('odere-pro-left-width')).toBe('5');
     control(canvasElement, 'right-handle').focus();
     await userEvent.keyboard('{ArrowLeft}');
-    await near(widthOf(end), sideWidth(0.15));
+    await near(widthOf(end), sideWidth(0.7));
     await near(content.getBoundingClientRect().right, end.getBoundingClientRect().left);
   },
 };

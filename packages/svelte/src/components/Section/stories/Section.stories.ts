@@ -2,8 +2,15 @@ import { section } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import Section from '../Section.svelte';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
-import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
+import {
+  gapBetween,
+  longText,
+  paragraphs,
+  reflowsAt,
+  takesTextWidth,
+} from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import StoryText from '../../../test/StoryText.svelte';
+import TextBlocks from '../../../test/TextBlocks.svelte';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -19,8 +26,7 @@ const body = async ({ canvasElement }: Play, title: 'h2' | 'h3') => {
   await expect(style.fontFamily).toMatch(/^Geist\b/);
   await expect(style.fontWeight).toBe('500');
   await expect(gapBetween(heading, first)).toBe(21);
-  await expect(getComputedStyle(first).maxWidth).toBe('672px');
-  await expect(first.getBoundingClientRect().width).toBeLessThanOrEqual(672);
+  await expect(getComputedStyle(first).maxWidth).toBe('100%');
   await expect(getComputedStyle(root).backgroundColor).toBe('rgba(0, 0, 0, 0)');
   await expect(getComputedStyle(root).borderTopStyle).toBe('none');
   return style;
@@ -74,3 +80,12 @@ const onSurface = (fixture: object, title: 'h2' | 'h3') => ({
 export const DefaultOnSurface = onSurface(fixtures.default, 'h2');
 export const LongOnSurface = onSurface(fixtures.long ?? fixtures.default, 'h2');
 export const InDocLayoutOnSurface = onSurface(fixtures.inDocLayout ?? fixtures.default, 'h3');
+
+export const FullWidth = {
+  tags: ['visual-none'],
+  args: {
+    ...fixtures.default,
+    slots: { default: { component: TextBlocks, props: { text: longText } } },
+  },
+  play: async ({ canvasElement }: Play) => takesTextWidth(canvasElement, 'section.ui-section'),
+};

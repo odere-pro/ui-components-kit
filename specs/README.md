@@ -197,7 +197,7 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 | `color.agent.working-wash`, `color.agent.waiting-for-input-wash`, `color.agent.error-wash`, `color.agent.done-wash` | C-4                            | The wash of an agent state                                                                         |
 | `color.chart-context`                                                                                               | K-9                            | Grey ink at 45% of the text colour: the bars and lines of context of a chart                       |
 | `color.series.1` to `color.series.6`                                                                                | C-7                            | The 6 chart series colours, with a light value and a dark value. Print keeps the light value (C-8) |
-| `color.code.option`, `color.code.name`, `color.code.string`, `color.code.comment` | C-11 | The colours of a part of a code block. Proposal: the token package does not have them yet ([CopyButton](CopyButton.md) Q-10) |
+| `color.code.option`, `color.code.name`, `color.code.string`, `color.code.comment` | C-11 | The colours of a part of a code block ([CopyButton](CopyButton.md) Q-10) |
 
 - The token package has no tone colours. The agent colours replace them: only the square mark of a Badge takes the colour of its state (SQ-1, K-3).
 - The token package has no link colour. A Link has the text colour and an underline in the seal (SQ-2, K-11).
@@ -208,7 +208,7 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 | Token path                    | Rule     | Value                                                |
 | ----------------------------- | -------- | ---------------------------------------------------- |
 | `space.1` to `space.9`        | L-1      | 3, 5, 8, 13, 21, 34, 55, 89 and 144 px               |
-| `side.left`, `side.right`     | S-6      | 0.5 and 0.65: the start width of a side column. The token package has 0.35 and 0.1 until the build ([Frame](Frame.md) Q-24) |
+| `side.left`, `side.right`     | S-6      | 0.5 and 0.65: the start width of a side column ([Frame](Frame.md) Q-24) |
 | `side.now.left`, `side.now.right` | S-6 | The width that the user chose |
 | `height.small`                | L-3      | The height of a small label, for display only: 21 px |
 | `height.control`              | L-3, K-1 | The height of a control: 34 px                       |
@@ -217,7 +217,7 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 | `size.row.compact`            | K-7      | A compact table row: 34 px                           |
 | `size.icon.inline`            | M-1      | An icon in a control: 16 px. Proposal (SQ-6)         |
 | `size.icon.alone`             | M-1      | An icon alone: 20 px. Proposal (SQ-6)                |
-| `width.text`                  | L-2, T-2 | A line of body text: 100% of its content. Proposal: the token package does not have it yet ([Part](Part.md) Q-9) |
+| `width.text`                  | L-2, T-2 | A line of body text: 100% of its content ([Part](Part.md) Q-9) |
 | `width.measure`               | L-2      | The limit of a lead, a dialog text and a toast: 672 px. A page can also set it for body text |
 | `border.width`                | L-4      | 1 px, inside the size                                |
 | `focus.width`, `focus.offset` | L-4, K-2 | 2 px and 2 px                                        |

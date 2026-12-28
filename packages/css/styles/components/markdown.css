@@ -74,7 +74,7 @@
 
   .ui-markdown > :is(p, ul, ol, blockquote, [role='group'], .ui-callout),
   .ui-markdown > .ui-section > .ui-callout {
-    max-inline-size: var(--ui-width-measure);
+    max-inline-size: var(--ui-width-text);
   }
 
   .ui-markdown > hr:not(:first-child),

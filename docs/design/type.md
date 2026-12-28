@@ -33,7 +33,7 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 | H4 | 16 | 26 | 500 | 0 | Also H5 and H6. The title of a card |
 | Figure | 42 | 42 | 300 | -0.02em | Tabular figures |
 | Lead | 26 | 42 | 300 | 0 | The muted colour. Larger and lighter than the body |
-| Body | 16 | 26 | 400 | 0 | A line has 672 px or less |
+| Body | 16 | 26 | 400 | 0 | A line takes the full width of its content (L-2) |
 | Small | 13 | 21 | 400 | 0 | Short status text, such as the word of a state or a badge, with no change of case. The small text of a card, such as its facts. A caption, in the muted colour |
 | Label | 13 | 21 | 500 | 0.08em | Uppercase |
 | Button | 16 | 26 | 450 | 0 | The label of each button |

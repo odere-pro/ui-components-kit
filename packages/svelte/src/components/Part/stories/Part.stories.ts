@@ -2,8 +2,15 @@ import { part } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import Part from '../Part.svelte';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
-import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
+import {
+  gapBetween,
+  longText,
+  paragraphs,
+  reflowsAt,
+  takesTextWidth,
+} from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import SectionPair from '../../../test/SectionPair.svelte';
+import TextBlocks from '../../../test/TextBlocks.svelte';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -84,4 +91,13 @@ export const InDocLayout = {
     await lead(root, heading);
     await expect(root.querySelectorAll('h3')).toHaveLength(2);
   },
+};
+
+export const FullWidth = {
+  tags: ['visual-none'],
+  args: {
+    ...fixtures.default,
+    slots: { default: { component: TextBlocks, props: { text: longText } } },
+  },
+  play: async ({ canvasElement }: Play) => takesTextWidth(canvasElement, 'section.ui-part'),
 };

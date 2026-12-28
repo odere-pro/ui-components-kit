@@ -24,6 +24,7 @@ timestamp: 2026-12-23T12:30:00Z
 - `rightLabel` when the slot `right` has content.
 - `sideControls` when the user must be able to resize or collapse the side columns. The browser keeps the choice in its local storage, in 4 keys that start with `odere-pro-`.
 - With `sideControls`, the script `sideColumns.prePaint` of `@odere-pro/ui-components-kit-core` in the `head`. It sets the saved widths before the first paint. If your policy refuses inline scripts, serve its text as a file and load it with `<script src>`.
+- Body text takes the full width of its content, as a table does. For a page that is only long text, set `--ui-width-text` to `var(--ui-width-measure)` on the content: a line then has 672 px or less. A Part, a Section and a Markdown follow it too.
 
 ## Slots
 

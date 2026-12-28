@@ -54,7 +54,8 @@ Bottom line: this table is the contract for the other packages. A test checks th
 | `height.large` | 55 px. Touch button, list row. L-3 |
 | `border.width` | 1 px. Each border. L-4 |
 | `width.dialog` | 420 px. The least width of a dialog from 880 px. K-8 |
-| `width.measure` | 672 px. The largest width of a line of body text. L-2, T-2 |
+| `width.text` | 100%. The largest width of a line of body text: the full width of its content. A page can set `var(--ui-width-measure)`. L-2, T-2 |
+| `width.measure` | 672 px. The largest width of a lead, the text of a dialog and a toast. L-2 |
 | `focus.width` | 2 px. The outline of the focus ring. L-4 |
 | `focus.offset` | 2 px. The offset of the focus ring. L-4 |
 | `shadow.soft` | 8 px down, 21 px blur, 12% black. Menu, toast. L-4 |
@@ -140,10 +141,14 @@ Bottom line: this table is the contract for the other packages. A test checks th
 | `color.series.4` | Chart series 4, green: a mark, not text. C-7 |
 | `color.series.5` | Chart series 5, sand: a mark, not text. C-7 |
 | `color.series.6` | Chart series 6, rose: a mark, not text. C-7 |
+| `color.code.option` | An option of a command in a code block, and code in a sentence. C-11 |
+| `color.code.name` | A key, a keyword or the name of a variable in a code block. C-11 |
+| `color.code.string` | A string or a value in a code block. C-11 |
+| `color.code.comment` | A comment in a code block. C-11 |
 | `distance.enter` | How far new content rises: 10 px. M-3 |
 | `distance.menu` | How much lower a menu starts: 6 px. M-3 |
 | `scale.menu` | The size a menu grows from: 0.92. M-3 |
-| `side.left` | The width of the left side column at the start, from 0 (the least width) to 1 (the largest width): 0.35. S-6 |
-| `side.right` | The width of the right side column at the start, from 0 to 1: 0.1. S-6 |
+| `side.left` | The width of the left side column at the start, from 0 (the least width) to 1 (the largest width): 0.5. S-6 |
+| `side.right` | The width of the right side column at the start, from 0 to 1: 0.65. S-6 |
 | `side.now.left` | The width now of a left side column that the user can change, from 0 to 1. It starts at `side.left`, and a script changes its variable. S-6 |
 | `side.now.right` | The width now of a right side column that the user can change, from 0 to 1. It starts at `side.right`, and a script changes its variable. S-6 |

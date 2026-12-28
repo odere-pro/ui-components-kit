@@ -90,6 +90,21 @@ export const agentStates: readonly {
   },
 ];
 
+export const codes = [
+  {
+    colour: 'code-option',
+    name: 'Option',
+    note: 'An option of a command, such as --all. Code in a sentence has this colour too.',
+  },
+  {
+    colour: 'code-name',
+    name: 'Name',
+    note: 'A key, a keyword or the name of a variable.',
+  },
+  { colour: 'code-string', name: 'String', note: 'A string or a value.' },
+  { colour: 'code-comment', name: 'Comment', note: 'A comment in the code.' },
+] as const;
+
 export const series = tokensOf('color')
   .filter((path) => path.startsWith('color.series.'))
   .map((path, index) => ({
