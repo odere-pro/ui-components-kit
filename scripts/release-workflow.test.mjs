@@ -33,6 +33,15 @@ test('R5-2 the verify job runs the steps of the dry run in the same order, then 
   }
 });
 
+test('R5-2 each full check on GitHub runs 1 task at a time', () => {
+  const nightly = new URL('../.github/workflows/nightly.yml', import.meta.url);
+  for (const workflow of [WORKFLOW, readFileSync(nightly, 'utf8')]) {
+    const full = steps(workflow).filter((step) => step.includes('run: make check-all'));
+    assert.equal(full.length, 1);
+    assert.match(full[0], /\n {10}TURBO_CONCURRENCY: '1'$/m);
+  }
+});
+
 test('R5-2 the verify job can read only, keeps no token and never publishes or pushes', () => {
   const verify = JOBS.verify;
   assert.match(verify, /permissions:\n\s+contents: read\n\s+actions: read\n {4}steps:/);
