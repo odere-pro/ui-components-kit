@@ -30,6 +30,7 @@ export default function DataTable(props: DataTableProps) {
     agentStates = {},
     columns = {},
     filterColumns,
+    total,
     compact,
     captionHidden,
     ...attributes
@@ -88,6 +89,23 @@ export default function DataTable(props: DataTableProps) {
             </tr>
           ))}
         </tbody>
+        {total && (
+          <tfoot>
+            <tr>
+              {head.map((_, column) =>
+                column === 0 ? (
+                  <th key={column} scope="row" data-column={dataColumns[column]}>
+                    {total[column]}
+                  </th>
+                ) : (
+                  <td key={column} data-column={dataColumns[column]}>
+                    {total[column] ?? ''}
+                  </td>
+                ),
+              )}
+            </tr>
+          </tfoot>
+        )}
       </table>
     </div>
   );

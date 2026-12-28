@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { orders } from '../shared/orders.ts';
-import { messageOf, rowsOf } from './data.ts';
+import { kronor, orders } from '../shared/orders.ts';
+import { messageOf, rowsOf, totalOf } from './data.ts';
 import { catalogue, itemsOf } from './items.ts';
 import { stagesOf } from './stages.ts';
 
@@ -13,7 +13,8 @@ describe('the data of each order', () => {
     expect(sum(items.map(([product, pieces]) => catalogue[product].price * pieces))).toBe(
       order.total,
     );
-    expect(rowsOf(order)).toHaveLength(items.length + 1);
+    expect(rowsOf(order)).toHaveLength(items.length);
+    expect(totalOf(order).slice(1)).toEqual([String(order.items), kronor(order.total)]);
   });
 
   it('sells each product of the catalogue, so a test reads each price', () => {

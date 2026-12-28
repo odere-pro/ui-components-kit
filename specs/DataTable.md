@@ -37,6 +37,10 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 - To make the filter values, the DataTable reads the cells of the columns that `filterColumns` names. It splits each cell on spaces, drops the empty parts and joins the parts with one space.
 - A name in `filterColumns` that is not in the header row is dropped. With no `filterColumns`, the attribute is empty.
 - A cell text with a space gives 2 filter values. So a chip value cannot hold a space.
+- The prop `total` gives a total row at the end of the table, in a `tfoot`, as the prop of [Table.md](Table.md) (Table Q-18). The app gives each total. The DataTable never adds numbers, because a cell is text with a unit.
+- The CSV text holds no total row. A filter reads only the rows of the `tbody`, so the total row always shows, at the end, and the count of the FilterBar does not hold it.
+- A filter does not change the total row. So the name of the row tells what it adds, such as "Total of all orders".
+- A cell of the total row shows its text only, with no Badge, no AgentState and no code style.
 - When the prop `id` has a value, the DataTable writes it as the `id` of the `table` element. With no value, the `id` attribute is absent. The FilterBar finds the table by its prop `table`, which has the same value.
 - The behaviour `filters` reads `data-values` on each `tbody tr`. A row shows when the chip value is empty, or when its filter values hold the chip value. Each other row gets the HTML attribute `hidden`.
 - The DataTable writes no style attribute and no inline handler. It holds no fixed text: each text comes from a prop or from the CSV text.
@@ -54,6 +58,7 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 | body row | Each other row of the CSV text, in `tbody`, with the attribute `data-values` |
 | row header cell | The first cell of a body row, a `th` with `scope="row"`. It holds the cell text, a Badge or an AgentState. An empty first cell is a plain cell |
 | cell | One body cell. It holds the cell text, a Badge when the text is a key of `badges`, or an AgentState when it is a key of `agentStates` |
+| total row | One `tr` in the `tfoot`, from the prop `total`, with the look of [Table.md](Table.md). Its first cell is a `th` with `scope="row"` |
 | number column | A column with the kind `number`. Each of its cells and its header cell have `data-column="number"` |
 | code column | A column with the kind `code`. Each of its cells and its header cell have `data-column="code"` |
 | Badge | A [Badge](Badge.md) in a cell, with the cell text as its label |
@@ -76,11 +81,12 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 | `columns` | `Record<string, ColumnKind>`: a plain object from the text of a header cell to `text`, `number` or `code` | An empty object, `{}` | The kind of each column ([Q-5](#questions-to-the-owner)) |
 | `filterColumns` | A list of `string`: the names of header cells ([Q-9](#questions-to-the-owner)) | An empty list | The columns that give the filter values of each row |
 | `compact` | `boolean` | No value | The compact row of K-7, as the prop of [Table.md](Table.md) ([Q-4](#questions-to-the-owner)) |
+| `total` | `string[]` | No value | The values of the total row, one for each header cell, or fewer. The first value names the row and is required. With no value or an empty list, the DataTable has no total row |
 | `captionHidden` | `boolean` | No value | Hides the caption from view, as the prop of [Table.md](Table.md). Use it only if a title directly above says the same (K-7) |
 
 - The prop gives the filter values only, not a Badge. The objects `badges` and `agentStates` act on each body cell of each column.
 - The core contract makes `caption` required, and its fixture `plain` has a caption (owner answer to Q-6, 2026-12-22).
-- The core function `dataTableProblems` refuses an empty caption, an `id` that holds white space or `#`, an empty CSV text, a header cell with no text, a bad CSV, a key of `columns` that is not a header cell and a key that `badges` and `agentStates` share. It names the line, the header cell or the key. The build fails with the problem. `dataTableRows` gives the header row and the cells and filter values of each body row.
+- The core function `dataTableProblems` refuses a total row with more values than header cells or with no first value, an empty caption, an `id` that holds white space or `#`, an empty CSV text, a header cell with no text, a bad CSV, a key of `columns` that is not a header cell and a key that `badges` and `agentStates` share. It names the line, the header cell or the key. The build fails with the problem. `dataTableRows` gives the header row and the cells and filter values of each body row.
 - The core contract names the prop `filterColumns` (owner answer to Q-9, 2026-12-22).
 
 ## States
@@ -137,6 +143,7 @@ The style reads only `--ui-*` variables. The DataTable has the look of the Table
 | `agentStates` | `caption: "Sessions"`, a `csv` with the header `Session,State,Branch,Age` and 4 rows, `agentStates: { working: "working", "waiting for input": "waiting-for-input", error: "error", done: "done" }`, `columns: { Branch: "code", Age: "number" }` | Each of the 4 agent states, a code column and a number column (Q-5, Q-13) |
 | `compact` | The props of `default` and `compact: true` | Rows of 34 px with a Badge (Q-4) |
 | `captionHidden` | The props of `plain` and `captionHidden: true` | No caption in view. The table keeps its name |
+| `total` | The props of `plain`, `columns: { people: "number" }` and `total: ["Total of the 2 towns", "2000"]` | A total row in weight 500 at the end. Its number is in the text colour |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 

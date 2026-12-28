@@ -120,6 +120,61 @@ export const CaptionHidden = {
   },
 };
 
+const totalLook = async (canvasElement: HTMLElement) => {
+  const total = firstOf<HTMLElement>(canvasElement, 'tfoot tr');
+  const cells = [...total.children];
+  for (const cell of cells) {
+    const style = getComputedStyle(cell);
+    await expect(style.fontWeight).toBe('500');
+    await expect(style.fontSize).toBe('16px');
+    await expect(style.lineHeight).toBe('26px');
+    await expect(style.color).toBe(tokenRgb('--ui-color-text'));
+    await expect(style.borderTopWidth).toBe('0px');
+    await expect(style.borderBottomWidth).toBe('0px');
+    await expect(style.paddingLeft).toBe('0px');
+  }
+  await expect(cells.map((cell) => getComputedStyle(cell).textAlign)).toEqual([
+    'start',
+    'end',
+    'end',
+  ]);
+  await expect(cells[0]).toHaveAttribute('scope', 'row');
+  const last = getComputedStyle(firstOf(canvasElement, 'tbody tr:last-child > *'));
+  await expect(last.borderBottomWidth).toBe('1px');
+  await expect(getComputedStyle(cells.at(-1) ?? total).paddingRight).toBe('0px');
+  return { total, first: getComputedStyle(cells[0] ?? total) };
+};
+
+export const Total = {
+  tags: ['visual-print'],
+  args: fixtures.total,
+  play: async ({ canvasElement }: Play) => {
+    const { total, first } = await totalLook(canvasElement);
+    await expect(heightOf(total)).toBe(55);
+    await expect(first.paddingRight).toBe('21px');
+    await expect(getComputedStyle(firstOf(canvasElement, 'tbody th')).fontWeight).toBe('400');
+  },
+};
+
+export const TotalCompact = {
+  tags: ['visual-narrow'],
+  args: fixtures.totalCompact,
+  play: async ({ canvasElement }: Play) => {
+    const { total, first } = await totalLook(canvasElement);
+    await expect(heightOf(total)).toBe(34);
+    await expect(first.paddingRight).toBe('13px');
+    canvasElement.style.inlineSize = '320px';
+    await expect(heightOf(total)).toBeGreaterThan(34);
+    await expect((heightOf(total) - 6) % 26).toBe(0);
+    for (const sum of total.querySelectorAll('td')) {
+      const text = document.createRange();
+      text.selectNodeContents(sum);
+      await expect(text.getClientRects()).toHaveLength(1);
+    }
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
+  },
+};
+
 export const Wide = {
   tags: ['visual-narrow', 'visual-print'],
   args: {

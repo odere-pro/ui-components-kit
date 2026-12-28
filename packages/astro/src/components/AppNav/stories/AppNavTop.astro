@@ -1,0 +1,22 @@
+---
+import { modeSwitch, type AppNavProps, type FrameProps } from '@odere-pro/ui-components-kit-core';
+import AppNav from '../AppNav.astro';
+import Frame from '../../Frame/Frame.astro';
+import ModeSwitch from '../../ModeSwitch/ModeSwitch.astro';
+import StoryText from '../../../test/StoryText.astro';
+
+interface Props {
+  frame: FrameProps;
+  nav: AppNavProps;
+  paragraphs: string[];
+}
+
+const { frame, nav, paragraphs } = Astro.props;
+---
+
+<Frame {...frame}>
+  <AppNav slot="top" {...nav}>
+    <ModeSwitch slot="end" {...modeSwitch.fixtures.default} />
+  </AppNav>
+  <StoryText paragraphs={paragraphs} />
+</Frame>

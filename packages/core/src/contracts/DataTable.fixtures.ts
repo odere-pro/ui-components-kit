@@ -50,4 +50,5 @@ export const dataTableFixtures = {
   },
   compact: { ...orders, compact: true },
   captionHidden: { ...people, captionHidden: true },
+  total: { ...people, columns: { people: 'number' }, total: ['Total of the 2 towns', '2000'] },
 } satisfies Fixtures<DataTableProps>;

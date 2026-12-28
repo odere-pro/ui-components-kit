@@ -11,7 +11,7 @@ import {
   rootAttributes,
   type AppNavProps as ContractProps,
 } from '@odere-pro/ui-components-kit-core';
-import { navigation16 } from '@odere-pro/ui-components-kit-icons';
+import { chevronDown16, navigation16 } from '@odere-pro/ui-components-kit-icons';
 import { checked } from '../../checked.ts';
 import { hasContent } from '../../has-content.ts';
 import Icon from '../../Icon.tsx';
@@ -28,13 +28,15 @@ const problemsOf = (given: ContractProps): string[] => [
 ];
 
 export default function AppNav({ end, ref: page, ...props }: AppNavProps) {
-  const list = partId('app-nav', 'list', useId());
+  const uid = useId();
+  const list = partId('app-nav', 'list', uid);
+  const moreList = partId('app-nav', 'more', uid);
   const { root, ref } = useRoot(page);
-  useShown(root, appNavList.bindAppNav);
-  const { label, appName, menuLabel, items, ...attributes } = givenProps(
+  const { label, appName, menuLabel, moreLabel, items, ...attributes } = givenProps(
     appNav.props,
     checked('AppNav', props, problemsOf),
   );
+  useShown(root, appNavList.bindAppNav, String(moreLabel !== undefined));
   const current = items.find((item) => item.current === true);
   const own = {
     className: 'ui-app-nav',
@@ -74,6 +76,28 @@ export default function AppNav({ end, ref: page, ...props }: AppNavProps) {
           </li>
         ))}
       </ul>
+      {moreLabel !== undefined && (
+        <div data-part="more" hidden>
+          <Button
+            label={moreLabel}
+            data-part="more-button"
+            aria-expanded="false"
+            aria-controls={moreList}
+          >
+            <Icon svg={chevronDown16} />
+          </Button>
+          <ul id={moreList} role="list" data-part="more-list">
+            {items.map((item, i) => (
+              <li key={i} hidden>
+                <a href={item.href} data-part="link">
+                  <NavIcon name={item.icon} />
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {hasContent(end) && <div data-part="end">{end}</div>}
     </nav>
   );

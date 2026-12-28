@@ -9,7 +9,7 @@ import Table from '../../components/Table/Table.tsx';
 import TextArea from '../../components/TextArea/TextArea.tsx';
 import type { Order } from '../shared/orders.ts';
 import Proposal from './Proposal.tsx';
-import { messageOf, rowsOf } from './data.ts';
+import { messageOf, rowsOf, totalOf } from './data.ts';
 import { stagesOf } from './stages.ts';
 
 type Props = { order: Order };
@@ -61,6 +61,7 @@ export default function OrderContent({ order }: Props) {
           captionHidden
           head={['Item', 'Pieces', 'Price']}
           rows={rowsOf(order)}
+          total={totalOf(order)}
           numeric={[1, 2]}
         />
       </Section>

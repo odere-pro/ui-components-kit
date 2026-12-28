@@ -17,7 +17,7 @@
   import StoreApp from '../shared/StoreApp.svelte';
   import { hrefOf } from '../shared/app.ts';
   import Proposal from './Proposal.svelte';
-  import { leadOf, messageOf, orderOf, rowsOf } from './data.ts';
+  import { leadOf, messageOf, orderOf, rowsOf, totalOf } from './data.ts';
   import { orderPage } from './order.ts';
   import { stagesOf } from './stages.ts';
 
@@ -93,6 +93,7 @@
             captionHidden
             head={['Item', 'Pieces', 'Price']}
             rows={rowsOf(order)}
+            total={totalOf(order)}
             numeric={[1, 2]}
           />
         </Section>

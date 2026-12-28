@@ -32,4 +32,27 @@ export const tableFixtures = {
     rows: [['Monday', 'Pass', '2.5']],
     numeric: [2],
   },
+  total: {
+    caption: 'Items of order 2178',
+    head: ['Item', 'Pieces', 'Price'],
+    rows: [
+      ['Wool blanket, grey', '1', '549 kr'],
+      ['Candle holder, brass', '1', '199 kr'],
+    ],
+    numeric: [1, 2],
+    total: ['Total', '2', '748 kr'],
+  },
+  totalCompact: {
+    caption: 'Orders of each store',
+    head: ['Store', 'Orders', 'Total'],
+    rows: [
+      ['Södermalm', '5', '4 340 kr'],
+      ['Göteborg', '3', '2 794 kr'],
+      ['Malmö', '3', '4 819 kr'],
+      ['Uppsala', '3', '2 079 kr'],
+    ],
+    numeric: [1, 2],
+    compact: true,
+    total: ['Total of the 4 stores with an order this week', '14', '14 032 kr'],
+  },
 } satisfies Fixtures<TableProps>;

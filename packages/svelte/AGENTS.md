@@ -106,7 +106,7 @@ An app can write `bind:value`, `bind:values` or `bind:checked` on a form control
 2. Keep the props of the contract in `core`. Do not add, drop or rename a prop. For a form control, make the value of the user a `$bindable` prop with `twoWay`.
 3. Read the props with `$props()` and compute each value with `$derived`, so that a new prop value changes the page.
 4. A slot of the spec is a snippet prop with the same name. The default slot is `children`.
-   A part tests if the snippet is given, not if it draws something. Svelte cannot read what a snippet draws. Give no `right` or `header` to Frame when it has no content.
+   A part tests if the snippet is given, not if it draws something. Svelte cannot read what a snippet draws. Give no `top`, `left`, `right` or `header` to Frame when it has no content.
 5. Make ids with `$props.id()` as the key: `partId('dialog', 'title', uid)` and `formControlParts('field', texts, uid)`. A counted id differs between the server and the browser.
 6. Bind a behaviour on the root with `{@attach whileShown(dialogOpening.bindDialog)}`. Use the function for 1 root, not the function for a whole page. If the behaviour reads children that a prop can change, give that data as the second argument.
 7. For a form control, write `defaultValue` and `defaultChecked` from `bound.start`. Then a form reset gives the first value back.

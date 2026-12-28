@@ -26,6 +26,7 @@ export default function Table({ rowsContent, ...props }: TableProps) {
     id,
     numeric = [],
     rowHeader = 0,
+    total,
     ...attributes
   } = givenProps(table.props, checked('Table', props, tableProblems));
   const root = rootAttributes(
@@ -76,6 +77,23 @@ export default function Table({ rowsContent, ...props }: TableProps) {
               ))}
             </tbody>
           </>
+        )}
+        {total && (
+          <tfoot>
+            <tr>
+              {head.map((_, column) =>
+                column === rowHeader ? (
+                  <th key={column} scope="row" data-num={num(column)}>
+                    {total[column]}
+                  </th>
+                ) : (
+                  <td key={column} data-num={num(column)}>
+                    {total[column] ?? ''}
+                  </td>
+                ),
+              )}
+            </tr>
+          </tfoot>
         )}
       </table>
     </div>

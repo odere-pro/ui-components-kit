@@ -27,6 +27,7 @@ const labels = {
 ---
 
 <Frame leftLabel={leftLabel} {...labels} {...attributes}>
+  <slot name="top" slot="top" />
   <slot name="left" slot="left" />
   <article class="ui-doc-layout">
     {kicker !== undefined && <Kicker text={kicker} />}

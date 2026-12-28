@@ -177,6 +177,14 @@ test('K-7 a compact row has 13 px between columns and a row header of weight 500
   );
 });
 
+test('K-7 the total row shows 1 time in print, at the end of the table', () => {
+  const css = text(join(styles, 'components', 'table.css'));
+  assert.match(
+    css.slice(css.indexOf('@media print')),
+    /\.ui-table tfoot \{\s*display: table-row-group;\s*\}/,
+  );
+});
+
 test('K-3 a Badge with 1 line is 21 px high: a line of 19 px and the 2 borders', () => {
   assert.match(
     text(join(styles, 'components', 'badge.css')),

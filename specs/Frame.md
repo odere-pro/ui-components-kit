@@ -1,18 +1,18 @@
 ---
-description: "The spec of the Frame: the columns of a page, the left slot, the main slot and the optional right slot."
+description: "The spec of the Frame: the columns of a page, the left slot, the main slot, the optional right slot and the optional top bar."
 tags: [spec]
 timestamp: 2026-12-21T18:47:53Z
 ---
 
 # Frame
 
-Bottom line: a Frame sets the columns of a page: the left slot, the main slot and an optional right slot. No gutter is between them. The user can resize and collapse the side slots, if the page sets `sideControls`. It loads the global theme.
+Bottom line: a Frame sets the columns of a page: the left slot, the main slot and an optional right slot. No gutter is between them. An optional top bar is over the columns. The user can resize and collapse the side slots, if the page sets `sideControls`. It loads the global theme.
 
 ## Purpose
 
 - The Frame gives each page the same ground: a navigation in the left slot and the content in the main slot. A page with an outline puts it in the right slot.
 - A page uses it as the outer layout. A DocLayout is a Frame with a document in its main slot ([DocLayout](DocLayout.md)).
-- The Frame renders a native `aside` for the left slot, a native `main` for the main slot and a native `aside` for the right slot, in that order. With no content in the right slot, no right `aside` renders (Q-13).
+- The Frame renders a native `aside` for the left slot, a native `main` for the main slot and a native `aside` for the right slot, in that order. With no content in the right slot, no right `aside` renders (Q-13). With a top bar and no content in the left slot, no left `aside` renders (Q-21).
 - Each `aside` has the name from a prop: `leftLabel` and `rightLabel`. The Frame holds no fixed text.
 - The Frame loads the global theme: the tokens, the type and the colours of the 2 modes. A page needs no other import for them.
 - Each library loads the theme in the same way. The Frame has one side-effect CSS import of the theme of the `css` package. It imports the theme once.
@@ -28,17 +28,23 @@ Bottom line: a Frame sets the columns of a page: the left slot, the main slot an
 - On the top bar step, the top bar cuts and scrolls what is taller than 55 px. A top bar that holds a button with `aria-expanded` does not cut: its list opens under the bar, over the main slot (AppNav Q-9). `aria-expanded` is on the button in the 2 states, so the bar does not change when the list opens.
 - With no script, the top bar of an AppNav is in the flow of the page and as high as its list. Then it does not stay at the top (AppNav Q-6).
 - A page has 1 Frame, because the Frame renders `main` with `id="main"`.
-- In print, the import source hides the 2 slots. See Q-7.
+- The slot `top` holds the top bar of a wide window (S-1, Q-21): the side column laid flat. It is optional. An [AppNav](AppNav.md) in it shows the name of the app, the links in 1 line and the tools of the app.
+- The top bar is a native `header` before the left slot, over the full width. It is the banner of the page, so it has no name of its own. It is not a tab stop, because it does not scroll.
+- The top bar stays at the top while the page scrolls. The side slots start under it, and stay in view in the height that is left. The main slot, the right slot and each element in them have the scroll margin of 55 px on each step, so the bar never covers the target of a link or a control with the focus (WCAG 2.4.11).
+- With content in the slot `top` and none in the left slot, no left `aside`, no left ground and no left control render. The main slot starts at the edge. This is an app with a few pages and no side column. `leftLabel` then has no effect.
+- On the top bar step, the slot `top` is the top bar of S-5. A left slot with content is then a second bar of 55 px under it. It scrolls away with the page, so the 2 bars do not take 110 px of a phone.
+- In print, the import source hides the 2 slots. See Q-7. The slot `top` hides too.
 - The Frame writes no `style` attribute and no inline event handler. With `sideControls`, the behaviour `side-columns` sets 2 variables on the `html` element from a script (`style.setProperty`). A strict Content Security Policy with Trusted Types allows this.
-- Keyboard: with no `sideControls`, the Frame is not a control. The Tab key goes through the left slot, the main slot and the right slot, in this order.
+- Keyboard: with no `sideControls`, the Frame is not a control. The Tab key goes through the skip link, the slot `top`, the left slot, the main slot and the right slot, in this order.
 - Each side slot is a stop of the Tab key, before the controls in it. A control in a slot keeps its own keyboard use.
-- Screen reader: it reads the 2 landmarks "complementary" with their names, and the landmark "main". With `skipLabel`, a link that skips the left slot comes first (Q-4).
+- Screen reader: it reads the landmark "banner" for a top bar, the 2 landmarks "complementary" with their names, and the landmark "main". With `skipLabel`, a link that skips the top bar and the left slot comes first (Q-4).
 - The import source also binds a panel of the theme to the Frame. This spec leaves it out, because it is not a layout part.
 
 ## Anatomy
 
 | Part | Definition |
 |---|---|
+| top bar | The `header` over the full width, above the columns. It holds an AppNav. Named slot `top`. Optional. `data-slot="top"` |
 | left slot | The `aside` on the left. It holds the navigation, for example a PartNav. Named slot `left` |
 | main slot | The `main` element. It holds the content of the page. The default slot |
 | header | The part of the main slot above its padded content. It holds a PageTitle. Named slot `header`. Optional |
@@ -48,7 +54,7 @@ Bottom line: a Frame sets the columns of a page: the left slot, the main slot an
 | toggle | The Button that collapses a side slot, in a box with `data-part="left-toggle"` or `data-part="right-toggle"`. Only with `sideControls` |
 | right slot | The `aside` on the right. It holds an outline, for example a Toc. Named slot `right`. Optional |
 
-- Astro has the named slots `left`, `header` and `right`. Svelte has a snippet for each one and React has a `ReactNode` prop for each one, with the same names.
+- Astro has the named slots `top`, `left`, `header` and `right`. Svelte has a snippet for each one and React has a `ReactNode` prop for each one, with the same names.
 - The content of each slot sets its own type role (Q-8). [Q-10](#questions-to-the-owner) asks who sets its text colour.
 - The text of the slots is not a monospace (T-1). The import source sets them in a monospace, but T-1 gives the monospace to code only.
 - A slot has a fill or a visible border, not both (L-4). Q-5 asks what separates the columns.
@@ -57,7 +63,7 @@ Bottom line: a Frame sets the columns of a page: the left slot, the main slot an
 
 | Prop | Values | Default | Definition |
 |---|---|---|---|
-| `leftLabel` | `string`, required | None | The name of the left `aside` for a screen reader |
+| `leftLabel` | `string`, required | None | The name of the left `aside` for a screen reader. With a slot `top` and no content in the left slot, it has no effect |
 | `rightLabel` | `string` | No value | The name of the right `aside` for a screen reader. A right slot with content needs it. With no content in the right slot, it has no effect |
 | `skipLabel` | `string` | No value | The text of the skip link to the main slot. With no value, no skip link renders. Owner answer to Q-4: option A |
 | `sideControls` | `boolean` | `false` | The user can resize and collapse each side slot. Off by default, because it saves the choice in the browser and needs a script in the `head` (see "Side controls") |
@@ -78,7 +84,8 @@ With `sideControls`, each side slot has an edge and a toggle (S-6). Their names 
 | Pointer on the edge | A drag moves the edge. A press with no drag goes to the next of 0, 50 and 100, and after 100 to 0 (WCAG 2.5.7). A move of 3 px or less is a press. A cancelled drag gives the first width back (S-6) |
 | Toggle | The Button with an icon alone. Its name is the name of the slot. `aria-expanded` tells if the slot shows, and `aria-controls` has the `id` of the slot (S-6, DS-1) |
 | Collapsed slot | It has `display: none`, so the Tab key and a screen reader do not reach it. The main slot takes its width. The toggle stays at the same place and keeps the focus. While the right slot is under the main slot, it has 55 px (`space.7`) at its start, clear of the left toggle (S-6) |
-| Order of the Tab key | Left toggle, left slot, left edge, main slot, right edge, right toggle, right slot (S-6, DS-1) |
+| With the slot `top` | The toggles are 8 px under the top bar, and an edge is as high as the screen less the bar. With no left slot, only the right slot has controls (S-1, S-6) |
+| Order of the Tab key | Skip link, slot `top`, left toggle, left slot, left edge, main slot, right edge, right toggle, right slot (S-6, DS-1) |
 | No controls | On the top bar step, in print and with no script. The right slot has no controls below 1266 px. A collapsed slot then shows again (S-5, S-6) |
 | 2 Frames | A page has 1 Frame. If a tool shows 2, they have the same widths and the same state (S-6) |
 
@@ -114,7 +121,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `color.page` | `--ui-color-page` | Light `#F5F4F0`, dark `#171717` | C-1, C-2: page | The ground of the main slot |
-| `color.side` | `--ui-color-side` | Light `#ECEBE7`, the value of the surface. Dark `#111111` | C-1, C-2: side, S-1 | The ground of the left slot and the right slot (Q-6) |
+| `color.side` | `--ui-color-side` | Light `#ECEBE7`, the value of the surface. Dark `#111111` | C-1, C-2: side, S-1 | The ground of the left slot, the right slot and the slot `top` (Q-6) |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2: text | The text of the main slot |
 | `color.line` | `--ui-color-line` | Light `#D5D4D0`, dark `#333333` | M-4, L-4: line | The thumb of the scrollbar at rest. The base layer of the theme sets it, not the Frame. It is decoration: the cut content also shows that the slot scrolls |
 | `color.subtle` | `--ui-color-subtle` | Light `#868583`, dark `#6D6D6D` | M-4, owner answer OQ-17 | The thumb of the scrollbar under the pointer. The base layer of the theme sets it, not the Frame |
@@ -129,10 +136,10 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | S-6 | The grip of an edge at rest |
 | `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms, `cubic-bezier(.4, 0, .2, 1)` | M-3 | The fade of the grip |
 | `space.6` | `--ui-space-6` | 34 px | S-1 | The padding above and below a side slot, and above the main slot. On the top bar step, the padding below the main slot, and above and below the content box |
-| `space.7` | `--ui-space-7` | 55 px | L-1: page margin, S-1 | The padding at the sides of the main slot and of the content box |
+| `space.7` | `--ui-space-7` | 55 px | L-1: page margin, S-1 | The padding at the sides of the main slot and of the content box. The padding at the sides of the slot `top` on a wide screen |
 | `space.8` | `--ui-space-8` | 89 px | S-1 | The padding below the main slot and below the content box |
 | `space.5` | `--ui-space-5` | 21 px | L-1 | On the top bar step, the padding at the sides of each slot and of the content box, and above the main slot (Q-11) |
-| `height.large` | `--ui-height-large` | 55 px | L-3, S-5 | The height of the top bar on the mobile screen, and the scroll margin at the top of the main slot, the right slot and each element in them |
+| `height.large` | `--ui-height-large` | 55 px | L-3, S-5 | The height of the top bar on the mobile screen, and the scroll margin at the top of the main slot, the right slot and each element in them. The height of the slot `top` on each step (S-1) |
 | `space.4` | `--ui-space-4` | 13 px | S-1, L-3: control P, card gap | The padding at the sides of a side slot, the gap inside it (Q-3), and the padding P of the skip link |
 | `space.3` | `--ui-space-3` | 8 px | L-1 | The place of the skip link from the top left corner of the Frame |
 | `space.9` | `--ui-space-9` | 144 px | L-1, S-6 | The distance that moves the skip link out of view until it has the focus. A part of the width of a side slot |
@@ -176,7 +183,7 @@ The owner took the recommended option of each question on 2026-12-22. This table
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `aside` and `main` elements. Each `aside` has a name from its label prop and `tabindex="0"`, so the keyboard can scroll it (WCAG 2.1.1). With `sideControls`, a native `button` with `aria-expanded` and a `separator` with a value (WCAG 2.1.1, 2.5.7, 4.1.2). No other ARIA role. One `main` for each page. The reading order is the order of the focus: left slot, main slot, right slot. On the top bar step, the scroll margin at the top keeps a control with the focus out from under the top bar (WCAG 2.4.11). The page reflows at 320 CSS px with no horizontal scroll (WCAG 1.4.10). A link that skips the left slot: Q-4 |
+| DS-1 | The native `aside` and `main` elements. Each `aside` has a name from its label prop and `tabindex="0"`, so the keyboard can scroll it (WCAG 2.1.1). With `sideControls`, a native `button` with `aria-expanded` and a `separator` with a value (WCAG 2.1.1, 2.5.7, 4.1.2). No other ARIA role. One `main` for each page. A native `header` holds the slot `top`. The reading order is the order of the focus: slot `top`, left slot, main slot, right slot. On the top bar step, the scroll margin at the top keeps a control with the focus out from under the top bar (WCAG 2.4.11). The page reflows at 320 CSS px with no horizontal scroll (WCAG 1.4.10). A link that skips the left slot: Q-4 |
 | DS-2 | `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, on `color.surface` 16.29:1 light and 15.12:1 dark. `color.muted` on `color.page` 6.09:1 light and 5.54:1 dark, on `color.surface` 5.62:1 light and 5.10:1 dark. The side slots have `color.side` (Q-6). `color.text` on `color.side` is 16.29:1 light and 17.32:1 dark (C-5). `color.muted` on `color.side` is 5.62:1 light and 5.84:1 dark (C-5). `color.focus` has the values of the seal (L-4), so the pair "seal on side" of C-5 gives it: 4.17:1 light and 5.29:1 dark. The pairs above are the pairs of text and muted text on each ground of the Frame. [Q-10](#questions-to-the-owner) asks who sets the text colour of a side slot |
 | DS-3 | The style reads only the variables of the section "Tokens". It holds no raw colour or font value. The 2 widths of the container queries are numbers: Q-12 option A. The keywords of M-4 have no path |
 | DS-4 | The spec uses the terms Frame, DocLayout, PartNav, Toc, Link, VisuallyHidden, slot, header, screen, `leftLabel`, `rightLabel`, `skipLabel`, `sideControls`, `variant`, `tone`, hover, focus-visible, focus ring and fixture |
@@ -203,12 +210,16 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `laptop` | As `default`, in a frame of 1000 px | The right slot under the main slot, and the main slot over the rest of the width (Q-2) |
 | `narrow` | As `default`, in a frame of 390 px | The mobile screen: the top bar of 55 px and the main slot under it (S-5) |
 | `header` | As `leftOnly`, with a PageTitle in the slot `header` | The mesh reaches the edges of the main slot, and the text of the content lines up with the title. The stories `Compositions/Content/PageTitle/In a Frame` show it |
+| `top` | As `default`, with an AppNav in the slot `top` | The top bar over the 2 side slots, which start under it and stay in view (Q-21) |
+| `topOnly` | As `leftOnly`, with an AppNav in the slot `top` and no left slot | An app with a top bar and no side column |
+| `topControls` | As `sideControls`, with an AppNav in the slot `top` | The edges and the toggles under the bar |
+| `topNarrow` | As `top`, in a frame of 390 px | The top bar of S-5, and the left slot as a second bar that scrolls away |
 | `topBarList` | As `leftOnly`, in a frame of 390 px, with a button that has `aria-expanded` and its open list in the left slot | The top bar does not cut the list |
 
 - Show each fixture in the dark mode and the light mode.
 - The stories `Layouts/Frame/Cases` show a short page and a long page, with and without a right slot. They check the place of each slot at 390, 800, 879, 880, 1000, 1265, 1266 and 1440 px. One of them checks that the top bar does not cover the target of the skip link, and one that the bar shows the full focus ring of each Link of a long PartNav.
 - The stories `Layouts/Frame/Side controls` show the edges and the toggles, the 2 collapsed slots, and which controls show at 390, 879, 880, 1265 and 1266 px.
-- The fixture names `default`, `long`, `leftOnly`, `skipLink` and `sideControls` are the names of the core contract. The cases `empty`, `scroll`, `laptop`, `narrow`, `header` and `topBarList` are not in it.
+- The fixture names `default`, `long`, `leftOnly`, `skipLink` and `sideControls` are the names of the core contract. The cases `empty`, `scroll`, `laptop`, `narrow`, `header`, `top`, `topOnly`, `topControls`, `topNarrow` and `topBarList` are not in it.
 
 ## Questions to the owner
 
@@ -234,3 +245,5 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-18 | To confirm. No rule gives the space between the PageTitle and the content | Built as the design guide, to confirm: no more space than the padding of the PageTitle on a wide screen (89 px), and 34 px more on the top bar step |
 | Q-19 | Closed. Can the user change the side slots? | Owner answer, 2026-12-26: "side bars can change width and collapse". The prop `sideControls` turns it on (S-6) |
 | Q-20 | To confirm. No rule gives the least and the largest width of a side slot, the step of a key and the 3 widths of a press | Built, to confirm: 178 px and 377 px, 5% of that range, and 0%, 50% and 100% |
+| Q-21 | Closed. The library had a top bar only for a phone. An app with a few pages does not need a side column | Owner answer, 2026-12-27: option A, "Side column laid flat". The slot `top` of the Frame holds it, and the AppNav gives its content. A slot is smaller than a new component: an app moves its AppNav from the slot `left` to the slot `top` |
+| Q-22 | To confirm. The answer does not say if the top bar of a wide window stays in view, and what a left slot does under it on a phone | Built, to confirm: the bar stays at the top, as the side column and the bar of a phone do. On a phone, the left slot is a second bar that scrolls away |
