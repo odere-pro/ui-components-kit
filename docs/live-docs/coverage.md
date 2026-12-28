@@ -78,7 +78,7 @@ A part gets the state of its weakest component. P-9, P-21 and P-23 have all comp
 | 10 | FilterBar | A list of questions: `list`. A link to a hidden row turns on the first chip | `list` is built on the branch `claude/parts-no-look-f11325`. The link is a draft |
 | 11 | StatTiles | A verdict for each tile: `verdict` | Draft |
 | 12 | Figure | The large window and a readable width: `openLabel`, `wide` | Draft |
-| 13 | BarChart | A number on each bar and on the target | Draft. Open: always, or as an option |
+| 13 | BarChart | An option for a number on each bar, and a number on the target | The draft shows the numbers always. It must change to an option |
 | 14 | ModeSwitch | 1 label and a pressed state | Draft |
 | 15 | PageTitle | A mesh behind the landing area | Draft. The owner said yes on 2026-12-28 |
 | 16 | ProgressBar | A text for the time when no part is current | No draft |
@@ -105,6 +105,6 @@ A part gets the state of its weakest component. P-9, P-21 and P-23 have all comp
 | Rule | The kit says | The first site does | Who decides |
 |---|---|---|---|
 | S-2 of [the layout](../design/layout.md) | A document has no mesh | A mesh of 1,150 px behind the landing area | Decided on 2026-12-28: a landing area can have it |
-| S-3 of [the layout](../design/layout.md) | No glass | A glass top bar on a phone | Open: the owner gave 2 answers |
-| L-2 of [the layout](../design/layout.md) | A line of text has 672 px or less | The full column, about 180 characters | Open: the owner gave 2 answers |
-| T-2 of [the type](../design/type.md) | Small text and code have 13 px | 14 px is the smallest size | Open: the owner gave 2 answers |
+| S-3 of [the layout](../design/layout.md) | No glass | A glass top bar on a phone | Decided on 2026-12-28: no glass. The rule stays |
+| L-2 of [the layout](../design/layout.md) | A line of text has 672 px or less | The full column, about 180 characters | Decided on 2026-12-28: 672 px for text. The rule stays |
+| T-2 of [the type](../design/type.md) | Small text and code have 13 px | 14 px is the smallest size | Decided on 2026-12-28: 14 px for code and small text in a document. The rule must change |

@@ -180,7 +180,6 @@ The home page has 3 columns on a wide screen: a left side column, the main colum
 | Copy refused | "Select the text" |
 | Column closed | The site label and the search button in the main column |
 | Reduced motion | No smooth scroll and no transition |
-| Reduced transparency | The top bar is solid |
 | Forced colours | Each current, pressed and open state still shows |
 | Print | Light colours. No side column, no part menu, no part end, no control. Each diagram fits the page |
 | Missing or wrong data | No page: the build stops and names the file |
@@ -198,7 +197,8 @@ The print facts come from the print styles of the first site and from a stored p
 - The steps between the layouts are those of the Frame of the kit: 1266 px and 880 px of the container.
 - The page never scrolls to the side, at each width from 320 px. Only a table, a code block and a drawing scroll in their own box.
 - On a phone, the top bar is 120 px high or less. That is 15% of a window of 812 px. **[proposal]** The first site has 178 px.
-- The largest width of the text is an open question. The kit gives 672 px. The first site uses the full column, about 180 characters.
+- A line of text is 672 px wide or less. A table, a code block and a drawing take the full column. The first site uses the full column for text too, about 180 characters.
+- Code and small text have 14 px or more.
 
 ## Keyboard
 
@@ -339,14 +339,9 @@ The owner gave these answers on 2026-12-28.
 | 2 | Which markup opens a row? | A button in the first cell, with `aria-expanded` |
 | 3 | Does `/` open the search? | Only as an option, and it is off by default |
 | 4 | Is 1 long home page right for a second project? | Yes up to 6 parts. With more, give each part its own page |
+| 5 | How wide is a line of text? | 672 px for text, and the full column for tables, code and drawings |
+| 6 | Can the top bar on a phone be glass? | No. The bar is solid, and 120 px high or less |
+| 7 | Is 14 px the smallest text? | Yes, for code and small text in a document |
+| 8 | When does each bar of a chart show its number? | With an option of the kit. A docs site turns it on |
 
-## Questions to the owner
-
-The owner gave 2 different answers to each of these questions on 2026-12-28, so each one stays open.
-
-| # | Question | Answer A | Answer B |
-|---|---|---|---|
-| 1 | How wide is a line of text? | The full column | 672 px for text, and the full column for tables, code and drawings |
-| 2 | Can the top bar on a phone be glass? | Yes, as 1 exception to rule S-3 | No. The bar is solid |
-| 3 | Is 14 px the smallest text? | No. 13 px stays | Yes, for code and small text in a document |
-| 4 | When does each bar of a chart show its number? | Always | Only with an option of the kit. This spec asks for the number in each case |
+The answers 5 to 8 replace other answers that the owner gave earlier on the same day.
