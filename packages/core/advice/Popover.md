@@ -16,6 +16,7 @@ timestamp: 2026-12-23T13:00:00Z
 - The panel holds a list of actions: use a Menu.
 - The user must answer before the work goes on: use a Dialog.
 - The content is 1 short hint: use a Tooltip.
+- The content can open in its place in the page and push the text down: use a Disclosure.
 
 ## Needs
 

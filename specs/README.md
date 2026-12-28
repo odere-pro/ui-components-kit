@@ -139,6 +139,7 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [Composer](Composer.md)               | component | 4     |
 | [Toast](Toast.md)                     | component | 4     |
 | [Popover](Popover.md)                 | component | 4     |
+| [Disclosure](Disclosure.md)           | component | 5     |
 | [SearchDialog](SearchDialog.md)                 | component | 4     |
 | [Tooltip](Tooltip.md)                 | component | 4     |
 | [Card](Card.md)                       | component | 4     |

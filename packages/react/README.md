@@ -6,7 +6,7 @@ The React components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 
 <!-- components:start -->
 
-The package has 72 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
+The package has 73 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -15,6 +15,7 @@ The package has 72 components. [See each one in the Storybook](https://odere-pro
 | [Button](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-button--default) | A control that starts an action on the page: save, delete, run, open a dialog. |
 | [ButtonGroup](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-button-group--default) | A named row of Buttons that belong together: the actions of 1 item, or Buttons that are on or off. |
 | [CopyButton](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-copybutton--default) | A button above a code block that copies its text and tells the user the result. |
+| [Disclosure](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-disclosure--default) | A short label that shows and hides 1 block of more detail, in its place in the page. |
 | [Link](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-link--default) | A text that takes the user to another page, another site or another place on the page. |
 | [ModeSwitch](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-modeswitch--default) | A button that changes the page between the dark mode and the light mode, and keeps the choice for the next visit. |
 | [Tabs](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-tabs--default) | A row of names that shows 1 of several views in the same place, or links to sister pages. |

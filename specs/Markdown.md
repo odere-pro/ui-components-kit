@@ -141,6 +141,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | ModeSwitch | None | It changes the page, not the text |
 | Menu | None | It needs actions |
 | Popover | None | It needs a control that opens it. A footnote goes to its text |
+| Disclosure | None | `<details>` is not GitHub Flavored Markdown, so each text shows open |
 | Tooltip | None | It needs a control. The title of a link is not shown, because a touch screen cannot show it |
 | Dialog | None | It needs an action of the app |
 | SearchDialog | None | It needs the pages of the app. The page can use `tree.headings` as its data |

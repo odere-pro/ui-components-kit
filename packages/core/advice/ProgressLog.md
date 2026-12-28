@@ -17,6 +17,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The page shows only the current step: use an AgentState with `step`.
 - The page shows 1 tool call alone: use a ToolCallCard.
 - The share of the work that is done is known: use a ProgressBar.
+- The block has no steps of an agent, only more detail: use a Disclosure.
 
 ## Needs
 

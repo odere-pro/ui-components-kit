@@ -95,6 +95,7 @@ ste_keep = [
   "diff line",
   "diff-decisions",
   "disabled",
+  "disclosure",
   "distance",
   "divider",
   "doclayout",

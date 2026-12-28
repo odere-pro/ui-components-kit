@@ -22,6 +22,7 @@ import Composer from '@odere-pro/ui-components-kit-react/Composer';
 import CopyButton from '@odere-pro/ui-components-kit-react/CopyButton';
 import DataTable from '@odere-pro/ui-components-kit-react/DataTable';
 import Dialog from '@odere-pro/ui-components-kit-react/Dialog';
+import Disclosure from '@odere-pro/ui-components-kit-react/Disclosure';
 import Divider from '@odere-pro/ui-components-kit-react/Divider';
 import DocLayout from '@odere-pro/ui-components-kit-react/DocLayout';
 import EmptyState from '@odere-pro/ui-components-kit-react/EmptyState';
@@ -96,6 +97,7 @@ export const parts = {
   CopyButton,
   DataTable,
   Dialog,
+  Disclosure,
   Divider,
   DocLayout,
   EmptyState,

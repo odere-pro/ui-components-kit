@@ -1,6 +1,7 @@
 import { Activity } from 'react';
 import * as core from '@odere-pro/ui-components-kit-core';
 import CopyButton, { type CopyButtonProps } from '../components/CopyButton/CopyButton.tsx';
+import Disclosure from '../components/Disclosure/Disclosure.tsx';
 import EmptyState from '../components/EmptyState/EmptyState.tsx';
 import ErrorNote from '../components/ErrorNote/ErrorNote.tsx';
 import FilterBar, { type FilterBarProps } from '../components/FilterBar/FilterBar.tsx';
@@ -92,6 +93,7 @@ export const textParts = {
     CopyButtonWithCode,
     { ...core.copyButton.fixtures.default, code: { text: 'make check' } },
   ],
+  Disclosure: [Disclosure, core.disclosure.fixtures.default],
   EmptyState: [EmptyState, core.emptyState.fixtures.default],
   ErrorNote: [ErrorNote, core.errorNote.fixtures.default],
   FilterBar: [FilterBarWithRows, { ...core.filterBar.fixtures.default, rows: orders }],

@@ -22,6 +22,7 @@ import Composer from '@odere-pro/ui-components-kit-svelte/Composer.svelte';
 import CopyButton from '@odere-pro/ui-components-kit-svelte/CopyButton.svelte';
 import DataTable from '@odere-pro/ui-components-kit-svelte/DataTable.svelte';
 import Dialog from '@odere-pro/ui-components-kit-svelte/Dialog.svelte';
+import Disclosure from '@odere-pro/ui-components-kit-svelte/Disclosure.svelte';
 import Divider from '@odere-pro/ui-components-kit-svelte/Divider.svelte';
 import DocLayout from '@odere-pro/ui-components-kit-svelte/DocLayout.svelte';
 import EmptyState from '@odere-pro/ui-components-kit-svelte/EmptyState.svelte';
@@ -96,6 +97,7 @@ export const parts = {
   CopyButton,
   DataTable,
   Dialog,
+  Disclosure,
   Divider,
   DocLayout,
   EmptyState,
