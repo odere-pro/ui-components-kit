@@ -1,7 +1,7 @@
 ---
 description: 'The page that shows the same story of each library side by side, for a check by eye.'
 tags: [testing, storybook, parity]
-timestamp: 2026-12-26T01:20:00Z
+timestamp: 2026-12-28T02:56:00Z
 ---
 
 # @odere-pro/ui-components-kit-compare
@@ -35,6 +35,8 @@ The page does not follow an edit of a component. Stop it and run `make dev compa
 | Mode, Theme | The same for each side. The page itself takes the mode |
 | Width | The width of each story. A story that is wider than its side is drawn smaller |
 | Good, Wrong, and the note | A mark belongs to the story and to the libraries on the page, so a mark for Astro and Svelte says nothing about React |
+
+The page saves 1 mark at a time, so the last click wins. A click on Wrong after a new note sends 2 marks at the same moment. Without the queue, the server can get them in the other order.
 
 The browser keeps the choice, and the address keeps the story. The marks are in `tmp/compare/marks.json` of the main checkout, so they stay when a worktree goes away.
 
