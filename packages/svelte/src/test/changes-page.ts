@@ -18,6 +18,7 @@ import Tabs from '../components/Tabs/Tabs.svelte';
 import Toast from '../components/Toast/Toast.svelte';
 import WorkSummaryExample from '../components/WorkSummary/example/WorkSummary.svelte';
 import AuraProbe from './AuraProbe.svelte';
+import CardGridProbe from './CardGridProbe.svelte';
 import ChangesProbe from './ChangesProbe.svelte';
 import TaskListProbe from './TaskListProbe.svelte';
 import CopyProbe from './CopyProbe.svelte';
@@ -39,6 +40,7 @@ const parts = {
   AgentAura: [AuraProbe, { stateLabel: 'The agent writes' }],
   Autocomplete: [Autocomplete, core.autocomplete.fixtures.default],
   BarChart: [BarChart, core.barChart.fixtures.default],
+  CardGrid: [CardGridProbe, core.cardGrid.fixtures.arrange],
   ChangePreview: [ChangePreview, core.changePreview.fixtures.default],
   Checkbox: [Checkbox, core.checkbox.fixtures.default],
   CopyButton: [CopyProbe, {}],

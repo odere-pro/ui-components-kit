@@ -1,0 +1,41 @@
+---
+import '@odere-pro/ui-components-kit-css/components/breadcrumbs.css';
+import {
+  breadcrumbs,
+  breadcrumbsProblems,
+  givenProps,
+  rootAttributes,
+  type BreadcrumbsProps,
+} from '@odere-pro/ui-components-kit-core';
+import { chevronLeft16, chevronRight16 } from '@odere-pro/ui-components-kit-icons';
+import Link from '../Link/Link.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = BreadcrumbsProps & Omit<HTMLAttributes<'nav'>, keyof BreadcrumbsProps>;
+
+const problems = breadcrumbsProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Breadcrumbs: ${problems.join('; ')}`);
+
+const { label, items, ...attributes } = givenProps(breadcrumbs.props, Astro.props);
+const last = items.length - 1;
+const root = rootAttributes(
+  { class: 'ui-breadcrumbs', 'data-part': 'root', 'aria-label': label },
+  attributes,
+);
+---
+
+<nav {...root}>
+  <ol role="list" data-part="list">
+    {items.map((item, at) => <li data-part="level">
+      {at === last ? (
+        <span data-part="current" aria-current="page">{item.label}</span>
+      ) : (
+        <Fragment>
+          {at === last - 1 && <span data-part="back" aria-hidden="true" set:html={chevronLeft16} />}
+          <Link href={item.href ?? ''} label={item.label} />
+          <span data-part="divider" aria-hidden="true" set:html={chevronRight16} />
+        </Fragment>
+      )}
+    </li>)}
+  </ol>
+</nav>

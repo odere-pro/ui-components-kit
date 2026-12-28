@@ -7,7 +7,7 @@ export type SideEnv = { root: HTMLElement; storage: Store | undefined };
 
 export const sides = ['left', 'right'] as const satisfies readonly Side[];
 
-export const sideStart: Readonly<Record<Side, number>> = { left: 35, right: 10 };
+export const sideStart: Readonly<Record<Side, number>> = { left: 50, right: 65 };
 
 export const keyboard = [
   { key: 'Left arrow, Right arrow', does: 'Moves the edge of the focused column by 1 step' },

@@ -32,6 +32,7 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Field.max': 'the type "text" has no max',
   'Field.step': 'the type "text" has no step',
   'TaskCard.agent': 'the name of an agent needs its hidden word',
+  'Breadcrumbs.items.0.href': 'each item before the last one needs an address',
   'List.items.0.checked': 'a task needs a word for its state',
   'BarList.rows.0.tone': 'a tone needs a note',
   'Tabs.items.0.panel': NO_VIEW,
@@ -50,9 +51,17 @@ const SAMPLES: Props = {
 
 const NEEDED: Readonly<Record<string, Props>> = { FilterBar: { table: 'orders' } };
 const large = { caption: 'The steps', closeLabel: 'Close' };
+const CARD_TEXTS = {
+  earlierLabel: 'Move {card} earlier',
+  laterLabel: 'Move {card} later',
+  removeLabel: 'Remove {card}',
+  movedText: '{card}: {place} of {total}',
+  removedText: '{card} is removed',
+};
 const NEEDS: Needs = {
   'Figure.openLabel': { alone: large, bare: large },
   'Figure.wide': { alone: { caption: 'The steps' }, bare: { caption: 'The steps' } },
+  'CardGrid.arrange': { alone: CARD_TEXTS, bare: CARD_TEXTS },
   'Button.sending': {
     alone: { sendingLabel: 'Saving' },
     bare: { sendingLabel: 'Saving' },

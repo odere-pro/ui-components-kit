@@ -68,6 +68,14 @@ export const checks = {
     assert.equal(await root.locator('input').inputValue(), 'Malmö');
     assert.equal(await root.locator('[role="listbox"]').isVisible(), false);
   }),
+  async CardGrid(root, page) {
+    const later = root.locator('[data-value="sales"] [data-part="later"]');
+    await later.focus();
+    const detail = await heard(root, 'moveCard', () => page.keyboard.press('Enter'));
+    assert.deepEqual(detail, [{ value: 'sales', from: 0, to: 1 }]);
+    assert.equal(await root.locator('li').nth(1).getAttribute('data-value'), 'sales');
+    assert.equal(await later.evaluate((button) => button === document.activeElement), true);
+  },
   async ChangePreview(root) {
     await sendsOne('apply')(root);
     assert.equal(await root.locator('[data-ui-word]').innerText(), 'Applied');

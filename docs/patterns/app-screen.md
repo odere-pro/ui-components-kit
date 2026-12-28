@@ -20,9 +20,11 @@ Bottom line: build a screen of an app with a [Frame](../../specs/Frame.md). The 
 |---|---|
 | [Frame](../../specs/Frame.md) | The columns, the landmarks and the skip link. On a phone, the side column becomes a top bar |
 | [AppNav](../../specs/AppNav.md) | The links to the pages of the app, in the left slot. 1 item has `current`. An app with a few pages and no side column puts it in the slot `top` |
+| [Breadcrumbs](../../specs/Breadcrumbs.md) | The path to a page that is 2 levels or more under the AppNav |
 | [PageTitle](../../specs/PageTitle.md) | The `h1` and a short lead, in the slot `header` |
 | [StatTiles](../../specs/StatTiles.md) | 2 to 6 figures that the user reads first |
 | [DataTable](../../specs/DataTable.md) | The rows of the work. A [FilterBar](../../specs/FilterBar.md) above it filters them |
+| [CardGrid](../../specs/CardGrid.md) | The independent parts of an overview, in place of the rows |
 | [EmptyState](../../specs/EmptyState.md) | Takes the place of the table when there is no row yet |
 | [ErrorNote](../../specs/ErrorNote.md) | Takes the place of the table when the data did not load |
 

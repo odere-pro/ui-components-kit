@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react';
 import type {
+  cardGridEvents,
+  cardMoves,
   changePreviewEvents,
   composerEvents,
   dialogEvents,
@@ -23,6 +25,10 @@ type Part = { id: string };
 type Choice = { value: string };
 
 export type ComponentEvents = {
+  CardGrid: Events<
+    typeof cardGridEvents,
+    { moveCard: cardMoves.CardMove; removeCard: cardMoves.CardRemove }
+  >;
   ChangePreview: Events<typeof changePreviewEvents>;
   Composer: Events<typeof composerEvents, { send: { text: string } }>;
   Dialog: Events<typeof dialogEvents>;

@@ -34,6 +34,8 @@ Give the layer order, the theme and the component styles. Each style reads only 
 | `src/figure.test.ts` | Tests of the Figure: the size of its window (K-8), the least width of a wide drawing (Q-10), and print (C-8) |
 | `src/frame.test.ts` | Tests of the Frame: no gutter (L-2), the top bar (S-1), the side ground over the full height (S-1), the width and the controls of a side slot (S-6), the focus ring of an edge, the look and the layer of a toggle, and the reserved space of the scrollbar in the padding (M-4) |
 | `src/part-nav.test.ts` | Tests of K-11: the current link of a PartNav has no line, each other current Link has it, and forced colours add an underline |
+| `src/breadcrumbs.test.ts` | Tests of the Breadcrumbs: the links with no line (K-11), the target on a touch screen (L-3), the full path in print (C-8), the wrap between 2 levels and the variables of the spec (DS-3) |
+| `src/card-grid.test.ts` | Tests of the CardGrid: the even columns with no filled gap (S-3), the ring of a Button that cannot move (K-2), the line at the new place in forced colours (L-4), the target on a touch screen (L-3), print (C-8) and the variables of the spec (DS-3) |
 | `src/diff-lines.test.ts` | Tests of A-5: the washes, the box, the muted file name and count, that an empty line of an InlineDiff takes no space, and the swatch of A-6 |
 | `src/shared.test.ts` | Tests that each component file works alone with its imports, that the Checkbox and the Option share their row, and that the 2 copies of the working band are the same |
 | `src/kbd.test.ts` | Tests of the Kbd: the sign with a 1 px line (L-4), a set on 1 line (L-3), the edge in forced colours and in print, the variables of its spec (DS-3) and that a set with `hidden` does not show |

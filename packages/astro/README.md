@@ -6,7 +6,7 @@ The Astro components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 
 <!-- components:start -->
 
-The package has 69 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/astro/), with its variants and states. Select a name to open that component.
+The package has 72 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/astro/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -52,6 +52,7 @@ The package has 69 components. [See each one in the Storybook](https://odere-pro
 | Component | What it is for |
 |---|---|
 | [AppNav](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-appnav--default) | The links between the pages of an app: a list in the side column or 1 line in a top bar, and a menu button on a phone. |
+| [Breadcrumbs](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-breadcrumbs--default) | The path from the top of an app to the current page, where each level above the page is a link. |
 | [PartNav](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-partnav--default) | A numbered list of links to the parts of a long page, that marks the part in view. |
 | [Tabs](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-tabs--default) | A row of names that shows 1 of several views in the same place, or links to sister pages. |
 | [Toc](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-toc--default) | A list of links to the sections of 1 part of a document, that marks the section in view. |
@@ -71,6 +72,7 @@ The package has 69 components. [See each one in the Storybook](https://odere-pro
 |---|---|
 | [Callout](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-callout--default) | A note, a tip or a warning in a text that the reader must not miss. |
 | [Card](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-card--default) | A block that keeps the parts of one item together: a label, a title, a text, more content and its buttons. |
+| [CardGrid](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-card-grid--default) | An even grid that puts independent cards next to each other, and lets the user move and remove them. |
 | [Divider](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-divider--default) | A thin line between 2 topics of a text that have no heading between them. |
 | [Figure](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-figure--default) | A picture, a drawing or a chart in a page, with a caption under it. |
 | [Kbd](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-kbd--default) | The keys of a shortcut as small key signs, such as ⌘ K, next to the action that they start. |

@@ -71,8 +71,8 @@ const point = (handle: HTMLElement, type: string, clientX: number, button = 0) =
   );
 
 beforeEach(() => {
-  page.style.setProperty('--ui-side-now-left', '0.35');
-  page.style.setProperty('--ui-side-now-right', '0.1');
+  page.style.setProperty('--ui-side-now-left', '0.5');
+  page.style.setProperty('--ui-side-now-right', '0.65');
   HTMLElement.prototype.setPointerCapture = vi.fn();
 });
 
@@ -100,7 +100,7 @@ describe('S-1 side-columns: the controls of the side columns', () => {
     }
     press(frame.handle('left'), 'End');
     frame.toggle('left').click();
-    expect(share('left')).toBe('0.35');
+    expect(share('left')).toBe('0.5');
     expect(page.hasAttribute('data-left-collapsed')).toBe(false);
   });
 
@@ -121,17 +121,17 @@ describe('S-1 side-columns: the controls of the side columns', () => {
     };
     expect(sideStart).toEqual({ left: valueOf('left') * 100, right: valueOf('right') * 100 });
     const frame = bound();
-    expect(frame.now('left')).toBe('35');
-    expect(frame.now('right')).toBe('10');
+    expect(frame.now('left')).toBe('50');
+    expect(frame.now('right')).toBe('65');
   });
 });
 
 describe('WCAG 2.1.1 side-columns: the keyboard changes the width', () => {
   it.each([
-    ['left', 'ArrowRight', '40'],
-    ['left', 'ArrowLeft', '30'],
-    ['right', 'ArrowLeft', '15'],
-    ['right', 'ArrowRight', '5'],
+    ['left', 'ArrowRight', '55'],
+    ['left', 'ArrowLeft', '45'],
+    ['right', 'ArrowLeft', '70'],
+    ['right', 'ArrowRight', '60'],
     ['left', 'Home', '0'],
     ['left', 'End', '100'],
     ['right', 'End', '100'],
@@ -157,7 +157,7 @@ describe('WCAG 2.1.1 side-columns: the keyboard changes the width', () => {
     page.style.direction = 'rtl';
     const frame = bound();
     press(frame.handle('left'), 'ArrowLeft');
-    expect(frame.now('left')).toBe('40');
+    expect(frame.now('left')).toBe('55');
   });
 
   it('leaves other keys and the shortcuts of the browser alone', () => {
@@ -165,15 +165,15 @@ describe('WCAG 2.1.1 side-columns: the keyboard changes the width', () => {
     expect(press(frame.handle('left'), 'ArrowDown').defaultPrevented).toBe(false);
     for (const held of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }])
       expect(press(frame.handle('left'), 'ArrowLeft', held).defaultPrevented).toBe(false);
-    expect(frame.now('left')).toBe('35');
+    expect(frame.now('left')).toBe('50');
   });
 });
 
 describe('WCAG 2.5.7 side-columns: the pointer changes the width', () => {
   it.each([
-    ['left', 199 / 2, '85'],
+    ['left', 199 / 4, '75'],
     ['left', -1000, '0'],
-    ['right', -199 / 2, '60'],
+    ['right', -199 / 4, '90'],
     ['right', 1000, '0'],
   ] as const)('a drag of the %s edge by %d px gives %s', (side, moved, value) => {
     const env = fakeEnv();
@@ -196,7 +196,7 @@ describe('WCAG 2.5.7 side-columns: the pointer changes the width', () => {
       point(frame.handle('left'), 'pointerup', 502);
       return frame.now('left');
     });
-    expect(widths).toEqual(['50', '100', '0']);
+    expect(widths).toEqual(['100', '0', '50']);
   });
 
   it('a cancelled drag gives the first width back and saves nothing', () => {
@@ -205,7 +205,7 @@ describe('WCAG 2.5.7 side-columns: the pointer changes the width', () => {
     point(frame.handle('left'), 'pointerdown', 500);
     point(frame.handle('left'), 'pointermove', 600);
     point(frame.handle('left'), 'pointercancel', 600);
-    expect(frame.now('left')).toBe('35');
+    expect(frame.now('left')).toBe('50');
     expect(env.saved).toEqual({});
   });
 
@@ -214,12 +214,12 @@ describe('WCAG 2.5.7 side-columns: the pointer changes the width', () => {
     point(frame.handle('left'), 'pointerdown', 500, 2);
     point(frame.handle('left'), 'pointerup', 500, 2);
     expect(frame.handle('left').hasAttribute('data-pointer')).toBe(false);
-    expect(frame.now('left')).toBe('35');
+    expect(frame.now('left')).toBe('50');
     const column = frame.root.querySelector('aside') as HTMLElement;
     column.getBoundingClientRect = () => ({ width: 0 }) as DOMRect;
     point(frame.handle('left'), 'pointerdown', 500);
     point(frame.handle('left'), 'pointermove', 600);
-    expect(frame.now('left')).toBe('35');
+    expect(frame.now('left')).toBe('50');
   });
 
   it('stops a drag when it is no longer bound', () => {
@@ -228,7 +228,7 @@ describe('WCAG 2.5.7 side-columns: the pointer changes the width', () => {
     point(frame.handle('left'), 'pointerdown', 500);
     stop();
     point(frame.handle('left'), 'pointermove', 600);
-    expect(share('left')).toBe('0.35');
+    expect(share('left')).toBe('0.5');
   });
 });
 

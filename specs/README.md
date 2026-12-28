@@ -23,7 +23,7 @@ Bottom line: this folder holds one spec for each component, layout and agent par
 - One core behaviour owns the client state of a component, for example the label, the icon and the live text of a CopyButton. Each library renders only the first markup. For the mode, core gives one script that runs before the first paint.
 - A part that works only with a core behaviour has the `hidden` attribute. The behaviour removes it when it binds. So a page never shows a control that does nothing. Exception: the [WorkSummary](WorkSummary.md) is a control and shows with no script, because the page owns `open` and must handle its event.
 - A component holds no fixed text of its own. Each visible or spoken text comes from a prop or a slot.
-- The slot of a spec is the default slot in Astro, the `children` snippet in Svelte and the `children` prop in React. A spec uses no render prop. A spec that needs a named slot gives its form in each library, as the Button, the Frame, the DocLayout and the ReviewPanel do.
+- The slot of a spec is the default slot in Astro, the `children` snippet in Svelte and the `children` prop in React. A spec uses no render prop. A spec that needs a named slot gives its form in each library, as the Button, the Frame, the DocLayout and the ReviewPanel do. Exception: the content of a CardGrid is a snippet or a function that gets the item.
 
 ## When to use it
 
@@ -71,7 +71,7 @@ A required prop with no value or an empty value stops the build. A text with no 
 
 The DOM `CustomEvent` that a core behaviour sends is the one source of events. It bubbles, and the page listens to it in each library.
 
-- A component has no event props. Exception: the ChangePreview, the InlineDiff, the ReviewPanel, the TaskCard and the WorkSummary have callback props in Svelte and React.
+- A component has no event props. Exception: the CardGrid, the ChangePreview, the InlineDiff, the ReviewPanel, the TaskCard and the WorkSummary have callback props in Svelte and React.
 - Svelte: the callback prop is `on<event>`, for example `onshowFile`. React: it is `on<Event>`, for example `onShowFile`. Astro has no callback prop.
 - The library listens to the `CustomEvent` on the root and calls the callback prop with it. It sends no second event. So the page reads `detail`, and calls `preventDefault()` on an event that can be cancelled.
 - The name of an event is in camelCase, for example `acceptAll`.
@@ -135,12 +135,14 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [EmptyState](EmptyState.md)           | component | 4     |
 | [Menu](Menu.md)                       | component | 4     |
 | [AppNav](AppNav.md)                   | component | 4     |
+| [Breadcrumbs](Breadcrumbs.md)         | component | 5     |
 | [Composer](Composer.md)               | component | 4     |
 | [Toast](Toast.md)                     | component | 4     |
 | [Popover](Popover.md)                 | component | 4     |
 | [SearchDialog](SearchDialog.md)                 | component | 4     |
 | [Tooltip](Tooltip.md)                 | component | 4     |
 | [Card](Card.md)                       | component | 4     |
+| [CardGrid](CardGrid.md)               | component | 5     |
 | [ErrorNote](ErrorNote.md)             | component | 4     |
 | [ErrorSummary](ErrorSummary.md)       | component | 4     |
 | [AgentLine](AgentLine.md)             | component | 4     |

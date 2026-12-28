@@ -17,6 +17,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The item is a planned change that the user approves: use a ChangePreview.
 - Many items have the same fields: use a Table or a DataTable.
 - The item is one figure: use StatTiles.
+- Several Cards sit next to each other, or the user moves them: put them in a CardGrid.
 
 ## Slots
 

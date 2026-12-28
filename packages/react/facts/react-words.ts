@@ -8,6 +8,10 @@ type Rule = readonly [RegExp, string];
 const SLOT_WORDS: readonly Rule[] = [
   [/^- `default`:/gm, '- `children`:'],
   [
+    /^- `\{value\}`: the content of 1 card\. The name of the slot is the `value` of the item\./gm,
+    '- `card`: the content of 1 card. It is a function that gets the item.',
+  ],
+  [
     /Use a string of `@odere-pro\/ui-components-kit-icons` with `set:html`\./g,
     `Write \`<Icon svg={add16} />\`: \`Icon\` comes from ${ICON}, and \`add16\` comes from ${ICONS}.`,
   ],

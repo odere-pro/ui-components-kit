@@ -114,8 +114,8 @@ describe('W23-2 Frame renders the 3 slots in native landmarks', () => {
   it('S-6 writes a hidden button and a hidden separator for each side column', async () => {
     const { html } = await render(frame.fixtures.sideControls);
     for (const [side, label, now] of [
-      ['left', 'Site', '35'],
-      ['right', 'On this page', '10'],
+      ['left', 'Site', '50'],
+      ['right', 'On this page', '65'],
     ]) {
       const aside = html.match(new RegExp(`<aside[^>]*data-slot="${side}"[^>]*>`))?.[0] ?? '';
       const id = /\sid="([^"]+)"/.exec(aside)?.[1] ?? 'none';

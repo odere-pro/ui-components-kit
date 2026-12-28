@@ -16,6 +16,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The user starts an action, such as save or delete: use a Button.
 - The links are the pages of an app: use an AppNav.
 - The links are the parts or the sections of a document: use a PartNav or a Toc.
+- The links are the path to the current page: use Breadcrumbs.
 
 ## Slots
 

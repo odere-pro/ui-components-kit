@@ -21,6 +21,13 @@ const button = (value: string): string => `button[data-value="${value}"]`;
 const press = (value: string): Case<null> => ({ steps: [button(value)], detail: null });
 
 const cases: Partial<Cases> = {
+  CardGrid: {
+    moveCard: {
+      steps: ['[data-part="later"]:not([aria-disabled])'],
+      detail: { value: 'sales', from: 0, to: 1 },
+    },
+    removeCard: { steps: ['[data-part="remove"]'], detail: { value: 'sales' } },
+  },
   ChangePreview: { apply: press('apply'), discard: press('discard') },
   Composer: {
     send: {

@@ -7,11 +7,13 @@ import Autocomplete from '@odere-pro/ui-components-kit-react/Autocomplete';
 import Badge from '@odere-pro/ui-components-kit-react/Badge';
 import BarChart from '@odere-pro/ui-components-kit-react/BarChart';
 import BarList from '@odere-pro/ui-components-kit-react/BarList';
+import Breadcrumbs from '@odere-pro/ui-components-kit-react/Breadcrumbs';
 import BulletChart from '@odere-pro/ui-components-kit-react/BulletChart';
 import Button from '@odere-pro/ui-components-kit-react/Button';
 import ButtonGroup from '@odere-pro/ui-components-kit-react/ButtonGroup';
 import Callout from '@odere-pro/ui-components-kit-react/Callout';
 import Card from '@odere-pro/ui-components-kit-react/Card';
+import CardGrid from '@odere-pro/ui-components-kit-react/CardGrid';
 import ChangePreview from '@odere-pro/ui-components-kit-react/ChangePreview';
 import ChatBubble from '@odere-pro/ui-components-kit-react/ChatBubble';
 import Checkbox from '@odere-pro/ui-components-kit-react/Checkbox';
@@ -79,11 +81,13 @@ export const parts = {
   Badge,
   BarChart,
   BarList,
+  Breadcrumbs,
   BulletChart,
   Button,
   ButtonGroup,
   Callout,
   Card,
+  CardGrid,
   ChangePreview,
   ChatBubble,
   Checkbox,
