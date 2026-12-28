@@ -120,6 +120,20 @@ test('C-8 the ReviewPanel prints its file buttons, because they hold the names a
     for (const selector of rule.selectors) assert.doesNotMatch(selector, /> ul|\.ui-button/);
 });
 
+test('L-2 body text reads the text width, so a page can limit each line', () => {
+  const blocks = 'p, ul, ol, blockquote';
+  const texts = {
+    part: `.ui-part > :is(${blocks}, dl)`,
+    section: `.ui-section > :is(${blocks}, dl)`,
+    'doc-layout': `.ui-doc-layout > :is(${blocks}, dl)`,
+    markdown: `.ui-markdown > :is(${blocks}, [role='group'], .ui-callout), .ui-markdown > .ui-section > .ui-callout`,
+  };
+  for (const [name, selectors] of Object.entries(texts)) {
+    const css = componentText(name).replace(/\s+/g, ' ');
+    assert.ok(css.includes(`${selectors} { max-inline-size: var(--ui-width-text); }`), name);
+  }
+});
+
 test('L-2 the Lead is as wide as the measure at most', () => {
   assert.ok(
     declared(componentText('lead'), '.ui-lead', 'max-inline-size: var(--ui-width-measure)'),

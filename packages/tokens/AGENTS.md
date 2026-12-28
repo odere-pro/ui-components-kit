@@ -14,8 +14,8 @@ Give each design token its name and its value. The token source is `packages/tok
 |---|---|---|
 | `primitive` | primitive | The raw values: the palette of C-1, C-2 and C-4, the dimensions of L-1, L-4 and T-2, the times (`time.*`) and the curves (`curve.*`) of M-3, the weights (`weight.*`), the letter spacings (`tracking.*`) and the fonts (`typeface.*`) of T-1 and T-2, and the shadows (`drop.*`) of L-4. A style never reads a primitive |
 | `semantic` | semantic | The tokens that no mode changes: the spacing steps, radius, height, border, focus, duration, easing, the shadows (`shadow.*`), the fonts (`font.*`) and the type roles (`type.*`). Both themes use it, so classic has the same fonts (T-1) |
-| `light` | semantic | The colour roles in light mode (C-1, C-4, C-7) |
-| `dark` | semantic | The colour roles in dark mode (C-2, C-4, C-7) |
+| `light` | semantic | The colour roles in light mode (C-1, C-4, C-7, C-11) |
+| `dark` | semantic | The colour roles in dark mode (C-2, C-4, C-7, C-11) |
 | `component` | component | The tokens of K-1, K-2, K-7 and L-4: the quiet fills, the focus and strong colours, the row heights. Each points to a semantic token |
 | `print` | semantic | The colour roles in print mode (C-8): ink on white paper. The classic theme uses it too |
 | `classic-light` | semantic | The colour roles of the classic theme in light mode (C-9) |
@@ -44,8 +44,8 @@ Run `pnpm --filter @odere-pro/ui-components-kit-tokens run <script>`: `build` ru
 | `src/index.test.ts` | Test of the public API |
 | `src/tokens.test.ts` | Test of `tokens.json` against the rules and the vocabulary, in each mode |
 | `src/contrast.ts` | The contrast ratio of WCAG 2.2, the token pairs of each mode and their targets of DS-2 |
-| `src/contrast.test.ts` | The contrast test: each pair of each mode meets DS-2, and the light and dark pairs match C-5. It fails if `tokens.json` is missing |
-| `src/testing/contrast-rows.ts` | The rows of C-5 for the contrast test |
+| `src/contrast.test.ts` | The contrast test: each pair of each mode meets DS-2, and the light and dark pairs match C-5 and C-11. It fails if `tokens.json` is missing |
+| `src/testing/contrast-rows.ts` | The rows of C-5 and C-11 for the contrast test |
 | `src/build.test.ts` | Test of the CSS: one variable for each semantic token, the prefix, the mode blocks, the `:root` block, the resolved values and the written file |
 | `names.md` | The names table: each semantic path and its role |
 | `src/names.test.ts` | Test that the table of `names.md` equals the semantic paths of `tokens.json` |
@@ -55,6 +55,7 @@ Run `pnpm --filter @odere-pro/ui-components-kit-tokens run <script>`: `build` ru
 | `src/themes.test.ts` | Test of the classic theme against C-9 and T-1, its contrast in each mode, and the CSS file of each theme |
 | `src/mesh.test.ts` | Test of the mesh fields against S-2 and C-9, and of C-5 on the 2 strongest fields in the order that the browser draws them |
 | `src/series.test.ts` | Test of the chart series tokens against C-7 in each mode, and of their ratios against C-5 |
+| `src/code.test.ts` | Test of the code colour tokens against C-11 in each mode and theme: the values, the ratios and the pairs |
 | `src/overlay.test.ts` | Test of the shadow tokens against L-4 and of the scrim against C-10 in each mode, and of their CSS |
 | `src/print.test.ts` | Test of the print tokens against C-8, of the print pairs against C-5, and of the print block of the CSS |
 | `src/type.test.ts` | Test of the font and type tokens against T-1 and T-2, and of their CSS |

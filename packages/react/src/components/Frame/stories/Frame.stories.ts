@@ -30,8 +30,8 @@ const main = {
   },
 };
 const slots = { left, default: main, right };
-const LEFT = sideWidth(0.35);
-const RIGHT = sideWidth(0.1);
+const LEFT = sideWidth(0.5);
+const RIGHT = sideWidth(0.65);
 
 const parts = (root: HTMLElement) => ({
   frame: firstOf<HTMLElement>(root, '.ui-frame'),

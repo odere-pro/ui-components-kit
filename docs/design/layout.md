@@ -35,7 +35,8 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 - A side column of a screen does not use the 13 columns. S-6 gives its width, and the content takes the rest. No gutter is between them, because the side colour divides them.
 - The chat and the change use 2 equal columns.
 - A side text and its content can use 5 and 8 columns, because 8 ÷ 5 = 1.6. The chat does not use this split.
-- A line of body text has 672 px or less, about 65 characters.
+- A line of body text takes the full width of its content, as a table does. A page can limit it to 672 px, about 65 characters: it sets `--ui-width-text` to `var(--ui-width-measure)` on that content. A line over 80 characters is harder to read, so the limit is the better choice for a page that is only long text.
+- A lead, the text of a dialog and a toast keep the limit of 672 px (`width.measure`). An empty state has 5 of 8 parts of it.
 - A chart has a width to height ratio of 1.618 to 1.
 
 ## The app screen (S-1)
@@ -83,7 +84,7 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 A side column has a width that does not grow with the screen, so a larger screen gives more space to the content. A `Frame` and a `DocLayout` use this rule.
 
 - A side column is from 178 px to 377 px wide. The least width is `space.9` and `space.6`, 144 + 34. The largest width adds `space.9` and `space.7`, 144 + 55.
-- The left column starts at 35% of that range, and the right column at 10%. The tokens `side.left` and `side.right` hold these numbers. A column that the user can change reads `side.now.left` or `side.now.right`, which start at the same numbers. So the left column starts at 248 px and the right column at 198 px.
+- The left column starts at 50% of that range, and the right column at 65%. The tokens `side.left` and `side.right` hold these numbers. A column that the user can change reads `side.now.left` or `side.now.right`, which start at the same numbers. So the left column starts at 277 px and the right column at 307 px. Then most items of a list fit on 1 line (K-11 of [components.md](components.md)).
 - A screen can let the user change these widths and collapse a column. This is an option of the app, `sideControls`, because it saves the choice in the browser of the user.
 
 | Part of the option | Rule |

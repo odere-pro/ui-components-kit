@@ -255,6 +255,7 @@ ste_keep = [
   "task-review",
   "taskcard",
   "text",
+  "text width",
   "textarea",
   "theme",
   "thumb",

@@ -18,7 +18,7 @@ import {
   type Pair,
   type Resolve,
 } from './contrast.ts';
-import { c5, type Row } from './testing/contrast-rows.ts';
+import { c11, c5, type Row } from './testing/contrast-rows.ts';
 
 const c4States = [
   ['working', '#5A82B3', '#D6DDE4', 14.18, '#27313C', 12.11],
@@ -58,13 +58,14 @@ const isDiffWash = (state: string): boolean => state === 'error' || state === 'd
 
 const rows: readonly (readonly [string, readonly Row[]])[] = [
   ['C-5', c5],
+  ['C-11', c11],
   ['A-6', swatchEdges],
   ['C-4', c4],
   ['L-4', l4],
   ['K-9 owner answer 2026-12-22', k9OwnerAnswer],
 ];
 
-const c1c2: readonly (readonly [path: string, light: string, dark: string])[] = [
+const colours: readonly (readonly [path: string, light: string, dark: string])[] = [
   ['color.text', '#0D0D0D', '#F5F5F5'],
   ['color.muted', '#5C5C5A', '#8F8F8F'],
   ['color.subtle', '#868583', '#6D6D6D'],
@@ -76,11 +77,15 @@ const c1c2: readonly (readonly [path: string, light: string, dark: string])[] = 
   ['color.seal', '#BD4D00', '#D96629'],
   ['color.on-seal', '#FFFFFF', '#0D0D0D'],
   ['color.mesh-spot', '#D3C5B8', '#443228'],
+  ['color.code.option', '#332288', '#88CCEE'],
+  ['color.code.name', '#332288', '#DDCC77'],
+  ['color.code.string', '#117733', '#44AA99'],
+  ['color.code.comment', '#5C5C5A', '#8F8F8F'],
 ];
 
 const fixture = (mode: Mode, change: Readonly<Record<string, string>> = {}): Resolve => {
   const values: Record<string, string> = Object.fromEntries(
-    c1c2.map(([path, light, dark]) => [path, mode === 'light' ? light : dark]),
+    colours.map(([path, light, dark]) => [path, mode === 'light' ? light : dark]),
   );
   values['color.chart-context'] = withAlpha(values['color.text'] ?? '', 0.45);
   for (const [state, colour, lightWash, , darkWash] of c4States) {

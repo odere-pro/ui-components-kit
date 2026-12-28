@@ -12,7 +12,7 @@ before(async () => {
 after(() => browser.close());
 
 const part = (page, selector) => page.locator(`.ui-frame > ${selector}`).first();
-const widthOf = async (page) => Math.round((await part(page, 'aside').boundingBox()).width);
+const widthOf = async (page) => Math.floor((await part(page, 'aside').boundingBox()).width);
 
 test('S-6 a new load gives the saved columns of the Frame back', () =>
   visit(
@@ -20,7 +20,7 @@ test('S-6 a new load gives the saved columns of the Frame back', () =>
     '/first/Frame/',
     async (page) => {
       const button = part(page, '[data-part="right-toggle"]').locator('button');
-      assert.equal(await widthOf(page), 248);
+      assert.equal(await widthOf(page), 277);
       await part(page, '[data-part="left-handle"]').press('End');
       await button.click();
       await page.reload();
@@ -37,7 +37,7 @@ test('S-6 a page with no script has the first widths and no control', () =>
     browser,
     '/first/Frame/',
     async (page) => {
-      assert.equal(await widthOf(page), 248);
+      assert.equal(await widthOf(page), 277);
       assert.equal(await page.locator(CONTROLS).filter({ visible: true }).count(), 0);
     },
     { ...WIDE, javaScriptEnabled: false },

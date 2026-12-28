@@ -188,7 +188,8 @@ radius,size,"The corner radius of L-5: `radius.small`, `radius.control`, `radius
 height,size,"The height of a control of L-3: `height.small`, `height.control` or `height.large`. `height.small` is for display only",control size
 border,size,The width of each border of L-4: `border.width`,stroke width
 row,size,"One line of a table or of a BulletChart. `size.row.comfortable` and `size.row.compact` of K-7 give its height",row height scale
-measure,size,The width of a line of text: `width.measure`,line length
+text width,size,"The largest width of a line of body text: `width.text`. It is the full width of its content, unless a page sets a limit",
+measure,size,"The limit of a lead, the text of a dialog and a toast: `width.measure`. A page can also set it for body text",line length
 least width,size,The smallest width of a dialog on a wide page: `width.dialog`,min width
 ground,token-role,"The colour behind text: `color.page`, `color.surface`, `color.side` or `color.mesh-spot`",backdrop; background layer
 text,token-role,The colour of text: `color.text` or `color.muted`,foreground

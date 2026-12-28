@@ -49,6 +49,6 @@
   }
 
   .ui-section > :is(p, ul, ol, blockquote, dl) {
-    max-inline-size: var(--ui-width-measure);
+    max-inline-size: var(--ui-width-text);
   }
 }

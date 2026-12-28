@@ -31,7 +31,7 @@ const visit = async (run, options = {}) => {
 const column = (page, side) => page.locator(`.ui-frame > aside[data-slot="${side}"]`);
 const handle = (page, side) => page.locator(`.ui-frame > [data-part="${side}-handle"]`);
 const button = (page, side) => page.locator(`.ui-frame > [data-part="${side}-toggle"] > button`);
-const widthOf = async (page, side) => Math.round((await column(page, side).boundingBox()).width);
+const widthOf = async (page, side) => Math.floor((await column(page, side).boundingBox()).width);
 const shown = (page) => page.locator(CONTROLS).filter({ visible: true }).count();
 
 const choose = async (page) => {
@@ -91,14 +91,14 @@ test('S-6 a page change keeps the columns at the swap', () =>
     assert.deepEqual(await page.evaluate(() => window.atSwap), ['1', true]);
     assert.equal(await widthOf(page, 'left'), 377);
     await button(page, 'right').click();
-    assert.equal(await widthOf(page, 'right'), 198);
+    assert.equal(await widthOf(page, 'right'), 307);
   }));
 
 test('S-6 a page with no script has the first widths and no control', () =>
   visit(
     async (page) => {
       assert.equal(await shown(page), 0);
-      assert.deepEqual([await widthOf(page, 'left'), await widthOf(page, 'right')], [248, 198]);
+      assert.deepEqual([await widthOf(page, 'left'), await widthOf(page, 'right')], [277, 307]);
     },
     { javaScriptEnabled: false },
   ));

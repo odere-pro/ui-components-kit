@@ -73,9 +73,10 @@ const cards = [
   </p>
 </div>
 <p>
-  A line of text is never wider than <KitValue size="width.measure" named />, about 90 characters.
-  In a longer line the eye loses the start of the next line. The layouts and the Section do this for
-  you.
+  A line of text takes the full width of its content, as a table does. In a long line the eye loses
+  the start of the next line. So for a page that is only long text, set <code>--ui-width-text</code>
+  to <code>var(--ui-width-measure)</code> on the content. A line is then never wider than
+  <KitValue size="width.measure" named />, about 90 characters.
 </p>
 <KitRule
   title="Cards in 1 row have the same width"
