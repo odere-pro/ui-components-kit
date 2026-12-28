@@ -1,5 +1,5 @@
 ---
-description: "A button above a code block that copies its text and tells the user the result."
+description: "A button in the corner of a code block that copies its text and tells the user the result."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -19,15 +19,19 @@ timestamp: 2026-12-23T12:30:00Z
 
 - A `pre` element in the slot. The button copies the text of the first one.
 - A page on HTTPS or on localhost. On another page the browser gives no copy function, and the button shows `error`.
+- `language`, when a page shows code in more than 1 language. The button does not copy it.
+- `labelHidden`, in a cell of a Table. The button then shows only its icon, and a screen reader reads the label.
+- No place of its own: the button is in the top right corner of the block, and it covers no code. When the copy fails, it moves under the block.
 
 ## Slots
 
-- `default`: the code block, as a `pre` element with a `code` element in it.
+- `default`: the code block, as a `pre` element with a `code` element in it. For a colour, put a word in a `span` with `data-code` and the value `option`, `name`, `string` or `comment`. The page finds these words. The component does not.
 
 ## Accessibility
 
 - A screen reader reads the result after each copy.
 - With 2 or more CopyButtons on a page, give each one a `description`, such as "the install command".
+- The colours of the code are a help. The code must have the same meaning in 1 colour.
 - Write in `error` what the user can do: "Select the text".
 
 ## Mistakes

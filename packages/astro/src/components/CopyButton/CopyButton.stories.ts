@@ -1,47 +1,28 @@
 import { copy, copyButton } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
-import CopyButton from './CopyButton.astro';
-import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { stopComponentScripts } from '../../test/component-scripts.ts';
+import CopyButton from './CopyButton.astro';
+import { contrastOn } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import ColouredCode from './stories/ColouredCode.astro';
+import {
+  accepting,
+  block,
+  bound,
+  button,
+  codeBox,
+  inTheBlock,
+  live,
+  refusing,
+  shown,
+  underTheBlock,
+  written,
+} from './stories/copy-checks.ts';
 
 type Play = { canvasElement: HTMLElement };
 
 const fixtures = copyButton.fixtures;
 const code = '<pre><code>make check</code></pre>';
-const button = (root: HTMLElement) => firstOf<HTMLButtonElement>(root, '.ui-copy-button > button');
-const live = (root: HTMLElement) => firstOf<HTMLElement>(root, '[data-ui-copy-live] > span');
-const shown = (root: HTMLElement) =>
-  [...button(root).querySelectorAll('svg')].map((icon) => getComputedStyle(icon).display);
-
-type TextWriter = copy.TextWriter;
-
-const written: string[] = [];
-const accepting: TextWriter = { writeText: async (text) => void written.push(text) };
-const refusing: TextWriter = { writeText: () => Promise.reject(new Error('denied')) };
-
-const bound = async (root: HTMLElement, writer: TextWriter) => {
-  stopComponentScripts();
-  await expect(button(root).hidden).toBe(true);
-  copy.bindCopyButtons(root, writer, { resetMs: 60000, frame: (run) => run() });
-  await expect(button(root).hidden).toBe(false);
-  const style = getComputedStyle(button(root));
-  await expect(style.minHeight).toBe('34px');
-  await expect(style.color).toBe(tokenRgb('--ui-color-text'));
-  await expect(shown(root)).toEqual(['block', 'none', 'none']);
-  const pre = firstOf<HTMLPreElement>(root, '.ui-copy-button > pre');
-  const box = getComputedStyle(pre);
-  await expect(Number.parseFloat(box.paddingLeft) + Number.parseFloat(box.borderLeftWidth)).toBe(
-    13,
-  );
-  await expect(getComputedStyle(pre).whiteSpace).toBe('pre-wrap');
-  await expect(getComputedStyle(pre).borderTopColor).toBe(tokenRgb('--ui-color-line'));
-  await expect(getComputedStyle(pre).borderTopWidth).toBe('1px');
-  await expect(getComputedStyle(pre).borderTopLeftRadius).toBe('8px');
-  await expect(button(root).getBoundingClientRect().bottom).toBeLessThanOrEqual(
-    pre.getBoundingClientRect().top,
-  );
-};
-
 export default {
   title: 'Components/Actions/CopyButton',
   id: 'components-copybutton',
@@ -53,9 +34,9 @@ export const Default = {
   play: async ({ canvasElement }: Play) => {
     await bound(canvasElement, accepting);
     await expect(button(canvasElement).textContent).toBe('Copy');
-    const bottom = (selector: string) =>
-      firstOf(canvasElement, selector).getBoundingClientRect().bottom;
-    await expect(bottom('.ui-copy-button')).toBe(bottom('.ui-copy-button > pre'));
+    const box = block(canvasElement).getBoundingClientRect();
+    await expect(box.height).toBe(52);
+    await expect(box.bottom - button(canvasElement).getBoundingClientRect().bottom).toBe(10);
   },
 };
 
@@ -63,7 +44,9 @@ export const Copied = {
   args: Default.args,
   play: async ({ canvasElement }: Play) => {
     await bound(canvasElement, accepting);
+    const { left } = button(canvasElement).getBoundingClientRect();
     await userEvent.click(button(canvasElement));
+    await expect(button(canvasElement).getBoundingClientRect().left).toBe(left);
     await expect(live(canvasElement).textContent).toBe('Copied');
     await expect(written.at(-1)).toBe('make check');
     await expect(button(canvasElement).textContent).toBe('Copied');
@@ -96,6 +79,7 @@ export const LongCopied = {
     canvasElement.style.inlineSize = '320px';
     await userEvent.click(button(canvasElement));
     await expect(live(canvasElement).textContent).toBe(fixtures.long?.done);
+    await inTheBlock(canvasElement);
     await expect(button(canvasElement).getBoundingClientRect().width).toBeLessThanOrEqual(320);
   },
 };
@@ -114,6 +98,10 @@ export const WideCode = {
     const pre = firstOf<HTMLPreElement>(canvasElement, '.ui-copy-button > pre');
     await expect(pre.scrollWidth).toBeLessThanOrEqual(pre.clientWidth);
     await expect(pre.getBoundingClientRect().height).toBeGreaterThan(60);
+    await inTheBlock(canvasElement);
+    button(canvasElement).dataset.state = 'error';
+    await underTheBlock(canvasElement);
+    delete button(canvasElement).dataset.state;
   },
 };
 
@@ -127,6 +115,7 @@ export const WriteRefused = {
     await expect(button(canvasElement).dataset.state).toBe('error');
     await expect(shown(canvasElement)).toEqual(['none', 'none', 'block']);
     await expect(button(canvasElement)).toHaveFocus();
+    await underTheBlock(canvasElement);
   },
 };
 
@@ -140,5 +129,44 @@ export const NoCode = {
     const start = (selector: string) =>
       firstOf(canvasElement, selector).getBoundingClientRect().left;
     await expect(start('.ui-copy-button > p')).toBe(start('.ui-copy-button'));
+  },
+};
+
+export const CodeColours = {
+  args: {
+    ...fixtures.default,
+    slots: { default: { component: ColouredCode } },
+  },
+  play: async ({ canvasElement }: Play) => {
+    await bound(canvasElement, accepting);
+    const ground = tokenRgb('--ui-color-page');
+    for (const part of ['comment', 'name', 'string', 'option']) {
+      const { color } = getComputedStyle(firstOf(canvasElement, `[data-code="${part}"]`));
+      await expect(color).toBe(tokenRgb(`--ui-color-code-${part}`));
+      await expect(contrastOn(color, ground)).toBeGreaterThanOrEqual(4.5);
+    }
+    await expect(getComputedStyle(firstOf(canvasElement, 'code')).color).toBe(
+      tokenRgb('--ui-color-text'),
+    );
+    await userEvent.click(button(canvasElement));
+    await expect(written.at(-1)).toBe('# Check one spec\nmake spec one NAME="Badge" --quiet');
+  },
+};
+
+export const Language = {
+  args: { ...fixtures.default, language: 'bash', slots: { default: code } },
+  play: async ({ canvasElement }: Play) => {
+    await bound(canvasElement, accepting);
+    const language = firstOf<HTMLElement>(canvasElement, '[data-part="language"]');
+    const at = language.getBoundingClientRect();
+    const box = block(canvasElement).getBoundingClientRect();
+    await expect(language).toHaveTextContent('bash');
+    await expect(Math.round(at.left - box.left)).toBe(8);
+    await expect(at.top).toBeLessThan(box.top);
+    await expect(at.bottom).toBeGreaterThan(box.top);
+    await expect(at.bottom).toBeLessThanOrEqual(codeBox(canvasElement).top);
+    await expect(getComputedStyle(language).color).toBe(tokenRgb('--ui-color-muted'));
+    await userEvent.click(button(canvasElement));
+    await expect(written.at(-1)).toBe('make check');
   },
 };

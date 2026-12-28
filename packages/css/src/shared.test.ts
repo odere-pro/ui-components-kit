@@ -32,6 +32,8 @@ const users = {
   'clip-path: inset(50%)': {
     'visually-hidden': '.ui-visually-hidden',
     kbd: '.ui-visually-hidden',
+    'copy-button':
+      ".ui-copy-button[data-label-hidden] > button:not([data-state='error']) > [data-ui-copy-label]",
     'bar-list': '.ui-visually-hidden',
     'bar-chart': ".ui-bar-chart > [data-part='data']",
     'bullet-chart': ".ui-bullet-chart > [data-part='data']",
@@ -43,6 +45,7 @@ const copies: Record<string, string[]> = {
   'background: var(--ui-color-surface)': [
     'app-nav',
     'chat-bubble',
+    'copy-button',
     'dialog',
     'table',
     'toast',
@@ -68,7 +71,7 @@ test('L-2 a component file alone gives the card, the diff lines and the hidden t
       );
 });
 
-test('L-2 only the message of the user, a row of a Table and a part on top of the page have their own ground next to the card', () => {
+test('L-2 only the message of the user, a row of a Table, the language of a code block and a part on top of the page have their own ground next to the card', () => {
   for (const declaration of Object.keys(users)) {
     const own = names.filter((name) => componentText(name).includes(declaration));
     assert.deepEqual(own, copies[declaration] ?? []);
