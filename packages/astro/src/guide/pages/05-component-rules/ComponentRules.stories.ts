@@ -57,6 +57,16 @@ const showsStates = async ({ canvasElement }: Play) => {
   await expect(fillOf(quiet('Default, try it'))).toBe(asFill('--ui-color-fill-quiet'));
 };
 
+const showsOpenToggle = async ({ canvasElement }: Play) => {
+  const open = firstOf<HTMLElement>(canvasElement, '#parts button[aria-expanded="true"]');
+  const pressed = open.nextElementSibling;
+  if (pressed === null) throw new Error('no toggle next to the open one');
+  await expect(pressed).toHaveAttribute('aria-pressed', 'true');
+  await expect(open).not.toHaveAttribute('aria-pressed');
+  await expect(fillOf(open)).toBe(fillOf(pressed));
+  await expect(fillOf(open)).toBe(asFill('--ui-color-text'));
+};
+
 const namesCorners = async ({ canvasElement }: Play) => {
   const corners = [...canvasElement.querySelectorAll('[data-corners] > div')].map((each) => {
     const shown = firstOf(each, 'input, .ui-badge, .ui-button, .ui-card, .rules-window');
@@ -121,6 +131,7 @@ export const Page = {
   play: async (play: Play) => {
     await isReady(play);
     await showsStates(play);
+    await showsOpenToggle(play);
     await namesCorners(play);
     await keepsDialog(play);
     await centresDialog(play);

@@ -67,6 +67,17 @@ describe('S-1 AppNav renders the links to the pages of an app', () => {
     expect(await render(fixtures.default)).not.toMatch(/data-part="more/);
   });
 
+  it('Q-16 writes no button with both aria-pressed and aria-expanded', async () => {
+    for (const [name, fixture] of Object.entries(fixtures)) {
+      const buttons = (await render(fixture)).match(/<button[^>]*>/g) ?? [];
+      expect(
+        buttons.filter((tag) => tag.includes('aria-expanded=')),
+        name,
+      ).not.toEqual([]);
+      for (const tag of buttons) expect(tag, name).not.toContain('aria-pressed');
+    }
+  });
+
   it('refuses a wrong item and an icon that the library does not have', async () => {
     await expect(render({ ...fixtures.default, items: [] })).rejects.toThrow(/items: the list/);
     const items = [{ label: 'Home', href: '#home', icon: 'castle' }];

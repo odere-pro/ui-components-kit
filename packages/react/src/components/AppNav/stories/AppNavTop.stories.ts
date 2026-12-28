@@ -4,6 +4,7 @@ import AppNavTop from './AppNavTop.tsx';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import { focusRing } from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
+import { fillsQuiet, fillsWithInk } from '@odere-pro/ui-components-kit-test-kit/toggle.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -119,6 +120,7 @@ export const TopMoreOpen = {
     await userEvent.keyboard('{Enter}');
     await expect(more).toHaveAttribute('aria-expanded', 'true');
     await expect(rest).toBeVisible();
+    await fillsWithInk(more);
     const all = fixtures.moreLabel?.items.map(({ label }) => label) ?? [];
     const inBar = textsOf(list);
     await expect(textsOf(rest)).toEqual(all.filter((label) => !inBar.includes(label)));
@@ -139,8 +141,16 @@ export const TopMoreOpen = {
     await userEvent.keyboard('{Escape}');
     await focusRing(more);
     await expect(rest).not.toBeVisible();
+    await fillsQuiet(more);
+    await userEvent.keyboard('{Enter}');
+    await fillsWithInk(more);
+    await userEvent.click(firstOf(canvasElement, 'main'));
+    await expect(rest).not.toBeVisible();
+    await fillsQuiet(more);
+    more.focus();
     await userEvent.keyboard('{Enter}');
     await expect(rest).toBeVisible();
+    await fillsWithInk(more);
     await expect(boxOf(bar).height).toBe(55);
   },
 };
@@ -182,6 +192,15 @@ export const TopNarrow = {
       'Orders of all stores',
     );
     await userEvent.click(button);
+    await fillsWithInk(button);
+    await userEvent.keyboard('{Escape}');
+    await fillsQuiet(button);
+    await userEvent.click(button);
+    await fillsWithInk(button);
+    await userEvent.click(firstOf(canvasElement, 'main'));
+    await fillsQuiet(button);
+    await userEvent.click(button);
+    await fillsWithInk(button);
     await expect(textsOf(list)).toHaveLength(fixtures.moreLabel?.items.length ?? 0);
     await expect(boxOf(list).top).toBeCloseTo(boxOf(bar).bottom, 0);
     await expect(boxOf(list).width).toBeCloseTo(boxOf(bar).width, 0);
