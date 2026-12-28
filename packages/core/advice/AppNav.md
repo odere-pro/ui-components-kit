@@ -19,6 +19,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The links are the levels above the current page: use Breadcrumbs.
 - The page has one link in a text: use a Link.
 - The links go to sister pages under 1 page of the app: use Tabs with `href`.
+- The app has more places than the list can show: add a SearchDialog.
 
 ## Needs
 

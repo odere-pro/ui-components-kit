@@ -3,7 +3,9 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { searchDialog } from '@odere-pro/ui-components-kit-core';
 import { document16 } from '@odere-pro/ui-components-kit-icons';
 import SearchDialog from './SearchDialog.astro';
-import * as stories from './SearchDialog.stories.ts';
+import * as keys from './stories/SearchDialogKeys.stories.ts';
+import * as places from './stories/SearchDialogPlaces.stories.ts';
+import * as stories from './stories/SearchDialog.stories.ts';
 
 const { fixtures } = searchDialog;
 const base = fixtures.default;
@@ -61,6 +63,16 @@ describe('SearchDialog renders a hidden button and a closed window', () => {
     expect(await render(fixtures.onlyResults)).toMatch(/class="ui-link" href="\/search"/);
   });
 
+  it('has no button with `omitButton`, and marks `slashKey` for the script', async () => {
+    const omitted = await render(fixtures.omitButton);
+    expect(triggerOf(omitted)).toBe('');
+    expect(omitted).not.toContain('data-slash-key');
+    expect(tagOf(omitted, 'role="combobox"')).not.toBe('');
+    expect(tagOf(await render(fixtures.slashKey), 'data-ui-search-dialog')).toContain(
+      'data-slash-key',
+    );
+  });
+
   it('shows no key when the shortcut is off, and the key of the page when it gives one', async () => {
     const off = await render(fixtures.onlyResults);
     expect(off).not.toContain('data-shortcut');
@@ -94,7 +106,10 @@ describe('SearchDialog renders a hidden button and a closed window', () => {
 
 describe('the stories of the SearchDialog come from the core fixtures', () => {
   it('has one story for each fixture, with the fixture as its args', () => {
-    const named = stories as unknown as Record<string, { args?: Record<string, unknown> }>;
+    const named = { ...stories, ...places, ...keys } as unknown as Record<
+      string,
+      { args?: Record<string, unknown> }
+    >;
     for (const [name, fixture] of Object.entries(fixtures)) {
       const story = named[name.charAt(0).toUpperCase() + name.slice(1)];
       expect(story?.args, name).toMatchObject(fixture ?? {});

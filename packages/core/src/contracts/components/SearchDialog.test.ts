@@ -69,8 +69,34 @@ describe('SearchDialog: a search window with results in groups', () => {
     ]);
   });
 
-  it('names its 2 events', () => {
-    expect(searchDialogEvents).toEqual(['searchText', 'choose']);
+  it('refuses keys for the filters with no filter', () => {
+    const given = { ...group([{ label: 'A', value: 'a' }]), filters: undefined };
+    expect(searchDialogProblems({ ...given, filterKeys: true })).toEqual([
+      'filterKeys: the keys change the filter, and the window has no filters',
+    ]);
+  });
+
+  it('refuses 1 action, 2 equal actions, and actions with no Button', () => {
+    const copy = { value: 'copy', label: 'Copy the link' };
+    const one = group([{ label: 'A', href: '/a', actions: [copy] }]);
+    expect(searchDialogProblems({ ...one, actionsLabel: 'Actions' })).toEqual([
+      'groups[0].items[0].actions: a result has 2 actions or more, or none',
+    ]);
+    const equal = group([{ label: 'A', href: '/a', actions: [copy, copy] }]);
+    expect(searchDialogProblems(equal)).toEqual([
+      'groups[0].items[0].actions: 2 actions have the value "copy"',
+      'groups[0].items[0].actions: the actions of a result need an actionsLabel',
+    ]);
+  });
+
+  it('refuses a mark with no words', () => {
+    expect(searchDialogProblems(group([{ label: 'A', href: '/a', mark: 'warn' }]))).toEqual([
+      'groups[0].items[0].mark: a mark needs a markLabel, because a colour alone tells nothing',
+    ]);
+  });
+
+  it('names its 4 events', () => {
+    expect(searchDialogEvents).toEqual(['searchText', 'choose', 'chooseAction', 'compose']);
   });
 
   checkFixtures([searchDialog]);

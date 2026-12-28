@@ -112,6 +112,7 @@ ste_keep = [
   "emptylabel",
   "emptystate",
   "end",
+  "end row",
   "ends",
   "entry",
   "entry-list",

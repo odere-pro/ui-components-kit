@@ -20,12 +20,16 @@ All files of the SearchDialog are in this folder: the code, the example, the sto
 
 | File | Role |
 |---|---|
-| `SearchDialog.stories.ts` | The states in Storybook, each with its check |
 | `SearchDialog.test.ts` | The tests of the HTML that it renders |
 | `SearchDialog.tsx` | The component. An app gets this file |
 | `example/SearchDialog.tsx` | The example: the code to copy for a first use |
 | `example/SearchDialogExample.stories.ts` | Shows the example in Storybook |
+| `parts/EndRow.tsx` | A helper of the component |
 | `parts/SearchResults.tsx` | A helper of the component |
+| `stories/SearchDialog.stories.ts` | The states in Storybook, each with its check |
+| `stories/SearchDialogKeys.stories.ts` | More cases in Storybook, each with its check |
+| `stories/SearchDialogPlaces.stories.ts` | More cases in Storybook, each with its check |
+| `stories/SearchPlace.tsx` | Used by the stories only |
 | `use-search-window.ts` | A helper of the component |
 
 The component needs:

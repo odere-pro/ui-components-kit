@@ -24,6 +24,7 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Breadcrumbs.items.0.href': 'each item before the last one needs an address',
   'List.items.0.checked': 'a task needs a word for its state',
   'BarList.rows.0.tone': 'a tone needs a note',
+  'SearchDialog.groups.0.items.0.mark': 'a mark needs a markLabel',
   'StatusBar.items.0.expanded': 'expanded needs a value',
   'Tabs.items.0.panel': NO_VIEW,
   'Tabs.items.0.href': NO_VIEW,
@@ -50,7 +51,13 @@ const CARD_TEXTS = {
   movedText: '{card}: {place} of {total}',
   removedText: '{card} is removed',
 };
+const TYPES = { filters: [{ value: '', label: 'All' }] };
+const ACTIONS = { actionsLabel: 'Actions' };
+
 const NEEDS: Needs = {
+  'SearchDialog.filterKeys': { alone: TYPES, bare: TYPES },
+  'SearchDialog.groups.0.items.0.actions': { alone: ACTIONS, bare: ACTIONS },
+  'SearchDialog.groups.0.items.0.actions.0.icon': { alone: ACTIONS, bare: ACTIONS },
   'Figure.openLabel': { alone: large, bare: large },
   'Figure.wide': { alone: { caption: 'The steps' }, bare: { caption: 'The steps' } },
   'TagField.suggestions': { alone: LIST_TEXTS, bare: LIST_TEXTS },

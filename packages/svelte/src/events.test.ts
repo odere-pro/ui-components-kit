@@ -73,6 +73,11 @@ const cases: Cases = {
       steps: [trigger, '[role="option"][data-value="new-order"]'],
       detail: { value: 'new-order' },
     },
+    chooseAction: {
+      steps: [trigger, '[data-part="more"]', '[role="menuitem"]'],
+      detail: { action: 'copy', href: '/orders/1042' },
+    },
+    compose: { steps: [trigger, 'button[data-value="compose"]'], detail: { text: '' } },
   },
   StatusBar: {
     chooseItem: { steps: ['button[data-value="log"]'], detail: { value: 'log' } },

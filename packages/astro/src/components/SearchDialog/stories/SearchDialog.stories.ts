@@ -2,8 +2,8 @@ import { searchDialog, searchWindow } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { firstOf, tokenOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
-import { stopComponentScripts } from '../../test/component-scripts.ts';
-import SearchDialog from './SearchDialog.tsx';
+import { stopComponentScripts } from '../../../test/component-scripts.ts';
+import SearchDialog from '../SearchDialog.astro';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -83,6 +83,25 @@ export const Default = {
     await expect(row.left + 8).toBe(field.left);
     const name = getComputedStyle(part(canvasElement, 'name'));
     await expect(name.fontSize).toBe(tokenOf('--ui-type-body-size'));
+  },
+};
+
+export const ResultIcons = {
+  args: {
+    ...fixtures.default,
+    groups: fixtures.default.groups.map(({ label, items }, index) => ({
+      label,
+      items: items.map((item) => ({ ...item, icon: ['document', 'home', 'add'][index] ?? 'add' })),
+    })),
+  },
+  play: async ({ canvasElement }: Play) => {
+    await opened(canvasElement);
+    const kinds = [...canvasElement.querySelectorAll('[data-part="group"]')].map((group) => {
+      const drawings = [...group.querySelectorAll('[role="option"] > svg')];
+      return [...new Set(drawings.map((drawing) => drawing.innerHTML))];
+    });
+    await expect(kinds.map((drawings) => drawings.length)).toEqual([1, 1, 1]);
+    await expect(new Set(kinds.flatMap((drawings) => drawings)).size).toBe(3);
   },
 };
 

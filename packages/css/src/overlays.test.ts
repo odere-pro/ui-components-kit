@@ -158,11 +158,32 @@ test('K-8 the window of the SearchDialog stays at the top, and the page under it
   assert.ok(!css.includes(':root'));
 });
 
+test('a SearchDialog with no button of its own takes no space on the page', () => {
+  assert.match(
+    componentText('search-dialog'),
+    /\.ui-search-dialog:not\([^{]*> \.ui-button\)[^{]*\{\s*position: absolute;/,
+  );
+});
+
 test('S-5 a finger gets taller results in the SearchDialog, and no hints', () => {
   const touch = mediaOf(componentText('search-dialog'), '(pointer: coarse)');
   assert.ok(declared(touch, ".ui-search-dialog [data-part='hints']", 'display: none'));
   const row = ".ui-search-dialog [data-part='result']";
   assert.ok(declared(touch, row, 'min-block-size: var(--ui-height-large)'));
+});
+
+test('S-5 a finger reaches the actions of each result, and sees no sign of a key', () => {
+  const touch = mediaOf(componentText('search-dialog'), '(pointer: coarse)');
+  const more = ".ui-search-dialog [data-part='result']:not([hidden]) + [data-part='more']";
+  assert.ok(declared(touch, more, 'display: flex'));
+  assert.ok(declared(touch, more, 'inline-size: var(--ui-height-large)'));
+  assert.ok(declared(touch, ".ui-search-dialog [data-part='enter']", 'display: none'));
+});
+
+test('K-3 the mark of a result shows in forced colours', () => {
+  const forced = mediaOf(componentText('search-dialog'), '(forced-colors: active)');
+  const mark = ".ui-search-dialog [data-part='mark'][data-tone]";
+  assert.ok(declared(forced, mark, 'background: CanvasText'));
 });
 
 test('M-5 a result of the SearchDialog does not fade when the user asks for less motion', () => {
