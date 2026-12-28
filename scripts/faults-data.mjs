@@ -228,6 +228,14 @@ export const faults = [
     replace: 'return control === row;',
   },
   {
+    id: 'closed-tab-focus',
+    layer: 'core',
+    fault: 'The focus is lost after the user closes a tab',
+    file: behaviour('tab-list'),
+    find: '    moveFocus(old);\n',
+    replace: '',
+  },
+  {
     id: 'lost-focus',
     layer: 'core',
     fault: 'Escape closes the list of the AppNav and drops the focus',

@@ -38,6 +38,7 @@ Give the layer order, the theme and the component styles. Each style reads only 
 | `src/shared.test.ts` | Tests that each component file works alone with its imports, that the Checkbox and the Option share their row, and that the 2 copies of the working band are the same |
 | `src/kbd.test.ts` | Tests of the Kbd: the sign with a 1 px line (L-4), a set on 1 line (L-3), the edge in forced colours and in print, the variables of its spec (DS-3) and that a set with `hidden` does not show |
 | `src/table.test.ts` | Tests of the rows of a Table: the cells on 1 line (Q-20), the width of a long cell (Q-23), the fill on hover (Q-24), the header row that stays (Q-22) and the notes with a script, with no script and in print (Q-21) |
+| `src/tabs.test.ts` | Tests of the Tabs: the line under the current tab (L-4), the fade of an end that hides a tab, the heights (S-5), the close button (DS-6), print, forced colours, reduced motion and the variables of its spec (DS-3) |
 | `src/test/read.ts` | The helper that reads a style file for the tests. The build leaves it out |
 | `styles/layers.css` | The layer statement alone |
 | `styles/theme.css` | The theme: the tokens in the layer `tokens`, then the files of `styles/theme/` |

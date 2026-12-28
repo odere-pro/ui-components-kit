@@ -65,7 +65,7 @@ describe('DS-1 Kbd renders the keys of 1 shortcut', () => {
   );
 
   it('keeps the class and the id of the page', async () => {
-    const html = await render({ ...fixtures.oneKey, class: 'end', id: 'close' });
+    const html = await render({ ...fixtures.oneKey, className: 'end', id: 'close' });
     expect(html).toContain('class="ui-kbd end"');
     expect(html).toContain('id="close"');
   });

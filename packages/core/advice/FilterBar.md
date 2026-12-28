@@ -19,6 +19,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The table is short: use a Table with no filter.
 - The user picks a value in a form: use a Select.
 - The user picks an action: use a Menu.
+- Each name shows another view, not fewer rows: use Tabs.
 
 ## Needs
 

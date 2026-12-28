@@ -8,6 +8,7 @@ import Kbd from '../components/Kbd/Kbd.tsx';
 import ModeSwitch from '../components/ModeSwitch/ModeSwitch.tsx';
 import ProgressBar, { type ProgressBarProps } from '../components/ProgressBar/ProgressBar.tsx';
 import Table from '../components/Table/Table.tsx';
+import Tabs from '../components/Tabs/Tabs.tsx';
 
 const copied: string[] = [];
 Object.defineProperty(navigator, 'clipboard', {
@@ -97,6 +98,7 @@ export const textParts = {
   Kbd: [Kbd, core.kbd.fixtures.default],
   ModeSwitch: [ModeSwitch, core.modeSwitch.fixtures.default],
   ProgressBar: [ProgressBarWithParts, core.progressBar.fixtures.default],
+  Tabs: [Tabs, { ...core.tabs.fixtures.closable }],
 } as const;
 
 export const storeMode = (value: core.mode.Mode): void =>

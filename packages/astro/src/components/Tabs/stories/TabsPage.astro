@@ -1,0 +1,30 @@
+---
+import type { TabsProps } from '@odere-pro/ui-components-kit-core';
+import Button from '../../Button/Button.astro';
+import Tabs from '../Tabs.astro';
+
+type Props = TabsProps & { action?: string; refuses?: boolean };
+
+const { action, refuses = false, ...tabs } = Astro.props;
+---
+
+<div data-tabs-page data-refuses={String(refuses)}>
+  {action === undefined ? (
+    <Tabs {...tabs} />
+  ) : (
+    <Tabs {...tabs}><Button slot="actions" label={action} /></Tabs>
+  )}
+  {tabs.items.map(
+    ({ panel, label }) =>
+      panel && <div id={panel} style="padding-block: var(--ui-space-5)">
+        {`The view ${label} of the store.`}
+      </div>,
+  )}
+</div>
+
+<script>
+  import { bindOnPages } from '../../../page-binds.ts';
+  import { closeTabs } from './close-tabs.ts';
+
+  bindOnPages(() => closeTabs(document));
+</script>

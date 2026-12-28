@@ -37,6 +37,12 @@ const own: Record<string, (copy: number) => Values> = {
   Select: filled,
   Slider: filled,
   Table: () => ({ stickyHead: true }),
+  Tabs: (copy) => ({
+    items: [
+      { value: 'facts', label: 'Facts', panel: `facts-${copy}` },
+      { value: 'stock', label: 'Stock', panel: `stock-${copy}` },
+    ],
+  }),
   TextArea: filled,
   Toc: (copy) => ({
     part: String(copy),

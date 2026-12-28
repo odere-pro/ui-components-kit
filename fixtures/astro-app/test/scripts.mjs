@@ -244,6 +244,14 @@ export const checks = {
     assert.equal(await fits('60px'), false);
     assert.equal(await fits(''), true);
   },
+  async Tabs(root, page) {
+    const send = async () => {
+      await root.locator('[role="tab"]').first().click();
+      await page.keyboard.press('ArrowRight');
+    };
+    assert.deepEqual(await heard(root, 'chooseTab', send), [{ value: 'stock' }]);
+    assert.equal(await root.locator('[aria-selected="true"]').innerText(), 'STOCK');
+  },
   async TaskCard(root) {
     const review = root.locator('[data-value="review"]');
     assert.equal((await heard(root, 'review', () => review.click())).length, 1);

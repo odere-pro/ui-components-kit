@@ -1,3 +1,4 @@
+import { tabs } from '@odere-pro/ui-components-kit-core';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { openTestPage, type TestPage } from './test/browser-page.ts';
 import type * as changesPage from './test/changes-page.tsx';
@@ -252,6 +253,21 @@ describe('a text or status component that stays on the page while its props chan
     await change({ macKeys: undefined, macLabel: undefined });
     expect(await signs()).toEqual(['Ctrl', 'J']);
     await page.evaluate(() => Reflect.deleteProperty(navigator, 'platform'));
+    expect(faults).toEqual([]);
+  });
+
+  it('Tabs keep the focus and the choice of the user when the app gives new items', async () => {
+    const items = tabs.fixtures.closable?.items ?? [];
+    const currentTab = () => page.locator('[aria-selected="true"]').textContent();
+    await show('Tabs', { current: undefined });
+    await page.getByRole('tab', { name: 'Prices' }).click();
+    await change({ items: [...items, { value: 'costs', label: 'Costs', panel: 'file-costs' }] });
+    expect([await focused(), (await currentTab())?.trim()]).toEqual(['Prices', 'Prices']);
+    await change({ current: 'stores' });
+    expect((await currentTab())?.trim()).toBe('Stores');
+    await change({ items: items.filter(({ value }) => value !== 'stores'), current: undefined });
+    expect((await currentTab())?.trim()).toBe('Returns');
+    expect(await page.locator('[role="tab"][tabindex="0"]').count()).toBe(1);
     expect(faults).toEqual([]);
   });
 });

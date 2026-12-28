@@ -110,6 +110,19 @@ describe('the measures find a planted fault', () => {
   });
 
   it.for([
+    ['with its full text as the title', 'title="A long title"', false],
+    ['with no title', '', true],
+    ['with another title', 'title="A title"', true],
+  ] as const)('reads a short label %s', async ([, title, isFault]) => {
+    const look = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40px';
+    const label = `<span ${title} style="${look}">A long title</span>`;
+    const button = `<button type="button" style="display:flex;min-height:34px">${label}</button>`;
+    const row = await plant(`<div style="${page}">${button}</div>`);
+    const found = await row.evaluate(() => window.measures.look());
+    expect(found.some(({ fault }) => fault.startsWith('text '))).toBe(isFault);
+  });
+
+  it.for([
     ['that waits for its text', '', []],
     ['that hides its text', 'Saved', ['a part has no size']],
   ] as const)('reads a live region %s', async ([, message, faults]) => {
