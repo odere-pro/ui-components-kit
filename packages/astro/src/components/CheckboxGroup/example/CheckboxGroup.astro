@@ -17,7 +17,7 @@ const stores = [
     options={stores}
     values={['store-1']}
   />
-  <Button id="save-stores" label="Save the stores" seal />
+  <Button label="Save the stores" submit seal />
 </form>
 
 <script>
@@ -30,7 +30,6 @@ const stores = [
     };
     check();
     form.addEventListener('change', check);
-    document.getElementById('save-stores')?.addEventListener('click', () => form.requestSubmit());
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       console.log('Send to the server here', chosen());

@@ -65,5 +65,5 @@ Do not choose a value for these. Each one is a question for the owner.
 - The space from the last field to the buttons outside a dialog, and the side and the order of the buttons.
 - The line and the shadow of an open panel, such as the panel of a [MultiSelect](../../specs/MultiSelect.md). L-4 permits a shadow only on a menu, a toast and a dialog. The [Popover](../../specs/Popover.md) has the same question.
 - A group of fields with a title. A group of options has its own component: the [OptionGroup](../../specs/OptionGroup.md) for 1 choice and the [CheckboxGroup](../../specs/CheckboxGroup.md) for more than 1. Their specs hold the open questions about their look.
-- The look of a form while it sends, and after it is sent.
+- The look of a form after it is sent. While it sends, its button shows the state (K-2 of [component-rules.md](component-rules.md)).
 - A field while an agent changes a value that the user wrote.

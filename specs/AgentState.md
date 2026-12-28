@@ -21,6 +21,7 @@ Bottom line: an AgentState shows the state of an agent in words: working, waitin
 - The AgentState writes no `style` attribute and no inline event handler.
 - The AgentState is not a control. It has no keyboard use, and the Tab key passes over it.
 - Screen reader: the spans have no role. A screen reader reads the label and the step as plain text. Each text is in its own `span`, so the 2 texts stay apart.
+- A script changes the state on the page with 1 call: `stateChange.setAgentState(places, { state, label, step })` of the core package. See [The state from a script](#the-state-from-a-script).
 - The contract has no prop for a live region. A page that must announce a change of state sets its own `role="status"` (WCAG 4.1.3).
 - The mark and the error icon are decoration and have no text.
 - The AgentState holds no fixed text. The word of each state comes from the prop `label`, and the step from the prop `step`.
@@ -44,6 +45,18 @@ Bottom line: an AgentState shows the state of an agent in words: working, waitin
 - In the state error, the icon has `aria-hidden="true"`.
 - The light band is a style on `data-state="working"` of the root `span`. It goes on the `span` of the step if `step` is set, else on the `span` of the label. It adds no element.
 - The wash is the second cue of A-2. It is the ground of the AgentState in the states working, waiting for input and done ([Q-1](#questions-to-the-owner)). The AgentState then has a padding of 7 px on its inline sides (K-3) and corners of 5 px (`radius.small`, L-3). A `TaskCard` shows the wash through its AgentState.
+
+## The state from a script
+
+`stateChange.setAgentState(places, { state, label, step })` sets the state of 1 AgentState or more in 1 call.
+
+- `places` is 1 element or a list of elements. An element is an AgentState, a [TaskCard](TaskCard.md), or an element that holds one of them. In an element that holds more than one, the first one changes.
+- The values are the props of this component. With no `step`, the step text goes away. A TaskCard has no step, so the call gives the step only to the other places.
+- The result has the look, the texts and the reading order of an AgentState that the server renders with these props.
+- The light band moves again when the step or the state is new, and not for equal values (Q-8).
+- The call stops with an error before it changes anything, if a value is wrong or if a place holds no AgentState.
+- The call sends no event and says nothing to a screen reader. The page announces the change with its own `role="status"` (WCAG 4.1.3).
+- In Svelte and React, a new prop value also changes the state. Use the props or the call for 1 AgentState, not the 2 together. If a new prop value comes after the call, the AgentState shows the new value and no part 2 times. A prop that does not change keeps the value of the call.
 
 ## Props
 

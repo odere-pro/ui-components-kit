@@ -113,8 +113,8 @@
                 rows={3}
               />
               <div class="example-actions">
-                <Button label="Save the note" value="submit" hidden />
-                <p class="example-small" role="status" data-sending></p>
+                <Button label="Save the note" sendingLabel="Saving" submit hidden />
+                <p class="example-small" role="status" data-sending-status></p>
               </div>
             </form>
           </div>

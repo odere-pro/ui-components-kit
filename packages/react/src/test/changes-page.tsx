@@ -19,9 +19,11 @@ import Select from '../components/Select/Select.tsx';
 import Slider from '../components/Slider/Slider.tsx';
 import Toast from '../components/Toast/Toast.tsx';
 import Tooltip, { type TooltipProps } from '../components/Tooltip/Tooltip.tsx';
+import { agentParts } from './agent-changes.tsx';
 import { auraParts } from './aura-changes.tsx';
 import { textParts } from './text-changes.tsx';
 
+export { setAgentState } from './agent-changes.tsx';
 export { copiedTexts, focusOutside, scrollToEnd, storeMode } from './text-changes.tsx';
 
 type Values = Record<string, unknown>;
@@ -88,6 +90,7 @@ const parts = {
   Slider: [Slider, { label: 'Distance', name: 'distance', value: 10, valueLabel: '{value} km' }],
   Toast: [Toast, core.toast.fixtures.default],
   Tooltip: [TooltipProbe, core.tooltip.fixtures.default],
+  ...agentParts,
   ...auraParts,
   ...textParts,
 } as const;

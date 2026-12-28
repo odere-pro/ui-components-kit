@@ -92,3 +92,60 @@ describe('BT-6 Button: current marks the item that the user sees, hidden keeps i
     ]);
   });
 });
+
+describe('C-3 Button: submit sends the form that it is in', () => {
+  it('has the prop submit as an optional boolean, on a quiet and on a seal Button', () => {
+    expect(button.props.submit).toEqual({ type: 'boolean', optional: true });
+    for (const props of [{}, { seal: true }, { large: true }, { disabled: true }, { hidden: true }])
+      expect(buttonProblems({ label: 'Save', submit: true, ...props })).toEqual([]);
+  });
+
+  it('refuses submit on a chip, on a toggle and on the current item of a list', () => {
+    expect(buttonProblems({ label: 'North', variant: 'chip', submit: true })).toEqual([
+      'submit: only a plain Button submits a form',
+    ]);
+    expect(buttonProblems({ label: 'Pin', pressed: false, submit: true })).toEqual([
+      'submit: a submit Button is not a toggle, so it takes no pressed value',
+    ]);
+    expect(buttonProblems({ label: 'Order', current: true, submit: true })).toEqual([
+      'submit: a submit Button is not an item in a list, so it is never current',
+    ]);
+    expect(
+      buttonProblems({ label: 'North', variant: 'chip', pressed: true, submit: false }),
+    ).toEqual([]);
+  });
+});
+
+describe('C-3 Button: new words while the app sends', () => {
+  const label = 'Save the order';
+  const sendingLabel = 'Saving the order';
+
+  it('takes the words with and without submit, on a quiet and on a seal Button', () => {
+    for (const props of [{}, { submit: true }, { seal: true }, { large: true }])
+      for (const sending of [undefined, false, true])
+        expect(
+          buttonProblems({
+            label,
+            sendingLabel,
+            ...props,
+            ...(sending !== undefined && { sending }),
+          }),
+        ).toEqual([]);
+    expect(buttonProblems({ label, sending: false })).toEqual([]);
+  });
+
+  it('refuses sending with no words, a chip, a toggle and an icon alone', () => {
+    const noWords = ['sending: a Button that sends needs a sendingLabel'];
+    expect(buttonProblems({ label, sending: true })).toEqual(noWords);
+    expect(buttonProblems({ label, sending: true, sendingLabel: ' ' })).toEqual(noWords);
+    expect(buttonProblems({ label, sendingLabel, variant: 'chip' })).toEqual([
+      'sendingLabel: only a plain Button sends',
+    ]);
+    expect(buttonProblems({ label, sendingLabel, pressed: false })).toEqual([
+      'sendingLabel: a Button that sends is not a toggle, so it takes no pressed value',
+    ]);
+    expect(buttonProblems({ label, sendingLabel, iconAlone: true })).toEqual([
+      'sendingLabel: an icon alone cannot show the words, so show the label',
+    ]);
+  });
+});

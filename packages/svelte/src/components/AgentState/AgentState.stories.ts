@@ -1,4 +1,5 @@
-import { agentStateContract } from '@odere-pro/ui-components-kit-core';
+import { agentStateContract, stateChange } from '@odere-pro/ui-components-kit-core';
+import { errorCircle16 } from '@odere-pro/ui-components-kit-icons';
 import { expect } from 'storybook/test';
 import AgentState from './AgentState.svelte';
 import {
@@ -12,7 +13,8 @@ import { mediaRuleOf, playSeconds } from '@odere-pro/ui-components-kit-test-kit/
 type Play = { canvasElement: HTMLElement };
 
 const fixtures = agentStateContract.fixtures;
-const band = '.ui-agent-state[data-state="working"] > span:last-child';
+const band =
+  '.ui-agent-state[data-state="working"] > span:nth-last-child(1 of :where(:not(:empty)))';
 const box = (root: HTMLElement) => firstOf<HTMLSpanElement>(root, '.ui-agent-state');
 const texts = (root: HTMLElement) => [
   ...box(root).querySelectorAll<HTMLSpanElement>(':scope > span:not([aria-hidden])'),
@@ -150,5 +152,37 @@ export const Long = {
     await expect(rect.height).toBeGreaterThan(21);
     const [label] = texts(play.canvasElement);
     await expect(label?.getBoundingClientRect().height).toBe(21);
+  },
+};
+
+export const StateChange = {
+  args: fixtures.working,
+  play: async (play: Play) => {
+    const root = box(play.canvasElement);
+    const shown = () => [...root.children].filter((part) => part.getClientRects().length > 0);
+    stateChange.setAgentState(root, { state: 'error', label: 'Error' });
+    await look(play);
+    await expect(root).toHaveTextContent(/^Error$/);
+    const [icon, ...words] = shown();
+    await expect(words).toHaveLength(1);
+    await expect(icon?.getBoundingClientRect().width).toBe(16);
+    await expect(errorCircle16).toContain(icon?.innerHTML.replace(/><\/path>$/, '/>'));
+    stateChange.setAgentState(root, { state: 'working', label: 'Working' });
+    await expect(
+      getComputedStyle(texts(root.parentElement ?? root)[0] as HTMLElement).animationName,
+    ).toBe('ui-agent-state-band');
+    stateChange.setAgentState(root, {
+      state: 'working',
+      label: 'Working',
+      step: 'Writes the report',
+    });
+    await banded(play);
+    await expect(root).toHaveTextContent('Working Writes the report');
+    stateChange.setAgentState(root, { state: 'waiting-for-input', label: 'Waiting for input' });
+    await expect(shown()).toHaveLength(2);
+    await expect(root).toHaveTextContent(/^Waiting for input$/);
+    await expect(getComputedStyle(root).backgroundColor).toBe(
+      tokenRgb('--ui-color-agent-waiting-for-input-wash'),
+    );
   },
 };

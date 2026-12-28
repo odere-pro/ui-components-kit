@@ -541,8 +541,11 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 | Pressed | 94% brightness | Ink at 15% |
 | Focus | A 2 px ring in the seal colour, 2 px outside the edge | The same |
 | Disabled | 40% opacity, no pointer | The same |
+| Sending | The label changes to the words of the app, such as "Saving the order". The fill stays, also on hover | The same |
 
 Each change of state fades in 150 ms. A button never shrinks when you press it.
+
+A button that sends is always as wide as the longer one of its 2 labels. So its size does not change, and the parts next to it do not move.
 
 ## K-3: Badge
 
@@ -725,7 +728,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | `WorkSummary` | One closed line of counts: files read, files changed, commands and the run time. The line opens the `ProgressLog` |
 | `InlineDiff` | Shows the removed and the added lines in their place. Quiet Accept and Reject buttons for each part, and one seal button to accept all. A quiet Undo puts an accepted or a rejected part back, with no dialog first |
 | `ReviewPanel` | One review for each task. After the user accepts a change, no dialog asks again. A commit closes the open review |
-| `TaskCard` | Shows the task, its `AgentState`, its age, its branch and the size of its diff, with a quiet button to open the `ReviewPanel` |
+| `TaskCard` | Shows the task, its `AgentState`, its age, the name of its agent as an option, its branch and the size of its diff, with a quiet button to open the `ReviewPanel` |
 | `ProvenanceBadge` | Marks each text that an agent wrote: the sparkle icon, "Written by" and the agent name |
 
 ## A-2: Agent states
@@ -781,7 +784,8 @@ The line has 3:1 or more at its weakest point (C-6 of [colour.md](../../../../do
 - A diff shows a removed line on the error wash and an added line on the done wash. A removed line has a line through its code. Each keeps its sign with no line through it, so the colour is not the only cue. A line with no change is muted.
 - In `InlineDiff`, the file name is muted. The quiet buttons of a part sit in the line of its file name, above the diff. They are 5 px (`space.2`) apart. Under a 1 px line, the count of the reviewed parts sits at the start side and "Accept all" at the end side.
 - Accept, Reject, "Accept all", Apply and the button of the `TaskCard` have a 16 px icon before the label.
-- A `TaskCard` shows its state and its age in the first row, then its title, then the branch and the size of its diff. The branch and the size each have an icon and a line of their own.
+- A `TaskCard` shows its state and its age in the first row, then its title, then its facts: the name of the agent, the branch and the size of its diff. Each fact has an icon and a line of its own.
+- The name of the agent is optional. It has the bot icon at 16 px and the form of the other facts, in Geist. A long name wraps. With no name, the line is not there.
 - `WorkSummary`, `ProgressLog`, `InlineDiff` and `TaskCard` use Fragment Mono for file names, branches, commands and code. All other text uses Geist.
 - `ChangePreview`, `ReviewPanel` and `TaskCard` are cards: a padding of 21 px, a radius of 13 px, a fill and no border.
 

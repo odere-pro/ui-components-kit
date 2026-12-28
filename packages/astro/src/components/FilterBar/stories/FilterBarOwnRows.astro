@@ -15,7 +15,7 @@ const orders = [
 ---
 
 <FilterBar {...Astro.props} />
-<Table id={Astro.props.table} caption="Orders" head={['Order', 'State', 'Action']} rows={[]}>
+<Table id={Astro.props.table ?? ''} caption="Orders" head={['Order', 'State', 'Action']} rows={[]}>
   <Fragment slot="rowsContent">
     <thead>
       <tr>

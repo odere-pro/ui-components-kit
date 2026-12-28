@@ -10,6 +10,7 @@ import {
   withoutValue,
   withValue,
   type Case,
+  type Needs,
   type Props,
 } from '../test/optional-props.ts';
 
@@ -18,10 +19,22 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Field.min': 'the type "text" has no min',
   'Field.max': 'the type "text" has no max',
   'Field.step': 'the type "text" has no step',
+  'TaskCard.agent': 'the name of an agent needs its hidden word',
   'List.items.0.checked': 'a task needs a word for its state',
 };
 
 const SAMPLES: Props = { 'ReviewPanel.currentFile': 'src/report.test.ts' };
+
+const NEEDED: Readonly<Record<string, Props>> = { FilterBar: { table: 'orders' } };
+const NEEDS: Needs = {
+  'Button.sending': {
+    alone: { sendingLabel: 'Saving' },
+    bare: { sendingLabel: 'Saving' },
+  },
+  'FilterBar.table': { bare: { list: 'tasks' } },
+  'FilterBar.list': { bare: { table: 'orders' } },
+  'FilterBar.searchField': { alone: { table: 'orders' }, bare: { table: 'orders' } },
+};
 
 const emptyValues = [undefined, null, '', ' ', Number.NaN, [], {}];
 const emptyFor = (field: Field) =>
@@ -49,7 +62,7 @@ const render = async (contract: Contract, props: unknown): Promise<string> => {
 };
 
 const cases = contracts.flatMap((contract) =>
-  casesOf(contract, SAMPLES).map((one) => [one.name, contract, one] as const),
+  casesOf(contract, SAMPLES, NEEDS).map((one) => [one.name, contract, one] as const),
 );
 
 const fullOf = (contract: Contract, { path }: Case): Props[] =>
@@ -110,7 +123,8 @@ describe('a required prop with no value stops the build', () => {
     const alone = Object.entries(contract.fixtures.default).filter(
       ([name]) => name === path[0] || contract.props[name]?.optional !== true,
     );
-    const html = await render(contract, withValue(Object.fromEntries(alone), path, empty));
+    const props = { ...NEEDED[contract.name], ...Object.fromEntries(alone) };
+    const html = await render(contract, withValue(props, path, empty));
     expect(html).not.toMatch(/^\w*Error/);
   });
 });

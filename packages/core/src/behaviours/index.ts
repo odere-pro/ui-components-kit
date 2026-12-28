@@ -1,6 +1,7 @@
 export * as appNavList from './app-nav.ts';
 export * as aura from './aura.ts';
 export * as autocompleteList from './autocomplete.ts';
+export * as buttonSending from './button-sending.ts';
 export * as charts from './charts.ts';
 export * as colourValues from './colour-values.ts';
 export * as compose from './compose.ts';
@@ -26,6 +27,7 @@ export * as scrollspy from './scrollspy.ts';
 export * as searchWindow from './search-dialog.ts';
 export * as sideColumns from './side-columns.ts';
 export * as sliderValue from './slider.ts';
+export * as stateChange from './state-change.ts';
 export * as summary from './summary.ts';
 export * as taskReview from './task-review.ts';
 export * as toastMessages from './toast.ts';

@@ -1,10 +1,24 @@
 ---
 import AgentState from '@odere-pro/ui-components-kit-astro/AgentState.astro';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
 ---
 
 <ul>
   <li>Weekly report: <AgentState state="working" label="Working" step="Reads the order list" /></li>
-  <li>Store list: <AgentState state="waiting-for-input" label="Waiting for input" /></li>
+  <li>
+    Store list:{' '}
+    <AgentState id="store-list" state="waiting-for-input" label="Waiting for input" />
+  </li>
   <li>Order export: <AgentState state="error" label="Error" /></li>
   <li>Order count: <AgentState state="done" label="Done" /></li>
 </ul>
+<Button id="approve" label="Approve the store list" />
+
+<script>
+  import { stateChange } from '@odere-pro/ui-components-kit-core';
+
+  document.getElementById('approve')?.addEventListener('click', () => {
+    const list = document.getElementById('store-list');
+    if (list) stateChange.setAgentState(list, { state: 'done', label: 'Done' });
+  });
+</script>

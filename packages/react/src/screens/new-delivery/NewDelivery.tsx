@@ -29,8 +29,8 @@ export default function NewDelivery() {
           <DeliveryFields />
         </div>
         <div className="example-actions">
-          <Button label="Plan the delivery" value="submit" seal hidden />
-          <p className="example-small" role="status" data-sending="" />
+          <Button label="Plan the delivery" sendingLabel="Planning" submit seal hidden />
+          <p className="example-small" role="status" data-sending-status="" />
         </div>
       </form>
     </StoreApp>

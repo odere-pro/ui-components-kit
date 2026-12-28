@@ -1,8 +1,6 @@
 <script lang="ts">
   import './agent-tasks.css';
-  import { agentStates, stateLabels } from '@odere-pro/ui-components-kit-core';
   import { chevronLeft16 } from '@odere-pro/ui-components-kit-icons';
-  import AgentState from '../../components/AgentState/AgentState.svelte';
   import Button from '../../components/Button/Button.svelte';
   import Toast from '../../components/Toast/Toast.svelte';
   import { answerAfter } from '../../compositions/shared/fake-server.ts';
@@ -27,10 +25,5 @@
       <TaskView {task} />
     {/each}
   </div>
-  {#each agentStates as state (state)}
-    <template data-agent-state={state}>
-      <AgentState {state} label={stateLabels[state]} />
-    </template>
-  {/each}
   {#snippet overlays()}<Toast closeLabel="Close" />{/snippet}
 </StoreApp>

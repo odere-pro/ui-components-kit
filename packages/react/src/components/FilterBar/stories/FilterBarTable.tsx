@@ -14,11 +14,12 @@ const tableNamed = (id: string) => {
 };
 
 export default function FilterBarTable(props: FilterBarProps) {
-  const table = tableNamed(props.table);
+  const id = props.table ?? '';
+  const table = tableNamed(id);
   return (
     <>
       <FilterBar {...props} />
-      <DataTable {...table} caption={captions[props.table] ?? table.caption} />
+      <DataTable {...table} caption={captions[id] ?? table.caption} />
     </>
   );
 }

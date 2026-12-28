@@ -34,11 +34,7 @@ export default function CheckboxGroupExample() {
         options={stores}
         defaultValues={['store-1']}
       />{' '}
-      <Button
-        label="Save the stores"
-        seal
-        onClick={(event) => event.currentTarget.form?.requestSubmit()}
-      />
+      <Button label="Save the stores" submit seal />
     </form>
   );
 }
