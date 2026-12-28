@@ -38,8 +38,11 @@ const logOf = (phase: Phase) => {
       <AgentState state={stateOf(first)} label={stateLabels[stateOf(first)]} />
     </p>
     {open.map((phase) => <div class="agent-task" data-phase={phase} hidden={phase !== first}>
-      {phase === 'question' && <Card title={question.title} text={question.text}>
-        <ProvenanceBadge label="Written by" agent={agent} />
+      {phase === 'question' && <Card title={question.title}>
+        <div class="store-app-agent-text">
+          <ProvenanceBadge label="Written by" agent={agent} />
+          <p>{question.text}</p>
+        </div>
         <OptionGroup
           label="Your answer"
           name={`${id}-answer`}
