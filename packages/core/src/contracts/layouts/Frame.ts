@@ -10,6 +10,7 @@ export const frame = defineContract({
     rightLabel: optional(string()),
     skipLabel: optional(string()),
     sideControls: optional(boolean()),
+    rightWideOnly: optional(boolean()),
   },
   fixtures: {
     default: { leftLabel: 'Site', rightLabel: 'On this page' },
@@ -20,6 +21,7 @@ export const frame = defineContract({
     },
     skipLink: { leftLabel: 'Site', rightLabel: 'On this page', skipLabel: 'Skip to the content' },
     sideControls: { leftLabel: 'Site', rightLabel: 'On this page', sideControls: true },
+    rightWideOnly: { leftLabel: 'Site', rightLabel: 'On this page', rightWideOnly: true },
   },
 });
 

@@ -25,6 +25,7 @@ timestamp: 2026-12-23T12:30:00Z
 - `rightLabel` when the slot `right` has content.
 - `sideControls` when the user must be able to resize or collapse the side columns. The browser keeps the choice in its local storage, in 4 keys that start with `odere-pro-`.
 - With `sideControls`, the script `sideColumns.prePaint` of `@odere-pro/ui-components-kit-core` in the `head`. It sets the saved widths before the first paint. If your policy refuses inline scripts, serve its text as a file and load it with `<script src>`.
+- `rightWideOnly` when the page gives the content of the slot `right` in another place too, such as a PartMenu in each Part. The column then shows only when the Frame has 1266 px or more.
 
 ## Slots
 
@@ -32,7 +33,7 @@ timestamp: 2026-12-23T12:30:00Z
 - `top`: a bar over the full width that stays at the top, with an AppNav in it. With `top` and an empty slot `left`, the page has no left column.
 - `left`: the navigation. It is a top bar on a phone. With a slot `top`, it is a second bar on a phone, and it scrolls away.
 - `header`: a PageTitle over the full width of the main column, above the content.
-- `right`: more about the page, such as a Toc. On a narrow screen it goes under the content.
+- `right`: more about the page, such as a Toc. On a narrow screen it goes under the content. With `rightWideOnly` it does not show there.
 
 ## Accessibility
 
@@ -46,6 +47,8 @@ timestamp: 2026-12-23T12:30:00Z
 
 - A text that must always show, such as a legal notice, in a side column with `sideControls`. It goes away when the user collapses the column. Put it in the default slot.
 - A bar that stays at the top of the content, with no 55 px (`space.7`) free at its start. With `sideControls`, the button of a collapsed left column covers its text.
+- `rightWideOnly` for content that is in no other place. A reader with a small screen then never sees it.
+- Your own muted text in the slot `left` or `top`. On a phone, the bar is glass and the content shows through it. Give the text the variable `--ui-color-text`.
 - A second Frame or a `main` element in the content. The Frame renders the one `main` of the page.
 - Content in the slot `right` and no `rightLabel`. The build stops.
 - The same AppNav in the slot `top` and in the slot `left`. Put the pages of the app in one of them.

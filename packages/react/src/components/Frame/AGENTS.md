@@ -27,6 +27,7 @@ All files of the Frame are in this folder: the code, the example, the stories an
 | `stories/Frame.stories.ts` | The states in Storybook, each with its check |
 | `stories/FrameCases.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FrameControls.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FrameGlass.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FrameTop.stories.ts` | More cases in Storybook, each with its check |
 | `stories/StoryBar.tsx` | Used by the stories only |
 | `stories/StoryBarList.tsx` | Used by the stories only |

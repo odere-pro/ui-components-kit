@@ -35,6 +35,7 @@ Give the layer order, the theme and the component styles. Each style reads only 
 | `src/figure.test.ts` | Tests of the Figure: the size of its window (K-8), the least width of a wide drawing (Q-10), and print (C-8) |
 | `src/frame.test.ts` | Tests of the Frame: no gutter (L-2), the top bar (S-1), the side ground over the full height (S-1), the width and the controls of a side slot (S-6), the focus ring of an edge, the look and the layer of a toggle, and the reserved space of the scrollbar in the padding (M-4) |
 | `src/side-line.test.ts` | Tests of the 1 line of a label in a side column: the cut is on the Link and not on its row, and only from 880 px (K-11) |
+| `src/frame-glass.test.ts` | Tests of the glass top bar of a phone (S-3): the 2 bars, the solid bar, the line, the text colour of each part in it (C-5), the PartNav in it, and the right slot with `rightWideOnly` |
 | `src/part-nav.test.ts` | Tests of K-11: the current link of a PartNav has no line, each other current Link has it, and forced colours add an underline |
 | `src/titles.test.ts` | Tests of the titles of a Part and a Section: the muted number, and the heading link (K-11), which hides only on a device with hover and does not print |
 | `src/breadcrumbs.test.ts` | Tests of the Breadcrumbs: the links with no line (K-11), the target on a touch screen (L-3), the full path in print (C-8), the wrap between 2 levels and the variables of the spec (DS-3) |
@@ -103,6 +104,14 @@ Each batch copies this pattern. Button is the reference: `styles/components/butt
 - The list is absolute in the top bar of the Frame, so the top bar is its containing block and must not clip it.
 - The top bar does not scroll while it holds `[aria-expanded]`. So the list has its own height limit, the viewport less the bar, and its own scroll.
 - `@media (scripting: none)` puts the list in the flow, in `app-nav.css` and in `frame.css`. A selector on `[hidden]` moves the page when the script starts.
+
+## The glass top bar
+
+- The bar is solid in each state that `:not()` of its selector names, so a state needs no second rule. A browser with no `backdrop-filter` never reads the glass, because it is in `@supports`.
+- The glass is not in `@media not (prefers-reduced-transparency)`: a browser that does not know the feature would then never show it.
+- A quiet Button in the bar has the side ground under its fill. On the glass alone, its text has 3.99:1 on white in dark mode.
+- The line under the bar is in its 55 px. So the open list of the AppNav starts 1 px under the padding box.
+- A new component with muted text that a page can put in the bar needs a rule for it in `frame.css`, as the ProgressBar has.
 
 ## Print
 

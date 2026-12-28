@@ -16,7 +16,7 @@ test('K-11 the line of a current link is on each link that is not in a PartNav',
 
 test('K-11 the current link of a PartNav keeps its place in the top bar', () => {
   const moved = rulesOf(componentText('frame')).filter(({ selectors }) =>
-    selectors.some((text) => text.includes('[aria-current]')),
+    selectors.some((text) => text.includes('[aria-current]:where')),
   );
   assert.deepEqual(
     moved.flatMap(({ selectors }) => selectors),

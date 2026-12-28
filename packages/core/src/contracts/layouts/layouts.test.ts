@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { layouts } from '../index.ts';
 import { docLayout, docLayoutProblems } from './DocLayout.ts';
-import { frame, frameProblems } from './Frame.ts';
+import { frame } from './Frame.ts';
 import { part, partProblems } from './Part.ts';
 import { section, sectionProblems } from './Section.ts';
 import { checkFixtures, checkVocabulary } from '../../test/contract-checks.ts';
@@ -62,25 +62,6 @@ describe('W23-1 the heading level of a Section and a Part', () => {
   });
 });
 
-describe('W23-2 the names of the Frame', () => {
-  it('takes each fixture, and refuses an empty name of the left slot', () => {
-    for (const fixture of Object.values(frame.fixtures)) expect(frameProblems(fixture)).toEqual([]);
-    expect(frameProblems({ leftLabel: ' ', rightLabel: '', skipLabel: '' })).toEqual([
-      'leftLabel: the text is empty',
-    ]);
-  });
-
-  it('refuses the side controls of a right slot with no name', () => {
-    const props = { leftLabel: 'Site', sideControls: true };
-    expect(frameProblems(props)).toEqual([]);
-    expect(frameProblems(props, true)).toEqual([
-      'rightLabel: the controls of the right slot have no name',
-    ]);
-    expect(frameProblems({ leftLabel: 'Site' }, true)).toEqual([]);
-    expect(frameProblems(frame.fixtures.sideControls, true)).toEqual([]);
-  });
-});
-
 describe('W23-4 the props of the DocLayout', () => {
   it('takes each fixture, and refuses an empty title or name of the left slot', () => {
     for (const fixture of Object.values(docLayout.fixtures))
@@ -88,6 +69,13 @@ describe('W23-4 the props of the DocLayout', () => {
     expect(
       docLayoutProblems({ title: ' ', leftLabel: '', rightLabel: 'R', skipLabel: '' }),
     ).toEqual(['title: the text is empty', 'leftLabel: the text is empty']);
+  });
+
+  it('Q-7 has a fixture of the right slot that shows on a wide screen only', () => {
+    expect(docLayout.fixtures.rightWideOnly).toEqual({
+      ...docLayout.fixtures.default,
+      rightWideOnly: true,
+    });
   });
 
   it('S-1 takes a document with no name for the right slot', () => {

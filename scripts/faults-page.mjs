@@ -85,6 +85,15 @@ export const pageFaults = [
     replace: '',
   },
   {
+    id: 'glass-text',
+    layer: 'page',
+    on: 'test/glass-bar.test.mjs',
+    fault: 'A quiet Button in the glass top bar has no ground, so its text is too weak on white',
+    file: style('frame'),
+    find: 'background: linear-gradient(var(--ui-color-fill-quiet) 0 0) var(--ui-color-side);',
+    replace: 'background: var(--ui-color-fill-quiet);',
+  },
+  {
     id: 'grain-blend',
     layer: 'page',
     on: 'test/app-screen.test.mjs',

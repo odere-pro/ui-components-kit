@@ -70,6 +70,7 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 | `test/app-screen.test.mjs` | The page title over the mesh, on the drawn pixels: C-5 behind the title and the lead, the grain, and the focus ring of the main slot, in the 4 themes at 1440, 900 and 390 px |
 | `test/app-nav.test.mjs` | The list of the AppNav on a phone under the real keyboard: Enter, Space, Escape and Tab. The scroll of the list, a press outside, and the page with no script |
 | `test/top-bar.test.mjs` | The top bar at 4 wide widths, on a phone and with no script: each link shows 1 time, the order of the Tab key, the list "More", and the target of a link under the bar |
+| `test/glass-bar.test.mjs` | The glass top bar of a phone, on the drawn pixels: each text has 4.5:1 over black, white, ink and a picture, in the 2 modes. The bar is solid with the focus, with an open list and with less transparency |
 | `test/overlays.test.mjs` | The real keyboard on a Menu, a Dialog and a Toast: where the focus goes, Tab, Escape, a held Enter, and a Dialog in a low viewport |
 | `test/popover.test.mjs` | The real keyboard and the real mouse on a Popover and a Tooltip: Tab in order, Escape, the focus back, a press outside, and the pointer that moves over the gap onto the hint |
 | `test/search-dialog.test.mjs` | The real keyboard on a SearchDialog: the shortcut from a field and with another modal open, a held key, the arrow keys in the text and in the filters, Tab, Escape, the focus back, and a press next to the window |

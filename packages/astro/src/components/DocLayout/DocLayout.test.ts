@@ -71,6 +71,13 @@ describe('W23-4 DocLayout renders a Frame with the document in an article', () =
     expect((await render(docLayout.fixtures.default)).html).not.toMatch(/<a\b/);
   });
 
+  it('Q-7 passes rightWideOnly to the Frame', async () => {
+    expect((await render(docLayout.fixtures.rightWideOnly)).html).toContain(
+      'data-ui-right-wide-only',
+    );
+    expect((await render(docLayout.fixtures.default)).html).not.toContain('wide-only');
+  });
+
   it('keeps one h1, and a Part of level 2 and its Sections of level 3 go down with no gap', async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(DocWithParts);

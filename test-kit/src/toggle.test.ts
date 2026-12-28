@@ -5,9 +5,11 @@ import { fillsQuiet, fillsWithInk, looksQuiet } from './toggle.ts';
 beforeEach(clearPage);
 
 const style = `
-  :root { --ui-color-text: #000000; --ui-color-page: #ffffff; --ui-color-fill-quiet: #dddddd; }
+  :root { --ui-color-text: #000000; --ui-color-page: #ffffff; --ui-color-fill-quiet: #dddddd; --ui-color-side: #eeeeee; }
   button { background: var(--ui-color-fill-quiet); color: var(--ui-color-text); }
   .inked[aria-expanded='true'] { background: var(--ui-color-text); color: var(--ui-color-page); }
+  .on-side { background: linear-gradient(var(--ui-color-fill-quiet) 0 0) var(--ui-color-side); }
+  .on-ink { background: linear-gradient(var(--ui-color-fill-quiet) 0 0) var(--ui-color-text); }
   .stuck { background: var(--ui-color-text); color: var(--ui-color-page); }
 `;
 
@@ -44,4 +46,9 @@ test('fillsQuiet fails for an open button', async () => {
 test('looksQuiet reads the fill alone, also of an open button', () => {
   expect(looksQuiet(button('plain', true))).toBe(true);
   expect(looksQuiet(button('inked', true))).toBe(false);
+});
+
+test('looksQuiet takes the quiet fill over the side ground, as in the top bar of a phone', () => {
+  expect(looksQuiet(button('on-side', false))).toBe(true);
+  expect(looksQuiet(button('on-ink', false))).toBe(false);
 });

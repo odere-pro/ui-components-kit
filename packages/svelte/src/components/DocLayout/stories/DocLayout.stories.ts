@@ -136,6 +136,17 @@ export const SideControls = {
   },
 };
 
+export const RightWideOnly = {
+  args: { ...fixtures.rightWideOnly, slots },
+  play: async (play: Play) => {
+    await page(play, 1265);
+    const outline = firstOf<HTMLElement>(play.canvasElement, 'aside[data-slot="right"]');
+    await expect(outline).not.toBeVisible();
+    await page(play, 1266);
+    await expect(outline).toBeVisible();
+  },
+};
+
 export const Top = {
   tags: ['visual-narrow'],
   args: {
