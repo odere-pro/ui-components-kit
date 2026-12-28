@@ -21,6 +21,7 @@ Bottom line: this folder is the research record behind the design system. It hol
 | [icons.md](icons.md) | The choice of the icon set on board R-5, the names in 2 other sets and the rejected sets | closed |
 | [agentic-ui.md](agentic-ui.md) | The agent UI practices with their sources | closed |
 | [trends.md](trends.md) | The web trends to follow and to avoid, and the rejected motion options of board R-6 | closed |
+| [site-fixes.md](site-fixes.md) | The general fixes that a site made, in 2 rounds, with the spec, the files and the tests of each | open: until each fix is built |
 
 ## Rules
 

@@ -33,6 +33,25 @@ Bottom line: build a document, a guide or a settings page with a [DocLayout](../
 
 The page `fixtures/astro-app/src/pages/pattern/document.astro` is this pattern, and `make pkg fixture` tests it.
 
+## A long page of parts
+
+- Each [Part](../../specs/Part.md) can show its number with `showNumber`, the same number as in the PartNav.
+- A [PartMenu](../../specs/PartMenu.md) at the start of a Part lists its sections on a screen with no right column.
+- A [PartEnd](../../specs/PartEnd.md) at the end of a Part goes to the part before and the part after.
+- A [PageFoot](../../specs/PageFoot.md) ends the page with the version and the date of the text.
+
+## A landing area
+
+A landing area is the first area of a document site, before part 1. It tells the reader what the site is and where to start. It is a composition, because each part of it has a spec: a [PageTitle](../../specs/PageTitle.md) with its lead, and 2 to 4 [Cards](../../specs/Card.md) with 1 [Link](../../specs/Link.md) each.
+
+- Make 1 Card for each role of the reader, such as "I use it", "I build it" and "I review it". The Card says what the role finds, and its Link goes to the first part for that role.
+- While the landing area is in view, no part is `current` in the PartNav.
+- A document site has 1 landing area or none. Only the start page has it.
+- Use a [Frame](../../specs/Frame.md) for this page, not a DocLayout. The PageTitle writes the `h1`, and a DocLayout would write a second one.
+- Put the PageTitle in the slot `header` of the Frame. Set `tallMesh` to let the mesh go on behind the Cards.
+- Give each Part `level={2}`.
+- On the tall mesh, put each Link and each muted text in a Card. Put no seal button there (S-2). The [PageTitle](../../specs/PageTitle.md) has the limits.
+
 ## Examples
 
 | Example | What it shows |
@@ -44,7 +63,7 @@ The page `fixtures/astro-app/src/pages/pattern/document.astro` is this pattern, 
 
 - Let the DocLayout write the `h1` from `title` (T-3).
 - Give each side slot that you fill a name with `leftLabel` and `rightLabel`.
-- Keep a paragraph, a list and a quote to the width of `width.measure`, 672 px or less (L-2, T-2).
+- For a page that is only long text, set `--ui-width-text` to `var(--ui-width-measure)` on the content. A line then has 672 px or less (L-2). With tables or diagrams, leave the full width.
 - Put the text of a document in the DocLayout, not in a page of its own design.
 - For a Markdown file, put a [Markdown](../../specs/Markdown.md) component in the default slot, with `omitTitle`.
 - Test the page at 320 CSS px. It must reflow with no horizontal scroll.
@@ -52,7 +71,7 @@ The page `fixtures/astro-app/src/pages/pattern/document.astro` is this pattern, 
 
 ## Don't
 
-- Don't add a Display title or a mesh to a document page (S-2, T-3).
+- Don't add a Display title or a mesh to a document page (S-2, T-3). Only the landing area of a site has them.
 - Don't forget the heading level. In a DocLayout, a Part has `level={2}` and a Section in it has `level={3}`.
 - Don't use the seal for text, such as a link or a heading. The library has no seal text (C-3).
 - Don't write a `style` attribute on the page. The style reads only `--ui-*` variables.

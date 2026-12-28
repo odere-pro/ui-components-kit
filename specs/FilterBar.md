@@ -24,6 +24,8 @@ Bottom line: a FilterBar is a group of chips. The user presses one chip, and the
 - After mount, only the behaviour `filters` writes `hidden` on the root, `aria-pressed` on the chips and `hidden` on each row that does not match. The 3 libraries do not bind these attributes after mount.
 - The chip with the value "" shows all rows. `data-values` on a row holds its filter values, separated by one space. The DataTable writes it from its cells, and a space in a cell text makes 2 filter values ([the pattern](../docs/patterns/filter-a-table.md)).
 - A row shows when the chip value is empty, or when one of the values in its `data-values` is the chip value.
+- A link or an address with a fragment can go to a row that a chip hides, or to a place in it. The behaviour then turns on the first chip, writes the count and scrolls to the row (Q-6). It does this when the page loads, too.
+- A row with `data-part="detail-row"` is the note of the row above it ([Table](Table.md) Q-21). The behaviour does not count it. When its row goes away, the note closes.
 - The FilterBar holds no logic. The behaviour `filters` holds the logic. The script of each library calls `filters.bindFilterBars(document)`. It binds each root once.
 - The behaviour finds the table by the `id` in `data-table` and reads each `tbody tr`. If no table has that `id`, the FilterBar stays `hidden`. If the table has rows and none has `data-values`, the FilterBar stays `hidden` too, because each chip except the first would show 0 rows (Q-4). The text rows of a Table, from the prop `rows`, have no `data-values`.
 - The build refuses props that break a rule of `filterBarProblems` in the core package: a `table`, a `list` or a `searchField` that is not the id of an element, no `table` and no `list`, a `table` together with a `list`, an empty `label` or `count`, a `count` with no `{caption}`, no chip, a first chip with a value that is not "", 2 chips with the same value, or a value with a space.
@@ -90,7 +92,7 @@ Bottom line: a FilterBar is a group of chips. The user presses one chip, and the
 
 | State | When it applies |
 |---|---|
-| pressed | A chip that the user has turned on. It has the ink fill: `color.text` with a `color.page` label, and no change on hover (SQ-5, [Button](Button.md)) |
+| pressed | A chip that the user has turned on. It has the ink fill: `color.text` with a `color.page` label, and no change on hover (K-1, SQ-5, [Button](Button.md)) |
 | hover | The pointer is on a chip. The look comes from the Button |
 | focus-visible | A chip has the keyboard focus. The focus ring shows (L-4) |
 | mobile screen | The screen is 390 px wide (S-5). The chips wrap to more lines, and each chip keeps its size and gap (Q-2) |
@@ -163,6 +165,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-3 | No rule gives the space between a FilterBar and its table. L-1 says only that a heading sits 21 px above its text. Which value does the parent layout use for the gap? | Who sets the gap: owner answer, 2026-12-22: the FilterBar has no outer margin. The parent layout sets the gap to its table (L-3). The value is open. A: 21 px (`space.5`). B: 13 px (`space.4`), the gap inside a card |
 | Q-4 | Closed. Without the script, the chips do nothing | Owner answer, 2026-12-22: option A. The FilterBar has the attribute `hidden` until the behaviour `filters` binds. The behaviour removes `hidden` when it binds (WCAG 4.1.2) |
 | Q-5 | Closed. A screen reader hears the same count from 2 FilterBars on one page, so the user cannot tell which table changed | Owner answer, 2026-12-22 (DataTable accessibility review): the count names its table. The text of `count` holds `{caption}`, and the behaviour `filters` writes the caption of the table there, for example "{shown} of {total} rows in {caption}" |
+| Q-6 | Closed. A link to a row did nothing while a chip hid the row | Owner answer, 2026-12-28: "Accept all". The behaviour turns on the first chip, so the row shows |
 
 ## Proposed terms
 

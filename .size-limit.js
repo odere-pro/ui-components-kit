@@ -31,7 +31,7 @@ const budgets = [
   code('markdown', 27500),
   code('astro', 250),
   files('astro', 'components', 'packages/astro/src/{components/*,form,list}/*.astro', 42300),
-  files('astro', 'facts for agents', 'packages/astro/dist/facts/**/*', 89700),
+  files('astro', 'facts for agents', 'packages/astro/dist/facts/**/*', 90200),
   files('astro', 'Markdown drawing', 'packages/astro/src/markdown/*.{astro,ts}', 3650),
   code('svelte', 250),
   files(
@@ -40,11 +40,11 @@ const budgets = [
     'packages/svelte/dist/src/{components/*,form,list}/*.svelte',
     51300,
   ),
-  files('svelte', 'facts for agents', 'packages/svelte/dist/facts/**/*', 89700),
+  files('svelte', 'facts for agents', 'packages/svelte/dist/facts/**/*', 90400),
   files('svelte', 'Markdown drawing', 'packages/svelte/dist/src/markdown/*.{svelte,js}', 3900),
   code('react', 250),
   files('react', 'components', 'packages/react/dist/{components/*,form,frame,list}/*.js', 51700),
-  files('react', 'facts for agents', 'packages/react/dist/facts/**/*', 95800),
+  files('react', 'facts for agents', 'packages/react/dist/facts/**/*', 96600),
   files('react', 'Markdown drawing', 'packages/react/dist/markdown/*.js', 5100),
 ];
 

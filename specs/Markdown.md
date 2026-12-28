@@ -18,7 +18,16 @@ Bottom line: the Markdown component reads a Markdown text and draws each part of
 - A comment does not show. An HTML tag does not show, and the text in it does. A tag `<br>` is a line break.
 - An `<a id="…">` or a `{#id}` at the end of a heading or a paragraph is an anchor, so a link to it works.
 - A picture of another site is a Link, until `figureHosts` holds the host of the site. Else the site could see who reads the page.
-- A code block shows as code. 2 languages have their own look: a `diff` block shows its removed and added lines, and a `csv` block shows a table. Mermaid text is not drawn, and code has no syntax colours. A page can give its own component for a code block.
+- A code block shows as code. 2 languages have their own look: a `diff` block shows its removed and added lines, and a `csv` block shows a table. Mermaid text is not drawn. A page can give its own component for a code block.
+- A code block with a language has the class `language-<name>` on its `code` element, such as `language-bash`. The name is the first word after the 3 backticks, in lower case. A highlighter of the page reads the class (Q-17).
+- The class has only letters, digits and the characters `+`, `#`, `-` and `_`. With another character in the name, or with no name, the `code` element has no class. So a text that nobody checked cannot write another class.
+- The component colours no code. The highlighter writes the `span` elements that [CopyButton](CopyButton.md) describes, and the theme gives their colours (C-11, Q-17).
+- A short ID or a short file name stays on 1 line. It does not break at its hyphen (Q-18). See [Short IDs and file names](#short-ids-and-file-names).
+- A cell of a table with 32 characters or less stays on 1 line. The component counts the text of the cell with no Markdown signs, and writes `data-short` ([Table](Table.md) Q-19).
+- Code in a line has the font, the size and the weight of its text. It is in italics and has the colour `color.code.option` (T-1, Q-20). A code block keeps the Code role.
+- With `texts.headingLink`, each heading of level 2 and 3 has the heading link of the [Section](Section.md) (Q-21). The text holds `{heading}`, such as "Link to {heading}".
+- A command that the reader can run is a code block, or an [InlineCommand](InlineCommand.md) when it is in a sentence. Markdown does not tell a command from other code, so a page in Astro gives its own component for `code`.
+- Markdown has no form for the keys of the keyboard, and the component drops the tag `<kbd>`. A page that shows keys writes a native `kbd`.
 - The component holds no fixed text. The prop `texts` gives each one.
 - Screen reader: the text is 1 `article` with the title of the text as its name. Each heading, list, table and link has its native element. A Table takes its name from the heading above it. A footnote number reads as "Footnote 1".
 - Keyboard: the Tab key stops at each Link, CopyButton and Table, in the order of the text.
@@ -34,6 +43,20 @@ Bottom line: the Markdown component reads a Markdown text and draws each part of
 - The space between 2 blocks is 21 px, and the space above a Section with an `h2` is 89 px, as between 2 Sections that a page writes (L-1). With `level: 2`, the Section has an `h3` and 55 px above it. A Section directly under the title is 34 px below it, as in a Part ([Part](Part.md) Q-7). 2 texts one after the other are 89 px apart. With a `part`, they have a divider between them too, as 2 Parts ([Part](Part.md) Q-2).
 - 2 texts on 1 page do not share an id. When a text has an id that an earlier text of the page has, each id of it gets a prefix such as `text-2-`. The links in the text follow. A page that links to a place in the second text sets `idPrefix`, so the id is fixed.
 - A `tree` keeps the ids that it has. When 2 trees are on 1 page, give each its own `idPrefix` in `parseMarkdown`.
+
+### Short IDs and file names
+
+The component puts a short ID or a short file name of a text in a `span` with the attribute `data-unbroken`. The style gives it `white-space: nowrap`.
+
+| Form | What it is | Example |
+|---|---|---|
+| ID | Capital letters and digits, then 1 or more groups of a hyphen, optional capital letters and digits | `R-M10`, `WCAG-2-4` |
+| File name | A name with a hyphen, a dot and an ending of 2 to 5 small letters | `write-a-spec.md` |
+
+- Each form has 24 characters or less. A longer one can break, so a phone of 320 px does not scroll to the side.
+- A part of a path or of a longer word is not a short ID. `docs/write-a-spec.md` can break.
+- Code in a line, a code block and an address keep their own wrap.
+- The limit of 24 characters is one constant of the package `markdown`. It is not a token (Q-18).
 
 ### What draws each part
 
@@ -96,8 +119,11 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | Toc | Page | `tree.sections` is its `items`. A list of links in the text stays a list, because the text can add words to it |
 | DocLayout | Page | `tree.title` is its `title`, with `omitTitle` on the Markdown |
 | PartNav | Page | `tree.title` is the `label` of a link to the `id` of the root |
+| PartMenu | Page | `tree.sections` is its `items`, as for the Toc. It shows them on a small screen |
 | Part | None | The root behaves as a Part. A Part needs a kicker, and Markdown has none |
-| PageTitle | None | It has a mesh, and a document has none (S-2). The title of a text is an H1 (T-3) |
+| PartEnd | None | It links to the part before and the part after. A file does not know its place between other files |
+| PageFoot | None | Front matter can hold the version and the date. `tree.frontMatter` gives the text to the page |
+| PageTitle | None | It has a mesh, and a document has none, except the landing area of a site (S-2). The title of a text is an H1 (T-3) |
 | Lead | None | Markdown does not mark the opening sentence. The first paragraph of a file can be a row of badges or 10 lines |
 | Kicker | None | Front matter can hold it, and its names are different in each repository. `tree.frontMatter` gives the text to the page |
 | Frame | None | It is the page around the text |
@@ -118,6 +144,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | Dialog | None | It needs an action of the app |
 | SearchDialog | None | It needs the pages of the app. The page can use `tree.headings` as its data |
 | Toast | None | It needs an event of the app |
+| InlineCommand | None | Code in a line can be a name or a value. Markdown does not say that it is a command to copy |
 | AppNav | None | It is the navigation of the app |
 | FilterBar | None | It needs the filters of the page. A page can put a DataTable of its own next to it |
 | Field | None | Markdown has no form |
@@ -173,7 +200,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | Prop | Values | Default | Definition |
 |---|---|---|---|
 | `text` | `string` | None | The Markdown text. The page gives it, or a `tree` in Astro |
-| `texts` | `{ copy, externalHint, table, footnotes, footnote, back, done, open, added?, removed? }`, required | None | Each fixed text. See the table under this one |
+| `texts` | `{ copy, externalHint, table, footnotes, footnote, back, done, open, added?, removed?, headingLink? }`, required | None | Each fixed text. See the table under this one |
 | `part` | `string` | None | The number of the part, for a [Toc](Toc.md) with the same `part`. The behaviour `scrollspy` then marks the heading in view |
 | `omitTitle` | `boolean` | `false` | Leaves out the first `h1`. Use it when the page shows the title, for example in a [DocLayout](DocLayout.md) |
 | `level` | `1` or `2`: a `number` | `1` | The level of the title of the text. With `2`, each Section has an `h3` |
@@ -186,6 +213,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | `externalHint` | The new tab text of an external [Link](Link.md) |
 | `table` | The name of a table with no heading above it |
 | `footnotes` | The name of the list of footnotes |
+| `headingLink` | The name of the heading link, with `{heading}` in it. Optional. Without it, no heading has the link (Q-21) |
 | `footnote` | The word before the number of a footnote, for a screen reader |
 | `back` | The Link from a footnote back to the text |
 | `done`, `open` | The state of a task, for a screen reader |
@@ -207,12 +235,13 @@ The style reads only `--ui-*` variables. Each component in the text reads its ow
 | `space.7` | `--ui-space-7` | 55 px | L-1 | Above an `h3` and a Section with an `h3`, around a divider, above the footnotes, and under the line between 2 texts with a `part` |
 | `space.6` | `--ui-space-6` | 34 px | L-1 | Above an `h4`, an `h5` and an `h6`. From the title to a Section directly under it |
 | `space.5` | `--ui-space-5` | 21 px | L-1 | Between 2 blocks, from a heading to its text, and above a heading of level 3 to 6 straight after an `h2` or `h3` |
-| `width.measure` | `--ui-width-measure` | 672 px | L-2, T-2 | The largest width of a paragraph, a list, a quote, a Callout and the footnotes. A Table, a code block and a Figure take the full width |
+| `width.text` | `--ui-width-text` | 100%. A page can set `var(--ui-width-measure)`, 672 px (Q-19) | L-2, T-2 | The largest width of a paragraph, a list, a quote, a Callout and the footnotes |
 | `focus.width`, `focus.offset`, `color.focus` | `--ui-focus-width`, `--ui-focus-offset`, `--ui-color-focus` | 2 px, 2 px, the focus colour | L-4 | The ring of a heading or a footnote that a link goes to |
 | `border.width` | `--ui-border-width` | 1 px | L-4 | The line above the footnotes and the line between 2 texts with a `part` |
 | `color.line` | `--ui-color-line` | Light `#D5D4D0`, dark `#333333` | L-4 | The line above the footnotes and the line between 2 texts with a `part` |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The text |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2 | The footnotes |
+| `color.code.option` | `--ui-color-code-option` | C-11 gives each mode | C-11, T-1 | Code in a line (Q-20) |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | All text that is not code |
 | `type.body.*` | `--ui-type-body-*` | 16 px, line height 26 px, weight 400 | T-2 | The text |
 | `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px | T-2 | The footnotes and the number of a footnote |
@@ -228,7 +257,7 @@ The style reads only `--ui-*` variables. Each component in the text reads its ow
 | DS-2 | `color.text` on `color.page` is 17.66:1 light and 16.44:1 dark. `color.muted` on `color.page` is 6.09:1 and 5.54:1. `color.subtle` on `color.page` is 3.35:1 and 3.46:1, over the 3:1 for a part that is not text (C-5) |
 | DS-3 | The style uses only the variables of the section "Tokens" |
 | DS-4 | The spec uses the terms Markdown, Section, Part, Callout, Link, Table, DataTable, CopyButton, Figure, Toc, PartNav, DocLayout and slot. The vocabulary has Markdown and Callout |
-| DS-5 | A root with a `part` takes the focus from a link to it, as a [Part](Part.md), and shows the ring around its title, or around the text when the page shows the title. A root with no `part` takes no focus. Each Link, CopyButton and Table shows its own ring. A heading, a Section or a footnote shows the ring after a link of the keyboard goes to it |
+| DS-5 | A root with a `part` takes the focus from a link to it, as a [Part](Part.md), and shows the ring around its title, or around the text when the page shows the title. A title in a `header` of the root counts too, so a root that is also a Part has no ring around the full part (Q-22). A root with no `part` takes no focus. Each Link, CopyButton and Table shows its own ring. A heading, a Section or a footnote shows the ring after a link of the keyboard goes to it |
 | DS-6 | A Link in a line of text is an inline target. A CopyButton is 34 px high |
 | DS-7 | The style has no transition and no animation |
 
@@ -243,6 +272,21 @@ The style reads only `--ui-*` variables. Each component in the text reads its ow
 | `underTitle` | `text`: a title and a heading of level 2, `texts`, `level: 2` | An `h2` and an `h3`, for a page that has an `h1` |
 | `inPart` | `text`: 2 headings of level 2, `texts`, `part: "1"` | The headings that a Toc can mark |
 
+These cases are not fixtures of the core contract. A story or a test sets them.
+
+| Case | Props | Shows |
+|---|---|---|
+| `language` | `text`: a `bash` block, a block with the language `a"b` and a block with no language, `texts` | The first `code` element has the class `language-bash`. The 2 others have no class (Q-17) |
+| `shortIds` | `text`: a paragraph with `R-M10`, `write-a-spec.md`, `docs/write-a-spec.md` and an ID of 25 characters, `texts`, in a frame of 320 px | The first 2 stay on 1 line. The last 2 can break, and the page does not scroll to the side (Q-18) |
+| `shortCells` | `text`: a table with a cell of 32 characters and a cell of 33 characters, `texts` | Only the first cell has `data-short` ([Table](Table.md) Q-19) |
+| `fullWidth` | As `elements`, in a frame of 1280 px | The text is as wide as the tables (Q-19) |
+| `shortLines` | As `fullWidth`, in an element that sets `--ui-width-text: var(--ui-width-measure)` | The text is 672 px wide or less (Q-19) |
+| `inlineCode` | `text`: a paragraph, a heading of level 3 and a table cell, each with code in a line, `texts` | The code has the font and the size of its text, italics and the colour of C-11. In a Link, it has the colour of the Link (Q-20) |
+| `headingLinks` | As `inPart`, with `texts.headingLink: "Link to {heading}"` | The sign `#` after each title on hover and with the keyboard focus. A test reads its name (Q-21) |
+| `partFocus` | A root with the classes `ui-part` and `ui-markdown` and its `h1` in a `header`. The test goes to it with a link of the keyboard | The ring is around the title. No ring is around the part (Q-22) |
+
+- The tests check the 8 cases in each library. The text that a screen reader gets and the text that a user copies do not change with `data-unbroken`.
+
 ## Questions to the owner
 
 | ID | Question | Options |
@@ -252,7 +296,7 @@ The style reads only `--ui-*` variables. Each component in the text reads its ow
 | Q-3 | Closed. Markdown gives a table no name, and a Table needs one | Owner answer, 2026-12-22: the heading above names the table for a screen reader, and nothing more shows |
 | Q-4 | Closed. No rule gave the look of a quote | Owner answer, 2026-12-22: a 1 px line at its start (K-13). Its grey is open: [Callout](Callout.md) Q-2 |
 | Q-5 | Closed. L-1 named no space for a heading level | Owner answer, 2026-12-22: 89 px above an `h2`, 55 px above an `h3` and 34 px above a smaller heading (L-1). The option of 1 step less for each, 55, 34 and 21 px, is not picked |
-| Q-6 | T-2 gives code 13 px. Code in a heading of 42 px then looks too small | A: code in a heading takes the size of the heading. B: 13 px in each place. The style uses A until the owner answers |
+| Q-6 | Closed by Q-20. T-2 gives code 13 px. Code in a heading of 42 px then looks too small | Code in a line takes the size of its text, also in a heading |
 | Q-7 | K-10 gives a picture a frame and corners. A picture in a line of text is often a badge or a small icon | A: no frame and no corner in a line of text. B: the look of K-10 in each place. The style uses A until the owner answers |
 | Q-8 | No rule gives the look of footnotes | A: Small, 13 px, in the muted colour. B: Body in the text colour. The style uses A until the owner answers |
 | Q-9 | Closed. Strong text had weight 500 in this component only, and 700 in a Table or a Callout on its own | Owner answer, 2026-12-22: 500 in each component (T-2) |
@@ -263,3 +307,9 @@ The style reads only `--ui-*` variables. Each component in the text reads its ow
 | Q-14 | L-1 gives 55 px above a heading of level 3 in a Markdown text. It does not say if the level is that of the file or that of the page. The [Section](Section.md) has 89 px above each Section, also with an `h3` | A: the level of the page, so 55 px with `level: 2`. B: the level of the file, so 89 px. Built as A |
 | Q-15 | No rule gives the headings of an answer in a chat | A: the chat has an `h2` for its name, and the answer has `level: 2`, so its headings start at H3, 26 px. B: H4, 16 px, for a narrow chat. Built as A |
 | Q-16 | L-1 gives 55 px or 34 px above a heading of level 3 to 6, with no exception. A heading straight after an `h2` or an `h3` has 21 px here | A: 21 px, because the 2 headings belong together. B: the space of L-1 in each place. Built as A |
+| Q-17 | Closed. The tree has the language of a code block, and the markup lost it. So a page could not colour the code | Owner answer, 2026-12-27: "Colour tokens in the kit". The markup has `language-<name>`, the library gives the colours, and the app brings the highlighter ([CopyButton](CopyButton.md) Q-10) |
+| Q-18 | Closed. A browser breaks a line at a hyphen, so `R-M10` showed as "R-" and "M10" | Owner answer, 2026-12-27: approved in the plan of the site improvements. An ID or a file name of 24 characters or less stays on 1 line |
+| Q-19 | Closed. A page with wide tables had text of 672 px next to tables of the full width | Owner answer, 2026-12-28: "full width". It is the default. A page that wants short lines sets `--ui-width-text: var(--ui-width-measure)` on the element around its content (L-2). This replaces the answer of 2026-12-27, where 672 px was the default |
+| Q-20 | Closed. Code in a line had the font Fragment Mono at 13 px and looked smaller than its text | Owner answer, 2026-12-28: "do not change the font, a little different colour and the cursive is fine". T-1 has the rule. The colour is that of an option (C-11). Geist has no italic drawing, so the browser slants the letters |
+| Q-21 | Closed. A reader could not link to a heading of a text | Owner answer, 2026-12-28: "Accept all". The heading link of the [Section](Section.md), only with `texts.headingLink` |
+| Q-22 | Closed. A root that is also a Part drew the ring around the full part, because its style looks for a title only as a direct child | L-4 puts the ring on the title. So this is a fault, not a choice |

@@ -24,6 +24,7 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 - A bad CSV fails the build with a message that names the line ([Q-2](#questions-to-the-owner)). A bad CSV has a row with fewer or more cells than the header row, or a quote with no end. A page never shows a bad table.
 - The behaviour `csv-table` removes the carriage return of a line end of carriage return and line feed ([Q-7](#questions-to-the-owner)).
 - A cell of a number column keeps its number and its unit on 1 line, such as "14 min".
+- A cell of 32 characters or less stays on 1 line, in each kind of column. The DataTable writes `data-short` on it, with the function of the [Table](Table.md) ([Q-14](#questions-to-the-owner), Table Q-19).
 - Each other long cell wraps at the width of its column, with no measure limit, and the row grows past 55 px ([Q-8](#questions-to-the-owner), [Q-12](#questions-to-the-owner)).
 - The first cell of each body row is a row header cell, `th` with `scope="row"`, as the default of [Table.md](Table.md) (Table Q-14, [Q-11](#questions-to-the-owner)). A screen reader reads it as the name of the row. An empty first cell is a plain `td`, so no `th` is empty.
 - When the whole text of a body cell is a key of `badges`, the cell shows a [Badge](Badge.md). The label is the cell text, and the tone is the value of the key. The match is exact and case-sensitive.
@@ -82,6 +83,7 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 | `filterColumns` | A list of `string`: the names of header cells ([Q-9](#questions-to-the-owner)) | An empty list | The columns that give the filter values of each row |
 | `compact` | `boolean` | No value | The compact row of K-7, as the prop of [Table.md](Table.md) ([Q-4](#questions-to-the-owner)) |
 | `total` | `string[]` | No value | The values of the total row, one for each header cell, or fewer. The first value names the row, and an empty name is an error. With no value or an empty list, the DataTable has no total row |
+| `stickyHead` | `boolean` | `false` | The header row stays at the top of the window, as the prop of [Table.md](Table.md) (Q-16) |
 | `captionHidden` | `boolean` | No value | Hides the caption from view, as the prop of [Table.md](Table.md). Use it only if a title directly above says the same (K-7) |
 
 - The prop gives the filter values only, not a Badge. The objects `badges` and `agentStates` act on each body cell of each column.
@@ -152,8 +154,10 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `quoted` | `caption: "Quoted cells"`, `csv: "name,note\nitem-1,\"one, two\"\nitem-2,\"say \"\"yes\"\"\""` | A comma inside quotes, and a doubled quote |
 | `headerOnly` | `caption: "No result yet"`, `csv: "name,result"` | A header row and no body row, with no empty state ([Q-3](#questions-to-the-owner)) |
 | `unevenRows` | `caption: "Uneven rows"`, `csv: "name,result\nitem-1\nitem-2,Pass,extra"` | A short row and a long row. The build fails with a message that names line 2 (Q-2). A test checks the build error. It is not a story |
+| `shortCells` | `caption: "Checks of each rule"`, `csv: "rule,result,note\nR-M10,Not checked,A note of 32 characters is short\nR-M11,Pass,A note of 33 characters can wrap."`, in a frame of 390 px | The note of 33 characters wraps. Each other body cell stays on 1 line (Q-14) |
 
 - The story `NumberNarrow` shows a number column at 240 px: "14 min" stays on 1 line and the page does not scroll to the side.
+- The tests check `shortCells` in each library: the DataTable writes `data-short` on the same cells as the Table does for the same text. A Badge cell has it when its label has 32 characters or less.
 - The fixture names are the names of the core contract. The Badge labels use sentence case, as [Badge.md](Badge.md) does.
 - The cases `quoted`, `headerOnly` and `unevenRows` test the behaviour `csv-table` and the questions Q-2 and Q-3.
 - The fixture `plain` and the 3 cases give no `id`. Their `table` element has no `id` attribute. A test checks that the attribute is absent, not empty.
@@ -171,12 +175,15 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-5 | To confirm. The Table has number columns. The DataTable of the import source has none. K-7 asks for tabular figures for numbers | Built as the design guide, to confirm: the prop `columns` gives the kind of a column: `text`, `number` or `code`. A number or a time is muted at the end side. Code uses the type role Code, muted. This answer replaces option B, which had no number columns |
 | Q-6 | Closed. The import source makes `caption` optional. With no caption, the focusable table has no name (DS-1) | Owner answer, 2026-12-22: option A. `caption` is required. The core contract follows, and its fixture `plain` gets a caption |
 | Q-7 | Closed. A carriage return stays at the end of the last cell of each row | Owner answer, 2026-12-22: option A. The behaviour `csv-table` removes the carriage return |
-| Q-8 | Closed. No rule says what a long cell does in a row of K-7 | Owner answer, 2026-12-22: option A. The cell wraps, and the row grows past its size |
+| Q-8 | Closed. No rule says what a long cell does in a row of K-7 | Owner answer, 2026-12-22: option A. The cell wraps, and the row grows past its size. Changed by Q-14, 2026-12-27: a cell of 32 characters or less does not wrap |
 | Q-9 | Closed. The core contract names the prop of the filter columns with the word "tag", which the vocabulary does not allow for a chip | Owner answer, 2026-12-22: the prop is `filterColumns`. The core contract follows |
 | Q-10 | Closed. [Table](Table.md) Q-9 puts the tab stop and the focus ring on a scroll box with `role="region"` around the table. This spec still puts them on the `table` element, and it takes the parts of Table.md | Owner answer, 2026-12-22: option A. The DataTable follows the Table: the tab stop and the focus ring are on the scroll box, and the `table` has no `tabindex` |
 | Q-11 | Closed. The first cell of each body row is a row header cell, as the default of [Table.md](Table.md). A Badge column in the first place gives each row a name such as "Pass" | Owner answer, 2026-12-22: option A. The first CSV column is always the row header. The page puts the column that names each row first. The DataTable has no prop `rowHeader` |
 | Q-12 | Closed. T-2 limits the line length of body text to `width.measure`. No rule says if a long cell that wraps has this limit | Owner answer, 2026-12-22: option A. A cell has no measure limit. It wraps at the width of its column (Q-8) |
 | Q-13 | To confirm. A-2 asks for the state of an agent in words with its mark and its wash. A Badge has no tone for working, so a table could not show it | Built as the design guide, to confirm: the prop `agentStates` maps a cell text to an agent state, and the cell shows an [AgentState](AgentState.md) |
+| Q-14 | Closed. Only a number cell stayed on 1 line. A short text cell wrapped in a narrow column | Owner answer, 2026-12-27: approved in the plan of the site improvements. The rule of [Table](Table.md) Q-19, for each kind of column (K-7) |
+| Q-15 | Closed. A column name wrapped, and a short value sat in the centre of a high row | Owner answer, 2026-12-28: as [Table](Table.md) Q-20. Each header cell stays on 1 line, and the cells of a row align on the first line (K-7) |
+| Q-16 | Closed. A long table lost the names of its columns, a long cell got a narrow column, and the eye lost the line of a row | Owner answer, 2026-12-28: "Accept all". As [Table](Table.md) Q-22, Q-23 and Q-24: the prop `stickyHead`, a least width of 144 px for a long cell and `color.surface` on hover |
 
 ## Proposed terms
 

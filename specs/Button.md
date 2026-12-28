@@ -21,13 +21,15 @@ Bottom line: a Button is a native button with a text label that runs one task on
 - The prop `iconAlone` shows only the icon of the slot. The label is visually hidden and stays the accessible name (M-1, K-1). If the slot has no icon, the Button shows its label, so no Button is empty.
 - When `pressed` has a value, the Button is a toggle. It writes `aria-pressed="true"` or `aria-pressed="false"`.
 - When `pressed` has no value, the Button writes no `aria-pressed` attribute. Then it is not a toggle.
-- A Button that is turned on has an ink fill, as the checked box of K-4 (K-1). This is true for a chip and for a `plain` toggle (Q-12). The label on the ink fill is `color.page` (Q-9). Hover does not change the ink fill (Q-10). In print, the seal and the ink fill keep their colours, so the turned-on state shows on paper (C-8).
+- A button that opens and closes a part is a toggle too. It has `aria-expanded`, not `aria-pressed` (Q-16). The part that composes the Button writes `aria-expanded`, because the Button has no prop for it.
+- No Button has `aria-pressed` and `aria-expanded` together. A screen reader would read 2 states for 1 press (Q-16).
+- A Button that is turned on has an ink fill, as the checked box of K-4 (K-1). This is true for a chip and for a `plain` toggle (Q-12), and for a Button with `aria-expanded="true"` (Q-16). The label on the ink fill is `color.page` (Q-9). Hover does not change the ink fill (Q-10). In print, the seal and the ink fill keep their colours, so the turned-on state shows on paper (C-8).
 - The Button holds no logic. A behaviour, for example `filters`, reads `data-value` and sets `aria-pressed` on each chip.
 - Each library writes only the first value of `aria-pressed`. After the first render, the behaviour owns it, and a library does not write it again from its own state.
-- The style selects the turned-on look with `[aria-pressed="true"]`, not with a class or a `data-` attribute.
+- The style selects the turned-on look with `[aria-pressed="true"]` and `[aria-expanded="true"]`, not with a class or a `data-` attribute.
 - The Button writes `data-variant` with its variant, `data-seal` when `seal` is `true` and `data-large` when `large` is `true`. It writes no style attribute and no inline handler.
 - Keyboard: Tab moves the focus to the Button. Enter and Space activate it. The native element gives these keys.
-- Screen reader: it reads the label as the name, and the role "button". For a toggle, it also reads "pressed" or "not pressed".
+- Screen reader: it reads the label as the name, and the role "button". For a toggle, it also reads "pressed" or "not pressed". For a Button with `aria-expanded`, it reads "expanded" or "collapsed".
 
 ## Anatomy
 
@@ -83,6 +85,7 @@ Bottom line: a Button is a native button with a text label that runs one task on
 | hover | The pointer is on the Button | Seal button: 106% brightness. Quiet button: ink at 11% (K-2). The fill fades in 150 ms (K-2, M-3) |
 | focus-visible | The Button has the keyboard focus | A 2 px ring in the focus colour, 2 px outside the edge. The layout does not move (K-2, L-4) |
 | pressed | `pressed` is `true`: the user has turned on the toggle | An ink fill, as the checked box of K-4 (K-1), with the label in `color.page` (Q-9). The same for a `chip` and a `plain` toggle (Q-12). Hover and hold do not change it (Q-10). In forced colours, the fill and the text have the system colours of a selected text, the edge is `ButtonBorder` and the focus ring is `CanvasText` |
+| open | The Button has `aria-expanded="true"`: the part that it opens shows | The look of the state `pressed`, in each mode, in print and in forced colours (K-1, Q-16). With `aria-expanded="false"`, the look of a quiet button |
 | disabled | `disabled` is `true` | 40% opacity, no pointer (K-2) |
 | sending | `sending` is `true` | The words of `sendingLabel` in place of the label. The fill stays, also on hover and while the user holds the Button down. The size does not change (K-2) |
 
@@ -135,7 +138,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `<button type="button">`, or `<button type="submit">` with `submit`. No ARIA role. `aria-pressed` only for a toggle. `aria-describedby` only from `describedBy`. `aria-current="true"` only from `current`, and never with `aria-pressed`: a current item is not a toggle. `hidden` removes the Button from the page and from the tab order: the rule `[hidden]` in `@layer reset` of `packages/css/styles/theme/base.css` sets `display: none !important`, which wins over the `inline-flex` of the Button. The page that uses the Button puts an element with each `id` on the page: the contract cannot see the page, so the story of the part checks the description. Tab, Enter and Space come from the native element. The label is the accessible name. The pressed look is a change of lightness, not of hue. The ink fill against the quiet fill is 15.28:1 light and 13.70:1 dark on the page (C-5). So colour is not its only sign, and `aria-pressed` gives the state to a screen reader. The icon has `aria-hidden="true"`. With `disabled`, the native `disabled` attribute removes the Button from the tab order. A screen reader reads it as unavailable |
+| DS-1 | The native `<button type="button">`, or `<button type="submit">` with `submit`. No ARIA role. `aria-pressed` only for a toggle that is on or off. `aria-expanded` only for a toggle that opens and closes a part, and never with `aria-pressed`. `aria-describedby` only from `describedBy`. `aria-current="true"` only from `current`, and never with `aria-pressed`: a current item is not a toggle. `hidden` removes the Button from the page and from the tab order: the rule `[hidden]` in `@layer reset` of `packages/css/styles/theme/base.css` sets `display: none !important`, which wins over the `inline-flex` of the Button. The page that uses the Button puts an element with each `id` on the page: the contract cannot see the page, so the story of the part checks the description. Tab, Enter and Space come from the native element. The label is the accessible name. The pressed look is a change of lightness, not of hue. The ink fill against the quiet fill is 15.28:1 light and 13.70:1 dark on the page (C-5). So colour is not its only sign, and `aria-pressed` gives the state to a screen reader. The icon has `aria-hidden="true"`. With `disabled`, the native `disabled` attribute removes the Button from the tab order. A screen reader reads it as unavailable |
 | DS-2 | Test these pairs in each mode: `color.text` on `color.fill.quiet` (C-5: 15.28, 14.04, 13.70 and 12.46 to 1), the label on the seal (`color.on-seal` on `color.seal`: 4.97 and 5.44 to 1), `color.focus` on `color.page` and on `color.surface` (4.52, 4.17, 5.02 and 4.62 to 1). The label on the ink fill is `color.page` on `color.text`: 17.66:1 light and 16.44:1 dark (C-5, Q-9). C-5 has no row for text on ink at 11% and 15% or for the seal at 106% and 94%. The test must compute them. Code computed the light seal at 106% (`#C85200`) with a white label at 4.50:1, at the limit of 4.5:1 |
 | DS-3 | The style uses only the variables of the section "Tokens". The brightness of K-2 and the 40% opacity are raw values in the style, as the owner chose (Q-6) |
 | DS-4 | The spec uses the terms Button, `plain`, `chip`, `pressed`, `current`, `hidden`, label, focus ring, CopyButton, FilterBar and `filters`. 1 term is missing: see "Proposed terms" |
@@ -175,6 +178,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 - The story `Submit` presses the Button and presses Enter in a field, and the form submits 1 time each. An empty required field stops it.
 - The story `ReadyToSend` measures the width before and after, and checks the name, the focus and that a press sends the form only 1 time.
 - The tests check `sending`: no words, a `chip`, a toggle and `iconAlone` are each a problem.
+- The case `expanded` is not a fixture of the core contract, because `aria-expanded` is not a prop. The story composes 2 Buttons: one with `aria-expanded="false"` and one with `aria-expanded="true"`.
+- The tests check `expanded` in each library. The open Button has the same fill, label colour and icon colour as `plainPressed`, at rest, on hover and while held. The closed Button has the look of `default`.
 - The tests check `describedBy`: `described` writes `aria-describedby="change-1"`, `default` writes no `aria-describedby`, and an empty `describedBy` writes no `aria-describedby`.
 - The tests check `current` and `hidden`: `current` writes `aria-current="true"`, `hidden` writes `hidden`, `default` writes neither, and `current` with `pressed` or `seal` is a problem.
 
@@ -199,6 +204,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Q-13 | K-1 gives the seal look to the most important action of a page. No rule says if a `chip` can take it | A: the seal prop only on a `plain` Button. B: a `chip` can also take it. Answered A, 2026-12-22: the seal prop only on a `plain` Button |
 | Q-14 | M-1 asks for a text label with an icon alone. The Button always showed its label | See [Composer](Composer.md) Q-1. Answered A, 2026-12-22 ("Accept recommended"): the prop `iconAlone` |
 | Q-15 | No rule gives the look of a Button while the app sends its form. [forms.md](../docs/design/forms.md) lists it as open | A (recommended): the label changes to a text of the app, such as "Saving the order", and nothing moves. B: the label stays, and the icon `spinner_ios` turns before it. It needs a rule for the motion. Answered A, 2026-12-27: new words, and the Button is as wide as its longer label |
+| Q-16 | K-1 gave the ink fill to a Button that is turned on. A Button that opens a part had the same look open and closed | A: the ink fill of K-1 for `aria-expanded="true"` too. B: a quiet fill and a change of the icon. C: no change. Answered A, 2026-12-27: "all toggle buttons must have toggle state", with the option "Ink fill when on" |
 
 ## Proposed terms
 

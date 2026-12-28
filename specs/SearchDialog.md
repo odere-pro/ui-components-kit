@@ -26,6 +26,20 @@ Bottom line: a SearchDialog is a window on top of the page with a search field a
 - On a keyboard with other letters, such as Cyrillic, the place of the key counts.
 - The Web Content Accessibility Guidelines (WCAG) 2.1.4 cover a shortcut that is only 1 letter, digit or sign: a user who speaks to the computer or presses a key by accident starts it. A shortcut with Cmd or Ctrl does not have this risk. The prop `shortcut` changes the letter, and `off` switches the shortcut off.
 - The button has `aria-keyshortcuts`. The keys on the button are hidden from a screen reader, because that attribute gives them.
+- With `slashKey`, the sign `/` opens the window too (Q-18). It does nothing in a field, in an editable text, while a modal is open, or with Cmd, Ctrl or Alt. The sign counts, not the place of the key, because a Swedish keyboard writes `/` with Shift.
+- `slashKey` is off by default. `/` is a shortcut of 1 sign, so WCAG 2.1.4 asks for a way to turn it off. A page that sets `slashKey` gives the user that setting.
+
+### A place that can be hidden
+
+- A dialog in a part with `display: none` does not open. A side slot of a [Frame](Frame.md) is such a part when the user collapses it, so a SearchDialog in it stops to work.
+- So the page puts the SearchDialog in a part that always shows, such as the main slot, and sets `omitButton` (Q-19).
+- The page then puts its own search [Button](Button.md) in each place that needs one, such as the left slot and the start of the main slot. Each one has the attribute `data-ui-search-open` with the `id` of the SearchDialog.
+- The behaviour `searchWindow` opens the window on a press of such a Button. After the window closes, the focus goes back to it.
+- The page moves no element. A script that moves an element of Svelte or React breaks the next update of the library.
+
+### A result in a filtered table
+
+- A result can go to a row that a [FilterBar](FilterBar.md) hides. The FilterBar then turns on its first chip, so the row shows ([FilterBar](FilterBar.md) Q-6).
 
 ### Open and close
 
@@ -40,7 +54,7 @@ Bottom line: a SearchDialog is a window on top of the page with a search field a
 - The filters are a toolbar with 1 Tab stop. In the row, Left Arrow and Right Arrow move the focus, and Enter or Space presses a filter.
 - In the field, Left Arrow and Right Arrow move in the text. A shortcut that changes the filter from the field would take these keys from the text (WCAG 2.1.1).
 - Down Arrow on a filter goes back to the field and marks the first result, so the user does not go back with Shift+Tab.
-- The filters are Buttons with `aria-pressed`, as in the FilterBar. 1 filter is on at a time. A radio group would change the results with each arrow key, and a server would get a request for each step.
+- The filters are Buttons with `aria-pressed`, as in the FilterBar. The filter that is on has the ink fill (K-1). 1 filter is on at a time. A radio group would change the results with each arrow key, and a server would get a request for each step.
 
 Keyboard:
 
@@ -112,6 +126,8 @@ Keyboard:
 | `shortcut` | `string`: 1 letter or digit, or `off` | `k` | The key that opens the window with Cmd or Ctrl |
 | `controlKey` | `string` | No keys on the button | The text of the Control key, such as "Ctrl" |
 | `searchPage` | `string` | No link | The address of a search page, for a page with no script |
+| `slashKey` | `boolean` | `false` | `/` opens the window too, outside a field (Q-18) |
+| `omitButton` | `boolean` | `false` | The SearchDialog has no button of its own. The page opens it with a Button that has `data-ui-search-open` (Q-19) |
 | `remote` | `boolean` | `false` | The page finds the results |
 | `loading` | `boolean` | `false` | The first results are not there yet |
 | `loadingText` | `string` | No text | The text while the user waits. Give it with `remote` or `loading` |
@@ -211,6 +227,9 @@ These cases are not fixtures of the core contract:
 | `nothingFound` | As `default` | `emptyText` |
 | `sameMarkup` | As `default` | The rows of `showResults` have the same markup as those of the Astro file |
 | `keyboard` | As `default` | The shortcut, the arrow keys, Enter, the filters and the focus back |
+| `slash` | As `default`, `slashKey: true`, with a text field next to it | `/` opens the window. In the field, `/` writes the sign (Q-18) |
+| `hiddenPlace` | As `default`, `omitButton: true`, in the main slot of a Frame with `sideControls`. 1 Button with `data-ui-search-open` in the left slot, and 1 in the main slot | The window opens with the shortcut and with the second Button while the left slot is collapsed (Q-19) |
+| `resultIcons` | As `default`, with a different `icon` in each group | Each kind of result has its icon |
 
 ## Questions to the owner
 
@@ -227,3 +246,5 @@ These cases are not fixtures of the core contract:
 | Q-9 | K-4 gives an empty state an icon, a title, a text, a button and a dashed line. No rule gives the text of a search with no match or of loading | A: 1 muted line in the Small role with a padding of 21 px. B: the EmptyState. The component has A, because the window then keeps its size while the user writes |
 | Q-10 | K-8 gives a dialog a title and 1 seal button. This window asks no question | A: no title and no seal button. The name of the window is only for a screen reader. B: a title above the field. The component has A |
 | Q-11 | No rule gives the width of the end text | A: 40% of the row at most, and below 440 px a line of its own. B: no limit. The component has A |
+| Q-18 | Closed. A site opens the search with `/` too. The owner did not name this key, and WCAG 2.1.4 limits a shortcut of 1 sign | Owner answer, 2026-12-28: "Accept all". An option, off by default. A page that turns it on gives the user a setting to turn it off (WCAG 2.1.4) |
+| Q-19 | Closed. The search did not open while its side slot was collapsed. The site moved the element with a script | Owner answer, 2026-12-28: "Accept all". The SearchDialog is in a part that always shows, and other Buttons open it. No script moves the element, because that breaks Svelte and React |

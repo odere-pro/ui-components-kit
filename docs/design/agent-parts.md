@@ -74,7 +74,7 @@ The line has 3:1 or more at its weakest point (C-6 of [colour.md](colour.md)), b
 - The `AgentLine` of a `ChangePreview` says that the agent waits for input until the user decides. Then it says done.
 - `ProgressLog` has no fill and no border around it, so it stays quiet next to the conversation. Each row has a 1 px line in the line colour under it.
 - A row of `ProgressLog` has the icon of its state, its title, its command and its time. In a row that is working or done, the word of the state is for a screen reader only. A row that waits for input or has an error shows its word next to the icon (A-2). The time sits at the end side. A long title ends with "…", and the open row shows the full title.
-- `WorkSummary` is one muted line, and the whole line is the control. It starts with a chevron and the time. A middle dot divides the counts.
+- `WorkSummary` is one muted line, and the whole line is the control. While its log is open, the line has the ink fill of K-1 in [components.md](components.md). It starts with a chevron and the time. A middle dot divides the counts.
 - A diff shows a removed line on the error wash and an added line on the done wash. A removed line has a line through its code. Each keeps its sign with no line through it, so the colour is not the only cue. A line with no change is muted.
 - In `InlineDiff`, the file name is muted. The quiet buttons of a part sit in the line of its file name, above the diff. They are 5 px (`space.2`) apart. Under a 1 px line, the count of the reviewed parts sits at the start side and "Accept all" at the end side.
 - Accept, Reject, "Accept all", Apply and the button of the `TaskCard` have a 16 px icon before the label.

@@ -1348,3 +1348,55 @@ The owner saw a page of options for the looks that no rule gave, each with 1 rec
 - K-2 of [component-rules.md](../design/component-rules.md) has the row "Sending". This closes Q-15 of the [Button](../../specs/Button.md).
 - A-5 of [agent-parts.md](../design/agent-parts.md) has the line of the agent.
 - The options that the owner did not choose are under "Not in the direction" in [direction.md](direction.md) and under "Avoid" in [agentic-ui.md](agentic-ui.md).
+
+### Owner verdict on toggles, code colours and page fixes (2026-12-27)
+
+A site that uses the library fixed 7 general problems in its own code. The owner asked for specs, so that the library fixes them: "all toggle buttons must have toggle state". The owner then picked an option for each open point.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| The ink fill of K-1 for each toggle that is on or open | want | "Ink fill when on" |
+| The rule for each on and off button and each open and close button, and a ModeSwitch that is a pressed toggle | want | "Also change ModeSwitch" |
+| The ink fill on the full line of an open WorkSummary, with a padding of 13 px at each side | want | "Ink fill" |
+| Code colours as tokens of the library, with a highlighter that the app brings | want | "Colour tokens in the kit" |
+| Short cells and short IDs on 1 line, the full width as an option, and a name for each CopyButton | want | The owner approved the plan that lists them |
+
+- K-1 and K-7 of [components.md](../design/components.md), L-2 and S-6 of [layout.md](../design/layout.md), and C-11 and S-4 of [colour.md](../design/colour.md) have the rules.
+- The ModeSwitch verdict replaces the answer of 2026-12-24 that the button shows the current mode.
+- The owner confirmed the values of C-11 on 2026-12-28. See the verdict of that day.
+- [site-fixes.md](site-fixes.md) lists each fix with its spec, its files and its tests.
+
+### Owner verdict on a live docs site (2026-12-28)
+
+The owner reviewed the docs site of an app that uses the library. The session that built the site sent the words of the owner to this record. The spelling is corrected.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Side columns that start wider: 277 px and 307 px | want | "can you make sidebars with a bit bigger initially?" |
+| The items of a side column on 1 line | want | "the sidebars list items should be one line" |
+| The number of a part in its title | want | "main header must have numbers as well" |
+| A Kicker and a Lead for each part | dislike | "no need to add small explanation to under the header" |
+| Column names on 1 line | want | "table headers must have always one line" |
+| The cells of a row on 1 text line | want | "align text in tables vertical" |
+| The Copy button in the code block | want | "copy button must be in the code block" |
+| A Copy button for each command, also in a sentence | want | "all invocable command must be a code block able to copy" |
+| Code in a sentence with the font of the sentence, in italics and with a colour | want | "do not change the font, a little different colour and the cursive is fine" |
+| A page title as a landing area, with a larger mesh | want | "I expect there to have title like a little landing page then sections", "make the glowing area bigger" |
+| Where the tall mesh can be: landing areas only, not each screen and not 1 site | want | "Landing areas only" |
+| The top bar of a phone is glass, as an exception to S-3 | want | "can" |
+| A number on each bar of a BarChart | want | "shows" |
+| The note of a table row opens with a press on the row, not with a button in the first cell | want | "Press on the row" |
+| The 27 smaller choices of the site fixes, each with its recommended pick | want | "Accept all" |
+| Body text with the full width as the default | want | "full width" |
+| The code colours of C-11 | like | "correct" |
+| Small text of 14 px in place of 13 px | not picked | "check design guide". T-2 and the verdict of 2026-12-22 keep 13 px |
+
+- S-6 of [layout.md](../design/layout.md), K-7 and K-11 of [components.md](../design/components.md), T-1 of [type.md](../design/type.md) and C-11 of [colour.md](../design/colour.md) have the rules.
+- The start widths replace those of 2026-12-26, "sidebars can be shorter to give more space for main content". The least width and the largest width stay.
+- The place of the Copy button replaces the answer of 2026-12-22, a row above the block.
+- The full width replaces the limit of 672 px as the default (L-2). The limit stays as an option of a page.
+- The numbers replace the answer of 2026-12-22 that only the marked bar has a number (K-9 of [charts.md](../design/charts.md)).
+- "Accept all" covers each question of the specs that has these words as its answer. It includes 3 that change an earlier rule: a header row that can stay in place, a hover fill on each body row, and a drawing that scrolls in its own box.
+- The glass is for the top bar of a phone only. The dislike of the glass toolbar (C3) stays for each other part.
+- S-2 and T-3 have the landing area as an exception (Q-10 of `specs/PageTitle.md`). The tall mesh is as high as the window (Q-11 of that spec).
+- [site-fixes.md](site-fixes.md) lists each fix and each open question.

@@ -21,7 +21,7 @@ Bottom line: an AppNav shows the links to the pages of an app and marks the curr
 - The [PartNav](PartNav.md) links to the parts of one document. The AppNav links to the pages of an app.
 - The AppNav is a native `nav` element with a list of native links. A link works with no script.
 - The current page has `aria-current="page"`.
-- On the top bar step, the bar shows a button and the label of the current page. The button opens and closes the list (disclosure pattern of the Authoring Practices for Accessible Rich Internet Applications (ARIA)). It has `aria-expanded` and `aria-controls`.
+- On the top bar step, the bar shows a button and the label of the current page. The button opens and closes the list (disclosure pattern of the Authoring Practices for Accessible Rich Internet Applications (ARIA)). It has `aria-expanded` and `aria-controls`. While the list is open, the button has the ink fill (K-1, Q-15).
 - The behaviour `app-nav` of the core package owns the open state. With no script, the button does not show, and the list shows in the flow of the page (Q-6). The media feature `scripting` selects this look, so the page does not move when the script starts. If a browser runs scripts but the script of the page does not load, a phone shows no list (Q-11).
 - Escape closes the list and gives the focus back to the button. A press on a link, a press outside and a focus that leaves the AppNav close the list.
 - The list on a phone does not take the page away: the rest of the page stays in the Tab order after the list.
@@ -82,7 +82,7 @@ Bottom line: an AppNav shows the links to the pages of an app and marks the curr
 | slot `top` | The AppNav is in the slot `top` and the Frame has 880 px or more | A bar of 55 px: the app name, the rows in 1 line and the slot `end` (S-1) |
 | more open | The user opened the list "More" | A card under the button, with rows of 34 px (K-4, S-1) |
 | top bar | The Frame is on its top bar step | A bar of 55 px with the button and the page name (S-5) |
-| open | The user opened the list on the top bar step | The list under the bar, with rows of 55 px (S-5, L-3) |
+| open | The user opened the list on the top bar step | The list under the bar, with rows of 55 px (S-5, L-3). The button has the ink fill (K-1, Q-15) |
 | print | The page prints | No AppNav (C-8) |
 
 ## Tokens
@@ -139,7 +139,7 @@ These cases are not fixtures of the core contract:
 | Case | Props | What it shows |
 |---|---|---|
 | `topBar` | As `default`, in a Frame of 390 px | The top bar, closed |
-| `topBarOpen` | As `topBar`, after a click on the button | The open list |
+| `topBarOpen` | As `topBar`, after a click on the button | The open list, and the button with the ink fill (Q-15) |
 | `wide` | As `default`, in a Frame of 1440 px | The list in the side column |
 | `top` | As `default`, in the slot `top` of a Frame of 1440 px, with a ModeSwitch in the slot `end` | The side column laid flat |
 | `topMore` | As `moreLabel`, in the slot `top` of a Frame of 880 px | The links that do not fit are in the list "More" |
@@ -166,6 +166,7 @@ These cases are not fixtures of the core contract:
 | Q-12 | Closed. The library had no top bar for a wide window | Owner answer, 2026-12-27: option A, "Side column laid flat". The links look as in the side column, 3 px between them, and the links that do not fit are under "More" (S-1) |
 | Q-13 | To confirm. The answer does not say what happens to a current link that does not fit | Built, to confirm: the current link always stays in the bar, so the user sees which page is open |
 | Q-14 | To confirm. No rule gives the largest width of the app name in the bar and of the list "More" | Built, to confirm: 288 px, 2 times the least width of a menu |
+| Q-15 | Closed. The button of the bar had the same look with the list open and closed | Owner answer, 2026-12-27: "all toggle buttons must have toggle state", with the option "Ink fill when on" (K-1). After Escape or a press outside, the button has the quiet fill again |
 
 ## Proposed terms
 
