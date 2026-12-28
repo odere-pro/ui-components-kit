@@ -36,6 +36,14 @@ export const faults = [
     replace: '',
   },
   {
+    id: 'pressed-edge',
+    layer: 'core',
+    fault: 'The edge of a side column keeps a focus ring after a drag with the mouse',
+    file: behaviour('side-columns'),
+    find: "    handle.setAttribute('data-pointer', '');\n",
+    replace: '',
+  },
+  {
     id: 'new-line-sends',
     layer: 'core',
     fault: 'Shift and Enter send the text of a Composer',

@@ -44,6 +44,7 @@ timestamp: 2026-12-23T12:30:00Z
 ## Mistakes
 
 - A text that must always show, such as a legal notice, in a side column with `sideControls`. It goes away when the user collapses the column. Put it in the default slot.
+- A bar that stays at the top of the content, with no 55 px (`space.7`) free at its start. With `sideControls`, the button of a collapsed left column covers its text.
 - A second Frame or a `main` element in the content. The Frame renders the one `main` of the page.
 - Content in the slot `right` and no `rightLabel`. The build stops.
 - The same AppNav in the slot `top` and in the slot `left`. Put the pages of the app in one of them.

@@ -78,6 +78,30 @@ for (const [name, headers] of [
       { headers },
     ));
 
+test('S-6 the toggle of a saved collapsed column has the quiet fill before its script runs', () =>
+  visit(async (page) => {
+    await button(page, 'left').click();
+    await page.route(
+      (url) => url.pathname.endsWith('.js') && url.pathname !== '/side-columns.js',
+      (route) => route.abort(),
+    );
+    await page.reload();
+    const toggle = button(page, 'left');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    const fillOf = (side) =>
+      button(page, side).evaluate((element) => getComputedStyle(element).backgroundColor);
+    const quiet = await toggle.evaluate((element) => {
+      const probe = document.createElement('i');
+      probe.style.background = 'var(--ui-color-fill-quiet)';
+      element.after(probe);
+      const fill = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return fill;
+    });
+    assert.equal(await fillOf('left'), quiet);
+    assert.notEqual(await fillOf('right'), quiet);
+  }));
+
 test('S-6 a page change keeps the columns at the swap', () =>
   visit(async (page) => {
     await choose(page);

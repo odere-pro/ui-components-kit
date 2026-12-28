@@ -19,8 +19,11 @@ export const fillsWithInk = (button: HTMLElement): Promise<void> =>
     await expect(getComputedStyle(button).color).toBe(tokenRgb('--ui-color-page'));
   });
 
-export const fillsQuiet = (button: HTMLElement): Promise<void> =>
-  waitFor(async () => {
-    await expect(button).toHaveAttribute('aria-expanded', 'false');
-    await expect(fillOf(button)).toBe(quietFillBeside(button));
-  });
+export const looksQuiet = (button: HTMLElement): boolean =>
+  fillOf(button) === quietFillBeside(button);
+
+export const fillsQuiet = async (button: HTMLElement): Promise<void> => {
+  await waitFor(() => expect(button).toHaveAttribute('aria-expanded', 'false'));
+  const quiet = quietFillBeside(button);
+  await waitFor(() => expect(fillOf(button)).toBe(quiet));
+};

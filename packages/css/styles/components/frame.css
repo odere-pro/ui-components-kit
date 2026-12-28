@@ -203,6 +203,36 @@
     outline-offset: calc(-1 * (var(--ui-focus-width) + var(--ui-focus-offset)));
   }
 
+  .ui-frame > [data-part$='-handle'][data-pointer] {
+    outline: none;
+  }
+
+  :root[data-left-collapsed]
+    .ui-frame[data-ui-side-controls]
+    > [data-part='left-toggle']
+    > .ui-button[aria-expanded='true'],
+  :root[data-right-collapsed]
+    .ui-frame[data-ui-side-controls]
+    > [data-part='right-toggle']
+    > .ui-button[aria-expanded='true'] {
+    background: var(--ui-color-fill-quiet);
+    color: var(--ui-color-text);
+    forced-color-adjust: auto;
+  }
+
+  :root[data-left-collapsed]
+    .ui-frame[data-ui-side-controls]
+    > [data-part='left-toggle']
+    > .ui-button[aria-expanded='true']
+    > svg,
+  :root[data-right-collapsed]
+    .ui-frame[data-ui-side-controls]
+    > [data-part='right-toggle']
+    > .ui-button[aria-expanded='true']
+    > svg {
+    color: var(--ui-color-muted);
+  }
+
   .ui-frame > a {
     position: absolute;
     z-index: 2;
@@ -313,6 +343,10 @@
     :root[data-left-collapsed] .ui-frame[data-ui-side-controls] > :is(main, [data-slot='right']) {
       grid-column-start: 1;
     }
+
+    :root[data-left-collapsed] .ui-frame[data-ui-side-controls] > main {
+      isolation: isolate;
+    }
   }
 
   @container ui-frame (width >= 1266px) {
@@ -361,6 +395,7 @@
     }
 
     :root[data-right-collapsed] .ui-frame[data-ui-side-controls] > main {
+      isolation: isolate;
       grid-column-end: -1;
     }
   }

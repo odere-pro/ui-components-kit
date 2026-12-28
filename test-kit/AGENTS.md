@@ -24,7 +24,7 @@ The 3 libraries must prove the same look and behaviour, so they use the same che
 | `src/motion.ts` | A rule inside a media block, and the play time of the animations of an element |
 | `src/nav-page.ts` | A page of parts and sections for the Toc, the PartNav and the ProgressBar stories, with its scroll steps and link checks |
 | `src/side-controls.ts` | The width of a side slot of a Frame (S-6), and its controls with a storage of the story. `keepSides` puts the page root back after the story |
-| `src/toggle.ts` | The fill of a button with `aria-expanded`: `fillsWithInk` while open, `fillsQuiet` while closed. The stories of the AppNav, the Menu and the Popover use them |
+| `src/toggle.ts` | The fill of a button with `aria-expanded`: `fillsWithInk` while open, `fillsQuiet` while closed. `looksQuiet` reads the fill alone, with no wait, for a Frame that restores a collapsed column before its script runs. The stories of the AppNav, the Frame, the Menu and the Popover use them |
 | `src/wait.ts` | `nextFrame` waits for 1 animation frame. `settled` waits until the animations of an element end |
 | `src/code/` | The panel "Code" of each Storybook, and the code that it shows. [src/code/AGENTS.md](src/code/AGENTS.md) tells how |
 | `src/<name>.test.ts` | The test of each helper file, with a case that passes and a case that must fail |

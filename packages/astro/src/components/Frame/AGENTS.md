@@ -30,6 +30,7 @@ All files of the Frame are in this folder: the code, the example, the stories an
 | `stories/FrameTop.stories.ts` | More cases in Storybook, each with its check |
 | `stories/StoryBar.astro` | Used by the stories only |
 | `stories/StoryBarList.astro` | Used by the stories only |
+| `stories/StoryNotice.astro` | Used by the stories only |
 
 The component needs:
 
@@ -41,4 +42,4 @@ If you change a file or an import, run `make docs guides`. It keeps the text und
 
 ## Facts
 
-- `stories/StoryBar.astro` puts 2 texts in the top bar. `stories/StoryBarList.astro` puts a button with an open list in the top bar.
+- `stories/StoryBar.astro` puts 2 texts in the top bar. `stories/StoryBarList.astro` puts a button with an open list in the top bar. `stories/StoryNotice.astro` puts a bar with a notice at the top of the main slot, and it stays there.
