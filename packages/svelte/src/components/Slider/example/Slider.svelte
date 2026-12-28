@@ -18,9 +18,5 @@
     valueLabel={'{value}%'}
     help="A larger share takes more time."
   />
-  <Button
-    label="Save the share"
-    seal
-    onclick={(event) => event.currentTarget.form?.requestSubmit()}
-  />
+  <Button label="Save the share" submit seal />
 </form>

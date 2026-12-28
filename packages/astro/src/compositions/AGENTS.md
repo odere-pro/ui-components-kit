@@ -31,7 +31,8 @@ A story of 1 component does not show if the components work together. An example
 
 ### Forms
 
-- A Button does not submit a form. `submitOf` calls `requestSubmit` on a press and on Enter in a field with 1 line.
+- A Button with `submit` sends the form, also with Enter in a field. `showSending` shows its `sendingLabel` with `buttonSending` of `@odere-pro/ui-components-kit-core`, and tells the reader in a `role="status"`.
+- The form of Sign in has `method="post"`. Before the script starts, the browser sends a form by itself, and a password must not go into the address.
 - `checkFields` of `shared/checks.ts` runs the checks and gives each message to `formMessages.setMessage` of `@odere-pro/ui-components-kit-core`. Each Field with a check has an `invalidLabel`.
 - The server is a promise in `shared/fake-server.ts`. Sign in accepts a password from its length, so no file holds a password.
 

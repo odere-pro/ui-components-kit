@@ -52,9 +52,16 @@
     overflow-wrap: anywhere;
   }
 
-  .ui-agent-state > :first-child + span {
+  .ui-agent-state > span:nth-child(1 of :where(:not([aria-hidden]))) {
     flex: none;
     white-space: nowrap;
+  }
+
+  .ui-agent-state[data-state='error'] > span[aria-hidden='true'],
+  .ui-agent-state:not([data-state='error']) > svg,
+  .ui-agent-state > :is(svg ~ svg, span[aria-hidden='true'] ~ span[aria-hidden='true']),
+  .ui-agent-state > span:empty:not([aria-hidden]) {
+    display: none;
   }
 
   .ui-agent-state[data-state='working'] > span[aria-hidden='true'] {
@@ -69,7 +76,7 @@
     background: var(--ui-color-agent-done);
   }
 
-  .ui-agent-state[data-state='working'] > span:last-child {
+  .ui-agent-state[data-state='working'] > span:nth-last-child(1 of :where(:not(:empty))) {
     background-image: linear-gradient(
       90deg,
       var(--ui-color-text) 40%,
@@ -98,14 +105,14 @@
       background: CanvasText;
     }
 
-    .ui-agent-state[data-state='working'] > span:last-child {
+    .ui-agent-state[data-state='working'] > span:nth-last-child(1 of :where(:not(:empty))) {
       background-image: none;
       color: CanvasText;
     }
   }
 
   @media print {
-    .ui-agent-state[data-state='working'] > span:last-child {
+    .ui-agent-state[data-state='working'] > span:nth-last-child(1 of :where(:not(:empty))) {
       background-image: none;
       color: var(--ui-color-text);
       animation: none;
@@ -113,7 +120,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-agent-state[data-state='working'] > span:last-child {
+    .ui-agent-state[data-state='working'] > span:nth-last-child(1 of :where(:not(:empty))) {
       animation: none;
     }
   }

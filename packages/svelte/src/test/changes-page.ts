@@ -1,6 +1,7 @@
 import { flushSync, mount, tick, unmount, type Component } from 'svelte';
 import { createAttachmentKey } from 'svelte/attachments';
 import * as core from '@odere-pro/ui-components-kit-core';
+import AgentState from '../components/AgentState/AgentState.svelte';
 import Autocomplete from '../components/Autocomplete/Autocomplete.svelte';
 import BarChart from '../components/BarChart/BarChart.svelte';
 import ChangePreview from '../components/ChangePreview/ChangePreview.svelte';
@@ -16,6 +17,7 @@ import Toast from '../components/Toast/Toast.svelte';
 import WorkSummaryExample from '../components/WorkSummary/example/WorkSummary.svelte';
 import AuraProbe from './AuraProbe.svelte';
 import ChangesProbe from './ChangesProbe.svelte';
+import TaskListProbe from './TaskListProbe.svelte';
 import CopyProbe from './CopyProbe.svelte';
 import TooltipProbe from './TooltipProbe.svelte';
 
@@ -30,6 +32,7 @@ export const hunksWith = (...decisions: (string | undefined)[]): Values[] =>
   decisions.map((decision, i) => hunk(`h${String(i + 1)}`, decision));
 
 const parts = {
+  AgentState: [AgentState, { state: 'working', label: 'Working', step: 'Writes the file' }],
   AgentAura: [AuraProbe, { stateLabel: 'The agent writes' }],
   Autocomplete: [Autocomplete, core.autocomplete.fixtures.default],
   BarChart: [BarChart, core.barChart.fixtures.default],
@@ -48,6 +51,15 @@ const parts = {
   OptionGroup: [OptionGroup, core.optionGroup.fixtures.disabledOption],
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
+  TaskList: [
+    TaskListProbe,
+    {
+      tasks: [
+        { id: 'a', title: 'Count the orders', values: 'error' },
+        { id: 'b', title: 'Sort the orders', values: 'done' },
+      ],
+    },
+  ],
   Slider: [Slider, { label: 'Distance', name: 'distance', value: 10, valueLabel: '{value} km' }],
   Toast: [Toast, core.toast.fixtures.default],
   Tooltip: [TooltipProbe, {}],
@@ -76,6 +88,9 @@ export const change = async (values: Values): Promise<void> => {
   await tick();
   await tick();
 };
+
+export const setAgentState = (value: core.AgentStateProps): void =>
+  core.stateChange.setAgentState(document.body, value);
 
 export const setMessage = (text: string): void => {
   const control = document.querySelector('[data-part="control"]');

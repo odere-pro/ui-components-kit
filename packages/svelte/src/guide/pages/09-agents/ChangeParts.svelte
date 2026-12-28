@@ -5,7 +5,7 @@
   import TaskCard from '../../../components/TaskCard/TaskCard.svelte';
   import { whileShown } from '../../../while-shown.ts';
   import PartGuide from './PartGuide.svelte';
-  import { diffLines, runTime, stateLabels } from './case-data.ts';
+  import { agent, diffLines, runTime, stateLabels } from './case-data.ts';
   import { diffTexts, reportHunks, reviewFiles, taskTexts } from './part-data.ts';
   import { bindAgentParts } from './review.ts';
 
@@ -52,6 +52,7 @@
         state="waiting-for-input"
         stateLabel={stateLabels['waiting-for-input']}
         age="14 min"
+        {agent}
         branch="agent/open-orders"
         added={2}
         removed={1}

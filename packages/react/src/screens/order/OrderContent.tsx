@@ -80,8 +80,8 @@ export default function OrderContent({ order }: Props) {
               rows={3}
             />
             <div className="example-actions">
-              <Button label="Save the note" value="submit" hidden />
-              <p className="example-small" role="status" data-sending="" />
+              <Button label="Save the note" sendingLabel="Saving" submit hidden />
+              <p className="example-small" role="status" data-sending-status="" />
             </div>
           </form>
         </div>

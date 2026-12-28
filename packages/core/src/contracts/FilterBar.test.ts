@@ -11,7 +11,7 @@ describe('W23-1 FilterBar: the rules that the props type cannot hold', () => {
 
   it('refuses an empty table, label or count', () => {
     expect(filterBarProblems({ ...base, table: ' ' })).toEqual([
-      'table: the id " " is not the id of an element',
+      'table: the FilterBar has no table and no list to filter',
     ]);
     expect(filterBarProblems({ ...base, label: '' })).toEqual(['label: the text is empty']);
     expect(filterBarProblems({ ...base, count: '' })).toEqual(['count: the text is empty']);
@@ -43,6 +43,27 @@ describe('W23-1 FilterBar: the rules that the props type cannot hold', () => {
     expect(filterBarProblems({ ...base, filters })).toEqual([
       'filters: 2 chips have the value "Pass"',
       'filters: the value "Pass late" holds a space, so no row can match it',
+    ]);
+  });
+
+  it('C-2 takes a list in place of a table, and a search field with each', () => {
+    const { table, ...rest } = base;
+    expect(filterBarProblems({ ...rest, list: 'tasks' })).toEqual([]);
+    expect(filterBarProblems({ ...rest, list: 'tasks', searchField: 'find' })).toEqual([]);
+    expect(filterBarProblems({ ...rest, table, searchField: 'find' })).toEqual([]);
+  });
+
+  it('C-2 refuses no table and no list, the 2 together, and an id that no element can have', () => {
+    const { table, ...rest } = base;
+    expect(filterBarProblems(rest)).toEqual([
+      'table: the FilterBar has no table and no list to filter',
+    ]);
+    expect(filterBarProblems({ ...rest, table, list: 'tasks' })).toEqual([
+      'list: a FilterBar filters a table or a list, not the 2',
+    ]);
+    expect(filterBarProblems({ ...rest, list: 'my tasks', searchField: '#find' })).toEqual([
+      'list: the id "my tasks" is not the id of an element',
+      'searchField: the id "#find" is not the id of an element',
     ]);
   });
 });

@@ -15,8 +15,9 @@
   };
 
   const props: FilterBarProps = $props();
-  const table = $derived(tableNamed(props.table));
+  const id = $derived(props.table ?? '');
+  const table = $derived(tableNamed(id));
 </script>
 
 <FilterBar {...props} />
-<DataTable {...table} caption={captions[props.table] ?? table.caption} />
+<DataTable {...table} caption={captions[id] ?? table.caption} />

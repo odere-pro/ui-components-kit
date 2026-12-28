@@ -23,9 +23,10 @@ describe('TC-TEXTS the TaskCard contract gives the text of each dt', () => {
     },
   );
 
-  it('gives each fixture the 3 dt texts', () => {
+  it('gives each fixture the 3 dt texts, and the word of the agent only with an agent', () => {
     for (const fixture of Object.values(taskCard.fixtures)) {
       expect(fixture.texts).toEqual({
+        ...('agent' in fixture && { agent: 'Agent' }),
         age: 'Age',
         branch: 'Branch',
         diffSize: 'Diff size',
@@ -59,6 +60,21 @@ describe('TC-FILES the number of files is optional (A-5)', () => {
     expect(
       taskCardProblems({ ...base, texts: { ...texts, filesChanged: 'in some files' } }),
     ).toEqual(['texts.filesChanged: the text has no {count}']);
+  });
+});
+
+describe('C-8 the name of the agent is optional (A-5)', () => {
+  it('takes a name with its hidden word, and no name', () => {
+    expect(taskCard.props.agent).toMatchObject({ type: 'string', optional: true });
+    expect(taskCard.fixtures.default).not.toHaveProperty('agent');
+    for (const agent of [undefined, '', ' '])
+      expect(taskCardProblems({ ...base, ...(agent !== undefined && { agent }) })).toEqual([]);
+  });
+
+  it('refuses a name with no hidden word', () => {
+    expect(taskCardProblems({ ...base, agent: 'agent-2' })).toEqual([
+      'texts.agent: the name of an agent needs its hidden word',
+    ]);
   });
 });
 

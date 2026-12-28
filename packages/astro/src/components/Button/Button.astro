@@ -20,6 +20,9 @@ const {
   variant = 'plain',
   seal,
   large,
+  submit,
+  sending,
+  sendingLabel,
   iconAlone,
   pressed,
   disabled,
@@ -33,12 +36,14 @@ const alone = iconAlone === true && Astro.slots.has('default');
 const root = rootAttributes(
   {
     class: 'ui-button',
-    type: 'button',
+    type: submit === true ? 'submit' : 'button',
     'data-variant': variant,
     'data-seal': seal === true ? '' : undefined,
     'data-large': large === true ? '' : undefined,
     'data-icon-alone': alone ? '' : undefined,
     'data-value': value,
+    'data-sending': sending === true ? '' : undefined,
+    'aria-disabled': sending === true ? 'true' : undefined,
     'aria-pressed': pressed === undefined ? undefined : String(pressed),
     'aria-describedby': describedBy,
     'aria-current': current === true ? 'true' : undefined,
@@ -52,7 +57,12 @@ const root = rootAttributes(
 <button {...root}>
   <slot />{alone ? (
     <span class="ui-visually-hidden"><slot name="labelContent">{label}</slot></span>
-  ) : (
+  ) : sendingLabel === undefined ? (
     <slot name="labelContent"><span data-part="label">{label}</span></slot>
+  ) : (
+    <span data-part="label"
+      ><span><slot name="labelContent">{label}</slot></span
+      ><span data-part="sending">{sendingLabel}</span></span
+    >
   )}
 </button>
