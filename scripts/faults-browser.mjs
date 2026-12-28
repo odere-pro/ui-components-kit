@@ -251,10 +251,9 @@ export const browserFaults = [
     layer: 'image',
     on: 'barchart',
     fault: 'The Legend of the BarChart gives a bar the name of another mark',
-    file: component('BarChart'),
-    find: "label: texts.budget },\n          ...(texts.measuredKey === undefined\n            ? []\n            : [{ key: 'measured' as const, label: texts.measuredKey }]),\n          { key: 'target' as const, label: texts.target ?? '' },",
-    replace:
-      "label: texts.target ?? '' },\n          ...(texts.measuredKey === undefined\n            ? []\n            : [{ key: 'measured' as const, label: texts.measuredKey }]),\n          { key: 'target' as const, label: texts.budget },",
+    file: 'packages/core/src/contracts/components/BarChart.ts',
+    find: "{ key: 'context', label: texts.budget }",
+    replace: "{ key: 'context', label: `${texts.target} ${cell}` }",
   },
   {
     id: 'number-side',

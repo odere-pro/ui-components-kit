@@ -111,12 +111,12 @@ export default function ChartsPage() {
       <KitSection
         id="marked"
         title="Mark 1 value"
-        text="A chart is grey. Only the value that answers the question has the accent colour and a number."
+        text="A chart is grey. Only the value that answers the question has the accent colour and a strong number."
       >
         <KitRule
           title="1 colour, 1 message"
           text="The eye goes to the only coloured bar. When each bar has the colour, no bar is important."
-          use="Friday is marked, with its number and a word."
+          use="Friday is marked, with a strong number and a word."
           avoid="Each bar has the accent colour. The reader must look for the answer."
           useExample={
             <div className="charts-fill">

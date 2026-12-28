@@ -146,7 +146,7 @@ mark,anatomy,"The small shape in front of a label, in the colour of the tone of 
 bar,anatomy,"The square mark of a value in a BarChart or a BulletChart. Its length gives the value",
 axis,anatomy,"The base line at 0 of the scale of a BarChart or of one row of a BulletChart",
 plot,anatomy,"The part of a BarChart that holds the bars, the number and the target, over the axis. In a LineChart, the part that holds the guides, the line and the dot",
-number,anatomy,"The value and the unit of the marked bar of a BarChart or of a row of a BulletChart, as text. In a LineChart, the current value and its word",
+number,anatomy,"The value of a bar of a BarChart, with the unit on the marked bar, or the value and the unit of a row of a BulletChart, as text. In a LineChart, the current value and its word",
 labels,anatomy,"The row of the labels of a BarChart, under the axis",
 rows,anatomy,"The grid of a BulletChart that holds the label, the `svg` and the number of each row. In a TextArea, the number of lines that show when it is empty",
 data,anatomy,"The part of a chart that holds its VisuallyHidden table",

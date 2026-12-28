@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   barLayout,
+  barLift,
   bulletLayout,
   exact,
   general,
@@ -38,6 +39,11 @@ describe('C-1 charts', () => {
     expect(barLayout([81, 100], 0, 100).lift).toBe(15);
     expect(barLayout([80, 100], 0, 100).lift).toBe(0);
     expect(barLayout([42, 64], 1, 64).lift).toBe(0);
+  });
+
+  it('K-9 lifts a number only when the target line is 1 to 15 percent above its bar', () => {
+    expect([0, 1, 15, 16].map((above) => barLift(50 + above, 50))).toEqual([0, 1, 15, 0]);
+    expect(barLift(40, 50)).toBe(0);
   });
 
   it('CF-2 gives a chart of zeros a height of 0 for each bar and the target', () => {

@@ -16,6 +16,7 @@ The 3 libraries must prove the same look and behaviour, so they use the same che
 
 | File | What it gives |
 |---|---|
+| `src/bar-numbers.ts` | The numbers of a BarChart (K-9): their look (`numbersStyled`), each in its column with no overlap (`numbersFit`), and their place 5 px over the bar or a near target line, which crosses no number (`numbersPlaced`). The box of a number is the box of its text, so a text out of its column fails |
 | `src/colour.ts` | A token colour in the mode of an element, a colour with alpha on its ground, and the contrast of 2 colours |
 | `src/computed.ts` | A token and a computed style. `tokenOf`, `tokenRgb` and `colourOf` throw on a token that does not exist, or that is not a colour |
 | `src/filled-line.ts` | The line that says who filled a control (K-4): its place, its colour, its icon and the description of the control. The `Filled` story of each form part uses it |
