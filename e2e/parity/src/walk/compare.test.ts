@@ -1,9 +1,11 @@
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { expect, it } from 'vitest';
-import { compareWalks } from './compare.ts';
+import { expect, it, vi } from 'vitest';
+import { compareWalks, WAIT } from './compare.ts';
 import { sortOut } from './exceptions.ts';
+
+vi.setConfig({ testTimeout: WAIT * 2 });
 
 const MENU = `
 <button id="menu" aria-expanded="false" aria-controls="list">Menu</button>
