@@ -10,6 +10,7 @@ import InlineDiff from '../components/InlineDiff/InlineDiff.svelte';
 import Menu from '../components/Menu/Menu.svelte';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.svelte';
 import SearchDialog from '../components/SearchDialog/SearchDialog.svelte';
+import StatusBar from '../components/StatusBar/StatusBar.svelte';
 import Tabs from '../components/Tabs/Tabs.svelte';
 import TaskCard from '../components/TaskCard/TaskCard.svelte';
 import Toast from '../components/Toast/Toast.svelte';
@@ -35,6 +36,7 @@ const parts: Record<keyof ComponentEvents, Part> = {
   Menu: [Menu, core.menu.fixtures.default],
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
+  StatusBar: [StatusBar, core.statusBar.fixtures.default],
   Tabs: [Tabs, { ...core.tabs.fixtures.closable }],
   TaskCard: [TaskCard, core.taskCard.fixtures.default],
   Toast: [Toast, core.toast.fixtures.default],

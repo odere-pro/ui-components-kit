@@ -70,6 +70,9 @@ const cases: Cases = {
       detail: { value: 'new-order' },
     },
   },
+  StatusBar: {
+    chooseItem: { steps: ['button[data-value="log"]'], detail: { value: 'log' } },
+  },
   Tabs: {
     chooseTab: { steps: ['[role="tab"][data-value="stores"]'], detail: { value: 'stores' } },
     closeTab: { steps: ['[data-part="close"]'], detail: { value: 'prices' } },

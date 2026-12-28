@@ -24,6 +24,7 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Breadcrumbs.items.0.href': 'each item before the last one needs an address',
   'List.items.0.checked': 'a task needs a word for its state',
   'BarList.rows.0.tone': 'a tone needs a note',
+  'StatusBar.items.0.expanded': 'expanded needs a value',
   'Tabs.items.0.panel': NO_VIEW,
   'Tabs.items.0.href': NO_VIEW,
   'Tabs.items.0.icon': NO_VIEW,

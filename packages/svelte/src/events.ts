@@ -11,6 +11,7 @@ import type {
   reviewPanelEvents,
   searchDialogEvents,
   searchWindow,
+  statusBarEvents,
   summary,
   tabsEvents,
   taskCardEvents,
@@ -40,6 +41,7 @@ export type ComponentEvents = {
     typeof searchDialogEvents,
     { searchText: searchWindow.SearchText; choose: Choice }
   >;
+  StatusBar: Events<typeof statusBarEvents, { chooseItem: Choice }>;
   Tabs: Events<typeof tabsEvents, { chooseTab: Choice; closeTab: Choice }>;
   TaskCard: Events<typeof taskCardEvents>;
   Toast: Events<typeof toastEvents>;

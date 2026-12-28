@@ -16,6 +16,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The action failed: use an ErrorNote. It stays in its place on the page.
 - The user must answer first: use a Dialog.
 - The text is a part of the page: use a Callout.
+- The state lasts, and the user must see it from each page: use a StatusBar.
 
 ## Needs
 

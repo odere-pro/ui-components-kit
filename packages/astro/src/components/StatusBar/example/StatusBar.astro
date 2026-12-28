@@ -1,0 +1,20 @@
+---
+import StatusBar from '@odere-pro/ui-components-kit-astro/StatusBar.astro';
+---
+
+<StatusBar
+  id="app-state"
+  label="State of the app"
+  items={[
+    { label: '3 imports run' },
+    { label: 'Sync stopped', href: '/sync', tone: 'fail' },
+    { label: 'Log', value: 'log' },
+    { label: 'Version 2.4', end: true },
+  ]}
+/>
+
+<script>
+  document.getElementById('app-state')?.addEventListener('chooseItem', (event) => {
+    console.log('Open this part here', (event as CustomEvent<{ value: string }>).detail.value);
+  });
+</script>

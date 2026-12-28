@@ -61,6 +61,7 @@ import Section from '@odere-pro/ui-components-kit-react/Section';
 import Select from '@odere-pro/ui-components-kit-react/Select';
 import Slider from '@odere-pro/ui-components-kit-react/Slider';
 import StatTiles from '@odere-pro/ui-components-kit-react/StatTiles';
+import StatusBar from '@odere-pro/ui-components-kit-react/StatusBar';
 import Table from '@odere-pro/ui-components-kit-react/Table';
 import Tabs from '@odere-pro/ui-components-kit-react/Tabs';
 import TaskCard from '@odere-pro/ui-components-kit-react/TaskCard';
@@ -136,6 +137,7 @@ export const parts = {
   Select,
   Slider,
   StatTiles,
+  StatusBar,
   Table,
   Tabs,
   TaskCard,

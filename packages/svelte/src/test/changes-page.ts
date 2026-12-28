@@ -14,6 +14,7 @@ import OptionGroup from '../components/OptionGroup/OptionGroup.svelte';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.svelte';
 import SearchDialog from '../components/SearchDialog/SearchDialog.svelte';
 import Slider from '../components/Slider/Slider.svelte';
+import StatusBar from '../components/StatusBar/StatusBar.svelte';
 import Tabs from '../components/Tabs/Tabs.svelte';
 import Toast from '../components/Toast/Toast.svelte';
 import WorkSummaryExample from '../components/WorkSummary/example/WorkSummary.svelte';
@@ -61,6 +62,7 @@ const parts = {
   OptionGroup: [OptionGroup, core.optionGroup.fixtures.disabledOption],
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
+  StatusBar: [StatusBar, core.statusBar.fixtures.default],
   Tabs: [Tabs, { ...core.tabs.fixtures.closable }],
   TaskList: [
     TaskListProbe,

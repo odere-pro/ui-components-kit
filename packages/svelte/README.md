@@ -6,7 +6,7 @@ The Svelte components of [ui-components-kit](https://github.com/odere-pro/ui-com
 
 <!-- components:start -->
 
-The package has 73 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/svelte/), with its variants and states. Select a name to open that component.
+The package has 74 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/svelte/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -106,6 +106,7 @@ The package has 73 components. [See each one in the Storybook](https://odere-pro
 | [EmptyState](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-emptystate--default) | A block that takes the place of an empty list or view: it tells why there is no data, and one button starts the next step. |
 | [ErrorNote](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-errornote--default) | An error in the place where it happened: what went wrong, what the user can do, and an optional button to try again. |
 | [ProgressBar](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-progressbar--default) | A bar that shows how much of a task is done, or how much of a long page the reader has read. |
+| [StatusBar](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-statusbar--default) | A quiet row at the bottom of each screen of an app that tells what runs and which part has a fault. |
 
 ### Work with an agent
 

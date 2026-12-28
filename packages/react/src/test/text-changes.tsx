@@ -9,6 +9,7 @@ import Kbd from '../components/Kbd/Kbd.tsx';
 import ModeSwitch from '../components/ModeSwitch/ModeSwitch.tsx';
 import ProgressBar, { type ProgressBarProps } from '../components/ProgressBar/ProgressBar.tsx';
 import Table from '../components/Table/Table.tsx';
+import StatusBar from '../components/StatusBar/StatusBar.tsx';
 import Tabs from '../components/Tabs/Tabs.tsx';
 
 const copied: string[] = [];
@@ -100,6 +101,7 @@ export const textParts = {
   Kbd: [Kbd, core.kbd.fixtures.default],
   ModeSwitch: [ModeSwitch, core.modeSwitch.fixtures.default],
   ProgressBar: [ProgressBarWithParts, core.progressBar.fixtures.default],
+  StatusBar: [StatusBar, core.statusBar.fixtures.default],
   Tabs: [Tabs, { ...core.tabs.fixtures.closable }],
 } as const;
 

@@ -217,6 +217,10 @@ export const checks = {
     assert.equal(await fits('60px'), false);
     assert.equal(await fits(''), true);
   },
+  async StatusBar(root) {
+    const send = () => root.locator('button').click();
+    assert.deepEqual(await heard(root, 'chooseItem', send), [{ value: 'log' }]);
+  },
   async Tabs(root, page) {
     const send = async () => {
       await root.locator('[role="tab"]').first().click();

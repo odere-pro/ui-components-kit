@@ -18,6 +18,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The results are in a DataTable: use its prop `badges`. The DataTable draws each Badge.
 - The label sits above a heading: use a Kicker.
 - The text is a key of the keyboard: use a Kbd.
+- The state is that of a part of the app, and it shows on each page: use a StatusBar.
 
 ## Accessibility
 

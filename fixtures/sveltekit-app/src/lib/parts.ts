@@ -61,6 +61,7 @@ import Section from '@odere-pro/ui-components-kit-svelte/Section.svelte';
 import Select from '@odere-pro/ui-components-kit-svelte/Select.svelte';
 import Slider from '@odere-pro/ui-components-kit-svelte/Slider.svelte';
 import StatTiles from '@odere-pro/ui-components-kit-svelte/StatTiles.svelte';
+import StatusBar from '@odere-pro/ui-components-kit-svelte/StatusBar.svelte';
 import Table from '@odere-pro/ui-components-kit-svelte/Table.svelte';
 import Tabs from '@odere-pro/ui-components-kit-svelte/Tabs.svelte';
 import TaskCard from '@odere-pro/ui-components-kit-svelte/TaskCard.svelte';
@@ -136,6 +137,7 @@ export const parts = {
   Select,
   Slider,
   StatTiles,
+  StatusBar,
   Table,
   Tabs,
   TaskCard,

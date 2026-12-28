@@ -62,6 +62,7 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 | `test/scripts.test.mjs` | Each component shows from the packed package with no page error. Each component script works on 2 of the same component, with no router, after a page change and after Back. The ModeSwitch restores the saved mode |
 | `test/scripts.mjs` | One check for each component with a script. A check uses the component as a user does and reads the result |
 | `test/form-scripts.mjs` | The same checks for the parts of a form. `test/scripts.mjs` takes them |
+| `test/aura-works.mjs` | The check of the AgentAura for `test/scripts.mjs`: the place and the corner of the ring with 2 looks of the root, and no sideways scroll |
 | `test/filled.mjs` | The checks of the line that says who filled a form part. `takesOver` proves that the line shows, and that it goes away when the user changes the value |
 | `test/scroll.test.mjs` | A page change with the `ClientRouter`, Back and forward start at their place at once. A link to a part of the page glides, and jumps with reduced motion |
 | `test/patterns.test.mjs` | The components work together on a real page: the current Part and Section at 1440 px and 390 px, the top bar over the text on a phone, the mode switch, and the review of 1 task from its card to the commit |

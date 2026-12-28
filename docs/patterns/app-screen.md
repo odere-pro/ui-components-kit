@@ -27,6 +27,7 @@ Bottom line: build a screen of an app with a [Frame](../../specs/Frame.md). The 
 | [CardGrid](../../specs/CardGrid.md) | The independent parts of an overview, in place of the rows |
 | [EmptyState](../../specs/EmptyState.md) | Takes the place of the table when there is no row yet |
 | [ErrorNote](../../specs/ErrorNote.md) | Takes the place of the table when the data did not load |
+| [StatusBar](../../specs/StatusBar.md) | What the app does now, in 1 row under the content |
 
 ## How it works
 
