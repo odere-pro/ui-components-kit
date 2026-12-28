@@ -85,6 +85,7 @@ The package has 78 components. [See each one in the Storybook](https://odere-pro
 | [Lead](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-lead--default) | One larger sentence under a heading that tells the reader the point of the page or the part. |
 | [List](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-list--default) | The items of a text: with bullets, with numbers, or with the box of a task. |
 | [Markdown](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-markdown--default) | The full text of a Markdown file, drawn with the parts of the library: tables, code, callouts, tasks and footnotes. |
+| [PageFoot](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-pagefoot--default) | The last row of a page, with the name of the site, the version and the date of its text, and a link to the top. |
 | [PageTitle](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-pagetitle--default) | The large title of an app screen, with 1 opening sentence, on a soft ink background. |
 | [Quote](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-quote--default) | The words of another text or another person, with a line at their start. |
 | [VisuallyHidden](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-visuallyhidden--default) | Words that only a screen reader reads, for a meaning that the page shows in another way. |

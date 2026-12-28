@@ -19,6 +19,7 @@ timestamp: 2026-12-28T23:30:00Z
 - The user must act on an error: use an ErrorNote in its place on the page. The StatusBar can show the fault too.
 - The share of 1 task that is done is known: use a ProgressBar.
 - The figures are the main content of a screen: use StatTiles.
+- The row tells the version and the date of a text: use a PageFoot.
 
 ## Needs
 

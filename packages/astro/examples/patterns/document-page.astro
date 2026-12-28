@@ -3,6 +3,7 @@ import '@odere-pro/ui-components-kit-css/theme.css';
 import { mode } from '@odere-pro/ui-components-kit-core';
 import DocLayout from '@odere-pro/ui-components-kit-astro/DocLayout.astro';
 import ModeSwitch from '@odere-pro/ui-components-kit-astro/ModeSwitch.astro';
+import PageFoot from '@odere-pro/ui-components-kit-astro/PageFoot.astro';
 import Part from '@odere-pro/ui-components-kit-astro/Part.astro';
 import PartNav from '@odere-pro/ui-components-kit-astro/PartNav.astro';
 import Section from '@odere-pro/ui-components-kit-astro/Section.astro';
@@ -28,6 +29,13 @@ const parts = [
     ],
   },
 ];
+
+const version = {
+  text: 'Built from commit {version} of {date}',
+  label: 'a1b2c3d',
+  href: 'https://example.com/guide/commit/a1b2c3d',
+  date: '2026-12-28',
+};
 ---
 
 <!doctype html>
@@ -67,6 +75,7 @@ const parts = [
           <p>{section.text}</p>
         </Section>)}
       </Part>)}
+      <PageFoot name="A guide" version={version} topLabel="Back to top" topHref="#main" />
     </DocLayout>
   </body>
 </html>

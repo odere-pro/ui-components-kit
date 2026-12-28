@@ -23,6 +23,7 @@ Bottom line: build a document, a guide or a settings page with a [DocLayout](../
 | [Kicker](../../specs/Kicker.md) | The short label above the title. It shows only when `kicker` has a value |
 | [PartNav](../../specs/PartNav.md) | The links to the parts, in the left slot |
 | [Toc](../../specs/Toc.md) | The links to the sections of one part, in the right slot |
+| [PageFoot](../../specs/PageFoot.md) | The version and the date of the text, as the last element of the default slot |
 
 ## How it works
 

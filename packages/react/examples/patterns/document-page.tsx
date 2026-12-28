@@ -1,6 +1,7 @@
 import '@odere-pro/ui-components-kit-css/theme.css';
 import DocLayout from '@odere-pro/ui-components-kit-react/DocLayout';
 import ModeSwitch from '@odere-pro/ui-components-kit-react/ModeSwitch';
+import PageFoot from '@odere-pro/ui-components-kit-react/PageFoot';
 import Part from '@odere-pro/ui-components-kit-react/Part';
 import PartNav from '@odere-pro/ui-components-kit-react/PartNav';
 import Section from '@odere-pro/ui-components-kit-react/Section';
@@ -26,6 +27,13 @@ const parts = [
     ],
   },
 ];
+
+const version = {
+  text: 'Built from commit {version} of {date}',
+  label: 'a1b2c3d',
+  href: 'https://example.com/guide/commit/a1b2c3d',
+  date: '2026-12-28',
+};
 
 const navigation = (
   <>
@@ -64,6 +72,7 @@ export default function DocumentPage() {
             ))}
           </Part>
         ))}
+        <PageFoot name="A guide" version={version} topLabel="Back to top" topHref="#main" />
       </DocLayout>
     </>
   );

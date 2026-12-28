@@ -73,6 +73,7 @@ const NEEDS: Needs = {
   'SearchDialog.groups.0.items.0.actions': { alone: ACTIONS, bare: ACTIONS },
   'SearchDialog.groups.0.items.0.actions.0.icon': { alone: ACTIONS, bare: ACTIONS },
   'Figure.openLabel': { alone: large, bare: large },
+  'PageFoot.topLabel': { alone: { topHref: '#top' }, bare: { topHref: '#top' } },
   'Figure.wide': { alone: { caption: 'The steps' }, bare: { caption: 'The steps' } },
   'TagField.suggestions': { alone: LIST_TEXTS, bare: LIST_TEXTS },
   'CardGrid.arrange': { alone: CARD_TEXTS, bare: CARD_TEXTS },

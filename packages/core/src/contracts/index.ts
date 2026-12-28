@@ -52,6 +52,7 @@ export * from './components/LineChart.ts';
 export * from './components/List.ts';
 export * from './components/Markdown.ts';
 export * from './components/MultiSelect.ts';
+export * from './components/PageFoot.ts';
 export * from './components/PageTitle.ts';
 export * from './components/PartMenu.ts';
 export * from './components/Pager.ts';
@@ -109,6 +110,7 @@ import { lineChart } from './components/LineChart.ts';
 import { list } from './components/List.ts';
 import { markdown } from './components/Markdown.ts';
 import { multiSelect } from './components/MultiSelect.ts';
+import { pageFoot } from './components/PageFoot.ts';
 import { pageTitle } from './components/PageTitle.ts';
 import { partMenu } from './components/PartMenu.ts';
 import { pager } from './components/Pager.ts';
@@ -166,6 +168,7 @@ export const components = [
   list,
   markdown,
   multiSelect,
+  pageFoot,
   pageTitle,
   partMenu,
   pager,
