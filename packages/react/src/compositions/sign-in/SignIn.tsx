@@ -23,7 +23,7 @@ export default function SignIn() {
         <VisuallyHidden text="Store orders" />
       </h1>
       <Card label="Store orders" title="Sign in" level={2} data-step="form">
-        <form className="sign-in-form" noValidate>
+        <form className="sign-in-form" method="post" noValidate>
           <div role="alert">
             <ErrorNote
               errorLabel="Error."
@@ -49,8 +49,8 @@ export default function SignIn() {
             required
           />
           <div className="example-actions">
-            <Button label="Sign in" value="submit" seal hidden />
-            <p className="example-small" role="status" data-sending="" />
+            <Button label="Sign in" sendingLabel="Signing in" submit seal hidden />
+            <p className="example-small" role="status" data-sending-status="" />
           </div>
         </form>
       </Card>

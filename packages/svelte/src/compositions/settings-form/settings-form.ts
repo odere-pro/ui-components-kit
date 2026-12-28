@@ -8,7 +8,7 @@ import {
   showSummary,
 } from '../shared/checks.ts';
 import { find } from '../shared/find.ts';
-import { isSending, showSending, submitOf } from '../shared/submit.ts';
+import { isSending, showSending, submitIn } from '../shared/submit.ts';
 
 const checks = {
   'store-name': hasText('Give the store a name.'),
@@ -39,15 +39,15 @@ const keeperOf = (control: Element): (() => void) => {
 
 export const settingsForm = (answer: () => Promise<void>): Bind =>
   bindExample('settings-form', (root, signal) => {
-    const submit = submitOf(root, signal);
+    const submit = submitIn(root);
     const { form } = submit;
 
     const send = async (): Promise<void> => {
       const keepers = [...form.elements].map(keeperOf);
-      showSending(submit, { sending: 'Saving', status: 'The app saves the settings' });
+      showSending(submit, 'The app saves the settings');
       await answer();
       if (signal.aborted) return;
-      showSending(submit, undefined);
+      showSending(submit);
       keepers.forEach((keep) => keep());
       toastMessages.showToast(find(root, '[data-ui-toast]'), {
         message: 'The settings are saved',

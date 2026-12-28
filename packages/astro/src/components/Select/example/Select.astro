@@ -15,15 +15,12 @@ import Select from '@odere-pro/ui-components-kit-astro/Select.astro';
     help="The report counts the orders of this store."
     required
   />
-  <Button id="save-report-store" label="Save the store" seal />
+  <Button label="Save the store" submit seal />
 </form>
 
 <script>
   const form = document.querySelector<HTMLFormElement>('#report-store');
   if (form) {
-    document
-      .getElementById('save-report-store')
-      ?.addEventListener('click', () => form.requestSubmit());
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       console.log('Send to the server here', new FormData(form).get('store'));

@@ -1,6 +1,6 @@
 import {
-  filters,
   reviewFlow,
+  stateChange,
   stateLabels,
   toastMessages,
   type AgentStateName,
@@ -27,7 +27,7 @@ export const agentTasks = (answer: () => Promise<void>): Bind =>
   bindExample('agent-tasks', (root, signal) => {
     const board = find(root, '[data-board]');
     const opened = find(root, '[data-open-task]');
-    const bar = find(board, '[data-filter]');
+    const bar = find(board, '.ui-filter-bar');
     const empty = find(board, '.ui-empty-state');
     const toast = find(root, '[data-ui-toast]');
     const rows = [...board.querySelectorAll<HTMLElement>('li[data-task]')];
@@ -38,11 +38,6 @@ export const agentTasks = (answer: () => Promise<void>): Bind =>
     const rowOf = (id: string): HTMLElement => find(board, `li[data-task="${id}"]`);
     const viewOf = (id: string): HTMLElement => find(opened, `[data-view="${id}"]`);
     const say = (message: string): void => toastMessages.showToast(toast, { message });
-
-    const showState = (place: HTMLElement, state: AgentStateName): void => {
-      const { content } = find<HTMLTemplateElement>(root, `template[data-agent-state="${state}"]`);
-      find(place, '.ui-agent-state').replaceWith(content.cloneNode(true));
-    };
 
     const showFigures = (): void => {
       const all = [...places.values()];
@@ -68,10 +63,10 @@ export const agentTasks = (answer: () => Promise<void>): Bind =>
       place.phase = phase;
       const row = rowOf(id);
       const view = viewOf(id);
-      row.dataset.values = stateOf(phase);
+      const state = stateOf(phase);
+      row.dataset.values = state;
       labelOf(find(row, 'button')).textContent = phases[phase].open;
-      showState(row, stateOf(phase));
-      showState(view, stateOf(phase));
+      stateChange.setAgentState([row, view], { state, label: stateLabels[state] });
       for (const part of view.querySelectorAll<HTMLElement>('[data-phase]'))
         part.hidden = !(part.dataset.phase ?? '').split(' ').includes(phase);
       showFigures();
@@ -155,8 +150,7 @@ export const agentTasks = (answer: () => Promise<void>): Bind =>
       return place.task;
     };
 
-    const stops = [filters.bindFilters(bar, rows), bindLogToggle(root)];
-    signal.addEventListener('abort', () => stops.forEach((stop) => stop()));
+    signal.addEventListener('abort', bindLogToggle(root));
     const on = (target: HTMLElement, name: string, run: (event: Event) => void): void =>
       target.addEventListener(name, run, { signal });
 

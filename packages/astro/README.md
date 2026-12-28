@@ -28,7 +28,7 @@ The package has 67 components. [See each one in the Storybook](https://odere-pro
 | [ErrorSummary](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-error-summary--default) | The errors of a form in one block at its top, with a link to each field. |
 | [Field](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-field--default) | A form field for a short text, a number, a day or a time, with its label, help text and error message. |
 | [FileField](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-file-field--default) | A form field where the user chooses 1 or more files, on the native file input of the browser. |
-| [FilterBar](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-filterbar--default) | A row of chips that shows only the rows of a table with 1 value, and tells how many rows show. |
+| [FilterBar](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-filterbar--default) | A row of chips that shows only the rows of a table or the cards of a list with 1 value, and tells how many show. It can also search by name. |
 | [MultiSelect](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-multi-select--default) | A form field for several choices in a small space: a button with a summary that opens a panel of check boxes. |
 | [Option](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-option--default) | A radio button with its label: 1 choice of a group that the page draws. |
 | [OptionGroup](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-option-group--default) | A question with a short list of answers in a form, where the user picks 1. |

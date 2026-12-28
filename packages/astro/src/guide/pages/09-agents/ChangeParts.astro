@@ -4,7 +4,7 @@ import InlineDiff from '../../../components/InlineDiff/InlineDiff.astro';
 import ReviewPanel from '../../../components/ReviewPanel/ReviewPanel.astro';
 import TaskCard from '../../../components/TaskCard/TaskCard.astro';
 import PartGuide from './PartGuide.astro';
-import { diffLines, runTime, stateLabels } from './case-data.ts';
+import { agent, diffLines, runTime, stateLabels } from './case-data.ts';
 import { diffTexts, reportHunks, reviewFiles, taskTexts } from './part-data.ts';
 
 const files = reviewFiles.map(({ file, added, removed }) => ({ file, added, removed }));
@@ -50,6 +50,7 @@ const files = reviewFiles.map(({ file, added, removed }) => ({ file, added, remo
         state="waiting-for-input"
         stateLabel={stateLabels['waiting-for-input']}
         age="14 min"
+        agent={agent}
         branch="agent/open-orders"
         added={2}
         removed={1}

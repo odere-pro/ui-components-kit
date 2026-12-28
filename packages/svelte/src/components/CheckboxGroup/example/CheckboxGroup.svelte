@@ -32,9 +32,5 @@
     options={stores}
     values={['store-1']}
   />
-  <Button
-    label="Save the stores"
-    seal
-    onclick={(event) => event.currentTarget.form?.requestSubmit()}
-  />
+  <Button label="Save the stores" submit seal />
 </form>

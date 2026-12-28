@@ -1,8 +1,7 @@
 <script lang="ts">
   import { stateLabels } from '@odere-pro/ui-components-kit-core';
-  import Button from '../../components/Button/Button.svelte';
-  import ButtonGroup from '../../components/ButtonGroup/ButtonGroup.svelte';
   import EmptyState from '../../components/EmptyState/EmptyState.svelte';
+  import FilterBar from '../../components/FilterBar/FilterBar.svelte';
   import Section from '../../components/Section/Section.svelte';
   import StatTiles from '../../components/StatTiles/StatTiles.svelte';
   import TaskCard from '../../components/TaskCard/TaskCard.svelte';
@@ -11,8 +10,13 @@
 
   const placed = tasks.map((task) => ({ task, phase: task.phases[0] }));
   const states = placed.map(({ phase }) => stateOf(phase));
+  const chips = filterStates.map((state) => ({
+    value: state,
+    label: `${state === '' ? 'All' : stateLabels[state]} ${String(countIn(states, state))}`,
+  }));
   const texts = {
     age: 'Age',
+    agent: 'Agent',
     branch: 'Branch',
     diffSize: 'Diff size',
     added: 'Added',
@@ -24,20 +28,13 @@
   <StatTiles tiles={figuresOf(placed)} />
   <Section id="tasks" title="Tasks">
     <div class="agent-tasks">
-      <div class="agent-tasks-filter" data-filter data-count={'{shown} of {total} tasks'}>
-        <ButtonGroup label="Show the tasks with the state">
-          {#each filterStates as state (state)}
-            <Button
-              label={`${state === '' ? 'All' : stateLabels[state]} ${String(countIn(states, state))}`}
-              variant="chip"
-              pressed={state === ''}
-              data-value={state}
-            />
-          {/each}
-        </ButtonGroup>
-        <p class="example-small" role="status"></p>
-      </div>
-      <ul class="agent-tasks-list" role="list">
+      <FilterBar
+        list="task-list"
+        label="Show the tasks with the state"
+        count={'{shown} of {total} {caption}'}
+        filters={chips}
+      />
+      <ul class="agent-tasks-list" role="list" id="task-list" aria-label="tasks">
         {#each placed as { task, phase } (task.id)}
           <li data-task={task.id} data-values={stateOf(phase)}>
             <TaskCard
@@ -45,6 +42,7 @@
               state={stateOf(phase)}
               stateLabel={stateLabels[stateOf(phase)]}
               age={task.age}
+              agent={task.agent}
               branch={task.branch}
               {...sizeOf(task.files)}
               filesChanged={task.files.length}

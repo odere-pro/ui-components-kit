@@ -44,7 +44,7 @@ function FilterBarWithRows({ rows, ...props }: FilterBarProps & { rows: Order[] 
     <>
       <FilterBar {...props} />
       <Table
-        id={props.table}
+        id={props.table ?? ''}
         caption="Orders"
         head={['Order']}
         rows={[]}

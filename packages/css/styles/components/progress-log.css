@@ -132,7 +132,7 @@
     color: var(--ui-color-text);
   }
 
-  .ui-progress-log .ui-agent-state[data-state='working'] > span:last-child {
+  .ui-progress-log .ui-agent-state[data-state='working'] > span:not([aria-hidden]) {
     background-image: none;
     color: var(--ui-color-text);
     animation: none;

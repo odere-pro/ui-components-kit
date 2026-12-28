@@ -69,7 +69,7 @@ export const workingSteps = [step('work', 'Count the open orders of each store',
 export type StatePart = 'seal' | 'quiet' | 'chip' | 'link' | 'field' | 'checkbox' | 'entry' | 'row';
 
 export type StateName =
-  'Default' | 'Hover' | 'Pressed' | 'Focus' | 'Disabled' | 'On' | 'Checked' | 'Invalid';
+  'Default' | 'Hover' | 'Pressed' | 'Focus' | 'Disabled' | 'On' | 'Checked' | 'Invalid' | 'Sending';
 
 const all: readonly StateName[] = ['Default', 'Hover', 'Pressed', 'Focus', 'Disabled'];
 
@@ -82,8 +82,8 @@ export const stateRows: readonly {
   {
     part: 'seal',
     title: 'Seal button',
-    text: 'It gets a little lighter on hover, and a little darker while you press it.',
-    states: all,
+    text: 'It gets a little lighter on hover, and a little darker while you press it. While the app sends, its words change and its size stays.',
+    states: [...all, 'Sending'],
   },
   {
     part: 'quiet',

@@ -55,7 +55,7 @@ describe('the facts of this version', () => {
 
   it('name no other framework, and no way that only a script of a page needs', () => {
     const otherWords =
-      /astro|svelte|snippet|set:html|\$state|the build (stops|fails)|build time|\bslots?\b(?!")|formMessages|toastMessages|compose\.set|aura\.set|showResults|closeReviewPanel/i;
+      /astro|svelte|snippet|set:html|\$state|the build (stops|fails)|build time|\bslots?\b(?!")|formMessages|toastMessages|compose\.set|aura\.set|showResults|closeReviewPanel|setAgentState/i;
     const lines = [...files].flatMap(([name, text]) =>
       withoutHeading(text).flatMap((line) => (otherWords.test(line) ? [`${name}: ${line}`] : [])),
     );

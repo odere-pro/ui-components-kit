@@ -1,7 +1,6 @@
 import { stateLabels } from '@odere-pro/ui-components-kit-core';
-import Button from '../../components/Button/Button.tsx';
-import ButtonGroup from '../../components/ButtonGroup/ButtonGroup.tsx';
 import EmptyState from '../../components/EmptyState/EmptyState.tsx';
+import FilterBar from '../../components/FilterBar/FilterBar.tsx';
 import Section from '../../components/Section/Section.tsx';
 import StatTiles from '../../components/StatTiles/StatTiles.tsx';
 import TaskCard from '../../components/TaskCard/TaskCard.tsx';
@@ -10,8 +9,13 @@ import { countIn, figuresOf, filterStates, inFiles, phases, sizeOf, stateOf } fr
 
 const placed = tasks.map((task) => ({ task, phase: task.phases[0] }));
 const states = placed.map(({ phase }) => stateOf(phase));
+const chips = filterStates.map((state) => ({
+  value: state,
+  label: `${state === '' ? 'All' : stateLabels[state]} ${String(countIn(states, state))}`,
+}));
 const texts = {
   age: 'Age',
+  agent: 'Agent',
   branch: 'Branch',
   diffSize: 'Diff size',
   added: 'Added',
@@ -24,21 +28,13 @@ export default function TaskBoard() {
       <StatTiles tiles={figuresOf(placed)} />
       <Section id="tasks" title="Tasks">
         <div className="agent-tasks">
-          <div className="agent-tasks-filter" data-filter="" data-count="{shown} of {total} tasks">
-            <ButtonGroup label="Show the tasks with the state">
-              {filterStates.map((state) => (
-                <Button
-                  key={state}
-                  label={`${state === '' ? 'All' : stateLabels[state]} ${String(countIn(states, state))}`}
-                  variant="chip"
-                  pressed={state === ''}
-                  data-value={state}
-                />
-              ))}
-            </ButtonGroup>
-            <p className="example-small" role="status" />
-          </div>
-          <ul className="agent-tasks-list" role="list">
+          <FilterBar
+            list="task-list"
+            label="Show the tasks with the state"
+            count="{shown} of {total} {caption}"
+            filters={chips}
+          />
+          <ul className="agent-tasks-list" role="list" id="task-list" aria-label="tasks">
             {placed.map(({ task, phase }) => (
               <li key={task.id} data-task={task.id} data-values={stateOf(phase)}>
                 <TaskCard
@@ -46,6 +42,7 @@ export default function TaskBoard() {
                   state={stateOf(phase)}
                   stateLabel={stateLabels[stateOf(phase)]}
                   age={task.age}
+                  agent={task.agent}
                   branch={task.branch}
                   {...sizeOf(task.files)}
                   filesChanged={task.files.length}

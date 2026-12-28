@@ -31,6 +31,13 @@ const bundle = async (entry: string): Promise<string> => {
   return output.output[0].code;
 };
 
+export const addButtonStyle = (page: Page) =>
+  page.addStyleTag({
+    path: fileURLToPath(
+      import.meta.resolve('@odere-pro/ui-components-kit-css/components/button.css'),
+    ),
+  });
+
 export type TestPage = { page: Page; faults: string[]; close: () => Promise<void> };
 
 export const openTestPage = async (name: string): Promise<TestPage> => {

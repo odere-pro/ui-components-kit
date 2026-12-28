@@ -1,6 +1,6 @@
 import type { Page } from 'playwright';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { openTestPage, type TestPage } from '../test/browser-page.ts';
+import { addButtonStyle, openTestPage, type TestPage } from '../test/browser-page.ts';
 import type * as leavingPage from './leaving-page.tsx';
 
 type LeavingWindow = Window & { testPage: typeof leavingPage };
@@ -142,6 +142,7 @@ describe.each([
 
   beforeAll(async () => {
     opened = await openTestPage('../compositions/leaving-page.tsx');
+    await addButtonStyle(opened.page);
     await opened.page.clock.install();
   }, 90_000);
   afterAll(() => opened.close());

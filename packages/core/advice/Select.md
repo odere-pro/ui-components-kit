@@ -21,7 +21,7 @@ timestamp: 2026-12-23T15:10:00Z
 
 ## Needs
 
-- A control that sends the form. A Button does not send it, so call `form.requestSubmit()`.
+- A Button with `submit`, which sends the form.
 - A check of the value on the server. The Select shows the `message`, and it checks nothing itself.
 - To show an error with no new page, set `invalidLabel` and call `formMessages.setMessage(control, text)` of `@odere-pro/ui-components-kit-core`. A call with no text takes the message away.
 

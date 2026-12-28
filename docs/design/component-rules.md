@@ -84,8 +84,11 @@ The edge of a control must have a contrast of 3:1 or more, from the Web Content 
 | Pressed | 94% brightness | Ink at 15% |
 | Focus | A 2 px ring in the seal colour, 2 px outside the edge | The same |
 | Disabled | 40% opacity, no pointer | The same |
+| Sending | The label changes to the words of the app, such as "Saving the order". The fill stays, also on hover | The same |
 
 Each change of state fades in 150 ms. A button never shrinks when you press it.
+
+A button that sends is always as wide as the longer one of its 2 labels. So its size does not change, and the parts next to it do not move.
 
 ## Motion (M-3)
 

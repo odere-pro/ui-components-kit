@@ -28,11 +28,7 @@ export default function FieldExample() {
         message={message}
         required
       />
-      <Button
-        label="Save the store"
-        seal
-        onClick={(event) => event.currentTarget.form?.requestSubmit()}
-      />
+      <Button label="Save the store" submit seal />
     </form>
   );
 }

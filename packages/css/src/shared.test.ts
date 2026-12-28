@@ -88,8 +88,11 @@ const bandOf = (from: string, to: string, edges: string) => {
   return `background-image: linear-gradient( 90deg, var(--ui-color-${from}) ${start}, var(--ui-color-${to}) 50%, var(--ui-color-${from}) ${end} )`;
 };
 
+const STATE_BAND =
+  ".ui-agent-state[data-state='working'] > span:nth-last-child(1 of :where(:not(:empty)))";
+
 test('L-2 the 2 copies of the working band move in the same way', () => {
-  const state = band('agent-state', ".ui-agent-state[data-state='working'] > span:last-child");
+  const state = band('agent-state', STATE_BAND);
   const log = band(
     'progress-log',
     ".ui-progress-log summary[data-state='working'] > [data-part='title']",
@@ -101,7 +104,7 @@ test('L-2 the 2 copies of the working band move in the same way', () => {
 });
 
 test('M-5 the working title is muted with an ink band, and still in ink with reduced motion', () => {
-  const state = band('agent-state', ".ui-agent-state[data-state='working'] > span:last-child");
+  const state = band('agent-state', STATE_BAND);
   const log = band(
     'progress-log',
     ".ui-progress-log summary[data-state='working'] > [data-part='title']",

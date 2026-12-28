@@ -31,11 +31,10 @@ const days = [
         />
       </div>
       <Fragment slot="actions">
-        <Button label="Create the report" value="send" seal />
+        <Button label="Create the report" sendingLabel="Sending" submit seal />
         <span role="status" data-status></span>
       </Fragment>
     </Card>
-    <button type="submit" hidden></button>
   </form>
   <div data-sent tabindex="-1" hidden>
     <Callout label="The report is made" icon="check">
@@ -48,6 +47,8 @@ const days = [
 </report-form>
 
 <script>
+  import { buttonSending } from '@odere-pro/ui-components-kit-core';
+
   class ReportForm extends HTMLElement {
     connectedCallback() {
       const form = this.querySelector('form');
@@ -55,7 +56,7 @@ const days = [
       const help = name?.closest('.ui-field')?.querySelector('[data-part="help"]');
       const message =
         this.querySelector('template')?.content.querySelector('[data-part="message"]');
-      const button = this.querySelector<HTMLElement>('button[data-value="send"]');
+      const button = this.querySelector<HTMLElement>('button[type="submit"]');
       const status = this.querySelector('[data-status]');
       const error = this.querySelector<HTMLElement>('[data-error]');
       const sent = this.querySelector<HTMLElement>('[data-sent]');
@@ -73,8 +74,8 @@ const days = [
 
       const showSending = (on: boolean) => {
         sending = on;
-        button.setAttribute('aria-disabled', String(on));
-        status.textContent = on ? 'Sending' : '';
+        buttonSending.setSending(button, on);
+        status.textContent = on ? 'This takes a moment.' : '';
       };
 
       const send = async () => {
@@ -98,7 +99,6 @@ const days = [
       name.addEventListener('input', () => {
         if (name.getAttribute('aria-invalid') === 'true') check();
       });
-      button.addEventListener('click', () => form.requestSubmit());
       error.addEventListener('retry', () => {
         button.focus();
         form.requestSubmit();

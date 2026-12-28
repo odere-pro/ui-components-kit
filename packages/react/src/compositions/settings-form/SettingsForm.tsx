@@ -83,8 +83,8 @@ export default function SettingsForm() {
           </Section>
           <div className="example-actions">
             <Button label="Put back the saved values" value="reset" />
-            <Button label="Save the settings" value="submit" seal hidden />
-            <p className="example-small" role="status" data-sending="" />
+            <Button label="Save the settings" sendingLabel="Saving" submit seal hidden />
+            <p className="example-small" role="status" data-sending-status="" />
           </div>
         </form>
       </DocLayout>

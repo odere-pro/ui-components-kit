@@ -30,7 +30,13 @@ export default function StateCell({ part, state }: Props) {
       <span>{isLive ? 'Default, try it' : state}</span>
       <div data-part-name={part} data-show={shownAs[state]} inert={!isLive}>
         {part === 'seal' ? (
-          <Button label="Save" seal disabled={disabled} />
+          <Button
+            label="Save"
+            sendingLabel="Saving"
+            sending={state === 'Sending'}
+            seal
+            disabled={disabled}
+          />
         ) : part === 'quiet' ? (
           <Button label="Cancel" disabled={disabled} />
         ) : part === 'chip' ? (

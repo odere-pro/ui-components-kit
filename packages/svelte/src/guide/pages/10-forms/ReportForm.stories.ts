@@ -38,7 +38,7 @@ export const TheCopiedFormSends = {
     const again = await page.findByRole('button', { name: 'Send again' });
     await expect(name).toHaveValue('Open orders');
     await userEvent.click(again);
-    await expect(page.getByRole('button', { name: 'Create the report' })).toHaveFocus();
+    await expect(page.getByRole('button', { name: 'Sending' })).toHaveFocus();
     answer();
     await waitFor(() => expect(page.getByText('The report is made')).toBeVisible());
     await expect([...(sent[1] ?? [])]).toEqual([

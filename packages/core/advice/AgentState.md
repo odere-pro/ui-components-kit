@@ -18,6 +18,10 @@ timestamp: 2026-12-23T12:30:00Z
 - The page lists each step of the agent: use a ProgressLog.
 - The state is for a card with a quieter look: use an AgentLine.
 
+## Needs
+
+- To change the state with no new page, call `stateChange.setAgentState(places, { state, label, step })` of `@odere-pro/ui-components-kit-core`. `places` can be a list of AgentStates and TaskCards together.
+
 ## Accessibility
 
 - A screen reader reads the label and the step as plain text. The mark and the icon have no text.

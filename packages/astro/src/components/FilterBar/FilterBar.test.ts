@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { filterBar } from '@odere-pro/ui-components-kit-core';
+import { filterBar, type FilterBarProps } from '@odere-pro/ui-components-kit-core';
 import FilterBar from './FilterBar.astro';
 import * as stories from './stories/FilterBar.stories.ts';
 
@@ -22,6 +22,21 @@ describe('W23-1 FilterBar renders a hidden group of chips and a live region', ()
     expect(root).toContain('data-table="orders"');
     expect(root).toContain('data-count="{shown} of {total} rows in {caption}"');
     expect(root).toMatch(/\shidden[\s=>]/);
+  });
+
+  it('C-2 writes the id of a list in place of a table, and the id of the search field', async () => {
+    const { label, filters, count } = fixtures.default as FilterBarProps;
+    const { root } = await render({
+      label,
+      filters,
+      count,
+      list: 'tasks',
+      searchField: 'find-task',
+    });
+    expect(root).toContain('data-list="tasks"');
+    expect(root).toContain('data-search-field="find-task"');
+    expect(root).not.toContain('data-table');
+    expect((await render(fixtures.default)).root).not.toMatch(/data-list|data-search-field/);
   });
 
   it('writes a group named by the label', async () => {
@@ -71,7 +86,7 @@ describe('W23-1 FilterBar renders a hidden group of chips and a live region', ()
       render({ ...fixtures.default, filters: [{ value: 'Pass', label: 'Pass' }] }),
     ).rejects.toThrow(/no chip shows all rows/);
     await expect(render({ ...fixtures.default, table: '' })).rejects.toThrow(
-      /table: the id "[^"]*" is not the id of an element/,
+      /table: the FilterBar has no table and no list to filter/,
     );
   });
 });

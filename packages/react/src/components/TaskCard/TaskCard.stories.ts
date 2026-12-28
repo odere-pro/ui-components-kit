@@ -1,4 +1,4 @@
-import { taskCard, taskReview } from '@odere-pro/ui-components-kit-core';
+import { stateChange, stateLabels, taskCard, taskReview } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import TaskCard from './TaskCard.tsx';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
@@ -144,6 +144,39 @@ export const Done = {
   play: async ({ canvasElement }: Play) => stateOf('done')(canvasElement),
 };
 
+export const Agent = {
+  args: { ...fixtures.agent },
+  play: async ({ canvasElement }: Play) => {
+    await stateOf('waiting-for-input')(canvasElement);
+    const facts = [...canvasElement.querySelectorAll<HTMLElement>('dd')];
+    await expect(facts.map((fact) => fact.innerText.trim())[0]).toBe('agent-2');
+    const lines = facts.map((fact) => fact.getBoundingClientRect());
+    for (const [index, line] of lines.slice(1).entries()) {
+      await expect(line.top - (lines[index]?.bottom ?? 0)).toBe(5);
+      await expect(line.height).toBe(lines[0]?.height);
+    }
+    const drawings = facts.map((fact) => firstOf(fact, 'svg').getBoundingClientRect());
+    for (const drawing of drawings) {
+      await expect(drawing.width).toBe(16);
+      await expect(drawing.left).toBe(drawings[0]?.left);
+    }
+  },
+};
+
+export const LongAgent = {
+  args: { ...fixtures.longAgent },
+  play: async ({ canvasElement }: Play) => {
+    await bound(canvasElement);
+    canvasElement.style.inlineSize = '320px';
+    const name = firstOf<HTMLElement>(canvasElement, 'dd > span');
+    await expect(name.getBoundingClientRect().height).toBeGreaterThan(21);
+    await expect(name.scrollWidth).toBeLessThanOrEqual(name.clientWidth);
+    await expect(card(canvasElement).scrollWidth).toBeLessThanOrEqual(
+      card(canvasElement).clientWidth,
+    );
+  },
+};
+
 export const Long = {
   args: { ...fixtures.long },
   play: async ({ canvasElement }: Play) => {
@@ -158,5 +191,20 @@ export const Long = {
     await expect(branch.getBoundingClientRect().height).toBeGreaterThan(21);
     await expect(getComputedStyle(branch).textOverflow).toBe('clip');
     await expect(branch.scrollWidth).toBeLessThanOrEqual(branch.clientWidth);
+  },
+};
+
+export const StateChange = {
+  args: { ...fixtures.working },
+  play: async ({ canvasElement }: Play) => {
+    const parts = () => [...card(canvasElement).children].slice(1).map((part) => part.textContent);
+    await bound(canvasElement);
+    const before = parts();
+    for (const state of ['error', 'done'] as const) {
+      stateChange.setAgentState(card(canvasElement), { state, label: stateLabels[state] });
+      await stateOf(state)(canvasElement);
+      await expect(firstOf(canvasElement, '.ui-agent-state')).toHaveTextContent(stateLabels[state]);
+    }
+    await expect(parts()).toEqual(before);
   },
 };

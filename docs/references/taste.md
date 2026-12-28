@@ -1307,3 +1307,16 @@ The owner saw a page with 2 or 3 looks for each open part, each with its states 
 - K-5 of [components.md](../design/components.md) has the rule of the summary. K-4 has the rules of the check box and of the filled field.
 - K-4 said before that a check box has no state for "some of the group". The verdict changes that point.
 - M-2 of [icons.md](../design/icons.md): the dash is the icon `subtract`, so the library has 75 icons.
+
+### Owner verdict on the button that sends and the name of the agent (2026-12-27)
+
+The owner saw a page of options for the looks that no rule gave, each with 1 recommended option. The answer was "Implement all": each part gets its recommended option. 2 of these looks are here.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| A button that sends changes its label to new words. It is as wide as its longer label | want | "Implement all" |
+| The name of the agent is one more fact of a `TaskCard`, above the branch | want | "Implement all" |
+
+- K-2 of [component-rules.md](../design/component-rules.md) has the row "Sending". This closes Q-15 of the [Button](../../specs/Button.md).
+- A-5 of [agent-parts.md](../design/agent-parts.md) has the line of the agent.
+- The options that the owner did not choose are under "Not in the direction" in [direction.md](direction.md) and under "Avoid" in [agentic-ui.md](agentic-ui.md).
