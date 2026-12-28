@@ -21,7 +21,7 @@ Each package has the name `@odere-pro/ui-components-kit-<part>`, and all of them
 | `@odere-pro/ui-components-kit-markdown` | Reads Markdown into a safe tree that the components draw |
 | `@odere-pro/ui-components-kit-astro` | The Astro component library |
 | `@odere-pro/ui-components-kit-svelte` | The Svelte component library, also for SvelteKit |
-| `@odere-pro/ui-components-kit-react` | The React component library, for React 19. New in the release after 0.5.0 |
+| `@odere-pro/ui-components-kit-react` | The React component library, for React 19 |
 
 ## Plugins
 
