@@ -1,5 +1,5 @@
 ---
-description: "A bar for each step or day, with 1 marked bar that has the number: the peak, or the measured value against a target."
+description: "A bar for each step or day, with a number on each bar and 1 marked bar: the peak, or the measured value against a target."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -15,7 +15,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - The value changes over time and the direction matters: use a LineChart.
 - Each value has its own target or its own unit: use a BulletChart.
-- The reader needs each exact number: use a Table. The bars show only the number of the marked bar.
+- The reader needs the number of each of more than 12 bars: use a Table. Up to 12 bars, each bar shows its number. Over 12, only the marked bar does.
 
 ## Accessibility
 
@@ -29,3 +29,4 @@ timestamp: 2026-12-23T12:30:00Z
 - A `target` without `texts.target` and `texts.measuredKey`. The build stops.
 - A negative value. The build stops. Use a LineChart for values below 0.
 - A Legend next to the chart. With a `target`, the chart shows its own Legend.
+- The number of the target in `texts.target`. The Legend adds the number and the unit, such as "Target 2 s".
