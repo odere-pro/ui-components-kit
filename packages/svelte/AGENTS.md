@@ -89,6 +89,8 @@ An app can write `bind:value`, `bind:values` or `bind:checked` on a form control
 - With `bind:`, a new value of the app shows at once. The last value that the app itself gave is the first value, and a form reset gives it back to the control and to the app.
 - Svelte does not tell a component if its parent uses `bind:`. `twoWay` finds out at the first input of the user: it writes the value, then reads the prop again.
 - `twoWay` also reads the prop before it writes. Without that read, Svelte compares the new value with the value of the first render, and drops a write that is equal to it. The user was then not able to untick a box that the app ticked later.
+- Svelte writes an empty `value` on a check box when the app takes `value` away. The Checkbox removes the attribute itself, so the form sends `on` again.
+- The Option sets `defaultChecked` before `name`. A chosen button that joins a group takes the choice from the group, so the other order left an OptionGroup with a new name and a new value with no choice.
 - A value must still pass the check of the contract. If an app changes the options, it gives a value that is in them in the same step.
 
 ## The state before the first paint

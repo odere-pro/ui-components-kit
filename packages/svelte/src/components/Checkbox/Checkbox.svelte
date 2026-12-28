@@ -42,6 +42,9 @@
   const { label, labelHidden, name, value, required, disabled, ...attributes } = $derived(
     givenProps(checkbox.props, others),
   );
+  const sendsOn = (box: HTMLInputElement): void => {
+    if (value === undefined) box.removeAttribute('value');
+  };
   const root = $derived(
     rootAttributes(
       {
@@ -69,6 +72,7 @@
     defaultChecked={bound.start === true}
     required={required === true}
     disabled={disabled === true}
+    {@attach sendsOn}
   />{@html checkmark16}{@html subtract16}<span
     class={labelHidden === true ? 'ui-visually-hidden' : undefined}
     data-part="label"
