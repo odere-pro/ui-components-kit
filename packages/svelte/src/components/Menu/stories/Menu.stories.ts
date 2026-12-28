@@ -5,6 +5,7 @@ import Menu from '../Menu.svelte';
 import { firstOf, ruleOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { mediaRuleOf } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
 import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
+import { fillsQuiet, fillsWithInk } from '@odere-pro/ui-components-kit-test-kit/toggle.ts';
 import StoryIcon from '../../../test/StoryIcon.svelte';
 import { stopComponentScripts } from '../../../test/component-scripts.ts';
 
@@ -37,6 +38,7 @@ const opened = async (canvas: HTMLElement) => {
   await settled(list);
   await expect(triggerOf(canvas)).toHaveAttribute('aria-expanded', 'true');
   await expect(entriesOf(canvas)[0]).toHaveFocus();
+  await fillsWithInk(triggerOf(canvas));
   const style = getComputedStyle(list);
   await expect(style.backgroundColor).toBe(tokenRgb('--ui-color-surface'));
   await expect(style.borderTopWidth).toBe('1px');
@@ -123,12 +125,23 @@ export const Closed = {
       (event) => chosen.push((event as CustomEvent).detail),
       { once: true },
     );
-    await userEvent.click(triggerOf(canvasElement));
+    const trigger = triggerOf(canvasElement);
+    await fillsQuiet(trigger);
+    await userEvent.click(trigger);
+    await fillsWithInk(trigger);
+    await userEvent.keyboard('{Escape}');
+    await fillsQuiet(trigger);
+    await userEvent.click(trigger);
+    await fillsWithInk(trigger);
+    await userEvent.click(canvasElement);
+    await fillsQuiet(trigger);
+    await userEvent.click(trigger);
     await userEvent.keyboard('{ArrowUp}');
     await userEvent.click(entriesOf(canvasElement)[2] as HTMLElement);
     await expect(chosen).toEqual([{ value: 'delete' }]);
     await expect(triggerOf(canvasElement)).toHaveFocus();
     await expect(listOf(canvasElement)).not.toBeVisible();
+    await fillsQuiet(trigger);
     const hover = ruleOf('.ui-menu [role="menuitem"]:hover:not([aria-disabled="true"])');
     await expect(hover.background).toBe('var(--ui-color-fill-quiet)');
     const still = mediaRuleOf(

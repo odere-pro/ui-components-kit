@@ -1,5 +1,5 @@
 import { browserFaults } from './faults-browser.mjs';
-import { behaviour, component } from './faults-paths.mjs';
+import { behaviour, component, style } from './faults-paths.mjs';
 import { svelteFaults } from './faults-svelte.mjs';
 
 export const faults = [
@@ -66,6 +66,14 @@ export const faults = [
     file: 'packages/css/styles/shared/diff-lines.css',
     find: 'text-decoration-line: line-through;',
     replace: 'text-decoration-line: none;',
+  },
+  {
+    id: 'open-toggle',
+    layer: 'css',
+    fault: 'A Button has the same look with its part open and closed',
+    file: style('button'),
+    find: "  .ui-button[aria-expanded='true'],\n  .ui-button[aria-expanded='true']:hover",
+    replace: "  .ui-button[aria-expanded='mixed'],\n  .ui-button[aria-expanded='true']:hover",
   },
   {
     id: 'page-glide',

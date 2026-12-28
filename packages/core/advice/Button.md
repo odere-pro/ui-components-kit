@@ -10,6 +10,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - The user starts an action on the page, such as save, run or delete.
 - The user turns a choice on or off. Set `pressed` to its state.
+- The user opens and closes a part of the page. Set `aria-expanded` to its state: the Button has the ink fill while the part is open.
 - The user sends a form. Put the Button in the `form` and set `submit`.
 - The app needs time to send. Give the words for that time in `sendingLabel`, such as "Saving the order", and set `sending` until the answer comes.
 - The page opens a Dialog. Give the Button the attribute `data-ui-dialog-open` with the `id` of the Dialog.
@@ -46,3 +47,4 @@ timestamp: 2026-12-23T12:30:00Z
 - `sending` with no `sendingLabel`, or `sendingLabel` with `pressed`, `iconAlone` or the variant `chip`. The build stops.
 - `disabled` while the app sends. The Button loses the focus, and nobody hears why.
 - `seal` together with `pressed` or with the variant `chip`. The build stops.
+- `aria-expanded` together with `pressed`. A screen reader then reads 2 states for 1 press.

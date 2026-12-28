@@ -1,5 +1,6 @@
 import { expect } from 'storybook/test';
 import { firstOf, ruleOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { fillsWithInk } from '@odere-pro/ui-components-kit-test-kit/toggle.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -68,4 +69,38 @@ export const square = async ({ canvasElement }: Play, size: number, icon: number
   const label = firstOf(canvasElement, 'button > span');
   await expect(getComputedStyle(label).clipPath).toBe('inset(50%)');
   await expect(box(canvasElement)).toHaveAccessibleName(label.textContent);
+};
+
+const lookOf = (button: HTMLElement) => {
+  const style = getComputedStyle(button);
+  return [style.backgroundColor, style.color, getComputedStyle(firstOf(button, 'svg')).color];
+};
+
+const lookOfTwin = (button: HTMLElement, pressed: boolean) => {
+  const twin = button.cloneNode(true) as HTMLElement;
+  twin.removeAttribute('aria-expanded');
+  if (pressed) twin.setAttribute('aria-pressed', 'true');
+  button.after(twin);
+  const look = lookOf(twin);
+  twin.remove();
+  return look;
+};
+
+export const expanded = async ({ canvasElement }: Play) => {
+  const [closed, open] = canvasElement.querySelectorAll('button');
+  if (!closed || !open) throw new Error('the story needs 2 buttons');
+  await expect(closed).toHaveAttribute('aria-expanded', 'false');
+  await fillsWithInk(open);
+  await expect(lookOf(open)).toEqual(lookOfTwin(open, true));
+  await expect(lookOf(closed)).toEqual(lookOfTwin(closed, false));
+  await expect(lookOf(closed)).not.toEqual(lookOf(open));
+  for (const selector of [
+    '.ui-button[aria-expanded="true"]:hover:not(:disabled)',
+    '.ui-button[aria-expanded="true"]:active:not(:disabled)',
+  ]) {
+    const rule = ruleOf(selector);
+    await expect(rule.background).toBe('var(--ui-color-text)');
+    await expect(rule.color).toBe('var(--ui-color-page)');
+    await expect(rule.filter).toBe('');
+  }
 };

@@ -5,6 +5,7 @@ import Popover from '../Popover.astro';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { mediaRuleOf } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
 import { nextFrame, settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
+import { fillsQuiet, fillsWithInk } from '@odere-pro/ui-components-kit-test-kit/toggle.ts';
 import PopoverForm from './PopoverForm.astro';
 import StoryIcon from '../../../test/StoryIcon.astro';
 import StoryText from '../../../test/StoryText.astro';
@@ -35,6 +36,7 @@ const opened = async (canvas: HTMLElement) => {
   await settled(panel);
   await expect(triggerOf(canvas)).toHaveAttribute('aria-expanded', 'true');
   await expect(panel).toHaveAccessibleName(triggerOf(canvas).textContent?.trim() ?? '');
+  await fillsWithInk(triggerOf(canvas));
   return panel;
 };
 
@@ -115,8 +117,10 @@ export const Keyboard = {
     await userEvent.keyboard('{Escape}');
     await expect(panel).not.toBeVisible();
     await expect(trigger).toHaveFocus();
+    await fillsQuiet(trigger);
     await userEvent.keyboard('{Enter}');
     await expect(firstOf(panel, 'input')).toHaveFocus();
+    await fillsWithInk(trigger);
     await userEvent.tab();
     await expect(firstOf(panel, 'button')).toHaveFocus();
     await userEvent.tab({ shift: true });
@@ -127,6 +131,7 @@ export const Keyboard = {
     popoverPanel.closePopover(rootOf(canvasElement));
     await expect(panel).not.toBeVisible();
     await expect(trigger).toHaveFocus();
+    await fillsQuiet(trigger);
   },
 };
 
@@ -134,11 +139,18 @@ export const PressOutside = {
   args: { ...fixtures.default, slots: { default: form } },
   play: async ({ canvasElement }: Play) => {
     const panel = await opened(canvasElement);
+    const trigger = triggerOf(canvasElement);
+    await userEvent.click(trigger);
+    await expect(panel).not.toBeVisible();
+    await fillsQuiet(trigger);
+    await userEvent.click(trigger);
+    await settled(panel);
+    await fillsWithInk(trigger);
     await userEvent.click(firstOf(panel, 'label'));
     await expect(panel).toBeVisible();
     await userEvent.click(canvasElement);
     await expect(panel).not.toBeVisible();
-    await expect(triggerOf(canvasElement)).toHaveAttribute('aria-expanded', 'false');
+    await fillsQuiet(trigger);
   },
 };
 

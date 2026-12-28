@@ -25,6 +25,8 @@ All files of the Button are in this folder: the code, the example, the stories a
 | `Button.tsx` | The component. An app gets this file |
 | `example/Button.tsx` | The example: the code to copy for a first use |
 | `example/ButtonExample.stories.ts` | Shows the example in Storybook |
+| `stories/ButtonCases.stories.ts` | More cases in Storybook, each with its check |
+| `stories/ButtonOpen.tsx` | Used by the stories only |
 | `stories/button-form.ts` | Used by the stories only |
 | `stories/button-look.ts` | Used by the stories only |
 

@@ -25,20 +25,21 @@
   <PartNumbers
     title="Button and Badge"
     layout="row"
-    text="The orange-red button is the seal button, for the 1 main action of a page. Every other button is quiet. A chip stays on or off, to filter a list. A badge shows a state in 1 word, and it is smaller, because you cannot press it."
+    text="The orange-red button is the seal button, for the 1 main action of a page. Every other button is quiet. A chip stays on or off, to filter a list. A button that opens a part has the fill of a chip that is on while the part is open. A badge shows a state in 1 word, and it is smaller, because you cannot press it."
   >
     <Button label="Edit">{@html edit16}</Button><Button label="Add a store" iconAlone>
       {@html add16}
-    </Button><Button label="All" variant="chip" pressed /><Button
-      label="Errors"
+    </Button><Button label="Filters" aria-expanded="true" /><Button
+      label="All"
       variant="chip"
-      pressed={false}
-    /><Button label="Start a run" large /><Button label="Save" seal /><Badge
-      label="Done"
-      tone="pass"
-    /><Badge label="Error" tone="fail" /><Badge label="Waiting" tone="warn" /><Badge
-      label="Draft"
-    />
+      pressed
+    /><Button label="Errors" variant="chip" pressed={false} /><Button
+      label="Start a run"
+      large
+    /><Button label="Save" seal /><Badge label="Done" tone="pass" /><Badge
+      label="Error"
+      tone="fail"
+    /><Badge label="Waiting" tone="warn" /><Badge label="Draft" />
   </PartNumbers>
   <PartNumbers
     title="Field"
