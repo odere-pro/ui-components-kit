@@ -31,6 +31,8 @@ All files of the FilterBar are in this folder: the code, the example, the storie
 | `stories/FilterBarCards.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FilterBarCards.tsx` | Used by the stories only |
 | `stories/FilterBarCases.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FilterBarNotes.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FilterBarNotes.tsx` | Used by the stories only |
 | `stories/FilterBarOwnRows.tsx` | Used by the stories only |
 | `stories/FilterBarTable.tsx` | Used by the stories only |
 

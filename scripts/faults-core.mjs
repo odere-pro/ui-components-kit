@@ -122,6 +122,14 @@ export const coreFaults = [
     replace: 'const mac = !onMac();',
   },
   {
+    id: 'filter-address',
+    layer: 'core',
+    fault: 'A link to a row does nothing while a chip hides the row',
+    file: behaviour('filters'),
+    find: '    press(buttons[0]);\n    return target;',
+    replace: '    return target;',
+  },
+  {
     id: 'row-link',
     layer: 'core',
     fault: 'A press on a Link in a row of a Table also opens the note of the row',

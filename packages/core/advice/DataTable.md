@@ -10,6 +10,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - The rows come from a data file or from a list with many rows.
 - The table ends with a sum. Give the total row in the prop `total`, one text for each column. A filter never hides it.
+- A long table loses its column names on a scroll. Set `stickyHead`.
 - The user filters the rows: put a FilterBar above it, and give its prop `table` the `id` of the DataTable.
 
 ## Use something else when
@@ -32,4 +33,6 @@ timestamp: 2026-12-23T12:30:00Z
 - A `badges` key that does not match the cell text exactly. "pass" does not match "Pass".
 - The total as the last line of the CSV text. A filter then hides it, and the count holds it. Use `total`.
 - The name "Total" in a table with a FilterBar. The total row does not change with the filter, so write what it adds, such as "Total of all orders".
+- A long column name. The header cells stay on 1 line, so it makes its column wide.
+- `stickyHead` on a table that is wider than its box. The header row then scrolls with the rows.
 - A number column with no entry in `columns`. Set it to `number`, so the digits line up.

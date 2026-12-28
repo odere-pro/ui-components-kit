@@ -29,7 +29,7 @@ All files of the DataTable are in this folder: the code, the example, the storie
 The component needs:
 
 - Other components: [AgentState](../AgentState), [Badge](../Badge), [VisuallyHidden](../VisuallyHidden)
-- Shared files: [checked.ts](../../checked.ts), [given-props.ts](../../given-props.ts), [root-attributes.ts](../../root-attributes.ts)
+- Shared files: [checked.ts](../../checked.ts), [given-props.ts](../../given-props.ts), [root-attributes.ts](../../root-attributes.ts), [while-shown.ts](../../while-shown.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

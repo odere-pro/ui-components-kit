@@ -1,7 +1,8 @@
-import { dataTable } from '@odere-pro/ui-components-kit-core';
-import { expect, userEvent } from 'storybook/test';
+import { dataTable, stickyHeads } from '@odere-pro/ui-components-kit-core';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import DataTable from './DataTable.tsx';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { shortCellsStay } from '../Table/stories/table-cells.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -149,6 +150,33 @@ export const Total = {
       getComputedStyle(firstOf(canvasElement, 'tbody [data-column="number"]')).color,
     ).toBe(tokenRgb('--ui-color-muted'));
   },
+};
+
+export const StickyHead = {
+  tags: ['visual-none'],
+  args: fixtures.stickyHead,
+  play: async ({ canvasElement }: Play) => {
+    const scroll = box(canvasElement);
+    if (!scroll.hasAttribute('data-ui-bound')) stickyHeads.bindStickyHeads(canvasElement);
+    await waitFor(() => expect(scroll).toHaveAttribute('data-fits'));
+    const row = firstOf<HTMLElement>(canvasElement, 'tbody tr:nth-child(20)');
+    row.scrollIntoView({ block: 'start', behavior: 'instant' });
+    await expect(rectOf(firstOf(canvasElement, 'thead th')).top).toBe(0);
+    await expect(rectOf(row).top).toBeGreaterThanOrEqual(30);
+  },
+};
+
+export const ShortCells = {
+  tags: ['visual-none'],
+  args: {
+    caption: 'Checks of each rule',
+    csv: [
+      'Rule,Result,Note',
+      'R-M10,Not checked,A note of 32 characters is short',
+      'R-M11,Pass,A note of 33 characters can wrap.',
+    ].join('\n'),
+  },
+  play: shortCellsStay,
 };
 
 export const LongWord = {

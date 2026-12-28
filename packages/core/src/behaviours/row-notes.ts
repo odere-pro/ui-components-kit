@@ -15,7 +15,7 @@ const CONTROL =
 export const isNote = (row: Element | null): row is HTMLElement =>
   row instanceof HTMLElement && row.dataset.part === 'detail-row';
 
-const noteOf = (row: HTMLElement): HTMLElement | undefined => {
+export const noteOf = (row: HTMLElement): HTMLElement | undefined => {
   const next = row.nextElementSibling;
   return !isNote(row) && isNote(next) ? next : undefined;
 };

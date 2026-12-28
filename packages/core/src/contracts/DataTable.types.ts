@@ -29,6 +29,7 @@ export const dataTableProps = {
   columns: optional(mapOf(oneOf(columnKinds))),
   filterColumns: optional(listOf(string())),
   total: optional(listOf(mayBeEmpty(string(), 'an empty cell'))),
+  stickyHead: optional(boolean()),
   compact: optional(boolean()),
   captionHidden: optional(boolean()),
 } satisfies Shape;

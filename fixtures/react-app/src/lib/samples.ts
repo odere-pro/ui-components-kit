@@ -20,7 +20,7 @@ const own: Record<string, (copy: number) => Values> = {
   }),
   Checkbox: () => ({ indeterminate: true }),
   CheckboxGroup: filled,
-  DataTable: (copy) => ({ id: `orders-${copy}` }),
+  DataTable: (copy) => ({ id: `orders-${copy}`, stickyHead: true }),
   Dialog: (copy) => ({ id: `dialog-${copy}` }),
   ErrorSummary: (copy) => ({
     errors: [{ name: `store-${copy}`, text: 'Name: Give the store a name.' }],

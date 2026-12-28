@@ -4,13 +4,16 @@
     dataTable,
     dataTableProblems,
     dataTableRows,
+    isShortCell,
     partId,
+    stickyHeads,
     type DataTableProps,
   } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
+  import { whileShown } from '../../while-shown.ts';
   import AgentState from '../AgentState/AgentState.svelte';
   import Badge from '../Badge/Badge.svelte';
   import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.svelte';
@@ -19,6 +22,9 @@
 
   const valueOf = <Value,>(map: Record<string, Value>, key: string) =>
     key !== '' && Object.hasOwn(map, key) ? map[key] : undefined;
+
+  const nothing = () => () => undefined;
+  const short = (text = '') => (isShortCell(text) ? '' : undefined);
 
   const uid = $props.id();
   const props: Props = $props();
@@ -31,6 +37,7 @@
     columns = {},
     filterColumns,
     total,
+    stickyHead,
     compact,
     captionHidden,
     ...attributes
@@ -41,6 +48,7 @@
       {
         class: 'ui-table',
         'data-compact': compact === true ? '' : undefined,
+        'data-ui-sticky-head': stickyHead === true ? '' : undefined,
         role: 'region',
         tabindex: 0,
         'aria-labelledby': captionId,
@@ -78,7 +86,7 @@
       label={text}
     />{:else if tone}<Badge label={text} {tone} />{:else}{text}{/if}{/snippet}
 
-<div {...root}>
+<div {...root} {@attach whileShown(stickyHead === true ? stickyHeads.bindStickyHead : nothing)}>
   <table {id}>
     <caption id={captionId} data-hidden={captionHidden === true ? '' : undefined}>
       {#if captionHidden === true}<VisuallyHidden text={caption} />{:else}{caption}{/if}
@@ -98,18 +106,24 @@
           {#each cells as cell, column (column)}{#if cell.named}<th
                 scope="row"
                 data-column={cell.dataColumn}
+                data-short={short(cell.text)}
               >
                 {@render content(cell)}
-              </th>{:else}<td data-column={cell.dataColumn}>{@render content(cell)}</td>{/if}{/each}
+              </th>{:else}<td data-column={cell.dataColumn} data-short={short(cell.text)}>
+                {@render content(cell)}
+              </td>{/if}{/each}
         </tr>{/each}
     </tbody>{#if total}<tfoot>
         <tr>
           {#each head as { dataColumn }, column (column)}{#if column === 0}<th
                 scope="row"
                 data-column={dataColumn}
+                data-short={short(total[column])}
               >
                 {total[column]}
-              </th>{:else}<td data-column={dataColumn}>{total[column] ?? ''}</td>{/if}{/each}
+              </th>{:else}<td data-column={dataColumn} data-short={short(total[column])}>
+                {total[column] ?? ''}
+              </td>{/if}{/each}
         </tr>
       </tfoot>{/if}
   </table>
