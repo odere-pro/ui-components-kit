@@ -61,9 +61,17 @@ export const coreFaults = [
     id: 'search-gone',
     layer: 'core',
     fault: 'A SearchDialog that is gone from the page still takes its keys',
-    file: behaviour('search-dialog'),
+    file: behaviour('shared/search-opening'),
     find: 'shortcut === undefined || !root.isConnected ||',
     replace: 'shortcut === undefined ||',
+  },
+  {
+    id: 'search-slash-text',
+    layer: 'core',
+    fault: 'The key / in a text field opens the SearchDialog',
+    file: behaviour('shared/search-opening'),
+    find: ' || writesText(event)) return;',
+    replace: ') return;',
   },
   {
     id: 'drawing-lost',

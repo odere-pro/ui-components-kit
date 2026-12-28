@@ -6,12 +6,14 @@ import { giveFocus } from './shared/held-key.ts';
 import { bindOptionList } from './shared/option-list.ts';
 import { resultNodes } from './shared/result-nodes.ts';
 import { clickForNewTab } from './shared/new-tab.ts';
-import { isShortcut, onMac, shortcutText } from './shared/shortcut.ts';
+import { bindOpening } from './shared/search-opening.ts';
+import { onMac, shortcutsText } from './shared/shortcut.ts';
 import { dropMessage, say } from './shared/status.ts';
 import { bindToolbar } from './shared/toolbar.ts';
 
 export const keyboard = [
   { key: 'Cmd+K on a Mac, Ctrl+K elsewhere', does: 'Opens the window, or closes it' },
+  { key: '/', does: 'Opens the window from the page, with slashKey and outside a field' },
   { key: 'Down Arrow, Up Arrow', does: 'Marks the next or the previous result' },
   { key: 'Enter', does: 'Opens the marked result or starts its action' },
   { key: 'Cmd+Enter on a Mac, Ctrl+Enter elsewhere', does: 'Opens a marked link in a new tab' },
@@ -41,8 +43,6 @@ export const showResults = (
 export const showMessage = (root: HTMLElement, text: string): void =>
   controls.get(root)?.message(text);
 
-const isModal = (dialog: HTMLDialogElement): boolean => dialog.matches(':modal');
-
 export function bindSearchDialog(root: HTMLElement): () => void {
   return bindOnce(root, () => {
     const trigger = root.querySelector<HTMLButtonElement>(':scope > button');
@@ -50,13 +50,14 @@ export function bindSearchDialog(root: HTMLElement): () => void {
     const input = layer?.querySelector<HTMLInputElement>('[role="combobox"]');
     const list = layer?.querySelector<HTMLElement>('[role="listbox"]');
     const message = layer?.querySelector<HTMLElement>(':scope > [data-part="message"]');
-    if (!trigger || !layer || !input || !list || !message) return undefined;
+    if (!layer || !input || !list || !message) return undefined;
     const page = root.ownerDocument;
     const status = layer.querySelector<HTMLElement>('[role="status"]');
     const chips = layer.querySelector<HTMLElement>('[role="toolbar"]');
     const icons = layer.querySelector<HTMLTemplateElement>('template');
     const link = root.querySelector<HTMLElement>(':scope > a');
     const { shortcut, count = '', emptyText = '', loadingText = '' } = root.dataset;
+    const slash = root.dataset.slashKey !== undefined;
     const remote = root.dataset.remote !== undefined;
     const life = new AbortController();
     const { signal } = life;
@@ -102,7 +103,7 @@ export function bindSearchDialog(root: HTMLElement): () => void {
     };
 
     const open = (opener?: HTMLElement): void => {
-      if (layer.open) return;
+      if (layer.open || !root.checkVisibility()) return;
       from = opener ?? page.activeElement;
       openDialog(layer, opener);
       input.select();
@@ -114,7 +115,7 @@ export function bindSearchDialog(root: HTMLElement): () => void {
     const comeBack = (): void => {
       dropMessage(status);
       const lost = from !== null && from !== page.body && from !== page.activeElement;
-      if (lost) giveFocus(trigger);
+      if (lost && trigger) giveFocus(trigger);
       from = null;
     };
 
@@ -132,16 +133,6 @@ export function bindSearchDialog(root: HTMLElement): () => void {
       if (isLink) return;
       const detail = { value: option.dataset.value ?? '' };
       root.dispatchEvent(new CustomEvent('choose', { bubbles: true, detail }));
-    };
-
-    const onShortcut = (event: KeyboardEvent): void => {
-      if (shortcut === undefined || !root.isConnected || !isShortcut(event, shortcut, mac)) return;
-      const others = [...page.querySelectorAll<HTMLDialogElement>('dialog[open]')];
-      if (!layer.open && (others.some(isModal) || !root.checkVisibility())) return;
-      event.preventDefault();
-      if (event.repeat) return;
-      if (layer.open) close();
-      else open();
     };
 
     const onNewTab = (event: KeyboardEvent): void => {
@@ -168,8 +159,8 @@ export function bindSearchDialog(root: HTMLElement): () => void {
         })
       : undefined;
 
-    trigger.addEventListener('click', () => open(trigger), { signal });
-    page.addEventListener('keydown', onShortcut, { signal });
+    trigger?.addEventListener('click', () => open(trigger), { signal });
+    bindOpening({ root, layer, shortcut, slash, mac, signal, open, close });
     input.addEventListener('input', ask, { signal });
     input.addEventListener('keydown', onNewTab, { signal });
     layer.querySelector('button[data-value="dismiss"]')?.addEventListener('click', close, {
@@ -211,11 +202,11 @@ export function bindSearchDialog(root: HTMLElement): () => void {
       },
     });
 
-    for (const key of trigger.querySelectorAll<HTMLElement>('kbd[data-ui-mac]'))
+    for (const key of root.querySelectorAll<HTMLElement>('kbd[data-ui-mac]'))
       key.hidden = (key.dataset.uiMac === 'true') !== mac;
-    if (shortcut !== undefined)
-      trigger.setAttribute('aria-keyshortcuts', shortcutText(shortcut, mac));
-    trigger.hidden = false;
+    const keys = shortcutsText(shortcut, slash, mac);
+    if (keys !== '') trigger?.setAttribute('aria-keyshortcuts', keys);
+    if (trigger) trigger.hidden = false;
     if (link) link.hidden = true;
     return () => {
       close();
@@ -223,7 +214,7 @@ export function bindSearchDialog(root: HTMLElement): () => void {
       stopChips?.();
       options.stop();
       controls.delete(root);
-      trigger.hidden = true;
+      if (trigger) trigger.hidden = true;
       if (link) link.hidden = false;
     };
   });

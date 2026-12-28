@@ -1,0 +1,21 @@
+---
+import type { FrameProps, SearchDialogProps } from '@odere-pro/ui-components-kit-core';
+import Button from '../../Button/Button.astro';
+import Field from '../../Field/Field.astro';
+import Frame from '../../Frame/Frame.astro';
+import SearchDialog from '../SearchDialog.astro';
+
+type Props = SearchDialogProps & { frame: FrameProps };
+
+const { frame, ...props } = Astro.props;
+const opener = { 'data-ui-search-open': 'search-place', 'aria-haspopup': 'dialog' } as const;
+---
+
+<Frame {...frame}>
+  <Fragment slot="left">
+    {props.omitButton && <Button label="Search" {...opener} />}
+  </Fragment>
+  {props.omitButton && <Button label="Search the shop" {...opener} />}
+  <SearchDialog id="search-place" {...props} />
+  <Field label="Name of the store" name="store" />
+</Frame>

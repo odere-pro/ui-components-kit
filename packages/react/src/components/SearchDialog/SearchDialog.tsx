@@ -69,6 +69,8 @@ export default function SearchDialog({ ref: page, ...props }: SearchDialogProps)
     shortcut,
     controlKey,
     searchPage,
+    slashKey,
+    omitButton,
     loadingText,
     loading,
     remote,
@@ -86,6 +88,7 @@ export default function SearchDialog({ ref: page, ...props }: SearchDialogProps)
   const applied = useSearchWindow(root, {
     setup: JSON.stringify([
       [key, controlKey, searchPage !== undefined, remote === true],
+      [slashKey === true, omitButton === true],
       [count, emptyText, loadingText, filters],
     ]),
     source: others.groups,
@@ -100,6 +103,7 @@ export default function SearchDialog({ ref: page, ...props }: SearchDialogProps)
     'data-part': 'root',
     'data-ui-search-dialog': '',
     'data-shortcut': key,
+    'data-slash-key': slashKey === true ? '' : undefined,
     'data-count': count,
     'data-empty-text': emptyText,
     'data-loading-text': loadingText,
@@ -110,27 +114,29 @@ export default function SearchDialog({ ref: page, ...props }: SearchDialogProps)
     <div {...rootAttributes(own, attributes)} ref={ref}>
       <Fragment key={applied}>
         {searchPage !== undefined && <Link href={searchPage} label={label} />}
-        <Button
-          label={label}
-          aria-haspopup="dialog"
-          hidden
-          labelContent={
-            <>
-              <span data-part="label">{label}</span>
-              {key !== undefined && controlKey !== undefined && (
-                <span data-part="keys" aria-hidden="true">
-                  <kbd data-ui-mac="true" hidden>
-                    ⌘
-                  </kbd>
-                  <kbd data-ui-mac="false">{controlKey}</kbd>
-                  <kbd>{key.toUpperCase()}</kbd>
-                </span>
-              )}
-            </>
-          }
-        >
-          <Icon svg={filters16} />
-        </Button>
+        {omitButton !== true && (
+          <Button
+            label={label}
+            aria-haspopup="dialog"
+            hidden
+            labelContent={
+              <>
+                <span data-part="label">{label}</span>
+                {key !== undefined && controlKey !== undefined && (
+                  <span data-part="keys" aria-hidden="true">
+                    <kbd data-ui-mac="true" hidden>
+                      ⌘
+                    </kbd>
+                    <kbd data-ui-mac="false">{controlKey}</kbd>
+                    <kbd>{key.toUpperCase()}</kbd>
+                  </span>
+                )}
+              </>
+            }
+          >
+            <Icon svg={filters16} />
+          </Button>
+        )}
       </Fragment>
       <dialog className="ui-dialog" data-part="window" aria-label={label}>
         <div data-part="head">

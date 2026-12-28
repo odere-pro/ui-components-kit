@@ -35,6 +35,8 @@ const {
   shortcut,
   controlKey,
   searchPage,
+  slashKey,
+  omitButton,
   loadingText,
   loading,
   remote,
@@ -63,6 +65,7 @@ const root = rootAttributes(
     'data-part': 'root',
     'data-ui-search-dialog': '',
     'data-shortcut': key,
+    'data-slash-key': slashKey === true ? '' : undefined,
     'data-count': count,
     'data-empty-text': emptyText,
     'data-loading-text': loadingText,
@@ -75,7 +78,7 @@ const root = rootAttributes(
 
 <div {...root}>
   {searchPage !== undefined && <Link href={searchPage} label={label} />}
-  <Button label={label} aria-haspopup="dialog" hidden>
+  {omitButton !== true && <Button label={label} aria-haspopup="dialog" hidden>
     <Fragment set:html={filters16} />
     <Fragment slot="labelContent">
       <span data-part="label">{label}</span>
@@ -84,7 +87,7 @@ const root = rootAttributes(
         ><kbd>{key.toUpperCase()}</kbd>
       </span>}
     </Fragment>
-  </Button>
+  </Button>}
   <dialog class="ui-dialog" data-part="window" aria-label={label}>
     <div data-part="head">
       <label data-part="field" for={inputId}>

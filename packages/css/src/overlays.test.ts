@@ -158,6 +158,13 @@ test('K-8 the window of the SearchDialog stays at the top, and the page under it
   assert.ok(!css.includes(':root'));
 });
 
+test('a SearchDialog with no button of its own takes no space on the page', () => {
+  assert.match(
+    componentText('search-dialog'),
+    /\.ui-search-dialog:not\([^{]*> \.ui-button\)[^{]*\{\s*position: absolute;/,
+  );
+});
+
 test('S-5 a finger gets taller results in the SearchDialog, and no hints', () => {
   const touch = mediaOf(componentText('search-dialog'), '(pointer: coarse)');
   assert.ok(declared(touch, ".ui-search-dialog [data-part='hints']", 'display: none'));

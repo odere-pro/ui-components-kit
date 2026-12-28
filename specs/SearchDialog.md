@@ -215,6 +215,8 @@ The component style reads only `--ui-*` variables. The window also has the token
 | `onlyResults` | 1 group of 3 links, `shortcut: "off"`, `searchPage: "/search"` | No filters, no hints, no icons, no shortcut |
 | `loading` | `loading: true`, `loadingText: "Loading the results"`, no group | The text while the first results are not there |
 | `remote` | `remote: true`, `loadingText`, `icons`, 1 action | Results that the page gives later |
+| `slashKey` | As `default`, `slashKey: true`. The story puts a text field next to it | `/` opens the window. In the field, `/` writes the sign (Q-18) |
+| `omitButton` | As `default`, `omitButton: true`. The story puts it in the main slot of a Frame with `sideControls`, with 1 Button with `data-ui-search-open` in the left slot and 1 in the main slot | The window opens with the shortcut and with the second Button while the left slot is collapsed (Q-19) |
 | `long` | Long names, a file name with no space, 6 filters | The wrap at 320 px |
 
 These cases are not fixtures of the core contract:
@@ -227,8 +229,6 @@ These cases are not fixtures of the core contract:
 | `nothingFound` | As `default` | `emptyText` |
 | `sameMarkup` | As `default` | The rows of `showResults` have the same markup as those of the Astro file |
 | `keyboard` | As `default` | The shortcut, the arrow keys, Enter, the filters and the focus back |
-| `slash` | As `default`, `slashKey: true`, with a text field next to it | `/` opens the window. In the field, `/` writes the sign (Q-18) |
-| `hiddenPlace` | As `default`, `omitButton: true`, in the main slot of a Frame with `sideControls`. 1 Button with `data-ui-search-open` in the left slot, and 1 in the main slot | The window opens with the shortcut and with the second Button while the left slot is collapsed (Q-19) |
 | `resultIcons` | As `default`, with a different `icon` in each group | Each kind of result has its icon |
 
 ## Questions to the owner

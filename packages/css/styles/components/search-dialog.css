@@ -6,6 +6,10 @@
     max-inline-size: 100%;
   }
 
+  .ui-search-dialog:not(:has(> .ui-button), :has(> .ui-link:not([hidden]))) {
+    position: absolute;
+  }
+
   .ui-search-dialog kbd {
     display: inline-flex;
     flex: none;

@@ -20,55 +20,57 @@ const actions = {
   items: [{ label: 'New order', value: 'new-order', icon: 'add' }],
 };
 
+const shop = {
+  ...texts,
+  filtersLabel: 'Type of result',
+  filters,
+  groups: [
+    {
+      label: 'Open now',
+      items: [
+        {
+          label: 'Order 1042',
+          href: '/orders/1042',
+          icon: 'document',
+          context: 'Södermalm',
+          endText: 'Waiting',
+          filter: 'order',
+        },
+        {
+          label: 'Order 1039',
+          href: '/orders/1039',
+          icon: 'document',
+          context: 'Uppsala',
+          endText: 'Waiting',
+          filter: 'order',
+        },
+      ],
+    },
+    {
+      label: 'Seen before',
+      items: [
+        { label: 'Södermalm', href: '/stores/14', icon: 'home', filter: 'store' },
+        { label: 'Uppsala', href: '/stores/9', icon: 'home', filter: 'store' },
+        {
+          label: 'Sales of the week',
+          href: '/reports/sales',
+          icon: 'data_bar_vertical',
+          endText: 'Monday',
+          filter: 'report',
+        },
+      ],
+    },
+    actions,
+  ],
+  hints: [
+    { label: 'Move', keys: ['↑', '↓'] },
+    { label: 'Open', keys: ['↵'] },
+    { label: 'Close', keys: ['Esc'] },
+  ],
+};
+
 export const searchDialogFixtures = {
-  default: {
-    ...texts,
-    filtersLabel: 'Type of result',
-    filters,
-    groups: [
-      {
-        label: 'Open now',
-        items: [
-          {
-            label: 'Order 1042',
-            href: '/orders/1042',
-            icon: 'document',
-            context: 'Södermalm',
-            endText: 'Waiting',
-            filter: 'order',
-          },
-          {
-            label: 'Order 1039',
-            href: '/orders/1039',
-            icon: 'document',
-            context: 'Uppsala',
-            endText: 'Waiting',
-            filter: 'order',
-          },
-        ],
-      },
-      {
-        label: 'Seen before',
-        items: [
-          { label: 'Södermalm', href: '/stores/14', icon: 'home', filter: 'store' },
-          { label: 'Uppsala', href: '/stores/9', icon: 'home', filter: 'store' },
-          {
-            label: 'Sales of the week',
-            href: '/reports/sales',
-            icon: 'data_bar_vertical',
-            endText: 'Monday',
-            filter: 'report',
-          },
-        ],
-      },
-      actions,
-    ],
-    hints: [
-      { label: 'Move', keys: ['↑', '↓'] },
-      { label: 'Open', keys: ['↵'] },
-      { label: 'Close', keys: ['Esc'] },
-    ],
-  },
+  default: shop,
   onlyResults: {
     ...texts,
     shortcut: 'off',
@@ -92,6 +94,8 @@ export const searchDialogFixtures = {
     icons: ['document', 'home'],
     groups: [actions],
   },
+  slashKey: { ...shop, slashKey: true },
+  omitButton: { ...shop, omitButton: true },
   long: {
     ...texts,
     label: 'Search the orders, the stores and the reports of the shop',

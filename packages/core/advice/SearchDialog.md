@@ -22,6 +22,7 @@ timestamp: 2026-12-23T16:10:00Z
 ## Needs
 
 - 1 SearchDialog on a page, in a place that always shows, such as the top bar. In a hidden part of the page, its keys do nothing.
+- In a page with a side column that the user can collapse: put the SearchDialog in the main slot, give it an `id` and set `omitButton`. Then give each search Button of the page the attribute `data-ui-search-open` with that `id`, and `aria-haspopup="dialog"`.
 - `controlKey`: the text of the Control key, such as "Ctrl". With no text, the button does not show the keys. On a Mac, the button shows the sign of the Command key.
 - A listener for the event `choose` that does the action of a result with a `value`. A result with a `href` is a link and needs no script.
 - For results from a server: `remote`, `loadingText` and a listener for the event `searchText`. It gets `{ text, filter }`. Then call `searchWindow.showResults(root, groups, text)` of `@odere-pro/ui-components-kit-core`. An answer to an older text changes nothing. If the server does not answer, call `searchWindow.showMessage(root, message)`. The next opening asks again.
@@ -33,12 +34,15 @@ timestamp: 2026-12-23T16:10:00Z
 - The focus stays in the field. A screen reader reads the marked result and the number of results.
 - Write `count` so that it is correct for each number, such as "Results: {shown}".
 - The shortcut has Cmd or Ctrl, so a user who speaks or presses a single key by accident does not start it. Another letter goes in `shortcut`, and `off` switches it off.
+- `slashKey` lets `/` open the window too, outside a field. It is a shortcut of 1 sign, so give the user a setting that turns it off (WCAG 2.1.4).
 - When the window closes, the focus goes back to the place where it was.
 - Give `searchPage`, so that a user with no script has a link to a search page.
 
 ## Mistakes
 
 - A letter in `shortcut` that the browser needs, such as T or W with Cmd. The browser does not give it to the page.
+- `omitButton` with no Button of the page. Then only the keys open the window, and a user of a phone has none.
+- A script that moves the SearchDialog to another place of the page. The next update of the page then breaks.
 - An action in the results that the user cannot undo. Ask with a Dialog when `choose` comes. The window is closed at that time.
 - Filters with no result behind them. Leave them out if all results have 1 type.
 - An `emptyText` that says only that nothing is there. Say what the user can try.

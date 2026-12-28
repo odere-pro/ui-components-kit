@@ -21,10 +21,12 @@ All files of the SearchDialog are in this folder: the code, the example, the sto
 | File | Role |
 |---|---|
 | `SearchDialog.astro` | The component. An app gets this file |
-| `SearchDialog.stories.ts` | The states in Storybook, each with its check |
 | `SearchDialog.test.ts` | The tests of the HTML that it renders |
 | `example/SearchDialog.astro` | The example: the code to copy for a first use |
 | `example/SearchDialogExample.stories.ts` | Shows the example in Storybook |
+| `stories/SearchDialog.stories.ts` | The states in Storybook, each with its check |
+| `stories/SearchDialogPlaces.stories.ts` | More cases in Storybook, each with its check |
+| `stories/SearchPlace.astro` | Used by the stories only |
 
 The component needs:
 

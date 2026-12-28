@@ -60,6 +60,8 @@
     shortcut,
     controlKey,
     searchPage,
+    slashKey,
+    omitButton,
     loadingText,
     loading,
     remote,
@@ -79,6 +81,7 @@
         'data-part': 'root',
         'data-ui-search-dialog': '',
         'data-shortcut': key,
+        'data-slash-key': slashKey === true ? '' : undefined,
         'data-count': count,
         'data-empty-text': emptyText,
         'data-loading-text': loadingText,
@@ -92,6 +95,7 @@
   const setup = $derived(
     JSON.stringify([
       [key, controlKey, searchPage !== undefined, remote === true],
+      [slashKey === true, omitButton === true],
       [count, emptyText, loadingText, filters],
     ]),
   );
@@ -143,24 +147,23 @@
   {@attach showNew}
 >
   {#key applied}
-    {#if searchPage !== undefined}<Link href={searchPage} {label} />{/if}<Button
-      {label}
-      aria-haspopup="dialog"
-      hidden
-    >
-      {@html filters16}{#snippet labelContent()}
-        <span data-part="label">
-          {label}
-        </span>{#if key !== undefined && controlKey !== undefined}<span
-            data-part="keys"
-            aria-hidden="true"
-          >
-            <kbd data-ui-mac="true" hidden>⌘</kbd><kbd data-ui-mac="false">{controlKey}</kbd><kbd>
-              {key.toUpperCase()}
-            </kbd>
-          </span>{/if}
-      {/snippet}
-    </Button>
+    {#if searchPage !== undefined}<Link
+        href={searchPage}
+        {label}
+      />{/if}{#if omitButton !== true}<Button {label} aria-haspopup="dialog" hidden>
+        {@html filters16}{#snippet labelContent()}
+          <span data-part="label">
+            {label}
+          </span>{#if key !== undefined && controlKey !== undefined}<span
+              data-part="keys"
+              aria-hidden="true"
+            >
+              <kbd data-ui-mac="true" hidden>⌘</kbd><kbd data-ui-mac="false">{controlKey}</kbd><kbd>
+                {key.toUpperCase()}
+              </kbd>
+            </span>{/if}
+        {/snippet}
+      </Button>{/if}
   {/key}
   <dialog class="ui-dialog" data-part="window" aria-label={label}>
     <div data-part="head">

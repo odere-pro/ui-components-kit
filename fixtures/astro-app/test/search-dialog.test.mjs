@@ -63,6 +63,24 @@ describe('L-3 the SearchDialog with the real keyboard and mouse', () => {
       await page.keyboard.up('ControlOrMeta');
     }));
 
+  test('opens with / outside a field, and a held / writes no sign', () =>
+    visit(async ({ page }) => {
+      const layer = page.locator('[data-slash-key] dialog');
+      const other = page.locator('#other');
+      await other.focus();
+      await page.keyboard.press('/');
+      assert.equal(await other.inputValue(), '/');
+      assert.equal(await layer.isVisible(), false);
+      await other.blur();
+      await page.keyboard.down('/');
+      await page.keyboard.down('/');
+      await page.keyboard.up('/');
+      assert.equal(await layer.isVisible(), true);
+      assert.equal(await layer.locator('[role="combobox"]').inputValue(), '');
+      await page.keyboard.press('/');
+      assert.equal(await layer.locator('[role="combobox"]').inputValue(), '/');
+    }));
+
   test('leaves the keys to another modal', () =>
     visit(async ({ page, layer, press }) => {
       await page.evaluate(() => {

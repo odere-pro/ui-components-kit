@@ -48,6 +48,8 @@ export const searchDialogProps = {
   shortcut: optional(string()),
   controlKey: optional(string()),
   searchPage: optional(string()),
+  slashKey: optional(boolean()),
+  omitButton: optional(boolean()),
   loadingText: optional(string()),
   loading: optional(boolean()),
   remote: optional(boolean()),

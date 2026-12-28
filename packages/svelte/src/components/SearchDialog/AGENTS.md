@@ -20,11 +20,13 @@ All files of the SearchDialog are in this folder: the code, the example, the sto
 
 | File | Role |
 |---|---|
-| `SearchDialog.stories.ts` | The states in Storybook, each with its check |
 | `SearchDialog.svelte` | The component. An app gets this file |
 | `SearchDialog.test.ts` | The tests of the HTML that it renders |
 | `example/SearchDialog.svelte` | The example: the code to copy for a first use |
 | `example/SearchDialogExample.stories.ts` | Shows the example in Storybook |
+| `stories/SearchDialog.stories.ts` | The states in Storybook, each with its check |
+| `stories/SearchDialogPlaces.stories.ts` | More cases in Storybook, each with its check |
+| `stories/SearchPlace.svelte` | Used by the stories only |
 
 The component needs:
 
