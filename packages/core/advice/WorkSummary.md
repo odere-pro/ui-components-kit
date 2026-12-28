@@ -26,6 +26,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - The line is a button. Its name is the visible text and then `label`, such as "Steps".
 - `aria-expanded` tells if the log is open, and it turns the icon. The line never sets it itself.
+- The open line has the ink fill, so the user sees which line belongs to the open log.
 
 ## Mistakes
 

@@ -87,7 +87,7 @@
   </PartGuide>
   <PartGuide
     name="WorkSummary"
-    job="All the work in 1 line: the time and the counts. Press it to open the log."
+    job="All the work in 1 line: the time and the counts. Press it to open the log. While the log is open, the line has the fill of a chip that is on."
     use="When the agent is done. Put the closed ProgressLog directly under it."
     avoid="While the agent works. The numbers are not final, and the user wants the steps."
   >
