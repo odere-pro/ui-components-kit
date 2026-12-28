@@ -78,9 +78,9 @@ A part gets the state of its weakest component. P-9, P-21 and P-23 have all comp
 | 10 | FilterBar | A list of questions: `list`. A link to a hidden row turns on the first chip | `list` is built on the branch `claude/parts-no-look-f11325`. The link is a draft |
 | 11 | StatTiles | A verdict for each tile: `verdict` | Draft |
 | 12 | Figure | The large window and a readable width: `openLabel`, `wide` | Draft |
-| 13 | BarChart | A number on each bar and on the target | Draft, waits for the owner |
+| 13 | BarChart | A number on each bar and on the target | Draft. Open: always, or as an option |
 | 14 | ModeSwitch | 1 label and a pressed state | Draft |
-| 15 | PageTitle | A mesh behind the landing area | Draft, waits for the owner |
+| 15 | PageTitle | A mesh behind the landing area | Draft. The owner said yes on 2026-12-28 |
 | 16 | ProgressBar | A text for the time when no part is current | No draft |
 | 17 | AppNav | Groups in the list of the documents, such as "Guides" and "Decisions" | No draft |
 
@@ -104,7 +104,7 @@ A part gets the state of its weakest component. P-9, P-21 and P-23 have all comp
 
 | Rule | The kit says | The first site does | Who decides |
 |---|---|---|---|
-| S-2 of [the layout](../design/layout.md) | A document has no mesh | A mesh of 1,150 px behind the landing area | The owner |
-| S-3 of [the layout](../design/layout.md) | No glass | A glass top bar on a phone | The owner. The spec asks for a solid bar |
-| L-2 of [the layout](../design/layout.md) | A line of text has 672 px or less | The full column, about 180 characters | The owner |
-| T-2 of [the type](../design/type.md) | Small text and code have 13 px | 14 px is the smallest size | The owner |
+| S-2 of [the layout](../design/layout.md) | A document has no mesh | A mesh of 1,150 px behind the landing area | Decided on 2026-12-28: a landing area can have it |
+| S-3 of [the layout](../design/layout.md) | No glass | A glass top bar on a phone | Open: the owner gave 2 answers |
+| L-2 of [the layout](../design/layout.md) | A line of text has 672 px or less | The full column, about 180 characters | Open: the owner gave 2 answers |
+| T-2 of [the type](../design/type.md) | Small text and code have 13 px | 14 px is the smallest size | Open: the owner gave 2 answers |

@@ -16,7 +16,7 @@ Bottom line: 1 side writes the spec, and the other side builds from it and never
 
 ## Roles
 
-Each role is a different person or a different agent session. The builder never had another role for this site.
+Each role is a different person or a different agent session. The builder never had another role for this site. It is a new agent session with no memory (owner answer, 2026-12-28).
 
 | Role | Job | Can read | Must not read |
 |---|---|---|---|
@@ -90,7 +90,7 @@ The author of the first site and each session that read its code are out as a bu
 
 - A corrected spec needs a new session. The old session knows the old answers.
 - Compare numbers of 2 runs: the checks that pass, the questions and the own components. 1 run is not a result.
-- Proposed goal for a good run: 40 of 40 checks, 0 own components and 5 questions or less. The owner confirms the goal before the first run.
+- The goal of a run is 40 of 40 checks (owner answer, 2026-12-28). 0 own components and 5 questions or less are a proposal.
 
 ## What the builder can copy
 
