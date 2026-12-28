@@ -31,6 +31,7 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Field.max': 'the type "text" has no max',
   'Field.step': 'the type "text" has no step',
   'TaskCard.agent': 'the name of an agent needs its hidden word',
+  'Breadcrumbs.items.0.href': 'each item before the last one needs an address',
   'List.items.0.checked': 'a task needs a word for its state',
 };
 

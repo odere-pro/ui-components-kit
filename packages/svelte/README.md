@@ -6,7 +6,7 @@ The Svelte components of [ui-components-kit](https://github.com/odere-pro/ui-com
 
 <!-- components:start -->
 
-The package has 68 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/svelte/), with its variants and states. Select a name to open that component.
+The package has 69 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/svelte/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -52,6 +52,7 @@ The package has 68 components. [See each one in the Storybook](https://odere-pro
 | Component | What it is for |
 |---|---|
 | [AppNav](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-appnav--default) | The links between the pages of an app: a list in the side column or 1 line in a top bar, and a menu button on a phone. |
+| [Breadcrumbs](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-breadcrumbs--default) | The path from the top of an app to the current page, where each level above the page is a link. |
 | [PartNav](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-partnav--default) | A numbered list of links to the parts of a long page, that marks the part in view. |
 | [Toc](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-toc--default) | A list of links to the sections of 1 part of a document, that marks the section in view. |
 
@@ -85,7 +86,7 @@ The package has 68 components. [See each one in the Storybook](https://odere-pro
 
 | Component | What it is for |
 |---|---|
-| [BarChart](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-barchart--default) | A bar for each step or day, with 1 marked bar that has the number: the peak, or the measured value against a target. |
+| [BarChart](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-barchart--default) | A bar for each step or day, with a number on each bar and 1 marked bar: the peak, or the measured value against a target. |
 | [BulletChart](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-bulletchart--default) | A row for each measure, with a bar for the value now and a dashed line for its own target. |
 | [DataTable](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-datatable--default) | A table that a CSV text fills at build time, with a badge or an agent state for known cell texts, and rows that a FilterBar can filter. |
 | [Legend](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-legend--default) | The names of the colours and lines of a chart that you draw yourself. |

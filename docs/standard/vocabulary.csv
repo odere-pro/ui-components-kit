@@ -38,6 +38,7 @@ ModeSwitch,component,The toggle that turns the dark mode of the page on and off,
 Option,component,"A native radio button with its label: 1 choice of an OptionGroup",RadioButton; RadioItem
 OptionGroup,component,"A title and a list of Options, for 1 choice",RadioGroup; RadioList
 PartNav,component,"The links to the parts, with a counter",Sidebar; PageNav
+Breadcrumbs,component,"The path from the top of the app to the current page, as links",Trail
 Popover,component,"A button that opens a small panel next to it, with any content. The page behind it stays in use",Flyout; HoverCard
 ProgressBar,component,A native progress bar,Meter; Loader
 Quote,component,"The words of another text, with a line at their start",PullQuote; QuoteBlock
@@ -159,7 +160,7 @@ drawing,anatomy,The part of a LineChart that holds the line and the number of th
 number-place,anatomy,The part of a LineChart that puts the number above or below the dot,
 ends,anatomy,"The label of the first point and of the last point of a LineChart, under the plot",
 actions,anatomy,"The row of buttons of a Card, a Dialog or a Toast. In a Card, the page fills it from the slot `actions`",
-level,anatomy,"The prop that sets the level of the heading of a component or a layout, for example 3 for an `h3`",
+level,anatomy,"The prop that sets the level of the heading of a component or a layout, for example 3 for an `h3`. Also 1 item of the Breadcrumbs",
 buttonLabel,anatomy,The label of the one button of an EmptyState or an ErrorNote,
 buttonIcon,anatomy,"The slot for the icon of the button of an EmptyState, an ErrorNote or a Toast, at 16 px",
 stateLabel,anatomy,The word of the state of an agent that a component shows,

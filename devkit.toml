@@ -41,6 +41,7 @@ ste_keep = [
   "base",
   "border",
   "box",
+  "breadcrumbs",
   "breakpoint",
   "bubble",
   "bulletchart",

@@ -178,6 +178,15 @@ export const faults = [
     replace: 'const mac = !onMac();',
   },
   {
+    id: 'narrow-path',
+    layer: 'story',
+    on: 'components/Breadcrumbs/',
+    fault: 'In a narrow container, the Breadcrumbs show each level',
+    file: style('breadcrumbs'),
+    find: '@container ui-breadcrumbs (width < 440px)',
+    replace: '@container ui-breadcrumbs (width < 44px)',
+  },
+  {
     id: 'lost-focus',
     layer: 'core',
     fault: 'Escape closes the list of the AppNav and drops the focus',

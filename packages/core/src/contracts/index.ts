@@ -36,6 +36,7 @@ export * from './components/EmptyState.ts';
 export * from './components/ErrorNote.ts';
 export * from './components/ErrorSummary.ts';
 export * from './components/Composer.ts';
+export * from './components/Breadcrumbs.ts';
 export * from './components/Field.ts';
 export * from './components/Kbd.ts';
 export * from './components/Dialog.ts';
@@ -81,6 +82,7 @@ import { emptyState } from './components/EmptyState.ts';
 import { errorNote } from './components/ErrorNote.ts';
 import { errorSummary } from './components/ErrorSummary.ts';
 import { composer } from './components/Composer.ts';
+import { breadcrumbs } from './components/Breadcrumbs.ts';
 import { field } from './components/Field.ts';
 import { kbd } from './components/Kbd.ts';
 import { dialog } from './components/Dialog.ts';
@@ -125,6 +127,7 @@ export const components = [
   errorNote,
   errorSummary,
   composer,
+  breadcrumbs,
   field,
   kbd,
   textArea,

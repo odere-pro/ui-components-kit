@@ -6,6 +6,7 @@ import AppNav from '@odere-pro/ui-components-kit-react/AppNav';
 import Autocomplete from '@odere-pro/ui-components-kit-react/Autocomplete';
 import Badge from '@odere-pro/ui-components-kit-react/Badge';
 import BarChart from '@odere-pro/ui-components-kit-react/BarChart';
+import Breadcrumbs from '@odere-pro/ui-components-kit-react/Breadcrumbs';
 import BulletChart from '@odere-pro/ui-components-kit-react/BulletChart';
 import Button from '@odere-pro/ui-components-kit-react/Button';
 import ButtonGroup from '@odere-pro/ui-components-kit-react/ButtonGroup';
@@ -76,6 +77,7 @@ export const parts = {
   Autocomplete,
   Badge,
   BarChart,
+  Breadcrumbs,
   BulletChart,
   Button,
   ButtonGroup,

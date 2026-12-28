@@ -6,6 +6,7 @@ import AppNav from '@odere-pro/ui-components-kit-svelte/AppNav.svelte';
 import Autocomplete from '@odere-pro/ui-components-kit-svelte/Autocomplete.svelte';
 import Badge from '@odere-pro/ui-components-kit-svelte/Badge.svelte';
 import BarChart from '@odere-pro/ui-components-kit-svelte/BarChart.svelte';
+import Breadcrumbs from '@odere-pro/ui-components-kit-svelte/Breadcrumbs.svelte';
 import BulletChart from '@odere-pro/ui-components-kit-svelte/BulletChart.svelte';
 import Button from '@odere-pro/ui-components-kit-svelte/Button.svelte';
 import ButtonGroup from '@odere-pro/ui-components-kit-svelte/ButtonGroup.svelte';
@@ -76,6 +77,7 @@ export const parts = {
   Autocomplete,
   Badge,
   BarChart,
+  Breadcrumbs,
   BulletChart,
   Button,
   ButtonGroup,
