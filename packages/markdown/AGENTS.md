@@ -26,7 +26,8 @@ timestamp: 2026-12-22T14:00:00Z
 | Each heading, anchor and footnote | `ids`, so a component can see that 2 texts share an id |
 | A table | Its name is the nearest heading above. A column with right alignment is a number column |
 | `> [!word] Title` | A `callout` with 1 of 5 icons. Any word is correct, and an unknown word gets the icon `info`. A title with a link, an anchor or a footnote goes to the text, because the label holds words only |
-| A code block | Its `place` is the nearest heading above, with a number from the second block on |
+| A code block | Its `place` is the nearest heading above, with a number from the second block on. `languageClass(language)` gives the class of its `code` element, such as `language-bash`, or nothing when the name has another character than a letter, a digit, `+`, `#`, `-` or `_` |
+| A short ID or file name, such as `R-M10` or `write-a-spec.md` | A `text` with `unbroken: true`, so a component keeps it on 1 line. `SHORT_ID_LIMIT` is 24 characters. A part of a path, a date, code and an address are not a short ID |
 | A code block with the language `diff` | A `diff` with its lines: `same`, `added` or `removed`. The file names and the `@@` lines of git are `same` |
 | A code block with the language `csv` | A `dataTable` with the text. The package does not check the CSV. The component does |
 | A link with no words | Its address is its name, also as the `alt` of a picture in it |
@@ -65,12 +66,15 @@ timestamp: 2026-12-22T14:00:00Z
 | `src/inline.ts` | The reader of the text inside a block |
 | `src/address.ts` | The rule for the address of a link and a picture |
 | `src/callout.ts` | The word, the title and the icon of a callout |
+| `src/short-id.ts` | The split of a text at each short ID and short file name |
+| `src/language.ts` | The class of the language of a code block |
 | `src/diff.ts` | The reader of a `diff` block |
 | `src/sections.ts` | The groups under the headings of level 2 |
 | `src/html.ts` | What stays of HTML |
 | `src/front-matter.ts` | The split of the front matter |
 | `src/walk.ts` | The link definitions, the footnotes and the limit of the depth |
 | `src/index.test.ts`, `src/blocks.test.ts`, `src/safe.test.ts` | The tests of the elements, of the `diff` and `csv` blocks and the sections, and of the safety rules |
+| `src/short-id.test.ts` | The tests of the short IDs, of their limit and of the class of a language |
 | `TODO.md` | The open items of the package |
 
 ## Rules

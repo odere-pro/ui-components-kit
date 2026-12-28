@@ -22,6 +22,8 @@ timestamp: 2026-12-23T12:30:00Z
 - Each text of `texts`. The component has no text of its own.
 - For a title or a Toc: read the text with `parseMarkdown` of `@odere-pro/ui-components-kit-markdown`. Give the result to `tree` in place of `text`.
 - For a Toc: the same `part` on the 2 components, and `tree.sections` as its `items`.
+- For a link on each heading of level 2 and 3: `texts.headingLink` with `{heading}` in it, such as "Link to {heading}". Without it, no heading has the link.
+- For colours in a code block: a highlighter of the app. It reads the class `language-<name>` of the `code` element and writes the `span` elements that the CopyButton describes.
 - For the look of a `diff` block: the words `added` and `removed` in `texts`. Without them, the block shows as code.
 
 ## Accessibility
@@ -36,4 +38,5 @@ timestamp: 2026-12-23T12:30:00Z
 - `resolve`, `figureHosts` or `idPrefix` together with `tree`. The build stops. Give them to `parseMarkdown`.
 - 2 trees on 1 page with no `idPrefix` in `parseMarkdown`. The ids can be the same, so a link goes to the wrong text. 2 texts in `text` do not need it.
 - A link of the page to a place in the second text with no `idPrefix`. The component picks the prefix, and it can change.
+- `texts.headingLink` with no `{heading}`. The build stops, because each link then has the same name.
 - A picture of another site with no `figureHosts`. It shows as a link, not as a picture.

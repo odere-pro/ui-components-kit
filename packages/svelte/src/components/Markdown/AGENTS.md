@@ -27,6 +27,7 @@ All files of the Markdown are in this folder: the code, the example, the stories
 | `mapping.test.ts` | A test |
 | `stories/Markdown.stories.ts` | The states in Storybook, each with its check |
 | `stories/MarkdownAsPage.svelte` | Used by the stories only |
+| `stories/MarkdownCases.stories.ts` | More cases in Storybook, each with its check |
 | `stories/MarkdownInAPage.stories.ts` | More cases in Storybook, each with its check |
 | `stories/MarkdownOwn.svelte` | Used by the stories only |
 | `stories/MarkdownTwice.stories.ts` | More cases in Storybook, each with its check |

@@ -1,3 +1,4 @@
+import { isShortCell } from '@odere-pro/ui-components-kit-core';
 import type { TableNode } from '@odere-pro/ui-components-kit-markdown';
 import Table from '../components/Table/Table.tsx';
 import { tableName, type DrawContext } from './draw.ts';
@@ -7,6 +8,7 @@ type Props = { node: TableNode; context: DrawContext };
 
 export default function RichTable({ node, context }: Props) {
   const num = (column: number) => (node.numeric.includes(column) ? '' : undefined);
+  const short = (text = '') => (isShortCell(text) ? '' : undefined);
   return (
     <Table
       caption={tableName(node, context.texts)}
@@ -37,11 +39,16 @@ export default function RichTable({ node, context }: Props) {
                 {node.head.map((_, column) => {
                   const cell = <Inlines nodes={row[column]?.children ?? []} context={context} />;
                   return column === 0 ? (
-                    <th key={column} scope="row" data-num={num(column)}>
+                    <th
+                      key={column}
+                      scope="row"
+                      data-num={num(column)}
+                      data-short={short(row[column]?.text)}
+                    >
                       {cell}
                     </th>
                   ) : (
-                    <td key={column} data-num={num(column)}>
+                    <td key={column} data-num={num(column)} data-short={short(row[column]?.text)}>
                       {cell}
                     </td>
                   );

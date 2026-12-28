@@ -1,6 +1,7 @@
-import type { Definition, PhrasingContent } from 'mdast';
+import type { Definition, Link as LinkNode, PhrasingContent } from 'mdast';
 import { readAddress } from './address.ts';
 import { anchorsOf, isBreak, textOfHtml } from './html.ts';
+import { splitShortIds } from './short-id.ts';
 import type { InlineNode, MarkdownOptions } from './types.ts';
 
 export type AnchorNode = Extract<InlineNode, { type: 'anchor' }>;
@@ -56,6 +57,12 @@ const withName = (nodes: readonly InlineNode[], label: string): InlineNode[] =>
     ? nameFigure(nodes, label)
     : [...nodes.filter((node) => node.type === 'anchor'), ...text(label)];
 
+const textOfLink = ({ children: [only, ...rest] }: LinkNode): string =>
+  only?.type === 'text' && rest.length === 0 ? only.value : '';
+
+const isBareAddress = (node: LinkNode): boolean =>
+  node.url.split('://').at(-1) === textOfLink(node) && node.url.includes('://');
+
 const linkTo = (address: string, children: InlineNode[], context: InlineContext): InlineNode[] => {
   const found = readAddress(address, 'link', context.options);
   if (found === undefined) return children;
@@ -79,7 +86,7 @@ export function readInline(
   return nodes.flatMap((node): InlineNode[] => {
     switch (node.type) {
       case 'text':
-        return text(node.value);
+        return splitShortIds(node.value);
       case 'inlineCode':
         return [{ type: 'code', text: node.value }];
       case 'break':
@@ -94,6 +101,7 @@ export function readInline(
         if (isBreak(node.value)) return [{ type: 'break' }];
         return [...anchorsOf(node.value).flatMap(context.anchor), ...text(textOfHtml(node.value))];
       case 'link':
+        if (isBareAddress(node)) return linkTo(node.url, text(textOfLink(node)), context);
         return linkTo(node.url, readInline(node.children, context, true), context);
       case 'linkReference': {
         const children = readInline(node.children, context, true);
