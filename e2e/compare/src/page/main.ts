@@ -149,10 +149,16 @@ const start = async (): Promise<void> => {
     return saved;
   };
 
-  const toggle = (mark: 'good' | 'fault') => {
-    const now = markNow();
-    const { mark: old, ...rest } = { ...now, note: note.value };
-    return save(old === mark ? rest : { ...rest, mark });
+  const markOnPress = (mark: 'good' | 'fault'): void => {
+    const button = byId(mark);
+    let atPress: Mark = {};
+    button.addEventListener('pointerdown', () => {
+      atPress = markNow();
+    });
+    button.addEventListener('click', ({ detail }) => {
+      const { mark: old } = detail === 0 ? markNow() : atPress;
+      void save({ note: note.value, ...(old === mark ? {} : { mark }) });
+    });
   };
 
   const fill = (id: 'mode' | 'theme' | 'width', values: readonly string[]): void => {
@@ -170,8 +176,8 @@ const start = async (): Promise<void> => {
   fill('width', WIDTHS);
   byId('back').addEventListener('click', () => go(list.step(-1)));
   byId('next').addEventListener('click', () => go(list.step(1)));
-  byId('good').addEventListener('click', () => void toggle('good'));
-  byId('fault').addEventListener('click', () => void toggle('fault'));
+  markOnPress('good');
+  markOnPress('fault');
   note.addEventListener('change', () => {
     const { mark = 'fault' } = markNow();
     void save({ mark, note: note.value });
