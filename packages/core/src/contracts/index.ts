@@ -1,5 +1,6 @@
 export * from './schema.ts';
 export * from './given.ts';
+export * from './short-cell.ts';
 export * from './coverage.ts';
 export * from './attributes.ts';
 export * from './ids.ts';

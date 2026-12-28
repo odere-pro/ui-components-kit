@@ -1,4 +1,5 @@
 ---
+import { isShortCell } from '@odere-pro/ui-components-kit-core';
 import Badge from '../Badge.astro';
 import ProvenanceBadge from '../../ProvenanceBadge/ProvenanceBadge.astro';
 import Table from '../../Table/Table.astro';
@@ -23,11 +24,11 @@ const { label, agent } = Astro.props;
     </thead>
     <tbody>
       <tr>
-        <th scope="row">1042</th>
-        <td>
+        <th scope="row" data-short>1042</th>
+        <td data-short={isShortCell(label) ? '' : undefined}>
           <div><Badge label={label} tone="warn" /></div>
         </td>
-        <td>
+        <td data-short={isShortCell(`Written by ${agent}`) ? '' : undefined}>
           <div><ProvenanceBadge label="Written by" agent={agent} /></div>
         </td>
         <td>The delivery comes 1 day later, because the road to the store is closed.</td>

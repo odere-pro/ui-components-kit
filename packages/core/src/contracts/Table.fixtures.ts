@@ -55,4 +55,15 @@ export const tableFixtures = {
     compact: true,
     total: ['Total of the 4 stores with an order this week', '14', '14 032 kr'],
   },
+  stickyHead: {
+    caption: 'Orders of each day',
+    head: ['Day', 'Result', 'Time (h)'],
+    rows: Array.from({ length: 40 }, (_, i) => [
+      `day-${String(i + 1).padStart(2, '0')}`,
+      i % 4 ? 'Pass' : 'Fail',
+      (1.5 + i / 10).toFixed(1),
+    ]),
+    numeric: [2],
+    stickyHead: true,
+  },
 } satisfies Fixtures<TableProps>;

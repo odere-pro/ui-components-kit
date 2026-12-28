@@ -3,6 +3,7 @@ import '@odere-pro/ui-components-kit-css/components/table.css';
 import {
   table,
   givenProps,
+  isShortCell,
   partId,
   rootAttributes,
   tableProblems,
@@ -25,6 +26,7 @@ const {
   id,
   numeric = [],
   rowHeader = 0,
+  stickyHead,
   total,
   ...attributes
 } = givenProps(table.props, Astro.props);
@@ -33,6 +35,7 @@ const root = rootAttributes(
   {
     class: 'ui-table',
     'data-compact': compact === true ? '' : undefined,
+    'data-ui-sticky-head': stickyHead === true ? '' : undefined,
     role: 'region',
     tabindex: 0,
     'aria-labelledby': captionId,
@@ -40,6 +43,8 @@ const root = rootAttributes(
   attributes,
 );
 const num = (column: number) => (numeric.includes(column) ? '' : undefined);
+const short = (text = '') => (isShortCell(text) ? '' : undefined);
+const hasScript = stickyHead === true || Astro.slots.has('rowsContent');
 ---
 
 <div {...root}>
@@ -57,9 +62,11 @@ const num = (column: number) => (numeric.includes(column) ? '' : undefined);
         {rows.map((row) => <tr>
           {head.map((_, column) =>
             column === rowHeader ? (
-              <th scope="row" data-num={num(column)}>{row[column] ?? ''}</th>
+              <th scope="row" data-num={num(column)} data-short={short(row[column])}>
+                {row[column] ?? ''}
+              </th>
             ) : (
-              <td data-num={num(column)}>{row[column] ?? ''}</td>
+              <td data-num={num(column)} data-short={short(row[column])}>{row[column] ?? ''}</td>
             ),
           )}
         </tr>)}
@@ -69,12 +76,23 @@ const num = (column: number) => (numeric.includes(column) ? '' : undefined);
       <tr>
         {head.map((_, column) =>
           column === rowHeader ? (
-            <th scope="row" data-num={num(column)}>{total[column]}</th>
+            <th scope="row" data-num={num(column)} data-short={short(total[column])}>
+              {total[column]}
+            </th>
           ) : (
-            <td data-num={num(column)}>{total[column] ?? ''}</td>
+            <td data-num={num(column)} data-short={short(total[column])}>{total[column] ?? ''}</td>
           ),
         )}
       </tr>
     </tfoot>}
   </table>
 </div>
+{hasScript && <script>
+  import { rowNotes, stickyHeads } from '@odere-pro/ui-components-kit-core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => {
+    const stops = [stickyHeads.bindStickyHeads(document), rowNotes.bindRowNotes(document)];
+    return () => stops.forEach((stop) => stop());
+  });
+</script>}

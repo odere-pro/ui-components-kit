@@ -37,6 +37,7 @@ Give the layer order, the theme and the component styles. Each style reads only 
 | `src/diff-lines.test.ts` | Tests of A-5: the washes, the box, the muted file name and count, that an empty line of an InlineDiff takes no space, and the swatch of A-6 |
 | `src/shared.test.ts` | Tests that each component file works alone with its imports, that the Checkbox and the Option share their row, and that the 2 copies of the working band are the same |
 | `src/kbd.test.ts` | Tests of the Kbd: the sign with a 1 px line (L-4), a set on 1 line (L-3), the edge in forced colours and in print, the variables of its spec (DS-3) and that a set with `hidden` does not show |
+| `src/table.test.ts` | Tests of the rows of a Table: the cells on 1 line (Q-20), the width of a long cell (Q-23), the fill on hover (Q-24), the header row that stays (Q-22) and the notes with a script, with no script and in print (Q-21) |
 | `src/test/read.ts` | The helper that reads a style file for the tests. The build leaves it out |
 | `styles/layers.css` | The layer statement alone |
 | `styles/theme.css` | The theme: the tokens in the layer `tokens`, then the files of `styles/theme/` |
@@ -113,6 +114,14 @@ Each batch copies this pattern. Button is the reference: `styles/components/butt
 - The width of the Dialog is only on `:modal`. A page that shows an `open` Dialog in its flow, such as the design guide, gives it a width.
 - The page behind a Dialog does not scroll: `:root:has(.ui-dialog:modal)`. The rule is in `@media screen`, so a print of the page is not cut.
 - The opacity of a disabled entry is on its icon and its label, so its focus ring keeps the full colour.
+
+## Table
+
+- A short cell has `white-space: nowrap`, and a layer in it takes that from the cell. So `shared/layer.css` and `tooltip.css` set `white-space: normal`.
+- A row with a long cell aligns on the first line (`baseline`). A row with short cells only is in the middle.
+- The header row stays only with `data-fits`, because `overflow` on the box makes the box the scroll area. In a Frame, `frame.css` puts it under the top bar.
+- A note is `100cqi` wide with a negative margin of the same size, so its text does not make the columns wider. The box is a size container only while the table has notes.
+- `scripting: enabled` hides a closed note, so a page with no script shows each note.
 
 ## Rules
 

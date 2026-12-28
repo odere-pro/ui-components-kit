@@ -67,8 +67,8 @@
           <tbody>
             {#each plan as { name, label } (name)}
               <tr>
-                <th scope="row">{label}</th>
-                <td data-plan={name} data-empty>Not set</td>
+                <th scope="row" data-short>{label}</th>
+                <td data-short data-plan={name} data-empty>Not set</td>
               </tr>
             {/each}
           </tbody>

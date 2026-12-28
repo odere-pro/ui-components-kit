@@ -55,6 +55,12 @@ const looks = {
     hover: { background: FILL },
     held: { background: FILL },
   },
+  'a row of a Table': {
+    selector: '.ui-table tbody > tr:not([data-part="detail-row"])',
+    rest: { background: 'rgba(0, 0, 0, 0)' },
+    hover: { background: '--ui-color-surface' },
+    held: { background: '--ui-color-surface' },
+  },
   'a closed WorkSummary': {
     selector: '.ui-work-summary[aria-expanded="false"]',
     rest: { background: 'rgba(0, 0, 0, 0)', text: '--ui-color-muted' },

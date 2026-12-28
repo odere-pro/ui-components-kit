@@ -37,9 +37,11 @@ export default function FilterBarByName(props: FilterBarProps) {
             <tbody>
               {orders.map(({ customer, order, state, label, tone }) => (
                 <tr key={order} data-values={state}>
-                  <th scope="row">{customer}</th>
-                  <td>{order}</td>
-                  <td>
+                  <th scope="row" data-short="">
+                    {customer}
+                  </th>
+                  <td data-short="">{order}</td>
+                  <td data-short="">
                     <Badge label={label} tone={tone} />
                   </td>
                 </tr>

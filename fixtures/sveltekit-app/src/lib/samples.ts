@@ -36,6 +36,7 @@ const own: Record<string, (copy: number) => Values> = {
   Section: (copy) => ({ id: `section-${copy}` }),
   Select: filled,
   Slider: filled,
+  Table: () => ({ stickyHead: true }),
   TextArea: filled,
   Toc: (copy) => ({
     part: String(copy),

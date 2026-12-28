@@ -220,6 +220,14 @@ export const faults = [
     replace: 'const mac = !onMac();',
   },
   {
+    id: 'row-link',
+    layer: 'core',
+    fault: 'A press on a Link in a row of a Table also opens the note of the row',
+    file: behaviour('row-notes'),
+    find: 'return control !== null && control !== row && row.contains(control);',
+    replace: 'return control === row;',
+  },
+  {
     id: 'lost-focus',
     layer: 'core',
     fault: 'Escape closes the list of the AppNav and drops the focus',

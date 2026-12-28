@@ -200,6 +200,15 @@ export const checks = {
     await root.locator('input').fill('8');
     assert.equal(await root.locator('output').innerText(), '8');
   }),
+  async Table(root, page) {
+    const fits = async (width) => {
+      await root.evaluate((element, value) => (element.style.inlineSize = value), width);
+      await frames(page);
+      return root.evaluate((element) => element.hasAttribute('data-fits'));
+    };
+    assert.equal(await fits('60px'), false);
+    assert.equal(await fits(''), true);
+  },
   TaskCard: sendsOne('review'),
   async Toast(root) {
     const undo = root.locator('[data-value="action"]');

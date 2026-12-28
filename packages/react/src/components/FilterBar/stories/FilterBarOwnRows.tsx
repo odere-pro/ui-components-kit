@@ -31,11 +31,13 @@ export default function FilterBarOwnRows(props: FilterBarProps) {
             <tbody>
               {orders.map(({ order, state, label, tone }) => (
                 <tr key={order} data-values={state}>
-                  <th scope="row">{order}</th>
-                  <td>
+                  <th scope="row" data-short="">
+                    {order}
+                  </th>
+                  <td data-short="">
                     <Badge label={label} tone={tone} />
                   </td>
-                  <td>
+                  <td data-short="">
                     <Button label={`Open ${order}`} value={order} />
                   </td>
                 </tr>

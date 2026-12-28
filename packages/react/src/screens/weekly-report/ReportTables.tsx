@@ -19,14 +19,16 @@ const lateRows = (
     <tbody>
       {late.map(({ number, store, day, total }) => (
         <tr key={number}>
-          <th scope="row">
+          <th scope="row" data-short="">
             <Link href={orderHref(number)} label={number} />
           </th>
-          <td>{store}</td>
-          <td>
+          <td data-short="">{store}</td>
+          <td data-short="">
             <time dateTime={day}>{day}</time>
           </td>
-          <td data-num="">{kronor(total)}</td>
+          <td data-short="" data-num="">
+            {kronor(total)}
+          </td>
         </tr>
       ))}
     </tbody>
@@ -52,23 +54,31 @@ const storesContent = (
     <tbody>
       {storeRows.map((row) => (
         <tr key={row.label}>
-          <th scope="row">{row.label}</th>
-          <td data-num="">{row.orders}</td>
-          <td data-num="">{row.late}</td>
-          <td data-num="">{row.sales}</td>
+          <th scope="row" data-short="">
+            {row.label}
+          </th>
+          <td data-short="" data-num="">
+            {row.orders}
+          </td>
+          <td data-short="" data-num="">
+            {row.late}
+          </td>
+          <td data-short="" data-num="">
+            {row.sales}
+          </td>
         </tr>
       ))}
       <tr>
-        <th scope="row">
+        <th scope="row" data-short="">
           <strong>{allStores.label}</strong>
         </th>
-        <td data-num="">
+        <td data-short="" data-num="">
           <strong>{allStores.orders}</strong>
         </td>
-        <td data-num="">
+        <td data-short="" data-num="">
           <strong>{allStores.late}</strong>
         </td>
-        <td data-num="">
+        <td data-short="" data-num="">
           <strong>{allStores.sales}</strong>
         </td>
       </tr>

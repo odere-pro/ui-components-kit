@@ -50,14 +50,16 @@ const lateRows = (
     <tbody>
       {late.map(({ number, store, day, total }) => (
         <tr key={number}>
-          <th scope="row">
+          <th scope="row" data-short="">
             <Link href={orderHref(number)} label={number} />
           </th>
-          <td>{store}</td>
-          <td data-wide="">
+          <td data-short="">{store}</td>
+          <td data-short="" data-wide="">
             <time dateTime={day}>{day}</time>
           </td>
-          <td data-num="">{kronor(total)}</td>
+          <td data-short="" data-num="">
+            {kronor(total)}
+          </td>
         </tr>
       ))}
     </tbody>

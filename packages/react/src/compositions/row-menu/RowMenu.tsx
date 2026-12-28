@@ -34,9 +34,13 @@ export default function RowMenu() {
       <tbody>
         {orders.map(({ number, store, status, total }) => (
           <tr key={number} data-order={number} data-status={status}>
-            <th scope="row">{number}</th>
-            <td data-wide="">{store}</td>
-            <td>
+            <th scope="row" data-short="">
+              {number}
+            </th>
+            <td data-short="" data-wide="">
+              {store}
+            </td>
+            <td data-short="">
               {statuses.map(({ value, label, tone }) => (
                 <Badge
                   key={value}
@@ -47,8 +51,10 @@ export default function RowMenu() {
                 />
               ))}
             </td>
-            <td data-num="">{total}</td>
-            <td data-row-menu="actions">
+            <td data-short="" data-num="">
+              {total}
+            </td>
+            <td data-short="" data-row-menu="actions">
               <Menu
                 label={`Actions of order ${number}`}
                 items={entries}

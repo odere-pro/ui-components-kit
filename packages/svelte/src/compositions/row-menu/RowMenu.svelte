@@ -33,15 +33,15 @@
         <tbody>
           {#each orders as { number, store, status, total } (number)}
             <tr data-order={number} data-status={status}>
-              <th scope="row">{number}</th>
-              <td data-wide>{store}</td>
-              <td>
+              <th scope="row" data-short>{number}</th>
+              <td data-short data-wide>{store}</td>
+              <td data-short>
                 {#each statuses as { value, label, tone } (value)}
                   <Badge {label} {tone} data-value={value} hidden={value !== status} />
                 {/each}
               </td>
-              <td data-num>{total}</td>
-              <td data-row-menu="actions">
+              <td data-short data-num>{total}</td>
+              <td data-short data-row-menu="actions">
                 <Menu label={`Actions of order ${number}`} items={entries} iconAlone>
                   {#snippet icon()}{@html moreHorizontal16}{/snippet}
                 </Menu>

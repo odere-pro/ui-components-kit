@@ -1,0 +1,12 @@
+---
+import { table, type TableProps } from '@odere-pro/ui-components-kit-core';
+import Frame from '../../Frame/Frame.astro';
+import Table from '../Table.astro';
+
+const days = { ...(table.fixtures.stickyHead as TableProps), total: ['Total', '', '138.0'] };
+---
+
+<Frame leftLabel="Pages">
+  <p slot="top">Orders app</p>
+  <Table {...days} />
+</Frame>

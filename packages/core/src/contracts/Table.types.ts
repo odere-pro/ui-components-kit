@@ -24,6 +24,7 @@ export const tableProps = {
   rowHeader: optional(number()),
   total: optional(listOf(mayBeEmpty(string(), 'an empty cell'))),
   compact: optional(boolean()),
+  stickyHead: optional(boolean()),
 } satisfies Shape;
 
 export type TableProps = Infer<typeof tableProps>;

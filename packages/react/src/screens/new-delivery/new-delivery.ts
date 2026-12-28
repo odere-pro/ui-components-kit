@@ -1,4 +1,4 @@
-import { toastMessages } from '@odere-pro/ui-components-kit-core';
+import { isShortCell, toastMessages } from '@odere-pro/ui-components-kit-core';
 import { bindExample, type Bind } from '../../compositions/shared/bind-example.ts';
 import { showSummary } from '../../compositions/shared/checks.ts';
 import { find, giveTitleFocus } from '../../compositions/shared/find.ts';
@@ -27,6 +27,7 @@ const showPlan = (root: HTMLElement): void => {
   for (const [name, text] of Object.entries(texts)) {
     const cell = find(root, `[data-plan="${name}"]`);
     cell.textContent = text || 'Not set';
+    cell.toggleAttribute('data-short', isShortCell(cell.textContent));
     cell.toggleAttribute('data-empty', text === '');
   }
 };

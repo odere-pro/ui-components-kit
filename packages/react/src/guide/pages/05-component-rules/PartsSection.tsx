@@ -8,7 +8,7 @@ import Select from '../../../components/Select/Select.tsx';
 import Table from '../../../components/Table/Table.tsx';
 import KitSection from '../../kit/KitSection.tsx';
 import PartNumbers from './PartNumbers.tsx';
-import { menuItems, runHead, runRows, runTotal } from './part-data.ts';
+import { menuItems, runHead, runNotes, runNotesHead, runRows, runTotal } from './part-data.ts';
 import Icon from '../../../Icon.tsx';
 
 const stores = [
@@ -67,7 +67,7 @@ export default function PartsSection() {
       <PartNumbers
         title="Table"
         layout="stack"
-        text="The first one has high rows, for a list that you read. Its last row holds the total. The second one has the prop compact, for logs and many numbers. Point at a cell to see the height of its row."
+        text="The first one has high rows, for a list that you read. Its last row holds the total. The second one has the prop compact, for logs and many numbers. In the third one, a text of 32 characters or less stays on 1 line, a longer text wraps, and the cells align on the first line. Point at a cell to see the height of its row. The fill of the row helps the eye to stay on the line."
       >
         <Table
           caption="Runs of today"
@@ -83,6 +83,7 @@ export default function PartsSection() {
           numeric={[2]}
           compact
         />
+        <Table caption="Runs of today, with a long text" head={runNotesHead} rows={runNotes} />
       </PartNumbers>
       <PartNumbers
         title="Dialog"
