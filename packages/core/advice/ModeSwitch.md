@@ -21,13 +21,13 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Accessibility
 
-- A screen reader reads the mode and the action: "Dark: Switch to light mode".
+- A screen reader reads the label and the state: "Dark mode, toggle button, pressed". The button is pressed in the dark mode.
 - The key of `shortcut` works only while the button has the focus. It is T when you do not set it.
-- After a change, a screen reader reads the label of the new mode.
+- After a change, a screen reader reads the new state. The label does not change.
 
 ## Mistakes
 
 - No script in the `head`. A page with a saved mode can show the other mode for a moment.
-- `toDark` and `toLight` in the wrong place. `toLight` is the action that the user reads in the dark mode.
+- A `label` that names the light mode or an action, such as "Light mode" or "Change the mode". The button is pressed in the dark mode, so write "Dark mode".
 - A fixed `data-mode` on the `html` element. The first visit then ignores the setting of the system.
 - A `shortcut` of more than 1 character. The build stops.

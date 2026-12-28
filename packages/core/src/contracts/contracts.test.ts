@@ -51,7 +51,7 @@ describe('C-2a contracts of the 15 components that are not charts', () => {
     const withIcon = plainComponents.filter((c) => c.iconLabels !== undefined);
 
     it('names the components with an icon alone', () => {
-      expect(withIcon.map((c) => c.name).sort()).toEqual(['Button', 'CopyButton', 'ModeSwitch']);
+      expect(withIcon.map((c) => c.name).sort()).toEqual(['Button', 'CopyButton']);
     });
 
     it.each(withIcon.map((c) => [c.name, c] as const))(

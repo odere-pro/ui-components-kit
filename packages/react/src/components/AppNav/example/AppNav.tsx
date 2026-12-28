@@ -20,14 +20,7 @@ export default function AppNavExample() {
           menuLabel="List of pages"
           moreLabel="More"
           items={pages}
-          end={
-            <ModeSwitch
-              dark="Dark"
-              light="Light"
-              toDark="Switch to dark mode"
-              toLight="Switch to light mode"
-            />
-          }
+          end={<ModeSwitch label="Dark mode" />}
         />
       }
     >

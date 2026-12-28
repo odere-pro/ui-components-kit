@@ -109,7 +109,7 @@ describe('a pattern does the work of its user', () => {
     await show('DocumentPage');
     const mode = () => page.evaluate(() => document.documentElement.dataset.mode);
     const before = await mode();
-    await page.getByRole('button', { name: /Switch to/ }).click();
+    await page.getByRole('button', { name: 'Dark mode' }).click();
     await expect.poll(mode).not.toBe(before);
     expect(faults).toEqual([]);
   });

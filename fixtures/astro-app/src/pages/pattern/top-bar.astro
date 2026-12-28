@@ -28,13 +28,7 @@ const items = names.map((label, index) => ({
         moreLabel="More"
         items={items}
       >
-        <ModeSwitch
-          slot="end"
-          dark="Dark"
-          light="Light"
-          toDark="Switch to dark mode"
-          toLight="Switch to light mode"
-        />
+        <ModeSwitch slot="end" label="Dark mode" />
       </AppNav>
       <h1>Stock</h1>
       <Link href="#warehouse-7" label="The warehouse of today" />

@@ -85,13 +85,14 @@ describe('each component of the package', { concurrency: pagesAtOnce }, () => {
 test('M-19 the ModeSwitch restores the saved mode on a new load', () =>
   visit('/plain/ModeSwitch/', async (page) => {
     const mode = () => page.evaluate(() => document.documentElement.dataset.mode);
-    const word = () => page.locator('[data-ui-mode] > button').first().innerText();
+    const pressed = () =>
+      page.locator('[data-ui-mode] > button').first().getAttribute('aria-pressed');
     for (const saved of ['light', 'dark']) {
       while ((await mode()) !== saved)
         await page.locator('[data-ui-mode] > button').first().click();
       await page.reload();
       assert.equal(await mode(), saved);
-      assert.equal((await word()).toLowerCase(), saved);
+      assert.equal(await pressed(), String(saved === 'dark'));
     }
   }));
 
