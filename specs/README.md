@@ -103,6 +103,7 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [Figure](Figure.md)                   | component | 2a    |
 | [StatTiles](StatTiles.md)             | component | 2b    |
 | [BarChart](BarChart.md)               | component | 2b    |
+| [BarList](BarList.md)                 | component | 5     |
 | [BulletChart](BulletChart.md)         | component | 2b    |
 | [Legend](Legend.md)                   | component | 2b    |
 | [Callout](Callout.md)                 | component | 4     |

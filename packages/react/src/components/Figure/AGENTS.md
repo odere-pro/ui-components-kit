@@ -28,7 +28,8 @@ All files of the Figure are in this folder: the code, the example, the stories a
 
 The component needs:
 
-- Shared files: [checked.ts](../../checked.ts)
-- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
+- Other components: [Button](../Button)
+- Shared files: [Icon.tsx](../../Icon.tsx), [checked.ts](../../checked.ts), [use-root.ts](../../use-root.ts)
+- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

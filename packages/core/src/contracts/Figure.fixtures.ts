@@ -13,4 +13,10 @@ export const figureFixtures = {
     caption:
       'Figure 2: the steps of one order. The order goes through each step in turn, and each step writes its result before the next step starts.',
   },
+  wide: {
+    src: SRC,
+    alt: 'The steps of one order, from the cart to the door',
+    caption: 'Figure 5: the steps in detail.',
+    wide: true,
+  },
 } satisfies Fixtures<FigureProps>;

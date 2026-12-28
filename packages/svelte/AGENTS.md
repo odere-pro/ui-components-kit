@@ -25,6 +25,7 @@ The owner asked for 100% parity, and for 2 libraries that are completely separat
 | `src/focus.ts` | Tells if a part holds the focus, and writes the status text. The script of `core` writes its text 1 frame after a click, so `tell` writes the newest text again in that frame. A component uses it when a prop takes away the button that the user pressed |
 | `src/changes.test.ts`, `src/test/changes-page.ts` | Change the props of a component on the page in Chromium, and check the focus, the status and the values. Add a case when a component keeps state |
 | `src/kept-state.test.ts` | Change the props while a panel is open, an error shows, or the user chose a file. The state and the focus stay |
+| `src/figure-changes.test.ts` | Change the drawing of a Figure while its window is open and after it closes. The drawing is on the page 1 time |
 | `src/late-content.test.ts` | Give a CopyButton its code block and an AgentAura its content after the mount |
 | `src/test/browser-page.ts` | Builds a page of a test and opens it in Chromium |
 | `src/events.ts` | The types of the events of each component. `EventProps<'Dialog'>` gives the props `onconfirm` and `ondismiss`. The names come from the lists of `core`. `core` has no type for most of the details, so they are here |

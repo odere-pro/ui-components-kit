@@ -5,10 +5,12 @@
     display: flex;
     flex-direction: column;
     gap: var(--ui-space-4);
+    min-inline-size: 0;
     margin: 0;
   }
 
-  .ui-figure > img {
+  .ui-figure > img,
+  .ui-figure :is([data-part='place'], [data-part='scroll-box'], [data-part='view']) > img {
     display: block;
     inline-size: 100%;
     max-inline-size: 100%;
@@ -28,5 +30,73 @@
     overflow-wrap: anywhere;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-figure > [data-part='open'] {
+    align-self: flex-start;
+    margin-block-start: calc(var(--ui-space-3) - var(--ui-space-4));
+  }
+
+  .ui-figure [data-part='scroll-box'] {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .ui-figure [data-part='scroll-box']:focus-visible {
+    outline: var(--ui-focus-width) solid var(--ui-color-focus);
+    outline-offset: var(--ui-focus-offset);
+  }
+
+  .ui-figure [data-part='scroll-box'] > * {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: calc(var(--ui-space-9) * 6);
+    max-inline-size: none;
+    block-size: auto;
+  }
+
+  .ui-figure > .ui-dialog:modal {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-4);
+    inline-size: calc(100% - var(--ui-space-4) * 2);
+    block-size: calc(100% - var(--ui-space-4) * 2);
+    max-block-size: none;
+    padding: calc(var(--ui-space-4) - var(--ui-border-width));
+  }
+
+  .ui-figure > .ui-dialog > [data-value='dismiss'] {
+    flex: none;
+    align-self: flex-end;
+  }
+
+  .ui-figure > .ui-dialog > [data-part='view'] {
+    flex: 1;
+    min-block-size: 0;
+  }
+
+  .ui-figure > .ui-dialog > [data-part='view'] > svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  [data-mode='print'] .ui-figure > [data-part='open'] {
+    display: none;
+  }
+
+  [data-mode='print'] .ui-figure [data-part='scroll-box'] > * {
+    min-inline-size: 0;
+  }
+
+  @media print {
+    .ui-figure > [data-part='open'] {
+      display: none;
+    }
+
+    .ui-figure [data-part='scroll-box'] > * {
+      min-inline-size: 0;
+    }
   }
 }

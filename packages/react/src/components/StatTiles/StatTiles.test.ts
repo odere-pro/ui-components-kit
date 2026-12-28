@@ -39,6 +39,15 @@ describe('W22-4 StatTiles renders a description list of tiles', () => {
     expect(html).toContain('<dd data-part="value">1</dd><dd data-part="base">b</dd></div>');
   });
 
+  it('Q-13 writes the verdict as a Badge in a dd between the value and the detail', async () => {
+    const verdict = { label: 'Goal not met', tone: 'fail' };
+    const html = await render({ tiles: [{ name: 'n', value: '1', detail: 'd', verdict }] });
+    expect(html).toMatch(
+      /<dd data-part="value">1<\/dd><dd data-part="verdict"><span class="ui-badge" data-tone="fail">\s*<span aria-hidden="true"><\/span>\s*<span>Goal not met<\/span>\s*<\/span><\/dd><dd data-part="detail">d<\/dd>/,
+    );
+    expect(await render(statTiles.fixtures.default)).not.toContain('data-part="verdict"');
+  });
+
   it('renders nothing for an empty tiles array (StatTiles Q-9)', async () => {
     expect((await render({ tiles: [] })).trim()).toBe('');
   });

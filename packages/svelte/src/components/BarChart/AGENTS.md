@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # BarChart
 
-**Bottom line:** A bar for each step or day, with 1 marked bar that has the number: the peak, or the measured value against a target.
+**Bottom line:** A bar for each step or day, with a number on each bar and 1 marked bar: the peak, or the measured value against a target.
 
 ## Why
 

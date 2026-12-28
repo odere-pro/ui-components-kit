@@ -2,11 +2,13 @@ import {
   defineContract,
   listOf,
   mayBeEmpty,
+  oneOf,
   optional,
   shape,
   string,
   type PropsOf,
 } from '../schema.ts';
+import { tones } from '../Badge.types.ts';
 import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 
@@ -21,6 +23,7 @@ export const statTiles = defineContract({
           value: string(),
           detail: optional(string()),
           base: optional(string()),
+          verdict: optional(shape({ label: string(), tone: oneOf(tones) })),
         }),
       ),
       'no part shows',

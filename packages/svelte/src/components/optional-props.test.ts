@@ -32,12 +32,19 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Field.step': 'the type "text" has no step',
   'TaskCard.agent': 'the name of an agent needs its hidden word',
   'List.items.0.checked': 'a task needs a word for its state',
+  'BarList.rows.0.tone': 'a tone needs a note',
 };
 
-const SAMPLES: Props = { 'ReviewPanel.currentFile': 'src/report.test.ts' };
+const SAMPLES: Props = {
+  'ReviewPanel.currentFile': 'src/report.test.ts',
+  'StatTiles.tiles.0.verdict': { label: 'Goal met', tone: 'pass' },
+};
 
 const NEEDED: Readonly<Record<string, Props>> = { FilterBar: { table: 'orders' } };
+const large = { caption: 'The steps', closeLabel: 'Close' };
 const NEEDS: Needs = {
+  'Figure.openLabel': { alone: large, bare: large },
+  'Figure.wide': { alone: { caption: 'The steps' }, bare: { caption: 'The steps' } },
   'Button.sending': {
     alone: { sendingLabel: 'Saving' },
     bare: { sendingLabel: 'Saving' },

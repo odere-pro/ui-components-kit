@@ -10,6 +10,7 @@ import { bindFilledLines } from './filled-line.ts';
 import { bindFilters } from './filters.ts';
 import { bindInlineDiff } from './diff-decisions.ts';
 import { bindKbd } from './key-signs.ts';
+import { bindLargeFigure } from './large-figure.ts';
 import { bindMenu } from './menu.ts';
 import { bindModeSwitches, type ModeEnv } from './mode.ts';
 import { bindChangePreview } from './preview-decisions.ts';
@@ -94,6 +95,13 @@ const binders: Record<string, Binder> = {
       '<dialog id="ask"><div data-part="actions"><button data-value="dismiss"></button><button data-value="confirm"></button></div></dialog><button data-ui-dialog-open="ask"></button>';
     return bindDialog(root.querySelector('dialog') as HTMLDialogElement);
   },
+  largeFigure: (root) => {
+    root.innerHTML =
+      '<div data-part="place"></div><button data-part="open"></button><dialog data-part="window"><button data-value="dismiss"></button><div data-part="view"></div></dialog>';
+    const stop = bindLargeFigure(root);
+    root.querySelector<HTMLElement>('[data-part="open"]')?.click();
+    return stop;
+  },
   menu: (root) => {
     root.innerHTML = '<button></button><div role="menu"></div>';
     const list = root.querySelector('[role="menu"]') as HTMLElement;
@@ -135,12 +143,12 @@ describe('C-1 each DOM behaviour takes a root element and returns a cleanup func
     document.body.replaceChildren();
   });
 
-  it('covers the 21 DOM behaviours', () => {
-    expect(Object.keys(binders)).toHaveLength(21);
+  it('covers the 22 DOM behaviours', () => {
+    expect(Object.keys(binders)).toHaveLength(22);
   });
 
   it.each(Object.keys(binders))('%s removes each listener that it added', (name) => {
-    type Entry = { target: EventTarget; type: string; listener: unknown };
+    type Entry = { target: EventTarget; type: string; listener: unknown; signal?: AbortSignal };
     const live: Entry[] = [];
     let added = 0;
     const at = (target: EventTarget, type: string, listener: unknown): number =>
@@ -159,9 +167,12 @@ describe('C-1 each DOM behaviour takes a root element and returns a cleanup func
         this: EventTarget,
         type: string,
         listener: EventListenerOrEventListenerObject | null,
+        options?: boolean | AddEventListenerOptions,
       ) {
         added += 1;
-        if (at(this, type, listener) < 0) live.push({ target: this, type, listener });
+        const signal = typeof options === 'object' ? options.signal : undefined;
+        if (at(this, type, listener) < 0)
+          live.push({ target: this, type, listener, ...(signal && { signal }) });
       }),
     );
     [...owners].forEach((owner) =>
@@ -181,7 +192,8 @@ describe('C-1 each DOM behaviour takes a root element and returns a cleanup func
     expect(added).toBeGreaterThan(0);
     expect(live.length).toBeGreaterThan(0);
     cleanup?.();
-    expect(live.map(({ type }) => type)).toEqual([]);
+    const left = live.filter(({ signal }) => !signal?.aborted);
+    expect(left.map(({ type }) => type)).toEqual([]);
   });
 
   it('keySigns adds no listener and puts the sets back', () => {

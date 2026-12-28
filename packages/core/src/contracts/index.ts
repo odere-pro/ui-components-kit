@@ -4,6 +4,7 @@ export * from './coverage.ts';
 export * from './attributes.ts';
 export * from './ids.ts';
 export * from './problems.ts';
+export * from './bar-list-rows.ts';
 export * from './form-control.ts';
 export * from './plain-components.ts';
 export * from './Badge.types.ts';
@@ -24,6 +25,7 @@ export * from './VisuallyHidden.types.ts';
 export * from './components/AppNav.ts';
 export * from './components/Autocomplete.ts';
 export * from './components/BarChart.ts';
+export * from './components/BarList.ts';
 export * from './components/BulletChart.ts';
 export * from './components/ButtonGroup.ts';
 export * from './components/Callout.ts';
@@ -69,6 +71,7 @@ import { plainComponents } from './plain-components.ts';
 import { appNav } from './components/AppNav.ts';
 import { autocomplete } from './components/Autocomplete.ts';
 import { barChart } from './components/BarChart.ts';
+import { barList } from './components/BarList.ts';
 import { bulletChart } from './components/BulletChart.ts';
 import { buttonGroup } from './components/ButtonGroup.ts';
 import { callout } from './components/Callout.ts';
@@ -113,6 +116,7 @@ export const components = [
   appNav,
   autocomplete,
   barChart,
+  barList,
   bulletChart,
   buttonGroup,
   callout,

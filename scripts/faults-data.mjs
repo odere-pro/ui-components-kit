@@ -52,6 +52,14 @@ export const faults = [
     replace: 'shortcut === undefined ||',
   },
   {
+    id: 'drawing-lost',
+    layer: 'core',
+    fault: 'The drawing of a Figure stays in the window after the window closes',
+    file: behaviour('large-figure'),
+    find: '      draw(false);\n',
+    replace: '',
+  },
+  {
     id: 'dark-line',
     layer: 'tokens',
     fault: 'The line colour of the dark mode changes by a small step',
@@ -118,6 +126,23 @@ export const faults = [
     file: component('BarChart'),
     find: '{column.number !== undefined && <span data-part="number">{column.number}</span>}',
     replace: '{<span data-part="number">{column.number ?? column.cell}</span>}',
+  },
+  {
+    id: 'bar-below-zero',
+    layer: 'core',
+    fault: 'A row of a BarList with a value below 0 shows a bar',
+    file: 'packages/core/src/contracts/bar-list-rows.ts',
+    find: 'value < 0 || ',
+    replace: '',
+  },
+  {
+    id: 'tile-verdict',
+    layer: 'render',
+    on: 'components/StatTiles/',
+    fault: 'The verdict of a tile has no tone, so "Goal not met" looks neutral',
+    file: component('StatTiles'),
+    find: '<Badge {...tile.verdict} />',
+    replace: '<Badge label={tile.verdict.label} />',
   },
   {
     id: 'link-rel',

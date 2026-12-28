@@ -15,8 +15,9 @@
   type Props = BarChartProps & Omit<HTMLAttributes<HTMLDivElement>, keyof BarChartProps>;
 
   const props: Props = $props();
-  const { title, texts } = $derived(checked('BarChart', props, barChartProblems));
-  const { columns, goal } = $derived(barChartData(props));
+  const given = $derived(checked('BarChart', props, barChartProblems));
+  const { title, texts } = $derived(given);
+  const { columns, goal } = $derived(barChartData(given));
   const attributes = $derived({
     ...Object.fromEntries(Object.entries(props).filter(([name]) => !(name in barChart.props))),
     ...attachmentsIn(props),
