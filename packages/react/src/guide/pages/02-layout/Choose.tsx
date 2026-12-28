@@ -51,17 +51,19 @@ export default function Choose() {
       <p>
         A Section is a heading with its text. Take it for each topic. A Part is a chapter: it has a
         number, a title, a lead and Sections in it. Take it when the text has 2 or more chapters,
-        because a PartNav can then show the reader the chapter that they are in. Inside a DocLayout,
-        a Part has <code>{`level={2}`}</code> and its Sections have <code>{`level={3}`}</code>.
+        because a PartNav can then show the reader the chapter that they are in. With{' '}
+        <code>showNumber</code>, its title starts with the same number. Inside a DocLayout, a Part
+        has <code>{`level={2}`}</code> and its Sections have <code>{`level={3}`}</code>.
       </p>
       <div className="layout-pair">
         <div className="layout-specimen">
           <Part
             id="example-part"
             number="1"
-            kicker="Part 1"
+            kicker=""
             title="Start a run"
             lead="Write 1 task, then watch the agent."
+            showNumber
             level={2}
           >
             <Section id="example-section" title="Write the task" level={3}>

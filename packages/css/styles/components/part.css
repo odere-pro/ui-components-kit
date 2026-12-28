@@ -37,6 +37,10 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  .ui-part > header [data-part='number'] {
+    color: var(--ui-color-muted);
+  }
+
   .ui-part > header > .ui-kicker + :is(h1, h2) {
     margin-block-start: var(--ui-space-3);
   }

@@ -93,6 +93,19 @@ export const InDocLayout = {
   },
 };
 
+export const ShowNumber = {
+  args: { ...fixtures.showNumber, slots: sections() },
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '1000px';
+    const heading = firstOf<HTMLElement>(canvasElement, 'section.ui-part > header > h1');
+    const number = getComputedStyle(firstOf(heading, '[data-part="number"]'));
+    await expect(heading).toHaveTextContent(/^1\. Start$/);
+    await expect(number.color).toBe(tokenRgb('--ui-color-muted'));
+    await expect(number.fontSize).toBe('68px');
+    await expect(canvasElement.querySelector('.ui-kicker, .ui-lead')).toBeNull();
+  },
+};
+
 export const FullWidth = {
   tags: ['visual-none'],
   args: {

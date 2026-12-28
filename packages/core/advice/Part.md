@@ -30,5 +30,6 @@ timestamp: 2026-12-23T12:30:00Z
 ## Mistakes
 
 - An `id` with a space or a `#`. The build stops.
-- A `number` that you expect to see. It is only data for the PartNav and the Toc. Write "Part 1" in `kicker`.
+- A `number` that you expect to see. It is data for the PartNav and the Toc. Set `showNumber`, and the title starts with it: "1. Start".
+- `showNumber` and "Part 1" in `kicker`. The number then shows 2 times. Give `kicker` an empty string.
 - A Part outside the `main` element. The PartNav and the Toc then never mark it. A DocLayout and a Frame write the `main`.
