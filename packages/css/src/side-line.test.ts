@@ -5,7 +5,10 @@ import { blockOf, components, rulesOf, withImports } from './test/read.ts';
 
 const WIDE = '@container ui-frame (width >= 880px)';
 
-for (const [name, root] of [['toc', '.ui-toc']] as const) {
+for (const [name, root] of [
+  ['toc', '.ui-toc'],
+  ['part-nav', '.ui-part-nav'],
+] as const) {
   const css = withImports(join(components, `${name}.css`));
   const link = `.ui-frame > aside ${root} .ui-link`;
 

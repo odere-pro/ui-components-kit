@@ -1,5 +1,7 @@
 @layer reset, tokens, base, components;
 
+@import url('../shared/side-line.css');
+
 @layer components {
   .ui-part-nav > ol {
     display: flex;
@@ -40,6 +42,27 @@
   .ui-part-nav .ui-link[aria-current] {
     color: var(--ui-color-text);
     transition-property: none;
+  }
+
+  @container ui-frame (width >= 880px) {
+    .ui-frame > aside .ui-part-nav > ol > li {
+      display: flex;
+      align-items: center;
+    }
+
+    .ui-frame > aside .ui-part-nav > ol > li > [aria-hidden='true'] {
+      flex: none;
+      white-space: pre;
+    }
+
+    .ui-frame > aside .ui-part-nav > ol > li > :not([aria-hidden]) {
+      min-inline-size: 0;
+    }
+
+    .ui-frame > aside .ui-part-nav .ui-link {
+      margin-block: calc(-1 * var(--ui-space-1));
+      padding-block: var(--ui-space-1);
+    }
   }
 
   @media (pointer: coarse) {

@@ -25,6 +25,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - `label` is the name of the navigation. Give it a different name from each other navigation on the page.
 - The script marks the link of the part in view with `aria-current`. The links also work with no script. The text colour alone shows it on the screen, so give the page a ProgressBar with a `detailTemplate` too.
+- In a side column, a long label ends with "…". A pointer shows its full text, and a screen reader reads all of it. Put the words that tell the parts apart at the start.
 - The numbers are hidden from a screen reader, because the list already tells the place.
 
 ## Mistakes

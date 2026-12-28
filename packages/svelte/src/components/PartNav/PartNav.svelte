@@ -19,7 +19,7 @@
   <ol role="list">
     {#each parts as part, i (i)}<li data-part-link={part.number}>
         <span aria-hidden="true">{part.number}</span><span>
-          <Link href={`#${part.id}`} label={part.label} />
+          <Link href={`#${part.id}`} label={part.label} title={part.label} />
         </span>
       </li>{/each}
   </ol>

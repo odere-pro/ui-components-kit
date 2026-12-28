@@ -1,6 +1,6 @@
 import { partNav, scrollspy } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
-import PartNav from './PartNav.svelte';
+import PartNav from '../PartNav.astro';
 import { firstOf, ruleOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import {
   addParts,
