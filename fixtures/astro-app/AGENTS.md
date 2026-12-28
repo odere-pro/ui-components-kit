@@ -47,6 +47,7 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 | `src/pages/pattern-example/` | Only in the temp copy: the pages of `packages/astro/examples/patterns/`, as an app would have them |
 | `src/pages/pattern/document.astro` | The pattern `docs/patterns/document-page.md`: 1 DocLayout with a PartNav, 2 Tocs, 2 Parts and 4 Sections |
 | `src/pages/pattern/app-screen/[theme].astro` | An app screen: a Frame with a PageTitle in its slot `header`. 1 page for each mode of each theme. The 2 pages of classic load `classic.css` in a style of the page |
+| `src/pages/pattern/landing/[theme].astro` | A landing area: a Frame with a PageTitle with `tallMesh`, 3 Cards with 1 Link each and a Part. 1 page for each mode of each theme |
 | `src/pages/pattern/app-nav.astro` | An AppNav with 20 links and a control in its slot `end`, in a Frame. The list is higher than the screen of a phone |
 | `src/pages/pattern/top-bar.astro` | An AppNav with 9 links, `moreLabel` and a ModeSwitch, in the slot `top` of a Frame with no side column |
 | `src/pages/pattern/agent-tasks.astro` | The pattern `docs/patterns/agent-task-view.md`: 2 TaskCards, 2 ReviewPanels, a WorkSummary and a ProgressLog. Its script opens a ReviewPanel and the log, because that is the job of the page |
@@ -68,6 +69,7 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 | `test/patterns.test.mjs` | The components work together on a real page: the current Part and Section at 1440 px and 390 px, the top bar over the text on a phone, the mode switch, and the review of 1 task from its card to the commit |
 | `test/examples.test.mjs` | Each example and each pattern page shows with no page error, no double id, no missing target and no sideways scroll, at 1440 and 390 px. The filter of the app screen, the filter of a Table with a button in each row, the send and stop of the agent chat, and the review of the agent task view work. So do the ErrorSummary, the box that chooses all and the Field that an agent fills |
 | `test/app-screen.test.mjs` | The page title over the mesh, on the drawn pixels: C-5 behind the title and the lead, the grain, and the focus ring of the main slot, in the 4 themes at 1440, 900 and 390 px |
+| `test/landing.test.mjs` | The tall mesh of a landing area, on the drawn pixels: C-5 behind each text in the 4 themes at 1440, 880 and 390 px. The mesh covers no text, takes no press and no space, and the focus ring is on top |
 | `test/app-nav.test.mjs` | The list of the AppNav on a phone under the real keyboard: Enter, Space, Escape and Tab. The scroll of the list, a press outside, and the page with no script |
 | `test/top-bar.test.mjs` | The top bar at 4 wide widths, on a phone and with no script: each link shows 1 time, the order of the Tab key, the list "More", and the target of a link under the bar |
 | `test/glass-bar.test.mjs` | The glass top bar of a phone, on the drawn pixels: each text has 4.5:1 over black, white, ink and a picture, in the 2 modes. The bar is solid with the focus, with an open list and with less transparency |

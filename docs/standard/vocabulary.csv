@@ -261,6 +261,7 @@ compact,concept,The prop of a Table and of a DataTable that gives the compact ro
 filterColumns,concept,The prop of a DataTable that names the columns whose cells give the filter values of each row,tagColumns
 PageTitle,component,"The one title of an app screen with its lead, over the ink mesh",Hero; Masthead
 mesh,anatomy,"The soft ink pattern behind the title and the lead of a PageTitle (S-2). Its fields are `color.mesh.ink`, `color.mesh.ink-soft` and `color.mesh.seal`",gradient blob
+tallMesh,anatomy,"The mesh of a PageTitle that is as high as the window and goes on behind the content (S-2). A prop of the PageTitle, for a landing area only",heroHeight; fullMesh
 grain,anatomy,The grey noise over the mesh of a PageTitle (S-2),film noise
 header,anatomy,"The slot of a Frame above its padded content, for a PageTitle",
 AppNav,component,"The links between the pages of an app, as a list in the side column and as a top bar on a phone",

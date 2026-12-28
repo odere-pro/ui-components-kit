@@ -276,6 +276,7 @@ ste_keep = [
   "table",
   "tabs",
   "tagfield",
+  "tallmesh",
   "target",
   "task-review",
   "taskcard",

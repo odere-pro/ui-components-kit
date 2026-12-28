@@ -36,6 +36,7 @@ Give the layer order, the theme and the component styles. Each style reads only 
 | `src/frame.test.ts` | Tests of the Frame: no gutter (L-2), the top bar (S-1), the side ground over the full height (S-1), the width and the controls of a side slot (S-6), the focus ring of an edge, the look and the layer of a toggle, and the reserved space of the scrollbar in the padding (M-4) |
 | `src/side-line.test.ts` | Tests of the 1 line of a label in a side column: the cut is on the Link and not on its row, and only from 880 px (K-11) |
 | `src/frame-glass.test.ts` | Tests of the glass top bar of a phone (S-3): the 2 bars, the solid bar, the line, the text colour of each part in it (C-5), the PartNav in it, and the right slot with `rightWideOnly` |
+| `src/page-title.test.ts` | Tests of the tall mesh of a PageTitle (S-2): its height, the colour of the lead on it (C-6), and the content of the Frame that paints above it |
 | `src/part-nav.test.ts` | Tests of K-11: the current link of a PartNav has no line, each other current Link has it, and forced colours add an underline |
 | `src/titles.test.ts` | Tests of the titles of a Part and a Section: the muted number, and the heading link (K-11), which hides only on a device with hover and does not print |
 | `src/breadcrumbs.test.ts` | Tests of the Breadcrumbs: the links with no line (K-11), the target on a touch screen (L-3), the full path in print (C-8), the wrap between 2 levels and the variables of the spec (DS-3) |
@@ -98,6 +99,8 @@ Each batch copies this pattern. Button is the reference: `styles/components/butt
 - The mesh has `z-index: -1` in the stacking context of the PageTitle, so it is under the text and over the page.
 - A stacking context in the main slot covers the outline of `main`. So with a header, the Frame draws the ring in `main::after`.
 - The browser paints the first gradient on top: the ink field is over the seal field. The test `src/mesh.test.ts` of the tokens computes C-5 in that order too.
+- A tall mesh is absolute, so it is higher than the PageTitle and takes no space. The content of the Frame is a layer after it (`z-index: 0`), so the mesh covers no text.
+- The fields of a tall mesh are lower than in a normal one, behind the lead. So the lead has the text colour there (PageTitle Q-12).
 
 ## The list of the AppNav
 

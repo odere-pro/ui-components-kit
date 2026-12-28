@@ -32,7 +32,7 @@ timestamp: 2026-12-23T12:30:00Z
 - `default`: the content of the page, in the `main` element.
 - `top`: a bar over the full width that stays at the top, with an AppNav in it. With `top` and an empty slot `left`, the page has no left column.
 - `left`: the navigation. It is a top bar on a phone. With a slot `top`, it is a second bar on a phone, and it scrolls away.
-- `header`: a PageTitle over the full width of the main column, above the content.
+- `header`: a PageTitle over the full width of the main column, above the content. With `tallMesh`, its background goes on behind the content, and the content stays on top.
 - `right`: more about the page, such as a Toc. On a narrow screen it goes under the content. With `rightWideOnly` it does not show there.
 
 ## Accessibility

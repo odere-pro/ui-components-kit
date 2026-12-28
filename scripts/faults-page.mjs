@@ -103,6 +103,15 @@ export const pageFaults = [
     replace: '',
   },
   {
+    id: 'covered-content',
+    layer: 'page',
+    on: 'test/landing.test.mjs',
+    fault: 'The tall mesh of a landing area covers the text under the title',
+    file: style('frame'),
+    find: "  .ui-frame > main > [data-slot='content'] {\n    position: relative;\n    z-index: 0;\n",
+    replace: "  .ui-frame > main > [data-slot='content'] {\n",
+  },
+  {
     id: 'cut-list',
     layer: 'page',
     on: 'test/app-nav.test.mjs',

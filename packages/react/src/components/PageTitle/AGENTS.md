@@ -25,8 +25,10 @@ All files of the PageTitle are in this folder: the code, the example, the storie
 | `example/PageTitle.tsx` | The example: the code to copy for a first use |
 | `example/PageTitleExample.stories.ts` | Shows the example in Storybook |
 | `stories/AppScreen.tsx` | Used by the stories only |
+| `stories/LandingScreen.tsx` | Used by the stories only |
 | `stories/PageTitle.stories.ts` | The states in Storybook, each with its check |
 | `stories/PageTitleFramed.stories.ts` | More cases in Storybook, each with its check |
+| `stories/PageTitleLanding.stories.ts` | More cases in Storybook, each with its check |
 
 The component needs:
 

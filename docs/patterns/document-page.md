@@ -49,7 +49,7 @@ A landing area is the first area of a document site, before part 1. It tells the
 - A document site has 1 landing area or none. Only the start page has it.
 - Use a [Frame](../../specs/Frame.md) for this page, not a DocLayout. The PageTitle writes the `h1`, and a DocLayout would write a second one.
 - Put the PageTitle in the slot `header` of the Frame. Set `tallMesh` to let the mesh go on behind the Cards.
-- Give each Part `level={2}`.
+- Give each Part and each Card `level={2}`.
 - On the tall mesh, put each Link and each muted text in a Card. Put no seal button there (S-2). The [PageTitle](../../specs/PageTitle.md) has the limits.
 
 ## Examples
