@@ -115,6 +115,7 @@ A page with rows in the slot `rowsContent` can give a row a note: more detail th
 
 | State | When it applies | Look and rule |
 |---|---|---|
+| hover | The pointer is on a body row | The row has `color.surface`, with the fade of M-3 (Q-24) |
 | focus-visible | The scroll box has the keyboard focus | A 2 px ring in the focus colour, 2 px outside the edge. The layout does not move (L-4) |
 
 - When the columns are wider than the container, the scroll box scrolls to the side. The scrollbar is a thin thumb in the line colour on a clear track (M-4, Q-12). The base style gives these colours to each scroll area, so the Table style sets only the thin width.
