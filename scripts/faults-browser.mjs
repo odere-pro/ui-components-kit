@@ -13,6 +13,15 @@ export const browserFaults = [
     replace: '      appearance: none;',
   },
   {
+    id: 'open-line-hover',
+    layer: 'page',
+    on: POINTER,
+    fault: 'The text of an open WorkSummary is not readable while the pointer is on it',
+    file: style('work-summary'),
+    find: '  .ui-work-summary:hover {',
+    replace: '  button.ui-work-summary:hover {',
+  },
+  {
     id: 'composer-lines',
     layer: 'story',
     on: 'components/Composer/',

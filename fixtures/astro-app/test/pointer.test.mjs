@@ -55,12 +55,16 @@ const looks = {
     hover: { background: FILL },
     held: { background: FILL },
   },
-  'a WorkSummary': {
-    selector: '.ui-work-summary',
-    rest: { text: '--ui-color-muted' },
-    hover: { text: '--ui-color-text' },
-    held: { text: '--ui-color-text' },
+  'a closed WorkSummary': {
+    selector: '.ui-work-summary[aria-expanded="false"]',
+    rest: { background: 'rgba(0, 0, 0, 0)', text: '--ui-color-muted' },
+    hover: { background: 'rgba(0, 0, 0, 0)', text: '--ui-color-text' },
+    held: { background: 'rgba(0, 0, 0, 0)', text: '--ui-color-text' },
   },
+  'an open WorkSummary': same('.ui-work-summary[aria-expanded="true"]', {
+    background: '--ui-color-text',
+    text: '--ui-color-page',
+  }),
   'a Field': same('.ui-field input:enabled:not([aria-invalid])', {
     cursor: 'text',
     edge: '--ui-color-subtle',

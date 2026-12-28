@@ -3,6 +3,7 @@ const title = '.ui-progress-log summary[data-state="working"] > [data-part="titl
 const cards = '.ui-card, .ui-change-preview, .ui-review-panel, .ui-task-card';
 const page = '.ui-app-nav a[aria-current="page"]';
 const pressed = '.ui-button[aria-pressed="true"]';
+const openLine = '.ui-work-summary[aria-expanded="true"]';
 const current = '.ui-review-panel > ul > li > .ui-button[aria-current="true"]';
 const currentLink =
   '.ui-link[aria-current="page"], .ui-link[aria-current="location"]:not(.ui-part-nav *)';
@@ -111,6 +112,9 @@ export const rows = {
     [pressed, 'background-color', 'Highlight'],
     [pressed, 'color', 'HighlightText'],
     [`${pressed} > svg`, 'color', 'HighlightText'],
+    [openLine, 'background-color', 'Highlight'],
+    [openLine, 'color', 'HighlightText'],
+    [openLine, 'outline-color', 'CanvasText'],
     [message, 'border-top-width', '1px'],
     [message, 'border-top-style', 'solid'],
     [message, 'padding-left', '12px'],
