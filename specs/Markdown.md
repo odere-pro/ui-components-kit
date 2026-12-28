@@ -119,7 +119,10 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | Toc | Page | `tree.sections` is its `items`. A list of links in the text stays a list, because the text can add words to it |
 | DocLayout | Page | `tree.title` is its `title`, with `omitTitle` on the Markdown |
 | PartNav | Page | `tree.title` is the `label` of a link to the `id` of the root |
+| PartMenu | Page | `tree.sections` is its `items`, as for the Toc. It shows them on a small screen |
 | Part | None | The root behaves as a Part. A Part needs a kicker, and Markdown has none |
+| PartEnd | None | It links to the part before and the part after. A file does not know its place between other files |
+| PageFoot | None | Front matter can hold the version and the date. `tree.frontMatter` gives the text to the page |
 | PageTitle | None | It has a mesh, and a document has none, except the landing area of a site (S-2). The title of a text is an H1 (T-3) |
 | Lead | None | Markdown does not mark the opening sentence. The first paragraph of a file can be a row of badges or 10 lines |
 | Kicker | None | Front matter can hold it, and its names are different in each repository. `tree.frontMatter` gives the text to the page |
@@ -141,6 +144,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | Dialog | None | It needs an action of the app |
 | SearchDialog | None | It needs the pages of the app. The page can use `tree.headings` as its data |
 | Toast | None | It needs an event of the app |
+| InlineCommand | None | Code in a line can be a name or a value. Markdown does not say that it is a command to copy |
 | AppNav | None | It is the navigation of the app |
 | FilterBar | None | It needs the filters of the page. A page can put a DataTable of its own next to it |
 | Field | None | Markdown has no form |
