@@ -1,0 +1,53 @@
+---
+import { partEnd } from '@odere-pro/ui-components-kit-core';
+import Part from '../../Part/Part.astro';
+import PartNav from '../../PartNav/PartNav.astro';
+import Toc from '../../Toc/Toc.astro';
+import SectionPair from '../../../test/SectionPair.astro';
+import PartEnd from '../PartEnd.astro';
+
+interface Props {
+  paragraphs: string[];
+}
+
+const { paragraphs } = Astro.props;
+const parts = [
+  {
+    id: 'start',
+    number: '1',
+    label: 'Start',
+    end: { label: 'After: Start', next: { href: '#set-up', label: 'Next: Set up' } },
+  },
+  { id: 'set-up', number: '2', label: 'Set up', end: partEnd.fixtures.default },
+  {
+    id: 'use',
+    number: '3',
+    label: 'Use it',
+    end: { label: 'After: Use it', previous: { href: '#set-up', label: 'Previous: Set up' } },
+  },
+];
+---
+
+<PartNav label="Parts" parts={parts.map(({ id, number, label }) => ({ id, number, label }))} />
+{parts.map(({ id, number, label }) => (
+  <Toc
+    part={number}
+    label={`In ${label}`}
+    items={[
+      { id: `${id}-install`, label: 'Install' },
+      { id: `${id}-run`, label: 'Run' },
+    ]}
+  />
+))}
+<main>
+  {parts.map(({ id, number, label, end }) => <Part
+    id={id}
+    number={number}
+    kicker={`Part ${number}`}
+    title={label}
+    level={2}
+  >
+    <SectionPair paragraphs={paragraphs} prefix={`${id}-`} level={3} />
+    <PartEnd {...end} />
+  </Part>)}
+</main>

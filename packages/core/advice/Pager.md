@@ -17,6 +17,7 @@ timestamp: 2026-12-28T23:30:00Z
 - The user looks for the rows with 1 value: use a FilterBar.
 - The user knows a part of the name of a record: use a SearchDialog.
 - The links go to the parts of a long document: use a PartNav.
+- The links go to the part before and the part after in a text: use a PartEnd.
 - The user goes through the steps of a form: use 2 Buttons in a ButtonGroup.
 - The list has 1 page, and the user does not choose the number of rows: leave the Pager out.
 

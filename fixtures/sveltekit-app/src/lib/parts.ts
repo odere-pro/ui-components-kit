@@ -51,6 +51,7 @@ import OptionGroup from '@odere-pro/ui-components-kit-svelte/OptionGroup.svelte'
 import PageTitle from '@odere-pro/ui-components-kit-svelte/PageTitle.svelte';
 import Pager from '@odere-pro/ui-components-kit-svelte/Pager.svelte';
 import Part from '@odere-pro/ui-components-kit-svelte/Part.svelte';
+import PartEnd from '@odere-pro/ui-components-kit-svelte/PartEnd.svelte';
 import PartNav from '@odere-pro/ui-components-kit-svelte/PartNav.svelte';
 import Popover from '@odere-pro/ui-components-kit-svelte/Popover.svelte';
 import ProgressBar from '@odere-pro/ui-components-kit-svelte/ProgressBar.svelte';
@@ -130,6 +131,7 @@ export const parts = {
   PageTitle,
   Pager,
   Part,
+  PartEnd,
   PartNav,
   Popover,
   ProgressBar,

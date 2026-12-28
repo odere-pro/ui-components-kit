@@ -43,6 +43,8 @@ const SAMPLES: Props = {
 
 const NEEDED: Readonly<Record<string, Props>> = { FilterBar: { table: 'orders' } };
 const large = { caption: 'The steps', closeLabel: 'Close' };
+const START = { previous: { href: '#start', label: 'Previous: Start' } };
+const USE = { next: { href: '#use', label: 'Next: Use it' } };
 const LIST_TEXTS = { emptyLabel: 'No city matches.', countLabel: '{count} cities' };
 const CARD_TEXTS = {
   earlierLabel: 'Move {card} earlier',
@@ -67,6 +69,9 @@ const NEEDS: Needs = {
     alone: { sizes: [100], sizeLabel: 'Rows' },
     bare: { sizes: [100], sizeLabel: 'Rows' },
   },
+  'PartEnd.previous': { bare: USE },
+  'PartEnd.next': { bare: START },
+  'PartEnd.source': { bare: USE },
   'Button.sending': {
     alone: { sendingLabel: 'Saving' },
     bare: { sendingLabel: 'Saving' },

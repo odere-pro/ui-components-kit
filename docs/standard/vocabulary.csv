@@ -45,6 +45,7 @@ Option,component,"A native radio button with its label: 1 choice of an OptionGro
 OptionGroup,component,"A title and a list of Options, for 1 choice",RadioGroup; RadioList
 PartNav,component,"The links to the parts, with a counter",Sidebar; PageNav
 Pager,component,The controls that move through the pages of a long list,Pagination; PageControl
+PartEnd,component,"The links at the end of a part: the part before, the part after and the source",PrevNext
 Breadcrumbs,component,"The path from the top of the app to the current page, as links",Trail
 Popover,component,"A button that opens a small panel next to it, with any content. The page behind it stays in use",Flyout; HoverCard
 Disclosure,component,A label that opens and closes 1 block of content in the page,Accordion; Expander; Collapse
