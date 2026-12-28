@@ -17,7 +17,7 @@ export default function StoryNotice({ rows }: Props) {
         <span>The store is closed on Monday.</span>
       </div>
       {Array.from({ length: rows }, (_, i) => (
-        <p key={i}>Order {i + 1}</p>
+        <p key={i}>{`Order ${i + 1}`}</p>
       ))}
     </>
   );

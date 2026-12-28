@@ -1,7 +1,7 @@
 import TabsExample from './Tabs.svelte';
 
 export default {
-  title: 'Compositions/Navigation/Tabs',
+  title: 'Components/Actions/Tabs',
   id: 'components-tabs-example',
   component: TabsExample,
   tags: ['visual-none'],

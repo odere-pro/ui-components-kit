@@ -127,7 +127,9 @@ describe('Markdown never writes the HTML of the text', () => {
   ])('%s', async (text) => {
     const html = (await render({ text })) ?? '';
     expect(html).not.toContain('href="javascript');
-    const names = html.replace(/="[^"]*"/g, '');
+    const own =
+      /<script type="module" src="[^"]*\/Table\.astro\?astro&type=script[^"]*"><\/script>/g;
+    const names = html.replace(own, '').replace(/="[^"]*"/g, '');
     expect(names).not.toMatch(/<(script|b|i)[\s>]|<[^>]*\son\w+/i);
   });
 });

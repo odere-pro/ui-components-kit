@@ -51,7 +51,7 @@ const look = async ({ canvasElement }: Play) => {
 };
 
 export default {
-  title: 'Components/Data/StatTiles',
+  title: 'Compositions/Data/StatTiles',
   id: 'components-stattiles',
   component: StatTiles,
 };
@@ -80,22 +80,8 @@ export const Short = {
   },
 };
 
-const [first, second] = fixtures.default.tiles;
-
 export const Verdict = {
-  args: {
-    tiles: [
-      { ...first, verdict: { label: 'Goal met', tone: 'pass' } },
-      second,
-      {
-        name: 'Answers',
-        value: '74%',
-        detail: 'The share of questions with an answer in 1 day',
-        base: 'Before: 78% · Goal: 80% or more',
-        verdict: { label: 'Goal not met', tone: 'fail' },
-      },
-    ],
-  },
+  args: fixtures.verdict,
   play: async ({ canvasElement }: Play) => {
     canvasElement.style.inlineSize = '1000px';
     const tiles = tilesOf(canvasElement);

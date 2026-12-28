@@ -57,9 +57,9 @@ const box =
   )}
 </figure>
 
-<script>
+{opens && <script>
   import { largeFigure } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => largeFigure.bindLargeFigures(document));
-</script>
+</script>}

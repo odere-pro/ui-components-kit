@@ -22,7 +22,7 @@ const spaceIn = (root: HTMLElement) => {
 };
 
 export default {
-  title: 'Components/Data/StatTiles/In a Frame',
+  title: 'Compositions/Data/StatTiles/In a Frame',
   id: 'components-stattiles-in-a-frame',
   component: StatTilesFramed,
   parameters: { layout: 'fullscreen' },

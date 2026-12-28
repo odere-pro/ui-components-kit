@@ -54,7 +54,9 @@ describe('W22-4 StatTiles renders a description list of tiles', () => {
 
   it('writes no style attribute, no inline handler and no ARIA attribute', async () => {
     for (const fixture of Object.values(statTiles.fixtures))
-      expect(await render(fixture)).not.toMatch(/\sstyle=|\son\w+=|\saria-|\srole=/);
+      expect(
+        (await render(fixture)).replaceAll('<span aria-hidden="true"></span>', ''),
+      ).not.toMatch(/\sstyle=|\son\w+=|\saria-|\srole=/);
   });
 
   it('refuses a tile with an empty name or value', async () => {

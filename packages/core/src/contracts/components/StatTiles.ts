@@ -62,6 +62,30 @@ export const statTiles = defineContract({
         { name: 'Agents', value: '4' },
       ],
     },
+    verdict: {
+      tiles: [
+        {
+          name: 'Orders on time',
+          value: '92%',
+          detail: 'The share of orders that arrive on the day',
+          base: 'Before: 85% · Goal: 90% or more',
+          verdict: { label: 'Goal met', tone: 'pass' },
+        },
+        {
+          name: 'Returns',
+          value: '3%',
+          detail: '6 of 200 orders came back',
+          base: 'Before: 5% · Goal: 4% or less',
+        },
+        {
+          name: 'Answers',
+          value: '74%',
+          detail: 'The share of questions with an answer in 1 day',
+          base: 'Before: 78% · Goal: 80% or more',
+          verdict: { label: 'Goal not met', tone: 'fail' },
+        },
+      ],
+    },
   },
 });
 

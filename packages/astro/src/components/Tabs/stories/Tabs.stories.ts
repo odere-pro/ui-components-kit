@@ -56,7 +56,7 @@ const bind = (canvas: HTMLElement) => {
 };
 
 export default {
-  title: 'Compositions/Navigation/Tabs',
+  title: 'Components/Actions/Tabs',
   id: 'components-tabs',
   component: TabsPage,
 };

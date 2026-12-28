@@ -49,6 +49,7 @@ The rule for this section is in [When to use it](README.md#when-to-use-it).
 
 - The links go to the main pages of an app: use an AppNav. Breadcrumbs do not replace it.
 - The links go to the parts or the sections of 1 long page: use a PartNav or a Toc.
+- The links go to sister pages at the same level: use Tabs with `href`.
 - The page has 1 link back: use a Link.
 - The items are the steps of a task: use a ProgressBar.
 - The app has only 1 level, or the links are the pages that the user visited: leave the Breadcrumbs out.

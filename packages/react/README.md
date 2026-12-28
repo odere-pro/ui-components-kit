@@ -17,6 +17,7 @@ The package has 72 components. [See each one in the Storybook](https://odere-pro
 | [CopyButton](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-copybutton--default) | A button above a code block that copies its text and tells the user the result. |
 | [Link](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-link--default) | A text that takes the user to another page, another site or another place on the page. |
 | [ModeSwitch](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-modeswitch--default) | A button that changes the page between the dark mode and the light mode, and keeps the choice for the next visit. |
+| [Tabs](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-tabs--default) | A row of names that shows 1 of several views in the same place, or links to sister pages. |
 
 ### Forms
 
@@ -54,7 +55,6 @@ The package has 72 components. [See each one in the Storybook](https://odere-pro
 | [AppNav](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-appnav--default) | The links between the pages of an app: a list in the side column or 1 line in a top bar, and a menu button on a phone. |
 | [Breadcrumbs](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-breadcrumbs--default) | The path from the top of an app to the current page, where each level above the page is a link. |
 | [PartNav](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-partnav--default) | A numbered list of links to the parts of a long page, that marks the part in view. |
-| [Tabs](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-tabs--default) | A row of names that shows 1 of several views in the same place, or links to sister pages. |
 | [Toc](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-toc--default) | A list of links to the sections of 1 part of a document, that marks the section in view. |
 
 ### Page layouts
