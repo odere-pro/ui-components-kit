@@ -28,7 +28,7 @@ timestamp: 2026-12-23T12:30:00Z
 ## Slots
 
 - `default`: the text of the document. Use one Part for each topic of a long document.
-- `top`: a bar over the full width that stays at the top, with an AppNav in it. With this slot and an empty slot `left`, the page has no left column.
+- `top`: a bar over the full width that stays at the top, with an AppNav in it. With `top` and an empty slot `left`, the page has no left column.
 - `left`: the navigation. It is a top bar on a phone. With a slot `top`, it is a second bar on a phone, and it scrolls away.
 - `right`: the outline, such as a Toc. Leave it out when the document is short.
 
