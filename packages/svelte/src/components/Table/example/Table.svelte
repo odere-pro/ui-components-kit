@@ -10,7 +10,13 @@
   const rows = reports.map(({ name, result, time }) => [name, result, time]);
 </script>
 
-<Table caption="Reports of today" {head} {rows} numeric={[2]} />
+<Table
+  caption="Reports of today"
+  {head}
+  {rows}
+  numeric={[2]}
+  total={['Total of the 2 reports', '', '43']}
+/>
 
 <Table caption="Reports of today, with links" {head} {rows} numeric={[2]}>
   {#snippet rowsContent()}

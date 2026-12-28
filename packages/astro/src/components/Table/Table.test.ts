@@ -101,6 +101,42 @@ describe('W22-1 Table renders a native table in a scroll box with a name', () =>
     expect(html).toContain(`</caption>${rows}</table>`);
   });
 
+  it('writes the total row in a tfoot after the rows, with a cell that names it (Table Q-18)', async () => {
+    const html = await render(table.fixtures.total);
+    const foot = /<\/tbody>(<tfoot>.*<\/tfoot>)<\/table>/s.exec(html)?.[1] ?? '';
+    expect(foot).toMatch(
+      /<tr><th scope="row">Total<\/th><td data-num(="")?>2<\/td><td data-num(="")?>748 kr<\/td><\/tr>/,
+    );
+    expect(await render(table.fixtures.default)).not.toContain('tfoot');
+    expect(await render({ ...table.fixtures.default, total: [] })).not.toContain('tfoot');
+  });
+
+  it('fills a short total row, and names it in the column of rowHeader', async () => {
+    const html = await render({
+      caption: 'Days',
+      head: ['Time', 'Day', 'Note'],
+      rows: [['2.5', 'Monday', '']],
+      rowHeader: 1,
+      total: ['2.5', 'Total'],
+    });
+    expect(html).toContain(
+      '<tfoot><tr><td>2.5</td><th scope="row">Total</th><td></td></tr></tfoot>',
+    );
+    await expect(render({ ...table.fixtures.total, total: ['', '2'] })).rejects.toThrow(
+      /total: the cell that names the total row is empty/,
+    );
+  });
+
+  it('writes the total row after the slot rowsContent', async () => {
+    const container = await AstroContainer.create();
+    const rows = '<tbody><tr><th scope="row"><a href="/a">Monday</a></th></tr></tbody>';
+    const html = await container.renderToString(Table, {
+      props: { caption: 'Days', head: ['Day'], rows: [['Monday']], total: ['Total'] },
+      slots: { rowsContent: rows },
+    });
+    expect(html).toContain(`${rows}<tfoot><tr><th scope="row">Total</th></tr></tfoot></table>`);
+  });
+
   it('writes no style attribute and no inline handler', async () => {
     for (const fixture of Object.values(table.fixtures))
       expect(await render(fixture)).not.toMatch(/\sstyle=|\son\w+=/);

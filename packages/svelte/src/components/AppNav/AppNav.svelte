@@ -8,7 +8,7 @@
     type AppNavProps,
   } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { navigation16 } from '@odere-pro/ui-components-kit-icons';
+  import { chevronDown16, navigation16 } from '@odere-pro/ui-components-kit-icons';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
@@ -22,7 +22,7 @@
 
   const uid = $props.id();
   const { end, ...props }: Props = $props();
-  const { label, appName, menuLabel, items, ...attributes } = $derived(
+  const { label, appName, menuLabel, moreLabel, items, ...attributes } = $derived(
     givenProps(
       appNav.props,
       checked('AppNav', props, (given) => [
@@ -32,6 +32,7 @@
     ),
   );
   const list = partId('app-nav', 'list', uid);
+  const moreList = partId('app-nav', 'more', uid);
   const current = $derived(items.find((item) => item.current === true));
   const root = $derived(
     rootAttributes(
@@ -41,7 +42,7 @@
   );
 </script>
 
-<nav {...root} {@attach whileShown(appNavList.bindAppNav)}>
+<nav {...root} {@attach whileShown(appNavList.bindAppNav, moreLabel !== undefined)}>
   {#if appName !== undefined}<p data-part="app-name">{appName}</p>{/if}
   <Button
     label={menuLabel}
@@ -67,5 +68,24 @@
         </a>
       </li>{/each}
   </ul>
+  {#if moreLabel !== undefined}<div data-part="more" hidden>
+      <Button
+        label={moreLabel}
+        data-part="more-button"
+        aria-expanded="false"
+        aria-controls={moreList}
+      >
+        {@html chevronDown16}
+      </Button>
+      <ul id={moreList} role="list" data-part="more-list">
+        {#each items as item, i (i)}<li hidden>
+            <a href={item.href} data-part="link">
+              {#if item.icon !== undefined}{@html iconNamed(item.icon, 20)}{/if}<span>
+                {item.label}
+              </span>
+            </a>
+          </li>{/each}
+      </ul>
+    </div>{/if}
   {#if end}<div data-part="end">{@render end()}</div>{/if}
 </nav>

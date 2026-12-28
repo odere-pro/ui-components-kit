@@ -1289,6 +1289,34 @@ The owner gave 4 requests for the side columns of a long document page with a Pa
 - S-6 of [layout.md](../design/layout.md) has the widths and the controls. The start widths, 248 px and 198 px, come from the page of the request.
 - `dotted` is a look of the ProgressBar since 2026-12-22 (K-12). The default stays `plain`.
 
+### Owner verdict on the total row of a table (2026-12-27)
+
+A page showed 3 looks for a total row at the end of a Table, each with a comfortable and a compact table.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| A: bold end. The total has weight 500, and the row has no line of its own | want | "Implement all" |
+| B: an ink line above the total | not picked | — |
+| C: the last sum in the size of an H3, with a small name | not picked | — |
+
+- K-7 of [components.md](../design/components.md) has the rule.
+- "Implement all" is the answer to a page that recommended option A for this part.
+- B changes L-4, which keeps the ink line for a selected item. C uses 26 px in weight 500 for a number, and T-2 has that style for headings only.
+
+### Owner verdict on the top bar of a wide window (2026-12-27)
+
+A page showed 3 looks for a top bar at the top of an app, each with an open account menu, and with more pages than fit.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| A: the side column laid flat, on the side colour, with the same navigation rows | want | "Implement all" |
+| B: on the page colour, with 1 line under the bar and an ink line under the current page | not picked | — |
+| C: place and tools: a bar over the content with the place of the page, next to the side column | not picked | — |
+
+- S-1 and S-5 of [layout.md](../design/layout.md) have the rule.
+- "Implement all" is the answer to a page that recommended option A for this part. Its reason: the links look the same in the side column, on a phone and in the bar.
+- C keeps the side column, so it does not help an app that has none.
+
 ### Owner verdict on 3 parts of a form (2026-12-27)
 
 The owner saw a page with 2 or 3 looks for each open part, each with its states and long texts. One look of each part had the mark "Recommended".

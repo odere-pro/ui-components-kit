@@ -96,3 +96,47 @@ test('C-8 print shows the main slot alone, with no side ground', () => {
   const main = declarationsOf(print, '.ui-frame > main');
   assert.ok(main.includes('margin: 0') && main.includes('padding: 0'));
 });
+
+test('S-1 the slot top is a bar of 55 px over each column, and it stays at the top', () => {
+  const bar = declarationsOf(css, ".ui-frame > [data-slot='top']");
+  for (const line of [
+    'position: sticky',
+    'inset-block-start: 0',
+    'grid-area: 1 / 1 / -1 / -1',
+    'block-size: var(--ui-height-large)',
+    'background: var(--ui-color-side)',
+  ])
+    assert.ok(bar.includes(line), line);
+  for (const [text, side] of [
+    [wide, 'left'],
+    [widest, 'right'],
+  ] as const) {
+    const column = declarationsOf(
+      text,
+      `.ui-frame:has(> [data-slot='top']) > [data-slot='${side}']`,
+    );
+    assert.ok(column.includes('inset-block-start: var(--ui-height-large)'), side);
+    assert.ok(column.includes('block-size: calc(100dvh - var(--ui-height-large))'), side);
+  }
+});
+
+test('S-1 the slot top covers no target of a link and does not print', () => {
+  assert.match(
+    css,
+    /:has\(> \[data-slot='top'\]\) > :is\(main, \[data-slot='right'\]\) \* \{\s*scroll-margin-block-start: var\(--ui-height-large\);/,
+  );
+  assert.ok(
+    declarationsOf(mediaOf(css, 'print'), ".ui-frame > [data-slot='top']").includes(
+      'display: none',
+    ),
+  );
+});
+
+test('S-1 the links of a top bar wrap out of view only when the behaviour counts them', () => {
+  const nav = blockOf(componentText('app-nav'), '@container ui-frame (width >= 880px)');
+  const list = (state: string) =>
+    declarationsOf(nav, `[data-slot='top'] > .ui-app-nav${state} > ul`);
+  assert.ok(list('[data-ui-fits]').includes('overflow: hidden'));
+  assert.ok(list('').includes('overflow-x: auto'));
+  assert.ok(!list('').includes('flex-wrap: wrap'));
+});

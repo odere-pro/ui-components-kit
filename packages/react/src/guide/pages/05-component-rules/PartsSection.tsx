@@ -8,7 +8,7 @@ import Select from '../../../components/Select/Select.tsx';
 import Table from '../../../components/Table/Table.tsx';
 import KitSection from '../../kit/KitSection.tsx';
 import PartNumbers from './PartNumbers.tsx';
-import { menuItems, runHead, runRows } from './part-data.ts';
+import { menuItems, runHead, runRows, runTotal } from './part-data.ts';
 import Icon from '../../../Icon.tsx';
 
 const stores = [
@@ -66,9 +66,15 @@ export default function PartsSection() {
       <PartNumbers
         title="Table"
         layout="stack"
-        text="The first one has high rows, for a list that you read. The second one has the prop compact, for logs and many numbers. Point at a cell to see the height of its row."
+        text="The first one has high rows, for a list that you read. Its last row holds the total. The second one has the prop compact, for logs and many numbers. Point at a cell to see the height of its row."
       >
-        <Table caption="Runs of today" head={runHead} rows={runRows} numeric={[2]} />
+        <Table
+          caption="Runs of today"
+          head={runHead}
+          rows={runRows}
+          total={runTotal}
+          numeric={[2]}
+        />
         <Table
           caption="Runs of today, compact"
           head={runHead}

@@ -12,10 +12,15 @@
   import Frame from '../Frame/Frame.svelte';
   import Kicker from '../Kicker/Kicker.svelte';
 
-  type Own = DocLayoutProps & { children?: Snippet; left?: Snippet; right?: Snippet };
+  type Own = DocLayoutProps & {
+    children?: Snippet;
+    top?: Snippet;
+    left?: Snippet;
+    right?: Snippet;
+  };
   type Props = Own & Omit<HTMLAttributes<HTMLDivElement>, keyof Own>;
 
-  const { children, left, right, ...props }: Props = $props();
+  const { children, top, left, right, ...props }: Props = $props();
   const { title, kicker, leftLabel, rightLabel, skipLabel, sideControls, ...attributes } = $derived(
     givenProps(docLayout.props, checked('DocLayout', props, docLayoutProblems)),
   );
@@ -23,6 +28,7 @@
     ...(rightLabel === undefined ? {} : { rightLabel }),
     ...(skipLabel === undefined ? {} : { skipLabel }),
     ...(sideControls === undefined ? {} : { sideControls }),
+    ...(top === undefined ? {} : { top }),
     ...(left === undefined ? {} : { left }),
     ...(right === undefined ? {} : { right }),
   });

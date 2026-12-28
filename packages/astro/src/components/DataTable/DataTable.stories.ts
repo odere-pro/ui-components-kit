@@ -131,6 +131,26 @@ export const CaptionHidden = {
   },
 };
 
+export const Total = {
+  args: fixtures.total,
+  play: async ({ canvasElement }: Play) => {
+    const total = firstOf<HTMLElement>(canvasElement, 'tfoot tr');
+    const sum = getComputedStyle(firstOf(total, 'td'));
+    await expect(rectOf(total).height).toBe(55);
+    await expect(sum.fontWeight).toBe('500');
+    await expect(sum.color).toBe(tokenRgb('--ui-color-text'));
+    await expect(sum.textAlign).toBe('end');
+    await expect(sum.borderBottomWidth).toBe('0px');
+    await expect(firstOf(total, 'th')).toHaveAttribute('scope', 'row');
+    await expect(rectOf(total).top).toBe(
+      rectOf(firstOf(canvasElement, 'tbody tr:last-child')).bottom,
+    );
+    await expect(
+      getComputedStyle(firstOf(canvasElement, 'tbody [data-column="number"]')).color,
+    ).toBe(tokenRgb('--ui-color-muted'));
+  },
+};
+
 export const LongWord = {
   tags: ['visual-narrow'],
   args: {

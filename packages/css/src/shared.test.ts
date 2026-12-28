@@ -38,7 +38,7 @@ const users = {
 };
 
 const copies: Record<string, string[]> = {
-  'background: var(--ui-color-surface)': ['chat-bubble', 'dialog', 'toast', 'tooltip'],
+  'background: var(--ui-color-surface)': ['app-nav', 'chat-bubble', 'dialog', 'toast', 'tooltip'],
   'clip-path: inset(50%)': ['visually-hidden'],
 };
 

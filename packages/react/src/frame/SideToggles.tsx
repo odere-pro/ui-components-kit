@@ -18,22 +18,30 @@ const toggle = (icon: string, { label, column }: ToggleProps) => (
   </Button>
 );
 
-export function LeftToggle({ twoSides, ...props }: ToggleProps & { twoSides: boolean }) {
+type BoundProps = ToggleProps & { side: sideColumns.Side; again: string };
+
+function BoundToggle({ side, again, ...props }: BoundProps) {
   const frame = useRef<HTMLElement>(null);
   const ref = useCallback((node: HTMLElement | null) => {
     frame.current = node?.closest<HTMLElement>('.ui-frame') ?? null;
   }, []);
   useLayoutEffect(() => sideColumns.restoreSides(sideColumns.browserEnv(window)), []);
-  useShown(frame, bindControls, String(twoSides));
+  useShown(frame, bindControls, again);
   return (
-    <div ref={ref} data-part="left-toggle" hidden>
-      {toggle(panelLeft16, props)}
+    <div ref={ref} data-part={`${side}-toggle`} hidden>
+      {toggle(side === 'left' ? panelLeft16 : panelRight16, props)}
     </div>
   );
 }
 
-export function RightToggle(props: ToggleProps) {
-  return (
+export function LeftToggle({ twoSides, ...props }: ToggleProps & { twoSides: boolean }) {
+  return <BoundToggle {...props} side="left" again={String(twoSides)} />;
+}
+
+export function RightToggle({ binds, ...props }: ToggleProps & { binds: boolean }) {
+  return binds ? (
+    <BoundToggle {...props} side="right" again="" />
+  ) : (
     <div data-part="right-toggle" hidden>
       {toggle(panelRight16, props)}
     </div>

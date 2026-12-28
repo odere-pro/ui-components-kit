@@ -61,6 +61,21 @@ export const countProblems = <K extends string>(
     .filter((key) => !Number.isInteger(props[key]) || props[key] < 0)
     .map((key) => `${path}${key}: the count is not a whole number of 0 or more`);
 
+export const totalProblems = (
+  total: readonly string[] | undefined,
+  width: number,
+  header = 0,
+): string[] => {
+  if (total === undefined) return [];
+  const named = (total[header] ?? '').trim() !== '';
+  return [
+    ...(named ? [] : ['total: the cell that names the total row is empty']),
+    ...(total.length > width
+      ? [`total: the row has ${total.length} values for ${width} header cells`]
+      : []),
+  ];
+};
+
 const ELEMENT_ID = /^[^\s#]+$/;
 
 export const elementIdProblems = (prop: string, id: string): string[] =>

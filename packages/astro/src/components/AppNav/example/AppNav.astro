@@ -1,16 +1,32 @@
 ---
 import AppNav from '@odere-pro/ui-components-kit-astro/AppNav.astro';
 import Frame from '@odere-pro/ui-components-kit-astro/Frame.astro';
+import ModeSwitch from '@odere-pro/ui-components-kit-astro/ModeSwitch.astro';
 
 const pages = [
-  { label: 'Orders', href: '/orders/', icon: 'folder', current: true },
-  { label: 'Reports', href: '/reports/', icon: 'document' },
-  { label: 'Settings', href: '/settings/', icon: 'settings' },
+  { label: 'Orders', href: '/orders/', current: true },
+  { label: 'Reports', href: '/reports/' },
+  { label: 'Settings', href: '/settings/' },
 ];
 ---
 
 <Frame leftLabel="Pages" skipLabel="Skip to the content">
-  <AppNav slot="left" label="Pages" appName="Store desk" menuLabel="List of pages" items={pages} />
+  <AppNav
+    slot="top"
+    label="Pages"
+    appName="Store desk"
+    menuLabel="List of pages"
+    moreLabel="More"
+    items={pages}
+  >
+    <ModeSwitch
+      slot="end"
+      dark="Dark"
+      light="Light"
+      toDark="Switch to dark mode"
+      toLight="Switch to light mode"
+    />
+  </AppNav>
   <h1>Orders</h1>
   <p>The orders of today.</p>
 </Frame>

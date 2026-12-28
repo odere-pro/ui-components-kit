@@ -38,6 +38,7 @@ export const runRows = [
   ['Weekly report', 'Done', '0:42'],
   ['Order check', 'Error', '1:08'],
 ];
+export const runTotal = ['Total', '', '1:50'];
 
 const words = {
   stateLabels: {

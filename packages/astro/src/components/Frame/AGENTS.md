@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Frame
 
-**Bottom line:** The outer layout of an app screen: navigation on the left, the content in the middle, and an optional column on the right.
+**Bottom line:** The outer layout of an app screen: navigation on the left or at the top, the content in the middle, and an optional column on the right.
 
 ## Why
 
@@ -27,6 +27,7 @@ All files of the Frame are in this folder: the code, the example, the stories an
 | `stories/Frame.stories.ts` | The states in Storybook, each with its check |
 | `stories/FrameCases.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FrameControls.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FrameTop.stories.ts` | More cases in Storybook, each with its check |
 | `stories/StoryBar.astro` | Used by the stories only |
 | `stories/StoryBarList.astro` | Used by the stories only |
 

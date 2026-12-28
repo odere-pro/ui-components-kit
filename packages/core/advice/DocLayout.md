@@ -18,7 +18,9 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Needs
 
-- A navigation in the slot `left`: a PartNav for the parts of the page, or an AppNav for the pages.
+- A navigation in the slot `left` or in the slot `top`: a PartNav for the parts of the page, or an AppNav for the pages.
+- An AppNav in the slot `top` when the app has a top bar. The slot `left` is then free for a PartNav.
+- `leftLabel`, also when the page has a slot `top` and no left column. It then has no effect.
 - `rightLabel` when the slot `right` has content.
 - `sideControls` when the user must be able to resize or collapse the side columns. The browser keeps the choice in its local storage, in 4 keys that start with `odere-pro-`.
 - With `sideControls`, the script `sideColumns.prePaint` of `@odere-pro/ui-components-kit-core` in the `head`. It sets the saved widths before the first paint. If your policy refuses inline scripts, serve its text as a file and load it with `<script src>`.
@@ -26,7 +28,8 @@ timestamp: 2026-12-23T12:30:00Z
 ## Slots
 
 - `default`: the text of the document. Use one Part for each topic of a long document.
-- `left`: the navigation. It is a top bar on a phone.
+- `top`: a bar over the full width that stays at the top, with an AppNav in it. With `top` and an empty slot `left`, the page has no left column.
+- `left`: the navigation. It is a top bar on a phone. With a slot `top`, it is a second bar on a phone, and it scrolls away.
 - `right`: the outline, such as a Toc. Leave it out when the document is short.
 
 ## Accessibility

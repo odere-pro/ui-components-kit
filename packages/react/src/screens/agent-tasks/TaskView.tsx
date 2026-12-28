@@ -40,10 +40,12 @@ export default function TaskView({ task }: Props) {
               {phase === 'question' && (
                 <Card
                   title={question.title}
-                  text={question.text}
                   actions={<Button label="Send the answer" value="answer" seal />}
                 >
-                  <ProvenanceBadge label="Written by" agent={agent} />{' '}
+                  <div className="store-app-agent-text">
+                    <ProvenanceBadge label="Written by" agent={agent} />
+                    <p>{question.text}</p>
+                  </div>
                   <OptionGroup
                     label="Your answer"
                     name={`${id}-answer`}

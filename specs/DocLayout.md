@@ -12,11 +12,11 @@ Bottom line: a DocLayout is the frame of one document page: a Frame with a kicke
 
 - The DocLayout gives each document, guide and settings page the same layout, so the reader finds the title and the outline in the same place.
 - A page of a long document puts each Part in the default slot of the DocLayout. A short page puts its text there ([Part](Part.md)).
-- The DocLayout renders a [Frame](Frame.md). It passes the props `leftLabel` and `rightLabel` to it, and it passes the slots `left` and `right` to it. The right slot is optional.
-- Each library has the same 3 slots. Astro: the named slots `left` and `right`, and the default slot.
-- React: the props `left`, `right` and `children`. Svelte: the snippets `left`, `right` and `children`.
+- The DocLayout renders a [Frame](Frame.md). It passes the props `leftLabel` and `rightLabel` to it, and it passes the slots `top`, `left` and `right` to it. The slots `top` and `right` are optional.
+- Each library has the same 4 slots. Astro: the named slots `top`, `left` and `right`, and the default slot.
+- React: the props `top`, `left`, `right` and `children`. Svelte: the snippets `top`, `left`, `right` and `children`.
 - The root of the DocLayout is the root of the Frame, so it takes the other attributes ([Attributes of the root](README.md#attributes-of-the-root)).
-- The left `aside` of the Frame always renders. The right `aside` renders only when the right slot has content ([Frame](Frame.md) Q-13).
+- The left `aside` of the Frame renders. Only a slot `top` with an empty left slot takes it away ([Frame](Frame.md) Q-21). The right `aside` renders only when the right slot has content ([Frame](Frame.md) Q-13).
 - The default slot sits in an `article` element. The `article` holds, in order, the Kicker when `kicker` has a value, then the title, then the slot.
 - The title is an `h1` of the role H1 (T-2, T-3). A document page has no Display title and no mesh (S-2, T-3).
 - The page has one `h1`. In a DocLayout, the title of a Part is an `h2` of the role H2, and the title of a Section is an `h3` of the role H3 (Q-1, T-2, T-3).
@@ -34,6 +34,7 @@ Bottom line: a DocLayout is the frame of one document page: a Frame with a kicke
 | Part | Definition |
 |---|---|
 | Frame | The columns, with the names of the landmarks |
+| top bar | The named slot `top`, passed to the slot `top` of the Frame. Optional ([Frame](Frame.md) Q-21) |
 | left slot | The named slot `left`, passed to the left slot of the Frame |
 | article | The `article` element in the main slot of the Frame |
 | Kicker | The short label above the title. Only when `kicker` has a value |

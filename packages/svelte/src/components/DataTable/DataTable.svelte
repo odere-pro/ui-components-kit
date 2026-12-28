@@ -30,6 +30,7 @@
     agentStates = {},
     columns = {},
     filterColumns,
+    total,
     compact,
     captionHidden,
     ...attributes
@@ -101,6 +102,15 @@
                 {@render content(cell)}
               </th>{:else}<td data-column={cell.dataColumn}>{@render content(cell)}</td>{/if}{/each}
         </tr>{/each}
-    </tbody>
+    </tbody>{#if total}<tfoot>
+        <tr>
+          {#each head as { dataColumn }, column (column)}{#if column === 0}<th
+                scope="row"
+                data-column={dataColumn}
+              >
+                {total[column]}
+              </th>{:else}<td data-column={dataColumn}>{total[column] ?? ''}</td>{/if}{/each}
+        </tr>
+      </tfoot>{/if}
   </table>
 </div>

@@ -16,7 +16,7 @@ import Toast from '../../components/Toast/Toast.astro';
 import StoreApp from '../shared/StoreApp.astro';
 import { hrefOf } from '../shared/app.ts';
 import Proposal from './Proposal.astro';
-import { leadOf, messageOf, orderOf, rowsOf } from './data.ts';
+import { leadOf, messageOf, orderOf, rowsOf, totalOf } from './data.ts';
 import { stagesOf } from './stages.ts';
 
 interface Props {
@@ -85,6 +85,7 @@ const lead = order ? leadOf(order) : 'The app does not know this number.';
           captionHidden
           head={['Item', 'Pieces', 'Price']}
           rows={rowsOf(order)}
+          total={totalOf(order)}
           numeric={[1, 2]}
         />
       </Section>
