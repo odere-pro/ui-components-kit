@@ -47,7 +47,13 @@ const parts = [
         title={label}
         level={2}
       >
-        {sections.map((section) => <Section id={section.id} title={section.label} level={3}>
+        {sections.map((section, index) => <Section
+          id={section.id}
+          number={`${number}.${index + 1}`}
+          title={section.label}
+          linkLabel={`Link to ${section.label}`}
+          level={3}
+        >
           <Button label="Not ready" disabled />
           {paragraphs.map((text) => <p>{text}</p>)}
         </Section>)}

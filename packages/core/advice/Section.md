@@ -26,10 +26,12 @@ timestamp: 2026-12-23T12:30:00Z
 
 - The title is a heading 1 level under the title of the Part. In a DocLayout, set `level` to 3.
 - A link to the `id` moves the focus to the Section, so a screen reader reads from there.
+- `linkLabel` is the name of the sign # for a screen reader. Put the title in it: "Link to Install".
 - With no `level`, the title is an `h2`. That is correct in a Part whose title is the `h1`.
 
 ## Mistakes
 
 - A Section in a `div` in the Part. The Toc does not mark it, because it reads only the direct children of the Part.
 - 2 Sections with the same `id` in 2 Parts, such as "install". Put the name of the part first: "start-install".
+- A number in `title`, such as "1.1 Install". Give "1.1" in `number`, so that it has the muted colour. The page counts, not the Section.
 - An `id` with a space or a `#`, or a `level` other than 2 or 3. The build stops.

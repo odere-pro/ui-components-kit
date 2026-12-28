@@ -146,6 +146,15 @@ export const browserFaults = [
     replace: 'data-below={undefined}',
   },
   {
+    id: 'heading-link-focus',
+    layer: 'story',
+    on: 'components/Section/',
+    fault: 'The heading link of a Section stays hidden while it has the keyboard focus',
+    file: 'packages/css/styles/shared/heading-link.css',
+    find: ':not(:focus-visible)',
+    replace: '',
+  },
+  {
     id: 'note-button',
     layer: 'story',
     on: 'components/ErrorNote/',

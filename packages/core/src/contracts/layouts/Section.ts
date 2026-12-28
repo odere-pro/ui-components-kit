@@ -5,7 +5,13 @@ import { elementIdProblems, emptyText } from '../problems.ts';
 export const section = defineContract({
   name: 'Section',
   group: 'layout',
-  props: { id: string(), title: string(), level: optional(number()) },
+  props: {
+    id: string(),
+    title: string(),
+    level: optional(number()),
+    number: optional(string()),
+    linkLabel: optional(string()),
+  },
   fixtures: {
     default: { id: 'install', title: 'Install' },
     long: {
@@ -17,6 +23,9 @@ export const section = defineContract({
 });
 
 export type SectionProps = PropsOf<typeof section>;
+
+export const headingLink = (id: string, name: string) =>
+  ({ href: `#${id}`, label: '#', 'aria-label': name, 'data-part': 'heading-link' }) as const;
 
 export const sectionLevels = [2, 3] as const;
 

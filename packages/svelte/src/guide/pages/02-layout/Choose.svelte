@@ -49,7 +49,9 @@
   A Section is a heading with its text. Take it for each topic. A Part is a chapter: it has a
   number, a title, a lead and Sections in it. Take it when the text has 2 or more chapters, because
   a PartNav can then show the reader the chapter that they are in. With <code>showNumber</code>, its
-  title starts with the same number. Inside a DocLayout, a Part has
+  title starts with the same number. A Section takes a <code>number</code> too, and with
+  <code>linkLabel</code>
+  a sign # after its title that links to it. Inside a DocLayout, a Part has
   <code>
     level={'{2}'}
   </code>
@@ -66,7 +68,13 @@
       showNumber
       level={2}
     >
-      <Section id="example-section" title="Write the task" level={3}>
+      <Section
+        id="example-section"
+        number="1.1"
+        title="Write the task"
+        linkLabel="Link to Write the task"
+        level={3}
+      >
         <p>Say what must be true at the end.</p>
       </Section>
     </Part>

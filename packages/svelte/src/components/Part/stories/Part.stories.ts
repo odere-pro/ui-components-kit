@@ -15,8 +15,8 @@ import TextBlocks from '../../../test/TextBlocks.svelte';
 type Play = { canvasElement: HTMLElement };
 
 const fixtures = part.fixtures;
-const sections = (level?: number) => ({
-  default: { component: SectionPair, props: { paragraphs, level } },
+const sections = (level?: number, numbered = false) => ({
+  default: { component: SectionPair, props: { paragraphs, level, numbered } },
 });
 
 const head = async ({ canvasElement }: Play, title: 'h1' | 'h2') => {
@@ -94,12 +94,14 @@ export const InDocLayout = {
 };
 
 export const ShowNumber = {
-  args: { ...fixtures.showNumber, slots: sections() },
+  args: { ...fixtures.showNumber, slots: sections(undefined, true) },
   play: async ({ canvasElement }: Play) => {
     canvasElement.style.inlineSize = '1000px';
     const heading = firstOf<HTMLElement>(canvasElement, 'section.ui-part > header > h1');
     const number = getComputedStyle(firstOf(heading, '[data-part="number"]'));
     await expect(heading).toHaveTextContent(/^1\. Start$/);
+    const titles = [...canvasElement.querySelectorAll('h2')].map((title) => title.textContent);
+    await expect(titles).toEqual(['1.1 Install', '1.2 Run']);
     await expect(number.color).toBe(tokenRgb('--ui-color-muted'));
     await expect(number.fontSize).toBe('68px');
     await expect(canvasElement.querySelector('.ui-kicker, .ui-lead')).toBeNull();

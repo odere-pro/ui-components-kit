@@ -277,3 +277,19 @@ test('a finger gets taller rows in the Toc and the PartNav than a mouse', async 
     assert.ok(mouse[name] < mouse.large, `${name} with a mouse: ${mouse[name]} px`);
   }
 });
+
+test('the sign after a title shows with the pointer on the title, and always for a finger', async () => {
+  const shown = (link) => link.evaluate((element) => getComputedStyle(element).opacity);
+  for (const [hasTouch, rest] of [
+    [false, '0'],
+    [true, '1'],
+  ]) {
+    const page = await openPage(browser, '/pattern/document/', { hasTouch, isMobile: hasTouch });
+    const title = page.locator('#start-install > h3');
+    await page.mouse.move(0, 0);
+    assert.equal(await shown(title.locator('a')), rest);
+    await title.hover();
+    assert.equal(await shown(title.locator('a')), '1');
+    await page.context().close();
+  }
+});
