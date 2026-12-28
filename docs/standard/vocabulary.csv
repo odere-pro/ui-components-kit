@@ -155,7 +155,7 @@ filled part,anatomy,The part of the track of a ProgressBar or a Slider from its 
 thumb,anatomy,The round part of a Slider that the user moves along the track,knob; handle (of a Slider)
 verdict,anatomy,"The Badge of a tile of StatTiles that says if the value meets its goal",rating (of a tile); status (of a tile)
 base,anatomy,"The text of a tile of StatTiles that puts the value in context: the value before, the goal or both",
-mark,anatomy,"The small shape in front of a label, in the colour of the tone of a Badge or of the key of a Legend. A Toast has it in the colour of the state done",
+mark,anatomy,"The small shape in front of a label, in the colour of the tone of a Badge or of the key of a Legend. A Toast has it in the colour of the state done. A result of a SearchDialog has it at the corner of its icon",
 bar,anatomy,"The square mark of a value in a BarChart, a BulletChart or a BarList. Its length gives the value",
 axis,anatomy,"The base line at 0 of the scale of a BarChart or of one row of a BulletChart",
 plot,anatomy,"The part of a BarChart that holds the bars, the number and the target, over the axis. In a LineChart, the part that holds the guides, the line and the dot",
@@ -232,7 +232,7 @@ context,token-role,"Grey ink at 45% of the text colour: `color.chart-context`. I
 copy,behaviour,The logic that copies a code block,clipboard
 filters,behaviour,"The logic that filters the rows of a table or the items of a list, by a value and by a name",search
 scrollspy,behaviour,The logic that marks the section in view,scroll tracker
-compose,behaviour,"The logic of a Composer: it sends the text, grows the field and shows the buttons",
+compose,behaviour,"The logic of a Composer: it sends the text, grows the field and shows the buttons. Also the event of a SearchDialog that starts a message with its text",
 csv-table,behaviour,The logic that builds a table from CSV,table parser
 preview-decisions,behaviour,The logic of Apply and Discard of a ChangePreview,confirm handler
 progress,behaviour,The logic of a progress bar,loader
@@ -279,6 +279,7 @@ Kbd,component,The keys of 1 shortcut as small key signs,KeyCap; Shortcut
 result,anatomy,"One row of a SearchDialog: a link or an action, with an icon, a muted context and an end text as options",hit; search item
 shortcut,anatomy,"The key that opens a SearchDialog together with Cmd on a Mac and Ctrl elsewhere. A prop of a SearchDialog",hotkey; accelerator
 hints,anatomy,"The row at the end of a SearchDialog that names its keys. Each hint has a label and 1 key or more",keyboard legend
+end row,anatomy,"The row at the end of a SearchDialog with the hints and the 2 Buttons",
 marked result,state,"The result of a SearchDialog that Enter opens. The focus stays in the field",highlighted result
 edge,anatomy,"The strip next to a side slot of a Frame that changes its width with a drag, a key or a press",splitter; resizer
 toggle,anatomy,"A button with 2 states: on and off with `aria-pressed`, or open and closed with `aria-expanded`. In a Frame, the Button that collapses or opens a side slot",hamburger

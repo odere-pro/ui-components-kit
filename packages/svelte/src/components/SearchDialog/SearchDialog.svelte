@@ -1,6 +1,7 @@
 <script lang="ts">
   import '@odere-pro/ui-components-kit-css/components/button.css';
   import '@odere-pro/ui-components-kit-css/components/dialog.css';
+  import '@odere-pro/ui-components-kit-css/components/menu.css';
   import '@odere-pro/ui-components-kit-css/components/search-dialog.css';
   import {
     partId,
@@ -24,6 +25,8 @@
   import Button from '../Button/Button.svelte';
   import Link from '../Link/Link.svelte';
   import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.svelte';
+  import EndRow from './parts/EndRow.svelte';
+  import SearchResult from './parts/SearchResult.svelte';
 
   type Props = SearchDialogProps &
     EventProps<'SearchDialog'> &
@@ -32,6 +35,9 @@
   const namesIn = (groups: Groups = null, icons: readonly string[] | null = null) => [
     ...(groups ?? []).flatMap(({ items }) => (items ?? []).map(({ icon }) => icon)),
     ...(icons ?? []),
+    ...(groups ?? []).flatMap(({ items }) =>
+      (items ?? []).flatMap(({ actions }) => (actions ?? []).map(({ icon }) => icon)),
+    ),
   ];
   const problemsOf = (props: SearchDialogProps): string[] => {
     const { groups, icons } = givenProps(searchDialog.props, props);
@@ -66,14 +72,28 @@
     loading,
     remote,
     icons = [],
+    filterKeys,
+    markFirst,
+    actionsLabel,
+    composeLabel,
+    altKey,
     ...attributes
   } = $derived(givenProps(searchDialog.props, checked('SearchDialog', props, problemsOf)));
 
   const key = $derived(searchShortcut(shortcut));
   const inputId = partId('search-dialog', 'field', uid);
   const listId = partId('search-dialog', 'results', uid);
+  const endId = partId('search-dialog', 'end-row', uid);
+  const menuId = partId('search-dialog', 'actions', uid);
   const isLoading = $derived(loading === true);
-  const names = $derived([...new Set(namesIn(groups, icons).filter((name) => name !== undefined))]);
+  const names = $derived([
+    ...new Set(
+      [
+        ...namesIn(groups, icons),
+        actionsLabel === undefined ? undefined : 'more_horizontal',
+      ].filter((name) => name !== undefined),
+    ),
+  ]);
   const root = $derived(
     rootAttributes(
       {
@@ -87,6 +107,8 @@
         'data-loading-text': loadingText,
         'data-loading': isLoading ? '' : undefined,
         'data-remote': remote === true ? '' : undefined,
+        'data-filter-keys': filterKeys === true ? '' : undefined,
+        'data-mark-first': markFirst === true ? '' : undefined,
       },
       attributes,
     ),
@@ -94,6 +116,8 @@
 
   const setup = $derived(
     JSON.stringify([
+      [actionsLabel !== undefined, markFirst === true],
+      [filterKeys === true, actionsLabel, composeLabel, altKey],
       [key, controlKey, searchPage !== undefined, remote === true],
       [slashKey === true, omitButton === true],
       [count, emptyText, loadingText, filters],
@@ -117,11 +141,13 @@
     return () => dialog.removeEventListener('close', apply);
   });
   const source = $derived(props.groups);
-  const content = $derived(JSON.stringify([groups, isLoading]));
+  const look = $derived((JSON.parse(applied) as [[boolean, boolean]])[0]);
+  const content = $derived(JSON.stringify([groups, isLoading, look]));
   const first = untrack(() => {
     const isEmpty = isLoading || groups.every(({ items }) => items.length === 0);
     const text = isLoading ? loadingText : emptyText;
-    return { groups, isEmpty, text, noMessage: !isEmpty || text === undefined };
+    const [hasMenu, hasEnter] = look;
+    return { groups, isEmpty, text, noMessage: !isEmpty || text === undefined, hasMenu, hasEnter };
   });
   let shown = untrack(() => ({ source, content }));
 
@@ -135,10 +161,6 @@
     });
   };
 </script>
-
-{#snippet capsOf(keys: readonly string[])}{#each keys as cap, i (i)}<kbd>
-      {cap}
-    </kbd>{/each}{/snippet}
 
 <div
   {...root}
@@ -176,6 +198,7 @@
           aria-autocomplete="list"
           aria-controls={listId}
           aria-expanded={first.isEmpty ? 'false' : 'true'}
+          aria-describedby={composeLabel === undefined ? undefined : endId}
           autocomplete="off"
           autocapitalize="off"
           spellcheck="false"
@@ -214,37 +237,16 @@
         >
           <span data-part="group-label" aria-hidden="true">
             {group.label}
-          </span>{#each group.items as item, j (j)}<svelte:element
-              this={item.href === undefined ? 'button' : 'a'}
-              {...item.href === undefined
-                ? { type: 'button', 'data-value': item.value ?? item.label }
-                : { href: item.href }}
-              data-part="result"
-              data-filter={item.filter}
-              role="option"
-              aria-selected="false"
-              tabindex="-1"
-            >
-              {#if item.icon !== undefined}{@html iconNamed(item.icon, 16)}{/if}<span
-                data-part="words"
-              >
-                <span data-part="name">{item.label}</span>{#if item.context !== undefined}{' '}<span
-                    data-part="divider"
-                    aria-hidden="true"
-                  >
-                    ·
-                  </span>{' '}<span data-part="context">{item.context}</span>{/if}
-              </span>{#if item.endText !== undefined}{' '}<span data-part="end">
-                  {item.endText}
-                </span>{/if}
-            </svelte:element>{/each}
+          </span>{#each group.items as item, j (j)}<SearchResult
+              {item}
+              hasMenu={first.hasMenu}
+              hasEnter={first.hasEnter}
+            />{/each}
         </div>{/each}
     </div>
-    {#if hints.length > 0}<p data-part="hints">
-        {#each hints as hint, i (i)}<span data-part="hint">
-            {hint.label}{' '}<span data-part="keys">{@render capsOf(hint.keys)}</span>
-          </span>{/each}
-      </p>{/if}
+    {#key applied}
+      <EndRow id={endId} {menuId} {hints} {actionsLabel} {composeLabel} {altKey} />
+    {/key}
     <p class="ui-visually-hidden" role="status"></p>
     <template>
       {#if names.length > 0}{#each names as name (name)}<span data-icon={name}>

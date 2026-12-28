@@ -1,6 +1,7 @@
 ---
 import '@odere-pro/ui-components-kit-css/components/button.css';
 import '@odere-pro/ui-components-kit-css/components/dialog.css';
+import '@odere-pro/ui-components-kit-css/components/menu.css';
 import '@odere-pro/ui-components-kit-css/components/search-dialog.css';
 import {
   givenProps,
@@ -11,7 +12,7 @@ import {
   searchShortcut,
   type SearchDialogProps,
 } from '@odere-pro/ui-components-kit-core';
-import { dismiss16, filters16 } from '@odere-pro/ui-components-kit-icons';
+import { dismiss16, filters16, moreHorizontal16 } from '@odere-pro/ui-components-kit-icons';
 import type { HTMLAttributes } from 'astro/types';
 import Button from '../Button/Button.astro';
 import Link from '../Link/Link.astro';
@@ -41,23 +42,40 @@ const {
   loading,
   remote,
   icons = [],
+  filterKeys,
+  markFirst,
+  actionsLabel,
+  composeLabel,
+  altKey,
   ...attributes
 } = given;
 
 const items = (groups ?? []).flatMap((group) => group.items ?? []);
+const actionIcons = items.flatMap(({ actions = [] }) => actions ?? []);
 const problems = [
   ...searchDialogProblems(Astro.props),
-  ...missingIcons([...items, ...icons.map((icon) => ({ icon }))], 16),
+  ...missingIcons([...items, ...actionIcons, ...icons.map((icon) => ({ icon }))], 16),
 ];
 if (problems.length > 0) throw new Error(`SearchDialog: ${problems.join('; ')}`);
 
 const key = searchShortcut(shortcut);
 const inputId = partId('search-dialog', 'field');
 const listId = partId('search-dialog', 'results');
+const endId = partId('search-dialog', 'end-row');
+const menuId = partId('search-dialog', 'actions');
+const hasMenu = actionsLabel !== undefined;
+const hasEndRow = hasMenu || composeLabel !== undefined;
 const isLoading = loading === true;
 const isEmpty = isLoading || items.length === 0;
 const names = [
-  ...new Set([...items.map(({ icon }) => icon), ...icons].filter((name) => name !== undefined)),
+  ...new Set(
+    [
+      ...items.map(({ icon }) => icon),
+      ...icons,
+      ...actionIcons.map(({ icon }) => icon),
+      hasMenu ? 'more_horizontal' : undefined,
+    ].filter((name) => name !== undefined),
+  ),
 ];
 const root = rootAttributes(
   {
@@ -71,9 +89,15 @@ const root = rootAttributes(
     'data-loading-text': loadingText,
     'data-loading': isLoading ? '' : undefined,
     'data-remote': remote === true ? '' : undefined,
+    'data-filter-keys': filterKeys === true ? '' : undefined,
+    'data-mark-first': markFirst === true ? '' : undefined,
   },
   attributes,
 );
+const keysOf = (action: readonly { value: string }[] | undefined) =>
+  hasMenu && action !== undefined
+    ? { 'data-actions': JSON.stringify(action), 'aria-keyshortcuts': 'Alt+Enter' }
+    : {};
 ---
 
 <div {...root}>
@@ -101,6 +125,7 @@ const root = rootAttributes(
           aria-autocomplete="list"
           aria-controls={listId}
           aria-expanded={isEmpty ? 'false' : 'true'}
+          aria-describedby={composeLabel === undefined ? undefined : endId}
           autocomplete="off"
           autocapitalize="off"
           spellcheck="false"
@@ -149,35 +174,84 @@ const root = rootAttributes(
             item.href !== undefined
               ? { href: item.href }
               : { type: 'button', 'data-value': item.value ?? item.label };
-          return <Row
+          const row = <Row
             {...own}
+            {...keysOf(item.actions)}
             data-part="result"
             data-filter={item.filter}
             role="option"
             aria-selected="false"
             tabindex="-1"
           >
-            {item.icon !== undefined && <Fragment set:html={iconNamed(item.icon, 16)} />}
+            {item.icon !== undefined && (
+              <Fragment set:html={iconNamed(item.icon, 16)} />
+            )}{item.mark !== undefined && (
+              <span data-part="mark" data-tone={item.mark} aria-hidden="true"></span>
+            )}
             <span data-part="words"
               ><span data-part="name">{item.label}</span
-              >{item.context !== undefined && <Fragment>
+              >{item.mark !== undefined && item.markLabel !== undefined && <Fragment>
+                {' '}<VisuallyHidden text={item.markLabel} />
+              </Fragment>}{item.context !== undefined && <Fragment>
                 {' '}<span data-part="divider" aria-hidden="true">·</span
                 >{' '}<span data-part="context">{item.context}</span>
               </Fragment>}</span
             >{item.endText !== undefined && <Fragment>
               {' '}<span data-part="end">{item.endText}</span>
-            </Fragment>}
+            </Fragment>}{markFirst === true && <kbd data-part="enter" aria-hidden="true">↵</kbd>}
           </Row>;
+          return hasMenu && item.actions !== undefined ? (
+            <div>
+              {row}<button type="button" data-part="more" aria-hidden="true" tabindex="-1">
+                <Fragment set:html={moreHorizontal16} />
+              </button>
+            </div>
+          ) : (
+            row
+          );
         })}
       </div>)}
     </div>
-    {hints.length > 0 && <p data-part="hints">
+    {!hasEndRow && hints.length > 0 && <p data-part="hints">
       {hints.map((hint) => <span data-part="hint"
         >{hint.label}{' '}<span data-part="keys"
           >{hint.keys.map((cap) => <kbd>{cap}</kbd>)}</span
         ></span
       >)}
     </p>}
+    {hasEndRow && <div data-part="end-row" id={endId}>
+      {hints.length > 0 && <p data-part="hints">
+        {hints.map((hint) => <span data-part="hint"
+          >{hint.label}{' '}<span data-part="keys"
+            >{hint.keys.map((cap) => <kbd>{cap}</kbd>)}</span
+          ></span
+        >)}
+      </p>}
+      {actionsLabel !== undefined && <div class="ui-menu">
+        <Button
+          label={actionsLabel}
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls={menuId}
+          aria-disabled="true"
+        >
+          <Fragment slot="labelContent">
+            <span data-part="label">{actionsLabel}</span>
+            {altKey !== undefined && <span data-part="keys">
+              <kbd data-ui-mac="true" hidden>⌥</kbd><kbd data-ui-mac="false">{altKey}</kbd
+              ><kbd>↵</kbd>
+            </span>}
+          </Fragment>
+        </Button>
+        <div id={menuId} role="menu" popover="manual" aria-label={actionsLabel}></div>
+      </div>}
+      {composeLabel !== undefined && <Button label={composeLabel} value="compose">
+        <Fragment slot="labelContent">
+          <span data-part="label">{composeLabel}</span>
+          <span data-part="keys"><kbd>⇥</kbd></span>
+        </Fragment>
+      </Button>}
+    </div>}
     <p class="ui-visually-hidden" role="status"></p>
     <template
       >{names.map((name) => (

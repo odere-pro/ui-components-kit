@@ -44,7 +44,12 @@ export type ComponentEvents = {
   ReviewPanel: Events<typeof reviewPanelEvents, { showFile: { file: string } }>;
   SearchDialog: Events<
     typeof searchDialogEvents,
-    { searchText: searchWindow.SearchText; choose: Choice }
+    {
+      searchText: searchWindow.SearchText;
+      choose: Choice;
+      chooseAction: searchWindow.ActionChoice;
+      compose: { text: string };
+    }
   >;
   StatusBar: Events<typeof statusBarEvents, { chooseItem: Choice }>;
   Tabs: Events<typeof tabsEvents, { chooseTab: Choice; closeTab: Choice }>;

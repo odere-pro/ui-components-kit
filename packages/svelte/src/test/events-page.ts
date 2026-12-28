@@ -38,7 +38,7 @@ const parts: Record<keyof ComponentEvents, Part> = {
   Menu: [Menu, core.menu.fixtures.default],
   Pager: [Pager, core.pager.fixtures.default],
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
-  SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
+  SearchDialog: [SearchDialog, { ...core.searchDialog.fixtures.endKeys }],
   StatusBar: [StatusBar, core.statusBar.fixtures.default],
   Tabs: [Tabs, { ...core.tabs.fixtures.closable }],
   TagField: [TagField, core.tagField.fixtures.default],

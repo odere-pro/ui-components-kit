@@ -1,6 +1,7 @@
 import { bindEach, bindOnce } from './shared/bind.ts';
 import { giveFocus, stopHeldKey } from './shared/held-key.ts';
 import { controlLayer } from './shared/layer.ts';
+import { bindMenuEntries } from './shared/menu-entries.ts';
 
 export const keyboard = [
   { key: 'Enter, Space, Down Arrow', does: 'Opens the list on the first entry' },
@@ -17,22 +18,24 @@ export function bindMenu(root: HTMLElement): () => void {
     const trigger = root.querySelector<HTMLButtonElement>(':scope > button');
     const list = root.querySelector<HTMLElement>(':scope > [role="menu"]');
     if (!trigger || !list) return undefined;
-    const page = root.ownerDocument;
     const layer = controlLayer({ root, control: trigger, layer: list });
-    const entries = (): HTMLButtonElement[] => [
-      ...list.querySelectorAll<HTMLButtonElement>('[role="menuitem"]'),
-    ];
-
-    const show = (from: 'first' | 'last'): void => {
-      layer.show();
-      entries()
-        .at(from === 'first' ? 0 : -1)
-        ?.focus({ preventScroll: true });
-    };
-
     const back = (): void => {
       layer.hide();
       giveFocus(trigger);
+    };
+
+    const entries = bindMenuEntries({
+      list,
+      leave: back,
+      choose: (value) => {
+        back();
+        root.dispatchEvent(new CustomEvent('choose', { bubbles: true, detail: { value } }));
+      },
+    });
+
+    const show = (from: 'first' | 'last'): void => {
+      layer.show();
+      entries.focus(from);
     };
 
     const onTrigger = (): void => (layer.isOpen() ? back() : show('first'));
@@ -44,57 +47,14 @@ export function bindMenu(root: HTMLElement): () => void {
       show(event.key === 'ArrowDown' ? 'first' : 'last');
     };
 
-    const choose = (event: Event): void => {
-      const entry =
-        event.target instanceof Element
-          ? event.target.closest<HTMLButtonElement>('[role="menuitem"]')
-          : null;
-      if (!entry || entry.getAttribute('aria-disabled') === 'true') return;
-      back();
-      const detail = { value: entry.dataset.value ?? '' };
-      root.dispatchEvent(new CustomEvent('choose', { bubbles: true, detail }));
-    };
-
-    const target = (key: string): HTMLButtonElement | undefined => {
-      const all = entries();
-      const at = all.indexOf(page.activeElement as HTMLButtonElement);
-      if (key === 'Home') return all[0];
-      if (key === 'End') return all.at(-1);
-      if (key === 'ArrowDown') return all[(at + 1) % all.length];
-      if (key === 'ArrowUp') return all.at(at <= 0 ? -1 : at - 1);
-      if (key.length !== 1 || key === ' ') return undefined;
-      const letter = key.toLocaleLowerCase();
-      return [...all.slice(at + 1), ...all.slice(0, at + 1)].find((entry) =>
-        (entry.textContent ?? '').trim().toLocaleLowerCase().startsWith(letter),
-      );
-    };
-
-    const onListKey = (event: KeyboardEvent): void => {
-      stopHeldKey(event);
-      if (event.key === 'Tab') return back();
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        event.stopPropagation();
-        return back();
-      }
-      const entry = target(event.key);
-      if (!entry) return;
-      event.preventDefault();
-      entry.focus();
-    };
-
     trigger.addEventListener('click', onTrigger);
     trigger.addEventListener('keydown', onTriggerKey);
-    list.addEventListener('click', choose);
-    list.addEventListener('keydown', onListKey);
     trigger.hidden = false;
     return () => {
       layer.hide();
       trigger.removeEventListener('click', onTrigger);
       trigger.removeEventListener('keydown', onTriggerKey);
-      list.removeEventListener('click', choose);
-      list.removeEventListener('keydown', onListKey);
+      entries.stop();
       trigger.hidden = true;
     };
   });

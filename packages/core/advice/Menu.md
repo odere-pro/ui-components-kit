@@ -16,6 +16,7 @@ timestamp: 2026-12-23T12:30:00Z
 - There is 1 action, or an action that the user needs often: use a Button.
 - The entries go to other pages: use an AppNav or a Link.
 - The user picks a value: use a Select.
+- The actions are those of the full app, and the user finds them by name: use a SearchDialog.
 
 ## Needs
 

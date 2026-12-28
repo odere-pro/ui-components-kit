@@ -20,52 +20,112 @@ const actions = {
   items: [{ label: 'New order', value: 'new-order', icon: 'add' }],
 };
 
+const order1042 = {
+  label: 'Order 1042',
+  href: '/orders/1042',
+  icon: 'document',
+  context: 'Södermalm',
+  endText: 'Waiting',
+  filter: 'order',
+};
+
+const order1039 = {
+  label: 'Order 1039',
+  href: '/orders/1039',
+  icon: 'document',
+  context: 'Uppsala',
+  endText: 'Waiting',
+  filter: 'order',
+};
+
+const stores = [
+  { label: 'Södermalm', href: '/stores/14', icon: 'home', filter: 'store' },
+  { label: 'Uppsala', href: '/stores/9', icon: 'home', filter: 'store' },
+];
+
+const sales = {
+  label: 'Sales of the week',
+  href: '/reports/sales',
+  icon: 'data_bar_vertical',
+  endText: 'Monday',
+  filter: 'report',
+};
+
 const shop = {
   ...texts,
   filtersLabel: 'Type of result',
   filters,
   groups: [
-    {
-      label: 'Open now',
-      items: [
-        {
-          label: 'Order 1042',
-          href: '/orders/1042',
-          icon: 'document',
-          context: 'Södermalm',
-          endText: 'Waiting',
-          filter: 'order',
-        },
-        {
-          label: 'Order 1039',
-          href: '/orders/1039',
-          icon: 'document',
-          context: 'Uppsala',
-          endText: 'Waiting',
-          filter: 'order',
-        },
-      ],
-    },
-    {
-      label: 'Seen before',
-      items: [
-        { label: 'Södermalm', href: '/stores/14', icon: 'home', filter: 'store' },
-        { label: 'Uppsala', href: '/stores/9', icon: 'home', filter: 'store' },
-        {
-          label: 'Sales of the week',
-          href: '/reports/sales',
-          icon: 'data_bar_vertical',
-          endText: 'Monday',
-          filter: 'report',
-        },
-      ],
-    },
+    { label: 'Open now', items: [order1042, order1039] },
+    { label: 'Seen before', items: [...stores, sales] },
     actions,
   ],
   hints: [
     { label: 'Move', keys: ['↑', '↓'] },
     { label: 'Open', keys: ['↵'] },
     { label: 'Close', keys: ['Esc'] },
+  ],
+};
+
+const orderActions = [
+  { value: 'copy', label: 'Copy the link', icon: 'link' },
+  { value: 'assign', label: 'Give it to a store', icon: 'home' },
+];
+
+const endKeys = {
+  ...shop,
+  filterKeys: true,
+  markFirst: true,
+  actionsLabel: 'Actions',
+  composeLabel: 'Compose',
+  altKey: 'Alt',
+  groups: [
+    {
+      label: 'Open now',
+      items: [
+        { ...order1042, actions: orderActions },
+        { ...order1039, actions: orderActions },
+      ],
+    },
+    { label: 'Seen before', items: [...stores, sales] },
+    actions,
+  ],
+  hints: [
+    { label: 'Close', keys: ['Esc'] },
+    { label: 'Change type', keys: ['←', '→'] },
+    { label: 'Filters', keys: ['/'] },
+  ],
+};
+
+const marks = {
+  ...endKeys,
+  groups: [
+    {
+      label: 'Open now',
+      items: [
+        {
+          ...order1042,
+          actions: orderActions,
+          mark: 'warn' as const,
+          markLabel: 'Needs an answer',
+        },
+        {
+          ...order1039,
+          actions: orderActions,
+          endText: 'Not sent',
+          mark: 'fail' as const,
+          markLabel: 'Could not be sent',
+        },
+      ],
+    },
+    {
+      label: 'Seen before',
+      items: [
+        ...stores,
+        { ...sales, endText: 'Ready', mark: 'pass' as const, markLabel: 'Ready to read' },
+      ],
+    },
+    actions,
   ],
 };
 
@@ -96,6 +156,10 @@ export const searchDialogFixtures = {
   },
   slashKey: { ...shop, slashKey: true },
   omitButton: { ...shop, omitButton: true },
+  filterKeys: { ...shop, filterKeys: true },
+  markFirst: { ...shop, markFirst: true },
+  endKeys,
+  marks,
   long: {
     ...texts,
     label: 'Search the orders, the stores and the reports of the shop',

@@ -74,6 +74,14 @@ export const coreFaults = [
     replace: ') return;',
   },
   {
+    id: 'search-held-filter',
+    layer: 'core',
+    fault: 'A held arrow key goes through the filters of a SearchDialog',
+    file: behaviour('shared/search-keys'),
+    find: 'if (!bar || event.repeat) return;',
+    replace: 'if (!bar) return;',
+  },
+  {
     id: 'drawing-lost',
     layer: 'core',
     fault: 'The drawing of a Figure stays in the window after the window closes',

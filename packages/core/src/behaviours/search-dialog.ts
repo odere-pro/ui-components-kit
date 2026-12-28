@@ -4,6 +4,8 @@ import { countText } from './filters.ts';
 import { bindEach, bindOnce } from './shared/bind.ts';
 import { giveFocus } from './shared/held-key.ts';
 import { bindOptionList } from './shared/option-list.ts';
+import { bindResultActions, type IconOf } from './shared/search-actions.ts';
+import { bindSearchKeys } from './shared/search-keys.ts';
 import { resultNodes } from './shared/result-nodes.ts';
 import { clickForNewTab } from './shared/new-tab.ts';
 import { bindOpening } from './shared/search-opening.ts';
@@ -18,10 +20,21 @@ export const keyboard = [
   { key: 'Enter', does: 'Opens the marked result or starts its action' },
   { key: 'Cmd+Enter on a Mac, Ctrl+Enter elsewhere', does: 'Opens a marked link in a new tab' },
   { key: 'Left Arrow, Right Arrow', does: 'Moves in the text, or between the filters' },
+  {
+    key: 'Left Arrow, Right Arrow at an end of the text',
+    does: 'Changes the filter, with filterKeys',
+  },
+  { key: '/ in an empty field', does: 'Goes to the filters, with filterKeys' },
+  {
+    key: 'Option+Enter on a Mac, Alt+Enter elsewhere',
+    does: 'Opens the actions of the marked result',
+  },
+  { key: 'Tab in the field', does: 'Closes the window and starts a message, with composeLabel' },
   { key: 'Tab, Shift+Tab', does: 'Moves between the field, the close button and the filters' },
   { key: 'Escape', does: 'Closes the window. The text stays for the next time' },
 ];
 
+export type { ActionChoice } from './shared/search-actions.ts';
 export type SearchText = { text: string; filter: string };
 
 type Control = {
@@ -56,9 +69,12 @@ export function bindSearchDialog(root: HTMLElement): () => void {
     const chips = layer.querySelector<HTMLElement>('[role="toolbar"]');
     const icons = layer.querySelector<HTMLTemplateElement>('template');
     const link = root.querySelector<HTMLElement>(':scope > a');
+    const dismiss = layer.querySelector<HTMLElement>('button[data-value="dismiss"]');
+    const composer = layer.querySelector(':scope > [data-part="end-row"] > [data-value="compose"]');
     const { shortcut, count = '', emptyText = '', loadingText = '' } = root.dataset;
     const slash = root.dataset.slashKey !== undefined;
     const remote = root.dataset.remote !== undefined;
+    const markFirst = root.dataset.markFirst !== undefined;
     const life = new AbortController();
     const { signal } = life;
     const mac = onMac();
@@ -82,22 +98,27 @@ export function bindSearchDialog(root: HTMLElement): () => void {
       const total = list.querySelectorAll('[role="option"]').length;
       showText(shown === 0 ? emptyText : undefined);
       list.scrollTop = 0;
-      if (text.trim() !== '') options.move('first');
+      if (markFirst || text.trim() !== '') options.move('first');
       return shown === 0 ? emptyText : countText(count, shown, total);
     };
 
-    const replaceWith = (text: string): void => {
+    const iconOf: IconOf = (name) =>
+      icons?.content.querySelector(`[data-icon="${name}"] > svg`)?.cloneNode(true);
+
+    const replaceWith = (text: string, spoken = text): void => {
       options.clear();
       list.replaceChildren();
       showText(text);
-      say(status, text);
+      say(status, spoken);
     };
 
-    const ask = (): void => {
+    const ask = (label = ''): void => {
+      const spoken = (text: string): string =>
+        [label, text].filter((part) => part !== '').join('. ');
       if (remote || !ready) {
         root.dataset.loading = '';
-        replaceWith(loadingText);
-      } else say(status, settle());
+        replaceWith(loadingText, spoken(loadingText));
+      } else say(status, spoken(settle()));
       const detail: SearchText = { text: input.value, filter };
       root.dispatchEvent(new CustomEvent('searchText', { bubbles: true, detail }));
     };
@@ -121,6 +142,7 @@ export function bindSearchDialog(root: HTMLElement): () => void {
 
     const close = (): void => {
       if (!layer.open) return;
+      actions?.hide();
       closeDialog(layer);
       comeBack();
     };
@@ -135,6 +157,12 @@ export function bindSearchDialog(root: HTMLElement): () => void {
       root.dispatchEvent(new CustomEvent('choose', { bubbles: true, detail }));
     };
 
+    const compose = (): void => {
+      const detail = { text: input.value };
+      close();
+      root.dispatchEvent(new CustomEvent('compose', { bubbles: true, detail }));
+    };
+
     const onNewTab = (event: KeyboardEvent): void => {
       const { metaKey, ctrlKey } = event;
       const isNewTab = mac ? metaKey && !ctrlKey : ctrlKey && !metaKey;
@@ -145,12 +173,38 @@ export function bindSearchDialog(root: HTMLElement): () => void {
       if (!event.repeat) clickForNewTab(link, { metaKey, ctrlKey });
     };
 
-    const options = bindOptionList({ input, list, choose });
-    const stopChips = chips
+    bindSearchKeys({
+      input,
+      chips,
+      dismiss,
+      filters: () => (root.dataset.filterKeys === undefined ? undefined : bar),
+      compose: composer ? compose : undefined,
+      openActions: () => actions?.open() === true,
+      signal,
+    });
+    const options = bindOptionList({
+      input,
+      list,
+      choose,
+      onMark: (option) => actions?.follow(option),
+    });
+    const actions = bindResultActions({
+      layer,
+      list,
+      input,
+      iconOf,
+      marked: options.marked,
+      mark: options.mark,
+      choose: (detail) => {
+        close();
+        root.dispatchEvent(new CustomEvent('chooseAction', { bubbles: true, detail }));
+      },
+    });
+    const bar = chips
       ? bindToolbar(chips, {
-          press: (chip) => {
+          press: (chip, isFromField) => {
             filter = chip.dataset.value ?? '';
-            ask();
+            ask(isFromField ? (chip.textContent ?? '').trim() : '');
           },
           leave: () => {
             input.focus();
@@ -161,11 +215,10 @@ export function bindSearchDialog(root: HTMLElement): () => void {
 
     trigger?.addEventListener('click', () => open(trigger), { signal });
     bindOpening({ root, layer, shortcut, slash, mac, signal, open, close });
-    input.addEventListener('input', ask, { signal });
+    input.addEventListener('input', () => ask(), { signal });
     input.addEventListener('keydown', onNewTab, { signal });
-    layer.querySelector('button[data-value="dismiss"]')?.addEventListener('click', close, {
-      signal,
-    });
+    dismiss?.addEventListener('click', close, { signal });
+    composer?.addEventListener('click', compose, { signal });
     layer.addEventListener(
       'cancel',
       (event) => {
@@ -195,9 +248,8 @@ export function bindSearchDialog(root: HTMLElement): () => void {
         if (text !== undefined && text !== input.value) return;
         ready = true;
         delete root.dataset.loading;
-        const iconOf = (name: string): Node | undefined =>
-          icons?.content.querySelector(`[data-icon="${name}"] > svg`)?.cloneNode(true);
-        list.replaceChildren(...resultNodes(page, groups, iconOf));
+        const look = { iconOf, hasActions: actions !== undefined, hasEnter: markFirst };
+        list.replaceChildren(...resultNodes(page, groups, look));
         say(status, settle());
       },
     });
@@ -211,7 +263,8 @@ export function bindSearchDialog(root: HTMLElement): () => void {
     return () => {
       close();
       life.abort();
-      stopChips?.();
+      bar?.stop();
+      actions?.stop();
       options.stop();
       controls.delete(root);
       if (trigger) trigger.hidden = true;

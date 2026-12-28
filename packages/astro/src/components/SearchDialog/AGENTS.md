@@ -25,6 +25,7 @@ All files of the SearchDialog are in this folder: the code, the example, the sto
 | `example/SearchDialog.astro` | The example: the code to copy for a first use |
 | `example/SearchDialogExample.stories.ts` | Shows the example in Storybook |
 | `stories/SearchDialog.stories.ts` | The states in Storybook, each with its check |
+| `stories/SearchDialogKeys.stories.ts` | More cases in Storybook, each with its check |
 | `stories/SearchDialogPlaces.stories.ts` | More cases in Storybook, each with its check |
 | `stories/SearchPlace.astro` | Used by the stories only |
 

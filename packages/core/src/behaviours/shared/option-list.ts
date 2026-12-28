@@ -4,6 +4,7 @@ export type OptionListSetup = {
   choose: (option: HTMLElement, event: MouseEvent) => void;
   isOpen?: () => boolean;
   open?: () => void;
+  onMark?: (option: HTMLElement | undefined) => void;
 };
 
 export const isComposed = (event: KeyboardEvent): boolean =>
@@ -14,6 +15,7 @@ export type OptionMove = 'first' | 'last' | 'next' | 'previous';
 export type OptionList = {
   filter: (text: string, accepts?: (option: HTMLElement) => boolean) => number;
   move: (to: OptionMove) => void;
+  mark: (option: HTMLElement | undefined) => void;
   marked: () => HTMLElement | undefined;
   clear: () => void;
   stop: () => void;
@@ -44,6 +46,7 @@ export function bindOptionList({
   choose,
   isOpen = () => true,
   open = () => undefined,
+  onMark = () => undefined,
 }: OptionListSetup): OptionList {
   let current: HTMLElement | undefined;
 
@@ -70,6 +73,18 @@ export function bindOptionList({
     current?.setAttribute('aria-selected', 'false');
     current = undefined;
     input.removeAttribute('aria-activedescendant');
+    onMark(undefined);
+  };
+
+  const mark = (next: HTMLElement | undefined): void => {
+    clear();
+    if (!next) return;
+    name();
+    current = next;
+    next.setAttribute('aria-selected', 'true');
+    input.setAttribute('aria-activedescendant', next.id);
+    next.scrollIntoView({ block: 'nearest' });
+    onMark(next);
   };
 
   const move = (to: OptionMove): void => {
@@ -78,17 +93,11 @@ export function bindOptionList({
     const at = from ? options.indexOf(from) : -1;
     const step = to === 'next' || to === 'first' ? 1 : -1;
     const start = to === 'next' || to === 'previous' ? at : -1;
-    const next =
+    mark(
       start < 0
         ? options.at(step > 0 ? 0 : -1)
-        : options[(start + step + options.length) % options.length];
-    clear();
-    if (!next) return;
-    name();
-    current = next;
-    next.setAttribute('aria-selected', 'true');
-    input.setAttribute('aria-activedescendant', next.id);
-    next.scrollIntoView({ block: 'nearest' });
+        : options[(start + step + options.length) % options.length],
+    );
   };
 
   const filter: OptionList['filter'] = (text, accepts = () => true) => {
@@ -145,6 +154,7 @@ export function bindOptionList({
   return {
     filter,
     move,
+    mark,
     marked,
     clear,
     stop: () => {

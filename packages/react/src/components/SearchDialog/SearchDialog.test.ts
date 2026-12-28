@@ -3,6 +3,7 @@ import { renderHtml } from '../../test/render-html.ts';
 import { searchDialog } from '@odere-pro/ui-components-kit-core';
 import { document16 } from '@odere-pro/ui-components-kit-icons';
 import SearchDialog from './SearchDialog.tsx';
+import * as keys from './stories/SearchDialogKeys.stories.ts';
 import * as places from './stories/SearchDialogPlaces.stories.ts';
 import * as stories from './stories/SearchDialog.stories.ts';
 
@@ -104,7 +105,7 @@ describe('SearchDialog renders a hidden button and a closed window', () => {
 
 describe('the stories of the SearchDialog come from the core fixtures', () => {
   it('has one story for each fixture, with the fixture as its args', () => {
-    const named = { ...stories, ...places } as unknown as Record<
+    const named = { ...stories, ...places, ...keys } as unknown as Record<
       string,
       { args?: Record<string, unknown> }
     >;

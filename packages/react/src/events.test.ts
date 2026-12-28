@@ -72,6 +72,14 @@ const cases: Partial<Cases> = {
       steps: ['[data-ui-search-dialog] > button', '[role="option"][data-value="new-order"]'],
       detail: { value: 'new-order' },
     },
+    chooseAction: {
+      steps: ['[data-ui-search-dialog] > button', '[data-part="more"]', '[role="menuitem"]'],
+      detail: { action: 'copy', href: '/orders/1042' },
+    },
+    compose: {
+      steps: ['[data-ui-search-dialog] > button', 'button[data-value="compose"]'],
+      detail: { text: '' },
+    },
   },
   StatusBar: {
     chooseItem: { steps: ['button[data-value="log"]'], detail: { value: 'log' } },

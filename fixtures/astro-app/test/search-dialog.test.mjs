@@ -81,6 +81,34 @@ describe('L-3 the SearchDialog with the real keyboard and mouse', () => {
       assert.equal(await layer.locator('[role="combobox"]').inputValue(), '/');
     }));
 
+  test('changes the filter, opens the actions and sends the text from the field', () =>
+    visit(async ({ page }) => {
+      const root = page.locator('[data-filter-keys]:has([data-part="end-row"])').first();
+      const id = await root.evaluate((element) => {
+        element.id ||= 'end-keys';
+        const opener = document.createElement('button');
+        opener.dataset.uiSearchOpen = element.id;
+        opener.id = 'open-end-keys';
+        opener.textContent = 'Find';
+        document.body.append(opener);
+        element.addEventListener('compose', ({ detail }) => (window.sent = detail));
+        return opener.id;
+      });
+      await page.locator(`#${id}`).click();
+      const layer = root.locator('dialog');
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await layer.locator('[aria-pressed="true"]').textContent(), 'Orders');
+      await page.keyboard.press('Alt+Enter');
+      assert.equal(await layer.locator('[role="menu"]').isVisible(), true);
+      await page.keyboard.press('Escape');
+      assert.equal(await layer.locator('[role="menu"]').isVisible(), false);
+      assert.equal(await layer.isVisible(), true);
+      await page.keyboard.type('late');
+      await page.keyboard.press('Tab');
+      assert.equal(await layer.isVisible(), false);
+      assert.deepEqual(await page.evaluate(() => window.sent), { text: 'late' });
+    }));
+
   test('leaves the keys to another modal', () =>
     visit(async ({ page, layer, press }) => {
       await page.evaluate(() => {
