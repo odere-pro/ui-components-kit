@@ -34,6 +34,7 @@ export * from './components/CheckboxGroup.ts';
 export * from './components/Divider.ts';
 export * from './components/EmptyState.ts';
 export * from './components/ErrorNote.ts';
+export * from './components/ErrorSummary.ts';
 export * from './components/Composer.ts';
 export * from './components/Field.ts';
 export * from './components/Dialog.ts';
@@ -77,6 +78,7 @@ import { checkboxGroup } from './components/CheckboxGroup.ts';
 import { divider } from './components/Divider.ts';
 import { emptyState } from './components/EmptyState.ts';
 import { errorNote } from './components/ErrorNote.ts';
+import { errorSummary } from './components/ErrorSummary.ts';
 import { composer } from './components/Composer.ts';
 import { field } from './components/Field.ts';
 import { dialog } from './components/Dialog.ts';
@@ -119,6 +121,7 @@ export const components = [
   divider,
   emptyState,
   errorNote,
+  errorSummary,
   composer,
   field,
   textArea,

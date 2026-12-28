@@ -1,0 +1,24 @@
+@layer reset, tokens, base, components;
+
+@import url('./callout.css');
+@import url('./link.css');
+
+@layer components {
+  .ui-error-summary > ul {
+    display: grid;
+    gap: var(--ui-space-1);
+    max-inline-size: var(--ui-width-measure);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-error-summary > ul > li {
+    min-inline-size: 0;
+  }
+
+  .ui-error-summary:focus-visible {
+    outline: var(--ui-focus-width) solid var(--ui-color-focus);
+    outline-offset: var(--ui-focus-offset);
+  }
+}

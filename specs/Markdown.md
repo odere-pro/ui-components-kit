@@ -133,6 +133,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | Composer | None | As the Field |
 | EmptyState | None | An empty text draws an empty root. The page knows why it is empty |
 | ErrorNote | None | It needs an action that tries again. `> [!ERROR]` is a Callout |
+| ErrorSummary | None | As the Field. It lists the errors of a form |
 | ChatBubble | None | It needs a writer. The page puts a text in it |
 | AgentAura | None | It shows the work of an agent, not its text |
 | AgentLabel | None | It needs the name of an agent |

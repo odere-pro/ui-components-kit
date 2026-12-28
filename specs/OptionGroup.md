@@ -23,6 +23,7 @@ Bottom line: an OptionGroup asks 1 question and shows each answer as an [Option]
 - Keyboard: Tab moves into the group, to the checked Option or the first one. The arrow keys move the choice. Tab leaves the group. The browser gives these keys.
 - Screen reader: it reads the legend, the message and the help text at the first Option, then the label, the state and the place in the group.
 - The group writes no `style` attribute and no inline event handler. It holds no fixed text.
+- `filledLabel` shows who filled the value, between the message and the help text. The line goes away when the user changes the value. The [Field](Field.md) tells how it works in each library.
 
 ## Anatomy
 
@@ -32,6 +33,7 @@ Bottom line: an OptionGroup asks 1 question and shows each answer as an [Option]
 | label | `legend` | `label` | The visible name of the group, from the prop `label` |
 | row | [Option](Option.md) | None | 1 for each entry of `options`, in their order |
 | message | `p` | `message` | The error icon, the word and the message. Only with `message`, or empty and `hidden` with only `invalidLabel` |
+| filled | `p` | `filled` | The sparkle icon and the text of `filledLabel`. Only with `filledLabel`. With an empty `filledLabel`, it is empty and `hidden` |
 | help | `p` | `help` | The help text. Only with `help` |
 
 - In the message, the `span` with the `data-part` `word` holds `invalidLabel`.
@@ -51,6 +53,7 @@ Bottom line: an OptionGroup asks 1 question and shows each answer as an [Option]
 | `options[].disabled` | `boolean` | No value | The user cannot pick this option now |
 | `value` | `string` | No value | The value of the Option that is checked at first |
 | `help` | `string` | No value | The help text under the options |
+| `filledLabel` | `string` | No value | Who filled the value, such as "Filled by agent-2" (K-4). An empty text gives a script the place for the line |
 | `message` | `string` | No value | What is wrong and what to do. It turns on the state invalid |
 | `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". Give it with each `message` (K-4). With no `message`, it gives a script the place for one |
 | `required` | `boolean` | No value | The user must pick 1 option before the browser sends the form |
@@ -68,6 +71,7 @@ Bottom line: an OptionGroup asks 1 question and shows each answer as an [Option]
 | default | The user can pick | The rows of the Option (K-4) |
 | focus-visible | A control has the keyboard focus | The ring of the Option (L-4) |
 | invalid | `message` has a text | The error icon and the word in front of the message (K-4, K-5). The boxes do not change (Q-2) |
+| filled | `filledLabel` has a text, and the user did not change the value | A quiet line with the sparkle icon under the control (K-4) |
 | disabled | `disabled` is `true` | 40% opacity on the legend and the rows, no pointer (K-2, K-4). The help text keeps its colour, because the user can still read it |
 | print | The page prints | The controls keep their marks (C-8) |
 
@@ -80,7 +84,7 @@ The component style reads only `--ui-*` variables. `styles/shared/choice-group.c
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The legend, the word and the message |
-| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text |
+| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text, the line of the agent |
 | `color.agent.error` | `--ui-color-agent-error` | The error colour | C-4, K-5 | The error icon |
 | `space.2` | `--ui-space-2` | 5 px | K-4, L-3 | The icon to the word, and the message to the help text |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | All text |
@@ -113,6 +117,7 @@ The options are "Each day" (`day`), "Each week" (`week`) and "Each month" (`mont
 | `required` | `label: "Send the invoice (required)"`, `required: true` | The label says that a choice is required |
 | `disabled` | `label: "Send the backup"`, `value: "day"`, `disabled: true`, a help text | A group that the user cannot use now |
 | `disabledOption` | `label: "Send the forecast"`, `value: "month"`, "Each day" with `disabled: true` | 1 option that the user cannot pick |
+| `filled` | `label: "Send the plan"`, `value: "day"`, `filledLabel: "Filled by agent-2"`, a help text | The line of the agent under the options |
 | `long` | A long `label`, option, `message` and `help` | Each text wraps at 320 px |
 
 - Each fixture has its own `name`, so that 2 of them on a page stay 2 groups.

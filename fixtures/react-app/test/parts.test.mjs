@@ -34,7 +34,7 @@ test('the package imports only the packages that it declares', () => {
 });
 
 test('L-10 the app shows each component of the package', () => {
-  assert.equal(names.length, 66);
+  assert.equal(names.length, 67);
   assert.deepEqual(readdirSync(PARTS).sort(), names);
 });
 
@@ -42,10 +42,10 @@ const binds = (file, seen = new Set()) => {
   if (seen.has(file.href)) return false;
   seen.add(file.href);
   const code = readFileSync(file, 'utf8');
-  if (/\buseShown\(/.test(code)) return true;
+  if (/\buseShown\(|\bfilledLabel\b/.test(code)) return true;
   return [...code.matchAll(/from\s*['"](\.[^'"]+)['"]/g)]
     .map(([, path]) => new URL(path, file))
-    .filter(({ pathname }) => !/\/components\/(\w+)\/\1\.js$/.test(pathname))
+    .filter(({ pathname }) => !/\/components\/(\w+)\/\1\.js$|\/FilledLine\.js$/.test(pathname))
     .some((next) => binds(next, seen));
 };
 

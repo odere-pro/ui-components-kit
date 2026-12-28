@@ -25,12 +25,13 @@ const {
   help,
   message,
   invalidLabel,
+  filledLabel,
   autocomplete,
   required,
   disabled,
   ...attributes
 } = givenProps(select.props, Astro.props);
-const parts = formControlParts('select', { help, message, invalidLabel });
+const parts = formControlParts('select', { help, message, invalidLabel, filledLabel });
 const root = rootAttributes({ class: 'ui-select', 'data-part': 'root' }, attributes);
 ---
 

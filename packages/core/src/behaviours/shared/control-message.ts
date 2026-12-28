@@ -1,9 +1,15 @@
 const OWN = ':scope > [data-part="message"]:not([data-ui-unknown])';
 const UNKNOWN = ':scope > [data-ui-unknown]';
+const FILLED = ':scope > [data-part="filled"]';
 const CONTROL = ':scope > [data-part="box"] > [data-part="control"]';
 const PANEL = ':scope > [data-part="box"] > [data-part="panel"][role="group"]';
 
 export const ownMessage = (root: HTMLElement): HTMLElement | null => root.querySelector(OWN);
+
+export const filledIn = (root: HTMLElement): HTMLElement | null => root.querySelector(FILLED);
+
+const controlOf = (root: HTMLElement): HTMLElement =>
+  root.querySelector<HTMLElement>(CONTROL) ?? root;
 
 const bodyOf = (message: HTMLElement): Element =>
   message.querySelector(':scope > span:not([data-part])') ?? message;
@@ -30,6 +36,21 @@ const markInvalid = (control: HTMLElement, on: boolean): void => {
     control.setAttribute('aria-invalid', 'true');
 };
 
+export function describeControl(root: HTMLElement): void {
+  const lines = [ownMessage(root), root.querySelector<HTMLElement>(UNKNOWN), filledIn(root)];
+  const own = lines.flatMap((line) => line?.id ?? []);
+  const shown = lines.flatMap((line) => (line && !line.hidden ? line.id : []));
+  for (const element of [controlOf(root), root.querySelector(PANEL)]) {
+    if (!element) continue;
+    const others = (element.getAttribute('aria-describedby') ?? '')
+      .split(/\s+/)
+      .filter((id) => id !== '' && !own.includes(id));
+    const ids = [...shown, ...others];
+    if (ids.length === 0) element.removeAttribute('aria-describedby');
+    else element.setAttribute('aria-describedby', ids.join(' '));
+  }
+}
+
 export function drawMessage(root: HTMLElement): void {
   const own = ownMessage(root);
   const unknown = root.querySelector<HTMLElement>(UNKNOWN);
@@ -37,15 +58,6 @@ export function drawMessage(root: HTMLElement): void {
   const page = own !== null && hasText(own) ? own : undefined;
   const shown = isUnknown ? unknown : page;
   if (own) own.hidden = own !== shown;
-  const control = root.querySelector<HTMLElement>(CONTROL) ?? root;
-  markInvalid(control, shown !== undefined);
-  for (const element of [control, root.querySelector(PANEL)]) {
-    if (!element) continue;
-    const others = (element.getAttribute('aria-describedby') ?? '')
-      .split(/\s+/)
-      .filter((id) => id !== '' && id !== own?.id && id !== unknown?.id);
-    const ids = shown ? [shown.id, ...others] : others;
-    if (ids.length === 0) element.removeAttribute('aria-describedby');
-    else element.setAttribute('aria-describedby', ids.join(' '));
-  }
+  markInvalid(controlOf(root), shown !== undefined);
+  describeControl(root);
 }

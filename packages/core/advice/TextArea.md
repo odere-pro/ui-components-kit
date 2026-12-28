@@ -27,6 +27,7 @@ timestamp: 2026-12-23T19:40:00Z
 - `label` always shows and names the control. A click on it moves the focus to the control.
 - A screen reader reads the `message` and the `help` with the control.
 - After a failed send, move the focus to the first invalid field.
+- A screen reader reads `filledLabel` with the control, before the `help`.
 
 ## Mistakes
 
@@ -35,3 +36,5 @@ timestamp: 2026-12-23T19:40:00Z
 - `required` with no word about it in `label`. The TextArea shows no mark. Write "(required)" in the label.
 - A `message` with no `invalidLabel`. The error then has only the icon in front of it.
 - A limit of the length that shows only after the send. Write it in `help`.
+- `filledLabel` for a value that the user wrote, or a `help` such as "Filled by agent-2". Write who filled the value in `filledLabel`, and keep the `help`.
+- The same `filledLabel` after the user changed the value. The line stays away until the text changes. Take it away with the change, and set it again when the agent fills the value again.

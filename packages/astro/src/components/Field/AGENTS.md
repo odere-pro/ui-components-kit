@@ -29,6 +29,8 @@ All files of the Field are in this folder: the code, the example, the stories an
 | `stories/FieldMessages.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FieldNumber.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FieldSearch.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FilledByAgent.astro` | Used by the stories only |
+| `stories/FilledByAgent.stories.ts` | More cases in Storybook, each with its check |
 
 The component needs:
 

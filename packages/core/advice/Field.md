@@ -26,13 +26,15 @@ timestamp: 2026-12-23T12:30:00Z
 - A control that sends the form. A Button does not send it, so call `form.requestSubmit()`.
 - A check of the value in the page or on the server. The Field shows the `message`, and it checks nothing itself.
 - To show an error with no new page, set `invalidLabel` and call `formMessages.setMessage(control, text)` of `@odere-pro/ui-components-kit-core`. A call with no text takes the message away.
+- To show that an agent filled the value, set `filledLabel`, which can be empty, and call `filledLine.setFilled(control, text)` of `@odere-pro/ui-components-kit-core` after the new value.
 
 ## Accessibility
 
 - `label` always shows and names the control. A click on it moves the focus to the control.
 - A screen reader reads the `message` and the `help` with the control.
-- After a failed send, move the focus to the first invalid Field.
+- After a failed send, move the focus to the first invalid Field, or use an ErrorSummary, which moves it.
 - Set `autocomplete` for data about the user, such as "email".
+- A screen reader reads `filledLabel` with the control, before the `help`.
 
 ## Mistakes
 
@@ -41,3 +43,5 @@ timestamp: 2026-12-23T12:30:00Z
 - A `placeholder`. It goes to the `div` around the control and does not show. Write the example in `help`.
 - `required` with no word about it in `label`. The Field shows no mark. Write "(required)" in the label.
 - A `message` with no `invalidLabel`. The error then has only the icon in front of it.
+- `filledLabel` for a value that the user wrote, or a `help` such as "Filled by agent-2". Write who filled the value in `filledLabel`, and keep the `help`.
+- The same `filledLabel` after the user changed the value. The line stays away until the text changes. Take it away with the change, and set it again when the agent fills the value again.

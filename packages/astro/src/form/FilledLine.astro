@@ -1,0 +1,20 @@
+---
+import { sparkle16 } from '@odere-pro/ui-components-kit-icons';
+
+interface Props {
+  id: string;
+  text: string;
+}
+
+const { id, text } = Astro.props;
+---
+
+<p data-part="filled" id={id} hidden={text === ''}>
+  <Fragment set:html={sparkle16} /><span>{text}</span>
+  <script>
+    import { filledLine } from '@odere-pro/ui-components-kit-core';
+    import { bindOnPages } from '../page-binds.ts';
+
+    bindOnPages(() => filledLine.bindFilledLines(document));
+  </script>
+</p>

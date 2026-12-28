@@ -2,6 +2,7 @@ import { multiSelect, multiSelectPanel } from '@odere-pro/ui-components-kit-core
 import { expect, userEvent, within } from 'storybook/test';
 import MultiSelect from './MultiSelect.svelte';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { filledLook } from '@odere-pro/ui-components-kit-test-kit/filled-line.ts';
 import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { stopComponentScripts } from '../../test/component-scripts.ts';
@@ -121,6 +122,15 @@ export const Disabled = {
     await bound(play.canvasElement);
     await look(play);
     await disabledLook(play);
+  },
+};
+
+export const Filled = {
+  args: fixtures.filled,
+  play: async (play: Play) => {
+    await bound(play.canvasElement);
+    await look(play);
+    await filledLook(play.canvasElement);
   },
 };
 

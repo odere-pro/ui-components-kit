@@ -41,7 +41,7 @@ Copy the form from `example/KitExample.astro`: it shows each tool on 1 page, and
 
 - It shows a piece of a component when the pointer or the focus is on it. The list "Piece" reaches the pieces that take no focus, and gives a number to pieces with the same name.
 - The panel reads the look from the element that draws it. If a wrapper draws nothing, as in a Field or a Menu, the tool starts on the largest piece with a fill or a full border.
-- The component still works. A Dialog that closes opens again, and the list of a Menu is always shown, because the reader must see what the page explains.
+- The component still works. A Dialog that closes opens again, and the list of a Menu is always shown, because the reader must see what the page explains. After a change of a control, the list of the pieces is made again, because a mark can come or go.
 - The number of a small gap is outside the component, with a line to it. The panel names the 2 pieces around the gap. "Gap outside" stops at the free space of a layout, because that space changes with the width.
 - The padding includes the see-through border, because the reader sees 1 space. The panel says so.
 - When 2 tokens have the same value, the panel names the one that the style of the piece uses.

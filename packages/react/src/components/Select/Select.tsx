@@ -14,6 +14,7 @@ import { chevronDown16 } from '@odere-pro/ui-components-kit-icons';
 import { checked } from '../../checked.ts';
 import { textControl } from '../../form/controls.ts';
 import FormControl from '../../form/FormControl.tsx';
+import { useFilled } from '../../form/use-filled.ts';
 import { useFormValue, type OnChange } from '../../form/use-form-value.ts';
 import Icon from '../../Icon.tsx';
 import { useRoot } from '../../use-root.ts';
@@ -37,17 +38,19 @@ export default function Select({
   value,
   defaultValue,
   onChange,
+  filledLabel,
   ref: page,
   ...props
 }: SelectProps) {
   const uid = useId();
+  const [filled, filler] = useFilled(filledLabel);
   const { root, ref } = useRoot(page);
   const start = useFormValue(root, { value, defaultValue, onChange }, textControl);
   useLayoutEffect(() => {
     const control = root.current?.querySelector('select');
     if (control) keepDefault(control, start);
   });
-  checked('Select', { ...props, value: value ?? defaultValue }, selectProblems);
+  checked('Select', { ...props, filledLabel, value: value ?? defaultValue }, selectProblems);
   const {
     label,
     name,
@@ -60,13 +63,18 @@ export default function Select({
     disabled,
     ...attributes
   } = givenProps(select.props, props);
-  const parts = formControlParts('select', { help, message, invalidLabel }, uid);
+  const parts = formControlParts(
+    'select',
+    { help, message, invalidLabel, filledLabel: filled },
+    uid,
+  );
   return (
     <FormControl
       root={rootAttributes({ className: 'ui-select', 'data-part': 'root' }, attributes)}
       ref={ref}
       label={label}
       parts={parts}
+      filler={filler}
     >
       <select
         data-part="control"

@@ -13,8 +13,10 @@ import {
 } from '@odere-pro/ui-components-kit-core';
 import { checked } from '../../checked.ts';
 import { listControl } from '../../form/controls.ts';
+import FilledLine from '../../form/FilledLine.tsx';
 import FormMessage from '../../form/FormMessage.tsx';
 import { inOrder } from '../../form/in-order.ts';
+import { useFilled } from '../../form/use-filled.ts';
 import { useFormValue, type OnChange } from '../../form/use-form-value.ts';
 import { useRoot } from '../../use-root.ts';
 import Checkbox from '../Checkbox/Checkbox.tsx';
@@ -31,12 +33,18 @@ export default function CheckboxGroup({
   values,
   defaultValues,
   onChange,
+  filledLabel,
   ref: page,
   ...props
 }: CheckboxGroupProps) {
   const uid = useId();
+  const [filled, filler] = useFilled(filledLabel);
   const { root, ref } = useRoot<HTMLFieldSetElement>(page);
-  checked('CheckboxGroup', { ...props, values: values ?? defaultValues }, checkboxGroupProblems);
+  checked(
+    'CheckboxGroup',
+    { ...props, filledLabel, values: values ?? defaultValues },
+    checkboxGroupProblems,
+  );
   const { label, name, options, help, message, invalidLabel, disabled, ...attributes } = givenProps(
     checkboxGroup.props,
     props,
@@ -50,7 +58,11 @@ export default function CheckboxGroup({
     },
     list,
   );
-  const parts = formControlParts('checkbox-group', { help, message, invalidLabel }, uid);
+  const parts = formControlParts(
+    'checkbox-group',
+    { help, message, invalidLabel, filledLabel: filled },
+    uid,
+  );
   const shown = parts.message ?? parts.emptyMessage;
   return (
     <fieldset
@@ -77,6 +89,7 @@ export default function CheckboxGroup({
         />
       ))}
       {shown !== undefined && <FormMessage {...shown} />}
+      {parts.filled !== undefined && <FilledLine {...parts.filled} filler={filler} />}
       {parts.help !== undefined && (
         <p data-part="help" id={parts.help.id}>
           {parts.help.text}

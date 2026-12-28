@@ -27,12 +27,13 @@ const {
   help,
   message,
   invalidLabel,
+  filledLabel,
   autocomplete,
   required,
   disabled,
   ...attributes
 } = givenProps(field.props, Astro.props);
-const parts = formControlParts('field', { help, message, invalidLabel });
+const parts = formControlParts('field', { help, message, invalidLabel, filledLabel });
 const root = rootAttributes({ class: 'ui-field', 'data-part': 'root' }, attributes);
 ---
 

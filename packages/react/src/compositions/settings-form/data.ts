@@ -24,5 +24,3 @@ export const readers = [
 ];
 
 export const savedReaders = ['managers', 'buyers'];
-
-export const checked = ['store-name', 'web', 'report-name'];

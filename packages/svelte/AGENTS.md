@@ -29,6 +29,7 @@ The owner asked for 100% parity, and for 2 libraries that are completely separat
 | `src/test/browser-page.ts` | Builds a page of a test and opens it in Chromium |
 | `src/events.ts` | The types of the events of each component. `EventProps<'Dialog'>` gives the props `onconfirm` and `ondismiss`. The names come from the lists of `core`. `core` has no type for most of the details, so they are here |
 | `src/new-change.svelte.ts`, `src/new-change.test.ts` | `roundOf` draws ChangePreview and ReviewPanel again when the app gives another change after a decision of the user. An equal change keeps the decision. InlineDiff does this for each hunk. The test also proves that the text of the MultiSelect equals the boxes that the form sends |
+| `src/form/FilledLine.svelte`, `src/form/filled-by.ts` | The line that says who filled the control, for the 8 parts with `filledLabel`. `filledBy` makes the text empty when the user changes the value, and gives it back after a reset, so `bind:filledLabel` tells the app |
 | `src/two-way.svelte.ts`, `src/form/controls.ts` | `bind:value`, `bind:values` and `bind:checked` of the form controls. `twoWay` tells the first value from the value that the user gave, and `controls.ts` reads and writes the native elements. See [The form controls and bind](#the-form-controls-and-bind) |
 | `src/two-way.test.ts`, `src/test/two-way-page.ts` | Do the user action of each form control with `bind:` in Chromium, and prove that the app and the control have the same value. A form control with no `bind:` stays as it was |
 | `src/while-shown.ts` | `{@attach whileShown(bind)}` binds a behaviour of `core` while the element is on the page |
@@ -87,6 +88,9 @@ An app can write `bind:value`, `bind:values` or `bind:checked` on a form control
 - Without `bind:`, the prop is only the first value, as in Astro. A new value of the app changes the first value and keeps the input of the user.
 - With `bind:`, a new value of the app shows at once. The last value that the app itself gave is the first value, and a form reset gives it back to the control and to the app.
 - Svelte does not tell a component if its parent uses `bind:`. `twoWay` finds out at the first input of the user: it writes the value, then reads the prop again.
+- `twoWay` also reads the prop before it writes. Without that read, Svelte compares the new value with the value of the first render, and drops a write that is equal to it. The user was then not able to untick a box that the app ticked later.
+- Svelte writes an empty `value` on a check box when the app takes `value` away. The Checkbox removes the attribute itself, so the form sends `on` again.
+- The Option sets `defaultChecked` before `name`. A chosen button that joins a group takes the choice from the group, so the other order left an OptionGroup with a new name and a new value with no choice.
 - A value must still pass the check of the contract. If an app changes the options, it gives a value that is in them in the same step.
 
 ## The state before the first paint

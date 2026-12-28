@@ -3,16 +3,15 @@ import '../shared/example.css';
 import './settings-form.css';
 import AppNav from '../../components/AppNav/AppNav.astro';
 import Button from '../../components/Button/Button.astro';
-import Callout from '../../components/Callout/Callout.astro';
 import Checkbox from '../../components/Checkbox/Checkbox.astro';
 import CheckboxGroup from '../../components/CheckboxGroup/CheckboxGroup.astro';
 import DocLayout from '../../components/DocLayout/DocLayout.astro';
+import ErrorSummary from '../../components/ErrorSummary/ErrorSummary.astro';
 import Field from '../../components/Field/Field.astro';
-import Link from '../../components/Link/Link.astro';
 import Section from '../../components/Section/Section.astro';
 import Select from '../../components/Select/Select.astro';
 import Toast from '../../components/Toast/Toast.astro';
-import { checked, days, languages, pages, readers, savedReaders } from './data.ts';
+import { days, languages, pages, readers, savedReaders } from './data.ts';
 ---
 
 <div data-example="settings-form">
@@ -25,17 +24,10 @@ import { checked, days, languages, pages, readers, savedReaders } from './data.t
       items={pages}
     />
     <form class="settings-form" novalidate>
-      <Callout icon="error" label="Fields to change" data-summary tabindex="-1" hidden>
-        <ul class="settings-form-faults">
-          {checked.map((name) => <li data-fault={name} hidden>
-            <Link href={`#field-${name}`} label="Field to change" />
-          </li>)}
-        </ul>
-      </Callout>
+      <ErrorSummary label="Error: 0 fields need a change" errors={[]} />
       <Section id="store" title="The store">
         <div class="settings-form-fields">
           <Field
-            id="field-store-name"
             name="store-name"
             label="Name (required)"
             value="Södermalm"
@@ -44,7 +36,6 @@ import { checked, days, languages, pages, readers, savedReaders } from './data.t
             required
           />
           <Field
-            id="field-web"
             name="web"
             label="Web address (required)"
             value="https://example.com/sodermalm"
@@ -59,7 +50,6 @@ import { checked, days, languages, pages, readers, savedReaders } from './data.t
       <Section id="report" title="The weekly report">
         <div class="settings-form-fields">
           <Field
-            id="field-report-name"
             name="report-name"
             label="Name of the report (required)"
             value="Open orders"

@@ -1,6 +1,7 @@
 import { textArea } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import TextArea from './TextArea.tsx';
+import { filledLook } from '@odere-pro/ui-components-kit-test-kit/filled-line.ts';
 import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import {
   controlOf,
@@ -70,6 +71,14 @@ export const Disabled = {
   play: async (play: Play) => {
     await look(play, EDGE, heightOf(3));
     await disabledLook(play);
+  },
+};
+
+export const Filled = {
+  args: fixtures.filled,
+  play: async (play: Play) => {
+    await look(play, EDGE, heightOf(3));
+    await filledLook(play.canvasElement);
   },
 };
 

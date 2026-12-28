@@ -20,6 +20,7 @@ Bottom line: a Slider is one form field for a value on a scale. It is the native
 - Keyboard: Tab moves to the control. An arrow key moves the value 1 step. Home and End go to the ends of the scale. These keys come from the browser.
 - Screen reader: it reads the label, the value with its text (`aria-valuetext`) and the help text. The `output` has `aria-live="off"`, so the reader does not say each value 2 times.
 - The Slider writes no `style` attribute and no inline event handler. Each text comes from a prop.
+- `filledLabel` shows who filled the value, above the help text. The line goes away when the user changes the value. The [Field](Field.md) tells how it works in each library.
 
 ## Anatomy
 
@@ -30,6 +31,7 @@ Bottom line: a Slider is one form field for a value on a scale. It is the native
 | value | `output` | `value` | The value of the control as a text, at the end of the line of the label |
 | box | `div` | `box` | Holds the control |
 | control | `input` of the type `range` | `control` | The native element with the track, the filled part and the thumb |
+| filled | `p` | `filled` | The sparkle icon and the text of `filledLabel`. Only with `filledLabel`. With an empty `filledLabel`, it is empty and `hidden` |
 | help | `p` | `help` | The help text. Only with `help` |
 
 - The track, the filled part and the thumb have no `data-part`, because the browser makes them.
@@ -48,6 +50,7 @@ Bottom line: a Slider is one form field for a value on a scale. It is the native
 | `step` | `number` | 1 | The distance between 2 values |
 | `valueLabel` | `string` | The number alone | The text of the value, with `{value}` in the place of the number, such as "{value}%" |
 | `help` | `string` | No value | The help text under the control |
+| `filledLabel` | `string` | No value | Who filled the value, such as "Filled by agent-2" (K-4). An empty text gives a script the place for the line |
 | `disabled` | `boolean` | No value | The native `disabled` attribute. The form then sends no value |
 
 - An attribute that is not a prop goes to the root, not to the control. See [Attributes of the root](README.md#attributes-of-the-root).
@@ -62,6 +65,7 @@ Bottom line: a Slider is one form field for a value on a scale. It is the native
 | default | The control takes a value | The filled part and the thumb are ink, and the rest of the track has the control colour (Q-1). No seal (C-3) |
 | hover | The pointer is over the control | No change, as the [Field](Field.md) (K-4) |
 | focus-visible | The control has the keyboard focus | The 2 px ring in `color.focus`, 2 px outside the control (L-4, K-2) |
+| filled | `filledLabel` has a text, and the user did not change the value | A quiet line with the sparkle icon under the control (K-4) |
 | disabled | `disabled` is `true` | 40% opacity on the label and the control (K-2, K-4). The value and the help text keep their colour, so the user can read them |
 | print | The page prints | The track and the thumb are ink (C-8). The place of the thumb and the text give the value |
 
@@ -76,7 +80,7 @@ The component style reads only `--ui-*` variables.
 |---|---|---|---|---|
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, C-6 | The label, the value, the filled part and the thumb |
 | `color.subtle` | `--ui-color-subtle` | The control colour | K-4, L-4 | The rest of the track |
-| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text |
+| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text, the line of the agent |
 | `color.focus`, `focus.width`, `focus.offset` | `--ui-color-focus`, `--ui-focus-width`, `--ui-focus-offset` | 2 px wide, 2 px out | L-4 | The ring |
 | `height.control` | `--ui-height-control` | 34 px | K-4, L-3 | The height of the control and of the target of the thumb |
 | `space.1` | `--ui-space-1` | 3 px | L-3 | The height of the track |
@@ -109,6 +113,7 @@ The component style reads only `--ui-*` variables.
 | `valueLabel` | `{ label: "Orders to check", name: "share", value: 25, step: 5, valueLabel: "{value}% of the orders" }` | A text around the number |
 | `step` | `{ label: "Weight of the price", name: "weight", value: 0.3, max: 1, step: 0.1 }` | A step with a decimal part |
 | `disabled` | `{ label: "Agents at the same time", name: "agents", value: 60, disabled: true }` | A Slider that the user cannot use now |
+| `filled` | `{ label: "Space in the van", name: "space", value: 45, step: 5, valueLabel: "{value}% of the van", filledLabel: "Filled by agent-2", help: "The rest of the van stays free for returns." }` | The line of the agent above the help text |
 | `long` | `{ label: "The share of the late orders that the weekly report shows for each store", name: "share", value: 100, valueLabel: "{value}% of the late orders of the country", help: "The report shows the orders that wait the longest first, and leaves the others out." }` | A long label, value and help text at the end of the scale |
 
 ## Questions to the owner

@@ -1,5 +1,5 @@
-import { formMessages } from '@odere-pro/ui-components-kit-core';
-import { controlOf, type Control } from './find.ts';
+import { errorLinks, formMessages } from '@odere-pro/ui-components-kit-core';
+import { controlOf, find, type Control } from './find.ts';
 
 export type Check = (value: string) => string | undefined;
 export type Fault = { control: Control; name: string; text: string };
@@ -25,3 +25,13 @@ export const checkFields = (root: ParentNode, checks: Record<string, Check>): Fa
 export const clearMessages = (root: ParentNode, checks: Record<string, Check>): void => {
   for (const name of Object.keys(checks)) formMessages.setMessage(controlOf(root, name));
 };
+
+export const showSummary = (
+  root: ParentNode,
+  faults: readonly Pick<Fault, 'name' | 'text'>[],
+  labels: Readonly<Record<string, string>>,
+): void =>
+  errorLinks.showErrors(find(root, '[data-ui-error-summary]'), {
+    label: `Error: ${String(faults.length)} ${faults.length === 1 ? 'field needs' : 'fields need'} a change`,
+    errors: faults.map(({ name, text }) => ({ name, text: `${labels[name] ?? name}: ${text}` })),
+  });

@@ -28,7 +28,7 @@ All files of the Slider are in this folder: the code, the example, the stories a
 
 The component needs:
 
-- Shared files: [checked.ts](../../checked.ts), [form/FormControl.tsx](../../form/FormControl.tsx), [form/controls.ts](../../form/controls.ts), [form/use-form-value.ts](../../form/use-form-value.ts), [use-root.ts](../../use-root.ts)
+- Shared files: [checked.ts](../../checked.ts), [form/FormControl.tsx](../../form/FormControl.tsx), [form/controls.ts](../../form/controls.ts), [form/use-filled.ts](../../form/use-filled.ts), [form/use-form-value.ts](../../form/use-form-value.ts), [use-root.ts](../../use-root.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
@@ -36,4 +36,4 @@ If you change a file or an import, run `make docs guides`. It keeps the text und
 ## Facts
 
 - The Slider binds its behaviour after `useFormValue`. The behaviour then writes the text of the value that shows, also when React wrote the text of a new first value.
-- If the app gives no value after a value, the Slider keeps its last value. The Slider of Svelte stops with an error there.
+- If the app gives no value after a value, the Slider keeps its last value. The Slider of Svelte does the same.

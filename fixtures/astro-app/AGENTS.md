@@ -61,9 +61,11 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 |---|---|
 | `test/scripts.test.mjs` | Each component shows from the packed package with no page error. Each component script works on 2 of the same component, with no router, after a page change and after Back. The ModeSwitch restores the saved mode |
 | `test/scripts.mjs` | One check for each component with a script. A check uses the component as a user does and reads the result |
+| `test/form-scripts.mjs` | The same checks for the parts of a form. `test/scripts.mjs` takes them |
+| `test/filled.mjs` | The checks of the line that says who filled a form part. `takesOver` proves that the line shows, and that it goes away when the user changes the value |
 | `test/scroll.test.mjs` | A page change with the `ClientRouter`, Back and forward start at their place at once. A link to a part of the page glides, and jumps with reduced motion |
 | `test/patterns.test.mjs` | The components work together on a real page: the current Part and Section at 1440 px and 390 px, the top bar over the text on a phone, the mode switch, and the review of 1 task from its card to the commit |
-| `test/examples.test.mjs` | Each example and each pattern page shows with no page error, no double id, no missing target and no sideways scroll, at 1440 and 390 px. The filter of the app screen, the filter of a Table with a button in each row, the send and stop of the agent chat, and the review of the agent task view work |
+| `test/examples.test.mjs` | Each example and each pattern page shows with no page error, no double id, no missing target and no sideways scroll, at 1440 and 390 px. The filter of the app screen, the filter of a Table with a button in each row, the send and stop of the agent chat, and the review of the agent task view work. So do the ErrorSummary, the box that chooses all and the Field that an agent fills |
 | `test/app-screen.test.mjs` | The page title over the mesh, on the drawn pixels: C-5 behind the title and the lead, the grain, and the focus ring of the main slot, in the 4 themes at 1440, 900 and 390 px |
 | `test/app-nav.test.mjs` | The list of the AppNav on a phone under the real keyboard: Enter, Space, Escape and Tab. The scroll of the list, a press outside, and the page with no script |
 | `test/top-bar.test.mjs` | The top bar at 4 wide widths, on a phone and with no script: each link shows 1 time, the order of the Tab key, the list "More", and the target of a link under the bar |

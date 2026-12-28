@@ -10,12 +10,16 @@ export const checkbox = defineContract({
     name: string(),
     value: optional(string()),
     checked: optional(boolean()),
+    indeterminate: optional(boolean()),
+    labelHidden: optional(boolean()),
     required: optional(boolean()),
     disabled: optional(boolean()),
   },
   fixtures: {
     default: { label: 'Open a pull request', name: 'pull-request' },
     checked: { label: 'Run the tests first', name: 'tests', checked: true },
+    indeterminate: { label: 'All stores', name: 'all-stores', indeterminate: true },
+    labelHidden: { label: 'Choose order 2184', name: 'order', value: '2184', labelHidden: true },
     required: { label: 'I read the changes (required)', name: 'read', required: true },
     disabled: { label: 'Run the tests first', name: 'tests', checked: true, disabled: true },
     long: {

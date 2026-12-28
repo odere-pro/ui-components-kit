@@ -6,7 +6,7 @@ The React components of [ui-components-kit](https://github.com/odere-pro/ui-comp
 
 <!-- components:start -->
 
-The package has 66 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
+The package has 67 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/react/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
@@ -25,6 +25,7 @@ The package has 66 components. [See each one in the Storybook](https://odere-pro
 | [Autocomplete](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-autocomplete--default) | A text field with suggestions that filter while the user types, for a list that is too long to read. |
 | [Checkbox](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-checkbox--default) | A box that turns one option of a form on or off, or picks many options of a group. |
 | [CheckboxGroup](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-checkbox-group--default) | A question with a short list of answers in a form, where the user picks as many as needed. |
+| [ErrorSummary](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-error-summary--default) | The errors of a form in one block at its top, with a link to each field. |
 | [Field](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-field--default) | A form field for a short text, a number, a day or a time, with its label, help text and error message. |
 | [FileField](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-file-field--default) | A form field where the user chooses 1 or more files, on the native file input of the browser. |
 | [FilterBar](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-filterbar--default) | A row of chips that shows only the rows of a table with 1 value, and tells how many rows show. |

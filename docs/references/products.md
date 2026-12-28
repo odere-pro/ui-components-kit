@@ -37,3 +37,7 @@ The owner liked all 3 dark palettes. On board R-4 the owner chose the reference 
 | Pattern | Reference | Reason |
 |---|---|---|
 | A sparkline inside a sentence, with a side note in the margin | [Tufte CSS](https://edwardtufte.github.io/tufte-css/) | The owner disliked it on board R-2. The owner gave no reason |
+| A summary of the errors that only names the fields | Look C-4 B of 2026-12-27 | Not picked. The user reads the cause only at each field |
+| A small square for "some chosen" | Look C-5 B of 2026-12-27 | Not picked. Most people know the dash |
+| A mark in the field and a grey value for a value of an agent | Look C-6 B of 2026-12-27 | Not picked. A group of boxes has no place in the field for the mark |
+| The old value and a button to undo under a field of an agent | Look C-6 C of 2026-12-27 | Not picked. The line at the field stays quiet |

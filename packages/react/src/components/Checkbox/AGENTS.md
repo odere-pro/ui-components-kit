@@ -20,11 +20,15 @@ All files of the Checkbox are in this folder: the code, the example, the stories
 
 | File | Role |
 |---|---|
-| `Checkbox.stories.ts` | The states in Storybook, each with its check |
 | `Checkbox.test.ts` | The tests of the HTML that it renders |
 | `Checkbox.tsx` | The component. An app gets this file |
 | `example/Checkbox.tsx` | The example: the code to copy for a first use |
 | `example/CheckboxExample.stories.ts` | Shows the example in Storybook |
+| `stories/Checkbox.stories.ts` | The states in Storybook, each with its check |
+| `stories/ChooseAll.stories.ts` | More cases in Storybook, each with its check |
+| `stories/ChooseAll.tsx` | Used by the stories only |
+| `stories/InTable.stories.ts` | More cases in Storybook, each with its check |
+| `stories/InTable.tsx` | Used by the stories only |
 
 The component needs:
 

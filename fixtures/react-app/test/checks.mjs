@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { filledChecks, takesOver } from './filled.mjs';
 import { sideControlsWork } from './side-controls.mjs';
 import { frames } from './site.mjs';
 
@@ -39,6 +40,7 @@ const opensAndCloses = async (root, layer) => {
 };
 
 export const checks = {
+  ...filledChecks,
   async AgentAura(root) {
     const width = () =>
       root.evaluate((element) => {
@@ -60,15 +62,23 @@ export const checks = {
       assert.equal(await root.locator('ul').isVisible(), open);
     }
   },
-  async Autocomplete(root) {
+  Autocomplete: takesOver(async (root) => {
     await root.locator('input').fill('malmo');
     await root.locator('[role="option"]:visible').click();
     assert.equal(await root.locator('input').inputValue(), 'Malmö');
     assert.equal(await root.locator('[role="listbox"]').isVisible(), false);
-  },
+  }),
   async ChangePreview(root) {
     await sendsOne('apply')(root);
     assert.equal(await root.locator('[data-ui-word]').innerText(), 'Applied');
+  },
+  async Checkbox(root) {
+    const box = root.locator('input');
+    const isSome = () => box.evaluate((element) => element.indeterminate);
+    assert.equal(await isSome(), true);
+    await box.click();
+    assert.equal(await isSome(), false);
+    assert.equal(await box.isChecked(), true);
   },
   async Composer(root, page) {
     const field = root.locator('textarea');
@@ -97,6 +107,21 @@ export const checks = {
   },
   EmptyState: sendsOne('start'),
   ErrorNote: sendsOne('retry'),
+  async ErrorSummary(root, page, copy) {
+    const name = `store-${copy}`;
+    await root.evaluate((element, given) => {
+      element.after(Object.assign(document.createElement('input'), { name: given }));
+    }, name);
+    await root.locator('a').click();
+    const isReached = () =>
+      page.evaluate((given) => {
+        const { activeElement } = document;
+        const found = activeElement.getAttribute('name') === given;
+        if (found) activeElement.remove();
+        return found;
+      }, name);
+    assert.equal(await isReached(), true);
+  },
   async FilterBar(root, page, copy) {
     const rows = page.locator(`#orders-${copy} tbody tr:visible`);
     assert.equal(await rows.count(), 3);
@@ -125,7 +150,7 @@ export const checks = {
     );
     assert.deepEqual([...new Set(await words())], [after]);
   },
-  async MultiSelect(root) {
+  MultiSelect: takesOver(async (root) => {
     const button = root.locator('button');
     await button.click();
     const before = await button.innerText();
@@ -133,7 +158,7 @@ export const checks = {
     assert.notEqual(await button.innerText(), before);
     await root.locator('[role="group"]').press('Escape');
     assert.equal(await root.locator('[role="group"]').isVisible(), false);
-  },
+  }),
   async PartNav(root, page) {
     for (const id of ['use', 'start']) {
       await scrollTo(page, id);
@@ -166,10 +191,10 @@ export const checks = {
     ]);
     assert.equal(await root.locator('dialog').isVisible(), false);
   },
-  async Slider(root) {
+  Slider: takesOver(async (root) => {
     await root.locator('input').fill('8');
     assert.equal(await root.locator('output').innerText(), '8');
-  },
+  }),
   TaskCard: sendsOne('review'),
   async Toast(root) {
     const undo = root.locator('[data-value="action"]');

@@ -2,6 +2,7 @@ import {
   appNavList,
   aura,
   autocompleteList,
+  errorLinks,
   multiSelectPanel,
   sliderValue,
   toastMessages,
@@ -31,6 +32,7 @@ const start = async (
     appNavList.bindAppNavs,
     aura.bindAgentAuras,
     autocompleteList.bindAutocompletes,
+    errorLinks.bindErrorSummaries,
     multiSelectPanel.bindMultiSelects,
     sliderValue.bindSliders,
     toastMessages.bindToasts,
@@ -40,6 +42,8 @@ const start = async (
 };
 
 type Canvas = ReturnType<typeof within>;
+
+const summaryIn = (canvas: Canvas) => canvas.queryByRole('group', { name: /^Error: / });
 
 const press = (canvas: Canvas, name: string) =>
   userEvent.click(canvas.getByRole('button', { name }));
@@ -71,7 +75,7 @@ export default {
 export const Default = {
   play: async ({ canvasElement }: Play) => {
     const canvas = await start(canvasElement);
-    await expect(canvas.queryByRole('note')).toBeNull();
+    await expect(summaryIn(canvas)).toBeNull();
     await expect(planText(canvas)).toEqual(['Not set', 'Not set', 'Not set', 'Not set']);
   },
 };
@@ -132,6 +136,7 @@ export const StopsAndPutsBack = {
     await expect(canvasElement.querySelector('.ui-agent-aura[data-working]')).toBeNull();
     await expect(time).toHaveValue('08:00');
     await expect(canvas.getByRole('button', { name: 'Put back my values' })).toHaveFocus();
+    await expect(to).toHaveAccessibleDescription('Filled by agent-2 The trip ends here');
     await userEvent.selectOptions(to, 'Umeå');
     await expect(to).toHaveAccessibleDescription('The trip ends here');
     await press(canvas, 'Put back my values');
@@ -152,12 +157,16 @@ export const Invalid = {
     await userEvent.selectOptions(canvas.getByLabelText('To (required)'), 'Malmö');
     await userEvent.click(canvas.getByLabelText('Cold goods'));
     await press(canvas, 'Plan the delivery');
-    const summary = canvas.getByRole('note', { name: '2 fields need a change' });
-    await expect(summary).toHaveFocus();
+    const summary = canvas.getByRole('group', { name: 'Error: 2 fields need a change' });
+    await waitFor(() => expect(summary).toHaveFocus());
     await expect(canvas.getByLabelText('To (required)')).toHaveAccessibleDescription(
       'Invalid. Choose a store that is not Malmö. The trip ends here',
     );
-    await userEvent.click(within(summary).getByRole('link', { name: /Cold goods need/ }));
+    await userEvent.click(
+      within(summary).getByRole('link', {
+        name: 'Kind of van: Cold goods need the cold van. Choose that van.',
+      }),
+    );
     await expect(canvas.getByLabelText('Small van, 12 boxes')).toHaveFocus();
   },
 };
@@ -168,7 +177,7 @@ export const Sent = {
     const canvas = await start(canvasElement, { server: answer });
     await fillIn(canvas);
     await expect(canvas.getByRole('combobox', { name: 'Item' })).toHaveValue('Box M');
-    await expect(canvas.queryByRole('note')).toBeNull();
+    await expect(summaryIn(canvas)).toBeNull();
     await press(canvas, 'Plan the delivery');
     await expect(canvas.getByRole('button', { name: 'Planning' })).toHaveFocus();
     await expect(canvas.getByText('The app plans the delivery')).toBeVisible();

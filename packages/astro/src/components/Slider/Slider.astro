@@ -27,10 +27,11 @@ const {
   step = sliderLimits.step,
   valueLabel,
   help,
+  filledLabel,
   disabled,
   ...attributes
 } = givenProps(slider.props, Astro.props);
-const parts = formControlParts('slider', { help });
+const parts = formControlParts('slider', { help, filledLabel });
 const text = sliderText(value, valueLabel);
 const root = rootAttributes(
   {

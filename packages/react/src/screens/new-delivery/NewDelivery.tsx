@@ -2,14 +2,12 @@
 
 import './new-delivery.css';
 import Button from '../../components/Button/Button.tsx';
-import Callout from '../../components/Callout/Callout.tsx';
-import Link from '../../components/Link/Link.tsx';
+import ErrorSummary from '../../components/ErrorSummary/ErrorSummary.tsx';
 import Toast from '../../components/Toast/Toast.tsx';
 import { answerAfter } from '../../compositions/shared/fake-server.ts';
 import StoreApp from '../shared/StoreApp.tsx';
 import AgentPanel from './AgentPanel.tsx';
 import DeliveryFields from './DeliveryFields.tsx';
-import { checked } from './data.ts';
 import { newDelivery } from './new-delivery.ts';
 
 const bind = newDelivery({ agent: answerAfter(1), server: answerAfter(1) });
@@ -27,15 +25,7 @@ export default function NewDelivery() {
       <form className="new-delivery" noValidate>
         <AgentPanel />
         <div className="new-delivery-fields">
-          <Callout icon="error" label="Fields to change" data-summary tabIndex={-1} hidden>
-            <ul className="new-delivery-faults">
-              {checked.map((name) => (
-                <li key={name} data-fault={name} hidden>
-                  <Link href={`#${name}`} label="Field to change" />
-                </li>
-              ))}
-            </ul>
-          </Callout>
+          <ErrorSummary label="Error: 0 fields need a change" errors={[]} />
           <DeliveryFields />
         </div>
         <div className="example-actions">

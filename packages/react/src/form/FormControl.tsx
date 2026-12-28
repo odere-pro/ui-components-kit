@@ -1,6 +1,8 @@
 import type { ReactNode, Ref } from 'react';
 import type { FormControlParts } from '@odere-pro/ui-components-kit-core';
+import FilledLine from './FilledLine.tsx';
 import FormMessage from './FormMessage.tsx';
+import type { Filler } from './use-filled.ts';
 
 type Props = {
   root: Record<string, unknown>;
@@ -10,10 +12,20 @@ type Props = {
   children: ReactNode;
   value?: ReactNode;
   messages?: ReactNode;
+  filler?: Filler;
 };
 
-export default function FormControl({ root, ref, label, parts, children, value, messages }: Props) {
-  const { labelId, controlId, help } = parts;
+export default function FormControl({
+  root,
+  ref,
+  label,
+  parts,
+  children,
+  value,
+  messages,
+  filler,
+}: Props) {
+  const { labelId, controlId, filled, help } = parts;
   const message = parts.message ?? parts.emptyMessage;
   return (
     <div {...root} ref={ref}>
@@ -24,6 +36,7 @@ export default function FormControl({ root, ref, label, parts, children, value, 
       <div data-part="box">{children}</div>
       {messages}
       {message !== undefined && <FormMessage {...message} />}
+      {filled !== undefined && filler && <FilledLine {...filled} filler={filler} />}
       {help !== undefined && (
         <p data-part="help" id={help.id}>
           {help.text}

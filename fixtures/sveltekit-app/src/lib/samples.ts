@@ -8,11 +8,22 @@ export const names = contracts.map(({ name }) => name).sort();
 
 export const entries = () => names.map((name) => ({ name }));
 
+const filled = () => ({ filledLabel: 'Filled by agent-2' });
+
 const own: Record<string, (copy: number) => Values> = {
+  Autocomplete: filled,
+  Checkbox: () => ({ indeterminate: true }),
+  CheckboxGroup: filled,
   DataTable: (copy) => ({ id: `orders-${copy}` }),
   Dialog: (copy) => ({ id: `dialog-${copy}` }),
+  ErrorSummary: (copy) => ({
+    errors: [{ name: `store-${copy}`, text: 'Name: Give the store a name.' }],
+  }),
+  Field: filled,
   FilterBar: (copy) => ({ table: `orders-${copy}` }),
   Frame: () => ({ rightLabel: 'On this page', sideControls: true }),
+  MultiSelect: filled,
+  OptionGroup: filled,
   Part: (copy) => ({ id: `part-${copy}`, number: String(copy) }),
   PartNav: () => ({
     parts: [
@@ -22,6 +33,9 @@ const own: Record<string, (copy: number) => Values> = {
   }),
   ProgressBar: () => ({ detail: 'Part 1', detailTemplate: 'Part {part} of {total}' }),
   Section: (copy) => ({ id: `section-${copy}` }),
+  Select: filled,
+  Slider: filled,
+  TextArea: filled,
   Toc: (copy) => ({
     part: String(copy),
     items: [

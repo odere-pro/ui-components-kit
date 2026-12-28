@@ -1,9 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { bindAppNav } from './app-nav.ts';
+import { bindCheckbox } from './checkbox-state.ts';
 import { bindCopy } from './copy.ts';
 import { bindEmptyState } from './empty-start.ts';
+import { bindErrorSummary } from './error-links.ts';
 import { bindErrorNote } from './error-retry.ts';
 import { bindDialog } from './dialog.ts';
+import { bindFilledLines } from './filled-line.ts';
 import { bindFilters } from './filters.ts';
 import { bindInlineDiff } from './diff-decisions.ts';
 import { bindMenu } from './menu.ts';
@@ -76,6 +79,15 @@ const binders: Record<string, Binder> = {
     root.innerHTML = '<div data-part="body"><button data-value="retry"></button></div>';
     return bindErrorNote(root);
   },
+  errorLinks: (root) => bindErrorSummary(root),
+  checkboxState: (root) => {
+    root.innerHTML = '<input type="checkbox">';
+    return bindCheckbox(root);
+  },
+  filledLine: (root) => {
+    root.innerHTML = '<p data-part="filled"><span></span></p>';
+    return bindFilledLines(root);
+  },
   dialog: (root) => {
     root.innerHTML =
       '<dialog id="ask"><div data-part="actions"><button data-value="dismiss"></button><button data-value="confirm"></button></div></dialog><button data-ui-dialog-open="ask"></button>';
@@ -122,8 +134,8 @@ describe('C-1 each DOM behaviour takes a root element and returns a cleanup func
     document.body.replaceChildren();
   });
 
-  it('covers the 18 DOM behaviours', () => {
-    expect(Object.keys(binders)).toHaveLength(18);
+  it('covers the 21 DOM behaviours', () => {
+    expect(Object.keys(binders)).toHaveLength(21);
   });
 
   it.each(Object.keys(binders))('%s removes each listener that it added', (name) => {

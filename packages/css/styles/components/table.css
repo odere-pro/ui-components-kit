@@ -91,6 +91,17 @@
     padding-block: var(--ui-space-1);
   }
 
+  .ui-table tbody > tr > :has(> .ui-checkbox[data-label-hidden]) {
+    padding-block: 0;
+  }
+
+  .ui-table[data-compact] tbody > tr > * > .ui-checkbox[data-label-hidden] {
+    min-block-size: calc(var(--ui-size-row-compact) - var(--ui-border-width));
+    padding-block-end: calc(
+      (var(--ui-height-control) - var(--ui-type-body-line-height)) / 2 - var(--ui-border-width)
+    );
+  }
+
   .ui-table[data-compact] tbody > tr > th {
     font-weight: var(--ui-type-h4-weight);
   }

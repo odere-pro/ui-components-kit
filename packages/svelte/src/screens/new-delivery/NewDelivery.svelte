@@ -5,12 +5,11 @@
   import AgentState from '../../components/AgentState/AgentState.svelte';
   import Autocomplete from '../../components/Autocomplete/Autocomplete.svelte';
   import Button from '../../components/Button/Button.svelte';
-  import Callout from '../../components/Callout/Callout.svelte';
   import Card from '../../components/Card/Card.svelte';
   import CheckboxGroup from '../../components/CheckboxGroup/CheckboxGroup.svelte';
+  import ErrorSummary from '../../components/ErrorSummary/ErrorSummary.svelte';
   import Field from '../../components/Field/Field.svelte';
   import FileField from '../../components/FileField/FileField.svelte';
-  import Link from '../../components/Link/Link.svelte';
   import MultiSelect from '../../components/MultiSelect/MultiSelect.svelte';
   import OptionGroup from '../../components/OptionGroup/OptionGroup.svelte';
   import Section from '../../components/Section/Section.svelte';
@@ -22,7 +21,7 @@
   import { answerAfter } from '../../compositions/shared/fake-server.ts';
   import StoreApp from '../shared/StoreApp.svelte';
   import { firstDay, vans } from './checks.ts';
-  import { care, checked, items, openOrders, places, steps } from './data.ts';
+  import { care, items, openOrders, places, steps } from './data.ts';
   import { newDelivery } from './new-delivery.ts';
 
   const wordsOf = (name: string): string => steps.find((step) => step.name === name)?.words ?? '';
@@ -77,15 +76,7 @@
       </Table>
     </div>
     <div class="new-delivery-fields">
-      <Callout icon="error" label="Fields to change" data-summary tabindex={-1} hidden>
-        <ul class="new-delivery-faults">
-          {#each checked as name (name)}
-            <li data-fault={name} hidden>
-              <Link href={`#${name}`} label="Field to change" />
-            </li>
-          {/each}
-        </ul>
-      </Callout>
+      <ErrorSummary label="Error: 0 fields need a change" errors={[]} />
       <Section id="trip" title="The trip">
         <div class="new-delivery-rows">
           <AgentAura stateLabel={wordsOf('from')} data-field="from">
@@ -95,6 +86,7 @@
               value=""
               options={places}
               invalidLabel="Invalid."
+              filledLabel=""
               help="The van loads here"
               required
             />
@@ -106,6 +98,7 @@
               value=""
               options={places}
               invalidLabel="Invalid."
+              filledLabel=""
               help="The trip ends here"
               required
             />
@@ -117,6 +110,7 @@
               type="date"
               min={firstDay}
               invalidLabel="Invalid."
+              filledLabel=""
               help={`${firstDay} or later`}
               required
             />
@@ -128,6 +122,7 @@
               type="time"
               value="08:00"
               invalidLabel="Invalid."
+              filledLabel=""
               help="The van leaves then"
               required
             />
@@ -144,6 +139,7 @@
               emptyLabel="A new item"
               countLabel={'Items in the list: {count}'}
               invalidLabel="Invalid."
+              filledLabel=""
               help="Choose one, or write a new one"
             />
           </AgentAura>
@@ -155,6 +151,7 @@
               min="1"
               max="40"
               invalidLabel="Invalid."
+              filledLabel=""
               help="Add 1 box for each order"
               required
             />
@@ -166,6 +163,7 @@
               options={openOrders}
               noneLabel="No order"
               countLabel={'{count} orders'}
+              filledLabel=""
               help="Each order that is not sent"
             />
           </AgentAura>
@@ -174,6 +172,7 @@
               name="care"
               label="The driver must know"
               options={care}
+              filledLabel=""
               help="Shows on the phone of the driver"
             />
           </AgentAura>
@@ -188,6 +187,7 @@
               value="small"
               options={vans.map(({ value, label }) => ({ value, label }))}
               invalidLabel="Invalid."
+              filledLabel=""
               help="The number is for an empty van"
             />
           </AgentAura>
@@ -198,6 +198,7 @@
               value={100}
               step={10}
               valueLabel={'{value}%'}
+              filledLabel=""
               help="Other goods can fill a part"
             />
           </AgentAura>
@@ -206,7 +207,13 @@
       <Section id="driver" title="For the driver">
         <div class="new-delivery-rows">
           <AgentAura class="new-delivery-wide" stateLabel={wordsOf('note')} data-field="note">
-            <TextArea name="note" label="Note" rows={3} help="Stops, doors and who to ask for" />
+            <TextArea
+              name="note"
+              label="Note"
+              rows={3}
+              filledLabel=""
+              help="Stops, doors and who to ask for"
+            />
           </AgentAura>
           <FileField
             class="new-delivery-wide"

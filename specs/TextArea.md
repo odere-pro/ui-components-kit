@@ -23,6 +23,7 @@ Bottom line: a TextArea is one form field for a text of more than 1 line. It has
 - Keyboard: Tab moves to the control and out of it. Enter writes a new line and does not send the form.
 - Screen reader: it reads the label, that the text can have more lines, the value and the text under the control.
 - The TextArea writes no `style` attribute and no inline event handler. It holds no fixed text. Each text comes from a prop.
+- `filledLabel` shows who filled the value, between the message and the help text. The line goes away when the user changes the value. The [Field](Field.md) tells how it works in each library.
 
 ## Anatomy
 
@@ -33,6 +34,7 @@ Bottom line: a TextArea is one form field for a text of more than 1 line. It has
 | box | `div` | `box` | Holds the control |
 | control | `textarea` | `control` | The native element with the value |
 | message | `p` | `message` | The error icon, the word and the message of the invalid state. Only with `message`, or empty and `hidden` with only `invalidLabel` |
+| filled | `p` | `filled` | The sparkle icon and the text of `filledLabel`. Only with `filledLabel`. With an empty `filledLabel`, it is empty and `hidden` |
 | help | `p` | `help` | The help text. Only with `help` |
 
 - In the message, the `span` with the `data-part` `word` holds `invalidLabel`.
@@ -48,6 +50,7 @@ Bottom line: a TextArea is one form field for a text of more than 1 line. It has
 | `value` | `string` | No value | The first text, with its line ends. After the first render, the native element owns it |
 | `rows` | `number`, 2 or more | 3 | The lines that show when it is empty (Q-1) |
 | `help` | `string` | No value | The help text under the control |
+| `filledLabel` | `string` | No value | Who filled the value, such as "Filled by agent-2" (K-4). An empty text gives a script the place for the line |
 | `message` | `string` | No value | What is wrong with the value and what to do. It turns on the state invalid |
 | `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". With no `message`, it gives a script the place for one |
 | `autocomplete` | `string` | No value | The native `autocomplete`, such as `street-address`. Data about the user needs it (WCAG 1.3.5) |
@@ -67,6 +70,7 @@ Bottom line: a TextArea is one form field for a text of more than 1 line. It has
 | hover | The pointer is over the control | No change (K-4) |
 | focus-visible | The control has the focus | The 2 px ring in `color.focus`, 2 px outside the edge (L-4, K-2) |
 | invalid | `message` has a text | The error edge, the error icon and the word in front of the message (K-4, K-5) |
+| filled | `filledLabel` has a text, and the user did not change the value | A quiet line with the sparkle icon under the control (K-4) |
 | disabled | `disabled` is `true` | 40% opacity on the label and the control, as the [Field](Field.md) (K-2, K-4). The help text keeps its colour |
 | print | The page prints | The edge is ink (C-8). The full text prints, if the browser can grow the control |
 
@@ -77,7 +81,7 @@ The component style reads only `--ui-*` variables.
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, C-6 | The label, the value, the word and the message |
-| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text |
+| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text, the line of the agent |
 | `color.subtle` | `--ui-color-subtle` | The control edge | K-4, L-4 | The edge |
 | `color.agent.error` | `--ui-color-agent-error` | The error colour | K-4, C-4 | The edge and the icon of the invalid state |
 | `color.focus`, `focus.width`, `focus.offset` | `--ui-color-focus`, `--ui-focus-width`, `--ui-focus-offset` | 2 px wide, 2 px out | L-4 | The ring |
@@ -114,6 +118,7 @@ The component style reads only `--ui-*` variables.
 | `rows` | `{ label: "Address of the store", name: "address", rows: 2, autocomplete: "street-address" }` | A smaller control with its purpose |
 | `required` | `{ label: "Reason (required)", name: "reason", required: true }` | The label says that the user must fill it |
 | `disabled` | `{ label: "What the report must answer", name: "question", value: "Which stores have open orders?", disabled: true }` | A TextArea that the user cannot use now |
+| `filled` | `{ label: "Note to the driver", name: "note", value: "Use the door at the back. Call the store first.", filledLabel: "Filled by agent-2", help: "The driver reads this before the trip." }` | The line of the agent above the help text |
 | `long` | `{ label: "What the weekly report must answer for each store of the country", name: "question", value: "Which stores have open orders?\nHow many orders are late, and by how many days?\nWhich orders wait for a delivery?\nWhich customer waits the longest?\nSee the-list-of-the-open-orders-of-each-store-of-the-north-and-the-south" }` | A long label, and a text that makes the control higher |
 
 ## Questions to the owner

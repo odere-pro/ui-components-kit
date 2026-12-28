@@ -9,6 +9,7 @@ import {
   type PropsOf,
 } from '../schema.ts';
 import { problemsOf } from '../given.ts';
+import { filledProps } from '../form-control.ts';
 import { emptyText, optionListProblems } from '../problems.ts';
 
 const options = [
@@ -32,6 +33,7 @@ export const checkboxGroup = defineContract({
     ),
     values: optional(listOf(string())),
     help: optional(string()),
+    ...filledProps,
     message: optional(string()),
     invalidLabel: optional(string()),
     disabled: optional(boolean()),
@@ -66,6 +68,16 @@ export const checkboxGroup = defineContract({
       name: 'forecast-store',
       values: ['store-1'],
       options: [{ value: 'store-1', label: 'Store 1', disabled: true }, ...options.slice(1)],
+    },
+    filled: {
+      label: 'The driver must know',
+      name: 'driver',
+      values: ['call'],
+      options: [
+        { value: 'cold', label: 'Cold goods' },
+        { value: 'call', label: 'Call the store first' },
+      ],
+      filledLabel: 'Filled by delivery-planner-for-the-northern-stores',
     },
     long: {
       label: 'The stores whose open orders the agent puts in the weekly report of the team',

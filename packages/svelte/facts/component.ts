@@ -27,7 +27,7 @@ export const snippetsOf = (source: string): string[] =>
 export const listedSnippets = (advice: string): string[] =>
   namesIn(svelteWords(readDocument(advice).sections.get('Slots') ?? ''), LISTED);
 
-const BINDABLE = /(\w+): \w+ = \$bindable\(\)/g;
+const BINDABLE = /(\w+)(?:: \w+)? = \$bindable\(\)/g;
 
 export const bindableOf = (source: string): string[] => namesIn(source, BINDABLE);
 

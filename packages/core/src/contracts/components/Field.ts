@@ -1,6 +1,6 @@
 import { defineContract, oneOf, optional, string, type PropsOf } from '../schema.ts';
 import { problemsOf } from '../given.ts';
-import { formControlProblems, formControlProps } from '../form-control.ts';
+import { filledProps, formControlProblems, formControlProps } from '../form-control.ts';
 import { limitProblems } from './field-limits.ts';
 
 export const fieldTypes = [
@@ -21,6 +21,7 @@ export const field = defineContract({
   group: 'component',
   props: {
     ...formControlProps,
+    ...filledProps,
     value: optional(string()),
     type: optional(oneOf(fieldTypes, 'text')),
     min: optional(string()),
@@ -79,6 +80,26 @@ export const field = defineContract({
     },
     required: { label: 'Branch (required)', name: 'branch', required: true },
     disabled: { label: 'Agent name', name: 'agent', value: 'agent-2', disabled: true },
+    filled: {
+      label: 'Boxes (required)',
+      name: 'boxes',
+      type: 'number',
+      value: '7',
+      required: true,
+      filledLabel: 'Filled by agent-2',
+      help: '16 boxes fit in the van.',
+    },
+    filledInvalid: {
+      label: 'Day (required)',
+      name: 'day',
+      type: 'date',
+      value: '2026-12-13',
+      required: true,
+      invalidLabel: 'Invalid.',
+      message: 'This day is in the past.',
+      filledLabel: 'Filled by agent-2',
+      help: 'The van leaves on this day.',
+    },
     long: {
       label: 'The name of the branch for the weekly report of each store',
       name: 'branch',

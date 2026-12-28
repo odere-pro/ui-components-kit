@@ -37,6 +37,7 @@ Keyboard:
 | The button or the panel | Escape | The panel closes, the choice stays, and the focus goes back to the button |
 
 - Screen reader: it reads the label, the summary, that the button opens a part, and if the part is open. In the panel, it reads the group, then each box with its state.
+- `filledLabel` shows who filled the value, between the message and the help text. The line goes away when the user changes the value. The [Field](Field.md) tells how it works in each library.
 
 ## Anatomy
 
@@ -50,6 +51,7 @@ Keyboard:
 | chevron | An icon with `aria-hidden="true"` | `chevron` | Shows that the control opens: `chevron_down` at 16 px (M-2) |
 | panel | `div` with `role="group"` and `popover` | `panel` | The card with one [Checkbox](Checkbox.md) for each option |
 | message | `p` | `message` | The error icon, the word and the message of the invalid state. Only with `message`, or empty and `hidden` with only `invalidLabel` |
+| filled | `p` | `filled` | The sparkle icon and the text of `filledLabel`. Only with `filledLabel`. With an empty `filledLabel`, it is empty and `hidden` |
 | help | `p` | `help` | The help text. Only with `help` |
 
 - In the message, the `span` with the `data-part` `word` holds `invalidLabel`.
@@ -70,6 +72,7 @@ Keyboard:
 | `noneLabel` | `string`, required | None | The summary for no choice, such as "No store" |
 | `countLabel` | `string`, required | None | The summary for 2 or more choices, with `{count}` for the number, such as "{count} stores" |
 | `help` | `string` | No value | The help text under the control |
+| `filledLabel` | `string` | No value | Who filled the value, such as "Filled by agent-2" (K-4). An empty text gives a script the place for the line |
 | `message` | `string` | No value | What is wrong with the value and what to do. It turns on the state invalid |
 | `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". With no `message`, it gives a script the place for one |
 | `required` | `boolean` | No value | The user must check 1 box or more |
@@ -89,6 +92,7 @@ Keyboard:
 | hover | The pointer is over the control | No change (K-4) |
 | focus-visible | The control has the keyboard focus | The 2 px ring in `color.focus`, 2 px outside the edge (L-4, K-2) |
 | invalid | `message` has a text | The error edge, the error icon and the word in front of the message (K-4, K-5). With no script, the card has the error edge |
+| filled | `filledLabel` has a text, and the user did not change the value | A quiet line with the sparkle icon under the control (K-4) |
 | disabled | `disabled` is `true` | 40% opacity on the label and the control, as the [Field](Field.md) (K-2, K-4). The help text keeps its colour |
 | print | The page prints | The edge is ink (C-8). An open panel does not print |
 
@@ -99,7 +103,7 @@ The component style reads only `--ui-*` variables.
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, C-6 | The label, the value, the word and the message |
-| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text and the chevron |
+| `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text, the line of the agent and the chevron |
 | `color.subtle` | `--ui-color-subtle` | The control edge | K-4, L-4 | The edge |
 | `color.agent.error` | `--ui-color-agent-error` | The error colour | K-4, C-4 | The edge and the icon of the invalid state |
 | `color.focus`, `focus.width`, `focus.offset` | `--ui-color-focus`, `--ui-focus-width`, `--ui-focus-offset` | 2 px wide, 2 px out | L-4 | The ring |
@@ -139,6 +143,7 @@ The component style reads only `--ui-*` variables.
 | `invalid` | `{ label: "Stores (required)", name: "store", options: [{ value: "north", label: "North" }, { value: "south", label: "South" }, { value: "east", label: "East" }, { value: "west", label: "West" }], noneLabel: "No store", countLabel: "{count} stores", required: true, requiredMessage: "Choose 1 store or more.", invalidLabel: "Invalid.", message: "Choose 1 store or more.", help: "The report counts the orders of these stores." }` | The error edge, the icon and the word, with the help text under the message |
 | `required` | `{ label: "Stores (required)", name: "store", options: [{ value: "north", label: "North" }, { value: "south", label: "South" }, { value: "east", label: "East" }, { value: "west", label: "West" }], noneLabel: "No store", countLabel: "{count} stores", required: true, requiredMessage: "Choose 1 store or more." }` | The browser refuses the form, and the panel opens |
 | `disabled` | `{ label: "Stores", name: "store", options: [{ value: "north", label: "North" }, { value: "south", label: "South" }, { value: "east", label: "East" }, { value: "west", label: "West" }], noneLabel: "No store", countLabel: "{count} stores", values: ["north", "east"], disabled: true }` | A MultiSelect that the user cannot use now |
+| `filled` | The options of `default`, `values: ["north", "east"]`, `filledLabel: "Filled by agent-2"`, a help text | The line of the agent above the help text |
 | `long` | `{ label: "The stores that get the weekly report of the open orders", name: "store", options: [{ value: "all", label: "Each store of the north, the south and the east of the country" }, { value: "north", label: "North" }, { value: "south", label: "South" }, { value: "east", label: "East" }, { value: "west", label: "West" }], noneLabel: "No store", countLabel: "{count} stores", values: ["all"] }` | A long label, a summary that is cut, and an option that wraps |
 
 These cases are not fixtures of the core contract:

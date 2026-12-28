@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { formChecks } from './form-scripts.mjs';
 import { sideControlsWork } from './side-controls.mjs';
 
 const frame = (page) => page.evaluate(() => new Promise((done) => requestAnimationFrame(done)));
@@ -46,6 +47,7 @@ const tooWide = (page) =>
   });
 
 export const checks = {
+  ...formChecks,
   async AgentAura(root, page) {
     const apart = { out: '-10px', corner: '10px' };
     const looks = (style) =>
@@ -82,14 +84,6 @@ export const checks = {
       assert.equal(await button.getAttribute('aria-expanded'), String(open));
       assert.equal(await list.isVisible(), open);
     }
-  },
-  async Autocomplete(root) {
-    const [input, list] = [root.locator('input'), root.locator('[role="listbox"]')];
-    await input.fill('malmo');
-    assert.equal(await list.isVisible(), true);
-    await root.locator('[role="option"]:visible').click();
-    assert.equal(await input.inputValue(), 'Malmö');
-    assert.equal(await list.isVisible(), false);
   },
   async ChangePreview(root) {
     const apply = root.locator('[data-value="apply"]');
@@ -182,14 +176,6 @@ export const checks = {
     assert.equal(await mode(), after.toLowerCase());
     assert.deepEqual(await words(), [after, after]);
   },
-  async MultiSelect(root) {
-    const [button, panel] = [root.locator('button'), root.locator('[role="group"]')];
-    await button.click();
-    await panel.getByText('North').click();
-    assert.equal(await button.innerText(), 'East');
-    await panel.press('Escape');
-    assert.equal(await panel.isVisible(), false);
-  },
   async PartNav(root, page) {
     await scrollTo(page, 'use');
     assert.deepEqual(await currentOf(root), ['#use']);
@@ -243,14 +229,6 @@ export const checks = {
     await page.keyboard.press('Backspace');
     assert.equal(await results.count(), 6);
     await page.keyboard.press('Escape');
-  },
-  async Slider(root) {
-    const control = root.locator('input');
-    const value = root.locator('output');
-    await control.fill('8');
-    assert.equal(await value.innerText(), '8');
-    await control.press('ArrowLeft');
-    assert.equal(await value.innerText(), '7');
   },
   async TaskCard(root) {
     const review = root.locator('[data-value="review"]');

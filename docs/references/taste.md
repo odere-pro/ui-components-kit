@@ -1316,3 +1316,22 @@ A page showed 3 looks for a top bar at the top of an app, each with an open acco
 - S-1 and S-5 of [layout.md](../design/layout.md) have the rule.
 - "Implement all" is the answer to a page that recommended option A for this part. Its reason: the links look the same in the side column, on a phone and in the bar.
 - C keeps the side column, so it does not help an app that has none.
+
+### Owner verdict on 3 parts of a form (2026-12-27)
+
+The owner saw a page with 2 or 3 looks for each open part, each with its states and long texts. One look of each part had the mark "Recommended".
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| Summary of the errors, A: a list with the full texts | want | "Implement all" |
+| Summary of the errors, B: 1 sentence that only names the fields | not picked | — |
+| Some chosen, A: a dash in a box full of ink | want | "Implement all" |
+| Some chosen, B: a small square in an empty box | not picked | — |
+| Field that an agent filled, A: a line under the field | want | "Implement all" |
+| Field that an agent filled, B: a mark in the field and a grey value | not picked | — |
+| Field that an agent filled, C: the old value and a button to undo | not picked | — |
+
+- "Implement all" means each part with its recommended option.
+- K-5 of [components.md](../design/components.md) has the rule of the summary. K-4 has the rules of the check box and of the filled field.
+- K-4 said before that a check box has no state for "some of the group". The verdict changes that point.
+- M-2 of [icons.md](../design/icons.md): the dash is the icon `subtract`, so the library has 75 icons.

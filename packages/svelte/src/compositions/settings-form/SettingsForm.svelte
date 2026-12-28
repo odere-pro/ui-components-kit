@@ -3,18 +3,17 @@
   import './settings-form.css';
   import AppNav from '../../components/AppNav/AppNav.svelte';
   import Button from '../../components/Button/Button.svelte';
-  import Callout from '../../components/Callout/Callout.svelte';
   import Checkbox from '../../components/Checkbox/Checkbox.svelte';
   import CheckboxGroup from '../../components/CheckboxGroup/CheckboxGroup.svelte';
   import DocLayout from '../../components/DocLayout/DocLayout.svelte';
+  import ErrorSummary from '../../components/ErrorSummary/ErrorSummary.svelte';
   import Field from '../../components/Field/Field.svelte';
-  import Link from '../../components/Link/Link.svelte';
   import Section from '../../components/Section/Section.svelte';
   import Select from '../../components/Select/Select.svelte';
   import Toast from '../../components/Toast/Toast.svelte';
   import { whileShown } from '../../while-shown.ts';
   import { answerAfter } from '../shared/fake-server.ts';
-  import { checked, days, languages, pages, readers, savedReaders } from './data.ts';
+  import { days, languages, pages, readers, savedReaders } from './data.ts';
   import { settingsForm } from './settings-form.ts';
 
   const bind = settingsForm(answerAfter(1));
@@ -26,19 +25,10 @@
       <AppNav label="Pages" appName="Store orders" menuLabel="List of pages" items={pages} />
     {/snippet}
     <form class="settings-form" novalidate>
-      <Callout icon="error" label="Fields to change" data-summary tabindex={-1} hidden>
-        <ul class="settings-form-faults">
-          {#each checked as name (name)}
-            <li data-fault={name} hidden>
-              <Link href={`#field-${name}`} label="Field to change" />
-            </li>
-          {/each}
-        </ul>
-      </Callout>
+      <ErrorSummary label="Error: 0 fields need a change" errors={[]} />
       <Section id="store" title="The store">
         <div class="settings-form-fields">
           <Field
-            id="field-store-name"
             name="store-name"
             label="Name (required)"
             value="Södermalm"
@@ -47,7 +37,6 @@
             required
           />
           <Field
-            id="field-web"
             name="web"
             label="Web address (required)"
             value="https://example.com/sodermalm"
@@ -62,7 +51,6 @@
       <Section id="report" title="The weekly report">
         <div class="settings-form-fields">
           <Field
-            id="field-report-name"
             name="report-name"
             label="Name of the report (required)"
             value="Open orders"

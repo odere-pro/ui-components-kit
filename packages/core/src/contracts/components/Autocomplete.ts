@@ -9,7 +9,7 @@ import {
 } from '../schema.ts';
 import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
-import { formControlProblems, formControlProps } from '../form-control.ts';
+import { filledProps, formControlProblems, formControlProps } from '../form-control.ts';
 
 const options = [
   'Göteborg',
@@ -42,6 +42,7 @@ export const autocomplete = defineContract({
   group: 'component',
   props: {
     ...formControlProps,
+    ...filledProps,
     options: mayBeEmpty(listOf(string()), 'the page fills the list later'),
     value: optional(string()),
     emptyLabel: string(),
@@ -64,6 +65,12 @@ export const autocomplete = defineContract({
     },
     required: { ...base, label: 'City (required)', required: true },
     disabled: { ...base, value: 'Malmö', disabled: true },
+    filled: {
+      ...base,
+      value: 'Malmö',
+      filledLabel: 'Filled by agent-2',
+      help: 'The report goes to this city.',
+    },
     long: {
       ...base,
       label: 'The store that gets the weekly report of the open orders',
