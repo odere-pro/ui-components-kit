@@ -183,3 +183,9 @@ test('S-1 the links of a top bar wrap out of view only when the behaviour counts
   assert.ok(list('').includes('overflow-x: auto'));
   assert.ok(!list('').includes('flex-wrap: wrap'));
 });
+
+test('L-3 a PageFoot in the main slot has 89 px above it, also in a DocLayout', () => {
+  assert.deepEqual(declarationsOf(css, '.ui-frame > main .ui-page-foot'), [
+    'margin-block-start: var(--ui-space-8)',
+  ]);
+});

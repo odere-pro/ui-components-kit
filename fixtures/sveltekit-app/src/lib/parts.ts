@@ -48,6 +48,7 @@ import ModeSwitch from '@odere-pro/ui-components-kit-svelte/ModeSwitch.svelte';
 import MultiSelect from '@odere-pro/ui-components-kit-svelte/MultiSelect.svelte';
 import Option from '@odere-pro/ui-components-kit-svelte/Option.svelte';
 import OptionGroup from '@odere-pro/ui-components-kit-svelte/OptionGroup.svelte';
+import PageFoot from '@odere-pro/ui-components-kit-svelte/PageFoot.svelte';
 import PageTitle from '@odere-pro/ui-components-kit-svelte/PageTitle.svelte';
 import Pager from '@odere-pro/ui-components-kit-svelte/Pager.svelte';
 import Part from '@odere-pro/ui-components-kit-svelte/Part.svelte';
@@ -127,6 +128,7 @@ export const parts = {
   MultiSelect,
   Option,
   OptionGroup,
+  PageFoot,
   PageTitle,
   Pager,
   Part,

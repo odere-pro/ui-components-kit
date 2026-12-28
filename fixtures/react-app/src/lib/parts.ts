@@ -48,6 +48,7 @@ import ModeSwitch from '@odere-pro/ui-components-kit-react/ModeSwitch';
 import MultiSelect from '@odere-pro/ui-components-kit-react/MultiSelect';
 import Option from '@odere-pro/ui-components-kit-react/Option';
 import OptionGroup from '@odere-pro/ui-components-kit-react/OptionGroup';
+import PageFoot from '@odere-pro/ui-components-kit-react/PageFoot';
 import PageTitle from '@odere-pro/ui-components-kit-react/PageTitle';
 import Pager from '@odere-pro/ui-components-kit-react/Pager';
 import Part from '@odere-pro/ui-components-kit-react/Part';
@@ -127,6 +128,7 @@ export const parts = {
   MultiSelect,
   Option,
   OptionGroup,
+  PageFoot,
   PageTitle,
   Pager,
   Part,

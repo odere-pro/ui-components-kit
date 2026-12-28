@@ -3,6 +3,7 @@
   import { mode } from '@odere-pro/ui-components-kit-core';
   import DocLayout from '@odere-pro/ui-components-kit-svelte/DocLayout.svelte';
   import ModeSwitch from '@odere-pro/ui-components-kit-svelte/ModeSwitch.svelte';
+  import PageFoot from '@odere-pro/ui-components-kit-svelte/PageFoot.svelte';
   import Part from '@odere-pro/ui-components-kit-svelte/Part.svelte';
   import PartNav from '@odere-pro/ui-components-kit-svelte/PartNav.svelte';
   import Section from '@odere-pro/ui-components-kit-svelte/Section.svelte';
@@ -28,6 +29,13 @@
       ],
     },
   ];
+
+  const version = {
+    text: 'Built from commit {version} of {date}',
+    label: 'a1b2c3d',
+    href: 'https://example.com/guide/commit/a1b2c3d',
+    date: '2026-12-28',
+  };
 </script>
 
 <svelte:head>
@@ -58,4 +66,5 @@
       {/each}
     </Part>
   {/each}
+  <PageFoot name="A guide" {version} topLabel="Back to top" topHref="#main" />
 </DocLayout>

@@ -1,0 +1,48 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-page-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--ui-space-3) var(--ui-space-5);
+    padding-block-start: var(--ui-space-5);
+    border-block-start: var(--ui-border-width) solid var(--ui-color-line);
+    color: var(--ui-color-muted);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-page-foot > [data-part] {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-page-foot > [data-part='top'] {
+    margin-block: calc(var(--ui-space-3) / -2);
+    padding-block: calc(var(--ui-space-3) / 2);
+  }
+
+  @media (pointer: coarse) {
+    .ui-page-foot .ui-link {
+      display: inline-block;
+      align-content: center;
+      min-block-size: var(--ui-height-large);
+    }
+  }
+
+  [data-mode='print'] .ui-page-foot > [data-part='top'] {
+    display: none;
+  }
+
+  @media print {
+    .ui-page-foot > [data-part='top'] {
+      display: none;
+    }
+  }
+}

@@ -128,5 +128,5 @@ These cases are not fixtures of the core contract:
 
 | Term | Group | Definition |
 |---|---|---|
-| PageFoot | component | The last row of a page, with the name, the version and the date of its text. Do not use: Footer, Colophon |
+| PageFoot | component | The last row of a page, with the name, the version and the date of its text |
 | version | anatomy | The part of a PageFoot with the version and the date of the text |
