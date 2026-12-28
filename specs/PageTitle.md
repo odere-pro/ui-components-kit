@@ -59,7 +59,7 @@ Bottom line: a PageTitle is the one title of an app screen, or of the landing ar
 |---|---|---|
 | default | The screen is wider than the top bar step | The title in the Display role and the lead in the Lead role (T-2, S-1) |
 | mobile screen | The Frame is on its top bar step, narrower than 880 px (Frame Q-2) | The title has the Title role: 42 px in weight 300. The lead is 16 px on 26 px in weight 400, in `color.text`. The padding is 34 px above and below and 21 px at the sides, and the gap is 8 px. The mesh has no grain (S-2, S-5, C-6, Q-9) |
-| tall mesh | `tallMesh` is set | The mesh starts at the top of the PageTitle and is 100% of the height of the window. It is never lower than the PageTitle. It fades from 45% of its height (S-2, Q-11). In print and in forced colours, it does not show |
+| tall mesh | `tallMesh` is set | The mesh starts at the top of the PageTitle and is 100% of the height of the window. It is never lower than the PageTitle. It fades from 45% of its height (S-2, Q-11). In print and in forced colours, it does not show. The lead has `color.text` (Q-12) |
 | print | The page prints | No mesh, and no padding above or at the sides. The text is ink on the paper (S-2, C-8) |
 | forced colours | The browser forces its colours | No mesh. The text has the colours of the system (S-2) |
 
@@ -69,7 +69,7 @@ The component style reads only `--ui-*` variables.
 
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
-| `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, C-9 | The title. The lead on the mobile screen |
+| `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, C-9 | The title. The lead on the mobile screen and on a tall mesh |
 | `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2, T-2 | The lead, from the Lead spec |
 | `color.side` | `--ui-color-side` | The side ground | C-1, C-2, S-2 | The base of the mesh |
 | `color.mesh.ink` | `--ui-color-mesh-ink` | The text colour at 10%. In classic light, `#0D0D0D` at 10% | S-2, C-9 | The first field |
@@ -91,7 +91,7 @@ The component style reads only `--ui-*` variables.
 | ID | How the component meets the rule |
 |---|---|
 | DS-1 | The native `header` and `h1`. The page has one `h1` (WCAG 1.3.1, 2.4.6). The mesh has `aria-hidden="true"`. No ARIA role |
-| DS-2 | C-5 gives the pairs on the mesh spot: the title has 11.52:1 in light mode and 11.12:1 in dark mode, and the lead has 3.97:1 and 3.75:1. In classic, the title has 12.44:1 and 9.06:1, and the lead has 4.43:1 and 3.07:1 (C-9). The lead is 26 px, so it is large text. On the mobile screen it is 16 px, so it uses `color.text` (C-6). The grain changes each pixel, so a test in the fixture app reads the drawn pixels behind the text in the 4 themes |
+| DS-2 | C-5 gives the pairs on the mesh spot: the title has 11.52:1 in light mode and 11.12:1 in dark mode, and the lead has 3.97:1 and 3.75:1. In classic, the title has 12.44:1 and 9.06:1, and the lead has 4.43:1 and 3.07:1 (C-9). The lead is 26 px, so it is large text. On the mobile screen it is 16 px, so it uses `color.text` (C-6). The grain changes each pixel, so a test in the fixture app reads the drawn pixels behind the text in the 4 themes. On a tall mesh, the lead uses `color.text` (Q-12) |
 | DS-3 | The style uses only the variables of the section "Tokens". The places of S-2 are numbers in the style |
 | DS-4 | The spec uses the terms PageTitle, mesh, grain, header, Frame, Lead, Kicker, slot, screen, seal and fixture |
 | DS-5 | The PageTitle is not a control and has no focus ring |
@@ -105,6 +105,7 @@ The component style reads only `--ui-*` variables.
 | `default` | `{ title: "Open orders", lead: "The agent counts the orders of each store and shows each change before it happens." }` | The title and the lead on the mesh |
 | `noLead` | `{ title: "Open orders" }` | The title alone |
 | `long` | `{ title: "The open orders of each store in the last four weeks", lead: "The agent counts the orders of each store, compares them with the week before and shows each change before it happens." }` | A title that wraps |
+| `tallMesh` | As `default`, `tallMesh: true` | The mesh is 1 window high, and the lead has `color.text` |
 
 These cases are not fixtures of the core contract:
 
@@ -131,6 +132,7 @@ These cases are not fixtures of the core contract:
 | Q-9 | To confirm. No rule gave the padding, the gap and the grain of the PageTitle on a phone | Built as the design guide, to confirm: 34 px above and below, 21 px at the sides, a gap of 8 px and no grain (S-2, S-5) |
 | Q-10 | Closed. The owner asked for a title "like a little landing page then sections" on a page with documents, and to "make the glowing area bigger" (2026-12-28). S-2 gave the mesh to an app screen only, and T-3 gave a document the H1 | Owner answer, 2026-12-28: "Landing areas only". The landing area of a document site has a PageTitle, with a tall mesh as an option. S-2 and T-3 have the exception. An app screen keeps the mesh of the title and the lead |
 | Q-11 | Closed. The owner did not give the height of the tall mesh. On the site it was 1150 px, about 1 window | Owner answer, 2026-12-28: "Accept all". The height of the window, so it follows each screen (S-2) |
+| Q-12 | To confirm. On a tall mesh, the seal field goes down behind the lead. In classic dark, the muted lead then has 2.78:1 on the drawn pixels, under the 3:1 of large text | Built to confirm: the lead on a tall mesh has `color.text`, as on the mobile screen (C-6). The other option is a tall mesh with no grain: the muted lead then has 3.46:1 |
 
 ## Text on the tall mesh
 

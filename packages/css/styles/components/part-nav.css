@@ -65,6 +65,21 @@
     }
   }
 
+  @container ui-frame (width < 880px) {
+    .ui-frame > :is([data-slot='top'], [data-slot='left']) .ui-part-nav > ol > li {
+      color: var(--ui-color-text);
+      font-weight: var(--ui-type-body-weight);
+    }
+
+    .ui-frame
+      > :is([data-slot='top'], [data-slot='left'])
+      .ui-part-nav
+      > ol
+      > li:has([aria-current]) {
+      font-weight: var(--ui-type-label-weight);
+    }
+  }
+
   @media (pointer: coarse) {
     .ui-part-nav > ol {
       gap: 0;

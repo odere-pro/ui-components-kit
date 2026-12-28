@@ -41,9 +41,10 @@ const bar = async (canvas: HTMLElement, width: number) => {
   await near(box.top, frameBox.top, 'top of the bar');
   await near(box.width, width, 'width of the bar');
   await expect(box.height).toBe(55);
-  await expect(getComputedStyle(firstOf(canvas, TOP)).backgroundColor).toBe(
-    tokenRgb('--ui-color-side'),
-  );
+  if (width >= 880)
+    await expect(getComputedStyle(firstOf(canvas, TOP)).backgroundColor).toBe(
+      tokenRgb('--ui-color-side'),
+    );
   return box;
 };
 

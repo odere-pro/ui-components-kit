@@ -24,6 +24,7 @@ timestamp: 2026-12-23T12:30:00Z
 - `rightLabel` when the slot `right` has content.
 - `sideControls` when the user must be able to resize or collapse the side columns. The browser keeps the choice in its local storage, in 4 keys that start with `odere-pro-`.
 - With `sideControls`, the script `sideColumns.prePaint` of `@odere-pro/ui-components-kit-core` in the `head`. It sets the saved widths before the first paint. If your policy refuses inline scripts, serve its text as a file and load it with `<script src>`.
+- `rightWideOnly` when the page gives the outline in another place too, such as a PartMenu in each Part. The slot `right` then shows only when the page has 1266 px or more.
 - Body text takes the full width of its content, as a table does. For a page that is only long text, set `--ui-width-text` to `var(--ui-width-measure)` on the content: a line then has 672 px or less. A Part, a Section and a Markdown follow it too.
 
 ## Slots
@@ -43,6 +44,7 @@ timestamp: 2026-12-23T12:30:00Z
 ## Mistakes
 
 - A text that must always show, such as a legal notice, in a side column with `sideControls`. It goes away when the user collapses the column. Put it in the default slot.
+- `rightWideOnly` for content that is in no other place. A reader with a small screen then never sees it.
 - A second `h1` in the text. A Part writes an `h1` when you do not set its `level` to 2.
 - A Frame around the DocLayout, or a Frame in it. The page then has 2 `main` elements.
 - A PageTitle in a slot `header`. The DocLayout has no such slot, so the PageTitle does not show.

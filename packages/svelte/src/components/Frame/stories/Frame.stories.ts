@@ -233,6 +233,19 @@ export const Laptop = {
   },
 };
 
+export const RightWideOnly = {
+  args: { ...fixtures.rightWideOnly, slots },
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '1265px';
+    const { frame: box, main: content } = parts(canvasElement);
+    await expect(rightOf(canvasElement)).not.toBeVisible();
+    await near(content.getBoundingClientRect().right, box.getBoundingClientRect().right);
+    canvasElement.style.inlineSize = '1266px';
+    await expect(rightOf(canvasElement)).toBeVisible();
+    await near(rightOf(canvasElement).getBoundingClientRect().width, RIGHT);
+  },
+};
+
 export const Narrow = {
   args: { ...fixtures.default, slots },
   play: async ({ canvasElement }: Play) => {

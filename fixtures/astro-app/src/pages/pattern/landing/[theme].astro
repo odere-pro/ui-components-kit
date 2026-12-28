@@ -1,0 +1,73 @@
+---
+import classic from '@odere-pro/ui-components-kit-tokens/classic.css?raw';
+import Card from '@odere-pro/ui-components-kit-astro/Card.astro';
+import CardGrid from '@odere-pro/ui-components-kit-astro/CardGrid.astro';
+import Frame from '@odere-pro/ui-components-kit-astro/Frame.astro';
+import Link from '@odere-pro/ui-components-kit-astro/Link.astro';
+import PageTitle from '@odere-pro/ui-components-kit-astro/PageTitle.astro';
+import Part from '@odere-pro/ui-components-kit-astro/Part.astro';
+
+export const getStaticPaths = () =>
+  ['light', 'dark', 'classic-light', 'classic-dark'].map((theme) => ({ params: { theme } }));
+
+const { theme } = Astro.params;
+const rows = Array.from({ length: 30 }, (_, index) => `Order ${index + 1} of the week.`);
+---
+
+<html lang="en" data-mode={theme.replace('classic-', '')}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>The landing area</title>
+  </head>
+  <body>
+    <Frame leftLabel="Parts" skipLabel="Skip to the content">
+      <Link slot="left" href="#order" label="Order goods" />
+      <PageTitle
+        slot="header"
+        title="Open orders"
+        lead="The agent counts the orders of each store and shows each change before it happens."
+        tallMesh
+      />
+      <CardGrid
+        label="Start here"
+        items={[
+          { value: 'order', label: 'I order goods' },
+          { value: 'pack', label: 'I pack orders' },
+          { value: 'send', label: 'I send orders' },
+        ]}
+      >
+        <Card
+          slot="order"
+          title="I order goods"
+          text="Find what a store needs this week."
+          level={2}
+        >
+          <Link href="#order" label="Read part 1" />
+        </Card>
+        <Card slot="pack" title="I pack orders" text="See which shelf to go to first." level={2}>
+          <Link href="#pack" label="Read part 2" />
+        </Card>
+        <Card
+          slot="send"
+          title="I send orders"
+          text="Give each order to the right driver."
+          level={2}
+        >
+          <Link href="#send" label="Read part 3" />
+        </Card>
+      </CardGrid>
+      <Part
+        id="order"
+        number="1"
+        kicker=""
+        title="Order goods"
+        lead="What each store needs."
+        level={2}
+      >
+        {rows.map((row) => <p>{row}</p>)}
+      </Part>
+    </Frame>
+    {theme.startsWith('classic') && <style is:inline set:html={classic} />}
+  </body>
+</html>

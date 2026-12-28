@@ -64,6 +64,25 @@ export const Long = {
   },
 };
 
+export const TallMesh = {
+  args: fixtures.tallMesh,
+  play: async ({ canvasElement }: Play) => {
+    const { root, mesh } = partsOf(canvasElement);
+    const [box, field] = [root, mesh].map((element) => element.getBoundingClientRect());
+    await expect(field?.top).toBe(box?.top);
+    await expect(field?.height).toBeCloseTo(Math.max(window.innerHeight, box?.height ?? 0), 0);
+    await expect(getComputedStyle(firstOf(root, '.ui-lead')).color).toBe(
+      tokenRgb('--ui-color-text'),
+    );
+    root.style.minBlockSize = '200vh';
+    await expect(mesh.getBoundingClientRect().height).toBe(root.getBoundingClientRect().height);
+    root.style.removeProperty('min-block-size');
+    printOn(canvasElement);
+    await expect(getComputedStyle(mesh).display).toBe('none');
+    delete canvasElement.dataset.mode;
+  },
+};
+
 export const Word = {
   tags: ['visual-none'],
   args: { title: 'Internationalisationconfigurationreference' },

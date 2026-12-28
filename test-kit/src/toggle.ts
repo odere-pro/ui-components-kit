@@ -19,11 +19,19 @@ export const fillsWithInk = (button: HTMLElement): Promise<void> =>
     await expect(getComputedStyle(button).color).toBe(tokenRgb('--ui-color-page'));
   });
 
+const hasQuietFill = (button: HTMLElement, quiet: string): boolean => {
+  const { backgroundColor, backgroundImage } = getComputedStyle(button);
+  const isOnSide =
+    backgroundImage.startsWith(`linear-gradient(${quiet}`) &&
+    backgroundColor === tokenRgb('--ui-color-side');
+  return isOnSide || (backgroundImage === 'none' && backgroundColor === quiet);
+};
+
 export const looksQuiet = (button: HTMLElement): boolean =>
-  fillOf(button) === quietFillBeside(button);
+  hasQuietFill(button, quietFillBeside(button));
 
 export const fillsQuiet = async (button: HTMLElement): Promise<void> => {
   await waitFor(() => expect(button).toHaveAttribute('aria-expanded', 'false'));
   const quiet = quietFillBeside(button);
-  await waitFor(() => expect(fillOf(button)).toBe(quiet));
+  await waitFor(() => expect(hasQuietFill(button, quiet)).toBe(true));
 };

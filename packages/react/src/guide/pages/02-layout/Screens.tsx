@@ -36,6 +36,8 @@ export default function Screens() {
             <>
               <li>
                 The navigation column becomes a bar at the top. Its button opens the list of pages.
+                The bar is glass, so the content shows through it. Give your own text in it the text
+                colour, not the muted one.
               </li>
               <li>
                 The title goes from <KitValue size="type.display.size" /> to{' '}

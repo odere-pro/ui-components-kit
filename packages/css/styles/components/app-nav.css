@@ -208,7 +208,7 @@
 
     .ui-app-nav > ul {
       position: absolute;
-      inset-block-start: 100%;
+      inset-block-start: calc(100% + var(--ui-border-width));
       inset-inline: 0;
       display: none;
       max-block-size: calc(100dvh - var(--ui-height-large));

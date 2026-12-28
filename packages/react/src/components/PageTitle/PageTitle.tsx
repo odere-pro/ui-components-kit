@@ -15,12 +15,21 @@ export type PageTitleProps = Own & Omit<ComponentProps<'header'>, keyof Own | 'c
 
 export default function PageTitle(props: PageTitleProps) {
   const grain = partId('page-title', 'grain', useId());
-  const { title, lead, ...attributes } = givenProps(
+  const { title, lead, tallMesh, ...attributes } = givenProps(
     pageTitle.props,
     checked('PageTitle', props, pageTitleProblems),
   );
   return (
-    <header {...rootAttributes({ className: 'ui-page-title', 'data-part': 'root' }, attributes)}>
+    <header
+      {...rootAttributes(
+        {
+          className: 'ui-page-title',
+          'data-part': 'root',
+          'data-tall-mesh': tallMesh === true ? '' : undefined,
+        },
+        attributes,
+      )}
+    >
       <div data-part="mesh" aria-hidden="true">
         <svg>
           <filter id={grain}>

@@ -85,6 +85,15 @@ export const pageFaults = [
     replace: '',
   },
   {
+    id: 'glass-text',
+    layer: 'page',
+    on: 'test/glass-bar.test.mjs',
+    fault: 'A quiet Button in the glass top bar has no ground, so its text is too weak on white',
+    file: style('frame'),
+    find: 'background: linear-gradient(var(--ui-color-fill-quiet) 0 0) var(--ui-color-side);',
+    replace: 'background: var(--ui-color-fill-quiet);',
+  },
+  {
     id: 'grain-blend',
     layer: 'page',
     on: 'test/app-screen.test.mjs',
@@ -92,6 +101,15 @@ export const pageFaults = [
     file: style('page-title'),
     find: '    mix-blend-mode: overlay;\n',
     replace: '',
+  },
+  {
+    id: 'covered-content',
+    layer: 'page',
+    on: 'test/landing.test.mjs',
+    fault: 'The tall mesh of a landing area covers the text under the title',
+    file: style('frame'),
+    find: "  .ui-frame > main > [data-slot='content'] {\n    position: relative;\n    z-index: 0;\n",
+    replace: "  .ui-frame > main > [data-slot='content'] {\n",
   },
   {
     id: 'cut-list',

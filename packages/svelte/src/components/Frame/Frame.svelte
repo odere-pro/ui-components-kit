@@ -28,7 +28,7 @@
 
   const uid = $props.id();
   const { children, top, header, left, right, ...props }: Props = $props();
-  const { leftLabel, rightLabel, skipLabel, sideControls, ...attributes } = $derived(
+  const { leftLabel, rightLabel, skipLabel, sideControls, rightWideOnly, ...attributes } = $derived(
     givenProps(
       frame.props,
       checked('Frame', props, (given) => frameProblems(given, right !== undefined)),
@@ -43,7 +43,11 @@
   );
   const root = $derived(
     rootAttributes(
-      { class: 'ui-frame', 'data-ui-side-controls': controls ? '' : undefined },
+      {
+        class: 'ui-frame',
+        'data-ui-side-controls': controls ? '' : undefined,
+        'data-ui-right-wide-only': rightWideOnly === true ? '' : undefined,
+      },
       attributes,
     ),
   );

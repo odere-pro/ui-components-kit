@@ -24,7 +24,7 @@ const right = Astro.slots.has('right') ? (await Astro.slots.render('right')).tri
 const problems = frameProblems(Astro.props, right !== '');
 if (problems.length > 0) throw new Error(`Frame: ${problems.join('; ')}`);
 
-const { leftLabel, rightLabel, skipLabel, sideControls, ...attributes } = givenProps(
+const { leftLabel, rightLabel, skipLabel, sideControls, rightWideOnly, ...attributes } = givenProps(
   frame.props,
   Astro.props,
 );
@@ -33,7 +33,11 @@ const ids = controls
   ? { left: partId('frame', 'left'), right: partId('frame', 'right') }
   : { left: undefined, right: undefined };
 const root = rootAttributes(
-  { class: 'ui-frame', 'data-ui-side-controls': controls ? '' : undefined },
+  {
+    class: 'ui-frame',
+    'data-ui-side-controls': controls ? '' : undefined,
+    'data-ui-right-wide-only': rightWideOnly === true ? '' : undefined,
+  },
   attributes,
 );
 ---

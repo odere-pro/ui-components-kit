@@ -232,6 +232,10 @@ function checkMotion(decl, rules, out) {
       );
 }
 
+const TOP_BAR = /\.ui-frame\s*>\s*:is\(\[data-slot='top'\], \[data-slot='left'\]\)[^\s,]*/;
+const isTopBarGlass = ({ selector, value }) =>
+  TOP_BAR.test(selector) && value === 'blur(var(--ui-space-3)) saturate(160%)';
+
 export function scanStyle(css, rules, { theme = false } = {}) {
   const out = [];
   let moves = null;
@@ -256,7 +260,7 @@ export function scanStyle(css, rules, { theme = false } = {}) {
       out.push(
         finding(decl, 'K-2', 'the control shrinks when pressed', 'change the fill, not the size'),
       );
-    if (/backdrop-filter/.test(decl.prop) && !/\bnone\b/.test(decl.value))
+    if (/backdrop-filter/.test(decl.prop) && !/\bnone\b/.test(decl.value) && !isTopBarGlass(decl))
       out.push(
         finding(
           decl,

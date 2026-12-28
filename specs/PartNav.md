@@ -65,6 +65,7 @@ Bottom line: a PartNav is a list of links to the parts of a long page. Each row 
 | current | The part is in view. The behaviour `scrollspy` writes `aria-current="location"` on its Link. The Link and its counter have the text colour, and the text does not move (K-11, Q-6) |
 | hover | The pointer is on a Link. Its text has the text colour (K-11) |
 | focus-visible | A Link has the keyboard focus. The focus ring shows (L-4) |
+| glass top bar | The PartNav is in the top bar of a Frame of less than 880 px. Each counter and each Link has `color.text` and the weight 400. The current ones have the weight 500 (S-3, Q-8) |
 | mobile screen | On a screen with a coarse pointer, each row is 55 px. The page puts the list at the start of the content (Q-3) |
 
 - The PartNav has no `disabled`, `invalid` or `loading` state.
@@ -78,6 +79,7 @@ The style reads only `--ui-*` variables. The Link tokens are in [Link](Link.md).
 | `space.4` | `--ui-space-4` | 13 px | L-1 | The gap between 2 rows on a wide screen. A row of 21 px and the gap give 34 px from row to row (Q-1) |
 | `height.large` | `--ui-height-large` | 55 px | L-3, S-5 | The least height of a row on a screen with a coarse pointer (Q-3, S-5) |
 | `type.label.*` | `--ui-type-label-*` | 13 px, line height 21 px, weight 500, letter spacing 0.08em, uppercase | T-2, K-11 | The counter and the Link (Q-2) |
+| `type.body.weight` | `--ui-type-body-weight` | 400 | S-3, T-2 | In the glass top bar of a Frame, each counter and each Link that is not current. So the weight of 500 marks the current one (Q-8) |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | The counter and the Link |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2: muted, C-5: muted on side | The counter and the Link of each part that is not current, also in the side column (Q-4) |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2: text, K-11 | The Link on hover. The Link and the counter of the current part (Q-6) |
