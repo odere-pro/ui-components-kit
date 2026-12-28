@@ -43,9 +43,15 @@
     {/each}
   {/snippet}
   {#each data.parts as { id, number, label, sections } (id)}
-    <Part {id} {number} kicker="Part {number}" title={label} level={2}>
-      {#each sections as section (section.id)}
-        <Section id={section.id} title={section.label} level={3}>
+    <Part {id} {number} kicker="" showNumber title={label} level={2}>
+      {#each sections as section, index (section.id)}
+        <Section
+          id={section.id}
+          number="{number}.{index + 1}"
+          title={section.label}
+          linkLabel="Link to {section.label}"
+          level={3}
+        >
           <div style="block-size: 90vh"></div>
         </Section>
       {/each}

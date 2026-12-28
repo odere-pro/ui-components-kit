@@ -130,6 +130,7 @@ The owner took the recommended option of each question on 2026-12-22. This table
 | `noLead` | `id: "use"`, `number: "2"`, `kicker: "Part 2"`, `title: "Use it"`, no `lead`, 2 Sections in the slot | No Lead. The title is followed by the first Section |
 | `long` | `id: "long-start"`, `number: "12"`, `kicker: "Part 12 of the reference"`, `title: "A part with a long title that must wrap onto more than one line"`, `lead: "One long sentence that tells the reader what the part shows and why each section is important."`, 2 Sections in the slot | A title and a Lead that wrap |
 | `inDocLayout` | `id: "set-up"`, `number: "3"`, `kicker: "Part 3"`, `title: "Set up"`, `lead: "What the part sets up."`, `level: 2`, 2 Sections of level 3 in the slot | The `h2` title of the role H2, as in a DocLayout |
+| `showNumber` | As `default`, with `kicker: ""`, no `lead`, `showNumber: true`, and 2 Sections with the numbers "1.1" and "1.2" | The titles "1. Start", "1.1" and "1.2". No Kicker and no Lead (Q-10) |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
@@ -139,12 +140,11 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `narrow` | As `pair`, in a frame of 390 px | The mobile screen (S-5) |
 | `fullWidth` | As `default`, with a paragraph of 400 characters, in a frame of 1280 px | The text is as wide as the slot (Q-9) |
 | `shortLines` | As `fullWidth`, in an element that sets `--ui-width-text: var(--ui-width-measure)` | The text is 672 px wide or less (Q-9) |
-| `numbered` | As `default`, with `kicker: ""`, no `lead`, `showNumber: true`, and 2 Sections with the numbers "1.1" and "1.2" | The titles "1. Start", "1.1" and "1.2". No Kicker and no Lead (Q-10) |
 
 - The tests check `fullWidth` and `shortLines` in each library.
 - Show each fixture on the page and on the surface, in the dark mode and the light mode.
-- The fixtures `default`, `noLead` and `long` show a Part alone, so the title is an `h1` (Q-1). The fixture `inDocLayout` shows the `h2` title of a Part in a DocLayout.
-- The fixture names `default`, `noLead`, `long` and `inDocLayout` are the names of the core contract. The cases `pair`, `narrow`, `fullWidth` and `shortLines` are new.
+- The fixtures `default`, `noLead`, `long` and `showNumber` show a Part alone, so the title is an `h1` (Q-1). The fixture `inDocLayout` shows the `h2` title of a Part in a DocLayout.
+- The fixture names `default`, `noLead`, `long`, `inDocLayout` and `showNumber` are the names of the core contract. The cases `pair`, `narrow`, `fullWidth` and `shortLines` are new.
 
 ## Questions to the owner
 

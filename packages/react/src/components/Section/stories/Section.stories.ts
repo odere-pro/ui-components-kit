@@ -1,5 +1,5 @@
 import { section } from '@odere-pro/ui-components-kit-core';
-import { expect } from 'storybook/test';
+import { expect, userEvent } from 'storybook/test';
 import Section from '../Section.tsx';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import {
@@ -80,6 +80,29 @@ const onSurface = (fixture: object, title: 'h2' | 'h3') => ({
 export const DefaultOnSurface = onSurface(fixtures.default, 'h2');
 export const LongOnSurface = onSurface(fixtures.long ?? fixtures.default, 'h2');
 export const InDocLayoutOnSurface = onSurface(fixtures.inDocLayout ?? fixtures.default, 'h3');
+
+export const Numbered = {
+  args: { ...fixtures.default, number: '1.1', linkLabel: 'Link to Install', slots },
+  play: async (play: Play) => {
+    await body(play, 'h2');
+    const heading = firstOf<HTMLElement>(play.canvasElement, 'h2');
+    const link = firstOf<HTMLElement>(heading, 'a');
+    const muted = tokenRgb('--ui-color-muted');
+    await expect(heading).toHaveTextContent(/^1\.1 Install#$/);
+    await expect(getComputedStyle(firstOf(heading, '[data-part="number"]')).color).toBe(muted);
+    await expect(link).toHaveAccessibleName('Link to Install');
+    await expect(getComputedStyle(link).color).toBe(muted);
+    await expect(getComputedStyle(link).textDecorationLine).toBe('none');
+    await expect(getComputedStyle(link).marginLeft).toBe('5px');
+    await expect(getComputedStyle(link).opacity).toBe('0');
+    const { width } = link.getBoundingClientRect();
+    await userEvent.tab();
+    await expect(link).toHaveFocus();
+    await expect(getComputedStyle(link).opacity).toBe('1');
+    await expect(link.getBoundingClientRect().width).toBe(width);
+    link.blur();
+  },
+};
 
 export const FullWidth = {
   tags: ['visual-none'],

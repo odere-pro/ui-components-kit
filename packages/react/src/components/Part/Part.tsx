@@ -21,6 +21,7 @@ export default function Part({ children, ...props }: PartProps) {
     kicker,
     title,
     lead,
+    showNumber = false,
     level = 1,
     ...attributes
   } = givenProps(part.props, checked('Part', props, partProblems));
@@ -33,7 +34,10 @@ export default function Part({ children, ...props }: PartProps) {
     <section {...root}>
       <header>
         {kicker.trim() !== '' && <Kicker text={kicker} />}
-        <Heading>{title}</Heading>
+        <Heading>
+          {showNumber && <span data-part="number">{`${number}.`}</span>}
+          {showNumber ? ` ${title}` : title}
+        </Heading>
         {lead !== undefined && <Lead text={lead} />}
       </header>
       {children}

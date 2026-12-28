@@ -127,6 +127,15 @@ export const faults = [
     replace: '@container ui-breadcrumbs (width < 44px)',
   },
   {
+    id: 'part-number',
+    layer: 'render',
+    on: 'components/Part/',
+    fault: 'The title of a Part does not show its number, so it does not match the PartNav',
+    file: component('Part'),
+    find: '{showNumber && <>',
+    replace: '{false && <>',
+  },
+  {
     id: 'point-table',
     layer: 'render',
     on: 'components/LineChart/',

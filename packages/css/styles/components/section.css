@@ -1,5 +1,7 @@
 @layer reset, tokens, base, components;
 
+@import url('../shared/heading-link.css');
+
 @layer components {
   .ui-section {
     margin: 0;
@@ -27,6 +29,10 @@
     overflow-wrap: anywhere;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-section > :is(h2, h3) > [data-part='number'] {
+    color: var(--ui-color-muted);
   }
 
   .ui-section > h2 {

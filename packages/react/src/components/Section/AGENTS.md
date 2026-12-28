@@ -29,6 +29,7 @@ All files of the Section are in this folder: the code, the example, the stories 
 
 The component needs:
 
+- Other components: [Link](../Link)
 - Shared files: [checked.ts](../../checked.ts), [has-content.ts](../../has-content.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
