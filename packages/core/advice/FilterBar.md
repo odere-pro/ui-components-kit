@@ -26,6 +26,7 @@ timestamp: 2026-12-23T12:30:00Z
 - A DataTable or a Table on the same page. The prop `table` is the `id` of that table. For cards, use `list` in place of `table`.
 - For a DataTable: its prop `filterColumns`. It names the columns that the chips read.
 - For a Table: the slot `rowsContent`, with `data-values` on each `tr` of the `tbody`, such as `<tr data-values="waiting">`. A row with 2 filter values has a space between them.
+- A row can have a note under it (see the Table). The count leaves the notes out, and a note goes away with its row.
 - For cards: `list` is the `id` of a `ul` with an `li` for each card. Put `data-values` on each `li`, such as `<li data-values="error">`, and name the `ul` with `aria-label` or `aria-labelledby`.
 - For a search: `searchField` is the `id` of a Field with `type="search"`. The name of an item is its first `th` or heading, or its `data-name`.
 - Code that changes the text of the search field sends an `input` event on the `input` too. Without it, the items stay as they are. A reset of the form needs no event.
@@ -35,6 +36,7 @@ timestamp: 2026-12-23T12:30:00Z
 - `label` names the group of chips for a screen reader, such as "Filter by result".
 - `count` is the text that a screen reader hears after each press. It also shows under the chips.
 - 1 chip is always on. A press on that chip changes nothing.
+- A link or an address that goes to a row turns on the first chip when another chip hides that row. So give a row an `id`, and a link to it always works. A search text stays, and it can still hide the row.
 
 ## Mistakes
 

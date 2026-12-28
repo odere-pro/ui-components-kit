@@ -30,6 +30,8 @@ All files of the FilterBar are in this folder: the code, the example, the storie
 | `stories/FilterBarCards.astro` | Used by the stories only |
 | `stories/FilterBarCards.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FilterBarCases.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FilterBarNotes.astro` | Used by the stories only |
+| `stories/FilterBarNotes.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FilterBarOwnRows.astro` | Used by the stories only |
 | `stories/FilterBarTable.astro` | Used by the stories only |
 

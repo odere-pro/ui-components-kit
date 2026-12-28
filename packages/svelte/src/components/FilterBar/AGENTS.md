@@ -30,6 +30,8 @@ All files of the FilterBar are in this folder: the code, the example, the storie
 | `stories/FilterBarCards.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FilterBarCards.svelte` | Used by the stories only |
 | `stories/FilterBarCases.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FilterBarNotes.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FilterBarNotes.svelte` | Used by the stories only |
 | `stories/FilterBarOwnRows.svelte` | Used by the stories only |
 | `stories/FilterBarTable.svelte` | Used by the stories only |
 
