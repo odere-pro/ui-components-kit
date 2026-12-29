@@ -11,8 +11,10 @@ const CONTROLS =
 const describe = (): { isEnd: boolean; keys: string[] } => {
   const active = document.activeElement;
   if (active === null || active === document.body) return { isEnd: true, keys: [] };
-  const isSeen = active.hasAttribute('data-walked');
-  active.setAttribute('data-walked', '');
+  const seen = (Reflect.get(window, 'walked') as WeakSet<Element> | undefined) ?? new WeakSet();
+  Reflect.set(window, 'walked', seen);
+  const isSeen = seen.has(active);
+  seen.add(active);
   if (isSeen) return { isEnd: true, keys: [] };
   if (active.matches('[type="checkbox"], [type="radio"]'))
     return { isEnd: false, keys: ['Space', 'ArrowDown'] };
@@ -43,17 +45,16 @@ const pointOf = ({ selector, index }: { selector: string; index: number }) => {
 };
 
 const markShown = (selector: string): void => {
-  for (const element of document.querySelectorAll(selector))
-    element.toggleAttribute(
-      'data-shown',
-      element.checkVisibility({ visibilityProperty: true, opacityProperty: true }),
-    );
+  const isShown = (element: Element) =>
+    element.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+  Reflect.set(window, 'shown', new Set([...document.querySelectorAll(selector)].filter(isShown)));
 };
 
 const newPoint = (selector: string) => {
+  const shown = Reflect.get(window, 'shown') as ReadonlySet<Element>;
   const opened = [...document.querySelectorAll(selector)].find(
     (element) =>
-      !element.hasAttribute('data-shown') &&
+      !shown.has(element) &&
       element.checkVisibility({ visibilityProperty: true, opacityProperty: true }),
   );
   if (opened === undefined || opened.matches('[type="file"]')) return undefined;
