@@ -178,6 +178,32 @@ describe('C-1 scrollspy', () => {
     );
   });
 
+  it('LD-7 says the start text before the first part, and the part from there on', () => {
+    page();
+    const counter = document.querySelector<HTMLElement>('[data-ui-counter]')!;
+    counter.dataset.start = 'Start';
+    const [first, second] = [document.getElementById('p1')!, document.getElementById('p2')!];
+    first.getBoundingClientRect = rect(900);
+    const stop = bindScrollspy(document, window);
+    expect(counter.textContent).toBe('Start');
+    expect(document.querySelector('[aria-current]')).toBeNull();
+    first.getBoundingClientRect = rect(0);
+    window.dispatchEvent(new Event('resize'));
+    expect(counter.textContent).toBe('Part 1 of 2');
+    first.getBoundingClientRect = rect(-9000);
+    second.getBoundingClientRect = rect(-5000);
+    window.dispatchEvent(new Event('resize'));
+    expect(counter.textContent).toBe('Part 2 of 2');
+    stop();
+  });
+
+  it('keeps the number of the first part before it when there is no start text', () => {
+    page();
+    document.getElementById('p1')!.getBoundingClientRect = rect(900);
+    bindScrollspy(document, window)();
+    expect(document.querySelector('[data-ui-counter]')?.textContent).toBe('Part 1 of 2');
+  });
+
   it('does nothing on a page with no parts', () => {
     document.body.replaceChildren();
     const counter = document.createElement('p');

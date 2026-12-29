@@ -33,4 +33,10 @@ describe('W22-3 ProgressBar: the props that the build refuses', () => {
   it('accepts a value out of range, because the component keeps it in range', () => {
     expect(progressBarProblems({ value: 140, label: 'Read', text: '100%' })).toEqual([]);
   });
+
+  it('refuses a detailStart with no detailTemplate, because no script would write it', () => {
+    const props = { value: 0, label: 'Read', text: '0%', detailStart: 'Start' };
+    expect(progressBarProblems(props)).toEqual(['detailStart: it needs a detailTemplate']);
+    expect(progressBarProblems({ ...props, detailTemplate: 'Part {part}' })).toEqual([]);
+  });
 });

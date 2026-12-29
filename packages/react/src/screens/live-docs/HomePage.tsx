@@ -21,7 +21,7 @@ import DocsSite from './DocsSite.tsx';
 import { documentHref } from './documents.ts';
 import { partLinks, parts, readers } from './page.ts';
 
-const place = `Part 1 of ${String(parts.length)}`;
+const start = 'Start';
 const placeTemplate = 'Part {part} of {total}';
 
 const nav = (
@@ -35,8 +35,8 @@ const nav = (
       <PartNav label="Parts of the docs" parts={partLinks} />
     </Popover>
     <p className="live-docs-place">
-      <span data-ui-counter="" data-text={placeTemplate}>
-        {place}
+      <span data-ui-counter="" data-text={placeTemplate} data-start={start}>
+        {start}
       </span>
     </p>
     <div className="live-docs-parts">
@@ -53,8 +53,9 @@ const foot = (
       value={0}
       text="0%"
       template="{percent}%"
-      detail={place}
+      detail={start}
       detailTemplate={placeTemplate}
+      detailStart={start}
       variant="dotted"
     />
     <ul className="live-docs-links">

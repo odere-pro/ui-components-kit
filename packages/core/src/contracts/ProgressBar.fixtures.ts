@@ -27,6 +27,16 @@ export const progressBarFixtures = {
     detail: 'Part 2 of 9',
     variant: 'dotted',
   },
+  dottedStart: {
+    value: 0,
+    label: 'Read so far',
+    text: '0%',
+    template: '{percent}%',
+    detail: 'Start',
+    detailTemplate: 'Part {part} of {total}',
+    detailStart: 'Start',
+    variant: 'dotted',
+  },
   dottedEmpty: { value: 0, label: 'Read so far', text: '0%', variant: 'dotted' },
   dottedFull: { value: 100, label: 'Read so far', text: '100%', variant: 'dotted' },
   dottedLong: {

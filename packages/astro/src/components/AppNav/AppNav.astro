@@ -2,6 +2,7 @@
 import '@odere-pro/ui-components-kit-css/components/app-nav.css';
 import {
   appNav,
+  appNavGroups,
   givenProps,
   appNavProblems,
   partId,
@@ -10,6 +11,7 @@ import {
 } from '@odere-pro/ui-components-kit-core';
 import { chevronDown16, navigation16 } from '@odere-pro/ui-components-kit-icons';
 import Button from '../Button/Button.astro';
+import NavLink from './NavLink.astro';
 import type { HTMLAttributes } from 'astro/types';
 import { iconNamed, missingIcons } from '../../icon-named.ts';
 
@@ -23,6 +25,10 @@ const { label, appName, menuLabel, moreLabel, items, ...attributes } = given;
 const list = partId('app-nav', 'list');
 const moreList = moreLabel === undefined ? undefined : partId('app-nav', 'more');
 const current = items.find((item) => item.current === true);
+const groups = appNavGroups(items).map((group, at) => ({
+  ...group,
+  id: partId('app-nav', `group-${String(at)}`),
+}));
 const root = rootAttributes(
   { class: 'ui-app-nav', 'aria-label': label, 'data-part': 'root', 'data-ui-app-nav': '' },
   attributes,
@@ -42,13 +48,20 @@ const root = rootAttributes(
   /></Button>
   {current && <p data-part="page-name" aria-hidden="true">{current.label}</p>}
   <ul id={list} role="list" data-part="list">
-    {items.map((item) => <li>
-      <a href={item.href} data-part="link" aria-current={item.current === true ? 'page' : undefined}
-        >{item.icon !== undefined && <Fragment set:html={iconNamed(item.icon, 20)} />}<span
-          >{item.label}</span
-        ></a
-      >
-    </li>)}
+    {groups.map((group) =>
+      group.label === undefined ? (
+        group.items.map((item) => <NavLink {...item} />)
+      ) : (
+        <li data-part="group">
+          <p id={group.id}>{group.label}</p>
+          <ul role="list" aria-labelledby={group.id}>
+            {group.items.map((item) => (
+              <NavLink {...item} />
+            ))}
+          </ul>
+        </li>
+      ),
+    )}
   </ul>
   {moreLabel !== undefined && <div data-part="more" hidden>
     <Button label={moreLabel} data-part="more-button" aria-expanded="false" aria-controls={moreList}

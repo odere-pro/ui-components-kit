@@ -27,7 +27,8 @@ Bottom line: a ProgressBar is a native progress bar that shows how far a task or
 - The behaviour sets the value of the bar to percent × `max` ÷ 100. It puts the percent in place of `{percent}` in the template and writes the result to the value text and to `aria-valuetext`.
 - The behaviour changes only the first `{percent}` of the template.
 - The behaviour `progress` never changes the `detail`.
-- With a `detailTemplate`, the `detail` names the part in view while the page scrolls. The behaviour `scrollspy` puts the number of the part in place of `{part}` and the count of the Parts in place of `{total}`. It is the same behaviour that marks the current part of a PartNav, so the 2 name the same part, also after a jump and at the end of the page ([Toc](Toc.md)). Before the first Part and after the last Part, the PartNav marks no part, and the `detail` names the first or the last part. It also writes the `id` of the part in view into the page address, as the [PartNav](PartNav.md) does, also on a page with no PartNav.
+- With a `detailTemplate`, the `detail` names the part in view while the page scrolls. The behaviour `scrollspy` puts the number of the part in place of `{part}` and the count of the Parts in place of `{total}`. It is the same behaviour that marks the current part of a PartNav, so the 2 name the same part, also after a jump and at the end of the page ([Toc](Toc.md)). Before the first Part and after the last Part, the PartNav marks no part. With no `detailStart`, the `detail` then names the first or the last part. It also writes the `id` of the part in view into the page address, as the [PartNav](PartNav.md) does, also on a page with no PartNav.
+- With a `detailStart`, the `detail` has this text while the page is before the first Part, for example "Start" on a landing area. So the text and the PartNav agree that no part is in view (Q-21). After the last Part, the `detail` still names the last part.
 - The `detail` is the text before the script runs. It stays when the page has no Part. A `detailTemplate` with no `detail` shows no text before the script runs.
 - With no `detailTemplate`, the `detail` keeps the text that the page wrote, and the page changes it.
 - The filled part of a bar with a `template` grows with the scroll, with no transition (Q-7, Q-20).
@@ -49,7 +50,7 @@ Bottom line: a ProgressBar is a native progress bar that shows how far a task or
 | track | The full length of the bar, from 0 to `max` |
 | filled part | The part of the track from 0 to the value |
 | value text | A `span` element with `aria-hidden="true"`, placed after the `progress` element. Its text comes from the prop `text` or the template. A screen reader hears the same text from `aria-valuetext`. See [Proposed terms](#proposed-terms) |
-| detail | A `p` element under the bar, from the prop `detail`. With no `detail`, the component writes no element. With a `detailTemplate`, it has `data-ui-counter`, and `data-text` with the template |
+| detail | A `p` element under the bar, from the prop `detail`. With no `detail`, the component writes no element. With a `detailTemplate`, it has `data-ui-counter`, and `data-text` with the template. With a `detailStart`, it also has `data-start` |
 
 - The ProgressBar has no slot. Each text comes from a prop.
 - The bar takes the width of its container that the value text does not use.
@@ -70,6 +71,7 @@ Bottom line: a ProgressBar is a native progress bar that shows how far a task or
 | `template` | `string` | No value | The value text while the page scrolls. `{percent}` becomes the percent read. With it, the bar follows the scroll |
 | `detail` | `string` | No value | The text under the bar |
 | `detailTemplate` | `string` | No value | The `detail` while the page scrolls. `{part}` becomes the number of the part in view, and `{total}` the count of the Parts. It needs a `detail` |
+| `detailStart` | `string` | No value | The `detail` while the page is before the first Part. It needs a `detailTemplate` |
 | `variant` | `plain`, `dotted` | `plain` | The look of the bar |
 
 - One function of the core package keeps the value between 0 and `max`. The Astro, Svelte and React libraries and the behaviour `progress` call the same function. It gives these results:
@@ -162,6 +164,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `dotted` | `value: 11`, `label: "Read so far"`, `text: "11%"`, `detail: "Part 2 of 9"`, `variant: "dotted"` | The look `dotted`, with a value that ends in a dot |
 | `dottedEmpty` | `value: 0`, `label: "Read so far"`, `text: "0%"`, `variant: "dotted"` | The dots of the track only |
 | `dottedFull` | `value: 100`, `label: "Read so far"`, `text: "100%"`, `variant: "dotted"` | A filled part over the full track |
+| `dottedStart` | `value: 0`, `label: "Read so far"`, `text: "0%"`, `template: "{percent}%"`, `detail: "Start"`, `detailTemplate: "Part {part} of {total}"`, `detailStart: "Start"`, `variant: "dotted"` | A bar on a page with a landing area before part 1 |
 | `dottedLong` | As `long`, with `detail: "Part 1 of the long guide, which has 9 parts"`, `detailTemplate: "Part {part} of the long guide, which has {total} parts"` and `variant: "dotted"` | A `dotted` bar that follows the scroll, with a long `detail` that names the part in view |
 
 - The fixture names are the names of the core contract, so a story has the same id in each library.
@@ -197,11 +200,12 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Q-18 | Closed. The dots of the track have less than 3:1 on the page | Owner answer, 2026-12-22: option T1. The dots are 27% of the text colour |
 | Q-19 | Closed. Does the label show above a `dotted` bar? | Owner answer, 2026-12-22: option V. The label shows above the bar, because it gives the context |
 | Q-20 | Closed. Q-7 gives no motion. How do the pixels of `dotted` move? | Owner answer, 2026-12-22: as in a bar that the owner showed. The filled part grows with the scroll of the page, with no transition, and the `detail` names the part in view (K-12) |
+| Q-21 | To confirm. On a landing area, the `detail` named part 1 while the PartNav marked no part | Built, to confirm: the prop `detailStart` gives the text. With no `detailStart`, nothing changes |
 
 - The id of the bar comes from `partId` of the core package. The function that keeps the value in range is `progress.clampValue`. The behaviour `progress` puts the template text in `aria-valuetext` too.
 - The line colour fails in print: there it is ink, so the filled part has 1:1 on the track (C-8). With `color.chart-context`, the filled part has 3:1 or more on the track in print. On the screen it has less (Q-15).
 - The bar of `plain` is centred on the line of the value text (21 px). So the bar is 8 px under the label with no row gap.
-- The core function `progressBarProblems` refuses an empty label, an empty value text, a bad `max` and a `value` of `NaN`. The build fails with the problem.
+- The core function `progressBarProblems` refuses an empty label, an empty value text, a bad `max`, a `value` of `NaN` and a `detailStart` with no `detailTemplate`. The build fails with the problem.
 
 ## Proposed terms
 

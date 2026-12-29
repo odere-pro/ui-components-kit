@@ -15,7 +15,7 @@ import { caseId, cases, sections as caseSections } from './cases.ts';
 import { documents, documentHref, homeHref } from './documents.ts';
 
 type Entry = { id: string; label: string; number: string };
-type DocsPart = { id: string; number: string; title: string; items: Entry[] };
+type DocsPart = { id: string; number: string; title: string; time: string; items: Entry[] };
 
 const entries = (part: string, sections: readonly SectionEntry[]): Entry[] =>
   sections.map(({ id, title }, index) => ({
@@ -28,30 +28,37 @@ const partOf = (
   number: string,
   id: string,
   title: string,
+  time: string,
   sections: readonly SectionEntry[],
-): DocsPart => ({ id, number, title, items: entries(number, sections) });
+): DocsPart => ({ id, number, title, time, items: entries(number, sections) });
 
 export const parts: readonly DocsPart[] = [
-  partOf('1', 'about', 'About the service', aboutSections),
-  partOf('2', 'set-up', 'Set up', stepSections),
-  partOf('3', 'architecture', 'Architecture', diagramSections),
-  partOf('4', 'reference', 'Reference', [...commandSections, ...apiSections]),
+  partOf('1', 'about', 'About the service', '2 min', aboutSections),
+  partOf('2', 'set-up', 'Set up', '4 min', stepSections),
+  partOf('3', 'architecture', 'Architecture', '5 min', diagramSections),
+  partOf('4', 'reference', 'Reference', '7 min', [...commandSections, ...apiSections]),
   {
     id: 'faq',
     number: '5',
     title: 'Questions',
+    time: '3 min',
     items: questions.map(({ id, title }, index) => ({
       id,
       label: title,
       number: numberOfQuestion(index),
     })),
   },
-  partOf('6', 'results', 'Results', [...budgetSections, ...caseSections]),
+  partOf('6', 'results', 'Results', '4 min', [...budgetSections, ...caseSections]),
 ];
 
 export type PartId = 'about' | 'set-up' | 'architecture' | 'reference' | 'faq' | 'results';
 
-export const partLinks = parts.map(({ id, number, title }) => ({ id, number, label: title }));
+export const partLinks = parts.map(({ id, number, title, time }) => ({
+  id,
+  number,
+  label: title,
+  time,
+}));
 
 export const part = (id: PartId): DocsPart => {
   const found = parts.find((one) => one.id === id);

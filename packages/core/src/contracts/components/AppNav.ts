@@ -5,6 +5,7 @@ import {
   optional,
   shape,
   string,
+  type InferGiven,
   type PropsOf,
 } from '../schema.ts';
 import { problemsOf } from '../given.ts';
@@ -32,6 +33,7 @@ export const appNav = defineContract({
         href: string(),
         icon: optional(string()),
         current: optional(boolean()),
+        group: optional(string()),
       }),
     ),
   },
@@ -58,6 +60,16 @@ export const appNav = defineContract({
         { label: 'Settings', href: '#settings' },
       ],
     },
+    groups: {
+      ...texts,
+      items: [
+        { label: 'All documents', href: '#all' },
+        { label: 'Install the service', href: '#install', group: 'Guides' },
+        { label: 'Run a backup', href: '#backup', group: 'Guides', current: true },
+        { label: 'Use 1 database', href: '#database', group: 'Decisions' },
+        { label: 'Keep the logs for 30 days', href: '#logs', group: 'Decisions' },
+      ],
+    },
     long: {
       ...texts,
       items: items.map((item) =>
@@ -71,6 +83,35 @@ export const appNav = defineContract({
 
 export type AppNavProps = PropsOf<typeof appNav>;
 
+type Given = InferGiven<typeof appNav.props>;
+export type AppNavItem = Given['items'][number];
+export type AppNavGroup = { label: string | undefined; items: AppNavItem[] };
+
+export const appNavGroups = (items: readonly AppNavItem[]): AppNavGroup[] => {
+  const groups: AppNavGroup[] = [];
+  for (const item of items) {
+    const last = groups.at(-1);
+    if (last && last.label === item.group) last.items.push(item);
+    else groups.push({ label: item.group, items: [item] });
+  }
+  return groups;
+};
+
+const groupProblems = ({ items, moreLabel }: Given): string[] => {
+  const labels = appNavGroups(items).map(({ label }) => label);
+  const named = labels.filter((label) => label !== undefined);
+  const twice = named.filter((label, index) => named.indexOf(label) !== index);
+  return [
+    ...[...new Set(twice)].map((label) => `items: the group "${label}" is in 2 places`),
+    ...(labels.lastIndexOf(undefined) > 0
+      ? ['items: an item with no group is after a group. Put it first']
+      : []),
+    ...(named.length > 0 && moreLabel !== undefined
+      ? ['moreLabel: a list with groups has no button for more links']
+      : []),
+  ];
+};
+
 export const appNavProblems = problemsOf(appNav.props, (props) => [
   ...emptyText(props, ['label', 'menuLabel']),
   ...(props.items.length === 0 ? ['items: the list is empty'] : []),
@@ -80,4 +121,5 @@ export const appNavProblems = problemsOf(appNav.props, (props) => [
   ...(props.items.filter(({ current }) => current === true).length > 1
     ? ['items: more than 1 item is current']
     : []),
+  ...groupProblems(props),
 ]);

@@ -1,7 +1,7 @@
 import { frame, partNav } from '@odere-pro/ui-components-kit-core';
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import Frame from '../../Frame/Frame.astro';
-import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { cutOnOneLine, ringInView } from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
 import StoryText from '../../../test/StoryText.astro';
 import PartNav from '../PartNav.astro';
@@ -11,6 +11,13 @@ type Play = { canvasElement: HTMLElement };
 const slots = {
   left: { component: PartNav, props: partNav.fixtures.long },
   default: { component: StoryText, props: { paragraphs: ['The first paragraph of the page.'] } },
+};
+const withTimes = {
+  label: 'All the parts',
+  parts: (partNav.fixtures.long?.parts ?? []).map((part, i) => ({
+    ...part,
+    time: `${String(i + 3)} min`,
+  })),
 };
 const rows = (canvas: HTMLElement) => [...canvas.querySelectorAll<HTMLElement>('nav li')];
 const links = (canvas: HTMLElement) => [...canvas.querySelectorAll<HTMLElement>('nav a')];
@@ -42,5 +49,27 @@ export const Cut = {
       );
       await expect(getComputedStyle(counter, '::after').content).toBe('" "');
     }
+  },
+};
+
+export const Times = {
+  args: {
+    ...frame.fixtures.leftOnly,
+    slots: { ...slots, left: { component: PartNav, props: withTimes } },
+  },
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '1440px';
+    const nav = firstOf<HTMLElement>(canvasElement, 'nav');
+    const end = nav.getBoundingClientRect().right;
+    const times = [...canvasElement.querySelectorAll<HTMLElement>('[data-part="time"]')];
+    await expect(times).toHaveLength(12);
+    for (const [i, time] of times.entries()) {
+      await expect(time.getBoundingClientRect().right).toBeCloseTo(end, 0);
+      await cutOnOneLine(links(canvasElement)[i] as HTMLElement);
+    }
+    canvasElement.style.inlineSize = '390px';
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(390);
+    for (const part of [...links(canvasElement), ...times])
+      await waitFor(() => expect(getComputedStyle(part).color).toBe(tokenRgb('--ui-color-text')));
   },
 };

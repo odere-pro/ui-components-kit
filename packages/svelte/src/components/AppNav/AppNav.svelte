@@ -2,9 +2,11 @@
   import '@odere-pro/ui-components-kit-css/components/app-nav.css';
   import {
     appNav,
+    appNavGroups,
     appNavList,
     appNavProblems,
     partId,
+    type AppNavItem,
     type AppNavProps,
   } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
@@ -34,6 +36,12 @@
   const list = partId('app-nav', 'list', uid);
   const moreList = partId('app-nav', 'more', uid);
   const current = $derived(items.find((item) => item.current === true));
+  const groups = $derived(
+    appNavGroups(items).map((group, at) => ({
+      ...group,
+      id: partId('app-nav', `group-${String(at)}`, uid),
+    })),
+  );
   const root = $derived(
     rootAttributes(
       { class: 'ui-app-nav', 'aria-label': label, 'data-part': 'root', 'data-ui-app-nav': '' },
@@ -41,6 +49,18 @@
     ),
   );
 </script>
+
+{#snippet links(entries: AppNavItem[])}{#each entries as item, i (i)}<li>
+      <a
+        href={item.href}
+        data-part="link"
+        aria-current={item.current === true ? 'page' : undefined}
+      >
+        {#if item.icon !== undefined}{@html iconNamed(item.icon, 20)}{/if}<span>
+          {item.label}
+        </span>
+      </a>
+    </li>{/each}{/snippet}
 
 <nav {...root} {@attach whileShown(appNavList.bindAppNav, moreLabel !== undefined)}>
   {#if appName !== undefined}<p data-part="app-name">{appName}</p>{/if}
@@ -56,17 +76,12 @@
   </Button>
   {#if current}<p data-part="page-name" aria-hidden="true">{current.label}</p>{/if}
   <ul id={list} role="list" data-part="list">
-    {#each items as item, i (i)}<li>
-        <a
-          href={item.href}
-          data-part="link"
-          aria-current={item.current === true ? 'page' : undefined}
-        >
-          {#if item.icon !== undefined}{@html iconNamed(item.icon, 20)}{/if}<span>
-            {item.label}
-          </span>
-        </a>
-      </li>{/each}
+    {#each groups as group (group.id)}{#if group.label === undefined}{@render links(
+          group.items,
+        )}{:else}<li data-part="group">
+          <p id={group.id}>{group.label}</p>
+          <ul role="list" aria-labelledby={group.id}>{@render links(group.items)}</ul>
+        </li>{/if}{/each}
   </ul>
   {#if moreLabel !== undefined}<div data-part="more" hidden>
       <Button

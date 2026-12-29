@@ -21,7 +21,7 @@
   import { documentHref } from './documents.ts';
   import { partLinks, parts, readers } from './page.ts';
 
-  const place = `Part 1 of ${String(parts.length)}`;
+  const start = 'Start';
   const placeTemplate = 'Part {part} of {total}';
 </script>
 
@@ -31,7 +31,9 @@
       {#snippet icon()}{@html textBulletListLtr16}{/snippet}
       <PartNav label="Parts of the docs" parts={partLinks} />
     </Popover>
-    <p class="live-docs-place"><span data-ui-counter data-text={placeTemplate}>{place}</span></p>
+    <p class="live-docs-place">
+      <span data-ui-counter data-text={placeTemplate} data-start={start}>{start}</span>
+    </p>
     <div class="live-docs-parts"><PartNav label="Parts" parts={partLinks} /></div>
   {/snippet}
   {#snippet foot()}
@@ -41,8 +43,9 @@
       value={0}
       text="0%"
       template={'{percent}%'}
-      detail={place}
+      detail={start}
       detailTemplate={placeTemplate}
+      detailStart={start}
       variant="dotted"
     />
     <ul class="live-docs-links">

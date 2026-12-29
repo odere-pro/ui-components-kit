@@ -1,10 +1,12 @@
-import { listOf, shape, string, type Infer, type Shape } from './schema.ts';
+import { listOf, optional, shape, string, type Infer, type Shape } from './schema.ts';
 import { problemsOf } from './given.ts';
 import { emptyText, linkListProblems } from './problems.ts';
 
 export const partNavProps = {
   label: string(),
-  parts: listOf(shape({ id: string(), number: string(), label: string() })),
+  parts: listOf(
+    shape({ id: string(), number: string(), label: string(), time: optional(string()) }),
+  ),
 } satisfies Shape;
 
 export type PartNavProps = Infer<typeof partNavProps>;
