@@ -72,6 +72,22 @@ it.each([
   expect(differences.map(({ detail }) => detail).join('\n')).toContain(move);
 });
 
+it('2 libraries are equal when 1 of them takes the unknown attributes out after a press', async () => {
+  const clean = `<script>
+    document.addEventListener('click', () => {
+      for (const button of document.querySelectorAll('button'))
+        for (const { name } of [...button.attributes])
+          if (name.startsWith('data-')) button.removeAttribute(name);
+    });
+  </script>`;
+  const two = '<button>Save</button><button>Send</button>';
+  const { differences } = await compareWalks([
+    { name: 'one', folder: siteWith(two) },
+    { name: 'two', folder: siteWith(two + clean) },
+  ]);
+  expect(differences).toEqual([]);
+});
+
 it('finds an error of the page', async () => {
   const { differences } = await walk(change("'Renamed'", 'missing.name'));
   expect(differences[0]?.detail).toContain('missing is not defined');
