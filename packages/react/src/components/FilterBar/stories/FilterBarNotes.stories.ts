@@ -21,7 +21,8 @@ const partsOf = (canvasElement: HTMLElement) => {
   filters.bindFilterBars(canvasElement);
   const row = firstOf<HTMLElement>(canvasElement, '#note-order-1041');
   const note = row.nextElementSibling as HTMLElement;
-  return { canvas: within(canvasElement), row, note };
+  const count = firstOf(canvasElement, '.ui-filter-bar [role="status"]');
+  return { canvas: within(canvasElement), row, note, count };
 };
 
 export default {
@@ -34,12 +35,12 @@ export default {
 export const NoteUnderFilter = {
   args,
   play: async ({ canvasElement }: Play) => {
-    const { canvas, row, note } = partsOf(canvasElement);
-    await expect(canvas.getByRole('status')).toHaveTextContent('3 of 3 rows in Orders');
+    const { canvas, row, note, count } = partsOf(canvasElement);
+    await expect(count).toHaveTextContent('3 of 3 rows in Orders');
     await userEvent.click(firstOf(row, 'td'));
     await expect(note).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: 'Waiting' }));
-    await expect(canvas.getByRole('status')).toHaveTextContent('2 of 3 rows in Orders');
+    await expect(count).toHaveTextContent('2 of 3 rows in Orders');
     await expect(row).not.toBeVisible();
     await expect(note).not.toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: 'All' }));
@@ -51,7 +52,7 @@ export const NoteUnderFilter = {
 export const LinkToHiddenRow = {
   args,
   play: async ({ canvasElement }: Play) => {
-    const { canvas, row } = partsOf(canvasElement);
+    const { canvas, row, count } = partsOf(canvasElement);
     const { href } = window.location;
     await userEvent.click(canvas.getByRole('button', { name: 'Waiting' }));
     await expect(row).not.toBeVisible();
@@ -62,7 +63,7 @@ export const LinkToHiddenRow = {
       'aria-pressed',
       'true',
     );
-    await expect(canvas.getByRole('status')).toHaveTextContent('3 of 3 rows in Orders');
+    await expect(count).toHaveTextContent('3 of 3 rows in Orders');
     window.history.replaceState(window.history.state, '', href);
   },
 };
