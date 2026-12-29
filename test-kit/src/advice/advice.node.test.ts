@@ -64,7 +64,7 @@ describe('piecesOf', () => {
 
 describe('storyOf and componentAt', () => {
   const entries = [
-    entry('menu--docs', './src/components/Menu/example/Menu.mdx', 'docs'),
+    entry('menu--docs', './src/components/Menu/example/Menu.mdx', 'page'),
     entry('menu--default', './src/components/Menu/Menu.stories.ts'),
     entry('menu-example--example', './src/components/Menu/example/MenuExample.stories.ts'),
     entry('select--default', './src/components/Select/stories/Select.stories.ts'),
