@@ -25,6 +25,7 @@ The HTML check and the page check compare a page at rest. This check compares wh
 
 - Astro is the base. A line of the output gives the library, the story, the walk, the step and the 2 values.
 - The check stops at the first difference of a walk, because each later step can differ for the same reason.
+- A press can open a control that is out of view. The mouse walk scrolls to it and waits until the page rests before it clicks. A click in the same moment as the scroll gave another current section in each run.
 - The clock of the page stands still between the steps, so a timer cannot make a difference.
 - The check reads only what a user meets: the role, the ARIA, the text that shows, the value, the place and the focus. The HTML check compares the other attributes and has the list of the exceptions.
 - A page of the guide shows the code of its own framework, so its parts stand at other heights. There the check compares only what each step changes, with no places and with no mark of the current section. The exceptions of `src/react-guide-exceptions.ts` count here too.

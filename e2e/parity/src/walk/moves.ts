@@ -109,6 +109,7 @@ export const withPointer: Walk = async function* (page) {
     yield { move: `a click on control ${index + 1}`, state: await stateOf(page) };
     const inside = await page.evaluate(newPoint, CONTROLS);
     if (inside !== undefined) {
+      await stateOf(page);
       await page.mouse.click(inside.x, inside.y);
       yield { move: `a click inside control ${index + 1}`, state: await stateOf(page) };
     }
