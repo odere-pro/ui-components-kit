@@ -1,0 +1,44 @@
+---
+import '../shared/content.css';
+import Callout from '../../components/Callout/Callout.astro';
+import InlineCommand from '../../components/InlineCommand/InlineCommand.astro';
+import List from '../../components/List/List.astro';
+import Section from '../../components/Section/Section.astro';
+import Table from '../../components/Table/Table.astro';
+import CodeBlock from '../shared/CodeBlock.astro';
+import { copyTexts } from '../shared/code.ts';
+import { placed, type Place } from '../shared/sections.ts';
+import { answer, call, otherPort, sections, steps, tools, warning } from './data.ts';
+
+type Props = Place;
+---
+
+<Section {...placed(sections, 'install', Astro.props)}>
+  <div class="example-content">
+    <Table caption="The tools that you need" head={['Tool', 'Version', 'Job']} rows={tools} />
+    <List numbered spread>
+      <Fragment slot="itemsContent">
+        {steps.map(({ text, command, code }) => <li>
+          <p>
+            {text}{command !== undefined && (
+              <> {' '}<InlineCommand {...copyTexts} command={command} /> </>
+            )}
+          </p>
+          {code && <CodeBlock code={code} />}
+        </li>)}
+      </Fragment>
+    </List>
+    <Callout label={warning.label} icon="warning"><p>{warning.text}</p></Callout>
+  </div>
+</Section>
+<Section {...placed(sections, 'check-the-run', Astro.props)}>
+  <div class="example-content">
+    <p>Ask the service for its state. The answer has the state and the count of the orders.</p>
+    <CodeBlock code={call} />
+    <CodeBlock code={answer} />
+    <p>
+      If a different program uses port 8080, start with a different
+      port:{' '}<InlineCommand {...copyTexts} command={otherPort} />
+    </p>
+  </div>
+</Section>

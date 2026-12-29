@@ -1,0 +1,10 @@
+---
+import Example from '../shared/Example.astro';
+import BudgetChartContent from './BudgetChartContent.astro';
+
+interface Props {
+  measured?: number;
+}
+---
+
+<Example name="budget-chart"><BudgetChartContent {...Astro.props} /></Example>

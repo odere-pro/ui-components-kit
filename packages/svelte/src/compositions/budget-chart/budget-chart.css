@@ -1,0 +1,4 @@
+.budget-chart {
+  inline-size: 100%;
+  max-inline-size: var(--ui-width-measure);
+}

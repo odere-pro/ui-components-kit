@@ -1,0 +1,14 @@
+.example-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-5);
+}
+
+.example-content > :is(p, ul, ol) {
+  max-inline-size: var(--ui-width-text);
+  margin: 0;
+}
+
+.example-content > .ui-callout > p {
+  margin-block-end: 0;
+}

@@ -1,0 +1,47 @@
+---
+import '../../compositions/shared/content.css';
+import '../../compositions/shared/example.css';
+import './live-docs.css';
+import Button from '../../components/Button/Button.astro';
+import Frame from '../../components/Frame/Frame.astro';
+import Kicker from '../../components/Kicker/Kicker.astro';
+import ModeSwitch from '../../components/ModeSwitch/ModeSwitch.astro';
+import PageFoot from '../../components/PageFoot/PageFoot.astro';
+import SearchDialog from '../../components/SearchDialog/SearchDialog.astro';
+import { pageFoot, searchFor, searchId } from './page.ts';
+
+interface Props {
+  isHome: boolean;
+}
+
+const { isHome } = Astro.props;
+const opener = { 'data-ui-search-open': searchId, 'aria-haspopup': 'dialog' } as const;
+---
+
+<div data-example="live-docs">
+  <Frame
+    leftLabel="Site"
+    rightLabel="On this page"
+    skipLabel="Skip to the content"
+    sideControls
+    rightWideOnly
+  >
+    <div slot="left" class="live-docs-side">
+      <Kicker text="Store orders docs" class="live-docs-name" />
+      <Button label="Search" class="live-docs-search" {...opener} />
+      <slot name="nav" />
+      <div class="live-docs-foot">
+        <slot name="foot" />
+        <ModeSwitch label="Dark mode" />
+      </div>
+    </div>
+    <Fragment slot="header"><slot name="header" /></Fragment>
+    <div class="live-docs">
+      <Button label="Search the docs" class="live-docs-search-again" {...opener} />
+      <SearchDialog id={searchId} {...searchFor(isHome)} />
+      <slot />
+      <PageFoot {...pageFoot} />
+    </div>
+    <Fragment slot="right"><slot name="right" /></Fragment>
+  </Frame>
+</div>

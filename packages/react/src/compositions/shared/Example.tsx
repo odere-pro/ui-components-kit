@@ -8,13 +8,15 @@ import type { Bind } from './bind-example.ts';
 
 type Props = {
   name: string;
-  bind: Bind;
+  bind?: Bind;
   children: ReactNode;
   bar?: ReactNode;
   overlays?: ReactNode;
 };
 
-export default function Example({ name, bind, children, bar, overlays }: Props) {
+const nothing: Bind = () => () => undefined;
+
+export default function Example({ name, bind = nothing, children, bar, overlays }: Props) {
   const { root, ref } = useRoot<HTMLDivElement>();
   useShown(root, bind);
   return (

@@ -1,0 +1,37 @@
+---
+import '../shared/content.css';
+import FilterBar from '../../components/FilterBar/FilterBar.astro';
+import InlineCommand from '../../components/InlineCommand/InlineCommand.astro';
+import Section from '../../components/Section/Section.astro';
+import Table from '../../components/Table/Table.astro';
+import { copyTexts } from '../shared/code.ts';
+import { placed, type Place } from '../shared/sections.ts';
+import { commands, filterBar, groupLabel, rowId, sections } from './data.ts';
+
+type Props = Place;
+---
+
+<Section {...placed(sections, 'commands', Astro.props)}>
+  <div class="example-content">
+    <p>Press a command to copy it. Run it in the folder of the project.</p>
+    <FilterBar {...filterBar} />
+    <Table id={filterBar.table} caption="Commands" head={['Command', 'Job', 'Group']} rows={[]}>
+      <Fragment slot="rowsContent">
+        <thead>
+          <tr>
+            <th scope="col">Command</th>
+            <th scope="col">Job</th>
+            <th scope="col">Group</th>
+          </tr>
+        </thead>
+        <tbody>
+          {commands.map(({ command, task, group }) => <tr id={rowId(command)} data-values={group}>
+            <th scope="row" data-short><InlineCommand {...copyTexts} command={command} /></th>
+            <td>{task}</td>
+            <td data-short>{groupLabel(group)}</td>
+          </tr>)}
+        </tbody>
+      </Fragment>
+    </Table>
+  </div>
+</Section>
