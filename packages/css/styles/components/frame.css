@@ -313,11 +313,21 @@
     scroll-margin-block-start: var(--ui-height-large);
   }
 
-  .ui-frame:has(> [data-slot='top']) > main .ui-table[data-fits] > table > thead th {
+  .ui-frame:has(> [data-slot='top'])
+    > :is(main, [data-slot='right'])
+    .ui-table[data-fits]:not(dialog *, [popover] *)
+    > table
+    > thead
+    th {
     inset-block-start: var(--ui-height-large);
   }
 
-  .ui-frame:has(> [data-slot='top']) > main .ui-table[data-fits] > table > tbody :is(tr, tr *) {
+  .ui-frame:has(> [data-slot='top'])
+    > :is(main, [data-slot='right'])
+    .ui-table[data-fits]:not(dialog *, [popover] *)
+    > table
+    > tbody
+    :is(tr, tr *) {
     scroll-margin-block-start: calc(
       var(--ui-height-large) + var(--ui-type-label-line-height) + var(--ui-space-3) +
         var(--ui-border-width)
@@ -341,6 +351,15 @@
     .ui-frame:has(> [data-slot='top']) > [data-slot='left'] {
       inset-block-start: var(--ui-height-large);
       block-size: calc(100dvh - var(--ui-height-large));
+    }
+
+    .ui-frame:not([data-ui-side-controls])
+      > [data-slot='left']
+      .ui-table[data-fits]:not(dialog *, [popover] *)
+      > table
+      > thead
+      th {
+      inset-block-start: calc(-1 * var(--ui-space-6));
     }
 
     .ui-frame > [data-part='left-toggle'] {
@@ -380,6 +399,24 @@
       inset-block-start: var(--ui-height-large);
       grid-row-start: 2;
       block-size: calc(100dvh - var(--ui-height-large));
+    }
+
+    .ui-frame:has(> [data-slot='right'])
+      > [data-slot='right']
+      .ui-table[data-fits]:not(dialog *, [popover] *)
+      > table
+      > thead
+      th {
+      inset-block-start: calc(-1 * var(--ui-space-6));
+    }
+
+    .ui-frame[data-ui-side-controls]
+      > [data-slot='right']
+      .ui-table[data-fits]:not(dialog *, [popover] *)
+      > table
+      > thead
+      th {
+      inset-block-start: 0;
     }
 
     .ui-frame > [data-part='right-toggle'] {
@@ -517,11 +554,21 @@
       scroll-margin-block-start: var(--ui-height-large);
     }
 
-    .ui-frame:has(> [data-slot='left']) > main .ui-table[data-fits] > table > thead th {
+    .ui-frame:has(> [data-slot='left'])
+      > :is(main, [data-slot='right'])
+      .ui-table[data-fits]:not(dialog *, [popover] *)
+      > table
+      > thead
+      th {
       inset-block-start: var(--ui-height-large);
     }
 
-    .ui-frame:has(> [data-slot='left']) > main .ui-table[data-fits] > table > tbody :is(tr, tr *) {
+    .ui-frame:has(> [data-slot='left'])
+      > :is(main, [data-slot='right'])
+      .ui-table[data-fits]:not(dialog *, [popover] *)
+      > table
+      > tbody
+      :is(tr, tr *) {
       scroll-margin-block-start: calc(
         var(--ui-height-large) + var(--ui-type-label-line-height) + var(--ui-space-3) +
           var(--ui-border-width)

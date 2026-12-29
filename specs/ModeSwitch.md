@@ -21,6 +21,7 @@ Bottom line: ModeSwitch is a toggle with one label, such as "Dark mode". It is p
 - The component writes no `aria-label`, because the visible label is the name (Q-10).
 - The shortcut does nothing when Alt, Control or Meta is down. Shift does not stop it, because the behaviour compares the keyboard key in lower case.
 - The behaviour writes the new mode to a data attribute of the page root. It also writes the mode to the local storage of the browser, under the key `odere-pro-mode` (`mode.MODE_KEY`). The prefix keeps the key apart from the keys of other scripts on the page.
+- Each open page shows the stored mode. When another tab stores a mode, the page takes it at once. When the browser gives a page back from its cache, such as after the Back button, the page reads the stored mode again (S-4).
 - A stored mode wins over the system setting. With no stored mode, `aria-pressed` follows a change of the system setting at once.
 - If the storage refuses the write, the switch still works. Then the next visit does not keep the choice.
 - A page can hold more than one ModeSwitch. Each carries the attribute `data-ui-mode`. `mode.bindModeSwitch` binds one root, for a component that binds itself. `mode.bindModeSwitches` binds each root of a page.
@@ -123,6 +124,8 @@ The component style reads only `--ui-*` variables. The token paths come from the
   - The stored mode differs from the system setting.
   - The storage refuses the write.
   - 2 ModeSwitch on one page.
+  - Another tab stores the other mode.
+  - The browser gives the page back from its cache after another page stored the other mode.
   - The focus is not on the ModeSwitch when the user types the shortcut. The mode does not change.
   - The page prints.
 

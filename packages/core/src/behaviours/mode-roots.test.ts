@@ -9,6 +9,8 @@ const windowThatPrefers = (scheme: 'dark' | 'light'): Window =>
   ({
     document,
     localStorage: undefined,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
     matchMedia: (query: string) => ({
       matches: query === `(prefers-color-scheme: ${scheme})`,
       addEventListener: () => undefined,

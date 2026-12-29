@@ -1,0 +1,17 @@
+---
+import { table, type TableProps } from '@odere-pro/ui-components-kit-core';
+import Dialog from '../../Dialog/Dialog.astro';
+import Frame from '../../Frame/Frame.astro';
+import Table from '../Table.astro';
+
+const days = table.fixtures.stickyHead as TableProps;
+---
+
+<Frame leftLabel="Pages">
+  <p slot="top">Orders app</p>
+  <Table slot="left" {...days} caption="Orders in the side column" />
+  <p>The orders of 40 days.</p>
+  <Dialog id="orders" title="Orders" confirmLabel="Export" cancelLabel="Close">
+    <Table {...days} caption="Orders in the dialog" />
+  </Dialog>
+</Frame>
