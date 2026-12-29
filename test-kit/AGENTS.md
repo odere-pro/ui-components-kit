@@ -20,6 +20,7 @@ The 3 libraries must prove the same look and behaviour, so they use the same che
 | `src/colour.ts` | A token colour in the mode of an element, a colour with alpha on its ground, and the contrast of 2 colours |
 | `src/computed.ts` | A token and a computed style. `tokenOf`, `tokenRgb` and `colourOf` throw on a token that does not exist, or that is not a colour |
 | `src/filled-line.ts` | The line that says who filled a control (K-4): its place, its colour, its icon and the description of the control. The `Filled` story of each form part uses it |
+| `src/focus-ring.ts` | `cutSides` names each side where a scroll box cuts the focus ring of a control. `showsEachRing` moves the focus with Tab through each control of a box, scrolls to it, and fails for a ring that is cut or for content that moves |
 | `src/layout.ts` | The story text, the gap between 2 boxes, the reflow check at a width, and `takesTextWidth`: each block of text is as wide as its content, or 672 px when the page sets the limit |
 | `src/motion.ts` | A rule inside a media block, and the play time of the animations of an element |
 | `src/nav-page.ts` | A page of parts and sections for the Toc, the PartNav and the ProgressBar stories, with its scroll steps and link checks |

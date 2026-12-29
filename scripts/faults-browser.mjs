@@ -181,4 +181,13 @@ export const browserFaults = [
     find: '@container ui-error-note (width < 440px)',
     replace: '@container ui-error-note (width < 40px)',
   },
+  {
+    id: 'table-edge-ring',
+    layer: 'story',
+    on: 'components/Table/',
+    fault: 'The scroll box of a Table cuts the focus ring of a control at its edge',
+    file: style('table'),
+    find: '.ui-table:not([data-fits]):has(:is(th, td) :focus-visible) {',
+    replace: '.ui-table:not(*) {',
+  },
 ];

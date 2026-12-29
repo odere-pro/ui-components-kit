@@ -1,0 +1,38 @@
+---
+import type { TableProps } from '@odere-pro/ui-components-kit-core';
+import Button from '../../Button/Button.astro';
+import Link from '../../Link/Link.astro';
+import Table from '../Table.astro';
+
+type Props = TableProps;
+
+const { head, rows } = Astro.props;
+---
+
+<Table {...Astro.props}>
+  <Fragment slot="rowsContent">
+    <thead>
+      <tr>
+        {head.map((text) => <th scope="col">
+          <Link href={`#sort-${text}`} label={text} />
+        </th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map(([name = '', store = '', action = '']) => (
+        <>
+          <tr>
+            <th scope="row" data-short><Link href={`#${name}`} label={name} /></th>
+            <td data-short>{store}</td>
+            <td data-short><Button label={action} /></td>
+          </tr>
+          <tr>
+            <th scope="row" data-short><Button label={action} /></th>
+            <td data-short>{store}</td>
+            <td data-short><Link href={`#${name}`} label={name} /></td>
+          </tr>
+        </>
+      ))}
+    </tbody>
+  </Fragment>
+</Table>

@@ -25,12 +25,14 @@ All files of the Table are in this folder: the code, the example, the stories an
 | `Table.tsx` | The component. An app gets this file |
 | `example/Table.tsx` | The example: the code to copy for a first use |
 | `example/TableExample.stories.ts` | Shows the example in Storybook |
+| `stories/EdgeControls.tsx` | Used by the stories only |
 | `stories/FramedTable.tsx` | Used by the stories only |
 | `stories/RowNotes.tsx` | Used by the stories only |
 | `stories/SlotCells.tsx` | Used by the stories only |
 | `stories/TableCases.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableFramed.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableNotes.stories.ts` | More cases in Storybook, each with its check |
+| `stories/TableRings.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableSlot.stories.ts` | More cases in Storybook, each with its check |
 | `stories/table-cells.ts` | Used by the stories only |
 

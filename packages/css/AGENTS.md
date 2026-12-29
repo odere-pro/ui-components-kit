@@ -51,7 +51,7 @@ Give the layer order, the theme and the component styles. Each style reads only 
 | `src/markdown.test.ts` | Tests of the Markdown: code in a line (T-1), a short ID on 1 line, and the ring around a title in a `header` (L-4) |
 | `src/inline-command.test.ts` | Tests of the InlineCommand: the text of the sentence (T-1), the dotted line (K-11), the ring (L-4), the icon that takes no place (M-2), print (C-8), reduced motion (M-5) and the variables of its spec (DS-3) |
 | `src/kbd.test.ts` | Tests of the Kbd: the sign with a 1 px line (L-4), a set on 1 line (L-3), the edge in forced colours and in print, the variables of its spec (DS-3) and that a set with `hidden` does not show |
-| `src/table.test.ts` | Tests of the rows of a Table: the cells on 1 line (Q-20), the width of a long cell (Q-23), the fill on hover (Q-24), the header row that stays (Q-22) and the notes with a script, with no script and in print (Q-21) |
+| `src/table.test.ts` | Tests of the rows of a Table: the cells on 1 line (Q-20), the width of a long cell (Q-23), the fill on hover (Q-24), the header row that stays (Q-22), the room for a focus ring (L-4) and the notes with a script, with no script and in print (Q-21) |
 | `src/tabs.test.ts` | Tests of the Tabs: the line under the current tab (L-4), the fade of an end that hides a tab, the heights (S-5), the close button (DS-6), print, forced colours, reduced motion and the variables of its spec (DS-3) |
 | `src/pager.test.ts` | Tests of the Pager: the edge of the current number (Q-1), the fills (K-4), a disabled control, the heights (S-5), the narrow container, print, reduced motion, forced colours and the variables of its spec (DS-3) |
 | `src/test/read.ts` | The helper that reads a style file for the tests. The build leaves it out |
@@ -149,6 +149,7 @@ Each batch copies this pattern. Button is the reference: `styles/components/butt
 - A short cell has `white-space: nowrap`, and a layer in it takes that from the cell. So `shared/layer.css` and `tooltip.css` set `white-space: normal`.
 - A row with a long cell aligns on the first line (`baseline`). A row with short cells only is in the middle.
 - The header row stays only with `data-fits`, because `overflow` on the box makes the box the scroll area. In a Frame, `frame.css` puts it under the top bar.
+- While a control in a cell has the focus, the box has 8 px of padding and is larger by the same 8 px, so it does not cut the ring. A Link in a header cell needs 7 px at the top, because its box is higher than its line. The rule moves the box up with `inset-block-start` and takes 16 px back with `margin-block-end`. It does not set `margin-block-start`, because a Markdown text gives a table that margin after a line.
 - A note is `100cqi` wide with a negative margin of the same size, so its text does not make the columns wider. The box is a size container only while the table has notes.
 - `scripting: enabled` hides a closed note, so a page with no script shows each note.
 
