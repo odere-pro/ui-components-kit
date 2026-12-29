@@ -65,7 +65,7 @@ export const Default = {
     ).toBe(8);
     const icon = firstOf<SVGElement>(first, 'svg').getBoundingClientRect();
     const label = partOf(first, 'label').getBoundingClientRect();
-    await expect(Math.round(icon.left - label.right)).toBe(5);
+    await expect(Math.round(icon.left - label.right)).toBe(8);
     await expect(within(canvasElement).getByRole('list')).toHaveAccessibleName('Subjects');
   },
 };

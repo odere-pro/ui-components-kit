@@ -151,7 +151,7 @@
     align-items: center;
     justify-content: center;
     box-sizing: content-box;
-    inline-size: 16px;
+    inline-size: var(--ui-type-body-size);
     min-block-size: inherit;
     margin: 0;
     margin-inline-end: var(--ui-space-2);
@@ -161,6 +161,10 @@
     background: none;
     color: var(--ui-color-muted);
     cursor: pointer;
+  }
+
+  .ui-tabs [data-part='item'] > [data-part='close']:hover {
+    color: var(--ui-color-text);
   }
 
   .ui-tabs > [data-part='actions'] {
@@ -200,6 +204,10 @@
   [data-mode='print'] .ui-tabs [data-part='tab'] > span:not([data-part]) {
     max-inline-size: none;
     white-space: normal;
+  }
+
+  .ui-tabs > [data-part='row'] > [data-part='item']:active:has(:focus-visible) {
+    background: var(--ui-color-fill-quiet);
   }
 
   @media (hover: hover) and (pointer: fine) {

@@ -4,7 +4,7 @@ type OpeningSetup = {
   root: HTMLElement;
   layer: HTMLDialogElement;
   shortcut: string | undefined;
-  slash: boolean;
+  usesSlash: () => boolean;
   mac: boolean;
   signal: AbortSignal;
   open: (opener?: HTMLElement) => void;
@@ -24,7 +24,7 @@ const writesText = (event: Event): boolean => {
 };
 
 export function bindOpening(setup: OpeningSetup): void {
-  const { root, layer, shortcut, slash, mac, signal, open, close } = setup;
+  const { root, layer, shortcut, usesSlash, mac, signal, open, close } = setup;
   const page = root.ownerDocument;
   let isSlashHeld = false;
 
@@ -45,7 +45,7 @@ export function bindOpening(setup: OpeningSetup): void {
   const onSlash = (event: KeyboardEvent): void => {
     if (!event.repeat) isSlashHeld = false;
     if (isSlashHeld) return event.preventDefault();
-    if (event.repeat || !isSlash(event) || writesText(event)) return;
+    if (event.repeat || !usesSlash() || !isSlash(event) || writesText(event)) return;
     if (!root.isConnected || !canOpen()) return;
     event.preventDefault();
     isSlashHeld = true;
@@ -58,6 +58,6 @@ export function bindOpening(setup: OpeningSetup): void {
   };
 
   page.addEventListener('keydown', onShortcut, { signal });
-  if (slash) page.addEventListener('keydown', onSlash, { signal });
+  page.addEventListener('keydown', onSlash, { signal });
   page.addEventListener('click', onOpener, { signal });
 }

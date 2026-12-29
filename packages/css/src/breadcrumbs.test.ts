@@ -11,6 +11,10 @@ const has = (rules: Rule[], selector: string, declaration: string) =>
     (rule) => rule.selectors.includes(selector) && rule.declarations.includes(declaration),
   );
 
+test('L-1 the content after the Breadcrumbs starts 21 px under them', () => {
+  assert.ok(has(rulesOf(css), '.ui-breadcrumbs', 'margin-block-end: var(--ui-space-5)'));
+});
+
 test('K-11 a link of the Breadcrumbs is muted with no underline, and forced colours add it', () => {
   assert.ok(has(rulesOf(css), LINK, 'color: var(--ui-color-muted)'));
   assert.ok(has(rulesOf(css), LINK, 'text-decoration-line: none'));
@@ -54,7 +58,7 @@ test('L-1 a path wraps between 2 levels', () => {
 
 test('DS-3 the Breadcrumbs read only the variables of the section Tokens of their spec', () => {
   const listed =
-    /^--ui-(color-text|color-muted|height-control|space-[13]|font-sans|type-label-[a-z-]+)$/;
+    /^--ui-(color-text|color-muted|height-control|space-[135]|font-sans|type-label-[a-z-]+)$/;
   const read = [...css.matchAll(/var\((--ui-[\w-]+)\)/g)].map((match) => match[1]);
   assert.ok(read.length > 0);
   for (const variable of read) assert.match(variable ?? '', listed);

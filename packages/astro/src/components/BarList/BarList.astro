@@ -18,7 +18,7 @@ type Props = BarListProps & Omit<HTMLAttributes<'div'>, keyof BarListProps>;
 const problems = barListProblems(Astro.props);
 if (problems.length > 0) throw new Error(`BarList: ${problems.join('; ')}`);
 
-const { title, titleHidden, rows, max, marked, ...attributes } = givenProps(
+const { title, titleHidden, rows, max, marked, markedLabel, ...attributes } = givenProps(
   barList.props,
   Astro.props,
 );
@@ -45,6 +45,7 @@ const root = rootAttributes({ class: 'ui-bar-list', 'data-part': 'root' }, attri
           <rect width={bar.fill} height="100%"></rect>
         </svg>}
         <span data-part="number">{text}</span>
+        {i === marked && <span class="ui-visually-hidden">{markedLabel}</span>}
         {note !== undefined && <Badge label={note} tone={tone} />}
       </li>;
     })}

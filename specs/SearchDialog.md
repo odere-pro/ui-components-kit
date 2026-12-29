@@ -27,7 +27,7 @@ Bottom line: a SearchDialog is a window on top of the page with a search field a
 - The Web Content Accessibility Guidelines (WCAG) 2.1.4 cover a shortcut that is only 1 letter, digit or sign: a user who speaks to the computer or presses a key by accident starts it. A shortcut with Cmd or Ctrl does not have this risk. The prop `shortcut` changes the letter, and `off` switches the shortcut off.
 - The button has `aria-keyshortcuts`. The keys on the button are hidden from a screen reader, because that attribute gives them.
 - With `slashKey`, the sign `/` opens the window too (Q-18). It does nothing in a field, in an editable text, while a modal is open, or with Cmd, Ctrl or Alt. The sign counts, not the place of the key, because a Swedish keyboard writes `/` with Shift.
-- `slashKey` is off by default. `/` is a shortcut of 1 sign, so WCAG 2.1.4 asks for a way to turn it off. A page that sets `slashKey` gives the user that setting.
+- `slashKey` is off by default. `/` is a shortcut of 1 sign, so WCAG 2.1.4 asks for a way to turn it off. A page that sets `slashKey` gives the user that setting. A change of the prop counts from the next key.
 
 ### A place that can be hidden
 

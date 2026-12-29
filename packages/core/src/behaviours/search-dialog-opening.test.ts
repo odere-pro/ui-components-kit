@@ -40,6 +40,22 @@ describe('SearchDialog: the key / and the Buttons of the page', () => {
     expect(layer.open).toBe(true);
   });
 
+  it('follows a change of the setting for / at once', async () => {
+    const { root, layer } = setup('data-shortcut="k"');
+    stop = bindSearchDialog(root);
+    const keysOf = () => element('#trigger').getAttribute('aria-keyshortcuts');
+    expect(press('/').defaultPrevented).toBe(false);
+    root.dataset.slashKey = '';
+    await vi.waitFor(() => expect(keysOf()).toBe('Control+K /'));
+    delete root.dataset.slashKey;
+    await vi.waitFor(() => expect(keysOf()).toBe('Control+K'));
+    expect(press('/').defaultPrevented).toBe(false);
+    expect(layer.open).toBe(false);
+    root.dataset.slashKey = '';
+    expect(press('/').defaultPrevented).toBe(true);
+    expect(layer.open).toBe(true);
+  });
+
   it('names / with the shortcut of its button', () => {
     const { root } = setup(SLASH);
     stop = bindSearchDialog(root);
