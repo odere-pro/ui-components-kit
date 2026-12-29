@@ -40,6 +40,7 @@ const noText = new Set([
   'components-markdown-example--example',
   'components-markdown-in-a-page--default',
   'components-markdown-two-texts--default',
+  'components-partend-in-a-page--in-a-page',
   'components-table-in-a-frame--under-the-top-bar',
   'components-table-note-of-a-row--row-note',
   'layouts-part-cases--pair',

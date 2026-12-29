@@ -39,7 +39,7 @@ test('M-2 from right to left the 2 icons change their direction, and the icon of
   const turned = rulesOf(css).filter(({ declarations }) => declarations.includes('scale: -1 1'));
   assert.deepEqual(
     turned.map(({ selectors }) => selectors),
-    [[`${ROOT}:dir(rtl) > :is(${PREVIOUS}`, "[data-part='next']) > svg"]],
+    [[`${ROOT}:is([dir='rtl']`, `[dir='rtl'] *) > :is(${PREVIOUS}`, "[data-part='next']) > svg"]],
   );
 });
 

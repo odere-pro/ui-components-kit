@@ -29,7 +29,9 @@
     margin-inline: 0 var(--ui-space-3);
   }
 
-  .ui-part-end:dir(rtl) > :is([data-part='previous'], [data-part='next']) > svg {
+  .ui-part-end:is([dir='rtl'], [dir='rtl'] *)
+    > :is([data-part='previous'], [data-part='next'])
+    > svg {
     scale: -1 1;
   }
 
