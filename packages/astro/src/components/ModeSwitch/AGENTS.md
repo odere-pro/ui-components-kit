@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # ModeSwitch
 
-**Bottom line:** A button that changes the page between the dark mode and the light mode, and keeps the choice for the next visit.
+**Bottom line:** A button that changes the full page between the dark mode and the light mode. It keeps the choice for the next visit. For another setting, use a Checkbox or a Button.
 
 ## Why
 

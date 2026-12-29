@@ -1,5 +1,5 @@
 ---
-description: "The review of 1 task of an agent: the changed files, the changes of the file in view, and a commit button."
+description: "The review of 1 task of an agent before a commit: its changed files, the changes of the file in view, and a commit button. It holds an InlineDiff."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -8,7 +8,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use it when
 
-- A task of an agent changed 1 or more files, and the user reviews them before a commit.
+- A task of an agent changed 1 or more files, such as a page and its test, and the user reviews them before a commit.
 - A TaskCard opens a review. Make 1 ReviewPanel for each task.
 
 ## Use something else when

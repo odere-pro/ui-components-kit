@@ -1,5 +1,5 @@
 ---
-description: "A form field where the user adds several short texts, also new ones, and removes each one with a press."
+description: "A form field where the user adds several short texts, also new ones, and removes each one with a press. In a MultiSelect, the list is fixed."
 tags: [advice, component]
 timestamp: 2026-12-28T23:00:00Z
 ---

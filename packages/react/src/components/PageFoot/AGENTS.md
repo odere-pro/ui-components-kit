@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # PageFoot
 
-**Bottom line:** The last row of a page, with the name of the site, the version and the date of its text, and a link to the top.
+**Bottom line:** The last row of a document page. It has the name of the site, the version and the date of the text, and a link to the top. A StatusBar tells how an app is now.
 
 ## Why
 

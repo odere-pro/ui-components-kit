@@ -1,5 +1,5 @@
 ---
-description: "A row of chips that shows only the rows of a table or the cards of a list with 1 value, and tells how many show. It can also search by name."
+description: "A row of chips above a table or a list of cards. A press shows only the rows of 1 value, and a text tells how many show. A search by name can join it."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -21,6 +21,10 @@ timestamp: 2026-12-23T12:30:00Z
 - The user picks an action: use a Menu.
 - Each name shows another view, not fewer rows: use Tabs.
 - The list is only too long, and the user reads all of it: use a Pager.
+- The user picks several answers of a form: use a CheckboxGroup or a Checkbox for each.
+- The user looks for a page or a record in the full app: use a SearchDialog.
+- The user gives several words to an item: use a TagField.
+- The Buttons do not filter: use a ButtonGroup.
 
 ## Needs
 

@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # SearchDialog
 
-**Bottom line:** A search window over the page that a key shortcut or a button opens, with results in groups.
+**Bottom line:** A window on top of the page where the user finds a page, a record or an action of the full app by its name. A shortcut or a button opens it.
 
 ## Why
 

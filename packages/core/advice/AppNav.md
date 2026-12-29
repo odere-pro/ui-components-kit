@@ -1,5 +1,5 @@
 ---
-description: "The links between the pages of an app: a list in the side column or 1 line in a top bar, and a menu button on a phone."
+description: "The main links between the pages of an app, in a side column or in 1 line of a top bar. On a phone, a button opens them. It marks the page that is open."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -8,7 +8,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use it when
 
-- An app has 2 pages or more, and the user moves between them.
+- An app has 2 pages or more, and the user moves between them, such as orders, stock and settings.
 - The page is a screen in a Frame. Put the AppNav in the slot `left` of the Frame.
 - The app has a few pages and needs no side column. Put the AppNav in the slot `top` of the Frame: the links are then in 1 line.
 
@@ -20,6 +20,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The page has one link in a text: use a Link.
 - The links go to sister pages under 1 page of the app: use Tabs with `href`.
 - The app has more places than the list can show: add a SearchDialog.
+- The button opens a list of actions, not of pages: use a Menu.
 
 ## Needs
 

@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # AgentLabel
 
-**Bottom line:** The name of an agent with the bot icon and the word Agent, to show which agent does the work.
+**Bottom line:** The name of an agent with the bot icon and the word Agent. It tells which agent did the work, and it tells no state.
 
 ## Why
 

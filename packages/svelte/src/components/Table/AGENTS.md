@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Table
 
-**Bottom line:** A short table whose cells you write in the page, with a caption and number columns.
+**Bottom line:** A short table whose cells you write in the page. A cell can hold a Link, a Button or a Menu. For the rows of a data file, use a DataTable.
 
 ## Why
 

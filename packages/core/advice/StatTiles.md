@@ -1,5 +1,5 @@
 ---
-description: "A row of 2 to 6 main numbers, each with a name and a short text that explains it."
+description: "A row of 2 to 6 main numbers, each with a name and a short text that explains it. The reader sees them first, and there are no bars."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -18,6 +18,12 @@ timestamp: 2026-12-23T12:30:00Z
 - The reader compares amounts: use a BarChart.
 - The number changes over time and the direction matters: use a LineChart.
 - Each part has its own content, such as a chart or a table: use a CardGrid.
+- Several named things have a bar and a number each: use a BarList.
+- Each number has its own target, and the reader sees how far it is: use a BulletChart.
+- A picture or a chart needs a caption: use a Figure.
+- The item has a title, a text and its own actions: use a Card.
+- The facts tell how the app is, on each page: use a StatusBar.
+- The totals are those of the work of an agent, and they open its log: use a WorkSummary.
 
 ## Accessibility
 

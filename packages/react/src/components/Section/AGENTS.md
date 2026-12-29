@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Section
 
-**Bottom line:** A topic inside a Part of a document, with a title that a link can go to.
+**Bottom line:** 1 topic inside a Part of a document, with a title that a link can go to. It is the lower level, and a Part is the level above it.
 
 ## Why
 

@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # FilterBar
 
-**Bottom line:** A row of chips that shows only the rows of a table or the cards of a list with 1 value, and tells how many show. It can also search by name.
+**Bottom line:** A row of chips above a table or a list of cards. A press shows only the rows of 1 value, and a text tells how many show. A search by name can join it.
 
 ## Why
 

@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Part
 
-**Bottom line:** A major unit of a long document, with a small label, a title and an opening sentence.
+**Bottom line:** 1 of the major units of a long document, with a small label, a title and an opening sentence. It is the upper level, and a Section is the level in it.
 
 ## Why
 

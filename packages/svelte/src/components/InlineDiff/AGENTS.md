@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # InlineDiff
 
-**Bottom line:** The changed parts of 1 file, where the user accepts or rejects each part and can undo each decision.
+**Bottom line:** The changed lines of 1 file, where the user accepts or rejects each part and can undo each decision. A ChangePreview has 1 decision for the full change.
 
 ## Why
 

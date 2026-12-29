@@ -1,5 +1,5 @@
 ---
-description: "A list of links to the sections of 1 part of a document, that marks the section in view."
+description: "A list of links to the sections of 1 part of a text, that marks the section in view. A PartNav lists the parts of the full page."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -8,13 +8,16 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use it when
 
-- A Part or a Markdown text has 2 or more sections, and the reader jumps between them.
+- A Part or a Markdown text has 2 or more sections, and the reader jumps between them, such as the topics of a guide.
 - The page has a side column: put the Toc in the right slot of a DocLayout.
 
 ## Use something else when
 
 - The links go to the parts of a long page: use a PartNav.
 - The links go to other pages: use an AppNav or a Link.
+- The screen has no column for the list: use a PartMenu.
+- The links are the levels above the page: use Breadcrumbs.
+- The items are facts of a text, not links to its sections: use a List.
 
 ## Needs
 

@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Figure
 
-**Bottom line:** A picture, a drawing or a chart in a page, with a caption under it.
+**Bottom line:** A picture, a drawing or a chart with a caption under it. A diagram with small text can open in a window of the full screen.
 
 ## Why
 

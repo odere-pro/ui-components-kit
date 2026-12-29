@@ -1,5 +1,5 @@
 ---
-description: "The names of the colours and lines of a chart that you draw yourself."
+description: "The names of the colours and lines of a chart that you draw yourself. The charts of this library need no Legend from you."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -9,6 +9,7 @@ timestamp: 2026-12-23T12:30:00Z
 ## Use it when
 
 - The page draws its own chart with more than 1 series, a measured value or a target.
+- A chart of your own has 2 lines or more, such as the orders of this year and of last year.
 
 ## Use something else when
 

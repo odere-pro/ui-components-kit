@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # StatTiles
 
-**Bottom line:** A row of 2 to 6 main numbers, each with a name and a short text that explains it.
+**Bottom line:** A row of 2 to 6 main numbers, each with a name and a short text that explains it. The reader sees them first, and there are no bars.
 
 ## Why
 

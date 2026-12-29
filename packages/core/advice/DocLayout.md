@@ -1,5 +1,5 @@
 ---
-description: "The layout of a document, a guide or a settings page: navigation on the left, the title and the text, and an optional outline on the right."
+description: "The full page of a document, a guide or settings. It has navigation on the left, the title, the text and an optional outline on the right. For an app screen, use a Frame."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -9,12 +9,13 @@ timestamp: 2026-12-23T12:30:00Z
 ## Use it when
 
 - The page is one document that the user reads from the start to the end.
-- The page is a guide, a reference or a settings page.
+- The page is a guide, a reference or a settings page, such as "How to return an order".
 
 ## Use something else when
 
 - The page is a screen of an app, such as a dashboard: use a Frame with a PageTitle.
 - You need one topic of a long document: use a Part in the DocLayout.
+- The full text is 1 Markdown file: put a Markdown in the DocLayout.
 
 ## Needs
 

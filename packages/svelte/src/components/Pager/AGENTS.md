@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Pager
 
-**Bottom line:** The controls under a long list that go to its previous, next or a numbered page, with the range on the screen.
+**Bottom line:** The controls under a long list of rows: the previous page, the next page, the page numbers and the range in view. For the parts of a text, use a PartEnd.
 
 ## Why
 

@@ -1,5 +1,5 @@
 ---
-description: "Words that only a screen reader reads, for a meaning that the page shows in another way."
+description: "Words that only a screen reader reads, for a meaning that the page shows with an icon, a sign or a place. A Tooltip shows its words to each user."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---

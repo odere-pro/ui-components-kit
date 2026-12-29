@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Dialog
 
-**Bottom line:** A question or a short form over the page, that the user must answer before the work goes on.
+**Bottom line:** A question or a form of 1 or 2 values on top of the page, that the user must answer before the work goes on. The page behind it is not in use.
 
 ## Why
 

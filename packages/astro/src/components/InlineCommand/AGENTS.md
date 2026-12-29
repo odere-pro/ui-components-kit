@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # InlineCommand
 
-**Bottom line:** A command in a sentence that the user copies with one press.
+**Bottom line:** A short command of 1 line in a sentence, that the user copies with 1 press on it. For a code block, use a CopyButton.
 
 ## Why
 

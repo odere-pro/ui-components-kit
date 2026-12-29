@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Tooltip
 
-**Bottom line:** A short text hint for one control, on hover and on keyboard focus.
+**Bottom line:** A text hint of 1 short sentence for 1 control, on hover and on keyboard focus. A finger cannot open it, so it holds nothing that the user must read.
 
 ## Why
 

@@ -1,5 +1,5 @@
 ---
-description: "The field under a chat where the user writes to an agent, sends the text and stops the agent."
+description: "The field under a chat where the user writes to an agent, sends the text and stops the agent. For a long text in a form, use a TextArea."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -8,13 +8,18 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use it when
 
-- The user writes messages to an agent, and the page shows that the agent works.
+- The user writes messages to an agent, such as "Show the late orders", and the page shows that the agent works.
+- The user adds a file to a message for an agent. Set `attachLabel`.
 
 ## Use something else when
 
 - The form has 1 or more named values, such as a name: use a Field.
 - The user decides on a change of the agent: use a ChangePreview.
 - The agent asks for a yes or a no before a delete: use a Dialog.
+- The user writes a long text in a form, and no agent answers: use a TextArea.
+- The user sends a file with a form: use a FileField.
+- The user looks for a page or a record by its name: use a SearchDialog.
+- An agent works on 1 other control of the page: use an AgentAura.
 
 ## Needs
 

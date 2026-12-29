@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # MultiSelect
 
-**Bottom line:** A form field for several choices in a small space: a button with a summary that opens a panel of check boxes.
+**Bottom line:** A form field for several choices of a fixed list in a small space. A button shows a summary and opens a panel of check boxes.
 
 ## Why
 

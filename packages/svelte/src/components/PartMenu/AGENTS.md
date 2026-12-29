@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # PartMenu
 
-**Bottom line:** A closed list of the sections of 1 part, for a screen with no column for the outline.
+**Bottom line:** A closed list of the sections of 1 part, at the start of the part. It shows only on a screen that has no column for the Toc.
 
 ## Why
 

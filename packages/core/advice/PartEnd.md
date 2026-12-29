@@ -1,5 +1,5 @@
 ---
-description: "The links at the end of a part of a text: the part before, the part after and the source."
+description: "The links at the end of a part of a text: the part before, the part after and the source. A PartNav lists all parts."
 tags: [advice, component]
 timestamp: 2026-12-29T00:45:00Z
 ---
@@ -9,13 +9,14 @@ timestamp: 2026-12-29T00:45:00Z
 ## Use it when
 
 - A long page has 2 Parts or more, or a document is 1 of a list with an order. Put the PartEnd last in each Part.
-- The text has a public source that the reader can open. Set `source`.
+- The text has a public source that the reader can open, such as a file in a repository. Set `source`.
 
 ## Use something else when
 
 - The links go to the pages of a list of rows: use a Pager.
 - The user goes through the steps of a form: use 2 Buttons in a ButtonGroup.
 - The reader needs all parts: use a PartNav.
+- The row ends the full page with its version and its date: use a PageFoot.
 
 ## Needs
 

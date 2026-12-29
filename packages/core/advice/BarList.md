@@ -1,5 +1,5 @@
 ---
-description: "Named rows, each with a bar and its number, to compare several things or to see how much of each limit is used."
+description: "Named rows, each with a bar and its number, to find the largest thing or the one that is near its limit. A row can be a link to its thing."
 tags: [advice, component]
 timestamp: 2026-12-28T22:10:00Z
 ---

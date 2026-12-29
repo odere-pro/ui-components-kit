@@ -1,5 +1,5 @@
 ---
-description: "A form field for several choices in a small space: a button with a summary that opens a panel of check boxes."
+description: "A form field for several choices of a fixed list in a small space. A button shows a summary and opens a panel of check boxes."
 tags: [advice, component]
 timestamp: 2026-12-23T15:10:00Z
 ---
@@ -9,6 +9,7 @@ timestamp: 2026-12-23T15:10:00Z
 ## Use it when
 
 - The user picks more than one option, and the page has no space for the full list, such as in a row of filters.
+- The list is long, such as 30 countries, and the user picks a few of them.
 
 ## Use something else when
 
@@ -16,6 +17,8 @@ timestamp: 2026-12-23T15:10:00Z
 - The user picks 1 option: use a Select.
 - A word that is not in the list is permitted: use a TagField.
 - The panel holds more than check boxes: use a Popover.
+- The user writes a text and takes 1 suggestion: use an Autocomplete.
+- The value is 1 text that the user types: use a Field.
 
 ## Needs
 

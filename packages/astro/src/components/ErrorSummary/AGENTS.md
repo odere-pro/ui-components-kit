@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # ErrorSummary
 
-**Bottom line:** The errors of a form in one block at its top, with a link to each field.
+**Bottom line:** All errors of a form in 1 block at its top, with a link to each field. Each field still shows its own error.
 
 ## Why
 

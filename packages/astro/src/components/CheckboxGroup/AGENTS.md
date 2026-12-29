@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # CheckboxGroup
 
-**Bottom line:** A question with a short list of answers in a form, where the user picks as many as needed.
+**Bottom line:** A question of a form with a short list of answers that are all in view, where the user picks as many as needed. A MultiSelect asks the same in less space.
 
 ## Why
 

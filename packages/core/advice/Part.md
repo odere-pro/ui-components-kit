@@ -1,5 +1,5 @@
 ---
-description: "A major unit of a long document, with a small label, a title and an opening sentence."
+description: "1 of the major units of a long document, with a small label, a title and an opening sentence. It is the upper level, and a Section is the level in it."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -8,7 +8,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use it when
 
-- A document has 2 or more topics that the reader names and jumps to.
+- A document has 2 or more topics that the reader names and jumps to, such as "Install" and "Use".
 - A PartNav lists the topics. The `id` and the `number` are the same in the 2 components.
 
 ## Use something else when
@@ -16,6 +16,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The topic is a smaller unit in a Part: use a Section.
 - The page is a screen of an app: use a PageTitle.
 - The text comes from a Markdown file: use a Markdown with the prop `part`.
+- A text changes its topic with no heading: use a Divider.
 
 ## Slots
 

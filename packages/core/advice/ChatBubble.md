@@ -1,5 +1,5 @@
 ---
-description: "A message of the user in a chat, with a fill that shows which words are their own."
+description: "1 message that the user wrote in a chat with an agent, with a fill that shows the words as their own. A text of the agent has a ProvenanceBadge."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -9,12 +9,14 @@ timestamp: 2026-12-23T12:30:00Z
 ## Use it when
 
 - A chat shows a text that the user wrote.
+- The user must find their own questions in a long chat, such as "Which orders are late?".
 
 ## Use something else when
 
 - An agent wrote the text: use a ProvenanceBadge with the text in the muted colour under it.
 - The agent failed: use an ErrorNote in the list of messages.
 - The page shows a tip or a warning: use a Callout.
+- The words come from another text or another person, not from the chat: use a Quote.
 
 ## Needs
 

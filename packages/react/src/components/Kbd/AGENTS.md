@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Kbd
 
-**Bottom line:** The keys of a shortcut as small key signs, such as ⌘ K, next to the action that they start.
+**Bottom line:** The keys of a shortcut as small key signs, such as ⌘ K. It is a text that tells which keys to press, and a press on it does nothing.
 
 ## Why
 

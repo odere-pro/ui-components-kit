@@ -1,0 +1,7 @@
+---
+'@odere-pro/ui-components-kit-astro': minor
+'@odere-pro/ui-components-kit-svelte': minor
+'@odere-pro/ui-components-kit-react': minor
+---
+
+The facts say better when to use which component. Each description tells what the user can do with the component and how it differs from its nearest one. Near components now name each other.

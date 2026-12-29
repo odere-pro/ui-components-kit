@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Disclosure
 
-**Bottom line:** A short label that shows and hides 1 block of more detail, in its place in the page.
+**Bottom line:** A short label that shows and hides 1 block of more detail in its place in the page. The text under it moves down, and nothing lies over the page.
 
 ## Why
 

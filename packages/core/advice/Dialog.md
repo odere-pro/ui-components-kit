@@ -1,5 +1,5 @@
 ---
-description: "A question or a short form over the page, that the user must answer before the work goes on."
+description: "A question or a form of 1 or 2 values on top of the page, that the user must answer before the work goes on. The page behind it is not in use."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -8,7 +8,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use it when
 
-- An action deletes or changes something, and the user cannot undo it. Set `destructive`.
+- An action deletes or changes something, such as an order, and the user cannot undo it. Set `destructive`.
 - The user gives 1 or 2 values before an action, such as a name.
 
 ## Use something else when
@@ -17,6 +17,9 @@ timestamp: 2026-12-23T12:30:00Z
 - The message needs no answer: use a Toast or a Callout.
 - The user picks 1 action from a list: use a Menu.
 - The form is long: give it a page of its own.
+- The user must still use the page behind it: use a Popover.
+- An agent plans a change, and the user reads the diff first: use a ChangePreview.
+- The user writes to an agent: use a Composer.
 
 ## Needs
 

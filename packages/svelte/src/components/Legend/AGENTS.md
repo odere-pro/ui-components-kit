@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Legend
 
-**Bottom line:** The names of the colours and lines of a chart that you draw yourself.
+**Bottom line:** The names of the colours and lines of a chart that you draw yourself. The charts of this library need no Legend from you.
 
 ## Why
 

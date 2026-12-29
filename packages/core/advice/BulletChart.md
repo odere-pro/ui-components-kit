@@ -1,5 +1,5 @@
 ---
-description: "A row for each measure, with a bar for the value now and a dashed line for its own target."
+description: "A row for each measure, with a bar for the value now and a dashed line for its own target. The rows can have different units."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---

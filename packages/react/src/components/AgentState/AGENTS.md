@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # AgentState
 
-**Bottom line:** The state of an agent in words with a colour mark: working, waiting for input, error or done.
+**Bottom line:** The state of an agent in words with a colour mark: working, waiting for input, error or done. It tells what 1 agent does now, not the steps before it.
 
 ## Why
 

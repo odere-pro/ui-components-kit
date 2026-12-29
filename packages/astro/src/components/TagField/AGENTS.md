@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # TagField
 
-**Bottom line:** A form field where the user adds several short texts, also new ones, and removes each one with a press.
+**Bottom line:** A form field where the user adds several short texts, also new ones, and removes each one with a press. In a MultiSelect, the list is fixed.
 
 ## Why
 

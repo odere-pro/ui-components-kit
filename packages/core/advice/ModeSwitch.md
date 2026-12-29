@@ -1,5 +1,5 @@
 ---
-description: "A button that changes the page between the dark mode and the light mode, and keeps the choice for the next visit."
+description: "A button that changes the full page between the dark mode and the light mode. It keeps the choice for the next visit. For another setting, use a Checkbox or a Button."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -9,6 +9,7 @@ timestamp: 2026-12-23T12:30:00Z
 ## Use it when
 
 - The app has the 2 modes, and the user picks one. Put it in the navigation column.
+- A reader wants another mode than the system has, such as the dark mode at night.
 
 ## Use something else when
 

@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # PartEnd
 
-**Bottom line:** The links at the end of a part of a text: the part before, the part after and the source.
+**Bottom line:** The links at the end of a part of a text: the part before, the part after and the source. A PartNav lists all parts.
 
 ## Why
 

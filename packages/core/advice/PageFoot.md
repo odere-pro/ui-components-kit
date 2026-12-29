@@ -1,5 +1,5 @@
 ---
-description: "The last row of a page, with the name of the site, the version and the date of its text, and a link to the top."
+description: "The last row of a document page. It has the name of the site, the version and the date of the text, and a link to the top. A StatusBar tells how an app is now."
 tags: [advice, component]
 timestamp: 2026-12-29T00:40:00Z
 ---
@@ -8,7 +8,7 @@ timestamp: 2026-12-29T00:40:00Z
 
 ## Use it when
 
-- A build makes the page from files, and the text can be old. Give the commit and the date.
+- A build makes the page from files, and the text can be old, such as a guide. Give the commit and the date.
 - The page is longer than 2 windows. Give the link to the top.
 
 ## Use something else when

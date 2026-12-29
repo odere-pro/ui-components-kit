@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # ToolCallCard
 
-**Bottom line:** One tool call of an agent with its state, its input and its output.
+**Bottom line:** What 1 tool of an agent got and what it gave back, with the state of the call. A step of a ProgressLog opens to show it.
 
 ## Why
 

@@ -1,5 +1,5 @@
 ---
-description: "A picture, a drawing or a chart in a page, with a caption under it."
+description: "A picture, a drawing or a chart with a caption under it. A diagram with small text can open in a window of the full screen."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -8,7 +8,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use it when
 
-- A picture or a diagram explains the text.
+- A picture or a diagram explains the text, such as the way of an order through the stock.
 - A BarChart, a BulletChart or a LineChart needs a visible caption. Put the chart in the slot.
 - A diagram has small text. Set `openLabel` and `closeLabel`, so the user can open it in a window of the full screen.
 - A diagram is not readable on a phone. Set `wide`: it keeps a width of 864 px and scrolls to the side in its own box.

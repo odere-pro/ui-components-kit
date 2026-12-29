@@ -1,5 +1,5 @@
 ---
-description: "A radio button with its label: 1 choice of a group that the page draws."
+description: "1 radio button with its label, for a group that the page draws itself. For a plain list of answers, use an OptionGroup."
 tags: [advice, component]
 timestamp: 2026-12-23T16:00:00Z
 ---
@@ -9,6 +9,7 @@ timestamp: 2026-12-23T16:00:00Z
 ## Use it when
 
 - The user picks 1 answer, and the page draws the group itself, for example with a text between 2 answers.
+- The page needs a field under 1 answer, such as a Field for the day under "Another day".
 
 ## Use something else when
 
