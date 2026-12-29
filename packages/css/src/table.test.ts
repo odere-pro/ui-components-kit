@@ -40,6 +40,17 @@ test('M-5 the fill of a row has no fade with reduced motion', () => {
   assert.ok(has(reduced, "tbody > tr:not([data-part='detail-row'])", 'transition: none'));
 });
 
+test('L-4 the box has room for a focus ring only while a control in a cell has the focus', () => {
+  const rooms = rulesOf(base).filter(({ declarations }) =>
+    declarations.includes('padding: var(--ui-space-3)'),
+  );
+  assert.deepEqual(
+    rooms.map(({ selectors }) => selectors.join(', ')),
+    ['.ui-table:not([data-fits]):has(:is(th, td) :focus-visible)'],
+  );
+  assert.ok(rooms[0]?.declarations.every((text) => !text.startsWith('margin-block-start')));
+});
+
 test('Q-22 the header row that stays has the ground under it, also on a Card, and stays put in print', () => {
   const cell = '.ui-table[data-fits] > table > thead th';
   assert.ok(has(base, cell, 'position: sticky'));

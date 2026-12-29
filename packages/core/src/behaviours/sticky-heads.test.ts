@@ -77,6 +77,13 @@ describe('Table Q-22 the header row can stay while the table fits in its box', (
     expect(fits()).toBe(true);
   });
 
+  it('does not count the room that the box has for a focus ring (L-4)', () => {
+    const { box, fits } = setup(336, 330);
+    box.style.padding = '8px';
+    bindStickyHead(box);
+    expect(fits()).toBe(false);
+  });
+
   it('binds each box of a page 1 time, and puts the markup back', () => {
     const { box } = setup(1000, 1000);
     const before = box.outerHTML;

@@ -230,6 +230,15 @@
     container-type: inline-size;
   }
 
+  .ui-table:not([data-fits]):has(:is(th, td) :focus-visible) {
+    inset-block-start: calc(-1 * var(--ui-space-3));
+    max-inline-size: calc(100% + 2 * var(--ui-space-3));
+    margin-block-end: calc(-2 * var(--ui-space-3));
+    margin-inline: calc(-1 * var(--ui-space-3));
+    padding: var(--ui-space-3);
+    scroll-padding: var(--ui-space-3);
+  }
+
   .ui-table :is(tbody, tfoot) > tr:has(> :not([data-short], :empty)) > * {
     vertical-align: baseline;
   }
