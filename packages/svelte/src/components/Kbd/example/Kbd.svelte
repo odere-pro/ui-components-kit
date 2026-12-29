@@ -4,16 +4,18 @@
 
 <ul role="list">
   <li>
-    <span>Find a product in the store</span>
-    <Kbd keys={['Ctrl', 'K']} label="Control K" macKeys={['⌘', 'K']} macLabel="Command K" />
+    <span>Find a product in the store</span><Kbd
+      keys={['Ctrl', 'K']}
+      label="Control K"
+      macKeys={['⌘', 'K']}
+      macLabel="Command K"
+    />
   </li>
   <li>
-    <span>Open the orders</span>
-    <Kbd keys={['G', 'O']} joinText="then" />
+    <span>Open the orders</span><Kbd keys={['G', 'O']} joinText="then" />
   </li>
   <li>
-    <span>Close the order</span>
-    <Kbd keys={['Esc']} label="Escape" />
+    <span>Close the order</span><Kbd keys={['Esc']} label="Escape" />
   </li>
 </ul>
 

@@ -93,6 +93,20 @@ export const reactExceptions: readonly ReactException[] = [
     reason: noScopedStyle,
   },
   {
+    story: 'components/Kbd/example/KbdExample.stories.ts',
+    astro: '<ul role="list">',
+    react:
+      '<ul role="list" style="display:grid;gap:var(--ui-space-3);margin:0;padding:0;list-style:none">',
+    reason: noScopedStyle,
+  },
+  {
+    story: 'components/Kbd/example/KbdExample.stories.ts',
+    astro: '<li>',
+    react: '<li style="display:flex;justify-content:space-between;gap:var(--ui-space-7)">',
+    reason: noScopedStyle,
+    everywhere: true,
+  },
+  {
     story: 'components/Kicker/example/KickerExample.stories.ts',
     astro: '<header>',
     react: '<header style="display:grid;gap:var(--ui-space-3)">',

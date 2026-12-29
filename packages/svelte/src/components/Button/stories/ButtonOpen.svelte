@@ -4,6 +4,10 @@
 </script>
 
 <div>
-  <Button label="Filters" aria-expanded="false">{@html add16}</Button>
-  <Button label="Columns" aria-expanded="true">{@html add16}</Button>
+  <Button label="Filters" aria-expanded="false">{@html add16}</Button><Button
+    label="Columns"
+    aria-expanded="true"
+  >
+    {@html add16}
+  </Button>
 </div>
