@@ -72,7 +72,7 @@ export function bindSearchDialog(root: HTMLElement): () => void {
     const dismiss = layer.querySelector<HTMLElement>('button[data-value="dismiss"]');
     const composer = layer.querySelector(':scope > [data-part="end-row"] > [data-value="compose"]');
     const { shortcut, count = '', emptyText = '', loadingText = '' } = root.dataset;
-    const slash = root.dataset.slashKey !== undefined;
+    const usesSlash = (): boolean => root.dataset.slashKey !== undefined;
     const remote = root.dataset.remote !== undefined;
     const markFirst = root.dataset.markFirst !== undefined;
     const life = new AbortController();
@@ -214,7 +214,7 @@ export function bindSearchDialog(root: HTMLElement): () => void {
       : undefined;
 
     trigger?.addEventListener('click', () => open(trigger), { signal });
-    bindOpening({ root, layer, shortcut, slash, mac, signal, open, close });
+    bindOpening({ root, layer, shortcut, usesSlash, mac, signal, open, close });
     input.addEventListener('input', () => ask(), { signal });
     input.addEventListener('keydown', onNewTab, { signal });
     dismiss?.addEventListener('click', close, { signal });
@@ -256,12 +256,19 @@ export function bindSearchDialog(root: HTMLElement): () => void {
 
     for (const key of root.querySelectorAll<HTMLElement>('kbd[data-ui-mac]'))
       key.hidden = (key.dataset.uiMac === 'true') !== mac;
-    const keys = shortcutsText(shortcut, slash, mac);
-    if (keys !== '') trigger?.setAttribute('aria-keyshortcuts', keys);
+    const nameKeys = (): void => {
+      const keys = shortcutsText(shortcut, usesSlash(), mac);
+      if (keys === '') trigger?.removeAttribute('aria-keyshortcuts');
+      else trigger?.setAttribute('aria-keyshortcuts', keys);
+    };
+    nameKeys();
+    const slashSetting = new MutationObserver(nameKeys);
+    slashSetting.observe(root, { attributeFilter: ['data-slash-key'] });
     if (trigger) trigger.hidden = false;
     if (link) link.hidden = true;
     return () => {
       close();
+      slashSetting.disconnect();
       life.abort();
       bar?.stop();
       actions?.stop();
