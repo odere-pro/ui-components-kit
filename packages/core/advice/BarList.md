@@ -31,6 +31,7 @@ timestamp: 2026-12-28T22:10:00Z
 ## Mistakes
 
 - A value above its limit with no `note`. The bar is full and no more, so say it in words, such as "Over by 40".
+- A `marked` with no `markedLabel`. The colour is a sign for the eye only, so write what the row is, such as "Your store". The build stops.
 - A `max` or a `marked` with a `limit`, or a `tone` with no `note`. The build stops.
 - A `limit` for only some rows of different kinds. A row with no `limit` then has no bar.
 - Rows in a random order. The BarList sorts nothing, so sort the rows in the page.

@@ -17,7 +17,7 @@ export type BarListProps = Own & Omit<ComponentProps<'div'>, keyof Own | 'childr
 
 export default function BarList(props: BarListProps) {
   const titleId = partId('bar-list', 'title', useId());
-  const { title, titleHidden, rows, max, marked, ...attributes } = givenProps(
+  const { title, titleHidden, rows, max, marked, markedLabel, ...attributes } = givenProps(
     barList.props,
     checked('BarList', props, barListProblems),
   );
@@ -45,6 +45,7 @@ export default function BarList(props: BarListProps) {
                   </svg>
                 )}
                 <span data-part="number">{text}</span>
+                {i === marked && <span className="ui-visually-hidden">{markedLabel}</span>}
                 {note !== undefined && <Badge label={note} tone={tone} />}
               </li>
             );

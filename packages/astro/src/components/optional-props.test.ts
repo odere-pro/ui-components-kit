@@ -35,6 +35,7 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Breadcrumbs.items.0.href': 'each item before the last one needs an address',
   'List.items.0.checked': 'a task needs a word for its state',
   'BarList.rows.0.tone': 'a tone needs a note',
+  'BarList.markedLabel': 'no row is marked',
   'Tabs.items.0.panel': NO_VIEW,
   'Tabs.items.0.href': NO_VIEW,
   'Tabs.items.0.icon': NO_VIEW,
@@ -61,6 +62,7 @@ const CARD_TEXTS = {
 const NEEDS: Needs = {
   'Figure.openLabel': { alone: large, bare: large },
   'Figure.wide': { alone: { caption: 'The steps' }, bare: { caption: 'The steps' } },
+  'BarList.marked': { alone: { markedLabel: 'Your store' }, bare: {} },
   'CardGrid.arrange': { alone: CARD_TEXTS, bare: CARD_TEXTS },
   'Button.sending': {
     alone: { sendingLabel: 'Saving' },

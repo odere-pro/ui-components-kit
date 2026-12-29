@@ -7,7 +7,14 @@ const given = (props: object) => barListProblems({ title: 'Orders', rows: [row],
 
 describe('K-9 BarList: named rows with a bar', () => {
   it('has the props and the fixtures of the spec', () => {
-    expect(Object.keys(barList.props)).toEqual(['title', 'titleHidden', 'rows', 'max', 'marked']);
+    expect(Object.keys(barList.props)).toEqual([
+      'title',
+      'titleHidden',
+      'rows',
+      'max',
+      'marked',
+      'markedLabel',
+    ]);
     expect(Object.keys(barList.fixtures)).toEqual([
       'default',
       'titleHidden',
@@ -60,7 +67,14 @@ describe('K-9 BarList: named rows with a bar', () => {
   it('refuses a marked that is not a row', () => {
     for (const marked of [-1, 0.5, 1])
       expect(given({ marked })).toEqual([`marked: no row has the index ${marked}`]);
-    expect(given({ marked: 0 })).toEqual([]);
+    expect(given({ marked: 0, markedLabel: 'Your store' })).toEqual([]);
+  });
+
+  it('needs a text for a screen reader with a marked row, and only then', () => {
+    expect(given({ marked: 0 })).toEqual([
+      'marked: a marked row needs a markedLabel, because a screen reader does not see the seal',
+    ]);
+    expect(given({ markedLabel: 'Your store' })).toEqual(['markedLabel: no row is marked']);
   });
 
   it('refuses a tone with no note', () => {

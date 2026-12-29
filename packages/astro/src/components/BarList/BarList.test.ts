@@ -48,6 +48,10 @@ describe('K-9 BarList draws named rows with a bar', () => {
 
   it('marks 1 row, and gives a value below 0 no bar', async () => {
     const html = await render(marked);
+    expect(rowsOf(html)[1]).toMatch(
+      /820<\/span>\s*<span class="ui-visually-hidden">Your store<\/span>/,
+    );
+    expect(html.match(/Your store/g)).toHaveLength(1);
     expect(rowsOf(html).map((row) => /^[^>]*data-marked/.test(row))).toEqual([
       false,
       true,
