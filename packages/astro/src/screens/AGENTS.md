@@ -24,6 +24,17 @@ An example of `src/compositions/` shows 1 task, such as a delete with Undo. A sc
 - A screen has 1 seal button at most, and the aura only around a control.
 - A story shows a state that a user meets: the normal day, no data, no answer. A story that ends in the view of a different story has the tag `visual-none`.
 
+### The documentation site
+
+- `live-docs/` is not a page of the app, so it does not use `StoreApp.astro`. `DocsSite.astro` gives its Frame, search, mode button and page foot.
+- The parts use the content of the 6 examples in `../compositions/`. The guide of that folder tells how `level`, `part` and `first` number a Section.
+- `page.ts` holds the parts. The part list, the Toc, the part menus, the part ends and the search read them, so they never disagree.
+- A figure of the last run is computed from `cases.ts`.
+- The text is as wide as `--ui-width-measure`. A table, a code block and a drawing use the full column.
+- Under 880 px, the bar has the list of parts, the search and the mode button. A reader finds the documents with the search.
+- Under 370 px, the bar shows no name of the page. The breadcrumbs and the title say it.
+- Each story ends with the search window closed. `make test measure` reports the root of an open SearchDialog with `omitButton` as a part with no size.
+
 ## Files
 
 | Path             | What it shows                                                                                                                                 |
@@ -35,4 +46,5 @@ An example of `src/compositions/` shows 1 task, such as a delete with Undo. A sc
 | `assistant/`     | A chat with an agent about the late orders, next to 1 change to decide on. The agent works, stops, answers and can give no answer             |
 | `agent-tasks/`   | The tasks of 5 agents with a filter and figures, the review of a change with a commit, a question and an error                                |
 | `weekly-report/` | A document with figures, charts and tables that a person approves, prints and shares                                                          |
+| `live-docs/` | The documentation site of the app: a landing area, 6 numbered parts, a search, and 2 documents from Markdown |
 | `shared/`        | The app frame, the pages, the orders and the format of a sum                                                                                  |

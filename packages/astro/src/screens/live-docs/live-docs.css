@@ -1,0 +1,129 @@
+.live-docs {
+  --ui-width-text: var(--ui-width-measure);
+}
+
+.live-docs > .ui-card-grid {
+  margin-block-end: var(--ui-space-8);
+}
+
+.live-docs > .ui-breadcrumbs {
+  margin-block-end: var(--ui-space-6);
+}
+
+.live-docs > .ui-page-foot {
+  margin-block-start: var(--ui-space-8);
+}
+
+.live-docs-search-again {
+  display: none;
+  margin-block-end: var(--ui-space-6);
+}
+
+.live-docs-side {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ui-space-5);
+  min-block-size: calc(100dvh - var(--ui-space-7) - var(--ui-space-6));
+}
+
+.live-docs-side > .live-docs-name {
+  color: var(--ui-color-text);
+}
+
+.live-docs-side > .live-docs-search {
+  align-self: flex-start;
+}
+
+.live-docs-foot {
+  position: sticky;
+  inset-block-end: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ui-space-4);
+  margin-block-start: auto;
+  padding-block-start: var(--ui-space-5);
+  background: var(--ui-color-side);
+}
+
+.live-docs-foot > .live-docs-bar {
+  inline-size: 100%;
+}
+
+.live-docs-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ui-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.live-docs-place,
+.live-docs-list {
+  display: none;
+}
+
+@container ui-frame (width >= 880px) {
+  :root[data-left-collapsed] .live-docs-search-again {
+    display: inline-flex;
+  }
+}
+
+@container ui-frame (width < 880px) {
+  .live-docs-side {
+    flex: 1;
+    flex-direction: row;
+    gap: var(--ui-space-4);
+    align-items: center;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  .live-docs-side > .live-docs-search {
+    order: 1;
+    align-self: center;
+    margin-inline-start: auto;
+  }
+
+  .live-docs-side .ui-button {
+    white-space: nowrap;
+  }
+
+  .live-docs-foot {
+    position: static;
+    flex: none;
+    order: 2;
+    margin: 0;
+    padding: 0 var(--ui-space-5) 0 0;
+    background: none;
+  }
+
+  .live-docs-name,
+  .live-docs-parts,
+  .live-docs-bar,
+  .live-docs-links {
+    display: none;
+  }
+
+  .live-docs-place {
+    display: block;
+    margin: 0;
+    white-space: nowrap;
+    font-size: var(--ui-type-small-size);
+    line-height: var(--ui-type-small-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .live-docs-list {
+    display: inline-flex;
+  }
+}
+
+@container ui-frame (width < 370px) {
+  .live-docs-side > .live-docs-place,
+  .live-docs-side > .ui-app-nav > [data-part='page-name'] {
+    display: none;
+  }
+}

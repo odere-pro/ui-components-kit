@@ -1,0 +1,26 @@
+---
+import { markdown } from '@odere-pro/ui-components-kit-core';
+import { parseMarkdown } from '@odere-pro/ui-components-kit-markdown';
+import AppNav from '../../components/AppNav/AppNav.astro';
+import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs.astro';
+import Markdown from '../../components/Markdown/Markdown.astro';
+import Toc from '../../components/Toc/Toc.astro';
+import DocsSite from './DocsSite.astro';
+import { documentLinks, documentOf, homeHref, type DocumentName } from './documents.ts';
+
+interface Props {
+  name: DocumentName;
+}
+
+const { name } = Astro.props;
+const { label, text } = documentOf(name);
+const tree = parseMarkdown(text);
+const texts = { ...markdown.fixtures.default.texts, headingLink: 'Link to {heading}' };
+---
+
+<DocsSite isHome={false}>
+  <AppNav slot="nav" label="Documents" menuLabel="List of documents" items={documentLinks(name)} />
+  <Breadcrumbs label="Path" items={[{ label: 'Store orders docs', href: homeHref }, { label }]} />
+  <Markdown id="document" tree={tree} texts={texts} part="1" />
+  <Toc slot="right" part="1" label={`Sections of ${label}`} items={tree.sections} />
+</DocsSite>

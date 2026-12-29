@@ -60,6 +60,7 @@ A landing area is the first area of a document site, before part 1. It tells the
 | Example | What it shows |
 |---|---|
 | The story `Landing` of the [PageTitle](../../specs/PageTitle.md) in Storybook | A landing area on a tall mesh, with 1 Card for each role |
+| `Examples/Live docs` in Storybook | A documentation site: a landing area, 6 numbered parts with a menu and an end, a search, a page foot and 2 Markdown documents |
 | `Compositions/Navigation/Examples/Reading progress` in Storybook | A document of 9 parts. The side column and the outline follow the reader |
 | `Compositions/Forms/Examples/Settings form` in Storybook | A settings page with checks, a summary of the faults and a save |
 

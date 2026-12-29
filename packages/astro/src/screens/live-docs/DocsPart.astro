@@ -1,0 +1,19 @@
+---
+import Part from '../../components/Part/Part.astro';
+import PartEnd from '../../components/PartEnd/PartEnd.astro';
+import PartMenu from '../../components/PartMenu/PartMenu.astro';
+import { endOf, part, type PartId } from './page.ts';
+
+interface Props {
+  id: PartId;
+}
+
+const { id } = Astro.props;
+const { number, title, items } = part(id);
+---
+
+<Part id={id} number={number} kicker="" title={title} showNumber level={2}>
+  <PartMenu label="In this part" navLabel={`In this part: ${title}`} items={items} />
+  <slot />
+  <PartEnd {...endOf(id)} />
+</Part>

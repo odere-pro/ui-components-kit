@@ -47,6 +47,14 @@ A story of 1 component does not show if the components work together. An example
 - `handbook.ts` computes the minutes of a part from its words.
 - The last part is short, so the example shows that the scrollspy marks it at the end of the page. `JumpsToEachPart` presses each link of the PartNav and checks that this part is current.
 
+### Parts of a document
+
+- The 6 examples `steps-with-commands/`, `diagram-with-a-key/`, `budget-chart/`, `command-reference/`, `api-reference/` and `questions/` are the building blocks of a page of live documentation. The screen `../screens/live-docs/` joins them.
+- `<Name>.svelte` is the example with its frame. `<Name>Content.svelte` is the content alone, so a page can use it in a Part.
+- The content takes `level` and `part`. With `part="2"`, its Sections have the numbers 2.1, 2.2 and so on.
+- `data.ts` holds the list `sections`, so the Toc and the PartMenu of a page read the same titles.
+- A command in a cell is an InlineCommand. A code block in a cell breaks a command into single letters at 390 px.
+
 ## Files
 
 | Path | What it shows |
@@ -62,4 +70,10 @@ A story of 1 component does not show if the components work together. An example
 | `reading-progress/` | A long document whose side column follows the reader |
 | `markdown-examples/` | A README, an article with a Toc and the answer of an agent, each from a Markdown file. The stories Files show 3 more files |
 | `markdown-mapping/` | 1 page for each part that a Markdown text draws: the source and the result. `mapping.ts` holds the data. To add a part, add a row there, a story with 1 line and a row in `specs/Markdown.md` |
-| `shared/` | The start of an example, the checks, the messages and the frame |
+| `steps-with-commands/` | Numbered steps with a command to copy: a code block for the main command, and an InlineCommand in a sentence |
+| `diagram-with-a-key/` | A drawing that opens large, and a key with 1 link for each part. Each link goes to a Section of the example |
+| `budget-chart/` | A BarChart with a target, the verdict in words, the same numbers in a Table and the source of each number |
+| `command-reference/` | A Table of commands with 1 chip for each group. A press on a command copies it |
+| `api-reference/` | The endpoints, 1 call with its answer, the status codes and what the API does not have. The story No API shows a service with no API |
+| `questions/` | Questions with an ID and a source, and 1 chip for each reader |
+| `shared/` | The start of an example, the checks, the messages and the frame. `CodeBlock.svelte` draws a coloured command, and `sections.ts` gives a Section its number |

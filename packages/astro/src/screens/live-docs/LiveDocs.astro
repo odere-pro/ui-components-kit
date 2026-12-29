@@ -1,0 +1,20 @@
+---
+import DocumentPage from './DocumentPage.astro';
+import HomePage from './HomePage.astro';
+import type { DocumentName } from './documents.ts';
+
+interface Props {
+  document?: DocumentName;
+}
+
+const { document } = Astro.props;
+---
+
+{document === undefined ? <HomePage /> : <DocumentPage name={document} />}
+
+<script>
+  import { bindOnPages } from '../../page-binds.ts';
+  import { bindLiveDocs } from './live-docs.ts';
+
+  bindOnPages(() => bindLiveDocs(document));
+</script>

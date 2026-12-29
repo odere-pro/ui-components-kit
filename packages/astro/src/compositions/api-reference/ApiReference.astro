@@ -1,0 +1,10 @@
+---
+import Example from '../shared/Example.astro';
+import ApiReferenceContent from './ApiReferenceContent.astro';
+
+interface Props {
+  hasApi?: boolean;
+}
+---
+
+<Example name="api-reference"><ApiReferenceContent {...Astro.props} /></Example>

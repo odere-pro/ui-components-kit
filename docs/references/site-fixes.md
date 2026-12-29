@@ -193,6 +193,7 @@ The site has not finished this part, so it is not in [the patterns](../patterns/
 - 1 Table lists the endpoints. The build reads them from the OpenAPI schema, so the page never differs from the code.
 - 1 example shows a call and its true result, each in a [CopyButton](../../specs/CopyButton.md) with `language`.
 - 1 Table lists the status codes, with what the caller does for each.
+- `Compositions/Data/Examples/API reference` in Storybook shows these 3 parts together.
 
 ## Round 2: answers of the owner
 

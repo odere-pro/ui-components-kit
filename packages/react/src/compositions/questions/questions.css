@@ -1,0 +1,25 @@
+.example-content > .questions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-7);
+  max-inline-size: none;
+  padding: 0;
+  list-style: none;
+}
+
+.questions .ui-section > :is(h2, h3) {
+  margin-block-end: var(--ui-space-3);
+  font-size: var(--ui-type-h3-size);
+  font-weight: var(--ui-type-h3-weight);
+  line-height: var(--ui-type-h3-line-height);
+  letter-spacing: var(--ui-type-h3-letter-spacing);
+}
+
+.questions .ui-section > p {
+  margin-block: 0;
+}
+
+.questions .ui-section > .questions-source {
+  margin-block-start: var(--ui-space-3);
+  color: var(--ui-color-muted);
+}

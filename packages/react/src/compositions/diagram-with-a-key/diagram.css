@@ -1,0 +1,31 @@
+.diagram {
+  block-size: auto;
+  max-inline-size: 100%;
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-type-small-size);
+  text-anchor: middle;
+}
+
+.diagram text {
+  fill: var(--ui-color-muted);
+}
+
+.diagram [data-name] {
+  fill: var(--ui-color-text);
+  font-size: var(--ui-type-body-size);
+  font-weight: var(--ui-type-label-weight);
+}
+
+.diagram rect {
+  fill: var(--ui-color-surface);
+  stroke: var(--ui-color-subtle);
+}
+
+.diagram marker path {
+  fill: var(--ui-color-subtle);
+}
+
+.diagram [data-part='calls'] > path {
+  fill: none;
+  stroke: var(--ui-color-subtle);
+}
