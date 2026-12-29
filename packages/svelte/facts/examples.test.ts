@@ -24,12 +24,12 @@ const files = globSync(['src/components/*/example/*.svelte', 'examples/patterns/
 }).sort();
 
 describe('the examples', () => {
-  it('are 1 for each component and 5 patterns', () => {
+  it('are 1 for each component and 6 patterns', () => {
     const names = contracts
       .map(({ name }) => `src/components/${name}/example/${name}.svelte`)
       .sort();
     expect(files.filter((file) => !file.includes('/patterns/'))).toEqual(names);
-    expect(files.filter((file) => file.includes('/patterns/'))).toHaveLength(5);
+    expect(files.filter((file) => file.includes('/patterns/'))).toHaveLength(6);
   });
 
   it.each(files)('%s compiles with no warning, and its props fit the contracts', (file) =>

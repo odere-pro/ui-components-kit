@@ -2694,5 +2694,33 @@
         "why": "The rows are no tasks of an agent."
       }
     ]
+  },
+  {
+    "need": "You build the public site of a project: a start area for 3 kinds of reader, numbered topics with commands to copy, and a search over all of it.",
+    "use": "patterns/live-docs",
+    "not": [
+      {
+        "name": "patterns/document-page",
+        "why": "It is 1 text with no start area and no search."
+      },
+      {
+        "name": "patterns/app-screen",
+        "why": "The user reads and does not work."
+      }
+    ]
+  },
+  {
+    "need": "The site of a service shows its commands, its endpoints, its results and the commit that it was built from.",
+    "use": "patterns/live-docs",
+    "not": [
+      {
+        "name": "patterns/document-page",
+        "why": "It is for 1 text."
+      },
+      {
+        "name": "PageFoot",
+        "why": "It is only the last row, with the commit."
+      }
+    ]
   }
 ]

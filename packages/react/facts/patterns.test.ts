@@ -113,4 +113,16 @@ describe('a pattern does the work of its user', () => {
     await expect.poll(mode).not.toBe(before);
     expect(faults).toEqual([]);
   });
+
+  it('live-docs says Start on the landing area, and the search finds a command', async () => {
+    await show('LiveDocs');
+    const place = page.locator('[data-ui-counter]');
+    await expect.poll(() => place.textContent()).toBe('Start');
+    await page.getByRole('button', { name: 'Search the docs' }).click();
+    await page.getByRole('combobox').fill('make test');
+    await expect
+      .poll(() => page.getByRole('option').filter({ visible: true }).allTextContents())
+      .toHaveLength(1);
+    expect(faults).toEqual([]);
+  });
 });
