@@ -64,6 +64,20 @@ export const Password = {
   },
 };
 
+export const LabelHidden = {
+  args: fixtures.labelHidden,
+  play: async ({ canvasElement }: Play) => {
+    const control = controlOf(canvasElement);
+    await expect(control).toHaveAccessibleName('Pieces of the wool blanket');
+    await expect(partOf(canvasElement, 'label').getBoundingClientRect().width).toBeLessThanOrEqual(
+      1,
+    );
+    const root = partOf(canvasElement, 'root').getBoundingClientRect();
+    await expect(root.height).toBe(34);
+    await expect(control.getBoundingClientRect().top).toBe(root.top);
+  },
+};
+
 export const Required = {
   args: fixtures.required,
   play: async (play: Play) => {

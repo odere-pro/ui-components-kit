@@ -53,6 +53,7 @@ export default function Select({
   checked('Select', { ...props, filledLabel, value: value ?? defaultValue }, selectProblems);
   const {
     label,
+    labelHidden,
     name,
     options,
     help,
@@ -70,9 +71,17 @@ export default function Select({
   );
   return (
     <FormControl
-      root={rootAttributes({ className: 'ui-select', 'data-part': 'root' }, attributes)}
+      root={rootAttributes(
+        {
+          className: 'ui-select',
+          'data-part': 'root',
+          'data-label-hidden': labelHidden === true ? '' : undefined,
+        },
+        attributes,
+      )}
       ref={ref}
       label={label}
+      labelHidden={labelHidden}
       parts={parts}
       filler={filler}
     >

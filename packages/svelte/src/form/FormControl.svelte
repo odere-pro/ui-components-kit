@@ -9,6 +9,7 @@
   type Props = {
     root: Record<string, unknown>;
     label: string;
+    labelHidden?: boolean | undefined;
     parts: FormControlParts;
     children: Snippet;
     value?: Snippet;
@@ -23,6 +24,7 @@
   const {
     root,
     label,
+    labelHidden,
     parts,
     children,
     value,
@@ -38,7 +40,14 @@
 </script>
 
 <div {...root} {@attach behaviour} {@attach follow} {@attach settle}>
-  <label data-part="label" id={labelId} for={controlId}>{label}</label>{@render value?.()}
+  <label
+    class={labelHidden === true ? 'ui-visually-hidden' : undefined}
+    data-part="label"
+    id={labelId}
+    for={controlId}
+  >
+    {label}
+  </label>{@render value?.()}
   <div data-part="box">{@render children()}</div>
   {@render messages?.()}
   {#if message !== undefined}<FormMessage {...message} />{/if}

@@ -10,6 +10,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - The user types a short text, such as a name, an address or a password.
 - The user gives a number, a day or a time. Set `type` to `number`, `date`, `time` or `datetime-local`.
+- The control stands in a cell of a table, and the row and the column say what it does. Set `labelHidden`, and name the object in `label`, such as "Pieces of the wool blanket".
 
 ## Use something else when
 
@@ -36,7 +37,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Accessibility
 
-- `label` always shows and names the control. A click on it moves the focus to the control.
+- `label` names the control, also with `labelHidden`. A click on it moves the focus to the control.
 - A screen reader reads the `message` and the `help` with the control.
 - After a failed send, move the focus to the first invalid Field, or use an ErrorSummary, which moves it.
 - Set `autocomplete` for data about the user, such as "email".
@@ -44,6 +45,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Mistakes
 
+- `labelHidden` in a form. The user then sees a control with no name.
 - `type` with `number` for a code, such as a post code or a card number. The browser drops a 0 at the start. Use `text`.
 - A `min`, a `max` or a `step` for a text, or a `value` such as `24/12/2026`. The build stops. Write `2026-12-24`.
 - A `placeholder`. It goes to the `div` around the control and does not show. Write the example in `help`.

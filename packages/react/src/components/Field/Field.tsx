@@ -38,6 +38,7 @@ export default function Field({
   checked('Field', { ...props, filledLabel, value: value ?? defaultValue }, fieldProblems);
   const {
     label,
+    labelHidden,
     name,
     type = 'text',
     min,
@@ -58,9 +59,17 @@ export default function Field({
   );
   return (
     <FormControl
-      root={rootAttributes({ className: 'ui-field', 'data-part': 'root' }, attributes)}
+      root={rootAttributes(
+        {
+          className: 'ui-field',
+          'data-part': 'root',
+          'data-label-hidden': labelHidden === true ? '' : undefined,
+        },
+        attributes,
+      )}
       ref={ref}
       label={label}
+      labelHidden={labelHidden}
       parts={parts}
       filler={filler}
     >

@@ -21,6 +21,7 @@ Bottom line: a Select is one form field with 1 choice. It is a native `select` w
 - The Select writes no `style` attribute and no inline event handler. It has no script.
 - Keyboard: Tab moves to the control. The keys inside it are those of the native element.
 - Screen reader: it reads the label, the option, the word for an invalid entry and the text under the control.
+- `labelHidden` is for a control in a place that says what it does, such as a cell of a table or the head of a part. The label stays the accessible name (WCAG 4.1.2). Name the object in it. In a form, the label shows.
 - The Select holds no fixed text. Each text comes from a prop.
 - `filledLabel` shows who filled the value, between the message and the help text. The line goes away when the user changes the value. The [Field](Field.md) tells how it works in each library.
 
@@ -29,7 +30,7 @@ Bottom line: a Select is one form field with 1 choice. It is a native `select` w
 | Part | Element | `data-part` | Definition |
 |---|---|---|---|
 | root | `div` | `root` | Holds the parts of one form field |
-| label | `label` | `label` | The visible name, from the prop `label` |
+| label | `label` | `label` | The visible name, from the prop `label`. With `labelHidden`, only a screen reader gets it, and the root has `data-label-hidden` |
 | box | `div` | `box` | Holds the control and the chevron |
 | control | `select` | `control` | The native element with the value |
 | chevron | An icon with `aria-hidden="true"` | `chevron` | Shows that the control opens: `chevron_down` at 16 px (M-2) |
@@ -52,6 +53,7 @@ Bottom line: a Select is one form field with 1 choice. It is a native `select` w
 | `options` | Array of `{ value, label }`, required | None | The options, in their order |
 | `options[].value` | `string`, required | None | The value of the option in the form |
 | `options[].label` | `string`, required | None | The visible text of the option |
+| `labelHidden` | `boolean` | No value | Only a screen reader gets the label (K-4) |
 | `value` | `string` | No value | The value of the first choice. With no value, the browser chooses the first option |
 | `help` | `string` | No value | The help text under the control |
 | `filledLabel` | `string` | No value | Who filled the value, such as "Filled by agent-2" (K-4). An empty text gives a script the place for the line |
@@ -121,6 +123,7 @@ The component style reads only `--ui-*` variables.
 | `default` | `{ label: "Model", name: "model", value: "default", options: [{ value: "default", label: "Default" }, { value: "small", label: "Small" }, { value: "large", label: "Large" }] }` | A Select with a first choice |
 | `help` | `{ label: "Model", name: "model", value: "small", options: [{ value: "default", label: "Default" }, { value: "small", label: "Small" }, { value: "large", label: "Large" }], help: "The next run of the agent uses it." }` | The help text under the control |
 | `invalid` | `{ label: "Store (required)", name: "store", required: true, options: [{ value: "", label: "Choose a store" }, { value: "north", label: "North" }, { value: "south", label: "South" }], invalidLabel: "Invalid.", message: "Choose the store of the report.", help: "The report counts the orders of this store." }` | The error edge, the icon and the word, with the help text under the message |
+| `labelHidden` | `{ label: "Store of order 2184", name: "store", value: "north", options: [{ value: "", label: "Choose a store" }, { value: "north", label: "North" }, { value: "south", label: "South" }], labelHidden: true }` | The control alone, 34 px high |
 | `required` | `{ label: "Store (required)", name: "store", required: true, options: [{ value: "", label: "Choose a store" }, { value: "north", label: "North" }, { value: "south", label: "South" }] }` | The browser refuses the empty first option |
 | `disabled` | `{ label: "Model", name: "model", options: [{ value: "default", label: "Default" }, { value: "small", label: "Small" }, { value: "large", label: "Large" }], disabled: true }` | A Select that the user cannot use now |
 | `filled` | `{ label: "From (required)", name: "from", value: "malmo", options: [{ value: "malmo", label: "Malmö" }, { value: "lund", label: "Lund" }, { value: "uppsala", label: "Uppsala" }], required: true, filledLabel: "Filled by agent-2" }` | The line of the agent with no help text |

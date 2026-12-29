@@ -1,6 +1,11 @@
 import { defineContract, oneOf, optional, string, type PropsOf } from '../schema.ts';
 import { problemsOf } from '../given.ts';
-import { filledProps, formControlProblems, formControlProps } from '../form-control.ts';
+import {
+  filledProps,
+  formControlProblems,
+  formControlProps,
+  labelHiddenProps,
+} from '../form-control.ts';
 import { limitProblems } from './field-limits.ts';
 
 export const fieldTypes = [
@@ -21,6 +26,7 @@ export const field = defineContract({
   group: 'component',
   props: {
     ...formControlProps,
+    ...labelHiddenProps,
     ...filledProps,
     value: optional(string()),
     type: optional(oneOf(fieldTypes, 'text')),
@@ -43,6 +49,14 @@ export const field = defineContract({
       invalidLabel: 'Invalid.',
       message: 'A branch name has no spaces. Use a hyphen.',
       help: 'Letters, numbers and hyphens',
+    },
+    labelHidden: {
+      label: 'Pieces of the wool blanket',
+      name: 'pieces',
+      type: 'number',
+      value: '1',
+      min: '0',
+      labelHidden: true,
     },
     text: { label: 'Agent name', name: 'agent', type: 'text' },
     email: { label: 'Work email', name: 'email', type: 'email', autocomplete: 'email' },

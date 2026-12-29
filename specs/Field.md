@@ -24,6 +24,7 @@ Bottom line: a Field is one form field: a visible label, a native `input`, and a
 - The Field writes no `style` attribute and no inline event handler.
 - Keyboard: Tab moves to the control. The keys inside it are those of the native element.
 - Screen reader: it reads the label, the value, the word for an invalid entry and the text under the control.
+- `labelHidden` is for a control in a place that says what it does, such as a cell of a table or the head of a part. The label stays the accessible name (WCAG 4.1.2). Name the object in it. In a form, the label shows.
 - The Field holds no fixed text. Each text comes from a prop.
 - `filledLabel` shows who filled the value, for example an agent. The line is a part of the description of the control, after the message and before the help text. The user reads the value, who wrote it and the help text in one place. The [TextArea](TextArea.md), the [Slider](Slider.md), the [Select](Select.md), the [MultiSelect](MultiSelect.md), the [Autocomplete](Autocomplete.md), the [OptionGroup](OptionGroup.md) and the [CheckboxGroup](CheckboxGroup.md) have the same line.
 - The line goes away at the first `input` or `change` event of the control, because the value is now the value of the user. After a reset of the form, the first value comes back, and so does its line. If the page stops the reset, the line stays away. A change before the script of the page runs does not take the line away.
@@ -37,7 +38,7 @@ Bottom line: a Field is one form field: a visible label, a native `input`, and a
 | Part | Element | `data-part` | Definition |
 |---|---|---|---|
 | root | `div` | `root` | Holds the parts of one form field |
-| label | `label` | `label` | The visible name, from the prop `label` |
+| label | `label` | `label` | The visible name, from the prop `label`. With `labelHidden`, only a screen reader gets it, and the root has `data-label-hidden` |
 | box | `div` | `box` | Holds the control |
 | control | `input` | `control` | The native element with the value |
 | message | `p` | `message` | The error icon, the word and the message of an invalid Field. Only with `message`, or empty and `hidden` with only `invalidLabel` |
@@ -56,6 +57,7 @@ Bottom line: a Field is one form field: a visible label, a native `input`, and a
 |---|---|---|---|
 | `label` | `string`, required | None | The visible name of the form field |
 | `name` | `string`, required | None | The native `name`: the name of the value in the form |
+| `labelHidden` | `boolean` | No value | Only a screen reader gets the label (K-4) |
 | `value` | `string` | No value | The first value. After the first render, the native element owns it |
 | `type` | `text`, `email`, `url`, `tel`, `password`, `"search"`, `number`, `date`, `time` or `datetime-local` | `text` | The native `type` of the `input` |
 | `min` | `string` | No value | The smallest value, in the form of `value`. Only for a number, a day or a time |
@@ -132,6 +134,7 @@ The component style reads only `--ui-*` variables.
 |---|---|---|
 | `default` | `{ label: "Agent name", name: "agent", value: "agent-2", help: "Shows on each message and change." }` | An `input` with a help text |
 | `invalid` | `{ label: "Branch", name: "branch", value: "agent/docs move", invalidLabel: "Invalid.", message: "A branch name has no spaces. Use a hyphen.", help: "Letters, numbers and hyphens" }` | The error edge, the icon and the word, with the help text under the message |
+| `labelHidden` | `{ label: "Pieces of the wool blanket", name: "pieces", type: "number", value: "1", min: "0", labelHidden: true }` | The control alone, 34 px high |
 | `text` | `{ label: "Agent name", name: "agent", type: "text" }` | An empty `input` |
 | `email` | `{ label: "Work email", name: "email", type: "email", autocomplete: "email" }` | The type `email` with its purpose |
 | `url` | `{ label: "Address of the repository", name: "repository", type: "url" }` | The type `url` |

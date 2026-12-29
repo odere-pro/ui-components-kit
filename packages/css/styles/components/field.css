@@ -1,6 +1,7 @@
 @layer reset, tokens, base, components;
 
 @import url('../shared/form-control.css');
+@import url('./visually-hidden.css');
 
 @layer components {
   .ui-field > [data-part='box'] > [data-part='control'] {

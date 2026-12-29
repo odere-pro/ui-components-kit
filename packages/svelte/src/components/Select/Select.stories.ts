@@ -10,6 +10,7 @@ import {
   focused,
   invalidLook,
   look,
+  partOf,
   type Play,
 } from '../../test/form-control.ts';
 
@@ -54,6 +55,20 @@ export const Invalid = {
     await expect(controlOf(play.canvasElement)).toHaveAccessibleDescription(
       'Invalid. Choose the store of the report. The report counts the orders of this store.',
     );
+  },
+};
+
+export const LabelHidden = {
+  args: fixtures.labelHidden,
+  play: async ({ canvasElement }: Play) => {
+    const control = controlOf(canvasElement);
+    await expect(control).toHaveAccessibleName('Store of order 2184');
+    await expect(partOf(canvasElement, 'label').getBoundingClientRect().width).toBeLessThanOrEqual(
+      1,
+    );
+    const root = partOf(canvasElement, 'root').getBoundingClientRect();
+    await expect(root.height).toBe(34);
+    await expect(control.getBoundingClientRect().top).toBe(root.top);
   },
 };
 
