@@ -53,7 +53,7 @@ A practice with the mark **[missed]** is one that the first site does not follow
 | 22 | Use the kit for each part. Write a rule of your own only as a last step, and send it to the kit | A rule of the site breaks with the next version of the kit | A search for `.ui-` in the styles of the site gives 0 hits |
 | 23 | Put a table with the same facts under each drawing and each chart | A drawing with small boxes is hard to press and hard to hear | LD-23, LD-24 |
 | 24 | Draw a diagram with the colour variables of the kit | 1 file then works in both modes and in print | A picture in each mode and in print |
-| 25 | Put the control of a row in a button, not on the row. **[missed]** | A row with no role says nothing to a screen reader | LD-2, LD-20 |
+| 25 | Show that a row opens, and tell its state in a hidden text. **[missed]** | A row has no role of a button, so a screen reader says nothing about it | LD-2, LD-20 |
 | 26 | Give each table and each scroll box its own name. **[missed]** | A list with the name "Table" 18 times helps nobody | LD-18 |
 | 27 | Use native HTML elements first | They work with no script and need less code | LD-32 |
 

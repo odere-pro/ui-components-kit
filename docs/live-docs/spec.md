@@ -130,8 +130,10 @@ The home page has 3 columns on a wide screen: a left side column, the main colum
 - A table that is wider than its column scrolls in its own box. The box takes the focus and has a name.
 - A press on a chip shows only the rows with that value. The status text gives the count and the caption.
 - The table of the commands has groups. A chip for each group shows its name and its count.
-- **Row detail (P-19):** the first cell holds a button with the ID of the row. It opens the note directly under the row. **[proposal]** for the button.
-- 1 note is open at a time. Its close button, Escape and a filter that hides the row close it. The focus goes back to the button of the row.
+- **Row detail (P-19):** a press on the row opens its note directly under the row. A second press closes it. A press on a link or a button in the row does only the action of that part.
+- The row takes the focus, and Enter and Space do the same as a press. A chevron in the first cell shows that the row opens. **[proposal]**
+- A hidden text in the first cell tells a screen reader the state, such as "Details closed". **[proposal]**
+- 1 note is open at a time. Its close button, Escape in the note and a filter that hides the row close it. After the close button and Escape, the focus goes back to the row.
 - The address of a row, such as `#case-10`, opens its note.
 
 ### Diagrams and charts (P-20 to P-22)
@@ -140,7 +142,7 @@ The home page has 3 columns on a wide screen: a left side column, the main colum
 - On a narrow screen, the drawing keeps a readable width and scrolls in its own box.
 - The drawing has a text alternative. The diagram key (P-21) gives the links, so nobody must press a small box.
 - The drawing uses the colours of the mode. It is readable in the dark and in the light mode.
-- A chart prints the value of each bar and the value of the target. A table near it has the same numbers.
+- A chart of 12 bars or less prints the value of each bar. Each chart prints the value of its target. A table near it has the same numbers.
 
 ### Reference (P-23)
 
@@ -180,6 +182,7 @@ The home page has 3 columns on a wide screen: a left side column, the main colum
 | Copy refused | "Select the text" |
 | Column closed | The site label and the search button in the main column |
 | Reduced motion | No smooth scroll and no transition |
+| Reduced transparency | The top bar is solid |
 | Forced colours | Each current, pressed and open state still shows |
 | Print | Light colours. No side column, no part menu, no part end, no control. Each diagram fits the page |
 | Missing or wrong data | No page: the build stops and names the file |
@@ -197,8 +200,9 @@ The print facts come from the print styles of the first site and from a stored p
 - The steps between the layouts are those of the Frame of the kit: 1266 px and 880 px of the container.
 - The page never scrolls to the side, at each width from 320 px. Only a table, a code block and a drawing scroll in their own box.
 - On a phone, the top bar is 120 px high or less. That is 15% of a window of 812 px. **[proposal]** The first site has 178 px.
-- A line of text is 672 px wide or less. A table, a code block and a drawing take the full column. The first site uses the full column for text too, about 180 characters.
-- Code and small text have 14 px or more.
+- On a phone, the top bar is glass: it blurs the page behind it. It is solid while a part of it has the keyboard focus or an open list.
+- A line of text takes the full column, as a table does. At 1440 px that is 734 px on the first site, and up to 180 characters on a larger screen. A page of long text can set the limit of 672 px.
+- Code and small text have 13 px, the small step of the kit.
 
 ## Keyboard
 
@@ -209,7 +213,7 @@ The print facts come from the print styles of the first site and from a stored p
 | Arrow keys | Search field | Move the mark in the results |
 | Arrow keys, Home, End | Edge of a column | Change the width |
 | Arrow keys | Scroll box | Scroll the table or the drawing |
-| Enter, Space | Button, chip, row button, part menu | The action of the control |
+| Enter, Space | Button, chip, row with a note, part menu | The action of the control |
 | Escape | Search window, large drawing, row detail | Closes it and gives the focus back |
 
 Each control has a visible focus ring. No part of the page takes the focus without a name.
@@ -289,7 +293,7 @@ A test can run each check on the built site. "Each page" means the home page and
 | LD-17 | With the clipboard refused, the button says so | P-15, P-16 |
 | LD-18 | Each table and each scroll box has a name, and no 2 names on a page are equal | P-17 |
 | LD-19 | Each chip shows the rows of its value only, and the count is the number of visible rows | P-18, P-24 |
-| LD-20 | The row button opens the note under its row. Escape, the close button and a filter close it, and the focus goes back | P-19 |
+| LD-20 | A press, Enter and Space on a row open its note, and close it again. Escape in the note and the close button close it, and the focus goes back to the row. A filter that hides the row closes it | P-19 |
 | LD-21 | The page with `#<row id>` opens the note of that row | P-19 |
 | LD-22 | The large drawing opens, closes with Escape and gives the focus back. No `id` is on the page 2 times | P-20 |
 | LD-23 | Each link of the diagram key goes to an existing section | P-21 |
@@ -321,8 +325,8 @@ The first site has these faults. A builder who copies the site copies them too, 
 |---|---|---|
 | 1 | A document page has no search, no mode button, no link home and no section list | LD-37 |
 | 2 | The home page links to 0 of its own document pages. The links go to the repository | LD-29 |
-| 3 | Escape does not close a row detail while the focus is on the row | LD-20 |
-| 4 | A table row takes the focus, but it has no role and no name for its action | A button in the first cell, P-19 |
+| 3 | The open row detail does not close with a key while the focus is on the row | Enter and Space close it, LD-20 |
+| 4 | A table row takes the focus, but it has no role and no name for its action | A chevron and a hidden text with the state, P-19 |
 | 5 | The page has 7 `h1` elements | LD-1 |
 | 6 | "Part 1 of 6" shows while the landing area is in view | LD-7 |
 | 7 | At 375 px, the current part is out of view in the part list | LD-6 |
@@ -331,17 +335,17 @@ The first site has these faults. A builder who copies the site copies them too, 
 
 ## Answers of the owner
 
-The owner gave these answers on 2026-12-28.
+The answers 1, 3 and 4 are of 2026-12-28. On 2026-12-29, the owner chose the behaviour of version 1.0.0 of the kit for the answers 2 and 5 to 8.
 
 | # | Question | Answer |
 |---|---|---|
 | 1 | Can the landing area have a tall mesh? Rule S-2 of the kit permits a mesh on an app screen only | Yes, as 1 exception for the first area of a docs site |
-| 2 | Which markup opens a row? | A button in the first cell, with `aria-expanded` |
+| 2 | Which markup opens a row? | A press on the row. The row takes the focus, and a hidden text gives its state |
 | 3 | Does `/` open the search? | Only as an option, and it is off by default |
 | 4 | Is 1 long home page right for a second project? | Yes up to 6 parts. With more, give each part its own page |
-| 5 | How wide is a line of text? | 672 px for text, and the full column for tables, code and drawings |
-| 6 | Can the top bar on a phone be glass? | No. The bar is solid, and 120 px high or less |
-| 7 | Is 14 px the smallest text? | Yes, for code and small text in a document |
-| 8 | When does each bar of a chart show its number? | With an option of the kit. A docs site turns it on |
+| 5 | How wide is a line of text? | The full column. The limit of 672 px is an option of a page |
+| 6 | Can the top bar on a phone be glass? | Yes, as 1 exception to rule S-3. The bar is 120 px high or less |
+| 7 | Is 14 px the smallest text? | No. 13 px stays |
+| 8 | When does each bar of a chart show its number? | Always. With more than 12 bars, only the marked bar has its number |
 
-The answers 5 to 8 replace other answers that the owner gave earlier on the same day.
+These answers replace the other answers that the owner gave to the same questions on 2026-12-28.
