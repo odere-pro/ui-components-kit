@@ -17,6 +17,8 @@ export const menuItem = shape({
   label: string(),
   icon: optional(string()),
   disabled: optional(boolean()),
+  divider: optional(boolean()),
+  current: optional(boolean()),
 });
 
 const copy = { value: 'copy', label: 'Copy the link', icon: 'link' };
@@ -32,6 +34,15 @@ export const menu = defineContract({
     default: { label: 'More', items },
     disabled: { label: 'More', items: [copy, { ...remove, disabled: true }] },
     iconAlone: { label: 'More actions of the run', items, iconAlone: true },
+    divider: { label: 'More', items: [...items.slice(0, 2), { ...remove, divider: true }] },
+    current: {
+      label: 'Order of the list',
+      items: [
+        { value: 'newest', label: 'Newest first', current: true },
+        { value: 'store', label: 'By store' },
+        { value: 'total', label: 'By total' },
+      ],
+    },
     long: {
       label: 'More',
       items: [
@@ -57,5 +68,7 @@ export const menuProblems = problemsOf(menu.props, ({ label, items: entries }) =
     if (seen.has(entry.value)) problems.push(`items: 2 entries have the value "${entry.value}"`);
     seen.add(entry.value);
   });
+  if (entries.filter((entry) => entry.current === true).length > 1)
+    problems.push('items: a menu has 1 current entry');
   return problems;
 });

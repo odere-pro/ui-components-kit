@@ -9,6 +9,7 @@ import {
   rootAttributes,
   type MenuProps,
 } from '@odere-pro/ui-components-kit-core';
+import { checkmark16 } from '@odere-pro/ui-components-kit-icons';
 import type { HTMLAttributes } from 'astro/types';
 import Button from '../Button/Button.astro';
 import { iconNamed, missingIcons } from '../../icon-named.ts';
@@ -51,18 +52,21 @@ const root = rootAttributes(
     />
   )}
   <div id={listId} data-part="list" role="menu" popover="manual" aria-labelledby={triggerId}>
-    {items.map((item) => <button
-      type="button"
-      data-part="entry"
-      role="menuitem"
-      tabindex="-1"
-      data-value={item.value}
-      aria-disabled={item.disabled === true ? 'true' : undefined}
-    >
-      {item.icon !== undefined && <Fragment set:html={iconNamed(item.icon, 16)} />}<span
-        >{item.label}</span
+    {items.map((item, i) => <Fragment
+      >{item.divider === true && i > 0 && <div role="separator" data-part="divider"></div>}<button
+        type="button"
+        data-part="entry"
+        role="menuitem"
+        tabindex="-1"
+        data-value={item.value}
+        aria-current={item.current === true ? 'true' : undefined}
+        aria-disabled={item.disabled === true ? 'true' : undefined}
       >
-    </button>)}
+        {item.icon !== undefined && <Fragment set:html={iconNamed(item.icon, 16)} />}<span
+          >{item.label}</span
+        >{item.current === true && <span data-part="check" set:html={checkmark16} />}
+      </button></Fragment
+    >)}
   </div>
 </div>
 

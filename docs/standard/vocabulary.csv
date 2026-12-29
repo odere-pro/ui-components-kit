@@ -30,7 +30,7 @@ Select,component,"One form field with 1 choice: a label, a native select with it
 MultiSelect,component,"One form field with several choices: a button with a summary that opens a panel with a Checkbox for each option",MultiPicker; CheckList
 Autocomplete,component,"One form field for a text with suggestions: an input with a list of options that match the text. Also the name of its behaviour",ComboBox; TypeAhead
 TagField,component,A form field where the user adds several short texts,
-Divider,component,"A thin line between 2 topics of a text. Also the middle dot between 2 parts of one line",HorizontalRule; RuleLine
+Divider,component,"A thin line between 2 topics of a text. Also the middle dot between 2 parts of one line, and the line above an entry of a Menu",HorizontalRule; RuleLine
 Figure,component,An image or a drawing with a caption,Image; Picture
 FilterBar,component,Chips that filter the rows of a table or the cards of a list,Filters; ChipBar
 Kicker,component,A short label above a heading,Eyebrow; Overline
@@ -95,7 +95,7 @@ word of the decision,anatomy,"The text that says accepted or rejected, in a hunk
 status region,anatomy,The visually hidden region with `role="status"` that reads one message after each decision,
 announce,anatomy,The text that a screen reader hears when it changes. A prop of a StatusBar,
 pressed,state,A Button or a ModeSwitch that the user has turned on,active; selected; toggled
-current,state,"A Link that points to the page or the place in the page that the user reads, or a Button of the item that the user sees now in a list of buttons",active; selected
+current,state,"A Link that points to the page or the place in the page that the user reads, or a Button of the item that the user sees now in a list of buttons. In a Menu, the entry that applies now",active; selected
 external,state,A Link that leaves the site,outbound; offsite
 externalHint,anatomy,"The text that a screen reader reads after the label of an external Link, in a VisuallyHidden component. A prop of a Link. Give it when `external` is true",new window text
 focus-visible,state,"A control that has the keyboard focus, with the focus ring on",focused (for the ring)

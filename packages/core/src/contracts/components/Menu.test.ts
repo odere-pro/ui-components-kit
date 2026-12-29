@@ -29,6 +29,14 @@ describe('K-4 Menu: a button that opens a list of actions', () => {
     ]);
   });
 
+  it('Q-9, Q-10 takes a line above the first entry, and refuses 2 current entries', () => {
+    const items = [
+      { value: 'newest', label: 'Newest first', divider: true, current: true },
+      { value: 'store', label: 'By store', divider: true, current: true },
+    ];
+    expect(menuProblems({ label: 'Order', items })).toEqual(['items: a menu has 1 current entry']);
+  });
+
   it('names its event', () => {
     expect(menuEvents).toEqual(['choose']);
   });

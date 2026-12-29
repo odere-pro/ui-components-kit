@@ -8,6 +8,7 @@
     partId,
     type MenuProps,
   } from '@odere-pro/ui-components-kit-core';
+  import { checkmark16 } from '@odere-pro/ui-components-kit-icons';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
@@ -51,15 +52,21 @@
     {...icon ? { children: icon } : {}}
   />
   <div id={listId} data-part="list" role="menu" popover="manual" aria-labelledby={triggerId}>
-    {#each items as item (item.value)}<button
+    {#each items as item, i (item.value)}{#if item.divider === true && i > 0}<div
+          role="separator"
+          data-part="divider"
+        ></div>{/if}<button
         type="button"
         data-part="entry"
         role="menuitem"
         tabindex="-1"
         data-value={item.value}
+        aria-current={item.current === true ? 'true' : undefined}
         aria-disabled={item.disabled === true ? 'true' : undefined}
       >
-        {#if item.icon !== undefined}{@html iconNamed(item.icon, 16)}{/if}<span>{item.label}</span>
+        {#if item.icon !== undefined}{@html iconNamed(item.icon, 16)}{/if}<span>
+          {item.label}
+        </span>{#if item.current === true}<span data-part="check">{@html checkmark16}</span>{/if}
       </button>{/each}
   </div>
 </div>

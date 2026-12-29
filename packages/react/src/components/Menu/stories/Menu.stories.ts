@@ -103,6 +103,37 @@ export const IconAlone = {
   },
 };
 
+export const Divider = {
+  args: { ...fixtures.divider, slots: { icon } },
+  play: async ({ canvasElement }: Play) => {
+    const list = await opened(canvasElement);
+    const line = firstOf<HTMLElement>(list, '[role="separator"]');
+    const [box, card] = [line.getBoundingClientRect(), list.getBoundingClientRect()];
+    await expect(box.height).toBe(1);
+    await expect([box.left - card.left, card.right - box.right]).toEqual([1, 1]);
+    const entries = entriesOf(canvasElement).map((entry) => entry.getBoundingClientRect());
+    await expect(box.top - (entries[1]?.bottom ?? 0)).toBe(5);
+    await expect((entries[2]?.top ?? 0) - box.bottom).toBe(5);
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+    await expect(entriesOf(canvasElement)[2]).toHaveFocus();
+  },
+};
+
+export const Current = {
+  args: { ...fixtures.current, slots: { icon } },
+  play: async ({ canvasElement }: Play) => {
+    const list = await opened(canvasElement);
+    const [now, other] = entriesOf(canvasElement) as unknown as [HTMLElement, HTMLElement];
+    await expect(now).toHaveAttribute('aria-current', 'true');
+    await expect(getComputedStyle(now).fontWeight).toBe('500');
+    await expect(getComputedStyle(other).fontWeight).toBe('400');
+    const check = firstOf(now, '[data-part="check"]').getBoundingClientRect();
+    await expect(now.getBoundingClientRect().right - check.right).toBe(8);
+    await expect(check.width).toBe(16);
+    await expect(list.querySelectorAll('[data-part="check"]')).toHaveLength(1);
+  },
+};
+
 export const Long = {
   args: { ...fixtures.long, slots: { icon } },
   tags: ['visual-narrow'],
