@@ -1,7 +1,3 @@
-.live-docs {
-  --ui-width-text: var(--ui-width-measure);
-}
-
 .live-docs > .ui-card-grid {
   margin-block-end: var(--ui-space-8);
 }

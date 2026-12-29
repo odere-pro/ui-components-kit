@@ -175,15 +175,27 @@ export const OpensARow = {
     const misses = cases.filter(({ expected, found }) => expected !== found);
     await expect(table.getAllByRole('rowheader')).toHaveLength(misses.length);
     const row = firstOf<HTMLElement>(canvasElement, `#${caseId(misses[0]?.name ?? '')}`);
+    const note = table.getByText('Expected: Not late. Found: Late.');
     row.focus();
     await userEvent.keyboard('{Enter}');
-    const note = table.getByText('Expected: Not late. Found: Late.');
     await expect(note).toBeVisible();
+    await userEvent.keyboard(' ');
+    await expect(note).not.toBeVisible();
+    await userEvent.click(within(row).getByRole('rowheader'));
+    await expect(note).toBeVisible();
+    await userEvent.click(table.getByRole('button', { name: 'Close' }));
+    await expect(note).not.toBeVisible();
+    await expect(row).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
     await userEvent.tab();
     await expect(table.getByRole('button', { name: 'Close' })).toHaveFocus();
     await userEvent.keyboard('{Escape}');
     await expect(note).not.toBeVisible();
     await expect(row).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.click(filter.getByRole('button', { name: /^Pass/ }));
+    await expect(note).not.toBeVisible();
+    await scrollToShare(0);
   },
 };
 

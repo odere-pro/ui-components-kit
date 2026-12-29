@@ -34,7 +34,7 @@ An example of `src/compositions/` shows 1 task, such as a delete with Undo. A sc
 - The parts use the content of the 6 examples in `../compositions/`. The guide of that folder tells how `level`, `part` and `first` number a Section.
 - `page.ts` holds the parts. The part list, the Toc, the part menus, the part ends and the search read them, so they never disagree.
 - A figure of the last run is computed from `cases.ts`.
-- The text is as wide as `--ui-width-measure`. A table, a code block and a drawing use the full column.
+- The text, the tables, the code and the drawings use the full column. The page sets no limit for the text, because it has tables and drawings.
 - Under 880 px, the bar has the list of parts, the search and the mode button. A reader finds the documents with the search.
 - Under 370 px, the bar shows no name of the page. The breadcrumbs and the title say it.
 - Each story ends with the search window closed. `make test measure` reports the root of an open SearchDialog with `omitButton` as a part with no size.
