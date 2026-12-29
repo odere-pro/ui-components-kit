@@ -7,8 +7,8 @@ export type WalkException = {
   sometimes?: true;
 };
 
-const inBoth = (story: string, reason: string): WalkException[] =>
-  ['svelte', 'react'].map((library) => ({ library, story, reason }));
+const inBoth = (story: string, reason: string, more: { sometimes?: true } = {}): WalkException[] =>
+  ['svelte', 'react'].map((library) => ({ library, story, reason, ...more }));
 
 const HINT =
   'After the last tab that can close, Svelte and React draw the Tabs again without the hidden closeHint. An Astro page takes only the tab out, so the hint stays. No tab reads it.';
@@ -27,6 +27,11 @@ export const exceptions: readonly WalkException[] = [
   },
   ...inBoth('components-tabs--close-last', HINT),
   ...inBoth('components-tabs--keyboard', HINT),
+  ...inBoth(
+    'components-partmenu-in-a-frame--keyboard',
+    'The play test ends in a scroll to a Section. In some runs the scripts of Astro start after its end and mark no Section in the hidden Toc.',
+    { sometimes: true },
+  ),
   ...inBoth(
     'examples-new-delivery--agent-is-done',
     'The play test stops the scripts of the page. In Astro they start again when the agent has filled the form, so a reset gives its line back. A real page starts them with empty fields.',
