@@ -8,6 +8,7 @@ import {
   rootAttributes,
   type FieldProps,
 } from '@odere-pro/ui-components-kit-core';
+import { eye16 } from '@odere-pro/ui-components-kit-icons';
 import type { HTMLAttributes } from 'astro/types';
 import FormControl from '../../form/FormControl.astro';
 
@@ -30,6 +31,7 @@ const {
   invalidLabel,
   filledLabel,
   autocomplete,
+  showLabel,
   required,
   disabled,
   ...attributes
@@ -56,8 +58,30 @@ const root = rootAttributes(
     max={max}
     step={step}
     autocomplete={autocomplete as HTMLAttributes<'input'>['autocomplete']}
+    spellcheck={showLabel === undefined ? undefined : 'false'}
+    autocapitalize={showLabel === undefined ? undefined : 'none'}
     required={required === true}
     disabled={disabled === true}
     aria-invalid={parts.message === undefined ? undefined : 'true'}
     aria-describedby={parts.describedBy}
-/></FormControl>
+  />{showLabel !== undefined && <button
+    class="ui-button"
+    type="button"
+    data-part="show"
+    data-icon-alone=""
+    data-ui-show-password=""
+    aria-pressed="false"
+    aria-controls={parts.controlId}
+    hidden
+    disabled={disabled === true}
+  >
+    <Fragment set:html={eye16} /><span class="ui-visually-hidden">{showLabel}</span>
+  </button>}</FormControl
+>
+
+<script>
+  import { passwordShow } from '@odere-pro/ui-components-kit-core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => passwordShow.bindPasswordShows(document));
+</script>

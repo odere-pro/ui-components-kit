@@ -10,6 +10,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - The user types a short text, such as a name, an address or a password.
 - The user gives a number, a day or a time. Set `type` to `number`, `date`, `time` or `datetime-local`.
+- The user types a password. Set `type` to `password`, and `showLabel` to the name of the button that shows the text, such as "Show password".
 - The control stands in a cell of a table, and the row and the column say what it does. Set `labelHidden`, and name the object in `label`, such as "Pieces of the wool blanket".
 
 ## Use something else when
@@ -41,6 +42,7 @@ timestamp: 2026-12-23T12:30:00Z
 - A screen reader reads the `message` and the `help` with the control.
 - After a failed send, move the focus to the first invalid Field, or use an ErrorSummary, which moves it.
 - Set `autocomplete` for data about the user, such as "email".
+- The button of `showLabel` says if the text shows. Its name stays the same, so do not write "Show or hide".
 - A screen reader reads `filledLabel` with the control, before the `help`.
 
 ## Mistakes

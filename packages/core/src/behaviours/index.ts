@@ -24,6 +24,7 @@ export * as menuList from './menu.ts';
 export * as mode from './mode.ts';
 export * as multiSelectPanel from './multi-select.ts';
 export * as pageChoice from './page-choice.ts';
+export * as passwordShow from './password-show.ts';
 export * as popoverPanel from './popover.ts';
 export * as previewDecisions from './preview-decisions.ts';
 export * as progress from './progress.ts';

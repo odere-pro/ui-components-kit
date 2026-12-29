@@ -79,6 +79,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - A checked box is ink, not the seal. The check has the page colour.
 - A check box above a group shows "some chosen" when the user chose a part of the group. The box is ink, as a checked box, with a dash in the page colour in the place of the check. The dash is the icon `subtract` at 16 px (M-2).
 - A check box can hide its label when the place says what it does, such as a row of a table. The box then stands alone in its row of 34 px, 5 px from each side. In a row of a table, it adds no height (K-7). A screen reader still reads the label.
+- A password can have a button with the icon `eye` that shows its text. The button is 24 by 24 px, 5 px from the edges of the field, with corners of 5 px. While the text shows, it has the ink fill of a toggle that is on.
 - A field and a select can hide their label in such a place too. The control then stands alone, 34 px high.
 - A check box has no invalid state.
 - A field that an agent filled has one quiet line under it: the sparkle icon at 16 px, 5 px, and words such as "Filled by agent-2", in the Small role and the muted colour. The line sits below the message and above the help text, 5 px from each. The help text and the message stay. The line goes away when the user changes the value.

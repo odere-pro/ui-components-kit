@@ -24,6 +24,7 @@ Bottom line: a Field is one form field: a visible label, a native `input`, and a
 - The Field writes no `style` attribute and no inline event handler.
 - Keyboard: Tab moves to the control. The keys inside it are those of the native element.
 - Screen reader: it reads the label, the value, the word for an invalid entry and the text under the control.
+- `showLabel` gives the type `password` a button that shows the text and hides it again (Q-8). The user can then check a long password. The button has `aria-pressed`, so a screen reader says if the text shows. When the form is sent or reset, the text hides again. The control has no spell check, so a browser sends the text to no spelling service. With no script, no button shows.
 - `labelHidden` is for a control in a place that says what it does, such as a cell of a table or the head of a part. The label stays the accessible name (WCAG 4.1.2). Name the object in it. In a form, the label shows.
 - The Field holds no fixed text. Each text comes from a prop.
 - `filledLabel` shows who filled the value, for example an agent. The line is a part of the description of the control, after the message and before the help text. The user reads the value, who wrote it and the help text in one place. The [TextArea](TextArea.md), the [Slider](Slider.md), the [Select](Select.md), the [MultiSelect](MultiSelect.md), the [Autocomplete](Autocomplete.md), the [OptionGroup](OptionGroup.md) and the [CheckboxGroup](CheckboxGroup.md) have the same line.
@@ -41,6 +42,7 @@ Bottom line: a Field is one form field: a visible label, a native `input`, and a
 | label | `label` | `label` | The visible name, from the prop `label`. With `labelHidden`, only a screen reader gets it, and the root has `data-label-hidden` |
 | box | `div` | `box` | Holds the control |
 | control | `input` | `control` | The native element with the value |
+| show | `button` | `show` | A [Button](Button.md) with the icon `eye` alone, 24 by 24 px, 5 px from the edges of the control. Only with `showLabel` |
 | message | `p` | `message` | The error icon, the word and the message of an invalid Field. Only with `message`, or empty and `hidden` with only `invalidLabel` |
 | filled | `p` | `filled` | The sparkle icon and the text of `filledLabel`. Only with `filledLabel`. With an empty `filledLabel`, it is empty and `hidden` |
 | help | `p` | `help` | The help text. Only with `help` |
@@ -68,6 +70,7 @@ Bottom line: a Field is one form field: a visible label, a native `input`, and a
 | `message` | `string` | No value | What is wrong with the value and what to do. It turns on the state invalid |
 | `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". A `message` needs it. With no `message`, it gives a script the place for one |
 | `autocomplete` | `string` | No value | The native `autocomplete`. Data about the user needs it (WCAG 1.3.5) |
+| `showLabel` | `string` | No value | The name of the button that shows the password, such as "Show password" (Q-8). Only for the type `password` |
 | `required` | `boolean` | No value | The user must fill the control before the browser sends the form (Q-6) |
 | `disabled` | `boolean` | No value | The native `disabled` attribute |
 
@@ -88,7 +91,8 @@ Bottom line: a Field is one form field: a visible label, a native `input`, and a
 | invalid | `message` has a text | The error edge, the error icon and the word in front of the message (K-4, K-5) |
 | filled | `filledLabel` has a text, and the user did not change the value | A quiet line with the sparkle icon under the control (K-4) |
 | disabled | `disabled` is `true` | 40% opacity on the label and the control, no pointer, as a disabled button (K-2, Q-5). The help text keeps its colour, because the user can still read it |
-| print | The page prints | The edge is ink (C-8) |
+| shown | The user pressed the button of a password | The text shows. The button has the ink fill of a toggle that is on (K-1) |
+| print | The page prints | The edge is ink (C-8). The button of a password does not print |
 
 - A click in an `input` also shows the focus ring, because the browser matches `:focus-visible` on a text input.
 
@@ -109,6 +113,7 @@ The component style reads only `--ui-*` variables.
 | `space.4` | `--ui-space-4` | 13 px | K-4, L-3 | The padding P, less the 1 px edge |
 | `space.3` | `--ui-space-3` | 8 px | K-4, L-3 | The label to the control |
 | `space.2` | `--ui-space-2` | 5 px | K-4, L-3 | The control to the help text, and the icon to the word |
+| `radius.small` | `--ui-radius-small` | 5 px | L-5 | The corners of the button of a password |
 | `radius.control` | `--ui-radius-control` | 8 px | K-4, L-5 | The corners |
 | `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The error icon. The icon carries its own size: no token yet (SQ-6) |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | All text |
@@ -140,6 +145,7 @@ The component style reads only `--ui-*` variables.
 | `url` | `{ label: "Address of the repository", name: "repository", type: "url" }` | The type `url` |
 | `tel` | `{ label: "Phone number", name: "phone", type: "tel", autocomplete: "tel" }` | The type `tel` with its purpose |
 | `password` | `{ label: "Password", name: "password", type: "password", autocomplete: "current-password" }` | The type `password` with its purpose |
+| `passwordShow` | `{ label: "Password", name: "password", type: "password", autocomplete: "current-password", showLabel: "Show password" }` | The button that shows the text |
 | `searchType` | `{ label: "Name of the run", name: "run", type: "search", value: "report" }` | `type="search"`. The browser gives a button that empties it |
 | `number` | `{ label: "Agents at the same time", name: "agents", type: "number", value: "4", min: "1", max: "8", help: "1 to 8" }` | The type `number` with its limits |
 | `date` | `{ label: "First day", name: "day", type: "date", value: "2026-12-24", min: "2026-12-01" }` | The type `date`, with the first day that counts |
@@ -153,7 +159,7 @@ The component style reads only `--ui-*` variables.
 
 ## Questions to the owner
 
-No question is open. The owner answered each one on 2026-12-22 with "accept recommended".
+Q-8 is open. The owner answered each other question on 2026-12-22 with "accept recommended".
 
 | ID | Question | Answer | Home |
 |---|---|---|---|
@@ -164,3 +170,4 @@ No question is open. The owner answered each one on 2026-12-22 with "accept reco
 | Q-5 | The hover state and the disabled state | A: no change on hover, and the disabled look of K-2 | Rule K-4 |
 | Q-6 | How does the user see that a field is required? | A: the page writes it in the label | Rule K-4 |
 | Q-7 | The height for a finger | A: 34 px on each screen | Rule K-4 |
+| Q-8 | How does a user see the password? | Open. Option A, built until the owner answers: 1 button with the eye and 1 name, with the ink fill while the text shows. Option B: 2 names and 2 icons, `eye` and `eye_off`, and no fill | Rule K-4 |

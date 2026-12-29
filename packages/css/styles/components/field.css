@@ -1,6 +1,7 @@
 @layer reset, tokens, base, components;
 
 @import url('../shared/form-control.css');
+@import url('./button.css');
 @import url('./visually-hidden.css');
 
 @layer components {
@@ -24,5 +25,41 @@
     > input:is([type='date'], [type='time'], [type='datetime-local']):focus {
     outline: var(--ui-focus-width) solid var(--ui-color-focus);
     outline-offset: var(--ui-focus-offset);
+  }
+
+  .ui-field > [data-part='box']:has(> [data-part='show']:not([hidden])) > [data-part='control'] {
+    padding-inline-end: calc(var(--ui-height-control) - var(--ui-space-2) + var(--ui-space-3));
+  }
+
+  .ui-field > [data-part='box'] > [data-part='control']::-ms-reveal {
+    display: none;
+  }
+
+  .ui-field > [data-part='box'] > [data-part='show'] {
+    position: absolute;
+    inset-block-start: var(--ui-space-2);
+    inset-inline-end: var(--ui-space-2);
+    inline-size: calc(var(--ui-height-control) - 2 * var(--ui-space-2));
+    min-block-size: calc(var(--ui-height-control) - 2 * var(--ui-space-2));
+    border: 0;
+    border-radius: var(--ui-radius-small);
+  }
+
+  .ui-field > [data-part='box'] > [data-part='show'][hidden] {
+    display: none;
+  }
+
+  .ui-field > [data-part='box'] > [data-part='show']:disabled {
+    opacity: 1;
+  }
+
+  [data-mode='print'] .ui-field > [data-part='box'] > [data-part='show'] {
+    display: none;
+  }
+
+  @media print {
+    .ui-field > [data-part='box'] > [data-part='show'] {
+      display: none;
+    }
   }
 }

@@ -34,6 +34,7 @@ export const field = defineContract({
     max: optional(string()),
     step: optional(string()),
     autocomplete: optional(string()),
+    showLabel: optional(string()),
   },
   fixtures: {
     default: {
@@ -67,6 +68,13 @@ export const field = defineContract({
       name: 'password',
       type: 'password',
       autocomplete: 'current-password',
+    },
+    passwordShow: {
+      label: 'Password',
+      name: 'password',
+      type: 'password',
+      autocomplete: 'current-password',
+      showLabel: 'Show password',
     },
     searchType: { label: 'Name of the run', name: 'run', type: 'search', value: 'report' },
     number: {
@@ -129,4 +137,7 @@ export type FieldProps = PropsOf<typeof field>;
 export const fieldProblems = problemsOf(field.props, (props) => [
   ...formControlProblems(props),
   ...limitProblems(props),
+  ...(props.showLabel !== undefined && props.type !== 'password'
+    ? [`showLabel: the type "${props.type ?? 'text'}" hides no text`]
+    : []),
 ]);

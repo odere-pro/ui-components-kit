@@ -7,20 +7,25 @@ import {
   fieldProblems,
   formControlParts,
   givenProps,
+  passwordShow,
   rootAttributes,
   type FieldProps as ContractProps,
 } from '@odere-pro/ui-components-kit-core';
+import { eye16 } from '@odere-pro/ui-components-kit-icons';
 import { checked } from '../../checked.ts';
 import { textControl } from '../../form/controls.ts';
 import FormControl from '../../form/FormControl.tsx';
 import { useFilled } from '../../form/use-filled.ts';
 import { useFormValue, type OnChange } from '../../form/use-form-value.ts';
-import { useRoot } from '../../use-root.ts';
+import Icon from '../../Icon.tsx';
+import { useRoot, useShown } from '../../use-root.ts';
 
 type Own = ContractProps & {
   defaultValue?: string | undefined;
   onChange?: OnChange<string> | undefined;
 };
+const bindShow = (root: HTMLElement) => passwordShow.bindPasswordShows(root);
+
 export type FieldProps = Own & Omit<ComponentProps<'div'>, keyof Own | 'children'>;
 
 export default function Field({
@@ -48,6 +53,7 @@ export default function Field({
     message,
     invalidLabel,
     autocomplete,
+    showLabel,
     required,
     disabled,
     ...attributes
@@ -57,6 +63,7 @@ export default function Field({
     { help, message, invalidLabel, filledLabel: filled },
     uid,
   );
+  useShown(root, bindShow, String(showLabel === undefined));
   return (
     <FormControl
       root={rootAttributes(
@@ -83,11 +90,29 @@ export default function Field({
         max={max}
         step={step}
         autoComplete={autocomplete}
+        spellCheck={showLabel === undefined ? undefined : false}
+        autoCapitalize={showLabel === undefined ? undefined : 'none'}
         required={required === true}
         disabled={disabled === true}
         aria-invalid={parts.message === undefined ? undefined : 'true'}
         aria-describedby={parts.describedBy}
       />
+      {showLabel !== undefined && (
+        <button
+          className="ui-button"
+          type="button"
+          data-part="show"
+          data-icon-alone=""
+          data-ui-show-password=""
+          aria-pressed="false"
+          aria-controls={parts.controlId}
+          hidden
+          disabled={disabled === true}
+        >
+          <Icon svg={eye16} />
+          <span className="ui-visually-hidden">{showLabel}</span>
+        </button>
+      )}
     </FormControl>
   );
 }

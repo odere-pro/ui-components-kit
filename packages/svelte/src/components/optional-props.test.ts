@@ -30,6 +30,7 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Figure.src': 'a picture from src needs alt text',
   'Field.min': 'the type "text" has no min',
   'Field.max': 'the type "text" has no max',
+  'Field.showLabel': 'the type "text" hides no text',
   'Field.step': 'the type "text" has no step',
   'TaskCard.agent': 'the name of an agent needs its hidden word',
   'Breadcrumbs.items.0.href': 'each item before the last one needs an address',
