@@ -16,6 +16,8 @@ import type {
   searchWindow,
   statusBarEvents,
   summary,
+  tableChoices,
+  tableEvents,
   tabsEvents,
   tagFieldEvents,
   taskCardEvents,
@@ -52,6 +54,10 @@ export type ComponentEvents = {
     }
   >;
   StatusBar: Events<typeof statusBarEvents, { chooseItem: Choice }>;
+  Table: Events<
+    typeof tableEvents,
+    { changeSort: tableChoices.TableSort; chooseRow: tableChoices.RowChoice }
+  >;
   Tabs: Events<typeof tabsEvents, { chooseTab: Choice; closeTab: Choice }>;
   TagField: Events<
     typeof tagFieldEvents,

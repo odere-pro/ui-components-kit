@@ -14,6 +14,7 @@ import Pager from '../components/Pager/Pager.tsx';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.tsx';
 import SearchDialog from '../components/SearchDialog/SearchDialog.tsx';
 import StatusBar from '../components/StatusBar/StatusBar.tsx';
+import Table from '../components/Table/Table.tsx';
 import Tabs from '../components/Tabs/Tabs.tsx';
 import TagField from '../components/TagField/TagField.tsx';
 import TaskCard from '../components/TaskCard/TaskCard.tsx';
@@ -41,6 +42,7 @@ const parts: Partial<Record<keyof ComponentEvents, Part>> = {
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, { ...core.searchDialog.fixtures.endKeys }],
   StatusBar: [StatusBar, core.statusBar.fixtures.default],
+  Table: [Table, { ...core.table.fixtures.ascending, chooseRows: true }],
   Tabs: [Tabs, { ...core.tabs.fixtures.closable }],
   TagField: [TagField, core.tagField.fixtures.default],
   TaskCard: [TaskCard, core.taskCard.fixtures.default],

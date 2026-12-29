@@ -12,6 +12,7 @@ import Pager from '../components/Pager/Pager.svelte';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.svelte';
 import SearchDialog from '../components/SearchDialog/SearchDialog.svelte';
 import StatusBar from '../components/StatusBar/StatusBar.svelte';
+import Table from '../components/Table/Table.svelte';
 import Tabs from '../components/Tabs/Tabs.svelte';
 import TagField from '../components/TagField/TagField.svelte';
 import TaskCard from '../components/TaskCard/TaskCard.svelte';
@@ -40,6 +41,7 @@ const parts: Record<keyof ComponentEvents, Part> = {
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, { ...core.searchDialog.fixtures.endKeys }],
   StatusBar: [StatusBar, core.statusBar.fixtures.default],
+  Table: [Table, { ...core.table.fixtures.ascending, chooseRows: true }],
   Tabs: [Tabs, { ...core.tabs.fixtures.closable }],
   TagField: [TagField, core.tagField.fixtures.default],
   TaskCard: [TaskCard, core.taskCard.fixtures.default],

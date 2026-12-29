@@ -304,3 +304,12 @@ ink fill,token-role,"The fill of a toggle that is on or open (K-1): the text col
 code colour,token-role,"The colour of a part of a code block (C-11): `color.code.option`, `color.code.name`, `color.code.string` or `color.code.comment`",syntax theme
 short cell,anatomy,"A body cell of a Table or a DataTable with a text of 32 characters or less. It has `data-short` and stays on 1 line",
 short ID,anatomy,"An ID or a file name of 24 characters or less in a Markdown text. It has `data-unbroken` and stays on 1 line",
+sortable,anatomy,The prop of a Table with the columns that the user can sort,orderable
+sortColumn,anatomy,The prop of a Table with the index of the sorted column,
+sortDirection,anatomy,"The prop of a Table with the direction of the sorted column: `ascending` or `descending`",
+sorted,state,A column of a Table that gives the order of the rows,
+current row,anatomy,"The row of a Table that the page shows now, for example in a panel next to it. It has `aria-current`",active row; selected row
+chooseRows,concept,The prop of a Table that lets the user choose a row,
+loadingLabel,anatomy,The words that a Table shows while it loads,
+narrowHidden,concept,The prop of a Table with the columns that do not show in a narrow container,
+table-choices,behaviour,The logic that sends the sort and the row that the user chooses in a Table,

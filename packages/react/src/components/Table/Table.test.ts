@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { renderHtml, renderOnOnePage } from '../../test/render-html.ts';
 import { table } from '@odere-pro/ui-components-kit-core';
 import Table from './Table.tsx';
-import * as stories from './Table.stories.ts';
+import * as base from './Table.stories.ts';
+import * as choices from './stories/TableChoices.stories.ts';
+
+const stories = { ...base, ...choices };
 
 const render = async (props: object | undefined) => {
   return renderHtml(Table, { props: { ...props } });

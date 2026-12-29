@@ -14,6 +14,10 @@ timestamp: 2026-12-23T12:30:00Z
 - You write more rows than 1 window shows, and the column names must stay in view. Set `stickyHead`.
 - A row has more detail than its cells can hold. Put a note in the next row of the slot.
 - The user filters rows that hold a Button or a Link. Put a FilterBar above it, and write `data-values` on each row of the slot.
+- The user puts the rows in another order. Set `sortable`, and sort your own values after the event `changeSort`.
+- A press on a row shows its detail in another part of the page. Set `chooseRows`, and give the row back in `currentRow`.
+- New rows are on their way. Set `loading` with `loadingLabel`, and keep the old rows.
+- The table has columns that a phone can do without. Give them in `narrowHidden`.
 - The list has more rows than 1 page shows. Put a Pager under the Table.
 
 ## Use something else when
@@ -34,6 +38,8 @@ timestamp: 2026-12-23T12:30:00Z
 - `rowsContent`: a `thead` and a `tbody` in place of the text rows. Give the same words in `head` and `rows`. The prop `total` works with the slot. For a Link or code in the total row, write a `tfoot` in the slot, and leave `total` out. For a FilterBar, write the filter values on each row of the `tbody`, separated by a space: `<tr data-values="waiting">`.
 - Write `data-short` on each body cell of the slot with a text of 1 to 32 characters, so that it stays on 1 line. `isShortCell(text)` of the core package gives the answer. The Table does this for the props `rows` and `total`.
 - A note of a row is the next `tr`, with `data-part="detail-row"` and 1 `td` that has a `colspan` over all columns. Write `data-closed-label` and `data-open-label` on the `tbody`: they are the texts for a screen reader, such as "Details closed" and "Details open". A press on the row opens the note. A Button in the note with `data-value="dismiss"` closes it.
+- To sort in the slot, write `<button type="button" data-ui-sort disabled>` with a `span` for the name and the icons `arrowSort16` and `arrowUp16` in the header cell, and `aria-sort` on the header cell of the sorted column. To choose a row, write `<button type="button" data-ui-choose-row disabled>` around its name. The behaviour starts the buttons.
+- To hide a column in the slot, write `data-narrow-hidden` on each of its cells.
 - Give a row an `id`, and an address that ends in `#` and that `id` opens its note.
 
 ## Accessibility
@@ -43,6 +49,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The total row is a table footer, and its cell in the column of `rowHeader` names it. A screen reader reads "Total" with each sum.
 - A wide table scrolls in its own box, and the keyboard can scroll it.
 - A row with a note takes the focus. Enter and Space open its note, and Escape closes it. With no script, each note shows.
+- `aria-sort` tells a screen reader the sorted column, and `aria-current` the current row. A status region reads `loadingLabel`.
 - In the slot, write `scope` on each header cell, and `data-num` on each cell of a number column.
 
 ## Mistakes
@@ -51,6 +58,9 @@ timestamp: 2026-12-23T12:30:00Z
 - `captionHidden` with no title above that says the same. The reader then does not know what the table shows.
 - A row with more values than `head`. The build stops. A row with fewer values gets empty cells.
 - The total as the last item of `rows`. It looks like one more item, and a screen reader reads it as one. Use `total`.
+- A sort of the formatted texts. "12 500 kr" then comes before "2 079 kr". Sort the values, then format them.
+- A page that hears `changeSort` and gives only new rows. Give `sortColumn` and `sortDirection` too, or the arrow stays in its place.
+- A column in `narrowHidden` with a fact that the page shows nowhere else. The user of a phone then cannot read it.
 - A long column name. The header cells stay on 1 line, so it makes its column wide. Give each column a short name.
 - `stickyHead` on a table that is wider than its box. The header row then scrolls with the rows. Take columns out, or leave the prop out.
 - A `tbody` with notes and no `data-closed-label` or no `data-open-label`. The rows then do not open, and each note shows.

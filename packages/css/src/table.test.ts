@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { componentText, mediaOf, rulesOf } from './test/read.ts';
+import { blockOf, componentText, mediaOf, rulesOf } from './test/read.ts';
 
 const css = componentText('table');
 const base = css.slice(0, css.indexOf('@media print'));
@@ -92,4 +92,23 @@ test('Q-21 only a page with a script hides a note, and print shows no button and
   for (const sign of ['[data-ui-chevron]', "[data-value='dismiss']"])
     assert.ok(has(mediaOf(css, 'print'), sign, 'display: none'), sign);
   assert.ok(has(mediaOf(css, '(scripting: none)'), "[data-value='dismiss']", 'display: none'));
+});
+
+test('Q-28 a table that loads has the muted colour on its body text', () => {
+  assert.ok(has(base, "[aria-busy='true']", 'color: var(--ui-color-muted)'));
+});
+
+test('Q-29 a narrow column hides in a container under 440 px, and never in print', () => {
+  const narrow = blockOf(css, '@container ui-table (width < 440px)');
+  assert.ok(has(narrow, '[data-narrow-hidden]', 'display: none'));
+});
+
+test('Q-30 the box has 21 px of room only while an AgentAura works in a cell', () => {
+  const working = ':has(:is(th, td) [data-ui-aura][data-working])';
+  assert.ok(has(base, `.ui-table:not([data-fits])${working}`, 'padding: var(--ui-space-5)'));
+  assert.ok(
+    rulesOf(css).every(
+      ({ selectors }) => !/data-ui-aura\](?!\[data-working)/.test(selectors.join(', ')),
+    ),
+  );
 });

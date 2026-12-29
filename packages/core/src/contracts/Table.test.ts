@@ -85,6 +85,33 @@ describe('W22-1 Table: a required caption and the rules of its rows', () => {
   });
 });
 
+describe('Q-26 to Q-29 the choices of a Table', () => {
+  const days = { caption: 'Days', head: ['Day', 'Time'], rows: [['Monday', '2.5']] };
+
+  it('refuses a column that is not there', () => {
+    expect(tableProblems({ ...days, sortable: [2], narrowHidden: [3], sortColumn: -1 })).toEqual([
+      'sortable: 2 is not the index of a header cell',
+      'narrowHidden: 3 is not the index of a header cell',
+      'sortColumn: -1 is not the index of a header cell',
+    ]);
+  });
+
+  it('refuses a direction with no column, and to hide the name of each row', () => {
+    expect(tableProblems({ ...days, sortDirection: 'descending', narrowHidden: [0] })).toEqual([
+      'sortDirection: the direction needs sortColumn',
+      'narrowHidden: column 0 names each row, so it always shows',
+    ]);
+  });
+
+  it('refuses a current row that is no index, and a table that loads with no words', () => {
+    expect(tableProblems({ ...days, currentRow: 0.5, loading: true })).toEqual([
+      'currentRow: 0.5 is not the index of a row',
+      'loading: a table that loads needs loadingLabel',
+    ]);
+    expect(tableProblems({ ...days, currentRow: 9, loading: false })).toEqual([]);
+  });
+});
+
 describe('W22-1 partId gives a different id to each part on a page (Table Q-13)', () => {
   it('names the component and the part', () => {
     expect(partId('table', 'caption')).toMatch(/^ui-table-caption-[0-9a-z]+$/);

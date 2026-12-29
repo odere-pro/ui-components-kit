@@ -28,6 +28,8 @@ const REFUSED: Readonly<Record<string, string>> = {
   'StatusBar.items.0.expanded': 'expanded needs a value',
   'BarList.markedLabel': 'no row is marked',
   'AppNav.items.0.group': 'an item with no group is after a group',
+  'Table.sortDirection': 'the direction needs sortColumn',
+  'Table.loading': 'a table that loads needs loadingLabel',
   'Tabs.items.0.panel': NO_VIEW,
   'Tabs.items.0.href': NO_VIEW,
   'Tabs.items.0.icon': NO_VIEW,

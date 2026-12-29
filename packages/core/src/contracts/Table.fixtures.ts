@@ -11,6 +11,17 @@ const orders = {
   numeric: [2],
 };
 
+const stores = {
+  caption: 'Orders of each store',
+  head: ['Store', 'City', 'Orders', 'Total'],
+  rows: [
+    ['North', 'Uppsala', '3', '2 079 kr'],
+    ['Old town', 'Södermalm', '5', '4 340 kr'],
+    ['South', 'Malmö', '3', '4 819 kr'],
+  ],
+  numeric: [2, 3],
+};
+
 export const tableFixtures = {
   default: orders,
   long: {
@@ -66,4 +77,21 @@ export const tableFixtures = {
     numeric: [2],
     stickyHead: true,
   },
+  ascending: { ...stores, sortable: [0, 2, 3], sortColumn: 0 },
+  descending: {
+    ...stores,
+    rows: [...stores.rows].reverse(),
+    sortable: [0, 2, 3],
+    sortColumn: 0,
+    sortDirection: 'descending',
+  },
+  chooseRows: { ...stores, chooseRows: true, currentRow: 1 },
+  loading: {
+    ...stores,
+    sortable: [0, 2, 3],
+    sortColumn: 0,
+    loading: true,
+    loadingLabel: 'Loading the orders',
+  },
+  narrowHidden: { ...stores, narrowHidden: [1, 2] },
 } satisfies Fixtures<TableProps>;

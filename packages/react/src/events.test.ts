@@ -63,6 +63,13 @@ const cases: Partial<Cases> = {
     changePage: { steps: ['[data-part="next"]'], detail: { page: 6 } },
     changeSize: { steps: [['select', '200']], detail: { size: 200 } },
   },
+  Table: {
+    changeSort: {
+      steps: ['th[aria-sort] > button'],
+      detail: { column: 0, direction: 'descending' },
+    },
+    chooseRow: { steps: ['tbody tr:nth-child(2) td'], detail: { row: 1 } },
+  },
   SearchDialog: {
     searchText: {
       steps: ['[data-ui-search-dialog] > button', ['input', 'order']],

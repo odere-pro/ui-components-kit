@@ -130,6 +130,10 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - A table can keep its header row at the top of the window. This is an option, and it works while the table is not wider than its container. The header row then has the colour of its ground.
 - A long cell, over 32 characters, is 144 px (`space.9`) wide or more.
 - A body row has the surface colour on hover. It helps the eye to stay on the line.
+- A column that the user can sort has the icon `arrow_sort` at 16 px, 5 px from its name, in the muted colour. The sorted column has an arrow up or down, and its name and its arrow have the text colour.
+- The current row has the surface colour and a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text. A row that the user can choose has the line of a Link under its name.
+- A table that loads keeps its rows in the muted colour. The words sit 8 px under the table, in the Small role. No spinner.
+- A table can hide columns in a container under 440 px. The column that names the row always shows.
 - A row can open a note under it with a press. That row has a chevron in its first cell, the surface colour on hover and a focus ring inside its edge. It needs no button.
 - The cells of a row align on their first line of text. A row with 1 line of text keeps it in the centre.
 - A cell with a number or a time sits at the end side. In a DataTable, a cell of the kind number is muted, and a cell of the kind code uses the Code role in the muted colour. The total row has neither: all its cells have the text colour.
