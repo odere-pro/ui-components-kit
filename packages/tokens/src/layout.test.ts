@@ -53,12 +53,16 @@ test('SIZE-1 L-3 says that the small height is never pressable', () => {
   assert.match(componentRules, /A pressable part uses `height\.control` or larger/);
 });
 
-test('W23-1 the measure token is the largest line of body text of L-2', () => {
+test('L-2 body text takes the full width, and the measure is the limit that a page can set', () => {
   const rule = section(layout, '## Grid (L-2)');
-  const measure = /A line of body text has (\d+) px or less/.exec(rule);
-  assert.ok(measure, 'L-2 gives no measure');
-  assert.deepEqual(group('width'), ['width.measure', 'width.dialog']);
+  assert.match(rule, /A line of body text takes the full width of its content/);
+  const limit = /A page can limit it to (\d+) px/.exec(rule);
+  const measure = /keep the limit of (\d+) px \(`width\.measure`\)/.exec(rule);
+  assert.ok(limit && measure, 'L-2 gives no measure');
+  assert.deepEqual(group('width'), ['width.text', 'width.measure', 'width.dialog']);
+  assert.equal(resolve('width.text').$value, '100%');
   assert.equal(resolve('width.measure').$value, px(measure[1]));
+  assert.equal(limit[1], measure[1]);
 });
 
 test('S-1 the side tokens are the start widths of the side columns', () => {

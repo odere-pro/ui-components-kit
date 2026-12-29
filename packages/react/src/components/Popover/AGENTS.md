@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Popover
 
-**Bottom line:** A button that opens a small panel with any content, while the page behind it stays in use.
+**Bottom line:** A button that opens a small panel with any content, such as a short form, while the page behind it stays in use. For a list of actions, use a Menu.
 
 ## Why
 

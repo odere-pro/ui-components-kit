@@ -6,14 +6,13 @@ timestamp: 2026-12-23T23:25:00Z
 
 # TODO: screens
 
-**Bottom line:** 7 open items. Remove an item when it is done.
+**Bottom line:** 6 open items. Remove an item when it is done.
 
 | Item                                                                                         | Why it is open                                                                             | Who decides                      |
 | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------- |
 | Replace the Kicker over the BulletChart with a visible title of the chart                    | The BulletChart shows its title only to a screen reader, and the LineChart shows it to all | The owner                        |
-| Let `submitOf` ignore an Enter that a part used | New delivery and the note of an order have their own code for it                           | The task that adds the behaviour |
-| Give the Table a total row                                                                   | The total of an order looks like an item                                                   | The owner                        |
-| Give the FilterBar a list of cards                                                           | It filters only the rows of a table. Agent tasks uses buttons and `filters.bindFilters`    | The owner                        |
-| Give the TaskCard and the AgentState a call that sets the state                              | Agent tasks replaces the state and its label by script                                     | The owner                        |
-| Show the agent on a TaskCard                                                                 | The card has no place for the name. Only the open task shows it                            | The owner                        |
 | Let a row of the ProgressLog with a long state wrap at 320 px | "Waiting for input" leaves no width for the command. The step of the question in Agent tasks has no command for this reason | The owner |
+| Say that no part is in view | The scroll behaviour writes "Part 1 of 6" while only the landing area of Live docs shows | The owner |
+| Give the AppNav groups | Live docs has 2 documents in a flat list. A site with 40 documents needs a name over each group | The owner |
+| Give a part of the PartNav a reading time | It has no field for the time, so Live docs shows none | The owner |
+| Add a search icon | The icon package has none, so the button of Live docs shows only the word Search | The owner |

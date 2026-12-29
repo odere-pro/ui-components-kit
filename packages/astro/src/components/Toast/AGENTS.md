@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Toast
 
-**Bottom line:** A short message at the edge of the page that says an action is done, with a button to undo it.
+**Bottom line:** A short message at the edge of the page after an action of the user, such as Link copied. It can have a button to undo the action. It is not for an error.
 
 ## Why
 

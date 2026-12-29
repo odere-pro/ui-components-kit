@@ -23,8 +23,13 @@ Bottom line: a Figure shows one picture or one drawing in a native `figure` elem
 - With no `figcaption`, the `figure` has no `aria-labelledby`.
 - The Figure holds no fixed text. It adds no number such as "Figure 1". The author writes it in `caption`.
 - A chart in the slot keeps its width to height ratio of 1.618 to 1 (L-2, K-9). The Figure must not change the ratio of a drawing.
+- With `openLabel`, a quiet [Button](Button.md) under the drawing opens it in a window of the full screen (Q-9). The window is a native `dialog` with the behaviour of the [Dialog](Dialog.md). Its name is the caption. Escape, its close Button and a press next to it close it, and the focus goes back to the Button (WCAG 2.4.3).
+- The drawing is in the page 1 time, also while the window is open. 2 copies would share the `id` of each part of the SVG. After the window closes, the drawing is at its old place.
+- The Button has the attribute `hidden` until the behaviour binds. With no script, the drawing stays in the page. In print, no Button shows. If the window is open, it closes before the page prints, so the drawing prints at its place.
+- With `wide`, the drawing keeps a width of 864 px or more, so its text stays large enough to read. In a narrower container, it scrolls to the side in its own box. The box has `role="group"`, `tabindex="0"` and the name of the caption, so a keyboard user can scroll it (WCAG 2.1.1). The page does not scroll to the side (Q-10).
+- A drawing with links to parts of the page is hard to use for a person who cannot see it or press a small box. So the page puts a list or a Table under it, with 1 Link for each box.
 - The Figure holds no logic. It writes no style attribute and no inline handler.
-- Keyboard: the Figure is not a control. It takes no focus, and Tab moves past it. A control inside the slot keeps its own keyboard use.
+- Keyboard: the Figure is not a control. With no `openLabel` and no `wide`, it takes no focus, and Tab moves past it. A control inside the slot keeps its own keyboard use.
 - Screen reader: it reads the role "figure", the alt text of the picture, then the caption. The `figcaption` gives the accessible name of the figure through `aria-labelledby`. With no caption, the figure has no name.
 
 ## Anatomy
@@ -33,6 +38,9 @@ Bottom line: a Figure shows one picture or one drawing in a native `figure` elem
 |---|---|
 | `img` element | The picture from the prop `src`. Its alt text comes from the prop `alt`. Only when `src` has a value |
 | slot | The place for a drawing, for example an inline SVG or a chart. Only when `src` has no value |
+| open button | The Button under the caption, 8 px below it. Only with `openLabel` (Q-9) |
+| window | A `dialog` over the page with the close Button and the drawing. Only with `openLabel` (Q-9) |
+| scroll box | The box around the drawing. Only with `wide` (Q-10) |
 | caption | The text under the picture, from the prop `caption`. A native `figcaption` element, in the muted colour (K-10). Its `id` comes from one helper of the core package. The `figure` points to it with `aria-labelledby` |
 | border | The 1 px border in the line colour with corners of 13 px, around the `img` only. A drawing in the slot has no border (K-10, L-4, L-5, Q-3) |
 
@@ -46,6 +54,9 @@ Bottom line: a Figure shows one picture or one drawing in a native `figure` elem
 | `alt` | `string` | No value | The alt text of the picture for a screen reader. Give it when `src` has a value: core refuses a `src` with no `alt` (Q-8). An empty string marks a decorative picture (Q-5). In the slot case it is optional and has no effect |
 | `src` | `string` | No value | The address of the picture. With no value, the Figure renders the slot |
 | `caption` | `string` | No value | The text under the picture. With no value, the Figure renders no `figcaption` |
+| `openLabel` | `string` | No Button | The label of the Button that opens the drawing large, such as "Open large" (Q-9). It needs `caption` and `closeLabel` |
+| `closeLabel` | `string` | No value | The label of the Button that closes the window (Q-9) |
+| `wide` | `boolean` | `false` | The drawing keeps a readable width and scrolls in its own box (Q-10). It needs `caption` |
 
 - Each prop keeps the name of the import source. `alt` and `src` are the native attribute names. `caption` is an approved term. No prop has a new name.
 - The Figure has no `variant` and no `tone`. It has one look.
@@ -73,7 +84,10 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2: muted, K-10 | The colour of the caption |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | The font of the caption |
 | `type.small.*` | `--ui-type-small-*` | 13 px, line height 21 px, weight 400, letter spacing 0 | T-2: Small | The caption (Q-1) |
-| `space.4` | `--ui-space-4` | 13 px | K-10, L-1 | The gap from the picture to the caption (Q-2) |
+| `space.4` | `--ui-space-4` | 13 px | K-10, L-1, K-8 | The gap from the picture to the caption (Q-2). The space around the window, its padding, and the gap from its Button to the drawing (Q-9) |
+| `space.3` | `--ui-space-3` | 8 px | L-1 | The gap from the caption to the open button (Q-9) |
+| `space.9` | `--ui-space-9` | 144 px | L-1 | 6 times this step is 864 px, the least width of a wide drawing (Q-10) |
+| `focus.width`, `focus.offset`, `color.focus` | `--ui-focus-width`, `--ui-focus-offset`, `--ui-color-focus` | 2 px, 2 px and the focus colour | L-4 | The focus ring of the scroll box (Q-10) |
 
 - The caption uses greyscale smoothing (T-2).
 - A long word in the caption wraps, so the page reflows at 320 CSS px with no horizontal scroll (WCAG 1.4.10).
@@ -89,8 +103,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | DS-2 | The caption: `color.muted` on `color.page` 6.09:1 light and 5.54:1 dark, on `color.surface` 5.62:1 light and 5.10:1 dark (C-5). The need is 4.5:1, because the caption is not large text in the Small role of Q-1. The border uses the line colour: 1.35:1 light and 1.42:1 dark. It is decoration only, so it has no contrast need (L-4, C-5) |
 | DS-3 | The style reads only the variables of the section "Tokens". It holds no raw colour, size or font value |
 | DS-4 | The spec uses the terms Figure, slot, caption, BarChart, BulletChart, `variant`, `tone` and fixture. It writes "border" for the frame of K-10, because Frame is a layout term |
-| DS-5 | Not a control. The Figure has no focus ring. A control inside the slot shows its own focus ring |
-| DS-6 | Not a control. The Figure has no target size |
+| DS-5 | Not a control. The Figure has no focus ring. A control inside the slot shows its own focus ring. The scroll box of a wide drawing takes the focus, so it has the ring of L-4 |
+| DS-6 | Not a control. The Figure has no target size. The open button and the close Button have the size of a [Button](Button.md) |
 | DS-7 | The Figure has no transition and no animation (M-3, M-5). A drawing in the slot meets M-5 itself |
 
 ## Fixtures
@@ -100,6 +114,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `default` | `src`: a grey SVG of 160 by 80 px as a data address, `alt: "The steps of one order"`, `caption: "Figure 1: the steps."` | A picture with its border and a caption |
 | `noCaption` | `src`: the same grey SVG, `alt: "A drawing with no caption"` | No `figcaption` |
 | `long` | `src`: the same grey SVG, `alt: "A drawing of the steps of one order from the cart to the door"`, `caption: "Figure 2: the steps of one order. The order goes through each step in turn, and each step writes its result before the next step starts."` | A long caption that wraps on more than one line |
+| `wide` | `src`: the same grey SVG, `alt: "The steps of one order, from the cart to the door"`, `caption: "Figure 5: the steps in detail."`, `wide: true` | A picture of 864 px or more in its scroll box (Q-10) |
+| `large` | `src`: the same grey SVG, `alt: "The steps of one order, from the cart to the door"`, `caption: "Figure 6: the steps of one order."`, `openLabel: "Open large"`, `closeLabel: "Close"` | A picture that moves to the window over the page. After Close, the page has the picture 1 time and the focus is on the Button (Q-9) |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
@@ -108,6 +124,8 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `withSrc` | The same props as `default` | The `img` element: the test reads its `src` and its `alt` |
 | `drawing` | `caption: "Figure 3: the 3 steps."`, slot: an inline SVG with its own title | The slot case with no `src` and no `alt`. The SVG title gives the name ([Q-4](#questions-to-the-owner)). The drawing has no border ([Q-3](#questions-to-the-owner)) |
 | `decorative` | `src`: the same grey SVG, `alt: ""`, `caption: "Figure 4: a decorative picture."` | An empty `alt`. A screen reader skips the picture and reads the caption ([Q-5](#questions-to-the-owner)) |
+| `openLarge` | As `drawing`, with `openLabel: "Open large"` and `closeLabel: "Close"` | The window over the page. Close and Escape put the drawing back, and the focus is on the Button. The page has each `id` 1 time (Q-9) |
+| `wideDrawing` | As `drawing`, with `wide: true`, in a frame of 390 px | The drawing is 864 px wide and scrolls in its own box. The page does not scroll to the side (Q-10) |
 
 - The fixture names are the names of the core contract.
 - The import source calls the case `withSrc` by a word of the "Do not use" list. This spec renames it.
@@ -127,5 +145,13 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-6 | Closed. The import source gives the Figure an outer gap above and under it. No rule gives it | Owner answer, 2026-12-22: option B. The Figure has no outer gap. The parent layout sets the gap (L-3) |
 | Q-7 | Closed. No rule gives the width of the picture and the caption | Owner answer, 2026-12-22: option A. The picture and the caption fill the width of the container, and the picture keeps its ratio |
 | Q-8 | Closed. `alt` is optional in the core contract, but a picture from `src` needs it. No answer says how core checks it | Owner answer, 2026-12-22: option A. Core checks the props. The build stops with an error that names the prop `alt` when `src` has a value and `alt` has none |
+| Q-9 | Closed. Text of 12.5 px in a diagram was about 3 px high on a phone | Owner answer, 2026-12-28: "Accept all". The option `openLabel`: a window of the full screen less 13 px at each side, with a padding of 13 px. K-8 has the exception |
+| Q-10 | Closed. Only a Table can scroll in its own box ([accessibility](../docs/design/principles/accessibility.md)). WCAG 1.4.10 also permits it for a diagram, because its meaning needs 2 dimensions | Owner answer, 2026-12-28: "Accept all". A drawing with `wide` scrolls in its own box and is 864 px wide or more. The [accessibility rules](../docs/design/principles/accessibility.md) have the exception |
 
 - The core function `figureProblems` refuses a picture from `src` with no `alt`. The build fails with the problem. It is the one optional prop that does not work alone: with no `alt`, a screen reader cannot tell a decorative picture from a picture with no text.
+
+## Proposed terms
+
+| Term | Group | Definition |
+|---|---|---|
+| open button | anatomy | The Button of a Figure that opens its drawing in a window of the full screen |

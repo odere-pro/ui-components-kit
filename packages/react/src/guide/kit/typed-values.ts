@@ -10,7 +10,7 @@ const LINK = /\bhref=(["'])#[\w-]+\1/g;
 
 const sizes = new Map(
   tokensOf('type', 'width', 'focus', 'border', 'height', 'radius', 'space')
-    .filter((path) => !/weight|letter-spacing/.test(path))
+    .filter((path) => !/weight|letter-spacing|width\.text/.test(path))
     .map((path) => [pixelsOf(path), path]),
 );
 

@@ -25,6 +25,7 @@ The owner asked for 100% parity, and for 2 libraries that are completely separat
 | `src/focus.ts` | Tells if a part holds the focus, and writes the status text. The script of `core` writes its text 1 frame after a click, so `tell` writes the newest text again in that frame. A component uses it when a prop takes away the button that the user pressed |
 | `src/changes.test.ts`, `src/test/changes-page.ts` | Change the props of a component on the page in Chromium, and check the focus, the status and the values. Add a case when a component keeps state |
 | `src/kept-state.test.ts` | Change the props while a panel is open, an error shows, or the user chose a file. The state and the focus stay |
+| `src/figure-changes.test.ts` | Change the drawing of a Figure while its window is open and after it closes. The drawing is on the page 1 time |
 | `src/late-content.test.ts` | Give a CopyButton its code block and an AgentAura its content after the mount |
 | `src/test/browser-page.ts` | Builds a page of a test and opens it in Chromium |
 | `src/events.ts` | The types of the events of each component. `EventProps<'Dialog'>` gives the props `onconfirm` and `ondismiss`. The names come from the lists of `core`. `core` has no type for most of the details, so they are here |
@@ -106,7 +107,7 @@ An app can write `bind:value`, `bind:values` or `bind:checked` on a form control
 2. Keep the props of the contract in `core`. Do not add, drop or rename a prop. For a form control, make the value of the user a `$bindable` prop with `twoWay`.
 3. Read the props with `$props()` and compute each value with `$derived`, so that a new prop value changes the page.
 4. A slot of the spec is a snippet prop with the same name. The default slot is `children`.
-   A part tests if the snippet is given, not if it draws something. Svelte cannot read what a snippet draws. Give no `right` or `header` to Frame when it has no content.
+   A part tests if the snippet is given, not if it draws something. Svelte cannot read what a snippet draws. Give no `top`, `left`, `right` or `header` to Frame when it has no content.
 5. Make ids with `$props.id()` as the key: `partId('dialog', 'title', uid)` and `formControlParts('field', texts, uid)`. A counted id differs between the server and the browser.
 6. Bind a behaviour on the root with `{@attach whileShown(dialogOpening.bindDialog)}`. Use the function for 1 root, not the function for a whole page. If the behaviour reads children that a prop can change, give that data as the second argument.
 7. For a form control, write `defaultValue` and `defaultChecked` from `bound.start`. Then a form reset gives the first value back.

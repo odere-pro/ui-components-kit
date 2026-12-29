@@ -17,18 +17,25 @@
   import { whileShown } from '../../while-shown.ts';
   import Button from '../Button/Button.svelte';
 
-  type Own = FrameProps & { children?: Snippet; header?: Snippet; left?: Snippet; right?: Snippet };
+  type Own = FrameProps & {
+    children?: Snippet;
+    top?: Snippet;
+    header?: Snippet;
+    left?: Snippet;
+    right?: Snippet;
+  };
   type Props = Own & Omit<HTMLAttributes<HTMLDivElement>, keyof Own>;
 
   const uid = $props.id();
-  const { children, header, left, right, ...props }: Props = $props();
-  const { leftLabel, rightLabel, skipLabel, sideControls, ...attributes } = $derived(
+  const { children, top, header, left, right, ...props }: Props = $props();
+  const { leftLabel, rightLabel, skipLabel, sideControls, rightWideOnly, ...attributes } = $derived(
     givenProps(
       frame.props,
       checked('Frame', props, (given) => frameProblems(given, right !== undefined)),
     ),
   );
   const controls = $derived(sideControls === true);
+  const hasLeft = $derived(!top || left !== undefined);
   const ids = $derived(
     controls
       ? { left: partId('frame', 'left', uid), right: partId('frame', 'right', uid) }
@@ -36,7 +43,11 @@
   );
   const root = $derived(
     rootAttributes(
-      { class: 'ui-frame', 'data-ui-side-controls': controls ? '' : undefined },
+      {
+        class: 'ui-frame',
+        'data-ui-side-controls': controls ? '' : undefined,
+        'data-ui-right-wide-only': rightWideOnly === true ? '' : undefined,
+      },
       attributes,
     ),
   );
@@ -48,18 +59,21 @@
   });
 </script>
 
-<div {...root} {@attach whileShown(bindControls, [controls, right])}>
+<div {...root} {@attach whileShown(bindControls, [controls, hasLeft, right])}>
   {#if skipLabel !== undefined}<a href="#main">{skipLabel}</a>{/if}
-  {#if controls}<div data-part="left-toggle" hidden>
+  {#if top}<header data-slot="top">{@render top()}</header>{/if}
+  {#if controls && hasLeft}<div data-part="left-toggle" hidden>
       <Button label={leftLabel} iconAlone aria-expanded="true" aria-controls={ids.left}>
         {@html panelLeft16}
       </Button>
     </div>{/if}
-  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-  <aside id={ids.left} aria-label={leftLabel} tabindex="0" data-slot="left">
-    {@render left?.()}
-  </aside>
-  {#if controls}<div {...sideColumns.handleAttributes('left', leftLabel, ids.left)}></div>{/if}
+  {#if hasLeft}<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <aside id={ids.left} aria-label={leftLabel} tabindex="0" data-slot="left">
+      {@render left?.()}
+    </aside>{/if}
+  {#if controls && hasLeft}<div
+      {...sideColumns.handleAttributes('left', leftLabel, ids.left)}
+    ></div>{/if}
   <main id="main" tabindex="-1">
     {#if header}{@render header()}
       <div data-slot="content">{@render children?.()}</div>{:else}{@render children?.()}{/if}

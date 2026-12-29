@@ -40,6 +40,7 @@ export const reviewFiles = [
 
 export const taskTexts = {
   age: 'Age',
+  agent: 'Agent',
   branch: 'Branch',
   diffSize: 'Diff size',
   added: 'Added',

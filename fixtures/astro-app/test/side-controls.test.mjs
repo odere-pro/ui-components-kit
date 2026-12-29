@@ -31,7 +31,7 @@ const visit = async (run, options = {}) => {
 const column = (page, side) => page.locator(`.ui-frame > aside[data-slot="${side}"]`);
 const handle = (page, side) => page.locator(`.ui-frame > [data-part="${side}-handle"]`);
 const button = (page, side) => page.locator(`.ui-frame > [data-part="${side}-toggle"] > button`);
-const widthOf = async (page, side) => Math.round((await column(page, side).boundingBox()).width);
+const widthOf = async (page, side) => Math.floor((await column(page, side).boundingBox()).width);
 const shown = (page) => page.locator(CONTROLS).filter({ visible: true }).count();
 
 const choose = async (page) => {
@@ -78,6 +78,30 @@ for (const [name, headers] of [
       { headers },
     ));
 
+test('S-6 the toggle of a saved collapsed column has the quiet fill before its script runs', () =>
+  visit(async (page) => {
+    await button(page, 'left').click();
+    await page.route(
+      (url) => url.pathname.endsWith('.js') && url.pathname !== '/side-columns.js',
+      (route) => route.abort(),
+    );
+    await page.reload();
+    const toggle = button(page, 'left');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    const fillOf = (side) =>
+      button(page, side).evaluate((element) => getComputedStyle(element).backgroundColor);
+    const quiet = await toggle.evaluate((element) => {
+      const probe = document.createElement('i');
+      probe.style.background = 'var(--ui-color-fill-quiet)';
+      element.after(probe);
+      const fill = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return fill;
+    });
+    assert.equal(await fillOf('left'), quiet);
+    assert.notEqual(await fillOf('right'), quiet);
+  }));
+
 test('S-6 a page change keeps the columns at the swap', () =>
   visit(async (page) => {
     await choose(page);
@@ -91,14 +115,14 @@ test('S-6 a page change keeps the columns at the swap', () =>
     assert.deepEqual(await page.evaluate(() => window.atSwap), ['1', true]);
     assert.equal(await widthOf(page, 'left'), 377);
     await button(page, 'right').click();
-    assert.equal(await widthOf(page, 'right'), 198);
+    assert.equal(await widthOf(page, 'right'), 307);
   }));
 
 test('S-6 a page with no script has the first widths and no control', () =>
   visit(
     async (page) => {
       assert.equal(await shown(page), 0);
-      assert.deepEqual([await widthOf(page, 'left'), await widthOf(page, 'right')], [248, 198]);
+      assert.deepEqual([await widthOf(page, 'left'), await widthOf(page, 'right')], [277, 307]);
     },
     { javaScriptEnabled: false },
   ));

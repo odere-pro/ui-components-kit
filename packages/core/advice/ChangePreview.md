@@ -1,5 +1,5 @@
 ---
-description: "A change that an agent plans, shown as a diff with Apply and Discard before anything happens."
+description: "1 change that an agent plans, shown as a diff with Apply and Discard. Nothing happens before the user decides, and the decision is for the full change."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -8,7 +8,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use it when
 
-- An agent wants to change a file or a setting, and the user decides first.
+- An agent wants to change a file or a setting, such as the time limit of a server, and the user decides first.
 - The change is 1 decision: apply all of it or nothing.
 
 ## Use something else when
@@ -16,6 +16,8 @@ timestamp: 2026-12-23T12:30:00Z
 - The agent made the change already, or the user decides on each part: use an InlineDiff.
 - The task changes more than 1 file: use a ReviewPanel with InlineDiffs.
 - The user confirms an action with no diff, such as a delete: use a Dialog.
+- The item is a block with no change to decide on: use a Card.
+- The user writes to the agent: use a Composer.
 
 ## Needs
 

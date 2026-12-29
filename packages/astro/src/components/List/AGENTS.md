@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # List
 
-**Bottom line:** The items of a text: with bullets, with numbers, or with the box of a task.
+**Bottom line:** The items of a text: short facts with bullets, steps with numbers, or tasks that show if they are done. The user cannot change an item.
 
 ## Why
 

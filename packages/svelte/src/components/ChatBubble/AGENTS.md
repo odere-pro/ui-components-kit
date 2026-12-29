@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # ChatBubble
 
-**Bottom line:** A message of the user in a chat, with a fill that shows which words are their own.
+**Bottom line:** 1 message that the user wrote in a chat with an agent, with a fill that shows the words as their own. A text of the agent has a ProvenanceBadge.
 
 ## Why
 

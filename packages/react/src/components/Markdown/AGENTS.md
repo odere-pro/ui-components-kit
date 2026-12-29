@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Markdown
 
-**Bottom line:** The full text of a Markdown file, drawn with the parts of the library: tables, code, callouts, tasks and footnotes.
+**Bottom line:** The full text of a Markdown file, drawn with the parts of this library: headings, lists, tables, code, notes and pictures. It writes no HTML of the text.
 
 ## Why
 
@@ -27,6 +27,7 @@ All files of the Markdown are in this folder: the code, the example, the stories
 | `mapping.test.ts` | A test |
 | `stories/Markdown.stories.ts` | The states in Storybook, each with its check |
 | `stories/MarkdownAsPage.tsx` | Used by the stories only |
+| `stories/MarkdownCases.stories.ts` | More cases in Storybook, each with its check |
 | `stories/MarkdownInAPage.stories.ts` | More cases in Storybook, each with its check |
 | `stories/MarkdownOwn.tsx` | Used by the stories only |
 | `stories/MarkdownTwice.stories.ts` | More cases in Storybook, each with its check |

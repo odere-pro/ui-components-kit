@@ -15,12 +15,36 @@ const render = async (props: object | undefined, icon?: string) => {
 };
 
 describe('W21-4 Button renders a native button from its props', () => {
-  it('writes a button that never submits a form, with the label as its name', async () => {
+  it('writes a button that submits no form, with the label as its name', async () => {
     const { html, tag } = await render(button.fixtures.default);
     expect(tag).toContain('type="button"');
     expect(tag).toContain('class="ui-button"');
     expect(tag).toContain('data-variant="plain"');
     expect(html).toMatch(/><span data-part="label">Save<\/span><\/button>/);
+  });
+
+  it('C-3 writes a submit button only from submit, with no other attribute', async () => {
+    const { tag } = await render(button.fixtures.submit);
+    expect(tag).toContain('type="submit"');
+    expect(tag).not.toMatch(/data-submit|\ssubmit/);
+    expect((await render({ label: 'Save', submit: false })).tag).toContain('type="button"');
+    await expect(render({ label: 'Pin', submit: true, pressed: true })).rejects.toThrow(
+      /submit: a submit Button is not a toggle/,
+    );
+  });
+
+  it('C-3 writes both labels, and shows the state only while the app sends', async () => {
+    const ready = await render(button.fixtures.readyToSend);
+    expect(ready.html).toContain(
+      '<span data-part="label"><span>Save the order</span><span data-part="sending">Saving the order</span></span>',
+    );
+    expect(ready.tag).not.toMatch(/data-sending|aria-disabled/);
+    const { tag } = await render(button.fixtures.sending);
+    expect(tag).toContain('aria-disabled="true"');
+    expect(tag).toMatch(/\sdata-sending(=""|[\s>])/);
+    expect(tag).not.toMatch(/\sdisabled/);
+    expect((await render(button.fixtures.default)).html).not.toContain('data-part="sending"');
+    await expect(render({ label: 'Save', sending: true })).rejects.toThrow(/needs a sendingLabel/);
   });
 
   it('BT-5 writes aria-describedby only from describedBy', async () => {
@@ -52,6 +76,17 @@ describe('W21-4 Button renders a native button from its props', () => {
   it('writes aria-pressed="true" for a pressed chip and a pressed plain toggle', async () => {
     expect((await render(button.fixtures.pressed)).tag).toContain('aria-pressed="true"');
     expect((await render(button.fixtures.plainPressed)).tag).toContain('aria-pressed="true"');
+  });
+
+  it('Q-16 writes aria-expanded as the part gives it, and never with aria-pressed', async () => {
+    for (const value of ['false', 'true']) {
+      const { tag } = await render({ ...button.fixtures.default, 'aria-expanded': value });
+      expect(tag).toContain(`aria-expanded="${value}"`);
+      expect(tag).not.toContain('aria-pressed');
+    }
+    for (const [name, fixture] of Object.entries(button.fixtures)) {
+      expect((await render(fixture)).tag, name).not.toContain('aria-expanded');
+    }
   });
 
   it('writes data-seal only for the seal look', async () => {

@@ -15,6 +15,7 @@ import {
   withoutValue,
   withValue,
   type Case,
+  type Needs,
   type Props,
 } from '../test/optional-props.ts';
 
@@ -24,15 +25,76 @@ const contracts: readonly Contract[] = [...components, ...layouts, ...agentParts
 const files = import.meta.glob<{ default: AstroComponent }>('./*/*.astro', { eager: true });
 const container = await AstroContainer.create();
 
+const NO_VIEW = 'an item needs a panel or a href';
 const REFUSED: Readonly<Record<string, string>> = {
   'Figure.src': 'a picture from src needs alt text',
   'Field.min': 'the type "text" has no min',
   'Field.max': 'the type "text" has no max',
   'Field.step': 'the type "text" has no step',
+  'TaskCard.agent': 'the name of an agent needs its hidden word',
+  'Breadcrumbs.items.0.href': 'each item before the last one needs an address',
   'List.items.0.checked': 'a task needs a word for its state',
+  'BarList.rows.0.tone': 'a tone needs a note',
+  'SearchDialog.groups.0.items.0.mark': 'a mark needs a markLabel',
+  'StatusBar.items.0.expanded': 'expanded needs a value',
+  'BarList.markedLabel': 'no row is marked',
+  'Tabs.items.0.panel': NO_VIEW,
+  'Tabs.items.0.href': NO_VIEW,
+  'Tabs.items.0.icon': NO_VIEW,
+  'Tabs.items.0.count': NO_VIEW,
+  'Tabs.items.0.closable': NO_VIEW,
+  'Tabs.current': NO_VIEW,
+  'Tabs.closeHint': NO_VIEW,
 };
 
-const SAMPLES: Props = { 'ReviewPanel.currentFile': 'src/report.test.ts' };
+const SAMPLES: Props = {
+  'ReviewPanel.currentFile': 'src/report.test.ts',
+  'Markdown.texts.headingLink': 'Link to {heading}',
+  'PartMenu.items.0.items': [{ id: 'shelf', label: 'Shelf' }],
+  'StatTiles.tiles.0.verdict': { label: 'Goal met', tone: 'pass' },
+};
+
+const NEEDED: Readonly<Record<string, Props>> = { FilterBar: { table: 'orders' } };
+const large = { caption: 'The steps', closeLabel: 'Close' };
+const START = { previous: { href: '#start', label: 'Previous: Start' } };
+const USE = { next: { href: '#use', label: 'Next: Use it' } };
+const LIST_TEXTS = { emptyLabel: 'No city matches.', countLabel: '{count} cities' };
+const CARD_TEXTS = {
+  earlierLabel: 'Move {card} earlier',
+  laterLabel: 'Move {card} later',
+  removeLabel: 'Remove {card}',
+  movedText: '{card}: {place} of {total}',
+  removedText: '{card} is removed',
+};
+const TYPES = { filters: [{ value: '', label: 'All' }] };
+const ACTIONS = { actionsLabel: 'Actions' };
+
+const NEEDS: Needs = {
+  'SearchDialog.filterKeys': { alone: TYPES, bare: TYPES },
+  'SearchDialog.groups.0.items.0.actions': { alone: ACTIONS, bare: ACTIONS },
+  'SearchDialog.groups.0.items.0.actions.0.icon': { alone: ACTIONS, bare: ACTIONS },
+  'Figure.openLabel': { alone: large, bare: large },
+  'PageFoot.topLabel': { alone: { topHref: '#top' }, bare: { topHref: '#top' } },
+  'Figure.wide': { alone: { caption: 'The steps' }, bare: { caption: 'The steps' } },
+  'TagField.suggestions': { alone: LIST_TEXTS, bare: LIST_TEXTS },
+  'BarList.marked': { alone: { markedLabel: 'Your store' }, bare: {} },
+  'CardGrid.arrange': { alone: CARD_TEXTS, bare: CARD_TEXTS },
+  'Pager.sizes': { alone: { sizeLabel: 'Rows' }, bare: { sizeLabel: 'Rows' } },
+  'Pager.size': {
+    alone: { sizes: [100], sizeLabel: 'Rows' },
+    bare: { sizes: [100], sizeLabel: 'Rows' },
+  },
+  'PartEnd.previous': { bare: USE },
+  'PartEnd.next': { bare: START },
+  'PartEnd.source': { bare: USE },
+  'Button.sending': {
+    alone: { sendingLabel: 'Saving' },
+    bare: { sendingLabel: 'Saving' },
+  },
+  'FilterBar.table': { bare: { list: 'tasks' } },
+  'FilterBar.list': { bare: { table: 'orders' } },
+  'FilterBar.searchField': { alone: { table: 'orders' }, bare: { table: 'orders' } },
+};
 
 const emptyValues = [undefined, null, '', ' ', Number.NaN, [], {}];
 const emptyFor = (field: Field) =>
@@ -62,7 +124,7 @@ const render = async (contract: Contract, props: unknown): Promise<string> => {
 };
 
 const cases = contracts.flatMap((contract) =>
-  casesOf(contract, SAMPLES).map((one) => [one.name, contract, one] as const),
+  casesOf(contract, SAMPLES, NEEDS).map((one) => [one.name, contract, one] as const),
 );
 
 const fullOf = (contract: Contract, { path }: Case): Props[] =>
@@ -123,7 +185,8 @@ describe('a required prop with no value stops the build', () => {
     const alone = Object.entries(contract.fixtures.default).filter(
       ([name]) => name === path[0] || contract.props[name]?.optional !== true,
     );
-    const html = await render(contract, withValue(Object.fromEntries(alone), path, empty));
+    const props = { ...NEEDED[contract.name], ...Object.fromEntries(alone) };
+    const html = await render(contract, withValue(props, path, empty));
     expect(html).not.toMatch(/^\w*Error/);
   });
 });

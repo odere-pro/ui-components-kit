@@ -1,12 +1,20 @@
 ---
-import type { BlockNode } from '@odere-pro/ui-components-kit-markdown';
-import { csvTable } from '@odere-pro/ui-components-kit-core';
-import { diffWordsOf, levelOf, numberColumns, tableName, type DrawContext } from './draw.ts';
+import { languageClass, type BlockNode } from '@odere-pro/ui-components-kit-markdown';
+import { csvTable, headingLink, isShortCell } from '@odere-pro/ui-components-kit-core';
+import {
+  diffWordsOf,
+  headingLinkName,
+  levelOf,
+  numberColumns,
+  tableName,
+  type DrawContext,
+} from './draw.ts';
 import Callout from '../components/Callout/Callout.astro';
 import CopyButton from '../components/CopyButton/CopyButton.astro';
 import DataTable from '../components/DataTable/DataTable.astro';
 import Divider from '../components/Divider/Divider.astro';
 import Figure from '../components/Figure/Figure.astro';
+import Link from '../components/Link/Link.astro';
 import List from '../components/List/List.astro';
 import Quote from '../components/Quote/Quote.astro';
 import Table from '../components/Table/Table.astro';
@@ -38,9 +46,12 @@ const diffWords = diffWordsOf(texts);
   switch (node.type) {
     case 'heading': {
       const Title = `h${levelOf(node.level, context)}` as const;
+      const name = headingLinkName(node, context);
       return <Title id={node.id} tabindex="-1"
-        ><Inlines nodes={node.children} context={context}
-      /></Title>;
+        ><Inlines nodes={node.children} context={context} />{name !== undefined && (
+          <Link {...headingLink(node.id, name)} />
+        )}</Title
+      >;
     }
     case 'paragraph':
       return <p><Inlines nodes={node.children} context={context} /></p>;
@@ -66,12 +77,12 @@ const diffWords = diffWordsOf(texts);
       );
     case 'codeBlock':
       return <CopyButton {...texts.copy} description={node.place}
-        ><pre><code>{node.text}</code></pre></CopyButton
+        ><pre><code class={languageClass(node.language)}>{node.text}</code></pre></CopyButton
       >;
     case 'diff':
       return diffWords === undefined ? (
         <CopyButton {...texts.copy} description={node.place}
-          ><pre><code>{node.text}</code></pre></CopyButton
+          ><pre><code class="language-diff">{node.text}</code></pre></CopyButton
         >
       ) : (
         <Diff node={node} copy={texts.copy} words={diffWords} />
@@ -86,7 +97,7 @@ const diffWords = diffWordsOf(texts);
         />
       ) : (
         <CopyButton {...texts.copy} description={node.place}
-          ><pre><code>{node.csv}</code></pre></CopyButton
+          ><pre><code class="language-csv">{node.csv}</code></pre></CopyButton
         >
       );
     case 'list':
@@ -108,6 +119,7 @@ const diffWords = diffWordsOf(texts);
       </List>;
     case 'table': {
       const num = (column: number) => (node.numeric.includes(column) ? '' : undefined);
+      const short = (text = '') => (isShortCell(text) ? '' : undefined);
       return <Table
         caption={tableName(node, texts)}
         captionHidden
@@ -133,11 +145,11 @@ const diffWords = diffWordsOf(texts);
             {node.rows.map((row) => <tr>
               {node.head.map((_, column) =>
                 column === 0 ? (
-                  <th scope="row" data-num={num(column)}>
+                  <th scope="row" data-num={num(column)} data-short={short(row[column]?.text)}>
                     <Inlines nodes={row[column]?.children ?? []} context={context} />
                   </th>
                 ) : (
-                  <td data-num={num(column)}>
+                  <td data-num={num(column)} data-short={short(row[column]?.text)}>
                     <Inlines nodes={row[column]?.children ?? []} context={context} />
                   </td>
                 ),

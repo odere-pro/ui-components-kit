@@ -67,8 +67,8 @@
           <tbody>
             {#each plan as { name, label } (name)}
               <tr>
-                <th scope="row">{label}</th>
-                <td data-plan={name} data-empty>Not set</td>
+                <th scope="row" data-short>{label}</th>
+                <td data-short data-plan={name} data-empty>Not set</td>
               </tr>
             {/each}
           </tbody>
@@ -228,8 +228,8 @@
       </Section>
     </div>
     <div class="example-actions">
-      <Button label="Plan the delivery" value="submit" seal hidden />
-      <p class="example-small" role="status" data-sending></p>
+      <Button label="Plan the delivery" sendingLabel="Planning" submit seal hidden />
+      <p class="example-small" role="status" data-sending-status></p>
     </div>
   </form>
   {#snippet overlays()}<Toast closeLabel="Close" />{/snippet}

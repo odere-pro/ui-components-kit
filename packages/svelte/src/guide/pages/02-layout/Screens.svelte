@@ -32,7 +32,11 @@
     <p>The code is the same. When the Frame is less than 880 px wide, it does this for you:</p>
     <List>
       {#snippet itemsContent()}
-        <li>The navigation column becomes a bar at the top. Its button opens the list of pages.</li>
+        <li>
+          The navigation column becomes a bar at the top. Its button opens the list of pages. The
+          bar is glass, so the content shows through it. Give your own text in it the text colour,
+          not the muted one.
+        </li>
         <li>
           The title goes from <KitValue size="type.display.size" /> to <KitValue
             size="type.title.size"
@@ -57,7 +61,8 @@
         <li>
           Put an AppNav in the slot <code>left</code>, because only the AppNav folds into the bar.
           The bar cuts a longer list. Put a Toc in the slot <code>right</code>: on a phone it goes
-          under the text.
+          under the text. An app with a few pages needs no column: its AppNav is in
+          <code>top</code>, as 1 line over the page.
         </li>
         <li>
           Put your own columns under each other. The chat goes above the change, because the user

@@ -20,6 +20,7 @@ export const screenOrder = [
   'Assistant',
   'Agent tasks',
   'Weekly report',
+  'Live docs',
 ];
 
 export const otherNames: Readonly<Record<string, readonly string[]>> = {

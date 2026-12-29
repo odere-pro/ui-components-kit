@@ -40,7 +40,7 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 ## Borders (L-4)
 
 - Every border is 1 px. The focus ring is a 2 px outline with an offset of 2 px, so it does not move the layout.
-- A side slot of a frame touches the edge of the viewport. Its focus ring is inside its edge, from 2 px to 4 px in, so the viewport cannot cut it. An entry of a menu has the same ring inside its edge, so the ring does not touch the next entry. While the ring shows, a pressed entry has the hover fill, because the ring has less than 3:1 on the pressed fill in dark mode.
+- A side slot of a frame touches the edge of the viewport. Its focus ring is inside its edge, from 2 px to 4 px in, so the viewport cannot cut it. An entry of a menu has the same ring inside its edge, so the ring does not touch the next entry. While the ring shows, a pressed entry has the hover fill, because the ring has less than 3:1 on the pressed fill in dark mode. A ring inside an ink fill has the page colour, because the ring has 2.67:1 on that fill in the classic dark mode.
 - The border is inside the size. A button of 34 px is 34 px with its border. In CSS the padding is P − 1 px, so the space from the edge to the text is P. A menu and a toast are the exception: their line is around the padding P.
 - Every control has a border. A filled control has a transparent border, so a filled control and an outline control have the same size and the same text position. An entry of a menu has no border, because the list has the line.
 - A component has a fill or a visible border, not both. A card has a fill and no border. A menu, a toast, a dialog and a swatch are the exceptions. A menu and a toast have a fill, a 1 px line and the soft shadow (K-4 of [components.md](components.md)). A dialog has a fill and its own shadow, with no line (K-8). The swatch of a colour value has a fill and an edge too (A-6 of [agent-parts.md](agent-parts.md)). In print, a card has the line edge (C-8 of [colour.md](colour.md)).
@@ -84,8 +84,11 @@ The edge of a control must have a contrast of 3:1 or more, from the Web Content 
 | Pressed | 94% brightness | Ink at 15% |
 | Focus | A 2 px ring in the seal colour, 2 px outside the edge | The same |
 | Disabled | 40% opacity, no pointer | The same |
+| Sending | The label changes to the words of the app, such as "Saving the order". The fill stays, also on hover | The same |
 
 Each change of state fades in 150 ms. A button never shrinks when you press it.
+
+A button that sends is always as wide as the longer one of its 2 labels. So its size does not change, and the parts next to it do not move.
 
 ## Motion (M-3)
 

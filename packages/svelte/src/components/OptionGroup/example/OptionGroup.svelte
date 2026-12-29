@@ -23,9 +23,5 @@
     help="The report comes at 08:00."
     required
   />
-  <Button
-    label="Save the report"
-    seal
-    onclick={(event) => event.currentTarget.form?.requestSubmit()}
-  />
+  <Button label="Save the report" submit seal />
 </form>

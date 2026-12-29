@@ -205,7 +205,7 @@ A chart gives each series one of 6 colours, in the order of this table. Each col
 | 5 | sand | `#988730` | `#DDCC77` |
 | 6 | rose | `#CC6677` | `#CC6677` |
 
-- A series colour is a mark, not text. The label of its key in the Legend names the series.
+- A series colour is a mark, not text. The label of its key in the Legend names the series. C-11 gives the colours of code, which are text.
 - A series colour is not the seal and not an agent state colour (C-3, C-4). A series can be near the hue of a state colour: sand and waiting for input, rose and error, green and done. The Legend label names the series, so the colour shows no state.
 - The values come from set D of board R-8. [The colour references](../references/colour.md) give the source values and the method.
 
@@ -290,6 +290,33 @@ The scrim is the flat layer between the page and an open dialog. It is black at 
 - The scrim has no contrast need, because it holds no text and no control.
 - Open: the owner chooses the 2 shares on a review board (Q-4 of `specs/Dialog.md`). Until then, the library uses the values of this table.
 
+## Code colours (C-11)
+
+A part of a code block can have a colour. Each colour is text, so each one has 4.5:1 or more on the page, the surface and the side of its mode.
+
+| Part | Token | Light | Dark | Print |
+|---|---|---|---|---|
+| option | `color.code.option` | `#332288` | `#88CCEE` | `#0D0D0D` |
+| name | `color.code.name` | `#332288` | `#DDCC77` | `#0D0D0D` |
+| string | `color.code.string` | `#117733` | `#44AA99` | `#0D0D0D` |
+| comment | `color.code.comment` | `#5C5C5A` | `#8F8F8F` | `#5C5C5A` |
+
+Code computed each ratio with the formula of C-5.
+
+| Part | Light: page | Light: surface and side | Dark: page | Dark: surface | Dark: side | Print: paper |
+|---|---|---|---|---|---|---|
+| option | 11.06:1 | 10.20:1 | 10.17:1 | 9.35:1 | 10.72:1 | 19.44:1 |
+| name | 11.06:1 | 10.20:1 | 11.08:1 | 10.19:1 | 11.67:1 | 19.44:1 |
+| string | 5.14:1 | 4.74:1 | 6.36:1 | 5.85:1 | 6.70:1 | 19.44:1 |
+| comment | 6.09:1 | 5.62:1 | 5.54:1 | 5.10:1 | 5.84:1 | 6.70:1 |
+
+- Code in a sentence has the colour of an option, for each word of it (T-1 of [type.md](type.md)). Its italics are the second sign.
+- In a code block, a command and each other word have the text colour. Code never has the seal, because C-3 permits no seal text.
+- The colour is a help, not a sign. The code has the same meaning in 1 colour, so an option and a name can have the same colour in light mode.
+- Print is ink (C-8), so only a comment has another colour on paper.
+- In forced colours, all code has the text colour of the system.
+- The owner confirmed the values on 2026-12-28. They are the values of the site that asked for the colours, but print is ink here (Q-10 of `specs/CopyButton.md`).
+
 ## Modes (S-4)
 
 - Light and dark are equal. Each screen works in both modes.
@@ -299,4 +326,5 @@ The scrim is the flat layer between the page and an open dialog. It is black at 
 - Light and dark set the CSS property `color-scheme` to their own mode, so the parts that the browser draws follow the mode. Print sets `color-scheme` to `light`.
 - When the page prints, the print values of C-8 apply, whatever `data-mode` says.
 - A picture keeps its own tones in both modes.
+- The `ModeSwitch` is a toggle with one label, such as "Dark mode". It is pressed in the dark mode and has the look of K-1 in [components.md](components.md).
 - The one-letter shortcut of `ModeSwitch` works only while `ModeSwitch` has focus (WCAG 2.1.4).

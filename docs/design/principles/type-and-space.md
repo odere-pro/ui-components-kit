@@ -10,8 +10,8 @@ Bottom line: derive type and space from one scale, limit the line length, and le
 
 | Principle | Source | Example in a component |
 |---|---|---|
-| Keep body lines between about 45 and 90 characters. | [Butterick: Line length](https://practicaltypography.com/line-length.html) | `Prose` sets `max-inline-size` from a measure token. |
-| Set the measure in `ch` units, so that it scales with the font size. | [Every Layout: Axioms](https://every-layout.dev/rudiments/axioms/) | **Rejected (L-2).** A line of body text has 672 px or less, about 65 characters. The measure is in px, not in `ch`. |
+| Keep body lines between about 45 and 90 characters. | [Butterick: Line length](https://practicaltypography.com/line-length.html) | **Rejected as the default (L-2).** Body text takes the full width of its content. A page can set the limit of 672 px. |
+| Set the measure in `ch` units, so that it scales with the font size. | [Every Layout: Axioms](https://every-layout.dev/rudiments/axioms/) | **Rejected (L-2).** The measure is 672 px, about 65 characters, and a page chooses it. It is in px, not in `ch`. |
 | Set the body line height at about 1.2 to 1.45 times the font size. Text must still work when a user sets it to 1.5. | [Butterick: Line spacing](https://practicaltypography.com/line-spacing.html), [WCAG 1.4.12 Text spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html) | **Rejected in part (T-2): the body line height is 1.618 times the size.** A test sets the WCAG text spacing values and checks that no text is cut off. |
 | Web body text works best between about 15 and 25 px, by the font. | [Butterick: Point size](https://practicaltypography.com/point-size.html) | The Body role is 16 px (T-2). No label is smaller than the smallest step of the scale. |
 | Derive the type sizes and the space sizes from one ratio, so that the steps relate. | [Every Layout: Modular scale](https://every-layout.dev/rudiments/modular-scale/) | **Rejected in part (T-2): 13 px is not a golden step.** The other sizes are about 1.618 times the size before them. Space uses Fibonacci steps (L-1). |

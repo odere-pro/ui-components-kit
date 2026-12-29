@@ -34,6 +34,33 @@ const opened = async (canvas: HTMLElement) => {
   return panel;
 };
 
+const inkLook = async (canvas: HTMLElement, edge: string) => {
+  const style = getComputedStyle(controlOf(canvas));
+  await expect(style.backgroundColor).toBe(tokenRgb('--ui-color-text'));
+  for (const part of ['summary', 'chevron'])
+    await expect(getComputedStyle(partOf(canvas, part)).color).toBe(tokenRgb('--ui-color-page'));
+  await expect(style.borderTopWidth).toBe('1px');
+  await expect(style.borderTopColor).toBe(tokenRgb(edge));
+};
+
+const closedLook = async (canvas: HTMLElement) => {
+  const control = controlOf(canvas);
+  await expect(control).toHaveAttribute('aria-expanded', 'false');
+  await expect(getComputedStyle(control).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  await expect(getComputedStyle(control).color).toBe(tokenRgb('--ui-color-text'));
+};
+
+const ringLook = async (canvas: HTMLElement) => {
+  const control = controlOf(canvas);
+  await expect(control).toHaveFocus();
+  await expect(control).toHaveAttribute('aria-expanded', 'true');
+  const style = getComputedStyle(control);
+  await expect(style.outlineStyle).toBe('solid');
+  await expect(style.outlineWidth).toBe('2px');
+  await expect(style.outlineOffset).toBe('2px');
+  await expect(style.outlineColor).toBe(tokenRgb('--ui-color-focus'));
+};
+
 export default {
   title: 'Compositions/Forms/MultiSelect',
   id: 'components-multi-select',
@@ -61,6 +88,9 @@ export const Default = {
     await expect(box?.left).toBe(button?.left);
     await expect(box?.width).toBe(button?.width);
     await expect(firstOf(panel, 'input')).toHaveFocus();
+    await inkLook(canvasElement, '--ui-color-subtle');
+    await expect(trigger.getBoundingClientRect().height).toBe(34);
+    await expect(getComputedStyle(trigger).paddingLeft).toBe('12px');
   },
 };
 
@@ -95,6 +125,16 @@ export const Invalid = {
     await expect(controlOf(play.canvasElement)).toHaveAccessibleDescription(
       'Invalid. Choose 1 store or more. The report counts the orders of these stores.',
     );
+  },
+};
+
+export const InvalidOpen = {
+  args: fixtures.invalid,
+  play: async ({ canvasElement }: Play) => {
+    await bound(canvasElement);
+    const panel = await opened(canvasElement);
+    await inkLook(canvasElement, '--ui-color-agent-error');
+    await expect(panel).toBeVisible();
   },
 };
 
@@ -171,6 +211,15 @@ export const Keyboard = {
     await expect(trigger.textContent?.trim()).toBe('2 stores');
     await userEvent.keyboard('{Escape}');
     await expect(panel).not.toBeVisible();
+    await expect(trigger).toHaveFocus();
+    await closedLook(canvasElement);
+    await userEvent.keyboard('{Enter}');
+    await expect(boxes[0]).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    await ringLook(canvasElement);
+    await userEvent.keyboard('{Escape}');
+    await expect(panel).not.toBeVisible();
+    await closedLook(canvasElement);
     await expect(trigger).toHaveFocus();
     await expect(new Set(boxes.filter(({ checked }) => checked).map(({ value }) => value))).toEqual(
       new Set(['north', 'south']),

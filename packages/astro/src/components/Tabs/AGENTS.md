@@ -1,0 +1,36 @@
+---
+description: 'The folder of the Tabs for Astro: its files, what it needs and where its rules are.'
+tags: [astro, component]
+timestamp: 2026-12-25T23:45:00Z
+---
+
+# Tabs
+
+**Bottom line:** A row of names that shows 1 of several views in the same place, or that links to sister pages. For fewer rows of 1 table, use a FilterBar.
+
+## Why
+
+All files of the Tabs are in this folder: the code, the example, the stories and the tests. The rules that each library shares have 1 home outside it:
+
+- [The spec](../../../../../specs/Tabs.md): the props, the look, the behaviour and the cases
+- [The advice](../../../../core/advice/Tabs.md): when to use it, and the mistakes
+- [The Svelte version](../../../../svelte/src/components/Tabs): the same part, with the same files
+
+## How
+
+| File | Role |
+|---|---|
+| `Tabs.astro` | The component. An app gets this file |
+| `Tabs.test.ts` | The tests of the HTML that it renders |
+| `example/Tabs.astro` | The example: the code to copy for a first use |
+| `example/TabsExample.stories.ts` | Shows the example in Storybook |
+| `stories/Tabs.stories.ts` | The states in Storybook, each with its check |
+| `stories/TabsPage.astro` | Used by the stories only |
+| `stories/close-tabs.ts` | Used by the stories only |
+
+The component needs:
+
+- Shared files: [icon-named.ts](../../icon-named.ts), [page-binds.ts](../../page-binds.ts)
+- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
+
+If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

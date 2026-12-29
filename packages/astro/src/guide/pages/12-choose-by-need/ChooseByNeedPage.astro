@@ -1,0 +1,40 @@
+---
+import Link from '../../../components/Link/Link.astro';
+import Table from '../../../components/Table/Table.astro';
+import { chooseGroups, chooseHead } from '@odere-pro/ui-components-kit-test-kit/choose-by-need.ts';
+import KitPage from '../../kit/KitPage.astro';
+import KitSection from '../../kit/KitSection.astro';
+---
+
+<KitPage
+  title="Choose by need"
+  goal="This page helps you to find the component for a need. Start from what the user wants to do, not from a name. Each name opens the stories of the component."
+  words={['agent', 'component', 'part', 'section']}
+  sections={chooseGroups.map(({ id, title }) => ({ id, title }))}
+>
+  {chooseGroups.map(({ id, title, rows }) => <KitSection id={id} title={title}>
+    <Table
+      head={chooseHead}
+      rows={rows.map(({ need, use, apart }) => [need, use, apart])}
+      caption={title}
+      captionHidden
+    >
+      <Fragment slot="rowsContent">
+        <thead>
+          <tr>
+            {chooseHead.map((name) => <th scope="col">{name}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ need, use, apart, href }) => <tr>
+            <th scope="row">{need}</th>
+            <td>
+              <Link href={href} label={use} />
+            </td>
+            <td>{apart}</td>
+          </tr>)}
+        </tbody>
+      </Fragment>
+    </Table>
+  </KitSection>)}
+</KitPage>

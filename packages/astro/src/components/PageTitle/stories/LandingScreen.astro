@@ -1,0 +1,45 @@
+---
+import type { FrameProps, PageTitleProps } from '@odere-pro/ui-components-kit-core';
+import Card from '../../Card/Card.astro';
+import CardGrid from '../../CardGrid/CardGrid.astro';
+import Frame from '../../Frame/Frame.astro';
+import Link from '../../Link/Link.astro';
+import Part from '../../Part/Part.astro';
+import PageTitle from '../PageTitle.astro';
+import StoryList from '../../../test/StoryList.astro';
+import StoryText from '../../../test/StoryText.astro';
+
+interface Props {
+  frame: FrameProps;
+  title: PageTitleProps;
+  paragraphs: string[];
+}
+
+const { frame, title, paragraphs } = Astro.props;
+---
+
+<Frame {...frame}>
+  <StoryList slot="left" items={['Order', 'Pack', 'Send']} />
+  <PageTitle slot="header" {...title} />
+  <CardGrid
+    label="Start here"
+    items={[
+      { value: 'order', label: 'I order goods' },
+      { value: 'pack', label: 'I pack orders' },
+      { value: 'send', label: 'I send orders' },
+    ]}
+  >
+    <Card level={2} slot="order" title="I order goods" text="Find what a store needs this week.">
+      <Link href="#order" label="Read part 1" />
+    </Card>
+    <Card level={2} slot="pack" title="I pack orders" text="See which shelf to go to first.">
+      <Link href="#pack" label="Read part 2" />
+    </Card>
+    <Card level={2} slot="send" title="I send orders" text="Give each order to the right driver.">
+      <Link href="#send" label="Read part 3" />
+    </Card>
+  </CardGrid>
+  <Part id="order" number="1" kicker="" title="Order goods" lead="What each store needs." level={2}>
+    <StoryText paragraphs={paragraphs} />
+  </Part>
+</Frame>

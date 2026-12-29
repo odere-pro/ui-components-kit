@@ -1,5 +1,13 @@
 export const WORDS: readonly (readonly [RegExp, string])[] = [
+  [
+    /a script that asks the server for the Pager of the new page, and gives its `nav` to `pageChoice\.showPage\([^`]*\)` of `@odere-pro\/ui-components-kit-core`\./g,
+    'the new `page` and `range` from `$state`, on the same Pager.',
+  ],
   [/^- `default`:/gm, '- `children`:'],
+  [
+    /^- `\{value\}`: the content of 1 card\. The name of the slot is the `value` of the item\./gm,
+    '- `card`: the content of 1 card. The snippet gets the item.',
+  ],
   [/\bdefault slot\b/g, 'snippet `children`'],
   [/\b(left|right) slot\b/g, 'snippet `$1`'],
   [/`set:html`/g, '`{@html}`'],
@@ -22,6 +30,14 @@ export const WORDS: readonly (readonly [RegExp, string])[] = [
   [
     /a script that calls `errorLinks\.showErrors\([^`]*\)` of `@odere-pro\/ui-components-kit-core`\./g,
     'give new values to the props `label` and `errors` from `$state`.',
+  ],
+  [
+    /call `buttonSending\.setSending\(button, true\)` of `@odere-pro\/ui-components-kit-core`, and then `false`\. In the event `submit`, `event\.submitter` is the Button\./g,
+    'set the prop `sending` to `true` from your state, and to `false` when the answer comes.',
+  ],
+  [
+    /call `stateChange\.setAgentState\([^`]*\)` of `@odere-pro\/ui-components-kit-core`\. `places` can be a list of \w+ and \w+ together\./g,
+    'give the new values to the props from `$state`. A TaskCard and an AgentState can read the same value.',
   ],
   [
     /A script that calls `toastMessages\.showToast\([^`]*\)` of `@odere-pro\/ui-components-kit-core`\./g,

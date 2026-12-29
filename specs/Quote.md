@@ -55,7 +55,7 @@ The style reads only `--ui-*` variables.
 | `space.3` | `--ui-space-3` | 8 px | L-1 | Between 2 blocks |
 
 - The Quote has no outer margin. The parent layout sets the gap around it (L-3).
-- In a [Section](Section.md), a [Part](Part.md), a [DocLayout](DocLayout.md) and a Markdown text, the Quote is 672 px wide or less, as a paragraph (T-2).
+- In a [Section](Section.md), a [Part](Part.md), a [DocLayout](DocLayout.md) and a Markdown text, the Quote has the width of a paragraph: the full width, or 672 px when the page sets that limit (L-2).
 
 ## Design rules
 

@@ -7,13 +7,14 @@
 
   type Props = {
     name: string;
-    bind: Bind;
+    bind?: Bind;
     children: Snippet;
     bar?: Snippet;
     overlays?: Snippet;
   };
 
-  const { name, bind, children, bar, overlays }: Props = $props();
+  const nothing: Bind = () => () => undefined;
+  const { name, bind = nothing, children, bar, overlays }: Props = $props();
 </script>
 
 <div data-example={name} {@attach whileShown(bind)}>

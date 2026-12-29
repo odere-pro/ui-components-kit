@@ -24,7 +24,7 @@
   }
 
   .ui-doc-layout > :is(p, ul, ol, blockquote, dl) {
-    max-inline-size: var(--ui-width-measure);
+    max-inline-size: var(--ui-width-text);
   }
 
   .ui-doc-layout :is(h2, h3, h4, h5, h6) {

@@ -1,5 +1,5 @@
 ---
-description: "The items of a text: with bullets, with numbers, or with the box of a task."
+description: "The items of a text: short facts with bullets, steps with numbers, or tasks that show if they are done. The user cannot change an item."
 tags: [advice, component]
 timestamp: 2026-12-23T21:05:00Z
 ---
@@ -8,7 +8,7 @@ timestamp: 2026-12-23T21:05:00Z
 
 ## Use it when
 
-- A text has 2 or more short facts of 1 kind.
+- A text has 2 or more short facts of 1 kind, such as what is in the box.
 - The reader does steps in an order: set `numbered`.
 - The reader sees which tasks are done and which are open, and does not change them.
 
@@ -19,6 +19,7 @@ timestamp: 2026-12-23T21:05:00Z
 - The items are the steps of an agent: use a ProgressLog.
 - The items are links to the Sections of a page: use a Toc.
 - The text is a Markdown file: use a Markdown. It draws each list with a List.
+- Each item is a block with its own content, such as a chart: use a CardGrid.
 
 ## Slots
 

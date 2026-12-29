@@ -1,5 +1,15 @@
 # @odere-pro/ui-components-kit-icons
 
+## 1.0.0
+
+No changes in this release.
+
+## 0.6.0
+
+### Minor Changes
+
+- 09f2883: Add 3 parts for a form. The new ErrorSummary lists each error with a link to its field, and takes the focus after a send. A Checkbox has the new props `indeterminate`, for a box above a group with some options chosen, and `labelHidden`, for a box in a row of a table. A Field, a TextArea, a Slider, a Select, a MultiSelect, an Autocomplete, an OptionGroup and a CheckboxGroup have the new prop `filledLabel`, which shows who filled the value until the user changes it. The icon `subtract` is new
+
 ## 0.5.0
 
 ### Minor Changes

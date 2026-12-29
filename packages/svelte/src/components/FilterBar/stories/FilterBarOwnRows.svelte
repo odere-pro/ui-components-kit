@@ -14,7 +14,7 @@
 </script>
 
 <FilterBar {...props} />
-<Table id={props.table} caption="Orders" head={['Order', 'State', 'Action']} rows={[]}>
+<Table id={props.table ?? ''} caption="Orders" head={['Order', 'State', 'Action']} rows={[]}>
   {#snippet rowsContent()}
     <thead>
       <tr>
@@ -25,9 +25,9 @@
     </thead>
     <tbody>
       {#each orders as { order, state, label, tone } (order)}<tr data-values={state}>
-          <th scope="row">{order}</th>
-          <td><Badge {label} {tone} /></td>
-          <td><Button label={`Open ${order}`} value={order} /></td>
+          <th scope="row" data-short>{order}</th>
+          <td data-short><Badge {label} {tone} /></td>
+          <td data-short><Button label={`Open ${order}`} value={order} /></td>
         </tr>{/each}
     </tbody>
   {/snippet}

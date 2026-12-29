@@ -1,0 +1,89 @@
+@layer reset, tokens, base, components;
+
+@import url('./visually-hidden.css');
+
+@layer components {
+  .ui-inline-command,
+  .ui-inline-command > [data-part='command'] {
+    color: var(--ui-color-code-option);
+    font: inherit;
+    font-style: italic;
+    letter-spacing: inherit;
+    overflow-wrap: anywhere;
+  }
+
+  button.ui-inline-command {
+    display: inline-block;
+    max-inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: start;
+    cursor: copy;
+  }
+
+  button.ui-inline-command:focus-visible {
+    outline: var(--ui-focus-width) solid var(--ui-color-focus);
+    outline-offset: var(--ui-focus-offset);
+    border-radius: var(--ui-radius-small);
+    corner-shape: squircle;
+  }
+
+  button.ui-inline-command > [data-part='command'] {
+    text-decoration: underline dotted var(--ui-color-subtle) var(--ui-border-width);
+    text-underline-offset: var(--ui-space-1);
+    transition-property: text-decoration-color;
+    transition-duration: var(--ui-duration-hover);
+    transition-timing-function: var(--ui-easing-hover);
+  }
+
+  button.ui-inline-command:hover > [data-part='command'] {
+    text-decoration-color: var(--ui-color-strong);
+  }
+
+  .ui-inline-command > [data-part='icon'] {
+    position: absolute;
+    display: none;
+    block-size: 1lh;
+    align-items: center;
+    margin-inline-start: var(--ui-space-2);
+    color: var(--ui-color-text);
+  }
+
+  .ui-inline-command[data-state] > [data-part='icon'] {
+    display: inline-flex;
+  }
+
+  .ui-inline-command:not([data-state='error']) > [data-part='icon'] > svg:nth-of-type(2),
+  .ui-inline-command[data-state='error'] > [data-part='icon'] > svg:nth-of-type(1) {
+    display: none;
+  }
+
+  .ui-inline-command[data-state='error'] > [data-part='icon'] {
+    position: static;
+    margin-inline-end: var(--ui-space-2);
+    vertical-align: bottom;
+  }
+
+  .ui-inline-command > [data-part='result'] {
+    color: var(--ui-color-text);
+    font-style: normal;
+  }
+
+  [data-mode='print'] button.ui-inline-command > [data-part='command'] {
+    text-decoration-line: none;
+  }
+
+  @media print {
+    button.ui-inline-command > [data-part='command'] {
+      text-decoration-line: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button.ui-inline-command > [data-part='command'] {
+      transition: none;
+    }
+  }
+}

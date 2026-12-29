@@ -1,5 +1,5 @@
 ---
-description: "A form field with 1 choice out of many, on the native select of the browser."
+description: "A form field for 1 choice of a longer list in a small space, on the native select of the browser. An OptionGroup shows all answers at the same time."
 tags: [advice, component]
 timestamp: 2026-12-23T15:10:00Z
 ---
@@ -18,10 +18,12 @@ timestamp: 2026-12-23T15:10:00Z
 - The list is too long to read, or a text of the user is permitted: use an Autocomplete.
 - The list holds actions: use a Menu.
 - The user turns 1 option on or off: use a Checkbox.
+- The value is a text that the user types: use a Field.
+- The choice shows fewer rows of a table: use a FilterBar.
 
 ## Needs
 
-- A control that sends the form. A Button does not send it, so call `form.requestSubmit()`.
+- A Button with `submit`, which sends the form.
 - A check of the value on the server. The Select shows the `message`, and it checks nothing itself.
 - To show an error with no new page, set `invalidLabel` and call `formMessages.setMessage(control, text)` of `@odere-pro/ui-components-kit-core`. A call with no text takes the message away.
 

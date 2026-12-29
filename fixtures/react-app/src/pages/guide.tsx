@@ -48,9 +48,16 @@ export default function Guide({ name }: PageProps) {
   return (
     <DocLayout title={title} leftLabel="Parts" rightLabel="Sections" left={left} right={right}>
       {parts.map(({ id, number, label, sections }) => (
-        <Part key={id} id={id} number={number} kicker={`Part ${number}`} title={label} level={2}>
-          {sections.map((section) => (
-            <Section key={section.id} id={section.id} title={section.label} level={3}>
+        <Part key={id} id={id} number={number} kicker="" showNumber title={label} level={2}>
+          {sections.map((section, index) => (
+            <Section
+              key={section.id}
+              id={section.id}
+              number={`${number}.${index + 1}`}
+              title={section.label}
+              linkLabel={`Link to ${section.label}`}
+              level={3}
+            >
               <div style={{ blockSize: '90vh' }} />
             </Section>
           ))}

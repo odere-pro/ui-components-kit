@@ -172,4 +172,48 @@ describe('the comparison page', () => {
     await list.getByText('Wrong').waitFor();
     expect(await page.getByLabel('What is wrong?').inputValue()).toBe('Too big');
   });
+
+  test('the last mark wins when the note before it is saved late', async () => {
+    const list = page.getByRole('navigation');
+    await page.getByRole('button', { name: 'Good', exact: true }).click();
+    await list.getByText('Good').waitFor();
+    let isFirst = true;
+    const marks: unknown[] = [];
+    await page.route('**/marks', async (route) => {
+      const isLate = isFirst;
+      isFirst = false;
+      if (isLate) await new Promise((done) => setTimeout(done, 500));
+      marks.push((route.request().postDataJSON() as { mark?: string }).mark);
+      await route.continue();
+    });
+    await page.getByLabel('What is wrong?').fill('Too small');
+    await page.getByRole('button', { name: 'Wrong', exact: true }).click();
+    await expect.poll(() => marks).toEqual(['good', 'fault']);
+    await list.getByText('Wrong').waitFor();
+    await page.reload();
+    await list.getByText('Wrong').waitFor();
+    expect(await page.getByLabel('What is wrong?').inputValue()).toBe('Too small');
+  });
+
+  test('a slow press on Wrong after a new note keeps the mark, and the next press removes it', async () => {
+    const wrong = page.getByRole('button', { name: 'Wrong', exact: true });
+    const note = page.getByLabel('What is wrong?');
+    await page.getByRole('button', { name: 'Next' }).click();
+    expect(await wrong.getAttribute('aria-pressed')).toBe('false');
+    await note.fill('Too wide');
+    await wrong.hover();
+    const saved = page.waitForResponse('**/marks');
+    await page.mouse.down();
+    await saved;
+    await expect.poll(() => wrong.getAttribute('aria-pressed')).toBe('true');
+    const savedAgain = page.waitForResponse('**/marks');
+    await page.mouse.up();
+    await savedAgain;
+    await page.reload();
+    await side('Svelte').waitFor();
+    expect(await wrong.getAttribute('aria-pressed')).toBe('true');
+    expect(await note.inputValue()).toBe('Too wide');
+    await wrong.press('Enter');
+    await expect.poll(() => wrong.getAttribute('aria-pressed')).toBe('false');
+  });
 });

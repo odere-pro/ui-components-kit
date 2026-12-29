@@ -22,6 +22,7 @@ const {
   kicker,
   title,
   lead,
+  showNumber = false,
   level = 1,
   ...attributes
 } = givenProps(part.props, Astro.props);
@@ -35,7 +36,7 @@ const root = rootAttributes(
 <section {...root}>
   <header>
     {kicker.trim() !== '' && <Kicker text={kicker} />}
-    <Title>{title}</Title>
+    <Title>{showNumber && <><span data-part="number">{number}.</span>{' '}</>}{title}</Title>
     {lead !== undefined && <Lead text={lead} />}
   </header>
   <slot />

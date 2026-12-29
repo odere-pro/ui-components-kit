@@ -12,6 +12,7 @@ export const docLayout = defineContract({
     kicker: optional(string()),
     skipLabel: optional(string()),
     sideControls: optional(boolean()),
+    rightWideOnly: optional(boolean()),
   },
   fixtures: {
     default: {
@@ -41,6 +42,13 @@ export const docLayout = defineContract({
       leftLabel: 'Guides',
       rightLabel: 'On this page',
       sideControls: true,
+    },
+    rightWideOnly: {
+      title: 'A guide',
+      kicker: 'Guides',
+      leftLabel: 'Guides',
+      rightLabel: 'On this page',
+      rightWideOnly: true,
     },
   },
 });

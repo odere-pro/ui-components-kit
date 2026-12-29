@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Link
 
-**Bottom line:** A text that takes the user to another page, another site or another place on the page.
+**Bottom line:** A text that takes the user to another page, another site or another place on the page. For an action, use a Button.
 
 ## Why
 

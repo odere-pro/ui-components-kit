@@ -1,5 +1,5 @@
 ---
-description: "A question with a short list of answers in a form, where the user picks 1."
+description: "A question of a form with 2 to 6 answers that are all in view, where the user picks 1. A Select asks the same in less space."
 tags: [advice, component]
 timestamp: 2026-12-23T16:00:00Z
 ---
@@ -8,7 +8,7 @@ timestamp: 2026-12-23T16:00:00Z
 
 ## Use it when
 
-- The user picks 1 answer in a form, and it helps to see all answers at the same time.
+- The user picks 1 answer in a form, and it helps to see all answers at the same time, such as 3 ways of delivery.
 - The list is short: about 2 to 6 options.
 
 ## Use something else when
@@ -16,10 +16,14 @@ timestamp: 2026-12-23T16:00:00Z
 - The user picks more than 1 answer: use a CheckboxGroup.
 - The answer is yes or no: use a Checkbox.
 - The change acts at once, with no form: use a ButtonGroup of Buttons with `pressed`.
+- The list is long, or the page has no space for it: use a Select.
+- A text or a field is between 2 answers: draw the group with an Option for each.
+- The user sets a value on a scale with many steps: use a Slider.
+- The names switch between views of the page: use Tabs.
 
 ## Needs
 
-- A control that sends the form. A Button does not send it, so call `form.requestSubmit()`.
+- A Button with `submit`, which sends the form.
 - To show an error with no new page, set `invalidLabel` and call `formMessages.setMessage(control, text)` of `@odere-pro/ui-components-kit-core`. A call with no text takes the message away.
 
 ## Accessibility

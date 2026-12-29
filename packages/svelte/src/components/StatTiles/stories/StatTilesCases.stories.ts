@@ -21,7 +21,7 @@ const freeSpace = (list: Element) =>
   list.getBoundingClientRect().right - (list.lastElementChild?.getBoundingClientRect().right ?? 0);
 
 export default {
-  title: 'Components/Data/StatTiles/Cases',
+  title: 'Compositions/Data/StatTiles/Cases',
   id: 'components-stattiles-cases',
   component: StatTilesCounts,
 };

@@ -12,12 +12,11 @@
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
   import { whileShown } from '../../while-shown.ts';
-  import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.svelte';
 
   type Props = ModeSwitchProps & Omit<HTMLAttributes<HTMLSpanElement>, keyof ModeSwitchProps>;
 
   const props: Props = $props();
-  const { dark, light, toDark, toLight, shortcut, ...attributes } = $derived(
+  const { label, shortcut, ...attributes } = $derived(
     givenProps(modeSwitch.props, checked('ModeSwitch', props, modeSwitchProblems)),
   );
   const root = $derived(
@@ -31,19 +30,15 @@
   });
 </script>
 
-<span {...root} {@attach whileShown(bindSwitch, [dark, light, toDark, toLight, shortcut])}>
+<span {...root} {@attach whileShown(bindSwitch, [shortcut])}>
   <button
     class="ui-button"
     type="button"
     data-variant="plain"
-    data-dark={dark}
-    data-light={light}
-    data-to-dark={toDark}
-    data-to-light={toLight}
+    aria-pressed="true"
     aria-keyshortcuts={mode.keyShortcuts(shortcut)}
-    aria-label={mode.modeName(dark, toLight)}
     hidden
   >
-    {dark}
-  </button><span role="status"><VisuallyHidden text="" /></span>
+    {label}
+  </button>
 </span>

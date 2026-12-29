@@ -50,4 +50,18 @@ export const dataTableFixtures = {
   },
   compact: { ...orders, compact: true },
   captionHidden: { ...people, captionHidden: true },
+  total: { ...people, columns: { people: 'number' }, total: ['Total of the 2 towns', '2000'] },
+  stickyHead: {
+    caption: 'Result of each order',
+    csv: [
+      'order,result,minutes',
+      ...Array.from(
+        { length: 40 },
+        (_, i) => `order-${String(i + 1).padStart(2, '0')},${i % 4 ? 'Pass' : 'Fail'},${i + 9}`,
+      ),
+    ].join('\n'),
+    badges: { Pass: 'pass', Fail: 'fail' },
+    columns: { minutes: 'number' },
+    stickyHead: true,
+  },
 } satisfies Fixtures<DataTableProps>;

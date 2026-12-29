@@ -1,17 +1,25 @@
-import { docLayout } from '@odere-pro/ui-components-kit-core';
+import { appNav, docLayout } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import DocLayout from '../DocLayout.tsx';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
-import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
+import {
+  gapBetween,
+  longText,
+  paragraphs,
+  reflowsAt,
+  takesTextWidth,
+} from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import {
   keepSides,
   sideWidth,
   startSideControls,
 } from '@odere-pro/ui-components-kit-test-kit/side-controls.ts';
 import { stopComponentScripts } from '../../../test/component-scripts.ts';
+import AppNav from '../../AppNav/AppNav.tsx';
 import DocParts from './DocParts.tsx';
 import StoryList from '../../../test/StoryList.tsx';
 import StoryText from '../../../test/StoryText.tsx';
+import TextBlocks from '../../../test/TextBlocks.tsx';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -43,7 +51,7 @@ const page = async ({ canvasElement }: Play, width = 1440) => {
   await expect(getComputedStyle(title).color).toBe(tokenRgb('--ui-color-text'));
   await expect(getComputedStyle(title).fontWeight).toBe('500');
   await expect(gapBetween(title, first)).toBe(21);
-  await expect(getComputedStyle(first).maxWidth).toBe('672px');
+  await expect(getComputedStyle(first).maxWidth).toBe('100%');
   await expect(
     Math.round(root.getBoundingClientRect().top - main.getBoundingClientRect().top),
   ).toBe(width < 880 ? 21 : 34);
@@ -128,6 +136,33 @@ export const SideControls = {
   },
 };
 
+export const RightWideOnly = {
+  args: { ...fixtures.rightWideOnly, slots },
+  play: async (play: Play) => {
+    await page(play, 1265);
+    const outline = firstOf<HTMLElement>(play.canvasElement, 'aside[data-slot="right"]');
+    await expect(outline).not.toBeVisible();
+    await page(play, 1266);
+    await expect(outline).toBeVisible();
+  },
+};
+
+export const Top = {
+  tags: ['visual-narrow'],
+  args: {
+    ...fixtures.default,
+    slots: { ...slots, top: { component: AppNav, props: appNav.fixtures.default } },
+  },
+  play: async (play: Play) => {
+    const { title } = await page(play);
+    await wideTitle(title);
+    const bar = firstOf<HTMLElement>(play.canvasElement, '[data-slot="top"]');
+    await expect(bar.getBoundingClientRect().height).toBe(55);
+    const main = firstOf<HTMLElement>(play.canvasElement, 'main');
+    await expect(main.getBoundingClientRect().top).toBe(bar.getBoundingClientRect().bottom);
+  },
+};
+
 export const Narrow = {
   args: { ...fixtures.default, slots },
   play: async (play: Play) => {
@@ -163,4 +198,13 @@ export const WithParts = {
     await expect(getComputedStyle(firstOf(part, 'h2')).fontSize).toBe('42px');
     await expect(getComputedStyle(firstOf(part, 'h3')).fontSize).toBe('26px');
   },
+};
+
+export const FullWidth = {
+  tags: ['visual-none'],
+  args: {
+    ...fixtures.leftOnly,
+    slots: { left, default: { component: TextBlocks, props: { text: longText } } },
+  },
+  play: async ({ canvasElement }: Play) => takesTextWidth(canvasElement, 'article.ui-doc-layout'),
 };

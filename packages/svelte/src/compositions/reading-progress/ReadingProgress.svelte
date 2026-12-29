@@ -64,7 +64,7 @@
             <li><Link href="#place" label="Start of the text" /></li>
             <li><Link href="#questions" label="Who to ask" /></li>
           </ul>
-          <ModeSwitch dark="Dark" light="Light" toDark="switch to dark" toLight="switch to light" />
+          <ModeSwitch label="Dark mode" />
         </div>
       </div>
     {/snippet}

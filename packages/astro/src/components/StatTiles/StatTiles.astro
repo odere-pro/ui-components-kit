@@ -8,6 +8,7 @@ import {
   type StatTilesProps,
 } from '@odere-pro/ui-components-kit-core';
 import type { HTMLAttributes } from 'astro/types';
+import Badge from '../Badge/Badge.astro';
 
 type Props = StatTilesProps & Omit<HTMLAttributes<'dl'>, keyof StatTilesProps>;
 
@@ -22,6 +23,7 @@ const root = rootAttributes({ class: 'ui-stat-tiles', 'data-part': 'root' }, att
   {tiles.map((tile) => <div data-part="tile">
     <dt data-part="name">{tile.name}</dt>
     <dd data-part="value">{tile.value}</dd>
+    {tile.verdict !== undefined && <dd data-part="verdict"><Badge {...tile.verdict} /></dd>}
     {tile.detail !== undefined && <dd data-part="detail">{tile.detail}</dd>}
     {tile.base !== undefined && <dd data-part="base">{tile.base}</dd>}
   </div>)}

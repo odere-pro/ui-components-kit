@@ -1,0 +1,14 @@
+---
+import CopyButton from '../../components/CopyButton/CopyButton.astro';
+import { copyTexts, type Code } from './code.ts';
+
+interface Props {
+  code: Code;
+}
+
+const { language, description, pieces } = Astro.props.code;
+---
+
+<CopyButton {...copyTexts} language={language} description={description}
+  ><pre><code>{pieces.map(([text, mark]) => <span data-code={mark}>{text}</span>)}</code></pre></CopyButton
+>

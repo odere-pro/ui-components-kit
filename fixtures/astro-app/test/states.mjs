@@ -7,7 +7,7 @@ export const addStateTools = (page) =>
   page.evaluate(() => {
     const CONTROL = 'a[href], button, input, select, textarea, summary, [tabindex]';
     const OFF = ':disabled, [aria-disabled="true"]';
-    const NO_FOCUS = '[role="listbox"], [role="option"]';
+    const NO_FOCUS = '[role="listbox"], [role="option"], [aria-hidden="true"][tabindex="-1"]';
     const IN_STEPS = 'input:is([type="date"], [type="time"], [type="datetime-local"])';
     const MOST_STEPS = 9;
     const LOOK =
@@ -123,7 +123,8 @@ export const addStateTools = (page) =>
       document.body.append(probe);
       const { color } = getComputedStyle(probe);
       probe.remove();
-      return color;
+      const { outlineStyle, outlineColor } = getComputedStyle(document.activeElement);
+      return outlineStyle === 'solid' ? outlineColor : color;
     };
 
     const layers = samples.flatMap(all).filter((element) => element.matches('[popover], dialog'));

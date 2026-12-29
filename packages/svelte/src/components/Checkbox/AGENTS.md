@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Checkbox
 
-**Bottom line:** A box that turns one option of a form on or off, or picks many options of a group.
+**Bottom line:** A box that turns 1 option of a form on or off. The form sends it later, and nothing changes at the press.
 
 ## Why
 

@@ -15,6 +15,8 @@ Bottom line: Geist sets all text, and Fragment Mono sets code only. The classic 
 | All text: headings, body, labels, tables, buttons | Geist | 100 to 900, variable | Tabular figures for tables and figures |
 | Code only: file names, commands, diffs | Fragment Mono | 400 | It joins `=>` and `!=` into symbols in code |
 
+Code in a sentence, a heading or a cell is not set in Fragment Mono. It has the font, the size and the weight of its text, in italics, with the colour of an option (C-11 of [colour.md](colour.md)). Fragment Mono is for a code block, a diff and a cell of the kind code.
+
 Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. Labels use Geist, not a monospace.
 
 - The classic theme (C-9) uses the same fonts, roles and weights.
@@ -31,7 +33,7 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 | H4 | 16 | 26 | 500 | 0 | Also H5 and H6. The title of a card |
 | Figure | 42 | 42 | 300 | -0.02em | Tabular figures |
 | Lead | 26 | 42 | 300 | 0 | The muted colour. Larger and lighter than the body |
-| Body | 16 | 26 | 400 | 0 | A line has 672 px or less |
+| Body | 16 | 26 | 400 | 0 | A line takes the full width of its content (L-2) |
 | Small | 13 | 21 | 400 | 0 | Short status text, such as the word of a state or a badge, with no change of case. The small text of a card, such as its facts. A caption, in the muted colour |
 | Label | 13 | 21 | 500 | 0.08em | Uppercase |
 | Button | 16 | 26 | 450 | 0 | The label of each button |
@@ -53,3 +55,4 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 - An app screen has one Display title, over the mesh of [layout.md](layout.md). The lead under it is 26 px in weight 300.
 - On a phone, the title of an app screen takes the Title role.
 - A document, a guide or a settings page has no mesh. Its title is H1, and its headings go down from there.
+- The landing area of a document site is the exception (S-2 of [layout.md](layout.md)). It has the Display title and the lead of an app screen. The parts under it start at H2.

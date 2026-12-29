@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # DocLayout
 
-**Bottom line:** The layout of a document, a guide or a settings page: navigation on the left, the title and the text, and an optional outline on the right.
+**Bottom line:** The full page of a document, a guide or settings. It has navigation on the left, the title, the text and an optional outline on the right. For an app screen, use a Frame.
 
 ## Why
 

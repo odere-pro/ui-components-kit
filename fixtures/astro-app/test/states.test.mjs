@@ -17,7 +17,7 @@ before(async () => {
     pages.push(
       await openPage(browser, '/media/', {
         reducedMotion: 'reduce',
-        viewport: { width: 1280, height: 1000 },
+        viewport: { width: 1280, height: 2400 },
       }),
     );
 });

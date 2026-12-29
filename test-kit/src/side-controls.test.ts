@@ -10,7 +10,7 @@ afterEach(() => {
 
 test('sideWidth gives the least, the largest and the start width of S-6', () => {
   expect([0, 1].map(sideWidth)).toEqual([178, 377]);
-  expect(sideWidth(0.35)).toBeCloseTo(247.65);
+  expect(sideWidth(0.5)).toBeCloseTo(277.5);
 });
 
 test('keepSides puts the page back and stops the controls of the story', () => {

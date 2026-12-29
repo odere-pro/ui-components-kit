@@ -1,0 +1,40 @@
+---
+import '../shared/content.css';
+import './diagram.css';
+import Figure from '../../components/Figure/Figure.astro';
+import Link from '../../components/Link/Link.astro';
+import Section from '../../components/Section/Section.astro';
+import Table from '../../components/Table/Table.astro';
+import { placed, type Place } from '../shared/sections.ts';
+import { boxes, caption, drawing, sections } from './data.ts';
+
+type Props = Place;
+---
+
+<Section {...placed(sections, 'parts-of-the-service', Astro.props)}>
+  <div class="example-content">
+    <p>An order goes from the website to the database through 1 part only, the Orders API.</p>
+    <Figure caption={caption} openLabel="Open large" closeLabel="Close" wide
+      ><Fragment set:html={drawing}
+    /></Figure>
+    <Table caption="Key of the drawing" head={['Part', 'Job']} rows={[]}>
+      <Fragment slot="rowsContent">
+        <thead>
+          <tr>
+            <th scope="col">Part</th>
+            <th scope="col">Job</th>
+          </tr>
+        </thead>
+        <tbody>
+          {boxes.map(({ id, name, does }) => <tr>
+            <th scope="row" data-short><Link href={`#${id}`} label={name} /></th>
+            <td>{does}</td>
+          </tr>)}
+        </tbody>
+      </Fragment>
+    </Table>
+  </div>
+</Section>
+{boxes.map(({ id, text }) => <Section {...placed(sections, id, Astro.props)}
+  ><p>{text}</p></Section
+>)}

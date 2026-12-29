@@ -51,6 +51,18 @@ describe('W21-11 CopyButton renders a hidden quiet button, the code block and a 
     );
   });
 
+  it('writes the language between the button and the code block', async () => {
+    const html = await render({ ...copyButton.fixtures.default, language: 'bash' });
+    expect(html).toContain(`</button><span data-part="language">bash</span>${code}`);
+    expect(await render(copyButton.fixtures.default)).not.toContain('data-part="language"');
+  });
+
+  it('marks a hidden label on the root and keeps the text of the label', async () => {
+    const html = await render(copyButton.fixtures.labelHidden);
+    expect(html).toContain('<div class="ui-copy-button" data-ui-copy data-label-hidden>');
+    expect(html).toContain('<span data-ui-copy-label>Copy</span></button>');
+  });
+
   it('refuses an empty result text', async () => {
     await expect(
       render({ label: 'Copy', done: '', error: 'x', errorLabel: 'Error' }),

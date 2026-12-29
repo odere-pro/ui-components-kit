@@ -121,10 +121,10 @@
               <tbody>
                 {#each late as { number, store, day, total } (number)}
                   <tr>
-                    <th scope="row"><Link href={orderHref(number)} label={number} /></th>
-                    <td>{store}</td>
-                    <td><time datetime={day}>{day}</time></td>
-                    <td data-num>{kronor(total)}</td>
+                    <th scope="row" data-short><Link href={orderHref(number)} label={number} /></th>
+                    <td data-short>{store}</td>
+                    <td data-short><time datetime={day}>{day}</time></td>
+                    <td data-short data-num>{kronor(total)}</td>
                   </tr>
                 {/each}
               </tbody>
@@ -155,17 +155,17 @@
               <tbody>
                 {#each storeRows as row (row.label)}
                   <tr>
-                    <th scope="row">{row.label}</th>
-                    <td data-num>{row.orders}</td>
-                    <td data-num>{row.late}</td>
-                    <td data-num>{row.sales}</td>
+                    <th scope="row" data-short>{row.label}</th>
+                    <td data-short data-num>{row.orders}</td>
+                    <td data-short data-num>{row.late}</td>
+                    <td data-short data-num>{row.sales}</td>
                   </tr>
                 {/each}
                 <tr>
-                  <th scope="row"><strong>{allStores.label}</strong></th>
-                  <td data-num><strong>{allStores.orders}</strong></td>
-                  <td data-num><strong>{allStores.late}</strong></td>
-                  <td data-num><strong>{allStores.sales}</strong></td>
+                  <th scope="row" data-short><strong>{allStores.label}</strong></th>
+                  <td data-short data-num><strong>{allStores.orders}</strong></td>
+                  <td data-short data-num><strong>{allStores.late}</strong></td>
+                  <td data-short data-num><strong>{allStores.sales}</strong></td>
                 </tr>
               </tbody>
             {/snippet}

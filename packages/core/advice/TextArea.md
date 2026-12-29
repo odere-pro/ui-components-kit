@@ -1,5 +1,5 @@
 ---
-description: "A form field for a text of more than 1 line, on the native textarea of the browser."
+description: "A form field for a text of more than 1 line, such as a reason or a comment. For a message to an agent, use a Composer."
 tags: [advice, component]
 timestamp: 2026-12-23T19:40:00Z
 ---
@@ -9,16 +9,19 @@ timestamp: 2026-12-23T19:40:00Z
 ## Use it when
 
 - The user writes a text of more than 1 line in a form, such as a reason, a comment or an address.
+- The user can paste a long text, such as the rows of a list.
 
 ## Use something else when
 
 - The text has 1 line: use a Field.
 - The user writes a message to an agent: use a Composer.
 - The page shows a text that nobody can change: use a Markdown or a plain paragraph.
+- The user sends the text as a file: use a FileField.
+- The user adds several short words: use a TagField.
 
 ## Needs
 
-- A control that sends the form. A Button does not send it, so call `form.requestSubmit()`.
+- A Button with `submit`, which sends the form.
 - A check of the value on the server. The TextArea shows the `message`, and it checks nothing itself.
 - To show an error with no new page, set `invalidLabel` and call `formMessages.setMessage(control, text)` of `@odere-pro/ui-components-kit-core`. A call with no text takes the message away.
 

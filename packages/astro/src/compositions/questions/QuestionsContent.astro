@@ -1,0 +1,35 @@
+---
+import '../shared/content.css';
+import './questions.css';
+import FilterBar from '../../components/FilterBar/FilterBar.astro';
+import Link from '../../components/Link/Link.astro';
+import Section from '../../components/Section/Section.astro';
+import type { Place } from '../shared/sections.ts';
+import { filterBar, numberOfQuestion, questions } from './data.ts';
+
+type Props = Pick<Place, 'level'>;
+
+const { level = 2 } = Astro.props;
+---
+
+<div class="example-content">
+  <FilterBar {...filterBar} />
+  <ul id={filterBar.list} class="questions" role="list" aria-label="Questions">
+    {questions.map(({ id, title, readers, answer, source }, index) => <li
+      data-values={readers.join(' ')}
+    >
+      <Section
+        id={id}
+        title={title}
+        level={level}
+        number={numberOfQuestion(index)}
+        linkLabel={`Link to question ${numberOfQuestion(index)}`}
+      >
+        <p>{answer}</p>
+        <p class="questions-source">
+          Source:{' '}<Link {...source} external externalHint="(opens in a new tab)" />
+        </p>
+      </Section>
+    </li>)}
+  </ul>
+</div>

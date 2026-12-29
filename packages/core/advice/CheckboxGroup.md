@@ -1,5 +1,5 @@
 ---
-description: "A question with a short list of answers in a form, where the user picks as many as needed."
+description: "A question of a form with a short list of answers that are all in view, where the user picks as many as needed. A MultiSelect asks the same in less space."
 tags: [advice, component]
 timestamp: 2026-12-23T16:00:00Z
 ---
@@ -16,10 +16,14 @@ timestamp: 2026-12-23T16:00:00Z
 - The user picks 1 answer: use an OptionGroup.
 - There is only 1 thing to turn on or off: use a Checkbox.
 - The user filters the rows of a table: use a FilterBar.
+- The list is long, or the page has no space for it: use a MultiSelect.
+- The user can add a word that is not in the list: use a TagField.
+- The Buttons act at once, with no form: use a ButtonGroup.
+- The page only shows which tasks are done: use a List.
 
 ## Needs
 
-- A control that sends the form. A Button does not send it, so call `form.requestSubmit()`.
+- A Button with `submit`, which sends the form.
 - For at least 1 answer, a check of the page. Call `setCustomValidity` on the first box while no box is checked, and check again on the server.
 - To show an error with no new page, set `invalidLabel` and call `formMessages.setMessage(control, text)` of `@odere-pro/ui-components-kit-core`. A call with no text takes the message away.
 

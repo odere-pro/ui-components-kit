@@ -15,18 +15,26 @@ type Props = DocLayoutProps & Omit<HTMLAttributes<'div'>, keyof DocLayoutProps>;
 const problems = docLayoutProblems(Astro.props);
 if (problems.length > 0) throw new Error(`DocLayout: ${problems.join('; ')}`);
 
-const { title, kicker, leftLabel, rightLabel, skipLabel, sideControls, ...attributes } = givenProps(
-  docLayout.props,
-  Astro.props,
-);
+const {
+  title,
+  kicker,
+  leftLabel,
+  rightLabel,
+  skipLabel,
+  sideControls,
+  rightWideOnly,
+  ...attributes
+} = givenProps(docLayout.props, Astro.props);
 const labels = {
   ...(rightLabel === undefined ? {} : { rightLabel }),
   ...(skipLabel === undefined ? {} : { skipLabel }),
   ...(sideControls === undefined ? {} : { sideControls }),
+  ...(rightWideOnly === undefined ? {} : { rightWideOnly }),
 };
 ---
 
 <Frame leftLabel={leftLabel} {...labels} {...attributes}>
+  <slot name="top" slot="top" />
   <slot name="left" slot="left" />
   <article class="ui-doc-layout">
     {kicker !== undefined && <Kicker text={kicker} />}

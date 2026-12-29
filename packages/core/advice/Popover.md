@@ -1,5 +1,5 @@
 ---
-description: "A button that opens a small panel with any content, while the page behind it stays in use."
+description: "A button that opens a small panel with any content, such as a short form, while the page behind it stays in use. For a list of actions, use a Menu."
 tags: [advice, component]
 timestamp: 2026-12-23T13:00:00Z
 ---
@@ -16,6 +16,8 @@ timestamp: 2026-12-23T13:00:00Z
 - The panel holds a list of actions: use a Menu.
 - The user must answer before the work goes on: use a Dialog.
 - The content is 1 short hint: use a Tooltip.
+- The content can open in its place in the page and push the text down: use a Disclosure.
+- The panel holds only the check boxes of 1 form field: use a MultiSelect.
 
 ## Needs
 

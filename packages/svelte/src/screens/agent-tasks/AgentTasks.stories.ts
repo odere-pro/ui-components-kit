@@ -3,6 +3,7 @@ import {
   diffDecisions,
   emptyStart,
   errorRetry,
+  filters,
   reviewFlow,
   summary,
   taskReview,
@@ -10,7 +11,13 @@ import {
 } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, within } from 'storybook/test';
 import { answerAfter, heldAnswer } from '../../compositions/shared/fake-server.ts';
-import { keepPage, startExample, toastSays, type Play } from '../../compositions/shared/story.ts';
+import {
+  isUnderBadge,
+  keepPage,
+  startExample,
+  toastSays,
+  type Play,
+} from '../../compositions/shared/story.ts';
 import AgentTasks from './AgentTasks.svelte';
 import { agentTasks } from './agent-tasks.ts';
 
@@ -21,6 +28,7 @@ const start = async (canvas: HTMLElement, answer = answerAfter(2)) => {
     diffDecisions.bindInlineDiffs,
     emptyStart.bindEmptyStates,
     errorRetry.bindErrorNotes,
+    filters.bindFilterBars,
     reviewFlow.bindReviewPanels,
     summary.bindSummaries,
     taskReview.bindTaskCards,
@@ -47,8 +55,9 @@ export default {
 
 export const Default = {
   play: async ({ canvasElement }: Play) => {
-    const { page, press } = await start(canvasElement);
+    const { page, card, press } = await start(canvasElement);
     await expect(page.getAllByRole('article')).toHaveLength(6);
+    await expect(card(photos).getByText('agent-5')).toBeVisible();
     await press('Waiting for input 2');
     await expect(page.getAllByRole('article')).toHaveLength(2);
     await expect(page.getByText('2 of 6 tasks')).toBeVisible();
@@ -105,6 +114,7 @@ export const AgentAsks = {
     const { page, card } = await start(canvasElement);
     await userEvent.click(card(cart).getByRole('button', { name: 'Answer the question' }));
     await expect(page.getByRole('heading', { name: /cart of a guest stay/ })).toBeVisible();
+    await isUnderBadge(page.getByText(/^A guest has no account/));
     await expect(page.getByRole('radio', { name: /30 days/ })).toBeChecked();
     await expect(page.getByRole('button', { name: 'Send the answer' })).toBeVisible();
   },

@@ -9,7 +9,11 @@ type Play = { canvasElement: HTMLElement };
 const fixtures = workSummary.fixtures;
 const box = (canvas: HTMLElement) => firstOf<HTMLButtonElement>(canvas, 'button.ui-work-summary');
 
-const line = async ({ canvasElement }: Play) => {
+const line = async (
+  { canvasElement }: Play,
+  fill = 'rgba(0, 0, 0, 0)',
+  ink = '--ui-color-muted',
+) => {
   const button = box(canvasElement);
   const style = getComputedStyle(button);
   await expect(canvasElement.querySelectorAll('button')).toHaveLength(1);
@@ -20,16 +24,20 @@ const line = async ({ canvasElement }: Play) => {
   await expect(style.lineHeight).toBe('21px');
   await expect(style.columnGap).toBe('8px');
   await expect(style.minHeight).toBe('34px');
-  await expect(style.paddingLeft).toBe('0px');
-  await expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  await expect(style.paddingLeft).toBe('13px');
+  await expect(style.paddingRight).toBe('13px');
+  await expect(style.borderTopLeftRadius).toBe('8px');
+  await expect(style.backgroundColor).toBe(fill);
   await expect(style.borderTopWidth).toBe('0px');
-  await expect(style.color).toBe(tokenRgb('--ui-color-muted'));
+  await expect(style.color).toBe(tokenRgb(ink));
   await expect(style.cursor).toBe('pointer');
   const icon = firstOf<SVGElement>(button, ':scope > svg');
   await expect(button.firstElementChild).toBe(icon);
   await expect(icon).toHaveAttribute('aria-hidden', 'true');
   await expect(getComputedStyle(icon).width).toBe('16px');
-  await expect(getComputedStyle(icon).color).toBe(tokenRgb('--ui-color-muted'));
+  await expect(getComputedStyle(icon).color).toBe(tokenRgb(ink));
+  for (const dot of button.querySelectorAll('span > span[aria-hidden="true"]'))
+    await expect(getComputedStyle(dot).color).toBe(tokenRgb(ink));
   await expect(
     mediaRuleOf('prefers-reduced-motion: reduce', '.ui-work-summary').transition,
   ).toMatch(/^none|all 0s/);
@@ -78,8 +86,9 @@ export const Default = {
 export const Open = {
   args: fixtures.open,
   play: async (play: Play) => {
-    await line(play);
+    await line(play, tokenRgb('--ui-color-text'), '--ui-color-page');
     const button = box(play.canvasElement);
+    await expect(getComputedStyle(button).printColorAdjust).toBe('exact');
     await expect(button).toHaveAttribute('aria-expanded', 'true');
     await expect(getComputedStyle(firstOf(button, ':scope > svg')).rotate).toBe('90deg');
     await toggles(play, false);

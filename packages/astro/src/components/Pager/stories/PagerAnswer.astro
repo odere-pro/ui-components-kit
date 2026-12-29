@@ -1,0 +1,8 @@
+---
+type Props = { page: number };
+
+const { page } = Astro.props;
+const answer = await Astro.slots.render('default');
+---
+
+<script is:inline type="text/html" data-page={page} set:html={answer} />

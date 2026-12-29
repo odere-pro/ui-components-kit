@@ -49,6 +49,49 @@ test('S-6 a saved collapse has no effect on a Frame with no control to undo it',
       assert.match(selector, /\.ui-frame\[data-ui-side-controls\]/);
 });
 
+const SAVED = '.ui-frame[data-ui-side-controls]';
+
+test('S-6 an edge shows no outline after a press, also not the one of the browser', () => {
+  const pressed = ".ui-frame > [data-part$='-handle'][data-pointer]";
+  assert.deepEqual(declarationsOf(css, pressed), ['outline: none']);
+  assert.ok(
+    css.indexOf(pressed) > css.indexOf(".ui-frame > [data-part='right-handle']:focus-visible {"),
+  );
+});
+
+test('S-6, K-1 the toggle of a saved collapsed column has the quiet fill before its script runs', () => {
+  for (const side of ['left', 'right']) {
+    const toggle = `:root[data-${side}-collapsed] ${SAVED} > [data-part='${side}-toggle'] > .ui-button[aria-expanded='true']`;
+    assert.deepEqual(declarationsOf(css, toggle), [
+      'background: var(--ui-color-fill-quiet)',
+      'color: var(--ui-color-text)',
+      'forced-color-adjust: auto',
+    ]);
+    assert.deepEqual(declarationsOf(css, `${toggle} > svg`), ['color: var(--ui-color-muted)']);
+  }
+});
+
+test('S-6 no layer of the main slot is above the toggle of a collapsed column', () => {
+  for (const [block, side] of [
+    [wide, 'left'],
+    [widest, 'right'],
+  ] as const) {
+    const main = `:root[data-${side}-collapsed] ${SAVED} > main`;
+    assert.ok(declarationsOf(block, main).includes('isolation: isolate'), side);
+    assert.ok(
+      declarationsOf(css, `.ui-frame > [data-part='${side}-toggle']`).includes('z-index: 1'),
+      side,
+    );
+  }
+});
+
+test('C-8 no edge and no toggle prints', () => {
+  assert.match(
+    mediaOf(css, 'print'),
+    /\.ui-frame > :is\(\[data-part\$='-toggle'\], \[data-part\$='-handle'\]\) \{\s*display: none;/,
+  );
+});
+
 test('S-1 the side ground is behind each side column, over each row of the Frame', () => {
   for (const [side, columns] of [
     ['.ui-frame::before', '1 / -1 / 2'],
@@ -91,8 +134,60 @@ test('M-4 the space of the scrollbar is a part of the padding at the end side', 
 
 test('C-8 print shows the main slot alone, with no side ground', () => {
   const print = mediaOf(css, 'print');
+  for (const side of ['left', 'right'])
+    assert.ok(declarationsOf(print, `.ui-frame > [data-slot='${side}']`).includes('display: none'));
   assert.ok(declarationsOf(print, '.ui-frame::before').includes('display: none'));
   assert.ok(declarationsOf(print, '.ui-frame::after').includes('display: none'));
   const main = declarationsOf(print, '.ui-frame > main');
   assert.ok(main.includes('margin: 0') && main.includes('padding: 0'));
+});
+
+test('S-1 the slot top is a bar of 55 px over each column, and it stays at the top', () => {
+  const bar = declarationsOf(css, ".ui-frame > [data-slot='top']");
+  for (const line of [
+    'position: sticky',
+    'inset-block-start: 0',
+    'grid-area: 1 / 1 / -1 / -1',
+    'block-size: var(--ui-height-large)',
+    'background: var(--ui-color-side)',
+  ])
+    assert.ok(bar.includes(line), line);
+  for (const [text, side] of [
+    [wide, 'left'],
+    [widest, 'right'],
+  ] as const) {
+    const column = declarationsOf(
+      text,
+      `.ui-frame:has(> [data-slot='top']) > [data-slot='${side}']`,
+    );
+    assert.ok(column.includes('inset-block-start: var(--ui-height-large)'), side);
+    assert.ok(column.includes('block-size: calc(100dvh - var(--ui-height-large))'), side);
+  }
+});
+
+test('S-1 the slot top covers no target of a link and does not print', () => {
+  assert.match(
+    css,
+    /:has\(> \[data-slot='top'\]\) > :is\(main, \[data-slot='right'\]\) \* \{\s*scroll-margin-block-start: var\(--ui-height-large\);/,
+  );
+  assert.ok(
+    declarationsOf(mediaOf(css, 'print'), ".ui-frame > [data-slot='top']").includes(
+      'display: none',
+    ),
+  );
+});
+
+test('S-1 the links of a top bar wrap out of view only when the behaviour counts them', () => {
+  const nav = blockOf(componentText('app-nav'), '@container ui-frame (width >= 880px)');
+  const list = (state: string) =>
+    declarationsOf(nav, `[data-slot='top'] > .ui-app-nav${state} > ul`);
+  assert.ok(list('[data-ui-fits]').includes('overflow: hidden'));
+  assert.ok(list('').includes('overflow-x: auto'));
+  assert.ok(!list('').includes('flex-wrap: wrap'));
+});
+
+test('L-3 a PageFoot in the main slot has 89 px above it, also in a DocLayout', () => {
+  assert.deepEqual(declarationsOf(css, '.ui-frame > main .ui-page-foot'), [
+    'margin-block-start: var(--ui-space-8)',
+  ]);
 });

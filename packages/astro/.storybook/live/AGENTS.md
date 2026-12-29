@@ -29,7 +29,7 @@ Astro renders on a server, and the published site has none. The framework saves 
 | `saved.ts` | The check, and the built file of each script |
 | `renderer.ts` | The renderer in the page |
 | `edited.ts` | If the values of a story differ from its start values. `preview.ts` writes it |
-| `next-draw.ts` | Runs a function after the page has the new HTML |
+| `next-draw.ts` | Runs a function after the page has the new HTML. The loading note of the framework does not count: it comes into the same root when a render takes more than 200 ms |
 | `story.ts` | The paths, and the split of the HTML in markup, styles and scripts |
 
 ## Rules

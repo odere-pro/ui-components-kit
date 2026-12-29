@@ -2,6 +2,7 @@ import { figure, markdown } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import Markdown from '../Markdown.astro';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { longText, takesTextWidth } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -28,7 +29,7 @@ export const Default = {
     const text = styleOf(canvasElement, '.ui-markdown > p');
     await expect(text.fontSize).toBe('16px');
     await expect(text.lineHeight).toBe('26px');
-    await expect(text.maxWidth).toBe('672px');
+    await expect(text.maxWidth).toBe('100%');
     await expect(text.marginTop).toBe('0px');
     await expect(text.marginBottom).toBe('0px');
   },
@@ -180,4 +181,14 @@ export const Elements = {
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
     canvasElement.style.removeProperty('inline-size');
   },
+};
+
+export const FullWidth = {
+  tags: ['visual-none'],
+  args: {
+    ...fixtures.default,
+    text: `${longText}\n\n- ${longText}\n\n1. ${longText}\n\n> ${longText}\n\n> [!NOTE]\n> ${longText}`,
+  },
+  play: async ({ canvasElement }: Play) =>
+    takesTextWidth(canvasElement, '.ui-markdown', ['p', 'ul', 'ol', '.ui-quote', '.ui-callout']),
 };

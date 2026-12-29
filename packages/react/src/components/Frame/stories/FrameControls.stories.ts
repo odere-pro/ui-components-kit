@@ -7,9 +7,15 @@ import {
   sideWidth,
   startSideControls,
 } from '@odere-pro/ui-components-kit-test-kit/side-controls.ts';
+import {
+  fillsQuiet,
+  fillsWithInk,
+  looksQuiet,
+} from '@odere-pro/ui-components-kit-test-kit/toggle.ts';
 import { stopComponentScripts } from '../../../test/component-scripts.ts';
 import StoryList from '../../../test/StoryList.tsx';
 import StoryText from '../../../test/StoryText.tsx';
+import StoryNotice from './StoryNotice.tsx';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -28,8 +34,8 @@ const main = {
   },
 };
 const slots = { left, default: main, right };
-const LEFT = sideWidth(0.35);
-const RIGHT = sideWidth(0.1);
+const LEFT = sideWidth(0.5);
+const RIGHT = sideWidth(0.65);
 
 const parts = (root: HTMLElement) => ({
   frame: firstOf<HTMLElement>(root, '.ui-frame'),
@@ -67,6 +73,9 @@ const controlled = (canvas: HTMLElement, width: number) => {
   return startSideControls(canvas);
 };
 
+const toggleOf = (root: HTMLElement, side: string) =>
+  firstOf<HTMLElement>(control(root, `${side}-toggle`), 'button');
+
 const widthOf = (element: HTMLElement) => element.getBoundingClientRect().width;
 
 export default {
@@ -85,7 +94,7 @@ export const SideControls = {
     const end = rightOf(canvasElement);
     const [handle, button] = [
       control(canvasElement, 'left-handle'),
-      firstOf<HTMLElement>(control(canvasElement, 'left-toggle'), 'button'),
+      toggleOf(canvasElement, 'left'),
     ];
     await near(widthOf(start), LEFT);
     await near(widthOf(end), RIGHT);
@@ -113,7 +122,7 @@ export const SideControls = {
     await expect(saved.get('odere-pro-left-width')).toBe('5');
     control(canvasElement, 'right-handle').focus();
     await userEvent.keyboard('{ArrowLeft}');
-    await near(widthOf(end), sideWidth(0.15));
+    await near(widthOf(end), sideWidth(0.7));
     await near(content.getBoundingClientRect().right, end.getBoundingClientRect().left);
   },
 };
@@ -129,14 +138,15 @@ export const Collapsed = {
       ['right', end],
       ['left', start],
     ] as const) {
-      const button = firstOf<HTMLElement>(control(canvasElement, `${side}-toggle`), 'button');
+      const button = toggleOf(canvasElement, side);
       const place = () => {
         const [own, frameBox] = [button.getBoundingClientRect(), box.getBoundingClientRect()];
         return [own.left - frameBox.left, own.top - frameBox.top] as const;
       };
       const [x, y] = place();
+      await fillsWithInk(button);
       await userEvent.click(button);
-      await expect(button).toHaveAttribute('aria-expanded', 'false');
+      await fillsQuiet(button);
       await expect(button).toHaveFocus();
       await expect(column).not.toBeVisible();
       await expect(control(canvasElement, `${side}-handle`)).not.toBeVisible();
@@ -187,6 +197,74 @@ export const EachWidth = {
       }
       for (const side of ['left', 'right'])
         document.documentElement.removeAttribute(`data-${side}-collapsed`);
+    }
+  },
+};
+
+export const EdgePointer = {
+  tags: ['visual-none'],
+  beforeEach: keepSides,
+  args: { ...frame.fixtures.sideControls, slots },
+  play: async ({ canvasElement }: Play) => {
+    controlled(canvasElement, 1440);
+    const handle = control(canvasElement, 'left-handle');
+    const { left: x, top } = handle.getBoundingClientRect();
+    const at = (moved: number) => ({ clientX: x + 12 + moved, clientY: top + 200 });
+    for (const moved of [0, 60]) {
+      await userEvent.pointer([
+        { keys: '[MouseLeft>]', target: handle, coords: at(0) },
+        { target: handle, coords: at(moved) },
+        { keys: '[/MouseLeft]', target: handle, coords: at(moved) },
+      ]);
+      await expect(handle).toHaveFocus();
+      await expect(getComputedStyle(handle).outlineStyle, `${String(moved)} px`).toBe('none');
+    }
+    await userEvent.keyboard('{ArrowRight}');
+    await ring(handle);
+  },
+};
+
+export const SavedCollapse = {
+  tags: ['visual-none'],
+  beforeEach: keepSides,
+  args: { ...frame.fixtures.sideControls, slots },
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '1440px';
+    const buttons = ['left', 'right'].map((side) => toggleOf(canvasElement, side));
+    for (const button of buttons) await fillsWithInk(button);
+    stopComponentScripts();
+    for (const side of ['left', 'right'])
+      document.documentElement.setAttribute(`data-${side}-collapsed`, '');
+    const looks = buttons.map((button) => [button.ariaExpanded, looksQuiet(button)]);
+    await expect(looks).toEqual([
+      ['true', true],
+      ['true', true],
+    ]);
+  },
+};
+
+export const StickyBar = {
+  beforeEach: keepSides,
+  args: {
+    ...frame.fixtures.sideControls,
+    slots: { left, default: { component: StoryNotice, props: { rows: 60 } }, right },
+  },
+  play: async ({ canvasElement }: Play) => {
+    controlled(canvasElement, 1440);
+    const button = toggleOf(canvasElement, 'left');
+    await userEvent.click(button);
+    const text = firstOf<HTMLElement>(canvasElement, '[data-story-notice] > span');
+    try {
+      for (const top of [300, 0]) {
+        window.scrollTo({ top, behavior: 'instant' });
+        const own = button.getBoundingClientRect();
+        const [x, y] = [own.left + own.width / 2, own.top + own.height / 2];
+        const topmost = document.elementFromPoint(x, y);
+        await expect(button.contains(topmost), `after a scroll of ${String(top)}`).toBe(true);
+        await expect(text.getBoundingClientRect().left).toBeGreaterThanOrEqual(own.right);
+      }
+    } finally {
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
   },
 };

@@ -6,7 +6,7 @@ import Seal from './Seal.tsx';
 import Series from './Series.tsx';
 import States from './States.tsx';
 import Swatches from './Swatches.tsx';
-import { edges, grounds, texts } from './colours.ts';
+import { codes, edges, grounds, texts } from './colours.ts';
 
 const sections = [
   { id: 'seal', title: 'The seal comes first' },
@@ -14,6 +14,7 @@ const sections = [
   { id: 'edges', title: 'Lines and edges' },
   { id: 'states', title: 'The states of an agent' },
   { id: 'series', title: 'The colours of a chart' },
+  { id: 'code', title: 'The colours of code' },
   { id: 'contrast', title: 'Contrast' },
   { id: 'rules', title: 'Rules for each screen' },
 ];
@@ -61,6 +62,13 @@ export default function Colour() {
         text="A chart with 2 or more series takes these colours in this order. The first series takes series 1, the second takes series 2. Do not change the order: then the same series has the same colour in each chart."
       >
         <Series />
+      </KitSection>
+      <KitSection
+        id="code"
+        title="The colours of code"
+        text="These 4 colours are for the parts of a code block. Each other word of the code keeps the text colour. They help the eye, but they are not a sign: the code means the same in 1 colour. In print, only a comment has another colour than the text."
+      >
+        <Swatches list={codes} />
       </KitSection>
       <KitSection id="contrast" title="Contrast">
         <Contrast />

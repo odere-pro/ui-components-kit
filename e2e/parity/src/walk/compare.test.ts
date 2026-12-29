@@ -1,9 +1,11 @@
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { expect, it } from 'vitest';
-import { compareWalks } from './compare.ts';
+import { expect, it, vi } from 'vitest';
+import { compareWalks, WAIT } from './compare.ts';
 import { sortOut } from './exceptions.ts';
+
+vi.setConfig({ testTimeout: WAIT * 2 });
 
 const MENU = `
 <button id="menu" aria-expanded="false" aria-controls="list">Menu</button>
@@ -68,6 +70,22 @@ it.each([
   const { differences } = await walk(change(from, to));
   expect(differences.length).toBeGreaterThan(0);
   expect(differences.map(({ detail }) => detail).join('\n')).toContain(move);
+});
+
+it('2 libraries are equal when 1 of them takes the unknown attributes out after a press', async () => {
+  const clean = `<script>
+    document.addEventListener('click', () => {
+      for (const button of document.querySelectorAll('button'))
+        for (const { name } of [...button.attributes])
+          if (name.startsWith('data-')) button.removeAttribute(name);
+    });
+  </script>`;
+  const two = '<button>Save</button><button>Send</button>';
+  const { differences } = await compareWalks([
+    { name: 'one', folder: siteWith(two) },
+    { name: 'two', folder: siteWith(two + clean) },
+  ]);
+  expect(differences).toEqual([]);
 });
 
 it('finds an error of the page', async () => {

@@ -1,7 +1,7 @@
 import StatTilesExample from './StatTiles.tsx';
 
 export default {
-  title: 'Components/Data/StatTiles',
+  title: 'Compositions/Data/StatTiles',
   id: 'components-stattiles-example',
   component: StatTilesExample,
   tags: ['visual-none'],

@@ -3,8 +3,11 @@
 import '@odere-pro/ui-components-kit-css/components/toc.css';
 import type { ComponentProps } from 'react';
 import {
+  givenProps,
   rootAttributes,
+  toc,
   tocProblems,
+  tocText,
   type TocProps as Own,
 } from '@odere-pro/ui-components-kit-core';
 import { checked } from '../../checked.ts';
@@ -16,7 +19,10 @@ export type TocProps = Own & Omit<ComponentProps<'nav'>, keyof Own | 'children'>
 
 export default function Toc({ ref: page, ...props }: TocProps) {
   const { root, ref } = useRoot(page);
-  const { part, label, items, ...attributes } = checked('Toc', props, tocProblems);
+  const { part, label, items, ...attributes } = givenProps(
+    toc.props,
+    checked('Toc', props, tocProblems),
+  );
   useShown(root, bindPageScrollspy, JSON.stringify([part, items]));
   const own = { className: 'ui-toc', 'aria-label': label, 'data-toc': part };
   return (
@@ -24,7 +30,7 @@ export default function Toc({ ref: page, ...props }: TocProps) {
       <ul role="list">
         {items.map((item, i) => (
           <li key={i}>
-            <Link href={`#${item.id}`} label={item.label} />
+            <Link href={`#${item.id}`} label={tocText(item)} title={tocText(item)} />
           </li>
         ))}
       </ul>

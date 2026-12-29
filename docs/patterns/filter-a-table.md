@@ -21,6 +21,8 @@ Bottom line: put a [FilterBar](../../specs/FilterBar.md) above a DataTable, and 
 | DataTable | Shows the rows. The `id` prop names the table. `filterColumns` names the columns that give the filter values |
 | [Table](../../specs/Table.md) | Shows the rows when a cell holds a Button, a Link or a Menu. The page writes the rows in the slot `rowsContent` |
 | [FilterBar](../../specs/FilterBar.md) | Shows one chip for each value. The `table` prop holds the `id` of the table |
+| [Pager](../../specs/Pager.md) | Goes through the rows when they do not fit on 1 page |
+| [CopyButton](../../specs/CopyButton.md) | Copies the command of a row, when the user needs it |
 | [Badge](../../specs/Badge.md) | Shows a result word in a cell, with the `badges` prop of the DataTable |
 
 ## How it works
@@ -29,6 +31,17 @@ Bottom line: put a [FilterBar](../../specs/FilterBar.md) above a DataTable, and 
 2. The DataTable writes the filter values of each row in `data-values`, from the columns of `filterColumns`. In a Table, the page writes `data-values` on each `tr` of the `tbody`.
 3. The user presses a chip. The behaviour `filters` takes each row out of view that does not hold the chip value.
 4. The FilterBar writes the count of shown rows and the caption of the table in its live region, so a screen reader hears the result and the table that changed.
+
+## Groups of rows
+
+A long table of commands or files has groups, for example 43 commands in 6 groups.
+
+1. Give the table a column with the name of the group. Do not put a row with a title between the rows: a filter then leaves titles with no rows.
+2. Give each group 1 chip, and write the value of the group in `data-values` of each of its rows.
+3. If the user copies a command from each row, put a [CopyButton](../../specs/CopyButton.md) with `labelHidden` in the cell. Give each one its own `description`.
+4. If a row has a note, use the note of the [Table](../../specs/Table.md) (Q-21 of that spec).
+
+On a phone, the table scrolls in its own box. A row is not a stack there (Q-25 of the Table).
 
 ## Examples
 

@@ -1,0 +1,59 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-part-end {
+    container: ui-part-end / inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ui-space-3) var(--ui-space-5);
+    inline-size: 100%;
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-body-size);
+    font-weight: var(--ui-type-body-weight);
+    line-height: var(--ui-type-body-line-height);
+    letter-spacing: var(--ui-type-body-letter-spacing);
+  }
+
+  .ui-part-end > .ui-link {
+    align-content: center;
+    min-inline-size: 0;
+    padding-block: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-part-end > [data-part='source'] {
+    margin-inline-start: auto;
+  }
+
+  .ui-part-end > [data-part='previous'] > svg {
+    margin-inline: 0 var(--ui-space-3);
+  }
+
+  .ui-part-end:is([dir='rtl'], [dir='rtl'] *)
+    > :is([data-part='previous'], [data-part='next'])
+    > svg {
+    scale: -1 1;
+  }
+
+  @container ui-part-end (width < 440px) {
+    .ui-part-end > .ui-link {
+      flex-basis: 100%;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .ui-part-end > .ui-link {
+      min-block-size: var(--ui-height-large);
+    }
+  }
+
+  [data-mode='print'] .ui-part-end {
+    display: none;
+  }
+
+  @media print {
+    .ui-part-end {
+      display: none;
+    }
+  }
+}

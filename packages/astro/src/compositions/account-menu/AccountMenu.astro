@@ -1,33 +1,36 @@
 ---
-import './account-menu.css';
+import '../shared/example.css';
 import { person16 } from '@odere-pro/ui-components-kit-icons';
+import AppNav from '../../components/AppNav/AppNav.astro';
 import Button from '../../components/Button/Button.astro';
+import Frame from '../../components/Frame/Frame.astro';
 import Kicker from '../../components/Kicker/Kicker.astro';
 import Menu from '../../components/Menu/Menu.astro';
 import Section from '../../components/Section/Section.astro';
-import Example from '../shared/Example.astro';
-import { entries, pages } from './data.ts';
+import { entries, links, pages } from './data.ts';
 ---
 
-<Example name="account-menu">
-  <header slot="bar" class="account-menu-bar">
-    <Kicker text="Store orders" class="account-menu-name" />
-    <Menu label="Account" items={entries}><Fragment slot="icon" set:html={person16} /></Menu>
-  </header>
-  {pages.map(({ id, title, text }, index) => <Section
-    id={`page-${id}`}
-    title={title}
-    data-page={id}
-    hidden={index > 0}
-  >
-    <div class="example-stack">
-      <p class="example-text">{text}</p>
-      {index > 0 && (
-        <Button label={id === 'sign-out' ? 'Sign in again' : 'Back to the orders'} value="orders" />
-      )}
-    </div>
-  </Section>)}
-</Example>
+<div data-example="account-menu">
+  <Frame leftLabel="Pages" skipLabel="Skip to the content">
+    <AppNav slot="top" label="Pages" appName="Store orders" menuLabel="List of pages" items={links}>
+      <Menu slot="end" label="Account" items={entries}
+        ><Fragment slot="icon" set:html={person16}
+      /></Menu>
+    </AppNav>
+    <Kicker slot="top" text="Store orders" data-app-name hidden />
+    {pages.map(({ id, title, text, back }, index) => <Section
+      id={`page-${id}`}
+      title={title}
+      data-page={id}
+      hidden={index > 0}
+    >
+      <div class="example-stack">
+        <p class="example-text">{text}</p>
+        {back !== undefined && <Button label={back} value="orders" />}
+      </div>
+    </Section>)}
+  </Frame>
+</div>
 
 <script>
   import { bindOnPages } from '../../page-binds.ts';

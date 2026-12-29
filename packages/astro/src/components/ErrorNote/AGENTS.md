@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # ErrorNote
 
-**Bottom line:** An error in the place where it happened: what went wrong, what the user can do, and an optional button to try again.
+**Bottom line:** An error at the place where it happened: what went wrong, what the user can do, and an optional button to try again. It stays until the problem is solved.
 
 ## Why
 

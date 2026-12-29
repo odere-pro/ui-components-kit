@@ -1,0 +1,83 @@
+---
+import '@odere-pro/ui-components-kit-css/components/button.css';
+import '@odere-pro/ui-components-kit-css/components/pager.css';
+import {
+  givenProps,
+  pager,
+  pagerForm,
+  pagerProblems,
+  rootAttributes,
+  type PagerProps,
+} from '@odere-pro/ui-components-kit-core';
+import { chevronDown16, chevronLeft16, chevronRight16 } from '@odere-pro/ui-components-kit-icons';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = PagerProps & Omit<HTMLAttributes<'nav'>, keyof PagerProps>;
+
+const problems = pagerProblems(Astro.props);
+if (problems.length > 0) throw new Error(`Pager: ${problems.join('; ')}`);
+
+const {
+  label,
+  page,
+  pages,
+  pageLabel,
+  previousLabel,
+  nextLabel,
+  range,
+  href,
+  sizes,
+  size,
+  sizeLabel,
+  loading,
+  ...attributes
+} = givenProps(pager.props, Astro.props);
+const form = pagerForm({ label, page, pages, pageLabel, href, sizes, size, loading });
+const Control = form.pages?.tag ?? 'button';
+const root = rootAttributes({ class: 'ui-pager', ...form.root }, attributes);
+---
+
+<nav {...root}>
+  {range !== undefined && <p data-part="range" role="status">{range}</p>}
+  {form.pages !== undefined && <ul role="list" data-part="pages">
+    <li>
+      <Control
+        class="ui-button"
+        {...form.pages.previous.attributes}
+        tabindex={form.pages.previous.stop}
+      >
+        <Fragment set:html={chevronLeft16} /><span>{previousLabel}</span>
+      </Control>
+    </li>
+    {form.pages.items.map(({ text, control }) => <li>
+      {control === undefined ? (
+        <span data-part="gap" aria-hidden="true">{text}</span>
+      ) : (
+        <Control {...control.attributes} tabindex={control.stop}><span>{text}</span></Control>
+      )}
+    </li>)}
+    <li>
+      <Control class="ui-button" {...form.pages.next.attributes} tabindex={form.pages.next.stop}>
+        <span>{nextLabel}</span><Fragment set:html={chevronRight16} />
+      </Control>
+    </li>
+  </ul>}
+  {form.size !== undefined && <label data-part="size">
+    <span>{sizeLabel}</span>
+    <span>
+      <select {...form.size.attributes}>
+        {form.size.options.map((rows) => <option value={rows} selected={rows === form.size?.value}>
+          {rows}
+        </option>)}
+      </select
+      ><Fragment set:html={chevronDown16} />
+    </span>
+  </label>}
+</nav>
+
+<script>
+  import { pageChoice } from '@odere-pro/ui-components-kit-core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => pageChoice.bindPagers(document));
+</script>

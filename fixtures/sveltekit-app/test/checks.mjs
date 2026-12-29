@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { filledChecks, takesOver } from './filled.mjs';
+import { heard, listChecks } from './list-checks.mjs';
 import { sideControlsWork } from './side-controls.mjs';
 import { frames } from './site.mjs';
 
@@ -17,16 +18,6 @@ export async function scrollTo(page, target) {
 export const currentIn = (root) =>
   root.locator('[aria-current]').evaluateAll((links) => links.map((link) => link.hash));
 
-async function heard(root, type, act) {
-  const events = await root.evaluateHandle((element, name) => {
-    const list = [];
-    element.addEventListener(name, ({ detail }) => list.push(detail));
-    return list;
-  }, type);
-  await act();
-  return events.jsonValue();
-}
-
 const press = (root, value) => root.locator(`[data-value="${value}"]`).first().click();
 
 const sendsOne = (type) => async (root) =>
@@ -41,6 +32,7 @@ const opensAndCloses = async (root, layer) => {
 
 export const checks = {
   ...filledChecks,
+  ...listChecks,
   async AgentAura(root) {
     const width = () =>
       root.evaluate((element) => {
@@ -68,6 +60,14 @@ export const checks = {
     assert.equal(await root.locator('input').inputValue(), 'Malmö');
     assert.equal(await root.locator('[role="listbox"]').isVisible(), false);
   }),
+  async CardGrid(root, page) {
+    const later = root.locator('[data-value="sales"] [data-part="later"]');
+    await later.focus();
+    const detail = await heard(root, 'moveCard', () => page.keyboard.press('Enter'));
+    assert.deepEqual(detail, [{ value: 'sales', from: 0, to: 1 }]);
+    assert.equal(await root.locator('li').nth(1).getAttribute('data-value'), 'sales');
+    assert.equal(await later.evaluate((button) => button === document.activeElement), true);
+  },
   async ChangePreview(root) {
     await sendsOne('apply')(root);
     assert.equal(await root.locator('[data-ui-word]').innerText(), 'Applied');
@@ -122,6 +122,15 @@ export const checks = {
       }, name);
     assert.equal(await isReached(), true);
   },
+  async Figure(root) {
+    const layer = root.locator('dialog');
+    await root.locator('[data-part="open"]').click();
+    assert.equal(await layer.evaluate((element) => element.matches(':modal')), true);
+    assert.equal(await layer.locator('img').isVisible(), true);
+    await press(layer, 'dismiss');
+    assert.equal(await layer.isVisible(), false);
+    assert.equal(await root.locator('[data-part="place"] > img').isVisible(), true);
+  },
   async FilterBar(root, page, copy) {
     const rows = page.locator(`#orders-${copy} tbody tr:visible`);
     assert.equal(await rows.count(), 3);
@@ -134,21 +143,39 @@ export const checks = {
     assert.deepEqual(await heard(root, 'accept', () => press(root, 'accept')), [{ id: 'h1' }]);
     assert.equal(await root.locator('[data-ui-word]').innerText(), 'Accepted');
   },
+  async InlineCommand(root, page) {
+    await page.evaluate(() => {
+      window.written = [];
+      navigator.clipboard.writeText = async (text) => void window.written.push(text);
+    });
+    assert.equal(await root.evaluate((element) => element.tagName), 'BUTTON');
+    await root.click();
+    assert.deepEqual(await page.evaluate(() => window.written), ['make check']);
+    assert.equal(await root.getAttribute('data-state'), 'done');
+  },
+  async Kbd(root) {
+    const isMac = await root.evaluate(() => /mac|iphone|ipad|ipod/i.test(navigator.platform));
+    const signs = await root.locator('kbd:visible').allInnerTexts();
+    assert.deepEqual(signs, isMac ? ['⌘', 'K'] : ['Ctrl', 'K']);
+  },
   async Menu(root) {
     await root.locator('button').first().click();
     assert.deepEqual(await heard(root, 'choose', () => press(root, 'pin')), [{ value: 'pin' }]);
     assert.equal(await root.locator('[role="menu"]').isVisible(), false);
   },
   async ModeSwitch(root, page) {
-    const words = () => page.locator('[data-ui-mode] > button').allInnerTexts();
-    const [before] = await words();
-    const after = before === 'Dark' ? 'Light' : 'Dark';
+    const pressed = () =>
+      page
+        .locator('[data-ui-mode] > button')
+        .evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-pressed')));
+    const wasDark = (await pressed())[0] === 'true';
     await root.locator('button').click();
     assert.equal(
       await page.evaluate(() => document.documentElement.dataset.mode),
-      after.toLowerCase(),
+      wasDark ? 'light' : 'dark',
     );
-    assert.deepEqual([...new Set(await words())], [after]);
+    assert.deepEqual([...new Set(await pressed())], [String(!wasDark)]);
+    assert.equal(await root.locator('button').innerText(), 'Dark mode');
   },
   MultiSelect: takesOver(async (root) => {
     const button = root.locator('button');
@@ -195,6 +222,28 @@ export const checks = {
     await root.locator('input').fill('8');
     assert.equal(await root.locator('output').innerText(), '8');
   }),
+  async StatusBar(root) {
+    const send = () => root.locator('button').click();
+    assert.deepEqual(await heard(root, 'chooseItem', send), [{ value: 'log' }]);
+  },
+  async Tabs(root, page) {
+    const send = async () => {
+      await root.locator('[role="tab"]').first().click();
+      await page.keyboard.press('ArrowRight');
+    };
+    assert.deepEqual(await heard(root, 'chooseTab', send), [{ value: 'stock' }]);
+    assert.equal(await root.locator('[aria-selected="true"]').innerText(), 'STOCK');
+  },
+  async TagField(root) {
+    const input = root.locator('[data-part="control"]');
+    const entries = root.locator('[data-part="entry"] > button');
+    await input.fill(' Lund ');
+    await input.press('Enter');
+    assert.deepEqual(await entries.allInnerTexts(), ['Malmö', 'Lund']);
+    assert.equal(await input.inputValue(), '');
+    await entries.first().click();
+    assert.deepEqual(await entries.allInnerTexts(), ['Lund']);
+  },
   TaskCard: sendsOne('review'),
   async Toast(root) {
     const undo = root.locator('[data-value="action"]');

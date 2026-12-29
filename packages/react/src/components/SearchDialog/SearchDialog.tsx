@@ -2,6 +2,7 @@
 
 import '@odere-pro/ui-components-kit-css/components/button.css';
 import '@odere-pro/ui-components-kit-css/components/dialog.css';
+import '@odere-pro/ui-components-kit-css/components/menu.css';
 import '@odere-pro/ui-components-kit-css/components/search-dialog.css';
 import { Fragment, useId, useState, type ComponentProps } from 'react';
 import {
@@ -24,6 +25,7 @@ import { useRoot } from '../../use-root.ts';
 import Button from '../Button/Button.tsx';
 import Link from '../Link/Link.tsx';
 import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.tsx';
+import EndRow from './parts/EndRow.tsx';
 import SearchResults from './parts/SearchResults.tsx';
 import { useSearchWindow } from './use-search-window.ts';
 
@@ -35,6 +37,9 @@ type Groups = readonly Partial<GivenGroup>[] | null;
 const namesIn = (groups: Groups = null, icons: readonly string[] | null = null) => [
   ...(groups ?? []).flatMap(({ items }) => (items ?? []).map(({ icon }) => icon)),
   ...(icons ?? []),
+  ...(groups ?? []).flatMap(({ items }) =>
+    (items ?? []).flatMap(({ actions }) => (actions ?? []).map(({ icon }) => icon)),
+  ),
 ];
 
 const problemsOf = (given: ContractProps): string[] => {
@@ -69,10 +74,17 @@ export default function SearchDialog({ ref: page, ...props }: SearchDialogProps)
     shortcut,
     controlKey,
     searchPage,
+    slashKey,
+    omitButton,
     loadingText,
     loading,
     remote,
     icons = [],
+    filterKeys,
+    markFirst,
+    actionsLabel,
+    composeLabel,
+    altKey,
     ...attributes
   } = givenProps(searchDialog.props, checked('SearchDialog', others, problemsOf));
   const key = searchShortcut(shortcut);
@@ -80,12 +92,17 @@ export default function SearchDialog({ ref: page, ...props }: SearchDialogProps)
   const [first] = useState(() => {
     const isEmpty = isLoading || groups.every(({ items }) => items.length === 0);
     const text = isLoading ? loadingText : emptyText;
-    return { groups, isEmpty, text, noMessage: !isEmpty || text === undefined };
+    const hasMenu = actionsLabel !== undefined;
+    const noMessage = !isEmpty || text === undefined;
+    return { groups, isEmpty, text, noMessage, hasMenu, hasEnter: markFirst === true };
   });
   useEvents(root, listeners);
   const applied = useSearchWindow(root, {
     setup: JSON.stringify([
+      [actionsLabel !== undefined, markFirst === true],
+      [filterKeys === true, actionsLabel, composeLabel, altKey],
       [key, controlKey, searchPage !== undefined, remote === true],
+      [slashKey === true, omitButton === true],
       [count, emptyText, loadingText, filters],
     ]),
     source: others.groups,
@@ -95,42 +112,52 @@ export default function SearchDialog({ ref: page, ...props }: SearchDialogProps)
   });
   const inputId = partId('search-dialog', 'field', uid);
   const listId = partId('search-dialog', 'results', uid);
+  const endId = partId('search-dialog', 'end-row', uid);
+  const drawn = [
+    ...namesIn(groups, icons),
+    actionsLabel === undefined ? undefined : 'more_horizontal',
+  ];
   const own = {
     className: 'ui-search-dialog',
     'data-part': 'root',
     'data-ui-search-dialog': '',
     'data-shortcut': key,
+    'data-slash-key': slashKey === true ? '' : undefined,
     'data-count': count,
     'data-empty-text': emptyText,
     'data-loading-text': loadingText,
     'data-loading': isLoading ? '' : undefined,
     'data-remote': remote === true ? '' : undefined,
+    'data-filter-keys': filterKeys === true ? '' : undefined,
+    'data-mark-first': markFirst === true ? '' : undefined,
   };
   return (
     <div {...rootAttributes(own, attributes)} ref={ref}>
       <Fragment key={applied}>
         {searchPage !== undefined && <Link href={searchPage} label={label} />}
-        <Button
-          label={label}
-          aria-haspopup="dialog"
-          hidden
-          labelContent={
-            <>
-              <span data-part="label">{label}</span>
-              {key !== undefined && controlKey !== undefined && (
-                <span data-part="keys" aria-hidden="true">
-                  <kbd data-ui-mac="true" hidden>
-                    ⌘
-                  </kbd>
-                  <kbd data-ui-mac="false">{controlKey}</kbd>
-                  <kbd>{key.toUpperCase()}</kbd>
-                </span>
-              )}
-            </>
-          }
-        >
-          <Icon svg={filters16} />
-        </Button>
+        {omitButton !== true && (
+          <Button
+            label={label}
+            aria-haspopup="dialog"
+            hidden
+            labelContent={
+              <>
+                <span data-part="label">{label}</span>
+                {key !== undefined && controlKey !== undefined && (
+                  <span data-part="keys" aria-hidden="true">
+                    <kbd data-ui-mac="true" hidden>
+                      ⌘
+                    </kbd>
+                    <kbd data-ui-mac="false">{controlKey}</kbd>
+                    <kbd>{key.toUpperCase()}</kbd>
+                  </span>
+                )}
+              </>
+            }
+          >
+            <Icon svg={filters16} />
+          </Button>
+        )}
       </Fragment>
       <dialog className="ui-dialog" data-part="window" aria-label={label}>
         <div data-part="head">
@@ -145,6 +172,7 @@ export default function SearchDialog({ ref: page, ...props }: SearchDialogProps)
               aria-autocomplete="list"
               aria-controls={listId}
               aria-expanded={first.isEmpty ? 'false' : 'true'}
+              aria-describedby={composeLabel === undefined ? undefined : endId}
               autoComplete="off"
               autoCapitalize="off"
               spellCheck="false"
@@ -172,22 +200,17 @@ export default function SearchDialog({ ref: page, ...props }: SearchDialogProps)
           )}
         </Fragment>
         <SearchResults listId={listId} label={resultsLabel} first={first} />
-        {hints.length > 0 && (
-          <p data-part="hints">
-            {hints.map((hint, i) => (
-              <span key={i} data-part="hint">
-                {`${hint.label} `}
-                <span data-part="keys">
-                  {hint.keys.map((cap, j) => (
-                    <kbd key={j}>{cap}</kbd>
-                  ))}
-                </span>
-              </span>
-            ))}
-          </p>
-        )}
+        <EndRow
+          key={`end ${applied}`}
+          id={endId}
+          menuId={partId('search-dialog', 'actions', uid)}
+          hints={hints}
+          actionsLabel={actionsLabel}
+          composeLabel={composeLabel}
+          altKey={altKey}
+        />
         <p className="ui-visually-hidden" role="status" />
-        <template dangerouslySetInnerHTML={{ __html: drawingsOf(namesIn(groups, icons)) }} />
+        <template dangerouslySetInnerHTML={{ __html: drawingsOf(drawn) }} />
       </dialog>
     </div>
   );

@@ -1,5 +1,5 @@
 ---
-description: "A thin line between 2 topics of a text that have no heading between them."
+description: "A thin line between 2 topics of a text that have no heading between them. If the new topic has a name, use a Section."
 tags: [advice, component]
 timestamp: 2026-12-23T21:05:00Z
 ---
@@ -9,6 +9,7 @@ timestamp: 2026-12-23T21:05:00Z
 ## Use it when
 
 - A text starts a new topic, and the topic has no name.
+- A short text changes its subject, such as a letter with a last remark.
 
 ## Use something else when
 

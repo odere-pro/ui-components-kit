@@ -1,4 +1,4 @@
-import { menuList } from '@odere-pro/ui-components-kit-core';
+import { appNavList, menuList } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, within } from 'storybook/test';
 import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { keepPage, startExample, type Play } from '../shared/story.ts';
@@ -6,7 +6,7 @@ import AccountMenu from './AccountMenu.astro';
 import { bindAccountMenu } from './account-menu.ts';
 
 const start = async (canvas: HTMLElement) => {
-  await startExample(canvas, menuList.bindMenus, bindAccountMenu);
+  await startExample(canvas, appNavList.bindAppNavs, menuList.bindMenus, bindAccountMenu);
   return within(canvas);
 };
 
@@ -28,6 +28,18 @@ export const Default = {
     await expect(canvas.getByRole('heading', { name: 'Settings' })).toHaveFocus();
     await userEvent.click(canvas.getByRole('button', { name: 'Back to the orders' }));
     await expect(canvas.getByRole('heading', { name: 'Orders of today' })).toHaveFocus();
+    const pages = within(canvas.getByRole('navigation', { name: 'Pages' }));
+    await expect(pages.getByRole('link', { name: 'Orders' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    await userEvent.click(pages.getByRole('link', { name: 'Reports' }));
+    await expect(canvas.getByRole('heading', { name: 'Reports' })).toHaveFocus();
+    await expect(pages.getByRole('link', { name: 'Reports' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    await userEvent.click(pages.getByRole('link', { name: 'Orders' }));
   },
 };
 
@@ -51,5 +63,6 @@ export const SignedOut = {
     await userEvent.click(canvas.getByRole('menuitem', { name: 'Sign out' }));
     await expect(canvas.getByRole('heading', { name: 'You are signed out' })).toHaveFocus();
     await expect(canvas.queryByRole('button', { name: 'Account' })).toBeNull();
+    await expect(canvas.queryByRole('link', { name: 'Orders' })).toBeNull();
   },
 };

@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Field
 
-**Bottom line:** A form field for a short text, a number, a day or a time, with its label, help text and error message.
+**Bottom line:** A form field for 1 short value that the user types: a text, a number, a day or a time. It has a label, a help text and an error message.
 
 ## Why
 

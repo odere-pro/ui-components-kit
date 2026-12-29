@@ -8,6 +8,7 @@ import Checkbox from '../components/Checkbox/Checkbox.tsx';
 import Composer from '../components/Composer/Composer.tsx';
 import Dialog from '../components/Dialog/Dialog.tsx';
 import Field from '../components/Field/Field.tsx';
+import Figure, { type FigureProps } from '../components/Figure/Figure.tsx';
 import Frame from '../components/Frame/Frame.tsx';
 import InlineDiff from '../components/InlineDiff/InlineDiff.tsx';
 import Menu from '../components/Menu/Menu.tsx';
@@ -17,11 +18,15 @@ import ReviewPanel from '../components/ReviewPanel/ReviewPanel.tsx';
 import SearchDialog from '../components/SearchDialog/SearchDialog.tsx';
 import Select from '../components/Select/Select.tsx';
 import Slider from '../components/Slider/Slider.tsx';
+import TagField from '../components/TagField/TagField.tsx';
 import Toast from '../components/Toast/Toast.tsx';
 import Tooltip, { type TooltipProps } from '../components/Tooltip/Tooltip.tsx';
+import { agentParts } from './agent-changes.tsx';
 import { auraParts } from './aura-changes.tsx';
+import { cardParts } from './card-changes.tsx';
 import { textParts } from './text-changes.tsx';
 
+export { setAgentState } from './agent-changes.tsx';
 export { copiedTexts, focusOutside, scrollToEnd, storeMode } from './text-changes.tsx';
 
 type Values = Record<string, unknown>;
@@ -43,6 +48,16 @@ function TooltipProbe({ turn = 1, describedBy, ...props }: TooltipProbeProps) {
         Copy {turn}
       </button>
     </Tooltip>
+  );
+}
+
+function FigureProbe({ turn = 1, ...props }: FigureProps & { turn?: number }) {
+  return (
+    <Figure {...props}>
+      <svg role="img" aria-labelledby="steps-title" viewBox="0 0 160 99">
+        <title id="steps-title">{`Step ${String(turn)}`}</title>
+      </svg>
+    </Figure>
   );
 }
 
@@ -74,6 +89,10 @@ const parts = {
     Field,
     { label: 'Name', name: 'name', invalidLabel: 'Invalid.', message: 'Write a name.' },
   ],
+  Figure: [
+    FigureProbe,
+    { caption: 'Figure 3: the 3 steps.', openLabel: 'Open large', closeLabel: 'Close' },
+  ],
   Frame: [Frame, { ...core.frame.fixtures.sideControls, left: 'Left', right: 'Right' }],
   InlineDiff: [
     InlineDiff,
@@ -86,9 +105,12 @@ const parts = {
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
   Select: [Select, core.select.fixtures.default],
   Slider: [Slider, { label: 'Distance', name: 'distance', value: 10, valueLabel: '{value} km' }],
+  TagField: [TagField, core.tagField.fixtures.default],
   Toast: [Toast, core.toast.fixtures.default],
   Tooltip: [TooltipProbe, core.tooltip.fixtures.default],
+  ...agentParts,
   ...auraParts,
+  ...cardParts,
   ...textParts,
 } as const;
 

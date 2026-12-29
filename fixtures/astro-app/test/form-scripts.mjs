@@ -50,4 +50,14 @@ export const formChecks = {
     await control.press('ArrowLeft');
     assert.equal(await value.innerText(), '7');
   }),
+  async TagField(root) {
+    const input = root.locator('[data-part="control"]');
+    const entries = root.locator('[data-part="entry"] > button');
+    await input.fill(' Lund ');
+    await input.press('Enter');
+    assert.deepEqual(await entries.allInnerTexts(), ['Malmö', 'Lund']);
+    assert.equal(await input.inputValue(), '');
+    await entries.first().click();
+    assert.deepEqual(await entries.allInnerTexts(), ['Lund']);
+  },
 };

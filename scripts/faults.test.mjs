@@ -1,7 +1,7 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +12,7 @@ import {
   countNode,
   countVitest,
   namesOfFailed,
+  testPage,
   withFault,
 } from './faults-layers.mjs';
 import { checkFaults, groups, judge, judgeImages, select, stale } from './faults.mjs';
@@ -116,6 +117,41 @@ test('a run of Vitest names each failed test and its message', () => {
   const testResults = [{ assertionResults: [passed, failed] }, { assertionResults: [] }];
   assert.equal(namesOfFailed({ testResults }), 'failed: two\n  Error: too wide');
   assert.equal(namesOfFailed({ testResults: [] }), '');
+});
+
+const APP_TESTS = `
+import assert from 'node:assert/strict';
+import { before, describe, test } from 'node:test';
+test('the app gives its settings', () => assert.equal(process.env.FROM_APP, 'yes'));
+test('a wide page', () => assert.fail('too wide'));
+test('a known gap', { todo: true }, () => assert.fail('known'));
+describe('a slow page', () => {
+  before(() => { throw new Error('Timeout 3000ms exceeded'); });
+  test('waits', () => {});
+});
+describe('a group', () => test('inside', () => { throw new Error('no ring'); }));
+`;
+
+test('a page run uses the test command of the app, and names each failed test and its message', async (t) => {
+  const context = process.env.NODE_TEST_CONTEXT;
+  delete process.env.NODE_TEST_CONTEXT;
+  t.after(() => context !== undefined && (process.env.NODE_TEST_CONTEXT = context));
+  const app = join(root, 'app');
+  mkdirSync(app);
+  const scripts = { build: 'node --version', test: 'FROM_APP=yes node --test' };
+  writeFileSync(join(app, 'package.json'), JSON.stringify({ name: 'app', scripts }));
+  writeFileSync(join(app, 'one.test.mjs'), APP_TESTS);
+  writeFileSync(join(app, 'other.test.mjs'), "throw new Error('the filter is lost');");
+  const { total, failed, output } = await testPage(app, ['one.test.mjs']);
+  assert.deepEqual({ total, failed }, { total: 5, failed: 2 });
+  assert.deepEqual(output.slice(output.indexOf('failed: ')).split('\n'), [
+    'failed: a wide page (one.test.mjs:5:1)',
+    '  too wide',
+    'failed: a slow page (one.test.mjs:7:1)',
+    '  Timeout 3000ms exceeded',
+    'failed: inside (one.test.mjs:11:27)',
+    '  no ring',
+  ]);
 });
 
 const lab = (clean, broken) => ({

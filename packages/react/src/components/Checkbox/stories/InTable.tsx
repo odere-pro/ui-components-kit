@@ -28,11 +28,13 @@ export default function InTable({ compact = false }: Props) {
           <tbody>
             {orders.map(({ id, store }) => (
               <tr key={id}>
-                <td>
+                <td data-short="">
                   <Checkbox label={`Choose order ${id}`} labelHidden name="order" value={id} />
                 </td>
-                <th scope="row">{id}</th>
-                <td>{store}</td>
+                <th scope="row" data-short="">
+                  {id}
+                </th>
+                <td data-short="">{store}</td>
               </tr>
             ))}
           </tbody>

@@ -74,5 +74,5 @@ A story test checks the values that its author thought of. An image test needs a
 - The forced colours measure reads texts only. It does not see a border, a focus ring or an icon.
 - The text of a pseudo-element, a placeholder and the value of a field are not read.
 - The contrast uses the ground of the parents of a text. A part behind the text that is not a parent does not count.
-- A text in a box with its own scroll, such as a wide Table, does not count as cut. A text that ends with "…" in a closed `details` does not count too, because the open entry shows all of it. The same is true for a text with `aria-hidden` when a part next to it holds the full text, such as the page name of the AppNav.
+- A text in a box with its own scroll, such as a wide Table, does not count as cut. A text that ends with "…" in a closed `details` does not count too, because the open entry shows all of it. The same is true for a text with `aria-hidden` when a part next to it holds the full text, such as the page name of the AppNav. The same is true for a text whose own `title` holds the full text, such as the label of a tab of the Tabs. A `title` with other words does not count.
 - The check does not judge the look. The image test does.

@@ -1,0 +1,18 @@
+---
+import Part from '@odere-pro/ui-components-kit-astro/Part.astro';
+import PartMenu from '@odere-pro/ui-components-kit-astro/PartMenu.astro';
+import Section from '@odere-pro/ui-components-kit-astro/Section.astro';
+
+const sections = [
+  { id: 'count', label: 'Count the stock' },
+  { id: 'order', label: 'Order goods' },
+  { id: 'check', label: 'Check a delivery' },
+];
+---
+
+<Part id="start" number="1" kicker="Part 1" title="Start">
+  <PartMenu label="On this page" navLabel="On this page: Start" items={sections} />
+  {sections.map(({ id, label }) => <Section id={id} title={label}>
+    <p>Do this 1 time each week.</p>
+  </Section>)}
+</Part>

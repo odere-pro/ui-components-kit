@@ -19,11 +19,7 @@ export default function FileFieldExample() {
         help="A CSV file of 5 MB or less"
         required
       />
-      <Button
-        label="Send the list"
-        seal
-        onClick={(event) => event.currentTarget.form?.requestSubmit()}
-      />
+      <Button label="Send the list" submit seal />
     </form>
   );
 }

@@ -3,7 +3,7 @@ import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { agentParts, components, layouts, type Contract } from '@odere-pro/ui-components-kit-core';
 import { adviceProblems, componentPage, type Sources } from './component.ts';
-import { indexPage } from './index-page.ts';
+import { indexPage, type NeedGroup } from './index-page.ts';
 import { readDocument } from './markdown.ts';
 import { pairsByMode } from '../../tokens/src/contrast.ts';
 import { patternPage, patternProblems, patternTitle } from './pattern.ts';
@@ -72,7 +72,9 @@ export const makeFacts = (version: string): Facts => {
   const theme = themeData(read('packages/tokens/dist/tokens.css'), pairsByMode.dark);
   files.set('theme.md', themePage(theme, read('packages/tokens/names.md')));
   files.set('theme.json', `${JSON.stringify(theme, null, 2)}\n`);
-  files.set('index.md', indexPage({ version, components: rows, patterns }));
+  const needs = JSON.parse(read('packages/core/advice/needs.json')) as NeedGroup[];
+  files.set('cases.json', read('packages/core/advice/cases.json'));
+  files.set('index.md', indexPage({ version, needs, components: rows, patterns }));
   return { files, problems };
 };
 

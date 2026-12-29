@@ -55,13 +55,13 @@ export default function ReportForm() {
           <>
             <Button
               label="Create the report"
-              value="send"
+              sendingLabel="Sending"
+              sending={sending}
+              submit
               seal
               ref={button}
-              aria-disabled={sending}
-              onClick={() => form.current?.requestSubmit()}
             />
-            <span role="status">{sending && 'Sending'}</span>
+            <span role="status">{sending && 'This takes a moment.'}</span>
           </>
         }
       >
@@ -91,7 +91,6 @@ export default function ReportForm() {
           />
         )}
       </Card>
-      <button type="submit" hidden />
     </form>
   );
 }

@@ -69,15 +69,28 @@ const styleRulesOf = (rules: CSSRuleList): CSSStyleRule[] =>
 
 const KEPT = 'not|is|where|has|nth|first|last|only|dir|root|empty|checked';
 const STATE = `::?(?!${KEPT})[\\w-]+(?:\\([\\w-]+\\))?`;
-const STATES_IN_BRACKETS = new RegExp(`:(?:not|is|where)\\((?:${STATE}[,\\s]*)+\\)`, 'g');
+const STATES_IN_BRACKETS = new RegExp(`:(?:not|is|where|has)\\((?:${STATE}[,\\s]*)+\\)`, 'g');
 const STATES = new RegExp(STATE, 'g');
 
+const EMPTY_PLACES: readonly (readonly [RegExp, string])[] = [
+  [/\(\s*,\s*/g, '('],
+  [/,\s*(?=[,)]|$)/g, ''],
+  [/:(?:not|is|where|has)\(\s*\)/g, ''],
+];
+
+const withoutEmptyPlaces = (selector: string): string => {
+  const next = EMPTY_PLACES.reduce((text, [found, put]) => text.replace(found, put), selector);
+  return next === selector ? selector : withoutEmptyPlaces(next);
+};
+
 const withoutStates = (selector: string): string =>
-  selector
-    .replace(STATES_IN_BRACKETS, '')
-    .replace(STATES, (_, at: number, text: string) =>
-      /[\s>+~]$/.test(text.slice(0, at)) ? '*' : '',
-    );
+  withoutEmptyPlaces(
+    selector
+      .replace(STATES_IN_BRACKETS, '')
+      .replace(STATES, (_, at: number, text: string) =>
+        /[^,\s]\s+$|[>+~]\s*$/.test(text.slice(0, at)) ? '*' : '',
+      ),
+  );
 
 const elementOf = (root: Element, selector: string): Element | null =>
   root.querySelector(withoutStates(selector) || '*');

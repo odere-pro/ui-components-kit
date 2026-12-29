@@ -33,16 +33,22 @@ export default function FilterInAPopover() {
       <tbody>
         {orders.map(({ number, store, state, total }) => (
           <tr key={number} data-store={store} data-state={state}>
-            <th scope="row">{number}</th>
-            <td data-wide="">{store}</td>
-            <td>
+            <th scope="row" data-short="">
+              {number}
+            </th>
+            <td data-short="" data-wide="">
+              {store}
+            </td>
+            <td data-short="">
               {states
                 .filter(({ value }) => value === state)
                 .map(({ value, label, tone }) => (
                   <Badge key={value} label={label} tone={tone} />
                 ))}
             </td>
-            <td data-num="">{total}</td>
+            <td data-short="" data-num="">
+              {total}
+            </td>
           </tr>
         ))}
       </tbody>

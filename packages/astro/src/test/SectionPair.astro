@@ -5,15 +5,17 @@ interface Props {
   paragraphs: string[];
   prefix?: string;
   level?: number;
+  numbered?: boolean;
 }
 
-const { paragraphs, prefix = '', level } = Astro.props;
+const { paragraphs, prefix = '', level, numbered = false } = Astro.props;
 const levels = level === undefined ? {} : { level };
+const number = (value: string) => (numbered ? { number: value } : {});
 ---
 
-<Section id={`${prefix}install`} title="Install" {...levels}
+<Section id={`${prefix}install`} title="Install" {...levels} {...number('1.1')}
   >{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</Section
 >
-<Section id={`${prefix}run`} title="Run" {...levels}
+<Section id={`${prefix}run`} title="Run" {...levels} {...number('1.2')}
   >{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</Section
 >

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml, renderOnOnePage } from '../../test/render-html.ts';
 import { taskCard } from '@odere-pro/ui-components-kit-core';
-import { branch16, chevronRight16, document16 } from '@odere-pro/ui-components-kit-icons';
+import { bot16, branch16, chevronRight16, document16 } from '@odere-pro/ui-components-kit-icons';
 import TaskCard from './TaskCard.svelte';
 import * as stories from './TaskCard.stories.ts';
 
@@ -63,6 +63,17 @@ describe('W24-TC-3 the facts are a dl with an icon and a hidden dt for each fact
       `<dt class="ui-visually-hidden">Branch</dt><dd>${branch16}<code>open-orders</code></dd>`,
     );
     expect(html).toContain(size(' in 2 files'));
+  });
+
+  it('C-8 writes the name of the agent above the branch, and nothing with no name', async () => {
+    const html = await render(fixtures.agent);
+    expect(all(html, /<dt[^>]*>([^<]*)<\/dt>/g)).toEqual(['Agent', 'Branch', 'Diff size']);
+    expect(html).toContain(
+      `<dt class="ui-visually-hidden">Agent</dt><dd>${bot16}<span>agent-2</span></dd>`,
+    );
+    expect(await render(fixtures.default)).not.toContain(bot16);
+    const { texts } = fixtures.default;
+    await expect(render({ ...fixtures.agent, texts })).rejects.toThrow(/needs its hidden word/);
   });
 
   it('writes no number of files when it is not set', async () => {

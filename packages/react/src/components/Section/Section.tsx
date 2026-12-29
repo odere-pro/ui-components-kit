@@ -2,6 +2,7 @@ import '@odere-pro/ui-components-kit-css/components/section.css';
 import type { ComponentProps, ReactNode } from 'react';
 import {
   givenProps,
+  headingLink,
   rootAttributes,
   section,
   sectionProblems,
@@ -9,6 +10,7 @@ import {
 } from '@odere-pro/ui-components-kit-core';
 import { checked } from '../../checked.ts';
 import { hasContent } from '../../has-content.ts';
+import Link from '../Link/Link.tsx';
 
 type Own = ContractProps & { children?: ReactNode; titleContent?: ReactNode };
 export type SectionProps = Own & Omit<ComponentProps<'section'>, keyof Own>;
@@ -18,6 +20,8 @@ export default function Section({ children, titleContent, ...props }: SectionPro
     id,
     title,
     level = 2,
+    number,
+    linkLabel,
     ...attributes
   } = givenProps(section.props, checked('Section', props, sectionProblems));
   const root = rootAttributes(
@@ -25,9 +29,15 @@ export default function Section({ children, titleContent, ...props }: SectionPro
     attributes,
   );
   const Heading = level === 3 ? 'h3' : 'h2';
+  const words = number === undefined ? title : ` ${title}`;
   return (
     <section {...root}>
-      <Heading>{hasContent(titleContent) ? titleContent : title}</Heading>
+      <Heading>
+        {number !== undefined && <span data-part="number">{number}</span>}
+        {number !== undefined && hasContent(titleContent) && ' '}
+        {hasContent(titleContent) ? titleContent : words}
+        {linkLabel !== undefined && <Link {...headingLink(id, linkLabel)} />}
+      </Heading>
       {children}
     </section>
   );

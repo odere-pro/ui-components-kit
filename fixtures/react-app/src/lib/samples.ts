@@ -10,16 +10,26 @@ const filled = () => ({ filledLabel: 'Filled by agent-2' });
 
 const own: Record<string, (copy: number) => Values> = {
   Autocomplete: filled,
+  CardGrid: () => ({
+    arrange: true,
+    earlierLabel: 'Move {card} earlier',
+    laterLabel: 'Move {card} later',
+    removeLabel: 'Remove {card}',
+    movedText: '{card} is now {place} of {total}',
+    removedText: '{card} is removed',
+  }),
   Checkbox: () => ({ indeterminate: true }),
   CheckboxGroup: filled,
-  DataTable: (copy) => ({ id: `orders-${copy}` }),
+  DataTable: (copy) => ({ id: `orders-${copy}`, stickyHead: true }),
   Dialog: (copy) => ({ id: `dialog-${copy}` }),
   ErrorSummary: (copy) => ({
     errors: [{ name: `store-${copy}`, text: 'Name: Give the store a name.' }],
   }),
   Field: filled,
+  Figure: () => ({ openLabel: 'Open large', closeLabel: 'Close' }),
   FilterBar: (copy) => ({ table: `orders-${copy}` }),
   Frame: () => ({ rightLabel: 'On this page', sideControls: true }),
+  Kbd: () => ({ macKeys: ['⌘', 'K'], macLabel: 'Command K' }),
   MultiSelect: filled,
   OptionGroup: filled,
   Part: (copy) => ({ id: `part-${copy}`, number: String(copy) }),
@@ -33,6 +43,22 @@ const own: Record<string, (copy: number) => Values> = {
   Section: (copy) => ({ id: `section-${copy}` }),
   Select: filled,
   Slider: filled,
+  Table: () => ({ stickyHead: true }),
+  TagField: () => ({
+    label: 'Cities',
+    values: ['Malmö'],
+    addLabel: 'Add',
+    removeLabel: 'Remove {entry}',
+    addedText: '{entry} is added',
+    removedText: '{entry} is removed',
+    knownText: '{entry} is in the list already',
+  }),
+  Tabs: (copy) => ({
+    items: [
+      { value: 'facts', label: 'Facts', panel: `facts-${copy}` },
+      { value: 'stock', label: 'Stock', panel: `stock-${copy}` },
+    ],
+  }),
   TextArea: filled,
   Toc: (copy) => ({
     part: String(copy),

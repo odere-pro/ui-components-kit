@@ -1,0 +1,70 @@
+import { test } from 'vitest';
+import assert from 'node:assert/strict';
+import { componentText, mediaOf, rulesOf } from './test/read.ts';
+
+const css = componentText('table');
+const base = css.slice(0, css.indexOf('@media print'));
+
+const has = (text: string, selector: string, declaration: string) =>
+  rulesOf(text).some(
+    (rule) =>
+      rule.selectors.join(', ').includes(selector) && rule.declarations.includes(declaration),
+  );
+
+test('Q-20 a header cell and a short cell stay on 1 line', () => {
+  assert.ok(has(base, '.ui-table thead th', 'white-space: nowrap'));
+  assert.ok(has(base, '> [data-short]', 'white-space: nowrap'));
+});
+
+test('Q-23 a long cell is 144 px wide or more, and a cell of a note is not', () => {
+  const [rule] = rulesOf(base).filter(({ declarations }) =>
+    declarations.includes('min-inline-size: var(--ui-space-9)'),
+  );
+  assert.match(rule?.selectors.join(', ') ?? '', /tr:not\(\[data-part='detail-row'\]\)/);
+});
+
+test('Q-24 a row has the surface colour only for a pointer that can hover', () => {
+  const row = "tbody > tr:not([data-part='detail-row']):hover";
+  assert.ok(has(mediaOf(css, '(hover: hover)'), row, 'background: var(--ui-color-surface)'));
+  assert.ok(
+    !has(
+      css.replace(mediaOf(css, '(hover: hover)'), ''),
+      row,
+      'background: var(--ui-color-surface)',
+    ),
+  );
+});
+
+test('M-5 the fill of a row has no fade with reduced motion', () => {
+  const reduced = mediaOf(css, '(prefers-reduced-motion: reduce)');
+  assert.ok(has(reduced, "tbody > tr:not([data-part='detail-row'])", 'transition: none'));
+});
+
+test('L-4 the box has room for a focus ring only while a control in a cell has the focus', () => {
+  const rooms = rulesOf(base).filter(({ declarations }) =>
+    declarations.includes('padding: var(--ui-space-3)'),
+  );
+  assert.deepEqual(
+    rooms.map(({ selectors }) => selectors.join(', ')),
+    ['.ui-table:not([data-fits]):has(:is(th, td) :focus-visible)'],
+  );
+  assert.ok(rooms[0]?.declarations.every((text) => !text.startsWith('margin-block-start')));
+});
+
+test('Q-22 the header row that stays has the ground under it, also on a Card, and stays put in print', () => {
+  const cell = '.ui-table[data-fits] > table > thead th';
+  assert.ok(has(base, cell, 'position: sticky'));
+  assert.ok(has(base, cell, 'background: var(--ui-color-page)'));
+  const raised = `:is(.ui-card, .ui-dialog, .ui-popover) ${cell}`;
+  assert.ok(has(base, raised, 'background: var(--ui-color-surface)'));
+  assert.ok(has(mediaOf(css, 'print'), cell, 'position: static'));
+});
+
+test('Q-21 only a page with a script hides a note, and print shows no button and no chevron', () => {
+  const closed = "[data-part='detail-row']:not([data-open])";
+  assert.ok(has(mediaOf(css, '(scripting: enabled)'), closed, 'display: none'));
+  assert.ok(!has(css.replace(mediaOf(css, '(scripting: enabled)'), ''), closed, 'display: none'));
+  for (const sign of ['[data-ui-chevron]', "[data-value='dismiss']"])
+    assert.ok(has(mediaOf(css, 'print'), sign, 'display: none'), sign);
+  assert.ok(has(mediaOf(css, '(scripting: none)'), "[data-value='dismiss']", 'display: none'));
+});

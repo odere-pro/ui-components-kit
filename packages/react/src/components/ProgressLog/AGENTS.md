@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # ProgressLog
 
-**Bottom line:** A list of the steps of an agent, where the user opens a step to see its tool call.
+**Bottom line:** The steps of an agent in a list, where the user opens a step to see its tool call. A WorkSummary is the 1 line with the totals that opens it.
 
 ## Why
 

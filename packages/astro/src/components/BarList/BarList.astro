@@ -1,0 +1,53 @@
+---
+import '@odere-pro/ui-components-kit-css/components/bar-list.css';
+import {
+  barList,
+  barListProblems,
+  barListRows,
+  givenProps,
+  partId,
+  rootAttributes,
+  type BarListProps,
+} from '@odere-pro/ui-components-kit-core';
+import type { HTMLAttributes } from 'astro/types';
+import Badge from '../Badge/Badge.astro';
+import Link from '../Link/Link.astro';
+
+type Props = BarListProps & Omit<HTMLAttributes<'div'>, keyof BarListProps>;
+
+const problems = barListProblems(Astro.props);
+if (problems.length > 0) throw new Error(`BarList: ${problems.join('; ')}`);
+
+const { title, titleHidden, rows, max, marked, markedLabel, ...attributes } = givenProps(
+  barList.props,
+  Astro.props,
+);
+const bars = barListRows(rows, max);
+const titleId = partId('bar-list', 'title');
+const root = rootAttributes({ class: 'ui-bar-list', 'data-part': 'root' }, attributes);
+---
+
+<div {...root}>
+  <p data-part="title" id={titleId} class={titleHidden ? 'ui-visually-hidden' : undefined}>
+    {title}
+  </p>
+  {rows.length > 0 && <ul data-part="list" role="list" aria-labelledby={titleId}>
+    {rows.map(({ label, text, href, note, tone }, i) => {
+      const bar = bars[i];
+      return <li data-part="row" data-marked={i === marked ? '' : undefined}>
+        {href === undefined ? (
+          <span data-part="name">{label}</span>
+        ) : (
+          <Link data-part="name" href={href} label={label} />
+        )}
+        {bar && <svg data-part="bar" aria-hidden="true" focusable="false">
+          {bar.hasTrack && <rect width="100%" height="100%"></rect>}
+          <rect width={bar.fill} height="100%"></rect>
+        </svg>}
+        <span data-part="number">{text}</span>
+        {i === marked && <span class="ui-visually-hidden">{markedLabel}</span>}
+        {note !== undefined && <Badge label={note} tone={tone} />}
+      </li>;
+    })}
+  </ul>}
+</div>

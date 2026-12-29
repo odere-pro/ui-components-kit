@@ -17,7 +17,16 @@ export const keyboard = [
   { key: 'Tab', does: 'Closes the list and moves on' },
 ];
 
-export function bindAutocomplete(root: HTMLElement): () => void {
+export type AutocompleteUse = {
+  accepts?: (text: string) => boolean;
+  onChoose?: (text: string) => void;
+  onReady?: (hide: () => void) => void;
+};
+
+export function bindAutocomplete(
+  root: HTMLElement,
+  { accepts = () => true, onChoose, onReady }: AutocompleteUse = {},
+): () => void {
   return bindOnce(root, () => {
     const part = <T extends HTMLElement>(name: string): T | null =>
       root.querySelector<T>(`:scope > [data-part="box"] [data-part="${name}"]`);
@@ -58,7 +67,9 @@ export function bindAutocomplete(root: HTMLElement): () => void {
     });
 
     const filter = (): void => {
-      const count = choices.filter(typed ? input.value : '');
+      const count = choices.filter(typed ? input.value : '', (option) =>
+        accepts(option.textContent ?? ''),
+      );
       list.hidden = count === 0;
       empty.hidden = count > 0;
       input.setAttribute('aria-expanded', String(count > 0));
@@ -97,8 +108,13 @@ export function bindAutocomplete(root: HTMLElement): () => void {
     };
 
     const choose = (option: HTMLElement): void => {
-      input.value = option.textContent ?? '';
       typed = false;
+      if (onChoose) {
+        layer.hide();
+        onChoose(option.textContent ?? '');
+        return input.focus();
+      }
+      input.value = option.textContent ?? '';
       isChoosing = true;
       layer.hide();
       for (const type of ['input', 'change'])
@@ -189,6 +205,7 @@ export function bindAutocomplete(root: HTMLElement): () => void {
       target.addEventListener(type, listener, capture);
     changes.observe(source, { childList: true, subtree: true, attributes: true });
     check();
+    onReady?.(layer.hide);
 
     return () => {
       layer.hide();
@@ -201,10 +218,10 @@ export function bindAutocomplete(root: HTMLElement): () => void {
         target.removeEventListener(type, listener, capture);
       for (const name of Object.keys(attributes)) input.removeAttribute(name);
       if (!had.fills) input.removeAttribute('autocomplete');
-      if (had.list) input.setAttribute('list', had.list);
+      if (had.list && root.contains(source)) input.setAttribute('list', had.list);
     };
   });
 }
 
 export const bindAutocompletes = (scope: ParentNode): (() => void) =>
-  bindEach(scope, '[data-ui-autocomplete]', bindAutocomplete);
+  bindEach(scope, '[data-ui-autocomplete]', (root) => bindAutocomplete(root));

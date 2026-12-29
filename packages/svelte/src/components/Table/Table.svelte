@@ -1,11 +1,20 @@
 <script lang="ts">
   import '@odere-pro/ui-components-kit-css/components/table.css';
-  import { partId, table, tableProblems, type TableProps } from '@odere-pro/ui-components-kit-core';
+  import {
+    isShortCell,
+    partId,
+    rowNotes,
+    stickyHeads,
+    table,
+    tableProblems,
+    type TableProps,
+  } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
+  import { whileShown } from '../../while-shown.ts';
   import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.svelte';
 
   type Own = TableProps & { rowsContent?: Snippet };
@@ -22,6 +31,8 @@
     id,
     numeric = [],
     rowHeader = 0,
+    stickyHead,
+    total,
     ...attributes
   } = $derived(givenProps(table.props, checked('Table', props, tableProblems)));
   const captionId = partId('table', 'caption', uid);
@@ -30,6 +41,7 @@
       {
         class: 'ui-table',
         'data-compact': compact === true ? '' : undefined,
+        'data-ui-sticky-head': stickyHead === true ? '' : undefined,
         role: 'region',
         tabindex: 0,
         'aria-labelledby': captionId,
@@ -38,10 +50,12 @@
     ),
   );
   const num = (column: number) => (numeric.includes(column) ? '' : undefined);
+  const short = (text = '') => (isShortCell(text) ? '' : undefined);
+  const nothing = () => () => undefined;
 </script>
 
-<div {...root}>
-  <table {id}>
+<div {...root} {@attach whileShown(stickyHead === true ? stickyHeads.bindStickyHead : nothing)}>
+  <table {id} {@attach whileShown(rowsContent ? rowNotes.bindTableNotes : nothing)}>
     <caption id={captionId} data-hidden={captionHidden === true ? '' : undefined}>
       {#if captionHidden === true}<VisuallyHidden text={caption} />{:else}{caption}{/if}
     </caption>
@@ -57,10 +71,25 @@
             {#each head.keys() as column (column)}{#if column === rowHeader}<th
                   scope="row"
                   data-num={num(column)}
+                  data-short={short(row[column])}
                 >
                   {row[column] ?? ''}
-                </th>{:else}<td data-num={num(column)}>{row[column] ?? ''}</td>{/if}{/each}
+                </th>{:else}<td data-num={num(column)} data-short={short(row[column])}>
+                  {row[column] ?? ''}
+                </td>{/if}{/each}
           </tr>{/each}
-      </tbody>{/if}
+      </tbody>{/if}{#if total}<tfoot>
+        <tr>
+          {#each head.keys() as column (column)}{#if column === rowHeader}<th
+                scope="row"
+                data-num={num(column)}
+                data-short={short(total[column])}
+              >
+                {total[column]}
+              </th>{:else}<td data-num={num(column)} data-short={short(total[column])}>
+                {total[column] ?? ''}
+              </td>{/if}{/each}
+        </tr>
+      </tfoot>{/if}
   </table>
 </div>

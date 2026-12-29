@@ -40,8 +40,11 @@
     {#each open as phase (phase)}
       <div class="agent-task" data-phase={phase} hidden={phase !== first}>
         {#if phase === 'question'}
-          <Card title={question.title} text={question.text}>
-            <ProvenanceBadge label="Written by" {agent} />
+          <Card title={question.title}>
+            <div class="store-app-agent-text">
+              <ProvenanceBadge label="Written by" {agent} />
+              <p>{question.text}</p>
+            </div>
             <OptionGroup
               label="Your answer"
               name={`${id}-answer`}

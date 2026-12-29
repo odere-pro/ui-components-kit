@@ -1,0 +1,38 @@
+---
+import '@odere-pro/ui-components-kit-css/components/part-end.css';
+import {
+  givenProps,
+  partEnd,
+  partEndProblems,
+  rootAttributes,
+  type PartEndProps,
+} from '@odere-pro/ui-components-kit-core';
+import { chevronLeft16, chevronRight16 } from '@odere-pro/ui-components-kit-icons';
+import Link from '../Link/Link.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = PartEndProps & Omit<HTMLAttributes<'nav'>, keyof PartEndProps>;
+
+const problems = partEndProblems(Astro.props);
+if (problems.length > 0) throw new Error(`PartEnd: ${problems.join('; ')}`);
+
+const { label, previous, next, source, ...attributes } = givenProps(partEnd.props, Astro.props);
+const root = rootAttributes(
+  { class: 'ui-part-end', 'data-part': 'root', 'aria-label': label },
+  attributes,
+);
+---
+
+<nav {...root}>
+  {previous && <Link {...previous} data-part="previous"
+    ><Fragment slot="labelContent"
+      ><Fragment set:html={chevronLeft16} />{previous.label}</Fragment
+    ></Link
+  >}
+  {next && <Link {...next} data-part="next"
+    ><Fragment slot="labelContent"
+      >{next.label}<Fragment set:html={chevronRight16}
+    /></Fragment></Link
+  >}
+  {source && <Link {...source} external data-part="source" />}
+</nav>

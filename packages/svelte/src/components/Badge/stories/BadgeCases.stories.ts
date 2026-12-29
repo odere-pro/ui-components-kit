@@ -45,6 +45,21 @@ export const NarrowTable = {
   },
 };
 
+export const SmallestWidth = {
+  tags: ['visual-none'],
+  args: {
+    label: 'Waiting for delivery to the store in Malmö',
+    agent: 'the assistant of the store in Malmö',
+  },
+  play: async ({ canvasElement }: Play) => {
+    await document.fonts.ready;
+    for (const badge of badges(canvasElement)) {
+      badge.style.inlineSize = 'min-content';
+      await expect(brokenWords(badge)).toEqual([]);
+    }
+  },
+};
+
 export const LongWordInATable = {
   tags: ['visual-none'],
   args: { label: 'Donaudampfschifffahrtsgesellschaftskapitaenswitwe', agent: 'a'.repeat(102) },

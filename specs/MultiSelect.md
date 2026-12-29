@@ -88,10 +88,10 @@ Keyboard:
 | State | When it applies | Look and rule |
 |---|---|---|
 | closed | The first state | The control with its summary: a 1 px edge in the control colour (K-4, L-4) |
-| open | The user opened the panel | The panel grows from 92% and 6 px lower (M-3). The card has a 1 px line and the soft shadow, as a menu (K-4, L-4) |
-| hover | The pointer is over the control | No change (K-4) |
+| open | The user opened the panel | The panel grows from 92% and 6 px lower (M-3). The card has a 1 px line and the soft shadow, as a menu (K-4, L-4). The control has the ink fill, and its summary and its chevron have `color.page` (K-1, Q-7) |
+| hover | The pointer is over the control | No change, also on the ink fill (K-4, K-1) |
 | focus-visible | The control has the keyboard focus | The 2 px ring in `color.focus`, 2 px outside the edge (L-4, K-2) |
-| invalid | `message` has a text | The error edge, the error icon and the word in front of the message (K-4, K-5). With no script, the card has the error edge |
+| invalid | `message` has a text | The error edge, the error icon and the word in front of the message (K-4, K-5). The open control keeps the error edge around the ink fill (Q-7). With no script, the card has the error edge |
 | filled | `filledLabel` has a text, and the user did not change the value | A quiet line with the sparkle icon under the control (K-4) |
 | disabled | `disabled` is `true` | 40% opacity on the label and the control, as the [Field](Field.md) (K-2, K-4). The help text keeps its colour |
 | print | The page prints | The edge is ink (C-8). An open panel does not print |
@@ -152,6 +152,7 @@ These cases are not fixtures of the core contract:
 |---|---|---|
 | `keyboard` | As `empty` | Enter, Space, Tab and Escape, and the summary after each change |
 | `atTheEnd` | As `default`, near the end of the viewport | A panel above its control |
+| `invalidOpen` | As `invalid`, with the panel open | The error edge around the ink fill |
 
 ## Questions to the owner
 
@@ -163,3 +164,4 @@ These cases are not fixtures of the core contract:
 | Q-4 | No rule gives the look with no script | A: the check boxes are on the page in the card, and the button does not show. B: the button opens the panel natively, and its summary stays old after a change. The component has A |
 | Q-5 | L-4 permits a shadow only on a menu, a toast and a dialog, and names no line for a panel | The same question as Q-1 of the [Popover](Popover.md). The component has the line and the soft shadow of a menu |
 | Q-6 | The paper shows the summary, such as "2 stores", and not the names | A: only the summary, as on the screen. B: the label of each checked box. The component has A |
+| Q-7 | The control is a field with an edge and no fill (K-4). It is also a button with `aria-expanded`, and it had the same look open and closed | A: the ink fill of K-1 while the panel is open. B: no fill, as each other field. Answered A, 2026-12-27: "all toggle buttons must have toggle state", with the option "Ink fill when on". The [Select](Select.md) is a native control, so it does not change |

@@ -17,6 +17,7 @@ import { PageTexts } from '../../markdown/PageTexts.tsx';
 
 type Own = ContractProps & {
   children?: ReactNode;
+  top?: ReactNode;
   header?: ReactNode;
   left?: ReactNode;
   right?: ReactNode;
@@ -30,31 +31,42 @@ function Handle({ side, label, column }: HandleProps) {
   return <div {...attributes} tabIndex={tabindex} />;
 }
 
-export default function Frame({ children, header, left, right, ...props }: FrameProps) {
+export default function Frame({ children, top, header, left, right, ...props }: FrameProps) {
   const uid = useId();
   const twoSides = hasContent(right);
-  const { leftLabel, rightLabel, skipLabel, sideControls, ...attributes } = givenProps(
-    frame.props,
-    checked('Frame', props, (given) => frameProblems(given, twoSides)),
-  );
+  const hasLeft = !hasContent(top) || hasContent(left);
+  const { leftLabel, rightLabel, skipLabel, sideControls, rightWideOnly, ...attributes } =
+    givenProps(
+      frame.props,
+      checked('Frame', props, (given) => frameProblems(given, twoSides)),
+    );
   const controls = sideControls === true;
   const leftId = partId('frame', 'left', uid);
   const rightId = partId('frame', 'right', uid);
-  const own = { className: 'ui-frame', 'data-ui-side-controls': controls ? '' : undefined };
+  const own = {
+    className: 'ui-frame',
+    'data-ui-side-controls': controls ? '' : undefined,
+    'data-ui-right-wide-only': rightWideOnly === true ? '' : undefined,
+  };
   return (
     <PageTexts>
       <div {...rootAttributes(own, attributes)}>
         {skipLabel !== undefined && <a href="#main">{skipLabel}</a>}
-        {controls && <LeftToggle label={leftLabel} column={leftId} twoSides={twoSides} />}
-        <aside
-          id={controls ? leftId : undefined}
-          aria-label={leftLabel}
-          tabIndex={0}
-          data-slot="left"
-        >
-          {left}
-        </aside>
-        {controls && <Handle side="left" label={leftLabel} column={leftId} />}
+        {hasContent(top) && <header data-slot="top">{top}</header>}
+        {controls && hasLeft && (
+          <LeftToggle label={leftLabel} column={leftId} twoSides={twoSides} />
+        )}
+        {hasLeft && (
+          <aside
+            id={controls ? leftId : undefined}
+            aria-label={leftLabel}
+            tabIndex={0}
+            data-slot="left"
+          >
+            {left}
+          </aside>
+        )}
+        {controls && hasLeft && <Handle side="left" label={leftLabel} column={leftId} />}
         <main id="main" tabIndex={-1}>
           {hasContent(header) ? (
             <>
@@ -68,7 +80,7 @@ export default function Frame({ children, header, left, right, ...props }: Frame
         {controls && twoSides && rightLabel !== undefined && (
           <>
             <Handle side="right" label={rightLabel} column={rightId} />
-            <RightToggle label={rightLabel} column={rightId} />
+            <RightToggle label={rightLabel} column={rightId} binds={!hasLeft} />
           </>
         )}
         {twoSides && (

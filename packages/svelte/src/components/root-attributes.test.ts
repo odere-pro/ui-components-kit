@@ -12,7 +12,7 @@ const parts = Object.entries(files).map(
   ([path, file]) => [path.replace(/^.*\/|\.svelte$/g, ''), file.default] as const,
 );
 
-const nativeProps = ['id', 'href', 'hidden', 'disabled', 'start'];
+const nativeProps = ['id', 'href', 'hidden', 'disabled', 'start', 'open'];
 
 const rootOf = async (component: SveltePart, props: object): Promise<Map<string, string>> => {
   const html = await renderHtml(component, { props: { ...props } });
@@ -51,7 +51,9 @@ describe('H-3 each component passes the attributes of the page to its root', () 
       };
       for (const [fixture, props] of fixturesOf(name)) {
         const root = await rootOf(part, { ...props, ...page });
-        expect(root.get('class'), fixture).toMatch(/^ui-[a-z-]+ mine$/);
+        expect(root.get('class'), fixture).toMatch(
+          /^(ui-(autocomplete|disclosure) )?ui-[a-z-]+ mine$/,
+        );
         expect(root.get('data-test'), fixture).toBe('x');
         expect(root.get('aria-description'), fixture).toBe('More');
         if (!takesId) expect(root.get('id'), fixture).toBe('page-id');

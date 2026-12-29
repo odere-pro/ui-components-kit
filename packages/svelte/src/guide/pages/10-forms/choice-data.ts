@@ -31,6 +31,7 @@ export const values = [
     'Write “(1 or more)” in the label when an answer must be there',
   ],
   ['Several of many', 'MultiSelect', 'The panel opens only when the user needs it'],
+  ['Several short texts, also new ones', 'TagField', 'Say in the help text that Enter adds a text'],
   ['On or off', 'Checkbox', 'Write the label for “on”: “Send a copy to me”'],
   ['Type and find', 'Autocomplete', 'For a list that is too long to read'],
   [

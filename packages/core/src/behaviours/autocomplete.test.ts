@@ -74,6 +74,14 @@ describe('Autocomplete: an input with suggestions', () => {
     expect(input.outerHTML.length).toBe(native.length);
   });
 
+  it('gives the field no list when the suggestions left the page', () => {
+    const page = setup();
+    const end = bindAutocomplete(page.root);
+    page.source.remove();
+    end();
+    expect(page.input.hasAttribute('list')).toBe(false);
+  });
+
   it('binds nothing with no list', () => {
     const { root, panel } = setup();
     panel.remove();

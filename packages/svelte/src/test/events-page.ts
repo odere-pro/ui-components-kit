@@ -1,5 +1,6 @@
 import { flushSync, mount, unmount, type Component } from 'svelte';
 import * as core from '@odere-pro/ui-components-kit-core';
+import CardGrid from '../components/CardGrid/CardGrid.svelte';
 import ChangePreview from '../components/ChangePreview/ChangePreview.svelte';
 import Composer from '../components/Composer/Composer.svelte';
 import Dialog from '../components/Dialog/Dialog.svelte';
@@ -7,8 +8,12 @@ import EmptyState from '../components/EmptyState/EmptyState.svelte';
 import ErrorNote from '../components/ErrorNote/ErrorNote.svelte';
 import InlineDiff from '../components/InlineDiff/InlineDiff.svelte';
 import Menu from '../components/Menu/Menu.svelte';
+import Pager from '../components/Pager/Pager.svelte';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.svelte';
 import SearchDialog from '../components/SearchDialog/SearchDialog.svelte';
+import StatusBar from '../components/StatusBar/StatusBar.svelte';
+import Tabs from '../components/Tabs/Tabs.svelte';
+import TagField from '../components/TagField/TagField.svelte';
 import TaskCard from '../components/TaskCard/TaskCard.svelte';
 import Toast from '../components/Toast/Toast.svelte';
 import WorkSummary from '../components/WorkSummary/WorkSummary.svelte';
@@ -20,6 +25,7 @@ type Part = readonly [component: unknown, props: object];
 export type Heard = { by: string; detail: unknown };
 
 const parts: Record<keyof ComponentEvents, Part> = {
+  CardGrid: [CardGrid, { ...core.cardGrid.fixtures.arrange }],
   ChangePreview: [ChangePreview, core.changePreview.fixtures.default],
   Composer: [
     Composer,
@@ -30,8 +36,12 @@ const parts: Record<keyof ComponentEvents, Part> = {
   ErrorNote: [ErrorNote, { ...core.errorNote.fixtures.default, buttonLabel: 'Run again' }],
   InlineDiff: [InlineDiff, core.inlineDiff.fixtures.default],
   Menu: [Menu, core.menu.fixtures.default],
+  Pager: [Pager, core.pager.fixtures.default],
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
-  SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
+  SearchDialog: [SearchDialog, { ...core.searchDialog.fixtures.endKeys }],
+  StatusBar: [StatusBar, core.statusBar.fixtures.default],
+  Tabs: [Tabs, { ...core.tabs.fixtures.closable }],
+  TagField: [TagField, core.tagField.fixtures.default],
   TaskCard: [TaskCard, core.taskCard.fixtures.default],
   Toast: [Toast, core.toast.fixtures.default],
   WorkSummary: [WorkSummary, core.workSummary.fixtures.default],

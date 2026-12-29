@@ -22,7 +22,8 @@ An agent guesses the props of a component that it does not know. The facts come 
 | `props.ts` | The table of the props, from the contract of `core` |
 | `pattern.ts` | The page of a pattern, from `docs/patterns/<name>.md` and `examples/patterns/<name>.svelte` |
 | `theme.ts` | `theme.md` and `theme.json`: each `--ui-` variable, its value in each mode, and the colour pairs with the contrast that each needs |
-| `index-page.ts` | `index.md`: the start page, with the rules for each component |
+| `index-page.ts` | `index.md`: the start page, with the rules for each component. Its section "Choose by need" comes from `packages/core/advice/needs.json` |
+| `cases.json` in the output | A copy of `packages/core/advice/cases.json`: needs with the right component and the near wrong ones, for the evals of the plugins. `index.md` does not name it, so an agent in an eval does not read the answers |
 | `markdown.ts`, `text.ts` | Read the sections of a Markdown file. `plain` drops the rule IDs, the links and the sentences about this repo. It points to the section "Needs" in place of the section "Side controls", which only the spec has |
 | `example-problems.ts` | Compiles an example for the browser and the server, and compares each prop and each snippet with the contract. Only the tests use it |
 | `example-server.ts` | Renders an example with the components of `src/`. Only the tests use it |

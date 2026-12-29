@@ -1,7 +1,7 @@
 import { expect, userEvent, waitFor } from 'storybook/test';
 import { firstOf, tokenOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { nextFrame } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
-import { stopComponentScripts } from '../../test/component-scripts.ts';
+import { startComponentScripts, stopComponentScripts } from '../../test/component-scripts.ts';
 import { bindKit } from './bind.ts';
 import InspectParts from './example/InspectParts.svelte';
 
@@ -210,5 +210,6 @@ export const StartsAgainAtItsOwnHeight = {
     await expect(facts.offsetHeight).toBeLessThan(narrow);
     leave();
     await expect(facts.style.minBlockSize).toBe('');
+    startComponentScripts();
   },
 };

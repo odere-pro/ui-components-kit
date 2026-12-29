@@ -83,6 +83,15 @@ export const NoIcons = {
   },
 };
 
+export const MoreLabel = {
+  args: fixtures.moreLabel,
+  play: async ({ canvasElement }: Play) => {
+    await list(canvasElement);
+    await currentPage(canvasElement);
+    await expect(firstOf(canvasElement, '[data-part="more"]')).not.toBeVisible();
+  },
+};
+
 export const Long = {
   args: fixtures.long,
   play: async ({ canvasElement }: Play) => {

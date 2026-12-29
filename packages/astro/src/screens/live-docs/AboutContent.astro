@@ -1,0 +1,22 @@
+---
+import List from '../../components/List/List.astro';
+import Section from '../../components/Section/Section.astro';
+import StatTiles from '../../components/StatTiles/StatTiles.astro';
+import { placed, type Place } from '../../compositions/shared/sections.ts';
+import { jobs, sections, tiles } from './about.ts';
+
+type Props = Place;
+---
+
+<Section {...placed(sections, 'jobs', Astro.props)}>
+  <div class="example-content">
+    <p>Store orders is the service that each store uses to send its orders. It has 3 jobs:</p>
+    <List items={jobs} />
+  </div>
+</Section>
+<Section {...placed(sections, 'last-run', Astro.props)}>
+  <div class="example-content">
+    <p>The run used test data only. No order in it belongs to a real person.</p>
+    <StatTiles tiles={tiles} />
+  </div>
+</Section>

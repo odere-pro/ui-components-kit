@@ -60,6 +60,16 @@ describe('W23-3 Part renders a native section with a head and the slot', () => {
     expect(html.replace(/<[^>]*>/g, ' ')).not.toContain('7');
   });
 
+  it('Q-10 starts the title with the number, a full stop and 1 space', async () => {
+    const numbered = part.fixtures.showNumber;
+    const { head } = await render(numbered);
+    expect(head).toMatch(/^<header>\s*<h1><span data-part="number">1\.<\/span> Start<\/h1>/);
+    expect((await render({ ...numbered, level: 2 })).head).toContain(
+      '<h2><span data-part="number">1.</span> Start</h2>',
+    );
+    expect((await render({ ...numbered, showNumber: false })).head).toContain('<h1>Start</h1>');
+  });
+
   it('writes no style attribute and no inline handler', async () => {
     for (const fixture of Object.values(part.fixtures)) {
       const { html } = await render(fixture);
@@ -67,12 +77,13 @@ describe('W23-3 Part renders a native section with a head and the slot', () => {
     }
   });
 
-  it('refuses a level other than 1 or 2, an empty id and an empty title', async () => {
+  it('refuses a level other than 1 or 2, an empty id, number and title', async () => {
     await expect(render({ ...part.fixtures.default, level: 3 })).rejects.toThrow(/h1 or an h2/);
     await expect(render({ ...part.fixtures.default, id: '' })).rejects.toThrow(
       /id: the id "" is not/,
     );
     await expect(render({ ...part.fixtures.default, title: ' ' })).rejects.toThrow(/title/);
+    await expect(render({ ...part.fixtures.default, number: '' })).rejects.toThrow(/number/);
   });
 });
 

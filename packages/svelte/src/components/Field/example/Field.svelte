@@ -26,9 +26,5 @@
     {message}
     required
   />
-  <Button
-    label="Save the store"
-    seal
-    onclick={(event) => event.currentTarget.form?.requestSubmit()}
-  />
+  <Button label="Save the store" submit seal />
 </form>

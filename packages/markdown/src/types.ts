@@ -1,7 +1,7 @@
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
 export type InlineNode =
-  | { type: 'text'; text: string }
+  | { type: 'text'; text: string; unbroken?: true }
   | { type: 'break' }
   | { type: 'code'; text: string }
   | { type: 'anchor'; id: string }

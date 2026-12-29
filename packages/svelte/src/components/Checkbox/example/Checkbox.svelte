@@ -12,9 +12,5 @@
 <form onsubmit={send}>
   <Checkbox label="Send the report each week" name="weekly" value="yes" checked />
   <Checkbox label="Show each price with the tax" name="tax" value="yes" />
-  <Button
-    label="Save the report"
-    seal
-    onclick={(event) => event.currentTarget.form?.requestSubmit()}
-  />
+  <Button label="Save the report" submit seal />
 </form>

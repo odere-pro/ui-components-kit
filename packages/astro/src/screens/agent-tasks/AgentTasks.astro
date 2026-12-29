@@ -1,8 +1,6 @@
 ---
 import './agent-tasks.css';
-import { agentStates, stateLabels } from '@odere-pro/ui-components-kit-core';
 import { chevronLeft16 } from '@odere-pro/ui-components-kit-icons';
-import AgentState from '../../components/AgentState/AgentState.astro';
 import Button from '../../components/Button/Button.astro';
 import Toast from '../../components/Toast/Toast.astro';
 import StoreApp from '../shared/StoreApp.astro';
@@ -24,9 +22,6 @@ import { tasks } from './data.ts';
       <TaskView task={task} />
     ))}
   </div>
-  {agentStates.map((state) => <template data-agent-state={state}>
-    <AgentState state={state} label={stateLabels[state]} />
-  </template>)}
   <Toast slot="overlays" closeLabel="Close" />
 </StoreApp>
 

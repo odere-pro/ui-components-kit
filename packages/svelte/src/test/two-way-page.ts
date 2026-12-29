@@ -2,6 +2,7 @@ import { flushSync, mount, tick, unmount, type Component, type ComponentProps } 
 import Autocomplete from '../components/Autocomplete/Autocomplete.svelte';
 import Checkbox from '../components/Checkbox/Checkbox.svelte';
 import CheckboxGroup from '../components/CheckboxGroup/CheckboxGroup.svelte';
+import Disclosure from '../components/Disclosure/Disclosure.svelte';
 import Field from '../components/Field/Field.svelte';
 import MultiSelect from '../components/MultiSelect/MultiSelect.svelte';
 import Option from '../components/Option/Option.svelte';
@@ -27,6 +28,7 @@ const parts = {
   ],
   Checkbox: [Checkbox, { ...named, value: 'yes' }],
   CheckboxGroup: [CheckboxGroup, { ...named, options }],
+  Disclosure: [Disclosure, { label: 'How the total is counted' }],
   Field: [Field, named],
   MultiSelect: [
     MultiSelect,

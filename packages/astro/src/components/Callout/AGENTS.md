@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Callout
 
-**Bottom line:** A note, a tip or a warning in a text that the reader must not miss.
+**Bottom line:** A note, a tip or a warning in a text that the reader must not miss, with an icon and a word. It is a part of the text, not the answer to an action.
 
 ## Why
 

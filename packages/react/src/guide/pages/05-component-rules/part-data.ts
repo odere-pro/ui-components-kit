@@ -38,6 +38,16 @@ export const runRows = [
   ['Weekly report', 'Done', '0:42'],
   ['Order check', 'Error', '1:08'],
 ];
+export const runTotal = ['Total', '', '1:50'];
+export const runNotesHead = ['Run', 'State', 'What the agent found'];
+export const runNotes = [
+  ['Weekly report', 'Done', 'No fault'],
+  [
+    'Order check',
+    'Error',
+    'The order 2178 has no address, so the agent did not send it. Write the address in the order, and start the check again.',
+  ],
+];
 
 const words = {
   stateLabels: {
@@ -69,7 +79,7 @@ export const workingSteps = [step('work', 'Count the open orders of each store',
 export type StatePart = 'seal' | 'quiet' | 'chip' | 'link' | 'field' | 'checkbox' | 'entry' | 'row';
 
 export type StateName =
-  'Default' | 'Hover' | 'Pressed' | 'Focus' | 'Disabled' | 'On' | 'Checked' | 'Invalid';
+  'Default' | 'Hover' | 'Pressed' | 'Focus' | 'Disabled' | 'On' | 'Checked' | 'Invalid' | 'Sending';
 
 const all: readonly StateName[] = ['Default', 'Hover', 'Pressed', 'Focus', 'Disabled'];
 
@@ -82,8 +92,8 @@ export const stateRows: readonly {
   {
     part: 'seal',
     title: 'Seal button',
-    text: 'It gets a little lighter on hover, and a little darker while you press it.',
-    states: all,
+    text: 'It gets a little lighter on hover, and a little darker while you press it. While the app sends, its words change and its size stays.',
+    states: [...all, 'Sending'],
   },
   {
     part: 'quiet',

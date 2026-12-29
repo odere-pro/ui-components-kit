@@ -29,12 +29,20 @@
     margin-block-end: var(--ui-space-6);
   }
 
+  .ui-part > .ui-part-menu + .ui-section {
+    margin-block-start: var(--ui-space-6);
+  }
+
   .ui-part > header > :is(h1, h2) {
     margin: 0;
     color: var(--ui-color-text);
     overflow-wrap: anywhere;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-part > header [data-part='number'] {
+    color: var(--ui-color-muted);
   }
 
   .ui-part > header > .ui-kicker + :is(h1, h2) {
@@ -61,7 +69,11 @@
   }
 
   .ui-part > :is(p, ul, ol, blockquote, dl) {
-    max-inline-size: var(--ui-width-measure);
+    max-inline-size: var(--ui-width-text);
+  }
+
+  .ui-part > .ui-part-end:last-child {
+    margin-block-start: var(--ui-space-7);
   }
 
   @container ui-frame (width < 880px) {

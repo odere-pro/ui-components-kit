@@ -15,7 +15,7 @@ const roomBelow = (win: Window): number => scrollRoom(win) - win.scrollY;
 
 export const atPageEnd = (win: Window): boolean => scrollRoom(win) > NEAR && roomBelow(win) <= NEAR;
 
-const targetOf = (page: Document, address: string): HTMLElement | undefined => {
+export const targetOf = (page: Document, address: string): HTMLElement | undefined => {
   try {
     const id = decodeURIComponent(new URL(address).hash.slice(1));
     return page.getElementById(id) ?? undefined;

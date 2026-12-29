@@ -134,19 +134,31 @@ const start = async (): Promise<void> => {
     void load();
   };
 
-  const save = async (next: Mark): Promise<void> => {
+  let lastSave: Promise<unknown> = Promise.resolve();
+
+  const save = (next: Mark): Promise<void> => {
     const libraries = compared().filter((name) => data.built.includes(name));
     const body: NewMark = { id: story.id, libraries, ...next };
-    const saved = await fetch('/marks', { method: 'POST', body: JSON.stringify(body) });
-    if (!saved.ok) throw new Error('The mark is not saved');
-    data.marks = (await saved.json()) as Data['marks'];
-    render();
+    const saved = lastSave.then(async () => {
+      const answer = await fetch('/marks', { method: 'POST', body: JSON.stringify(body) });
+      if (!answer.ok) throw new Error('The mark is not saved');
+      data.marks = (await answer.json()) as Data['marks'];
+      render();
+    });
+    lastSave = saved.catch(() => undefined);
+    return saved;
   };
 
-  const toggle = (mark: 'good' | 'fault') => {
-    const now = markNow();
-    const { mark: old, ...rest } = { ...now, note: note.value };
-    return save(old === mark ? rest : { ...rest, mark });
+  const markOnPress = (mark: 'good' | 'fault'): void => {
+    const button = byId(mark);
+    let atPress: Mark = {};
+    button.addEventListener('pointerdown', () => {
+      atPress = markNow();
+    });
+    button.addEventListener('click', ({ detail }) => {
+      const { mark: old } = detail === 0 ? markNow() : atPress;
+      void save({ note: note.value, ...(old === mark ? {} : { mark }) });
+    });
   };
 
   const fill = (id: 'mode' | 'theme' | 'width', values: readonly string[]): void => {
@@ -164,8 +176,8 @@ const start = async (): Promise<void> => {
   fill('width', WIDTHS);
   byId('back').addEventListener('click', () => go(list.step(-1)));
   byId('next').addEventListener('click', () => go(list.step(1)));
-  byId('good').addEventListener('click', () => void toggle('good'));
-  byId('fault').addEventListener('click', () => void toggle('fault'));
+  markOnPress('good');
+  markOnPress('fault');
   note.addEventListener('change', () => {
     const { mark = 'fault' } = markNow();
     void save({ mark, note: note.value });
