@@ -120,7 +120,7 @@ A page with rows in the slot `rowsContent` can give a row a note: more detail th
 | focus-visible | The scroll box has the keyboard focus | A 2 px ring in the focus colour, 2 px outside the edge. The layout does not move (L-4) |
 
 - When the columns are wider than the container, the scroll box scrolls to the side. The scrollbar is a thin thumb in the line colour on a clear track (M-4, Q-12). The base style gives these colours to each scroll area, so the Table style sets only the thin width.
-- A row with a note is a control. On hover it has `color.surface`, with the fade of M-3 and the pointer `pointer`. On `:focus-visible` it has the 2 px ring inside its edge, because the scroll box cuts a ring outside it (L-4).
+- A row with a note is a control. On hover it has `color.surface`, with the fade of M-3 and the pointer `pointer`. On `:focus-visible` it has the 2 px ring inside its edge, because the scroll box cuts a ring outside it (L-4). The first cell and the last cell of each row have 8 px at the side (`space.3`), so the ring crosses no text.
 - Each other body row has `color.surface` on hover too, with the fade of M-3 (Q-24). It is a help for the eye, not a sign of a control, so the pointer does not change. On a [Card](Card.md), the 2 colours are the same and nothing shows. A device with no hover shows no fill.
 - A row never shows a state with colour. A row with an error has no wash (S-3, K-5, P-7).
 
@@ -134,7 +134,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `size.row.compact` | `--ui-size-row-compact` | 34 px: 33 px plus the 1 px line | K-7, L-4 | The height of a row with `compact`, for logs and dense data (Q-1) |
 | `space.5` | `--ui-space-5` | 21 px | K-7, L-3 | The space between columns in a comfortable row: P of 55 px |
 | `space.4` | `--ui-space-4` | 13 px | K-7, L-3 | The space between columns in a compact row: P of 34 px. The space above and under the text of a cell in a comfortable row, so a cell with wrapped text keeps 13 px from the lines (Q-6) |
-| `space.3` | `--ui-space-3` | 8 px | K-7, L-1 | From the header cell text to the header line. From the caption to the header row (Q-3) |
+| `space.3` | `--ui-space-3` | 8 px | K-7, L-1 | From the header cell text to the header line. From the caption to the header row (Q-3). In a table with notes, from the 2 ends of a row to its text (Q-21) |
 | `border.width` | `--ui-border-width` | 1 px, inside the size | L-4 | The header line and the line under each row |
 | `color.line` | `--ui-color-line` | Light `#D5D4D0`, dark `#333333` | L-4, K-7, C-1, C-2 | The header line, the row lines and the scrollbar thumb. Decoration only. Not an ink line |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The text of each cell |
