@@ -24,6 +24,7 @@ Give small pure functions that the Astro, Svelte and React versions of a compone
 | `package.json` | Name, exports and `publishConfig` (public access, provenance) |
 | `turbo.json` | The inputs of the test task, with `docs/design/agent-parts.md` and the 2 vocabulary files, so a change of a rule runs the tests again |
 | `advice/<Name>.md` | The advice for the user of a component: when to use it, when not, the slots, the accessibility and the mistakes. The facts of each library show it. `packages/astro/facts/AGENTS.md` tells the form. `src/advice.test.ts` checks it: 2 to 4 short sentences in the description, 2 needs with an example, and another file that names the component |
+| `advice/needs.json` | The needs of a user in groups, with the component for each one and what sets it apart. The index of the facts and the page "Choose by need" of each Storybook show it. A need has 1 component, and each component has a row |
 | `tsconfig.json` | Extends `tsconfig.base.json`. Tests are not in the type check |
 | `src/index.ts`, `src/index.test.ts` | The public API, and the test that the removed exports stay out (L-5) |
 | `src/entry-exports.test.ts` | Test of C-4: each behaviour and each name of `contracts/`, `contracts/components/`, `contracts/layouts/` and `contracts/agent/` is exported from the entry. The fixture files are not public: they join the contracts. C-16 checks that `src/test/vocabulary.ts` is not in `contracts/` |

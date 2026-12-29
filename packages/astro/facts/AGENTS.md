@@ -21,7 +21,7 @@ An agent guesses the props of a component that it does not know. The facts come 
 | `props.ts` | The table of the props, from the contract of `core` |
 | `pattern.ts` | The page of a pattern, from `docs/patterns/<name>.md` and `examples/patterns/<name>.astro` |
 | `theme.ts` | `theme.md` and `theme.json`: each `--ui-` variable, its value in each mode, and the colour pairs with the contrast that each needs |
-| `index-page.ts` | `index.md`: the start page |
+| `index-page.ts` | `index.md`: the start page. Its section "Choose by need" comes from `packages/core/advice/needs.json` |
 | `markdown.ts`, `text.ts` | Read the sections of a Markdown file. `plain` drops the rule IDs, the links and the sentences about this repo. It points to the section "Needs" in place of the section "Side controls", which only the spec has |
 | `facts.test.ts` | Each contract has a page with each prop, each example renders, and a wrong source gives a problem |
 

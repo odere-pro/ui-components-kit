@@ -18,6 +18,11 @@ const descriptionOf = (name: string): string =>
   /^description: "(.*)"$/m.exec(textOf(name))?.[1] ?? '';
 const says = (text: string, name: string): boolean =>
   new RegExp(String.raw`\b${name}(?:s|es)?\b`).test(text);
+const groups = JSON.parse(readFileSync(`${folder}needs.json`, 'utf8')) as {
+  title: string;
+  rows: { need: string; use: string; apart: string }[];
+}[];
+const rows = groups.flatMap((group) => group.rows);
 const EXAMPLE = /\bsuch as\b|\bfor example\b|"/;
 
 describe('the advice', () => {
@@ -50,5 +55,25 @@ describe('the advice', () => {
       (name) => !names.some((other) => other !== name && says(better(other), name)),
     );
     expect(lost).toEqual([]);
+  });
+});
+
+describe('the choice by need', () => {
+  it('has a row for each component, and names no other', () => {
+    expect([...new Set(rows.map(({ use }) => use))].sort()).toEqual(names);
+  });
+
+  it('gives each need 1 answer', () => {
+    const needs = rows.map(({ need }) => need.toLowerCase());
+    expect(needs.filter((need, index) => needs.indexOf(need) !== index)).toEqual([]);
+  });
+
+  it('does not give the answer in the need', () => {
+    const told = rows.filter(({ need, use }) => new RegExp(String.raw`\b${use}s?\b`).test(need));
+    expect(told).toEqual([]);
+  });
+
+  it('says in each row what sets the component apart', () => {
+    expect(rows.filter(({ apart }) => apart.trim() === '')).toEqual([]);
   });
 });
