@@ -31,6 +31,7 @@ The HTML check and the page check compare a page at rest. This check compares wh
 - A story of the guide with the tag `!dev` is only a test. Its test binds the scripts by hand, so the check leaves it out.
 - After the test of a story, the check sends `astro:page-load`. Svelte and React start their scripts again by themselves.
 - An id in the ARIA becomes the number of its element, because each library makes its own ids.
+- The walk keeps its marks in the window, not on the elements. A part can take an unknown attribute out when it shows a new page.
 - A press on a link to another page or on a submit button does not leave the story.
 - A page has 30 s to start its story (`WAIT`). A test of `compare.test.ts` has 2 times as long. With an equal limit the test ended first, and no message told which call stood still.
 - The walk does not type a long text, drag, or change the props. The tests of each library do this.

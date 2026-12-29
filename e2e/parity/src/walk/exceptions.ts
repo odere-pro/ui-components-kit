@@ -7,6 +7,12 @@ export type WalkException = {
   sometimes?: true;
 };
 
+const inBoth = (story: string, reason: string): WalkException[] =>
+  ['svelte', 'react'].map((library) => ({ library, story, reason }));
+
+const HINT =
+  'After the last tab that can close, Svelte and React draw the Tabs again without the hidden closeHint. An Astro page takes only the tab out, so the hint stays. No tab reads it.';
+
 export const exceptions: readonly WalkException[] = [
   {
     library: 'react',
@@ -19,6 +25,12 @@ export const exceptions: readonly WalkException[] = [
     story: 'components-copybutton-example--example',
     reason: 'The example shows the name of its own package, which is 1 letter longer.',
   },
+  ...inBoth('components-tabs--close-last', HINT),
+  ...inBoth('components-tabs--keyboard', HINT),
+  ...inBoth(
+    'examples-new-delivery--agent-is-done',
+    'The play test stops the scripts of the page. In Astro they start again when the agent has filled the form, so a reset gives its line back. A real page starts them with empty fields.',
+  ),
 ];
 
 const isOf =

@@ -57,6 +57,9 @@ export const RowNote = {
     await expect(ring.outlineWidth).toBe('2px');
     await expect(ring.outlineOffset).toBe('-4px');
     await expect(ring.outlineColor).toBe(tokenRgb('--ui-color-focus'));
+    const [start, end] = [row.firstElementChild, row.lastElementChild] as [Element, Element];
+    await expect(getComputedStyle(start).paddingInlineStart).toBe('8px');
+    await expect(getComputedStyle(end).paddingInlineEnd).toBe('8px');
     await userEvent.tab();
     await userEvent.tab();
     await expect(firstOf(note, 'button')).toHaveFocus();
@@ -93,8 +96,8 @@ export const RowNoteNarrow = {
       scroll.scrollLeft = left;
       for (const part of note.querySelectorAll('td > *')) {
         const box = part.getBoundingClientRect();
-        await expect(Math.abs(box.left - shown.left)).toBeLessThanOrEqual(1);
-        await expect(box.right).toBeLessThanOrEqual(shown.right + 1);
+        await expect(Math.abs(box.left - shown.left - 8)).toBeLessThanOrEqual(1);
+        await expect(box.right).toBeLessThanOrEqual(shown.right - 7);
       }
     }
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
