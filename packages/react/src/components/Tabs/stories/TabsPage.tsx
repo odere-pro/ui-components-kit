@@ -9,7 +9,8 @@ export default function TabsPage({ action, refuses = false, items, current, ...t
   const [closed, setClosed] = useState<string[]>([]);
   const [chosen, setChosen] = useState<string>();
   const open = items.filter(({ value }) => !closed.includes(value));
-  const shown = [chosen, current].find((name) => open.some(({ value }) => value === name));
+  const asked = chosen ?? current;
+  const shown = open.some(({ value }) => value === asked) ? asked : undefined;
   return (
     <div data-tabs-page="" data-refuses={String(refuses)}>
       <Tabs

@@ -60,7 +60,7 @@ A page with rows in the slot `rowsContent` can give a row a note: more detail th
 - The note is the next `tr`, with `data-part="detail-row"` and an `id`. It has 1 `td` with a `colspan` over each column. The `td` holds a heading with the name of the row, the content and a quiet Button that closes the note.
 - The behaviour `rowNotes` of core opens and closes the notes. 1 note is open at a time.
 - Escape in the note and the close Button close it, and the focus goes back to the row (WCAG 2.4.3). When the note opens, the focus stays on the row, and the next Tab goes into the note.
-- An address with the `id` of the row, such as `#case-10`, opens its note, also when the page loads.
+- An address with the `id` of the row, such as `#case-10`, opens its note, also when the page loads. If a filter hides the row, the note opens when the row shows again.
 - A [FilterBar](FilterBar.md) does not count a note. When it hides the row, the note closes.
 - The note is as wide as the part of the table that shows, so the user does not scroll to the side to read it.
 - With no script, each note shows, and no row has a chevron or a `tabindex`. The style hides a closed note only in `@media (scripting: enabled)`. In print, only the open note shows.
