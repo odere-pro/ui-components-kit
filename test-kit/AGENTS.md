@@ -26,6 +26,7 @@ The 3 libraries must prove the same look and behaviour, so they use the same che
 | `src/side-controls.ts` | The width of a side slot of a Frame (S-6), and its controls with a storage of the story. `keepSides` puts the page root back after the story |
 | `src/toggle.ts` | The fill of a button with `aria-expanded`: `fillsWithInk` while open, `fillsQuiet` while closed. `looksQuiet` reads the fill alone, also over the side ground in the top bar of a phone. It has no wait, for a Frame that restores a collapsed column before its script runs. `fillsQuiet` reads the quiet fill 1 time, before its wait: `waitFor` runs again at each change of the page, so a probe element in it never ends. The stories of the AppNav, the Frame, the Menu and the Popover use them |
 | `src/wait.ts` | `nextFrame` waits for 1 animation frame. `settled` waits until the animations of an element end |
+| `src/advice/` | The panel "When to use" of each Storybook, with the words of the facts. [src/advice/AGENTS.md](src/advice/AGENTS.md) tells how |
 | `src/code/` | The panel "Code" of each Storybook, and the code that it shows. [src/code/AGENTS.md](src/code/AGENTS.md) tells how |
 | `src/<name>.test.ts` | The test of each helper file, with a case that passes and a case that must fail |
 | `src/testing/page.ts` | The page of a test: `clearPage`, `addStyle` and `addHtml`. Only the tests use it |
