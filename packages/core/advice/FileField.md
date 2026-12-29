@@ -1,5 +1,5 @@
 ---
-description: "A form field where the user chooses 1 or more files, on the native file input of the browser."
+description: "A form field where the user chooses 1 or more files to send with the form. For a file in a message to an agent, use a Composer."
 tags: [advice, component]
 timestamp: 2026-12-23T19:40:00Z
 ---
@@ -9,11 +9,13 @@ timestamp: 2026-12-23T19:40:00Z
 ## Use it when
 
 - The user sends 1 or more files with a form, such as a list or an image.
+- The form needs a file of a known type, such as a price list in CSV. Give the types in `accept`.
 
 ## Use something else when
 
 - The user can also paste the text of the file: use a TextArea.
 - The user adds a file to a message for an agent: use a Composer with `attachLabel`.
+- The value is a short text, such as the address of a file: use a Field.
 
 ## Needs
 

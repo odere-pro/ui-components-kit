@@ -33,9 +33,9 @@ const orders = [
       </thead>
       <tbody>
         {orders.map(({ customer, order, state, label, tone }) => <tr data-values={state}>
-          <th scope="row">{customer}</th>
-          <td>{order}</td>
-          <td><Badge label={label} tone={tone} /></td>
+          <th scope="row" data-short>{customer}</th>
+          <td data-short>{order}</td>
+          <td data-short><Badge label={label} tone={tone} /></td>
         </tr>)}
       </tbody>
     </Fragment>

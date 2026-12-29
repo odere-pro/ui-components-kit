@@ -55,12 +55,22 @@ const looks = {
     hover: { background: FILL },
     held: { background: FILL },
   },
-  'a WorkSummary': {
-    selector: '.ui-work-summary',
-    rest: { text: '--ui-color-muted' },
-    hover: { text: '--ui-color-text' },
-    held: { text: '--ui-color-text' },
+  'a row of a Table': {
+    selector: '.ui-table tbody > tr:not([data-part="detail-row"])',
+    rest: { background: 'rgba(0, 0, 0, 0)' },
+    hover: { background: '--ui-color-surface' },
+    held: { background: '--ui-color-surface' },
   },
+  'a closed WorkSummary': {
+    selector: '.ui-work-summary[aria-expanded="false"]',
+    rest: { background: 'rgba(0, 0, 0, 0)', text: '--ui-color-muted' },
+    hover: { background: 'rgba(0, 0, 0, 0)', text: '--ui-color-text' },
+    held: { background: 'rgba(0, 0, 0, 0)', text: '--ui-color-text' },
+  },
+  'an open WorkSummary': same('.ui-work-summary[aria-expanded="true"]', {
+    background: '--ui-color-text',
+    text: '--ui-color-page',
+  }),
   'a Field': same('.ui-field input:enabled:not([aria-invalid])', {
     cursor: 'text',
     edge: '--ui-color-subtle',
@@ -265,5 +275,21 @@ test('a finger gets taller rows in the Toc and the PartNav than a mouse', async 
   for (const name of ['toc', 'partNav']) {
     assert.ok(finger[name] >= finger.large, `${name}: ${finger[name]} px`);
     assert.ok(mouse[name] < mouse.large, `${name} with a mouse: ${mouse[name]} px`);
+  }
+});
+
+test('the sign after a title shows with the pointer on the title, and always for a finger', async () => {
+  const shown = (link) => link.evaluate((element) => getComputedStyle(element).opacity);
+  for (const [hasTouch, rest] of [
+    [false, '0'],
+    [true, '1'],
+  ]) {
+    const page = await openPage(browser, '/pattern/document/', { hasTouch, isMobile: hasTouch });
+    const title = page.locator('#start-install > h3');
+    await page.mouse.move(0, 0);
+    assert.equal(await shown(title.locator('a')), rest);
+    await title.hover();
+    assert.equal(await shown(title.locator('a')), '1');
+    await page.context().close();
   }
 });

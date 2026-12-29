@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # TaskCard
 
-**Bottom line:** A card for 1 task of an agent: its state, age, branch and diff size, with a button that opens the review.
+**Bottom line:** A card for 1 task of an agent with its state, age, branch and diff size. Its button opens the review, and the card is not the review.
 
 ## Why
 

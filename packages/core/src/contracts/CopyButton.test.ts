@@ -2,15 +2,19 @@ import { describe, expect, it } from 'vitest';
 import { copyButton, copyButtonProblems, fits } from './index.ts';
 
 describe('W21-11 CopyButton: the result texts and the longer name', () => {
-  it('has the props label, done, error, errorLabel and an optional description', () => {
+  it('has 4 required texts and 3 optional props', () => {
     expect(Object.keys(copyButton.props)).toEqual([
       'label',
       'done',
       'error',
       'errorLabel',
       'description',
+      'language',
+      'labelHidden',
     ]);
     expect(copyButton.props.description).toEqual({ type: 'string', optional: true });
+    expect(copyButton.props.language).toEqual({ type: 'string', optional: true });
+    expect(copyButton.props.labelHidden).toEqual({ type: 'boolean', optional: true });
   });
 
   it('has a fixture with a description, and each fixture fits and gives no problem', () => {

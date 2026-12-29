@@ -101,7 +101,7 @@ The owner took the recommended option of each question on 2026-12-22. This table
 | DS-1 | The native `article` and `h1` elements. The page has one `h1`. A Part title is an `h2` and a Section title is an `h3` (Q-1), so the headings go down from the `h1` with no gap (T-3, WCAG 1.3.1). Part Q-8 asks how the level reaches them. The landmarks come from the [Frame](Frame.md). No ARIA role. A line of text takes the width of its content (L-2). The title and each heading wrap a long word (`overflow-wrap: anywhere`), so the page reflows at 320 CSS px (WCAG 1.4.10) |
 | DS-2 | `color.text` on `color.page` 17.66:1 light and 16.44:1 dark, on `color.surface` 16.29:1 light and 15.12:1 dark (C-5). The title is large text, so it passes 3:1 as well. The DocLayout adds no other text colour |
 | DS-3 | The style reads only the variables of the section "Tokens" and those of the Frame. It holds no raw colour, size or font value. The size on the top bar step reads `type.h2.*` (Q-2 option B) |
-| DS-4 | The spec uses the terms DocLayout, Frame, Part, Section, Kicker, Lead, slot, screen, `leftLabel`, `rightLabel`, `sideControls`, `kicker`, `title` and fixture |
+| DS-4 | The spec uses the terms DocLayout, Frame, Part, Section, Kicker, Lead, slot, screen, `leftLabel`, `rightLabel`, `sideControls`, `rightWideOnly`, `kicker`, `title` and fixture |
 | DS-5 | Not a control. The DocLayout has no focus ring |
 | DS-6 | Not a control. The DocLayout has no target size |
 | DS-7 | The DocLayout has no transition and no animation (M-3, M-5) |
@@ -116,6 +116,7 @@ The owner took the recommended option of each question on 2026-12-22. This table
 | `leftOnly` | `title: "A guide"`, `kicker: "Guides"`, `leftLabel: "Guides"`, the left slot and the text as `default`, no right slot | A document with no outline. The text takes the rest of the width |
 | `skipLink` | As `default`, with `skipLabel: "Skip to the content"` | The skip link of the Frame |
 | `sideControls` | As `default`, with `sideControls: true` | The edge and the toggle of each side slot |
+| `rightWideOnly` | As `default`, with `rightWideOnly: true` | In a frame of 1265 px, the right slot does not show. At 1266 px, it shows (Q-7) |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
@@ -129,7 +130,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 
 - The tests check `fullWidth` and `shortLines` in each library.
 - Show each fixture in the dark mode and the light mode.
-- The fixture names `default`, `noKicker`, `long`, `leftOnly`, `skipLink` and `sideControls` are the names of the core contract. The cases `narrow`, `word`, `withParts`, `fullWidth` and `shortLines` are new.
+- The fixture names `default`, `noKicker`, `long`, `leftOnly`, `skipLink`, `sideControls` and `rightWideOnly` are the names of the core contract. The cases `narrow`, `word`, `withParts`, `fullWidth` and `shortLines` are new.
 
 ## Questions to the owner
 

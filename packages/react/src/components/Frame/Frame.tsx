@@ -35,14 +35,19 @@ export default function Frame({ children, top, header, left, right, ...props }: 
   const uid = useId();
   const twoSides = hasContent(right);
   const hasLeft = !hasContent(top) || hasContent(left);
-  const { leftLabel, rightLabel, skipLabel, sideControls, ...attributes } = givenProps(
-    frame.props,
-    checked('Frame', props, (given) => frameProblems(given, twoSides)),
-  );
+  const { leftLabel, rightLabel, skipLabel, sideControls, rightWideOnly, ...attributes } =
+    givenProps(
+      frame.props,
+      checked('Frame', props, (given) => frameProblems(given, twoSides)),
+    );
   const controls = sideControls === true;
   const leftId = partId('frame', 'left', uid);
   const rightId = partId('frame', 'right', uid);
-  const own = { className: 'ui-frame', 'data-ui-side-controls': controls ? '' : undefined };
+  const own = {
+    className: 'ui-frame',
+    'data-ui-side-controls': controls ? '' : undefined,
+    'data-ui-right-wide-only': rightWideOnly === true ? '' : undefined,
+  };
   return (
     <PageTexts>
       <div {...rootAttributes(own, attributes)}>

@@ -21,6 +21,27 @@ describe('W22-2 Figure: alt with a picture, no alt check with a drawing', () => 
     expect(figureProblems({ caption: 'Figure 3: the 3 steps.' })).toEqual([]);
   });
 
+  it('Q-9 refuses openLabel with no caption or no closeLabel', () => {
+    const caption = 'Figure 3: the 3 steps.';
+    const openLabel = 'Open large';
+    expect(figureProblems({ caption, openLabel, closeLabel: 'Close' })).toEqual([]);
+    expect(figureProblems({ caption, closeLabel: 'Close' })).toEqual([]);
+    expect(figureProblems({ openLabel, closeLabel: 'Close' })).toEqual([
+      'caption: a Figure with openLabel needs a caption, the name of its window',
+    ]);
+    expect(figureProblems({ caption, openLabel })).toEqual([
+      'closeLabel: a Figure with openLabel needs the label of the button that closes the window',
+    ]);
+  });
+
+  it('Q-10 refuses a wide drawing with no caption', () => {
+    expect(figureProblems({ caption: 'Figure 3: the 3 steps.', wide: true })).toEqual([]);
+    expect(figureProblems({ wide: false })).toEqual([]);
+    expect(figureProblems({ wide: true })).toEqual([
+      'caption: a wide Figure needs a caption, the name of its scroll box',
+    ]);
+  });
+
   it('makes alt optional, and gives a meaning to an empty alt', () => {
     expect(figure.props.alt).toEqual({
       type: 'string',

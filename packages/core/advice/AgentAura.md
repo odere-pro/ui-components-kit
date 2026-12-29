@@ -1,5 +1,5 @@
 ---
-description: "A line and a soft light around a control while an agent works on it."
+description: "A line and a soft light around 1 control, such as a Field or a Button, while an agent works on it. An AgentState tells the state of the agent in words."
 tags: [advice, component]
 timestamp: 2026-12-23T13:00:00Z
 ---
@@ -9,6 +9,7 @@ timestamp: 2026-12-23T13:00:00Z
 ## Use it when
 
 - An agent works on 1 control, and the user must see which one: a Button, a Field, a TextArea, a Select or a Checkbox.
+- An agent fills a value of a form while the user looks, such as the title of an order.
 
 ## Use something else when
 

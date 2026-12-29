@@ -54,12 +54,13 @@ A page with rows in the slot `rowsContent` can give a row a note: more detail th
 - The row itself is the control. A press on a place of the row opens its note, and a second press closes it. A press on a Link or a Button in the row does only the action of that part. A press that ends a selection of text does nothing.
 - The behaviour writes `tabindex="0"` on the row. Enter and Space do the same as a press (WCAG 2.1.1).
 - A chevron at the start of the first cell shows that the row opens. It has the muted colour and `aria-hidden="true"`. It points down while the note is open.
+- After a press or a key on the row, a status region after the table says the new state 1 time. The focus stays on the row.
 - The `tr` has no `aria-expanded` and no role. ARIA permits `aria-expanded` on a row only in a `treegrid`, and axe reports it. A role such as `button` would take the cells away from a screen reader.
 - So the first cell holds a [VisuallyHidden](VisuallyHidden.md) text with the state, such as "Details closed" and "Details open". The page gives the 2 texts in `data-closed-label` and `data-open-label` on the `tbody`. The behaviour writes the text, and stops with no change of the table when one is missing.
 - The note is the next `tr`, with `data-part="detail-row"` and an `id`. It has 1 `td` with a `colspan` over each column. The `td` holds a heading with the name of the row, the content and a quiet Button that closes the note.
 - The behaviour `rowNotes` of core opens and closes the notes. 1 note is open at a time.
 - Escape in the note and the close Button close it, and the focus goes back to the row (WCAG 2.4.3). When the note opens, the focus stays on the row, and the next Tab goes into the note.
-- An address with the `id` of the row, such as `#case-10`, opens its note, also when the page loads.
+- An address with the `id` of the row, such as `#case-10`, opens its note, also when the page loads. If a filter hides the row, the note opens when the row shows again.
 - A [FilterBar](FilterBar.md) does not count a note. When it hides the row, the note closes.
 - The note is as wide as the part of the table that shows, so the user does not scroll to the side to read it.
 - With no script, each note shows, and no row has a chevron or a `tabindex`. The style hides a closed note only in `@media (scripting: enabled)`. In print, only the open note shows.
@@ -115,10 +116,11 @@ A page with rows in the slot `rowsContent` can give a row a note: more detail th
 
 | State | When it applies | Look and rule |
 |---|---|---|
+| hover | The pointer is on a body row | The row has `color.surface`, with the fade of M-3 (Q-24) |
 | focus-visible | The scroll box has the keyboard focus | A 2 px ring in the focus colour, 2 px outside the edge. The layout does not move (L-4) |
 
 - When the columns are wider than the container, the scroll box scrolls to the side. The scrollbar is a thin thumb in the line colour on a clear track (M-4, Q-12). The base style gives these colours to each scroll area, so the Table style sets only the thin width.
-- A row with a note is a control. On hover it has `color.surface`, with the fade of M-3 and the pointer `pointer`. On `:focus-visible` it has the 2 px ring inside its edge, because the scroll box cuts a ring outside it (L-4).
+- A row with a note is a control. On hover it has `color.surface`, with the fade of M-3 and the pointer `pointer`. On `:focus-visible` it has the 2 px ring inside its edge, because the scroll box cuts a ring outside it (L-4). The first cell and the last cell of each row have 8 px at the side (`space.3`), so the ring crosses no text.
 - Each other body row has `color.surface` on hover too, with the fade of M-3 (Q-24). It is a help for the eye, not a sign of a control, so the pointer does not change. On a [Card](Card.md), the 2 colours are the same and nothing shows. A device with no hover shows no fill.
 - A row never shows a state with colour. A row with an error has no wash (S-3, K-5, P-7).
 
@@ -132,11 +134,13 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `size.row.compact` | `--ui-size-row-compact` | 34 px: 33 px plus the 1 px line | K-7, L-4 | The height of a row with `compact`, for logs and dense data (Q-1) |
 | `space.5` | `--ui-space-5` | 21 px | K-7, L-3 | The space between columns in a comfortable row: P of 55 px |
 | `space.4` | `--ui-space-4` | 13 px | K-7, L-3 | The space between columns in a compact row: P of 34 px. The space above and under the text of a cell in a comfortable row, so a cell with wrapped text keeps 13 px from the lines (Q-6) |
-| `space.3` | `--ui-space-3` | 8 px | K-7, L-1 | From the header cell text to the header line. From the caption to the header row (Q-3) |
+| `space.3` | `--ui-space-3` | 8 px | K-7, L-1 | From the header cell text to the header line. From the caption to the header row (Q-3). In a table with notes, from the 2 ends of a row to its text (Q-21) |
 | `border.width` | `--ui-border-width` | 1 px, inside the size | L-4 | The header line and the line under each row |
 | `color.line` | `--ui-color-line` | Light `#D5D4D0`, dark `#333333` | L-4, K-7, C-1, C-2 | The header line, the row lines and the scrollbar thumb. Decoration only. Not an ink line |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The text of each cell |
 | `color.surface` | `--ui-color-surface` | The surface | M-3 | A body row, on hover (Q-21, Q-24) |
+| `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms | M-3 | The fade of the fill of a row (Q-24) |
+| `height.large` | `--ui-height-large` | 55 px | S-5 | In the style of the [Frame](Frame.md): the place of a header row that stays under its top bar (Q-22) |
 | `color.page` | `--ui-color-page` | The ground | C-1, C-2 | Behind a header row that stays in place. On a Card, it is `color.surface` (Q-22) |
 | `space.9` | `--ui-space-9` | 144 px | L-1 | The least width of a long cell (Q-23) |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2 | The text of each header cell: C-1 gives muted for labels. The caption (Q-3) |
@@ -172,7 +176,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | DS-4 | The spec uses the terms Table, DataTable, FilterBar, caption, focus ring, focus-visible, slot, line, text, ground and space. Proposed terms are at the end |
 | DS-5 | On `:focus-visible`, the scroll box shows a 2 px outline in `color.focus` with an offset of 2 px (L-4). Do not remove the outline with no ring in its place |
 | DS-6 | The scroll box is the one control of the Table, with each row that has a note. Such a row is 34 px high or more. A Link in a cell is an inline target. The scroll box is as large as the Table, so it is larger than 24 by 24 px. The scrollbar is a control of the browser, so WCAG 2.5.8 does not apply to its thumb |
-| DS-7 | The Table has no transition and no animation. Reduced motion has nothing to stop (M-5) |
+| DS-7 | The fill of a row on hover is the only transition, with the fade of M-3. With reduced motion, the fill changes with no fade (M-5) |
 
 ## Fixtures
 
@@ -184,6 +188,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `captionHidden` | `caption: "Orders"`, `captionHidden: true`, `head: ["Day", "Result", "Time (h)"]`, `rows: [["Monday", "Pass", "2.5"]]`, `numeric: [2]` | A table with a name that does not show |
 | `total` | `caption: "Items of order 2178"`, `head: ["Item", "Pieces", "Price"]`, `rows: [["Wool blanket, grey", "1", "549 kr"], ["Candle holder, brass", "1", "199 kr"]]`, `numeric: [1, 2]`, `total: ["Total", "2", "748 kr"]` | A total row in weight 500 at the end (Q-18) |
 | `totalCompact` | `caption: "Orders of each store"`, `head: ["Store", "Orders", "Total"]`, 4 rows, `numeric: [1, 2]`, `compact: true`, `total: ["Total of the 4 stores with an order this week", "14", "14 032 kr"]` | A total row of 34 px with a long name that wraps in a narrow column |
+| `stickyHead` | The caption, the `head` and the `numeric` of `default`, `stickyHead: true`, and 40 rows: `day-01` to `day-40`, `Fail` in each fourth row from the first and `Pass` in the others, and a time from `1.5` to `5.4`. A story shows it in a frame of 1000 px and of 320 px | At 1000 px, the header row stays at the top of the window, and no row shows through it. At 320 px, the table scrolls in its box, and the header row scrolls with the rows (Q-22) |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
@@ -192,7 +197,6 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `shortCells` | `caption: "Checks of each rule"`, `head: ["Rule", "Result", "Note"]`, `rows: [["R-M10", "Not checked", "A note of 32 characters is short"], ["R-M11", "Pass", "A note of 33 characters can wrap."]]`, in a frame of 390 px | The first 5 short cells and the note of 32 characters stay on 1 line. The note of 33 characters wraps (Q-19) |
 | `shortCellsSlot` | The words of `shortCells` in the slot `rowsContent`, with a Link in the first cell of each row | The page writes `data-short`. The look is the look of `shortCells` |
 | `firstLine` | As `shortCells`, with `head: ["Rule of the project", "Result", "Note"]` | The header cell stays on 1 line. The 3 cells of the second row align on their first line (Q-20) |
-| `stickyHead` | As `default` with 40 rows, `stickyHead: true`, in a frame of 1000 px and of 320 px | At 1000 px, the header row stays at the top of the window, and no row shows through it. At 320 px, the table scrolls in its box, and the header row scrolls with the rows (Q-22) |
 | `longCell` | As `shortCells`, with 4 short columns and 1 long cell, in a frame of 320 px | The long cell is 144 px wide or more. The page does not scroll to the side (Q-23) |
 | `rowHover` | As `default`. The test puts the pointer on a row | The row has `color.surface`. Each text in it has 4.5:1 or more (Q-24) |
 | `rowNote` | 3 rows in the slot `rowsContent`, each with a note, under a FilterBar | A press on the row and Enter on the row open the note under it. A second press closes it, and a second note closes the first. Escape closes it, and the focus is on the row. The hidden text says the state. A press on a Link in the row opens no note. The count of the FilterBar is 3 (Q-21) |

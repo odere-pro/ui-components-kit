@@ -43,17 +43,17 @@ export default function OrderRows() {
             data-state={state}
             data-total={kronor(total)}
           >
-            <td data-choose="">
+            <td data-short="" data-choose="">
               <Checkbox name="order" value={number} label={`Choose order ${number}`} labelHidden />
             </td>
-            <th scope="row">
+            <th scope="row" data-short="">
               <Link href={orderHref(number)} label={number} />
             </th>
-            <td>{store}</td>
-            <td data-wide="detail">
+            <td data-short="">{store}</td>
+            <td data-short="" data-wide="detail">
               <time dateTime={day}>{day}</time>
             </td>
-            <td>
+            <td data-short="">
               {rowStates.map(({ value, label, tone }) => (
                 <Badge
                   key={value}
@@ -64,13 +64,13 @@ export default function OrderRows() {
                 />
               ))}
             </td>
-            <td data-wide="detail" data-num="">
+            <td data-short="" data-wide="detail" data-num="">
               {items}
             </td>
-            <td data-wide="" data-num="">
+            <td data-short="" data-wide="" data-num="">
               {kronor(total)}
             </td>
-            <td data-row-menu="actions">
+            <td data-short="" data-row-menu="actions">
               <Menu
                 label={`Actions of order ${number}`}
                 items={entriesFor(store)}

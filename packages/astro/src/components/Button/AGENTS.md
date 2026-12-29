@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Button
 
-**Bottom line:** A control that starts an action on the page: save, delete, run, open a dialog.
+**Bottom line:** A control that starts an action on the page, such as save, delete, run or open a Dialog. To go to another page, use a Link.
 
 ## Why
 
@@ -25,6 +25,8 @@ All files of the Button are in this folder: the code, the example, the stories a
 | `Button.test.ts` | The tests of the HTML that it renders |
 | `example/Button.astro` | The example: the code to copy for a first use |
 | `example/ButtonExample.stories.ts` | Shows the example in Storybook |
+| `stories/ButtonCases.stories.ts` | More cases in Storybook, each with its check |
+| `stories/ButtonOpen.astro` | Used by the stories only |
 | `stories/button-form.ts` | Used by the stories only |
 | `stories/button-look.ts` | Used by the stories only |
 

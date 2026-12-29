@@ -1,0 +1,15 @@
+---
+import type { CopyButtonProps } from '@odere-pro/ui-components-kit-core';
+import CopyButton from '../CopyButton.astro';
+
+interface Props {
+  texts: CopyButtonProps;
+  descriptions: string[];
+}
+
+const { texts, descriptions } = Astro.props;
+---
+
+{descriptions.map((description) => <CopyButton {...texts} description={description}
+  ><pre><code>make check</code></pre></CopyButton
+>)}

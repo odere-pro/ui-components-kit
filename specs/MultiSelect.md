@@ -152,6 +152,7 @@ These cases are not fixtures of the core contract:
 |---|---|---|
 | `keyboard` | As `empty` | Enter, Space, Tab and Escape, and the summary after each change |
 | `atTheEnd` | As `default`, near the end of the viewport | A panel above its control |
+| `invalidOpen` | As `invalid`, with the panel open | The error edge around the ink fill |
 
 ## Questions to the owner
 

@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # FilterBar
 
-**Bottom line:** A row of chips that shows only the rows of a table or the cards of a list with 1 value, and tells how many show. It can also search by name.
+**Bottom line:** A row of chips above a table or a list of cards. A press shows only the rows of 1 value, and a text tells how many show. A search by name can join it.
 
 ## Why
 
@@ -30,6 +30,8 @@ All files of the FilterBar are in this folder: the code, the example, the storie
 | `stories/FilterBarCards.astro` | Used by the stories only |
 | `stories/FilterBarCards.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FilterBarCases.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FilterBarNotes.astro` | Used by the stories only |
+| `stories/FilterBarNotes.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FilterBarOwnRows.astro` | Used by the stories only |
 | `stories/FilterBarTable.astro` | Used by the stories only |
 

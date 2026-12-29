@@ -26,6 +26,7 @@
     line-height: var(--ui-type-small-line-height);
     letter-spacing: var(--ui-type-small-letter-spacing);
     text-align: start;
+    white-space: normal;
     overflow-wrap: anywhere;
     box-shadow: var(--ui-shadow-soft);
   }

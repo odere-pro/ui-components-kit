@@ -59,7 +59,17 @@ const words = (story: string, astro: string, react: string): ReactException => (
   reason: 'The sentence tells how this library does it.',
 });
 
+const language = (story: string): ReactException => ({
+  story,
+  astro: 'class="language-astro"',
+  react: 'class="language-tsx"',
+  reason: 'The page shows code for its own framework.',
+  everywhere: true,
+});
+
 export const guideExceptions: readonly ReactException[] = [
+  language(PRINCIPLES),
+  language(LAYOUT),
   {
     story: PRINCIPLES,
     astro: 'a set of Astro components',

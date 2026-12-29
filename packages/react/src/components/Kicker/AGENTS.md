@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Kicker
 
-**Bottom line:** A very short label above a heading that tells where the part sits, such as its number or its group.
+**Bottom line:** A very short label above a heading that you build yourself. It tells where the part sits, such as Part 1. A Lead tells the point, under the heading.
 
 ## Why
 

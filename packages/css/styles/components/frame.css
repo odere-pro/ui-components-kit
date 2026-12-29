@@ -86,7 +86,13 @@
   }
 
   .ui-frame > main > [data-slot='content'] {
+    position: relative;
+    z-index: 0;
     padding: 0 var(--ui-space-7) var(--ui-space-8);
+  }
+
+  .ui-frame > main .ui-page-foot {
+    margin-block-start: var(--ui-space-8);
   }
 
   .ui-frame > main:focus {
@@ -203,6 +209,36 @@
     outline-offset: calc(-1 * (var(--ui-focus-width) + var(--ui-focus-offset)));
   }
 
+  .ui-frame > [data-part$='-handle'][data-pointer] {
+    outline: none;
+  }
+
+  :root[data-left-collapsed]
+    .ui-frame[data-ui-side-controls]
+    > [data-part='left-toggle']
+    > .ui-button[aria-expanded='true'],
+  :root[data-right-collapsed]
+    .ui-frame[data-ui-side-controls]
+    > [data-part='right-toggle']
+    > .ui-button[aria-expanded='true'] {
+    background: var(--ui-color-fill-quiet);
+    color: var(--ui-color-text);
+    forced-color-adjust: auto;
+  }
+
+  :root[data-left-collapsed]
+    .ui-frame[data-ui-side-controls]
+    > [data-part='left-toggle']
+    > .ui-button[aria-expanded='true']
+    > svg,
+  :root[data-right-collapsed]
+    .ui-frame[data-ui-side-controls]
+    > [data-part='right-toggle']
+    > .ui-button[aria-expanded='true']
+    > svg {
+    color: var(--ui-color-muted);
+  }
+
   .ui-frame > a {
     position: absolute;
     z-index: 2;
@@ -277,6 +313,17 @@
     scroll-margin-block-start: var(--ui-height-large);
   }
 
+  .ui-frame:has(> [data-slot='top']) > main .ui-table[data-fits] > table > thead th {
+    inset-block-start: var(--ui-height-large);
+  }
+
+  .ui-frame:has(> [data-slot='top']) > main .ui-table[data-fits] > table > tbody :is(tr, tr *) {
+    scroll-margin-block-start: calc(
+      var(--ui-height-large) + var(--ui-type-label-line-height) + var(--ui-space-3) +
+        var(--ui-border-width)
+    );
+  }
+
   .ui-frame:not(:has(> [data-slot='left']))::before {
     display: none;
   }
@@ -312,6 +359,10 @@
 
     :root[data-left-collapsed] .ui-frame[data-ui-side-controls] > :is(main, [data-slot='right']) {
       grid-column-start: 1;
+    }
+
+    :root[data-left-collapsed] .ui-frame[data-ui-side-controls] > main {
+      isolation: isolate;
     }
   }
 
@@ -361,6 +412,7 @@
     }
 
     :root[data-right-collapsed] .ui-frame[data-ui-side-controls] > main {
+      isolation: isolate;
       grid-column-end: -1;
     }
   }
@@ -381,6 +433,10 @@
 
     .ui-frame:not(:has(> [data-slot='left'])) > [data-slot='right'] {
       grid-column-start: 1;
+    }
+
+    .ui-frame[data-ui-right-wide-only] > [data-slot='right'] {
+      display: none;
     }
   }
 
@@ -414,6 +470,12 @@
 
     .ui-frame > [data-slot='left']:has([aria-expanded]) {
       overflow: visible;
+    }
+
+    .ui-frame
+      > :is([data-slot='top'], [data-slot='left'])
+      :is(.ui-link, .ui-progress-bar > :is(label, p)) {
+      color: var(--ui-color-text);
     }
 
     .ui-frame > [data-slot='left'] .ui-link {
@@ -455,6 +517,17 @@
       scroll-margin-block-start: var(--ui-height-large);
     }
 
+    .ui-frame:has(> [data-slot='left']) > main .ui-table[data-fits] > table > thead th {
+      inset-block-start: var(--ui-height-large);
+    }
+
+    .ui-frame:has(> [data-slot='left']) > main .ui-table[data-fits] > table > tbody :is(tr, tr *) {
+      scroll-margin-block-start: calc(
+        var(--ui-height-large) + var(--ui-type-label-line-height) + var(--ui-space-3) +
+          var(--ui-border-width)
+      );
+    }
+
     @media (scripting: none) {
       .ui-frame:has(> [data-slot='left'] [aria-expanded]) {
         grid-template-rows: auto auto 1fr;
@@ -487,6 +560,76 @@
 
     .ui-frame:not(:has(> [data-slot='left'])) > main {
       margin-block-start: 0;
+    }
+
+    .ui-frame > :is([data-slot='top'], [data-slot='left']) {
+      border-block-end: var(--ui-border-width) solid var(--ui-color-line);
+    }
+
+    @supports (backdrop-filter: blur(1px)) {
+      .ui-frame
+        > :is([data-slot='top'], [data-slot='left']):not(
+          :focus-visible,
+          :has(:focus-visible, [aria-expanded='true'])
+        ) {
+        background: color-mix(in srgb, var(--ui-color-side) 60%, transparent);
+        backdrop-filter: blur(var(--ui-space-3)) saturate(160%);
+      }
+
+      @media (prefers-reduced-transparency: reduce) {
+        .ui-frame
+          > :is([data-slot='top'], [data-slot='left']):not(
+            :focus-visible,
+            :has(:focus-visible, [aria-expanded='true'])
+          ) {
+          background: var(--ui-color-side);
+          backdrop-filter: none;
+        }
+      }
+
+      @media (forced-colors: active) {
+        .ui-frame
+          > :is([data-slot='top'], [data-slot='left']):not(
+            :focus-visible,
+            :has(:focus-visible, [aria-expanded='true'])
+          ) {
+          background: var(--ui-color-side);
+          backdrop-filter: none;
+        }
+      }
+    }
+
+    .ui-frame > :is([data-slot='top'], [data-slot='left']) .ui-link[aria-current] {
+      font-weight: var(--ui-type-h4-weight);
+    }
+
+    .ui-frame
+      > :is([data-slot='top'], [data-slot='left'])
+      .ui-button:not([data-seal], [aria-expanded='true'], [aria-pressed='true']) {
+      background: linear-gradient(var(--ui-color-fill-quiet) 0 0) var(--ui-color-side);
+    }
+
+    .ui-frame
+      > :is([data-slot='top'], [data-slot='left'])
+      .ui-button:not([data-seal], [aria-expanded='true'], [aria-pressed='true']):hover:not(
+        :disabled
+      ) {
+      background: linear-gradient(var(--ui-color-fill-quiet-hover) 0 0) var(--ui-color-side);
+    }
+
+    .ui-frame
+      > :is([data-slot='top'], [data-slot='left'])
+      .ui-button:not([data-seal], [aria-expanded='true'], [aria-pressed='true']):active:not(
+        :disabled
+      ) {
+      background: linear-gradient(var(--ui-color-fill-quiet-pressed) 0 0) var(--ui-color-side);
+    }
+
+    .ui-frame
+      > :is([data-slot='top'], [data-slot='left'])
+      .ui-button:not([data-seal], [aria-expanded='true'], [aria-pressed='true'])
+      > svg {
+      color: var(--ui-color-text);
     }
 
     @media (scripting: none) {
@@ -545,7 +688,8 @@
     .ui-frame::before,
     .ui-frame::after,
     .ui-frame > [data-slot='top'],
-    .ui-frame > aside,
+    .ui-frame > [data-slot='left'],
+    .ui-frame > [data-slot='right'],
     .ui-frame > a,
     .ui-frame > :is([data-part$='-toggle'], [data-part$='-handle']) {
       display: none;

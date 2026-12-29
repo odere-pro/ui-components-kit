@@ -38,13 +38,13 @@ describe('W22-5 DataTable renders the CSV text as a Table at build time', () => 
       /<thead><tr><th scope="col">city<\/th><th scope="col">people<\/th><\/tr><\/thead>/,
     );
     expect(html).toMatch(
-      /<tr data-values(="")?><th scope="row">North town<\/th><td>1200<\/td><\/tr>/,
+      /<tr data-values(="")?><th scope="row" data-short(="")?>North town<\/th><td data-short(="")?>1200<\/td><\/tr>/,
     );
   });
 
   it('writes an empty first cell as a plain cell, so no th is empty', async () => {
     const html = await render({ caption: 'x', csv: 'a,b\n,x' });
-    expect(html).toMatch(/<tr data-values(="")?><td><\/td><td>x<\/td><\/tr>/);
+    expect(html).toMatch(/<tr data-values(="")?><td><\/td><td data-short(="")?>x<\/td><\/tr>/);
   });
 
   it('writes the filter values of each row in data-values', async () => {
@@ -59,10 +59,10 @@ describe('W22-5 DataTable renders the CSV text as a Table at build time', () => 
   it('shows a Badge with the tone of its key when the whole cell text is a key of badges', async () => {
     const html = await render(dataTable.fixtures.default);
     expect(html).toContain(
-      '<td><span class="ui-badge" data-tone="pass"><span aria-hidden="true"></span><span>Pass</span></span></td>',
+      '<td data-short><span class="ui-badge" data-tone="pass"><span aria-hidden="true"></span><span>Pass</span></span></td>',
     );
     expect(html).toContain('data-tone="fail"');
-    expect(html).toContain('<td>late</td>');
+    expect(html).toContain('<td data-short>late</td>');
     const exact = await render({
       caption: 'x',
       csv: 'a,b\nx,pass\ny,Pass ok',
@@ -90,9 +90,9 @@ describe('W22-5 DataTable renders the CSV text as a Table at build time', () => 
     expect(html).toContain('<th scope="col">State</th>');
     expect(html).toContain('<th scope="col" data-column="code">Branch</th>');
     expect(html).toContain('<th scope="col" data-column="number">Age</th>');
-    expect(html).toContain('<td>done</td>');
-    expect(html).toContain('<td data-column="code">agent/a</td>');
-    expect(html).toContain('<td data-column="number">2 min</td>');
+    expect(html).toContain('<td data-short>done</td>');
+    expect(html).toContain('<td data-column="code" data-short>agent/a</td>');
+    expect(html).toContain('<td data-column="number" data-short>2 min</td>');
   });
 
   it('writes data-compact and hides the caption as the Table does', async () => {
@@ -112,8 +112,8 @@ describe('W22-5 DataTable renders the CSV text as a Table at build time', () => 
       caption: 'Quoted cells',
       csv: 'name,note\nitem-1,"one, two"\nitem-2,"say ""yes"""',
     });
-    expect(html).toContain('<td>one, two</td>');
-    expect(html).toContain('<td>say &quot;yes&quot;</td>');
+    expect(html).toContain('<td data-short>one, two</td>');
+    expect(html).toContain('<td data-short>say &quot;yes&quot;</td>');
   });
 
   it('writes the header row and an empty body for a CSV with no body row (DataTable Q-3)', async () => {
@@ -131,7 +131,7 @@ describe('W22-5 DataTable renders the CSV text as a Table at build time', () => 
   it('writes the total row in a tfoot, with no filter values, no Badge and no AgentState', async () => {
     const html = await render(dataTable.fixtures.total);
     expect(html).toContain(
-      '</tbody><tfoot><tr><th scope="row">Total of the 2 towns</th><td data-column="number">2000</td></tr></tfoot></table>',
+      '</tbody><tfoot><tr><th scope="row" data-short>Total of the 2 towns</th><td data-column="number" data-short>2000</td></tr></tfoot></table>',
     );
     const words = await render({
       caption: 'x',
@@ -142,9 +142,36 @@ describe('W22-5 DataTable renders the CSV text as a Table at build time', () => 
       total: ['Pass', 'Pass'],
     });
     expect(words).toContain(
-      '<tfoot><tr><th scope="row">Pass</th><td>Pass</td><td></td></tr></tfoot>',
+      '<tfoot><tr><th scope="row" data-short>Pass</th><td data-short>Pass</td><td></td></tr></tfoot>',
     );
     expect(await render(dataTable.fixtures.plain)).not.toContain('tfoot');
+  });
+
+  it('writes data-short on each body cell of 1 to 32 characters, in each kind of column (DataTable Q-14)', async () => {
+    const html = await render({
+      caption: 'Checks of each rule',
+      csv: 'rule,result,note\nR-M10,Not checked,A note of 32 characters is short\nR-M11,Pass,A note of 33 characters can wrap.\nR-M12,,',
+      badges: { Pass: 'pass' },
+      columns: { note: 'code' },
+    });
+    const cells = tagsOf(html.slice(html.indexOf('<tbody')), 't[dh]');
+    expect(cells.map((tag) => tag.includes('data-short'))).toEqual([
+      ...[true, true, true],
+      ...[true, true, false],
+      ...[true, false, false],
+    ]);
+    expect(tagsOf(html, 'th').filter((tag) => /scope="col".*data-short/.test(tag))).toEqual([]);
+    const long = 'A label of more than 32 characters';
+    const badge = await render({ caption: 'x', csv: `a,b\nx,${long}`, badges: { [long]: 'warn' } });
+    expect(badge).toContain('<td><span class="ui-badge"');
+  });
+
+  it('marks the scroll box of a header row that stays, and only with stickyHead (DataTable Q-16)', async () => {
+    const boxOf = (html: string) => /<div[^>]*>/.exec(html)?.[0] ?? '';
+    expect(boxOf(await render(dataTable.fixtures.stickyHead))).toContain('data-ui-sticky-head');
+    expect(await render(dataTable.fixtures.default)).not.toContain('data-ui-sticky-head');
+    expect(await render(dataTable.fixtures.stickyHead)).toContain('<script');
+    expect(await render(dataTable.fixtures.default)).not.toContain('<script');
   });
 
   it('writes no style attribute and no inline handler', async () => {

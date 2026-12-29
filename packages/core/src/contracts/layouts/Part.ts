@@ -1,4 +1,12 @@
-import { defineContract, mayBeEmpty, number, optional, string, type PropsOf } from '../schema.ts';
+import {
+  boolean,
+  defineContract,
+  mayBeEmpty,
+  number,
+  optional,
+  string,
+  type PropsOf,
+} from '../schema.ts';
 import { problemsOf } from '../given.ts';
 import { elementIdProblems, emptyText } from '../problems.ts';
 
@@ -11,6 +19,7 @@ export const part = defineContract({
     kicker: mayBeEmpty(string(), 'a Part with no Kicker'),
     title: string(),
     lead: optional(string()),
+    showNumber: optional(boolean()),
     level: optional(number()),
   },
   fixtures: {
@@ -37,6 +46,7 @@ export const part = defineContract({
       lead: 'What the part sets up.',
       level: 2,
     },
+    showNumber: { id: 'start', number: '1', kicker: '', title: 'Start', showNumber: true },
   },
 });
 

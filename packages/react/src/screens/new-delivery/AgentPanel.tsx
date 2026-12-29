@@ -31,8 +31,10 @@ const planRows = (
   <tbody>
     {plan.map(({ name, label }) => (
       <tr key={name}>
-        <th scope="row">{label}</th>
-        <td data-plan={name} data-empty="">
+        <th scope="row" data-short="">
+          {label}
+        </th>
+        <td data-short="" data-plan={name} data-empty="">
           Not set
         </td>
       </tr>

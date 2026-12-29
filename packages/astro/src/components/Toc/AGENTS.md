@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Toc
 
-**Bottom line:** A list of links to the sections of 1 part of a document, that marks the section in view.
+**Bottom line:** A list of links to the sections of 1 part of a text, that marks the section in view. A PartNav lists the parts of the full page.
 
 ## Why
 
@@ -21,10 +21,11 @@ All files of the Toc are in this folder: the code, the example, the stories and 
 | File | Role |
 |---|---|
 | `Toc.astro` | The component. An app gets this file |
-| `Toc.stories.ts` | The states in Storybook, each with its check |
 | `Toc.test.ts` | The tests of the HTML that it renders |
 | `example/Toc.astro` | The example: the code to copy for a first use |
 | `example/TocExample.stories.ts` | Shows the example in Storybook |
+| `stories/Toc.stories.ts` | The states in Storybook, each with its check |
+| `stories/TocFramed.stories.ts` | More cases in Storybook, each with its check |
 
 The component needs:
 

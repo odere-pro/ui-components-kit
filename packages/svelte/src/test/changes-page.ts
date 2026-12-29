@@ -7,18 +7,26 @@ import BarChart from '../components/BarChart/BarChart.svelte';
 import ChangePreview from '../components/ChangePreview/ChangePreview.svelte';
 import Checkbox from '../components/Checkbox/Checkbox.svelte';
 import Field from '../components/Field/Field.svelte';
+import InlineCommand from '../components/InlineCommand/InlineCommand.svelte';
 import InlineDiff from '../components/InlineDiff/InlineDiff.svelte';
+import Kbd from '../components/Kbd/Kbd.svelte';
 import MultiSelect from '../components/MultiSelect/MultiSelect.svelte';
 import OptionGroup from '../components/OptionGroup/OptionGroup.svelte';
+import Pager from '../components/Pager/Pager.svelte';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.svelte';
 import SearchDialog from '../components/SearchDialog/SearchDialog.svelte';
 import Slider from '../components/Slider/Slider.svelte';
+import StatusBar from '../components/StatusBar/StatusBar.svelte';
+import Tabs from '../components/Tabs/Tabs.svelte';
+import TagField from '../components/TagField/TagField.svelte';
 import Toast from '../components/Toast/Toast.svelte';
 import WorkSummaryExample from '../components/WorkSummary/example/WorkSummary.svelte';
 import AuraProbe from './AuraProbe.svelte';
+import CardGridProbe from './CardGridProbe.svelte';
 import ChangesProbe from './ChangesProbe.svelte';
 import TaskListProbe from './TaskListProbe.svelte';
 import CopyProbe from './CopyProbe.svelte';
+import FigureProbe from './FigureProbe.svelte';
 import TooltipProbe from './TooltipProbe.svelte';
 
 type Values = Record<string, unknown>;
@@ -36,6 +44,7 @@ const parts = {
   AgentAura: [AuraProbe, { stateLabel: 'The agent writes' }],
   Autocomplete: [Autocomplete, core.autocomplete.fixtures.default],
   BarChart: [BarChart, core.barChart.fixtures.default],
+  CardGrid: [CardGridProbe, core.cardGrid.fixtures.arrange],
   ChangePreview: [ChangePreview, core.changePreview.fixtures.default],
   Checkbox: [Checkbox, core.checkbox.fixtures.default],
   CopyButton: [CopyProbe, {}],
@@ -43,14 +52,23 @@ const parts = {
     Field,
     { label: 'Name', name: 'name', invalidLabel: 'Invalid.', message: 'Write a name.' },
   ],
+  Figure: [
+    FigureProbe,
+    { caption: 'Figure 3: the 3 steps.', openLabel: 'Open large', closeLabel: 'Close' },
+  ],
+  InlineCommand: [InlineCommand, core.inlineCommand.fixtures.default],
   InlineDiff: [
     InlineDiff,
     { ...core.inlineDiff.fixtures.default, hunks: hunksWith(undefined, undefined) },
   ],
+  Kbd: [Kbd, core.kbd.fixtures.default],
   MultiSelect: [MultiSelect, core.multiSelect.fixtures.default],
   OptionGroup: [OptionGroup, core.optionGroup.fixtures.disabledOption],
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, core.searchDialog.fixtures.default],
+  StatusBar: [StatusBar, core.statusBar.fixtures.default],
+  Pager: [Pager, core.pager.fixtures.default],
+  Tabs: [Tabs, { ...core.tabs.fixtures.closable }],
   TaskList: [
     TaskListProbe,
     {
@@ -61,6 +79,7 @@ const parts = {
     },
   ],
   Slider: [Slider, { label: 'Distance', name: 'distance', value: 10, valueLabel: '{value} km' }],
+  TagField: [TagField, core.tagField.fixtures.default],
   Toast: [Toast, core.toast.fixtures.default],
   Tooltip: [TooltipProbe, {}],
   WorkSummaryExample: [WorkSummaryExample, {}],

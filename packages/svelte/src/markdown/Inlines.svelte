@@ -18,7 +18,9 @@
       </Own>{:else}<Own
         {node}
         {texts}
-      />{/if}{:else if node.type === 'text'}{node.text}{:else if node.type === 'code'}<code>
+      />{/if}{:else if node.type === 'text'}{#if node.unbroken}<span data-unbroken>
+        {node.text}
+      </span>{:else}{node.text}{/if}{:else if node.type === 'code'}<code>
       {node.text}
     </code>{:else if node.type === 'anchor'}<span id={node.id} tabindex="-1"
     ></span>{:else if node.type === 'break'}<br />{:else if node.type === 'inlineFigure'}<img

@@ -10,6 +10,8 @@ import {
 } from '../schema.ts';
 import { givenProps, problemsOf } from '../given.ts';
 import { emptyText, numberProblems } from '../problems.ts';
+import { BAR, barLayout, barLift, general, withUnit } from '../../behaviours/charts.ts';
+import type { LegendProps } from './Legend.ts';
 
 export const barChart = defineContract({
   name: 'BarChart',
@@ -111,6 +113,61 @@ export const drawnBarChart = <P extends BarChartProps>(props: P): Drawn<P> => {
     ...(isMeasured ? { measured } : {}),
     ...(target === undefined || given.texts.target === undefined ? {} : { target }),
   } as Drawn<P>;
+};
+
+export type BarChartColumn = {
+  label: string;
+  isMarked: boolean;
+  height: number;
+  lift: number;
+  number: string | undefined;
+  cell: string;
+};
+
+export type BarChartGoal = {
+  line: number;
+  header: string;
+  cell: string;
+  keys: LegendProps['items'];
+};
+
+export type BarChartData = { columns: BarChartColumn[]; goal?: BarChartGoal };
+
+const goalOf = (line: number, target: number, { unit, texts }: Given): BarChartGoal => {
+  const cell = withUnit(target, unit);
+  const { measuredKey } = texts;
+  return {
+    line,
+    header: texts.target ?? '',
+    cell,
+    keys: [
+      { key: 'context', label: texts.budget },
+      ...(measuredKey === undefined ? [] : [{ key: 'measured' as const, label: measuredKey }]),
+      { key: 'target', label: `${texts.target} ${cell}` },
+    ],
+  };
+};
+
+export const barChartData = (props: BarChartProps): BarChartData => {
+  const drawn: Given = drawnBarChart(props);
+  const { steps, marked, measured, target, unit, texts } = drawn;
+  const bars =
+    measured === undefined ? steps : [...steps, { label: texts.measured ?? '', value: measured }];
+  const markedBar = marked ?? steps.length;
+  const values = bars.map((bar) => bar.value);
+  const layout = barLayout(values, markedBar, target);
+  const columns = bars.map(({ label, value }, i) => {
+    const isMarked = i === markedBar;
+    const height = layout.heights[i] ?? 0;
+    const full = withUnit(value, unit);
+    const cell = isMarked && texts.marked !== undefined ? `${full} ${texts.marked}` : full;
+    const short = bars.length > BAR.numbers ? undefined : general(value);
+    const lift = layout.target === undefined ? 0 : barLift(layout.target, height);
+    return { label, isMarked, height, lift, number: isMarked ? cell : short, cell };
+  });
+  return target === undefined
+    ? { columns }
+    : { columns, goal: goalOf(layout.target ?? 0, target, drawn) };
 };
 
 const markedProblems = ({ steps, marked, measured }: Given): string[] => {

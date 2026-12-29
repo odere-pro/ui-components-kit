@@ -23,6 +23,9 @@ Bottom line: build a document, a guide or a settings page with a [DocLayout](../
 | [Kicker](../../specs/Kicker.md) | The short label above the title. It shows only when `kicker` has a value |
 | [PartNav](../../specs/PartNav.md) | The links to the parts, in the left slot |
 | [Toc](../../specs/Toc.md) | The links to the sections of one part, in the right slot |
+| [PartMenu](../../specs/PartMenu.md) | The same links as the Toc, at the start of a part, on a screen with no right column |
+| [PartEnd](../../specs/PartEnd.md) | The links to the part before and the part after, as the last element of a part |
+| [PageFoot](../../specs/PageFoot.md) | The version and the date of the text, as the last element of the default slot |
 
 ## How it works
 
@@ -49,13 +52,14 @@ A landing area is the first area of a document site, before part 1. It tells the
 - A document site has 1 landing area or none. Only the start page has it.
 - Use a [Frame](../../specs/Frame.md) for this page, not a DocLayout. The PageTitle writes the `h1`, and a DocLayout would write a second one.
 - Put the PageTitle in the slot `header` of the Frame. Set `tallMesh` to let the mesh go on behind the Cards.
-- Give each Part `level={2}`.
+- Give each Part and each Card `level={2}`.
 - On the tall mesh, put each Link and each muted text in a Card. Put no seal button there (S-2). The [PageTitle](../../specs/PageTitle.md) has the limits.
 
 ## Examples
 
 | Example | What it shows |
 |---|---|
+| The story `Landing` of the [PageTitle](../../specs/PageTitle.md) in Storybook | A landing area on a tall mesh, with 1 Card for each role |
 | `Compositions/Navigation/Examples/Reading progress` in Storybook | A document of 9 parts. The side column and the outline follow the reader |
 | `Compositions/Forms/Examples/Settings form` in Storybook | A settings page with checks, a summary of the faults and a save |
 

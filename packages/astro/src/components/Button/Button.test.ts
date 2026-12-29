@@ -78,6 +78,17 @@ describe('W21-4 Button renders a native button from its props', () => {
     expect((await render(button.fixtures.plainPressed)).tag).toContain('aria-pressed="true"');
   });
 
+  it('Q-16 writes aria-expanded as the part gives it, and never with aria-pressed', async () => {
+    for (const value of ['false', 'true']) {
+      const { tag } = await render({ ...button.fixtures.default, 'aria-expanded': value });
+      expect(tag).toContain(`aria-expanded="${value}"`);
+      expect(tag).not.toContain('aria-pressed');
+    }
+    for (const [name, fixture] of Object.entries(button.fixtures)) {
+      expect((await render(fixture)).tag, name).not.toContain('aria-expanded');
+    }
+  });
+
   it('writes data-seal only for the seal look', async () => {
     expect((await render(button.fixtures.seal)).tag).toMatch(/data-seal(="")?[\s>]/);
     expect((await render(button.fixtures.default)).tag).not.toContain('data-seal');

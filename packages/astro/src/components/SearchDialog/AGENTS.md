@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # SearchDialog
 
-**Bottom line:** A search window over the page that a key shortcut or a button opens, with results in groups.
+**Bottom line:** A window on top of the page where the user finds a page, a record or an action of the full app by its name. A shortcut or a button opens it.
 
 ## Why
 
@@ -21,10 +21,13 @@ All files of the SearchDialog are in this folder: the code, the example, the sto
 | File | Role |
 |---|---|
 | `SearchDialog.astro` | The component. An app gets this file |
-| `SearchDialog.stories.ts` | The states in Storybook, each with its check |
 | `SearchDialog.test.ts` | The tests of the HTML that it renders |
 | `example/SearchDialog.astro` | The example: the code to copy for a first use |
 | `example/SearchDialogExample.stories.ts` | Shows the example in Storybook |
+| `stories/SearchDialog.stories.ts` | The states in Storybook, each with its check |
+| `stories/SearchDialogKeys.stories.ts` | More cases in Storybook, each with its check |
+| `stories/SearchDialogPlaces.stories.ts` | More cases in Storybook, each with its check |
+| `stories/SearchPlace.astro` | Used by the stories only |
 
 The component needs:
 

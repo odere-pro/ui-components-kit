@@ -1,5 +1,5 @@
 ---
-description: "The changed parts of 1 file, where the user accepts or rejects each part and can undo each decision."
+description: "The changed lines of 1 file, where the user accepts or rejects each part and can undo each decision. A ChangePreview has 1 decision for the full change."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -8,7 +8,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use it when
 
-- An agent changed a file, and the user reviews each part of the change.
+- An agent changed a file, and the user reviews each part of the change, such as 3 of 5 new lines.
 - A ReviewPanel shows the changes of 1 file. Put the InlineDiff in its slot `changes`.
 
 ## Use something else when

@@ -1,0 +1,154 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-status-bar {
+    min-inline-size: 0;
+    padding-inline: var(--ui-space-4);
+    border-block-start: var(--ui-border-width) solid var(--ui-color-line);
+    background: var(--ui-color-page);
+    color: var(--ui-color-muted);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .ui-status-bar > [data-part='list'] {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-status-bar [data-part='item'] {
+    display: flex;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin: 0;
+  }
+
+  .ui-status-bar [data-part='item'][data-end] {
+    margin-inline-start: auto;
+  }
+
+  .ui-status-bar [data-part='item'][data-tone] {
+    color: var(--ui-color-text);
+  }
+
+  .ui-status-bar [data-part='item'] > * {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-2);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: var(--ui-height-control);
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--ui-space-3);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration-line: none;
+    transition-property: background-color, color;
+    transition-duration: var(--ui-duration-hover);
+    transition-timing-function: var(--ui-easing-hover);
+  }
+
+  .ui-status-bar [data-part='item'] > * > span:last-child {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-status-bar [data-part='mark'] {
+    flex: none;
+    inline-size: var(--ui-space-2);
+    block-size: var(--ui-space-2);
+  }
+
+  .ui-status-bar [data-tone='pass'] [data-part='mark'] {
+    background: var(--ui-color-agent-done);
+  }
+
+  .ui-status-bar [data-tone='fail'] [data-part='mark'] {
+    background: var(--ui-color-agent-error);
+  }
+
+  .ui-status-bar [data-tone='warn'] [data-part='mark'] {
+    background: var(--ui-color-agent-waiting-for-input);
+  }
+
+  .ui-status-bar [data-part='item'] > button {
+    cursor: pointer;
+  }
+
+  .ui-status-bar [data-part='item'] > :focus-visible {
+    outline: var(--ui-focus-width) solid var(--ui-color-focus);
+    outline-offset: calc(-1 * (var(--ui-focus-width) + var(--ui-focus-offset)));
+  }
+
+  .ui-status-bar [data-part='item'] > a:hover,
+  .ui-status-bar [data-part='item'] > button:hover {
+    background: var(--ui-color-fill-quiet);
+    color: var(--ui-color-text);
+  }
+
+  .ui-status-bar [data-part='item'] > a:active,
+  .ui-status-bar [data-part='item'] > button:active {
+    background: var(--ui-color-fill-quiet-pressed);
+  }
+
+  .ui-status-bar [data-part='item'] > button[aria-expanded='true'] {
+    outline-color: var(--ui-color-page);
+    background: var(--ui-color-text);
+    color: var(--ui-color-page);
+  }
+
+  [data-mode='print'] .ui-status-bar {
+    display: none;
+  }
+
+  @media (pointer: coarse) {
+    .ui-status-bar [data-part='item'] > a,
+    .ui-status-bar [data-part='item'] > button {
+      min-block-size: var(--ui-height-large);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ui-status-bar [data-tone] [data-part='mark'] {
+      background: CanvasText;
+    }
+
+    .ui-status-bar [data-part='item'] > button[aria-expanded='true'] {
+      forced-color-adjust: none;
+      outline-color: HighlightText;
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    .ui-status-bar [data-tone] > button[aria-expanded='true'] > [data-part='mark'] {
+      background: HighlightText;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-status-bar [data-part='item'] > * {
+      transition: none;
+    }
+  }
+
+  @media print {
+    .ui-status-bar {
+      display: none;
+    }
+  }
+}

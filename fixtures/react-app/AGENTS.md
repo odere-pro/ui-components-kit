@@ -78,6 +78,7 @@ A story mounts a part in the browser, from the source. It cannot find a file tha
 | `test/requests.test.mjs` | 3 requests at the same time give the 2 Markdown texts the same ids as 1 request. Each request waits in its Suspense border, so the renders overlap |
 | `test/copied.test.mjs` | The code of the Code panel works, wide and on a phone, in both builds |
 | `test/checks.mjs` | 1 check for each component with a behaviour. It uses the component as a user does |
+| `test/list-checks.mjs` | The checks of the Table, the DataTable and the Pager. `test/checks.mjs` takes them, and `heard` with them |
 | `test/filled.mjs` | The checks of the line that says who filled a form part. `takesOver` proves that the line shows, and that it goes away when the user changes the value |
 | `test/watch.mjs` | Runs in the page before its scripts. It counts the listeners on the window, the document, `html`, `body` and media queries, the observers and the intervals |
 | `test/faults.mjs` | Finds an id that shows 2 times, a reference to no id, and a page that scrolls sideways |

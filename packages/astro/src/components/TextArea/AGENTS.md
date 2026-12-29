@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # TextArea
 
-**Bottom line:** A form field for a text of more than 1 line, on the native textarea of the browser.
+**Bottom line:** A form field for a text of more than 1 line, such as a reason or a comment. For a message to an agent, use a Composer.
 
 ## Why
 

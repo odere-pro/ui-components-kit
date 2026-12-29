@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # AgentLine
 
-**Bottom line:** A quiet line at the top of a card of an agent: the word Agent, the state in words and the run time.
+**Bottom line:** A quiet line above the title of a card: the word Agent, the state in words and the run time. An AgentState is stronger, for a row where the state is the main fact.
 
 ## Why
 

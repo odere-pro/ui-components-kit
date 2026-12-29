@@ -21,10 +21,10 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 
 - A separate prop turns on the seal look. The variants `plain` and `chip` stay as they are.
 - A toggle is a button with 2 states. A toggle that turns something on and off has `aria-pressed`. A toggle that opens and closes a part has `aria-expanded`. No button has the 2 attributes.
-- A toggle that is on or open has an ink fill, as the checked box of K-4. Its label and its icon have the page colour. A toggle that is off or closed has the quiet fill.
+- A toggle that is on or open has an ink fill, as the checked box of K-4. Its label and its icon have the page colour. A toggle that is off or closed has the quiet fill. The closed Button of a StatusBar and the closed WorkSummary have no fill, because they are a line of text until the user points at them.
 - The ink fill does not change on hover or while the user holds the button. It stays in print. In forced colours, it has the system colours of a selected text.
 - The toggles with `aria-pressed` are a chip, a `plain` Button with a pressed state and the ModeSwitch.
-- The toggles with `aria-expanded` are the buttons of a side column, a Menu, a Popover, a MultiSelect, an AppNav and a WorkSummary. A field with a list, such as the Autocomplete, is not a button.
+- The toggles with `aria-expanded` are the buttons of a side column, a Menu, a Popover, a MultiSelect, an AppNav and a WorkSummary, and the Buttons of a StatusBar. The label of a Disclosure is a toggle too. It is a native `summary`, so the browser tells if it is open, and it has no `aria-expanded`. A field with a list, such as the Autocomplete, is not a button.
 
 | Part | Control | Large control | Note |
 |---|---|---|---|
@@ -167,6 +167,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - Exception: a link of the `PartNav` has the Label role in the muted colour and no underline, because its list shows that it is a link. On hover, it has the text colour. The link of the current part and its number have the text colour, and the links of the other parts stay muted. The current link has no line at its start, so its text does not move. With forced colours it has an underline, because the 2 text colours are then the same.
 - Exception: the sign `#` after a heading, which goes to that heading, has the muted colour and no underline. It shows on hover and with the keyboard focus, and always on a device with no hover.
 - Exception: a link of the `AppNav` has no underline and no line at its start. Its look is the navigation row of S-1 in [layout.md](layout.md).
+- Exception: a link of the `Breadcrumbs` has the Label role in the muted colour and no underline, as in a `PartNav`. On hover, it has the text colour. With forced colours, each link has an underline, because the 2 text colours are then the same.
 - In a side column of 880 px screens and wider, a link of a `PartNav` or a `Toc` stays on 1 line. A longer one ends with "…", and a pointer shows its full text.
 - Outside a `PartNav` and an `AppNav`, the Link to the current page or section has a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text (L-4 of [component-rules.md](component-rules.md)).
 - A link that leaves the site shows the icon `open` (M-2) after its text: 16 px, 8 px from the text, in the text colour.

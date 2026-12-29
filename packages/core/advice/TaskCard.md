@@ -1,5 +1,5 @@
 ---
-description: "A card for 1 task of an agent: its state, age, branch and diff size, with a button that opens the review."
+description: "A card for 1 task of an agent with its state, age, branch and diff size. Its button opens the review, and the card is not the review."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -17,6 +17,9 @@ timestamp: 2026-12-23T12:30:00Z
 - The item is not a task of an agent, or it has no branch: use a Card.
 - The user compares many tasks by their values: use a DataTable with a FilterBar.
 - The page shows only the state: use an AgentState.
+- The card is your own, and a quiet line tells the state of the agent: use an AgentLine.
+- The page shows the review of the task: use a ReviewPanel.
+- The page only names the agent: use an AgentLabel.
 
 ## Needs
 

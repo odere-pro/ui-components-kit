@@ -68,6 +68,24 @@ describe('a component whose content comes or changes later', () => {
     expect(faults).toEqual([]);
   });
 
+  it('an InlineCommand copies the new command and keeps the focus after the props change', async () => {
+    await listenToClipboard();
+    await show('InlineCommand');
+    const command = page.locator('button.ui-inline-command');
+    await command.focus();
+    await command.press('Enter');
+    await expect.poll(async () => (await copied()).at(-1)).toBe('make check');
+    await expect.poll(() => command.getAttribute('data-state')).toBe('done');
+    await change({ command: 'make test', label: 'Take', done: 'Taken' });
+    expect(await command.getAttribute('data-state')).toBeNull();
+    expect((await command.textContent())?.trim()).toBe('Take make test');
+    expect(await command.evaluate((node) => node === document.activeElement)).toBe(true);
+    await command.press('Enter');
+    await expect.poll(async () => (await copied()).at(-1)).toBe('make test');
+    await expect.poll(() => page.locator('[data-part="live"]').textContent()).toBe('Taken');
+    expect(faults).toEqual([]);
+  });
+
   const edge = () =>
     page.locator('.ui-agent-aura').evaluate(({ dataset, style }: HTMLElement) => ({
       corner: style.borderRadius,

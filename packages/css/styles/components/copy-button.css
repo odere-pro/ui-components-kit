@@ -1,5 +1,7 @@
 @layer reset, tokens, base, components;
 
+@import url('./visually-hidden.css');
+
 @layer components {
   .ui-copy-button {
     position: relative;
@@ -9,31 +11,147 @@
   }
 
   .ui-copy-button > button {
+    display: inline-grid;
+    grid-template-columns: auto minmax(0, auto);
+    align-content: center;
     align-self: flex-end;
+    gap: 0 var(--ui-space-3);
   }
 
-  .ui-copy-button > pre {
-    margin: 0;
-    padding: calc(var(--ui-space-4) - var(--ui-border-width));
+  .ui-copy-button > button > svg {
+    display: none;
+    grid-area: 1 / 1;
+  }
+
+  .ui-copy-button > button > [data-ui-copy-label] {
+    grid-area: 1 / 2;
+  }
+
+  .ui-copy-button > button::before,
+  .ui-copy-button > button::after {
+    content: attr(data-label);
+    grid-area: 2 / 2;
+    block-size: 0;
+    visibility: hidden;
+  }
+
+  .ui-copy-button > button::after {
+    content: attr(data-done);
+    grid-area: 3 / 2;
+  }
+
+  .ui-copy-button > button[data-state='error']::before,
+  .ui-copy-button > button[data-state='error']::after {
+    content: none;
+  }
+
+  .ui-copy-button:has(> pre:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(50%);
+    gap: 0;
+  }
+
+  .ui-copy-button:has(> pre:not([hidden]))::before {
+    content: '';
+    grid-area: 1 / 1 / 2 / -1;
     border: var(--ui-border-width) solid var(--ui-color-line);
     border-radius: var(--ui-radius-control);
     corner-shape: squircle;
+    pointer-events: none;
+  }
+
+  .ui-copy-button > pre {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--ui-space-4);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+
+  .ui-copy-button > pre:not([hidden]) ~ pre {
+    grid-area: auto / 1 / auto / -1;
+  }
+
+  .ui-copy-button:has(> pre:not([hidden])) > button {
+    grid-area: 1 / 2;
+    align-self: start;
+    margin-block: var(--ui-space-3);
+    margin-inline-end: var(--ui-space-3);
+  }
+
+  .ui-copy-button:has(> pre:not([hidden])) > button[data-state='error'] {
+    grid-area: 2 / 1 / auto / -1;
+    justify-self: end;
+    margin-block-end: 0;
+    margin-inline-end: 0;
+  }
+
+  .ui-copy-button:has(> button[data-state='error']) > pre {
+    grid-column-end: -1;
+  }
+
+  .ui-copy-button > [data-part='language'] {
+    z-index: 1;
+    grid-area: 1 / 1;
+    place-self: start;
+    max-inline-size: calc(100% - var(--ui-space-3));
+    margin-inline-start: var(--ui-space-3);
+    padding-inline: calc(var(--ui-space-3) / 2);
+    translate: 0 -50%;
+    background: var(--ui-color-page);
+    color: var(--ui-color-muted);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+    overflow-wrap: anywhere;
+    user-select: none;
+  }
+
+  :is(.ui-card, .ui-dialog, .ui-popover) .ui-copy-button > [data-part='language'] {
+    background: var(--ui-color-surface);
   }
 
   .ui-copy-button > [data-ui-copy-live] {
     position: absolute;
   }
 
-  .ui-copy-button > button > svg {
-    display: none;
-  }
-
   .ui-copy-button > button:not([data-state]) > svg:nth-of-type(1),
   .ui-copy-button > button[data-state='done'] > svg:nth-of-type(2),
   .ui-copy-button > button[data-state='error'] > svg:nth-of-type(3) {
     display: block;
+  }
+
+  .ui-copy-button[data-label-hidden] > button:not([data-state='error']) {
+    position: relative;
+    grid-template-columns: auto;
+    justify-content: center;
+    gap: 0;
+    inline-size: var(--ui-height-control);
+    padding-inline: 0;
+  }
+
+  .ui-copy-button[data-label-hidden] > button::before,
+  .ui-copy-button[data-label-hidden] > button::after {
+    content: none;
+  }
+
+  .ui-copy-button [data-code='option'] {
+    color: var(--ui-color-code-option);
+  }
+
+  .ui-copy-button [data-code='name'] {
+    color: var(--ui-color-code-name);
+  }
+
+  .ui-copy-button [data-code='string'] {
+    color: var(--ui-color-code-string);
+  }
+
+  .ui-copy-button [data-code='comment'] {
+    color: var(--ui-color-code-comment);
   }
 
   @media print {

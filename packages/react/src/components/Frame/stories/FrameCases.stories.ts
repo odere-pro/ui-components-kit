@@ -41,7 +41,7 @@ const placesOf = async (canvas: HTMLElement, width: number) => {
     throw new Error('no Frame in the story');
   const bar = width < 880;
   const at = (what: string) => `${what}, ${String(width)} px`;
-  await near(start.width, bar ? width : sideWidth(0.35), at('width of the left slot'));
+  await near(start.width, bar ? width : sideWidth(0.5), at('width of the left slot'));
   await near(start.top, box.top, at('top of the left slot'));
   await near(content.left, bar ? box.left : start.right, at('start of the main slot'));
   await near(content.top, bar ? start.bottom : box.top, at('top of the main slot'));
@@ -49,7 +49,7 @@ const placesOf = async (canvas: HTMLElement, width: number) => {
     await near(content.right, box.right, at('end of the main slot'));
   if (end === undefined) return;
   await near(end.right, box.right, at('end of the right slot'));
-  if (width >= 1266) await near(end.width, sideWidth(0.1), at('width of the right slot'));
+  if (width >= 1266) await near(end.width, sideWidth(0.65), at('width of the right slot'));
   await near(end.top, width < 1266 ? content.bottom : box.top, at('top of the right slot'));
   await near(end.left, width < 1266 ? content.left : content.right, at('start of the right slot'));
 };

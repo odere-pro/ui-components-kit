@@ -30,8 +30,8 @@ const main = {
   },
 };
 const slots = { left, default: main, right };
-const LEFT = sideWidth(0.35);
-const RIGHT = sideWidth(0.1);
+const LEFT = sideWidth(0.5);
+const RIGHT = sideWidth(0.65);
 
 const parts = (root: HTMLElement) => ({
   frame: firstOf<HTMLElement>(root, '.ui-frame'),
@@ -230,6 +230,19 @@ export const Laptop = {
       content.getBoundingClientRect().bottom,
     );
     await expect(getComputedStyle(end).position).toBe('static');
+  },
+};
+
+export const RightWideOnly = {
+  args: { ...fixtures.rightWideOnly, slots },
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '1265px';
+    const { frame: box, main: content } = parts(canvasElement);
+    await expect(rightOf(canvasElement)).not.toBeVisible();
+    await near(content.getBoundingClientRect().right, box.getBoundingClientRect().right);
+    canvasElement.style.inlineSize = '1266px';
+    await expect(rightOf(canvasElement)).toBeVisible();
+    await near(rightOf(canvasElement).getBoundingClientRect().width, RIGHT);
   },
 };
 

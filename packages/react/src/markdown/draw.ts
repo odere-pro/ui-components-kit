@@ -3,6 +3,7 @@ import {
   parseMarkdown,
   type DataTableNode,
   type HeadingLevel,
+  type HeadingNode,
   type InlineNode,
   type MarkdownNode,
   type MarkdownOptions,
@@ -40,6 +41,14 @@ const LAST_LEVEL = 6;
 export const levelOf = (level: HeadingLevel, context: DrawContext): HeadingLevel =>
   Math.min(LAST_LEVEL, level + context.level - 1) as HeadingLevel;
 
+export const headingLinkName = (
+  { level, label }: HeadingNode,
+  { texts }: DrawContext,
+): string | undefined =>
+  texts.headingLink && (level === 2 || level === 3)
+    ? texts.headingLink.replace('{heading}', () => label)
+    : undefined;
+
 export const tableName = (table: TableNode | DataTableNode, texts: MarkdownTexts): string => {
   if (table.caption !== '') return table.caption;
   return table.number === 1 ? texts.table : `${texts.table} ${table.number}`;
@@ -68,7 +77,8 @@ export const numberColumns = (csv: string): Record<string, 'number'> => {
 export const joinTexts = (nodes: readonly InlineNode[]): InlineNode[] =>
   nodes.reduce<InlineNode[]>((joined, node) => {
     const last = joined.at(-1);
-    if (node.type !== 'text' || last?.type !== 'text') return [...joined, node];
+    if (node.type !== 'text' || last?.type !== 'text' || node.unbroken || last.unbroken)
+      return [...joined, node];
     return [...joined.slice(0, -1), { type: 'text', text: last.text + node.text }];
   }, []);
 

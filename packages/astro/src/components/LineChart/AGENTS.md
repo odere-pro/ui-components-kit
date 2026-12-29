@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # LineChart
 
-**Bottom line:** A line for 1 value over time, with the number of today at its end.
+**Bottom line:** A line for 1 value over time, with the last value marked and its number at the end. It shows if the value goes up or down.
 
 ## Why
 

@@ -115,7 +115,7 @@ export const SwitchesTheMode = {
     const canvas = await start(canvasElement);
     const root = document.documentElement;
     const first = root.dataset.mode ?? '';
-    const button = canvas.getByRole('button', { name: /switch to/ });
+    const button = canvas.getByRole('button', { name: 'Dark mode' });
     const before = tokenRgb('--ui-color-page');
     button.focus();
     await userEvent.keyboard('{Enter}');

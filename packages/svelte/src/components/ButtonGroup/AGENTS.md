@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # ButtonGroup
 
-**Bottom line:** A named row of Buttons that belong together: the actions of 1 item, or Buttons that are on or off.
+**Bottom line:** A named row of Buttons that belong together. It holds the 2 to 5 actions of 1 item, or Buttons that stay on or off and act at once.
 
 ## Why
 

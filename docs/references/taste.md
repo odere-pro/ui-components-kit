@@ -1400,3 +1400,17 @@ The owner reviewed the docs site of an app that uses the library. The session th
 - The glass is for the top bar of a phone only. The dislike of the glass toolbar (C3) stays for each other part.
 - S-2 and T-3 have the landing area as an exception (Q-10 of `specs/PageTitle.md`). The tall mesh is as high as the window (Q-11 of that spec).
 - [site-fixes.md](site-fixes.md) lists each fix and each open question.
+
+### Owner verdict on the built site fixes (2026-12-29)
+
+The owner read a list of the faults and the choices that the build found, and answered each point.
+
+| Point | Verdict | Words of the owner |
+|---|---|---|
+| The glass top bar stays at 60%, also in classic dark, where its text has 3.72:1 on white content | like | "keep glass effect" |
+| After a copy, the check mark of the InlineCommand is over the start of the next word for 1.5 s | accepted | "OK" |
+| A link to a hidden row turns on the first chip of the FilterBar and keeps the search text | accepted | "OK" |
+| The ModeSwitch breaks its props, so its changeset is `major` | accepted | "OK" |
+| The lead on a tall mesh has the text colour. K-9 does not name the BarList. No rule gives the space between the Cards and the first Part of a landing area | accepted | "OK" |
+
+- S-3 of [layout.md](../design/layout.md) has the exception for the classic theme. The limit of C-5 stays for each other text.

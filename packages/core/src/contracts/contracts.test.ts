@@ -26,8 +26,8 @@ describe('C-2a contracts of the 15 components that are not charts', () => {
     expect(plainComponents.every((c) => c.group === 'component')).toBe(true);
   });
 
-  it('keeps the 5 charts and the other 31 components apart from the 15', () => {
-    expect(components).toHaveLength(51);
+  it('keeps the 5 charts and the other 44 components apart from the 15', () => {
+    expect(components).toHaveLength(64);
   });
 
   it('has one contract for each component term', () => {
@@ -51,7 +51,7 @@ describe('C-2a contracts of the 15 components that are not charts', () => {
     const withIcon = plainComponents.filter((c) => c.iconLabels !== undefined);
 
     it('names the components with an icon alone', () => {
-      expect(withIcon.map((c) => c.name).sort()).toEqual(['Button', 'CopyButton', 'ModeSwitch']);
+      expect(withIcon.map((c) => c.name).sort()).toEqual(['Button', 'CopyButton']);
     });
 
     it.each(withIcon.map((c) => [c.name, c] as const))(

@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # OptionGroup
 
-**Bottom line:** A question with a short list of answers in a form, where the user picks 1.
+**Bottom line:** A question of a form with 2 to 6 answers that are all in view, where the user picks 1. A Select asks the same in less space.
 
 ## Why
 

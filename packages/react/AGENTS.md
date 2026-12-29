@@ -23,7 +23,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/markdown/PageTexts.tsx`, `use-text-on-page.ts`, `page-ids.ts`, `page-ids.test.ts` | Keep the ids of 2 texts apart. See [The ids of a Markdown text](#the-ids-of-a-markdown-text) |
 | `src/markdown-ids.test.ts`, `src/test/markdown-pages.tsx` | Test the ids on the server, in the hydration and after each change in Chromium |
 | `src/test/markdown/` | The Markdown files, the picture and the helpers of the stories of the Markdown |
-| `src/guide/` | The 11 pages of the design guide and their tools. The package does not ship them. Its `AGENTS.md` tells how to write a page |
+| `src/guide/` | The 12 pages of the design guide and their tools. The package does not ship them. Its `AGENTS.md` tells how to write a page |
 | `src/compositions/` | The example screens made of the components. The package does not ship them. Its `AGENTS.md` tells how an example works |
 | `src/screens/` | The 7 screens of an example app. The package does not ship them |
 | `src/screens.test.ts`, `src/test/screens-page.tsx` | Use each screen in StrictMode in Chromium, draw it again after a change of its script, then take it away |
@@ -49,6 +49,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/form-values*.test.ts`, `src/test/form-values-page.tsx` | Do the user action of each form control in Chromium, and compare the control with the state of the app |
 | `src/events.test.ts`, `src/test/events-page.tsx` | Do the user action of each event. The listener hears it 1 time, also after the prop changes. A component with `useEvents` and no case fails |
 | `src/changes*.test.ts`, `src/test/changes-page.tsx` | Change the props of a component that stays on the page |
+| `src/figure-changes.test.ts` | Change the drawing of a Figure while its window is open and after it closes. The drawing is on the page 1 time |
 | `src/frame-changes.test.ts` | The same cases for the side columns of a Frame |
 | `src/one-text.test.ts` | Draws each story of a component on the server. It fails when React puts `<!-- -->` between 2 texts |
 | `src/text-changes.test.ts`, `src/test/text-changes.tsx` | The same cases for the text, table and status components. They use the page of `changes-page.tsx` |
@@ -131,6 +132,7 @@ There are 3 known limits:
 - A form reset gives the first value back to the control and to `onChange`.
 - A list has the order of the options. `src/form/in-order.ts` gives this order to the list of the app too, so an app can keep its own order.
 - If the app starts with no value and listens with `onChange`, a form reset gives no value again.
+- React writes the `name` of each `input` again at each redraw. A behaviour that moves a name between inputs, such as the one of the TagField, needs a layout effect with no dependency list that calls it again.
 - `useFormValue` listens to the native events `input` and `change`, because a behaviour of `core` sends them too. React does not control the input itself, so a new value does not move the caret.
 - The value of `useFormValue` goes to `defaultValue` or `defaultChecked` of the native element.
 - React keeps the `value` attribute of a check box when the app takes `value` away. The Checkbox removes the attribute itself, so the form sends `on` again.

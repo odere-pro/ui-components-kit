@@ -3,6 +3,7 @@ import { expect, userEvent } from 'storybook/test';
 import AppNavFramed from './AppNavFramed.svelte';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { paragraphs, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
+import { fillsWithInk } from '@odere-pro/ui-components-kit-test-kit/toggle.ts';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -62,6 +63,7 @@ export const MobileOpen = {
     await userEvent.click(button);
     await expect(button).toHaveAttribute('aria-expanded', 'true');
     await expect(list).toBeVisible();
+    await fillsWithInk(button);
     const [barBox, listBox] = [bar, list].map((element) => element.getBoundingClientRect());
     await expect(listBox?.top).toBeCloseTo(barBox?.bottom ?? 0, 0);
     await expect(listBox?.left).toBeCloseTo(barBox?.left ?? 0, 0);

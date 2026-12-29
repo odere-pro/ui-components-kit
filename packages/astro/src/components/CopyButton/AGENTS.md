@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # CopyButton
 
-**Bottom line:** A button above a code block that copies its text and tells the user the result.
+**Bottom line:** A button in the corner of a code block that copies the full block and tells the user the result. For a short command in a sentence, use an InlineCommand.
 
 ## Why
 
@@ -25,6 +25,12 @@ All files of the CopyButton are in this folder: the code, the example, the stori
 | `CopyButton.test.ts` | The tests of the HTML that it renders |
 | `example/CopyButton.astro` | The example: the code to copy for a first use |
 | `example/CopyButtonExample.stories.ts` | Shows the example in Storybook |
+| `stories/ColouredCode.astro` | Used by the stories only |
+| `stories/CopyButtonInCell.astro` | Used by the stories only |
+| `stories/CopyButtonInCell.stories.ts` | More cases in Storybook, each with its check |
+| `stories/CopyButtonPair.astro` | Used by the stories only |
+| `stories/CopyButtonPair.stories.ts` | More cases in Storybook, each with its check |
+| `stories/copy-checks.ts` | Used by the stories only |
 
 The component needs:
 

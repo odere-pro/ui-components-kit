@@ -1,5 +1,5 @@
 ---
-description: "A row for each measure, with a bar for the value now and a dashed line for its own target."
+description: "A row for each measure, with a bar for the value now and a dashed line for its own target. The rows can have different units."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -14,6 +14,7 @@ timestamp: 2026-12-23T12:30:00Z
 ## Use something else when
 
 - The bars share 1 unit and the reader compares them: use a BarChart.
+- The rows have 1 unit, and the question is how much of each limit is used: use a BarList.
 - The value changes over time: use a LineChart.
 - 1 task goes from start to end: use a ProgressBar.
 - The numbers have no target: use StatTiles.

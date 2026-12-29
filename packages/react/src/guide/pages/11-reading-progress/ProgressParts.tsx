@@ -88,7 +88,7 @@ export default function ProgressParts({ sections }: Props) {
           </p>
         </div>
         <div className="progress-side">
-          <ModeSwitch dark="Dark" light="Light" toDark="switch to dark" toLight="switch to light" />
+          <ModeSwitch label="Dark mode" />
         </div>
       </div>
     </div>

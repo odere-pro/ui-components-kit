@@ -41,9 +41,10 @@ const bar = async (canvas: HTMLElement, width: number) => {
   await near(box.top, frameBox.top, 'top of the bar');
   await near(box.width, width, 'width of the bar');
   await expect(box.height).toBe(55);
-  await expect(getComputedStyle(firstOf(canvas, TOP)).backgroundColor).toBe(
-    tokenRgb('--ui-color-side'),
-  );
+  if (width >= 880)
+    await expect(getComputedStyle(firstOf(canvas, TOP)).backgroundColor).toBe(
+      tokenRgb('--ui-color-side'),
+    );
   return box;
 };
 
@@ -61,7 +62,7 @@ export const Top = {
     const [start, content, end] = [LEFT, 'main', RIGHT].map((name) => boxOf(canvasElement, name));
     if (!start || !content || !end) throw new Error('no columns in the story');
     for (const column of [start, content, end]) await near(column.top, box.bottom, 'top');
-    await near(start.width, sideWidth(0.35), 'width of the left slot');
+    await near(start.width, sideWidth(0.5), 'width of the left slot');
     await near(content.left, start.right, 'start of the main slot');
     await near(end.left, content.right, 'start of the right slot');
   },

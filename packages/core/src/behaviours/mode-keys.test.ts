@@ -1,11 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { bind, bound, fakeEnv, frames, modeSwitch, press } from './mode.fixtures.ts';
+import { bind, bound, fakeEnv, modeSwitch, press } from './mode.fixtures.ts';
 
 describe('W21-12 mode keys', () => {
   beforeEach(() => {
     delete document.documentElement.dataset.mode;
     document.body.replaceChildren();
-    frames.length = 0;
   });
 
   afterEach(() => bound.splice(0).forEach((unbind) => unbind()));
@@ -17,19 +16,19 @@ describe('W21-12 mode keys', () => {
     bind(env);
     press('t', document.body);
     expect(env.root.dataset.mode).toBeUndefined();
-    press('t', first.button);
+    press('t', first);
     expect(env.root.dataset.mode).toBe('light');
-    press('t', second.button);
+    press('t', second);
     expect(env.root.dataset.mode).toBe('light');
-    press('m', second.button);
+    press('m', second);
     expect(env.root.dataset.mode).toBe('dark');
-    press('m', second.button, { ctrlKey: true });
+    press('m', second, { ctrlKey: true });
     expect(env.root.dataset.mode).toBe('dark');
   });
 
   it('does nothing on a repeated key, so a held key does not flash the page between modes', () => {
     const { env } = fakeEnv();
-    const { button } = modeSwitch();
+    const button = modeSwitch();
     bind(env);
     press('t', button, { repeat: true });
     expect(env.root.dataset.mode).toBeUndefined();

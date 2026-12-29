@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # WorkSummary
 
-**Bottom line:** One line that sums up the work of an agent: run time, files read, files changed and commands. It opens the log.
+**Bottom line:** 1 line with the totals of the work of an agent: run time, files read, files changed and commands. A press on it opens the ProgressLog.
 
 ## Why
 

@@ -116,7 +116,7 @@ Both fonts use the Open Font License 1.1 (`OFL-1.1`). The library has no serif. 
 | H4 | 16 | 26 | 500 | 0 | Also H5 and H6. The title of a card |
 | Figure | 42 | 42 | 300 | -0.02em | Tabular figures |
 | Lead | 26 | 42 | 300 | 0 | The muted colour. Larger and lighter than the body |
-| Body | 16 | 26 | 400 | 0 | A line has 672 px or less |
+| Body | 16 | 26 | 400 | 0 | A line takes the full width of its content (L-2) |
 | Small | 13 | 21 | 400 | 0 | Short status text, such as the word of a state or a badge, with no change of case. The small text of a card, such as its facts. A caption, in the muted colour |
 | Label | 13 | 21 | 500 | 0.08em | Uppercase |
 | Button | 16 | 26 | 450 | 0 | The label of each button |
@@ -165,7 +165,8 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 - A side column of a screen does not use the 13 columns. S-6 gives its width, and the content takes the rest. No gutter is between them, because the side colour divides them.
 - The chat and the change use 2 equal columns.
 - A side text and its content can use 5 and 8 columns, because 8 ÷ 5 = 1.6. The chat does not use this split.
-- A line of body text has 672 px or less, about 65 characters.
+- A line of body text takes the full width of its content, as a table does. A page can limit it to 672 px, about 65 characters: it sets `--ui-width-text` to `var(--ui-width-measure)` on that content. A line over 80 characters is harder to read, so the limit is the better choice for a page that is only long text.
+- A lead, the text of a dialog and a toast keep the limit of 672 px (`width.measure`). An empty state has 5 of 8 parts of it.
 - A chart has a width to height ratio of 1.618 to 1.
 
 ## L-3: The padding rule of components
@@ -198,7 +199,7 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 ## L-4: Borders
 
 - Every border is 1 px. The focus ring is a 2 px outline with an offset of 2 px, so it does not move the layout.
-- A side slot of a frame touches the edge of the viewport. Its focus ring is inside its edge, from 2 px to 4 px in, so the viewport cannot cut it. An entry of a menu has the same ring inside its edge, so the ring does not touch the next entry. While the ring shows, a pressed entry has the hover fill, because the ring has less than 3:1 on the pressed fill in dark mode.
+- A side slot of a frame touches the edge of the viewport. Its focus ring is inside its edge, from 2 px to 4 px in, so the viewport cannot cut it. An entry of a menu has the same ring inside its edge, so the ring does not touch the next entry. While the ring shows, a pressed entry has the hover fill, because the ring has less than 3:1 on the pressed fill in dark mode. A ring inside an ink fill has the page colour, because the ring has 2.67:1 on that fill in the classic dark mode.
 - The border is inside the size. A button of 34 px is 34 px with its border. In CSS the padding is P − 1 px, so the space from the edge to the text is P. A menu and a toast are the exception: their line is around the padding P.
 - Every control has a border. A filled control has a transparent border, so a filled control and an outline control have the same size and the same text position. An entry of a menu has no border, because the list has the line.
 - A component has a fill or a visible border, not both. A card has a fill and no border. A menu, a toast, a dialog and a swatch are the exceptions. A menu and a toast have a fill, a 1 px line and the soft shadow (K-4 of [components.md](../../../../docs/design/components.md)). A dialog has a fill and its own shadow, with no line (K-8). The swatch of a colour value has a fill and an edge too (A-6 of [agent-parts.md](../../../../docs/design/agent-parts.md)). In print, a card has the line edge (C-8 of [colour.md](../../../../docs/design/colour.md)).
@@ -554,10 +555,10 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 
 - A separate prop turns on the seal look. The variants `plain` and `chip` stay as they are.
 - A toggle is a button with 2 states. A toggle that turns something on and off has `aria-pressed`. A toggle that opens and closes a part has `aria-expanded`. No button has the 2 attributes.
-- A toggle that is on or open has an ink fill, as the checked box of K-4. Its label and its icon have the page colour. A toggle that is off or closed has the quiet fill.
+- A toggle that is on or open has an ink fill, as the checked box of K-4. Its label and its icon have the page colour. A toggle that is off or closed has the quiet fill. The closed Button of a StatusBar and the closed WorkSummary have no fill, because they are a line of text until the user points at them.
 - The ink fill does not change on hover or while the user holds the button. It stays in print. In forced colours, it has the system colours of a selected text.
 - The toggles with `aria-pressed` are a chip, a `plain` Button with a pressed state and the ModeSwitch.
-- The toggles with `aria-expanded` are the buttons of a side column, a Menu, a Popover, a MultiSelect, an AppNav and a WorkSummary. A field with a list, such as the Autocomplete, is not a button.
+- The toggles with `aria-expanded` are the buttons of a side column, a Menu, a Popover, a MultiSelect, an AppNav and a WorkSummary, and the Buttons of a StatusBar. The label of a Disclosure is a toggle too. It is a native `summary`, so the browser tells if it is open, and it has no `aria-expanded`. A field with a list, such as the Autocomplete, is not a button.
 
 | Part | Control | Large control | Note |
 |---|---|---|---|
@@ -738,6 +739,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - Exception: a link of the `PartNav` has the Label role in the muted colour and no underline, because its list shows that it is a link. On hover, it has the text colour. The link of the current part and its number have the text colour, and the links of the other parts stay muted. The current link has no line at its start, so its text does not move. With forced colours it has an underline, because the 2 text colours are then the same.
 - Exception: the sign `#` after a heading, which goes to that heading, has the muted colour and no underline. It shows on hover and with the keyboard focus, and always on a device with no hover.
 - Exception: a link of the `AppNav` has no underline and no line at its start. Its look is the navigation row of S-1 in [layout.md](../../../../docs/design/layout.md).
+- Exception: a link of the `Breadcrumbs` has the Label role in the muted colour and no underline, as in a `PartNav`. On hover, it has the text colour. With forced colours, each link has an underline, because the 2 text colours are then the same.
 - In a side column of 880 px screens and wider, a link of a `PartNav` or a `Toc` stays on 1 line. A longer one ends with "…", and a pointer shows its full text.
 - Outside a `PartNav` and an `AppNav`, the Link to the current page or section has a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text (L-4 of [component-rules.md](../../../../docs/design/component-rules.md)).
 - A link that leaves the site shows the icon `open` (M-2) after its text: 16 px, 8 px from the text, in the text colour.
@@ -956,7 +958,7 @@ When the system asks for less motion, these rules apply:
 
 - No glass: no panel blurs the content behind it. The top bar of a phone is the one exception.
 - The glass of the top bar has the side colour at 60%, a blur of 8 px (`space.3`) and a saturation of 160%. A line in the line colour is under it.
-- Each text and icon on the glass has the text colour, not the muted colour. Then it has 4.5:1 or more on each content behind it: 5.85:1 on black in light mode and 4.53:1 on white in dark mode. Muted text has 1.53:1 at worst.
+- Each text and icon on the glass has the text colour, not the muted colour. Then it has 4.5:1 or more on each content behind it: 5.85:1 on black in light mode and 4.53:1 on white in dark mode. Muted text has 1.53:1 at worst. The classic theme in dark mode is an exception of the owner: its text has 3.72:1 on white.
 - The bar has its full colour, with no blur, while a part of it has the keyboard focus or an open list. It also has it with `prefers-reduced-transparency`, in forced colours and in a browser with no blur.
 - No bento tiles: no grid of tiles in mixed sizes.
 - No coloured rows: a row with an error shows its icon and its word.
@@ -993,7 +995,7 @@ A screen changes to these rules at the top bar step: a `Frame` width of less tha
 A side column has a width that does not grow with the screen, so a larger screen gives more space to the content. A `Frame` and a `DocLayout` use this rule.
 
 - A side column is from 178 px to 377 px wide. The least width is `space.9` and `space.6`, 144 + 34. The largest width adds `space.9` and `space.7`, 144 + 55.
-- The left column starts at 35% of that range, and the right column at 10%. The tokens `side.left` and `side.right` hold these numbers. A column that the user can change reads `side.now.left` or `side.now.right`, which start at the same numbers. So the left column starts at 248 px and the right column at 198 px.
+- The left column starts at 50% of that range, and the right column at 65%. The tokens `side.left` and `side.right` hold these numbers. A column that the user can change reads `side.now.left` or `side.now.right`, which start at the same numbers. So the left column starts at 277 px and the right column at 307 px. Then most items of a list fit on 1 line (K-11 of [components.md](../../../../docs/design/components.md)).
 - A screen can let the user change these widths and collapse a column. This is an option of the app, `sideControls`, because it saves the choice in the browser of the user.
 
 | Part of the option | Rule |

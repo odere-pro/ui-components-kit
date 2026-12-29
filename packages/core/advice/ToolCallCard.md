@@ -1,5 +1,5 @@
 ---
-description: "One tool call of an agent with its state, its input and its output."
+description: "What 1 tool of an agent got and what it gave back, with the state of the call. A step of a ProgressLog opens to show it."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -8,8 +8,8 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use it when
 
-- The user must see what a tool got and what it gave back.
-- The page shows 1 call alone, such as the call that failed.
+- The user must see what a tool got and what it gave back, such as a command and its output. Give the step of a ProgressLog a `call`.
+- 1 step of the agent has an error, and the user reads the output of the tool to find the cause.
 
 ## Use something else when
 

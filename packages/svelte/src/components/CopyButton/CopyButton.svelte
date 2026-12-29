@@ -20,11 +20,17 @@
   type Props = Own & Omit<HTMLAttributes<HTMLDivElement>, keyof Own>;
 
   const { children, ...props }: Props = $props();
-  const { label, done, error, errorLabel, description, ...attributes } = $derived(
-    givenProps(copyButton.props, checked('CopyButton', props, copyButtonProblems)),
-  );
+  const { label, done, error, errorLabel, description, language, labelHidden, ...attributes } =
+    $derived(givenProps(copyButton.props, checked('CopyButton', props, copyButtonProblems)));
   const root = $derived(
-    rootAttributes({ class: 'ui-copy-button', 'data-ui-copy': '' }, attributes),
+    rootAttributes(
+      {
+        class: 'ui-copy-button',
+        'data-ui-copy': '',
+        'data-label-hidden': labelHidden === true ? '' : undefined,
+      },
+      attributes,
+    ),
   );
 </script>
 
@@ -42,7 +48,9 @@
     {@html copy16 + checkmark16 + errorCircle16}{#key label}<span data-ui-copy-label>
         {label}
       </span>{/key}{#if description !== undefined}{' '}<VisuallyHidden text={description} />{/if}
-  </button>{@render children?.()}<span data-ui-copy-live aria-live="polite">
+  </button>{#if language !== undefined}<span data-part="language">
+      {language}
+    </span>{/if}{@render children?.()}<span data-ui-copy-live aria-live="polite">
     <VisuallyHidden text="" />
   </span>
 </div>

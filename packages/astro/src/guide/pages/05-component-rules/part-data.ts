@@ -39,6 +39,15 @@ export const runRows = [
   ['Order check', 'Error', '1:08'],
 ];
 export const runTotal = ['Total', '', '1:50'];
+export const runNotesHead = ['Run', 'State', 'What the agent found'];
+export const runNotes = [
+  ['Weekly report', 'Done', 'No fault'],
+  [
+    'Order check',
+    'Error',
+    'The order 2178 has no address, so the agent did not send it. Write the address in the order, and start the check again.',
+  ],
+];
 
 const words = {
   stateLabels: {

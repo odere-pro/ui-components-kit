@@ -57,20 +57,15 @@
   }
 
   .ui-bar-chart [data-part='number'] {
-    align-self: center;
-    inline-size: max-content;
-    min-inline-size: 100%;
-    max-inline-size: 300%;
     margin-block-end: var(--ui-space-2);
+    color: var(--ui-color-muted);
+    font-weight: var(--ui-type-small-weight);
     font-variant-numeric: tabular-nums;
   }
 
-  .ui-bar-chart [data-part='step']:first-of-type > [data-part='number'] {
-    align-self: flex-start;
-  }
-
-  .ui-bar-chart [data-part='step']:last-of-type > [data-part='number'] {
-    align-self: flex-end;
+  .ui-bar-chart [data-part='number']:has(~ [data-marked]) {
+    color: var(--ui-color-text);
+    font-weight: var(--ui-type-label-weight);
   }
 
   .ui-bar-chart [data-part='bar'] {
@@ -92,6 +87,10 @@
     stroke: var(--ui-color-text);
     stroke-width: var(--ui-border-width);
     stroke-dasharray: var(--ui-space-2) var(--ui-space-1);
+  }
+
+  .ui-bar-chart [data-part='number'] + svg:has(+ [height='0%']) {
+    margin-block-end: calc(-1 * var(--ui-space-1));
   }
 
   @media (forced-colors: active) {

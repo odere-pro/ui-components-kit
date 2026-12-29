@@ -251,6 +251,16 @@ test('DC-17 the clip box of visually-hidden.css may hold 1 px, and no other raw 
   );
 });
 
+test('DC-19 only the top bar of the Frame can be glass, with the values of S-3', () => {
+  const bar = ".ui-frame > :is([data-slot='top'], [data-slot='left'])";
+  const glass = 'blur(var(--ui-space-3)) saturate(160%)';
+  const found = (selector, value) =>
+    scanStyle(`${selector} { backdrop-filter: ${value}; }`, rules).map(({ id }) => id);
+  assert.deepEqual(found(bar, glass), []);
+  assert.deepEqual(found('.ui-card', glass), ['S-3']);
+  assert.deepEqual(found(bar, 'blur(12px)'), ['S-3']);
+});
+
 test('DC-18 the README and the skill name the file of each rule ID, and each ID 1 time', () => {
   const actual = loadSections(ROOT).map((section) => [section.id, section.file]);
   const readme = homesIn('docs/design/README.md', 4, (cell) =>

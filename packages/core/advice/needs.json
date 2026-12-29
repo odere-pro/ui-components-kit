@@ -1,0 +1,447 @@
+[
+  {
+    "title": "Build a page",
+    "rows": [
+      {
+        "need": "The page is a screen where the user works, such as a list of orders",
+        "use": "Frame",
+        "apart": "It sets the columns and the navigation of the app"
+      },
+      {
+        "need": "The page is a text that the user reads, such as a guide",
+        "use": "DocLayout",
+        "apart": "It has the columns, the title and the outline of a document"
+      },
+      {
+        "need": "A screen needs its name and 1 sentence about it",
+        "use": "PageTitle",
+        "apart": "1 for each app screen. A document has its title in the DocLayout"
+      },
+      {
+        "need": "A long document has a few large topics",
+        "use": "Part",
+        "apart": "The upper level, with a number and an opening sentence"
+      },
+      {
+        "need": "1 large topic of a document has several smaller ones",
+        "use": "Section",
+        "apart": "The lower level, with a title that a link can go to"
+      },
+      {
+        "need": "A text changes its subject, and the new one has no name",
+        "use": "Divider",
+        "apart": "Only a line, with no title"
+      },
+      {
+        "need": "1 thing has a title, a text and its own actions",
+        "use": "Card",
+        "apart": "For 1 thing. Several things with the same values are rows of a Table"
+      },
+      {
+        "need": "Several blocks with different content share an overview",
+        "use": "CardGrid",
+        "apart": "It places the blocks, and the user can move them"
+      },
+      {
+        "need": "A heading of your own needs a short word above it that tells its place",
+        "use": "Kicker",
+        "apart": "Above the heading, and 1 to 3 words long"
+      },
+      {
+        "need": "A heading of your own needs a sentence that tells the point",
+        "use": "Lead",
+        "apart": "Under the heading, and 1 sentence long"
+      },
+      {
+        "need": "A reader asks how old the text of a page is",
+        "use": "PageFoot",
+        "apart": "It ends a document. It tells nothing about what runs"
+      }
+    ]
+  },
+  {
+    "title": "Show rows and numbers",
+    "rows": [
+      {
+        "need": "You write a few rows of values in the page",
+        "use": "Table",
+        "apart": "You write each cell, and a cell can hold a control"
+      },
+      {
+        "need": "A file gives many rows",
+        "use": "DataTable",
+        "apart": "A CSV text fills it, and its cells are only text or a result"
+      },
+      {
+        "need": "The reader looks for the largest of some named things",
+        "use": "BarList",
+        "apart": "Long names, 1 number for each, and a link in each row"
+      },
+      {
+        "need": "The reader compares steps or days in their order",
+        "use": "BarChart",
+        "apart": "1 bar is marked, such as the peak"
+      },
+      {
+        "need": "The reader asks if a value goes up or down over time",
+        "use": "LineChart",
+        "apart": "1 line, with the last value marked"
+      },
+      {
+        "need": "Each value has its own target, and the units differ",
+        "use": "BulletChart",
+        "apart": "Each row has its own scale and its own target"
+      },
+      {
+        "need": "A screen starts with a few main numbers",
+        "use": "StatTiles",
+        "apart": "2 to 6 numbers with no bars"
+      },
+      {
+        "need": "A chart that you draw needs names for its colours",
+        "use": "Legend",
+        "apart": "Only for your own chart"
+      },
+      {
+        "need": "A text has some short facts, or steps in an order",
+        "use": "List",
+        "apart": "1 text for each item, and no columns"
+      }
+    ]
+  },
+  {
+    "title": "Show more on demand",
+    "rows": [
+      {
+        "need": "A detail that few readers need can open in its place",
+        "use": "Disclosure",
+        "apart": "The text under it moves down, and nothing lies over the page"
+      },
+      {
+        "need": "The user looks at 1 of several views in the same place",
+        "use": "Tabs",
+        "apart": "1 view is always open"
+      },
+      {
+        "need": "A short form opens next to its control, and the page stays in use",
+        "use": "Popover",
+        "apart": "Any content, over the page"
+      },
+      {
+        "need": "The work must stop until the user answers",
+        "use": "Dialog",
+        "apart": "The page behind it is not in use"
+      },
+      {
+        "need": "A button has no space for all actions of an item",
+        "use": "Menu",
+        "apart": "Only actions, and it closes after the choice"
+      },
+      {
+        "need": "A control needs a hint of 1 sentence",
+        "use": "Tooltip",
+        "apart": "Only text, on hover and on focus"
+      }
+    ]
+  },
+  {
+    "title": "Move to another place",
+    "rows": [
+      {
+        "need": "The user moves between the main pages of an app",
+        "use": "AppNav",
+        "apart": "It is on each page, and marks the open one"
+      },
+      {
+        "need": "The user is on a deep page and wants to go up",
+        "use": "Breadcrumbs",
+        "apart": "Only the levels above the page"
+      },
+      {
+        "need": "The user knows the name of a page or a record",
+        "use": "SearchDialog",
+        "apart": "It finds a place in the full app, from each page"
+      },
+      {
+        "need": "A word in a text leads to another page",
+        "use": "Link",
+        "apart": "1 link in a line of text"
+      },
+      {
+        "need": "The reader jumps between the large topics of 1 long page",
+        "use": "PartNav",
+        "apart": "All Parts of the page, with their numbers"
+      },
+      {
+        "need": "The reader jumps between the smaller topics of 1 Part",
+        "use": "Toc",
+        "apart": "The Sections of 1 Part, in a side column"
+      },
+      {
+        "need": "The reader does the same on a screen with no side column",
+        "use": "PartMenu",
+        "apart": "A closed list at the start of the Part"
+      },
+      {
+        "need": "The reader is at the end of a topic and wants the next one",
+        "use": "PartEnd",
+        "apart": "Only the one before, the one after and the source"
+      },
+      {
+        "need": "A list has more rows than 1 page shows",
+        "use": "Pager",
+        "apart": "The pages of 1 list"
+      }
+    ]
+  },
+  {
+    "title": "Start an action",
+    "rows": [
+      {
+        "need": "The user saves, sends, deletes or runs something",
+        "use": "Button",
+        "apart": "1 action, on the page"
+      },
+      {
+        "need": "2 to 5 actions of 1 thing stand next to each other",
+        "use": "ButtonGroup",
+        "apart": "It gives the row a name, and a Button in it can stay on"
+      },
+      {
+        "need": "The user changes the page to dark or light",
+        "use": "ModeSwitch",
+        "apart": "It changes the full page, and keeps the choice"
+      },
+      {
+        "need": "The user copies a block of code",
+        "use": "CopyButton",
+        "apart": "It is in the corner of the block, and copies all of it"
+      },
+      {
+        "need": "The user copies 1 short command from a sentence",
+        "use": "InlineCommand",
+        "apart": "The command is the control, and the sentence stays 1 line"
+      }
+    ]
+  },
+  {
+    "title": "Get a value from the user",
+    "rows": [
+      {
+        "need": "The user types a short text, a number or a day",
+        "use": "Field",
+        "apart": "1 line, with the keyboard of its type"
+      },
+      {
+        "need": "The user types a text of several lines",
+        "use": "TextArea",
+        "apart": "It grows with the text"
+      },
+      {
+        "need": "The user sends a file with a form",
+        "use": "FileField",
+        "apart": "The window of the system opens to find the file"
+      },
+      {
+        "need": "The user turns 1 thing of a form on or off",
+        "use": "Checkbox",
+        "apart": "1 answer, yes or no"
+      },
+      {
+        "need": "The user picks 1 of a few answers, and sees all of them",
+        "use": "OptionGroup",
+        "apart": "2 to 6 answers in view"
+      },
+      {
+        "need": "You draw such a group of answers yourself",
+        "use": "Option",
+        "apart": "1 answer. You write the group and its title"
+      },
+      {
+        "need": "The user picks 1 answer of a list in a small space",
+        "use": "Select",
+        "apart": "The list opens at a press, and the user reads it"
+      },
+      {
+        "need": "The user picks several of a few answers, and sees all of them",
+        "use": "CheckboxGroup",
+        "apart": "All answers in view"
+      },
+      {
+        "need": "The user picks several answers of a fixed list in a small space",
+        "use": "MultiSelect",
+        "apart": "A button shows a summary, and the list opens at a press"
+      },
+      {
+        "need": "The user types a part of 1 value and takes a suggestion",
+        "use": "Autocomplete",
+        "apart": "For a list that is too long to read"
+      },
+      {
+        "need": "The user adds several short words, also new ones",
+        "use": "TagField",
+        "apart": "The list has no end, and each word goes away with a press"
+      },
+      {
+        "need": "The user sets a value, and the exact number is not important",
+        "use": "Slider",
+        "apart": "A scale with a thumb"
+      },
+      {
+        "need": "The user wants to see fewer rows of a table",
+        "use": "FilterBar",
+        "apart": "It changes what shows. It is not a value of a form"
+      }
+    ]
+  },
+  {
+    "title": "Tell the user something",
+    "rows": [
+      {
+        "need": "The reader must not miss 1 point of a text",
+        "use": "Callout",
+        "apart": "A part of the text that is always there"
+      },
+      {
+        "need": "An action is done, and the user can undo it",
+        "use": "Toast",
+        "apart": "It comes after an action, at the edge of the page"
+      },
+      {
+        "need": "Something failed, and the user can try again",
+        "use": "ErrorNote",
+        "apart": "At the place of the fault, until it is solved"
+      },
+      {
+        "need": "A form has several wrong values",
+        "use": "ErrorSummary",
+        "apart": "At the top of the form, with a link to each value"
+      },
+      {
+        "need": "A list has no rows yet",
+        "use": "EmptyState",
+        "apart": "In the place of the list, with the next step"
+      },
+      {
+        "need": "The user must know on each page if a part of the app has a fault",
+        "use": "StatusBar",
+        "apart": "About the full app, not about 1 item"
+      },
+      {
+        "need": "A task has a known end, and the user waits",
+        "use": "ProgressBar",
+        "apart": "A share, such as 3 of 9"
+      },
+      {
+        "need": "1 row has a result, such as Pass or Fail",
+        "use": "Badge",
+        "apart": "1 or 2 words about 1 item"
+      },
+      {
+        "need": "Only a screen reader needs the words",
+        "use": "VisuallyHidden",
+        "apart": "It does not show on the page"
+      }
+    ]
+  },
+  {
+    "title": "Show the work of an agent",
+    "rows": [
+      {
+        "need": "The user writes to an agent and can stop it",
+        "use": "Composer",
+        "apart": "The field under the chat"
+      },
+      {
+        "need": "A chat shows what the user wrote",
+        "use": "ChatBubble",
+        "apart": "Only the words of the user"
+      },
+      {
+        "need": "A text needs a sign that an agent wrote it",
+        "use": "ProvenanceBadge",
+        "apart": "Above a text, with the name of the writer"
+      },
+      {
+        "need": "A log or a review needs the name of its agent",
+        "use": "AgentLabel",
+        "apart": "A name only, with no state"
+      },
+      {
+        "need": "A card needs the state of its agent, but not as the main fact",
+        "use": "AgentLine",
+        "apart": "Quiet, above the title, with the run time"
+      },
+      {
+        "need": "The user asks what an agent does now",
+        "use": "AgentState",
+        "apart": "A state with a colour mark, and the step"
+      },
+      {
+        "need": "The user must see which control an agent changes now",
+        "use": "AgentAura",
+        "apart": "Light around 1 control"
+      },
+      {
+        "need": "A list shows the tasks of agents to review",
+        "use": "TaskCard",
+        "apart": "1 task with its branch and its diff size"
+      },
+      {
+        "need": "The user wants the totals of the work in 1 line",
+        "use": "WorkSummary",
+        "apart": "Totals only. A press opens the steps"
+      },
+      {
+        "need": "The user reads the steps that an agent did",
+        "use": "ProgressLog",
+        "apart": "Each step is a row that can open"
+      },
+      {
+        "need": "The user reads what a tool got and gave back",
+        "use": "ToolCallCard",
+        "apart": "1 call, in a step of the ProgressLog"
+      },
+      {
+        "need": "An agent asks before it makes 1 change",
+        "use": "ChangePreview",
+        "apart": "1 decision, before anything happens"
+      },
+      {
+        "need": "The user accepts or rejects each part of a changed file",
+        "use": "InlineDiff",
+        "apart": "1 file and many decisions, after the change"
+      },
+      {
+        "need": "The user checks all files of a task before a commit",
+        "use": "ReviewPanel",
+        "apart": "Several files and 1 commit"
+      }
+    ]
+  },
+  {
+    "title": "Show a text, a picture or keys",
+    "rows": [
+      {
+        "need": "The page shows the full text of a file such as README.md",
+        "use": "Markdown",
+        "apart": "It draws the full text with the parts of this library"
+      },
+      {
+        "need": "A picture or a chart needs words under it",
+        "use": "Figure",
+        "apart": "1 picture with its caption"
+      },
+      {
+        "need": "The words are those of another person",
+        "use": "Quote",
+        "apart": "A line at the start, and no icon"
+      },
+      {
+        "need": "The user learns the keys of an action",
+        "use": "Kbd",
+        "apart": "It shows the keys. A press on it does nothing"
+      }
+    ]
+  }
+]

@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # FileField
 
-**Bottom line:** A form field where the user chooses 1 or more files, on the native file input of the browser.
+**Bottom line:** A form field where the user chooses 1 or more files to send with the form. For a file in a message to an agent, use a Composer.
 
 ## Why
 

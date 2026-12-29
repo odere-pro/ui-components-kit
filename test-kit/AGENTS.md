@@ -16,14 +16,18 @@ The 3 libraries must prove the same look and behaviour, so they use the same che
 
 | File | What it gives |
 |---|---|
+| `src/bar-numbers.ts` | The numbers of a BarChart (K-9): their look (`numbersStyled`), each in its column with no overlap (`numbersFit`), and their place 5 px over the bar or a near target line, which crosses no number (`numbersPlaced`). The box of a number is the box of its text, so a text out of its column fails |
 | `src/colour.ts` | A token colour in the mode of an element, a colour with alpha on its ground, and the contrast of 2 colours |
 | `src/computed.ts` | A token and a computed style. `tokenOf`, `tokenRgb` and `colourOf` throw on a token that does not exist, or that is not a colour |
 | `src/filled-line.ts` | The line that says who filled a control (K-4): its place, its colour, its icon and the description of the control. The `Filled` story of each form part uses it |
-| `src/layout.ts` | The story text, the gap between 2 boxes and the reflow check at a width |
+| `src/layout.ts` | The story text, the gap between 2 boxes, the reflow check at a width, and `takesTextWidth`: each block of text is as wide as its content, or 672 px when the page sets the limit |
 | `src/motion.ts` | A rule inside a media block, and the play time of the animations of an element |
 | `src/nav-page.ts` | A page of parts and sections for the Toc, the PartNav and the ProgressBar stories, with its scroll steps and link checks |
+| `src/choose-by-need.ts` | The rows of the guide page "Choose by need", from `packages/core/advice/needs.json`, with the address of the first story of each component |
 | `src/side-controls.ts` | The width of a side slot of a Frame (S-6), and its controls with a storage of the story. `keepSides` puts the page root back after the story |
+| `src/toggle.ts` | The fill of a button with `aria-expanded`: `fillsWithInk` while open, `fillsQuiet` while closed. `looksQuiet` reads the fill alone, also over the side ground in the top bar of a phone. It has no wait, for a Frame that restores a collapsed column before its script runs. `fillsQuiet` reads the quiet fill 1 time, before its wait: `waitFor` runs again at each change of the page, so a probe element in it never ends. The stories of the AppNav, the Frame, the Menu and the Popover use them |
 | `src/wait.ts` | `nextFrame` waits for 1 animation frame. `settled` waits until the animations of an element end |
+| `src/advice/` | The panel "When to use" of each Storybook, with the words of the facts. [src/advice/AGENTS.md](src/advice/AGENTS.md) tells how |
 | `src/code/` | The panel "Code" of each Storybook, and the code that it shows. [src/code/AGENTS.md](src/code/AGENTS.md) tells how |
 | `src/<name>.test.ts` | The test of each helper file, with a case that passes and a case that must fail |
 | `src/testing/page.ts` | The page of a test: `clearPage`, `addStyle` and `addHtml`. Only the tests use it |

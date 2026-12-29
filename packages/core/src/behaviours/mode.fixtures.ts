@@ -2,13 +2,9 @@ import { bindModeSwitches, type ModeEnv } from './mode.ts';
 
 type Listener = () => void;
 
-export const frames: (() => void)[] = [];
-export const frame = (run: () => void): void => void frames.push(run);
-export const nextFrame = (): void => frames.splice(0).forEach((run) => run());
-
 export const bound: (() => void)[] = [];
 export const bind = (env: ModeEnv) => {
-  const stop = bindModeSwitches(document, env, { frame });
+  const stop = bindModeSwitches(document, env);
   bound.push(stop);
   return stop;
 };
@@ -34,13 +30,12 @@ export function fakeEnv(prefersLight = false) {
 export function modeSwitch(shortcut = 'T') {
   const root = document.createElement('span');
   root.dataset.uiMode = '';
-  root.innerHTML = `<button type="button" hidden data-dark="Dark" data-light="Light" data-to-dark="To dark" data-to-light="To light" aria-keyshortcuts="${shortcut}">Dark</button><span role="status"><span></span></span>`;
+  root.innerHTML = `<button type="button" hidden aria-pressed="true" aria-keyshortcuts="${shortcut}">Dark mode</button>`;
   document.body.append(root);
-  return {
-    button: root.querySelector('button') as HTMLButtonElement,
-    status: root.querySelector('[role="status"] > span') as HTMLElement,
-  };
+  return root.querySelector('button') as HTMLButtonElement;
 }
+
+export const pressed = (button: HTMLElement): string | null => button.getAttribute('aria-pressed');
 
 export const press = (key: string, target: EventTarget, init: KeyboardEventInit = {}) =>
   target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, ...init }));

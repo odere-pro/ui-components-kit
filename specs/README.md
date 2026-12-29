@@ -21,9 +21,9 @@ Bottom line: this folder holds one spec for each component, layout and agent par
 - The root takes each attribute that is not a prop. See [Attributes of the root](#attributes-of-the-root).
 - An id that a component makes is the same in each build. See [Ids](#ids).
 - One core behaviour owns the client state of a component, for example the label, the icon and the live text of a CopyButton. Each library renders only the first markup. For the mode, core gives one script that runs before the first paint.
-- A part that works only with a core behaviour has the `hidden` attribute. The behaviour removes it when it binds. So a page never shows a control that does nothing. Exception: the [WorkSummary](WorkSummary.md) is a control and shows with no script, because the page owns `open` and must handle its event.
+- A part that works only with a core behaviour has the `hidden` attribute. The behaviour removes it when it binds. So a page never shows a control that does nothing. Exception: the [WorkSummary](WorkSummary.md) and the Buttons of a [StatusBar](StatusBar.md) are controls and show with no script, because the page owns `open` or `expanded` and must handle the event.
 - A component holds no fixed text of its own. Each visible or spoken text comes from a prop or a slot.
-- The slot of a spec is the default slot in Astro, the `children` snippet in Svelte and the `children` prop in React. A spec uses no render prop. A spec that needs a named slot gives its form in each library, as the Button, the Frame, the DocLayout and the ReviewPanel do.
+- The slot of a spec is the default slot in Astro, the `children` snippet in Svelte and the `children` prop in React. A spec uses no render prop. A spec that needs a named slot gives its form in each library, as the Button, the Frame, the DocLayout and the ReviewPanel do. Exception: the content of a CardGrid is a snippet or a function that gets the item.
 
 ## When to use it
 
@@ -71,7 +71,7 @@ A required prop with no value or an empty value stops the build. A text with no 
 
 The DOM `CustomEvent` that a core behaviour sends is the one source of events. It bubbles, and the page listens to it in each library.
 
-- A component has no event props. Exception: the ChangePreview, the InlineDiff, the ReviewPanel, the TaskCard and the WorkSummary have callback props in Svelte and React.
+- A component has no event props. Exception: the CardGrid, the ChangePreview, the InlineDiff, the ReviewPanel, the TagField, the TaskCard and the WorkSummary have callback props in Svelte and React.
 - Svelte: the callback prop is `on<event>`, for example `onshowFile`. React: it is `on<Event>`, for example `onShowFile`. Astro has no callback prop.
 - The library listens to the `CustomEvent` on the root and calls the callback prop with it. It sends no second event. So the page reads `detail`, and calls `preventDefault()` on an event that can be cancelled.
 - The name of an event is in camelCase, for example `acceptAll`.
@@ -103,6 +103,7 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [Figure](Figure.md)                   | component | 2a    |
 | [StatTiles](StatTiles.md)             | component | 2b    |
 | [BarChart](BarChart.md)               | component | 2b    |
+| [BarList](BarList.md)                 | component | 5     |
 | [BulletChart](BulletChart.md)         | component | 2b    |
 | [Legend](Legend.md)                   | component | 2b    |
 | [Callout](Callout.md)                 | component | 4     |
@@ -112,6 +113,7 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [Markdown](Markdown.md)               | component | 4     |
 | [FilterBar](FilterBar.md)             | component | 3     |
 | [PartNav](PartNav.md)                 | component | 3     |
+| [Pager](Pager.md)                     | component | 5     |
 | [Toc](Toc.md)                         | component | 3     |
 | [DocLayout](DocLayout.md)             | layout    | 3     |
 | [Frame](Frame.md)                     | layout    | 3     |
@@ -134,12 +136,16 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [EmptyState](EmptyState.md)           | component | 4     |
 | [Menu](Menu.md)                       | component | 4     |
 | [AppNav](AppNav.md)                   | component | 4     |
+| [Breadcrumbs](Breadcrumbs.md)         | component | 5     |
 | [Composer](Composer.md)               | component | 4     |
 | [Toast](Toast.md)                     | component | 4     |
 | [Popover](Popover.md)                 | component | 4     |
+| [Disclosure](Disclosure.md)           | component | 5     |
+| [StatusBar](StatusBar.md)             | component | 5     |
 | [SearchDialog](SearchDialog.md)                 | component | 4     |
 | [Tooltip](Tooltip.md)                 | component | 4     |
 | [Card](Card.md)                       | component | 4     |
+| [CardGrid](CardGrid.md)               | component | 5     |
 | [ErrorNote](ErrorNote.md)             | component | 4     |
 | [ErrorSummary](ErrorSummary.md)       | component | 4     |
 | [AgentLine](AgentLine.md)             | component | 4     |
@@ -156,10 +162,13 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [Select](Select.md)                   | component | 4     |
 | [MultiSelect](MultiSelect.md)         | component | 4     |
 | [Autocomplete](Autocomplete.md)       | component | 4     |
+| [TagField](TagField.md)               | component | 5     |
 | [PartMenu](PartMenu.md)               | component | 5     |
 | [PartEnd](PartEnd.md)                 | component | 5     |
 | [PageFoot](PageFoot.md)               | component | 5     |
 | [InlineCommand](InlineCommand.md)     | component | 5     |
+| [Kbd](Kbd.md)                         | component | 5     |
+| [Tabs](Tabs.md)                       | component | 5     |
 
 ## Renamed fixtures
 
@@ -196,7 +205,7 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 | `color.agent.working-wash`, `color.agent.waiting-for-input-wash`, `color.agent.error-wash`, `color.agent.done-wash` | C-4                            | The wash of an agent state                                                                         |
 | `color.chart-context`                                                                                               | K-9                            | Grey ink at 45% of the text colour: the bars and lines of context of a chart                       |
 | `color.series.1` to `color.series.6`                                                                                | C-7                            | The 6 chart series colours, with a light value and a dark value. Print keeps the light value (C-8) |
-| `color.code.option`, `color.code.name`, `color.code.string`, `color.code.comment` | C-11 | The colours of a part of a code block. Proposal: the token package does not have them yet ([CopyButton](CopyButton.md) Q-10) |
+| `color.code.option`, `color.code.name`, `color.code.string`, `color.code.comment` | C-11 | The colours of a part of a code block ([CopyButton](CopyButton.md) Q-10) |
 
 - The token package has no tone colours. The agent colours replace them: only the square mark of a Badge takes the colour of its state (SQ-1, K-3).
 - The token package has no link colour. A Link has the text colour and an underline in the seal (SQ-2, K-11).
@@ -207,7 +216,7 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 | Token path                    | Rule     | Value                                                |
 | ----------------------------- | -------- | ---------------------------------------------------- |
 | `space.1` to `space.9`        | L-1      | 3, 5, 8, 13, 21, 34, 55, 89 and 144 px               |
-| `side.left`, `side.right`     | S-6      | 0.5 and 0.65: the start width of a side column. The token package has 0.35 and 0.1 until the build ([Frame](Frame.md) Q-24) |
+| `side.left`, `side.right`     | S-6      | 0.5 and 0.65: the start width of a side column ([Frame](Frame.md) Q-24) |
 | `side.now.left`, `side.now.right` | S-6 | The width that the user chose |
 | `height.small`                | L-3      | The height of a small label, for display only: 21 px |
 | `height.control`              | L-3, K-1 | The height of a control: 34 px                       |
@@ -216,7 +225,7 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 | `size.row.compact`            | K-7      | A compact table row: 34 px                           |
 | `size.icon.inline`            | M-1      | An icon in a control: 16 px. Proposal (SQ-6)         |
 | `size.icon.alone`             | M-1      | An icon alone: 20 px. Proposal (SQ-6)                |
-| `width.text`                  | L-2, T-2 | A line of body text: 100% of its content. Proposal: the token package does not have it yet ([Part](Part.md) Q-9) |
+| `width.text`                  | L-2, T-2 | A line of body text: 100% of its content ([Part](Part.md) Q-9) |
 | `width.measure`               | L-2      | The limit of a lead, a dialog text and a toast: 672 px. A page can also set it for body text |
 | `border.width`                | L-4      | 1 px, inside the size                                |
 | `focus.width`, `focus.offset` | L-4, K-2 | 2 px and 2 px                                        |

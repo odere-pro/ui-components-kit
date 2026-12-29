@@ -1,11 +1,17 @@
 term,group,definition,do_not_use
 Badge,component,"A short state label: a word, and a square mark in the colour of its tone",Tag; Pill; Status
+StatusBar,component,1 row at the bottom of an app that shows how its parts are,FooterBar; InfoBar
+PageFoot,component,"The last row of a page, with the name, the version and the date of its text",Footer; Colophon
 BarChart,component,"One bar for each step, with one marked bar in the seal and a target as an option",Histogram; ColumnChart
+BarList,component,"Named rows with a horizontal bar and a number, against the largest value or a limit of each row",BarTable; RankList
 BulletChart,component,One bullet bar for each row,GaugeChart; MeterRow
 Button,component,A button with a plain look or a chip look,Btn; Action
 ButtonGroup,component,"A named row of Buttons that belong together: actions, or Buttons with `pressed`",ButtonBar; SegmentedControl
 Callout,component,"A short block apart from the text, with a line, an icon and a word",Admonition; NoteBox
 Card,component,"A filled block for one item, with a title, a text and buttons",Tile; ContentBox
+CardGrid,component,An even grid of cards that the user can put in another order,Dashboard; Masonry; TileGrid
+wide,variant,A card that takes the full row of a CardGrid,
+arrange,state,A CardGrid in which the user can move and remove the cards,edit mode
 ChatBubble,component,One message of the user in the chat with an agent,MessageBubble; SpeechBubble
 Composer,component,"The field where the user writes to an agent, with a button to send",PromptBox; ChatInput
 Checkbox,component,A native check box with its label,CheckBox; TickBox
@@ -13,7 +19,7 @@ CheckboxGroup,component,"A title and a list of Checkboxes, for more than 1 choic
 EmptyState,component,"The block in the place of a view that has no data, with one button for the next step",BlankSlate; NoData
 ErrorNote,component,"An error at its place on the page, with its icon, its word, a message and one quiet button",ErrorBanner; ErrorAlert
 ErrorSummary,component,"The errors of a form in 1 Callout at its top, with a link to each field",ErrorList; ValidationSummary
-CopyButton,component,A copy button over a code block,ClipboardButton; CopyIcon
+CopyButton,component,A copy button in the corner of a code block,ClipboardButton; CopyIcon
 DataTable,component,A table that a CSV text fills,CsvTable; Grid
 Dialog,component,A window on top of the page that asks one question and that the user must answer or close. Also the name of its behaviour,Modal; Popup; Lightbox
 Field,component,"One form field: a label, a native input, and the text under it",TextField; FormField
@@ -23,6 +29,7 @@ Slider,component,"One form field for a value on a scale: a label, the value, a n
 Select,component,"One form field with 1 choice: a label, a native select with its options, and the text under it",SelectBox; ListBox
 MultiSelect,component,"One form field with several choices: a button with a summary that opens a panel with a Checkbox for each option",MultiPicker; CheckList
 Autocomplete,component,"One form field for a text with suggestions: an input with a list of options that match the text. Also the name of its behaviour",ComboBox; TypeAhead
+TagField,component,A form field where the user adds several short texts,
 Divider,component,"A thin line between 2 topics of a text. Also the middle dot between 2 parts of one line",HorizontalRule; RuleLine
 Figure,component,An image or a drawing with a caption,Image; Picture
 FilterBar,component,Chips that filter the rows of a table or the cards of a list,Filters; ChipBar
@@ -38,7 +45,12 @@ ModeSwitch,component,The toggle that turns the dark mode of the page on and off,
 Option,component,"A native radio button with its label: 1 choice of an OptionGroup",RadioButton; RadioItem
 OptionGroup,component,"A title and a list of Options, for 1 choice",RadioGroup; RadioList
 PartNav,component,"The links to the parts, with a counter",Sidebar; PageNav
+PartMenu,component,"A closed list of the sections of 1 part, at the start of the part",MiniToc; Jump menu
+Pager,component,The controls that move through the pages of a long list,Pagination; PageControl
+PartEnd,component,"The links at the end of a part: the part before, the part after and the source",PrevNext
+Breadcrumbs,component,"The path from the top of the app to the current page, as links",Trail
 Popover,component,"A button that opens a small panel next to it, with any content. The page behind it stays in use",Flyout; HoverCard
+Disclosure,component,A label that opens and closes 1 block of content in the page,Accordion; Expander; Collapse
 ProgressBar,component,A native progress bar,Meter; Loader
 Quote,component,"The words of another text, with a line at their start",PullQuote; QuoteBlock
 StatTiles,component,Large value tiles,Cards; Metrics
@@ -69,6 +81,7 @@ caption,anatomy,The text of a table or a figure,label (for a table)
 focus ring,anatomy,"The ring on `:focus-visible`: its colour `color.focus`, its width `focus.width` and its offset `focus.offset`",glow; outline halo
 aura,anatomy,The agent aura: the edge and the pulse around a control while an agent works on it (A-4),glow (for an agent); halo (for an agent)
 target,anatomy,"The goal value of a chart, drawn dashed",goal line
+limit,anatomy,"The value of a full bar for 1 row of a BarList. The term target is for the dashed line of a BarChart",
 series,anatomy,"One data line of a chart, in one of the colours `color.series.1` to `color.series.6` of C-7. A line of context is grey ink: see context",category colour
 key,anatomy,"One entry of a Legend: `s1` to `s6`, `context`, `measured` or `target`",swatch (for a Legend)
 measured,anatomy,The key of a Legend and the bar of a chart for the measured value,
@@ -76,10 +89,11 @@ agent,anatomy,The prop of AgentLabel and ProvenanceBadge that holds the name of 
 hunk,anatomy,"One group of changed lines of an InlineDiff, with its own Accept and Reject. A-1 calls it a part",
 diff line,anatomy,"One removed line, one added line or one same line of an InlineDiff or a ChangePreview",
 swatch,anatomy,"The small square in front of a colour value in a diff line, in the colour of the value (A-6)",colour chip; colour dot; preview square
-sign,anatomy,The character in front of a diff line that says if the line is removed or added. A same line has no sign text,
+sign,anatomy,The character in front of a diff line that says if the line is removed or added. A same line has no sign text. Also 1 key of a Kbd,
 undo,anatomy,"The quiet button of a hunk with a decision that puts the hunk back, with no dialog first. Also the name of its text prop and of its event",
 word of the decision,anatomy,"The text that says accepted or rejected, in a hunk or a ChangePreview with a decision",
 status region,anatomy,The visually hidden region with `role="status"` that reads one message after each decision,
+announce,anatomy,The text that a screen reader hears when it changes. A prop of a StatusBar,
 pressed,state,A Button or a ModeSwitch that the user has turned on,active; selected; toggled
 current,state,"A Link that points to the page or the place in the page that the user reads, or a Button of the item that the user sees now in a list of buttons",active; selected
 external,state,A Link that leaves the site,outbound; offsite
@@ -96,10 +110,10 @@ rejected,state,"A hunk that the user rejected, or a planned change that the user
 decided,state,"A hunk with a decision, accepted or rejected. It shows the word of the decision and Undo",
 working,agent-state,"An open state: the agent does its task and needs nothing from a person. A component that waits for data is `loading`, not `working`",busy; running
 waiting for input,agent-state,An open state: the agent has stopped and a person must answer before it goes on,blocked; paused; idle
-error,agent-state,A closed state: the agent has stopped because the task failed and it cannot go on alone. Also the result of a failed copy of a CopyButton,failed; crashed; broken
-done,agent-state,A closed state: the agent has finished the task and has no more work. Also the result of a good copy of a CopyButton,complete; finished; success
+error,agent-state,A closed state: the agent has stopped because the task failed and it cannot go on alone. Also the result of a failed copy of a CopyButton or an InlineCommand,failed; crashed; broken
+done,agent-state,A closed state: the agent has finished the task and has no more work. Also the result of a good copy of a CopyButton or an InlineCommand,complete; finished; success
 author,anatomy,"The word that says who wrote a message, for a screen reader. A prop of a ChatBubble",
-box,anatomy,"The part of a Field, a TextArea, a FileField, a Slider, a Select, a MultiSelect, an Autocomplete or a Composer that holds the control",
+box,anatomy,"The part of a Field, a TextArea, a FileField, a Slider, a Select, a MultiSelect, an Autocomplete, a TagField or a Composer that holds the control",
 chevron,anatomy,The icon that shows that a control opens,
 word,anatomy,"The text that says a state in 1 word in front of a message, for example ""Invalid."" in a Field or ""Error."" in an ErrorNote",
 bubble,anatomy,The ground of a message in a ChatBubble,
@@ -112,41 +126,47 @@ attachLabel,anatomy,The name of the button of a Composer that opens the file dia
 isNew,anatomy,The prop of a ChatBubble that says that the page added the message after the load,
 checked,state,"A Checkbox or an Option that the user has turned on. In a List, a task that is done",
 some chosen,state,"A Checkbox above a group where a part of the options is on. It shows a dash. The prop and the native name are `indeterminate`",partly checked
-help,anatomy,"The text under the control of a Field, a TextArea, a FileField, a Slider, a Select, a MultiSelect, an Autocomplete, an OptionGroup or a CheckboxGroup that tells how to fill it",helper text
+help,anatomy,"The text under the control of a Field, a TextArea, a FileField, a Slider, a Select, a MultiSelect, an Autocomplete, a TagField, an OptionGroup or a CheckboxGroup that tells how to fill it",helper text
 message,anatomy,"The text of an error: what happened and what the user can do next. In a chat, one text of the user or of an agent. In a Toast, the text that it shows",
-invalidLabel,anatomy,"The word in front of the message of an invalid Field, TextArea, FileField, Select, MultiSelect, Autocomplete, OptionGroup or CheckboxGroup, for example ""Invalid."" (K-4). A prop of each",
+invalidLabel,anatomy,"The word in front of the message of an invalid Field, TextArea, FileField, Select, MultiSelect, Autocomplete, TagField, OptionGroup or CheckboxGroup, for example ""Invalid."" (K-4). A prop of each",
 filledLabel,anatomy,"The line under a control that says which agent filled it, for example ""Filled by agent-2"" (K-4). A prop of each form part with a value",aiLabel
 options,anatomy,"The choices of a Select, a MultiSelect, an OptionGroup or a CheckboxGroup, or the suggestions of an Autocomplete",
-values,anatomy,The values of the options that are chosen in a MultiSelect or a CheckboxGroup when the page loads,
+values,anatomy,"The values of the options that are chosen in a MultiSelect or a CheckboxGroup, or the entries of a TagField, when the page loads",
 noneLabel,anatomy,The text on the button of a MultiSelect with no choice,
 valueLabel,anatomy,"The text that gives the value of a Slider, with `{value}` in the place of the number",
-countLabel,anatomy,"The text that gives a number, with `{count}` in its place: the choices of a MultiSelect, or the options that match in an Autocomplete",
+countLabel,anatomy,"The text that gives a number, with `{count}` in its place: the choices of a MultiSelect, or the options that match in an Autocomplete or a TagField",
 requiredMessage,anatomy,The text that the browser shows when a MultiSelect needs a choice and has none,
 emptyLabel,anatomy,The text in the list of an Autocomplete when no option matches,
 optionsOnly,anatomy,The prop of an Autocomplete that says that only the text of an option counts,
 unknownMessage,anatomy,The message of an Autocomplete with optionsOnly for a text that is no option,
 doneLabel,anatomy,"The state of a task of a List that is done, for a screen reader",
-openLabel,anatomy,"The state of a task of a List that is open, for a screen reader",
-errorLabel,anatomy,"The word in front of the text of an error, for example ""Error"" (K-5). A prop of a CopyButton and of an ErrorNote",error prefix
+openLabel,anatomy,"The state of a task of a List that is open, for a screen reader. In a Figure, the label of the open button",
+open button,anatomy,"The Button of a Figure that opens its drawing in a window of the full screen",zoom button; lightbox
+errorLabel,anatomy,"The word in front of the text of an error, for example ""Error"" (K-5). A prop of a CopyButton, an InlineCommand and an ErrorNote",error prefix
 describedBy,anatomy,"The `id` of each element that describes a Button. The Button writes it as `aria-describedby`. A prop of a Button",description id
 hidden,state,"The native attribute that keeps a Button off the page and out of the accessibility tree until the page or a behaviour removes it. A prop of a Button",invisible
 open,state,"A Menu, a Dialog, a Popover, a MultiSelect, an Autocomplete, a Tooltip or a Toast that shows its content. Also a toggle with `aria-expanded=""true""`",
 closed,state,"A Menu, a Dialog, a Popover, a MultiSelect, an Autocomplete or a Tooltip that does not show its content",
 rowHeader,anatomy,"The prop of a Table that gives the index of the column whose cells name each row. Each of those cells is a `th` with `scope=""row""`. The default is 0",
 root,anatomy,"The outer element of a component, which holds its other parts",
-tile,anatomy,"One entry of StatTiles: a name and a value, with a detail and a base as options",
+tile,anatomy,"One entry of StatTiles: a name and a value, with a verdict, a detail and a base as options",
 name,anatomy,"The text that tells what a value of StatTiles measures. In a form, the native name of the value of a control",
+version,anatomy,The part of a PageFoot with the version and the date of the text,
 value,anatomy,"The large number of one tile of StatTiles, in the type role Figure. In a form, what a control sends. In a Slider, also the part next to the label that shows it",
 detail,anatomy,"The text under a value of StatTiles, under the bar of a ProgressBar or under the message of an ErrorNote that explains it",
-track,anatomy,"The full length of a ProgressBar or a Slider, from its minimum to its maximum. In the look dotted, its empty dots have the colour `color.track`",
+track,anatomy,"The full length of a ProgressBar or a Slider, from its minimum to its maximum, or of a bar with a limit in a BarList. In the look dotted, its empty dots have the colour `color.track`",
 filled part,anatomy,The part of the track of a ProgressBar or a Slider from its minimum to its value,
 thumb,anatomy,The round part of a Slider that the user moves along the track,knob; handle (of a Slider)
+verdict,anatomy,"The Badge of a tile of StatTiles that says if the value meets its goal",rating (of a tile); status (of a tile)
 base,anatomy,"The text of a tile of StatTiles that puts the value in context: the value before, the goal or both",
-mark,anatomy,"The small shape in front of a label, in the colour of the tone of a Badge or of the key of a Legend. A Toast has it in the colour of the state done",
-bar,anatomy,"The square mark of a value in a BarChart or a BulletChart. Its length gives the value",
+mark,anatomy,"The small shape in front of a label, in the colour of the tone of a Badge or of the key of a Legend. A Toast has it in the colour of the state done. A result of a SearchDialog has it at the corner of its icon",
+bar,anatomy,"The square mark of a value in a BarChart, a BulletChart or a BarList. Its length gives the value",
 axis,anatomy,"The base line at 0 of the scale of a BarChart or of one row of a BulletChart",
 plot,anatomy,"The part of a BarChart that holds the bars, the number and the target, over the axis. In a LineChart, the part that holds the guides, the line and the dot",
-number,anatomy,"The value and the unit of the marked bar of a BarChart or of a row of a BulletChart, as text. In a LineChart, the current value and its word",
+number,anatomy,"The value of a bar of a BarChart, with the unit on the marked bar, or the value and the unit of a row of a BulletChart, as text. In a LineChart, the current value and its word",
+range,anatomy,The text of a Pager that tells which rows are on the screen,
+gap,anatomy,"The sign ""…"" of a Pager for the pages that do not show",
+size,anatomy,The number of rows on each page of a Pager. Also its prop,
 labels,anatomy,"The row of the labels of a BarChart, under the axis",
 rows,anatomy,"The grid of a BulletChart that holds the label, the `svg` and the number of each row. In a TextArea, the number of lines that show when it is empty",
 data,anatomy,"The part of a chart that holds its VisuallyHidden table",
@@ -159,14 +179,15 @@ drawing,anatomy,The part of a LineChart that holds the line and the number of th
 number-place,anatomy,The part of a LineChart that puts the number above or below the dot,
 ends,anatomy,"The label of the first point and of the last point of a LineChart, under the plot",
 actions,anatomy,"The row of buttons of a Card, a Dialog or a Toast. In a Card, the page fills it from the slot `actions`",
-level,anatomy,"The prop that sets the level of the heading of a component or a layout, for example 3 for an `h3`",
+heading link,anatomy,The Link with the sign `#` after a title. It goes to the place of the title,permalink; anchor link
+level,anatomy,"The prop that sets the level of the heading of a component or a layout, for example 3 for an `h3`. Also 1 item of the Breadcrumbs",
 buttonLabel,anatomy,The label of the one button of an EmptyState or an ErrorNote,
 buttonIcon,anatomy,"The slot for the icon of the button of an EmptyState, an ErrorNote or a Toast, at 16 px",
 stateLabel,anatomy,The word of the state of an agent that a component shows,
 marked,anatomy,"The prop that gives the index of the one step of a BarChart or the one row of a BulletChart in the seal, and its text `texts.marked`",
 outputIsCode,anatomy,"The prop of a ToolCallCard that says if its output is code. Code is in the mono font, other text in the sans font",
-panel,anatomy,"The card of a Popover with the content of its slot, or the card of a MultiSelect with its check boxes",
-entry,anatomy,"One action in the list of a Menu: a label, with an icon as an option",
+panel,anatomy,"The card of a Popover with the content of its slot, or the card of a MultiSelect with its check boxes. Also the content that 1 tab of the Tabs shows",
+entry,anatomy,"One action in the list of a Menu: a label, with an icon as an option. In a TagField, 1 text that the user added",
 action,anatomy,"The one quiet button of a Toast that acts on its message, such as Undo. Also the name of its event",
 main,anatomy,The seal button of a Dialog that does the action. It sends `confirm`,
 cancel,anatomy,The quiet button of a Dialog that closes it with no action. It sends `dismiss`,
@@ -174,7 +195,7 @@ destructive,anatomy,The prop of a Dialog that says that the user cannot undo the
 variant,variant,"A named look of one component, for example `plain` or `chip` of a Button",kind; flavour; type (for a look)
 plain,variant,"The variant of a Button with no chip look, or of a ProgressBar with a solid bar",basic; flat
 dotted,variant,The variant of a ProgressBar with a grid of dots in its track and in its filled part,
-chip,variant,"The variant of a Button with the small pressable look, used in a FilterBar",pill; tag; pill button
+chip,variant,"The variant of a Button with the small pressable look, used in a FilterBar and for an entry of a TagField",pill; tag; pill button
 quiet,variant,"The low-emphasis look of the quiet button of K-1, with its fill `color.fill.quiet`",muted link
 tone,variant,"The state of a Badge that sets the colour of its mark: `pass`, `fail`, `warn` or `neutral`",status colour; kind
 seal,variant,"The look of the one Button of a page, or of an open dialog, that does its most important action: the seal fill of K-1. A prop of a `plain` Button, never with `pressed`",primary; call to action; accent button
@@ -187,8 +208,9 @@ space,size,"The one spacing scale for padding, gaps and margins: `space.1` to `s
 radius,size,"The corner radius of L-5: `radius.small`, `radius.control`, `radius.large` or `radius.dialog`",border radius scale; corner size
 height,size,"The height of a control of L-3: `height.small`, `height.control` or `height.large`. `height.small` is for display only",control size
 border,size,The width of each border of L-4: `border.width`,stroke width
-row,size,"One line of a table or of a BulletChart. `size.row.comfortable` and `size.row.compact` of K-7 give its height",row height scale
-measure,size,The width of a line of text: `width.measure`,line length
+row,size,"One line of a table, of a BulletChart or of a BarList. `size.row.comfortable` and `size.row.compact` of K-7 give its height",row height scale
+text width,size,"The largest width of a line of body text: `width.text`. It is the full width of its content, unless a page sets a limit",
+measure,size,"The limit of a lead, the text of a dialog and a toast: `width.measure`. A page can also set it for body text",line length
 least width,size,The smallest width of a dialog on a wide page: `width.dialog`,min width
 ground,token-role,"The colour behind text: `color.page`, `color.surface`, `color.side` or `color.mesh-spot`",backdrop; background layer
 text,token-role,The colour of text: `color.text` or `color.muted`,foreground
@@ -214,7 +236,7 @@ context,token-role,"Grey ink at 45% of the text colour: `color.chart-context`. I
 copy,behaviour,The logic that copies a code block,clipboard
 filters,behaviour,"The logic that filters the rows of a table or the items of a list, by a value and by a name",search
 scrollspy,behaviour,The logic that marks the section in view,scroll tracker
-compose,behaviour,"The logic of a Composer: it sends the text, grows the field and shows the buttons",
+compose,behaviour,"The logic of a Composer: it sends the text, grows the field and shows the buttons. Also the event of a SearchDialog that starts a message with its text",
 csv-table,behaviour,The logic that builds a table from CSV,table parser
 preview-decisions,behaviour,The logic of Apply and Discard of a ChangePreview,confirm handler
 progress,behaviour,The logic of a progress bar,loader
@@ -234,7 +256,7 @@ composition,concept,"A part of the library that renders 1 or more other visible 
 control,concept,"An element that a user operates, such as a button, a link or a field",UI component (for a native element)
 path,concept,"A token path such as `color.page`, or a file path",trajectory (for a token path or a file path)
 example,concept,"A sample output of a skill. A good example follows the skill, and a bad example breaks it",evaluation case (for a sample output)
-trigger,concept,"An evaluation case that shows that a plain request loads a skill or starts an agent. In a spec, the trigger is also the Button that opens the list of a Menu, the panel of a Popover or a MultiSelect, or the window of a SearchDialog",scheduled task (for an evaluation case)
+trigger,concept,"An evaluation case that shows that a plain request loads a skill or starts an agent. In a spec, the trigger is also the Button that opens the list of a Menu, the panel of a Popover or a MultiSelect, or the window of a SearchDialog, and the label of a Disclosure or a PartMenu",scheduled task (for an evaluation case)
 columns,concept,"The prop of a DataTable that gives the kind of a column: `text`, `number` or `code`",
 agentStates,concept,The prop of a DataTable that maps a cell text to an agent state. The cell then shows an AgentState,
 labelHidden,concept,The prop of a Checkbox that hides the label from view and keeps it for a screen reader,
@@ -243,23 +265,38 @@ compact,concept,The prop of a Table and of a DataTable that gives the compact ro
 filterColumns,concept,The prop of a DataTable that names the columns whose cells give the filter values of each row,tagColumns
 PageTitle,component,"The one title of an app screen with its lead, over the ink mesh",Hero; Masthead
 mesh,anatomy,"The soft ink pattern behind the title and the lead of a PageTitle (S-2). Its fields are `color.mesh.ink`, `color.mesh.ink-soft` and `color.mesh.seal`",gradient blob
+tallMesh,anatomy,"The mesh of a PageTitle that is as high as the window and goes on behind the content (S-2). A prop of the PageTitle, for a landing area only",heroHeight; fullMesh
 grain,anatomy,The grey noise over the mesh of a PageTitle (S-2),film noise
 header,anatomy,"The slot of a Frame above its padded content, for a PageTitle",
 AppNav,component,"The links between the pages of an app, as a list in the side column and as a top bar on a phone",
+Tabs,component,"A row of names that shows 1 of several panels, or links to sister pages",TabBar; TabStrip
+tab,anatomy,1 name in the Tabs,
+closable,state,A tab that the user can close,removable
 appName,anatomy,The prop of an AppNav with the name of the app above the list,
 menuLabel,anatomy,The label of the button that opens the list of an AppNav on the top bar step,
 end,anatomy,The slot of an AppNav for one control at the end of the top bar,
 app-nav,behaviour,The logic that opens and closes the list of an AppNav on the top bar step,
+tab-list,behaviour,"The logic of the keys, the focus and the panels of the Tabs",
+status-items,behaviour,The logic of the Buttons of a StatusBar,
+page-choice,behaviour,The logic of the controls of a Pager,
 SearchDialog,component,"A search window on top of the page with a field, filters and results in groups. A key shortcut or a button opens it. Also the name of its behaviour",SearchModal; Spotlight; QuickOpen
+Kbd,component,The keys of 1 shortcut as small key signs,KeyCap; Shortcut
+InlineCommand,component,A command in a sentence that the user copies with one press,CopyLink; InlineCopy
 result,anatomy,"One row of a SearchDialog: a link or an action, with an icon, a muted context and an end text as options",hit; search item
 shortcut,anatomy,"The key that opens a SearchDialog together with Cmd on a Mac and Ctrl elsewhere. A prop of a SearchDialog",hotkey; accelerator
 hints,anatomy,"The row at the end of a SearchDialog that names its keys. Each hint has a label and 1 key or more",keyboard legend
+end row,anatomy,"The row at the end of a SearchDialog with the hints and the 2 Buttons",
 marked result,state,"The result of a SearchDialog that Enter opens. The focus stays in the field",highlighted result
 edge,anatomy,"The strip next to a side slot of a Frame that changes its width with a drag, a key or a press",splitter; resizer
 toggle,anatomy,"A button with 2 states: on and off with `aria-pressed`, or open and closed with `aria-expanded`. In a Frame, the Button that collapses or opens a side slot",hamburger
 sideControls,anatomy,"The edges and the toggles of a Frame. A prop of a Frame and a DocLayout turns them on",resizable; collapsible
+rightWideOnly,anatomy,"The right slot of a Frame that shows only with 1266 px or more. A prop of a Frame and a DocLayout",hideRight
+glass,token-role,"The look of the top bar of a phone: the side colour at 60% with a blur. The content shows through it (S-3)",frosted; translucent
 side width,token-role,"The width of a side slot at the start, from 0 to 1 of its range: `side.left` and `side.right`. `side.now.left` and `side.now.right` hold the width that the user chose",sidebar width
 side-columns,behaviour,"The logic that changes the width of a side slot, collapses it and keeps the choice of the user",split pane
+card-moves,behaviour,The logic that moves and removes the cards of a CardGrid,
+entry-list,behaviour,The logic that adds and removes the entries of a TagField,
+key-signs,behaviour,The logic that shows the keys of a Mac on a Mac,
 ink fill,token-role,"The fill of a toggle that is on or open (K-1): the text colour, with the label in the page colour",
 code colour,token-role,"The colour of a part of a code block (C-11): `color.code.option`, `color.code.name`, `color.code.string` or `color.code.comment`",syntax theme
 short cell,anatomy,"A body cell of a Table or a DataTable with a text of 32 characters or less. It has `data-short` and stays on 1 line",

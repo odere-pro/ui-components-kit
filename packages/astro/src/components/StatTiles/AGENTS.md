@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # StatTiles
 
-**Bottom line:** A row of 2 to 6 main numbers, each with a name and a short text that explains it.
+**Bottom line:** A row of 2 to 6 main numbers, each with a name and a short text that explains it. The reader sees them first, and there are no bars.
 
 ## Why
 
@@ -32,6 +32,7 @@ All files of the StatTiles are in this folder: the code, the example, the storie
 
 The component needs:
 
+- Other components: [Badge](../Badge)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

@@ -20,7 +20,8 @@ const elements = { emphasis: 'em', strong: 'strong', deleted: 'del' } as const;
     return <Own node={node} texts={texts}
       >{'children' in node && <Astro.self nodes={node.children} context={context} />}</Own
     >;
-  if (node.type === 'text') return node.text;
+  if (node.type === 'text')
+    return node.unbroken ? <span data-unbroken>{node.text}</span> : node.text;
   if (node.type === 'code') return <code>{node.text}</code>;
   if (node.type === 'anchor') return <span id={node.id} tabindex="-1" />;
   if (node.type === 'break') return <br />;

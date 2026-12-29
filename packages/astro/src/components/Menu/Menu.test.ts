@@ -70,6 +70,17 @@ describe('K-4 Menu renders a hidden button and a closed list', () => {
     );
   });
 
+  it('Q-16 writes no button with both aria-pressed and aria-expanded', async () => {
+    for (const [name, fixture] of Object.entries(fixtures)) {
+      const buttons = (await render(fixture)).match(/<button[^>]*>/g) ?? [];
+      expect(
+        buttons.filter((tag) => tag.includes('aria-expanded=')),
+        name,
+      ).not.toEqual([]);
+      for (const tag of buttons) expect(tag, name).not.toContain('aria-pressed');
+    }
+  });
+
   it('refuses 1 entry and an icon that the library does not have', async () => {
     const copy = { value: 'copy', label: 'Copy' };
     await expect(render({ label: 'More', items: [copy] })).rejects.toThrow(/2 entries or more/);

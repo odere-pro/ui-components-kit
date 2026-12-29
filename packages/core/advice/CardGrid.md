@@ -1,0 +1,45 @@
+---
+description: "An even grid of independent cards next to each other, such as the charts and lists of an overview. The user can move and remove a card when the page permits it."
+tags: [advice, component]
+timestamp: 2026-12-28T23:10:00Z
+---
+
+# CardGrid
+
+## Use it when
+
+- An overview has parts with different content, such as a chart, a table and a list.
+- The user arranges their own overview. Set `arrange`.
+- Several Cards of the same kind share the width of a page. Leave `arrange` out.
+
+## Use something else when
+
+- The items have the same fields, and the user compares them: use a Table.
+- The items are 2 to 6 main numbers: use StatTiles.
+- There is only 1 item: use a Card.
+- The items are short facts in a text: use a List.
+- The question is about the columns of the full screen: use a Frame. The CardGrid goes in it.
+
+## Needs
+
+- With `arrange`, each of the 5 texts: `earlierLabel`, `laterLabel`, `removeLabel`, `movedText` and `removedText`. Each has `{card}` in it.
+- A page that saves the order. It listens to `moveCard` and `removeCard`, and `movedItems(items, from, to)` of core gives the new list.
+- A control of the page that adds a card, such as a Select with a Button.
+
+## Slots
+
+- `{value}`: the content of 1 card. The name of the slot is the `value` of the item.
+
+## Accessibility
+
+- `label` is the name of the grid. The `label` of an item is the name of its card, and each Button has that name in it.
+- The Buttons do each thing that a drag does, so no user needs to drag.
+- The focus stays on the same Button after a move. After a remove, it goes to the next card. With no card left, the page moves the focus.
+- The order of the Tab key is the visual order. A `wide` card can leave free space in the row before it.
+
+## Mistakes
+
+- A new `value` for a card that stays. It is then another card, and a chart in it starts again.
+- A message of the page after each move. The status region already reads `movedText`.
+- `arrange` that is always on. Turn it on with a control of the page, and off when the user is done.
+- A `style` that gives a card another size. A card has the width of 1 column, or the full row with `wide`.

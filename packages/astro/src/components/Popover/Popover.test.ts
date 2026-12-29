@@ -39,6 +39,17 @@ describe('L-3 Popover renders a hidden button and a closed panel', () => {
     );
   });
 
+  it('Q-16 writes no button with both aria-pressed and aria-expanded', async () => {
+    for (const [name, fixture] of Object.entries(fixtures)) {
+      const buttons = (await render(fixture)).match(/<button[^>]*>/g) ?? [];
+      expect(
+        buttons.filter((tag) => tag.includes('aria-expanded=')),
+        name,
+      ).not.toEqual([]);
+      for (const tag of buttons) expect(tag, name).not.toContain('aria-pressed');
+    }
+  });
+
   it('refuses an empty label', async () => {
     await expect(render({ label: '' })).rejects.toThrow('Popover: label: the text is empty');
   });

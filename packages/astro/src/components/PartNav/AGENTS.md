@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # PartNav
 
-**Bottom line:** A numbered list of links to the parts of a long page, that marks the part in view.
+**Bottom line:** A numbered list of links to all parts of a long page, that marks the part in view. A Toc lists the sections in 1 part.
 
 ## Why
 
@@ -21,10 +21,11 @@ All files of the PartNav are in this folder: the code, the example, the stories 
 | File | Role |
 |---|---|
 | `PartNav.astro` | The component. An app gets this file |
-| `PartNav.stories.ts` | The states in Storybook, each with its check |
 | `PartNav.test.ts` | The tests of the HTML that it renders |
 | `example/PartNav.astro` | The example: the code to copy for a first use |
 | `example/PartNavExample.stories.ts` | Shows the example in Storybook |
+| `stories/PartNav.stories.ts` | The states in Storybook, each with its check |
+| `stories/PartNavFramed.stories.ts` | More cases in Storybook, each with its check |
 
 The component needs:
 

@@ -21,6 +21,13 @@ const button = (value: string): string => `button[data-value="${value}"]`;
 const press = (value: string): Case<null> => ({ steps: [button(value)], detail: null });
 
 const cases: Partial<Cases> = {
+  CardGrid: {
+    moveCard: {
+      steps: ['[data-part="later"]:not([aria-disabled])'],
+      detail: { value: 'sales', from: 0, to: 1 },
+    },
+    removeCard: { steps: ['[data-part="remove"]'], detail: { value: 'sales' } },
+  },
   ChangePreview: { apply: press('apply'), discard: press('discard') },
   Composer: {
     send: {
@@ -52,6 +59,10 @@ const cases: Partial<Cases> = {
     },
     commit: press('commit'),
   },
+  Pager: {
+    changePage: { steps: ['[data-part="next"]'], detail: { page: 6 } },
+    changeSize: { steps: [['select', '200']], detail: { size: 200 } },
+  },
   SearchDialog: {
     searchText: {
       steps: ['[data-ui-search-dialog] > button', ['input', 'order']],
@@ -61,6 +72,28 @@ const cases: Partial<Cases> = {
       steps: ['[data-ui-search-dialog] > button', '[role="option"][data-value="new-order"]'],
       detail: { value: 'new-order' },
     },
+    chooseAction: {
+      steps: ['[data-ui-search-dialog] > button', '[data-part="more"]', '[role="menuitem"]'],
+      detail: { action: 'copy', href: '/orders/1042' },
+    },
+    compose: {
+      steps: ['[data-ui-search-dialog] > button', 'button[data-value="compose"]'],
+      detail: { text: '' },
+    },
+  },
+  StatusBar: {
+    chooseItem: { steps: ['button[data-value="log"]'], detail: { value: 'log' } },
+  },
+  Tabs: {
+    chooseTab: { steps: ['[role="tab"][data-value="stores"]'], detail: { value: 'stores' } },
+    closeTab: { steps: ['[data-part="close"]'], detail: { value: 'prices' } },
+  },
+  TagField: {
+    addEntry: {
+      steps: [['[data-part="control"]', ' Lund '], '[data-part="add"]'],
+      detail: { value: 'Lund' },
+    },
+    removeEntry: { steps: ['[data-part="entry"] > button'], detail: { value: 'Deliveries' } },
   },
   TaskCard: { review: press('review') },
   Toast: { action: press('action'), dismiss: press('dismiss') },
@@ -108,6 +141,7 @@ describe('a listener in a prop of a component', () => {
     ] as const);
     for (const step of steps) {
       if (typeof step === 'string') await page.locator(step).first().click();
+      else if (step[0] === 'select') await page.locator('select').first().selectOption(step[1]);
       else await page.locator(step[0]).first().fill(step[1]);
     }
     return page.evaluate(() => window.testPage.heardEvents());

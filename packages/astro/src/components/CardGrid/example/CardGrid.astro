@@ -1,0 +1,33 @@
+---
+import Card from '@odere-pro/ui-components-kit-astro/Card.astro';
+import CardGrid from '@odere-pro/ui-components-kit-astro/CardGrid.astro';
+import Table from '@odere-pro/ui-components-kit-astro/Table.astro';
+---
+
+<h2>Overview</h2>
+<CardGrid
+  label="Overview"
+  items={[
+    { value: 'orders', label: 'Open orders' },
+    { value: 'stores', label: 'Stores' },
+    { value: 'stock', label: 'Low stock', wide: true },
+  ]}
+  arrange
+  earlierLabel="Move {card} earlier"
+  laterLabel="Move {card} later"
+  removeLabel="Remove {card}"
+  movedText="{card} is now {place} of {total}"
+  removedText="{card} is removed"
+>
+  <Card slot="orders" title="Open orders" text="18 orders wait for a driver." />
+  <Card slot="stores" title="Stores" text="9 of 12 stores are open." />
+  <Table
+    slot="stock"
+    caption="Products with less than 10 pieces"
+    head={['Product', 'Pieces']}
+    rows={[
+      ['Desk lamp', '4'],
+      ['Shelf', '7'],
+    ]}
+  />
+</CardGrid>

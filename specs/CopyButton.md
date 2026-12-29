@@ -87,10 +87,10 @@ The component style reads only `--ui-*` variables. The look of the button is the
 | `color.fill.quiet-hover` | `--ui-color-fill-quiet-hover` | Ink at 11% | K-2 | The fill on hover |
 | `color.fill.quiet-pressed` | `--ui-color-fill-quiet-pressed` | Ink at 15% | K-2 | The fill while the user presses the button |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The label and the code text |
-| `color.code.option` | `--ui-color-code-option` | C-11 gives each mode | C-11 | An option of a command, such as `--all`. Proposal (Q-10) |
-| `color.code.name` | `--ui-color-code-name` | C-11 gives each mode | C-11 | A key, a keyword or the name of a variable. Proposal (Q-10) |
-| `color.code.string` | `--ui-color-code-string` | C-11 gives each mode | C-11 | A string or a value. Proposal (Q-10) |
-| `color.code.comment` | `--ui-color-code-comment` | C-11 gives each mode | C-11 | A comment. Proposal (Q-10) |
+| `color.code.option` | `--ui-color-code-option` | C-11 gives each mode | C-11 | An option of a command, such as `--all` (Q-10) |
+| `color.code.name` | `--ui-color-code-name` | C-11 gives each mode | C-11 | A key, a keyword or the name of a variable (Q-10) |
+| `color.code.string` | `--ui-color-code-string` | C-11 gives each mode | C-11 | A string or a value (Q-10) |
+| `color.code.comment` | `--ui-color-code-comment` | C-11 gives each mode | C-11 | A comment (Q-10) |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2, M-1, K-1 | The icon: a quiet button has a muted icon |
 | `color.line` | `--ui-color-line` | Light `#D5D4D0`, dark `#333333` | L-4 | The edge of the code block. It has no fill (L-4) |
 | `color.focus` | `--ui-color-focus` | Light `#BD4D00`, dark `#D96629` | L-4, K-2 | The focus ring |
@@ -134,6 +134,7 @@ The component style reads only `--ui-*` variables. The look of the button is the
 |---|---|---|---|---|
 | `default` | Copy | Copied | Select the text | A `pre` element with the text `make check` |
 | `described` | Copy | Copied | Select the text | A `pre` element with the text `make check`. `description` is "the check command" |
+| `labelHidden` | Copy | Copied | Select the text | A `pre` element with the text `make check`. `labelHidden` is `true` |
 | `long` | Copy the command | The command is ready to paste | Select the text of the command and copy it with the keyboard | A `pre` element with the text `make check` |
 
 These cases are not fixtures of the core contract. A story or a test sets them.

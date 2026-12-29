@@ -1,5 +1,5 @@
 ---
-description: "A table that a CSV text fills at build time, with a badge or an agent state for known cell texts, and rows that a FilterBar can filter."
+description: "A table that a CSV text fills at build time, for the many rows of a data file. It draws known cell texts as a Badge, and a FilterBar can filter it."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -8,8 +8,9 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use it when
 
-- The rows come from a data file or from a list with many rows.
+- The rows come from a data file or from a list with many rows, such as the results of 200 checks.
 - The table ends with a sum. Give the total row in the prop `total`, one text for each column. A filter never hides it.
+- The rows of a data file fill more than 1 window, and the column names must stay in view. Set `stickyHead`.
 - The user filters the rows: put a FilterBar above it, and give its prop `table` the `id` of the DataTable.
 
 ## Use something else when
@@ -17,6 +18,11 @@ timestamp: 2026-12-23T12:30:00Z
 - The table is short and you write each cell: use a Table.
 - The user compares amounts: use a BarChart.
 - The figures are 2 to 6 totals: use StatTiles.
+- A row holds a Button, a Link or a Menu: use a Table.
+- Each row is a task of an agent, and the user opens 1 to review it: use a TaskCard for each.
+- The item has a title, a text and its own actions: use a Card.
+- There are no rows: use an EmptyState.
+- Only 1 item has a result, and there is no table: use a Badge.
 
 ## Accessibility
 
@@ -32,4 +38,6 @@ timestamp: 2026-12-23T12:30:00Z
 - A `badges` key that does not match the cell text exactly. "pass" does not match "Pass".
 - The total as the last line of the CSV text. A filter then hides it, and the count holds it. Use `total`.
 - The name "Total" in a table with a FilterBar. The total row does not change with the filter, so write what it adds, such as "Total of all orders".
+- A long column name. The header cells stay on 1 line, so it makes its column wide.
+- `stickyHead` on a table that is wider than its box. The header row then scrolls with the rows.
 - A number column with no entry in `columns`. Set it to `number`, so the digits line up.

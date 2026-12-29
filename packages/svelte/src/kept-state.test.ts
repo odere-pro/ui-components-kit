@@ -226,4 +226,59 @@ describe('a component keeps the state of its script and the focus of the user', 
       .toBe('Saved');
     expect(faults).toEqual([]);
   });
+
+  it('CardGrid keeps the chart in a card after a move, and follows a new list of the page', async () => {
+    const list = (...values: string[]) => values.map((value) => ({ value, label: value }));
+    const order = () =>
+      page
+        .locator('[data-part="cell"]')
+        .evaluateAll((all) => all.map((one) => (one as HTMLElement).dataset.value));
+    await show('CardGrid', { items: list('sales', 'orders', 'stock') });
+    const chart = await page.locator('.ui-bar-chart').elementHandle();
+    const later = page.locator('[data-value="sales"] [data-part="later"]');
+    await later.focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter');
+    expect(await order()).toEqual(['orders', 'stock', 'sales']);
+    expect(await later.evaluate((button) => button === document.activeElement)).toBe(true);
+    expect(await later.getAttribute('aria-disabled')).toBe('true');
+    const isKept = () =>
+      page.locator('.ui-bar-chart').evaluate((now, before) => now === before, chart);
+    expect(await isKept()).toBe(true);
+    await change({ items: list('stock', 'sales', 'orders') });
+    expect(await order()).toEqual(['stock', 'sales', 'orders']);
+    expect(await isKept()).toBe(true);
+    await page.locator('[data-value="stock"] [data-part="remove"]').click();
+    expect(await order()).toEqual(['sales', 'orders']);
+    expect(faults).toEqual([]);
+  });
+
+  it('TagField keeps the entries of the user, and follows new values of the page', async () => {
+    await show('TagField');
+    const entries = () => page.locator('[data-part="entry"] > button').allInnerTexts();
+    const field = page.locator('input[data-part="control"]');
+    await field.fill('Lund');
+    await field.press('Enter');
+    const list = ['Deliveries', 'Returns', 'Opening hours', 'Lund'];
+    expect(await entries()).toEqual(list);
+    await change({ help: 'A new help text', required: true });
+    expect(await entries()).toEqual(list);
+    expect(await field.evaluate((input) => (input as HTMLInputElement).required)).toBe(false);
+    expect(await field.inputValue()).toBe('');
+    await change({ values: ['Stock'], name: 'word' });
+    expect(await entries()).toEqual(['Stock']);
+    const names = () =>
+      page
+        .locator('input')
+        .evaluateAll((all) => all.map((input) => (input as HTMLInputElement).name));
+    expect(await names()).toEqual(['', 'word']);
+    await change({ help: 'One more help text' });
+    expect(await names()).toEqual(['', 'word']);
+    expect(await field.getAttribute('value')).toBe('Stock');
+    expect(await field.inputValue()).toBe('');
+    await page.locator('[data-part="entry"] > button').click();
+    expect(await field.evaluate((input) => input === document.activeElement)).toBe(true);
+    expect(await field.evaluate((input) => (input as HTMLInputElement).required)).toBe(true);
+    expect(faults).toEqual([]);
+  });
 });

@@ -1,9 +1,9 @@
 import '@odere-pro/ui-components-kit-css/components/bar-chart.css';
 import type { ComponentProps } from 'react';
 import {
+  barChart,
+  barChartData,
   barChartProblems,
-  charts,
-  drawnBarChart,
   rootAttributes,
   type BarChartProps as Own,
 } from '@odere-pro/ui-components-kit-core';
@@ -13,60 +13,26 @@ import Legend from '../Legend/Legend.tsx';
 export type BarChartProps = Own & Omit<ComponentProps<'div'>, keyof Own | 'children'>;
 
 export default function BarChart(props: BarChartProps) {
-  const { title, steps, marked, measured, target, unit, texts, ...attributes } = drawnBarChart(
-    checked('BarChart', props, barChartProblems),
+  const { title, texts } = checked('BarChart', props, barChartProblems);
+  const { columns, goal } = barChartData(props);
+  const attributes = Object.fromEntries(
+    Object.entries(props).filter(([name]) => !(name in barChart.props)),
   );
-  const bars =
-    measured === undefined ? steps : [...steps, { label: texts.measured ?? '', value: measured }];
-  const markedBar = marked ?? steps.length;
-  const layout = charts.barLayout(
-    bars.map((bar) => bar.value),
-    markedBar,
-    target,
-  );
-  const columns = bars.map(({ label, value }, i) => {
-    const isMarked = i === markedBar;
-    const number = charts.withUnit(value, unit);
-    return {
-      label,
-      isMarked,
-      number: isMarked && texts.marked ? `${number} ${texts.marked}` : number,
-      height: `${layout.heights[i]}%`,
-    };
-  });
-  const goal =
-    target === undefined
-      ? undefined
-      : {
-          y: `${100 - (layout.target ?? 0)}%`,
-          number: charts.withUnit(target, unit),
-          keys: [
-            { key: 'context' as const, label: texts.budget },
-            ...(texts.measuredKey === undefined
-              ? []
-              : [{ key: 'measured' as const, label: texts.measuredKey }]),
-            { key: 'target' as const, label: texts.target ?? '' },
-          ],
-        };
   const root = rootAttributes({ className: 'ui-bar-chart', 'data-part': 'root' }, attributes);
   return (
     <div {...root}>
       <div data-part="plot" aria-hidden="true">
         {columns.map((column, i) => (
           <div key={i} data-part="step">
-            {column.isMarked && (
-              <>
-                <span data-part="number">{column.number}</span>
-                {layout.lift > 0 && (
-                  <svg width="100%" height={`${layout.lift}%`} focusable="false" />
-                )}
-              </>
+            {column.number !== undefined && <span data-part="number">{column.number}</span>}
+            {column.number !== undefined && column.lift > 0 && (
+              <svg width="100%" height={`${column.lift}%`} focusable="false" />
             )}
             <svg
               data-part="bar"
               data-marked={column.isMarked ? '' : undefined}
               width="100%"
-              height={column.height}
+              height={`${column.height}%`}
               focusable="false"
             >
               <rect width="100%" height="100%" />
@@ -75,7 +41,13 @@ export default function BarChart(props: BarChartProps) {
         ))}
         {goal && (
           <svg width="100%" height="100%" focusable="false">
-            <line data-part="target" x1="0" x2="100%" y1={goal.y} y2={goal.y} />
+            <line
+              data-part="target"
+              x1="0"
+              x2="100%"
+              y1={`${100 - goal.line}%`}
+              y2={`${100 - goal.line}%`}
+            />
           </svg>
         )}
       </div>
@@ -93,15 +65,15 @@ export default function BarChart(props: BarChartProps) {
             <tr>
               <td />
               <th scope="col">{texts.budget}</th>
-              {goal && <th scope="col">{texts.target}</th>}
+              {goal && <th scope="col">{goal.header}</th>}
             </tr>
           </thead>
           <tbody>
             {columns.map((column, i) => (
               <tr key={i}>
                 <th scope="row">{column.label}</th>
-                <td>{column.number}</td>
-                {goal && <td>{goal.number}</td>}
+                <td>{column.cell}</td>
+                {goal && <td>{goal.cell}</td>}
               </tr>
             ))}
           </tbody>

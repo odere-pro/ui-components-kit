@@ -1,5 +1,5 @@
-import { table } from '@odere-pro/ui-components-kit-core';
-import { expect, userEvent } from 'storybook/test';
+import { stickyHeads, table } from '@odere-pro/ui-components-kit-core';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import Table from './Table.astro';
 import { firstOf, ruleOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 
@@ -171,6 +171,12 @@ export const TotalCompact = {
       text.selectNodeContents(sum);
       await expect(text.getClientRects()).toHaveLength(1);
     }
+    const tops = [...total.children].map((cell) => {
+      const text = document.createRange();
+      text.selectNodeContents(cell);
+      return text.getClientRects()[0]?.top;
+    });
+    await expect(new Set(tops).size).toBe(1);
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
   },
 };
@@ -214,5 +220,36 @@ export const RowsContent = {
     await expect(heightOf(firstOf(canvasElement, 'tbody tr'))).toBe(55);
     await expect(firstOf(canvasElement, 'tbody code')).toHaveTextContent('make check');
     await expect(getComputedStyle(firstOf(canvasElement, 'strong')).fontWeight).toBe('500');
+  },
+};
+
+const headAt = (canvas: HTMLElement) =>
+  firstOf<HTMLElement>(canvas, 'thead th').getBoundingClientRect();
+
+export const StickyHead = {
+  tags: ['visual-none'],
+  args: fixtures.stickyHead,
+  play: async ({ canvasElement }: Play) => {
+    const scroll = box(canvasElement);
+    if (!scroll.hasAttribute('data-ui-bound')) stickyHeads.bindStickyHeads(canvasElement);
+    canvasElement.style.inlineSize = '1000px';
+    await waitFor(() => expect(scroll).toHaveAttribute('data-fits'));
+    const row = firstOf<HTMLElement>(canvasElement, 'tbody tr:nth-child(20)');
+    row.scrollIntoView({ block: 'start', behavior: 'instant' });
+    await expect(headAt(canvasElement).top).toBe(0);
+    await expect(headAt(canvasElement).height).toBe(30);
+    await expect(row.getBoundingClientRect().top).toBeGreaterThanOrEqual(30);
+    const { left } = headAt(canvasElement);
+    await expect(document.elementFromPoint(left + 1, 15)?.closest('thead')).not.toBeNull();
+    await expect(getComputedStyle(firstOf(canvasElement, 'thead th')).backgroundColor).toBe(
+      tokenRgb('--ui-color-page'),
+    );
+    firstOf<HTMLElement>(canvasElement, 'table').style.minInlineSize = '600px';
+    canvasElement.style.inlineSize = '320px';
+    await waitFor(() => expect(scroll).not.toHaveAttribute('data-fits'));
+    await expect(scroll.scrollWidth).toBeGreaterThan(scroll.clientWidth);
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
+    row.scrollIntoView({ block: 'start', behavior: 'instant' });
+    await expect(headAt(canvasElement).bottom).toBeLessThan(0);
   },
 };

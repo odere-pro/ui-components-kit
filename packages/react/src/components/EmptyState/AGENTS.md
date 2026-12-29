@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # EmptyState
 
-**Bottom line:** A block that takes the place of an empty list or view: it tells why there is no data, and one button starts the next step.
+**Bottom line:** A block in the place of a list or a view that has no data. It tells why, and 1 button starts the next step. If the data did not load, use an ErrorNote.
 
 ## Why
 

@@ -6,119 +6,132 @@ The Svelte components of [ui-components-kit](https://github.com/odere-pro/ui-com
 
 <!-- components:start -->
 
-The package has 67 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/svelte/), with its variants and states. Select a name to open that component.
+The package has 80 components. [See each one in the Storybook](https://odere-pro.github.io/ui-components-kit/svelte/), with its variants and states. Select a name to open that component.
 
 ### Actions
 
 | Component | What it is for |
 |---|---|
-| [Button](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-button--default) | A control that starts an action on the page: save, delete, run, open a dialog. |
-| [ButtonGroup](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-button-group--default) | A named row of Buttons that belong together: the actions of 1 item, or Buttons that are on or off. |
-| [CopyButton](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-copybutton--default) | A button above a code block that copies its text and tells the user the result. |
-| [Link](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-link--default) | A text that takes the user to another page, another site or another place on the page. |
-| [ModeSwitch](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-modeswitch--default) | A button that changes the page between the dark mode and the light mode, and keeps the choice for the next visit. |
+| [Button](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-button--default) | A control that starts an action on the page, such as save, delete, run or open a Dialog. To go to another page, use a Link. |
+| [ButtonGroup](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-button-group--default) | A named row of Buttons that belong together. It holds the 2 to 5 actions of 1 item, or Buttons that stay on or off and act at once. |
+| [CopyButton](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-copybutton--default) | A button in the corner of a code block that copies the full block and tells the user the result. For a short command in a sentence, use an InlineCommand. |
+| [Disclosure](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-disclosure--default) | A short label that shows and hides 1 block of more detail in its place in the page. The text under it moves down, and nothing lies over the page. |
+| [InlineCommand](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-inlinecommand--default) | A short command of 1 line in a sentence, that the user copies with 1 press on it. For a code block, use a CopyButton. |
+| [Link](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-link--default) | A text that takes the user to another page, another site or another place on the page. For an action, use a Button. |
+| [ModeSwitch](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-modeswitch--default) | A button that changes the full page between the dark mode and the light mode. It keeps the choice for the next visit. For another setting, use a Checkbox or a Button. |
+| [Tabs](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-tabs--default) | A row of names that shows 1 of several views in the same place, or that links to sister pages. For fewer rows of 1 table, use a FilterBar. |
 
 ### Forms
 
 | Component | What it is for |
 |---|---|
-| [Autocomplete](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-autocomplete--default) | A text field with suggestions that filter while the user types, for a list that is too long to read. |
-| [Checkbox](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-checkbox--default) | A box that turns one option of a form on or off, or picks many options of a group. |
-| [CheckboxGroup](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-checkbox-group--default) | A question with a short list of answers in a form, where the user picks as many as needed. |
-| [ErrorSummary](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-error-summary--default) | The errors of a form in one block at its top, with a link to each field. |
-| [Field](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-field--default) | A form field for a short text, a number, a day or a time, with its label, help text and error message. |
-| [FileField](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-file-field--default) | A form field where the user chooses 1 or more files, on the native file input of the browser. |
-| [FilterBar](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-filterbar--default) | A row of chips that shows only the rows of a table or the cards of a list with 1 value, and tells how many show. It can also search by name. |
-| [MultiSelect](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-multi-select--default) | A form field for several choices in a small space: a button with a summary that opens a panel of check boxes. |
-| [Option](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-option--default) | A radio button with its label: 1 choice of a group that the page draws. |
-| [OptionGroup](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-option-group--default) | A question with a short list of answers in a form, where the user picks 1. |
-| [Select](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-select--default) | A form field with 1 choice out of many, on the native select of the browser. |
-| [Slider](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-slider--default) | A form field for a value on a scale, on the native range input of the browser, with the value next to the label. |
-| [TextArea](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-text-area--default) | A form field for a text of more than 1 line, on the native textarea of the browser. |
+| [Autocomplete](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-autocomplete--default) | A text field that suggests options while the user types, for 1 value of a list that is too long to read. A text that is not in the list can be permitted. |
+| [Checkbox](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-checkbox--default) | A box that turns 1 option of a form on or off. The form sends it later, and nothing changes at the press. |
+| [CheckboxGroup](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-checkbox-group--default) | A question of a form with a short list of answers that are all in view, where the user picks as many as needed. A MultiSelect asks the same in less space. |
+| [ErrorSummary](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-error-summary--default) | All errors of a form in 1 block at its top, with a link to each field. Each field still shows its own error. |
+| [Field](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-field--default) | A form field for 1 short value that the user types: a text, a number, a day or a time. It has a label, a help text and an error message. |
+| [FileField](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-file-field--default) | A form field where the user chooses 1 or more files to send with the form. For a file in a message to an agent, use a Composer. |
+| [FilterBar](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-filterbar--default) | A row of chips above a table or a list of cards. A press shows only the rows of 1 value, and a text tells how many show. A search by name can join it. |
+| [MultiSelect](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-multi-select--default) | A form field for several choices of a fixed list in a small space. A button shows a summary and opens a panel of check boxes. |
+| [Option](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-option--default) | 1 radio button with its label, for a group that the page draws itself. For a plain list of answers, use an OptionGroup. |
+| [OptionGroup](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-option-group--default) | A question of a form with 2 to 6 answers that are all in view, where the user picks 1. A Select asks the same in less space. |
+| [Select](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-select--default) | A form field for 1 choice of a longer list in a small space, on the native select of the browser. An OptionGroup shows all answers at the same time. |
+| [Slider](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-slider--default) | A form field for a value on a scale, where the exact number is not important. The value shows next to the label. For an exact number, use a Field. |
+| [TagField](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-tagfield--default) | A form field where the user adds several short texts, also new ones, and removes each one with a press. In a MultiSelect, the list is fixed. |
+| [TextArea](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-text-area--default) | A form field for a text of more than 1 line, such as a reason or a comment. For a message to an agent, use a Composer. |
 
 ### Dialogs and menus
 
 | Component | What it is for |
 |---|---|
-| [Dialog](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-dialog--default) | A question or a short form over the page, that the user must answer before the work goes on. |
-| [Menu](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-menu--default) | A button that opens a short list of actions, for the actions that have no place of their own on the page. |
-| [Popover](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-popover--default) | A button that opens a small panel with any content, while the page behind it stays in use. |
-| [SearchDialog](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-searchdialog--default) | A search window over the page that a key shortcut or a button opens, with results in groups. |
-| [Toast](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-toast--default) | A short message at the edge of the page that says an action is done, with a button to undo it. |
-| [Tooltip](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-tooltip--default) | A short text hint for one control, on hover and on keyboard focus. |
+| [Dialog](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-dialog--default) | A question or a form of 1 or 2 values on top of the page, that the user must answer before the work goes on. The page behind it is not in use. |
+| [Menu](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-menu--default) | A button that opens a short list of actions for 1 item, such as copy, pin and delete. A Popover opens a panel with any other content. |
+| [Popover](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-popover--default) | A button that opens a small panel with any content, such as a short form, while the page behind it stays in use. For a list of actions, use a Menu. |
+| [SearchDialog](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-searchdialog--default) | A window on top of the page where the user finds a page, a record or an action of the full app by its name. A shortcut or a button opens it. |
+| [Toast](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-toast--default) | A short message at the edge of the page after an action of the user, such as Link copied. It can have a button to undo the action. It is not for an error. |
+| [Tooltip](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-tooltip--default) | A text hint of 1 short sentence for 1 control, on hover and on keyboard focus. A finger cannot open it, so it holds nothing that the user must read. |
 
 ### Navigation
 
 | Component | What it is for |
 |---|---|
-| [AppNav](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-appnav--default) | The links between the pages of an app: a list in the side column or 1 line in a top bar, and a menu button on a phone. |
-| [PartNav](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-partnav--default) | A numbered list of links to the parts of a long page, that marks the part in view. |
-| [Toc](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-toc--default) | A list of links to the sections of 1 part of a document, that marks the section in view. |
+| [AppNav](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-appnav--default) | The main links between the pages of an app, in a side column or in 1 line of a top bar. On a phone, a button opens them. It marks the page that is open. |
+| [Breadcrumbs](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-breadcrumbs--default) | The path from the top of an app to the open page, where each level above the page is a link. It shows the place of a deep page, not all pages of the app. |
+| [PartEnd](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-partend--default) | The links at the end of a part of a text: the part before, the part after and the source. A PartNav lists all parts. |
+| [PartMenu](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-partmenu--default) | A closed list of the sections of 1 part, at the start of the part. It shows only on a screen that has no column for the Toc. |
+| [PartNav](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-partnav--default) | A numbered list of links to all parts of a long page, that marks the part in view. A Toc lists the sections in 1 part. |
+| [Toc](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-toc--default) | A list of links to the sections of 1 part of a text, that marks the section in view. A PartNav lists the parts of the full page. |
 
 ### Page layouts
 
 | Component | What it is for |
 |---|---|
-| [DocLayout](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/layouts-doclayout--default) | The layout of a document, a guide or a settings page: navigation on the left, the title and the text, and an optional outline on the right. |
-| [Frame](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/layouts-frame--default) | The outer layout of an app screen: navigation on the left or at the top, the content in the middle, and an optional column on the right. |
-| [Part](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/layouts-part--default) | A major unit of a long document, with a small label, a title and an opening sentence. |
-| [Section](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/layouts-section--default) | A topic inside a Part of a document, with a title that a link can go to. |
+| [DocLayout](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/layouts-doclayout--default) | The full page of a document, a guide or settings. It has navigation on the left, the title, the text and an optional outline on the right. For an app screen, use a Frame. |
+| [Frame](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/layouts-frame--default) | The outer columns of an app screen. The navigation is at the side or at the top, the content is in the middle, and a right column is optional. For a document, use a DocLayout. |
+| [Part](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/layouts-part--default) | 1 of the major units of a long document, with a small label, a title and an opening sentence. It is the upper level, and a Section is the level in it. |
+| [Section](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/layouts-section--default) | 1 topic inside a Part of a document, with a title that a link can go to. It is the lower level, and a Part is the level above it. |
 
 ### Content and text
 
 | Component | What it is for |
 |---|---|
-| [Callout](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-callout--default) | A note, a tip or a warning in a text that the reader must not miss. |
-| [Card](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-card--default) | A block that keeps the parts of one item together: a label, a title, a text, more content and its buttons. |
-| [Divider](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-divider--default) | A thin line between 2 topics of a text that have no heading between them. |
-| [Figure](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-figure--default) | A picture, a drawing or a chart in a page, with a caption under it. |
-| [Kicker](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-kicker--default) | A very short label above a heading that tells where the part sits, such as its number or its group. |
-| [Lead](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-lead--default) | One larger sentence under a heading that tells the reader the point of the page or the part. |
-| [List](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-list--default) | The items of a text: with bullets, with numbers, or with the box of a task. |
-| [Markdown](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-markdown--default) | The full text of a Markdown file, drawn with the parts of the library: tables, code, callouts, tasks and footnotes. |
-| [PageTitle](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-pagetitle--default) | The large title of an app screen, with 1 opening sentence, on a soft ink background. |
-| [Quote](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-quote--default) | The words of another text or another person, with a line at their start. |
-| [VisuallyHidden](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-visuallyhidden--default) | Words that only a screen reader reads, for a meaning that the page shows in another way. |
+| [Callout](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-callout--default) | A note, a tip or a warning in a text that the reader must not miss, with an icon and a word. It is a part of the text, not the answer to an action. |
+| [Card](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-card--default) | A block for 1 item of a page, with a title, a text, more content and its buttons. Use it when no other component fits the item. |
+| [CardGrid](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-card-grid--default) | An even grid of independent cards next to each other, such as the charts and lists of an overview. The user can move and remove a card when the page permits it. |
+| [Divider](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-divider--default) | A thin line between 2 topics of a text that have no heading between them. If the new topic has a name, use a Section. |
+| [Figure](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-figure--default) | A picture, a drawing or a chart with a caption under it. A diagram with small text can open in a window of the full screen. |
+| [Kbd](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-kbd--default) | The keys of a shortcut as small key signs, such as ⌘ K. It is a text that tells which keys to press, and a press on it does nothing. |
+| [Kicker](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-kicker--default) | A very short label above a heading that you build yourself. It tells where the part sits, such as Part 1. A Lead tells the point, under the heading. |
+| [Lead](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-lead--default) | 1 larger sentence under a heading that you build yourself. It tells the point of the page or the part. A Kicker is the label above the heading. |
+| [List](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-list--default) | The items of a text: short facts with bullets, steps with numbers, or tasks that show if they are done. The user cannot change an item. |
+| [Markdown](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-markdown--default) | The full text of a Markdown file, drawn with the parts of this library: headings, lists, tables, code, notes and pictures. It writes no HTML of the text. |
+| [PageFoot](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-pagefoot--default) | The last row of a document page. It has the name of the site, the version and the date of the text, and a link to the top. A StatusBar tells how an app is now. |
+| [PageTitle](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-pagetitle--default) | The large title of an app screen with 1 opening sentence, on a soft ink background. A page has 1. A DocLayout writes its own title. |
+| [Quote](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-quote--default) | The words of another text or another person, with a line at their start. A Callout holds a note of the writer. |
+| [VisuallyHidden](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-visuallyhidden--default) | Words that only a screen reader reads, for a meaning that the page shows with an icon, a sign or a place. A Tooltip shows its words to each user. |
 
 ### Tables and charts
 
 | Component | What it is for |
 |---|---|
-| [BarChart](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-barchart--default) | A bar for each step or day, with 1 marked bar that has the number: the peak, or the measured value against a target. |
-| [BulletChart](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-bulletchart--default) | A row for each measure, with a bar for the value now and a dashed line for its own target. |
-| [DataTable](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-datatable--default) | A table that a CSV text fills at build time, with a badge or an agent state for known cell texts, and rows that a FilterBar can filter. |
-| [Legend](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-legend--default) | The names of the colours and lines of a chart that you draw yourself. |
-| [LineChart](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-linechart--default) | A line for 1 value over time, with the number of today at its end. |
-| [StatTiles](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-stattiles--default) | A row of 2 to 6 main numbers, each with a name and a short text that explains it. |
-| [Table](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-table--default) | A short table whose cells you write in the page, with a caption and number columns. |
+| [BarChart](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-barchart--default) | A bar for each step or day in its order, with a number on each bar. 1 bar is marked: the peak, or the measured value against a target. No bar is a link. |
+| [BarList](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-barlist--default) | Named rows, each with a bar and its number, to find the largest thing or the one that is near its limit. A row can be a link to its thing. |
+| [BulletChart](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-bulletchart--default) | A row for each measure, with a bar for the value now and a dashed line for its own target. The rows can have different units. |
+| [DataTable](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-datatable--default) | A table that a CSV text fills at build time, for the many rows of a data file. It draws known cell texts as a Badge, and a FilterBar can filter it. |
+| [Legend](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-legend--default) | The names of the colours and lines of a chart that you draw yourself. The charts of this library need no Legend from you. |
+| [LineChart](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-linechart--default) | A line for 1 value over time, with the last value marked and its number at the end. It shows if the value goes up or down. |
+| [Pager](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-pager--default) | The controls under a long list of rows: the previous page, the next page, the page numbers and the range in view. For the parts of a text, use a PartEnd. |
+| [StatTiles](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-stattiles--default) | A row of 2 to 6 main numbers, each with a name and a short text that explains it. The reader sees them first, and there are no bars. |
+| [Table](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-table--default) | A short table whose cells you write in the page. A cell can hold a Link, a Button or a Menu. For the rows of a data file, use a DataTable. |
 
 ### Status and messages
 
 | Component | What it is for |
 |---|---|
-| [Badge](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-badge--default) | A short word with a colour mark that tells the result of a row or an item: pass, fail, review, draft. |
-| [EmptyState](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-emptystate--default) | A block that takes the place of an empty list or view: it tells why there is no data, and one button starts the next step. |
-| [ErrorNote](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-errornote--default) | An error in the place where it happened: what went wrong, what the user can do, and an optional button to try again. |
-| [ProgressBar](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-progressbar--default) | A bar that shows how much of a task is done, or how much of a long page the reader has read. |
+| [Badge](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-badge--default) | 1 or 2 words with a colour mark that tell the result of a row or an item, such as Pass, Fail or Draft. It is a text, not a control. |
+| [EmptyState](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-emptystate--default) | A block in the place of a list or a view that has no data. It tells why, and 1 button starts the next step. If the data did not load, use an ErrorNote. |
+| [ErrorNote](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-errornote--default) | An error at the place where it happened: what went wrong, what the user can do, and an optional button to try again. It stays until the problem is solved. |
+| [ProgressBar](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-progressbar--default) | A bar that shows how much of 1 task with a known end is done. It can also show how much of a long page the reader has read. |
+| [StatusBar](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-statusbar--default) | A quiet row at the bottom of each screen of an app that tells what runs and which part has a fault. Its facts are true on each page, not only for 1 item. |
 
 ### Work with an agent
 
 | Component | What it is for |
 |---|---|
-| [AgentAura](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-agentaura-control--button) | A line and a soft light around a control while an agent works on it. |
-| [AgentLabel](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-agentlabel--default) | The name of an agent with the bot icon and the word Agent, to show which agent does the work. |
-| [AgentLine](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-agentline--default) | A quiet line at the top of a card of an agent: the word Agent, the state in words and the run time. |
-| [AgentState](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-agentstate--default) | The state of an agent in words with a colour mark: working, waiting for input, error or done. |
-| [ChangePreview](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-changepreview--default) | A change that an agent plans, shown as a diff with Apply and Discard before anything happens. |
-| [ChatBubble](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-chatbubble--default) | A message of the user in a chat, with a fill that shows which words are their own. |
-| [Composer](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-composer--default) | The field under a chat where the user writes to an agent, sends the text and stops the agent. |
-| [InlineDiff](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-inlinediff--default) | The changed parts of 1 file, where the user accepts or rejects each part and can undo each decision. |
-| [ProgressLog](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-progresslog--default) | A list of the steps of an agent, where the user opens a step to see its tool call. |
-| [ProvenanceBadge](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-provenancebadge--default) | A small mark that says which agent wrote the text under it, such as Written by agent-2. |
-| [ReviewPanel](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-reviewpanel--default) | The review of 1 task of an agent: the changed files, the changes of the file in view, and a commit button. |
-| [TaskCard](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-taskcard--default) | A card for 1 task of an agent: its state, age, branch and diff size, with a button that opens the review. |
-| [ToolCallCard](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-toolcallcard--default) | One tool call of an agent with its state, its input and its output. |
-| [WorkSummary](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-worksummary--default) | One line that sums up the work of an agent: run time, files read, files changed and commands. It opens the log. |
+| [AgentAura](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-agentaura-control--button) | A line and a soft light around 1 control, such as a Field or a Button, while an agent works on it. An AgentState tells the state of the agent in words. |
+| [AgentLabel](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-agentlabel--default) | The name of an agent with the bot icon and the word Agent. It tells which agent did the work, and it tells no state. |
+| [AgentLine](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-agentline--default) | A quiet line above the title of a card: the word Agent, the state in words and the run time. An AgentState is stronger, for a row where the state is the main fact. |
+| [AgentState](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-agentstate--default) | The state of an agent in words with a colour mark: working, waiting for input, error or done. It tells what 1 agent does now, not the steps before it. |
+| [ChangePreview](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-changepreview--default) | 1 change that an agent plans, shown as a diff with Apply and Discard. Nothing happens before the user decides, and the decision is for the full change. |
+| [ChatBubble](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-chatbubble--default) | 1 message that the user wrote in a chat with an agent, with a fill that shows the words as their own. A text of the agent has a ProvenanceBadge. |
+| [Composer](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/components-composer--default) | The field under a chat where the user writes to an agent, sends the text and stops the agent. For a long text in a form, use a TextArea. |
+| [InlineDiff](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-inlinediff--default) | The changed lines of 1 file, where the user accepts or rejects each part and can undo each decision. A ChangePreview has 1 decision for the full change. |
+| [ProgressLog](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-progresslog--default) | The steps of an agent in a list, where the user opens a step to see its tool call. A WorkSummary is the 1 line with the totals that opens it. |
+| [ProvenanceBadge](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-provenancebadge--default) | A small mark above a text that says which agent wrote it, such as Written by agent-2. An AgentLabel names the agent of a log or a review. |
+| [ReviewPanel](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-reviewpanel--default) | The review of 1 task of an agent before a commit: its changed files, the changes of the file in view, and a commit button. It holds an InlineDiff. |
+| [TaskCard](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-taskcard--default) | A card for 1 task of an agent with its state, age, branch and diff size. Its button opens the review, and the card is not the review. |
+| [ToolCallCard](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-toolcallcard--default) | What 1 tool of an agent got and what it gave back, with the state of the call. A step of a ProgressLog opens to show it. |
+| [WorkSummary](https://odere-pro.github.io/ui-components-kit/svelte/?path=/story/agent-parts-worksummary--default) | 1 line with the totals of the work of an agent: run time, files read, files changed and commands. A press on it opens the ProgressLog. |
 
 <!-- components:end -->
 

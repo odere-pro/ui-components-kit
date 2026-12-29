@@ -21,6 +21,8 @@ Bottom line: put a [FilterBar](../../specs/FilterBar.md) above a DataTable, and 
 | DataTable | Shows the rows. The `id` prop names the table. `filterColumns` names the columns that give the filter values |
 | [Table](../../specs/Table.md) | Shows the rows when a cell holds a Button, a Link or a Menu. The page writes the rows in the slot `rowsContent` |
 | [FilterBar](../../specs/FilterBar.md) | Shows one chip for each value. The `table` prop holds the `id` of the table |
+| [Pager](../../specs/Pager.md) | Goes through the rows when they do not fit on 1 page |
+| [CopyButton](../../specs/CopyButton.md) | Copies the command of a row, when the user needs it |
 | [Badge](../../specs/Badge.md) | Shows a result word in a cell, with the `badges` prop of the DataTable |
 
 ## How it works

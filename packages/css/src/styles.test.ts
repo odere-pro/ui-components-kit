@@ -128,6 +128,75 @@ test('WCAG 1.4.1 the pressed Button keeps the system colours of forced colors on
   assert.match(block, /> svg \{\s*color: HighlightText;/);
 });
 
+const forced = 'forced-colors: active';
+const states = ['', ':hover:not(:disabled)', ':active:not(:disabled)'];
+const open = ".ui-button[aria-expanded='true']";
+
+const buttonLooks = () => {
+  const css = text(join(styles, 'components', 'button.css'));
+  const system = mediaBlock(css, forced);
+  return { css, system, screen: css.replace(system, '') };
+};
+
+const bodyOf = (css: string, selector: string): string =>
+  [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter(([, list = '']) =>
+      list
+        .split(',')
+        .map((one) => one.trim())
+        .includes(selector),
+    )
+    .map(([, , body]) => body)
+    .join('');
+
+test('Q-16 an open Button has the ink fill at rest, on hover and while held, also in print', () => {
+  const { screen } = buttonLooks();
+  for (const state of states) {
+    const body = bodyOf(screen, `${open}${state}`);
+    assert.match(body, /background: var\(--ui-color-text\);/, state || 'rest');
+    assert.match(body, /\scolor: var\(--ui-color-page\);/, state || 'rest');
+    assert.match(body, /print-color-adjust: exact;/, state || 'rest');
+  }
+  assert.match(bodyOf(screen, `${open} > svg`), /color: var\(--ui-color-page\);/);
+});
+
+test('Q-10 the brightness of a seal Button does not change the ink fill of an open one', () => {
+  const { screen } = buttonLooks();
+  for (const state of states.slice(1)) {
+    const selector = `.ui-button[data-seal][aria-expanded='true']${state}`;
+    assert.match(bodyOf(screen, selector), /filter: none;/, state);
+  }
+});
+
+test('Q-16 an open Button has the system colours of the pressed Button in forced colors', () => {
+  const { system } = buttonLooks();
+  for (const part of [...states, ' > svg']) {
+    const body = bodyOf(system, `${open}${part}`);
+    assert.notEqual(body, '', part || 'rest');
+    assert.equal(body, bodyOf(system, `.ui-button[aria-pressed='true']${part}`), part || 'rest');
+  }
+});
+
+test('Q-16 a closed Button keeps the look of a quiet Button, unlike an open one', () => {
+  const { screen } = buttonLooks();
+  const quiet = [
+    ['.ui-button', /background: var\(--ui-color-fill-quiet\);/],
+    ['.ui-button:hover:not(:disabled)', /background: var\(--ui-color-fill-quiet-hover\);/],
+    ['.ui-button:active:not(:disabled)', /background: var\(--ui-color-fill-quiet-pressed\);/],
+    ['.ui-button > svg', /color: var\(--ui-color-muted\);/],
+  ] as const;
+  for (const [selector, look] of quiet) assert.match(bodyOf(screen, selector), look, selector);
+  for (const part of [...states, ' > svg'])
+    assert.equal(bodyOf(screen, `.ui-button[aria-expanded='false']${part}`), '', part || 'rest');
+  assert.notEqual(bodyOf(screen, open), bodyOf(screen, '.ui-button'));
+  assert.match(bodyOf(screen, open), /background: var\(--ui-color-text\);/);
+});
+
+test('Q-16 only the value true of aria-expanded changes the look of a Button', () => {
+  const found = buttonLooks().css.match(/\[aria-expanded[^\]]*\]/g) ?? [];
+  assert.deepEqual([...new Set(found)], ["[aria-expanded='true']"]);
+});
+
 test('JS-1 the hidden attribute wins over the display of a component class', () => {
   const base = text(join(styles, 'theme', 'base.css'));
   const reset = base.slice(base.indexOf('@layer reset'), base.indexOf('@layer base'));
@@ -219,4 +288,8 @@ test('M-4 the thumb is the line colour at rest and the subtle colour while the p
   assert.equal(base.match(/scrollbar-color:/g)?.length, 2);
   assert.equal(base.match(/scrollbar-width:/g)?.length, 1);
   assert.equal(base.match(/\*:hover/g)?.length, 1);
+});
+
+test('W21-1 no style reads the direction with :dir, because a build turns it into a list of languages', () => {
+  for (const file of cssFiles()) assert.doesNotMatch(text(file), /:dir\(/, relative(root, file));
 });

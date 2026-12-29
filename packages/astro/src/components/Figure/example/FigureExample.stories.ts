@@ -1,7 +1,7 @@
 import FigureExample from './Figure.astro';
 
 export default {
-  title: 'Components/Text/Figure',
+  title: 'Compositions/Content/Figure',
   id: 'components-figure-example',
   component: FigureExample,
   tags: ['visual-none'],

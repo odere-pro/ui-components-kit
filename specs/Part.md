@@ -85,7 +85,7 @@ The style reads only `--ui-*` variables. The Kicker and the Lead have their own 
 | `border.width` | `--ui-border-width` | 1 px | L-4 | The width of the divider |
 | `space.3` | `--ui-space-3` | 8 px | L-1: a label above its heading | The gap from the Kicker to the title. Kicker Q-2 says if the Kicker or the Part sets it |
 | `space.5` | `--ui-space-5` | 21 px | L-1: a heading above its text | The gap from the title to the Lead. Lead Q-1 says if the Lead or the Part sets it |
-| `space.6` | `--ui-space-6` | 34 px | L-1 | The gap from the head to the first Section. Q-7 option B |
+| `space.6` | `--ui-space-6` | 34 px | L-1 | The gap from the head to the first Section, and from a [PartMenu](PartMenu.md) to the first Section. Q-7 option B |
 | `space.7` or `space.8` | `--ui-space-7` or `--ui-space-8` | 55 px or 89 px | L-1: between groups, between sections | The space above the divider: see Q-2 |
 | `space.6` or `space.7` | `--ui-space-6` or `--ui-space-7` | 34 px or 55 px | No rule: Q-2 | The space under the divider. It depends on Q-2 |
 | `width.text` | `--ui-width-text` | 100%. A page can set `var(--ui-width-measure)`, 672 px (Q-9) | L-2, T-2 | The largest width of a paragraph, a list, a quote and a definition list |
@@ -130,6 +130,7 @@ The owner took the recommended option of each question on 2026-12-22. This table
 | `noLead` | `id: "use"`, `number: "2"`, `kicker: "Part 2"`, `title: "Use it"`, no `lead`, 2 Sections in the slot | No Lead. The title is followed by the first Section |
 | `long` | `id: "long-start"`, `number: "12"`, `kicker: "Part 12 of the reference"`, `title: "A part with a long title that must wrap onto more than one line"`, `lead: "One long sentence that tells the reader what the part shows and why each section is important."`, 2 Sections in the slot | A title and a Lead that wrap |
 | `inDocLayout` | `id: "set-up"`, `number: "3"`, `kicker: "Part 3"`, `title: "Set up"`, `lead: "What the part sets up."`, `level: 2`, 2 Sections of level 3 in the slot | The `h2` title of the role H2, as in a DocLayout |
+| `showNumber` | As `default`, with `kicker: ""`, no `lead`, `showNumber: true`, and 2 Sections with the numbers "1.1" and "1.2" | The titles "1. Start", "1.1" and "1.2". No Kicker and no Lead (Q-10) |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
@@ -139,12 +140,11 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `narrow` | As `pair`, in a frame of 390 px | The mobile screen (S-5) |
 | `fullWidth` | As `default`, with a paragraph of 400 characters, in a frame of 1280 px | The text is as wide as the slot (Q-9) |
 | `shortLines` | As `fullWidth`, in an element that sets `--ui-width-text: var(--ui-width-measure)` | The text is 672 px wide or less (Q-9) |
-| `numbered` | As `default`, with `kicker: ""`, no `lead`, `showNumber: true`, and 2 Sections with the numbers "1.1" and "1.2" | The titles "1. Start", "1.1" and "1.2". No Kicker and no Lead (Q-10) |
 
 - The tests check `fullWidth` and `shortLines` in each library.
 - Show each fixture on the page and on the surface, in the dark mode and the light mode.
-- The fixtures `default`, `noLead` and `long` show a Part alone, so the title is an `h1` (Q-1). The fixture `inDocLayout` shows the `h2` title of a Part in a DocLayout.
-- The fixture names `default`, `noLead`, `long` and `inDocLayout` are the names of the core contract. The cases `pair`, `narrow`, `fullWidth` and `shortLines` are new.
+- The fixtures `default`, `noLead`, `long` and `showNumber` show a Part alone, so the title is an `h1` (Q-1). The fixture `inDocLayout` shows the `h2` title of a Part in a DocLayout.
+- The fixture names `default`, `noLead`, `long`, `inDocLayout` and `showNumber` are the names of the core contract. The cases `pair`, `narrow`, `fullWidth` and `shortLines` are new.
 
 ## Questions to the owner
 

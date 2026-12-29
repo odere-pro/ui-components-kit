@@ -25,7 +25,7 @@ Bottom line: the Markdown component reads a Markdown text and draws each part of
 - A short ID or a short file name stays on 1 line. It does not break at its hyphen (Q-18). See [Short IDs and file names](#short-ids-and-file-names).
 - A cell of a table with 32 characters or less stays on 1 line. The component counts the text of the cell with no Markdown signs, and writes `data-short` ([Table](Table.md) Q-19).
 - Code in a line has the font, the size and the weight of its text. It is in italics and has the colour `color.code.option` (T-1, Q-20). A code block keeps the Code role.
-- With `texts.headingLink`, each heading of level 2 and 3 has the heading link of the [Section](Section.md) (Q-21). The text holds `{heading}`, such as "Link to {heading}".
+- With `texts.headingLink`, each heading of level 2 and 3 has the heading link of the [Section](Section.md) (Q-21). The level is the one of the text, also with `level: 2`. The text holds `{heading}`, such as "Link to {heading}".
 - A command that the reader can run is a code block, or an [InlineCommand](InlineCommand.md) when it is in a sentence. Markdown does not tell a command from other code, so a page in Astro gives its own component for `code`.
 - Markdown has no form for the keys of the keyboard, and the component drops the tag `<kbd>`. A page that shows keys writes a native `kbd`.
 - The component holds no fixed text. The prop `texts` gives each one.
@@ -50,12 +50,13 @@ The component puts a short ID or a short file name of a text in a `span` with th
 
 | Form | What it is | Example |
 |---|---|---|
-| ID | Capital letters and digits, then 1 or more groups of a hyphen, optional capital letters and digits | `R-M10`, `WCAG-2-4` |
+| ID | A capital letter, then capital letters and digits, then 1 or more groups of a hyphen, optional capital letters and digits | `R-M10`, `WCAG-2-4` |
 | File name | A name with a hyphen, a dot and an ending of 2 to 5 small letters | `write-a-spec.md` |
 
 - Each form has 24 characters or less. A longer one can break, so a phone of 320 px does not scroll to the side.
 - A part of a path or of a longer word is not a short ID. `docs/write-a-spec.md` can break.
 - Code in a line, a code block and an address keep their own wrap.
+- In an `h1`, an `h2` and an `h3`, a short ID goes to the next line as 1 piece. It breaks only when it is wider than the line, so a large title does not scroll the page of a phone to the side.
 - The limit of 24 characters is one constant of the package `markdown`. It is not a token (Q-18).
 
 ### What draws each part
@@ -119,6 +120,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | Toc | Page | `tree.sections` is its `items`. A list of links in the text stays a list, because the text can add words to it |
 | DocLayout | Page | `tree.title` is its `title`, with `omitTitle` on the Markdown |
 | PartNav | Page | `tree.title` is the `label` of a link to the `id` of the root |
+| Pager | None | A Markdown text shows each row of its table. A page can put a Pager under a list of its own |
 | PartMenu | Page | `tree.sections` is its `items`, as for the Toc. It shows them on a small screen |
 | Part | None | The root behaves as a Part. A Part needs a kicker, and Markdown has none |
 | PartEnd | None | It links to the part before and the part after. A file does not know its place between other files |
@@ -131,6 +133,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | Badge | None | A badge of a README is a picture with a link. It has no tone in the text |
 | StatTiles | None | It needs a value and a label for each tile |
 | BarChart | None | It needs a value for each bar, and Markdown has no chart. Mermaid stays code |
+| BarList | None | It needs a value for each row. A list of Markdown has only texts |
 | BulletChart | None | As the BarChart |
 | LineChart | None | As the BarChart |
 | Legend | None | It needs a chart |
@@ -140,12 +143,18 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | ModeSwitch | None | It changes the page, not the text |
 | Menu | None | It needs actions |
 | Popover | None | It needs a control that opens it. A footnote goes to its text |
+| Disclosure | None | `<details>` is not GitHub Flavored Markdown, so each text shows open |
+| StatusBar | None | It needs the state of the app |
 | Tooltip | None | It needs a control. The title of a link is not shown, because a touch screen cannot show it |
 | Dialog | None | It needs an action of the app |
 | SearchDialog | None | It needs the pages of the app. The page can use `tree.headings` as its data |
 | Toast | None | It needs an event of the app |
 | InlineCommand | None | Code in a line can be a name or a value. Markdown does not say that it is a command to copy |
+| Kbd | None | Markdown has no mark for a key. Code in a line does not say that it is a key |
 | AppNav | None | It is the navigation of the app |
+| Tabs | None | Markdown has no form for views in the same place. The page shows each text below the one before it |
+| Breadcrumbs | None | They show the place of a page in the app. A file does not know its place between other files |
+| CardGrid | None | It arranges the parts of an overview of an app. A file has its parts in the order of its text |
 | FilterBar | None | It needs the filters of the page. A page can put a DataTable of its own next to it |
 | Field | None | Markdown has no form |
 | Option | None | As the Field |
@@ -157,6 +166,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | Select | None | As the Field |
 | MultiSelect | None | As the Field |
 | Autocomplete | None | As the Field |
+| TagField | None | As the Field |
 | Composer | None | As the Field |
 | EmptyState | None | An empty text draws an empty root. The page knows why it is empty |
 | ErrorNote | None | It needs an action that tries again. `> [!ERROR]` is a Callout |
@@ -219,7 +229,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | `done`, `open` | The state of a task, for a screen reader |
 | `added`, `removed` | The word before a changed line of a `diff` block, for a screen reader. Optional. Without the 2 words, a `diff` block shows as code with its signs |
 
-- The core function `markdownProblems` refuses an empty word in `texts`, a `level` other than 1 or 2 and an `idPrefix` that is not an id. The build stops with the problem. With no `text` and no `tree`, the component draws no block.
+- The core function `markdownProblems` refuses an empty word in `texts`, a `texts.headingLink` with no `{heading}`, a `level` other than 1 or 2 and an `idPrefix` that is not an id. The build stops with the problem. With no `text` and no `tree`, the component draws no block.
 
 ## States
 

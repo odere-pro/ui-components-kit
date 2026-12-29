@@ -11,6 +11,7 @@ export async function sideControlsWork(root, page) {
     const button = root.locator(`:scope > [data-part="${side}-toggle"] > button`);
     const width = async () => Math.round((await column.boundingBox()).width);
     const now = async () => Number(await handle.getAttribute('aria-valuenow'));
+    const outline = () => handle.evaluate((edge) => getComputedStyle(edge).outlineStyle);
     await handle.focus();
     await page.keyboard.press('Home');
     assert.deepEqual([await width(), await now()], [178, 0]);
@@ -21,8 +22,12 @@ export async function sideControlsWork(root, page) {
     await page.mouse.move(from + 60 * wider, line, { steps: 4 });
     await page.mouse.up();
     assert.deepEqual([await width(), await now()], [238, 30]);
+    assert.equal(await outline(), 'none', 'the edge after a drag');
     await handle.click({ position: { x: 12, y: 200 } });
     assert.equal(await now(), 50);
+    assert.equal(await outline(), 'none', 'the edge after a press');
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await outline(), 'solid', 'the edge after a key');
     await button.click();
     assert.equal(await column.isVisible(), false);
     assert.equal(await button.getAttribute('aria-expanded'), 'false');

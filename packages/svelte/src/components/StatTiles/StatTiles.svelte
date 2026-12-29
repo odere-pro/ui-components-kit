@@ -9,6 +9,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
+  import Badge from '../Badge/Badge.svelte';
 
   type Props = StatTilesProps & Omit<HTMLAttributes<HTMLDListElement>, keyof StatTilesProps>;
 
@@ -25,6 +26,9 @@
     {#each tiles as tile, i (i)}<div data-part="tile">
         <dt data-part="name">{tile.name}</dt>
         <dd data-part="value">{tile.value}</dd>
+        {#if tile.verdict !== undefined}<dd data-part="verdict">
+            <Badge {...tile.verdict} />
+          </dd>{/if}
         {#if tile.detail !== undefined}<dd data-part="detail">{tile.detail}</dd>{/if}
         {#if tile.base !== undefined}<dd data-part="base">{tile.base}</dd>{/if}
       </div>{/each}

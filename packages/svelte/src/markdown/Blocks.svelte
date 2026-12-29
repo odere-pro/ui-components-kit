@@ -1,11 +1,12 @@
 <script lang="ts">
-  import { csvTable } from '@odere-pro/ui-components-kit-core';
-  import type { BlockNode } from '@odere-pro/ui-components-kit-markdown';
+  import { csvTable, headingLink, isShortCell } from '@odere-pro/ui-components-kit-core';
+  import { languageClass, type BlockNode } from '@odere-pro/ui-components-kit-markdown';
   import Callout from '../components/Callout/Callout.svelte';
   import CopyButton from '../components/CopyButton/CopyButton.svelte';
   import DataTable from '../components/DataTable/DataTable.svelte';
   import Divider from '../components/Divider/Divider.svelte';
   import Figure from '../components/Figure/Figure.svelte';
+  import Link from '../components/Link/Link.svelte';
   import List from '../components/List/List.svelte';
   import Quote from '../components/Quote/Quote.svelte';
   import Table from '../components/Table/Table.svelte';
@@ -14,6 +15,7 @@
   import Diff from './Diff.svelte';
   import {
     diffWordsOf,
+    headingLinkName,
     levelOf,
     numberColumns,
     ownOf,
@@ -30,11 +32,19 @@
   const parts = $derived(nodes.map((node) => ({ node, Own: ownOf(node, context) })));
   const num = (numeric: readonly number[], column: number) =>
     numeric.includes(column) ? '' : undefined;
+  const short = (text = '') => (isShortCell(text) ? '' : undefined);
 </script>
 
-{#snippet code(text: string, place: string)}<CopyButton {...texts.copy} description={place}>
-    <pre><code>{text}</code></pre>
+{#snippet code(text: string, language: string, place: string)}<CopyButton
+    {...texts.copy}
+    description={place}
+  >
+    <pre><code class={languageClass(language)}>{text}</code></pre>
   </CopyButton>{/snippet}
+
+{#snippet titleLink(id: string, name: string | undefined)}{#if name !== undefined}<Link
+      {...headingLink(id, name)}
+    />{/if}{/snippet}
 
 {#each parts as { node, Own }, i (i)}{#if Own}{#if node.type === 'quote' || node.type === 'callout'}<Own
         {node}
@@ -48,7 +58,10 @@
       id={node.id}
       tabindex="-1"
     >
-      <Inlines nodes={node.children} {context} />
+      <Inlines nodes={node.children} {context} />{@render titleLink(
+        node.id,
+        headingLinkName(node, context),
+      )}
     </svelte:element>{:else if node.type === 'paragraph'}<p>
       <Inlines nodes={node.children} {context} />
     </p>
@@ -65,9 +78,11 @@
       {...node.caption === '' ? {} : { caption: node.caption }}
     />{:else if node.type === 'codeBlock'}{@render code(
       node.text,
+      node.language,
       node.place,
     )}{:else if node.type === 'diff'}{#if diffWords === undefined}{@render code(
         node.text,
+        'diff',
         node.place,
       )}{:else}<Diff
         {node}
@@ -78,7 +93,7 @@
         caption={tableName(node, texts)}
         columns={numberColumns(node.csv)}
         captionHidden
-      />{:else}{@render code(node.csv, node.place)}{/if}{:else if node.type === 'list'}<List
+      />{:else}{@render code(node.csv, 'csv', node.place)}{/if}{:else if node.type === 'list'}<List
       numbered={node.ordered}
       start={node.start}
       spread={node.spread}
@@ -112,9 +127,13 @@
               {#each node.head.keys() as column (column)}{#if column === 0}<th
                     scope="row"
                     data-num={num(node.numeric, column)}
+                    data-short={short(row[column]?.text)}
                   >
                     <Inlines nodes={row[column]?.children ?? []} {context} />
-                  </th>{:else}<td data-num={num(node.numeric, column)}>
+                  </th>{:else}<td
+                    data-num={num(node.numeric, column)}
+                    data-short={short(row[column]?.text)}
+                  >
                     <Inlines nodes={row[column]?.children ?? []} {context} />
                   </td>{/if}{/each}
             </tr>{/each}

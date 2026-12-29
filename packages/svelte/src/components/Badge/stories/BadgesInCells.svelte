@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { isShortCell } from '@odere-pro/ui-components-kit-core';
   import Badge from '../Badge.svelte';
   import ProvenanceBadge from '../../ProvenanceBadge/ProvenanceBadge.svelte';
   import Table from '../../Table/Table.svelte';
@@ -20,11 +21,11 @@
     </thead>
     <tbody>
       <tr>
-        <th scope="row">1042</th>
-        <td>
+        <th scope="row" data-short>1042</th>
+        <td data-short={isShortCell(label) ? '' : undefined}>
           <div><Badge {label} tone="warn" /></div>
         </td>
-        <td>
+        <td data-short={isShortCell(`Written by ${agent}`) ? '' : undefined}>
           <div><ProvenanceBadge label="Written by" {agent} /></div>
         </td>
         <td>The delivery comes 1 day later, because the road to the store is closed.</td>

@@ -106,6 +106,17 @@ describe('W23-2 Frame renders the 3 slots in native landmarks', () => {
     expect(two.html).not.toMatch(/data-part="left-|data-slot="left"/);
   });
 
+  it('Q-28 marks the Frame whose right slot shows on a wide screen only', async () => {
+    const wide = await render(frame.fixtures.rightWideOnly);
+    expect(wide.html).toMatch(/<div class="ui-frame" data-ui-right-wide-only(?:="")?>/);
+    expect(wide.html.match(/<aside\b/g)).toHaveLength(2);
+    for (const props of [
+      frame.fixtures.default,
+      { ...frame.fixtures.default, rightWideOnly: false },
+    ])
+      expect((await render(props)).html).not.toContain('wide-only');
+  });
+
   it('S-6 writes no control and no id of a side column without sideControls', async () => {
     const { html } = await render(frame.fixtures.default);
     expect(html).not.toMatch(/role="separator"|<button|data-ui-side-controls|<aside[^>]*\sid=/);
@@ -114,8 +125,8 @@ describe('W23-2 Frame renders the 3 slots in native landmarks', () => {
   it('S-6 writes a hidden button and a hidden separator for each side column', async () => {
     const { html } = await render(frame.fixtures.sideControls);
     for (const [side, label, now] of [
-      ['left', 'Site', '35'],
-      ['right', 'On this page', '10'],
+      ['left', 'Site', '50'],
+      ['right', 'On this page', '65'],
     ]) {
       const aside = html.match(new RegExp(`<aside[^>]*data-slot="${side}"[^>]*>`))?.[0] ?? '';
       const id = /\sid="([^"]+)"/.exec(aside)?.[1] ?? 'none';

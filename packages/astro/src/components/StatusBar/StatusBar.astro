@@ -1,0 +1,51 @@
+---
+import '@odere-pro/ui-components-kit-css/components/status-bar.css';
+import '@odere-pro/ui-components-kit-css/components/visually-hidden.css';
+import {
+  givenProps,
+  rootAttributes,
+  statusBar,
+  statusBarItems,
+  statusBarProblems,
+  type StatusBarProps,
+} from '@odere-pro/ui-components-kit-core';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = StatusBarProps & Omit<HTMLAttributes<'footer'>, keyof StatusBarProps>;
+
+const problems = statusBarProblems(Astro.props);
+if (problems.length > 0) throw new Error(`StatusBar: ${problems.join('; ')}`);
+
+const { label, items, announce, ...attributes } = givenProps(statusBar.props, Astro.props);
+const shown = statusBarItems(items);
+const hasButton = shown.some(({ tag }) => tag === 'button');
+const root = rootAttributes(
+  {
+    class: 'ui-status-bar',
+    'data-part': 'root',
+    'data-ui-status-bar': '',
+    'aria-label': label,
+  },
+  attributes,
+);
+---
+
+<footer {...root}>
+  <ul role="list" data-part="list">
+    {shown.map(({ tag: Control, ...item }) => <li {...item.root}>
+      <Control {...item.attributes}
+        >{item.hasMark && <span aria-hidden="true" data-part="mark"></span>}<span title={item.label}
+          >{item.label}</span
+        ></Control
+      >
+    </li>)}
+  </ul>
+  <p class="ui-visually-hidden" role="status" data-part="announce">{announce}</p>
+</footer>
+
+{hasButton && <script>
+  import { statusItems } from '@odere-pro/ui-components-kit-core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => statusItems.bindStatusBars(document));
+</script>}

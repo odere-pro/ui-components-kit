@@ -1,3 +1,4 @@
+import { tabs } from '@odere-pro/ui-components-kit-core';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { openTestPage, type TestPage } from './test/browser-page.ts';
 import type * as changesPage from './test/changes-page.tsx';
@@ -48,6 +49,23 @@ describe('a text or status component that stays on the page while its props chan
     expect(await copyButton().getAttribute('data-state')).toBeNull();
     await press();
     expect(await lastCopied()).toBe('make check');
+    expect(faults).toEqual([]);
+  });
+
+  it('an InlineCommand copies the new command and keeps the focus after the props change', async () => {
+    await show('InlineCommand');
+    const command = page.locator('button.ui-inline-command');
+    await command.focus();
+    await command.press('Enter');
+    await expect.poll(lastCopied).toBe('make check');
+    await expect.poll(() => command.getAttribute('data-state')).toBe('done');
+    await change({ command: 'make test', label: 'Take', done: 'Taken' });
+    expect(await command.getAttribute('data-state')).toBeNull();
+    expect((await command.textContent())?.trim()).toBe('Take make test');
+    expect(await command.evaluate((node) => node === document.activeElement)).toBe(true);
+    await command.press('Enter');
+    await expect.poll(lastCopied).toBe('make test');
+    await expect.poll(() => page.locator('[data-part="live"]').textContent()).toBe('Taken');
     expect(faults).toEqual([]);
   });
 
@@ -137,7 +155,7 @@ describe('a text or status component that stays on the page while its props chan
   const modeButton = () => page.locator('.ui-mode-switch > button');
   const modeText = async () => [
     await modeButton().textContent(),
-    await modeButton().getAttribute('aria-label'),
+    await modeButton().getAttribute('aria-pressed'),
   ];
   const pageMode = () => page.evaluate(() => document.documentElement.dataset.mode);
 
@@ -145,16 +163,16 @@ describe('a text or status component that stays on the page while its props chan
     await page.evaluate(() => (window as unknown as ChangesWindow).testPage.storeMode('light'));
     await show('ModeSwitch');
     expect(await pageMode()).toBe('light');
-    expect(await modeText()).toEqual(['Light', 'Light: Switch to dark mode']);
+    expect(await modeText()).toEqual(['Dark mode', 'false']);
     await modeButton().focus();
-    await change({ dark: 'Night', light: 'Day', toDark: 'Go dark' });
-    expect(await modeText()).toEqual(['Day', 'Day: Go dark']);
+    await change({ label: 'Night mode' });
+    expect(await modeText()).toEqual(['Night mode', 'false']);
     expect(await modeButton().isVisible()).toBe(true);
     expect(await modeButton().evaluate((button) => button === document.activeElement)).toBe(true);
     await change({ shortcut: 'm' });
     await page.keyboard.press('m');
     expect(await pageMode()).toBe('dark');
-    expect(await modeButton().textContent()).toBe('Night');
+    expect(await modeText()).toEqual(['Night mode', 'true']);
     expect(faults).toEqual([]);
   });
 
@@ -208,7 +226,7 @@ describe('a text or status component that stays on the page while its props chan
     ['CopyButton', {}, { label: 'Copy it' }, 'Copy it'],
     ['ErrorNote', { buttonLabel: 'Try again' }, { buttonLabel: 'Run it' }, 'Run it'],
     ['FilterBar', {}, { count: '{shown}/{total} rows, {caption}' }, 'All'],
-    ['ModeSwitch', {}, { dark: 'Night', light: 'Night' }, 'Night'],
+    ['ModeSwitch', {}, { label: 'Night mode', shortcut: 'n' }, 'Night mode'],
   ] as const;
 
   it.each(rebinds)('%s keeps the focus when it binds again', async (name, given, values, text) => {
@@ -235,6 +253,78 @@ describe('a text or status component that stays on the page while its props chan
     await change({ away: false });
     expect(await copyButton().isVisible()).toBe(true);
     expect(await focused()).toBe('Outside');
+    expect(faults).toEqual([]);
+  });
+
+  it('a Kbd shows the keys of a Mac on a Mac, also when macKeys comes, changes and goes', async () => {
+    await page.evaluate(() =>
+      Object.defineProperty(navigator, 'platform', { configurable: true, get: () => 'MacIntel' }),
+    );
+    const signs = () => page.locator('.ui-kbd kbd:visible').allTextContents();
+    await show('Kbd');
+    expect(await signs()).toEqual(['Ctrl', 'K']);
+    await change({ macKeys: ['⌘', 'K'], macLabel: 'Command K' });
+    expect(await signs()).toEqual(['⌘', 'K']);
+    await change({ keys: ['Ctrl', 'J'], macKeys: ['⌘', 'J'] });
+    expect(await signs()).toEqual(['⌘', 'J']);
+    await change({ macKeys: undefined, macLabel: undefined });
+    expect(await signs()).toEqual(['Ctrl', 'J']);
+    await page.evaluate(() => Reflect.deleteProperty(navigator, 'platform'));
+    expect(faults).toEqual([]);
+  });
+
+  it('a Pager keeps the focus and the element of the pressed page, and shows a new size', async () => {
+    await show('Pager');
+    const six = page.getByRole('button', { name: 'Page 6' });
+    await six.click();
+    await six.evaluate((button) => (button.dataset.kept = ''));
+    await change({ page: 6, loading: true });
+    await change({ page: 6, range: '501 to 600 of 1,140', loading: false });
+    expect(await page.locator('[data-kept]:focus').getAttribute('aria-current')).toBe('page');
+    expect(await page.locator('li').allTextContents()).toHaveLength(9);
+    await page.getByRole('button', { name: 'Next' }).click();
+    await change({ page: 12 });
+    expect((await focused())?.trim()).toBe('Next');
+    await page.locator('select').selectOption('200');
+    await change({ page: 3, pages: 6, size: 200 });
+    expect(await page.locator('select').inputValue()).toBe('200');
+    await change({ size: 50 });
+    expect(await page.locator('select').inputValue()).toBe('50');
+    expect(faults).toEqual([]);
+  });
+
+  it('Tabs keep the focus and the choice of the user when the app gives new items', async () => {
+    const items = tabs.fixtures.closable?.items ?? [];
+    const currentTab = () => page.locator('[aria-selected="true"]').textContent();
+    await show('Tabs', { current: undefined });
+    await page.getByRole('tab', { name: 'Prices' }).click();
+    await change({ items: [...items, { value: 'costs', label: 'Costs', panel: 'file-costs' }] });
+    expect([await focused(), (await currentTab())?.trim()]).toEqual(['Prices', 'Prices']);
+    await change({ current: 'stores' });
+    expect((await currentTab())?.trim()).toBe('Stores');
+    await change({ items: items.filter(({ value }) => value !== 'stores'), current: undefined });
+    expect((await currentTab())?.trim()).toBe('Returns');
+    expect(await page.locator('[role="tab"][tabindex="0"]').count()).toBe(1);
+    expect(faults).toEqual([]);
+  });
+
+  it('a Disclosure keeps the state of the user until the app gives a new one', async () => {
+    const isOpen = () => page.locator('details').evaluate((root: HTMLDetailsElement) => root.open);
+    await show('Disclosure', { open: true });
+    await page.locator('summary').focus();
+    for (const [key, open] of [
+      ['Enter', false],
+      ['Space', true],
+      ['Enter', false],
+    ] as const) {
+      await page.keyboard.press(key);
+      expect([await isOpen(), await focused()]).toEqual([open, 'How the total is counted']);
+    }
+    await change({ label: 'How the store counts' });
+    expect(await isOpen()).toBe(false);
+    await change({ open: false });
+    await change({ open: true });
+    expect(await isOpen()).toBe(true);
     expect(faults).toEqual([]);
   });
 });

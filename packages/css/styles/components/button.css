@@ -102,10 +102,15 @@
   }
 
   .ui-button[data-sending][data-seal]:hover:not(:disabled),
-  .ui-button[data-sending][data-seal]:active:not(:disabled) {
+  .ui-button[data-sending][data-seal]:active:not(:disabled),
+  .ui-button[data-seal][aria-expanded='true']:hover:not(:disabled),
+  .ui-button[data-seal][aria-expanded='true']:active:not(:disabled) {
     filter: none;
   }
 
+  .ui-button[aria-expanded='true'],
+  .ui-button[aria-expanded='true']:hover:not(:disabled),
+  .ui-button[aria-expanded='true']:active:not(:disabled),
   .ui-button[aria-pressed='true'],
   .ui-button[aria-pressed='true']:hover:not(:disabled),
   .ui-button[aria-pressed='true']:active:not(:disabled) {
@@ -114,6 +119,7 @@
     print-color-adjust: exact;
   }
 
+  .ui-button[aria-expanded='true'] > svg,
   .ui-button[aria-pressed='true'] > svg {
     color: var(--ui-color-page);
   }
@@ -137,6 +143,9 @@
   }
 
   @media (forced-colors: active) {
+    .ui-button[aria-expanded='true'],
+    .ui-button[aria-expanded='true']:hover:not(:disabled),
+    .ui-button[aria-expanded='true']:active:not(:disabled),
     .ui-button[aria-pressed='true'],
     .ui-button[aria-pressed='true']:hover:not(:disabled),
     .ui-button[aria-pressed='true']:active:not(:disabled) {
@@ -147,6 +156,7 @@
       color: HighlightText;
     }
 
+    .ui-button[aria-expanded='true'] > svg,
     .ui-button[aria-pressed='true'] > svg {
       color: HighlightText;
     }

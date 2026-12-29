@@ -1,5 +1,5 @@
 ---
-description: "The name of an agent with the bot icon and the word Agent, to show which agent does the work."
+description: "The name of an agent with the bot icon and the word Agent. It tells which agent did the work, and it tells no state."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -16,6 +16,7 @@ timestamp: 2026-12-23T12:30:00Z
 - An agent wrote the text under it: use a ProvenanceBadge.
 - A card needs the state and the run time in the same quiet line: use an AgentLine.
 - The user must see what the agent does now: use an AgentState. It can stand next to the AgentLabel.
+- The card needs the name and the state of a task with a branch: use a TaskCard. Give the name in `agent`.
 
 ## Accessibility
 

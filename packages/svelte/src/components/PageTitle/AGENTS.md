@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # PageTitle
 
-**Bottom line:** The large title of an app screen, with 1 opening sentence, on a soft ink background.
+**Bottom line:** The large title of an app screen with 1 opening sentence, on a soft ink background. A page has 1. A DocLayout writes its own title.
 
 ## Why
 
@@ -25,8 +25,10 @@ All files of the PageTitle are in this folder: the code, the example, the storie
 | `example/PageTitle.svelte` | The example: the code to copy for a first use |
 | `example/PageTitleExample.stories.ts` | Shows the example in Storybook |
 | `stories/AppScreen.svelte` | Used by the stories only |
+| `stories/LandingScreen.svelte` | Used by the stories only |
 | `stories/PageTitle.stories.ts` | The states in Storybook, each with its check |
 | `stories/PageTitleFramed.stories.ts` | More cases in Storybook, each with its check |
+| `stories/PageTitleLanding.stories.ts` | More cases in Storybook, each with its check |
 
 The component needs:
 

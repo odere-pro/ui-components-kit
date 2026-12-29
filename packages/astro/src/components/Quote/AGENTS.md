@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Quote
 
-**Bottom line:** The words of another text or another person, with a line at their start.
+**Bottom line:** The words of another text or another person, with a line at their start. A Callout holds a note of the writer.
 
 ## Why
 

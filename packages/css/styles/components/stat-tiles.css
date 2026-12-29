@@ -160,6 +160,11 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .ui-stat-tiles [data-part='verdict'] {
+    display: flex;
+    margin-block-start: var(--ui-space-3);
+  }
+
   .ui-stat-tiles [data-part='detail'],
   .ui-stat-tiles [data-part='base'] {
     margin-block-start: var(--ui-space-4);

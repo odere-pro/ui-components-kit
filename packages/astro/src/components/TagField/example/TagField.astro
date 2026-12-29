@@ -1,0 +1,27 @@
+---
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import TagField from '@odere-pro/ui-components-kit-astro/TagField.astro';
+---
+
+<form id="article-subjects">
+  <TagField
+    label="Subjects"
+    name="subject"
+    values={['Deliveries', 'Returns']}
+    addLabel="Add"
+    removeLabel="Remove {entry}"
+    addedText="{entry} is added."
+    removedText="{entry} is removed."
+    knownText="{entry} is in the list already."
+    help="Press Enter after each subject."
+  />
+  <Button label="Save the subjects" submit />
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#article-subjects');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    console.log('Send to the server here', new FormData(form).getAll('subject'));
+  });
+</script>

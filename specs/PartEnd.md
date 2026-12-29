@@ -77,7 +77,7 @@ The component style reads only `--ui-*` variables. The Links have the tokens of 
 |---|---|---|---|---|
 | `space.7` | `--ui-space-7` | 55 px | L-1 | From the text to the PartEnd: the space between groups (Q-1) |
 | `space.5`, `space.3` | `--ui-space-5`, `--ui-space-3` | 21 px and 8 px | L-1 | Between 2 Links in a row, and between 2 rows |
-| `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The 2 icons, 8 px from the text |
+| `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The 2 icons, 8 px from the text. No token yet (SQ-6): each icon carries its own size |
 | `height.large` | `--ui-height-large` | 55 px | L-3, S-5 | A Link on a touch screen |
 | `font.sans`, `type.body.*` | `--ui-font-sans`, `--ui-type-body-*` | 16 px | T-1, T-2 | The text |
 
@@ -124,4 +124,4 @@ These cases are not fixtures of the core contract:
 
 | Term | Group | Definition |
 |---|---|---|
-| PartEnd | component | The links at the end of a part: the part before, the part after and the source. Do not use: PrevNext, Pagination |
+| PartEnd | component | The links at the end of a part: the part before, the part after and the source |
