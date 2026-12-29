@@ -8,8 +8,8 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use it when
 
-- The page lists the tasks of 1 or more agents, and the user picks one to review.
-- Each task has a branch and a diff.
+- The page lists the tasks of 1 or more agents, and the user picks one to review, such as the one that waits for input.
+- Each task has a branch and a diff. The card needs both.
 - More than 1 agent works. Give the name in `agent`, such as "agent-2".
 
 ## Use something else when
