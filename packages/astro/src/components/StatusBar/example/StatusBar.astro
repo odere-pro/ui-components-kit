@@ -2,19 +2,25 @@
 import StatusBar from '@odere-pro/ui-components-kit-astro/StatusBar.astro';
 ---
 
+<p id="import-log" hidden>The last import has 120 files.</p>
 <StatusBar
   id="app-state"
   label="State of the app"
   items={[
     { label: '3 imports run' },
     { label: 'Sync stopped', href: '/sync', tone: 'fail' },
-    { label: 'Log', value: 'log' },
+    { label: 'Log', value: 'log', expanded: false },
     { label: 'Version 2.4', end: true },
   ]}
 />
 
 <script>
+  const log = document.getElementById('import-log');
   document.getElementById('app-state')?.addEventListener('chooseItem', (event) => {
-    console.log('Open this part here', (event as CustomEvent<{ value: string }>).detail.value);
+    if (log === null) return;
+    log.hidden = !log.hidden;
+    (event.target as HTMLElement)
+      .querySelector('[data-value="log"]')
+      ?.setAttribute('aria-expanded', String(!log.hidden));
   });
 </script>

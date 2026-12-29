@@ -7,7 +7,7 @@ export default function StatusBarExample() {
   const [isLogOpen, setLogOpen] = useState(false);
   return (
     <>
-      {isLogOpen && <p>The last import has 120 files.</p>}
+      <p hidden={!isLogOpen}>The last import has 120 files.</p>
       <StatusBar
         label="State of the app"
         items={[

@@ -4,7 +4,7 @@ export default function StoryNotice({ rows }: Props) {
   return (
     <>
       <div
-        data-story-notice
+        data-story-notice=""
         style={{
           position: 'sticky',
           zIndex: 2,
