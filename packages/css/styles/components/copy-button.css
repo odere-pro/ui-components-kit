@@ -104,13 +104,13 @@
     font-family: var(--ui-font-sans);
     font-size: var(--ui-type-small-size);
     font-weight: var(--ui-type-small-weight);
-    line-height: 1;
+    line-height: var(--ui-type-small-line-height);
     letter-spacing: var(--ui-type-small-letter-spacing);
     overflow-wrap: anywhere;
     user-select: none;
   }
 
-  .ui-card .ui-copy-button > [data-part='language'] {
+  :is(.ui-card, .ui-dialog, .ui-popover) .ui-copy-button > [data-part='language'] {
     background: var(--ui-color-surface);
   }
 

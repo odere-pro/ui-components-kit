@@ -102,12 +102,13 @@ The advice of the BarChart sends "each exact number" to a Table. Each bar of a B
 | `rows[].note` | `string` | No value | A short text after the number |
 | `rows[].tone` | `pass`, `fail`, `warn` or `neutral` | `neutral` | The tone of the note (K-3). Only with `note` |
 | `max` | `number` | The largest value | The value of a full bar in the form with values. More than 0 |
-| `marked` | `number` | No value | The index of the 1 row that matters. Its bar has the seal (K-9). Only in the form with values |
+| `marked` | `number` | No value | The index of the 1 row that matters. Its bar has the seal (K-9). Only in the form with values, and with `markedLabel` |
+| `markedLabel` | `string` | No value | What the marked row is, such as "Your store". It does not show. A screen reader reads it after the number of that row, because the seal is a sign for the eye only |
 
 - 2 rows can have the same `label`. The library matches a row by its place in the list.
 - Core refuses an empty `title`, `label` or `text`, and a `value` that is not a finite number.
 - Core refuses a `limit` or a `max` of 0 or less, and a `max` or a `marked` with a `limit`.
-- Core refuses a `tone` with no `note`, and a `marked` that is not a row.
+- Core refuses a `tone` with no `note`, a `marked` that is not a row, a `marked` with no `markedLabel`, and a `markedLabel` with no `marked`.
 - Core does not refuse a value above its limit with no `note`, because the page can draw before its text is ready. The story check does.
 
 ## States
@@ -161,7 +162,7 @@ The component style reads only `--ui-*` variables. The note has the tokens of th
 | `default` | 5 stores with a value and a `href` | The form with values |
 | `titleHidden` | As `default`, `titleHidden: true` | The title only for a screen reader |
 | `limits` | 4 rows with a `limit`: 1 below, 1 at, 1 over with a note, and 1 with no limit | The form with limits |
-| `marked` | As `default`, `marked: 1` | 1 bar in the seal |
+| `marked` | As `default`, `marked: 1`, `markedLabel: "Your store"` | 1 bar in the seal, and its text for a screen reader |
 | `edges` | The values 0, -40 and 3, 2 equal names | The bar of 3 px, no bar, and a full bar |
 | `long` | Long names, notes | The wrap at 320 px |
 
@@ -169,7 +170,7 @@ The component style reads only `--ui-*` variables. The note has the tokens of th
 
 - `barListRows` gives 100% for the largest value, 0% for 0 and no bar for -40. If each value is 0, it gives 0% for each row and no error. An empty list gives an empty list.
 - With a `limit` of 1,000, the value 820 gives 82% and the value 1,040 gives 100%.
-- A screen reader reads the name, the number and the note of each row, and no bar.
+- A screen reader reads the name, the number and the note of each row, and no bar. In the marked row, it reads `markedLabel` too (WCAG 1.3.1).
 - In grey tones, the row over its limit is still clear from its text.
 - `edges` draws with no error.
 - At 320 px, the page has no sideways scroll.
@@ -182,6 +183,7 @@ The component style reads only `--ui-*` variables. The note has the tokens of th
 | Q-1 | K-9 gives grey bars and no track. A bar with a limit needs a track to show the free part, and grey on the line colour has only 2.26:1 | A: ink on a grey track, the look of a ProgressBar, only in the form with limits. B: the seal on a grey track, which has less than 3:1. The component has A |
 | Q-2 | No rule gives the height of a horizontal bar | A: 8 px (`space.3`). B: 13 px (`space.4`). The component has A |
 | Q-3 | Can 1 bar stand in a cell of a Table? | A: no. The Table shows the percent as a number, or the page uses a BarList in place of the Table. B: yes, with a component for 1 bar. The spec has A |
+| Q-4 | Closed. Only the seal and the weight of the number tell which row is marked, so a screen reader does not know it (WCAG 1.3.1) | Owner answer, 2026-12-29: "add the text prop". `markedLabel` gives the text |
 
 ## Proposed terms
 

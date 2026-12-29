@@ -107,6 +107,7 @@
   }
 
   .ui-status-bar [data-part='item'] > button[aria-expanded='true'] {
+    outline-color: var(--ui-color-page);
     background: var(--ui-color-text);
     color: var(--ui-color-page);
   }

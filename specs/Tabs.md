@@ -158,7 +158,7 @@ The component style reads only `--ui-*` variables.
 | `border.width` | `--ui-border-width` | 1 px | L-4 | Each line |
 | `space.9` | `--ui-space-9` | 144 px | L-1 | The largest width of a label (Q-2) |
 | `space.4`, `space.3`, `space.2` | `--ui-space-4`, `--ui-space-3`, `--ui-space-2` | 13 px, 8 px and 5 px | L-3 | The padding of a tab, the icon to the label, and the label to the count or the close button |
-| `font.sans`, `type.label.*`, `type.small.*` | `--ui-font-sans`, `--ui-type-label-*`, `--ui-type-small-*` | The Label and the Small role | T-1, T-2 | The label and the count |
+| `font.sans`, `type.label.*`, `type.small.*`, `type.body.size` | `--ui-font-sans`, `--ui-type-label-*`, `--ui-type-small-*`, `--ui-type-body-size` | The Label and the Small role, and the 16 px of the close icon | T-1, T-2 | The label and the count |
 | `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms | M-3 | The fill and the text colour |
 
 ## Design rules

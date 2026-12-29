@@ -107,7 +107,7 @@ test('M-6 with reduced motion the row does not glide and no colour fades', () =>
 
 test('DS-3 the Tabs read only the variables of the section Tokens of its spec', () => {
   const listed =
-    /^--ui-(color-(text|muted|strong|line|fill-quiet(-pressed)?|focus)|focus-(width|offset)|height-(control|large)|radius-control|border-width|space-[2349]|font-sans|type-(label|small)-[a-z-]+|(duration|easing)-hover)$/;
+    /^--ui-(color-(text|muted|strong|line|fill-quiet(-pressed)?|focus)|focus-(width|offset)|height-(control|large)|radius-control|border-width|space-[2349]|font-sans|type-(label|small)-[a-z-]+|type-body-size|(duration|easing)-hover)$/;
   const read = [...text.matchAll(/var\((--ui-[\w-]+)\)/g)].map((match) => match[1] ?? '');
   assert.ok(read.length > 0);
   for (const variable of read) assert.match(variable, listed);

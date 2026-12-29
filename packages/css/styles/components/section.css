@@ -50,7 +50,11 @@
   }
 
   .ui-section > :is(h2, h3) code {
+    color: var(--ui-color-code-option);
+    font-family: inherit;
     font-size: inherit;
+    font-weight: inherit;
+    font-style: italic;
     line-height: inherit;
   }
 

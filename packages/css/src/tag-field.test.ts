@@ -38,7 +38,7 @@ test('C-8 print shows each entry as a text, and no field, no Button and no icon'
 });
 
 test('DS-3 the TagField reads only the variables of its spec', () => {
-  const listed = /^--ui-(space-[23]|height-control|border-width)$/;
+  const listed = /^--ui-(space-3|height-control|border-width)$/;
   for (const [, variable] of css.matchAll(/var\((--ui-[\w-]+)\)/g))
     assert.match(variable ?? '', listed);
 });

@@ -44,7 +44,8 @@ test('Q-22 the header row that stays has the ground under it, also on a Card, an
   const cell = '.ui-table[data-fits] > table > thead th';
   assert.ok(has(base, cell, 'position: sticky'));
   assert.ok(has(base, cell, 'background: var(--ui-color-page)'));
-  assert.ok(has(base, `.ui-card ${cell}`, 'background: var(--ui-color-surface)'));
+  const raised = `:is(.ui-card, .ui-dialog, .ui-popover) ${cell}`;
+  assert.ok(has(base, raised, 'background: var(--ui-color-surface)'));
   assert.ok(has(mediaOf(css, 'print'), cell, 'position: static'));
 });
 

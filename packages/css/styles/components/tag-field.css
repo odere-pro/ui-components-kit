@@ -43,7 +43,6 @@
 
   .ui-tag-field [data-part='entry'] > .ui-button {
     flex-direction: row-reverse;
-    gap: var(--ui-space-2);
     padding-block: calc((var(--ui-height-control) - 1lh) / 2 - var(--ui-border-width));
     text-align: start;
   }

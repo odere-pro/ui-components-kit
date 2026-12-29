@@ -144,8 +144,7 @@ The component style reads only `--ui-*` variables. The field has the tokens of t
 
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
-| `space.3` | `--ui-space-3` | 8 px | K-1, K-4 | The control to its Button, between 2 entries, and the field to the entries |
-| `space.2` | `--ui-space-2` | 5 px | L-3 | The text of an entry to its icon |
+| `space.3` | `--ui-space-3` | 8 px | K-1, K-4 | The control to its Button, between 2 entries, and the field to the entries. The text of an entry has the same space to its icon, as each Button |
 | `color.muted` | `--ui-color-muted` | Muted ink | C-1, C-2 | The close icon |
 | `height.control` | `--ui-height-control` | 34 px | K-1, L-3 | The height of the control, the Button and an entry |
 

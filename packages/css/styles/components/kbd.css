@@ -27,6 +27,10 @@
     letter-spacing: var(--ui-type-small-letter-spacing);
   }
 
+  .ui-button .ui-kbd > [data-part='keys'] > :is([data-part='sign'], [data-part='join']) {
+    color: inherit;
+  }
+
   .ui-kbd > [data-part='keys'] > [data-part='sign'] {
     display: inline-flex;
     flex: none;
@@ -36,7 +40,7 @@
     min-inline-size: var(--ui-height-small);
     min-block-size: var(--ui-height-small);
     block-size: var(--ui-height-small);
-    padding-inline: calc(var(--ui-space-2) - var(--ui-border-width));
+    padding-inline: calc(var(--ui-space-3) - var(--ui-border-width));
     border: var(--ui-border-width) solid var(--ui-color-line);
     border-radius: var(--ui-radius-small);
     corner-shape: squircle;

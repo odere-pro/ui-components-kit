@@ -113,14 +113,21 @@ describe('DS-1 pageChoice', () => {
     expect(sent).toEqual([['changeSize', { size: 100 }]]);
   });
 
-  it('holds the choice of the rows while the page loads, but not the Tab key', () => {
+  it('holds only the keys that change the rows while the page loads', () => {
     const root = setup({ loading: true });
     const select = find<HTMLSelectElement>(root, 'select');
     const isStopped = (event: Event) => !select.dispatchEvent(event);
     const given = { bubbles: true, cancelable: true };
     expect(isStopped(new MouseEvent('mousedown', given))).toBe(true);
-    expect(isStopped(new KeyboardEvent('keydown', { ...given, key: 'ArrowDown' }))).toBe(true);
-    expect(isStopped(new KeyboardEvent('keydown', { ...given, key: 'Tab' }))).toBe(false);
+    const isHeld = (key: string, more: KeyboardEventInit = {}) =>
+      isStopped(new KeyboardEvent('keydown', { ...given, ...more, key }));
+    for (const key of ['ArrowDown', 'ArrowLeft', 'Home', 'PageUp', 'Enter', ' ', '1'])
+      expect([key, isHeld(key)]).toEqual([key, true]);
+    expect(isHeld('ArrowDown', { altKey: true })).toBe(true);
+    for (const key of ['Tab', 'Escape', 'F5']) expect([key, isHeld(key)]).toEqual([key, false]);
+    for (const more of [{ ctrlKey: true }, { metaKey: true }])
+      expect(isHeld('r', more)).toBe(false);
+    expect(isHeld('ArrowLeft', { altKey: true })).toBe(false);
     select.value = '100';
     select.dispatchEvent(new Event('change', { bubbles: true }));
     expect([select.value, sent]).toEqual(['50', []]);
