@@ -1,5 +1,5 @@
 ---
-description: "A button in the corner of a code block that copies its text and tells the user the result."
+description: "A button in the corner of a code block that copies the full block and tells the user the result. For a short command in a sentence, use an InlineCommand."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -9,12 +9,14 @@ timestamp: 2026-12-23T12:30:00Z
 ## Use it when
 
 - The page shows a command or a piece of code that the user pastes in another place.
+- A step of a guide has a command of 2 lines or more, or a file such as a config.
 
 ## Use something else when
 
 - The command is short and in a sentence: use an InlineCommand.
 - The code is in a Markdown file: use a Markdown. It puts a CopyButton on each code block.
 - The text to copy is not on the page: use a Button with your own script.
+- The page shows the keys of a shortcut: use a Kbd.
 
 ## Needs
 

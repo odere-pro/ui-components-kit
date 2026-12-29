@@ -1,5 +1,5 @@
 ---
-description: "An even grid that puts independent cards next to each other, and lets the user move and remove them."
+description: "An even grid of independent cards next to each other, such as the charts and lists of an overview. The user can move and remove a card when the page permits it."
 tags: [advice, component]
 timestamp: 2026-12-28T23:10:00Z
 ---

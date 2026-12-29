@@ -1,5 +1,5 @@
 ---
-description: "The words of another text or another person, with a line at their start."
+description: "The words of another text or another person, with a line at their start. A Callout holds a note of the writer."
 tags: [advice, component]
 timestamp: 2026-12-23T21:05:00Z
 ---
@@ -9,6 +9,7 @@ timestamp: 2026-12-23T21:05:00Z
 ## Use it when
 
 - The page repeats the words of another text or another person.
+- A page shows what a person said, such as the review of a buyer.
 
 ## Use something else when
 

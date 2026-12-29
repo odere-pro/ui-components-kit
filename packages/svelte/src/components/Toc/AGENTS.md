@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Toc
 
-**Bottom line:** A list of links to the sections of 1 part of a document, that marks the section in view.
+**Bottom line:** A list of links to the sections of 1 part of a text, that marks the section in view. A PartNav lists the parts of the full page.
 
 ## Why
 

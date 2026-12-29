@@ -1,5 +1,5 @@
 ---
-description: "A control that starts an action on the page: save, delete, run, open a dialog."
+description: "A control that starts an action on the page, such as save, delete, run or open a Dialog. To go to another page, use a Link."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -21,6 +21,12 @@ timestamp: 2026-12-23T12:30:00Z
 - The user copies a text: use a CopyButton. It tells the user the result.
 - The user picks from a list of actions: use a Menu.
 - 2 or more buttons belong together: put them in a ButtonGroup.
+- The user turns an option of a form on or off: use a Checkbox.
+- The user picks 1 answer of a form: use an OptionGroup.
+- The user copies a command in a sentence: use an InlineCommand.
+- The user changes the dark and the light mode: use a ModeSwitch.
+- The page shows the keys of an action: use a Kbd.
+- The user moves through the pages of a list: use a Pager.
 
 ## Slots
 

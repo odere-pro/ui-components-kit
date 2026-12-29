@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Lead
 
-**Bottom line:** One larger sentence under a heading that tells the reader the point of the page or the part.
+**Bottom line:** 1 larger sentence under a heading that you build yourself. It tells the point of the page or the part. A Kicker is the label above the heading.
 
 ## Why
 

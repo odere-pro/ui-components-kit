@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Badge
 
-**Bottom line:** A short word with a colour mark that tells the result of a row or an item: pass, fail, review, draft.
+**Bottom line:** 1 or 2 words with a colour mark that tell the result of a row or an item, such as Pass, Fail or Draft. It is a text, not a control.
 
 ## Why
 

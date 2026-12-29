@@ -1,5 +1,5 @@
 ---
-description: "A short label that shows and hides 1 block of more detail, in its place in the page."
+description: "A short label that shows and hides 1 block of more detail in its place in the page. The text under it moves down, and nothing lies over the page."
 tags: [advice, component]
 timestamp: 2026-12-28T23:10:00Z
 ---

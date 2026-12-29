@@ -1,5 +1,5 @@
 ---
-description: "A search window over the page that a key shortcut or a button opens, with results in groups."
+description: "A window on top of the page where the user finds a page, a record or an action of the full app by its name. A shortcut or a button opens it."
 tags: [advice, component]
 timestamp: 2026-12-23T16:10:00Z
 ---
@@ -23,6 +23,9 @@ timestamp: 2026-12-23T16:10:00Z
 - The results need pictures, prices or many facts: make a page for them, and give its address in `searchPage`.
 - The user reads a long list page by page: use a Pager.
 - The user only writes messages to an agent: use a Composer.
+- The links are the main pages of the app, and all fit: use an AppNav.
+- The page only shows the keys of a shortcut: use a Kbd.
+- The user gives 1 value of a form from a long list: use an Autocomplete.
 
 ## Needs
 

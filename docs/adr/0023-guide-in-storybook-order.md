@@ -40,6 +40,7 @@ The owner also said: "I do not see where is atomic component and where is compos
 
 ## Consequences
 
+- Since 2026-12-29 the guide has a page 12, "Choose by need". It shows the advice of the components, not a design rule, so `docs/design/` has no section for it.
 - A change of a rule touches 3 places: the rule, the verdict and the page of the guide in Storybook.
 - A test or a script that reads a rule by the path of its file changes when the rule moves. A script that finds a rule by its ID does not change.
 - A component that gets its first visible part becomes a composition, and its stories move to the other group. The address of a story stays the same.

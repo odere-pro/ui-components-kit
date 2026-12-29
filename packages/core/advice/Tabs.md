@@ -1,5 +1,5 @@
 ---
-description: "A row of names that shows 1 of several views in the same place, or links to sister pages."
+description: "A row of names that shows 1 of several views in the same place, or that links to sister pages. For fewer rows of 1 table, use a FilterBar."
 tags: [advice, component]
 timestamp: 2026-12-28T21:40:00Z
 ---
@@ -21,6 +21,8 @@ timestamp: 2026-12-28T21:40:00Z
 - The user compares the views: show each one in a Section, 1 below the other.
 - The views are steps in an order: give each step a page of its own.
 - There is only 1 block of more detail: use a Disclosure.
+- The links are the levels above the page: use Breadcrumbs.
+- The Buttons act at once and change no view: use a ButtonGroup.
 
 ## Needs
 

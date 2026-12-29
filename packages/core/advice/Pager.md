@@ -1,5 +1,5 @@
 ---
-description: "The controls under a long list that go to its previous, next or a numbered page, with the range on the screen."
+description: "The controls under a long list of rows: the previous page, the next page, the page numbers and the range in view. For the parts of a text, use a PartEnd."
 tags: [advice, component]
 timestamp: 2026-12-28T23:30:00Z
 ---
@@ -8,7 +8,7 @@ timestamp: 2026-12-28T23:30:00Z
 
 ## Use it when
 
-- A Table or another list has more rows than 1 page shows. Put the Pager under it.
+- A Table or another list has more rows than 1 page shows, such as 240 orders. Put the Pager under it.
 - The user chooses how many rows a page shows. Set `sizes`.
 - Each page of the list has its own address. Set `href`.
 

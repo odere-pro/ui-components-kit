@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # StatusBar
 
-**Bottom line:** A quiet row at the bottom of each screen of an app that tells what runs and which part has a fault.
+**Bottom line:** A quiet row at the bottom of each screen of an app that tells what runs and which part has a fault. Its facts are true on each page, not only for 1 item.
 
 ## Why
 

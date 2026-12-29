@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Autocomplete
 
-**Bottom line:** A text field with suggestions that filter while the user types, for a list that is too long to read.
+**Bottom line:** A text field that suggests options while the user types, for 1 value of a list that is too long to read. A text that is not in the list can be permitted.
 
 ## Why
 

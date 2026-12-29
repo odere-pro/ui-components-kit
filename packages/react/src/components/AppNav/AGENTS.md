@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # AppNav
 
-**Bottom line:** The links between the pages of an app: a list in the side column or 1 line in a top bar, and a menu button on a phone.
+**Bottom line:** The main links between the pages of an app, in a side column or in 1 line of a top bar. On a phone, a button opens them. It marks the page that is open.
 
 ## Why
 

@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # BarList
 
-**Bottom line:** Named rows, each with a bar and its number, to compare several things or to see how much of each limit is used.
+**Bottom line:** Named rows, each with a bar and its number, to find the largest thing or the one that is near its limit. A row can be a link to its thing.
 
 ## Why
 

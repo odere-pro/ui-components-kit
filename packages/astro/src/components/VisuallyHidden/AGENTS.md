@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # VisuallyHidden
 
-**Bottom line:** Words that only a screen reader reads, for a meaning that the page shows in another way.
+**Bottom line:** Words that only a screen reader reads, for a meaning that the page shows with an icon, a sign or a place. A Tooltip shows its words to each user.
 
 ## Why
 

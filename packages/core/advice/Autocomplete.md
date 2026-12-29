@@ -1,5 +1,5 @@
 ---
-description: "A text field with suggestions that filter while the user types, for a list that is too long to read."
+description: "A text field that suggests options while the user types, for 1 value of a list that is too long to read. A text that is not in the list can be permitted."
 tags: [advice, component]
 timestamp: 2026-12-23T15:10:00Z
 ---
@@ -17,6 +17,7 @@ timestamp: 2026-12-23T15:10:00Z
 - The user picks more than one option: use a MultiSelect.
 - The user gives several texts, and a new one is permitted: use a TagField.
 - No list exists: use a Field.
+- The user goes to a page or a record, and gives no value: use a SearchDialog.
 
 ## Needs
 

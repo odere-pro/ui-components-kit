@@ -1,5 +1,5 @@
 ---
-description: "A command in a sentence that the user copies with one press."
+description: "A short command of 1 line in a sentence, that the user copies with 1 press on it. For a code block, use a CopyButton."
 tags: [advice, component]
 timestamp: 2026-12-29T00:05:00Z
 ---
@@ -8,7 +8,8 @@ timestamp: 2026-12-29T00:05:00Z
 
 ## Use it when
 
-- A sentence, a list item or a cell names a command of 1 line that works as it is.
+- A sentence, a list item or a cell names a command of 1 line that works as it is, such as `make check`.
+- A table of commands lists 1 command in each row, and the user copies the one that they need.
 
 ## Use something else when
 

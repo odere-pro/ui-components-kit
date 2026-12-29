@@ -1,5 +1,5 @@
 ---
-description: "The outer layout of an app screen: navigation on the left or at the top, the content in the middle, and an optional column on the right."
+description: "The outer columns of an app screen. The navigation is at the side or at the top, the content is in the middle, and a right column is optional. For a document, use a DocLayout."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---

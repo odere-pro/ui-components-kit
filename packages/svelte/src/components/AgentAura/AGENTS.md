@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # AgentAura
 
-**Bottom line:** A line and a soft light around a control while an agent works on it.
+**Bottom line:** A line and a soft light around 1 control, such as a Field or a Button, while an agent works on it. An AgentState tells the state of the agent in words.
 
 ## Why
 

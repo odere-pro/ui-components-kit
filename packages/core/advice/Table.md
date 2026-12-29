@@ -1,5 +1,5 @@
 ---
-description: "A short table whose cells you write in the page, with a caption and number columns."
+description: "A short table whose cells you write in the page. A cell can hold a Link, a Button or a Menu. For the rows of a data file, use a DataTable."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -11,7 +11,7 @@ timestamp: 2026-12-23T12:30:00Z
 - You have a small set of values in rows and columns, such as the commands of a guide.
 - A cell needs a Link, a Button, a Menu, code or strong text. Use the slot `rowsContent`.
 - The table ends with a sum, such as the price of an order. Give the total row in the prop `total`.
-- A long table loses its column names on a scroll. Set `stickyHead`.
+- You write more rows than 1 window shows, and the column names must stay in view. Set `stickyHead`.
 - A row has more detail than its cells can hold. Put a note in the next row of the slot.
 - The user filters rows that hold a Button or a Link. Put a FilterBar above it, and write `data-values` on each row of the slot.
 - The list has more rows than 1 page shows. Put a Pager under the Table.
@@ -23,6 +23,11 @@ timestamp: 2026-12-23T12:30:00Z
 - The reader compares amounts: use a BarChart.
 - Each row has only a name and 1 amount to compare: use a BarList.
 - There are 2 to 6 main numbers: use StatTiles.
+- The items are independent blocks, such as a chart and a list: use a CardGrid.
+- The item is 1 thing with a text and its own actions: use a Card.
+- Each item has only 1 short text: use a List.
+- A line between 2 topics of a text: use a Divider.
+- There are no rows: use an EmptyState.
 
 ## Slots
 

@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Frame
 
-**Bottom line:** The outer layout of an app screen: navigation on the left or at the top, the content in the middle, and an optional column on the right.
+**Bottom line:** The outer columns of an app screen. The navigation is at the side or at the top, the content is in the middle, and a right column is optional. For a document, use a DocLayout.
 
 ## Why
 

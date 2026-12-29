@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Tabs
 
-**Bottom line:** A row of names that shows 1 of several views in the same place, or links to sister pages.
+**Bottom line:** A row of names that shows 1 of several views in the same place, or that links to sister pages. For fewer rows of 1 table, use a FilterBar.
 
 ## Why
 

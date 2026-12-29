@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Markdown
 
-**Bottom line:** The full text of a Markdown file, drawn with the parts of the library: tables, code, callouts, tasks and footnotes.
+**Bottom line:** The full text of a Markdown file, drawn with the parts of this library: headings, lists, tables, code, notes and pictures. It writes no HTML of the text.
 
 ## Why
 

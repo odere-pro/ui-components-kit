@@ -1,5 +1,5 @@
 ---
-description: "The full text of a Markdown file, drawn with the parts of the library: tables, code, callouts, tasks and footnotes."
+description: "The full text of a Markdown file, drawn with the parts of this library: headings, lists, tables, code, notes and pictures. It writes no HTML of the text."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -16,6 +16,11 @@ timestamp: 2026-12-23T12:30:00Z
 - You write the page yourself: use a Part and a Section in a DocLayout.
 - The text is 1 note or 1 warning: use a Callout.
 - The text is 1 block of code: use a CopyButton around it.
+- You write 1 list, 1 quote or 1 picture in the page: use a List, a Quote or a Figure.
+- The page is a topic that you write yourself: use a Section.
+- The user writes the text: use a TextArea.
+- The user accepts or rejects changed lines: use an InlineDiff.
+- The text is the output of a tool of an agent: use a ToolCallCard in a ProgressLog.
 
 ## Needs
 

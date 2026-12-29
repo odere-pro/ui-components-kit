@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # CopyButton
 
-**Bottom line:** A button in the corner of a code block that copies its text and tells the user the result.
+**Bottom line:** A button in the corner of a code block that copies the full block and tells the user the result. For a short command in a sentence, use an InlineCommand.
 
 ## Why
 

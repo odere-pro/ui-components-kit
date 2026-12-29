@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # DataTable
 
-**Bottom line:** A table that a CSV text fills at build time, with a badge or an agent state for known cell texts, and rows that a FilterBar can filter.
+**Bottom line:** A table that a CSV text fills at build time, for the many rows of a data file. It draws known cell texts as a Badge, and a FilterBar can filter it.
 
 ## Why
 

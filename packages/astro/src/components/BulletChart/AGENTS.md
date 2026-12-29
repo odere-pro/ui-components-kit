@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # BulletChart
 
-**Bottom line:** A row for each measure, with a bar for the value now and a dashed line for its own target.
+**Bottom line:** A row for each measure, with a bar for the value now and a dashed line for its own target. The rows can have different units.
 
 ## Why
 

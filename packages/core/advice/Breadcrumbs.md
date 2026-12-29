@@ -1,5 +1,5 @@
 ---
-description: "The path from the top of an app to the current page, where each level above the page is a link."
+description: "The path from the top of an app to the open page, where each level above the page is a link. It shows the place of a deep page, not all pages of the app."
 tags: [advice, component]
 timestamp: 2026-12-28T21:40:00Z
 ---

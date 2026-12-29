@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # ReviewPanel
 
-**Bottom line:** The review of 1 task of an agent: the changed files, the changes of the file in view, and a commit button.
+**Bottom line:** The review of 1 task of an agent before a commit: its changed files, the changes of the file in view, and a commit button. It holds an InlineDiff.
 
 ## Why
 

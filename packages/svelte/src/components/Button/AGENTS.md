@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Button
 
-**Bottom line:** A control that starts an action on the page: save, delete, run, open a dialog.
+**Bottom line:** A control that starts an action on the page, such as save, delete, run or open a Dialog. To go to another page, use a Link.
 
 ## Why
 

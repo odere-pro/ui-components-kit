@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # ChangePreview
 
-**Bottom line:** A change that an agent plans, shown as a diff with Apply and Discard before anything happens.
+**Bottom line:** 1 change that an agent plans, shown as a diff with Apply and Discard. Nothing happens before the user decides, and the decision is for the full change.
 
 ## Why
 

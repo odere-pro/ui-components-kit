@@ -1,5 +1,5 @@
 ---
-description: "A small mark that says which agent wrote the text under it, such as Written by agent-2."
+description: "A small mark above a text that says which agent wrote it, such as Written by agent-2. An AgentLabel names the agent of a log or a review."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---

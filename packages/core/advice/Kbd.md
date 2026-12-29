@@ -1,5 +1,5 @@
 ---
-description: "The keys of a shortcut as small key signs, such as ⌘ K, next to the action that they start."
+description: "The keys of a shortcut as small key signs, such as ⌘ K. It is a text that tells which keys to press, and a press on it does nothing."
 tags: [advice, component]
 timestamp: 2026-12-28T19:42:03Z
 ---
@@ -9,7 +9,7 @@ timestamp: 2026-12-28T19:42:03Z
 ## Use it when
 
 - The user wants to learn which keys do an action, so that they can do it with no pointer.
-- A list of shortcuts or the end of a row shows the keys of an action.
+- A list of shortcuts or the end of a row shows the keys of an action, such as "Save" and its keys.
 - A Mac has other keys for the same action. Set `macKeys`.
 
 ## Use something else when

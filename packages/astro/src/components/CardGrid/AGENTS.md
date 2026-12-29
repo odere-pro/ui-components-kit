@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # CardGrid
 
-**Bottom line:** An even grid that puts independent cards next to each other, and lets the user move and remove them.
+**Bottom line:** An even grid of independent cards next to each other, such as the charts and lists of an overview. The user can move and remove a card when the page permits it.
 
 ## Why
 

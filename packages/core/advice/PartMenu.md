@@ -1,5 +1,5 @@
 ---
-description: "A closed list of the sections of 1 part, for a screen with no column for the outline."
+description: "A closed list of the sections of 1 part, at the start of the part. It shows only on a screen that has no column for the Toc."
 tags: [advice, component]
 timestamp: 2026-12-29T00:30:00Z
 ---
@@ -8,7 +8,8 @@ timestamp: 2026-12-29T00:30:00Z
 
 ## Use it when
 
-- A long page has Parts, and its Toc is in the right slot of a Frame. Put 1 PartMenu at the start of each Part with 3 Sections or more.
+- A long page has Parts, and its Toc is in the right slot of a Frame. Put 1 PartMenu at the start of each Part with 3 Sections or more, such as a long guide.
+- A reader on a phone wants to jump to a section of the part that they read.
 
 ## Use something else when
 

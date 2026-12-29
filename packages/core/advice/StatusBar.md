@@ -1,5 +1,5 @@
 ---
-description: "A quiet row at the bottom of each screen of an app that tells what runs and which part has a fault."
+description: "A quiet row at the bottom of each screen of an app that tells what runs and which part has a fault. Its facts are true on each page, not only for 1 item."
 tags: [advice, component]
 timestamp: 2026-12-28T23:30:00Z
 ---

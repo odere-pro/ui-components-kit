@@ -1,5 +1,5 @@
 ---
-description: "A numbered list of links to the parts of a long page, that marks the part in view."
+description: "A numbered list of links to all parts of a long page, that marks the part in view. A Toc lists the sections in 1 part."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -8,7 +8,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use it when
 
-- A long page has 2 or more Parts, and the reader jumps between them.
+- A long page has 2 or more Parts, and the reader jumps between them, such as the 6 parts of a handbook.
 - The page has a side column: put the PartNav in the left slot of a DocLayout.
 
 ## Use something else when
@@ -17,6 +17,10 @@ timestamp: 2026-12-23T12:30:00Z
 - The links go to the pages of an app: use an AppNav.
 - The steps show how far a task is: use a ProgressBar.
 - The numbers are the pages of a list of rows: use a Pager.
+- The path shows where the page sits in the app: use Breadcrumbs.
+- The page has 1 link in a text: use a Link.
+- The reader is at the end of a part and wants the next one: use a PartEnd.
+- The screen has no column, and the list has the sections of 1 part: use a PartMenu.
 
 ## Needs
 

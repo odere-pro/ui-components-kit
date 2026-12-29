@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # PartNav
 
-**Bottom line:** A numbered list of links to the parts of a long page, that marks the part in view.
+**Bottom line:** A numbered list of links to all parts of a long page, that marks the part in view. A Toc lists the sections in 1 part.
 
 ## Why
 

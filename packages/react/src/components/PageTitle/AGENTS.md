@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # PageTitle
 
-**Bottom line:** The large title of an app screen, with 1 opening sentence, on a soft ink background.
+**Bottom line:** The large title of an app screen with 1 opening sentence, on a soft ink background. A page has 1. A DocLayout writes its own title.
 
 ## Why
 
