@@ -16,7 +16,7 @@ Bottom line: a Kbd shows the keys of 1 shortcut as small key signs. It is a text
 - A sign such as `⌘` or `↵` has no good name in a screen reader. With `label`, the signs have `aria-hidden="true"`, and a [VisuallyHidden](VisuallyHidden.md) text gives the words, such as "Command K".
 - The keys of a Mac can be different. With `macKeys`, the markup holds the 2 sets, and the set for a Mac has the native `hidden` attribute. The behaviour `keySigns` of the core package shows the set of the computer. It uses the same check as the [SearchDialog](SearchDialog.md).
 - With no script, the Kbd shows `keys`.
-- A control with a shortcut also has `aria-keyshortcuts`. The page or the component that owns the control writes it. Then the Kbd in that control has no `label`, and the control hides it from a screen reader, so the keys are read 1 time.
+- A control with a shortcut also has `aria-keyshortcuts`. The page or the component that owns the control writes it. Then the Kbd in that control has no `label`, and the control hides it from a screen reader, so the keys are read 1 time. In a Button, the signs have the colour of its label, so they are clear on each fill (C-6).
 - The Kbd holds no fixed text. It writes no `style` attribute and no inline event handler.
 - Keyboard: none. The Tab key passes over it.
 
@@ -93,7 +93,8 @@ The component style reads only `--ui-*` variables.
 | `border.width` | `--ui-border-width` | 1 px | L-4 | The edge of a sign |
 | `height.small` | `--ui-height-small` | 21 px | L-3 | The height and the least width of a sign |
 | `radius.small` | `--ui-radius-small` | 5 px | L-5 | The corners of a sign |
-| `space.2` | `--ui-space-2` | 5 px | L-3 | The padding at the sides, and each side of the join text |
+| `space.3` | `--ui-space-3` | 8 px | L-3 | The padding at the sides, as a small label |
+| `space.2` | `--ui-space-2` | 5 px | L-1 | Each side of the join text |
 | `space.1` | `--ui-space-1` | 3 px | L-1 | Between 2 signs |
 | `font.sans`, `type.small.*` | `--ui-font-sans`, `--ui-type-small-*` | 13 px | T-1, T-2 | The sign and the join text |
 

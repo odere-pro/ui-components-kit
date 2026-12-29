@@ -186,7 +186,7 @@
     background: var(--ui-color-page);
   }
 
-  .ui-card .ui-table[data-fits] > table > thead th {
+  :is(.ui-card, .ui-dialog, .ui-popover) .ui-table[data-fits] > table > thead th {
     background: var(--ui-color-surface);
   }
 
@@ -212,7 +212,7 @@
 
   .ui-table tbody > tr[tabindex]:focus-visible {
     outline: var(--ui-focus-width) solid var(--ui-color-focus);
-    outline-offset: calc(-1 * var(--ui-focus-width));
+    outline-offset: calc(-1 * (var(--ui-focus-width) + var(--ui-focus-offset)));
   }
 
   .ui-table [data-ui-chevron] {

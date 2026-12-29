@@ -5,7 +5,7 @@ import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import { mediaRuleOf } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
 import { focusRing } from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
 import Card from '../Card/Card.svelte';
-import CardGrid from '../../test/StoryCards.svelte';
+import CardGrid from './stories/StoryCards.svelte';
 
 type Play = { canvasElement: HTMLElement };
 type Point = readonly [x: number, y: number];

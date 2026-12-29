@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import type { CardGridItem, CardGridProps } from '@odere-pro/ui-components-kit-core';
-  import CardGrid from '../components/CardGrid/CardGrid.svelte';
+  import CardGrid from '../CardGrid.svelte';
 
   type Props = CardGridProps & Record<string, unknown>;
 

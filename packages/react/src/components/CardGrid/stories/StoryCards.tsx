@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { CardGridProps } from '@odere-pro/ui-components-kit-core';
-import CardGrid from '../components/CardGrid/CardGrid.tsx';
+import CardGrid from '../CardGrid.tsx';
 
 export default function StoryCards(given: CardGridProps & Record<string, unknown>) {
   const values = given.items.map(({ value }) => value);

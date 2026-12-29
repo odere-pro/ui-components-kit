@@ -27,7 +27,7 @@ test('L-4 a sign of a Kbd is a small box with a 1 px line and no fill', () => {
     'box-sizing: border-box',
     'min-inline-size: var(--ui-height-small)',
     'min-block-size: var(--ui-height-small)',
-    'padding-inline: calc(var(--ui-space-2) - var(--ui-border-width))',
+    'padding-inline: calc(var(--ui-space-3) - var(--ui-border-width))',
     'border: var(--ui-border-width) solid var(--ui-color-line)',
     'border-radius: var(--ui-radius-small)',
   ])
@@ -48,7 +48,7 @@ test('L-4 with forced colours the edge of a sign has the text colour of the syst
 
 test('DS-3 a Kbd reads only the variables of the section Tokens of its spec', () => {
   const listed =
-    /^--ui-(color-muted|color-line|border-width|height-small|radius-small|space-[12]|font-sans|type-small-[a-z-]+)$/;
+    /^--ui-(color-muted|color-line|border-width|height-small|radius-small|space-[123]|font-sans|type-small-[a-z-]+)$/;
   const read = [...componentText('kbd').matchAll(/var\((--ui-[\w-]+)\)/g)].map((match) => match[1]);
   assert.ok(read.length > 0);
   for (const variable of read) assert.match(variable ?? '', listed);
