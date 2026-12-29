@@ -234,6 +234,28 @@
     vertical-align: baseline;
   }
 
+  .ui-table:has(> table > tbody[data-closed-label][data-open-label]) tr > :first-child {
+    padding-inline-start: var(--ui-space-3);
+  }
+
+  .ui-table:has(> table > tbody[data-closed-label][data-open-label]) tr > :last-child {
+    padding-inline-end: var(--ui-space-3);
+  }
+
+  .ui-table:has(> table > tbody[data-closed-label][data-open-label])
+    [data-part='detail-row']
+    > td
+    > * {
+    inset-inline-start: var(--ui-space-3);
+  }
+
+  .ui-table:has(> table > tbody[data-closed-label][data-open-label])
+    [data-part='detail-row']
+    > td
+    > :not(button) {
+    inline-size: calc(100cqi - 2 * var(--ui-space-3));
+  }
+
   @media (scripting: enabled) {
     .ui-table
       tbody[data-closed-label][data-open-label]
