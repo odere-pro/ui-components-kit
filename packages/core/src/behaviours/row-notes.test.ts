@@ -30,6 +30,10 @@ const key = (selector: string, name: string, more: KeyboardEventInit = {}): Keyb
   get(selector).dispatchEvent(event);
   return event;
 };
+const goTo = (hash: string): void => {
+  window.history.replaceState(null, '', hash);
+  window.dispatchEvent(new Event('hashchange'));
+};
 const changed = (): Promise<void> => new Promise((done) => setTimeout(done, 0));
 
 let stop: () => void = () => undefined;
@@ -40,7 +44,7 @@ const start = (labels?: string): void => {
 };
 
 beforeEach(() => {
-  window.location.hash = '';
+  window.history.replaceState(null, '', window.location.pathname);
 });
 
 afterEach(() => {
@@ -217,7 +221,7 @@ describe('Table Q-21 a note closes and gives the focus back', () => {
 
 describe('Table Q-21 an address opens the note of its row', () => {
   it('opens the note when the page loads', () => {
-    window.location.hash = '#order-2';
+    window.history.replaceState(null, '', '#order-2');
     start();
     expect([isOpen(1), isOpen(2)]).toEqual([false, true]);
     expect(stateOf(2)).toBe('Details open');
@@ -226,19 +230,47 @@ describe('Table Q-21 an address opens the note of its row', () => {
   it('opens the note when the address changes', () => {
     start();
     press('#order-1 td');
-    window.location.hash = '#order-2';
-    window.dispatchEvent(new Event('hashchange'));
+    goTo('#order-2');
     expect([isOpen(1), isOpen(2)]).toEqual([false, true]);
+  });
+
+  it('opens the note of a hidden row when a filter then shows the row', async () => {
+    start();
+    get('#order-2').hidden = true;
+    await changed();
+    goTo('#order-2');
+    await changed();
+    expect(isOpen(2)).toBe(false);
+    get('#order-2').hidden = false;
+    await changed();
+    expect([isOpen(1), isOpen(2)]).toEqual([false, true]);
+    press('#order-2 td');
+    get('#order-2').hidden = true;
+    await changed();
+    get('#order-2').hidden = false;
+    await changed();
+    expect(isOpen(2)).toBe(false);
+  });
+
+  it('opens no note of a hidden row after the user goes to another address', async () => {
+    start();
+    get('#order-2').hidden = true;
+    await changed();
+    goTo('#order-2');
+    await changed();
+    goTo('#plain');
+    await changed();
+    get('#order-2').hidden = false;
+    await changed();
+    expect(isOpen(2)).toBe(false);
   });
 
   it('opens no note for another address or for a hidden row', () => {
     start();
     press('#order-1 td');
-    window.location.hash = '#plain';
-    window.dispatchEvent(new Event('hashchange'));
+    goTo('#plain');
     get('#order-2').hidden = true;
-    window.location.hash = '#order-2';
-    window.dispatchEvent(new Event('hashchange'));
+    goTo('#order-2');
     expect([isOpen(1), isOpen(2)]).toEqual([true, false]);
   });
 });

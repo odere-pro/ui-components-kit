@@ -9,9 +9,8 @@
   const closed = $state<string[]>([]);
   let chosen = $state<string>();
   const open = $derived(items.filter(({ value }) => !closed.includes(value)));
-  const shown = $derived(
-    [chosen, current].find((name) => open.some(({ value }) => value === name)),
-  );
+  const asked = $derived(chosen ?? current);
+  const shown = $derived(open.some(({ value }) => value === asked) ? asked : undefined);
 
   const close = (event: CustomEvent<{ value: string }>) => {
     if (refuses) event.preventDefault();
