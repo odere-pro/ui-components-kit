@@ -42,6 +42,33 @@ describe('W23-1 Section renders a native section with a title and the slot', () 
     expect(html).toContain(`<h2>${section.fixtures.long?.title ?? 'none'}</h2>`);
   });
 
+  it('Q-5 starts the title with the number and 1 space', async () => {
+    const { html } = await render({ ...section.fixtures.default, number: '1.1' });
+    expect(html).toContain('<h2><span data-part="number">1.1</span> Install</h2>');
+  });
+
+  it('Q-6 ends the title with a Link to the Section', async () => {
+    const { html } = await render({
+      ...section.fixtures.default,
+      linkLabel: 'Link to Install',
+    });
+    const [, attributes] = /<h2>Install<a([^>]*)>\s*#\s*<\/a><\/h2>/.exec(html) ?? [];
+    expect(attributes).toContain('href="#install"');
+    expect(attributes).toContain('aria-label="Link to Install"');
+    expect(attributes).toContain('class="ui-link"');
+  });
+
+  it('keeps the number and the Link with the slot titleContent', async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(Section, {
+      props: { ...section.fixtures.default, number: '1.1', linkLabel: 'Link to Install' },
+      slots: { titleContent: '<code>install</code>' },
+    });
+    expect(html).toMatch(
+      /<h2><span data-part="number">1\.1<\/span> <code>install<\/code><a[^>]*>\s*#\s*<\/a><\/h2>/,
+    );
+  });
+
   it('writes no style attribute and no inline handler', async () => {
     for (const fixture of Object.values(section.fixtures)) {
       const { html } = await render(fixture);

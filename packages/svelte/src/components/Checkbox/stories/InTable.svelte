@@ -23,9 +23,11 @@
     </thead>
     <tbody>
       {#each orders as { id, store } (id)}<tr>
-          <td><Checkbox label={`Choose order ${id}`} labelHidden name="order" value={id} /></td>
-          <th scope="row">{id}</th>
-          <td>{store}</td>
+          <td data-short>
+            <Checkbox label={`Choose order ${id}`} labelHidden name="order" value={id} />
+          </td>
+          <th scope="row" data-short>{id}</th>
+          <td data-short>{store}</td>
         </tr>{/each}
     </tbody>
   {/snippet}

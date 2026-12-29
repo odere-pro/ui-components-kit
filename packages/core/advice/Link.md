@@ -1,5 +1,5 @@
 ---
-description: "A text that takes the user to another page, another site or another place on the page."
+description: "A text that takes the user to another page, another site or another place on the page. For an action, use a Button."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -8,7 +8,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use it when
 
-- The user goes to another page or to a place on this page.
+- The user goes to another page or to a place on this page, such as the page of an order.
 - The user goes to another site. Set `external` and `externalHint`, and the Link opens a new tab.
 
 ## Use something else when
@@ -16,6 +16,8 @@ timestamp: 2026-12-23T12:30:00Z
 - The user starts an action, such as save or delete: use a Button.
 - The links are the pages of an app: use an AppNav.
 - The links are the parts or the sections of a document: use a PartNav or a Toc.
+- The links are the path to the current page: use Breadcrumbs.
+- The button opens a list of actions: use a Menu.
 
 ## Slots
 

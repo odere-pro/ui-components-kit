@@ -28,7 +28,7 @@ export default function GuideForm() {
             title="New weekly report"
             actions={
               <>
-                <Button label="Create the report" value="submit" seal hidden />
+                <Button label="Create the report" sendingLabel="Sending" submit seal hidden />
                 <span className="guide-form-status" role="status" data-form-status="" />
               </>
             }

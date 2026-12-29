@@ -43,6 +43,12 @@ describe('S-1 PageTitle renders the one title of an app screen', () => {
     expect(new Set(ids).size).toBe(2);
   });
 
+  it('Q-10 marks a tall mesh on the root, and only when the page asks for it', async () => {
+    expect(await render(pageTitle.fixtures.tallMesh)).toMatch(/^<header [^>]*data-tall-mesh/);
+    for (const props of [{ title: 'Open orders' }, { title: 'Open orders', tallMesh: false }])
+      expect(await render(props)).not.toContain('tall');
+  });
+
   it('refuses an empty title', async () => {
     await expect(render({ title: ' ' })).rejects.toThrow(/title: the text is empty/);
   });

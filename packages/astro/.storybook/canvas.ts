@@ -32,3 +32,7 @@ export const scrollToStart = (view: Window): void => {
   view.scrollTo({ top: view.scrollY, left: 0 });
   view.document.documentElement.style.removeProperty('scroll-behavior');
 };
+
+export const loadFonts = async ({ fonts }: { fonts: Iterable<Pick<FontFace, 'load'>> }) => {
+  await Promise.allSettled([...fonts].map((font) => font.load()));
+};

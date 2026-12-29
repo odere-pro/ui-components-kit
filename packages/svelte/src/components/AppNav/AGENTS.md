@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # AppNav
 
-**Bottom line:** The links between the pages of an app: a list in the side column, and a top bar with a menu button on a phone.
+**Bottom line:** The main links between the pages of an app, in a side column or in 1 line of a top bar. On a phone, a button opens them. It marks the page that is open.
 
 ## Why
 
@@ -27,6 +27,8 @@ All files of the AppNav are in this folder: the code, the example, the stories a
 | `stories/AppNav.stories.ts` | The states in Storybook, each with its check |
 | `stories/AppNavFramed.stories.ts` | More cases in Storybook, each with its check |
 | `stories/AppNavFramed.svelte` | Used by the stories only |
+| `stories/AppNavTop.stories.ts` | More cases in Storybook, each with its check |
+| `stories/AppNavTop.svelte` | Used by the stories only |
 
 The component needs:
 

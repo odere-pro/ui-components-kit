@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Select
 
-**Bottom line:** A form field with 1 choice out of many, on the native select of the browser.
+**Bottom line:** A form field for 1 choice of a longer list in a small space, on the native select of the browser. An OptionGroup shows all answers at the same time.
 
 ## Why
 

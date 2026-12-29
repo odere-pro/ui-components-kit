@@ -33,7 +33,7 @@ export const target = 2;
 export const targetTexts = {
   budget: 'Time of each step',
   measured: 'All steps',
-  target: `Target, ${String(target)} s`,
+  target: 'Target',
   measuredKey: 'Total',
 };
 

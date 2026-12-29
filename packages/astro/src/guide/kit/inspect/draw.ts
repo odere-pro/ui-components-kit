@@ -49,10 +49,11 @@ const around = (root: Element): Box => {
     .filter(isShown)
     .flatMap((element) => seenBoxes({ element, box: boxOf(element) }));
   if (boxes.length === 0) return boxOf(root);
+  const own = boxOf(root);
   return {
-    left: Math.min(...boxes.map(({ left }) => left)),
+    left: Math.max(own.left, Math.min(...boxes.map(({ left }) => left))),
     top: Math.min(...boxes.map(({ top }) => top)),
-    right: Math.max(...boxes.map(({ right }) => right)),
+    right: Math.min(own.right, Math.max(...boxes.map(({ right }) => right))),
     bottom: Math.max(...boxes.map(({ bottom }) => bottom)),
   };
 };

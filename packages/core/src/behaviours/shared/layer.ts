@@ -10,15 +10,26 @@ type LayerSetup = FollowOptions & {
   root: HTMLElement;
   control: HTMLElement;
   layer: HTMLElement;
+  anchor?: () => HTMLElement;
+  isInside?: (target: Node) => boolean;
   onHide?: () => void;
 };
 
-export function controlLayer({ root, control, layer, onHide, ...options }: LayerSetup): Layer {
+export function controlLayer({
+  root,
+  control,
+  layer,
+  anchor = () => control,
+  isInside = () => false,
+  onHide,
+  ...options
+}: LayerSetup): Layer {
   const page = root.ownerDocument;
   let stopFollow: (() => void) | undefined;
 
   const onOutside = (event: Event): void => {
-    if (!(event.target instanceof Node) || !root.contains(event.target)) hide();
+    const { target } = event;
+    if (!(target instanceof Node) || !(root.contains(target) || isInside(target))) hide();
   };
 
   const onLeave = ({ relatedTarget }: FocusEvent): void => {
@@ -29,7 +40,7 @@ export function controlLayer({ root, control, layer, onHide, ...options }: Layer
     if (stopFollow) return;
     layer.showPopover();
     control.setAttribute('aria-expanded', 'true');
-    stopFollow = followControl(control, layer, options);
+    stopFollow = followControl(anchor(), layer, options);
     page.addEventListener('pointerdown', onOutside, true);
     root.addEventListener('focusout', onLeave);
   };

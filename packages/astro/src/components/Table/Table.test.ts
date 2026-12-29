@@ -41,8 +41,8 @@ describe('W22-1 Table renders a native table in a scroll box with a name', () =>
   it('writes data-num on each header cell and cell of a number column only', async () => {
     const html = await render(table.fixtures.default);
     expect(html).toMatch(/<th scope="col" data-num(="")?>Time \(h\)<\/th>/);
-    expect(html).toMatch(/<td data-num(="")?>2\.5<\/td>/);
-    expect(html).toMatch(/<th scope="row">Monday<\/th>/);
+    expect(html).toMatch(/<td data-num(="")? data-short(="")?>2\.5<\/td>/);
+    expect(html).toMatch(/<th scope="row" data-short(="")?>Monday<\/th>/);
     expect(tagsOf(html, 'td').filter((tag) => tag.includes('data-num'))).toHaveLength(2);
   });
 
@@ -55,7 +55,7 @@ describe('W22-1 Table renders a native table in a scroll box with a name', () =>
 
   it('fills a short row with empty cells', async () => {
     const html = await render({ caption: 'Days', head: ['Day', 'Time'], rows: [['Monday']] });
-    expect(html).toMatch(/<tr><th scope="row">Monday<\/th><td><\/td><\/tr>/);
+    expect(html).toMatch(/<tr><th scope="row" data-short(="")?>Monday<\/th><td><\/td><\/tr>/);
   });
 
   it('writes the cells of the rowHeader column as th with scope="row" (Table Q-14)', async () => {
@@ -66,7 +66,9 @@ describe('W22-1 Table renders a native table in a scroll box with a name', () =>
       numeric: [0],
       rowHeader: 1,
     });
-    expect(html).toMatch(/<tr><td data-num(="")?>2\.5<\/td><th scope="row">Monday<\/th><\/tr>/);
+    expect(html).toMatch(
+      /<tr><td data-num(="")? data-short(="")?>2\.5<\/td><th scope="row" data-short(="")?>Monday<\/th><\/tr>/,
+    );
   });
 
   it('writes the id on the table element, and no id attribute with no id', async () => {
@@ -99,6 +101,85 @@ describe('W22-1 Table renders a native table in a scroll box with a name', () =>
       slots: { rowsContent: rows },
     });
     expect(html).toContain(`</caption>${rows}</table>`);
+  });
+
+  it('writes the total row in a tfoot after the rows, with a cell that names it (Table Q-18)', async () => {
+    const html = await render(table.fixtures.total);
+    const foot = /<\/tbody>(<tfoot>.*<\/tfoot>)<\/table>/s.exec(html)?.[1] ?? '';
+    expect(foot).toMatch(
+      /<tr><th scope="row" data-short(="")?>Total<\/th><td data-num(="")? data-short(="")?>2<\/td><td data-num(="")? data-short(="")?>748 kr<\/td><\/tr>/,
+    );
+    expect(await render(table.fixtures.default)).not.toContain('tfoot');
+    expect(await render({ ...table.fixtures.default, total: [] })).not.toContain('tfoot');
+  });
+
+  it('fills a short total row, and names it in the column of rowHeader', async () => {
+    const html = await render({
+      caption: 'Days',
+      head: ['Time', 'Day', 'Note'],
+      rows: [['2.5', 'Monday', '']],
+      rowHeader: 1,
+      total: ['2.5', 'Total'],
+    });
+    expect(html).toMatch(
+      /<tfoot><tr><td data-short(="")?>2\.5<\/td><th scope="row" data-short(="")?>Total<\/th><td><\/td><\/tr><\/tfoot>/,
+    );
+    await expect(render({ ...table.fixtures.total, total: ['', '2'] })).rejects.toThrow(
+      /total: the cell that names the total row is empty/,
+    );
+  });
+
+  it('writes the total row after the slot rowsContent', async () => {
+    const container = await AstroContainer.create();
+    const rows = '<tbody><tr><th scope="row"><a href="/a">Monday</a></th></tr></tbody>';
+    const html = await container.renderToString(Table, {
+      props: { caption: 'Days', head: ['Day'], rows: [['Monday']], total: ['Total'] },
+      slots: { rowsContent: rows },
+    });
+    expect(html).toContain(`${rows}<tfoot><tr><th scope="row" data-short`);
+    expect(html).toMatch(/>Total<\/th><\/tr><\/tfoot><\/table>/);
+  });
+
+  it('writes data-short on each cell of 1 to 32 characters, and on no header cell (Table Q-19)', async () => {
+    const html = await render({
+      caption: 'Checks',
+      head: ['Rule', 'Result', 'Note'],
+      rows: [
+        ['R-M10', '', 'A note of 32 characters is short'],
+        ['R-M11', 'Pass', 'A note of 33 characters can wrap.'],
+      ],
+      total: ['Total', '', 'A note of 33 characters can wrap.'],
+    });
+    const short = [...html.matchAll(/<t[dh][^>]* data-short(?:="")?>([^<]*)</g)];
+    expect(short.map((match) => match[1])).toEqual([
+      'R-M10',
+      'A note of 32 characters is short',
+      'R-M11',
+      'Pass',
+      'Total',
+    ]);
+    expect(tagsOf(html, 'th').filter((tag) => /scope="col".*data-short/.test(tag))).toEqual([]);
+  });
+
+  it('sends a script only with stickyHead or with the slot rowsContent', async () => {
+    expect(await render(table.fixtures.default)).not.toContain('<script');
+    expect(await render(table.fixtures.stickyHead)).toContain('<script');
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(Table, {
+      props: { caption: 'Days', head: ['Day'], rows: [] },
+      slots: { rowsContent: '<tbody></tbody>' },
+    });
+    expect(html).toContain('<script');
+  });
+
+  it('marks the scroll box of a header row that stays, and only with stickyHead (Table Q-22)', async () => {
+    const boxOf = (html: string) => /<div[^>]*>/.exec(html)?.[0] ?? '';
+    expect(boxOf(await render(table.fixtures.stickyHead))).toContain('data-ui-sticky-head');
+    expect(await render(table.fixtures.default)).not.toContain('data-ui-sticky-head');
+    expect(await render({ ...table.fixtures.default, stickyHead: false })).not.toContain(
+      'data-ui-sticky-head',
+    );
+    expect(await render(table.fixtures.stickyHead)).not.toContain('data-fits');
   });
 
   it('writes no style attribute and no inline handler', async () => {

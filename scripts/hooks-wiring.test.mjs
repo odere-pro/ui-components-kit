@@ -48,7 +48,7 @@ const SHA = 'a'.repeat(40);
 
 function prePush(input) {
   const bin = mkdtempSync(join(tmpdir(), 'pre-push-'));
-  writeFileSync(join(bin, 'make'), '#!/bin/sh\necho checks ran\n', { mode: 0o755 });
+  writeFileSync(join(bin, 'make'), '#!/bin/sh\necho "checks ran: $*"\n', { mode: 0o755 });
   return spawnSync('sh', [join(ROOT, '.githooks/pre-push'), 'origin', 'url'], {
     cwd: ROOT,
     input,
@@ -78,4 +78,10 @@ test('H-6 RL-4 pre-push runs the checks for a branch and for an empty push', () 
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /checks ran/);
   }
+});
+
+test('HOOK-16 pre-push runs only the light checks, and leaves the package tests to CI', () => {
+  const { stdout } = prePush(`refs/heads/a ${SHA} refs/heads/a ${SHA}\n`);
+  const calls = [...stdout.matchAll(/^checks ran: (.*)$/gm)].map(([, args]) => args);
+  assert.deepEqual(calls, ['-j4 --no-print-directory test gates']);
 });

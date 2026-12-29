@@ -4,6 +4,7 @@ import {
   boolean,
   listOf,
   mapOf,
+  mayBeEmpty,
   oneOf,
   optional,
   string,
@@ -11,7 +12,7 @@ import {
   type Shape,
 } from './schema.ts';
 import { problemsOf } from './given.ts';
-import { elementIdProblems, emptyText } from './problems.ts';
+import { elementIdProblems, emptyText, totalProblems } from './problems.ts';
 import { tones } from './Badge.types.ts';
 import { agentState } from './agent/states.ts';
 
@@ -27,6 +28,8 @@ export const dataTableProps = {
   agentStates: optional(mapOf(agentState())),
   columns: optional(mapOf(oneOf(columnKinds))),
   filterColumns: optional(listOf(string())),
+  total: optional(listOf(mayBeEmpty(string(), 'an empty cell'))),
+  stickyHead: optional(boolean()),
   compact: optional(boolean()),
   captionHidden: optional(boolean()),
 } satisfies Shape;
@@ -42,6 +45,7 @@ export const dataTableProblems = problemsOf(dataTableProps, (props) => {
     const head = parseCsv(props.csv)[0] ?? [];
     for (const name of Object.keys(props.columns ?? {}))
       if (!head.includes(name)) problems.push(`columns: "${name}" is not a header cell`);
+    problems.push(...totalProblems(props.total, head.length));
   }
   for (const text of Object.keys(props.agentStates ?? {}))
     if (Object.hasOwn(props.badges ?? {}, text))

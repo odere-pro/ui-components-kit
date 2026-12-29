@@ -25,11 +25,7 @@ export default function OptionGroupExample() {
         help="The report comes at 08:00."
         required
       />{' '}
-      <Button
-        label="Save the report"
-        seal
-        onClick={(event) => event.currentTarget.form?.requestSubmit()}
-      />
+      <Button label="Save the report" submit seal />
     </form>
   );
 }

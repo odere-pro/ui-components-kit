@@ -4,6 +4,18 @@ import { dataTable, dataTableProblems, dataTableRows } from './index.ts';
 const base = dataTable.fixtures.default ?? { csv: '', caption: '' };
 
 describe('W22-5 DataTable: the rules that the props type cannot hold', () => {
+  it('refuses a total row with no name or with more values than header cells', () => {
+    const towns = { caption: 'Towns', csv: 'city,people\nNorth town,1200' };
+    expect(dataTableProblems({ ...towns, total: ['Total', '1200'] })).toEqual([]);
+    expect(dataTableProblems({ ...towns, total: ['Total'] })).toEqual([]);
+    expect(dataTableProblems({ ...towns, total: ['', '1200'] })).toEqual([
+      'total: the cell that names the total row is empty',
+    ]);
+    expect(dataTableProblems({ ...towns, total: ['Total', '1', '2'] })).toEqual([
+      'total: the row has 3 values for 2 header cells',
+    ]);
+  });
+
   it('has no problem for each fixture', () => {
     for (const fixture of Object.values(dataTable.fixtures))
       expect(dataTableProblems(fixture)).toEqual([]);
@@ -19,6 +31,8 @@ describe('W22-5 DataTable: the rules that the props type cannot hold', () => {
       'agentStates',
       'columns',
       'filterColumns',
+      'total',
+      'stickyHead',
       'compact',
       'captionHidden',
     ]);

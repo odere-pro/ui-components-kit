@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Menu
 
-**Bottom line:** A button that opens a short list of actions, for the actions that have no place of their own on the page.
+**Bottom line:** A button that opens a short list of actions for 1 item, such as copy, pin and delete. A Popover opens a panel with any other content.
 
 ## Why
 

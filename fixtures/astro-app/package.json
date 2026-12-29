@@ -5,7 +5,7 @@
   "scripts": {
     "typecheck": "astro check --minimumFailingSeverity warning",
     "build": "astro build",
-    "test": "node --test --test-concurrency=2"
+    "test": "node --test --test-concurrency=1"
   },
   "dependencies": {
     "@odere-pro/ui-components-kit-astro": "file:tarballs/astro.tgz",

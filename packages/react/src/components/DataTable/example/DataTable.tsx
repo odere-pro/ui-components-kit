@@ -14,6 +14,7 @@ export default function DataTableExample() {
       badges={{ Pass: 'pass', Fail: 'fail' }}
       columns={{ minutes: 'number' }}
       filterColumns={['result']}
+      total={['Total of the 3 orders', '', '52']}
     />
   );
 }

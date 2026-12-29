@@ -17,7 +17,7 @@
 <main class="sign-in" data-example="sign-in" {@attach whileShown(bind)}>
   <h1 class="sign-in-app"><VisuallyHidden text="Store orders" /></h1>
   <Card label="Store orders" title="Sign in" level={2} data-step="form">
-    <form class="sign-in-form" novalidate>
+    <form class="sign-in-form" method="post" novalidate>
       <div role="alert">
         <ErrorNote
           errorLabel="Error."
@@ -43,8 +43,8 @@
         required
       />
       <div class="example-actions">
-        <Button label="Sign in" value="submit" seal hidden />
-        <p class="example-small" role="status" data-sending></p>
+        <Button label="Sign in" sendingLabel="Signing in" submit seal hidden />
+        <p class="example-small" role="status" data-sending-status></p>
       </div>
     </form>
   </Card>

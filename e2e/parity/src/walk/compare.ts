@@ -10,7 +10,7 @@ export type Difference = { story: string; walk: string; library: string; detail:
 export type Result = { stories: string[]; walks: number; steps: number; differences: Difference[] };
 
 const TABS = 8;
-const WAIT = 30_000;
+export const WAIT = 30_000;
 const START = new Date('2026-01-01T08:00:00Z');
 const PAUSE = new Date('2026-01-01T08:05:00Z');
 const WALKS: Readonly<Record<string, Walk>> = { keyboard: withKeys, pointer: withPointer };

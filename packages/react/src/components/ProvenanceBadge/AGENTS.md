@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # ProvenanceBadge
 
-**Bottom line:** A small mark that says which agent wrote the text under it, such as Written by agent-2.
+**Bottom line:** A small mark above a text that says which agent wrote it, such as Written by agent-2. An AgentLabel names the agent of a log or a review.
 
 ## Why
 

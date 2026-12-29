@@ -2,6 +2,7 @@ import type { Contract, Field, Shape } from '@odere-pro/ui-components-kit-core';
 
 export type Props = Readonly<Record<string, unknown>>;
 export type Place = { readonly path: readonly string[]; readonly field: Field };
+export type Needs = Readonly<Record<string, { readonly alone?: Props; readonly bare: Props }>>;
 export type Case = { readonly name: string; readonly bare: Props; readonly alone: Props } & Place;
 
 const isRecord = (value: unknown): value is Props => typeof value === 'object' && value !== null;
@@ -80,18 +81,23 @@ const sampleOf = (field: Field): unknown => {
   }
 };
 
-export const casesOf = (contract: Contract, samples: Props = {}): Case[] => {
+export const casesOf = (contract: Contract, samples: Props = {}, needs: Needs = {}): Case[] => {
   const fixtures: Props[] = Object.values(contract.fixtures);
   return optionalPlaces(contract.props).map((place) => {
     const { path, field } = place;
     const name = `${contract.name}.${path.join('.')}`;
     const shown = fixtures.find((fixture) => valueAt(fixture, path) !== undefined);
-    const kept = bareOf(contract.props, shown ?? contract.fixtures.default, path);
+    const base = bareOf(contract.props, shown ?? contract.fixtures.default, path);
+    const list = path.slice(0, -2);
+    const held = shown ? undefined : samples[[contract.name, ...list].join('.')];
+    const kept = held === undefined ? base : (withValue(base, list, held) as Props);
+    const alone = shown ? kept : withValue(kept, path, samples[name] ?? sampleOf(field));
+    const bare = shown ? withoutValue(kept, path) : kept;
     return {
       ...place,
       name,
-      alone: shown ? kept : (withValue(kept, path, samples[name] ?? sampleOf(field)) as Props),
-      bare: shown ? withoutValue(kept, path) : kept,
+      alone: { ...needs[name]?.alone, ...(alone as Props) },
+      bare: { ...needs[name]?.bare, ...bare },
     };
   });
 };

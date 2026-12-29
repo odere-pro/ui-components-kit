@@ -1,5 +1,5 @@
 ---
-description: "A form field for a short text, a number, a day or a time, with its label, help text and error message."
+description: "A form field for 1 short value that the user types: a text, a number, a day or a time. It has a label, a help text and an error message."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -17,13 +17,19 @@ timestamp: 2026-12-23T12:30:00Z
 - The user sends a file: use a FileField.
 - The user picks 1 option of a short list: use a Select. For more than one option, use a MultiSelect.
 - The text is often one of a known list: use an Autocomplete.
+- The user gives several short texts in 1 field: use a TagField.
 - The user turns an option on or off: use a Checkbox.
 - The user writes a message to an agent: use a Composer.
 - The user filters the rows of a table: use a FilterBar.
+- The user sets a value on a scale, and the exact number is not important: use a Slider.
+- The user looks for a page or a record from any place of the app: use a SearchDialog.
+- The control needs a hint, not a help text that each user reads: use a Tooltip.
+- A request failed, not a value: use an ErrorNote.
+- A form has more than 1 error: add an ErrorSummary at its top. Each Field keeps its own message.
 
 ## Needs
 
-- A control that sends the form. A Button does not send it, so call `form.requestSubmit()`.
+- A Button with `submit`, which sends the form.
 - A check of the value in the page or on the server. The Field shows the `message`, and it checks nothing itself.
 - To show an error with no new page, set `invalidLabel` and call `formMessages.setMessage(control, text)` of `@odere-pro/ui-components-kit-core`. A call with no text takes the message away.
 - To show that an agent filled the value, set `filledLabel`, which can be empty, and call `filledLine.setFilled(control, text)` of `@odere-pro/ui-components-kit-core` after the new value.

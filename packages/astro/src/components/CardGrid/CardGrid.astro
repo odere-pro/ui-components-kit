@@ -1,0 +1,90 @@
+---
+import '@odere-pro/ui-components-kit-css/components/card-grid.css';
+import {
+  cardGrid,
+  cardGridProblems,
+  cardText,
+  givenProps,
+  partId,
+  rootAttributes,
+  type CardGridProps,
+} from '@odere-pro/ui-components-kit-core';
+import { chevronLeft16, chevronRight16, dismiss16 } from '@odere-pro/ui-components-kit-icons';
+import Button from '../Button/Button.astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = CardGridProps & Omit<HTMLAttributes<'div'>, keyof CardGridProps>;
+
+const problems = cardGridProblems(Astro.props);
+if (problems.length > 0) throw new Error(`CardGrid: ${problems.join('; ')}`);
+
+const {
+  label,
+  items,
+  arrange,
+  earlierLabel,
+  laterLabel,
+  removeLabel,
+  movedText,
+  removedText,
+  ...attributes
+} = givenProps(cardGrid.props, Astro.props);
+const base = partId('card-grid', 'card');
+const contents = await Promise.all(
+  items.map(({ value }) => (Astro.slots.has(value) ? Astro.slots.render(value) : '')),
+);
+const cards = items.map((item, at) => ({ ...item, id: `${base}-${at}`, html: contents[at] ?? '' }));
+const root = rootAttributes(
+  {
+    class: 'ui-card-grid',
+    'data-part': 'root',
+    ...(arrange === true
+      ? { 'data-ui-card-grid': '', 'data-moved': movedText, 'data-removed': removedText }
+      : {}),
+  },
+  attributes,
+);
+---
+
+<div {...root}>
+  <ul role="list" data-part="grid" aria-label={label}>
+    {cards.map(({ value, label: name, wide, id, html }, at) => <li
+      data-part="cell"
+      data-value={value}
+      data-wide={wide === true ? '' : undefined}
+    >
+      {arrange === true && <div data-part="tools" role="group" aria-labelledby={id}>
+        <span id={id}>{name}</span>
+        <Button
+          label={cardText(earlierLabel, name)}
+          iconAlone
+          data-part="earlier"
+          aria-disabled={at === 0 ? 'true' : undefined}
+          ><Fragment set:html={chevronLeft16}
+        /></Button>
+        <Button
+          label={cardText(laterLabel, name)}
+          iconAlone
+          data-part="later"
+          aria-disabled={at === cards.length - 1 ? 'true' : undefined}
+          ><Fragment set:html={chevronRight16}
+        /></Button>
+        <Button label={cardText(removeLabel, name)} iconAlone data-part="remove"
+          ><Fragment set:html={dismiss16}
+        /></Button>
+      </div>}
+      <div data-part="content" set:html={html} />
+    </li>)}
+  </ul>
+  {arrange === true && <Fragment>
+    <div data-part="place" aria-hidden="true" hidden></div>
+    <p class="ui-visually-hidden" role="status" data-part="status"></p>
+  </Fragment>}
+</div>
+
+<script>
+  import { cardMoves } from '@odere-pro/ui-components-kit-core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => cardMoves.bindCardGrids(document));
+</script>

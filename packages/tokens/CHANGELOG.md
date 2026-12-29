@@ -1,5 +1,21 @@
 # @odere-pro/ui-components-kit-tokens
 
+## 1.0.0
+
+### Minor Changes
+
+- e29f68e: Body text takes the full width of its content in a Part, a Section, a DocLayout and a Markdown. It had a limit of 672 px. To keep that limit, set `--ui-width-text: var(--ui-width-measure)` on the element around your content. A lead, the text of a Dialog and a Toast keep the limit.
+  
+  The side columns of a Frame and a DocLayout start wider: 277 px on the left and 307 px on the right. They had 248 px and 198 px. A width that the user chose stays.
+  
+  New tokens: `--ui-width-text`, and 4 colours for the parts of a code block: `--ui-color-code-option`, `--ui-color-code-name`, `--ui-color-code-string` and `--ui-color-code-comment`.
+
+## 0.6.0
+
+### Minor Changes
+
+- 05d3f9b: Give the content more space. The side columns of a Frame and a DocLayout have their own width: 248 px on the left and 198 px on the right, and not 3 of 13 parts of the page. With the new prop `sideControls`, the user can resize and collapse each side column, and the browser keeps the choice. The current link of a PartNav has no line at its start, so its text does not move
+
 ## 0.5.0
 
 No changes in this release.

@@ -80,7 +80,7 @@ export default function ReadingProgress() {
             <Link href="#questions" label="Who to ask" />
           </li>
         </ul>
-        <ModeSwitch dark="Dark" light="Light" toDark="switch to dark" toLight="switch to light" />
+        <ModeSwitch label="Dark mode" />
       </div>
     </div>
   );

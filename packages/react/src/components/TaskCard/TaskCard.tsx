@@ -14,7 +14,7 @@ import {
   taskReview,
   type TaskCardProps as ContractProps,
 } from '@odere-pro/ui-components-kit-core';
-import { branch16, chevronRight16, document16 } from '@odere-pro/ui-components-kit-icons';
+import { bot16, branch16, chevronRight16, document16 } from '@odere-pro/ui-components-kit-icons';
 import { checked } from '../../checked.ts';
 import { takeEvents, useEvents, type EventProps } from '../../events.ts';
 import Icon from '../../Icon.tsx';
@@ -34,6 +34,7 @@ export default function TaskCard({ ref: page, ...props }: TaskCardProps) {
     state,
     stateLabel,
     age,
+    agent,
     branch,
     added,
     removed,
@@ -58,6 +59,15 @@ export default function TaskCard({ ref: page, ...props }: TaskCardProps) {
       </header>
       <h3 id={heading}>{title}</h3>
       <dl>
+        {agent !== undefined && (
+          <div>
+            <dt className="ui-visually-hidden">{texts.agent}</dt>
+            <dd>
+              <Icon svg={bot16} />
+              <span>{agent}</span>
+            </dd>
+          </div>
+        )}
         <div>
           <dt className="ui-visually-hidden">{texts.branch}</dt>
           <dd>

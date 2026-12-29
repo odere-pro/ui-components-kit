@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { keepAttributes } from './canvas.ts';
+import { keepAttributes, loadFonts } from './canvas.ts';
 
 const elementWith = (attributes: Record<string, string>) => {
   const saved = new Map(Object.entries(attributes));
@@ -40,5 +40,25 @@ describe('keepAttributes', () => {
     root.setAttribute('style', 'inline-size: 320px');
     restore();
     expect([...root.saved]).toEqual([['id', 'storybook-root']]);
+  });
+});
+
+describe('loadFonts', () => {
+  it('ends when each font is loaded, so the first story measures its last widths', async () => {
+    const loaded: string[] = [];
+    const font = (name: string) => ({
+      load: async () => {
+        await Promise.resolve();
+        loaded.push(name);
+        return {} as FontFace;
+      },
+    });
+    await loadFonts({ fonts: [font('sans'), font('mono')] });
+    expect(loaded).toEqual(['sans', 'mono']);
+  });
+
+  it('goes on when a font does not load, because the measure reports it', async () => {
+    const font = { load: () => Promise.reject(new Error('no font')) };
+    await expect(loadFonts({ fonts: [font] })).resolves.toBeUndefined();
   });
 });

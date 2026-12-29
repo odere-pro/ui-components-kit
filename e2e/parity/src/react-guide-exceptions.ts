@@ -59,7 +59,17 @@ const words = (story: string, astro: string, react: string): ReactException => (
   reason: 'The sentence tells how this library does it.',
 });
 
+const language = (story: string): ReactException => ({
+  story,
+  astro: 'class="language-astro"',
+  react: 'class="language-tsx"',
+  reason: 'The page shows code for its own framework.',
+  everywhere: true,
+});
+
 export const guideExceptions: readonly ReactException[] = [
+  language(PRINCIPLES),
+  language(LAYOUT),
   {
     story: PRINCIPLES,
     astro: 'a set of Astro components',
@@ -71,20 +81,6 @@ export const guideExceptions: readonly ReactException[] = [
     astro: 'in your Astro 7 app',
     react: 'in your React app',
     reason: 'The heading names the framework.',
-  },
-  {
-    story: PRINCIPLES,
-    astro:
-      'The command installs the newest version from npm. For a small app that uses the packages, look at ',
-    react:
-      'The packages are not on npm yet, so this command works after the first release. Until then, copy how ',
-    reason: 'React is private until its first release.',
-  },
-  {
-    story: PRINCIPLES,
-    astro: ' in the repository.',
-    react: ' in the repository installs them from files.',
-    reason: 'React is private until its first release.',
   },
   {
     story: PRINCIPLES,
@@ -118,7 +114,6 @@ export const guideExceptions: readonly ReactException[] = [
   example(PROGRESS, '11-reading-progress/example/HandbookSide'),
   file(PROGRESS, 'Handbook'),
   file(PROGRESS, 'HandbookSide'),
-  words(FORMS, 'So the script calls requestSubmit().', 'So its onClick calls requestSubmit().'),
   words(
     FORMS,
     'The script shows the message with formMessages.setMessage of @odere-pro/ui-components-kit-core, and a call with no text takes it away. The Field needs the prop invalidLabel for that.',

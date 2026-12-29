@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
 import { partNav } from '@odere-pro/ui-components-kit-core';
 import PartNav from './PartNav.svelte';
-import * as stories from './PartNav.stories.ts';
+import * as stories from './stories/PartNav.stories.ts';
 
 const render = async (props: object | undefined) => {
   const html = await renderHtml(PartNav, { props: { ...props } });
@@ -29,6 +29,12 @@ describe('W23-3 PartNav renders a named nav with an ordered list of parts', () =
     expect(rows[1]).toContain('class="ui-link"');
     expect(rows[1]).toContain('href="#use"');
     expect(rows[1]).toMatch(/>Use it · 6 min<\/a>/);
+  });
+
+  it('Q-7 gives each Link its full label in the title', async () => {
+    const { rows } = await render(fixtures.default);
+    expect(rows[0]).toContain('title="Start · 4 min"');
+    expect(rows[1]).toContain('title="Use it · 6 min"');
   });
 
   it('writes no aria-current: only the behaviour scrollspy writes it', async () => {

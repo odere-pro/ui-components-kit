@@ -6,13 +6,13 @@ timestamp: 2026-12-23T10:30:00Z
 
 # Forms
 
-Bottom line: a form uses the Field, the TextArea, the FileField, the Slider, the Select, the MultiSelect, the Autocomplete, the Checkbox, the ErrorSummary and the buttons of the library, and it has no look of its own. This file has no rule. It points to the home of each rule that a form needs.
+Bottom line: a form uses the Field, the TextArea, the FileField, the Slider, the Select, the MultiSelect, the Autocomplete, the TagField, the Checkbox, the ErrorSummary and the buttons of the library, and it has no look of its own. This file has no rule. It points to the home of each rule that a form needs.
 
 ## The rules that a form needs
 
 | Part of the form | What the rule gives | Rule |
 |---|---|---|
-| Field, TextArea, FileField, Select, MultiSelect and Autocomplete | The label, the edge, the help text, the invalid state, the disabled state, a required field and the space between fields | K-4 of [components.md](components.md) |
+| Field, TextArea, FileField, Select, MultiSelect, Autocomplete and TagField | The label, the edge, the help text, the invalid state, the disabled state, a required field and the space between fields | K-4 of [components.md](components.md) |
 | Slider | The label, the help text, the disabled state and the control colour | K-4 of [components.md](components.md) |
 | Checkbox | The box, its label or a hidden label, its row, the checked state and "some chosen" | K-4 of [components.md](components.md), L-5 of [component-rules.md](component-rules.md) |
 | Error | The icon, the word and the message | K-5 of [components.md](components.md), P-7 of [the principles](principles/README.md) |
@@ -24,7 +24,7 @@ Bottom line: a form uses the Field, the TextArea, the FileField, the Slider, the
 | Text of a label, a help text and an error | How to write it | [content.md](principles/content.md) |
 | Open list and open panel | The card, its line, its shadow and an entry of a list, as a menu | K-4 of [components.md](components.md), L-3 and L-4 of [component-rules.md](component-rules.md) |
 
-The specs of the [Field](../../specs/Field.md), the [TextArea](../../specs/TextArea.md), the [FileField](../../specs/FileField.md), the [Slider](../../specs/Slider.md), the [Select](../../specs/Select.md), the [MultiSelect](../../specs/MultiSelect.md), the [Autocomplete](../../specs/Autocomplete.md), the [Checkbox](../../specs/Checkbox.md) and the [ErrorSummary](../../specs/ErrorSummary.md) give the props and the behaviour.
+The specs of the [Field](../../specs/Field.md), the [TextArea](../../specs/TextArea.md), the [FileField](../../specs/FileField.md), the [Slider](../../specs/Slider.md), the [Select](../../specs/Select.md), the [MultiSelect](../../specs/MultiSelect.md), the [Autocomplete](../../specs/Autocomplete.md), the [TagField](../../specs/TagField.md), the [Checkbox](../../specs/Checkbox.md) and the [ErrorSummary](../../specs/ErrorSummary.md) give the props and the behaviour.
 
 ## Which control for which value
 
@@ -41,6 +41,7 @@ The specs of the [Field](../../specs/Field.md), the [TextArea](../../specs/TextA
 | 1 of many | Select |
 | Several of a few | [CheckboxGroup](../../specs/CheckboxGroup.md) |
 | Several of many | MultiSelect |
+| Several short texts, also new ones | [TagField](../../specs/TagField.md) |
 | On or off | [Checkbox](../../specs/Checkbox.md) |
 | Type and find | Autocomplete |
 | Act at once, with no form | [ButtonGroup](../../specs/ButtonGroup.md) |
@@ -65,5 +66,5 @@ Do not choose a value for these. Each one is a question for the owner.
 - The space from the last field to the buttons outside a dialog, and the side and the order of the buttons.
 - The line and the shadow of an open panel, such as the panel of a [MultiSelect](../../specs/MultiSelect.md). L-4 permits a shadow only on a menu, a toast and a dialog. The [Popover](../../specs/Popover.md) has the same question.
 - A group of fields with a title. A group of options has its own component: the [OptionGroup](../../specs/OptionGroup.md) for 1 choice and the [CheckboxGroup](../../specs/CheckboxGroup.md) for more than 1. Their specs hold the open questions about their look.
-- The look of a form while it sends, and after it is sent.
+- The look of a form after it is sent. While it sends, its button shows the state (K-2 of [component-rules.md](component-rules.md)).
 - A field while an agent changes a value that the user wrote.

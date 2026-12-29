@@ -95,6 +95,25 @@ describe('C-1 filters', () => {
     expect(status.textContent).toBe('1 of 3 orders');
   });
 
+  it('never hides, moves or counts the total row of a table (Table Q-18)', () => {
+    const { root, buttons, status } = page();
+    const orders = document.getElementById('orders');
+    const foot = document.createElement('tfoot');
+    const total = document.createElement('tr');
+    foot.append(total);
+    orders?.append(foot);
+    bindFilterBar(root);
+    for (const [button, text] of [
+      [buttons[2], '1 of 3 orders'],
+      [buttons[0], '3 of 3 orders'],
+    ] as const) {
+      button?.click();
+      expect(total.hidden).toBe(false);
+      expect(orders?.lastElementChild).toBe(foot);
+      expect(status.textContent).toBe(text);
+    }
+  });
+
   it('changes nothing when the pressed chip is pressed again', () => {
     const { root, buttons, rows } = page();
     bindFilters(root, rows);

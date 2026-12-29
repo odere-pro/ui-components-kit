@@ -1,3 +1,4 @@
+import { isShortCell } from '@odere-pro/ui-components-kit-core';
 import Badge from '../Badge.tsx';
 import ProvenanceBadge from '../../ProvenanceBadge/ProvenanceBadge.tsx';
 import Table from '../../Table/Table.tsx';
@@ -20,13 +21,15 @@ export default function BadgesInCells({ label, agent }: { label: string; agent: 
           </thead>
           <tbody>
             <tr>
-              <th scope="row">1042</th>
-              <td>
+              <th scope="row" data-short="">
+                1042
+              </th>
+              <td data-short={isShortCell(label) ? '' : undefined}>
                 <div>
                   <Badge label={label} tone="warn" />
                 </div>
               </td>
-              <td>
+              <td data-short={isShortCell(`Written by ${agent}`) ? '' : undefined}>
                 <div>
                   <ProvenanceBadge label="Written by" agent={agent} />
                 </div>

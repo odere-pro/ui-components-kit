@@ -31,6 +31,11 @@ const users = {
   },
   'clip-path: inset(50%)': {
     'visually-hidden': '.ui-visually-hidden',
+    kbd: '.ui-visually-hidden',
+    'inline-command': '.ui-visually-hidden',
+    'copy-button':
+      ".ui-copy-button[data-label-hidden] > button:not([data-state='error']) > [data-ui-copy-label]",
+    'bar-list': '.ui-visually-hidden',
     'bar-chart': ".ui-bar-chart > [data-part='data']",
     'bullet-chart': ".ui-bullet-chart > [data-part='data']",
     'line-chart': ".ui-line-chart > [data-part='data']",
@@ -38,7 +43,15 @@ const users = {
 };
 
 const copies: Record<string, string[]> = {
-  'background: var(--ui-color-surface)': ['chat-bubble', 'dialog', 'toast', 'tooltip'],
+  'background: var(--ui-color-surface)': [
+    'app-nav',
+    'chat-bubble',
+    'copy-button',
+    'dialog',
+    'table',
+    'toast',
+    'tooltip',
+  ],
   'clip-path: inset(50%)': ['visually-hidden'],
 };
 
@@ -59,7 +72,7 @@ test('L-2 a component file alone gives the card, the diff lines and the hidden t
       );
 });
 
-test('L-2 only the message of the user and a part on top of the page have their own ground next to the card', () => {
+test('L-2 only the message of the user, a row of a Table, the language of a code block and a part on top of the page have their own ground next to the card', () => {
   for (const declaration of Object.keys(users)) {
     const own = names.filter((name) => componentText(name).includes(declaration));
     assert.deepEqual(own, copies[declaration] ?? []);
@@ -88,8 +101,11 @@ const bandOf = (from: string, to: string, edges: string) => {
   return `background-image: linear-gradient( 90deg, var(--ui-color-${from}) ${start}, var(--ui-color-${to}) 50%, var(--ui-color-${from}) ${end} )`;
 };
 
+const STATE_BAND =
+  ".ui-agent-state[data-state='working'] > span:nth-last-child(1 of :where(:not(:empty)))";
+
 test('L-2 the 2 copies of the working band move in the same way', () => {
-  const state = band('agent-state', ".ui-agent-state[data-state='working'] > span:last-child");
+  const state = band('agent-state', STATE_BAND);
   const log = band(
     'progress-log',
     ".ui-progress-log summary[data-state='working'] > [data-part='title']",
@@ -101,7 +117,7 @@ test('L-2 the 2 copies of the working band move in the same way', () => {
 });
 
 test('M-5 the working title is muted with an ink band, and still in ink with reduced motion', () => {
-  const state = band('agent-state', ".ui-agent-state[data-state='working'] > span:last-child");
+  const state = band('agent-state', STATE_BAND);
   const log = band(
     'progress-log',
     ".ui-progress-log summary[data-state='working'] > [data-part='title']",

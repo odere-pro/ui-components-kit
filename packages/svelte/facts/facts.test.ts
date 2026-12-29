@@ -34,6 +34,19 @@ describe('the facts of this version', () => {
     expect(names.filter((name) => !listed.includes(`${name}.md`))).toEqual([]);
   });
 
+  it('compare the components by need in the index, each one 1 time or more', () => {
+    const choice = page('index.md').split('## Choose by need')[1]?.split('\n## ')[0] ?? '';
+    const used = [...choice.matchAll(/^\| [^|]+ \| (\w+) \| [^|]+ \|$/gm)].map(([, use]) => use);
+    expect(names.filter((name) => !used.includes(name))).toEqual([]);
+  });
+
+  it('hold the cases of a choice, and each case names files that exist', () => {
+    const cases = JSON.parse(page('cases.json')) as { use: string; not: { name: string }[] }[];
+    const named = cases.flatMap(({ use, not }) => [use, ...not.map(({ name }) => name)]);
+    expect(cases.length).toBeGreaterThan(names.length);
+    expect(named.filter((name) => !files.has(`${name}.md`))).toEqual([]);
+  });
+
   it('give each prop of each contract', () => {
     const missing = contracts.flatMap(({ name, props }) =>
       Object.keys(props)
@@ -180,7 +193,7 @@ describe('the clean text', () => {
     expect(snippetsOf('  type Props = CardProps;')).toEqual([]);
   });
 
-  it('names each prop that takes bind, on the form controls only', () => {
+  it('names each prop that takes bind, on the form controls and the Disclosure only', () => {
     const boundIn = (name: string) => page(`${name}.md`).matchAll(/Works with `bind:(\w+)`/g);
     const bound = names.flatMap((name) =>
       [...boundIn(name)].map(([, prop]) => `${name}.${String(prop)}`),
@@ -192,6 +205,7 @@ describe('the clean text', () => {
       'Checkbox.indeterminate',
       'CheckboxGroup.filledLabel',
       'CheckboxGroup.values',
+      'Disclosure.open',
       'Field.filledLabel',
       'Field.value',
       'MultiSelect.filledLabel',

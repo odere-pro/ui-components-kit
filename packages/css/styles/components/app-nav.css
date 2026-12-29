@@ -27,11 +27,18 @@
     overflow-wrap: anywhere;
   }
 
-  .ui-app-nav > :is([data-part='menu-button'], [data-part='page-name'], [data-part='end']) {
+  .ui-app-nav
+    > :is(
+      [data-part='menu-button'],
+      [data-part='page-name'],
+      [data-part='more'],
+      [data-part='end']
+    ) {
     display: none;
   }
 
-  .ui-app-nav > ul {
+  .ui-app-nav > ul,
+  .ui-app-nav > [data-part='more'] > ul {
     display: flex;
     flex-direction: column;
     gap: var(--ui-space-1);
@@ -85,6 +92,87 @@
     outline-offset: calc(-1 * (var(--ui-focus-width) + var(--ui-focus-offset)));
   }
 
+  @container ui-frame (width >= 880px) {
+    [data-slot='top'] > .ui-app-nav {
+      flex: 1;
+      flex-direction: row;
+      gap: var(--ui-space-6);
+      align-items: center;
+    }
+
+    [data-slot='top'] > .ui-app-nav > [data-part='app-name'] {
+      flex: none;
+      max-inline-size: calc(2 * var(--ui-space-9));
+      margin: 0;
+    }
+
+    [data-slot='top'] > .ui-app-nav > ul {
+      flex: 0 1 auto;
+      flex-direction: row;
+      min-inline-size: 0;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    [data-slot='top'] > .ui-app-nav > ul a {
+      white-space: nowrap;
+    }
+
+    [data-slot='top'] > .ui-app-nav[data-ui-fits] > ul {
+      flex-wrap: wrap;
+      block-size: var(--ui-height-control);
+      overflow: hidden;
+    }
+
+    [data-slot='top'] > .ui-app-nav[data-ui-fits] > ul > li {
+      max-inline-size: 100%;
+    }
+
+    [data-slot='top'] > .ui-app-nav[data-ui-fits] > ul span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    [data-slot='top'] > .ui-app-nav > [data-part='more']:not([hidden]) {
+      position: relative;
+      display: block;
+      flex: none;
+      margin-inline-start: calc(var(--ui-space-4) - var(--ui-space-6));
+    }
+
+    [data-slot='top'] > .ui-app-nav > [data-part='more'] > ul {
+      position: absolute;
+      inset-block-start: calc(100% + var(--ui-space-3));
+      inset-inline-end: 0;
+      display: none;
+      box-sizing: border-box;
+      inline-size: max-content;
+      min-inline-size: var(--ui-space-9);
+      max-inline-size: calc(2 * var(--ui-space-9));
+      max-block-size: calc(100dvh - var(--ui-height-large) - 2 * var(--ui-space-3));
+      padding: var(--ui-space-2);
+      border: var(--ui-border-width) solid var(--ui-color-line);
+      border-radius: var(--ui-radius-large);
+      corner-shape: squircle;
+      background: var(--ui-color-surface);
+      box-shadow: var(--ui-shadow-soft);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    [data-slot='top'] > .ui-app-nav > [data-part='more'] > [aria-expanded='true'] ~ ul {
+      display: flex;
+    }
+
+    [data-slot='top'] > .ui-app-nav > [data-part='end'] {
+      display: flex;
+      flex: none;
+      gap: var(--ui-space-3);
+      align-items: center;
+      margin-inline-start: auto;
+    }
+  }
+
   @container ui-frame (width < 880px) {
     .ui-app-nav {
       flex: 1;
@@ -113,12 +201,14 @@
     .ui-app-nav > [data-part='end'] {
       display: flex;
       flex: none;
+      gap: var(--ui-space-3);
+      align-items: center;
       margin-inline-start: auto;
     }
 
     .ui-app-nav > ul {
       position: absolute;
-      inset-block-start: 100%;
+      inset-block-start: calc(100% + var(--ui-border-width));
       inset-inline: 0;
       display: none;
       max-block-size: calc(100dvh - var(--ui-height-large));

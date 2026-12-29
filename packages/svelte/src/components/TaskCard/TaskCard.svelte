@@ -10,7 +10,7 @@
     type TaskCardProps,
   } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
-  import { branch16, chevronRight16, document16 } from '@odere-pro/ui-components-kit-icons';
+  import { bot16, branch16, chevronRight16, document16 } from '@odere-pro/ui-components-kit-icons';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
@@ -30,6 +30,7 @@
     state,
     stateLabel,
     age,
+    agent,
     branch,
     added,
     removed,
@@ -56,6 +57,12 @@
   </header>
   <h3 id={heading}>{title}</h3>
   <dl>
+    {#if agent !== undefined}
+      <div>
+        <dt class="ui-visually-hidden">{texts.agent}</dt>
+        <dd>{@html bot16}<span>{agent}</span></dd>
+      </div>
+    {/if}
     <div>
       <dt class="ui-visually-hidden">{texts.branch}</dt>
       <dd>{@html branch16}<code>{branch}</code></dd>

@@ -16,7 +16,7 @@ Bottom line: pick the cheapest layer that can see the fault, write the test, the
 5. Write the test in each library that has the layer. The Astro and the Svelte library have their own copies of the stories and the render tests. Run only its layer.
 6. Put the fault in the source and run the test again. If it passes, the test is wrong or the layer is wrong. Go back to step 2.
 7. Take the fault out. Make sure with `git diff` that the source did not change.
-8. If the fault passed all tests before, add it to `scripts/faults-data.mjs`, or to `scripts/faults-svelte.mjs` for a Svelte file, and run `make test faults FAULTS=<id>`.
+8. If the fault passed all tests before, add it to the file `scripts/faults-<layer>.mjs` that holds its layer (`scripts/AGENTS.md` lists them), and run `make test faults FAULTS=<id>`.
 9. Run the skill `ds-verify` for the rest of the checks.
 10. Report in the shape of [templates/test-report.md](templates/test-report.md).
 

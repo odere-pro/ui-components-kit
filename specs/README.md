@@ -21,9 +21,25 @@ Bottom line: this folder holds one spec for each component, layout and agent par
 - The root takes each attribute that is not a prop. See [Attributes of the root](#attributes-of-the-root).
 - An id that a component makes is the same in each build. See [Ids](#ids).
 - One core behaviour owns the client state of a component, for example the label, the icon and the live text of a CopyButton. Each library renders only the first markup. For the mode, core gives one script that runs before the first paint.
-- A part that works only with a core behaviour has the `hidden` attribute. The behaviour removes it when it binds. So a page never shows a control that does nothing. Exception: the [WorkSummary](WorkSummary.md) is a control and shows with no script, because the page owns `open` and must handle its event.
+- A part that works only with a core behaviour has the `hidden` attribute. The behaviour removes it when it binds. So a page never shows a control that does nothing. Exception: the [WorkSummary](WorkSummary.md) and the Buttons of a [StatusBar](StatusBar.md) are controls and show with no script, because the page owns `open` or `expanded` and must handle the event.
 - A component holds no fixed text of its own. Each visible or spoken text comes from a prop or a slot.
-- The slot of a spec is the default slot in Astro, the `children` snippet in Svelte and the `children` prop in React. A spec uses no render prop. A spec that needs a named slot gives its form in each library, as the Button, the Frame, the DocLayout and the ReviewPanel do.
+- The slot of a spec is the default slot in Astro, the `children` snippet in Svelte and the `children` prop in React. A spec uses no render prop. A spec that needs a named slot gives its form in each library, as the Button, the Frame, the DocLayout and the ReviewPanel do. Exception: the content of a CardGrid is a snippet or a function that gets the item.
+
+## When to use it
+
+An agent that builds an app chooses a component from its advice, not from its spec. So the spec of a new component has the section "When to use it", between "Purpose" and "Anatomy". The build copies its texts, with the same words, to `packages/core/advice/<Name>.md`:
+
+| In the spec | In the advice | Who reads it |
+|---|---|---|
+| **Purpose** | The `description` in the front matter | The index of the facts shows only this line. So it alone tells the component from each similar one |
+| **Intent** | The first item of "Use it when" | The agent compares it with what the user of the app wants to do |
+| "Use it when" and "Use something else when" | The sections with the same names | The agent checks its choice, and goes to a better component |
+| "Lines for the other components", if the spec has it | The advice of each component in the table, under the heading in the table | An agent that starts at a similar component finds the new one |
+
+- Write the texts as advice: name a component with no link. Give no ID of a rule and no question.
+- The lists name only components that the library has. A line between 2 new components is in the table of 1 of the 2 specs.
+- If a component in the table is not in the library yet, leave its line out. Its own build finds the line with `grep '^| <Name> |' specs/*.md`.
+- If you change a text in the spec or in the advice, change the other one in the same change.
 
 ## Attributes of the root
 
@@ -55,7 +71,7 @@ A required prop with no value or an empty value stops the build. A text with no 
 
 The DOM `CustomEvent` that a core behaviour sends is the one source of events. It bubbles, and the page listens to it in each library.
 
-- A component has no event props. Exception: the ChangePreview, the InlineDiff, the ReviewPanel, the TaskCard and the WorkSummary have callback props in Svelte and React.
+- A component has no event props. Exception: the CardGrid, the ChangePreview, the InlineDiff, the ReviewPanel, the TagField, the TaskCard and the WorkSummary have callback props in Svelte and React.
 - Svelte: the callback prop is `on<event>`, for example `onshowFile`. React: it is `on<Event>`, for example `onShowFile`. Astro has no callback prop.
 - The library listens to the `CustomEvent` on the root and calls the callback prop with it. It sends no second event. So the page reads `detail`, and calls `preventDefault()` on an event that can be cancelled.
 - The name of an event is in camelCase, for example `acceptAll`.
@@ -87,6 +103,7 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [Figure](Figure.md)                   | component | 2a    |
 | [StatTiles](StatTiles.md)             | component | 2b    |
 | [BarChart](BarChart.md)               | component | 2b    |
+| [BarList](BarList.md)                 | component | 5     |
 | [BulletChart](BulletChart.md)         | component | 2b    |
 | [Legend](Legend.md)                   | component | 2b    |
 | [Callout](Callout.md)                 | component | 4     |
@@ -96,6 +113,7 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [Markdown](Markdown.md)               | component | 4     |
 | [FilterBar](FilterBar.md)             | component | 3     |
 | [PartNav](PartNav.md)                 | component | 3     |
+| [Pager](Pager.md)                     | component | 5     |
 | [Toc](Toc.md)                         | component | 3     |
 | [DocLayout](DocLayout.md)             | layout    | 3     |
 | [Frame](Frame.md)                     | layout    | 3     |
@@ -118,12 +136,16 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [EmptyState](EmptyState.md)           | component | 4     |
 | [Menu](Menu.md)                       | component | 4     |
 | [AppNav](AppNav.md)                   | component | 4     |
+| [Breadcrumbs](Breadcrumbs.md)         | component | 5     |
 | [Composer](Composer.md)               | component | 4     |
 | [Toast](Toast.md)                     | component | 4     |
 | [Popover](Popover.md)                 | component | 4     |
+| [Disclosure](Disclosure.md)           | component | 5     |
+| [StatusBar](StatusBar.md)             | component | 5     |
 | [SearchDialog](SearchDialog.md)                 | component | 4     |
 | [Tooltip](Tooltip.md)                 | component | 4     |
 | [Card](Card.md)                       | component | 4     |
+| [CardGrid](CardGrid.md)               | component | 5     |
 | [ErrorNote](ErrorNote.md)             | component | 4     |
 | [ErrorSummary](ErrorSummary.md)       | component | 4     |
 | [AgentLine](AgentLine.md)             | component | 4     |
@@ -140,6 +162,13 @@ A component that points at one of its parts, for example with `aria-labelledby`,
 | [Select](Select.md)                   | component | 4     |
 | [MultiSelect](MultiSelect.md)         | component | 4     |
 | [Autocomplete](Autocomplete.md)       | component | 4     |
+| [TagField](TagField.md)               | component | 5     |
+| [PartMenu](PartMenu.md)               | component | 5     |
+| [PartEnd](PartEnd.md)                 | component | 5     |
+| [PageFoot](PageFoot.md)               | component | 5     |
+| [InlineCommand](InlineCommand.md)     | component | 5     |
+| [Kbd](Kbd.md)                         | component | 5     |
+| [Tabs](Tabs.md)                       | component | 5     |
 
 ## Renamed fixtures
 
@@ -176,6 +205,7 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 | `color.agent.working-wash`, `color.agent.waiting-for-input-wash`, `color.agent.error-wash`, `color.agent.done-wash` | C-4                            | The wash of an agent state                                                                         |
 | `color.chart-context`                                                                                               | K-9                            | Grey ink at 45% of the text colour: the bars and lines of context of a chart                       |
 | `color.series.1` to `color.series.6`                                                                                | C-7                            | The 6 chart series colours, with a light value and a dark value. Print keeps the light value (C-8) |
+| `color.code.option`, `color.code.name`, `color.code.string`, `color.code.comment` | C-11 | The colours of a part of a code block ([CopyButton](CopyButton.md) Q-10) |
 
 - The token package has no tone colours. The agent colours replace them: only the square mark of a Badge takes the colour of its state (SQ-1, K-3).
 - The token package has no link colour. A Link has the text colour and an underline in the seal (SQ-2, K-11).
@@ -186,7 +216,7 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 | Token path                    | Rule     | Value                                                |
 | ----------------------------- | -------- | ---------------------------------------------------- |
 | `space.1` to `space.9`        | L-1      | 3, 5, 8, 13, 21, 34, 55, 89 and 144 px               |
-| `side.left`, `side.right`     | S-6      | 0.35 and 0.1: the start width of a side column       |
+| `side.left`, `side.right`     | S-6      | 0.5 and 0.65: the start width of a side column ([Frame](Frame.md) Q-24) |
 | `side.now.left`, `side.now.right` | S-6 | The width that the user chose |
 | `height.small`                | L-3      | The height of a small label, for display only: 21 px |
 | `height.control`              | L-3, K-1 | The height of a control: 34 px                       |
@@ -195,7 +225,8 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 | `size.row.compact`            | K-7      | A compact table row: 34 px                           |
 | `size.icon.inline`            | M-1      | An icon in a control: 16 px. Proposal (SQ-6)         |
 | `size.icon.alone`             | M-1      | An icon alone: 20 px. Proposal (SQ-6)                |
-| `width.measure`               | L-2, T-2 | A line of body text: 672 px or less                  |
+| `width.text`                  | L-2, T-2 | A line of body text: 100% of its content ([Part](Part.md) Q-9) |
+| `width.measure`               | L-2      | The limit of a lead, a dialog text and a toast: 672 px. A page can also set it for body text |
 | `border.width`                | L-4      | 1 px, inside the size                                |
 | `focus.width`, `focus.offset` | L-4, K-2 | 2 px and 2 px                                        |
 | `radius.small`                | L-5      | 5 px: badge                                          |
@@ -217,7 +248,7 @@ The specs cite these paths. The rule gives the value. A path with no proposal ma
 
 ## Questions to the owner
 
-These questions touch more than one spec. A spec cites the ID. The owner answered SQ-1, SQ-2, SQ-4 and SQ-5 on 2026-12-21 and SQ-3 on 2026-12-22. A rule of `docs/design/` now gives each value. SQ-6 is open.
+These questions touch more than one spec. A spec cites the ID. The owner answered SQ-1, SQ-2, SQ-4 and SQ-5 on 2026-12-21 and SQ-3 on 2026-12-22. A rule of `docs/design/` now gives each value. The design guide answers SQ-7. SQ-6 is open.
 
 | ID   | Question                                                                                                                                                                                                                                                                                                                                                                                    | Options from the rules                                                                                                                                                                             | Specs                                              | Answer                                                                                                                                                                                                                                                           |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -227,3 +258,4 @@ These questions touch more than one spec. A spec cites the ID. The owner answere
 | SQ-4 | K-1 has 2 kinds of button: seal and quiet. The vocabulary has the variants `plain` and `chip`                                                                                                                                                                                                                                                                                               | A: `plain` is the quiet button of K-1, and a new variant gives the seal button. B: a separate prop for the seal, with `plain` and `chip` kept as they are                                          | Button, CopyButton, FilterBar                      | Answered B, 2026-12-21. Rule K-1: a separate prop turns on the seal look. `plain` and `chip` stay as they are                                                                                                                                                    |
 | SQ-5 | K-2 gives the look of a press, not of a Button in the state `pressed` (turned on). No rule gives the turned-on look of a chip                                                                                                                                                                                                                                                               | A: the strong edge of L-4, "the selected item". B: an ink fill, as the checked box of K-4                                                                                                          | Button, FilterBar                                  | Answered B, 2026-12-21. Rule K-1: a chip that is turned on has an ink fill, as the checked box of K-4                                                                                                                                                            |
 | SQ-6 | The token package exports the colour roles, the agent colours, the spacing scale and the fonts. It also exports the focus ring colour, the strong edge, the quiet fills, the row heights and the type roles. No path of the token package gives the icon sizes. The measure is `width.measure` since W2-3b, the value of L-2. The specs cite the proposal paths of the token table for them | A: the token package adds the proposal paths of the token table. B: the token package adds other paths, and the specs change to match them                                                         | Each spec that cites a path marked Proposal (SQ-6) | Open for the icon sizes. Option A holds for the measure (`width.measure`, the value of L-2, W2-3b). Option A holds for the component tokens and the type tokens: the owner verdicts of 2026-12-22 in [taste.md](../docs/references/taste.md)                     |
+| SQ-7 | Closed. A site sets the roles Small, Label and Code to 14 px, because 13 px was hard to read. T-2 has 13 px | Owner answer, 2026-12-28: "check design guide". T-2 keeps 13 px as the one small step, and no size is between 2 steps. The owner chose it on 2026-12-22: "Name 13 px as exception". So 13 px stays, and the site removes its 14 px. A page that needs a larger text uses Body |

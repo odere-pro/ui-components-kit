@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # FilterBar
 
-**Bottom line:** A row of chips that shows only the rows of a table with 1 value, and tells how many rows show.
+**Bottom line:** A row of chips above a table or a list of cards. A press shows only the rows of 1 value, and a text tells how many show. A search by name can join it.
 
 ## Why
 
@@ -22,11 +22,17 @@ All files of the FilterBar are in this folder: the code, the example, the storie
 |---|---|
 | `FilterBar.test.ts` | The tests of the HTML that it renders |
 | `FilterBar.tsx` | The component. An app gets this file |
-| `bind-with-table.ts` | A helper of the component |
+| `bind-with-part.ts` | A helper of the component |
 | `example/FilterBar.tsx` | The example: the code to copy for a first use |
 | `example/FilterBarExample.stories.ts` | Shows the example in Storybook |
 | `stories/FilterBar.stories.ts` | The states in Storybook, each with its check |
+| `stories/FilterBarByName.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FilterBarByName.tsx` | Used by the stories only |
+| `stories/FilterBarCards.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FilterBarCards.tsx` | Used by the stories only |
 | `stories/FilterBarCases.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FilterBarNotes.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FilterBarNotes.tsx` | Used by the stories only |
 | `stories/FilterBarOwnRows.tsx` | Used by the stories only |
 | `stories/FilterBarTable.tsx` | Used by the stories only |
 
@@ -40,4 +46,4 @@ If you change a file or an import, run `make docs guides`. It keeps the text und
 
 ## Facts
 
-- `bind-with-table.ts` binds the FilterBar again when another table gets the id, and applies the chip again when the rows change.
+- `bind-with-part.ts` binds the FilterBar again when another table or list gets the id, and applies the chip and the search again when the items change.

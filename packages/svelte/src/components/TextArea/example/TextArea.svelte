@@ -16,9 +16,5 @@
     help="The team reads it with the change."
     required
   />
-  <Button
-    label="Send the reason"
-    seal
-    onclick={(event) => event.currentTarget.form?.requestSubmit()}
-  />
+  <Button label="Send the reason" submit seal />
 </form>

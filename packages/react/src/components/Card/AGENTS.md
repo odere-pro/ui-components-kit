@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Card
 
-**Bottom line:** A block that keeps the parts of one item together: a label, a title, a text, more content and its buttons.
+**Bottom line:** A block for 1 item of a page, with a title, a text, more content and its buttons. Use it when no other component fits the item.
 
 ## Why
 

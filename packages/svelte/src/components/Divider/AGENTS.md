@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Divider
 
-**Bottom line:** A thin line between 2 topics of a text that have no heading between them.
+**Bottom line:** A thin line between 2 topics of a text that have no heading between them. If the new topic has a name, use a Section.
 
 ## Why
 

@@ -1,5 +1,5 @@
 ---
-description: "The errors of a form in one block at its top, with a link to each field."
+description: "All errors of a form in 1 block at its top, with a link to each field. Each field still shows its own error."
 tags: [advice, component]
 timestamp: 2026-12-27T17:30:00Z
 ---
@@ -9,6 +9,7 @@ timestamp: 2026-12-27T17:30:00Z
 ## Use it when
 
 - A form can have more than one error, or a field with an error can be out of view.
+- The user sent a long form, and the first error is under the edge of the screen, such as a wrong address.
 
 ## Use something else when
 

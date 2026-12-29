@@ -16,7 +16,12 @@ import {
 } from '@odere-pro/ui-components-kit-markdown';
 import { checked } from '../../checked.ts';
 import Blocks from '../../markdown/Blocks.tsx';
-import { sourceProblems, withoutTitle, type MarkdownComponents } from '../../markdown/draw.ts';
+import {
+  headingLinkName,
+  sourceProblems,
+  withoutTitle,
+  type MarkdownComponents,
+} from '../../markdown/draw.ts';
 import Inlines from '../../markdown/Inlines.tsx';
 import { useTextOnPage } from '../../markdown/use-text-on-page.ts';
 import Link from '../Link/Link.tsx';
@@ -81,6 +86,7 @@ export default function Markdown(props: MarkdownProps) {
             id={heading.id}
             title={heading.label}
             level={level === 1 ? 2 : 3}
+            linkLabel={headingLinkName(heading, context)}
             titleContent={<Inlines nodes={heading.children} context={context} />}
           >
             <Blocks nodes={children} context={context} />

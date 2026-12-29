@@ -1,5 +1,7 @@
 @layer reset, tokens, base, components;
 
+@import url('../shared/heading-link.css');
+
 @layer components {
   .ui-section {
     margin: 0;
@@ -29,6 +31,10 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  .ui-section > :is(h2, h3) > [data-part='number'] {
+    color: var(--ui-color-muted);
+  }
+
   .ui-section > h2 {
     font-size: var(--ui-type-h2-size);
     font-weight: var(--ui-type-h2-weight);
@@ -44,11 +50,15 @@
   }
 
   .ui-section > :is(h2, h3) code {
+    color: var(--ui-color-code-option);
+    font-family: inherit;
     font-size: inherit;
+    font-weight: inherit;
+    font-style: italic;
     line-height: inherit;
   }
 
   .ui-section > :is(p, ul, ol, blockquote, dl) {
-    max-inline-size: var(--ui-width-measure);
+    max-inline-size: var(--ui-width-text);
   }
 }

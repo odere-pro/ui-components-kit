@@ -1,15 +1,22 @@
 import type {
+  cardGridEvents,
+  cardMoves,
   changePreviewEvents,
   composerEvents,
   dialogEvents,
+  entryList,
   emptyStateEvents,
   errorNoteEvents,
   inlineDiffEvents,
   menuEvents,
+  pagerEvents,
   reviewPanelEvents,
   searchDialogEvents,
   searchWindow,
+  statusBarEvents,
   summary,
+  tabsEvents,
+  tagFieldEvents,
   taskCardEvents,
   toastEvents,
 } from '@odere-pro/ui-components-kit-core';
@@ -21,6 +28,10 @@ type Part = { id: string };
 type Choice = { value: string };
 
 export type ComponentEvents = {
+  CardGrid: Events<
+    typeof cardGridEvents,
+    { moveCard: cardMoves.CardMove; removeCard: cardMoves.CardRemove }
+  >;
   ChangePreview: Events<typeof changePreviewEvents>;
   Composer: Events<typeof composerEvents, { send: { text: string } }>;
   Dialog: Events<typeof dialogEvents>;
@@ -28,10 +39,22 @@ export type ComponentEvents = {
   ErrorNote: Events<typeof errorNoteEvents>;
   InlineDiff: Events<typeof inlineDiffEvents, { accept: Part; reject: Part; undo: Part }>;
   Menu: Events<typeof menuEvents, { choose: Choice }>;
+  Pager: Events<typeof pagerEvents, { changePage: { page: number }; changeSize: { size: number } }>;
   ReviewPanel: Events<typeof reviewPanelEvents, { showFile: { file: string } }>;
   SearchDialog: Events<
     typeof searchDialogEvents,
-    { searchText: searchWindow.SearchText; choose: Choice }
+    {
+      searchText: searchWindow.SearchText;
+      choose: Choice;
+      chooseAction: searchWindow.ActionChoice;
+      compose: { text: string };
+    }
+  >;
+  StatusBar: Events<typeof statusBarEvents, { chooseItem: Choice }>;
+  Tabs: Events<typeof tabsEvents, { chooseTab: Choice; closeTab: Choice }>;
+  TagField: Events<
+    typeof tagFieldEvents,
+    { addEntry: entryList.EntryChange; removeEntry: entryList.EntryChange }
   >;
   TaskCard: Events<typeof taskCardEvents>;
   Toast: Events<typeof toastEvents>;

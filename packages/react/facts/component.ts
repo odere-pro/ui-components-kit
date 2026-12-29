@@ -16,7 +16,7 @@ export interface Sources {
 export const REQUIRED = ['Use it when', 'Use something else when', 'Accessibility', 'Mistakes'];
 const OPTIONAL = ['Slots', 'Needs'];
 const OWN_PROPS = /^type Own = ([\s\S]*?\});?$/m;
-const SLOT = /(\w+)\?:\s*ReactNode\b/g;
+const SLOT = /(\w+)\?:\s*(?:\([^)]*\) => )?ReactNode\b/g;
 const CLIENT = /^'use client';$/m;
 const LISTED = /^- `([^`]+)`:/gm;
 

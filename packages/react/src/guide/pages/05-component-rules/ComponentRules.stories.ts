@@ -1,5 +1,6 @@
 import { firstOf, tokenOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { playSeconds } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
+import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import ComponentRulesPage from './ComponentRulesPage.tsx';
 
@@ -39,8 +40,10 @@ const press = (demo: HTMLElement) =>
 
 const isReady = async ({ canvasElement }: Play) => {
   const area = firstOf<HTMLElement>(canvasElement, '[data-motion-area]');
-  const close = firstOf<HTMLElement>(area, '[data-ui-toast] button[data-value="dismiss"]');
+  const toast = firstOf<HTMLElement>(area, '[data-ui-toast]');
+  const close = firstOf<HTMLElement>(toast, 'button[data-value="dismiss"]');
   await waitFor(() => expect(area).toHaveAttribute('data-ready'), forScript);
+  await settled(toast);
   await waitFor(() => expect(close).toBeVisible(), forScript);
 };
 
@@ -52,6 +55,16 @@ const showsStates = async ({ canvasElement }: Play) => {
   await waitFor(() => expect(fillOf(quiet('Pressed'))).toBe(pressed));
   await expect(getComputedStyle(quiet('Focus')).outlineWidth).toBe(tokenOf('--ui-focus-width'));
   await expect(fillOf(quiet('Default, try it'))).toBe(asFill('--ui-color-fill-quiet'));
+};
+
+const showsOpenToggle = async ({ canvasElement }: Play) => {
+  const open = firstOf<HTMLElement>(canvasElement, '#parts button[aria-expanded="true"]');
+  const pressed = open.nextElementSibling;
+  if (pressed === null) throw new Error('no toggle next to the open one');
+  await expect(pressed).toHaveAttribute('aria-pressed', 'true');
+  await expect(open).not.toHaveAttribute('aria-pressed');
+  await expect(fillOf(open)).toBe(fillOf(pressed));
+  await expect(fillOf(open)).toBe(asFill('--ui-color-text'));
 };
 
 const namesCorners = async ({ canvasElement }: Play) => {
@@ -118,6 +131,7 @@ export const Page = {
   play: async (play: Play) => {
     await isReady(play);
     await showsStates(play);
+    await showsOpenToggle(play);
     await namesCorners(play);
     await keepsDialog(play);
     await centresDialog(play);

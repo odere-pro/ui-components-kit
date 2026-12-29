@@ -14,4 +14,5 @@ order-3,Pass,9`;
   badges={{ Pass: 'pass', Fail: 'fail' }}
   columns={{ minutes: 'number' }}
   filterColumns={['result']}
+  total={['Total of the 3 orders', '', '52']}
 />

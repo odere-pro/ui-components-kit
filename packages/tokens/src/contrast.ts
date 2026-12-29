@@ -231,6 +231,8 @@ export const tokenResolver = (file: Tree, mode: string): Resolve => {
 
 const states = ['working', 'waiting-for-input', 'error', 'done'] as const;
 
+const codeParts = ['option', 'name', 'string', 'comment'] as const;
+
 const grounds = ['page', 'surface', 'side'] as const;
 
 const pairsFor = (mode: Mode): Pair[] => {
@@ -262,6 +264,7 @@ const pairsFor = (mode: Mode): Pair[] => {
   return [
     ...on('text', 'color.text', 4.5),
     ...on('muted', 'color.muted', 4.5),
+    ...codeParts.flatMap((part) => on(`code ${part}`, `color.code.${part}`, 4.5)),
     ...on('on-seal', 'color.on-seal', 4.5, ['seal']),
     b1('text', 'color.text', 4.5, 'page'),
     b1('text', 'color.text', 4.5, 'surface'),

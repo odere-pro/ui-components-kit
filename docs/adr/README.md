@@ -19,7 +19,7 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0005](0005-manual-release.md) | Release by hand first, with a changelog from day one | Superseded in part by 0031 |
 | [0006](0006-self-hosted-visual-regression.md) | Run visual regression in CI, with no hosted service | Accepted |
 | [0007](0007-own-skills-and-agents.md) | Ship the skills and agents of the project in the repo | Accepted |
-| [0008](0008-affected-only-checks.md) | Run only the checks that a change touches | Accepted |
+| [0008](0008-affected-only-checks.md) | Run only the checks that a change touches | Superseded in part by 0035 |
 | [0009](0009-own-vocabulary-and-design-standard.md) | Keep one vocabulary and one UX and UI design standard | Accepted |
 | [0010](0010-design-from-references.md) | Design the look from collected references and principles | Accepted |
 | [0011](0011-owner-in-the-loop-for-references.md) | Keep the owner in the loop for each reference | Accepted |
@@ -46,6 +46,7 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0032](0032-bind-the-svelte-form-controls.md) | Let an app bind the value of a Svelte form control | Accepted |
 | [0033](0033-ids-of-a-text-in-react.md) | Keep the ids of 2 Markdown texts apart in React | Accepted |
 | [0034](0034-react-uses-the-images-of-astro.md) | Compare the React stories with the images of Astro | Accepted |
+| [0035](0035-light-checks-before-a-push.md) | Run only the light checks before a push | Accepted |
 
 ## Rules for a record
 

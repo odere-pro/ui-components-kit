@@ -62,7 +62,7 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/hook-redlines.test.mjs` | Test of the Claude Code hook |
 | `scripts/vocab-edit.mjs` | DS-4 for the Claude Code hook: the vocabulary check on the lines that an edit adds |
 | `scripts/vocab-edit.test.mjs` | Test of the vocabulary check of the hook |
-| `scripts/hooks-wiring.test.mjs` | Test that the git hooks and the settings call scripts that exist |
+| `scripts/hooks-wiring.test.mjs` | Test that the git hooks and the settings call scripts that exist, and that `pre-push` runs only the light checks |
 | `scripts/pre-push-base.test.mjs` | Test of the base that `pre-push` gives to the checks, with a temp repo and 4 remotes |
 | `scripts/workspace.test.mjs` | Test of the workspace files |
 | `scripts/boundaries.test.mjs` | Test of the boundaries rule, from the repo root and from a package folder |
@@ -75,6 +75,7 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/ci-checks.mjs` | Reads the commands of `make check` with `make -n` and the `run` lines of a workflow, and gives the commands that the workflow does not run |
 | `scripts/ci-base.test.mjs` | Test that a pull request selects each changed package with the base of `ci.yml`, also when `main` moved or took the branch. It runs turbo in small git repos in a temp folder |
 | `scripts/ci-checks.test.mjs` | Test that `ci.yml` runs each command of `make check` and the size budget, that a checkout as in CI finds the merge base, and that a push to `main` cancels no run |
+| `scripts/ci-passed.test.mjs` | Test that the job `CI passed` waits for each other job of `ci.yml`, always runs, and fails when a job did not succeed. GitHub takes a skipped required check as passed, so the job must run also after a cancelled run |
 | `scripts/ci-parts.test.mjs` | Test that `SHARD` splits only the libraries, that `LIBRARY` runs 1 of them alone, also `react`, that the fixture commands stop for `react`, what `test pages-parity` runs, that part 1 runs the other packages whole, that `ci.yml` runs each part of each library, and that `nightly.yml` checks each known fault in 1 job. No job runs 2 groups of faults at once, because the page tests are then too slow for their limit on a machine with 4 cores |
 | `scripts/docs-inputs.mjs` | Finds each path of `docs/` in the code of a package that the inputs of its `test` task do not list |
 | `scripts/docs-inputs.test.mjs` | Test of the docs inputs, and of the tasks that a commit of `docs/` selects |
@@ -90,11 +91,13 @@ The root `AGENTS.md` has a limit of 120 lines. This table moved here from it.
 | `scripts/changed-images.mjs` | Lists each baseline image that changed since the merge base with `TURBO_SCM_BASE` (default `origin/main`). In CI it also writes a table to the job summary, with each image before and after. It finds no fault: it exits 1 only when git fails. If the base is a commit that a new history left out, it says so and exits 0 |
 | `scripts/changed-images.test.mjs` | Test of the list and the table, in a temp repo |
 | `scripts/faults.mjs` | Puts each known fault in a temp copy, runs the 1 layer that must find it, and exits 1 when no test fails, when no test runs or when the tests fail with no fault. `FAULTS` takes ids or layers. An image fault can also change the pages of the guide, but no other component. An image fault that stops a story before its image is broken, not caught or missed: it proves nothing. The page faults, the image faults, the Svelte faults and the others run at the same time, each in its own copy |
-| `scripts/faults-data.mjs` | The known faults of the layers `core`, `css`, `render` and `tokens`, and the full list `faults`: id, layer, the text to find, the text to put in, and the tests to run. [Test a component](../docs/guides/test-a-component.md) tells when to add one |
-| `scripts/faults-browser.mjs` | The known faults of the layers `page`, `story`, `image` and `measure`, which run in a browser |
+| `scripts/faults-core.mjs` | The known faults of the layer `core` |
+| `scripts/faults-data.mjs` | The known faults of the layers `css`, `render` and `tokens`, and the full list `faults`: id, layer, the text to find, the text to put in, and the tests to run. [Test a component](../docs/guides/test-a-component.md) tells when to add one |
+| `scripts/faults-page.mjs` | The known faults of the layer `page`, which run in the fixture app |
+| `scripts/faults-browser.mjs` | The known faults of the layers `story`, `image` and `measure`, which run in a browser |
 | `scripts/faults-svelte.mjs` | The known faults of the layers `svelte-render` and `svelte-story`, in the files of the Svelte library |
-| `scripts/faults-paths.mjs` | The path of a component of each library, a behaviour or a style, for the 3 lists of faults |
-| `scripts/faults-layers.mjs` | Copies the repo, runs each layer and counts the failed tests. For the images, it also finds each story that fails with another error than a changed image |
+| `scripts/faults-paths.mjs` | The path of a component of each library, a behaviour or a style, for the lists of faults |
+| `scripts/faults-layers.mjs` | Copies the repo, runs each layer and counts the failed tests. The page layer uses the `test` command of the fixture app, so its test files run 1 at a time, as in the fixture check. The output ends with the name and the message of each failed test. For the images, it also finds each story that fails with another error than a changed image |
 | `scripts/faults.test.mjs` | Test of the fault check. It fails when the text of a fault is not in its file exactly 1 time, so a change of that line also changes the fault |
 | `scripts/fixture-check.mjs` | Packs the packages that the app needs, installs the tarballs in a temp copy of the app, checks each entry and each named import, checks the types, builds the app and runs its browser tests in each browser of `FIXTURE_BROWSERS` (`chromium`, `webkit` or both, default `chromium`). `--app astro` is the default: `fixtures/astro-app` with `astro check`. `--app sveltekit` uses `fixtures/sveltekit-app` with `svelte-check`, and `--app react` uses `fixtures/react-app` with `tsc`. `--if-changed` skips the app when none of its packages changed since `TURBO_SCM_BASE` (default `origin/main`). `--verify <app>` runs only the export check |
 | `scripts/fixture-check.test.mjs` | Test of the fixture check: a missing export fails it |

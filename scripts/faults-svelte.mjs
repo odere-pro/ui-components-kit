@@ -16,8 +16,8 @@ export const svelteFaults = [
     on: 'components/BarChart/',
     fault: 'The hidden table of the BarChart gives the value as the target',
     file: sveltePart('BarChart'),
-    find: '{#if goal}<td>{goal.number}</td>{/if}',
-    replace: '{#if goal}<td>{column.number}</td>{/if}',
+    find: '{#if goal}<td>{goal.cell}</td>{/if}',
+    replace: '{#if goal}<td>{column.cell}</td>{/if}',
   },
   {
     id: 'svelte-link-rel',

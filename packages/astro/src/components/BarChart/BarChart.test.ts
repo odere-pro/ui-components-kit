@@ -14,6 +14,14 @@ const render = async (props: object | undefined) => {
 const all = (html: string, pattern: RegExp): string[] =>
   [...html.matchAll(pattern)].map((m) => m[1] ?? '');
 
+const numbers = (html: string): string[] => all(html, /data-part="number"[^>]*>([^<]*)</g);
+
+const manyBars = (count: number) => ({
+  title: 'Orders',
+  steps: Array.from({ length: count }, (_, i) => ({ label: String(i + 1), value: i + 1 })),
+  texts: { budget: 'Orders of the day' },
+});
+
 describe('K-9 BarChart draws the budget chart', () => {
   it('writes one step for each bar, with the bar as an svg in percent of the plot', async () => {
     const html = await render(fixture);
@@ -26,11 +34,17 @@ describe('K-9 BarChart draws the budget chart', () => {
     expect(html).not.toMatch(/role="img"|<text/);
   });
 
-  it('marks the measured bar and gives a number to this bar only, before the bar', async () => {
+  it('Q-14 gives each bar its number before the bar, and the unit to the marked bar only', async () => {
     const html = await render(fixture);
     expect(html.match(/data-marked/g)).toHaveLength(1);
     expect(html).toMatch(/<span data-part="number">1.6 s<\/span><svg data-part="bar" data-marked/);
-    expect(html.match(/data-part="number"/g)).toHaveLength(1);
+    expect(numbers(html)).toEqual(['0.4', '1.1', '1.6 s']);
+  });
+
+  it('Q-15 ends the label of the key target with the target, and keeps the header', async () => {
+    const html = await render(fixture);
+    expect(html).toContain('<span>Target 2 s</span>');
+    expect(html).toContain('<th scope="col">Target</th>');
   });
 
   it('places the target on the scale of the bars', async () => {
@@ -76,18 +90,36 @@ describe('K-9 BarChart draws the budget chart', () => {
 });
 
 describe('K-9 BarChart draws a chart of values with any one marked bar', () => {
-  it('marks the step and gives it the only number, with its text', async () => {
+  it('Q-14 marks the step and gives its text to this number only', async () => {
     const html = await render(marked);
     expect(html.match(/<div data-part="step">/g)).toHaveLength(7);
     expect(all(html, /<svg data-part="bar"( data-marked)?/g)[4]).toBe(' data-marked');
     expect(html.match(/data-marked/g)).toHaveLength(1);
-    expect(all(html, /data-part="number"[^>]*>([^<]*)</g)).toEqual(['64 peak']);
+    expect(numbers(html)).toEqual(['42', '38', '51', '47', '64 peak', '22', '18']);
   });
 
   it('has no target and no Legend, and the table keeps each number', async () => {
     const html = await render(marked);
     expect(html).not.toMatch(/data-part="target"|ui-legend/);
     expect(all(html, /<td>([^<]+)</g)).toEqual(['42', '38', '51', '47', '64 peak', '22', '18']);
+  });
+
+  it('Q-17 gives each of 12 bars a number, and with 13 bars only the marked bar', async () => {
+    expect(numbers(await render(manyBars(12)))).toHaveLength(12);
+    const many = await render({ ...manyBars(13), unit: 's' });
+    expect(numbers(many)).toEqual(['13 s']);
+    expect(all(many, /<td>([^<]+)</g)).toEqual(Array.from({ length: 13 }, (_, i) => `${i + 1} s`));
+  });
+
+  it('K-9 lifts the number of each bar that the target is just above', async () => {
+    const html = await render({
+      title: 'Orders',
+      steps: [81, 80, 100].map((value, i) => ({ label: String(i), value })),
+      target: 100,
+      texts: { budget: 'Orders', target: 'Limit' },
+    });
+    expect(all(html, /<\/span><svg width="100%" height="(\d+%)"/g)).toEqual(['15%']);
+    expect(html).toMatch(/>81<\/span><svg width="100%" height="15%"/);
   });
 
   it('shows the target and the Legend as an option, and lifts the number over the line', async () => {

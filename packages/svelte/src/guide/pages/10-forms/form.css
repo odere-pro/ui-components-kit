@@ -114,7 +114,8 @@
     .ui-slider,
     .ui-select,
     .ui-multi-select,
-    .ui-autocomplete
+    .ui-autocomplete,
+    .ui-tag-field
   ) {
   justify-self: stretch;
 }

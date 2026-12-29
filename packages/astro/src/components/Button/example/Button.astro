@@ -1,8 +1,26 @@
 ---
 import { add16 } from '@odere-pro/ui-components-kit-icons';
 import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import Field from '@odere-pro/ui-components-kit-astro/Field.astro';
 ---
 
 <Button label="Save the report" seal />{' '}
 <Button label="Add a store"><Fragment set:html={add16} /></Button>{' '}
 <Button label="Add a store" iconAlone><Fragment set:html={add16} /></Button>
+<form id="store-name">
+  <Field label="Name of the store" name="store" required />
+  <Button label="Save the name" sendingLabel="Saving the name" submit />
+</form>
+
+<script>
+  import { buttonSending } from '@odere-pro/ui-components-kit-core';
+
+  document.getElementById('store-name')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const save = event.submitter;
+    if (!save) return;
+    buttonSending.setSending(save, true);
+    console.log('Send the name to the server here');
+    setTimeout(() => buttonSending.setSending(save, false), 2000);
+  });
+</script>

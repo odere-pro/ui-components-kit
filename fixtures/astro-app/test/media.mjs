@@ -10,7 +10,8 @@ export const openLayers = (page) =>
       document.querySelector(`${selector} > [popover]`).showPopover();
     document.querySelector('.ui-multi-select [popover]').showPopover();
     document.querySelector('.ui-autocomplete input').click();
-    document.querySelector('.ui-dialog').showModal();
+    for (const place of [':not(.ui-figure)', '.ui-figure'])
+      document.querySelector(`${place} > .ui-dialog`).showModal();
   });
 
 export const markPart = (page) =>
@@ -19,6 +20,22 @@ export const markPart = (page) =>
     .first()
     .evaluate((link) => {
       link.setAttribute('aria-current', 'location');
+    });
+
+export const markMore = (page) =>
+  page
+    .locator('.ui-tabs > [data-part="row"]')
+    .first()
+    .evaluate((row) => {
+      row.setAttribute('data-ui-more', 'left right');
+    });
+
+export const markOpen = (page) =>
+  page
+    .locator('.ui-multi-select button[data-part="control"]')
+    .first()
+    .evaluate((button) => {
+      button.setAttribute('aria-expanded', 'true');
     });
 
 export const problemsOf = (page, rows) => page.evaluate((list) => window.mediaProblems(list), rows);
@@ -71,7 +88,7 @@ export const addMediaTools = (page) =>
       for (const rule of list) {
         if (rule instanceof CSSMediaRule) collect(rule.cssRules, rule.conditionText);
         else if (rule instanceof CSSStyleRule) {
-          if (!MEDIA.test(media)) continue;
+          if (!MEDIA.test(media) || media === 'not print') continue;
           const key = `@media ${media} | ${rule.selectorText}`;
           rules.set(key, [...(rules.get(key) ?? []), { rule, media, text: rule.selectorText }]);
         } else if (rule.cssRules) collect(rule.cssRules, media);

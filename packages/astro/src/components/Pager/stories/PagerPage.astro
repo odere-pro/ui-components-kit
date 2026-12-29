@@ -1,0 +1,23 @@
+---
+import type { PagerProps } from '@odere-pro/ui-components-kit-core';
+import Pager from '../Pager.astro';
+import PagerAnswer from './PagerAnswer.astro';
+
+type Props = PagerProps & { ranges?: string[] };
+
+const { ranges = [], ...pager } = Astro.props;
+---
+
+<div data-pager-page>
+  <Pager {...pager} />
+  {ranges.map((range, index) => <PagerAnswer page={index + 1}>
+    <Pager {...pager} page={index + 1} range={range} />
+  </PagerAnswer>)}
+</div>
+
+<script>
+  import { bindOnPages } from '../../../page-binds.ts';
+  import { changePages } from './change-pages.ts';
+
+  bindOnPages(() => changePages(document));
+</script>

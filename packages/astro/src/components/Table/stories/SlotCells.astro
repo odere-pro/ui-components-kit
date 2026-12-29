@@ -1,0 +1,27 @@
+---
+import type { TableProps } from '@odere-pro/ui-components-kit-core';
+import { isShortCell } from '@odere-pro/ui-components-kit-core';
+import Link from '../../Link/Link.astro';
+import Table from '../Table.astro';
+
+type Props = TableProps;
+
+const { head, rows } = Astro.props;
+const short = (text: string) => (isShortCell(text) ? '' : undefined);
+---
+
+<Table {...Astro.props}>
+  <Fragment slot="rowsContent">
+    <thead>
+      <tr>
+        {head.map((text) => <th scope="col">{text}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map(([name = '', ...values]) => <tr>
+        <th scope="row" data-short={short(name)}><Link href={`#${name}`} label={name} /></th>
+        {values.map((text) => <td data-short={short(text)}>{text}</td>)}
+      </tr>)}
+    </tbody>
+  </Fragment>
+</Table>

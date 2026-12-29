@@ -1,18 +1,37 @@
 ---
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
 import Link from '@odere-pro/ui-components-kit-astro/Link.astro';
 import Table from '@odere-pro/ui-components-kit-astro/Table.astro';
 
 const head = ['Report', 'Result', 'Time (min)'];
 const reports = [
-  { name: 'Orders', href: '/reports/orders', result: 'Pass', time: '12' },
-  { name: 'Returns', href: '/reports/returns', result: 'Fail', time: '31' },
+  {
+    name: 'Orders',
+    href: '/reports/orders',
+    result: 'Pass',
+    time: '12',
+    note: 'Each order has an address.',
+  },
+  {
+    name: 'Returns',
+    href: '/reports/returns',
+    result: 'Fail',
+    time: '31',
+    note: 'The return 88 has no order.',
+  },
 ];
 const rows = reports.map(({ name, result, time }) => [name, result, time]);
 ---
 
-<Table caption="Reports of today" head={head} rows={rows} numeric={[2]} />
+<Table
+  caption="Reports of today"
+  head={head}
+  rows={rows}
+  numeric={[2]}
+  total={['Total of the 2 reports', '', '43']}
+/>
 
-<Table caption="Reports of today, with links" head={head} rows={rows} numeric={[2]}>
+<Table caption="Reports of today, with notes" head={head} rows={rows} numeric={[2]}>
   <Fragment slot="rowsContent">
     <thead>
       <tr>
@@ -21,12 +40,20 @@ const rows = reports.map(({ name, result, time }) => [name, result, time]);
         <th scope="col" data-num>Time (min)</th>
       </tr>
     </thead>
-    <tbody>
-      {reports.map(({ name, href, result, time }) => <tr>
-        <th scope="row"><Link href={href} label={name} /></th>
-        <td>{result}</td>
-        <td data-num>{time}</td>
-      </tr>)}
+    <tbody data-closed-label="Details closed" data-open-label="Details open">
+      {reports.map(({ name, href, result, time, note }) => (
+        <><tr id={name.toLowerCase()}>
+            <th scope="row" data-short><Link href={href} label={name} /></th>
+            <td data-short>{result}</td>
+            <td data-short data-num>{time}</td>
+          </tr>
+          <tr data-part="detail-row">
+            <td colspan="3">
+              <p>{note}</p>
+              <Button label="Close" data-value="dismiss" />
+            </td>
+          </tr></>
+      ))}
     </tbody>
   </Fragment>
 </Table>

@@ -17,11 +17,14 @@ import type { HTMLAttributes } from 'astro/types';
 type Props = FrameProps & Omit<HTMLAttributes<'div'>, keyof FrameProps>;
 
 const header = Astro.slots.has('header') ? (await Astro.slots.render('header')).trim() : '';
+const top = Astro.slots.has('top') ? (await Astro.slots.render('top')).trim() : '';
+const left = Astro.slots.has('left') ? await Astro.slots.render('left') : '';
+const hasLeft = top === '' || left.trim() !== '';
 const right = Astro.slots.has('right') ? (await Astro.slots.render('right')).trim() : '';
 const problems = frameProblems(Astro.props, right !== '');
 if (problems.length > 0) throw new Error(`Frame: ${problems.join('; ')}`);
 
-const { leftLabel, rightLabel, skipLabel, sideControls, ...attributes } = givenProps(
+const { leftLabel, rightLabel, skipLabel, sideControls, rightWideOnly, ...attributes } = givenProps(
   frame.props,
   Astro.props,
 );
@@ -30,20 +33,27 @@ const ids = controls
   ? { left: partId('frame', 'left'), right: partId('frame', 'right') }
   : { left: undefined, right: undefined };
 const root = rootAttributes(
-  { class: 'ui-frame', 'data-ui-side-controls': controls ? '' : undefined },
+  {
+    class: 'ui-frame',
+    'data-ui-side-controls': controls ? '' : undefined,
+    'data-ui-right-wide-only': rightWideOnly === true ? '' : undefined,
+  },
   attributes,
 );
 ---
 
 <div {...root}>
   {skipLabel !== undefined && <a href="#main">{skipLabel}</a>}
-  {controls && <div data-part="left-toggle" hidden>
+  {top !== '' && <header data-slot="top"><Fragment set:html={top} /></header>}
+  {controls && hasLeft && <div data-part="left-toggle" hidden>
     <Button label={leftLabel} iconAlone aria-expanded="true" aria-controls={ids.left}
       ><Fragment set:html={panelLeft16}
     /></Button>
   </div>}
-  <aside id={ids.left} aria-label={leftLabel} tabindex="0" data-slot="left"><slot name="left" /></aside>
-  {controls && <div {...sideColumns.handleAttributes('left', leftLabel, ids.left)} />}
+  {hasLeft && <aside id={ids.left} aria-label={leftLabel} tabindex="0" data-slot="left">
+    <Fragment set:html={left} />
+  </aside>}
+  {controls && hasLeft && <div {...sideColumns.handleAttributes('left', leftLabel, ids.left)} />}
   <main id="main" tabindex="-1">
     {header === '' ? (
       <slot />

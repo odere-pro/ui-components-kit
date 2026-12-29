@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Option
 
-**Bottom line:** A radio button with its label: 1 choice of a group that the page draws.
+**Bottom line:** 1 radio button with its label, for a group that the page draws itself. For a plain list of answers, use an OptionGroup.
 
 ## Why
 

@@ -51,7 +51,7 @@ const look = async ({ canvasElement }: Play) => {
 };
 
 export default {
-  title: 'Components/Data/StatTiles',
+  title: 'Compositions/Data/StatTiles',
   id: 'components-stattiles',
   component: StatTiles,
 };
@@ -77,6 +77,28 @@ export const Short = {
       'tabular-nums',
     );
     await expect(canvasElement.querySelectorAll("[data-part='detail']")).toHaveLength(0);
+  },
+};
+
+export const Verdict = {
+  args: fixtures.verdict,
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '1000px';
+    const tiles = tilesOf(canvasElement);
+    const badges = tiles.map((tile) => tile.querySelector("[data-part='verdict'] > .ui-badge"));
+    await expect(badges.map((badge) => badge?.textContent.trim())).toEqual([
+      'Goal met',
+      undefined,
+      'Goal not met',
+    ]);
+    const values = tiles.map((tile) => box(part(tile, 'value')));
+    await expect(new Set(values.map(({ top }) => top)).size).toBe(1);
+    for (const [i, badge] of badges.entries()) {
+      if (!badge) continue;
+      await expect(box(badge).top - (values[i]?.bottom ?? 0)).toBe(8);
+      await expect(box(badge).height).toBe(21);
+      await expect(box(part(tiles[i] as Element, 'detail')).top - box(badge).bottom).toBe(13);
+    }
   },
 };
 

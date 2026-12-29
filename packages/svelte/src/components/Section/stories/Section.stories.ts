@@ -1,9 +1,16 @@
 import { section } from '@odere-pro/ui-components-kit-core';
-import { expect } from 'storybook/test';
+import { expect, userEvent } from 'storybook/test';
 import Section from '../Section.svelte';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
-import { gapBetween, paragraphs, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
+import {
+  gapBetween,
+  longText,
+  paragraphs,
+  reflowsAt,
+  takesTextWidth,
+} from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import StoryText from '../../../test/StoryText.svelte';
+import TextBlocks from '../../../test/TextBlocks.svelte';
 
 type Play = { canvasElement: HTMLElement };
 
@@ -19,8 +26,7 @@ const body = async ({ canvasElement }: Play, title: 'h2' | 'h3') => {
   await expect(style.fontFamily).toMatch(/^Geist\b/);
   await expect(style.fontWeight).toBe('500');
   await expect(gapBetween(heading, first)).toBe(21);
-  await expect(getComputedStyle(first).maxWidth).toBe('672px');
-  await expect(first.getBoundingClientRect().width).toBeLessThanOrEqual(672);
+  await expect(getComputedStyle(first).maxWidth).toBe('100%');
   await expect(getComputedStyle(root).backgroundColor).toBe('rgba(0, 0, 0, 0)');
   await expect(getComputedStyle(root).borderTopStyle).toBe('none');
   return style;
@@ -74,3 +80,35 @@ const onSurface = (fixture: object, title: 'h2' | 'h3') => ({
 export const DefaultOnSurface = onSurface(fixtures.default, 'h2');
 export const LongOnSurface = onSurface(fixtures.long ?? fixtures.default, 'h2');
 export const InDocLayoutOnSurface = onSurface(fixtures.inDocLayout ?? fixtures.default, 'h3');
+
+export const Numbered = {
+  args: { ...fixtures.default, number: '1.1', linkLabel: 'Link to Install', slots },
+  play: async (play: Play) => {
+    await body(play, 'h2');
+    const heading = firstOf<HTMLElement>(play.canvasElement, 'h2');
+    const link = firstOf<HTMLElement>(heading, 'a');
+    const muted = tokenRgb('--ui-color-muted');
+    await expect(heading).toHaveTextContent(/^1\.1 Install#$/);
+    await expect(getComputedStyle(firstOf(heading, '[data-part="number"]')).color).toBe(muted);
+    await expect(link).toHaveAccessibleName('Link to Install');
+    await expect(getComputedStyle(link).color).toBe(muted);
+    await expect(getComputedStyle(link).textDecorationLine).toBe('none');
+    await expect(getComputedStyle(link).marginLeft).toBe('5px');
+    await expect(getComputedStyle(link).opacity).toBe('0');
+    const { width } = link.getBoundingClientRect();
+    await userEvent.tab();
+    await expect(link).toHaveFocus();
+    await expect(getComputedStyle(link).opacity).toBe('1');
+    await expect(link.getBoundingClientRect().width).toBe(width);
+    link.blur();
+  },
+};
+
+export const FullWidth = {
+  tags: ['visual-none'],
+  args: {
+    ...fixtures.default,
+    slots: { default: { component: TextBlocks, props: { text: longText } } },
+  },
+  play: async ({ canvasElement }: Play) => takesTextWidth(canvasElement, 'section.ui-section'),
+};

@@ -1,5 +1,5 @@
 ---
-description: "An error in the place where it happened: what went wrong, what the user can do, and an optional button to try again."
+description: "An error at the place where it happened: what went wrong, what the user can do, and an optional button to try again. It stays until the problem is solved."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -8,7 +8,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use it when
 
-- A view, a run or a request failed, and the user must know it.
+- A view, a run or a request failed, and the user must know it, such as "The orders did not load".
 - The error stays on the page until the user solves it.
 
 ## Use something else when
@@ -17,6 +17,10 @@ timestamp: 2026-12-23T12:30:00Z
 - The list loaded and has no rows: use an EmptyState.
 - The text is a warning before a step: use a Callout.
 - The message confirms an action: use a Toast.
+- A form has several errors: use an ErrorSummary, and show each one at its field.
+- The fault is of a part of the app, and it matters on each page: show it in a StatusBar too.
+- The text is more detail, not an error: use a Disclosure.
+- The user wrote the text in a chat: use a ChatBubble.
 
 ## Needs
 

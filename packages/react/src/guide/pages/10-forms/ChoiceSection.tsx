@@ -14,6 +14,7 @@ import OptionGroup from '../../../components/OptionGroup/OptionGroup.tsx';
 import Select from '../../../components/Select/Select.tsx';
 import Slider from '../../../components/Slider/Slider.tsx';
 import Table from '../../../components/Table/Table.tsx';
+import TagField from '../../../components/TagField/TagField.tsx';
 import TextArea from '../../../components/TextArea/TextArea.tsx';
 import KitSection from '../../kit/KitSection.tsx';
 import { cities, days, stores, values } from './choice-data.ts';
@@ -120,6 +121,20 @@ export default function ChoiceSection() {
             values={['south', 'west']}
             noneLabel="No store"
             countLabel={'{count} stores'}
+          />
+        </div>
+        <div className="forms-choice">
+          <h3>TagField</h3>
+          <TagField
+            label="Subjects of the report"
+            name="choice-subject"
+            values={['Deliveries', 'Returns']}
+            addLabel="Add"
+            removeLabel="Remove {entry}"
+            addedText="{entry} is added."
+            removedText="{entry} is removed."
+            knownText="{entry} is in the list already."
+            help="Press Enter after each subject"
           />
         </div>
         <div className="forms-choice">

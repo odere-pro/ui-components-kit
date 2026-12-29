@@ -20,7 +20,7 @@ Bottom line: a chart is grey ink, and the one value that matters has the seal an
 - The visible title of a line chart uses the Label role in the muted colour, 13 px above the plot. It names the unit.
 - A chart has a width to height ratio of 1.618 to 1. Chart bars are square.
 - The bars of a BarChart share its width, with a gap of 8 px (`space.3`) between them. A label has no padding at its sides.
-- A BarChart marks one value. Only the marked bar has a number, directly above it. A target and its Legend are an option.
+- A BarChart marks one value. Each bar has its number directly above it. The number of the marked bar has weight 500 and the text colour, and each other number has the muted colour. With more than 12 bars, only the marked bar has its number. The key of the target in the Legend ends with the value of the target. A target and its Legend are an option.
 - Exception to the ratio: the labels of a BarChart are HTML text that wraps under its bars. Each line of a label adds one line height of its type role to the height.
 - The target is a dashed line of 1 px in the text colour. The dash and the gap are open.
-- The label and the number of a chart use the Small role. The label uses the muted colour, and the number uses the text colour.
+- The label and the number of a chart use the Small role. The label uses the muted colour, and the number uses the text colour. A number of a BarChart that is not the marked one uses the muted colour.

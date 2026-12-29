@@ -9,7 +9,7 @@ import {
   type Shape,
 } from './schema.ts';
 import { problemsOf } from './given.ts';
-import { elementIdProblems, emptyText } from './problems.ts';
+import { elementIdProblems, emptyText, totalProblems } from './problems.ts';
 
 export const tableProps = {
   head: listOf(mayBeEmpty(string(), 'a column with no name')),
@@ -22,7 +22,9 @@ export const tableProps = {
   id: optional(string()),
   numeric: optional(listOf(number())),
   rowHeader: optional(number()),
+  total: optional(listOf(mayBeEmpty(string(), 'an empty cell'))),
   compact: optional(boolean()),
+  stickyHead: optional(boolean()),
 } satisfies Shape;
 
 export type TableProps = Infer<typeof tableProps>;
@@ -39,6 +41,7 @@ export const tableProblems = problemsOf(tableProps, (props) => {
   const header = props.rowHeader ?? 0;
   if (width > 0 && (!Number.isInteger(header) || header < 0 || header >= width))
     problems.push(`rowHeader: ${header} is not the index of a header cell`);
+  else problems.push(...totalProblems(props.total, width, header));
   for (const column of props.numeric ?? [])
     if (!Number.isInteger(column) || column < 0 || column >= width)
       problems.push(`numeric: ${column} is not the index of a header cell`);

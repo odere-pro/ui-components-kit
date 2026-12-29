@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Composer
 
-**Bottom line:** The field under a chat where the user writes to an agent, sends the text and stops the agent.
+**Bottom line:** The field under a chat where the user writes to an agent, sends the text and stops the agent. For a long text in a form, use a TextArea.
 
 ## Why
 

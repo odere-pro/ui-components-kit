@@ -1,13 +1,17 @@
 import { memo } from 'react';
 import type { GivenGroup } from '@odere-pro/ui-components-kit-core';
+import { moreHorizontal16 } from '@odere-pro/ui-components-kit-icons';
 import Icon from '../../../Icon.tsx';
 import { iconNamed } from '../../../icon-named.ts';
+import VisuallyHidden from '../../VisuallyHidden/VisuallyHidden.tsx';
 
 export type FirstResults = {
   groups: readonly GivenGroup[];
   isEmpty: boolean;
   text: string | undefined;
   noMessage: boolean;
+  hasMenu: boolean;
+  hasEnter: boolean;
 };
 
 type Props = { listId: string; label: string; first: FirstResults };
@@ -17,15 +21,23 @@ function ResultIcon({ name }: { name: string | undefined }) {
   return svg === undefined ? null : <Icon svg={svg} />;
 }
 
-function Result({ item }: { item: GivenGroup['items'][number] }) {
+type ResultProps = { item: GivenGroup['items'][number]; hasMenu: boolean; hasEnter: boolean };
+
+function Result({ item, hasMenu, hasEnter }: ResultProps) {
+  const { actions, mark, markLabel } = item;
   const Element = item.href === undefined ? 'button' : 'a';
   const target =
     item.href === undefined
       ? { type: 'button' as const, 'data-value': item.value ?? item.label }
       : { href: item.href };
-  return (
+  const keys =
+    hasMenu && actions !== undefined
+      ? { 'data-actions': JSON.stringify(actions), 'aria-keyshortcuts': 'Alt+Enter' }
+      : undefined;
+  const row = (
     <Element
       {...target}
+      {...keys}
       data-part="result"
       data-filter={item.filter}
       role="option"
@@ -33,8 +45,15 @@ function Result({ item }: { item: GivenGroup['items'][number] }) {
       tabIndex={-1}
     >
       <ResultIcon name={item.icon} />
+      {mark !== undefined && <span data-part="mark" data-tone={mark} aria-hidden="true" />}
       <span data-part="words">
         <span data-part="name">{item.label}</span>
+        {mark !== undefined && markLabel !== undefined && (
+          <>
+            {' '}
+            <VisuallyHidden text={markLabel} />
+          </>
+        )}
         {item.context !== undefined && (
           <>
             {' '}
@@ -51,7 +70,21 @@ function Result({ item }: { item: GivenGroup['items'][number] }) {
           <span data-part="end">{item.endText}</span>
         </>
       )}
+      {hasEnter && (
+        <kbd data-part="enter" aria-hidden="true">
+          ↵
+        </kbd>
+      )}
     </Element>
+  );
+  if (keys === undefined) return row;
+  return (
+    <div>
+      {row}
+      <button type="button" data-part="more" aria-hidden="true" tabIndex={-1}>
+        <Icon svg={moreHorizontal16} />
+      </button>
+    </div>
   );
 }
 
@@ -75,7 +108,7 @@ function SearchResults({ listId, label, first }: Props) {
               {group.label}
             </span>
             {group.items.map((item, j) => (
-              <Result key={j} item={item} />
+              <Result key={j} item={item} hasMenu={first.hasMenu} hasEnter={first.hasEnter} />
             ))}
           </div>
         ))}

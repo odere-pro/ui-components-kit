@@ -155,3 +155,34 @@ test.each([
   addStyle(css);
   await expect(nav.hoverKeepsLine()).rejects.toThrow();
 });
+
+const cutLink = (rowStyle = '', title = 'A long name of a section') => {
+  addStyle(`
+    nav { padding: 10px; }
+    li { inline-size: 80px; list-style: none; ${rowStyle} }
+    a { display: inline-block; max-inline-size: 100%; line-height: 26px; }
+    a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    a:focus-visible { outline: 2px solid var(--ui-color-focus); outline-offset: 2px; }
+  `);
+  const page = addHtml(
+    `<nav><ul><li><a href="#a" title="${title}">A long name of a section</a></li></ul></nav>`,
+  );
+  return firstOf<HTMLElement>(page, 'a');
+};
+
+test('cutOnOneLine passes for a cut link with its full text in the title', async () => {
+  await nav.cutOnOneLine(cutLink());
+});
+
+test('cutOnOneLine fails for a title with other words, and for a link that fits', async () => {
+  await expect(nav.cutOnOneLine(cutLink('', 'A long name'))).rejects.toThrow();
+  clearPage();
+  await expect(nav.cutOnOneLine(cutLink('min-inline-size: 400px;'))).rejects.toThrow();
+});
+
+test('ringInView fails when the row of the link cuts the ring', async () => {
+  await nav.ringInView(cutLink());
+  clearPage();
+  addStyle(':root { --ui-color-focus: #445566; }');
+  await expect(nav.ringInView(cutLink('overflow: hidden;'))).rejects.toThrow(/of the ring in LI/);
+});

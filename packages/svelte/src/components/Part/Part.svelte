@@ -19,6 +19,7 @@
     kicker,
     title,
     lead,
+    showNumber = false,
     level = 1,
     ...attributes
   } = $derived(givenProps(part.props, checked('Part', props, partProblems)));
@@ -30,7 +31,9 @@
 <section {...root}>
   <header>
     {#if kicker.trim() !== ''}<Kicker text={kicker} />{/if}
-    <svelte:element this={level === 2 ? 'h2' : 'h1'}>{title}</svelte:element>
+    <svelte:element this={level === 2 ? 'h2' : 'h1'}>
+      {#if showNumber}<span data-part="number">{number}.</span>{' '}{/if}{title}
+    </svelte:element>
     {#if lead !== undefined}<Lead text={lead} />{/if}
   </header>
   {@render children?.()}

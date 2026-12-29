@@ -28,7 +28,8 @@ export const useSearchWindow = (
 ): string => {
   const [applied, setApplied] = useState(setup);
   const held = useRef(false);
-  const content = JSON.stringify([groups, isLoading]);
+  const [look] = JSON.parse(applied) as [[boolean, boolean]];
+  const content = JSON.stringify([groups, isLoading, look]);
   const shown = useRef({ source, content });
   useShown(root, searchWindow.bindSearchDialog, applied);
   useLayoutEffect(() => {

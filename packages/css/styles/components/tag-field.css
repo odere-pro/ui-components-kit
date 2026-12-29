@@ -1,0 +1,81 @@
+@layer reset, tokens, base, components;
+
+@import url('./autocomplete.css');
+
+@layer components {
+  .ui-tag-field > [data-part='box'] {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ui-space-3);
+  }
+
+  .ui-tag-field > [data-part='box'] > [data-part='control'] {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  .ui-tag-field > [data-part='box'] > [data-part='add'] {
+    flex: none;
+    max-inline-size: 50%;
+  }
+
+  .ui-tag-field > [data-part='box'] > [data-part='add'][hidden] {
+    display: none;
+  }
+
+  .ui-tag-field > [data-part='box'] > [data-part='add']:disabled {
+    opacity: 1;
+  }
+
+  .ui-tag-field > [data-part='entries']:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ui-space-3);
+    margin: var(--ui-space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-tag-field > [data-part='entries'] > [data-part='entry'] {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .ui-tag-field [data-part='entry'] > .ui-button {
+    flex-direction: row-reverse;
+    padding-block: calc((var(--ui-height-control) - 1lh) / 2 - var(--ui-border-width));
+    text-align: start;
+  }
+
+  .ui-tag-field [data-part='entry'] > .ui-button > [data-part='label'] {
+    overflow-wrap: anywhere;
+  }
+
+  [data-mode='print'] .ui-tag-field:has(> [data-part='entries']:not([hidden])) > [data-part='box'],
+  [data-mode='print'] .ui-tag-field > [data-part='box'] > [data-part='add'],
+  [data-mode='print'] .ui-tag-field [data-part='entry'] > .ui-button > svg {
+    display: none;
+  }
+
+  [data-mode='print'] .ui-tag-field [data-part='entry'] > .ui-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    min-block-size: 0;
+  }
+
+  @media print {
+    .ui-tag-field:has(> [data-part='entries']:not([hidden])) > [data-part='box'],
+    .ui-tag-field > [data-part='box'] > [data-part='add'],
+    .ui-tag-field [data-part='entry'] > .ui-button > svg {
+      display: none;
+    }
+
+    .ui-tag-field [data-part='entry'] > .ui-button {
+      padding: 0;
+      border: 0;
+      background: none;
+      min-block-size: 0;
+    }
+  }
+}

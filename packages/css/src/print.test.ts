@@ -20,7 +20,7 @@ test('C-8 each component that fills a mark prints it when the browser prints no 
   );
   for (const name of ['badge', 'legend', 'progress-bar', 'agent-state', 'button'])
     assert.ok(marked.includes(name), name);
-  for (const name of marked.filter((name) => name !== 'toast'))
+  for (const name of marked.filter((name) => !['toast', 'status-bar'].includes(name)))
     assert.match(componentText(name), /print-color-adjust: exact;/, name);
 });
 
@@ -97,6 +97,20 @@ test('C-8 the WorkSummary prints its line and no chevron, because the line holds
   assert.ok(declared(css, `[data-mode='print'] ${chevron}`, 'display: none'));
 });
 
+test('K-1 the open WorkSummary keeps its ink fill in print and has system colours in forced colours', () => {
+  const css = componentText('work-summary');
+  const open = ".ui-work-summary[aria-expanded='true']";
+  for (const line of [
+    'background: var(--ui-color-text)',
+    'color: var(--ui-color-page)',
+    'print-color-adjust: exact',
+  ])
+    assert.ok(declared(css, open, line), line);
+  const forced = mediaOf(css, '(forced-colors: active)');
+  for (const line of ['background: Highlight', 'color: HighlightText'])
+    assert.ok(declared(forced, open, line), line);
+});
+
 test('C-8 the ReviewPanel prints its file buttons, because they hold the names and the counts', () => {
   const hidden = rulesOf(componentText('review-panel')).filter((rule) =>
     rule.declarations.includes('display: none'),
@@ -104,6 +118,20 @@ test('C-8 the ReviewPanel prints its file buttons, because they hold the names a
   assert.ok(hidden.length > 0);
   for (const rule of hidden)
     for (const selector of rule.selectors) assert.doesNotMatch(selector, /> ul|\.ui-button/);
+});
+
+test('L-2 body text reads the text width, so a page can limit each line', () => {
+  const blocks = 'p, ul, ol, blockquote';
+  const texts = {
+    part: `.ui-part > :is(${blocks}, dl)`,
+    section: `.ui-section > :is(${blocks}, dl)`,
+    'doc-layout': `.ui-doc-layout > :is(${blocks}, dl)`,
+    markdown: `.ui-markdown > :is(${blocks}, [role='group'], .ui-callout), .ui-markdown > .ui-section > .ui-callout`,
+  };
+  for (const [name, selectors] of Object.entries(texts)) {
+    const css = componentText(name).replace(/\s+/g, ' ');
+    assert.ok(css.includes(`${selectors} { max-inline-size: var(--ui-width-text); }`), name);
+  }
 });
 
 test('L-2 the Lead is as wide as the measure at most', () => {

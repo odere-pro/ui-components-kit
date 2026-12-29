@@ -9,7 +9,7 @@ const files = import.meta.glob<{ default: AstroComponent }>('./*/*.astro', { eag
 const contracts: readonly Contract[] = [...components, ...layouts, ...agentParts];
 const specs = new URL('../../../../specs/', import.meta.url);
 const slots = Object.fromEntries(
-  ['default', 'actions', 'icon', 'buttonIcon'].map((name) => [name, `<i>${name}</i>`]),
+  ['default', 'actions', 'icon', 'buttonIcon', 'end'].map((name) => [name, `<i>${name}</i>`]),
 );
 
 const cellsOf = (row: string) =>

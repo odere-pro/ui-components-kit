@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Frame
 
-**Bottom line:** The outer layout of an app screen: navigation on the left, the content in the middle, and an optional column on the right.
+**Bottom line:** The outer columns of an app screen. The navigation is at the side or at the top, the content is in the middle, and a right column is optional. For a document, use a DocLayout.
 
 ## Why
 
@@ -27,8 +27,11 @@ All files of the Frame are in this folder: the code, the example, the stories an
 | `stories/Frame.stories.ts` | The states in Storybook, each with its check |
 | `stories/FrameCases.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FrameControls.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FrameGlass.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FrameTop.stories.ts` | More cases in Storybook, each with its check |
 | `stories/StoryBar.astro` | Used by the stories only |
 | `stories/StoryBarList.astro` | Used by the stories only |
+| `stories/StoryNotice.astro` | Used by the stories only |
 
 The component needs:
 
@@ -40,4 +43,4 @@ If you change a file or an import, run `make docs guides`. It keeps the text und
 
 ## Facts
 
-- `stories/StoryBar.astro` puts 2 texts in the top bar. `stories/StoryBarList.astro` puts a button with an open list in the top bar.
+- `stories/StoryBar.astro` puts 2 texts in the top bar. `stories/StoryBarList.astro` puts a button with an open list in the top bar. `stories/StoryNotice.astro` puts a bar with a notice at the top of the main slot, and it stays there.

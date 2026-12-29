@@ -5,7 +5,7 @@ import InlineDiff from '../../../components/InlineDiff/InlineDiff.tsx';
 import ReviewPanel from '../../../components/ReviewPanel/ReviewPanel.tsx';
 import TaskCard from '../../../components/TaskCard/TaskCard.tsx';
 import PartGuide from './PartGuide.tsx';
-import { diffLines, runTime, stateLabels } from './case-data.ts';
+import { agent, diffLines, runTime, stateLabels } from './case-data.ts';
 import { diffTexts, reportHunks, reviewFiles, taskTexts } from './part-data.ts';
 import { bindAgentParts } from './review.ts';
 import { useRoot, useShown } from '../../../use-root.ts';
@@ -56,6 +56,7 @@ export default function ChangeParts() {
             state="waiting-for-input"
             stateLabel={stateLabels['waiting-for-input']}
             age="14 min"
+            agent={agent}
             branch="agent/open-orders"
             added={2}
             removed={1}

@@ -6,7 +6,6 @@ import * as playwright from 'playwright';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const ORIGIN = 'http://localhost';
-const FILES = 2;
 const TYPES = {
   '.css': 'text/css',
   '.html': 'text/html',
@@ -28,7 +27,7 @@ const serve = (headers) => async (route) => {
   }
 };
 
-export const pagesAtOnce = Math.max(1, Math.floor(availableParallelism() / FILES));
+export const pagesAtOnce = availableParallelism();
 
 export const browserName = process.env.FIXTURE_BROWSER || 'chromium';
 

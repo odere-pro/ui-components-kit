@@ -89,11 +89,11 @@ export default function ImagesPage() {
       </KitSection>
       <KitSection id="size" title="How large it is">
         <p>
-          A Figure has no size of its own: it is as wide as the column that you put it in. In a
-          text, this is <KitValue size="width.measure" /> or less, which holds about 90 letters in a
-          line.
+          A Figure has no size of its own: it is as wide as the column that you put it in. On a page
+          that limits its text, this is <KitValue size="width.measure" /> or less, which holds about
+          90 letters in a line.
         </p>
-        <p>{`A sharp screen draws 2 dots for each pixel. So save the file 2 times as wide as you show it. For a picture in a text, that is ${String(sharpWidth)} px.`}</p>
+        <p>{`A sharp screen draws 2 dots for each pixel. So save the file 2 times as wide as you show it. For a picture in such a text, that is ${String(sharpWidth)} px.`}</p>
         <KitRule
           title="Keep the picture as wide as its text"
           text="The left and the right edge of the picture and of the text are then on the same line, and the page is calm."

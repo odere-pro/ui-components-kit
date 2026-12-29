@@ -41,6 +41,10 @@ describe('W22-1 Table: a required caption and the rules of its rows', () => {
     expect(table.props.compact).toEqual({ type: 'boolean', optional: true });
   });
 
+  it('has the option stickyHead (Table Q-22)', () => {
+    expect(table.props.stickyHead).toEqual({ type: 'boolean', optional: true });
+  });
+
   it('has an optional rowHeader column index (Table Q-14)', () => {
     expect(table.props.rowHeader).toEqual({ type: 'number', optional: true });
   });
@@ -50,6 +54,24 @@ describe('W22-1 Table: a required caption and the rules of its rows', () => {
       'rowHeader: 1 is not the index of a header cell',
     ]);
     expect(tableProblems({ caption: 'Days', head: ['Day'], rows: [], rowHeader: 0 })).toEqual([]);
+  });
+
+  it('refuses a total row with no name or with more values than header cells (Table Q-18)', () => {
+    const days = { caption: 'Days', head: ['Day', 'Time'], rows: [['Monday', '2.5']] };
+    expect(table.props.total?.optional).toBe(true);
+    expect(tableProblems({ ...days, total: ['Total', '2.5'] })).toEqual([]);
+    expect(tableProblems({ ...days, total: ['Total'] })).toEqual([]);
+    expect(tableProblems({ ...days, total: [] })).toEqual([]);
+    expect(tableProblems({ ...days, total: [' ', '2.5'] })).toEqual([
+      'total: the cell that names the total row is empty',
+    ]);
+    expect(tableProblems({ ...days, rowHeader: 1, total: ['2.5'] })).toEqual([
+      'total: the cell that names the total row is empty',
+    ]);
+    expect(tableProblems({ ...days, rowHeader: 1, total: ['2.5', 'Total'] })).toEqual([]);
+    expect(tableProblems({ ...days, total: ['Total', '2.5', '1'] })).toEqual([
+      'total: the row has 3 values for 2 header cells',
+    ]);
   });
 
   it('refuses a number column that is not the index of a header cell', () => {

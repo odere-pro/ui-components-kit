@@ -2,6 +2,7 @@
 import '@odere-pro/ui-components-kit-css/theme.css';
 import Badge from '@odere-pro/ui-components-kit-astro/Badge.astro';
 import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import CopyButton from '@odere-pro/ui-components-kit-astro/CopyButton.astro';
 import DataTable from '@odere-pro/ui-components-kit-astro/DataTable.astro';
 import FilterBar from '@odere-pro/ui-components-kit-astro/FilterBar.astro';
 import Section from '@odere-pro/ui-components-kit-astro/Section.astro';
@@ -17,6 +18,16 @@ const orders = [
   { order: '1041', state: 'sent', label: 'Sent', tone: 'pass' },
   { order: '1040', state: 'waiting', label: 'Waiting', tone: 'warn' },
 ] as const;
+const groups = [
+  { value: 'stock', label: 'Stock' },
+  { value: 'orders', label: 'Orders' },
+] as const;
+const commands = [
+  { command: 'store count', group: 'stock', job: 'Counts the goods in the store' },
+  { command: 'store move', group: 'stock', job: 'Moves goods to a second store' },
+  { command: 'store send', group: 'orders', job: 'Sends an order' },
+] as const;
+const groupName = { stock: 'Stock', orders: 'Orders' };
 ---
 
 <!doctype html>
@@ -75,9 +86,51 @@ const orders = [
             </thead>
             <tbody>
               {orders.map(({ order, state, label, tone }) => <tr data-values={state}>
-                <th scope="row">{order}</th>
-                <td><Badge label={label} tone={tone} /></td>
-                <td><Button label={`Open ${order}`} value={order} /></td>
+                <th scope="row" data-short>{order}</th>
+                <td data-short><Badge label={label} tone={tone} /></td>
+                <td data-short><Button label={`Open ${order}`} value={order} /></td>
+              </tr>)}
+            </tbody>
+          </Fragment>
+        </Table>
+      </Section>
+      <Section id="commands" title="Commands">
+        <FilterBar
+          table="commands-table"
+          label="Filter by group"
+          count="{shown} of {total} rows in {caption}"
+          filters={[{ value: '', label: 'All' }, ...groups]}
+        />
+        <Table
+          id="commands-table"
+          caption="Commands of the store"
+          head={['Command', 'Group', 'What it does']}
+          rows={[]}
+        >
+          <Fragment slot="rowsContent">
+            <thead>
+              <tr>
+                <th scope="col">Command</th>
+                <th scope="col">Group</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              {commands.map(({ command, group, job }) => <tr data-values={group}>
+                <th scope="row" data-short>
+                  <CopyButton
+                    label="Copy"
+                    labelHidden
+                    done="Copied"
+                    error="Select the text"
+                    errorLabel="Error"
+                    description={`the command ${command}`}
+                  >
+                    <code>{command}</code>
+                  </CopyButton>
+                </th>
+                <td data-short>{groupName[group]}</td>
+                <td>{job}</td>
               </tr>)}
             </tbody>
           </Fragment>

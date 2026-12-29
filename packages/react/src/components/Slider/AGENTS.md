@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # Slider
 
-**Bottom line:** A form field for a value on a scale, on the native range input of the browser, with the value next to the label.
+**Bottom line:** A form field for a value on a scale, where the exact number is not important. The value shows next to the label. For an exact number, use a Field.
 
 ## Why
 

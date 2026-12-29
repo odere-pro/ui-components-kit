@@ -1,5 +1,5 @@
 ---
-description: "A form field for a value on a scale, on the native range input of the browser, with the value next to the label."
+description: "A form field for a value on a scale, where the exact number is not important. The value shows next to the label. For an exact number, use a Field."
 tags: [advice, component]
 timestamp: 2026-12-23T22:00:00Z
 ---

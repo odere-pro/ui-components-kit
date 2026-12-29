@@ -32,7 +32,13 @@
 <div class="rules-state">
   <span>{isLive ? 'Default, try it' : state}</span>
   <div data-part-name={part} data-show={shownAs[state]} inert={!isLive}>
-    {#if part === 'seal'}<Button label="Save" seal {disabled} />{:else if part === 'quiet'}<Button
+    {#if part === 'seal'}<Button
+        label="Save"
+        sendingLabel="Saving"
+        sending={state === 'Sending'}
+        seal
+        {disabled}
+      />{:else if part === 'quiet'}<Button
         label="Cancel"
         {disabled}
       />{:else if part === 'chip'}<Button

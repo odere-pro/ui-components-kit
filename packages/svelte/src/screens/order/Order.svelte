@@ -17,7 +17,7 @@
   import StoreApp from '../shared/StoreApp.svelte';
   import { hrefOf } from '../shared/app.ts';
   import Proposal from './Proposal.svelte';
-  import { leadOf, messageOf, orderOf, rowsOf } from './data.ts';
+  import { leadOf, messageOf, orderOf, rowsOf, totalOf } from './data.ts';
   import { orderPage } from './order.ts';
   import { stagesOf } from './stages.ts';
 
@@ -93,6 +93,7 @@
             captionHidden
             head={['Item', 'Pieces', 'Price']}
             rows={rowsOf(order)}
+            total={totalOf(order)}
             numeric={[1, 2]}
           />
         </Section>
@@ -112,8 +113,8 @@
                 rows={3}
               />
               <div class="example-actions">
-                <Button label="Save the note" value="submit" hidden />
-                <p class="example-small" role="status" data-sending></p>
+                <Button label="Save the note" sendingLabel="Saving" submit hidden />
+                <p class="example-small" role="status" data-sending-status></p>
               </div>
             </form>
           </div>

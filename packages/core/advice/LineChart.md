@@ -1,5 +1,5 @@
 ---
-description: "A line for 1 value over time, with the number of today at its end."
+description: "A line for 1 value over time, with the last value marked and its number at the end. It shows if the value goes up or down."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -13,9 +13,11 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Use something else when
 
-- The reader compares steps or stores, not times: use a BarChart.
+- The reader compares steps, or needs the number of each day: use a BarChart.
 - The reader checks a value against a target: use a BulletChart or a BarChart with a `target`.
 - Only the value of now matters: use StatTiles.
+- The reader compares named things, such as stores: use a BarList.
+- The chart has 2 lines or more: draw it yourself in a Figure, with a Legend.
 
 ## Accessibility
 

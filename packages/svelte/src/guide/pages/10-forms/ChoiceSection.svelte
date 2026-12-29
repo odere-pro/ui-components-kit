@@ -13,6 +13,7 @@
   import Select from '../../../components/Select/Select.svelte';
   import Slider from '../../../components/Slider/Slider.svelte';
   import Table from '../../../components/Table/Table.svelte';
+  import TagField from '../../../components/TagField/TagField.svelte';
   import TextArea from '../../../components/TextArea/TextArea.svelte';
   import { whileShown } from '../../../while-shown.ts';
   import KitSection from '../../kit/KitSection.svelte';
@@ -111,6 +112,20 @@
         values={['south', 'west']}
         noneLabel="No store"
         countLabel={'{count} stores'}
+      />
+    </div>
+    <div class="forms-choice">
+      <h3>TagField</h3>
+      <TagField
+        label="Subjects of the report"
+        name="choice-subject"
+        values={['Deliveries', 'Returns']}
+        addLabel="Add"
+        removeLabel={'Remove {entry}'}
+        addedText={'{entry} is added.'}
+        removedText={'{entry} is removed.'}
+        knownText={'{entry} is in the list already.'}
+        help="Press Enter after each subject"
       />
     </div>
     <div class="forms-choice">

@@ -1,5 +1,5 @@
 ---
-description: "A short message at the edge of the page that says an action is done, with a button to undo it."
+description: "A short message at the edge of the page after an action of the user, such as Link copied. It can have a button to undo the action. It is not for an error."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -16,6 +16,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The action failed: use an ErrorNote. It stays in its place on the page.
 - The user must answer first: use a Dialog.
 - The text is a part of the page: use a Callout.
+- The state lasts, and the user must see it from each page: use a StatusBar.
 
 ## Needs
 

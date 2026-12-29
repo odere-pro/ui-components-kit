@@ -18,11 +18,7 @@ export default function TextAreaExample() {
         help="The team reads it with the change."
         required
       />
-      <Button
-        label="Send the reason"
-        seal
-        onClick={(event) => event.currentTarget.form?.requestSubmit()}
-      />
+      <Button label="Send the reason" submit seal />
     </form>
   );
 }

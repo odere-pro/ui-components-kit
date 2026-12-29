@@ -5,9 +5,10 @@ import {
 } from '../../contracts/components/SearchDialog.ts';
 import { givenProps } from '../../contracts/given.ts';
 import { listOf } from '../../contracts/schema.ts';
+import type { IconOf } from './search-actions.ts';
 
 type GivenResult = GivenGroup['items'][number];
-type IconOf = (name: string) => Node | undefined;
+export type ResultLook = { iconOf: IconOf; hasActions: boolean; hasEnter: boolean };
 
 const SAFE = new Set(['http:', 'https:', 'mailto:', 'tel:']);
 
@@ -35,7 +36,43 @@ function rowOf(page: Document, item: GivenResult): HTMLElement {
   return link;
 }
 
-function resultOf(page: Document, item: GivenResult, iconOf: IconOf): HTMLElement {
+const markOf = (page: Document, { mark }: GivenResult): HTMLElement[] => {
+  if (mark === undefined) return [];
+  const square = part(page, 'mark', '');
+  square.dataset.tone = mark;
+  square.setAttribute('aria-hidden', 'true');
+  return [square];
+};
+
+const enterOf = (page: Document): HTMLElement => {
+  const sign = page.createElement('kbd');
+  sign.dataset.part = 'enter';
+  sign.setAttribute('aria-hidden', 'true');
+  sign.textContent = '↵';
+  return sign;
+};
+
+function moreOf(page: Document, iconOf: IconOf): HTMLElement {
+  const more = page.createElement('button');
+  more.type = 'button';
+  more.dataset.part = 'more';
+  more.setAttribute('aria-hidden', 'true');
+  more.tabIndex = -1;
+  const drawing = iconOf('more_horizontal');
+  if (drawing) more.append(drawing);
+  return more;
+}
+
+function withActions(page: Document, row: HTMLElement, item: GivenResult, iconOf: IconOf) {
+  row.dataset.actions = JSON.stringify(item.actions);
+  row.setAttribute('aria-keyshortcuts', 'Alt+Enter');
+  const place = page.createElement('div');
+  place.append(row, moreOf(page, iconOf));
+  return place;
+}
+
+function resultOf(page: Document, item: GivenResult, look: ResultLook): HTMLElement {
+  const { iconOf, hasActions, hasEnter } = look;
   const row = rowOf(page, item);
   row.dataset.part = 'result';
   row.setAttribute('role', 'option');
@@ -46,20 +83,27 @@ function resultOf(page: Document, item: GivenResult, iconOf: IconOf): HTMLElemen
   const words = page.createElement('span');
   words.dataset.part = 'words';
   words.append(part(page, 'name', item.label));
+  if (item.mark !== undefined && item.markLabel !== undefined) {
+    const hidden = page.createElement('span');
+    hidden.className = 'ui-visually-hidden';
+    hidden.textContent = item.markLabel;
+    words.append(' ', hidden);
+  }
   if (item.context !== undefined) {
     const divider = part(page, 'divider', '·');
     divider.setAttribute('aria-hidden', 'true');
     words.append(' ', divider, ' ', part(page, 'context', item.context));
   }
-  row.append(...(icon ? [icon] : []), words);
+  row.append(...(icon ? [icon] : []), ...markOf(page, item), words);
   if (item.endText !== undefined) row.append(' ', part(page, 'end', item.endText));
-  return row;
+  if (hasEnter) row.append(enterOf(page));
+  return hasActions && item.actions ? withActions(page, row, item, iconOf) : row;
 }
 
 export const resultNodes = (
   page: Document,
   groups: readonly SearchGroup[],
-  iconOf: IconOf,
+  look: ResultLook,
 ): HTMLElement[] =>
   givenProps({ groups: listOf(searchGroup) }, { groups }).groups.map(({ label, items }) => {
     const group = page.createElement('div');
@@ -69,6 +113,6 @@ export const resultNodes = (
     const heading = part(page, 'group-label', label);
     heading.setAttribute('aria-hidden', 'true');
     const safe = items.filter(({ href }) => href === undefined || isSafe(href, page.baseURI));
-    group.append(heading, ...safe.map((item) => resultOf(page, item, iconOf)));
+    group.append(heading, ...safe.map((item) => resultOf(page, item, look)));
     return group;
   });

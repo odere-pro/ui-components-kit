@@ -35,7 +35,8 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 - A side column of a screen does not use the 13 columns. S-6 gives its width, and the content takes the rest. No gutter is between them, because the side colour divides them.
 - The chat and the change use 2 equal columns.
 - A side text and its content can use 5 and 8 columns, because 8 ÷ 5 = 1.6. The chat does not use this split.
-- A line of body text has 672 px or less, about 65 characters.
+- A line of body text takes the full width of its content, as a table does. A page can limit it to 672 px, about 65 characters: it sets `--ui-width-text` to `var(--ui-width-measure)` on that content. A line over 80 characters is harder to read, so the limit is the better choice for a page that is only long text.
+- A lead, the text of a dialog and a toast keep the limit of 672 px (`width.measure`). An empty state has 5 of 8 parts of it.
 - A chart has a width to height ratio of 1.618 to 1.
 
 ## The app screen (S-1)
@@ -47,6 +48,7 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 | Navigation row | 34 px high, corners of 8 px and 3 px between rows. The padding is 8 px at the sides, not the 13 px of a control (L-3 of [component-rules.md](component-rules.md)), and 3 px above and below. The icon (M-1 of [icons.md](icons.md)) sits 8 px from the label. The text is muted. A long label wraps. On hover, the row has the quiet fill and the text colour. The focus ring is inside the row, as the ring of a menu entry (L-4) |
 | Current page in the navigation | The page colour as the fill, the text colour and weight 500 |
 | App name | The Label role in the text colour, 24 px above the first row: 21 px and the 3 px between rows |
+| Top bar | An option from 880 px: the side column laid flat, over the full width and on the side colour. It is 55 px high, with 55 px at its sides and 34 px between the app name, the navigation rows and the tools of the app. The rows are in 1 line with 3 px between them. The rows that do not fit are in the list of a quiet button, 13 px after the last row. The list has the card of a menu (K-4 of [components.md](components.md)) and opens at once, as the list of the phone. The row of the current page always stays in the bar, and it ends with "…" when it is too long. With no such button, the rows scroll to the side. The bar stays at the top of the screen, and the side columns start under it |
 | Page title | The Display role of [type.md](type.md): Geist 300 at 110 px, once on the screen |
 | Space of the page title | 89 px above and below, 55 px at the sides and 13 px from the title to the lead. The actions of the page sit under it |
 | Behind the title | An ink mesh with grain (S-2). It reaches the edges of the content and fades into the page, with no hard boundary |
@@ -58,9 +60,11 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 
 ## The mesh (S-2)
 
-- The mesh is behind the page title of an app screen only. A document, a guide or a settings page has no mesh.
+- The mesh is behind the page title of an app screen, and behind the landing area of a document site. Each other document, guide or settings page has no mesh.
+- A landing area is the first area of a document site, before part 1. A site has 1 or none. Only there, the mesh can be tall: it goes on behind the content under the title. It is as high as the window.
 - Print has no mesh (C-8 of [colour.md](colour.md)).
 - The mesh holds only the page title and the lead. So no seal sits on the mesh.
+- A tall mesh also has content on it. That content has no seal button. A text under 24 px has the text colour, or it is in a card with its own fill. A link is in such a card, because its line is the seal.
 - The mesh is 3 radial fields on the side colour. Each one is an ellipse that follows the box of the mesh. In print and in forced colours it does not show.
 
 | Field | Colour | Strength | Centre | Clear at |
@@ -80,14 +84,14 @@ Each step is a Fibonacci number, so each step is about 1.618 times the step befo
 A side column has a width that does not grow with the screen, so a larger screen gives more space to the content. A `Frame` and a `DocLayout` use this rule.
 
 - A side column is from 178 px to 377 px wide. The least width is `space.9` and `space.6`, 144 + 34. The largest width adds `space.9` and `space.7`, 144 + 55.
-- The left column starts at 35% of that range, and the right column at 10%. The tokens `side.left` and `side.right` hold these numbers. A column that the user can change reads `side.now.left` or `side.now.right`, which start at the same numbers. So the left column starts at 248 px and the right column at 198 px.
+- The left column starts at 50% of that range, and the right column at 65%. The tokens `side.left` and `side.right` hold these numbers. A column that the user can change reads `side.now.left` or `side.now.right`, which start at the same numbers. So the left column starts at 277 px and the right column at 307 px. Then most items of a list fit on 1 line (K-11 of [components.md](components.md)).
 - A screen can let the user change these widths and collapse a column. This is an option of the app, `sideControls`, because it saves the choice in the browser of the user.
 
 | Part of the option | Rule |
 |---|---|
-| Edge | A strip of 24 px over the full height of the screen, next to the side column. It shows a grip of 3 px by 34 px in the muted colour. On hover and with the focus, the grip has the text colour |
+| Edge | A strip of 24 px over the full height of the screen, less the top bar of S-1, next to the side column. It shows a grip of 3 px by 34 px in the muted colour. On hover and with the focus, the grip has the text colour. The focus ring shows for the keyboard only, not after a press or a drag |
 | Change of the width | The user drags the edge, uses the arrow keys, Home and End, or presses the edge with no drag. A press goes to the next of 3 widths: the least, the middle and the largest |
-| Collapse | A button with an icon alone at the outer corner of each column (`panel_left` and `panel_right` of M-2 in [icons.md](icons.md)). It is 8 px from the top and 13 px from the side. It stays at its place when the column goes. The column has 55 px above its content, not 34 px, while its button shows |
+| Collapse | A button with an icon alone at the outer corner of each column (`panel_left` and `panel_right` of M-2 in [icons.md](icons.md)). It is 8 px from the top or from the top bar of S-1, and 13 px from the side. It stays at its place when the column goes, above each part of the content. It has the ink fill of K-1 in [components.md](components.md) while the column shows. The column has 55 px above its content, not 34 px, while its button shows |
 | Saved choice | The width and the collapsed state of each column stay for the next visit. They are there before the first paint |
 | No controls | The top bar step (S-5), print and a page with no script. The right column has no controls while it is under the content |
 
@@ -95,7 +99,10 @@ A side column has a width that does not grow with the screen, so a larger screen
 
 ## What the screen does not have (S-3)
 
-- No glass: no panel blurs the content behind it.
+- No glass: no panel blurs the content behind it. The top bar of a phone is the one exception.
+- The glass of the top bar has the side colour at 60%, a blur of 8 px (`space.3`) and a saturation of 160%. A line in the line colour is under it.
+- Each text and icon on the glass has the text colour, not the muted colour. Then it has 4.5:1 or more on each content behind it: 5.85:1 on black in light mode and 4.53:1 on white in dark mode. Muted text has 1.53:1 at worst. The classic theme in dark mode is an exception of the owner: its text has 3.72:1 on white.
+- The bar has its full colour, with no blur, while a part of it has the keyboard focus or an open list. It also has it with `prefers-reduced-transparency`, in forced colours and in a browser with no blur.
 - No bento tiles: no grid of tiles in mixed sizes.
 - No coloured rows: a row with an error shows its icon and its word.
 
@@ -105,7 +112,7 @@ A screen changes to these rules at the top bar step: a `Frame` width of less tha
 
 | Part | Rule at 390 px |
 |---|---|
-| Navigation | A top bar of 55 px, on the side colour. It has a button with an icon alone, the name of the page 13 px after it, and 1 optional control at the end. The name has the Label role and the text colour, and it ends with "…" when it is too long |
+| Navigation | A top bar of 55 px, on the side colour. It has a button with an icon alone, the name of the page 13 px after it, and the optional tools at the end, 8 px apart. The name has the Label role and the text colour, and it ends with "…" when it is too long. A screen with the top bar of S-1 has this bar too. Its left column is then a second bar under it, which scrolls away with the page |
 | Open navigation | The button opens the list under the bar, over the page, with rows of 55 px and 13 px at its sides and below. The padding, the gap and the corners of a row stay 8 px. The list scrolls by itself. It closes on Escape, on a press of a link, on a press outside and when the focus leaves the `AppNav` |
 | Page title | The Title role: 42 px in weight 300. 34 px above and below, 21 px at the sides and 8 px from the title to the lead |
 | Document title | The H1 of a document takes the size and the line height of H2: 42 px on 48 px |

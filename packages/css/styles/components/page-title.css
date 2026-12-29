@@ -37,6 +37,14 @@
     pointer-events: none;
   }
 
+  .ui-page-title[data-tall-mesh] > [data-part='mesh'] {
+    block-size: max(100%, 100dvh);
+  }
+
+  .ui-page-title[data-tall-mesh] > .ui-lead {
+    color: var(--ui-color-text);
+  }
+
   .ui-page-title > [data-part='mesh'] > svg {
     position: absolute;
     inset: 0;

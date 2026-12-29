@@ -1,0 +1,42 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-part-menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-part-menu li > .ui-link {
+    display: block;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding-block: calc((var(--ui-height-control) - 1lh) / 2);
+  }
+
+  .ui-part-menu li > ul {
+    padding-inline-start: var(--ui-space-4);
+  }
+
+  @media (pointer: coarse) {
+    .ui-part-menu li > .ui-link {
+      padding-block: calc((var(--ui-height-large) - 1lh) / 2);
+    }
+  }
+
+  @container ui-frame (width >= 1266px) {
+    .ui-part-menu {
+      display: none;
+    }
+  }
+
+  [data-mode='print'] .ui-part-menu {
+    display: none;
+  }
+
+  @media print {
+    .ui-part-menu {
+      display: none;
+    }
+  }
+}

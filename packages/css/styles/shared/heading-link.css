@@ -1,0 +1,26 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-link[data-part='heading-link'] {
+    margin-inline-start: var(--ui-space-2);
+    color: var(--ui-color-muted);
+    text-decoration-line: none;
+  }
+
+  @media (hover: hover) {
+    :is(h1, h2, h3, h4, h5, h6):not(:hover)
+      > .ui-link[data-part='heading-link']:not(:focus-visible) {
+      opacity: 0;
+    }
+  }
+
+  @media print {
+    .ui-link[data-part='heading-link'] {
+      display: none;
+    }
+  }
+
+  [data-mode='print'] .ui-link[data-part='heading-link'] {
+    display: none;
+  }
+}

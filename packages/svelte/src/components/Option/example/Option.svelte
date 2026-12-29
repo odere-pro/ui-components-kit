@@ -17,9 +17,5 @@
     <Option label="To another address" name="place" value="address" />
     <Field label="Address" name="address" autocomplete="street-address" />
   </fieldset>
-  <Button
-    label="Save the place"
-    seal
-    onclick={(event) => event.currentTarget.form?.requestSubmit()}
-  />
+  <Button label="Save the place" submit seal />
 </form>

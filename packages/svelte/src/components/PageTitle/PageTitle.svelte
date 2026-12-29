@@ -16,11 +16,18 @@
 
   const uid = $props.id();
   const props: Props = $props();
-  const { title, lead, ...attributes } = $derived(
+  const { title, lead, tallMesh, ...attributes } = $derived(
     givenProps(pageTitle.props, checked('PageTitle', props, pageTitleProblems)),
   );
   const root = $derived(
-    rootAttributes({ class: 'ui-page-title', 'data-part': 'root' }, attributes),
+    rootAttributes(
+      {
+        class: 'ui-page-title',
+        'data-part': 'root',
+        'data-tall-mesh': tallMesh === true ? '' : undefined,
+      },
+      attributes,
+    ),
   );
   const grain = partId('page-title', 'grain', uid);
 </script>

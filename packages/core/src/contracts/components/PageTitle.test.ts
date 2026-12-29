@@ -12,6 +12,14 @@ describe('PageTitle: the one title of an app screen', () => {
     expect(pageTitleProblems({ title: ' ', lead: '' })).toEqual(['title: the text is empty']);
   });
 
+  it('Q-10 has a tall mesh only as an option', () => {
+    expect(pageTitle.props.tallMesh.optional).toBe(true);
+    const withTallMesh = Object.entries(pageTitle.fixtures).filter(
+      ([, props]) => 'tallMesh' in props,
+    );
+    expect(withTallMesh.map(([name]) => name)).toEqual(['tallMesh']);
+  });
+
   checkFixtures([pageTitle]);
   checkVocabulary([pageTitle]);
 });

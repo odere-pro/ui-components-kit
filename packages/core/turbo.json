@@ -6,6 +6,7 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/docs/design/agent-parts.md",
+        "$TURBO_ROOT$/docs/patterns/**",
         "$TURBO_ROOT$/docs/standard/vocabulary-groups.csv",
         "$TURBO_ROOT$/docs/standard/vocabulary.csv"
       ]

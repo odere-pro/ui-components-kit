@@ -1,6 +1,11 @@
 import { barChart } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import BarChart from './BarChart.svelte';
+import {
+  numbersFit,
+  numbersPlaced,
+  numbersStyled,
+} from '@odere-pro/ui-components-kit-test-kit/bar-numbers.ts';
 import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { colourOf, contrastOn, printOn } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
 
@@ -76,35 +81,19 @@ const words = async (root: HTMLElement, ground: string) => {
     await expect(style.paddingInline).toBe('0px');
     await expect(Math.abs(centre(label) - centre(bars[i] as Element))).toBeLessThan(1);
   }
-  await expect(parts(root, 'number')).toHaveLength(1);
-  const number = firstOf(root, '[data-part="number"]');
-  const style = getComputedStyle(number);
-  await expect(style.fontSize).toBe('13px');
-  await expect(style.fontVariantNumeric).toBe('tabular-nums');
-  await expect(style.color).toBe(colourOf(root, '--ui-color-text'));
-  await expect(contrastOn(style.color, on)).toBeGreaterThanOrEqual(4.5);
-  await expect(Math.abs(centre(number) - centre(firstOf(root, '[data-marked]')))).toBeLessThan(1);
 };
 
 const target = async (root: HTMLElement) => {
-  const line = firstOf(root, '[data-part="target"]');
-  const style = getComputedStyle(line);
+  const style = getComputedStyle(firstOf(root, '[data-part="target"]'));
   await expect(style.getPropertyValue('stroke')).toBe(colourOf(root, '--ui-color-text'));
   await expect(style.strokeDasharray).toBe('5px, 3px');
   await expect(style.getPropertyValue('stroke-width')).toBe('1px');
-  const number = box(firstOf(root, '[data-part="number"]'));
-  const { top } = box(line);
-  await expect(top <= number.top || top >= number.bottom).toBe(true);
   const labels = box(firstOf(root, '[data-part="labels"]'));
   await expect(Math.round(box(firstOf(root, '.ui-legend')).top - labels.bottom)).toBe(13);
 };
 
-const overBar = (root: HTMLElement) =>
-  box(firstOf(root, '[data-marked]')).top - box(firstOf(root, '[data-part="number"]')).bottom;
-
-const overLine = (root: HTMLElement) =>
-  box(firstOf(root, '[data-part="target"]')).top -
-  box(firstOf(root, '[data-part="number"]')).bottom;
+const numberTexts = (root: HTMLElement) =>
+  parts(root, 'number').map((number) => number.textContent);
 
 const values =
   (ground = '--ui-color-page') =>
@@ -112,6 +101,9 @@ const values =
     await marks(root, ground);
     await columns(root);
     await words(root, ground);
+    await numbersStyled(root, ground);
+    await numbersFit(root);
+    await numbersPlaced(root);
   };
 
 const chart =
@@ -131,7 +123,10 @@ export const Default = {
   args: fixtures.default,
   play: async (play: Play) => {
     await chart()(play);
-    await expect(overBar(play.canvasElement)).toBeCloseTo(5, 0);
+    const root = play.canvasElement;
+    await expect(numberTexts(root)).toEqual(['0.4', '1.1', '1.6 s']);
+    await expect(firstOf(root, '.ui-legend li:last-child')).toHaveTextContent('Target 2 s');
+    await expect(firstOf(root, 'thead th:last-child')).toHaveTextContent(/^Target$/);
   },
 };
 
@@ -142,7 +137,6 @@ const narrow = async (play: Play) => {
   await chart()(play);
   const root = firstOf<HTMLElement>(play.canvasElement, '.ui-bar-chart');
   await expect(root.scrollWidth).toBeLessThanOrEqual(320);
-  await expect(overLine(root)).toBeCloseTo(5, 0);
   const label = firstOf(root, '[data-part="label"]').getBoundingClientRect();
   await expect(label.height).toBeGreaterThan(21);
 };
@@ -154,8 +148,7 @@ export const Marked = {
   play: async (play: Play) => {
     const root = play.canvasElement;
     await values()(play);
-    await expect(overBar(root)).toBeCloseTo(5, 0);
-    await expect(firstOf(root, '[data-part="number"]')).toHaveTextContent('64 peak');
+    await expect(numberTexts(root)).toEqual(['42', '38', '51', '47', '64 peak', '22', '18']);
     await expect(root.querySelector('.ui-legend, [data-part="target"]')).toBeNull();
   },
 };
@@ -169,18 +162,15 @@ export const MarkedWithTarget = {
   },
   play: async (play: Play) => {
     await chart()(play);
-    await expect(overLine(play.canvasElement)).toBeCloseTo(5, 0);
+    await expect(numberTexts(play.canvasElement)).toContain('64 runs peak');
   },
 };
 
 const numberFits = async ({ canvasElement }: Play) => {
   canvasElement.style.inlineSize = '320px';
-  const plot = box(firstOf(canvasElement, '[data-part="plot"]'));
-  const number = box(firstOf(canvasElement, '[data-part="number"]'));
-  await expect(number.height).toBe(21);
-  await expect(number.top).toBeGreaterThanOrEqual(plot.top);
-  await expect(number.left).toBeGreaterThanOrEqual(plot.left - 1);
-  await expect(number.right).toBeLessThanOrEqual(plot.right + 1);
+  await numbersFit(canvasElement);
+  for (const number of parts(canvasElement, 'number'))
+    await expect(box(number).height % 21).toBe(0);
 };
 
 const peakAt = (marked: number) => ({
@@ -203,9 +193,49 @@ export const One = {
   args: { ...fixtures.default, steps: [{ label: 'Fetch', value: 0 }] },
   play: async (play: Play) => {
     await chart()(play);
-    const bar = firstOf(play.canvasElement, '[data-part="bar"]').getBoundingClientRect();
+    const bar = box(firstOf(play.canvasElement, '[data-part="bar"]'));
     await expect(Math.round(bar.height)).toBe(3);
   },
+};
+
+const countTo = (count: number) => ({
+  title: 'Orders of each hour',
+  steps: Array.from({ length: count }, (_, i) => ({ label: String(i + 1), value: i + 1 })),
+  texts: { budget: 'Orders of the hour' },
+});
+
+const at320 = async (play: Play) => {
+  play.canvasElement.style.inlineSize = '320px';
+  await values()(play);
+};
+
+export const Numbers = { args: fixtures.marked, play: at320 };
+
+export const TwelveBars = {
+  args: countTo(12),
+  play: async (play: Play) => {
+    await at320(play);
+    await expect(parts(play.canvasElement, 'number')).toHaveLength(12);
+  },
+};
+
+export const ManyBars = {
+  args: countTo(13),
+  play: async (play: Play) => {
+    await at320(play);
+    await expect(numberTexts(play.canvasElement)).toEqual(['13']);
+    await expect(firstOf<HTMLTableElement>(play.canvasElement, 'table').rows).toHaveLength(14);
+  },
+};
+
+export const LiftedBars = {
+  args: {
+    ...countTo(4),
+    steps: [100, 0, 5, 15].map((value, i) => ({ label: String(i + 1), value })),
+    target: 15,
+    texts: { budget: 'Orders of the hour', target: 'Limit' },
+  },
+  play: chart(),
 };
 
 export const Surface = {

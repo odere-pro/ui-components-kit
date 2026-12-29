@@ -23,11 +23,6 @@
   display: none;
 }
 
-.agent-tasks-filter {
-  display: grid;
-  gap: var(--ui-space-3);
-}
-
 .agent-tasks-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

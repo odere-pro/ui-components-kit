@@ -56,10 +56,25 @@ describe('W23-4 DocLayout renders a Frame with the document in an article', () =
     }
   });
 
+  it('S-1 passes the slot top to the Frame, and leaves an empty left column out', async () => {
+    const top = '<nav>Pages</nav>';
+    const both = await render(docLayout.fixtures.default, { ...slots, top });
+    expect(both.html).toMatch(/<header data-slot="top">\s*<nav>Pages<\/nav>\s*<\/header>\s*<aside/);
+    const one = await render(docLayout.fixtures.leftOnly, { default: slots.default, top });
+    expect(one.html).not.toContain('<aside');
+  });
+
   it('passes skipLabel to the Frame', async () => {
     const { html } = await render(docLayout.fixtures.skipLink);
     expect(html).toMatch(/<a href="#main"[^>]*>Skip to the content<\/a>/);
     expect((await render(docLayout.fixtures.default)).html).not.toMatch(/<a\b/);
+  });
+
+  it('Q-7 passes rightWideOnly to the Frame', async () => {
+    expect((await render(docLayout.fixtures.rightWideOnly)).html).toContain(
+      'data-ui-right-wide-only',
+    );
+    expect((await render(docLayout.fixtures.default)).html).not.toContain('wide-only');
   });
 
   it('keeps one h1, and a Part of level 2 and its Sections of level 3 go down with no gap', async () => {

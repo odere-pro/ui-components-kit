@@ -18,6 +18,7 @@
   import Blocks from '../../markdown/Blocks.svelte';
   import {
     freePrefix,
+    headingLinkName,
     sourceProblems,
     withoutTitle,
     type MarkdownComponents,
@@ -88,7 +89,12 @@
   {#each groups as { heading, children }, i (i)}{#if heading === undefined}<Blocks
         nodes={children}
         {context}
-      />{:else}<Section id={heading.id} title={heading.label} level={level === 1 ? 2 : 3}>
+      />{:else}<Section
+        id={heading.id}
+        title={heading.label}
+        level={level === 1 ? 2 : 3}
+        linkLabel={headingLinkName(heading, context)}
+      >
         {#snippet titleContent()}<Inlines nodes={heading.children} {context} />{/snippet}<Blocks
           nodes={children}
           {context}

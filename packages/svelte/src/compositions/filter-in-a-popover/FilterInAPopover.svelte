@@ -41,14 +41,14 @@
           <tbody>
             {#each orders as { number, store, state, total } (number)}
               <tr data-store={store} data-state={state}>
-                <th scope="row">{number}</th>
-                <td data-wide>{store}</td>
-                <td>
+                <th scope="row" data-short>{number}</th>
+                <td data-short data-wide>{store}</td>
+                <td data-short>
                   {#each states.filter(({ value }) => value === state) as { value, label, tone } (value)}
                     <Badge {label} {tone} />
                   {/each}
                 </td>
-                <td data-num>{total}</td>
+                <td data-short data-num>{total}</td>
               </tr>
             {/each}
           </tbody>

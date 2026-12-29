@@ -1,4 +1,4 @@
-import { errorRetry, formMessages } from '@odere-pro/ui-components-kit-core';
+import { buttonSending, errorRetry, formMessages } from '@odere-pro/ui-components-kit-core';
 import { faultTexts, type FormState } from './form-data.ts';
 
 export type Answer = () => Promise<void>;
@@ -23,14 +23,12 @@ const isCorrect = (name: Name, value: string): boolean =>
 
 export const bindForm = (root: HTMLElement, answer: Answer = answerSoon): (() => void) => {
   const form = one<HTMLFormElement>(root, 'form');
-  const button = one<HTMLButtonElement>(form, 'button[data-value="submit"]');
-  const label = one(button, '[data-part="label"]');
+  const button = one<HTMLButtonElement>(form, 'button[type="submit"]');
   const test = one(root, '[data-form-test]');
   const refuse = one<HTMLInputElement>(test, 'input');
   const note = one(root, '[data-form-error]');
   const sent = one(root, '[data-form-sent]');
   const status = one(root, '[data-form-status]');
-  const buttonText = label.textContent;
   let state: FormState = 'ready';
   let bound = true;
 
@@ -42,10 +40,8 @@ export const bindForm = (root: HTMLElement, answer: Answer = answerSoon): (() =>
     form.hidden = state === 'sent';
     sent.hidden = state !== 'sent';
     note.hidden = state !== 'not-sent';
-    label.textContent = sending ? 'Sending' : buttonText;
     status.textContent = sending ? 'This takes a moment.' : '';
-    if (sending) button.setAttribute('aria-disabled', 'true');
-    else button.removeAttribute('aria-disabled');
+    buttonSending.setSending(button, sending);
   };
 
   const check = (name: Name): boolean => {
@@ -76,12 +72,6 @@ export const bindForm = (root: HTMLElement, answer: Answer = answerSoon): (() =>
     event.preventDefault();
     void send();
   };
-  const onKey = (event: KeyboardEvent): void => {
-    const { target } = event;
-    if (event.key !== 'Enter' || event.isComposing || !(target instanceof HTMLInputElement)) return;
-    event.preventDefault();
-    if (target.type !== 'checkbox' && !event.repeat) form.requestSubmit();
-  };
   const onInput = (event: Event): void => {
     const control = event.target as HTMLInputElement;
     if (control.getAttribute('aria-invalid') !== 'true') return;
@@ -94,7 +84,6 @@ export const bindForm = (root: HTMLElement, answer: Answer = answerSoon): (() =>
   };
   const onClick = (event: Event): void => {
     const pressed = (event.target as Element).closest<HTMLElement>('button[data-value]');
-    if (pressed === button) form.requestSubmit();
     if (pressed?.dataset.value !== 'again') return;
     form.reset();
     show('ready');
@@ -103,7 +92,6 @@ export const bindForm = (root: HTMLElement, answer: Answer = answerSoon): (() =>
 
   const events = [
     [form, 'submit', onSubmit],
-    [form, 'keydown', onKey],
     [form, 'input', onInput],
     [root, 'retry', onRetry],
     [root, 'click', onClick],

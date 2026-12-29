@@ -1,0 +1,18 @@
+---
+import '@odere-pro/ui-components-kit-css/theme.css';
+import { searchDialog } from '@odere-pro/ui-components-kit-core';
+import Sample from '../components/Sample.astro';
+
+const { slashKey, endKeys } = searchDialog.fixtures;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>The keys of the search window</title>
+  </head>
+  <body>
+    <Sample name="SearchDialog" values={slashKey} />
+    <Sample name="SearchDialog" values={endKeys} />
+  </body>
+</html>

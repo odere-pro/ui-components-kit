@@ -94,6 +94,26 @@ export function countNode(output) {
   return { total: read('tests'), failed: read('fail') };
 }
 
+const NOT_THE_CAUSE = new Set(['subtestsFailed', 'cancelledByParent']);
+
+function namesOfFailedNode(output) {
+  return output
+    .split(/^ *not ok \d+ - /m)
+    .slice(1)
+    .flatMap((block) => {
+      const [name] = block.split('\n', 1);
+      const place = basename(/^ *location: '(.+)'$/m.exec(block)?.[1] ?? '');
+      const kind = /^ *failureType: '(.+)'$/m.exec(block)?.[1];
+      if (/ # TODO\b/.test(name) || NOT_THE_CAUSE.has(kind)) return [];
+      const error =
+        /^ *error: (?:\|-\n)?([^]*?)\n *(?:code: |stack: |\.{3}$)/m.exec(block)?.[1] ?? '';
+      const lines = error.split('\n').flatMap((line) => line.trim() || []);
+      const message = lines.join('\n  ').replace(/^'(.*)'$/, '$1');
+      return `failed: ${name} (${place})\n  ${message.slice(0, 300)}`;
+    })
+    .join('\n');
+}
+
 async function vitest(work, { folder, args = [], env, before }, filters) {
   if (before !== undefined) {
     const built = await run('pnpm', before, join(work, folder));
@@ -127,13 +147,13 @@ function putInApp(work, app, file) {
   cpSync(join(work, 'packages', name, path), join(installed, path), { recursive: true });
 }
 
-async function page(app, filters) {
+export async function testPage(app, filters) {
   rmSync(join(app, 'dist'), { recursive: true, force: true });
   rmSync(join(app, 'node_modules/.vite'), { recursive: true, force: true });
   const build = await run('pnpm', ['run', 'build'], app);
   if (build.status !== 0) return { total: 0, failed: 0, output: build.output };
-  const { output } = await run('node', ['--test', '--test-reporter=tap', ...filters], app);
-  return { ...countNode(output), output };
+  const { output } = await run('pnpm', ['run', 'test', '--test-reporter=tap', ...filters], app);
+  return { ...countNode(output), output: `${output}\n${namesOfFailedNode(output)}` };
 }
 
 export async function withFault(work, { file, find, replace }, use) {
@@ -160,7 +180,7 @@ export async function openLab(root) {
   const test = async (layer, filters) => {
     if (layer !== 'page') return vitest(work, VITEST[layer], filters);
     app ??= await installApp(work);
-    return page(app, filters);
+    return testPage(app, filters);
   };
   const inject = async (fault) => {
     const refresh = async () => {

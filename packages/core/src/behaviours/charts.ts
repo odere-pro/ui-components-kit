@@ -1,4 +1,4 @@
-export const BAR = { top: 78, clear: 16 } as const;
+export const BAR = { top: 78, clear: 16, numbers: 12 } as const;
 export const BULLET = { span: 100, height: 34, bar: 8, target: 21, least: 1 } as const;
 
 export const LINE = { gaps: 3, clear: 17, edge: 6, near: 1 / 3 } as const;
@@ -33,14 +33,18 @@ export const general = (value: number): string => String(Number(value.toPrecisio
 export const withUnit = (value: number, unit?: string): string =>
   unit === undefined ? general(value) : `${general(value)} ${unit}`;
 
+export const barLift = (line: number, height: number): number => {
+  const above = line - height;
+  return above > 0 && above < BAR.clear ? above : 0;
+};
+
 export function barLayout(values: number[], marked: number, target?: number): BarLayout {
   const top = Math.max(...values, target ?? 0);
   const percent = (value: number): number => (top > 0 ? Math.round((value / top) * BAR.top) : 0);
   const heights = values.map(percent);
   if (target === undefined) return { heights, lift: 0 };
   const line = percent(target);
-  const above = line - (heights[marked] ?? 0);
-  return { heights, target: line, lift: above > 0 && above < BAR.clear ? above : 0 };
+  return { heights, target: line, lift: barLift(line, heights[marked] ?? 0) };
 }
 
 export function bulletLayout(rows: { value: number; target: number }[]): BulletLayout {

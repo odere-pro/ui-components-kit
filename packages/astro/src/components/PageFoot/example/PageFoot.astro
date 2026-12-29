@@ -1,0 +1,23 @@
+---
+import DocLayout from '@odere-pro/ui-components-kit-astro/DocLayout.astro';
+import PageFoot from '@odere-pro/ui-components-kit-astro/PageFoot.astro';
+import PartNav from '@odere-pro/ui-components-kit-astro/PartNav.astro';
+
+const parts = [
+  { id: 'send', number: '1', label: 'Send an order' },
+  { id: 'return', number: '2', label: 'Take a return' },
+];
+
+const version = {
+  text: 'Built from commit {version} of {date}',
+  label: 'a1b2c3d',
+  href: 'https://example.com/orders-guide/commit/a1b2c3d',
+  date: '2026-12-28',
+};
+---
+
+<DocLayout title="Orders guide" leftLabel="Parts">
+  <PartNav slot="left" label="Parts" parts={parts} />
+  <p>Send each order on the day that the customer pays for it.</p>
+  <PageFoot name="Orders guide" version={version} topLabel="Back to top" topHref="#main" />
+</DocLayout>

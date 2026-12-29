@@ -61,4 +61,9 @@ export const pages = [
     href: page('11-reading-progress'),
     questions: ['How does the reader know where they are in a long text?'],
   },
+  {
+    title: '12 Choose by need',
+    href: page('12-choose-by-need'),
+    questions: ['Which component fits what the user wants to do?'],
+  },
 ] as const;

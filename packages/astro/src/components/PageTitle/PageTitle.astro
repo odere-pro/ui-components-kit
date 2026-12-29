@@ -16,8 +16,15 @@ type Props = PageTitleProps & Omit<HTMLAttributes<'header'>, keyof PageTitleProp
 const problems = pageTitleProblems(Astro.props);
 if (problems.length > 0) throw new Error(`PageTitle: ${problems.join('; ')}`);
 
-const { title, lead, ...attributes } = givenProps(pageTitle.props, Astro.props);
-const root = rootAttributes({ class: 'ui-page-title', 'data-part': 'root' }, attributes);
+const { title, lead, tallMesh, ...attributes } = givenProps(pageTitle.props, Astro.props);
+const root = rootAttributes(
+  {
+    class: 'ui-page-title',
+    'data-part': 'root',
+    'data-tall-mesh': tallMesh === true ? '' : undefined,
+  },
+  attributes,
+);
 const grain = partId('page-title', 'grain');
 ---
 
