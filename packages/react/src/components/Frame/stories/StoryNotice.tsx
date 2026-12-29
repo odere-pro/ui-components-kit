@@ -9,7 +9,7 @@ export default function StoryNotice({ rows }: Props) {
           position: 'sticky',
           zIndex: 2,
           insetBlockStart: 0,
-          marginInline: 'calc(-1 * var(--ui-space-7))',
+          marginInline: 'calc(-1 * var(--ui-space-7)) 0',
           padding: 'var(--ui-space-4) var(--ui-space-7)',
           background: 'var(--ui-color-surface)',
         }}

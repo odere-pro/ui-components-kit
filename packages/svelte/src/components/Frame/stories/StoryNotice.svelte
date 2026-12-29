@@ -10,7 +10,7 @@
     position: sticky;
     z-index: 2;
     inset-block-start: 0;
-    margin-inline: calc(-1 * var(--ui-space-7));
+    margin-inline: calc(-1 * var(--ui-space-7)) 0;
     padding: var(--ui-space-4) var(--ui-space-7);
     background: var(--ui-color-surface);
   "
