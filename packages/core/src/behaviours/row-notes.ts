@@ -65,6 +65,7 @@ export function bindTableNotes(table: HTMLElement): () => void {
     const page = table.ownerDocument;
     const win = page.defaultView;
     const signs = new Map<HTMLElement, RowSigns>();
+    let waiting: HTMLElement | undefined;
     const status = page.createElement('span');
     status.className = 'ui-visually-hidden';
     status.setAttribute('role', 'status');
@@ -87,6 +88,7 @@ export function bindTableNotes(table: HTMLElement): () => void {
     };
 
     const show = (row: HTMLElement): void => {
+      waiting = undefined;
       for (const other of signs.keys()) setOpen(other, other === row);
     };
 
@@ -113,7 +115,7 @@ export function bindTableNotes(table: HTMLElement): () => void {
       if (cell?.firstChild !== sign.chevron) cell?.prepend(sign.chevron);
       if (cell && sign.state.parentElement !== cell) cell.append(sign.state);
       if (row.hidden) setOpen(row, false);
-      else if (isNew && isAddressed(row)) show(row);
+      else if ((isNew || row === waiting) && isAddressed(row)) show(row);
       sayState(row, sign.state);
     };
 
@@ -170,6 +172,7 @@ export function bindTableNotes(table: HTMLElement): () => void {
 
     const onAddress = (): void => {
       const row = [...signs.keys()].find(isAddressed);
+      waiting = row;
       if (row && !row.hidden) show(row);
     };
 

@@ -52,13 +52,14 @@ export const NoteUnderFilter = {
 export const LinkToHiddenRow = {
   args,
   play: async ({ canvasElement }: Play) => {
-    const { canvas, row, count } = partsOf(canvasElement);
+    const { canvas, row, note, count } = partsOf(canvasElement);
     const { href } = window.location;
     await userEvent.click(canvas.getByRole('button', { name: 'Waiting' }));
     await expect(row).not.toBeVisible();
     window.history.replaceState(window.history.state, '', '#note-order-1041');
     window.dispatchEvent(new HashChangeEvent('hashchange'));
     await expect(row).toBeVisible();
+    await waitFor(() => expect(note).toBeVisible());
     await expect(canvas.getByRole('button', { name: 'All' })).toHaveAttribute(
       'aria-pressed',
       'true',
