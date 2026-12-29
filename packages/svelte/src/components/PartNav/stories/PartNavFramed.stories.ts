@@ -71,5 +71,6 @@ export const Times = {
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(390);
     for (const part of [...links(canvasElement), ...times])
       await waitFor(() => expect(getComputedStyle(part).color).toBe(tokenRgb('--ui-color-text')));
+    canvasElement.style.inlineSize = '1440px';
   },
 };
