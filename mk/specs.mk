@@ -4,7 +4,7 @@ PARAMS_spec.changed := BASE
 
 test.gates: spec.changed
 
-check-all: spec.all
+test.all: spec.all
 
 spec.all: ## Check each spec, then the token paths and the props
 	node scripts/spec-check.mjs --all

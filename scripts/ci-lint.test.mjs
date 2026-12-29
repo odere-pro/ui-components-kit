@@ -69,10 +69,10 @@ test('R5-4 the packages job runs the fixture check of the affected packages', ()
   );
 });
 
-test('F-7 nightly.yml runs make check-all on a schedule', () => {
+test('F-7 nightly.yml runs the full check on a schedule', () => {
   const nightly = read('.github/workflows/nightly.yml');
   assert.match(nightly, /schedule:/);
-  assert.match(nightly, /make check-all/);
+  assert.match(nightly, /run: make test all$/m);
 });
 
 test('F-7 pages.yml builds the Storybook of a library and deploys it', () => {

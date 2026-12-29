@@ -1,4 +1,4 @@
-.PHONY: dev.install test.affected test.lint check-all test.speed test.faults test.measure test.visual test.visual-update test.visual-changed test.visual-parity test.pages-parity test.walk-parity pkg.pack pkg.size dev.ci-lint
+.PHONY: dev.install test.affected test.lint test.all check-all test.speed test.faults test.measure test.visual test.visual-update test.visual-changed test.visual-parity test.pages-parity test.walk-parity pkg.pack pkg.size dev.ci-lint
 
 TASKS ?= lint typecheck test
 LIBRARIES := astro react svelte
@@ -28,7 +28,7 @@ test.affected: ## Run lint, typecheck and test of the affected packages only
 test.lint: ## Run ESLint, Stylelint and Prettier on the repo
 	pnpm run lint
 
-check-all: test.scripts docs.all redline.all test.lint
+test.all: test.scripts docs.all redline.all test.lint ## Run each check of make check-all but the fixture apps
 	pnpm exec turbo run lint typecheck test
 
 test.speed: ## Prove a full turbo cache hit on a second run

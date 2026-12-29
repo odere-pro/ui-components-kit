@@ -57,7 +57,7 @@ jobs:
       - name: All checks
         env:
           TURBO_CONCURRENCY: '1'
-        run: make check-all
+        run: make test all
       - name: Version the packages
         run: pnpm exec changeset version --allow-no-changes
       - name: Build
@@ -67,9 +67,32 @@ jobs:
       - name: Report the versions, the changelog and the package contents
         run: node scripts/release-dry-run.mjs --report
 
+  fixtures:
+    name: Fixture app (${{ matrix.library }})
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        library: [astro, react, svelte]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install
+        run: make dev install
+      - name: Pack, build and test the fixture app
+        run: make pkg fixture LIBRARY=${{ matrix.library }}
+
   publish:
     name: Publish
-    needs: verify
+    needs: [verify, fixtures]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
