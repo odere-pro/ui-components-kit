@@ -158,6 +158,29 @@ export const OpenLarge = {
   },
 };
 
+export const Large = {
+  tags: ['visual-none'],
+  args: fixtures.large,
+  play: async ({ canvasElement }: Play) => {
+    startComponentScripts();
+    const button = within(canvasElement).getByRole('button', { name: 'Open large' });
+    const layer = firstOf<HTMLDialogElement>(canvasElement, 'dialog');
+    const img = firstOf<HTMLImageElement>(canvasElement, 'img');
+    await expect(layer.contains(img)).toBe(false);
+    await userEvent.click(button);
+    await settled(layer);
+    await expect(layer).toHaveAccessibleName(String(fixtures.large?.caption));
+    await waitFor(() =>
+      expect(firstOf(layer, 'img')).toHaveAccessibleName(String(fixtures.large?.alt)),
+    );
+    await expect(canvasElement.querySelectorAll('img')).toHaveLength(1);
+    await userEvent.click(within(layer).getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(layer.querySelector('img')).toBeNull());
+    await expect(canvasElement.querySelectorAll('img')).toHaveLength(1);
+    await expect(button).toHaveFocus();
+  },
+};
+
 export const Wide = {
   args: fixtures.wide,
   play: async ({ canvasElement }: Play) => {

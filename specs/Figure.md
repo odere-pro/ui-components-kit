@@ -115,6 +115,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `noCaption` | `src`: the same grey SVG, `alt: "A drawing with no caption"` | No `figcaption` |
 | `long` | `src`: the same grey SVG, `alt: "A drawing of the steps of one order from the cart to the door"`, `caption: "Figure 2: the steps of one order. The order goes through each step in turn, and each step writes its result before the next step starts."` | A long caption that wraps on more than one line |
 | `wide` | `src`: the same grey SVG, `alt: "The steps of one order, from the cart to the door"`, `caption: "Figure 5: the steps in detail."`, `wide: true` | A picture of 864 px or more in its scroll box (Q-10) |
+| `large` | `src`: the same grey SVG, `alt: "The steps of one order, from the cart to the door"`, `caption: "Figure 6: the steps of one order."`, `openLabel: "Open large"`, `closeLabel: "Close"` | A picture that moves to the window over the page. After Close, the page has the picture 1 time and the focus is on the Button (Q-9) |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
