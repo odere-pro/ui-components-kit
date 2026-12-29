@@ -6,7 +6,7 @@ timestamp: 2026-12-27T16:55:54Z
 
 # Site fixes
 
-Bottom line: a site that uses the library fixed general problems in its own code, 7 in round 1 and 25 in round 2. The specs now ask for each fix in the library, or ask the owner. No fix is built yet.
+Bottom line: a site that uses the library fixed general problems in its own code, 7 in round 1 and 25 in round 2. The library has each fix in Astro, Svelte and React since 2026-12-29. U-16 and N-5 needed no code, and N-9 waits for the site.
 
 This file is a record, not a rule. The specs and [../design/](../design/README.md) have the rules. [taste.md](taste.md) has the words of the owner, under 2026-12-27 and 2026-12-28. Round 1 is in the next 6 sections. [Round 2](#round-2-the-live-docs-site) is after them.
 
@@ -200,12 +200,12 @@ No question is open. The owner answered the main questions and accepted the 27 s
 
 ## Other work in this library
 
-Other branches change the same files. Check the numbers of the questions before a merge.
+3 other pieces of work changed the same files. Each one is in `main`.
 
-| Branch or folder | Shared parts |
+| Work | Shared parts |
 |---|---|
-| `missing-parts` | It changes the [SearchDialog](../../specs/SearchDialog.md) and adds a Disclosure, a Kbd and a Pager. There, `/` in the empty search field goes to the filters. Here, `/` on the page opens the window. The 2 work together |
-| `claude/top-bar-c7` | It changes the Frame, the AppNav and the Table. The numbers of the questions here do not clash with it |
-| `parts-no-look-f11325`, now in `main` | It changes the Button and the FilterBar: `table` becomes optional, and `list` is new |
+| The parts of `missing-parts` | They change the [SearchDialog](../../specs/SearchDialog.md) and add 9 parts, such as the Disclosure, the Kbd and the Pager. `/` in the empty search field goes to the filters. `/` on the page opens the window. The 2 work together |
+| `claude/top-bar-c7` | It changed the Frame, the AppNav and the Table |
+| `parts-no-look-f11325` | It changed the Button and the FilterBar: `table` became optional, and `list` was new |
 
 The rules for the content of a docs site are not in this file. They are for a guide, not for a component.
