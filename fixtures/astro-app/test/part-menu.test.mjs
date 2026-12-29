@@ -14,6 +14,8 @@ after(() => browser.close());
 const visit = async (width, run) => {
   const options = { viewport: { width, height: 900 }, javaScriptEnabled: false };
   const page = await openPage(browser, '/pattern/part-menu/', options);
+  const { width: frame } = await page.locator('.ui-frame').boundingBox();
+  await page.setViewportSize({ width: 2 * width - frame, height: 900 });
   try {
     await run(page);
   } finally {

@@ -134,6 +134,8 @@ test('M-4 the space of the scrollbar is a part of the padding at the end side', 
 
 test('C-8 print shows the main slot alone, with no side ground', () => {
   const print = mediaOf(css, 'print');
+  for (const side of ['left', 'right'])
+    assert.ok(declarationsOf(print, `.ui-frame > [data-slot='${side}']`).includes('display: none'));
   assert.ok(declarationsOf(print, '.ui-frame::before').includes('display: none'));
   assert.ok(declarationsOf(print, '.ui-frame::after').includes('display: none'));
   const main = declarationsOf(print, '.ui-frame > main');

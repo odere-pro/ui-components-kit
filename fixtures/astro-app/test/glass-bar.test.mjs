@@ -25,7 +25,7 @@ before(async () => {
 after(() => browser.close());
 
 const visit = async ({ path }, mode, run) => {
-  const page = await openPage(browser, path, { viewport: PHONE });
+  const page = await openPage(browser, path, { viewport: PHONE, reducedMotion: 'reduce' });
   try {
     await page.evaluate(async (value) => {
       document.documentElement.dataset.mode = value;

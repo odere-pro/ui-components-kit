@@ -91,7 +91,8 @@
   }
 
   @media print {
-    .ui-figure > [data-part='open'] {
+    .ui-figure > [data-part='open'],
+    .ui-figure > .ui-dialog:modal {
       display: none;
     }
 

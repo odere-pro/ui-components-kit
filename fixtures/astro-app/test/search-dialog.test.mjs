@@ -12,8 +12,8 @@ before(async () => {
 });
 after(() => browser.close());
 
-const visit = async (run) => {
-  const page = await openPage(browser, '/plain/SearchDialog/', { reducedMotion: 'reduce' });
+const visit = async (run, path = '/plain/SearchDialog/') => {
+  const page = await openPage(browser, path, { reducedMotion: 'reduce' });
   const root = page.locator('[data-sample="SearchDialog"]').first();
   await root.locator(':scope > button').waitFor();
   await page.evaluate(() => {
@@ -79,7 +79,7 @@ describe('L-3 the SearchDialog with the real keyboard and mouse', () => {
       assert.equal(await layer.locator('[role="combobox"]').inputValue(), '');
       await page.keyboard.press('/');
       assert.equal(await layer.locator('[role="combobox"]').inputValue(), '/');
-    }));
+    }, '/search-keys/'));
 
   test('changes the filter, opens the actions and sends the text from the field', () =>
     visit(async ({ page }) => {
@@ -107,7 +107,7 @@ describe('L-3 the SearchDialog with the real keyboard and mouse', () => {
       await page.keyboard.press('Tab');
       assert.equal(await layer.isVisible(), false);
       assert.deepEqual(await page.evaluate(() => window.sent), { text: 'late' });
-    }));
+    }, '/search-keys/'));
 
   test('leaves the keys to another modal', () =>
     visit(async ({ page, layer, press }) => {

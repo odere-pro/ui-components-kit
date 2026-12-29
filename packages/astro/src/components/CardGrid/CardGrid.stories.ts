@@ -1,5 +1,5 @@
 import { cardGrid, cardMoves, type CardGridProps } from '@odere-pro/ui-components-kit-core';
-import { expect, userEvent } from 'storybook/test';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import { mediaRuleOf } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
@@ -195,8 +195,10 @@ export const Keyboard = {
     await userEvent.keyboard('{Enter}');
     await expect(events).toHaveLength(4);
     await expect(orderOf(canvas)).toEqual(['orders', 'stock', 'stores', 'returns', 'sales']);
-    await expect(firstOf(canvas, '[role="status"]')).toHaveTextContent(
-      'Sales of the day is now 5 of 5',
+    await waitFor(() =>
+      expect(firstOf(canvas, '[role="status"]')).toHaveTextContent(
+        'Sales of the day is now 5 of 5',
+      ),
     );
     buttonOf(canvas, 'orders', 'remove').focus();
     await userEvent.keyboard(' ');

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { bindEntryList, bindEntryLists, keyboard, setEntries } from './entry-list.ts';
+import { bindEntryList, bindEntryLists, keepNames, keyboard, setEntries } from './entry-list.ts';
 
 const CITIES = ['Stockholm', 'Malmö', 'Uppsala'];
 const stops: (() => void)[] = [];
@@ -252,5 +252,19 @@ describe('entry-list: the entries of a TagField', () => {
       '<button class="ui-button" type="button" data-variant="chip" aria-label="Remove Lund"><svg></svg><span data-part="label">Lund</span></button><input type="hidden" value="Lund" name="city">',
     );
     expect(keyboard).toHaveLength(3);
+  });
+
+  it('gives the names back to the entries, not to the field, only while the script is on', () => {
+    const root = mount(CITIES);
+    const names = () => [...root.querySelectorAll('input')].map(({ name }) => name);
+    keepNames(root);
+    expect(names()).toEqual(['city', '', '', '']);
+    const stop = bindEntryList(root);
+    root.querySelectorAll('input').forEach((input, i) => (input.name = i === 0 ? 'city' : ''));
+    keepNames(root);
+    expect(names()).toEqual(['', 'city', 'city', 'city']);
+    stop();
+    keepNames(root);
+    expect(names()).toEqual(['city', '', '', '']);
   });
 });

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { filledChecks, takesOver } from './filled.mjs';
+import { heard, listChecks } from './list-checks.mjs';
 import { sideControlsWork } from './side-controls.mjs';
 import { frames } from './site.mjs';
 
@@ -17,16 +18,6 @@ export async function scrollTo(page, target) {
 export const currentIn = (root) =>
   root.locator('[aria-current]').evaluateAll((links) => links.map((link) => link.hash));
 
-async function heard(root, type, act) {
-  const events = await root.evaluateHandle((element, name) => {
-    const list = [];
-    element.addEventListener(name, ({ detail }) => list.push(detail));
-    return list;
-  }, type);
-  await act();
-  return events.jsonValue();
-}
-
 const press = (root, value) => root.locator(`[data-value="${value}"]`).first().click();
 
 const sendsOne = (type) => async (root) =>
@@ -39,18 +30,9 @@ const opensAndCloses = async (root, layer) => {
   assert.equal(await layer.isVisible(), false);
 };
 
-const headStays = async (root, page) => {
-  const fits = async (width) => {
-    await root.evaluate((element, value) => (element.style.inlineSize = value), width);
-    await frames(page);
-    return root.evaluate((element) => element.hasAttribute('data-fits'));
-  };
-  assert.equal(await fits('60px'), false);
-  assert.equal(await fits(''), true);
-};
-
 export const checks = {
   ...filledChecks,
+  ...listChecks,
   async AgentAura(root) {
     const width = () =>
       root.evaluate((element) => {
@@ -117,7 +99,6 @@ export const checks = {
     await root.locator('button[data-state="done"]').waitFor();
     assert.deepEqual(await page.evaluate(() => window.written), ['make check']);
   },
-  DataTable: headStays,
   async Dialog(root, page, copy) {
     await page.locator(`[data-ui-dialog-open="dialog-${copy}"]`).click();
     assert.equal(await root.evaluate((element) => element.matches(':modal')), true);
@@ -140,6 +121,15 @@ export const checks = {
         return found;
       }, name);
     assert.equal(await isReached(), true);
+  },
+  async Figure(root) {
+    const layer = root.locator('dialog');
+    await root.locator('[data-part="open"]').click();
+    assert.equal(await layer.evaluate((element) => element.matches(':modal')), true);
+    assert.equal(await layer.locator('img').isVisible(), true);
+    await press(layer, 'dismiss');
+    assert.equal(await layer.isVisible(), false);
+    assert.equal(await root.locator('[data-part="place"] > img').isVisible(), true);
   },
   async FilterBar(root, page, copy) {
     const rows = page.locator(`#orders-${copy} tbody tr:visible`);
@@ -196,12 +186,6 @@ export const checks = {
     await root.locator('[role="group"]').press('Escape');
     assert.equal(await root.locator('[role="group"]').isVisible(), false);
   }),
-  Pager: async (root) => {
-    const next = root.locator('[data-part="next"]');
-    assert.deepEqual(await heard(root, 'changePage', () => next.click()), [{ page: 6 }]);
-    const choose = () => root.locator('select').selectOption('200');
-    assert.deepEqual(await heard(root, 'changeSize', choose), [{ size: 200 }]);
-  },
   async PartNav(root, page) {
     for (const id of ['use', 'start']) {
       await scrollTo(page, id);
@@ -238,7 +222,6 @@ export const checks = {
     await root.locator('input').fill('8');
     assert.equal(await root.locator('output').innerText(), '8');
   }),
-  Table: headStays,
   async StatusBar(root) {
     const send = () => root.locator('button').click();
     assert.deepEqual(await heard(root, 'chooseItem', send), [{ value: 'log' }]);

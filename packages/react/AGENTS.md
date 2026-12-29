@@ -132,6 +132,7 @@ There are 3 known limits:
 - A form reset gives the first value back to the control and to `onChange`.
 - A list has the order of the options. `src/form/in-order.ts` gives this order to the list of the app too, so an app can keep its own order.
 - If the app starts with no value and listens with `onChange`, a form reset gives no value again.
+- React writes the `name` of each `input` again at each redraw. A behaviour that moves a name between inputs, such as the one of the TagField, needs a layout effect with no dependency list that calls it again.
 - `useFormValue` listens to the native events `input` and `change`, because a behaviour of `core` sends them too. React does not control the input itself, so a new value does not move the caret.
 - The value of `useFormValue` goes to `defaultValue` or `defaultChecked` of the native element.
 - React keeps the `value` attribute of a check box when the app takes `value` away. The Checkbox removes the attribute itself, so the form sends `on` again.

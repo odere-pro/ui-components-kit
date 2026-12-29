@@ -28,6 +28,7 @@ The story tests need Chromium: `pnpm --filter @odere-pro/ui-components-kit-astro
 - [docs/guides/test-a-component.md](../../docs/guides/test-a-component.md) tells which layer a test goes to, and how to prove it.
 - `.storybook/preview.ts` loads `@odere-pro/ui-components-kit-css/theme.css`, sets `a11y.test` to `error` and starts in the dark mode (S-4).
 - All stories share 1 page in Storybook. A `play` can set a width or a mode on the story root. `canvas.ts` keeps the attributes that the root had before the first story, and `beforeEach` of `preview.ts` puts them back after each story and scrolls to the top. It keeps them 1 time only: the renderer sets a `min-height` between 2 stories, and a copy for each story would keep that height.
+- `beforeEach` in `preview.ts` loads each font before a story renders. A font that arrives during a `play` moves the text, and a story that compares 2 places then fails on a slow machine.
 - `afterEach` of `preview.ts` scrolls back to the start edge. The focus in a `play` can scroll a wide story to the side, and its left column is then out of view. `scrollAtOnce` turns the smooth scroll off during a `play`, because Chromium adds 1 step to a smooth scroll that stops.
 - `paintFrame` gives the frame around the story the page colour. The mode does not set `color-scheme`, so without it the strip of the scrollbar is white in the dark mode.
 - `parameters.a11y.options` turns on the axe rule `target-size` (24 px), which axe has off.

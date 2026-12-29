@@ -126,6 +126,15 @@ describe('SearchDialog: the filters and the message from the keyboard', () => {
     expect(element('[aria-selected="true"] [data-part="enter"]').textContent).toBe('↵');
   });
 
+  it('marks no result while it is closed, so new results look as the first ones', () => {
+    const { root } = setup('data-mark-first');
+    stop = bindSearchDialog(root);
+    showResults(root, [{ label: 'Stores', items: [{ label: 'Lund', href: '/stores/3' }] }]);
+    expect(marked()).toBeUndefined();
+    openSearch(root);
+    expect(element('[aria-selected="true"] [data-part="name"]').textContent).toBe('Lund');
+  });
+
   it('closes on Tab, gives the focus back and then sends the text 1 time', () => {
     const { root, layer, write, events } = opened('', endRow);
     write('Count the orders');

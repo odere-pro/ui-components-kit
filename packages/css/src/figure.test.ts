@@ -31,3 +31,9 @@ test('C-8 the open button of a Figure does not print', () => {
   assert.ok(declared(mediaOf(css, 'print'), button, 'display: none'));
   assert.ok(declared(css, `[data-mode='print'] ${button}`, 'display: none'));
 });
+
+test('C-8 the open window of a Figure does not print', () => {
+  const shown = '.ui-figure > .ui-dialog:modal';
+  assert.ok(declared(css, shown, 'display: flex'));
+  assert.ok(declared(mediaOf(css, 'print'), shown, 'display: none'));
+});

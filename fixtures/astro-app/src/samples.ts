@@ -37,6 +37,7 @@ const own: Record<string, (copy: number) => Values> = {
     errors: [{ name: `store-${copy}`, text: 'Name: Give the store a name.' }],
   }),
   Field: filled,
+  Figure: () => ({ openLabel: 'Open large', closeLabel: 'Close' }),
   FilterBar: (copy) => ({ table: `orders-${copy}` }),
   Frame: () => ({ rightLabel: 'On this page', sideControls: true }),
   Kbd: () => ({ macKeys: ['⌘', 'K'], macLabel: 'Command K' }),

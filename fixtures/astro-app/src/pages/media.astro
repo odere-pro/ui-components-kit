@@ -1,16 +1,61 @@
 ---
 import '@odere-pro/ui-components-kit-css/theme.css';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import Table from '@odere-pro/ui-components-kit-astro/Table.astro';
 import Sample from '../components/Sample.astro';
 import { fixturesOf, names } from '../samples';
+
+const openedStatus = {
+  label: 'Status of the store',
+  items: [{ label: 'Import stopped', value: 'log', tone: 'fail', expanded: true }],
+};
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>Each fixture</title>
+    <style is:global>
+      [data-sample='CardGrid'] {
+        inline-size: 900px;
+      }
+
+      .narrow {
+        inline-size: 320px;
+      }
+    </style>
   </head>
   <body>
     <p data-probe id="probe" style="transition: color 1s; animation: probe 1s">Text.</p>
     {names.map((name) => fixturesOf(name).map((values) => <Sample name={name} values={values} />))}
+    <Sample
+      name="Section"
+      values={{ ...fixturesOf('Section')[0], linkLabel: 'Link to this section' }}
+    />
+    <Sample name="StatusBar" values={openedStatus} />
+    <div class="narrow"><Sample name="Frame" values={fixturesOf('Frame')[0]} /></div>
+    <div class="narrow"><Sample name="Breadcrumbs" values={fixturesOf('Breadcrumbs')[0]} /></div>
+    <Table caption="Orders with notes" head={['Order', 'Store']} rows={[]} data-sample="Table">
+      <Fragment slot="rowsContent">
+        <thead>
+          <tr>
+            <th scope="col">Order</th>
+            <th scope="col">Store</th>
+          </tr>
+        </thead>
+        <tbody data-closed-label="Details closed" data-open-label="Details open">
+          <tr>
+            <th scope="row" data-short>1042</th>
+            <td data-short>Malmö</td>
+          </tr>
+          <tr data-part="detail-row">
+            <td colspan="2">
+              <p>The van left at 08:15.</p>
+              <Button label="Close" data-value="dismiss" />
+            </td>
+          </tr>
+        </tbody>
+      </Fragment>
+    </Table>
   </body>
 </html>

@@ -25,7 +25,7 @@ Bottom line: a Figure shows one picture or one drawing in a native `figure` elem
 - A chart in the slot keeps its width to height ratio of 1.618 to 1 (L-2, K-9). The Figure must not change the ratio of a drawing.
 - With `openLabel`, a quiet [Button](Button.md) under the drawing opens it in a window of the full screen (Q-9). The window is a native `dialog` with the behaviour of the [Dialog](Dialog.md). Its name is the caption. Escape, its close Button and a press next to it close it, and the focus goes back to the Button (WCAG 2.4.3).
 - The drawing is in the page 1 time, also while the window is open. 2 copies would share the `id` of each part of the SVG. After the window closes, the drawing is at its old place.
-- The Button has the attribute `hidden` until the behaviour binds. With no script, the drawing stays in the page. In print, no Button shows.
+- The Button has the attribute `hidden` until the behaviour binds. With no script, the drawing stays in the page. In print, no Button shows. If the window is open, it closes before the page prints, so the drawing prints at its place.
 - With `wide`, the drawing keeps a width of 864 px or more, so its text stays large enough to read. In a narrower container, it scrolls to the side in its own box. The box has `role="group"`, `tabindex="0"` and the name of the caption, so a keyboard user can scroll it (WCAG 2.1.1). The page does not scroll to the side (Q-10).
 - A drawing with links to parts of the page is hard to use for a person who cannot see it or press a small box. So the page puts a list or a Table under it, with 1 Link for each box.
 - The Figure holds no logic. It writes no style attribute and no inline handler.

@@ -17,6 +17,7 @@ export const keyboard = [
 
 const SEVERAL = /[,\r\n]+/;
 const setters = new WeakMap<HTMLElement, ShowEntries>();
+const namers = new WeakMap<HTMLElement, () => void>();
 const firsts = new WeakMap<HTMLElement, string[]>();
 
 const has = (values: readonly string[], text: string): boolean =>
@@ -104,6 +105,7 @@ export function bindEntryList(
 
     const settle = (): void => {
       const entries = entriesOf(list);
+      input.removeAttribute('name');
       for (const entry of entries) entry.input.name = root.dataset.name ?? '';
       list.hidden = entries.length === 0;
       input.required = root.dataset.required !== undefined && entries.length === 0;
@@ -230,8 +232,8 @@ export function bindEntryList(
       onReady: (hide) => (hideList = hide),
     });
     if (input.value === entriesText(values())) input.value = '';
-    input.removeAttribute('name');
     add.hidden = false;
+    namers.set(root, settle);
     settle();
 
     const life = new AbortController();
@@ -251,6 +253,7 @@ export function bindEntryList(
       drawn.disconnect();
       stopSuggestions();
       setters.delete(root);
+      namers.delete(root);
       dropMessage(status);
       for (const entry of entriesOf(list)) entry.input.removeAttribute('name');
       if (input.value === '') input.value = entriesText(values());
@@ -265,6 +268,8 @@ export function bindEntryList(
 export function setEntries(root: HTMLElement, values: readonly string[]): void {
   setters.get(root)?.([...values]);
 }
+
+export const keepNames = (root: HTMLElement): void => namers.get(root)?.();
 
 export const bindEntryLists = (scope: ParentNode, icon?: string): (() => void) =>
   bindEach(scope, '[data-ui-tag-field]', (root) => bindEntryList(root, drawEntries(root, icon)));

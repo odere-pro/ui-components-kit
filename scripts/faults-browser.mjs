@@ -152,7 +152,7 @@ export const browserFaults = [
     fault: 'The Legend of the BarChart gives a bar the name of another mark',
     file: 'packages/core/src/contracts/components/BarChart.ts',
     find: "{ key: 'context', label: texts.budget }",
-    replace: "{ key: 'context', label: `${texts.target} ${cell}` }",
+    replace: "{ key: 'context', label: texts.target ?? texts.budget }",
   },
   {
     id: 'number-side',

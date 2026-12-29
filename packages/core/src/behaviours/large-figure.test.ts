@@ -122,6 +122,15 @@ describe('Q-9 the drawing of a Figure opens in a window', () => {
     expect(place.childElementCount).toBe(1);
   });
 
+  it('closes before the page prints, so the drawing prints at its place', () => {
+    const { root, layer, trigger, place } = setup();
+    stop = bindLargeFigure(root);
+    trigger.click();
+    window.dispatchEvent(new Event('beforeprint'));
+    expect(layer.open).toBe(false);
+    expect(place.childNodes).toHaveLength(1);
+  });
+
   it('does not close again while the user holds Enter on the button', () => {
     const { root, trigger, dismiss } = setup();
     stop = bindLargeFigure(root);

@@ -59,6 +59,7 @@ export function bindLargeFigure(root: HTMLElement, given?: DrawLarge): () => voi
       close();
     };
 
+    root.ownerDocument.defaultView?.addEventListener('beforeprint', close, { signal });
     trigger.addEventListener('click', open, { signal });
     dismiss.addEventListener('click', close, { signal });
     dismiss.addEventListener('keydown', stopHeldKey, { signal });

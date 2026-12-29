@@ -2,6 +2,11 @@
 
 @layer components {
   @container ui-frame (width >= 880px) {
+    .ui-frame > aside .ui-toc,
+    .ui-frame > aside .ui-part-nav {
+      min-inline-size: 0;
+    }
+
     .ui-frame > aside .ui-toc .ui-link,
     .ui-frame > aside .ui-part-nav .ui-link {
       display: inline-block;

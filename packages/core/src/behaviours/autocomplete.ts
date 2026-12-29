@@ -218,7 +218,7 @@ export function bindAutocomplete(
         target.removeEventListener(type, listener, capture);
       for (const name of Object.keys(attributes)) input.removeAttribute(name);
       if (!had.fills) input.removeAttribute('autocomplete');
-      if (had.list) input.setAttribute('list', had.list);
+      if (had.list && root.contains(source)) input.setAttribute('list', had.list);
     };
   });
 }

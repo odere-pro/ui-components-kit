@@ -3,7 +3,7 @@ import { withThemeByDataAttribute } from '@storybook/addon-themes';
 import classicCss from '@odere-pro/ui-components-kit-tokens/classic.css?inline';
 import { withControls } from '@odere-pro/ui-components-kit-test-kit/code/controls.ts';
 import { showCode } from '@odere-pro/ui-components-kit-test-kit/code/show-code.ts';
-import { keepAttributes, paintFrame, scrollAtOnce, scrollToStart } from './canvas.ts';
+import { keepAttributes, loadFonts, paintFrame, scrollAtOnce, scrollToStart } from './canvas.ts';
 import { keepPlaceLinksInStory } from './links.ts';
 import { isMode } from './modes.ts';
 import { showProblemsAsNote } from './problem-note.ts';
@@ -65,7 +65,8 @@ export default {
     },
   },
   initialGlobals: { theme: isMode(mode) ? mode : 'dark', uiTheme: 'default' },
-  beforeEach: ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  beforeEach: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    await loadFonts(document);
     const restore = keepAttributes(canvasElement);
     scrollAtOnce(window);
     return () => {

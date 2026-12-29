@@ -98,7 +98,7 @@ export function bindSearchDialog(root: HTMLElement): () => void {
       const total = list.querySelectorAll('[role="option"]').length;
       showText(shown === 0 ? emptyText : undefined);
       list.scrollTop = 0;
-      if (markFirst || text.trim() !== '') options.move('first');
+      if ((markFirst && layer.open) || text.trim() !== '') options.move('first');
       return shown === 0 ? emptyText : countText(count, shown, total);
     };
 

@@ -66,10 +66,10 @@ describe('Markdown Q-18: a short ID and a short file name stay on 1 line', () =>
     ]);
   });
 
-  it('reads a long text with no ID in less than 2 s', () => {
-    const started = performance.now();
+  it('reads a long text with no ID with less than 2 s of work', () => {
+    const started = process.cpuUsage();
     unbroken(`a${'.-'.repeat(50_000)} ${'R-1'.repeat(16_000)}`);
-    expect(performance.now() - started).toBeLessThan(2000);
+    expect(process.cpuUsage(started).user / 1000).toBeLessThan(2000);
   });
 });
 

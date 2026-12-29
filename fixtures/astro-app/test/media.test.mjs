@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { browserName, openBrowser, openPage } from './site.mjs';
 import {
   addMediaTools,
+  markMore,
+  markOpen,
   markPart,
   openLayers,
   pixelOf,
@@ -26,7 +28,9 @@ const pageWith = async (setting) => {
   const page = await openPage(browser, '/media/#probe', setting);
   await addMediaTools(page);
   await markPart(page);
-  if (!setting?.forcedColors) await openLayers(page);
+  await markMore(page);
+  if (setting?.forcedColors) await markOpen(page);
+  else await openLayers(page);
   return page;
 };
 

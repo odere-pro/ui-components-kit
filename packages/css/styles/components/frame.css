@@ -688,7 +688,8 @@
     .ui-frame::before,
     .ui-frame::after,
     .ui-frame > [data-slot='top'],
-    .ui-frame > aside,
+    .ui-frame > [data-slot='left'],
+    .ui-frame > [data-slot='right'],
     .ui-frame > a,
     .ui-frame > :is([data-part$='-toggle'], [data-part$='-handle']) {
       display: none;

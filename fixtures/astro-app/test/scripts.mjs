@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { auraWorks } from './aura-works.mjs';
 import { formChecks } from './form-scripts.mjs';
+import { layerChecks } from './layer-scripts.mjs';
 import { frame, heard, listChecks } from './list-scripts.mjs';
 import { sideControlsWork } from './side-controls.mjs';
 
@@ -25,6 +26,7 @@ export const checks = {
   ...formChecks,
   AgentAura: auraWorks,
   ...listChecks,
+  ...layerChecks,
   async AppNav(root, page) {
     await root.evaluate((element) => {
       const { style } = element.parentElement;
@@ -99,14 +101,6 @@ export const checks = {
     const retry = root.locator('[data-value="retry"]');
     assert.equal((await heard(root, 'retry', () => retry.click())).length, 1);
   },
-  async Dialog(root, page, copy) {
-    const opener = page.locator(`[data-ui-dialog-open="dialog-${copy}"]`);
-    await opener.click();
-    assert.equal(await root.evaluate((element) => element.matches(':modal')), true);
-    const confirm = root.locator('[data-value="confirm"]');
-    assert.equal((await heard(root, 'confirm', () => confirm.click())).length, 1);
-    assert.equal(await root.isVisible(), false);
-  },
   async FilterBar(root, page, copy) {
     const rows = page.locator(`#orders-${copy} tbody tr:visible`);
     assert.equal(await rows.count(), 3);
@@ -160,13 +154,6 @@ export const checks = {
     assert.deepEqual(await currentOf(root), ['#use']);
     await scrollTo(page, 'start');
     assert.deepEqual(await currentOf(root), ['#start']);
-  },
-  async Popover(root) {
-    const panel = root.locator('[role="dialog"]');
-    await root.locator('button').first().click();
-    assert.equal(await panel.isVisible(), true);
-    await panel.press('Escape');
-    assert.equal(await panel.isVisible(), false);
   },
   async ProgressBar(root, page) {
     const text = () => root.locator('[data-ui-progress-text]').innerText();

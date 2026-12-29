@@ -19,4 +19,11 @@ export const figureFixtures = {
     caption: 'Figure 5: the steps in detail.',
     wide: true,
   },
+  large: {
+    src: SRC,
+    alt: 'The steps of one order, from the cart to the door',
+    caption: 'Figure 6: the steps of one order.',
+    openLabel: 'Open large',
+    closeLabel: 'Close',
+  },
 } satisfies Fixtures<FigureProps>;

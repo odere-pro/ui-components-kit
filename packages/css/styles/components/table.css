@@ -254,6 +254,7 @@
     > td
     > :not(button) {
     inline-size: calc(100cqi - 2 * var(--ui-space-3));
+    margin-inline-end: calc(2 * var(--ui-space-3) - 100cqi);
   }
 
   @media (scripting: enabled) {

@@ -1,7 +1,7 @@
 'use client';
 
 import '@odere-pro/ui-components-kit-css/components/tag-field.css';
-import { useCallback, useId, useState, type ComponentProps } from 'react';
+import { useCallback, useId, useLayoutEffect, useState, type ComponentProps } from 'react';
 import { flushSync } from 'react-dom';
 import {
   entriesText,
@@ -62,7 +62,6 @@ export default function TagField({ ref: page, ...props }: TagFieldProps) {
     ...attributes
   } = givenProps(tagField.props, checked('TagField', others, tagFieldProblems));
   const { entries, showEntries } = useEntries(values);
-  const [start] = useState(() => entriesText(values));
   const parts = formControlParts('tag-field', { help, message, invalidLabel }, uid);
   const sourceId = partId('tag-field', 'source', uid);
   const isDisabled = disabled === true;
@@ -76,6 +75,9 @@ export default function TagField({ ref: page, ...props }: TagFieldProps) {
     bind,
     JSON.stringify([name, required === true, countLabel, suggestions === undefined]),
   );
+  useLayoutEffect(() => {
+    if (root.current) entryList.keepNames(root.current);
+  });
   const own = {
     className: 'ui-autocomplete ui-tag-field',
     'data-part': 'root',
@@ -118,7 +120,7 @@ export default function TagField({ ref: page, ...props }: TagFieldProps) {
         id={parts.controlId}
         type="text"
         name={name}
-        defaultValue={start}
+        defaultValue={entriesText(values)}
         list={suggestions === undefined ? undefined : sourceId}
         required={required === true}
         disabled={isDisabled}

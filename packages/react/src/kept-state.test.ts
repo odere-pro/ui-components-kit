@@ -255,6 +255,10 @@ describe('a component keeps the state of its script and the focus of the user', 
         .locator('input')
         .evaluateAll((all) => all.map((input) => (input as HTMLInputElement).name));
     expect(await names()).toEqual(['', 'word']);
+    await change({ help: 'One more help text' });
+    expect(await names()).toEqual(['', 'word']);
+    expect(await field.getAttribute('value')).toBe('Stock');
+    expect(await field.inputValue()).toBe('');
     await page.locator('[data-part="entry"] > button').click();
     expect(await field.evaluate((input) => input === document.activeElement)).toBe(true);
     expect(await field.evaluate((input) => (input as HTMLInputElement).required)).toBe(true);

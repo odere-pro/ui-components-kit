@@ -41,9 +41,8 @@ test('L-3 a set of a Kbd stays on 1 line', () => {
     assert.ok(has(rules, SET, declaration), declaration);
 });
 
-test('L-4 with forced colours the edge of a sign has the text colour of the system', () => {
-  const forced = rulesOf(blockOf(componentText('kbd'), '@media (forced-colors: active)'));
-  assert.ok(has(forced, SIGN, 'border-color: CanvasText'));
+test('L-4 with forced colours the system colours the edge of a sign, so the Kbd sets nothing', () => {
+  assert.doesNotMatch(componentText('kbd'), /forced-color/);
 });
 
 test('DS-3 a Kbd reads only the variables of the section Tokens of its spec', () => {
@@ -77,8 +76,5 @@ test('C-8 in print the edge of a sign is ink, because the line token is the text
   const edges = rulesOf(componentText('kbd'))
     .flatMap((rule) => rule.declarations)
     .filter((line) => /^border(-color)?:/.test(line));
-  assert.deepEqual(edges, [
-    'border: var(--ui-border-width) solid var(--ui-color-line)',
-    'border-color: CanvasText',
-  ]);
+  assert.deepEqual(edges, ['border: var(--ui-border-width) solid var(--ui-color-line)']);
 });

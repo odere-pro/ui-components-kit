@@ -25,6 +25,16 @@ for (const [name, root] of [
     assert.doesNotMatch(css.replace(blockOf(css, WIDE), ''), /text-overflow|nowrap/);
   });
 
+  test(`K-11 the ${name} is not wider than its place in a grid`, () => {
+    const box = rulesOf(blockOf(css, WIDE)).filter(({ selectors }) =>
+      selectors.includes(`.ui-frame > aside ${root}`),
+    );
+    assert.deepEqual(
+      box.flatMap(({ declarations }) => declarations),
+      ['min-inline-size: 0'],
+    );
+  });
+
   test(`L-4 nothing but the link itself cuts a row of the ${name}`, () => {
     const cuts = rulesOf(css).filter(({ declarations }) =>
       declarations.some((text) => text.startsWith('overflow:')),

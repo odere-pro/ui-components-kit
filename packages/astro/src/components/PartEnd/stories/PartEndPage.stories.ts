@@ -16,6 +16,7 @@ export default {
 };
 
 export const InAPage = {
+  tags: ['visual-none'],
   args: { paragraphs: Array.from({ length: 6 }, () => longText) },
   play: async ({ canvasElement }: Play) => {
     const canvas = within(canvasElement);

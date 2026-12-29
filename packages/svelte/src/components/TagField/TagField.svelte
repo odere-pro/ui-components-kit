@@ -11,7 +11,7 @@
     type TagFieldProps,
   } from '@odere-pro/ui-components-kit-core';
   import { dismiss16 } from '@odere-pro/ui-components-kit-icons';
-  import { flushSync, untrack } from 'svelte';
+  import { flushSync } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { checked } from '../../checked.ts';
   import type { EventProps } from '../../events.ts';
@@ -47,7 +47,6 @@
   } = $derived(givenProps(tagField.props, checked('TagField', props, tagFieldProblems)));
   const given = $derived(JSON.stringify(values ?? []));
   let entries = $derived(JSON.parse(given) as string[]);
-  const start = untrack(() => entriesText(entries));
   const parts = $derived(formControlParts('tag-field', { help, message, invalidLabel }, uid));
   const sourceId = partId('tag-field', 'source', uid);
   const listId = partId('tag-field', 'list', uid);
@@ -87,7 +86,7 @@
     id={parts.controlId}
     type="text"
     {name}
-    defaultValue={start}
+    defaultValue={entriesText(values ?? [])}
     list={suggestions === undefined ? undefined : sourceId}
     required={required === true}
     disabled={isDisabled}
