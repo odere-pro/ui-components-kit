@@ -199,7 +199,7 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 ## L-4: Borders
 
 - Every border is 1 px. The focus ring is a 2 px outline with an offset of 2 px, so it does not move the layout.
-- A side slot of a frame touches the edge of the viewport. Its focus ring is inside its edge, from 2 px to 4 px in, so the viewport cannot cut it. An entry of a menu has the same ring inside its edge, so the ring does not touch the next entry. While the ring shows, a pressed entry has the hover fill, because the ring has less than 3:1 on the pressed fill in dark mode.
+- A side slot of a frame touches the edge of the viewport. Its focus ring is inside its edge, from 2 px to 4 px in, so the viewport cannot cut it. An entry of a menu has the same ring inside its edge, so the ring does not touch the next entry. While the ring shows, a pressed entry has the hover fill, because the ring has less than 3:1 on the pressed fill in dark mode. A ring inside an ink fill has the page colour, because the ring has 2.67:1 on that fill in the classic dark mode.
 - The border is inside the size. A button of 34 px is 34 px with its border. In CSS the padding is P − 1 px, so the space from the edge to the text is P. A menu and a toast are the exception: their line is around the padding P.
 - Every control has a border. A filled control has a transparent border, so a filled control and an outline control have the same size and the same text position. An entry of a menu has no border, because the list has the line.
 - A component has a fill or a visible border, not both. A card has a fill and no border. A menu, a toast, a dialog and a swatch are the exceptions. A menu and a toast have a fill, a 1 px line and the soft shadow (K-4 of [components.md](../../../../docs/design/components.md)). A dialog has a fill and its own shadow, with no line (K-8). The swatch of a colour value has a fill and an edge too (A-6 of [agent-parts.md](../../../../docs/design/agent-parts.md)). In print, a card has the line edge (C-8 of [colour.md](../../../../docs/design/colour.md)).
@@ -555,7 +555,7 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 
 - A separate prop turns on the seal look. The variants `plain` and `chip` stay as they are.
 - A toggle is a button with 2 states. A toggle that turns something on and off has `aria-pressed`. A toggle that opens and closes a part has `aria-expanded`. No button has the 2 attributes.
-- A toggle that is on or open has an ink fill, as the checked box of K-4. Its label and its icon have the page colour. A toggle that is off or closed has the quiet fill.
+- A toggle that is on or open has an ink fill, as the checked box of K-4. Its label and its icon have the page colour. A toggle that is off or closed has the quiet fill. The closed Button of a StatusBar and the closed WorkSummary have no fill, because they are a line of text until the user points at them.
 - The ink fill does not change on hover or while the user holds the button. It stays in print. In forced colours, it has the system colours of a selected text.
 - The toggles with `aria-pressed` are a chip, a `plain` Button with a pressed state and the ModeSwitch.
 - The toggles with `aria-expanded` are the buttons of a side column, a Menu, a Popover, a MultiSelect, an AppNav and a WorkSummary, and the Buttons of a StatusBar. The label of a Disclosure is a toggle too. It is a native `summary`, so the browser tells if it is open, and it has no `aria-expanded`. A field with a list, such as the Autocomplete, is not a button.

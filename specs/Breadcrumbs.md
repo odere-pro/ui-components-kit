@@ -22,6 +22,7 @@ Bottom line: Breadcrumbs show the path from the top of the app to the current pa
 ### The place on the page
 
 - The page puts the Breadcrumbs at the start of the content, in the padded part of the main slot.
+- The content after them starts 21 px under them, as a text under its heading (L-1). The Breadcrumbs give this space.
 - They do not go in the slot `header` of a [Frame](Frame.md), because the ink mesh holds only the title and the lead (S-2).
 - They do not go in the top bar of a phone, because it can be glass, and muted text is too weak on it (S-3).
 
@@ -118,6 +119,7 @@ The component style reads only `--ui-*` variables.
 | `color.focus`, `focus.width`, `focus.offset` | `--ui-color-focus`, `--ui-focus-width`, `--ui-focus-offset` | 2 px and 2 px | L-4 | The focus ring |
 | `radius.small` | `--ui-radius-small` | 5 px | L-5 | The corners of the focus ring |
 | `height.control` | `--ui-height-control` | 34 px | L-3 | The target of a Link on a touch screen |
+| `space.5` | `--ui-space-5` | 21 px | L-1 | Under the Breadcrumbs |
 | `space.3` | `--ui-space-3` | 8 px | L-3 | Each side of a divider, and the back chevron to its label |
 | `space.1` | `--ui-space-1` | 3 px | L-1 | Between 2 lines when the path wraps |
 | `font.sans`, `type.label.*` | `--ui-font-sans`, `--ui-type-label-*` | The Label role | T-1, T-2 | Each level |
@@ -158,6 +160,7 @@ The component style reads only `--ui-*` variables.
 | Q-1 | K-11 gives a Link an underline. The PartNav and the AppNav are exceptions. Are the Breadcrumbs one too? | A: yes, the look of a PartNav, because the list shows that they are links. B: no, each Link has its underline. The component has A |
 | Q-2 | No rule gives the sign between 2 levels | A: a chevron. B: a slash. The component has A, because a chevron shows the direction |
 | Q-3 | No rule gives the path in a narrow container | A: only the level directly above. B: the full path on more lines. The component has A |
+| Q-4 | Closed. No rule gives the space under the Breadcrumbs, and the content touched them | Owner answer, 2026-12-29: "21px". It is `space.5` |
 
 ## Proposed terms
 

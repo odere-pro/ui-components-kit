@@ -18,7 +18,7 @@
 
   const uid = $props.id();
   const props: Props = $props();
-  const { title, titleHidden, rows, max, marked, ...attributes } = $derived(
+  const { title, titleHidden, rows, max, marked, markedLabel, ...attributes } = $derived(
     givenProps(barList.props, checked('BarList', props, barListProblems)),
   );
   const bars = $derived(barListRows(rows, max));
@@ -41,10 +41,11 @@
             />{/if}{#if bar}<svg data-part="bar" aria-hidden="true" focusable="false">
               {#if bar.hasTrack}<rect width="100%" height="100%"></rect>{/if}
               <rect width={bar.fill} height="100%"></rect>
-            </svg>{/if}<span data-part="number">{text}</span>{#if note !== undefined}<Badge
-              label={note}
-              {tone}
-            />{/if}
+            </svg>{/if}<span data-part="number">{text}</span>{#if i === marked}<span
+              class="ui-visually-hidden"
+            >
+              {markedLabel}
+            </span>{/if}{#if note !== undefined}<Badge label={note} {tone} />{/if}
         </li>
       {/each}
     </ul>{/if}

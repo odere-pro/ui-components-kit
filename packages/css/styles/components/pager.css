@@ -150,7 +150,7 @@
     pointer-events: none;
   }
 
-  .ui-pager:dir(rtl) .ui-button > svg {
+  .ui-pager:is([dir='rtl'], [dir='rtl'] *) .ui-button > svg {
     scale: -1 1;
   }
 

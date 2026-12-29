@@ -70,7 +70,9 @@
     color: inherit;
   }
 
-  .ui-disclosure:not([open]):dir(rtl) > [data-part='trigger'] > [data-part='chevron'] {
+  .ui-disclosure:not([open]):is([dir='rtl'], [dir='rtl'] *)
+    > [data-part='trigger']
+    > [data-part='chevron'] {
     scale: -1 1;
   }
 

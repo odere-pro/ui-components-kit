@@ -73,6 +73,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `type.h3.*` | `--ui-type-h3-*` | 26 px, line height 30 px, weight 500, letter spacing -0.015em | T-2: H3, T-3 | The title in a DocLayout (Q-1) |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2: text | The title and the text |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2: muted | The number (Q-5) and the sign of the heading link (Q-6) |
+| `color.code.option` | `--ui-color-code-option` | C-11 gives each mode | C-11, T-1 | Code in the title, in italics and in the font of the title |
 | `space.2` | `--ui-space-2` | 5 px | L-1 | From the title to the heading link (Q-6) |
 | `space.5` | `--ui-space-5` | 21 px | L-1: a heading above its text | The gap from the title to the first text |
 | `space.8` | `--ui-space-8` | 89 px | L-1: between sections | The space above a Section that follows another, on each screen (Q-2) |

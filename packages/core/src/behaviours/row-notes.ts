@@ -1,5 +1,6 @@
 import { bindEach, bindOnce } from './shared/bind.ts';
 import { chevronIcon } from './shared/chevron-icon.ts';
+import { say } from './shared/status.ts';
 import { targetOf } from './shared/scroll-target.ts';
 
 export const keyboard = [
@@ -64,6 +65,10 @@ export function bindTableNotes(table: HTMLElement): () => void {
     const page = table.ownerDocument;
     const win = page.defaultView;
     const signs = new Map<HTMLElement, RowSigns>();
+    const status = page.createElement('span');
+    status.className = 'ui-visually-hidden';
+    status.setAttribute('role', 'status');
+    table.after(status);
 
     const isOpen = (row: HTMLElement): boolean => noteOf(row)?.dataset.open !== undefined;
 
@@ -83,6 +88,12 @@ export function bindTableNotes(table: HTMLElement): () => void {
 
     const show = (row: HTMLElement): void => {
       for (const other of signs.keys()) setOpen(other, other === row);
+    };
+
+    const turn = (row: HTMLElement): void => {
+      if (isOpen(row)) setOpen(row, false);
+      else show(row);
+      say(status, signs.get(row)?.state.textContent ?? '');
     };
 
     const goBack = (row: HTMLElement): void => {
@@ -138,8 +149,7 @@ export function bindTableNotes(table: HTMLElement): () => void {
       if (noted && target.closest('[data-value="dismiss"]')) return goBack(noted);
       const row = ownRow(target);
       if (!row || isOnControl(target, row) || endsSelection(row)) return;
-      if (isOpen(row)) setOpen(row, false);
-      else show(row);
+      turn(row);
     };
 
     const onKey = (event: KeyboardEvent): void => {
@@ -155,9 +165,7 @@ export function bindTableNotes(table: HTMLElement): () => void {
       const row = ownRow(target);
       if (row !== target || !row || (key !== 'Enter' && key !== ' ')) return;
       event.preventDefault();
-      if (event.repeat) return;
-      if (isOpen(row)) setOpen(row, false);
-      else show(row);
+      if (!event.repeat) turn(row);
     };
 
     const onAddress = (): void => {
@@ -185,6 +193,7 @@ export function bindTableNotes(table: HTMLElement): () => void {
       table.removeEventListener('keydown', onKey);
       win?.removeEventListener('hashchange', onAddress);
       [...signs.keys()].forEach(unmark);
+      status.remove();
     };
   });
 }

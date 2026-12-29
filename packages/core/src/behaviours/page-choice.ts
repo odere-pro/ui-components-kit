@@ -12,6 +12,13 @@ const BUTTON = 'button:is([data-part="previous"], [data-part="number"], [data-pa
 
 const isOff = (control: Element): boolean => control.getAttribute('aria-disabled') === 'true';
 
+const CHOICE_KEYS = /^(?:Arrow\w+|Home|End|Page(?:Up|Down)|Enter|.)$/u;
+
+const changesChoice = ({ key, ctrlKey, metaKey, altKey }: KeyboardEvent): boolean =>
+  key === 'ArrowUp' ||
+  key === 'ArrowDown' ||
+  (CHOICE_KEYS.test(key) && !(ctrlKey || metaKey || altKey));
+
 const selectOf = (target: EventTarget | null): HTMLSelectElement | null =>
   target instanceof Element ? target.closest<HTMLSelectElement>('[data-part="size"] select') : null;
 
@@ -33,7 +40,7 @@ export function bindPager(root: HTMLElement): () => void {
   const holdSelect = (event: Event): void => {
     const select = selectOf(event.target);
     if (!select || !isOff(select)) return;
-    if (!(event instanceof KeyboardEvent) || event.key !== 'Tab') event.preventDefault();
+    if (!(event instanceof KeyboardEvent) || changesChoice(event)) event.preventDefault();
   };
   return bindOnce(root, () => {
     root.addEventListener('click', onClick);
