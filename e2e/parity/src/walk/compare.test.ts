@@ -88,6 +88,26 @@ it('2 libraries are equal when 1 of them takes the unknown attributes out after 
   expect(differences).toEqual([]);
 });
 
+it('clicks a control that a press opened only when its scroll has ended', async () => {
+  const page = (words: string) => `
+<button id="more">More</button>
+<div style="block-size: 2000px"></div>
+<button id="last" hidden>Last</button>
+<p role="status"></p>
+<script>
+  let hasScrolled = false;
+  const last = document.querySelector('#last');
+  document.querySelector('#more').addEventListener('click', () => { last.hidden = false; });
+  window.addEventListener('scrollend', () => { hasScrolled = true; });
+  last.addEventListener('click', () => { document.querySelector('[role=status]').textContent = ${words}; });
+</script>`;
+  const { differences } = await compareWalks([
+    { name: 'one', folder: siteWith(page("'after the scroll'")) },
+    { name: 'two', folder: siteWith(page("hasScrolled ? 'after the scroll' : 'too early'")) },
+  ]);
+  expect(differences.filter((one) => one.walk === 'pointer')).toEqual([]);
+});
+
 it('finds an error of the page', async () => {
   const { differences } = await walk(change("'Renamed'", 'missing.name'));
   expect(differences[0]?.detail).toContain('missing is not defined');
