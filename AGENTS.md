@@ -27,7 +27,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | all checks, affected only | `make check`: `test gates`, `test lint`, `test affected`, then `pkg fixture-changed`. CI runs the same commands in parallel jobs |
 | repo checks | `make test gates` (part of `make check`, and the `pre-push` hook runs it): script tests, `docs all`, `redline all`, and the changed-line checks of the design, the specs, the tokens, the vocabulary and the skills |
 | repo lint | `make test lint` (part of `make check` and `make check-all`): ESLint, Stylelint and Prettier on the repo, also on the `.astro` files |
-| all checks, each package | `make check-all`: script tests, `docs all`, `redline all`, `test lint`, then lint, typecheck and test of each package |
+| all checks, each package | `make check-all`: script tests, `docs all`, `redline all`, `test lint`, then lint, typecheck and test of each package. `make test all` is the same without the fixture apps |
 | cache proof | `make test speed`: runs turbo twice and fails on a cache miss in the second run |
 | story measures | `make test measure`: opens each story of the static Storybook in Chromium. It fails on cut text, a page that scrolls sideways, low contrast, a missing font, a console error, or a story that depends on the story before it. `packages/astro/measure/AGENTS.md` lists each measure |
 | visual regression | `make test visual`: compares each story of the Astro and the Svelte library with its own baseline in a Linux container (needs Docker). `make test visual-update` writes the baselines, `make test visual-changed` lists the changed ones, and `make test visual-parity` compares the images of the 2 libraries. React has no full set: its stories are compared with the images of Astro ([ADR 0034](docs/adr/0034-react-uses-the-images-of-astro.md)). |
@@ -82,7 +82,7 @@ Each target is a command in a group: `make <group> [command]`. `make help` lists
 | `e2e/compare/` | The private package with the page that shows the same story of each library side by side. `make dev compare` starts it |
 | `e2e/parity/` | The private package that compares what the Astro library and each other library draw. No library imports it |
 | `.changeset/` | The Changesets config and the pending changesets |
-| `.github/workflows/` | `ci.yml` (each command of `make check`, `make test measure`, the package checks and the visual regression on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all`, `make test visual`), `release.yml` (the release, which a version tag of the owner starts. A start by hand is a dry run) |
+| `.github/workflows/` | `ci.yml` (each command of `make check`, `make test measure`, the package checks and the visual regression on each pull request and on `main`), `pages.yml` (Storybook to GitHub Pages), `nightly.yml` (`make check-all` in parallel jobs, `make test faults`, `make test visual`), `release.yml` (the release, which a version tag of the owner starts. A start by hand is a dry run) |
 | `packages/` | The packages `tokens`, `css`, `core`, `icons`, `markdown`, `astro`, `svelte` and `react`. Each has its own `AGENTS.md` |
 | `test-kit/` | The private package with the story checks that each library shares. It is never published |
 | `docs/design/` | The design system: one home for each design rule, in the 11 sections of the guide in Storybook. Its `AGENTS.md` tells how to read and change a rule |
