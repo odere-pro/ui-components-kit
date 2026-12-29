@@ -113,16 +113,6 @@ import { cities, days, stores, values } from './choice-data.ts';
       />
     </div>
     <div class="forms-choice">
-      <h3>Autocomplete</h3>
-      <Autocomplete
-        label="City of the report"
-        name="choice-city"
-        options={cities}
-        emptyLabel="No city of the list matches."
-        countLabel="Cities in the list: {count}"
-      />
-    </div>
-    <div class="forms-choice">
       <h3>TagField</h3>
       <TagField
         label="Subjects of the report"
@@ -134,6 +124,16 @@ import { cities, days, stores, values } from './choice-data.ts';
         removedText="{entry} is removed."
         knownText="{entry} is in the list already."
         help="Press Enter after each subject"
+      />
+    </div>
+    <div class="forms-choice">
+      <h3>Autocomplete</h3>
+      <Autocomplete
+        label="City of the report"
+        name="choice-city"
+        options={cities}
+        emptyLabel="No city of the list matches."
+        countLabel="Cities in the list: {count}"
       />
     </div>
     <div class="forms-choice">

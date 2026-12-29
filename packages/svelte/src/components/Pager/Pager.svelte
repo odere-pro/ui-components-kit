@@ -79,8 +79,7 @@
   {/if}
   {#if form.size !== undefined}
     <label data-part="size">
-      <span>{sizeLabel}</span>
-      <span>
+      <span>{sizeLabel}</span><span>
         <select {...form.size.attributes}>
           {#each form.size.options as rows (rows)}
             <option value={rows} selected={rows === form.size.value}>{rows}</option>

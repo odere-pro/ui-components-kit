@@ -11,7 +11,7 @@ export default function TabsPage({ action, refuses = false, items, current, ...t
   const open = items.filter(({ value }) => !closed.includes(value));
   const shown = [chosen, current].find((name) => open.some(({ value }) => value === name));
   return (
-    <>
+    <div data-tabs-page="" data-refuses={String(refuses)}>
       <Tabs
         {...tabs}
         items={open}
@@ -31,6 +31,6 @@ export default function TabsPage({ action, refuses = false, items, current, ...t
             </div>
           ),
       )}
-    </>
+    </div>
   );
 }
