@@ -25,6 +25,7 @@ timestamp: 2026-12-23T16:10:00Z
 - The user only writes messages to an agent: use a Composer.
 - The links are the main pages of the app, and all fit: use an AppNav.
 - The page only shows the keys of a shortcut: use a Kbd.
+- The user gives 1 value of a form from a long list: use an Autocomplete.
 
 ## Needs
 

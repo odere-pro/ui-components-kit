@@ -74,6 +74,7 @@ export const makeFacts = (version: string): Facts => {
   files.set('theme.md', themePage(theme, read('packages/tokens/names.md')));
   files.set('theme.json', `${JSON.stringify(theme, null, 2)}\n`);
   const needs = JSON.parse(read('packages/core/advice/needs.json')) as NeedGroup[];
+  files.set('cases.json', read('packages/core/advice/cases.json'));
   files.set('index.md', indexPage({ version, needs, components: rows, patterns }));
   return { files, problems };
 };

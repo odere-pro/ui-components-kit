@@ -25,6 +25,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The user looks for a page or a record from any place of the app: use a SearchDialog.
 - The control needs a hint, not a help text that each user reads: use a Tooltip.
 - A request failed, not a value: use an ErrorNote.
+- A form has more than 1 error: add an ErrorSummary at its top. Each Field keeps its own message.
 
 ## Needs
 

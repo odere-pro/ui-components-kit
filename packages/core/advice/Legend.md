@@ -16,6 +16,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The chart is a BulletChart, or a BarChart with a `target`: it shows its own Legend.
 - The chart is a LineChart: it has 1 line, and its title names it.
 - The words tell a state, such as pass or fail: use a Badge.
+- The chart needs words under it: put the chart and its Legend in a Figure.
 
 ## Needs
 

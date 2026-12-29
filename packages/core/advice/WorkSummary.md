@@ -16,6 +16,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The totals are the main content of the page: use StatTiles.
 - The page shows what the agent does now: use an AgentState.
 - There is no log to open: write the totals as text. The whole line is a button.
+- The user wants each step with its state: use a ProgressLog.
 
 ## Needs
 

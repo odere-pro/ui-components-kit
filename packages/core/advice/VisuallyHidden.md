@@ -17,6 +17,7 @@ timestamp: 2026-12-23T12:30:00Z
 - A Link opens a new tab: set `external` and `externalHint`.
 - The heading above a table says the same as its caption: set `captionHidden` on the Table or the DataTable.
 - Each reader needs the text: write it on the page.
+- Each user can want the hint: use a Tooltip.
 
 ## Accessibility
 

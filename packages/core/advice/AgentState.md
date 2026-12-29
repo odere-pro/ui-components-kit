@@ -22,6 +22,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The text only names the agent: use an AgentLabel.
 - The agent is done, and the user wants the totals: use a WorkSummary.
 - The user reads the input and the output of a tool: use a ToolCallCard in a ProgressLog.
+- The list shows tasks with a branch and a diff to review: use a TaskCard.
 
 ## Needs
 

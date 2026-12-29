@@ -40,6 +40,13 @@ describe('the facts of this version', () => {
     expect(names.filter((name) => !used.includes(name))).toEqual([]);
   });
 
+  it('hold the cases of a choice, and each case names files that exist', () => {
+    const cases = JSON.parse(page('cases.json')) as { use: string; not: { name: string }[] }[];
+    const named = cases.flatMap(({ use, not }) => [use, ...not.map(({ name }) => name)]);
+    expect(cases.length).toBeGreaterThan(names.length);
+    expect(named.filter((name) => !files.has(`${name}.md`))).toEqual([]);
+  });
+
   it('give each prop of each contract', () => {
     const missing = contracts.flatMap(({ name, props }) =>
       Object.keys(props)

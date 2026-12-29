@@ -22,6 +22,7 @@ timestamp: 2026-12-23T12:30:00Z
 - Each row is a task of an agent, and the user opens 1 to review it: use a TaskCard for each.
 - The item has a title, a text and its own actions: use a Card.
 - There are no rows: use an EmptyState.
+- Only 1 item has a result, and there is no table: use a Badge.
 
 ## Accessibility
 

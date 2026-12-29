@@ -17,6 +17,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The page is a screen of an app: use a PageTitle.
 - The text comes from a Markdown file: use a Markdown with the prop `part`.
 - A text changes its topic with no heading: use a Divider.
+- The unit is the full document: use a DocLayout. The Part goes in it.
 
 ## Slots
 

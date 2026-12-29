@@ -17,6 +17,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - The page shows 2 to 6 numbers: use StatTiles.
 - The picture is in a Markdown file: use a Markdown. It draws the Figure.
+- The colours of your own chart need names: add a Legend to the chart.
 
 ## Slots
 
