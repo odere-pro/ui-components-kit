@@ -6,7 +6,7 @@ docs.all: docs.standards docs.guides-check
 
 test.gates: docs.vocab
 
-check-all: docs.vocab-all
+test.all: docs.vocab-all
 
 docs.standards: ## Check the standards register
 	node scripts/standards-check.mjs

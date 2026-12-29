@@ -1,6 +1,8 @@
 .PHONY: pkg.fixture pkg.fixture-changed pkg.fixture-webkit pkg.dry-run
 
-check-all: pkg.fixture pkg.size
+test.all: pkg.size
+
+check-all: test.all pkg.fixture
 
 SIZE_BUDGET_BYTES ?=
 

@@ -16,7 +16,7 @@ jobs:
   check-all:
     name: All checks
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
@@ -26,16 +26,35 @@ jobs:
           cache: pnpm
       - run: make dev install
       - run: pnpm --filter @odere-pro/ui-components-kit-astro exec playwright install --with-deps chromium
-      - run: make check-all
+      - run: make test all
         env:
-          FIXTURE_BROWSERS: chromium,webkit
           TURBO_CONCURRENCY: '1'
       - run: make pkg pack
+
+  fixtures:
+    name: Fixture app (${{ matrix.library }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        library: [astro, react, svelte]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: make dev install
+      - run: make pkg fixture LIBRARY=${{ matrix.library }}
+        env:
+          FIXTURE_BROWSERS: chromium,webkit
 
   faults:
     name: Known faults (${{ matrix.faults }})
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -43,7 +62,8 @@ jobs:
           - core
           - tokens,css,render,story
           - story-before
-          - forced-pressed-label,current-line
+          - forced-pressed-label
+          - current-line
           - page
           - svelte-render,svelte-story
     steps:
