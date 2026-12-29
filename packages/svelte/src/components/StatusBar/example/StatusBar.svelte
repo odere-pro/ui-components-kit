@@ -4,7 +4,7 @@
   let isLogOpen = $state(false);
 </script>
 
-{#if isLogOpen}<p>The last import has 120 files.</p>{/if}
+<p hidden={!isLogOpen}>The last import has 120 files.</p>
 <StatusBar
   label="State of the app"
   items={[
