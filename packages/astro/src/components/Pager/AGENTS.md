@@ -25,6 +25,7 @@ All files of the Pager are in this folder: the code, the example, the stories an
 | `example/Pager.astro` | The example: the code to copy for a first use |
 | `example/PagerExample.stories.ts` | Shows the example in Storybook |
 | `stories/Pager.stories.ts` | The states in Storybook, each with its check |
+| `stories/PagerAnswer.astro` | Used by the stories only |
 | `stories/PagerPage.astro` | Used by the stories only |
 | `stories/change-pages.ts` | Used by the stories only |
 

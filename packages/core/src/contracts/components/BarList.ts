@@ -45,6 +45,7 @@ export const barList = defineContract({
     ),
     max: optional(number()),
     marked: optional(number()),
+    markedLabel: optional(string()),
   },
   fixtures: {
     default: { title: 'Orders for each store', rows: stores },
@@ -65,7 +66,7 @@ export const barList = defineContract({
         { label: 'Lund', value: 75, text: '75, no limit' },
       ],
     },
-    marked: { title: 'Orders for each store', rows: stores, marked: 1 },
+    marked: { title: 'Orders for each store', rows: stores, marked: 1, markedLabel: 'Your store' },
     edges: {
       title: 'Change of the stock of each store',
       rows: [
@@ -114,12 +115,15 @@ const fullProblems = <K extends string>(
     ? [`${path}${key}: the value of a full bar is more than 0`]
     : finiteProblems(props, [key], path);
 
-const markedProblems = ({ rows, marked }: Given, hasLimits: boolean): string[] => {
-  if (marked === undefined) return [];
+const markedProblems = ({ rows, marked, markedLabel }: Given, hasLimits: boolean): string[] => {
+  if (marked === undefined)
+    return markedLabel === undefined ? [] : ['markedLabel: no row is marked'];
   if (hasLimits) return ['marked: a list with limits marks no row'];
-  return Number.isInteger(marked) && marked >= 0 && marked < rows.length
-    ? []
-    : [`marked: no row has the index ${marked}`];
+  if (!Number.isInteger(marked) || marked < 0 || marked >= rows.length)
+    return [`marked: no row has the index ${marked}`];
+  return markedLabel === undefined
+    ? ['marked: a marked row needs a markedLabel, because a screen reader does not see the seal']
+    : [];
 };
 
 export const barListProblems = problemsOf(barList.props, (props) => {

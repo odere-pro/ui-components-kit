@@ -55,7 +55,7 @@ export const RowNote = {
     const ring = getComputedStyle(row);
     await expect(ring.outlineStyle).toBe('solid');
     await expect(ring.outlineWidth).toBe('2px');
-    await expect(ring.outlineOffset).toBe('-2px');
+    await expect(ring.outlineOffset).toBe('-4px');
     await expect(ring.outlineColor).toBe(tokenRgb('--ui-color-focus'));
     await userEvent.tab();
     await userEvent.tab();

@@ -78,7 +78,10 @@
     opacity: 0.4;
   }
 
-  .ui-card-grid:dir(rtl) [data-part='tools'] > :is([data-part='earlier'], [data-part='later']) svg {
+  .ui-card-grid:is([dir='rtl'], [dir='rtl'] *)
+    [data-part='tools']
+    > :is([data-part='earlier'], [data-part='later'])
+    svg {
     scale: -1 1;
   }
 

@@ -54,6 +54,7 @@ A page with rows in the slot `rowsContent` can give a row a note: more detail th
 - The row itself is the control. A press on a place of the row opens its note, and a second press closes it. A press on a Link or a Button in the row does only the action of that part. A press that ends a selection of text does nothing.
 - The behaviour writes `tabindex="0"` on the row. Enter and Space do the same as a press (WCAG 2.1.1).
 - A chevron at the start of the first cell shows that the row opens. It has the muted colour and `aria-hidden="true"`. It points down while the note is open.
+- After a press or a key on the row, a status region after the table says the new state 1 time. The focus stays on the row.
 - The `tr` has no `aria-expanded` and no role. ARIA permits `aria-expanded` on a row only in a `treegrid`, and axe reports it. A role such as `button` would take the cells away from a screen reader.
 - So the first cell holds a [VisuallyHidden](VisuallyHidden.md) text with the state, such as "Details closed" and "Details open". The page gives the 2 texts in `data-closed-label` and `data-open-label` on the `tbody`. The behaviour writes the text, and stops with no change of the table when one is missing.
 - The note is the next `tr`, with `data-part="detail-row"` and an `id`. It has 1 `td` with a `colspan` over each column. The `td` holds a heading with the name of the row, the content and a quiet Button that closes the note.

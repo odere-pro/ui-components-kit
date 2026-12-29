@@ -215,6 +215,14 @@ describe('the measures find a planted fault', () => {
     expect(found.map((finding) => finding.fault)).toEqual(['a variable has no value']);
   });
 
+  it('finds a variable with no value in the rule of a list of states', async () => {
+    const states = ':not(:hover, :has(:focus-visible, [aria-expanded="true"]))';
+    const rule = `<style>.ui-planted${states} { color: var(--gone) }</style>`;
+    const state = await plant(`${rule}<p class="ui-planted" style="${page}">Text</p>`);
+    const found = await state.evaluate(() => window.measures.look());
+    expect(found.map((finding) => finding.fault)).toEqual(['a variable has no value']);
+  });
+
   it('reads a story after its scripts ran', async () => {
     const heightOf = async (delay: number) => {
       const { page, open } = await storybook.newPage();

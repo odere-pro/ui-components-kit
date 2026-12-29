@@ -117,7 +117,7 @@ The pattern `docs/patterns/app-screen.md` gets this row in its table "Parts":
 | hover | The pointer is on a link or a closed Button | The quiet fill and the text colour (K-4). An open Button does not change (K-1) |
 | held | The user holds a link or a closed Button | Ink at 15% (K-4) |
 | open | `expanded` is `true` | The ink fill of a toggle, with the text in the page colour (K-1, Q-2) |
-| focus-visible | A link or a Button has the keyboard focus | The 2 px ring inside the edge, because the bar touches the edge of the viewport (L-4) |
+| focus-visible | A link or a Button has the keyboard focus | The 2 px ring inside the edge, because the bar touches the edge of the viewport (L-4). On the ink fill of an open Button, the ring has the page colour |
 | touch screen | The pointer is coarse | Each link and each Button is 55 px high (L-3, S-5) |
 | print | The page prints | No StatusBar (C-8) |
 

@@ -47,7 +47,11 @@ test('K-4 a link and a Button have the quiet fill on hover and 15% while held', 
 });
 
 test('K-1 an open Button has the ink fill, and it comes after hover and held', () => {
-  all(css, OPEN, ['background: var(--ui-color-text)', 'color: var(--ui-color-page)']);
+  all(css, OPEN, [
+    'outline-color: var(--ui-color-page)',
+    'background: var(--ui-color-text)',
+    'color: var(--ui-color-page)',
+  ]);
   assert.ok(css.indexOf(`${OPEN} {`) > css.indexOf(`${CONTROL} button:active`));
   all(mediaOf(css, '(forced-colors: active)'), OPEN, [
     'forced-color-adjust: none',

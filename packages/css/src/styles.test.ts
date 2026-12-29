@@ -289,3 +289,7 @@ test('M-4 the thumb is the line colour at rest and the subtle colour while the p
   assert.equal(base.match(/scrollbar-width:/g)?.length, 1);
   assert.equal(base.match(/\*:hover/g)?.length, 1);
 });
+
+test('W21-1 no style reads the direction with :dir, because a build turns it into a list of languages', () => {
+  for (const file of cssFiles()) assert.doesNotMatch(text(file), /:dir\(/, relative(root, file));
+});

@@ -99,6 +99,21 @@ describe('Table Q-21 a press, Enter and Space open and close a note', () => {
     expect([isOpen(1), stateOf(1)]).toEqual([false, 'Details closed']);
   });
 
+  it('says the new state after a press, a key and a second press', async () => {
+    start();
+    const said = async (): Promise<string | null> => {
+      await vi.waitFor(() => expect(get('[role="status"]').textContent).not.toBe(''));
+      return get('[role="status"]').textContent;
+    };
+    expect(get('[role="status"]').textContent).toBe('');
+    press('#order-1');
+    expect(await said()).toBe('Details open');
+    press('#order-1');
+    expect(await said()).toBe('Details closed');
+    key('#order-2', 'Enter');
+    expect(await said()).toBe('Details open');
+  });
+
   it('has 1 note open at a time', () => {
     start();
     press('#order-1 td');

@@ -4,6 +4,7 @@
   .ui-breadcrumbs {
     container: ui-breadcrumbs / inline-size;
     inline-size: 100%;
+    margin-block-end: var(--ui-space-5);
   }
 
   .ui-breadcrumbs > [data-part='list'] {
@@ -45,7 +46,7 @@
     margin-inline-end: var(--ui-space-3);
   }
 
-  .ui-breadcrumbs:dir(rtl) svg {
+  .ui-breadcrumbs:is([dir='rtl'], [dir='rtl'] *) svg {
     scale: -1 1;
   }
 
