@@ -116,6 +116,48 @@ export const Long = {
   },
 };
 
+const closeOnly = async (canvas: HTMLElement) => {
+  const root = await opened(canvas);
+  const close = button(canvas, 'dismiss');
+  await expect(close).toHaveFocus();
+  await expect(close).toHaveAccessibleName('Close');
+  await expect(root.querySelector('[data-part="actions"]')).toBeNull();
+  const [box, place] = [root.getBoundingClientRect(), close.getBoundingClientRect()];
+  await expect([box.right - place.right, place.top - box.top]).toEqual([34, 34]);
+  await expect([place.width, place.height]).toEqual([34, 34]);
+  await expect(place.left).toBeGreaterThanOrEqual(
+    part(canvas, 'title').getBoundingClientRect().left,
+  );
+  return root;
+};
+
+export const CloseLabel = {
+  args: fixtures.closeLabel,
+  play: async ({ canvasElement }: Play) => {
+    await closeOnly(canvasElement);
+  },
+};
+
+export const Wide = {
+  args: fixtures.wide,
+  tags: ['visual-narrow'],
+  play: async ({ canvasElement }: Play) => {
+    const root = await closeOnly(canvasElement);
+    const view = viewOf(canvasElement).width;
+    const columns = ((view - 110 - 252) / 13) * 8 + 147;
+    const width = view < 880 ? view - 42 : Math.max(672, columns);
+    await expect(Math.abs(root.getBoundingClientRect().width - width)).toBeLessThan(1);
+  },
+};
+
+export const Open = {
+  args: fixtures.open,
+  play: async ({ canvasElement }: Play) => {
+    await card(canvasElement);
+    await expect(button(canvasElement, 'confirm')).toHaveFocus();
+  },
+};
+
 export const Closes = {
   args: fixtures.default,
   play: async ({ canvasElement }: Play) => {

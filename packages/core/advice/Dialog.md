@@ -10,6 +10,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - An action deletes or changes something, such as an order, and the user cannot undo it. Set `destructive`.
 - The user gives 1 or 2 values before an action, such as a name.
+- The user reads the details of 1 thing and goes back, such as the items of an order. Set `closeLabel` in place of `confirmLabel` and `cancelLabel`, and `wide` for a table.
 
 ## Use something else when
 
@@ -24,11 +25,12 @@ timestamp: 2026-12-23T12:30:00Z
 ## Needs
 
 - A control that opens it: a Button with the attribute `data-ui-dialog-open` and the `id` of the Dialog. A script can call `dialogOpening.openDialog(element)` of `@odere-pro/ui-components-kit-core`.
+- In place of a control, your page can hold the state in `open`. The Dialog closes itself, so set `open` to `false` after `confirm` and `dismiss`.
 - A listener for the event `confirm` that does the action. The Dialog only asks.
 
 ## Slots
 
-- `default`: the fields of a short form, between the text and the buttons.
+- `default`: the fields of a short form, or the content of a Dialog with `closeLabel`, under the text.
 
 ## Accessibility
 
@@ -39,6 +41,8 @@ timestamp: 2026-12-23T12:30:00Z
 ## Mistakes
 
 - A `confirmLabel` such as "Yes". Name the action: "Delete the run".
+- `open` that stays `true` after the Dialog closed. The next `true` is no change, so the Dialog does not open again.
+- `closeLabel` on a form. The user then has no button that sends it.
 - A Dialog for each small action. The user stops to read them.
 - A wrong value in the form that closes the Dialog. Call `event.preventDefault()` in the listener of `confirm` to keep it open.
 - A Toast while a Dialog is open. It is behind the Dialog, and a screen reader does not read it.

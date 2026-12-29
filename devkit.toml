@@ -72,6 +72,7 @@ ste_keep = [
   "chooserows",
   "closable",
   "closed",
+  "closelabel",
   "code colour",
   "colour-values",
   "columns",

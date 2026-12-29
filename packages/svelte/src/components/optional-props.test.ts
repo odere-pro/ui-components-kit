@@ -74,7 +74,17 @@ const TYPES = { filters: [{ value: '', label: 'All' }] };
 const COUNTED = { detail: 'Start', detailTemplate: 'Part {part} of {total}' };
 const ACTIONS = { actionsLabel: 'Actions' };
 
+const CLOSE = { closeLabel: 'Close' };
+const PAIR = { confirmLabel: 'Send it', cancelLabel: 'Cancel' };
+
 const NEEDS: Needs = {
+  'Dialog.text': { alone: CLOSE, bare: CLOSE },
+  'Dialog.confirmLabel': { alone: { cancelLabel: 'Cancel' }, bare: CLOSE },
+  'Dialog.cancelLabel': { alone: { confirmLabel: 'Send it' }, bare: CLOSE },
+  'Dialog.closeLabel': { bare: PAIR },
+  'Dialog.destructive': { alone: PAIR, bare: PAIR },
+  'Dialog.open': { alone: CLOSE, bare: CLOSE },
+  'Dialog.wide': { alone: CLOSE, bare: CLOSE },
   'SearchDialog.filterKeys': { alone: TYPES, bare: TYPES },
   'SearchDialog.groups.0.items.0.actions': { alone: ACTIONS, bare: ACTIONS },
   'SearchDialog.groups.0.items.0.actions.0.icon': { alone: ACTIONS, bare: ACTIONS },

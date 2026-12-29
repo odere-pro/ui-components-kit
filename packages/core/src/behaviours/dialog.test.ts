@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { bindDialog, bindDialogs, closeDialog, openDialog } from './dialog.ts';
+import { bindDialog, bindDialogs, closeDialog, openDialog, setOpen } from './dialog.ts';
 
 const body = (content = '') =>
   `<h2>Delete the branch?</h2>${content}<div data-part="actions"><button type="button" data-value="dismiss">Cancel</button><button type="button" data-value="confirm">Delete</button></div>`;
@@ -51,12 +51,45 @@ describe('K-8 dialog', () => {
     expect(opener.hidden).toBe(true);
   });
 
-  it('binds nothing when a button is missing', () => {
-    const { root, main, opener } = setup();
-    main.remove();
+  it('binds nothing when no button closes it', () => {
+    const { root, cancel, opener } = setup();
+    cancel.remove();
     stop = bindDialog(root);
     expect(root.dataset.uiBound).toBeUndefined();
     expect(opener.hidden).toBe(true);
+  });
+
+  it('Q-8 with only a close button, Enter sends nothing and the button sends dismiss', () => {
+    const { root, main, cancel, opener } = setup('<input>');
+    main.remove();
+    root.prepend(cancel);
+    const events = heard(root);
+    stop = bindDialog(root);
+    opener.click();
+    const field = root.querySelector('input') as HTMLInputElement;
+    expect(press(field, 'Enter').defaultPrevented).toBe(false);
+    expect([root.open, events]).toEqual([true, []]);
+    cancel.click();
+    expect([root.open, events]).toEqual([false, ['dismiss']]);
+  });
+
+  it('Q-8 puts the first focus on the close button when there is no field', () => {
+    const { root, main, cancel, opener } = setup();
+    main.remove();
+    stop = bindDialog(root);
+    opener.click();
+    expect(document.activeElement).toBe(cancel);
+  });
+
+  it('Q-9 opens at the start with data-ui-open, and setOpen closes it with no event', () => {
+    const { root } = setup('', 'data-ui-open');
+    const events = heard(root);
+    stop = bindDialog(root);
+    expect(root.open).toBe(true);
+    setOpen(root, false);
+    expect([root.open, events]).toEqual([false, []]);
+    setOpen(root, true);
+    expect(root.open).toBe(true);
   });
 
   it('opens as a modal with the focus on the main button', () => {

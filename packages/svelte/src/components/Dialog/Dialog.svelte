@@ -3,10 +3,12 @@
   import '@odere-pro/ui-components-kit-css/components/dialog.css';
   import {
     dialog,
+    dialogOpening,
     dialogProblems,
     partId,
     type DialogProps,
   } from '@odere-pro/ui-components-kit-core';
+  import { dismiss16 } from '@odere-pro/ui-components-kit-icons';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLDialogAttributes } from 'svelte/elements';
@@ -21,10 +23,18 @@
   type Props = Own & Omit<HTMLDialogAttributes, keyof Own>;
 
   const uid = $props.id();
-  const { children, ...props }: Props = $props();
-  const { id, title, text, confirmLabel, cancelLabel, destructive, ...attributes } = $derived(
-    givenProps(dialog.props, checked('Dialog', props, dialogProblems)),
-  );
+  let { children, open = $bindable(), ...props }: Props = $props();
+  const {
+    id,
+    title,
+    text,
+    confirmLabel,
+    cancelLabel,
+    closeLabel,
+    destructive,
+    wide,
+    ...attributes
+  } = $derived(givenProps(dialog.props, checked('Dialog', props as Props, dialogProblems)));
   const titleId = partId('dialog', 'title', uid);
   const textId = partId('dialog', 'text', uid);
   const root = $derived(
@@ -34,6 +44,8 @@
         'data-part': 'root',
         'data-ui-dialog': '',
         'data-destructive': destructive === true ? '' : undefined,
+        'data-close-only': closeLabel === undefined ? undefined : '',
+        'data-wide': wide === true ? '' : undefined,
         id,
         'aria-labelledby': titleId,
         'aria-describedby': text === undefined ? undefined : textId,
@@ -41,17 +53,35 @@
       attributes,
     ),
   );
+  const followOpen = (element: HTMLDialogElement) => {
+    if (typeof open === 'boolean') dialogOpening.setOpen(element, open);
+  };
+  const tellClosed = (element: HTMLDialogElement) => {
+    const onClose = (event: Event) => {
+      if (event.target === element && !element.open && open === true) open = false;
+    };
+    element.addEventListener('close', onClose);
+    return () => element.removeEventListener('close', onClose);
+  };
 </script>
 
-<dialog {...root} {@attach whileShown(bindWithOpeners, id)}>
+<dialog
+  {...root}
+  {@attach whileShown(bindWithOpeners, id)}
+  {@attach followOpen}
+  {@attach tellClosed}
+>
+  {#if closeLabel !== undefined}<Button label={closeLabel} value="dismiss" iconAlone>
+      {@html dismiss16}
+    </Button>{/if}
   <h2 id={titleId} data-part="title">{title}</h2>
   {#if text !== undefined}<p id={textId} data-part="text">{text}</p>{/if}
   {#if children}<div data-part="content">{@render children()}</div>{/if}
-  <div data-part="actions">
-    <Button label={cancelLabel} value="dismiss" /><Button
-      label={confirmLabel}
-      value="confirm"
-      seal
-    />
-  </div>
+  {#if confirmLabel !== undefined && cancelLabel !== undefined}<div data-part="actions">
+      <Button label={cancelLabel} value="dismiss" /><Button
+        label={confirmLabel}
+        value="confirm"
+        seal
+      />
+    </div>{/if}
 </dialog>

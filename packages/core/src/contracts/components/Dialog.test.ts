@@ -14,8 +14,16 @@ describe('K-8 Dialog: one question with 2 buttons', () => {
     ).toEqual([
       'id: the id "the dialog" is not the id of an element',
       'title: the text is empty',
-      'confirmLabel: the text is empty',
-      'cancelLabel: the text is empty',
+      'confirmLabel: a Dialog with no closeLabel needs it',
+      'cancelLabel: a Dialog with no closeLabel needs it',
+    ]);
+  });
+
+  it('Q-8 takes 2 buttons or 1 close button, never both', () => {
+    const { closeLabel } = dialog.fixtures;
+    expect(dialogProblems({ ...closeLabel, confirmLabel: 'Save', destructive: true })).toEqual([
+      'confirmLabel: a Dialog with closeLabel has no other button',
+      'destructive: a Dialog with closeLabel does no action',
     ]);
   });
 

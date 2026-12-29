@@ -10,7 +10,7 @@ ButtonGroup,component,"A named row of Buttons that belong together: actions, or 
 Callout,component,"A short block apart from the text, with a line, an icon and a word",Admonition; NoteBox
 Card,component,"A filled block for one item, with a title, a text and buttons",Tile; ContentBox
 CardGrid,component,An even grid of cards that the user can put in another order,Dashboard; Masonry; TileGrid
-wide,variant,A card that takes the full row of a CardGrid,
+wide,variant,"A card that takes the full row of a CardGrid, or a Dialog of 8 columns",
 arrange,state,A CardGrid in which the user can move and remove the cards,edit mode
 ChatBubble,component,One message of the user in the chat with an agent,MessageBubble; SpeechBubble
 Composer,component,"The field where the user writes to an agent, with a button to send",PromptBox; ChatInput
@@ -304,6 +304,7 @@ ink fill,token-role,"The fill of a toggle that is on or open (K-1): the text col
 code colour,token-role,"The colour of a part of a code block (C-11): `color.code.option`, `color.code.name`, `color.code.string` or `color.code.comment`",syntax theme
 short cell,anatomy,"A body cell of a Table or a DataTable with a text of 32 characters or less. It has `data-short` and stays on 1 line",
 short ID,anatomy,"An ID or a file name of 24 characters or less in a Markdown text. It has `data-unbroken` and stays on 1 line",
+closeLabel,anatomy,The name of the button that closes the window of a Figure or a Dialog that asks nothing,
 sortable,anatomy,The prop of a Table with the columns that the user can sort,orderable
 sortColumn,anatomy,The prop of a Table with the index of the sorted column,
 sortDirection,anatomy,"The prop of a Table with the direction of the sorted column: `ascending` or `descending`",

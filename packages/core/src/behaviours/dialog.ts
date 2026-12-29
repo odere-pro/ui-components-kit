@@ -18,11 +18,13 @@ const openers = new WeakMap<HTMLDialogElement, HTMLElement>();
 let shown: HTMLDialogElement | undefined;
 
 const buttonOf = (root: HTMLElement, value: string): HTMLButtonElement | null =>
-  root.querySelector(`:scope > [data-part="actions"] > button[data-value="${value}"]`);
+  root.querySelector(
+    `:scope > [data-part="actions"] > button[data-value="${value}"], :scope > button[data-value="${value}"]`,
+  );
 
 const firstFocus = (root: HTMLDialogElement): HTMLElement | null => {
   if (root.dataset.destructive !== undefined) return buttonOf(root, 'dismiss');
-  return firstField(root) ?? buttonOf(root, 'confirm');
+  return firstField(root) ?? buttonOf(root, 'confirm') ?? buttonOf(root, 'dismiss');
 };
 
 export function openDialog(root: HTMLDialogElement, opener?: HTMLElement): void {
@@ -48,6 +50,11 @@ export function closeDialog(root: HTMLDialogElement): void {
   returnFocus(root);
 }
 
+export const setOpen = (root: HTMLDialogElement, isOpen: boolean): void => {
+  if (isOpen) openDialog(root);
+  else closeDialog(root);
+};
+
 const send = (root: HTMLDialogElement, type: 'confirm' | 'dismiss'): boolean =>
   root.dispatchEvent(new CustomEvent(type, { bubbles: true, cancelable: type === 'confirm' }));
 
@@ -63,7 +70,7 @@ export function bindDialog(root: HTMLDialogElement): () => void {
   return bindOnce(root, () => {
     const main = buttonOf(root, 'confirm');
     const cancel = buttonOf(root, 'dismiss');
-    if (!main || !cancel) return undefined;
+    if (!cancel) return undefined;
     const controls = [
       ...root.ownerDocument.querySelectorAll<HTMLElement>('[data-ui-dialog-open]'),
     ].filter((control) => control.dataset.uiDialogOpen === root.id);
@@ -88,12 +95,12 @@ export function bindDialog(root: HTMLDialogElement): () => void {
     };
     const onKey = (event: KeyboardEvent): void => {
       if (event.target instanceof HTMLButtonElement) stopHeldKey(event);
-      if (event.key !== 'Enter' || event.defaultPrevented || event.isComposing) return;
+      if (!main || event.key !== 'Enter' || event.defaultPrevented || event.isComposing) return;
       if (!isOneLine(event.target) || isInPopover(root, event.target)) return;
       event.preventDefault();
       if (!event.repeat) confirm();
     };
-    main.addEventListener('click', confirm);
+    main?.addEventListener('click', confirm);
     cancel.addEventListener('click', dismiss);
     root.addEventListener('cancel', onCancel);
     root.addEventListener('close', onClose);
@@ -102,8 +109,9 @@ export function bindDialog(root: HTMLDialogElement): () => void {
       control.addEventListener('click', onOpen);
       control.hidden = false;
     }
+    if (root.dataset.uiOpen !== undefined) openDialog(root);
     return () => {
-      main.removeEventListener('click', confirm);
+      main?.removeEventListener('click', confirm);
       cancel.removeEventListener('click', dismiss);
       root.removeEventListener('cancel', onCancel);
       root.removeEventListener('close', onClose);

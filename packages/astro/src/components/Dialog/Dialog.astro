@@ -9,6 +9,7 @@ import {
   rootAttributes,
   type DialogProps,
 } from '@odere-pro/ui-components-kit-core';
+import { dismiss16 } from '@odere-pro/ui-components-kit-icons';
 import type { HTMLAttributes } from 'astro/types';
 import Button from '../Button/Button.astro';
 
@@ -17,10 +18,18 @@ type Props = DialogProps & Omit<HTMLAttributes<'dialog'>, keyof DialogProps>;
 const problems = dialogProblems(Astro.props);
 if (problems.length > 0) throw new Error(`Dialog: ${problems.join('; ')}`);
 
-const { id, title, text, confirmLabel, cancelLabel, destructive, ...attributes } = givenProps(
-  dialog.props,
-  Astro.props,
-);
+const {
+  id,
+  title,
+  text,
+  confirmLabel,
+  cancelLabel,
+  closeLabel,
+  destructive,
+  open,
+  wide,
+  ...attributes
+} = givenProps(dialog.props, Astro.props);
 const titleId = partId('dialog', 'title');
 const textId = text === undefined ? undefined : partId('dialog', 'text');
 const root = rootAttributes(
@@ -29,6 +38,9 @@ const root = rootAttributes(
     'data-part': 'root',
     'data-ui-dialog': '',
     'data-destructive': destructive === true ? '' : undefined,
+    'data-close-only': closeLabel === undefined ? undefined : '',
+    'data-wide': wide === true ? '' : undefined,
+    'data-ui-open': open === true ? '' : undefined,
     id,
     'aria-labelledby': titleId,
     'aria-describedby': textId,
@@ -38,13 +50,16 @@ const root = rootAttributes(
 ---
 
 <dialog {...root}>
+  {closeLabel !== undefined && <Button label={closeLabel} value="dismiss" iconAlone
+    ><Fragment set:html={dismiss16}
+  /></Button>}
   <h2 id={titleId} data-part="title">{title}</h2>
   {text !== undefined && <p id={textId} data-part="text">{text}</p>}
   {Astro.slots.has('default') && <div data-part="content"><slot /></div>}
-  <div data-part="actions">
+  {confirmLabel !== undefined && cancelLabel !== undefined && <div data-part="actions">
     <Button label={cancelLabel} value="dismiss" />
     <Button label={confirmLabel} value="confirm" seal />
-  </div>
+  </div>}
 </dialog>
 
 <script>

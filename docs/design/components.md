@@ -154,10 +154,12 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Fill | `color.surface` | As a card |
 | Title | The role H3 of T-2, with the element `h2` | The dialog is its own part of the page |
 | Width | 5 columns of the grid of L-2, from the width of the viewport, and 420 px (`width.dialog`) or more | Below 880 px, the full width less 21 px at each side |
+| Wide | 8 columns, and 672 px (`width.measure`) or more | For content that needs the space, such as a table. Below 880 px, as the width above |
 | Shadow | 13 px down, 34 px blur, 16% black | `shadow.dialog` of L-4. No line |
 | Behind it | The scrim | C-10 of [colour.md](colour.md) |
 
 - A dialog has one seal button for its main action and a quiet button to cancel (C-3).
+- A dialog that asks nothing has one quiet button with the icon `dismiss` at its top end, 34 px from each edge, and no seal button. The button stays in view while the content scrolls.
 - From 880 px to about 1240 px, 5 columns are narrower than 420 px, and 279 px at 880 px is too narrow for a question with 2 buttons. Open: the owner confirms the least width (Q-6 of `specs/Dialog.md`).
 - Exception: the window of a `Figure` that shows its drawing large. It is as large as the viewport less 13 px at each side, with a padding of 13 px.
 - A dialog is in the centre of the viewport, also on a phone. The library has no sheet at the bottom edge.
