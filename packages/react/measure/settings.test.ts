@@ -19,7 +19,6 @@ const freeTexts = {
   'components-lead--default': '.ui-lead',
   'components-legend--default': '.ui-legend',
   'components-link--default': '.ui-link',
-  'components-modeswitch--default': '.ui-mode-switch > button',
   'components-pagetitle--default': '.ui-page-title > .ui-lead',
   'components-pagetitle--no-lead': '.ui-page-title > h1',
   'components-progressbar--default': '.ui-progress-bar',

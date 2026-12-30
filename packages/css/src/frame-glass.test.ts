@@ -46,12 +46,12 @@ test('S-3, C-5 each link, muted text, icon and current link of the bar has the t
   assert.deepEqual(declarationsOf(narrow, `${BARS} .ui-link[aria-current]`), [
     'font-weight: var(--ui-type-h4-weight)',
   ]);
-  const quiet = `${BARS} .ui-button:not([data-seal], [aria-expanded='true'], [aria-pressed='true'])`;
+  const quiet = `${BARS} .ui-button:not([data-seal], [aria-expanded='true'], [aria-pressed='true']:not(.ui-mode-switch > *))`;
   assert.deepEqual(declarationsOf(narrow, `${quiet} > svg`), ['color: var(--ui-color-text)']);
 });
 
-test('C-5 a quiet Button in the bar has the side ground under its fill in each state', () => {
-  const quiet = `${BARS} .ui-button:not([data-seal], [aria-expanded='true'], [aria-pressed='true'])`;
+test('C-5 a quiet Button and a ModeSwitch in the bar have the side ground under its fill in each state', () => {
+  const quiet = `${BARS} .ui-button:not([data-seal], [aria-expanded='true'], [aria-pressed='true']:not(.ui-mode-switch > *))`;
   for (const [state, fill] of [
     ['', 'quiet'],
     [':hover:not(:disabled)', 'quiet-hover'],
