@@ -24,7 +24,6 @@ All files of the AppNav are in this folder: the code, the example, the stories a
 | `AppNav.test.ts` | The tests of the HTML that it renders |
 | `example/AppNav.astro` | The example: the code to copy for a first use |
 | `example/AppNavExample.stories.ts` | Shows the example in Storybook |
-| `parts/NavLink.astro` | A helper of the component |
 | `stories/AppNav.stories.ts` | The states in Storybook, each with its check |
 | `stories/AppNavFramed.astro` | Used by the stories only |
 | `stories/AppNavFramed.stories.ts` | More cases in Storybook, each with its check |
@@ -34,7 +33,7 @@ All files of the AppNav are in this folder: the code, the example, the stories a
 The component needs:
 
 - Other components: [Button](../Button)
-- Shared files: [icon-named.ts](../../icon-named.ts), [page-binds.ts](../../page-binds.ts)
+- Shared files: [icon-named.ts](../../icon-named.ts), [list/NavLink.astro](../../list/NavLink.astro), [page-binds.ts](../../page-binds.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
