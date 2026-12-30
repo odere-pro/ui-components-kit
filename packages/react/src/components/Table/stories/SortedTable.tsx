@@ -11,6 +11,7 @@ export default function SortedTable() {
   return (
     <Table
       {...texts}
+      data-sorts-rows=""
       rows={shown.map(rowOf)}
       sortColumn={sort.column}
       sortDirection={sort.direction}

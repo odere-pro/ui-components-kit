@@ -5,7 +5,9 @@ const nameOf = (row: Element): string => row.querySelector('th')?.textContent.tr
 
 export const sortsRows = (page: ParentNode & EventTarget): (() => void) => {
   const boxOf = (event: Event): HTMLElement | null =>
-    event.target instanceof Element ? event.target.closest<HTMLElement>('.ui-table') : null;
+    event.target instanceof Element
+      ? event.target.closest<HTMLElement>('.ui-table[data-sorts-rows]')
+      : null;
   const onSort = (event: Event): void => {
     const box = boxOf(event);
     const body = box?.querySelector('tbody');
