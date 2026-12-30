@@ -93,7 +93,7 @@ With `sideControls`, each side slot has an edge and a toggle (S-6). Their names 
 | No controls | On the top bar step, in print and with no script. The right slot has no controls below 1266 px. A collapsed slot then shows again (S-5, S-6) |
 | 2 Frames | A page has 1 Frame. If a tool shows 2, they have the same widths and the same state (S-6) |
 
-The behaviour keeps the choice in the local storage. A browser that refuses the storage keeps it until the page closes.
+The behaviour keeps the choice in the local storage. A browser that refuses the storage keeps it until the page closes. When the browser gives a page back from its cache, such as after the Back button, the page reads the choice again. A second open tab keeps its own columns until its next load, because its window can have another width.
 
 | Key | Value |
 |---|---|
