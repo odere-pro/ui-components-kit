@@ -76,7 +76,11 @@ Bottom line: an AppNav shows the links to the pages of an app and marks the curr
 | `items[].current` | `boolean` | No value | The user reads this page now. One item or none has it |
 | `items[].group` | `string` | No value | The name of the group of the item. The items of 1 group are next to each other |
 
-- A press on a button item sends the bubbling event `chooseItem` with `{ value }`. The page then does the work. In Svelte the listener is `onchooseItem`, and in React `onChooseItem`. The links are native and send no event.
+| Event | Payload | When |
+|---|---|---|
+| `chooseItem` | `{ value }` | The user presses a button item. The page then does the work |
+
+- The event is a DOM `CustomEvent` that bubbles. See [Events](README.md#events). In Svelte the listener is `onchooseItem`, and in React `onChooseItem`. The links are native and send no event.
 - On a phone, and in the list "More", a press on a button item closes the list first. The focus goes back to the button of the list. Then the event goes out, so a dialog that the page opens gives the focus back to a control that shows.
 - Core refuses an empty `label`, an empty `menuLabel`, an item with an empty `label`, an empty array and 2 items with `current`. It also refuses an item with a `href` and a `value`, or with neither. A button item with `current` and 2 items with the same `value` are errors too. It also refuses a group in 2 places, an item with no group after a group, and a group together with `moreLabel`.
 
@@ -186,7 +190,7 @@ These cases are not fixtures of the core contract:
 | Q-16 | To confirm. No rule gives the look of a group in the navigation | Built, to confirm: the name in the Label role and the muted colour, at the left edge of the texts of the links. 24 px before the name: 21 px and the 3 px between 2 rows. 5 px after it. In the open list of a phone, 13 px before the first name |
 | Q-17 | To confirm. No rule gives the look of a count in a navigation row, or of a row that is an action | Built, to confirm: the count has the Small role in the muted colour at the end of the row, as a count of [Tabs](Tabs.md). A button item looks as a link of the list, because it does the same job for the user: it opens a part of the app. The other option is a Button under the list |
 | Q-18 | To confirm. No rule gives a navigation with icons alone | Built, to confirm: 34 by 34 px for each item, the label in a native `title` that shows only on this form, the count as a square mark of 5 px (`space.2`), and a line of 3 by 21 px (`space.1`, `space.5`) for the current page. The page colour alone has too low a contrast to mark it. The other option shows a [Tooltip](Tooltip.md) on each item. An item with no icon shows the start of its label. The names of the groups hide, and 8 px more is between 2 groups |
-| Q-19 | To confirm. S-5 gives a phone a top bar, and no bar at the bottom | Built, to confirm: the icon above the label in the Small role, with no fill. The current item has the page colour. The names of the groups hide. The count is 13 px (`space.4`) after the middle of the icon. A label that is too long ends with "…". Use 5 items or fewer, so that each one is 64 px wide or more on a screen of 320 px |
+| Q-19 | To confirm. S-5 gives a phone a top bar, and no bar at the bottom | Built, to confirm: the icon above the label in the Small role, with no fill. The current item has the page colour. The names of the groups hide. The count is 13 px (`space.4`) after the middle of the icon. A label that is too long ends with "…". The bar has the side colour and a line, so it needs an exception in L-4. Use 5 items or fewer, so that each one is 64 px wide or more on a screen of 320 px |
 
 ## Proposed terms
 

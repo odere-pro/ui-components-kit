@@ -77,6 +77,16 @@ describe('S-6 a page opens and closes a side of the Frame', () => {
     expect(document.activeElement).toBe(out);
   });
 
+  it('gives the focus of an edge to the toggle when the side closes, also for a rail', () => {
+    for (const attributes of ['', 'data-ui-left-rail']) {
+      const { frame, toggle } = addFrame(attributes);
+      setSideOpen(document, 'left', true);
+      frame.querySelector<HTMLElement>('[data-part="left-handle"]')?.focus();
+      setSideOpen(document, 'left', false);
+      expect(document.activeElement).toBe(toggle('left'));
+    }
+  });
+
   it('leaves the focus in a side that stays as a rail', () => {
     const { column } = addFrame('data-ui-left-rail');
     const link = column('left').querySelector('a');

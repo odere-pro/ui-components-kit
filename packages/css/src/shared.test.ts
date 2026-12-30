@@ -52,7 +52,7 @@ const copies: Record<string, string[]> = {
     'toast',
     'tooltip',
   ],
-  'clip-path: inset(50%)': ['visually-hidden'],
+  'clip-path: inset(50%)': ['app-nav', 'visually-hidden'],
 };
 
 test('L-2 each import of a component file is a file of the package', () => {

@@ -1,5 +1,5 @@
 import { searchDialog, searchWindow } from '@odere-pro/ui-components-kit-core';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { stopComponentScripts } from '../../../test/component-scripts.ts';
@@ -194,6 +194,11 @@ export const ResultKeys = {
     await expect(signs).toEqual([[isMac() ? '⌘' : 'Ctrl', 'I'], ['F2']]);
     const row = within(canvasElement).getByRole('option', { name: /^New order$/ });
     await expect(row).toHaveAttribute('aria-keyshortcuts', 'Control+I Meta+I');
+    for (let step = 0; step < 9 && row.ariaSelected !== 'true'; step += 1)
+      await userEvent.keyboard('{ArrowDown}');
+    await expect(row).toHaveAttribute('aria-selected', 'true');
+    const key = firstOf<HTMLElement>(row, 'kbd');
+    await waitFor(() => expect(getComputedStyle(key).color).toBe(tokenRgb('--ui-color-text')));
     const list = within(canvasElement).getByRole('listbox');
     const before = markupOf(list);
     const root = firstOf<HTMLElement>(canvasElement, '[data-ui-search-dialog]');

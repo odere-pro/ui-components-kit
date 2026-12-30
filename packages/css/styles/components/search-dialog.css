@@ -296,7 +296,7 @@
 
   .ui-search-dialog
     [data-part='result']:is(:hover, :active, [aria-selected='true'])
-    :is([data-part='divider'], [data-part='context'], [data-part='end']) {
+    :is([data-part='divider'], [data-part='context'], [data-part='end'], [data-part='keys'] > kbd) {
     color: var(--ui-color-text);
   }
 

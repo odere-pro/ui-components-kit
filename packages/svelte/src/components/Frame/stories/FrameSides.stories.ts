@@ -17,6 +17,11 @@ type Play = { canvasElement: HTMLElement };
 const { fixtures } = frame;
 const pages = { ...appNav.fixtures.counts, appName: 'Store' };
 const left = { component: AppNav, props: pages };
+const icons = ['home', 'folder', 'settings', 'chat_multiple', 'add'];
+const grouped = {
+  ...appNav.fixtures.groups,
+  items: (appNav.fixtures.groups?.items ?? []).map((item, at) => ({ ...item, icon: icons[at] })),
+};
 const right = { component: StoryList, props: { items: ['Overview', 'Set up', 'Use'] } };
 const main = {
   component: StoryText,
@@ -88,6 +93,26 @@ export const LeftRail = {
   },
 };
 
+export const RailGroups = {
+  beforeEach: keepSides,
+  args: { ...fixtures.leftRail, slots: { ...slots, left: { component: AppNav, props: grouped } } },
+  play: async ({ canvasElement }: Play) => {
+    started(canvasElement, 1440);
+    sideColumns.setSideOpen(canvasElement, 'left', false);
+    const names = canvasElement.querySelectorAll('[data-part="group"] > p');
+    await expect(names).toHaveLength(2);
+    for (const name of names) await expect(name).not.toBeVisible();
+    const lists = [...canvasElement.querySelectorAll('[data-part="group"] > ul')];
+    await expect(lists[0]).toHaveAccessibleName('Guides');
+    const links = [...canvasElement.querySelectorAll('li > a')].map((link) =>
+      link.getBoundingClientRect(),
+    );
+    const gap = (at: number) => (links[at + 1]?.top ?? 0) - (links[at]?.bottom ?? 0);
+    await near(gap(2) - gap(1), 8, 'more space between 2 groups');
+    for (const { left: start } of links) await near(start, links[0]?.left ?? 0, '1 column');
+  },
+};
+
 export const RightOverlay = {
   beforeEach: keepSides,
   args: { ...fixtures.rightOverlay, slots },
@@ -107,6 +132,11 @@ export const RightOverlay = {
     await near(box.right, boxOf(canvasElement, '.ui-frame').right, 'end of the side');
     await expect(boxOf(canvasElement, 'main').width).toBe(before);
     await expect(getComputedStyle(side).boxShadow).toBe('none');
+    document.documentElement.setAttribute('data-right-collapsed', '');
+    await waitFor(() =>
+      expect(getComputedStyle(button).backgroundColor).toBe(tokenRgb('--ui-color-text')),
+    );
+    document.documentElement.removeAttribute('data-right-collapsed');
     const own = button.getBoundingClientRect();
     const topmost = document.elementFromPoint(own.left + 17, own.top + 17);
     await expect(button.contains(topmost)).toBe(true);
@@ -178,6 +208,15 @@ export const RightOverlayNarrows = {
     await expect(side).toBeVisible();
     await expect(side).toHaveFocus();
     await userEvent.keyboard('{Escape}');
+    await expect(side).not.toBeVisible();
+    canvasElement.style.inlineSize = '1440px';
+    const edge = firstOf<HTMLElement>(canvasElement, '[data-part="right-handle"]');
+    const button = firstOf<HTMLElement>(canvasElement, '[data-part="right-toggle"] button');
+    await waitFor(() => expect(button).toHaveAttribute('aria-expanded', 'true'));
+    edge.focus();
+    await expect(edge).toHaveFocus();
+    canvasElement.style.inlineSize = '1100px';
+    await waitFor(() => expect(button).toHaveFocus());
     await expect(side).not.toBeVisible();
   },
 };

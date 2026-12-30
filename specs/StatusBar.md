@@ -188,7 +188,7 @@ The component style reads only `--ui-*` variables.
 |---|---|---|
 | Q-1 | No rule gives the ground of a bar at the bottom | A: the page colour with a line above. B: the side colour, as the side column (S-1). The component has A, because the mark of the tone `pass` has only 2.85:1 on the side colour in light mode |
 | Q-2 | Closed. A Button with `expanded` opens and closes a part of the page. In a quiet bar, the ink fill is a strong sign | K-1 gives the ink fill to each toggle that opens and closes a part. So the open Button has it, as each other toggle |
-| Q-3 | Who keeps the bar in view? | A: the page or the [Frame](Frame.md), with a slot at the bottom that comes in its own change. B: the bar itself, with a fixed place. The component has A |
+| Q-3 | Who keeps the bar in view? | A: the page or the [Frame](Frame.md), with its slot `status`. B: the bar itself, with a fixed place. The component has A |
 | Q-4 | No rule gives a mark for work that goes on. K-3 has 3 tones, and none of them says it | A: the square mark in the colour of the state working (C-4), only in a StatusBar. B: a mark that moves. C: no mark. The component has A, because M-3 keeps motion for the work of an agent |
 | Q-5 | No rule tells how an item shows its shortcut | A: the signs of a Kbd after the text. B: only in the `title`. The component has A, because a `title` does not show for a keyboard |
 

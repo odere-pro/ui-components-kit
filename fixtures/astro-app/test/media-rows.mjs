@@ -2,6 +2,7 @@ const band = '.ui-agent-state[data-state="working"] > span:last-child';
 const title = '.ui-progress-log summary[data-state="working"] > [data-part="title"]';
 const cards = '.ui-card, .ui-change-preview, .ui-review-panel, .ui-task-card';
 const page = '.ui-app-nav a[aria-current="page"]';
+const railCount = (item) => `[data-ui-left-rail] .ui-app-nav a${item} > [data-part="count"]`;
 const pressed = '.ui-button[aria-pressed="true"]';
 const openLine = '.ui-work-summary[aria-expanded="true"]';
 const current = '.ui-review-panel > ul > li > .ui-button[aria-current="true"]';
@@ -157,6 +158,8 @@ export const rows = {
     [page, 'background-color', 'Highlight'],
     [page, 'color', 'HighlightText'],
     [page, 'outline-color', 'HighlightText'],
+    [railCount(':not([aria-current])'), 'background-color', 'CanvasText'],
+    [railCount('[aria-current]'), 'background-color', 'HighlightText'],
     ['.ui-agent-state > span[aria-hidden="true"]', 'background-color', 'CanvasText'],
     [swatch, 'border-top-color', 'CanvasText'],
     [band, 'background-image', 'none'],

@@ -6,6 +6,7 @@ import {
   markMore,
   markOpen,
   markPart,
+  markRail,
   openLayers,
   pixelOf,
   problemsOf,
@@ -29,6 +30,7 @@ const pageWith = async (setting) => {
   await addMediaTools(page);
   await markPart(page);
   await markMore(page);
+  await markRail(page);
   if (setting?.forcedColors) await markOpen(page);
   else await openLayers(page);
   return page;

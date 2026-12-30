@@ -322,7 +322,7 @@ mutedRows,anatomy,The rows of a Table that count less. They have the muted colou
 markedRow,anatomy,The 1 row of a Table that matters. It has a line in the seal,highlighted row
 barColumn,anatomy,The column of a Table with a bar after each number,
 bars,anatomy,The values of the bars in a column of a Table,
-total,anatomy,The last row of a Table or a BarList. It holds the sum,
+total,anatomy,"The last row of a Table or a BarList. It holds the sum. In a SearchDialog, the number of results that the page has",
 sortable,anatomy,The prop of a Table with the columns that the user can sort,orderable
 sortColumn,anatomy,The prop of a Table with the index of the sorted column,
 sortDirection,anatomy,"The prop of a Table with the direction of the sorted column: `ascending` or `descending`",
@@ -345,5 +345,3 @@ phoneNav,anatomy,"The slot of a Frame for an AppNav at the bottom of the screen 
 cutText,anatomy,"The note under the results of a SearchDialog that are cut. It gives the number that shows and the total",moreText; truncatedText
 bottom,anatomy,"The slot of a Frame for a panel at the bottom of the screen, such as a log",drawer; tray
 status,anatomy,"The slot of a Frame for a StatusBar at the bottom of the screen",footer
-total,anatomy,"The number of results that a page has, when it gives a SearchDialog only the first ones",
-set,anatomy,"The prop of an entry of a Menu with the name of the set of choices that the entry belongs to, such as ""Order"". A menu shows the entries of 1 set next to each other",

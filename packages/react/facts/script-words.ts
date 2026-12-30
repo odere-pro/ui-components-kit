@@ -63,6 +63,10 @@ export const SCRIPT_WORDS: readonly (readonly [RegExp, string])[] = [
     'Then give a new array to the prop `groups` from your state. Keep the same array until the answer comes, and drop an answer to an older text. If the server does not answer, call `searchWindow.showMessage(root, message)` of `@odere-pro/ui-components-kit-core`, with the element of the `ref` as `root`.',
   ],
   [
+    / Or give the total as the fourth argument of `searchWindow\.showResults\([^`]*\)`\./g,
+    ' Give both from your state, together with `groups`.',
+  ],
+  [
     /A script can call `dialogOpening\.openDialog\(element\)` of `@odere-pro\/ui-components-kit-core`\./g,
     'Your code can also call `dialogOpening.openDialog(element)` of `@odere-pro/ui-components-kit-core`, with the element of the `ref`.',
   ],

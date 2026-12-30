@@ -1,4 +1,4 @@
-import { copy, scrollspy } from '@odere-pro/ui-components-kit-core';
+import { copy, scrollspy, tableScroll } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { gapBetween } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
@@ -46,6 +46,7 @@ const start = (canvas: HTMLElement, width: number, copied: string[] = []) => {
   stops.push(
     copy.bindCopyButtons(canvas, writer, { resetMs: 60_000 }),
     scrollspy.bindPageScrollspy(window),
+    tableScroll.bindTableScrolls(canvas),
   );
 };
 
@@ -103,7 +104,8 @@ const actsAsAPage = async ({ canvasElement }: Play) => {
   await waitFor(() => expect(target('first')).toHaveFocus());
   await expect(currentHrefs(toc(canvasElement))).toEqual(['#first']);
   await userEvent.tab();
-  await expect(within(canvasElement).getByRole('region', { name: 'First' })).toHaveFocus();
+  await expect(within(canvasElement).getByRole('region', { name: 'First' })).not.toHaveFocus();
+  await expect(firstOf(canvasElement, 'main button[data-label="Copy"]')).toHaveFocus();
 
   await follow(canvasElement, '.ui-toc a[href="#second"]', 'second');
   await waitFor(() => expect(target('second')).toHaveFocus());

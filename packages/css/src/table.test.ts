@@ -94,7 +94,7 @@ test('Q-22 a bar of the Frame moves no header row of a Dialog or a Popover', () 
   const places = rulesOf(componentText('frame')).filter(({ selectors }) =>
     selectors.join(', ').includes('.ui-table[data-fits]'),
   );
-  assert.equal(places.length, 7);
+  assert.equal(places.length, 9);
   for (const { selectors } of places)
     assert.match(selectors.join(', '), /\[data-fits\]:not\(dialog \*, \[popover\] \*\)/);
 });

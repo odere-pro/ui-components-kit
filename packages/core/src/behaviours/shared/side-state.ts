@@ -2,7 +2,13 @@ import type { Side } from '../side-columns.ts';
 
 export type SideChange = { side: Side; open: boolean };
 
-type Parts = { frame: HTMLElement; box: HTMLElement; toggle: HTMLElement; column: HTMLElement };
+type Parts = {
+  frame: HTMLElement;
+  box: HTMLElement;
+  toggle: HTMLElement;
+  handle: HTMLElement;
+  column: HTMLElement;
+};
 type Saved = { isOpen: () => boolean; setOpen: (open: boolean) => void };
 type SideState = {
   applies: () => boolean;
@@ -18,7 +24,7 @@ const FRAME = '[data-ui-side-controls]';
 const states = new WeakMap<Element, Map<Side, SideState>>();
 
 export function sideState(side: Side, parts: Parts, saved: Saved) {
-  const { frame, box, toggle, column } = parts;
+  const { frame, box, toggle, handle, column } = parts;
   const page = frame.ownerDocument;
   let opener: HTMLElement | undefined;
   const canCover = side === 'right' && frame.hasAttribute('data-ui-right-overlay');
@@ -53,6 +59,9 @@ export function sideState(side: Side, parts: Parts, saved: Saved) {
       setOpen(true);
       opener = focused instanceof HTMLElement && focused !== page.body ? focused : undefined;
       column.focus({ preventScroll: true });
+    } else if (focused === handle) {
+      setOpen(open);
+      toggle.focus();
     } else if (open || !column.contains(focused)) setOpen(open);
     else if (staysAsRail()) {
       setOpen(false);
@@ -86,19 +95,22 @@ export function sideState(side: Side, parts: Parts, saved: Saved) {
     let wasOver = covers();
     let inside: HTMLElement | undefined;
     const onFocus = ({ target }: Event): void => {
-      inside = target instanceof HTMLElement && column.contains(target) ? target : undefined;
+      const isKept = target === handle || (target instanceof Node && column.contains(target));
+      inside = isKept && target instanceof HTMLElement ? target : undefined;
     };
-    const onBlur = (): void => {
-      if (column.getClientRects().length > 0) inside = undefined;
+    const onBlur = ({ target }: Event): void => {
+      const part = target === handle ? handle : column;
+      if (part.getClientRects().length > 0) inside = undefined;
     };
     page.addEventListener('focusin', onFocus, { signal });
     column.addEventListener('focusout', onBlur, { signal });
+    handle.addEventListener('focusout', onBlur, { signal });
     const sizes = new ResizeObserver(() => {
       const isOver = covers();
       if (isOver !== wasOver) {
         const kept = isOver ? inside : undefined;
-        frame.toggleAttribute(OPEN, kept !== undefined);
-        kept?.focus({ preventScroll: true });
+        frame.toggleAttribute(OPEN, kept !== undefined && kept !== handle);
+        (kept === handle ? toggle : kept)?.focus({ preventScroll: true });
       }
       wasOver = isOver;
       tell();

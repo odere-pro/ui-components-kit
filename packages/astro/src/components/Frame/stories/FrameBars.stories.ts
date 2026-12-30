@@ -30,6 +30,11 @@ const longPages = {
     href: `#page-${String(index + 1)}`,
   })),
 };
+const icons = ['home', 'folder', 'settings', 'chat_multiple', 'add'];
+const grouped = {
+  ...appNav.fixtures.groups,
+  items: (appNav.fixtures.groups?.items ?? []).map((item, at) => ({ ...item, icon: icons[at] })),
+};
 const phoneNav = { component: AppNav, props: pages };
 const main = (count: number) => ({
   component: StoryText,
@@ -162,6 +167,30 @@ export const PhoneNav = {
     await expect(getComputedStyle(current).fontSize).toBe('13px');
     await expect(firstOf(canvasElement, `${PHONE} [data-part="menu-button"]`)).not.toBeVisible();
     await lastShowsAbove(canvasElement, PHONE);
+  },
+};
+
+export const PhoneGroups = {
+  args: {
+    ...fixtures.leftOnly,
+    slots: { left, default: main(3), phoneNav: { component: AppNav, props: grouped } },
+  },
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '390px';
+    const names = canvasElement.querySelectorAll(`${PHONE} [data-part="group"] > p`);
+    await expect(names).toHaveLength(2);
+    for (const name of names) await expect(name).not.toBeVisible();
+    const [guides, decisions] = canvasElement.querySelectorAll(`${PHONE} [data-part="group"] > ul`);
+    await expect(guides).toHaveAccessibleName('Guides');
+    await expect(decisions).toHaveAccessibleName('Decisions');
+    const links = [...canvasElement.querySelectorAll<HTMLElement>(`${PHONE} li > a`)];
+    await expect(links).toHaveLength(5);
+    const [first] = links;
+    for (const link of links) {
+      const box = link.getBoundingClientRect();
+      await near(box.width, 78, 'equal parts');
+      await near(box.top, first?.getBoundingClientRect().top ?? 0, '1 line');
+    }
   },
 };
 

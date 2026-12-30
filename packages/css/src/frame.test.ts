@@ -143,6 +143,23 @@ test('C-8 print shows the main slot alone, with no side ground', () => {
   assert.ok(main.includes('margin: 0') && main.includes('padding: 0'));
 });
 
+test('Q-7 a rail and the toggle of an overlay show on a screen only', () => {
+  const rail = ':root[data-left-collapsed] .ui-frame[data-ui-side-controls][data-ui-left-rail]';
+  const toggle = ".ui-frame[data-ui-right-overlay] > [data-part='right-toggle']:not([hidden])";
+  const shown = (text: string) =>
+    [
+      declarationsOf(text, `${rail}:has(> [data-slot='left'])::before`).includes('display: block'),
+      declarationsOf(text, `${rail} > [data-slot='left']`).includes('display: grid'),
+      declarationsOf(text, toggle).includes('display: block'),
+    ].filter(Boolean).length;
+  assert.equal(shown(css), 3);
+  const screens = css
+    .split('@media screen {')
+    .slice(1)
+    .map((part) => blockOf(`{${part}`, '{'));
+  assert.equal(shown(screens.join('\n')), 3);
+});
+
 test('S-1 the slot top is a bar of 55 px over each column, and it stays at the top', () => {
   const bar = declarationsOf(css, ".ui-frame > [data-slot='top']");
   for (const line of [

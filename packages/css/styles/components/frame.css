@@ -888,16 +888,18 @@
   }
 
   @container ui-frame (width >= 880px) {
-    :root[data-left-collapsed]
-      .ui-frame[data-ui-side-controls][data-ui-left-rail]:has(> [data-slot='left'])::before {
-      display: block;
-    }
+    @media screen {
+      :root[data-left-collapsed]
+        .ui-frame[data-ui-side-controls][data-ui-left-rail]:has(> [data-slot='left'])::before {
+        display: block;
+      }
 
-    :root[data-left-collapsed]
-      .ui-frame[data-ui-side-controls][data-ui-left-rail]
-      > [data-slot='left'] {
-      display: grid;
-      grid-template-columns: var(--ui-height-control);
+      :root[data-left-collapsed]
+        .ui-frame[data-ui-side-controls][data-ui-left-rail]
+        > [data-slot='left'] {
+        display: grid;
+        grid-template-columns: var(--ui-height-control);
+      }
     }
 
     :root[data-left-collapsed]
@@ -932,9 +934,11 @@
         display: none;
       }
 
-      .ui-frame[data-ui-right-overlay] > [data-part='right-toggle']:not([hidden]) {
-        z-index: 2;
-        display: block;
+      @media screen {
+        .ui-frame[data-ui-right-overlay] > [data-part='right-toggle']:not([hidden]) {
+          z-index: 2;
+          display: block;
+        }
       }
 
       .ui-frame[data-ui-right-overlay][data-ui-right-open] > [data-slot='right'] {
@@ -956,6 +960,26 @@
         overflow-y: auto;
         scroll-padding-block-start: var(--ui-space-7);
         overscroll-behavior: contain;
+      }
+
+      .ui-frame[data-ui-right-overlay][data-ui-right-open]
+        > [data-slot='right']
+        .ui-table[data-fits]:not(dialog *, [popover] *)
+        > table
+        > thead
+        th {
+        inset-block-start: 0;
+      }
+
+      .ui-frame[data-ui-right-overlay][data-ui-right-open]
+        > [data-slot='right']
+        .ui-table[data-fits]:not(dialog *, [popover] *)
+        > table
+        > tbody
+        :is(tr, tr *) {
+        scroll-margin-block-start: calc(
+          var(--ui-type-label-line-height) + var(--ui-space-3) + var(--ui-border-width)
+        );
       }
 
       .ui-frame[data-ui-right-overlay][data-ui-right-open]:has(> [data-slot='top'])

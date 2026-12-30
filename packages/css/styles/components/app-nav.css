@@ -307,6 +307,7 @@
       background: var(--ui-color-text);
       color: transparent;
       forced-color-adjust: none;
+      print-color-adjust: exact;
     }
 
     :root[data-left-collapsed]
