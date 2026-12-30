@@ -29,6 +29,7 @@ export function judge({ total, failed }) {
 }
 
 const isOf = (name, { on }) => name.toLowerCase().includes(on);
+const isIn = (name, { also = [] }) => also.some((example) => name.includes(example));
 
 export function judgeImages(list, images, broken = []) {
   const results = list.map((fault) => {
@@ -46,7 +47,10 @@ export function judgeImages(list, images, broken = []) {
   return {
     results,
     other: [
-      ...images.filter((name) => !GUIDE_PAGE.test(name) && isOther(name)),
+      ...images.filter(
+        (name) =>
+          !GUIDE_PAGE.test(name) && isOther(name) && !list.some((fault) => isIn(name, fault)),
+      ),
       ...broken.filter(isOther),
     ],
   };
