@@ -100,6 +100,10 @@ export const ShowNumber = {
     const heading = firstOf<HTMLElement>(canvasElement, 'section.ui-part > header > h1');
     const number = getComputedStyle(firstOf(heading, '[data-part="number"]'));
     await expect(heading).toHaveTextContent(/^1\. Start$/);
+    const texts = [...heading.childNodes].filter(
+      (node) => node instanceof Text && node.data !== '',
+    );
+    await expect(texts.map((node) => node.textContent)).toEqual([' Start']);
     const titles = [...canvasElement.querySelectorAll('h2')].map((title) => title.textContent);
     await expect(titles).toEqual(['1.1 Install', '1.2 Run']);
     await expect(number.color).toBe(tokenRgb('--ui-color-muted'));
