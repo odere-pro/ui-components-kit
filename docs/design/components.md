@@ -56,6 +56,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | fail | The colour of the state error |
 | warn | The colour of the state waiting for input |
 | neutral | No mark. The text is muted ink |
+| working | Only in a StatusBar, for work that goes on. The colour of the state working. It does not move. Open: Q-4 of `specs/StatusBar.md` |
 
 ## Fields and controls (K-4)
 

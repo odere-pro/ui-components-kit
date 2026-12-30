@@ -11,8 +11,11 @@ import {
 } from '../schema.ts';
 import { tones } from '../Badge.types.ts';
 import { problemsOf } from '../given.ts';
+import { keyShortcuts } from '../key-shortcuts.ts';
 
 export const statusBarEvents = ['chooseItem'] as const;
+
+export const statusTones = [...tones, 'working'] as const;
 
 const label = 'State of the app';
 const quiet = { label: 'Nothing runs' };
@@ -31,8 +34,11 @@ export const statusBar = defineContract({
         href: optional(string()),
         value: optional(string()),
         expanded: optional(boolean()),
-        tone: optional(oneOf(tones)),
+        tone: optional(oneOf(statusTones)),
         end: optional(boolean()),
+        title: optional(string()),
+        keys: optional(listOf(string())),
+        macKeys: optional(listOf(string())),
       }),
     ),
     announce: optional(string()),
@@ -48,6 +54,24 @@ export const statusBar = defineContract({
       label,
       items: [{ label: 'Import: 40 of 120 files' }],
       announce: 'Import started',
+    },
+    atWork: {
+      label,
+      items: [{ label: 'Import runs', tone: 'working' }, server, log, version],
+    },
+    keys: {
+      label,
+      items: [
+        { ...quiet, title: 'The last import ended at 09:40' },
+        { ...server, title: 'Open the page of the server' },
+        {
+          ...log,
+          title: 'Show the log of today',
+          keys: ['Ctrl', 'J'],
+          macKeys: ['⌘', 'J'],
+        },
+        version,
+      ],
     },
     long: {
       label,
@@ -68,9 +92,13 @@ export type StatusBarProps = PropsOf<typeof statusBar>;
 
 type Item = GivenOf<typeof statusBar>['items'][number];
 
-const itemProblems = ({ href, value, expanded }: Item): string[] => [
+const itemProblems = ({ href, value, expanded, keys, macKeys }: Item): string[] => [
   ...(href !== undefined && value !== undefined ? ['an item has a href or a value, not both'] : []),
   ...(expanded !== undefined && value === undefined ? ['expanded needs a value'] : []),
+  ...(keys !== undefined && href === undefined && value === undefined
+    ? ['keys need a href or a value, because a text starts nothing']
+    : []),
+  ...(macKeys !== undefined && keys === undefined ? ['macKeys need keys'] : []),
 ];
 
 const twice = (items: readonly Item[]): string[] => {
@@ -85,9 +113,19 @@ export const statusBarProblems = problemsOf(statusBar.props, ({ items }) => [
   ...twice(items).map((value) => `items: 2 items have the value "${value}"`),
 ]);
 
-const controlOf = ({ href, value, expanded }: Item) => {
-  if (href !== undefined) return { tag: 'a', attributes: { href } } as const;
-  if (value === undefined) return { tag: 'span', attributes: {} } as const;
+const keySetsOf = ({ keys, macKeys }: Item) => {
+  if (keys === undefined) return [];
+  if (macKeys === undefined) return [{ signs: keys, mac: undefined }];
+  return [
+    { signs: keys, mac: 'false' as const },
+    { signs: macKeys, mac: 'true' as const },
+  ];
+};
+
+const controlOf = ({ href, value, expanded, title, keys, macKeys }: Item) => {
+  const hints = { title, 'aria-keyshortcuts': keyShortcuts(keys, macKeys) };
+  if (href !== undefined) return { tag: 'a', attributes: { href, ...hints } } as const;
+  if (value === undefined) return { tag: 'span', attributes: { title } } as const;
   const isOpen = expanded === true ? ('true' as const) : ('false' as const);
   return {
     tag: 'button',
@@ -95,6 +133,7 @@ const controlOf = ({ href, value, expanded }: Item) => {
       type: 'button' as const,
       'data-value': value,
       'aria-expanded': expanded === undefined ? undefined : isOpen,
+      ...hints,
     },
   } as const;
 };
@@ -105,6 +144,8 @@ export const statusBarItems = (items: readonly Item[]) => {
     const tone = item.tone === 'neutral' ? undefined : item.tone;
     return {
       label: item.label,
+      cutTitle: item.title === undefined ? item.label : undefined,
+      keySets: keySetsOf(item),
       hasMark: tone !== undefined,
       root: {
         'data-part': 'item',

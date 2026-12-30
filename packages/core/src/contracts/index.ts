@@ -1,3 +1,4 @@
+export * from './key-shortcuts.ts';
 export * from './schema.ts';
 export * from './given.ts';
 export * from './short-cell.ts';

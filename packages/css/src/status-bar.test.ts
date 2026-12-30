@@ -32,7 +32,7 @@ test('S-3 no item goes away in a narrow container, and the bar keeps no place of
   all(css, `${BAR} > [data-part='list']`, ['flex-wrap: wrap']);
   for (const { selectors, declarations } of rulesOf(css))
     if (declarations.includes('display: none'))
-      for (const selector of selectors) assert.match(selector, /\.ui-status-bar$/);
+      for (const selector of selectors) assert.match(selector, /\.ui-status-bar( \.ui-kbd)?$/);
   assert.doesNotMatch(css, /position: (fixed|sticky)|animation/);
 });
 
@@ -67,6 +67,7 @@ test('K-3 each tone has the mark of its state, 5 px square', () => {
     ['pass', 'done'],
     ['fail', 'error'],
     ['warn', 'waiting-for-input'],
+    ['working', 'working'],
   ] as const)
     all(css, `${BAR} [data-tone='${tone}'] ${mark}`, [
       `background: var(--ui-color-agent-${state})`,
@@ -89,7 +90,7 @@ test('C-8 the bar does not print, and M-5 the fill does not fade with reduced mo
 
 test('DS-3 a StatusBar reads only the variables of the section Tokens of its spec', () => {
   const listed =
-    /^--ui-(color-(muted|text|page|line|focus|fill-quiet(-pressed)?|agent-(done|error|waiting-for-input))|focus-(width|offset)|height-(control|large)|border-width|space-[234]|font-sans|type-small-[a-z-]+|(duration|easing)-hover)$/;
+    /^--ui-(color-(muted|text|page|line|focus|fill-quiet(-pressed)?|agent-(done|error|waiting-for-input|working))|focus-(width|offset)|height-(control|large)|border-width|space-[234]|font-sans|type-small-[a-z-]+|(duration|easing)-hover)$/;
   const read = [...css.matchAll(/var\((--ui-[\w-]+)\)/g)].map((match) => match[1] ?? '');
   assert.ok(read.length > 0);
   for (const variable of read) assert.match(variable, listed);

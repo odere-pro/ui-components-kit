@@ -1,4 +1,5 @@
 import { bindEach, bindOnce } from './shared/bind.ts';
+import { bindKbds } from './key-signs.ts';
 import { stopHeldKey } from './shared/held-key.ts';
 
 export type ItemChoice = { value: string };
@@ -21,9 +22,11 @@ export function bindStatusBar(root: HTMLElement): () => void {
     const onKey = (event: KeyboardEvent): void => {
       if (buttonOf(root, event)) stopHeldKey(event);
     };
+    const stopKeys = bindKbds(root);
     root.addEventListener('click', onClick);
     root.addEventListener('keydown', onKey);
     return () => {
+      stopKeys();
       root.removeEventListener('click', onClick);
       root.removeEventListener('keydown', onKey);
     };

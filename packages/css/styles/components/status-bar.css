@@ -61,7 +61,7 @@
     transition-timing-function: var(--ui-easing-hover);
   }
 
-  .ui-status-bar [data-part='item'] > * > span:last-child {
+  .ui-status-bar [data-part='item'] > * > span:not([data-part]) {
     min-inline-size: 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -84,6 +84,19 @@
 
   .ui-status-bar [data-tone='warn'] [data-part='mark'] {
     background: var(--ui-color-agent-waiting-for-input);
+  }
+
+  .ui-status-bar [data-tone='working'] [data-part='mark'] {
+    background: var(--ui-color-agent-working);
+  }
+
+  .ui-status-bar .ui-kbd {
+    flex: none;
+    margin-inline-start: calc(var(--ui-space-3) - var(--ui-space-2));
+  }
+
+  .ui-status-bar [data-part='item'] .ui-kbd [data-part='sign'] {
+    color: inherit;
   }
 
   .ui-status-bar [data-part='item'] > button {
@@ -117,6 +130,10 @@
   }
 
   @media (pointer: coarse) {
+    .ui-status-bar .ui-kbd {
+      display: none;
+    }
+
     .ui-status-bar [data-part='item'] > a,
     .ui-status-bar [data-part='item'] > button {
       min-block-size: var(--ui-height-large);

@@ -199,7 +199,7 @@ plain,variant,"The variant of a Button with no chip look, or of a ProgressBar wi
 dotted,variant,The variant of a ProgressBar with a grid of dots in its track and in its filled part,
 chip,variant,"The variant of a Button with the small pressable look, used in a FilterBar and for an entry of a TagField",pill; tag; pill button
 quiet,variant,"The low-emphasis look of the quiet button of K-1, with its fill `color.fill.quiet`",muted link
-tone,variant,"The state of a Badge that sets the colour of its mark: `pass`, `fail`, `warn` or `neutral`",status colour; kind
+tone,variant,"The state of a Badge that sets the colour of its mark: `pass`, `fail`, `warn` or `neutral`. An item of a StatusBar has `working` too, for work that goes on",status colour; kind
 seal,variant,"The look of the one Button of a page, or of an open dialog, that does its most important action: the seal fill of K-1. A prop of a `plain` Button, never with `pressed`",primary; call to action; accent button
 large,variant,"The size of a Button as a large control of L-3: 55 px high, `height.large`. A prop of a Button",big; touch size
 iconAlone,variant,"The look of a Button that shows only its icon, 34 by 34 px. A screen reader reads its label. A prop of a Button",iconOnly
