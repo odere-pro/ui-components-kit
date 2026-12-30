@@ -28,6 +28,10 @@ export const UnderTheTopBar = {
       await expect(boxOf(canvasElement, '[data-slot="top"]').bottom).toBe(55);
       await expect(boxOf(canvasElement, 'thead th').top).toBe(55);
       await expect(row.getBoundingClientRect().top).toBeGreaterThanOrEqual(85);
+      scroll.setAttribute('data-wrap-head', '');
+      row.scrollIntoView({ block: 'start', behavior: 'instant' });
+      await expect(row.getBoundingClientRect().top).toBeGreaterThanOrEqual(127);
+      scroll.removeAttribute('data-wrap-head');
     }
     firstOf<HTMLElement>(canvasElement, 'tfoot').scrollIntoView({ behavior: 'instant' });
     await expect(boxOf(canvasElement, 'tfoot').top).toBeGreaterThanOrEqual(85);

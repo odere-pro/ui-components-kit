@@ -75,10 +75,8 @@ function DrawnNode({ node, context }: One) {
       return <span id={node.id} tabIndex={-1} />;
     case 'divider':
       return <Divider />;
-    case 'slot': {
-      const content = context.slotContent?.(node.name) ?? false;
-      return typeof content !== 'boolean' && <div data-part="slot">{content}</div>;
-    }
+    case 'slot':
+      return context.slotContent && <div data-part="slot">{context.slotContent(node.name)}</div>;
     case 'figure':
       return (
         <Figure

@@ -1,5 +1,5 @@
 import { expect, userEvent, waitFor } from 'storybook/test';
-import { table, tableScroll } from '@odere-pro/ui-components-kit-core';
+import { stickyHeads, table, tableScroll } from '@odere-pro/ui-components-kit-core';
 import { colourOf } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import Table from '../Table.svelte';
@@ -146,6 +146,31 @@ export const WrapHead = {
     await expect(linesOf(reason)).toBeGreaterThan(1);
     await expect(getComputedStyle(store).verticalAlign).toBe('bottom');
     canvasElement.style.removeProperty('inline-size');
+  },
+};
+
+export const StickyWrapped = {
+  tags: ['visual-none'],
+  args: {
+    ...fixtures.stickyHead,
+    head: ['Day of the test in the store', 'Result', 'Hours that the test ran on the day'],
+    wrapHead: true,
+    middleHidden: [1],
+  },
+  play: async ({ canvasElement }: Play) => {
+    const box = boxOf(canvasElement);
+    if (!box.hasAttribute('data-ui-bound')) stickyHeads.bindStickyHeads(canvasElement);
+    canvasElement.style.inlineSize = '220px';
+    await waitFor(() => expect(box).toHaveAttribute('data-fits'));
+    await expect(shownHeads(canvasElement)).toHaveLength(2);
+    tableScroll.bindTableScrolls(canvasElement);
+    await waitFor(() => expect(box.tabIndex).toBe(-1));
+    const head = firstOf<HTMLElement>(canvasElement, 'thead th');
+    await expect(sizeOf(head).height).toBeGreaterThan(30);
+    const row = firstOf<HTMLElement>(canvasElement, 'tbody tr:nth-child(20)');
+    row.scrollIntoView({ block: 'start', behavior: 'instant' });
+    await expect(sizeOf(head).top).toBe(0);
+    await expect(sizeOf(row).top).toBeGreaterThanOrEqual(Math.floor(sizeOf(head).bottom));
   },
 };
 

@@ -385,6 +385,18 @@
     );
   }
 
+  .ui-frame:has(> [data-slot])
+    > :is(main, [data-slot='right'])
+    .ui-table[data-fits][data-wrap-head]:not(dialog *, [popover] *)
+    > table
+    > tbody
+    :is(tr, tr *) {
+    scroll-margin-block-start: calc(
+      var(--ui-height-large) + 3 * var(--ui-type-label-line-height) + var(--ui-space-3) +
+        var(--ui-border-width)
+    );
+  }
+
   .ui-table tbody > tr:not([data-part='detail-row']) {
     transition: background-color var(--ui-duration-hover) var(--ui-easing-hover);
   }

@@ -19,6 +19,10 @@ const SLOT_WORDS: readonly Rule[] = [
     /such as `arrowUndo16` of `@odere-pro\/ui-components-kit-icons` with `set:html`/g,
     `such as \`<Icon svg={arrowUndo16} />\`. \`Icon\` comes from ${ICON}, and \`arrowUndo16\` comes from ${ICONS}`,
   ],
+  [
+    /\bgive the part in a slot with the name `orders`/g,
+    'return the part when the function gets the name `orders`',
+  ],
   [/\bmain slot\b/g, 'main content'],
   [/\bdefault slot\b/g, 'prop `children`'],
   [/\b(left|right) slot\b/g, 'prop `$1`'],

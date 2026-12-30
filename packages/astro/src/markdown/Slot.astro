@@ -6,7 +6,8 @@ interface Props {
   content: DrawContext['slotContent'];
 }
 
-const html = await Astro.props.content(Astro.props.name);
+const { name, content } = Astro.props;
+const html = await content?.(name);
 ---
 
-{html.trim() !== '' && <div data-part="slot" set:html={html} />}
+{html !== undefined && <div data-part="slot" set:html={html.trim()} />}

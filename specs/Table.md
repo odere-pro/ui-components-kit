@@ -285,6 +285,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 
 | Case | Props | Shows |
 |---|---|---|
+| `stickyWrapped` | As `stickyHead`, with `wrapHead` and `middleHidden: [1]`, at 220 px | The second column hides. The column names wrap, stay at the top of the window and cover no row (Q-22, Q-31, Q-38) |
 | `inASideColumn` | As `stickyHead`, in the slot `left` of a Frame | The header row has `color.side`, the colour of its ground. It stays at the top edge of the column, and no row shows above it (Q-22) |
 | `inADialog` | As `stickyHead`, in a Dialog on a page with a top bar, at 1440 px and 390 px | The header row stays at the top edge of the Dialog. No row shows above it (Q-22) |
 | `inADialogWithAClose` | As `stickyHead`, in a Dialog with `closeLabel` | The header row stays at the top edge of the Dialog. The close button is 13 px after the last column (Q-22) |

@@ -33,7 +33,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Slots
 
-- `slotContent`: a live part of the page between 2 blocks of the text, such as a StatTiles or a Button. Write `<!-- slot: orders -->` on its own line in the text, and give the part for the name `orders`. In Astro, use a named slot with that name. In Svelte and React, `slotContent` gets the name.
+- `slotContent`: a live part of the page between 2 blocks of the text, such as a StatTiles or a Button. Write `<!-- slot: orders -->` on its own line in the text, and give the part in a slot with the name `orders`.
 
 ## Accessibility
 
@@ -48,5 +48,5 @@ timestamp: 2026-12-23T12:30:00Z
 - 2 trees on 1 page with no `idPrefix` in `parseMarkdown`. The ids can be the same, so a link goes to the wrong text. 2 texts in `text` do not need it.
 - A link of the page to a place in the second text with no `idPrefix`. The component picks the prefix, and it can change.
 - `texts.headingLink` with no `{heading}`. The build stops, because each link then has the same name.
-- A slot for a part that deletes or sends without a question, in a text that you do not know. The text can put it at any place. Give only parts that are safe there.
+- A live part that deletes or sends without a question, in a text that you do not know. The text can put it at any place. Give only parts that are safe there.
 - A picture of another site with no `figureHosts`. It shows as a link, not as a picture.

@@ -17,7 +17,7 @@ export type MarkdownComponents = Partial<Record<MarkdownNode['type'], AstroCompo
 export type DrawContext = {
   texts: MarkdownTexts;
   components: MarkdownComponents;
-  slotContent: (name: string) => Promise<string>;
+  slotContent?: (name: string) => Promise<string>;
   level: number;
 };
 

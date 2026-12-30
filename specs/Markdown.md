@@ -214,7 +214,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | block | A heading, a paragraph, a list, a Table, a code block, a DataTable, a diff, a quote, a Callout, a Figure, a slot or a divider |
 | footnotes | A `div` with `role="group"` and the name `texts.footnotes`, under a line at the end. Only when the text has a footnote |
 
-- A slot is a `div` with `data-part="slot"`, only when the page gives a part for the name. The other content comes from the text.
+- A slot is a `div` with `data-part="slot"`, only when the page gives a part for a name. For a name with no part, it is empty and does not show. The other content comes from the text.
 
 ## Props
 
