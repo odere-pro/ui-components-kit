@@ -11,6 +11,8 @@ import {
 import { problemsOf } from '../given.ts';
 import { emptyText } from '../problems.ts';
 
+export const appNavEvents = ['chooseItem'] as const;
+
 const items = [
   { label: 'Home', href: '#home', icon: 'home' },
   { label: 'Chats', href: '#chats', icon: 'chat_multiple', current: true },
@@ -30,8 +32,10 @@ export const appNav = defineContract({
     items: listOf(
       shape({
         label: string(),
-        href: string(),
+        href: optional(string()),
+        value: optional(string()),
         icon: optional(string()),
+        count: optional(string()),
         current: optional(boolean()),
         group: optional(string()),
       }),
@@ -46,6 +50,17 @@ export const appNav = defineContract({
       items: items.map(({ label, href, current }) =>
         current === true ? { label, href, current } : { label, href },
       ),
+    },
+    counts: {
+      ...texts,
+      items: items.map((item, index) => {
+        const count = ['', '3', '1 200'][index];
+        return count ? { ...item, count } : item;
+      }),
+    },
+    buttonItem: {
+      ...texts,
+      items: [...items, { label: 'New order', value: 'new-order', icon: 'add' }],
     },
     moreLabel: {
       ...texts,
@@ -85,10 +100,16 @@ export type AppNavProps = PropsOf<typeof appNav>;
 
 type Given = InferGiven<typeof appNav.props>;
 export type AppNavItem = Given['items'][number];
-export type AppNavGroup = { label: string | undefined; items: AppNavItem[] };
+type InGroup = { group?: string | undefined };
+export type AppNavGroup<Entry extends InGroup = AppNavItem> = {
+  label: string | undefined;
+  items: Entry[];
+};
 
-export const appNavGroups = (items: readonly AppNavItem[]): AppNavGroup[] => {
-  const groups: AppNavGroup[] = [];
+export const appNavGroups = <Entry extends InGroup>(
+  items: readonly Entry[],
+): AppNavGroup<Entry>[] => {
+  const groups: AppNavGroup<Entry>[] = [];
   for (const item of items) {
     const last = groups.at(-1);
     if (last && last.label === item.group) last.items.push(item);
@@ -112,14 +133,56 @@ const groupProblems = ({ items, moreLabel }: Given): string[] => {
   ];
 };
 
+const itemProblems = ({ href, value, current }: AppNavItem): string[] => [
+  ...((href === undefined) === (value === undefined)
+    ? ['an item has a href or a value, and not both']
+    : []),
+  ...(value !== undefined && current === true
+    ? ['current needs a href, because a button opens no page']
+    : []),
+];
+
+const twice = (items: readonly AppNavItem[]): string[] => {
+  const values = items.flatMap(({ value }) => value ?? []);
+  return [...new Set(values.filter((value, index) => values.indexOf(value) !== index))];
+};
+
 export const appNavProblems = problemsOf(appNav.props, (props) => [
   ...emptyText(props, ['label', 'menuLabel']),
   ...(props.items.length === 0 ? ['items: the list is empty'] : []),
+  ...props.items.flatMap((item, index) => emptyText(item, ['label'], `items[${String(index)}].`)),
   ...props.items.flatMap((item, index) =>
-    emptyText(item, ['label', 'href'], `items[${String(index)}].`),
+    itemProblems(item).map((text) => `items[${String(index)}]: ${text}`),
   ),
+  ...twice(props.items).map((value) => `items: 2 items have the value "${value}"`),
   ...(props.items.filter(({ current }) => current === true).length > 1
     ? ['items: more than 1 item is current']
     : []),
   ...groupProblems(props),
 ]);
+
+const controlOf = ({ href, value, current }: AppNavItem) =>
+  value === undefined
+    ? {
+        tag: 'a' as const,
+        attributes: {
+          href,
+          'data-part': 'link',
+          'aria-current': current === true ? ('page' as const) : undefined,
+        },
+      }
+    : {
+        tag: 'button' as const,
+        attributes: { type: 'button' as const, 'data-part': 'link', 'data-value': value },
+      };
+
+export const appNavItems = (items: readonly AppNavItem[]) =>
+  items.map((item) => {
+    const { label, icon, count, group } = item;
+    return { ...controlOf(item), label, icon, count, group };
+  });
+
+export type AppNavEntry = ReturnType<typeof appNavItems>[number];
+
+export const appNavTwin = ({ tag, attributes }: AppNavEntry) =>
+  tag === 'a' ? { ...attributes, 'aria-current': undefined } : attributes;

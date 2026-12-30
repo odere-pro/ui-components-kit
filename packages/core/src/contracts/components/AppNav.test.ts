@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appNav, appNavGroups, appNavProblems } from '../index.ts';
+import { appNav, appNavGroups, appNavItems, appNavProblems, appNavTwin } from '../index.ts';
 import { checkFixtures, checkVocabulary } from '../../test/contract-checks.ts';
 
 const texts = { label: 'Pages', menuLabel: 'List of pages' };
@@ -16,7 +16,7 @@ describe('AppNav: the links between the pages of an app', () => {
       'label: the text is empty',
       'menuLabel: the text is empty',
       'items[0].label: the text is empty',
-      'items[0].href: the text is empty',
+      'items[0]: an item has a href or a value, and not both',
     ]);
   });
 
@@ -60,6 +60,39 @@ describe('AppNav: the links between the pages of an app', () => {
       'moreLabel: a list with groups has no button for more links',
     ]);
     expect(appNavProblems({ ...texts, moreLabel: 'More', items: [item('a', '')] })).toEqual([]);
+  });
+
+  it('refuses a button that is current, a link that is a button, and 2 buttons with 1 value', () => {
+    const items = [
+      { label: 'a', value: 'new', current: true },
+      { label: 'b', value: 'new', href: '#b' },
+    ];
+    expect(appNavProblems({ ...texts, items })).toEqual([
+      'items[0]: current needs a href, because a button opens no page',
+      'items[1]: an item has a href or a value, and not both',
+      'items: 2 items have the value "new"',
+    ]);
+  });
+
+  it('gives the markup of a link, a button and the copy of a link in the list "More"', () => {
+    const items = [
+      { label: 'Files', href: '#files', count: '3', current: true },
+      { label: 'New order', value: 'new-order' },
+    ];
+    const [link, button] = appNavItems(items);
+    if (!link || !button) throw new Error('2 items');
+    expect(link.attributes).toEqual({
+      href: '#files',
+      'data-part': 'link',
+      'aria-current': 'page',
+    });
+    expect(appNavTwin(link)).toEqual({ href: '#files', 'data-part': 'link' });
+    expect(button.tag).toBe('button');
+    expect(appNavTwin(button)).toEqual({
+      type: 'button',
+      'data-part': 'link',
+      'data-value': 'new-order',
+    });
   });
 
   checkFixtures([appNav]);

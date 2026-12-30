@@ -5,9 +5,9 @@ export const coreFaults = [
     id: 'silent-status-bar',
     layer: 'core',
     fault: 'A press on the text in a Button of a StatusBar sends no event',
-    file: behaviour('status-items'),
-    find: "target.closest<HTMLButtonElement>('button[data-value]')",
-    replace: "target.querySelector<HTMLButtonElement>('button[data-value]')",
+    file: behaviour('shared/item-choice'),
+    find: 'target.closest<HTMLButtonElement>(buttons)',
+    replace: 'target.querySelector<HTMLButtonElement>(buttons)',
   },
   {
     id: 'held-key',

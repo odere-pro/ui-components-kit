@@ -33,7 +33,7 @@ All files of the AppNav are in this folder: the code, the example, the stories a
 The component needs:
 
 - Other components: [Button](../Button)
-- Shared files: [Icon.tsx](../../Icon.tsx), [checked.ts](../../checked.ts), [has-content.ts](../../has-content.ts), [icon-named.ts](../../icon-named.ts), [use-root.ts](../../use-root.ts)
+- Shared files: [Icon.tsx](../../Icon.tsx), [checked.ts](../../checked.ts), [events.ts](../../events.ts), [has-content.ts](../../has-content.ts), [icon-named.ts](../../icon-named.ts), [use-root.ts](../../use-root.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

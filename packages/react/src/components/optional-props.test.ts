@@ -14,6 +14,7 @@ import {
   type Props,
 } from '../test/optional-props.ts';
 
+const NO_TARGET = 'an item has a href or a value';
 const NO_VIEW = 'an item needs a panel or a href';
 const REFUSED: Readonly<Record<string, string>> = {
   'Figure.src': 'a picture from src needs alt text',
@@ -23,6 +24,13 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Field.step': 'the type "text" has no step',
   'TaskCard.agent': 'the name of an agent needs its hidden word',
   'Breadcrumbs.items.0.href': 'each item before the last one needs an address',
+  'AppNav.appName': NO_TARGET,
+  'AppNav.moreLabel': NO_TARGET,
+  'AppNav.items.0.href': NO_TARGET,
+  'AppNav.items.0.value': NO_TARGET,
+  'AppNav.items.0.icon': NO_TARGET,
+  'AppNav.items.0.count': NO_TARGET,
+  'AppNav.items.0.current': NO_TARGET,
   'Breadcrumbs.inBar': 'each item before the last one needs an address',
   'List.items.0.checked': 'a task needs a word for its state',
   'BarList.rows.0.tone': 'a tone needs a note',
@@ -32,7 +40,6 @@ const REFUSED: Readonly<Record<string, string>> = {
   'AppNav.items.0.group': 'an item with no group is after a group',
   'StatusBar.items.0.keys': 'keys need a href or a value',
   'StatusBar.items.0.macKeys': 'macKeys need keys',
-  'BarList.markedLabel': 'no row is marked',
   'Table.sortDirection': 'the direction needs sortColumn',
   'Table.loading': 'a table that loads needs loadingLabel',
   'Tabs.items.0.panel': NO_VIEW,

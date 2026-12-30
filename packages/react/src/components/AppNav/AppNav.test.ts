@@ -90,6 +90,19 @@ describe('S-1 AppNav renders the links to the pages of an app', () => {
     expect(await render(fixtures.default)).not.toContain('data-part="group"');
   });
 
+  it('writes a native button for an item with a value, and a copy of it under "More"', async () => {
+    const html = await render({ ...fixtures.buttonItem, moreLabel: 'More' });
+    const button = '<button type="button" data-part="link" data-value="new-order">';
+    expect(html.split(button)).toHaveLength(3);
+    expect(html).toMatch(/<span aria-hidden="true" data-part="icon">/);
+  });
+
+  it('writes the count after the label, with a space between them', async () => {
+    const html = await render(fixtures.counts);
+    expect(html).toMatch(/Chats\s*<\/span>\s+<span data-part="count">3<\/span>/);
+    expect(html.match(/data-part="count"/g)).toHaveLength(2);
+  });
+
   it('refuses a wrong item and an icon that the library does not have', async () => {
     await expect(render({ ...fixtures.default, items: [] })).rejects.toThrow(/items: the list/);
     const items = [{ label: 'Home', href: '#home', icon: 'castle' }];

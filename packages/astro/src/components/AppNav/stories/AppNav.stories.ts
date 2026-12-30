@@ -1,4 +1,4 @@
-import { appNav } from '@odere-pro/ui-components-kit-core';
+import { appNav, appNavList } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import AppNav from '../AppNav.astro';
 import { firstOf, ruleOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
@@ -83,6 +83,43 @@ export const NoIcons = {
   },
 };
 
+export const Counts = {
+  args: fixtures.counts,
+  play: async ({ canvasElement }: Play) => {
+    await list(canvasElement);
+    const [count, large] = canvasElement.querySelectorAll<HTMLElement>('[data-part="count"]');
+    if (!count || !large) throw new Error('2 links have a count');
+    const link = firstOf<HTMLElement>(canvasElement, '[aria-current="page"]');
+    await expect(link).toHaveAccessibleName('Chats 3');
+    await expect(getComputedStyle(count).fontSize).toBe('13px');
+    await expect(getComputedStyle(large).color).toBe(tokenRgb('--ui-color-muted'));
+    const right = (element: Element) => element.getBoundingClientRect().right;
+    await expect(right(link) - right(count)).toBe(8);
+    await expect(right(large)).toBe(right(count));
+  },
+};
+
+export const ButtonItem = {
+  args: fixtures.buttonItem,
+  play: async ({ canvasElement }: Play) => {
+    await list(canvasElement);
+    const nav = firstOf<HTMLElement>(canvasElement, '[data-ui-app-nav]');
+    if (!nav.hasAttribute('data-ui-bound')) appNavList.bindAppNavs(canvasElement);
+    const button = firstOf<HTMLButtonElement>(canvasElement, 'li > button');
+    const link = linksOf(canvasElement)[0] as HTMLElement;
+    const looks = ({ color, padding, font, blockSize, inlineSize }: CSSStyleDeclaration) =>
+      [color, padding, font, blockSize, inlineSize].join();
+    await expect(looks(getComputedStyle(button))).toBe(looks(getComputedStyle(link)));
+    const seen: unknown[] = [];
+    const hears = (event: Event) => seen.push((event as CustomEvent<unknown>).detail);
+    canvasElement.addEventListener('chooseItem', hears);
+    await userEvent.click(button);
+    canvasElement.removeEventListener('chooseItem', hears);
+    await expect(seen).toEqual([{ value: 'new-order' }]);
+    button.blur();
+  },
+};
+
 export const MoreLabel = {
   args: fixtures.moreLabel,
   play: async ({ canvasElement }: Play) => {
@@ -127,7 +164,10 @@ export const Long = {
   play: async ({ canvasElement }: Play) => {
     await currentPage(canvasElement);
     await reflowsAt(canvasElement, 240);
-    const label = firstOf<HTMLElement>(canvasElement, '[aria-current="page"] > span');
+    const label = firstOf<HTMLElement>(
+      canvasElement,
+      '[aria-current="page"] > span:not([data-part])',
+    );
     await expect(label.getBoundingClientRect().height).toBeGreaterThan(26);
     await expect(label.scrollWidth).toBeLessThanOrEqual(label.clientWidth + 1);
   },

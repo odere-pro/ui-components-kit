@@ -185,7 +185,7 @@ export const TopLong = {
     await waitFor(() => expect(moreOf(canvasElement).more).toBeVisible());
     await inOneLine(bar);
     const current = firstOf<HTMLElement>(list, '[aria-current="page"]');
-    const label = firstOf<HTMLElement>(current, 'span');
+    const label = firstOf<HTMLElement>(current, 'span:not([data-part])');
     await expect(boxOf(current).right).toBeLessThanOrEqual(boxOf(list).right + 0.5);
     await expect(boxOf(list).right).toBeLessThanOrEqual(boxOf(end).left);
     await expect(getComputedStyle(label).textOverflow).toBe('ellipsis');

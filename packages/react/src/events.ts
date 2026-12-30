@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react';
 import type {
+  appNavEvents,
   cardGridEvents,
   cardMoves,
   changePreviewEvents,
@@ -34,6 +35,7 @@ type Part = { id: string };
 type Choice = { value: string };
 
 export type ComponentEvents = {
+  AppNav: Events<typeof appNavEvents, { chooseItem: Choice }>;
   CardGrid: Events<
     typeof cardGridEvents,
     { moveCard: cardMoves.CardMove; removeCard: cardMoves.CardRemove }

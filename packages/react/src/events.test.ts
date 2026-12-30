@@ -21,6 +21,12 @@ const button = (value: string): string => `button[data-value="${value}"]`;
 const press = (value: string): Case<null> => ({ steps: [button(value)], detail: null });
 
 const cases: Partial<Cases> = {
+  AppNav: {
+    chooseItem: {
+      steps: ['[data-part="list"] button[data-value="new-order"]'],
+      detail: { value: 'new-order' },
+    },
+  },
   CardGrid: {
     moveCard: {
       steps: ['[data-part="later"]:not([aria-disabled])'],

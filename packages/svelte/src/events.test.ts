@@ -22,6 +22,12 @@ const press = (value: string): Case<null> => ({ steps: [button(value)], detail: 
 const trigger = '[data-ui-search-dialog] > button';
 
 const cases: Cases = {
+  AppNav: {
+    chooseItem: {
+      steps: ['[data-part="list"] button[data-value="new-order"]'],
+      detail: { value: 'new-order' },
+    },
+  },
   CardGrid: {
     moveCard: {
       steps: ['[data-part="later"]:not([aria-disabled])'],
