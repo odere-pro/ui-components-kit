@@ -322,3 +322,8 @@ table-choices,behaviour,The logic that sends the sort and the row that the user 
 showLabel,anatomy,The name of the button of a Field that shows the text of a password,
 password-show,behaviour,The logic that shows and hides the text of a password in a Field,
 inBar,anatomy,"The prop of Breadcrumbs that stand in a bar of the page, with no space under them",
+leftRail,anatomy,"The prop of a Frame that keeps a collapsed left slot as a narrow column of icons, the rail",iconBar; miniSidebar
+rightOverlay,anatomy,"The prop of a Frame that opens the right slot over the content on a narrow screen",drawer; slideOver
+bottomLabel,anatomy,"The name of the panel at the bottom of a Frame for a screen reader",
+bottomClosed,anatomy,"The prop of a Frame that hides the panel at the bottom",
+phoneNav,anatomy,"The slot of a Frame for an AppNav at the bottom of the screen of a phone",tabBar; bottomNav

@@ -133,6 +133,8 @@ const NEEDS: Needs = {
     alone: { sendingLabel: 'Saving' },
     bare: { sendingLabel: 'Saving' },
   },
+  'Frame.leftRail': { alone: { sideControls: true }, bare: { sideControls: true } },
+  'Frame.rightOverlay': { alone: { sideControls: true }, bare: { sideControls: true } },
   'FilterBar.table': { bare: { list: 'tasks' } },
   'FilterBar.list': { bare: { table: 'orders' } },
   'FilterBar.searchField': { alone: { table: 'orders' }, bare: { table: 'orders' } },

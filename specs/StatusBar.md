@@ -125,7 +125,7 @@ The pattern `docs/patterns/app-screen.md` gets this row in its table "Parts":
 | held | The user holds a link or a closed Button | Ink at 15% (K-4) |
 | open | `expanded` is `true` | The ink fill of a toggle, with the text in the page colour (K-1, Q-2) |
 | focus-visible | A link or a Button has the keyboard focus | The 2 px ring inside the edge, because the bar touches the edge of the viewport (L-4). On the ink fill of an open Button, the ring has the page colour |
-| touch screen | The pointer is coarse | Each link and each Button is 55 px high (L-3, S-5) |
+| touch screen | The pointer is coarse | Each link and each Button is 55 px high (L-3, S-5). In the slot `status` of a [Frame](Frame.md) of 880 px or more, each one stays 34 px high ([Frame](Frame.md) Q-31) |
 | print | The page prints | No StatusBar (C-8) |
 
 - The StatusBar never moves, blinks or shows a spinner, also with the tone `working`. Work of an agent shows in an [AgentState](AgentState.md) or an [AgentLine](AgentLine.md).
@@ -158,7 +158,7 @@ The component style reads only `--ui-*` variables.
 | DS-3 | The style uses only the variables of the section "Tokens" |
 | DS-4 | StatusBar, announce and status-items are in "Proposed terms". Each other term is in the vocabulary |
 | DS-5 | Each link and each Button has the 2 px ring |
-| DS-6 | Each control is 34 px high, and 55 px on a touch screen (WCAG 2.5.8) |
+| DS-6 | Each control is 34 px high, and 55 px on a touch screen (WCAG 2.5.8). In the slot `status` of a wide [Frame](Frame.md), it is 34 px on each screen |
 | DS-7 | The fade of the fill stops with reduced motion (M-5) |
 
 ## Fixtures

@@ -53,6 +53,12 @@ const cases: Cases = {
       detail: { files: [{} as File], refused: [] },
     },
   },
+  Frame: {
+    changeSide: {
+      steps: ['[data-part="left-toggle"] > button'],
+      detail: { side: 'left', open: false },
+    },
+  },
   InlineDiff: {
     accept: { steps: [button('accept')], detail: { id: 'h1' } },
     reject: { steps: [button('reject')], detail: { id: 'h1' } },

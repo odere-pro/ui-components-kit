@@ -8,6 +8,7 @@ import type {
   entryList,
   fileChoice,
   fileFieldEvents,
+  frameEvents,
   emptyStateEvents,
   errorNoteEvents,
   inlineDiffEvents,
@@ -18,6 +19,7 @@ import type {
   searchDialogEvents,
   searchWindow,
   statusBarEvents,
+  sideColumns,
   summary,
   tableChoices,
   tableEvents,
@@ -45,6 +47,7 @@ export type ComponentEvents = {
   EmptyState: Events<typeof emptyStateEvents>;
   ErrorNote: Events<typeof errorNoteEvents>;
   FileField: Events<typeof fileFieldEvents, { chooseFiles: fileChoice.FileChoice }>;
+  Frame: Events<typeof frameEvents, { changeSide: sideColumns.SideChange }>;
   InlineDiff: Events<typeof inlineDiffEvents, { accept: Part; reject: Part; undo: Part }>;
   Menu: Events<typeof menuEvents, { choose: Choice }>;
   Pager: Events<typeof pagerEvents, { changePage: { page: number }; changeSize: { size: number } }>;

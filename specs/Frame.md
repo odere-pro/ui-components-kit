@@ -6,7 +6,7 @@ timestamp: 2026-12-21T18:47:53Z
 
 # Frame
 
-Bottom line: a Frame sets the columns of a page: the left slot, the main slot and an optional right slot. No gutter is between them. An optional top bar is over the columns. The user can resize and collapse the side slots, if the page sets `sideControls`. It loads the global theme.
+Bottom line: a Frame sets the columns of a page: the left slot, the main slot and an optional right slot. No gutter is between them. An optional top bar is over the columns. A panel, a status bar and a navigation for a phone can stay at the bottom. The user can resize and collapse the side slots, if the page sets `sideControls`. It loads the global theme.
 
 ## Purpose
 
@@ -28,6 +28,11 @@ Bottom line: a Frame sets the columns of a page: the left slot, the main slot an
 - On the top bar step, the top bar cuts and scrolls what is taller than 55 px. A top bar that holds a button with `aria-expanded` does not cut: its list opens under the bar, over the main slot (AppNav Q-9). `aria-expanded` is on the button in the 2 states, so the bar does not change when the list opens.
 - On the top bar step, the top bar is glass: the content of the page shows through it, with a blur (S-3, Q-27). It is a style of the Frame, with no prop. The glass covers the slot `top` too: on this step, a slot `top` has the same glass as the bar of the left slot. On a wider step, the slot `top` is solid. Each text and icon in it has `color.text`. A current link has weight 500, because the muted colour no longer marks the other links.
 - With no script, the top bar of an AppNav is in the flow of the page and as high as its list. Then it does not stay at the top (AppNav Q-6).
+- The slot `bottom` holds a panel under the content, such as a log. It stays at the bottom of the screen, over the main column only, and it scrolls by itself. The page closes it with `bottomClosed`.
+- The slot `status` holds a [StatusBar](StatusBar.md). It stays at the bottom of a wide screen, over the full width. On a phone it is at the end of the page.
+- The slot `phoneNav` holds an [AppNav](AppNav.md) for a phone. It shows only on the top bar step, and it stays at the bottom of the screen.
+- The main slot, the right slot and each element in them have a scroll margin at the end as high as these bars. So a bar never covers the control with the focus (WCAG 2.4.11).
+- On a screen lower than 480 px, these 3 bars are in the flow of the page, at its end. If not, they leave too little space for the content (WCAG 1.4.10).
 - A page has 1 Frame, because the Frame renders `main` with `id="main"`.
 - The slot `top` holds the top bar of a wide window (S-1, Q-21): the side column laid flat. It is optional. An [AppNav](AppNav.md) in it shows the name of the app, the links in 1 line and the tools of the app.
 - The top bar is a native `header` before the left slot, over the full width. It is the banner of the page, so it has no name of its own. It is not a tab stop, because it does not scroll.
@@ -36,7 +41,7 @@ Bottom line: a Frame sets the columns of a page: the left slot, the main slot an
 - On the top bar step, the slot `top` is the top bar of S-5. A left slot with content is then a second bar of 55 px under it. It scrolls away with the page, so the 2 bars do not take 110 px of a phone.
 - In print, the import source hides the 2 slots. See Q-7. The slot `top` hides too.
 - The Frame writes no `style` attribute and no inline event handler. With `sideControls`, the behaviour `side-columns` sets 2 variables on the `html` element from a script (`style.setProperty`). A strict Content Security Policy with Trusted Types allows this.
-- Keyboard: with no `sideControls`, the Frame is not a control. The Tab key goes through the skip link, the slot `top`, the left slot, the main slot and the right slot, in this order.
+- Keyboard: with no `sideControls`, the Frame is not a control. The Tab key goes through the skip link, the slot `top`, the left slot, the main slot, the bottom panel, the right slot, the status bar and the phone navigation, in this order.
 - Each side slot is a stop of the Tab key, before the controls in it. A control in a slot keeps its own keyboard use.
 - Screen reader: it reads the landmark "banner" for a top bar, the 2 landmarks "complementary" with their names, and the landmark "main". With `skipLabel`, a link that skips the top bar and the left slot comes first (Q-4).
 - The import source also binds a panel of the theme to the Frame. This spec leaves it out, because it is not a layout part.
@@ -53,9 +58,13 @@ Bottom line: a Frame sets the columns of a page: the left slot, the main slot an
 | side ground | The side colour behind each side slot, over the full height of the page |
 | edge | The strip next to a side slot that changes its width: a `div` with `role="separator"`. `data-part="left-handle"` and `data-part="right-handle"`. Only with `sideControls` |
 | toggle | The Button that collapses a side slot, in a box with `data-part="left-toggle"` or `data-part="right-toggle"`. Only with `sideControls` |
+| bottom panel | A `section` with a name, under the main slot. Named slot `bottom`. Optional. `data-slot="bottom"` |
+| status bar | A `div` at the bottom, over the full width. Named slot `status`. Optional. `data-slot="status"` |
+| phone navigation | A `div` at the bottom of the screen of a phone. Named slot `phoneNav`. Optional. `data-slot="phone-nav"` |
+| rail | A collapsed left slot that still shows its icons. Only with `leftRail` |
 | right slot | The `aside` on the right. It holds an outline, for example a Toc. Named slot `right`. Optional |
 
-- Astro has the named slots `top`, `left`, `header` and `right`. Svelte has a snippet for each one and React has a `ReactNode` prop for each one, with the same names.
+- Astro has the named slots `top`, `left`, `header`, `right`, `bottom`, `status` and `phoneNav`. Svelte has a snippet for each one and React has a `ReactNode` prop for each one, with the same names.
 - The content of each slot sets its own type role (Q-8). [Q-10](#questions-to-the-owner) asks who sets its text colour.
 - The text of the slots is not a monospace (T-1). The import source sets them in a monospace, but T-1 gives the monospace to code only.
 - A slot has a fill or a visible border, not both (L-4). Q-5 asks what separates the columns.
@@ -69,9 +78,15 @@ Bottom line: a Frame sets the columns of a page: the left slot, the main slot an
 | `skipLabel` | `string` | No value | The text of the skip link to the main slot. With no value, no skip link renders. Owner answer to Q-4: option A |
 | `sideControls` | `boolean` | `false` | The user can resize and collapse each side slot. Off by default, because it saves the choice in the browser and needs a script in the `head` (see "Side controls") |
 | `rightWideOnly` | `boolean` | `false` | The right slot shows only with 1266 px or more. Under that width, it has `display: none` (Q-28) |
+| `leftRail` | `boolean` | `false` | A collapsed left slot stays as a rail of 60 px with the icons of its AppNav (Q-29). It needs `sideControls` |
+| `rightOverlay` | `boolean` | `false` | Under 1266 px, the right slot opens over the content with its toggle, and not under the content (Q-30). It needs `sideControls` |
+| `bottomLabel` | `string` | No value | The name of the bottom panel for a screen reader. A slot `bottom` with content needs it |
+| `bottomClosed` | `boolean` | `false` | The bottom panel does not show. The page owns this state |
 
 - The prop names are the names of the core contract.
 - Core refuses an empty `leftLabel` (`frameProblems`). A right slot with content and no `rightLabel` is an `aside` with no name. The name of the left slot tells the 2 apart. Give `rightLabel`, so that a screen reader says what the slot holds. With `sideControls`, core refuses it, because the controls have no name.
+- Core refuses `leftRail` or `rightOverlay` with no `sideControls`, `rightOverlay` with `rightWideOnly`, and a slot `bottom` with no `bottomLabel`.
+- The Frame sends the bubbling event `changeSide` with `{ side, open }` each time a side slot opens or closes. `side` is `left` or `right`. In Svelte the listener is `onchangeSide`, and in React `onChangeSide`.
 - The Frame has no `variant` and no `tone`. It has one look.
 
 ## Side controls
@@ -87,9 +102,9 @@ With `sideControls`, each side slot has an edge and a toggle (S-6). Their names 
 | Focus ring of an edge | The ring shows only after a key. The behaviour moves the focus to the edge on a press, and a browser can then match `:focus-visible`. So the behaviour writes `data-pointer` on the edge on a press, and removes it on the next key and when the focus leaves. The style hides each outline of an edge with `data-pointer` (Q-25) |
 | Toggle | The Button with an icon alone. Its name is the name of the slot. `aria-expanded` tells if the slot shows, and `aria-controls` has the `id` of the slot (S-6, DS-1). While the slot shows, the toggle has the ink fill. While the slot is collapsed, it has the quiet fill (K-1, Q-23) |
 | Toggle, first paint | The page restores a collapsed slot before the first paint, and the server markup has `aria-expanded="true"`. So the style also reads `data-left-collapsed` and `data-right-collapsed` of the `html` element. The toggle of a collapsed slot never shows the ink fill, also before the script binds (Q-23) |
-| Collapsed slot | It has `display: none`, so the Tab key and a screen reader do not reach it. The main slot takes its width. The toggle stays at the same place and keeps the focus. While the right slot is under the main slot, it has 55 px (`space.7`) at its start, clear of the left toggle (S-6). The toggle is on a layer above each part of the main slot, also above a bar that stays at the top (Q-26) |
+| Collapsed slot | It has `display: none`, so the Tab key and a screen reader do not reach it. The main slot takes its width. The toggle stays at the same place and keeps the focus. While the right slot is under the main slot (not with `rightOverlay`), it has 55 px (`space.7`) at its start, clear of the left toggle (S-6). The toggle is on a layer above each part of the main slot, also above a bar that stays at the top (Q-26) |
 | With the slot `top` | The toggles are 8 px under the top bar, and an edge is as high as the screen less the bar. With no left slot, only the right slot has controls (S-1, S-6) |
-| Order of the Tab key | Skip link, slot `top`, left toggle, left slot, left edge, main slot, right edge, right toggle, right slot (S-6, DS-1) |
+| Order of the Tab key | Skip link, slot `top`, left toggle, left slot, left edge, main slot, right edge, bottom panel, right toggle, right slot, status bar, phone navigation (S-6, DS-1) |
 | No controls | On the top bar step, in print and with no script. The right slot has no controls below 1266 px. A collapsed slot then shows again (S-5, S-6) |
 | 2 Frames | A page has 1 Frame. If a tool shows 2, they have the same widths and the same state (S-6) |
 
@@ -99,6 +114,36 @@ The behaviour keeps the choice in the local storage. A browser that refuses the 
 |---|---|
 | `odere-pro-left-width`, `odere-pro-right-width` | `0` to `100` |
 | `odere-pro-left-collapsed`, `odere-pro-right-collapsed` | `true` or `false` |
+
+### A page opens and closes a side
+
+The page can give a key to each side, such as Control and B. `core` has 2 functions in `sideColumns` for this. The page owns the keys.
+
+| Function | What it does |
+|---|---|
+| `setSideOpen(scope, side, open)` | Opens or closes the side of the Frame in `scope`, such as `document`. It does what the toggle does: it saves the choice and sends `changeSide`. It gives `false` and does nothing when the side has no toggle at this width |
+| `isSideOpen(scope, side)` | Gives `true` or `false`. It gives `undefined` when the side has no toggle at this width |
+
+- When the function closes the side that holds the focus, the focus goes to the toggle. A rail keeps the focus on a part that still shows. If the part hides, the focus goes to the toggle.
+- When the function opens the right slot over the content, the focus goes into the slot. When the slot closes, the focus goes back.
+
+### The rail of the left side (`leftRail`)
+
+- A collapsed left slot is 60 px wide: 34 px for an icon and 13 px at each side. The toggle is over it, at its usual place. It has no edge.
+- The rail shows an AppNav and a Button with an icon alone. Each other part of the slot hides. The AppNav shows its icons (AppNav Q-18).
+- The rail is there from 880 px. On a phone, the left slot is the top bar as before.
+
+### The right side over the content (`rightOverlay`)
+
+- Under 1266 px, the right slot is closed at the start. Its toggle is at the top end of the content. On a phone, the toggle is at the end of the top bar.
+- The slot opens at the end side, over the content, with the width of S-6. The content does not move. The slot is never wider than the screen.
+- It has the side colour and a line of 1 px at its start edge. It has no shadow and no scrim, because the content stays in use.
+- Escape, a press outside and a focus that leaves the slot close it. The Tab key goes from the toggle into the slot.
+- Escape in a dialog or a popover closes only that layer.
+- When the Frame becomes narrower than 1266 px and the focus is in the slot, the slot stays open over the content.
+- A bar of the page at the top of the main slot leaves 55 px (`space.7`) free at its end, so the toggle covers no text of it.
+- The browser does not save this open state. From 1266 px, the slot is a column again, with its saved state.
+- With no script, the slot is under the content as in Q-2.
 
 - A text that must always show, such as a notice, goes in the main slot. The user can collapse a side slot, and then its text does not show.
 - Set `rightWideOnly` only when the page gives the content of the right slot in another place too, such as a [PartMenu](PartMenu.md) in each Part. If not, a reader on a small screen loses that content (WCAG 1.4.10).
@@ -121,6 +166,8 @@ The behaviour keeps the choice in the local storage. A browser that refuses the 
 | focus-visible | A side slot, an edge or the main slot has the keyboard focus | The focus ring: `color.focus`, 2 px wide. It sits inside the edge, from 2 px to 4 px in, because the slot touches the edge of the viewport (Q-9, L-4) |
 | wide screen | The Frame has 880 px or more | The left slot has its own width, 277 px at the start, and the main slot takes the rest (S-6, Q-1, Q-24). With 1266 px or more, a right slot has 307 px at the start |
 | mobile screen | The screen is 390 px wide | S-5: the left slot becomes a top bar of 55 px, and the main slot follows under it. The main slot, the right slot and each element in them have a scroll margin of 55 px at the top. A Link in the top bar has 5 px more space on each side, so the bar shows its full focus ring after it scrolls to the Link (K-2, L-4). A Link on 2 lines has this space on each line, so the ring does not cover its text. No empty space is between the top bar, the main slot and the right slot, also on a short page. The right slot leaves its column: Q-2 gives the width where it goes |
+| rail | The left slot is collapsed, with `leftRail` | A column of 60 px with icons (S-6, Q-29) |
+| over the content | The right slot is open under 1266 px, with `rightOverlay` | The side colour, a line at the start edge, no shadow (S-6, Q-30) |
 | solid top bar | A part of the top bar has the keyboard focus or `aria-expanded="true"`. Or the user asks for less transparency, the browser forces its colours, or it has no `backdrop-filter` | The bar has `color.side` at its full strength and no blur (S-3, Q-27) |
 | dark mode and light mode | The mode of the page changes | The grounds and the text take the colour of each mode (C-1, C-2, S-4). The side slots have the side ground `color.side` in each mode (Q-6) |
 
@@ -142,6 +189,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `focus.width` | `--ui-focus-width` | 2 px | L-4, K-2 | The width of the focus ring |
 | `focus.offset` | `--ui-focus-offset` | 2 px | L-4, K-2 | The space from the edge to the focus ring |
 | `side.now.left`, `side.now.right` | `--ui-side-now-left`, `--ui-side-now-right` | 0.5 and 0.65 at the start (Q-24) | S-6 | The same width with `sideControls`. A Frame with no controls never reads the choice of the user |
+| `height.control`, `space.4`, `border.width` | `--ui-height-control`, `--ui-space-4`, `--ui-border-width` | 60 px and 35 px | S-6, L-3 | The width of a rail, and the height of the status bar with its line |
+| No path | None | 5 ÷ 13 of the height of the screen | L-1 | The height of the bottom panel (Q-31) |
 | `side.left`, `side.right` | `--ui-side-left`, `--ui-side-right` | 0.5 and 0.65 (Q-24) | S-6 | The width of each side slot: `space.9` + `space.6` + (`space.9` + `space.7`) × this number |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | S-6 | The grip of an edge at rest |
 | `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms, `cubic-bezier(.4, 0, .2, 1)` | M-3 | The fade of the grip |
@@ -215,6 +264,11 @@ The owner took the recommended option of each question on 2026-12-22. This table
 | `rightWideOnly` | As `default`, with `rightWideOnly: true` | In a frame of 1265 px, the right slot does not show. At 1266 px, it shows (Q-28) |
 | `skipLink` | As `default`, with `skipLabel: "Skip to the content"` | The skip link: out of view, and at the top left of the Frame while it has the focus (Q-4) |
 
+| `leftRail` | As `sideControls`, with `leftRail: true` | The collapsed left slot as a rail (Q-29) |
+| `rightOverlay` | As `sideControls`, with `rightOverlay: true` | Under 1266 px, the right slot over the content (Q-30) |
+| `bottomLabel` | As `leftOnly`, with `bottomLabel: "Log"` and a slot `bottom` | The panel at the bottom of the screen (Q-31) |
+| `bottomClosed` | As `bottomLabel`, with `bottomClosed: true` | The panel is closed, and the main slot takes its height |
+
 These cases are not fixtures of the core contract. A story or a test sets them.
 
 | Case | Props | Shows |
@@ -240,7 +294,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 - The tests check the look of each toggle in each library. An open slot gives the ink fill, and a collapsed slot gives the quiet fill.
 - A test loads the page with a stored collapsed slot and stops the script `side-columns`. The toggle has the quiet fill.
 - A test reads the start widths: 277 px and 307 px in a Frame of 1440 px. A stored width of the user wins over them (Q-24).
-- The fixture names `default`, `long`, `leftOnly`, `skipLink`, `sideControls` and `rightWideOnly` are the names of the core contract. The cases `empty`, `scroll`, `laptop`, `wideOnlyMenu`, `narrow`, `header`, `top`, `topOnly`, `topControls`, `topNarrow`, `topBarList`, `glassBar`, `edgePointer` and `stickyBar` are not in it.
+- The fixture names `default`, `long`, `leftOnly`, `skipLink`, `sideControls`, `rightWideOnly`, `leftRail`, `rightOverlay`, `bottomLabel` and `bottomClosed` are the names of the core contract. The cases `empty`, `scroll`, `laptop`, `wideOnlyMenu`, `narrow`, `header`, `top`, `topOnly`, `topControls`, `topNarrow`, `topBarList`, `glassBar`, `edgePointer` and `stickyBar` are not in it.
 
 ## Questions to the owner
 
@@ -274,3 +328,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-26 | Closed. A bar at the top of the main slot covered the toggle of a collapsed slot, so the user could not open the slot again | S-6 keeps the toggle at its place. So this is a fault, not a choice |
 | Q-27 | Closed. On a phone, the solid top bar hid a part of the page. S-3 permitted no glass | Owner answer, 2026-12-28: the top bar can be glass. S-3 has this one exception and its values. The limits come from the contrast rule C-5: text on the glass has the text colour, and the bar is solid while it has the focus or an open list. In classic dark, the text has 3.72:1 on white content, under the 4.5:1 of C-5. Owner answer, 2026-12-29: "keep glass effect" |
 | Q-28 | Closed. With a PartMenu, a page under 1266 px had the outline 2 times | Owner answer, 2026-12-28: "Accept all". The option `rightWideOnly` hides the right slot there. It is off by default, so the right slot goes under the main slot as in Q-2 |
+| Q-29 | To confirm. S-6 gives a collapsed side no width | Built, to confirm: the option `leftRail` keeps 60 px with the icons. It is off by default, so a collapsed side goes away as before. The other option is a rail for each app |
+| Q-30 | To confirm. Under 1266 px, the right slot is under the content, so a user does not see it next to the work | Built, to confirm: the option `rightOverlay` opens the slot over the content, with the look of the side and a line. The limit is 1266 px, the one that the Frame has. The other option is a [Dialog](Dialog.md), but it stops the work on the page |
+| Q-31 | To confirm. No rule gives a panel, a status bar or a navigation at the bottom of the screen | Built, to confirm: 3 slots. The panel has 5 of 13 parts of the height of the screen, and a line of 1 px at its top. Its padding is 13 px (`space.4`) above and below, and 55 px (`space.7`) at the sides, or 21 px (`space.5`) on a phone. On a wide screen each row of the status bar is 34 px high, also on a touch screen, as a navigation row. The user cannot change the height of the panel |
+| Q-32 | To confirm. A [Toast](Toast.md) in the content can cover a part of a bar at the bottom | Built, to confirm: the toast is above the bar for its short time. The other option moves each toast up by the height of the bars |

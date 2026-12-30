@@ -52,6 +52,12 @@ const cases: Partial<Cases> = {
       detail: { files: [{} as File], refused: [] },
     },
   },
+  Frame: {
+    changeSide: {
+      steps: ['[data-part="left-toggle"] > button'],
+      detail: { side: 'left', open: false },
+    },
+  },
   InlineDiff: {
     accept: { steps: [button('accept')], detail: { id: 'h1' } },
     reject: { steps: [button('reject')], detail: { id: 'h1' } },
@@ -134,7 +140,7 @@ const sources = import.meta.glob<string>('./components/*/*.tsx', {
 
 it('has a case for each component that sends an event', () => {
   const senders = Object.entries(sources)
-    .filter(([, source]) => source.includes('useEvents('))
+    .filter(([, source]) => source.includes('EventProps<'))
     .map(([path]) => path.split('/')[2]);
   expect(Object.keys(cases).sort()).toEqual(senders.sort());
 });

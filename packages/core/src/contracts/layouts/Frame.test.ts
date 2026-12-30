@@ -19,6 +19,21 @@ describe('W23-2 the names of the Frame', () => {
     expect(frameProblems(frame.fixtures.sideControls, true)).toEqual([]);
   });
 
+  it('refuses a rail or an overlay with no controls, and a panel with no name', () => {
+    const leftLabel = 'Site';
+    expect(frameProblems({ leftLabel, leftRail: true, rightOverlay: true })).toEqual([
+      'leftRail: it needs sideControls, because a button opens the side',
+      'rightOverlay: it needs sideControls, because a button opens the side',
+    ]);
+    const both = { leftLabel, sideControls: true, rightOverlay: true, rightWideOnly: true };
+    expect(frameProblems(both)).toEqual([
+      'rightOverlay: a side with rightWideOnly does not open on a narrow screen',
+    ]);
+    expect(frameProblems({ leftLabel }, { bottom: true })).toEqual([
+      'bottomLabel: the panel at the bottom has no name',
+    ]);
+  });
+
   it('Q-28 has a fixture of the right slot that shows on a wide screen only', () => {
     expect(frame.fixtures.rightWideOnly).toEqual({
       ...frame.fixtures.default,

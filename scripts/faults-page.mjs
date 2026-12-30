@@ -81,8 +81,8 @@ export const pageFaults = [
     on: 'test/patterns.test.mjs',
     fault: 'On a phone, the text scrolls over the top bar',
     file: style('frame'),
-    find: '      z-index: 1;\n',
-    replace: '',
+    find: '      z-index: 1;\n      display: flex;\n',
+    replace: '      display: flex;\n',
   },
   {
     id: 'glass-text',

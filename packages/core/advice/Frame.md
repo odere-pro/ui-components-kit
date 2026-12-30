@@ -26,6 +26,10 @@ timestamp: 2026-12-23T12:30:00Z
 - `sideControls` when the user must be able to resize or collapse the side columns. The browser keeps the choice in its local storage, in 4 keys that start with `odere-pro-`.
 - With `sideControls`, the script `sideColumns.prePaint` of `@odere-pro/ui-components-kit-core` in the `head`. It sets the saved widths before the first paint. If your policy refuses inline scripts, serve its text as a file and load it with `<script src>`.
 - `rightWideOnly` when the page gives the content of the slot `right` in another place too, such as a PartMenu in each Part. The column then shows only when the Frame has 1266 px or more.
+- `leftRail` when a collapsed left column must still show the icons of the AppNav. Give each page of the AppNav an `icon`.
+- `rightOverlay` when the user needs the right column next to the work on a narrow screen, such as a chat. Its button then opens it over the content.
+- `bottomLabel` when the slot `bottom` has content. `bottomClosed` closes the panel.
+- A key for a side: call `sideColumns.setSideOpen(document, 'left', open)` of core. The event `changeSide` tells the page each change.
 
 ## Slots
 
@@ -33,7 +37,10 @@ timestamp: 2026-12-23T12:30:00Z
 - `top`: a bar over the full width that stays at the top, with an AppNav in it. With `top` and an empty slot `left`, the page has no left column.
 - `left`: the navigation. It is a top bar on a phone. With a slot `top`, it is a second bar on a phone, and it scrolls away.
 - `header`: a PageTitle over the full width of the main column, above the content. With `tallMesh`, its background goes on behind the content, and the content stays on top.
-- `right`: more about the page, such as a Toc. On a narrow screen it goes under the content. With `rightWideOnly` it does not show there.
+- `right`: more about the page, such as a Toc. On a narrow screen it goes under the content. With `rightWideOnly` it does not show there. With `rightOverlay` a button opens it.
+- `bottom`: a panel that stays under the content, such as a log.
+- `status`: a StatusBar. It stays at the bottom of a wide screen.
+- `phoneNav`: an AppNav with 5 pages or fewer. It shows only on a phone, at the bottom of the screen. Give it a `label` that is not the one of the AppNav in the slot `left`.
 
 ## Accessibility
 
@@ -49,6 +56,8 @@ timestamp: 2026-12-23T12:30:00Z
 - A bar that stays at the top of the content, with no 55 px (`space.7`) free at its start. With `sideControls`, the button of a collapsed left column covers its text.
 - `rightWideOnly` for content that is in no other place. A reader with a small screen then never sees it.
 - Your own muted text in the slot `left` or `top`. On a phone, the bar is glass and the content shows through it. Give the text the variable `--ui-color-text`.
+- `leftRail` or `rightOverlay` with no `sideControls`. The build stops.
+- A StatusBar with so many items that they do not fit on 1 line. In the slot `status` of a wide screen, they are cut.
 - A second Frame or a `main` element in the content. The Frame renders the one `main` of the page.
 - Content in the slot `right` and no `rightLabel`. The build stops.
 - The same AppNav in the slot `top` and in the slot `left`. Put the pages of the app in one of them.

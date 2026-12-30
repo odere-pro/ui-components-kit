@@ -9,6 +9,7 @@
     type FrameProps,
   } from '@odere-pro/ui-components-kit-core';
   import { panelLeft16, panelRight16 } from '@odere-pro/ui-components-kit-icons';
+  import type { EventProps } from '../../events.ts';
   import { givenProps } from '../../given-props.ts';
   import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
@@ -17,21 +18,39 @@
   import { whileShown } from '../../while-shown.ts';
   import Button from '../Button/Button.svelte';
 
-  type Own = FrameProps & {
-    children?: Snippet;
-    top?: Snippet;
-    header?: Snippet;
-    left?: Snippet;
-    right?: Snippet;
-  };
+  type Own = FrameProps &
+    EventProps<'Frame'> & {
+      children?: Snippet;
+      top?: Snippet;
+      header?: Snippet;
+      left?: Snippet;
+      right?: Snippet;
+      bottom?: Snippet;
+      status?: Snippet;
+      phoneNav?: Snippet;
+    };
   type Props = Own & Omit<HTMLAttributes<HTMLDivElement>, keyof Own>;
 
   const uid = $props.id();
-  const { children, top, header, left, right, ...props }: Props = $props();
-  const { leftLabel, rightLabel, skipLabel, sideControls, rightWideOnly, ...attributes } = $derived(
+  const { children, top, header, left, right, bottom, status, phoneNav, ...props }: Props =
+    $props();
+  const {
+    leftLabel,
+    rightLabel,
+    skipLabel,
+    sideControls,
+    rightWideOnly,
+    leftRail,
+    rightOverlay,
+    bottomLabel,
+    bottomClosed,
+    ...attributes
+  } = $derived(
     givenProps(
       frame.props,
-      checked('Frame', props, (given) => frameProblems(given, right !== undefined)),
+      checked('Frame', props, (given) =>
+        frameProblems(given, { right: right !== undefined, bottom: bottom !== undefined }),
+      ),
     ),
   );
   const controls = $derived(sideControls === true);
@@ -47,6 +66,8 @@
         class: 'ui-frame',
         'data-ui-side-controls': controls ? '' : undefined,
         'data-ui-right-wide-only': rightWideOnly === true ? '' : undefined,
+        'data-ui-left-rail': leftRail === true ? '' : undefined,
+        'data-ui-right-overlay': rightOverlay === true ? '' : undefined,
       },
       attributes,
     ),
@@ -59,7 +80,7 @@
   });
 </script>
 
-<div {...root} {@attach whileShown(bindControls, [controls, hasLeft, right])}>
+<div {...root} {@attach whileShown(bindControls, [controls, hasLeft, right, rightOverlay])}>
   {#if skipLabel !== undefined}<a href="#main">{skipLabel}</a>{/if}
   {#if top}<header data-slot="top">{@render top()}</header>{/if}
   {#if controls && hasLeft}<div data-part="left-toggle" hidden>
@@ -80,8 +101,17 @@
   </main>
   {#if controls && right && rightLabel !== undefined}<div
       {...sideColumns.handleAttributes('right', rightLabel, ids.right)}
-    ></div>
-    <div data-part="right-toggle" hidden>
+    ></div>{/if}
+  {#if bottom}<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <section
+      aria-label={bottomLabel}
+      tabindex="0"
+      data-slot="bottom"
+      hidden={bottomClosed === true}
+    >
+      {@render bottom()}
+    </section>{/if}
+  {#if controls && right && rightLabel !== undefined}<div data-part="right-toggle" hidden>
       <Button label={rightLabel} iconAlone aria-expanded="true" aria-controls={ids.right}>
         {@html panelRight16}
       </Button>
@@ -90,4 +120,6 @@
     <aside id={ids.right} aria-label={rightLabel} tabindex="0" data-slot="right">
       {@render right()}
     </aside>{/if}
+  {#if status}<div data-slot="status">{@render status()}</div>{/if}
+  {#if phoneNav}<div data-slot="phone-nav">{@render phoneNav()}</div>{/if}
 </div>

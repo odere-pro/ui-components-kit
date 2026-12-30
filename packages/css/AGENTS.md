@@ -113,6 +113,12 @@ Each batch copies this pattern. Button is the reference: `styles/components/butt
 - The top bar does not scroll while it holds `[aria-expanded]`. So the list has its own height limit, the viewport less the bar, and its own scroll.
 - `@media (scripting: none)` puts the list in the flow, in `app-nav.css` and in `frame.css`. A selector on `[hidden]` moves the page when the script starts.
 
+## The bars at the bottom of the Frame
+
+- A container query cannot style the Frame itself, because the Frame is the container. So no rule in `@container ui-frame` sets a property of `.ui-frame`. The rules set the children.
+- Each bar covers all rows of the grid and sticks to the end. A margin above it gives the page the height of the screen, and a margin below it puts the bar after the last row. So a short page does not scroll.
+- These rules are in `@media screen and (height >= 480px)`. A low screen and a print keep the bars in the flow, or hide them.
+
 ## The glass top bar
 
 - The bar is solid in each state that `:not()` of its selector names, so a state needs no second rule. A browser with no `backdrop-filter` never reads the glass, because it is in `@supports`.
