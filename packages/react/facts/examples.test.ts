@@ -44,10 +44,10 @@ beforeAll(() => {
 }, 90_000);
 
 describe('the examples', () => {
-  it('are 1 for each component and 5 patterns', () => {
+  it('are 1 for each component and 6 patterns', () => {
     const names = contracts.map(({ name }) => `src/components/${name}/example/${name}.tsx`).sort();
     expect(files.filter((file) => !file.includes('/patterns/'))).toEqual(names);
-    expect(files.filter((file) => file.includes('/patterns/'))).toHaveLength(5);
+    expect(files.filter((file) => file.includes('/patterns/'))).toHaveLength(6);
   });
 
   it.each(files)('%s compiles, and starts with use client only when it needs it', (file) => {

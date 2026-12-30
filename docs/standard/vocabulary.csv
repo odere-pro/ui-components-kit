@@ -154,7 +154,9 @@ name,anatomy,"The text that tells what a value of StatTiles measures. In a form,
 version,anatomy,The part of a PageFoot with the version and the date of the text,
 value,anatomy,"The large number of one tile of StatTiles, in the type role Figure. In a form, what a control sends. In a Slider, also the part next to the label that shows it",
 detail,anatomy,"The text under a value of StatTiles, under the bar of a ProgressBar or under the message of an ErrorNote that explains it",
+time,anatomy,"The text with how long something takes, such as the reading time of a part in a PartNav",
 track,anatomy,"The full length of a ProgressBar or a Slider, from its minimum to its maximum, or of a bar with a limit in a BarList. In the look dotted, its empty dots have the colour `color.track`",
+detailStart,anatomy,The prop of a ProgressBar with its detail while the page is before the first Part,
 filled part,anatomy,The part of the track of a ProgressBar or a Slider from its minimum to its value,
 thumb,anatomy,The round part of a Slider that the user moves along the track,knob; handle (of a Slider)
 verdict,anatomy,"The Badge of a tile of StatTiles that says if the value meets its goal",rating (of a tile); status (of a tile)
@@ -273,6 +275,7 @@ Tabs,component,"A row of names that shows 1 of several panels, or links to siste
 tab,anatomy,1 name in the Tabs,
 closable,state,A tab that the user can close,removable
 appName,anatomy,The prop of an AppNav with the name of the app above the list,
+group,anatomy,"Items under 1 name in a list, such as the links of an AppNav. Also the prop with that name",
 menuLabel,anatomy,The label of the button that opens the list of an AppNav on the top bar step,
 end,anatomy,The slot of an AppNav for one control at the end of the top bar,
 app-nav,behaviour,The logic that opens and closes the list of an AppNav on the top bar step,

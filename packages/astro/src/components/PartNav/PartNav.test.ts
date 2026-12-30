@@ -29,13 +29,21 @@ describe('W23-3 PartNav renders a named nav with an ordered list of parts', () =
     expect(rows[1]).toMatch(/<span aria-hidden="true">2<\/span>/);
     expect(rows[1]).toContain('class="ui-link"');
     expect(rows[1]).toContain('href="#use"');
-    expect(rows[1]).toMatch(/>Use it · 6 min<\/a>/);
+    expect(rows[1]).toMatch(/>Use it<\/a>/);
   });
 
   it('Q-7 gives each Link its full label in the title', async () => {
     const { rows } = await render(fixtures.default);
-    expect(rows[0]).toContain('title="Start · 4 min"');
-    expect(rows[1]).toContain('title="Use it · 6 min"');
+    expect(rows[0]).toContain('title="Start"');
+    expect(rows[1]).toContain('title="Use it"');
+  });
+
+  it('writes the time after the Link, and nothing for a part with no time', async () => {
+    const { rows } = await render(fixtures.time);
+    expect(rows[0]).toMatch(/>Start<\/a>\s*<\/span>\s+<span data-part="time">4 min<\/span>/);
+    expect(rows[2]).not.toContain('data-part="time"');
+    const empty = { id: 'start', number: '1', label: 'Start', time: ' ' };
+    expect((await render({ label: 'Parts', parts: [empty] })).html).not.toContain('"time"');
   });
 
   it('writes no aria-current: only the behaviour scrollspy writes it', async () => {

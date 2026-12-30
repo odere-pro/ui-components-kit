@@ -28,7 +28,7 @@ describe('the facts of this version', () => {
   it('hold a file for each component, each pattern, the theme and the index', () => {
     expect(names.length).toBeGreaterThan(40);
     expect(names.filter((name) => !files.has(`${name}.md`))).toEqual([]);
-    expect([...files.keys()].filter((name) => name.startsWith('patterns/'))).toHaveLength(5);
+    expect([...files.keys()].filter((name) => name.startsWith('patterns/'))).toHaveLength(6);
     expect(page('index.md')).toContain('version 1.2.3');
   });
 

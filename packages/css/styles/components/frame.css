@@ -518,6 +518,8 @@
     .ui-frame > [data-slot='left'] .ui-link {
       padding: var(--ui-space-2);
       margin-inline: calc(-1 * var(--ui-space-2));
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
     }
 
     .ui-frame > [data-slot='left'] .ui-link[aria-current]:where(:not(.ui-part-nav *)) {

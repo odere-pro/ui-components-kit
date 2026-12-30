@@ -26,6 +26,7 @@
     template,
     detail,
     detailTemplate,
+    detailStart,
     variant = 'plain',
     ...attributes
   } = $derived(givenProps(progressBar.props, checked('ProgressBar', props, progressBarProblems)));
@@ -57,6 +58,7 @@
   {#key detailTemplate}{#if detail !== undefined || detailTemplate !== undefined}<p
         data-ui-counter={detailTemplate === undefined ? undefined : ''}
         data-text={detailTemplate}
+        data-start={detailStart}
         hidden={detail === undefined}
         {@attach detailTemplate !== undefined && whileShown(bindPageScrollspy)}
       >

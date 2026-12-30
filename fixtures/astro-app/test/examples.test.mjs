@@ -38,6 +38,7 @@ describe('the patterns that the facts show', { concurrency: pagesAtOnce }, () =>
       'app-screen',
       'document-page',
       'filter-a-table',
+      'live-docs',
     ]);
   });
 

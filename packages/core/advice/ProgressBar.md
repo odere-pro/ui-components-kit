@@ -33,4 +33,6 @@ timestamp: 2026-12-23T12:30:00Z
 - A `template` for a task. The bar then shows the scroll of the page and does not use `value` and `text`.
 - A task that changes in the browser with no script of the page. The bar keeps the value of the build.
 - A script that changes only `value` of the `progress` element. Change `aria-valuetext` and the visible text too.
+- A page with a landing area and no `detailStart`. The bar then says "Part 1" before the reader is there.
+- A `detailStart` with no `detailTemplate`. The build stops.
 - A `detailTemplate` with no `detail`, or a `max` of 0. The build stops.

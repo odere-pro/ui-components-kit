@@ -13,6 +13,15 @@ describe('W23-3 PartNav: the rules that the props type cannot hold', () => {
       expect(partNavProblems(fixture)).toEqual([]);
   });
 
+  it('takes a reading time for some parts, and an empty one is no time', () => {
+    const parts = [
+      { id: 'start', number: '1', label: 'Start', time: '4 min' },
+      { id: 'use', number: '2', label: 'Use it', time: '' },
+      { id: 'more', number: '3', label: 'More' },
+    ];
+    expect(partNavProblems({ ...navBase, parts })).toEqual([]);
+  });
+
   it('refuses an empty label and a list with no part', () => {
     expect(partNavProblems({ ...navBase, label: '' })).toEqual(['label: the text is empty']);
     expect(partNavProblems({ ...navBase, parts: [] })).toEqual(['parts: the list has no part']);

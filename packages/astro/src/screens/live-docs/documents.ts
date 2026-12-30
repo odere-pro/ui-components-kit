@@ -3,8 +3,20 @@ import reports from './reports.md?raw';
 import sentOrders from './sent-orders.md?raw';
 
 export const documents = [
-  { name: 'sent-orders', label: 'Sent orders', story: 'document-page', text: sentOrders },
-  { name: 'reports', label: 'Reports', story: 'second-document', text: reports },
+  {
+    name: 'sent-orders',
+    label: 'Sent orders',
+    group: 'Guides',
+    story: 'document-page',
+    text: sentOrders,
+  },
+  {
+    name: 'reports',
+    label: 'Reports',
+    group: 'Reference',
+    story: 'second-document',
+    text: reports,
+  },
 ] as const;
 
 export type DocumentName = (typeof documents)[number]['name'];
@@ -22,8 +34,9 @@ export const documentOf = (name: DocumentName) => {
 export const documentHref = (name: DocumentName): string => storyHref(documentOf(name).story);
 
 export const documentLinks = (current: DocumentName): AppNavProps['items'] =>
-  documents.map(({ name, label }) => ({
+  documents.map(({ name, label, group }) => ({
     label,
+    group,
     href: documentHref(name),
     ...(name === current ? { current: true } : {}),
   }));

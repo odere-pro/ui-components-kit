@@ -28,6 +28,11 @@
     content: ' ';
   }
 
+  .ui-part-nav [data-part='time'] {
+    margin-inline-start: var(--ui-space-3);
+    white-space: nowrap;
+  }
+
   .ui-part-nav .ui-link {
     color: var(--ui-color-muted);
     text-decoration-line: none;
@@ -59,6 +64,12 @@
       min-inline-size: 0;
     }
 
+    .ui-frame > aside .ui-part-nav > ol > li > [data-part='time'] {
+      flex: none;
+      margin-inline-start: auto;
+      padding-inline-start: var(--ui-space-3);
+    }
+
     .ui-frame > aside .ui-part-nav .ui-link {
       margin-block: calc(-1 * var(--ui-space-1));
       padding-block: var(--ui-space-1);
@@ -77,6 +88,10 @@
       > ol
       > li:has([aria-current]) {
       font-weight: var(--ui-type-label-weight);
+    }
+
+    .ui-frame > :is([data-slot='top'], [data-slot='left']) .ui-part-nav .ui-link {
+      color: var(--ui-color-text);
     }
   }
 

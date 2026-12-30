@@ -38,6 +38,7 @@ const REFUSED: Readonly<Record<string, string>> = {
   'SearchDialog.groups.0.items.0.mark': 'a mark needs a markLabel',
   'StatusBar.items.0.expanded': 'expanded needs a value',
   'BarList.markedLabel': 'no row is marked',
+  'AppNav.items.0.group': 'an item with no group is after a group',
   'Tabs.items.0.panel': NO_VIEW,
   'Tabs.items.0.href': NO_VIEW,
   'Tabs.items.0.icon': NO_VIEW,
@@ -67,6 +68,7 @@ const CARD_TEXTS = {
   removedText: '{card} is removed',
 };
 const TYPES = { filters: [{ value: '', label: 'All' }] };
+const COUNTED = { detail: 'Start', detailTemplate: 'Part {part} of {total}' };
 const ACTIONS = { actionsLabel: 'Actions' };
 
 const NEEDS: Needs = {
@@ -84,6 +86,7 @@ const NEEDS: Needs = {
     alone: { sizes: [100], sizeLabel: 'Rows' },
     bare: { sizes: [100], sizeLabel: 'Rows' },
   },
+  'ProgressBar.detailStart': { alone: COUNTED, bare: COUNTED },
   'PartEnd.previous': { bare: USE },
   'PartEnd.next': { bare: START },
   'PartEnd.source': { bare: USE },
