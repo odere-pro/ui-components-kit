@@ -26,10 +26,16 @@ const fit = (field: HTMLTextAreaElement): void => {
   field.style.blockSize = `${field.scrollHeight}px`;
 };
 
-const tellLimit = (root: HTMLElement, field: HTMLTextAreaElement): void => {
+const goesOver = (field: HTMLTextAreaElement, event: InputEvent): boolean => {
+  if (field.maxLength < 0 || event.isComposing || event.data === null) return false;
+  const kept = field.value.length - (field.selectionEnd - field.selectionStart);
+  return kept + event.data.length > field.maxLength;
+};
+
+const tellLimit = (root: HTMLElement, field: HTMLTextAreaElement, stopped = false): void => {
   const line = root.querySelector<HTMLElement>(':scope > [data-part="limit"]');
   if (!line) return;
-  const text = field.value.length >= field.maxLength ? (line.dataset.text ?? '') : '';
+  const text = stopped || field.value.length >= field.maxLength ? (line.dataset.text ?? '') : '';
   if (line.textContent !== text) line.textContent = text;
 };
 
@@ -65,9 +71,15 @@ const bindField = (root: HTMLElement, field: HTMLTextAreaElement): (() => void) 
     if (action === 'stop' || action === 'attach') tell(action);
   };
   const onSubmit = (event: Event): void => event.preventDefault();
+  let stopped = false;
+  const onBeforeInput = (event: InputEvent): void => {
+    stopped = goesOver(field, event);
+    tellLimit(root, field, stopped);
+  };
   const onInput = (): void => {
     fit(field);
-    tellLimit(root, field);
+    tellLimit(root, field, stopped);
+    stopped = false;
   };
   let width = field.clientWidth;
   const resized = new ResizeObserver(() => {
@@ -83,6 +95,7 @@ const bindField = (root: HTMLElement, field: HTMLTextAreaElement): (() => void) 
   root.addEventListener('keydown', onKey);
   root.addEventListener('click', onClick);
   root.addEventListener('submit', onSubmit);
+  field.addEventListener('beforeinput', onBeforeInput);
   field.addEventListener('input', onInput);
   resized.observe(field);
   onFonts();
@@ -93,6 +106,7 @@ const bindField = (root: HTMLElement, field: HTMLTextAreaElement): (() => void) 
     root.removeEventListener('keydown', onKey);
     root.removeEventListener('click', onClick);
     root.removeEventListener('submit', onSubmit);
+    field.removeEventListener('beforeinput', onBeforeInput);
     field.removeEventListener('input', onInput);
   };
 };
