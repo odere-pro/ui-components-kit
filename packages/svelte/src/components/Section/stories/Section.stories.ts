@@ -8,6 +8,7 @@ import {
   paragraphs,
   reflowsAt,
   takesTextWidth,
+  textNodesOf,
 } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import StoryText from '../../../test/StoryText.svelte';
 import TextBlocks from '../../../test/TextBlocks.svelte';
@@ -89,10 +90,7 @@ export const Numbered = {
     const link = firstOf<HTMLElement>(heading, 'a');
     const muted = tokenRgb('--ui-color-muted');
     await expect(heading).toHaveTextContent(/^1\.1 Install#$/);
-    const texts = [...heading.childNodes].filter(
-      (node) => node instanceof Text && node.data !== '',
-    );
-    await expect(texts.map((node) => node.textContent)).toEqual([' Install']);
+    await expect(textNodesOf(heading)).toEqual([' Install']);
     await expect(getComputedStyle(firstOf(heading, '[data-part="number"]')).color).toBe(muted);
     await expect(link).toHaveAccessibleName('Link to Install');
     await expect(getComputedStyle(link).color).toBe(muted);

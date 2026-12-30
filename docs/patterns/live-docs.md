@@ -34,7 +34,7 @@ Bottom line: build the documentation site of a project with a [Frame](../../spec
 | [FilterBar](../../specs/FilterBar.md) | Shows the rows or the questions of 1 kind |
 | [Figure](../../specs/Figure.md) | A diagram that opens large |
 | [BarChart](../../specs/BarChart.md) | Measured values against a target |
-| [PartEnd](../../specs/PartEnd.md) | The links to the part before and the part after |
+| [PartEnd](../../specs/PartEnd.md) | The link to the source of the part |
 | [Toc](../../specs/Toc.md) | The sections of the part in view, in the right column |
 | [PageFoot](../../specs/PageFoot.md) | The commit and the date of the build |
 | [AppNav](../../specs/AppNav.md) | On a page with 1 document: the list of all documents, in groups |
@@ -67,7 +67,10 @@ The page `packages/astro/examples/patterns/live-docs.astro` is this pattern, and
 
 - Read each number, command and endpoint from the project at the build.
 - Give each part and each section an `id` that never changes. Other sites link to it.
-- Use 1 long page for 6 parts or less, and 1 page for each part above that (owner answer, 2026-12-28).
+- Put all parts on 1 page, with no link to the part before or after (owner answer, 2026-12-30).
+- Keep the order of the parts: landing area, idea, how it works, architecture, documentation, then an optional FAQ (owner answer, 2026-12-30).
+- Keep the ProgressBar, the outside links and the ModeSwitch at the bottom of the left column. The Frame has no place for them, so the page needs a style for it.
+- Put the command of a row in its first cell, as an InlineCommand. A press on the rest of the row opens its note.
 - Give each command the form that works when the reader pastes it.
 - Say it in words when the project has no such thing, such as "This project has no API".
 - Put the SearchDialog in the main column with `omitButton`, and a Button with `data-ui-search-open` in the left and the main column. Then the search also works with the left column closed.

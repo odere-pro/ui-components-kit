@@ -23,11 +23,11 @@ The site answers the questions of a reader who has not seen the project. It stay
 
 | Reader | First question | Where the answer is |
 |---|---|---|
-| Decides about the project | What does it do, and does it work? | Part "Idea and results" |
-| Runs or tests it | Which commands do I type? | Part "Run it and test it" |
+| Decides about the project | What does it do, and does it work? | Part "Idea" |
+| Runs or tests it | Which commands do I type? | Part "How it works" |
 | Changes it | How is it built, and why? | Part "Architecture" |
-| Calls it from other code | Which commands and endpoints exist? | Part "Reference" |
-| Doubts a claim | What does the data say? | Parts "Questions" and "Data" |
+| Calls it from other code | Which commands and endpoints exist? | Part "Documentation" |
+| Doubts a claim | What does the data say? | Parts "Documentation" and "FAQ" |
 
 The site does not replace the documents of the project. It shows them, and it links to them.
 
@@ -38,7 +38,23 @@ The site does not replace the documents of the project. It shows them, and it li
 | Home page | 1 | The landing area and all parts, one after the other |
 | Document page | 1 for each document of the project | The text of 1 document, with the list of all documents |
 
-The first site has 6 parts on 1 page. The page is 50,942 px high at a width of 1440. So the reader needs the part list, the section list and the search.
+All parts are on the home page, also in a project with many parts. No part has a page of its own. The home page of the first site is 50,942 px high at a width of 1440. So the reader needs the part list, the section list and the search.
+
+### The thread
+
+The home page tells 1 thread, and its order never changes. After the landing area, each step is 1 part.
+
+| Step | Part | What it holds | Needed |
+|---|---|---|---|
+| 1 | Idea | The problem, what the project does, what it does not do, and the results | Yes |
+| 2 | How it works | What happens in 1 run, with the commands to install, run and test it | Yes |
+| 3 | Architecture | The diagrams, the measured times and the main decisions | Yes |
+| 4 | Documentation | The commands, the API, the data table and the list of all documents | Yes |
+| 5 | FAQ | The questions with their answers | No |
+
+- The title of a part starts with the name of its step. It can say more, such as "Idea and results".
+- A project can add parts of its own after the thread, such as "Privacy". They take the next numbers.
+- A project with no questions has no part "FAQ". The numbers have no gap.
 
 ## Page anatomy
 
@@ -50,27 +66,27 @@ The home page has 3 columns on a wide screen: a left side column, the main colum
 | P-2 | Site label | Top of the left column | The name of the project, as a link to the top, and 1 line about its state, such as "Prototype. Test data only." |
 | P-3 | Search button | Left column | The word "Search" and the keys of the shortcut |
 | P-4 | Part list | Left column | A numbered list of the parts, each with its reading time in minutes. The current part has a mark |
-| P-5 | Reading progress | Bottom of the left column | A dotted bar and the text "Part 1 of 6" |
-| P-6 | Outside links and mode button | Bottom of the left column | 0 or more links to other sites, and the button for the dark mode |
+| P-5 | Reading progress | Bottom of the left column | A dotted bar and the text "Part 1 of 5". It is a part of the foot of the column |
+| P-6 | Outside links and mode button | Bottom of the left column | The links that the owner of the project chose, and a button with only an icon for the dark mode |
 | P-7 | Column controls | Top corner of each side column, and its inner edge | A button that closes the column, and an edge that changes its width |
 | P-8 | Landing area | Start of the main column | The name of the project as the `h1`, a lead of 1 sentence, and a mesh behind them |
 | P-9 | Start cards | In the landing area | 3 cards, 1 for each kind of reader: the role, 1 sentence and 2 or 3 links |
-| P-10 | Part head | Start of a part | The number and the title, such as "2. Run it and test it" |
+| P-10 | Part head | Start of a part | The number and the title, such as "2. How it works" |
 | P-11 | Part menu | Under the part head, only on a small screen | "On this page": a closed list of the sections of this part |
 | P-12 | Section head | Start of a section | The number and the title, such as "2.3 Run the tests", and a `#` link |
-| P-13 | Result tiles | Part "Idea and results" | A name, a value, its goal and a verdict such as "Goal met" |
+| P-13 | Result tiles | Part "Idea" | A name, a value, its goal and a verdict such as "Goal met" |
 | P-14 | Text and Callout | Each part | Paragraphs, lists, links, and a Callout for a warning |
 | P-15 | Code block | Each part | The code with colours, its language and a copy button |
 | P-16 | Inline command | In a sentence or a list | A command that a press copies |
 | P-17 | Table | Each part | A caption, a head row and rows |
-| P-18 | Filtered table | Parts "Reference" and "Data" | A row of chips with 1 pressed chip, a count and the rows |
+| P-18 | Filtered table | Part "Documentation" | A row of chips with 1 pressed chip, a count and the rows. A row about a command has the command in its first cell, as an inline command (P-16) |
 | P-19 | Row detail | Under a row of a filtered table | The note of 1 row, with the ID of the row as its title |
 | P-20 | Diagram | Part "Architecture" | A drawing with text, a caption, and the button "Open large" |
 | P-21 | Diagram key | Under a diagram | A table that links each box of the drawing to its section |
 | P-22 | Chart | Part "Architecture" | Measured values against a target, with a table of the same numbers |
-| P-23 | API reference | Part "Reference" | The endpoints, 1 call with its answer, and the status codes |
-| P-24 | Question list | Part "Questions" | Chips for the kinds of reader, then questions with an ID, an answer and its source |
-| P-25 | Part end | End of each part | Links to the previous part, the next part and the source of the part |
+| P-23 | API reference | Part "Documentation" | The endpoints, 1 call with its answer, and the status codes |
+| P-24 | Question list | Part "FAQ" | Chips for the kinds of reader, then questions with an ID, an answer and its source |
+| P-25 | Part end | End of each part | A link to the source of the part. No link to the part before or after |
 | P-26 | Page foot | End of the main column | The name of the site, "Built from commit 1a2b3c4 of 2026-01-15", and a link to the top |
 | P-27 | Section list | Right column | The heading "In this part" and the sections of the current part, with their numbers |
 | P-28 | Search window | Over the page | A field, chips for the kinds of result, the results in groups, and a count |
@@ -87,7 +103,8 @@ The home page has 3 columns on a wide screen: a left side column, the main colum
 - **Section list (P-27):** it shows the sections of the current part only. The current section has a line at its start and `aria-current`.
 - **Part menu (P-11):** a press on "On this page" opens the list in its place. It works with no script.
 - **Section head (P-12):** the `#` link shows on hover and on focus. On a touch screen it always shows. A press puts the address of the section in the address bar.
-- **Part end (P-25):** the first part has no "Previous", and the last part has no "Next". The link to the source opens a new tab, and its name says so.
+- **Part end (P-25):** the link to the source opens a new tab, and its name says so. The reader goes to another part with a scroll, the part list or the search.
+- **Foot of the left column (P-5, P-6):** the progress, the outside links and the mode button stay at the bottom of the window while the page scrolls. The list above them scrolls if the window is too low.
 - A link that moves inside the page puts the focus on the target. The target then shows its focus ring on its title, not around the full part.
 
 ### Search (P-3, P-28)
@@ -98,7 +115,7 @@ The home page has 3 columns on a wide screen: a left side column, the main colum
 4. The arrow keys move the mark. Enter goes to the result and closes the window.
 5. Escape closes the window. The focus goes back to the control that opened it.
 
-- Each result has an icon for its kind, its title and its place, such as "Run it and test it".
+- Each result has an icon for its kind, its title and its place, such as "How it works".
 - 1 chip for each kind limits the results. 1 chip is pressed at a time.
 - The status text gives the count, such as "8 of 168 results". A screen reader hears it.
 - With no result, the window says so and names the kinds of text to try, such as a section or a command.
@@ -131,6 +148,7 @@ The home page has 3 columns on a wide screen: a left side column, the main colum
 - A press on a chip shows only the rows with that value. The status text gives the count and the caption.
 - The table of the commands has groups. A chip for each group shows its name and its count.
 - **Row detail (P-19):** a press on the row opens its note directly under the row. A second press closes it. A press on a link or a button in the row does only the action of that part.
+- A press on the command in the first cell copies it, and the note stays as it is. The table has no column with copy buttons.
 - The row takes the focus, and Enter and Space do the same as a press. A chevron in the first cell shows that the row opens. **[proposal]**
 - A hidden text in the first cell tells a screen reader the state, such as "Details closed". **[proposal]**
 - 1 note is open at a time. Its close button, Escape in the note and a filter that hides the row close it. After the close button and Escape, the focus goes back to the row.
@@ -160,7 +178,8 @@ The home page has 3 columns on a wide screen: a left side column, the main colum
 ### Mode (P-6)
 
 - The page follows the setting of the system until the reader presses the button.
-- The button is a toggle with 1 label, "Dark mode", and `aria-pressed`. **[proposal]**
+- The button shows only an icon: a sun in the dark mode and a moon in the light mode. The icon shows the mode that a press gives.
+- The button is a toggle with 1 hidden name, "Dark mode", and `aria-pressed`. **[proposal]**
 - The choice stays after a reload and on each page. The page never shows the other mode first.
 
 ### Document page (P-29)
@@ -278,10 +297,10 @@ A test can run each check on the built site. "Each page" means the home page and
 | LD-2 | axe reports no serious and no critical fault on each page, in both modes | All |
 | LD-3 | At each width, `scrollWidth` of the document is not more than `clientWidth` | All |
 | LD-4 | The first Tab shows the skip link. Enter moves the focus to `main` | P-1 |
-| LD-5 | After a scroll to each part, the part list has 1 item with `aria-current`, and it is that part | P-4 |
+| LD-5 | After a scroll to each part, the part list has 1 item with `aria-current`, and it is that part. At 1440 px, the progress and the mode button are then in view, below the list | P-4, P-5, P-6 |
 | LD-6 | At 375 px, a part list in the top bar shows its current item. A list in the flow of the page passes | P-4 |
 | LD-7 | At the top of the page, no part is current and the progress text names no part | P-5, P-8 |
-| LD-8 | The section list holds the sections of the current part, with the numbers of the titles | P-10, P-12, P-27 |
+| LD-8 | The parts have the names and the order of [the thread](#the-thread), with numbers that have no gap. The section list holds the sections of the current part, with the numbers of the titles | P-10, P-12, P-27 |
 | LD-9 | At 800 px, the right column is hidden and the part menu of each part has each section | P-11 |
 | LD-10 | Command+K or Control+K and the button open the search. Escape closes it and gives the focus back | P-3, P-28 |
 | LD-11 | A search for a title of each part, a command and a question ID each gives that item first | P-28 |
@@ -293,18 +312,18 @@ A test can run each check on the built site. "Each page" means the home page and
 | LD-17 | With the clipboard refused, the button says so | P-15, P-16 |
 | LD-18 | Each table and each scroll box has a name, and no 2 names on a page are equal | P-17 |
 | LD-19 | Each chip shows the rows of its value only, and the count is the number of visible rows | P-18, P-24 |
-| LD-20 | A press, Enter and Space on a row open its note, and close it again. Escape in the note and the close button close it, and the focus goes back to the row. A filter that hides the row closes it | P-19 |
+| LD-20 | A press, Enter and Space on a row open its note, and close it again. Escape in the note and the close button close it, and the focus goes back to the row. A filter that hides the row closes it. A press on a command in the row does not open the note | P-19 |
 | LD-21 | The page with `#<row id>` opens the note of that row | P-19 |
 | LD-22 | The large drawing opens, closes with Escape and gives the focus back. No `id` is on the page 2 times | P-20 |
 | LD-23 | Each link of the diagram key goes to an existing section | P-21 |
 | LD-24 | Each number of a chart is in its table | P-22 |
 | LD-25 | The endpoint table has each path of the API schema and no other path | P-23 |
 | LD-26 | Each documented call, sent to a real service, gives the documented status code and a body that fits the schema | P-23 |
-| LD-27 | Each command of the project is in the command table, and each command on a page exists | P-15, P-18 |
+| LD-27 | Each command of the project is in the command table, as an inline command in the first cell, and each command on a page exists | P-15, P-16, P-18 |
 | LD-28 | Each number of the result tiles is equal to the value in its data file | P-13 |
-| LD-29 | Each internal link and each `#` target exists. Each link to a document goes to its document page | All |
+| LD-29 | Each internal link and each `#` target exists. Each link to a document goes to its document page. No part end links to another part | All |
 | LD-30 | The commit in the page foot is the commit of the build | P-26 |
-| LD-31 | The mode of the reader stays after a reload and on another page, and the other mode never shows first | P-6 |
+| LD-31 | The mode of the reader stays after a reload and on another page, and the other mode never shows first. The mode button shows an icon and no text, and it has a name | P-6 |
 | LD-32 | With no script, each text, table and drawing shows, and no dead control shows | All |
 | LD-33 | The page asks no other host for a file. The console has no error and no CSP report | All |
 | LD-34 | The compressed JavaScript of a page is 30 KB or less | All |
@@ -335,17 +354,21 @@ The first site has these faults. A builder who copies the site copies them too, 
 
 ## Answers of the owner
 
-The answers 1, 3 and 4 are of 2026-12-28. On 2026-12-29, the owner chose the behaviour of version 1.0.0 of the kit for the answers 2 and 5 to 8.
+The answers 1 and 3 are of 2026-12-28. On 2026-12-29, the owner chose the behaviour of version 1.0.0 of the kit for the answers 2 and 5 to 8. The answers 4 and 9 to 12 are of 2026-12-30.
 
 | # | Question | Answer |
 |---|---|---|
 | 1 | Can the landing area have a tall mesh? Rule S-2 of the kit permits a mesh on an app screen only | Yes, as 1 exception for the first area of a docs site |
 | 2 | Which markup opens a row? | A press on the row. The row takes the focus, and a hidden text gives its state |
 | 3 | Does `/` open the search? | Only as an option, and it is off by default |
-| 4 | Is 1 long home page right for a second project? | Yes up to 6 parts. With more, give each part its own page |
+| 4 | Is 1 long home page right for a second project? | Yes, always. All parts are on 1 page, with no link to the part before or after |
 | 5 | How wide is a line of text? | The full column. The limit of 672 px is an option of a page |
 | 6 | Can the top bar on a phone be glass? | Yes, as 1 exception to rule S-3. The bar is 120 px high or less |
 | 7 | Is 14 px the smallest text? | No. 13 px stays |
 | 8 | When does each bar of a chart show its number? | Always. With more than 12 bars, only the marked bar has its number |
+| 9 | What is the order of the parts? | Landing area, idea, how it works, architecture, documentation, then an optional FAQ |
+| 10 | Where is the command of a row? | In the first cell, as an inline command. A press on the rest of the row opens the note |
+| 11 | Where are the outside links and the mode button? | Always at the bottom of the left column. The owner of the project chooses the links |
+| 12 | What does the mode button show? | Only an icon |
 
-These answers replace the other answers that the owner gave to the same questions on 2026-12-28.
+These answers replace the other answers that the owner gave to the same questions before.
