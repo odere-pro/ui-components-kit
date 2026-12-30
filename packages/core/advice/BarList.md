@@ -12,6 +12,8 @@ timestamp: 2026-12-28T22:10:00Z
 - The reader compares about 2 to 20 named things and needs the number of each one, such as the orders of each store.
 - Each row uses a part of its own limit, and all rows have the same unit, such as the storage of each team. Set `limit`.
 - A row leads to the page of its thing. Set `href`.
+- The list ends with a sum. Give it in `total`.
+- A small card holds many rows. Set `compact`: under 440 px, a row is then 34 px high.
 
 ## Use something else when
 
@@ -34,5 +36,6 @@ timestamp: 2026-12-28T22:10:00Z
 - A `marked` with no `markedLabel`. The colour is a sign for the eye only, so write what the row is, such as "Your store". The build stops.
 - A `max` or a `marked` with a `limit`, or a `tone` with no `note`. The build stops.
 - A `limit` for only some rows of different kinds. A row with no `limit` then has no bar.
+- The sum as the last item of `rows`. Its bar is then the longest one, and each other bar looks small. Use `total`.
 - Rows in a random order. The BarList sorts nothing, so sort the rows in the page.
 - A `text` with no unit when the title does not name it. The BarList formats no number.
