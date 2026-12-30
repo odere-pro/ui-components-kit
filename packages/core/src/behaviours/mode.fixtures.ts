@@ -19,6 +19,7 @@ export function fakeEnv(prefersLight = false) {
       addEventListener: (_: string, fn: Listener) => listeners.add(fn),
       removeEventListener: (_: string, fn: Listener) => listeners.delete(fn),
     } as unknown as ModeEnv['query'],
+    page: window,
     storage: {
       getItem: () => saved.at(-1) ?? null,
       setItem: (_: string, value: string) => void saved.push(value),

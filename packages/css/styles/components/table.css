@@ -186,8 +186,20 @@
     background: var(--ui-color-page);
   }
 
-  :is(.ui-card, .ui-dialog, .ui-popover) .ui-table[data-fits] > table > thead th {
+  :where(.ui-frame > aside) .ui-table[data-fits] > table > thead th {
+    background: var(--ui-color-side);
+  }
+
+  :is(.ui-card, .ui-dialog, .ui-popover, .ui-chat-bubble) .ui-table[data-fits] > table > thead th {
     background: var(--ui-color-surface);
+  }
+
+  .ui-dialog .ui-table[data-fits] > table > thead th {
+    inset-block-start: calc(var(--ui-border-width) - var(--ui-space-6));
+  }
+
+  .ui-popover .ui-table[data-fits] > table > thead th {
+    inset-block-start: calc(var(--ui-border-width) - var(--ui-space-5));
   }
 
   .ui-table[data-fits] > table > tbody :is(tr, tr *) {

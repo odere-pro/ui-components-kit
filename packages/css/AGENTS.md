@@ -148,7 +148,7 @@ Each batch copies this pattern. Button is the reference: `styles/components/butt
 
 - A short cell has `white-space: nowrap`, and a layer in it takes that from the cell. So `shared/layer.css` and `tooltip.css` set `white-space: normal`.
 - A row with a long cell aligns on the first line (`baseline`). A row with short cells only is in the middle.
-- The header row stays only with `data-fits`, because `overflow` on the box makes the box the scroll area. In a Frame, `frame.css` puts it under the top bar.
+- The header row stays only with `data-fits`, because `overflow` on the box makes the box the scroll area. In a Frame, `frame.css` puts it under the top bar, but not in a Dialog or a Popover, because they scroll their own content. A browser keeps a sticky row under the padding of its scroll area. So `table.css` moves it up by the padding in these 2, to the top edge, and `frame.css` does it in a side slot with no `sideControls`.
 - While a control in a cell has the focus, the box has 8 px of padding and is larger by the same 8 px, so it does not cut the ring. A Link in a header cell needs 7 px at the top, because its box is higher than its line. The rule moves the box up with `inset-block-start` and takes 16 px back with `margin-block-end`. It does not set `margin-block-start`, because a Markdown text gives a table that margin after a line.
 - A note is `100cqi` wide with a negative margin of the same size, so its text does not make the columns wider. The box is a size container only while the table has notes.
 - `scripting: enabled` hides a closed note, so a page with no script shows each note.
