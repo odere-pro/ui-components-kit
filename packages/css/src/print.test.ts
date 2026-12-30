@@ -140,3 +140,12 @@ test('L-2 the Lead is as wide as the measure at most', () => {
     declared(componentText('lead'), '.ui-lead', 'max-inline-size: var(--ui-width-measure)'),
   );
 });
+
+test('Q-3 a drop area prints as a normal file field', () => {
+  const print = mediaOf(componentText('file-field'), 'print');
+  const box = ".ui-file-field > [data-part='box']";
+  assert.ok(declared(print, `${box} > [data-part='drop']`, 'display: none'));
+  assert.ok(declared(print, `${box}:has(> [data-part='drop']:not([hidden]))`, 'border: 0'));
+  const drop = `[data-mode='print'] ${box} > [data-part='drop']`;
+  assert.ok(declared(componentText('file-field'), drop, 'display: none'));
+});

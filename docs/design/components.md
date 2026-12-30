@@ -23,7 +23,7 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 - A toggle is a button with 2 states. A toggle that turns something on and off has `aria-pressed`. A toggle that opens and closes a part has `aria-expanded`. No button has the 2 attributes.
 - A toggle that is on or open has an ink fill, as the checked box of K-4. Its label and its icon have the page colour. A toggle that is off or closed has the quiet fill. The closed Button of a StatusBar and the closed WorkSummary have no fill, because they are a line of text until the user points at them.
 - The ink fill does not change on hover or while the user holds the button. It stays in print. In forced colours, it has the system colours of a selected text.
-- The toggles with `aria-pressed` are a chip, a `plain` Button with a pressed state and the ModeSwitch.
+- The toggles with `aria-pressed` are a chip, a `plain` Button with a pressed state, the ModeSwitch and the button that shows a password (K-4).
 - The toggles with `aria-expanded` are the buttons of a side column, a Menu, a Popover, a MultiSelect, an AppNav and a WorkSummary, and the Buttons of a StatusBar. The label of a Disclosure is a toggle too. It is a native `summary`, so the browser tells if it is open, and it has no `aria-expanded`. A field with a list, such as the Autocomplete, is not a button.
 
 | Part | Control | Large control | Note |
@@ -75,18 +75,18 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - An invalid field has the error edge, the error icon and the word "Invalid" in front of its message. The message sits above the help text, and the help text stays.
 - A field has no change on hover. A disabled field and a disabled check box have the look of a disabled button (K-2). The help text of a disabled field keeps its colour.
 - A field has the same height for a finger as for a mouse.
-- A file field can show a drop area around its control: a dashed edge of 1 px in the control colour, corners of 13 px, a padding of 13 px and the words in the Small role 8 px below the control. While a file is over it, the edge is solid in the text colour and the area has the quiet fill.
+- A file field can show a drop area around its control: a dashed edge of 1 px in the control colour, corners of 13 px, a padding of 13 px and the words in the Small role 8 px below the control. While a file is over it, the edge is solid in the text colour and the area has the quiet fill. Open: the owner confirms the look (Q-3 of `specs/FileField.md`).
 - A check box is 16 px. L-5 of [component-rules.md](component-rules.md) gives its corners. Its row is as high as a field, with 8 px from the box to the label. The full row is the target.
 - A checked box is ink, not the seal. The check has the page colour.
 - A check box above a group shows "some chosen" when the user chose a part of the group. The box is ink, as a checked box, with a dash in the page colour in the place of the check. The dash is the icon `subtract` at 16 px (M-2).
 - A check box can hide its label when the place says what it does, such as a row of a table. The box then stands alone in its row of 34 px, 5 px from each side. In a row of a table, it adds no height (K-7). A screen reader still reads the label.
-- A password can have a button with the icon `eye` that shows its text. The button is 24 by 24 px, 5 px from the edges of the field, with corners of 5 px. While the text shows, it has the ink fill of a toggle that is on.
+- A password can have a button with the icon `eye` that shows its text. The button is 24 by 24 px, 5 px from the edges of the field, with corners of 5 px. While the text shows, it has the ink fill of a toggle that is on. Open: the owner confirms the look (Q-8 of `specs/Field.md`).
 - A field and a select can hide their label in such a place too. The control then stands alone, 34 px high.
 - A check box has no invalid state.
 - A field that an agent filled has one quiet line under it: the sparkle icon at 16 px, 5 px, and words such as "Filled by agent-2", in the Small role and the muted colour. The line sits below the message and above the help text, 5 px from each. The help text and the message stay. The line goes away when the user changes the value.
 - A menu and a toast are cards with a 1 px line and the soft shadow of L-4.
 - The list of a menu is as wide as its longest label, and 144 px (`space.9`) or more. An entry has no fill at rest, ink at 7% on hover and ink at 15% while pressed.
-- A menu can have a line above an entry: 1 px in `color.line`, from edge to edge of the list, with 5 px above and below. The entry that applies now has the weight 500 and the icon `checkmark` at its end.
+- A menu can have a line above an entry: 1 px in `color.line`, from edge to edge of the list, with 5 px above and below. The entry that applies now has the weight 500 and the icon `checkmark` at its end. Open: the owner confirms the 2 looks (Q-9 and Q-10 of `specs/Menu.md`).
 - An entry for an action that the user cannot undo has the look of each other entry and is last in the list. The page asks with a dialog or gives an Undo.
 - A toast has the mark of a badge in the colour of the state done, because it only confirms. It stays until the user closes it or a new message comes.
 - A toast is at the bottom of the viewport, at the start side, 21 px from each edge. It is as wide as the measure at most. Below 880 px, it has the full width less 21 px at each side.
@@ -137,7 +137,8 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - A column that the user can sort has the icon `arrow_sort` at 16 px, 5 px from its name, in the muted colour. The sorted column has an arrow up or down, and its name and its arrow have the text colour.
 - The current row has the surface colour and a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text. A row that the user can choose has the line of a Link under its name.
 - A table that loads keeps its rows in the muted colour. The words sit 8 px under the table, in the Small role. No spinner.
-- A table can hide columns in a container under 440 px. The column that names the row always shows.
+- A table can hide columns in a container under 440 px. The column that names the row and a column that sorts always show.
+- Open: the owner confirms the looks of a sorted column, a current row, a table that loads and the width of 440 px (Q-26 to Q-29 of `specs/Table.md`).
 - A row can open a note under it with a press. That row has a chevron in its first cell, the surface colour on hover and a focus ring inside its edge. It needs no button.
 - The cells of a row align on their first line of text. A row with 1 line of text keeps it in the centre.
 - A cell with a number or a time sits at the end side. In a DataTable, a cell of the kind number is muted, and a cell of the kind code uses the Code role in the muted colour. The total row has neither: all its cells have the text colour.
@@ -156,12 +157,12 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | Fill | `color.surface` | As a card |
 | Title | The role H3 of T-2, with the element `h2` | The dialog is its own part of the page |
 | Width | 5 columns of the grid of L-2, from the width of the viewport, and 420 px (`width.dialog`) or more | Below 880 px, the full width less 21 px at each side |
-| Wide | 8 columns, and 672 px (`width.measure`) or more | For content that needs the space, such as a table. Below 880 px, as the width above |
+| Wide | 8 columns, and 672 px (`width.measure`) or more | For content that needs the space, such as a table. Below 880 px, as the width above. Open: Q-10 of `specs/Dialog.md` |
 | Shadow | 13 px down, 34 px blur, 16% black | `shadow.dialog` of L-4. No line |
 | Behind it | The scrim | C-10 of [colour.md](colour.md) |
 
 - A dialog has one seal button for its main action and a quiet button to cancel (C-3).
-- A dialog that asks nothing has one quiet button with the icon `dismiss` at its top end, 34 px from each edge, and no seal button. The button stays in view while the content scrolls.
+- A dialog that asks nothing has one quiet button with the icon `dismiss` at its top end, 34 px from each edge, and no seal button. The button stays in view while the content scrolls. Open: the owner confirms its place (Q-8 of `specs/Dialog.md`).
 - From 880 px to about 1240 px, 5 columns are narrower than 420 px, and 279 px at 880 px is too narrow for a question with 2 buttons. Open: the owner confirms the least width (Q-6 of `specs/Dialog.md`).
 - Exception: the window of a `Figure` that shows its drawing large. It is as large as the viewport less 13 px at each side, with a padding of 13 px.
 - A dialog is in the centre of the viewport, also on a phone. The library has no sheet at the bottom edge.

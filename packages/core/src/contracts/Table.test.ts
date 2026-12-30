@@ -103,6 +103,12 @@ describe('Q-26 to Q-29 the choices of a Table', () => {
     ]);
   });
 
+  it('refuses to hide a column that sorts the rows, because a phone could then not sort by it', () => {
+    const message = 'narrowHidden: column 1 sorts the rows, so it always shows';
+    expect(tableProblems({ ...days, sortable: [0, 1], narrowHidden: [1] })).toEqual([message]);
+    expect(tableProblems({ ...days, sortColumn: 1, narrowHidden: [1] })).toEqual([message]);
+  });
+
   it('refuses a current row that is no index, and a table that loads with no words', () => {
     expect(tableProblems({ ...days, currentRow: 0.5, loading: true })).toEqual([
       'currentRow: 0.5 is not the index of a row',

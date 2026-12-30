@@ -49,7 +49,7 @@ Copy the form from `example/KitExample.astro`: it shows each tool on 1 page, and
 ### Pitfalls
 
 - Astro removes a line break in front of a component. Write `{' '}` where the sentence needs a space.
-- Give `KitInspect` a Dialog with `open` and without a wrapper. The kit puts it in the flow of the page. In a wrapper it stays absolute and lies over the page.
+- Give `KitInspect` a Dialog without `open` and without a wrapper. The style of the kit shows the closed Dialog in the flow of the page. With `open`, it opens as a window over the page. In a wrapper it stays absolute and lies over the page.
 - Give each Dialog of a page its own `id`.
 - Do not name a prop `token`: the secret check of the git hook reads a long value of it as a secret.
 - A style of the kit must not reach a live example. Write `>` down to the element, and never `.kit-page svg`.

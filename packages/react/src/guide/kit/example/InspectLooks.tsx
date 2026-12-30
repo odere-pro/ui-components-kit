@@ -61,7 +61,6 @@ export default function InspectLooks() {
           confirmLabel="Delete"
           cancelLabel="Cancel"
           destructive
-          open
         />
       </KitInspect>
       <KitInspect label="Menu">

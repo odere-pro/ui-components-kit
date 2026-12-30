@@ -47,7 +47,6 @@
       confirmLabel="Delete"
       cancelLabel="Cancel"
       destructive
-      open
     />
   </KitInspect>
   <KitInspect label="Menu"><Menu label="More" {items} /></KitInspect>

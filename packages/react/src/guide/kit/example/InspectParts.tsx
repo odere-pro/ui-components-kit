@@ -22,7 +22,6 @@ export default function InspectParts() {
           confirmLabel="Delete the run"
           cancelLabel="Cancel"
           destructive
-          open
         />
       </KitInspect>
       <KitInspect label="A card with buttons">

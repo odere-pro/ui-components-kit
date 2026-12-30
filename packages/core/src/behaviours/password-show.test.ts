@@ -58,6 +58,24 @@ describe('Q-8 the button of a password shows and hides the text', () => {
     }
   });
 
+  it('keeps the new type when the page changes the field before the stop', () => {
+    const { control } = draw();
+    stop = bindPasswordShows(document);
+    control.type = 'search';
+    stop();
+    expect(control.type).toBe('search');
+  });
+
+  it('does not repeat a held key', () => {
+    const { button } = draw();
+    stop = bindPasswordShows(document);
+    const press = (repeat: boolean) =>
+      button.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Enter', repeat, cancelable: true }),
+      );
+    expect([press(false), press(true)]).toEqual([true, false]);
+  });
+
   it('binds a button 1 time', () => {
     const { button, control } = draw();
     stop = bindPasswordShows(document);

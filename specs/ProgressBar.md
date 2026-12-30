@@ -20,7 +20,7 @@ Bottom line: a ProgressBar is a native progress bar that shows how far a task or
 - The value text shows the prop `text`. It has `aria-hidden="true"`, so a screen reader does not read it 2 times.
 - The ProgressBar sets `aria-valuetext` on the `progress` element from the prop `text`. Then a screen reader hears the value text, for example "3 of 9", and not only a percent.
 - With `indeterminate`, the bar has no value, because nobody knows the end of the work (Q-21). The `progress` element has no `value`, and the `text` says what goes on. When the end is known, the page takes `indeterminate` away and gives a `value`.
-- With `stopLabel`, a quiet button is after the value text (Q-22). A press sends the event `stop`. The page stops the work and changes the bar. When the page then takes the bar away, it moves the focus to the result.
+- With `stopLabel`, a quiet button is after the value text (Q-22). A press sends the event `stop`. The page stops the work and changes the bar. When the page then takes the bar or only its button away, it moves the focus to the result. If not, the user of a keyboard starts again at the top of the page (WCAG 2.4.3).
 - With no `template`, the bar keeps its value. No behaviour changes it.
 - With a `template`, the behaviour `progress` makes the bar follow the scroll of the page.
 - A bar with a `template` starts at 0 until the behaviour runs. The component writes `value="0"`. It puts 0 in place of `{percent}` in the template and writes the result to the value text and to `aria-valuetext`. So a page with no script shows 0, not a fixed value. See Q-11.

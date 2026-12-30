@@ -64,6 +64,9 @@ export const tableProblems = problemsOf(tableProps, (props) => {
     problems.push('sortDirection: the direction needs sortColumn');
   if (props.narrowHidden?.includes(header) === true)
     problems.push(`narrowHidden: column ${header} names each row, so it always shows`);
+  for (const column of new Set([...(props.sortable ?? []), sortColumn]))
+    if (column !== undefined && isColumn(column) && props.narrowHidden?.includes(column) === true)
+      problems.push(`narrowHidden: column ${column} sorts the rows, so it always shows`);
   if (currentRow !== undefined && !(Number.isInteger(currentRow) && currentRow >= 0))
     problems.push(`currentRow: ${currentRow} is not the index of a row`);
   if (props.loading === true && props.loadingLabel === undefined)

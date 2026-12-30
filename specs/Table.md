@@ -57,9 +57,9 @@ Bottom line: a Table is a native data table that shows the rows of its props, wi
 - The header cell of the sorted column has `aria-sort`, and an arrow up or down. Each other sortable column has the sort icon, so the state never depends on the colour.
 - `chooseRows` puts the name of each row in a native `button`. A press on that button, or on another place of the row, sends the event `chooseRow` (Q-27). A press on a Link or a Button of the row does only the action of that part.
 - `currentRow` gives the row that the page shows now, for example in a panel next to the table. The row has `aria-current="true"`. A table with no `chooseRows` can have a current row too.
-- `loading` says that the page waits for new rows. The Table keeps the old rows in the muted colour, sets `aria-busy` and shows `loadingLabel` in a status region under the table (Q-28). A press on a column name sends no event while the table loads.
+- `loading` says that the page waits for new rows. The Table keeps the old rows in the muted colour, sets `aria-busy` on the `table` and shows `loadingLabel` in a status region under the table (Q-28). The region is outside the busy `table`, so a screen reader reads the words at once. A press on a column name sends no event while the table loads.
 - With `loadingLabel` and no `loading`, the line of the status stays free. So nothing moves when the loading starts, and a screen reader hears the words.
-- `narrowHidden` gives the columns that do not show in a container under 440 px (Q-29). The name of the row always shows. In print, each column shows.
+- `narrowHidden` gives the columns that do not show in a container under 440 px (Q-29). The name of the row always shows, and so does a column that sorts, because a user of a phone must reach each function (WCAG 1.4.10). In print, each column shows. Put a hidden value in another place too, such as the detail of the chosen row.
 - With no script, each `button` is disabled and has the look of a text.
 - In the slot `rowsContent`, the page writes the same markup: `button[data-ui-sort]` in a header cell, `button[data-ui-choose-row]` in a row, `aria-sort`, `aria-current` and `data-narrow-hidden`.
 - The behaviour `tableChoices` of core sends the 2 events. A page of Astro changes the table with `showSort`, `showCurrentRow` and `setLoading` of the same behaviour.
@@ -130,7 +130,7 @@ A page with rows in the slot `rowsContent` can give a row a note: more detail th
 | `currentRow` | `number` | No value | The index of the current row in `rows`. An index with no row shows no current row |
 | `loading` | `boolean` | `false` | The table waits for new rows (Q-28). It needs `loadingLabel` |
 | `loadingLabel` | `string` | No value | The words of the status while the table loads, such as "Loading the orders" |
-| `narrowHidden` | `number[]` | `[]` | The indexes of the columns that do not show in a container under 440 px (Q-29). It cannot hold the column of `rowHeader` |
+| `narrowHidden` | `number[]` | `[]` | The indexes of the columns that do not show in a container under 440 px (Q-29). It cannot hold the column of `rowHeader` or a column of `sortable` or `sortColumn` |
 
 - A row with fewer values than header cells renders an empty `td` for each missing value. Then each row has one cell for each header cell.
 - `rows` can be empty, and a cell of a row or of the header row can be an empty text.
@@ -153,6 +153,7 @@ A page with rows in the slot `rowsContent` can give a row a note: more detail th
 | State | When it applies | Look and rule |
 |---|---|---|
 | hover | The pointer is on a body row | The row has `color.surface`, with the fade of M-3 (Q-24) |
+| hover on a button | The pointer is on a column name or a row name | The column name fades to the text colour. The line under a row name fades to the strong edge, as a Link (K-11, M-3) |
 | sorted | The column of `sortColumn` | The name and the arrow have the text colour. `aria-sort` gives the direction (K-7) |
 | current | The row of `currentRow` | `color.surface`, and a 1 px line in the strong edge at its start, 8 px from the text, as the current [Link](Link.md) (L-4) |
 | loading | `loading` | The text of the body has the muted colour. The words show under the table (K-7) |
@@ -163,7 +164,7 @@ A page with rows in the slot `rowsContent` can give a row a note: more detail th
 - A row with a note is a control. On hover it has `color.surface`, with the fade of M-3 and the pointer `pointer`. On `:focus-visible` it has the 2 px ring inside its edge, because the scroll box cuts a ring outside it (L-4). The first cell and the last cell of each row have 8 px at the side (`space.3`), so the ring crosses no text.
 - A control in a cell keeps its own focus ring, 2 px outside its edge. The scroll box has 8 px of room for it, also in the first and the last column, in the header row and in the last row (L-4). The room is only there while the control has the focus. With `data-fits` the box cuts nothing, so it needs no room.
 - The parent layout gives the Table 8 px of space or more on each side. With less space at the edge of the window, the page can scroll to the side while a control has the focus.
-- While a working [AgentAura](AgentAura.md) is in a cell, the box is 21 px (`space.5`) larger on each side, so it does not cut the light. No text and no line moves. The parent layout then gives 21 px of space or more on each side (Q-30).
+- While a working [AgentAura](AgentAura.md) is in a cell, the box is 21 px (`space.5`) larger on each side, so it shows the light and cuts only its faint end. No text and no line moves. The parent layout then gives 21 px of space or more on each side (Q-30). A press on a control that is closer can go to the box and miss the control.
 - The browser scrolls the box to a control that is out of view. It does not scroll to a control that shows in part, so the user scrolls to see the rest of that control and of its ring.
 - Each other body row has `color.surface` on hover too, with the fade of M-3 (Q-24). It is a help for the eye, not a sign of a control, so the pointer does not change. On a [Card](Card.md), the 2 colours are the same and nothing shows. A device with no hover shows no fill.
 - A row never shows a state with colour. A row with an error has no wash (S-3, K-5, P-7).
@@ -224,7 +225,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | DS-4 | The spec uses the terms Table, DataTable, FilterBar, caption, focus ring, focus-visible, slot, line, text, ground and space. Proposed terms are at the end |
 | DS-5 | On `:focus-visible`, the scroll box shows a 2 px outline in `color.focus` with an offset of 2 px (L-4). Do not remove the outline with no ring in its place |
 | DS-6 | The scroll box is the one control of the Table, with each row that has a note. Such a row is 34 px high or more. A Link in a cell is an inline target. The scroll box is as large as the Table, so it is larger than 24 by 24 px. The scrollbar is a control of the browser, so WCAG 2.5.8 does not apply to its thumb |
-| DS-7 | The fill of a row on hover is the only transition, with the fade of M-3. With reduced motion, the fill changes with no fade (M-5) |
+| DS-7 | The fill of a row, the colour of a column name and the line of a row name fade on hover (M-3). With reduced motion, they change with no fade (M-5) |
 
 ## Fixtures
 
@@ -315,6 +316,6 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | header row | anatomy | The first row of a Table, with the name of each column. Do not use: head row, thead (in prose) |
 | sortable | anatomy | The prop of a Table with the columns that the user can sort. Do not use: orderable |
 | current row | anatomy | The row of a Table that the page shows now. Do not use: active row, selected row |
-| narrow hidden | concept | A column of a Table that does not show in a narrow container. Do not use: collapsed column |
+| narrowHidden | concept | A column of a Table that does not show in a narrow container. Do not use: collapsed column |
 | short cell | anatomy | A body cell or a row header cell with a text of 1 to 32 characters. It stays on 1 line. Do not use: compact cell |
 | note | anatomy | More detail about 1 row of a Table, in the next row. It opens with a press on the row. Do not use: expanded row, drawer |

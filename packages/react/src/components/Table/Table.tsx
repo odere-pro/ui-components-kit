@@ -61,7 +61,6 @@ export default function Table({ rowsContent, ref: page, ...props }: TableProps) 
       'data-ui-sticky-head': stickyHead === true ? '' : undefined,
       role: 'region',
       tabIndex: 0,
-      'aria-busy': loading === true ? true : undefined,
       'aria-labelledby': captionId,
     },
     attributes,
@@ -83,7 +82,7 @@ export default function Table({ rowsContent, ref: page, ...props }: TableProps) 
   });
   return (
     <div {...root} ref={ref}>
-      <table id={id} ref={content}>
+      <table id={id} aria-busy={loading === true ? true : undefined} ref={content}>
         <caption id={captionId} data-hidden={captionHidden === true ? '' : undefined}>
           {captionHidden === true ? <VisuallyHidden text={caption} /> : caption}
         </caption>

@@ -49,7 +49,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The total row is a table footer, and its cell in the column of `rowHeader` names it. A screen reader reads "Total" with each sum.
 - A wide table scrolls in its own box, and the keyboard can scroll it.
 - A row with a note takes the focus. Enter and Space open its note, and Escape closes it. With no script, each note shows.
-- `aria-sort` tells a screen reader the sorted column, and `aria-current` the current row. A status region reads `loadingLabel`.
+- `aria-sort` tells a screen reader the sorted column, and `aria-current` the current row. A status region reads `loadingLabel`. With `currentRow` and no `chooseRows`, say in the text of the page which row is current, because some screen readers do not read `aria-current` on a row.
 - In the slot, write `scope` on each header cell, and `data-num` on each cell of a number column.
 
 ## Mistakes
@@ -60,6 +60,7 @@ timestamp: 2026-12-23T12:30:00Z
 - The total as the last item of `rows`. It looks like one more item, and a screen reader reads it as one. Use `total`.
 - A sort of the formatted texts. "12 500 kr" then comes before "2 079 kr". Sort the values, then format them.
 - A page that hears `changeSort` and gives only new rows. Give `sortColumn` and `sortDirection` too, or the arrow stays in its place.
+- A column in `narrowHidden` that is also in `sortable`. The build stops, because the user of a phone could not sort by it.
 - A column in `narrowHidden` with a fact that the page shows nowhere else. The user of a phone then cannot read it.
 - A long column name. The header cells stay on 1 line, so it makes its column wide. Give each column a short name.
 - `stickyHead` on a table that is wider than its box. The header row then scrolls with the rows. Take columns out, or leave the prop out.

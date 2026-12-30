@@ -48,27 +48,42 @@
     overflow-wrap: anywhere;
   }
 
+  .ui-dialog[data-close-only] {
+    scroll-padding-block-start: calc(
+      var(--ui-space-4) + var(--ui-height-control) + var(--ui-space-3)
+    );
+  }
+
   .ui-dialog[data-close-only] > [data-value='dismiss'] {
     position: sticky;
     inset-block-start: calc(var(--ui-space-4) - var(--ui-space-6));
     z-index: 1;
     float: inline-end;
     margin-inline-start: var(--ui-space-4);
-    background: linear-gradient(var(--ui-color-fill-quiet), var(--ui-color-fill-quiet))
-      var(--ui-color-surface);
   }
 
-  .ui-dialog[data-close-only] > [data-value='dismiss']:hover {
-    background: linear-gradient(var(--ui-color-fill-quiet-hover), var(--ui-color-fill-quiet-hover))
-      var(--ui-color-surface);
+  .ui-dialog[data-close-only] > .ui-button[data-value='dismiss'],
+  .ui-dialog[data-close-only] > .ui-button[data-value='dismiss']:is(:hover, :active) {
+    background: var(--ui-color-surface);
   }
 
-  .ui-dialog[data-close-only] > [data-value='dismiss']:active {
-    background: linear-gradient(
-        var(--ui-color-fill-quiet-pressed),
-        var(--ui-color-fill-quiet-pressed)
-      )
-      var(--ui-color-surface);
+  .ui-dialog[data-close-only] > [data-value='dismiss']::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--ui-border-width));
+    z-index: -1;
+    border-radius: inherit;
+    corner-shape: inherit;
+    background: var(--ui-color-fill-quiet);
+    transition: background-color var(--ui-duration-hover) var(--ui-easing-hover);
+  }
+
+  .ui-dialog[data-close-only] > [data-value='dismiss']:hover::before {
+    background: var(--ui-color-fill-quiet-hover);
+  }
+
+  .ui-dialog[data-close-only] > [data-value='dismiss']:active::before {
+    background: var(--ui-color-fill-quiet-pressed);
   }
 
   .ui-dialog > [data-part='content'] {
@@ -127,6 +142,10 @@
   @media (prefers-reduced-motion: reduce) {
     .ui-dialog:modal {
       animation: none;
+    }
+
+    .ui-dialog[data-close-only] > [data-value='dismiss']::before {
+      transition: none;
     }
   }
 }

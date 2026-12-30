@@ -96,7 +96,6 @@ export default function PartsSection() {
           confirmLabel="Delete"
           cancelLabel="Cancel"
           destructive
-          open
           data-rules-still
         />
       </PartNumbers>

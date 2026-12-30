@@ -42,7 +42,7 @@
   .ui-file-field > [data-part='box']:has(> [data-part='drop']:not([hidden])) {
     display: grid;
     gap: var(--ui-space-3);
-    padding: var(--ui-space-4);
+    padding: calc(var(--ui-space-4) - var(--ui-border-width));
     border: var(--ui-border-width) dashed var(--ui-color-subtle);
     border-radius: var(--ui-radius-large);
     corner-shape: squircle;
@@ -63,6 +63,28 @@
     line-height: var(--ui-type-small-line-height);
     letter-spacing: var(--ui-type-small-letter-spacing);
     overflow-wrap: anywhere;
+  }
+
+  [data-mode='print'] .ui-file-field > [data-part='box']:has(> [data-part='drop']:not([hidden])) {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  [data-mode='print'] .ui-file-field > [data-part='box'] > [data-part='drop'] {
+    display: none;
+  }
+
+  @media print {
+    .ui-file-field > [data-part='box']:has(> [data-part='drop']:not([hidden])) {
+      display: block;
+      padding: 0;
+      border: 0;
+    }
+
+    .ui-file-field > [data-part='box'] > [data-part='drop'] {
+      display: none;
+    }
   }
 
   @media (forced-colors: active) {

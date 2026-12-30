@@ -2,6 +2,7 @@ import { field, passwordShow } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import Field from '../Field.astro';
 import { tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { showsRing } from '@odere-pro/ui-components-kit-test-kit/focus-ring.ts';
 import { filledLook } from '@odere-pro/ui-components-kit-test-kit/filled-line.ts';
 import { gapBetween, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import {
@@ -74,6 +75,7 @@ export const PasswordShow = {
     await expect([place.width, place.height]).toEqual([24, 24]);
     await expect([place.top - box.top, box.right - place.right]).toEqual([5, 5]);
     await expect(button).toHaveAccessibleName('Show password');
+    await showsRing(button);
     await userEvent.type(control, 'blue-lamp-7');
     await expect(control).toHaveAttribute('type', 'password');
     await userEvent.tab();

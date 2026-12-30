@@ -28,7 +28,7 @@ timestamp: 2026-12-23T12:30:00Z
 - `label` is visible, and it is the name of the bar.
 - A screen reader reads `text` as the value, so write words that make sense alone: "3 of 9 stores".
 - A change of the value is not announced. Tell the end of the task in a Toast or in a status text.
-- After `stop`, tell the result in a status text. If you take the bar away, move the focus to that text.
+- After `stop`, tell the result in a status text. If you take the bar or its button away, move the focus to that text.
 
 ## Mistakes
 

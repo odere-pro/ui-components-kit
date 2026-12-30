@@ -81,7 +81,7 @@ Bottom line: a FileField is one form field for 1 or more files of the user. It i
 | focus-visible | The control has the keyboard focus | The 2 px ring in `color.focus`, 2 px outside the edge (L-4, K-2) |
 | invalid | `message` has a text | The error edge, the error icon and the word in front of the message (K-4, K-5) |
 | disabled | `disabled` is `true` | 40% opacity on the label and the control, as the [Field](Field.md) (K-2, K-4). The help text keeps its colour |
-| print | The page prints | The edge is ink (C-8) |
+| print | The page prints | The edge is ink (C-8). The drop area and its words do not print |
 
 - In forced colours, a line shows where the button ends.
 
@@ -98,7 +98,7 @@ The component style reads only `--ui-*` variables.
 | `color.focus`, `focus.width`, `focus.offset` | `--ui-color-focus`, `--ui-focus-width`, `--ui-focus-offset` | 2 px wide, 2 px out | L-4 | The ring |
 | `border.width` | `--ui-border-width` | 1 px | L-4 | The edge, inside the size |
 | `height.control` | `--ui-height-control` | 34 px | K-4, L-3 | The height of the control |
-| `space.4` | `--ui-space-4` | 13 px | K-4, L-3 | The padding P of the button, less 1 px. The padding of the drop area |
+| `space.4` | `--ui-space-4` | 13 px | K-4, L-3 | The padding P of the button and of the drop area, each less the edge of 1 px |
 | `space.3` | `--ui-space-3` | 8 px | K-4, L-3 | The label to the control, the control to the words of the drop area, and the button to the name of the file |
 | `space.2` | `--ui-space-2` | 5 px | K-4, L-3 | The control to the text under it, and the icon to the word |
 | `radius.large` | `--ui-radius-large` | 13 px | L-5 | The corners of the drop area |

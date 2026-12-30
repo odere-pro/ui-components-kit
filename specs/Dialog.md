@@ -24,7 +24,8 @@ Bottom line: a Dialog asks the user one question on top of the page. It has a ti
 - After the Dialog closes, the focus is on the control that opened it (WCAG 2.4.3). A page that opens the Dialog from its own code calls `dialogOpening.openDialog(root)`. It calls `dialogOpening.closeDialog(root)` after it stopped `confirm`.
 - When the browser closes the Dialog itself, for example on a second Back gesture, the Dialog also sends `dismiss`.
 - `closeLabel` makes a Dialog that asks nothing, for example the details of an order (Q-8). It has one button at its top end, which sends `dismiss`. Enter in a form field then sends no event. The button stays in view while the content scrolls.
-- `open` lets the page open and close the Dialog from its own state (Q-9). The Dialog still closes itself after an answer, so the page sets `open` to `false` after `confirm` and `dismiss`. In Svelte, `bind:open` does it. In Astro, `open` opens the Dialog when its script starts, and a script then calls `dialogOpening.setOpen(root, isOpen)`.
+- Before `open` was a prop, the HTML attribute `open` drew the Dialog in the flow of the page. It is now the prop, and the Dialog opens as a window over the page.
+- `open` lets the page open and close the Dialog from its own state (Q-9). The Dialog still closes itself after an answer, so the page sets `open` to `false` after `confirm` and `dismiss`. In Svelte, `bind:open` does it. Without `bind:`, Svelte can give the old value again after a change of another prop, and the Dialog then opens again. In Astro, `open` opens the Dialog when its script starts, and a script then calls `dialogOpening.setOpen(root, isOpen)`.
 - `wide` is for content that needs the space, such as a table (Q-10).
 - The Dialog writes no `style` attribute and no inline event handler.
 - Keyboard: when the Dialog opens, the focus moves to the first form field. With no form field, it moves to the main button, or to the close button. If `destructive` is `true`, it moves to the cancel button.
@@ -81,9 +82,12 @@ Bottom line: a Dialog asks the user one question on top of the page. It has a ti
 |---|---|---|
 | closed | The first state | The browser does not show the `dialog` element (K-8) |
 | open | The user opened it | The card of K-8 in the centre of the viewport, over the scrim of Q-4 |
+| hover | The pointer is over the close button of `closeLabel` | Ink at 11% fades in over the surface, as a quiet Button (K-2, M-3) |
+| pressed | The user holds the close button down | Ink at 15% over the surface (K-2) |
 | print | The page prints | No Dialog, as each action of the page (C-8) |
 
-- The hover, focus-visible, pressed and disabled states are those of the 2 buttons (K-2).
+- The other states are those of the buttons (K-2). The close button has the surface under its fill, so no text shows through it while the content scrolls.
+- With `closeLabel`, the browser keeps a control that gets the focus 55 px below the top edge, so the close button does not cover it (WCAG 2.4.11).
 
 ## Tokens
 
@@ -96,7 +100,7 @@ The component style reads only `--ui-*` variables.
 | `space.6` | `--ui-space-6` | 34 px | K-8 | The padding P |
 | `space.4` | `--ui-space-4` | 13 px | K-8 | The title to the text |
 | `space.5` | `--ui-space-5` | 21 px | K-8, L-3 | The text to the slot and to the actions, between 2 fields, and the least space to the edge of the viewport (Q-6) |
-| `space.3` | `--ui-space-3` | 8 px | K-8, K-1 | Between the 2 buttons |
+| `space.3` | `--ui-space-3` | 8 px | K-8, K-1 | Between the 2 buttons. From the close button to a control that gets the focus |
 | `radius.dialog` | `--ui-radius-dialog` | 21 px | K-8, L-5 | The corners |
 | `width.dialog` | `--ui-width-dialog` | 420 px | K-8 | The least width from 880 px |
 | `width.measure` | `--ui-width-measure` | The measure of L-2 | L-2 | The largest width of the text, and the least width of a wide Dialog |
@@ -104,6 +108,8 @@ The component style reads only `--ui-*` variables.
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | All text |
 | `type.h3.*`, `type.body.*` | `--ui-type-h3-*`, `--ui-type-body-*` | The roles of T-2 | T-2 | The title and the text (Q-1) |
 | `duration.enter`, `easing.enter`, `distance.enter` | `--ui-duration-enter`, `--ui-easing-enter`, `--ui-distance-enter` | 200 ms, 10 px | M-3 | The Dialog opens (Q-5) |
+| `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms | M-3 | The fade of the fill of the close button |
+| `height.control` | `--ui-height-control` | 34 px | L-3 | The height of the close button, in the space that a scroll keeps above a control |
 | `shadow.dialog` | `--ui-shadow-dialog` | 13 px down, 34 px blur, 16% black | L-4, K-8 | The shadow under the Dialog |
 | `color.scrim` | `--ui-color-scrim` | Black at 34% in light mode and 55% in dark mode | C-10, S-3 | The layer between the page and the Dialog |
 
@@ -117,7 +123,7 @@ The component style reads only `--ui-*` variables.
 | DS-4 | Dialog, destructive, actions, main and cancel are terms of the vocabulary |
 | DS-5 | Each button and each control in the slot has its own 2 px ring in `color.focus` (L-4, K-2). A Dialog that scrolls does not cut the ring |
 | DS-6 | Each button is 34 px high (L-3, K-1). This meets the 24 by 24 px of WCAG 2.2 criterion 2.5.8 |
-| DS-7 | The Dialog rises 10 px as it fades in, and closes at once. Reduced motion sets the duration to 0 s (M-5) |
+| DS-7 | The Dialog rises 10 px as it fades in, and closes at once. The fill of the close button fades on hover. Reduced motion sets the duration to 0 s (M-5) |
 
 ## Fixtures
 

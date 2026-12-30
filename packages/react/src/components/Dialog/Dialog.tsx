@@ -55,6 +55,7 @@ export default function Dialog({ children, ref: page, ...props }: DialogProps) {
     'data-destructive': destructive === true ? '' : undefined,
     'data-close-only': closeLabel === undefined ? undefined : '',
     'data-wide': wide === true ? '' : undefined,
+    'data-ui-open': open === true ? '' : undefined,
     id,
     'aria-labelledby': titleId,
     'aria-describedby': text === undefined ? undefined : textId,

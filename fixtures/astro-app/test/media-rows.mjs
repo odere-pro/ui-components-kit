@@ -19,7 +19,10 @@ const fileButton = '.ui-file-field [data-part="control"]::file-selector-button';
 const auraEdge = '.ui-agent-aura[data-working] > [data-part="aura"]::before';
 const auraLight = '.ui-agent-aura[data-working] > [data-part="aura"]::after';
 const writing = '.ui-composer > [data-part="working-text"] > span';
-const dottedBar = '.ui-progress-bar[data-variant="dotted"] > progress';
+const dottedBar = '.ui-progress-bar[data-variant="dotted"] > progress:not(:indeterminate)';
+const openBar = `${bar}:indeterminate`;
+const dropArea = '.ui-file-field > [data-part="box"]:has(> [data-part="drop"]:not([hidden]))';
+const sort = '.ui-table [data-ui-sort]';
 
 const openSelect = '.ui-multi-select button[data-part="control"][aria-expanded="true"]';
 const barOf = (rows, rect) => `.ui-bar-list [data-part="row"]${rows} [data-part="bar"] > ${rect}`;
@@ -58,6 +61,9 @@ const hidden = [
   '.ui-copy-button > button',
   '.ui-empty-state > .ui-button',
   '.ui-error-note > [data-part="body"] > .ui-button',
+  '.ui-field > [data-part="box"] > [data-part="show"]',
+  '.ui-file-field > [data-part="box"] > [data-part="drop"]',
+  '.ui-progress-bar > .ui-button',
   '.ui-dialog:modal',
   '.ui-frame > a',
   '.ui-frame > [data-slot="top"]',
@@ -96,6 +102,8 @@ export const rows = {
     [message, 'padding-left', '12px'],
     [message, 'padding-top', '4px'],
     [newMessage, 'animation-name', 'none', 'bare'],
+    [dropArea, 'border-top-width', '0px'],
+    [dropArea, 'padding-left', '0px'],
     ['.ui-frame', 'display', 'block'],
     ['.ui-frame', 'min-height', '0px'],
     ['.ui-frame > main', 'padding-left', '0px'],
@@ -174,6 +182,7 @@ export const rows = {
     ['.ui-bar-list [data-part="bar"]:has(rect + rect)', 'outline-style', 'solid'],
     ['.ui-breadcrumbs .ui-link', 'text-decoration-line', 'underline'],
     ['.ui-kbd [data-part="sign"]', 'border-top-color', 'CanvasText'],
+    ['.ui-menu [role="separator"]', 'background-color', 'CanvasText'],
     [openSelect, 'background-color', 'Highlight'],
     [openSelect, 'color', 'HighlightText'],
     [`${openSelect} + [data-part="chevron"]`, 'color', 'HighlightText'],
@@ -200,7 +209,8 @@ export const rows = {
     ['.ui-legend [data-key]:not([data-key="target"])', 'outline-color', 'CanvasText'],
     ['.ui-legend [data-key="target"]', 'border-top-color', 'CanvasText'],
     [bar, 'outline-style', 'solid'],
-    [bar, 'background-color', 'Canvas'],
+    [`${bar}:not(:indeterminate)`, 'background-color', 'Canvas'],
+    [openBar, 'background-image', 'linear-gradient(90deg, CanvasText 8px, Canvas 0px)'],
     [dottedBar, 'background-image', 'none'],
     ['.ui-page-title > [data-part="mesh"]', 'display', 'none'],
     [auraEdge, 'display', 'none'],
@@ -227,6 +237,10 @@ export const rows = {
     ['.ui-link', 'transition-property', 'none', 'bare'],
     ['.ui-button', 'transition-property', 'none', 'bare'],
     [dataRow, 'transition-property', 'none', 'bare'],
+    [sort, 'transition-property', 'none', 'bare'],
+    ['.ui-table [data-ui-choose-row]', 'transition-property', 'none', 'bare'],
+    ['.ui-dialog[data-close-only] > button::before', 'transition-property', 'none', 'bare'],
+    [openBar, 'animation-name', 'none', 'bare'],
     ['.ui-tabs > [data-part="row"]', 'scroll-behavior', 'auto', 'bare'],
     [tabItem, 'transition-property', 'none', 'bare'],
     [`${tabItem} > [data-part="tab"]`, 'transition-property', 'none', 'bare'],

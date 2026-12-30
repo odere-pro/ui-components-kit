@@ -9,7 +9,8 @@ export const names = contracts.map(({ name }) => name);
 export const fixturesOf = (name: string): Values[] => {
   const contract = contracts.find((item) => item.name === name);
   if (!contract) throw new Error(`samples: no contract ${name}`);
-  return Object.values(contract.fixtures) as Values[];
+  const values = Object.values(contract.fixtures) as Values[];
+  return name === 'Dialog' ? values.map((given) => ({ ...given, open: undefined })) : values;
 };
 
 const parts = [
@@ -37,6 +38,7 @@ const own: Record<string, (copy: number) => Values> = {
     errors: [{ name: `store-${copy}`, text: 'Name: Give the store a name.' }],
   }),
   Field: filled,
+  FileField: () => ({ dropLabel: 'Drop a CSV file here, or choose one.' }),
   Figure: () => ({ openLabel: 'Open large', closeLabel: 'Close' }),
   FilterBar: (copy) => ({ table: `orders-${copy}` }),
   Frame: () => ({ rightLabel: 'On this page', sideControls: true }),

@@ -2,6 +2,7 @@ import { dialogOpening, dialog } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import Dialog from '../Dialog.svelte';
 import { firstOf, tokenOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { showsRing } from '@odere-pro/ui-components-kit-test-kit/focus-ring.ts';
 import { mediaRuleOf } from '@odere-pro/ui-components-kit-test-kit/motion.ts';
 import { settled } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { stopComponentScripts } from '../../../test/component-scripts.ts';
@@ -135,6 +136,9 @@ export const CloseLabel = {
   args: fixtures.closeLabel,
   play: async ({ canvasElement }: Play) => {
     await closeOnly(canvasElement);
+    const close = button(canvasElement, 'dismiss');
+    await showsRing(close);
+    close.focus();
   },
 };
 

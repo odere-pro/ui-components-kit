@@ -84,12 +84,12 @@ describe('Q-26 a column name sorts the table', () => {
     const { box, heard } = setup();
     const stop = bindTableChoice(box);
     setLoading(box, true);
-    expect(box.getAttribute('aria-busy')).toBe('true');
+    expect(find('table').getAttribute('aria-busy')).toBe('true');
     expect(find('[role="status"]').textContent).toBe('Loading the orders');
     find('thead button').click();
     expect(heard).toEqual([]);
     setLoading(box, false);
-    expect(box.hasAttribute('aria-busy')).toBe(false);
+    expect(find('table').hasAttribute('aria-busy')).toBe(false);
     expect(find('[role="status"]').textContent).toBe('');
     find('thead button').click();
     expect(heard).toHaveLength(1);

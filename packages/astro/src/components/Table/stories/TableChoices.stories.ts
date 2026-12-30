@@ -1,6 +1,7 @@
 import { expect, userEvent } from 'storybook/test';
 import { table, tableChoices } from '@odere-pro/ui-components-kit-core';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { showsEachRing } from '@odere-pro/ui-components-kit-test-kit/focus-ring.ts';
 import Table from '../Table.astro';
 
 type Play = { canvasElement: HTMLElement };
@@ -48,6 +49,8 @@ export const Ascending = {
   args: fixtures.ascending,
   play: async ({ canvasElement }: Play) => {
     await sortLook(canvasElement, 'none');
+    await showsEachRing(canvasElement, '.ui-table');
+    (document.activeElement as HTMLElement).blur();
     const heard: unknown[] = [];
     const hear = (event: Event) => heard.push((event as CustomEvent).detail);
     canvasElement.addEventListener('changeSort', hear);
@@ -89,6 +92,7 @@ export const ChooseRows = {
     await expect(new Set(lefts).size).toBe(1);
     await expect((lefts[0] ?? 0) - cell.getBoundingClientRect().left).toBe(8);
     await expect(heightOf(row)).toBe(55);
+    await showsEachRing(canvasElement, '.ui-table');
     const heard: unknown[] = [];
     const hear = (event: Event) => heard.push((event as CustomEvent).detail);
     canvasElement.addEventListener('chooseRow', hear);
@@ -107,7 +111,7 @@ export const Loading = {
   play: async ({ canvasElement }: Play) => {
     start(canvasElement);
     const box = firstOf<HTMLElement>(canvasElement, '.ui-table');
-    await expect(box).toHaveAttribute('aria-busy', 'true');
+    await expect(firstOf(box, 'table')).toHaveAttribute('aria-busy', 'true');
     await expect(firstOf(box, '[role="status"]')).toHaveTextContent('Loading the orders');
     await expect(getComputedStyle(firstOf(box, 'tbody td')).color).toBe(
       tokenRgb('--ui-color-muted'),

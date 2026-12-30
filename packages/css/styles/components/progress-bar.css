@@ -139,6 +139,10 @@
     animation: ui-progress-bar-run var(--ui-duration-working) var(--ui-easing-working) 1 both;
   }
 
+  .ui-progress-bar:is([dir='rtl'], [dir='rtl'] *) > progress:indeterminate {
+    animation-direction: reverse;
+  }
+
   .ui-progress-bar[data-variant='dotted'] > progress:indeterminate {
     background-color: transparent;
   }

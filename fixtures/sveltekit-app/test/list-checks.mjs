@@ -23,6 +23,23 @@ const headStays = async (root, page) => {
 
 export const listChecks = {
   DataTable: headStays,
+  async FileField(root) {
+    const drop = root.locator('[data-part="drop"]');
+    await drop.waitFor();
+    const namesOf = (list) => list.map(({ files, refused }) => [files.length, refused.length]);
+    const send = () =>
+      drop.evaluate((element) => {
+        const dataTransfer = new DataTransfer();
+        for (const name of ['orders.csv', 'store.png'])
+          dataTransfer.items.add(new File(['1'], name));
+        const given = { dataTransfer, bubbles: true, cancelable: true };
+        element.dispatchEvent(new DragEvent('dragover', given));
+        element.dispatchEvent(new DragEvent('drop', given));
+      });
+    assert.deepEqual(namesOf(await heard(root, 'chooseFiles', send)), [[1, 1]]);
+    const shown = await root.locator('input').evaluate(({ files }) => files[0].name);
+    assert.equal(shown, 'orders.csv');
+  },
   Pager: async (root) => {
     const next = root.locator('[data-part="next"]');
     assert.deepEqual(await heard(root, 'changePage', () => next.click()), [{ page: 6 }]);

@@ -18,7 +18,7 @@ Bottom line: an AgentAura shows a line and a soft light around a control while a
 - In a [Dialog](Dialog.md) or a [Popover](Popover.md), put the AgentAura around a control in it, not around the part itself. An open Dialog is not in the place of its AgentAura.
 - The aura is not enough for the state (A-4). Put the words where the user sees them too: in the label of the button, in the help text of the field or in a line near it.
 - The space of the control is the same with the aura and with no aura, so the page does not move when the agent starts. The style draws the aura outside the part. The aura never makes a page wider, also around a part that is as wide as the page.
-- A parent that cuts its overflow also cuts the aura. The light needs about 34 px of space on each side, and the line needs 2 px, or 10 px around a part with no edge. The scroll box of a [Table](Table.md) makes that space itself while an aura works in one of its cells.
+- A parent that cuts its overflow also cuts the aura. The light needs about 34 px of space on each side, and the line needs 2 px, or 10 px around a part with no edge. The scroll box of a [Table](Table.md) makes 21 px of that space while an aura works in one of its cells (Q-30 of the Table). The light fades out over the rest.
 - Keyboard: the AgentAura is not a control. The Tab key goes to its content.
 - Screen reader: a status region (Web Content Accessibility Guidelines (WCAG) 4.1.3) reads the words when a script starts the state.
 - In print and in forced colours, there is no aura. The words carry the state.

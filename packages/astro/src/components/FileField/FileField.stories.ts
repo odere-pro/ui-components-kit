@@ -75,7 +75,7 @@ export const DropLabel = {
     };
     const style = getComputedStyle(box);
     await expect([style.borderTopStyle, style.borderTopWidth]).toEqual(['dashed', '1px']);
-    await expect([style.borderTopLeftRadius, style.paddingTop]).toEqual(['13px', '13px']);
+    await expect([style.borderTopLeftRadius, style.paddingTop]).toEqual(['13px', '12px']);
     await expect(style.borderTopColor).toBe(tokenRgb(EDGE));
     drag('dragover', ['orders.csv']);
     await expect(style.borderTopStyle).toBe('solid');

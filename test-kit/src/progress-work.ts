@@ -1,5 +1,6 @@
 import { expect, userEvent } from 'storybook/test';
 import { firstOf, tokenRgb } from './computed.ts';
+import { showsRing } from './focus-ring.ts';
 
 const barOf = (canvas: HTMLElement) => firstOf<HTMLProgressElement>(canvas, 'progress');
 
@@ -52,6 +53,7 @@ export const stopsWork = async (canvas: HTMLElement): Promise<void> => {
   await expect(button).toHaveAccessibleDescription(
     firstOf<HTMLElement>(canvas, 'label').textContent ?? '',
   );
+  await showsRing(button);
   const heard: string[] = [];
   const hear = (event: Event) => heard.push(event.type);
   canvas.addEventListener('stop', hear);

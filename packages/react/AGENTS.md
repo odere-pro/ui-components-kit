@@ -49,6 +49,7 @@ The owner asked for 100% parity in each library on 2026-12-26. [ADR 0028](../../
 | `src/form-values*.test.ts`, `src/test/form-values-page.tsx` | Do the user action of each form control in Chromium, and compare the control with the state of the app |
 | `src/events.test.ts`, `src/test/events-page.tsx` | Do the user action of each event. The listener hears it 1 time, also after the prop changes. A component with `useEvents` and no case fails |
 | `src/changes*.test.ts`, `src/test/changes-page.tsx` | Change the props of a component that stays on the page |
+| `src/dialog-changes.test.ts` | Change the prop `open` of a Dialog on a real page: it opens and closes, and it stays closed after Escape until the app sets the prop again |
 | `src/figure-changes.test.ts` | Change the drawing of a Figure while its window is open and after it closes. The drawing is on the page 1 time |
 | `src/frame-changes.test.ts` | The same cases for the side columns of a Frame |
 | `src/one-text.test.ts` | Draws each story of a component on the server. It fails when React puts `<!-- -->` between 2 texts |

@@ -47,7 +47,6 @@ const root = rootAttributes(
     'data-ui-sticky-head': stickyHead === true ? '' : undefined,
     role: 'region',
     tabindex: 0,
-    'aria-busy': loading === true ? 'true' : undefined,
     'aria-labelledby': captionId,
   },
   attributes,
@@ -70,7 +69,7 @@ const hasScript =
 ---
 
 <div {...root}>
-  <table id={id}>
+  <table id={id} aria-busy={loading === true ? 'true' : undefined}>
     <caption id={captionId} data-hidden={captionHidden === true ? '' : undefined}>
       {captionHidden === true ? <VisuallyHidden text={caption} /> : caption}
     </caption>

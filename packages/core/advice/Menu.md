@@ -37,7 +37,7 @@ timestamp: 2026-12-23T12:30:00Z
 - `label` is always the name of the button, also with `iconAlone`. Name the item: "More actions of the run".
 - The arrow keys, Home, End and the first letter move through the entries. Escape closes the list.
 - The focus is back on the button before `choose` goes out. A Dialog that you open there gives the focus back to it.
-- A screen reader reads the `current` entry as current. It goes past a `divider`.
+- The `current` entry has `aria-current`. Not each screen reader reads it, so say the choice in another place too, such as the label of the button. It goes past a `divider`.
 
 ## Mistakes
 

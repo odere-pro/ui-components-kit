@@ -6,6 +6,7 @@ import Autocomplete from '../components/Autocomplete/Autocomplete.svelte';
 import BarChart from '../components/BarChart/BarChart.svelte';
 import ChangePreview from '../components/ChangePreview/ChangePreview.svelte';
 import Checkbox from '../components/Checkbox/Checkbox.svelte';
+import Dialog from '../components/Dialog/Dialog.svelte';
 import Field from '../components/Field/Field.svelte';
 import InlineCommand from '../components/InlineCommand/InlineCommand.svelte';
 import InlineDiff from '../components/InlineDiff/InlineDiff.svelte';
@@ -24,6 +25,7 @@ import WorkSummaryExample from '../components/WorkSummary/example/WorkSummary.sv
 import AuraProbe from './AuraProbe.svelte';
 import CardGridProbe from './CardGridProbe.svelte';
 import ChangesProbe from './ChangesProbe.svelte';
+import DialogProbe from './DialogProbe.svelte';
 import TaskListProbe from './TaskListProbe.svelte';
 import CopyProbe from './CopyProbe.svelte';
 import FigureProbe from './FigureProbe.svelte';
@@ -48,6 +50,8 @@ const parts = {
   ChangePreview: [ChangePreview, core.changePreview.fixtures.default],
   Checkbox: [Checkbox, core.checkbox.fixtures.default],
   CopyButton: [CopyProbe, {}],
+  Dialog: [Dialog, core.dialog.fixtures.default],
+  DialogBound: [DialogProbe, core.dialog.fixtures.default],
   Field: [
     Field,
     { label: 'Name', name: 'name', invalidLabel: 'Invalid.', message: 'Write a name.' },

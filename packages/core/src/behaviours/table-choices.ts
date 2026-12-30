@@ -125,9 +125,10 @@ export function showCurrentRow(root: HTMLElement, current?: number): void {
 
 export function setLoading(root: HTMLElement, loading: boolean): void {
   const box = root.closest<HTMLElement>('.ui-table') ?? root;
-  if (loading) box.setAttribute('aria-busy', 'true');
-  else box.removeAttribute('aria-busy');
-  for (const button of tableOf(box).querySelectorAll(SORT))
+  const table = tableOf(box);
+  if (loading) table.setAttribute('aria-busy', 'true');
+  else table.removeAttribute('aria-busy');
+  for (const button of table.querySelectorAll(SORT))
     if (loading) button.setAttribute('aria-disabled', 'true');
     else button.removeAttribute('aria-disabled');
   const status = box.querySelector<HTMLElement>(':scope > [data-part="status"]');

@@ -51,7 +51,7 @@ Copy the form from `example/KitExample.svelte`: it shows each tool on 1 page, an
 - Svelte keeps a line break between 2 inline elements as a space, and a `KitSwatch` is inline. Write `/><KitSwatch` with no line break where the page must show no space.
 - Give `KitRule` its examples in the snippets `useExample` and `avoidExample`. The props `use` and `avoid` are the texts below them.
 - A tool of a page starts with the attachment `whileShown(bindKitTool)` on its own root. `bindKit(scope)` binds each tool below an element that no attachment has bound, so a test can give its own clipboard.
-- Give `KitInspect` a Dialog with `open` and without a wrapper. The kit puts it in the flow of the page. In a wrapper it stays absolute and lies over the page.
+- Give `KitInspect` a Dialog without `open` and without a wrapper. The style of the kit shows the closed Dialog in the flow of the page. With `open`, it opens as a window over the page. In a wrapper it stays absolute and lies over the page.
 - Give each Dialog of a page its own `id`.
 - Do not name a prop `token`: the secret check of the git hook reads a long value of it as a secret.
 - A style of the kit must not reach a live example. Write `>` down to the element, and never `.kit-page svg`.

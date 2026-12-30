@@ -55,7 +55,6 @@
         'data-ui-sticky-head': stickyHead === true ? '' : undefined,
         role: 'region',
         tabindex: 0,
-        'aria-busy': loading === true ? 'true' : undefined,
         'aria-labelledby': captionId,
       },
       attributes,
@@ -82,6 +81,7 @@
 <div {...root} {@attach whileShown(stickyHead === true ? stickyHeads.bindStickyHead : nothing)}>
   <table
     {id}
+    aria-busy={loading === true ? 'true' : undefined}
     {@attach whileShown(rowsContent ? rowNotes.bindTableNotes : nothing)}
     {@attach whileShown(hasChoice ? tableChoices.bindTableChoice : nothing)}
   >

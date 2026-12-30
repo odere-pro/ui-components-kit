@@ -20,11 +20,12 @@ const draw = ({ value = '', sends = 'stop' } = {}) => {
 beforeEach(() => {
   clearPage();
   addStyle(`
-    :root { --ui-color-text: #101010; }
+    :root { --ui-color-text: #101010; --ui-color-focus: #a02020; }
     @keyframes run { from { background-position: -96px 0; } }
     [data-part='root'] { display: grid; grid-template-columns: 1fr auto auto; gap: 0 8px; align-items: center; }
     label { grid-column: 1 / -1; }
     button { block-size: 34px; }
+    button:focus { outline: 2px solid #a02020; outline-offset: 2px; }
     progress { appearance: none; border: 0; block-size: 5px; animation: run 2s linear 1;
       background: linear-gradient(90deg, #101010 8px, transparent 0) 0 0 / 24px 100%; }
   `);
