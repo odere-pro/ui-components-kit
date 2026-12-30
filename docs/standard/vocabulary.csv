@@ -331,3 +331,4 @@ cutText,anatomy,"The note under the results of a SearchDialog that are cut. It g
 bottom,anatomy,"The slot of a Frame for a panel at the bottom of the screen, such as a log",drawer; tray
 status,anatomy,"The slot of a Frame for a StatusBar at the bottom of the screen",footer
 total,anatomy,"The number of results that a page has, when it gives a SearchDialog only the first ones",
+set,anatomy,"The prop of an entry of a Menu with the name of the set of choices that the entry belongs to, such as ""Order"". A menu shows the entries of 1 set next to each other",

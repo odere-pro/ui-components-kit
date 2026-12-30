@@ -4,7 +4,7 @@ type EntriesSetup = { list: HTMLElement; leave: () => void; choose: (value: stri
 
 export type MenuEntries = { focus: (from: 'first' | 'last') => void; stop: () => void };
 
-const ENTRY = '[role="menuitem"]';
+const ENTRY = '[role^="menuitem"]';
 
 export function bindMenuEntries({ list, leave, choose }: EntriesSetup): MenuEntries {
   const entries = (): HTMLButtonElement[] => [...list.querySelectorAll<HTMLButtonElement>(ENTRY)];

@@ -35,6 +35,7 @@ export * from './components/Callout.ts';
 export * from './components/Card.ts';
 export * from './components/CardGrid.ts';
 export * from './moved-items.ts';
+export * from './menu-parts.ts';
 export * from './components/ChatBubble.ts';
 export * from './components/Checkbox.ts';
 export * from './components/CheckboxGroup.ts';

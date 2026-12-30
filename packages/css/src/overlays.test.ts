@@ -80,7 +80,7 @@ test('the page behind an open Dialog does not scroll, and it prints in full', ()
 
 test('K-2 a disabled entry of the Menu keeps the full colour of its focus ring', () => {
   const css = componentText('menu');
-  const entry = ".ui-menu [role='menuitem'][aria-disabled='true']";
+  const entry = ".ui-menu [role^='menuitem'][aria-disabled='true']";
   assert.ok(declared(css, `${entry} > *`, 'opacity: 0.4'));
   assert.ok(!declared(css, entry, 'opacity: 0.4'));
 });
@@ -97,7 +97,7 @@ test('L-2 the text of the Dialog and of the Toast is as wide as the measure at m
 
 test('L-4 a pressed entry with the focus ring keeps the hover fill, so the ring has 3 to 1', () => {
   for (const [name, entry] of [
-    ['menu', ".ui-menu [role='menuitem']:focus-visible:active:not([aria-disabled='true'])"],
+    ['menu', ".ui-menu [role^='menuitem']:focus-visible:active:not([aria-disabled='true'])"],
     ['autocomplete', ".ui-autocomplete [role='option'][aria-selected='true']:active"],
   ] as const)
     assert.ok(declared(fullText(name), entry, 'background: var(--ui-color-fill-quiet)'), name);

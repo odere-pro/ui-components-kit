@@ -273,6 +273,7 @@ ste_keep = [
   "sendinglabel",
   "sendlabel",
   "series",
+  "set",
   "shadow",
   "short cell",
   "short id",

@@ -4,8 +4,10 @@
   import {
     menu,
     menuList,
+    menuParts,
     menuProblems,
     partId,
+    type MenuEntry,
     type MenuProps,
   } from '@odere-pro/ui-components-kit-core';
   import { checkmark16 } from '@odere-pro/ui-components-kit-icons';
@@ -40,6 +42,17 @@
   );
 </script>
 
+{#snippet drawn(entries: readonly MenuEntry[])}{#each entries as entry (entry.value)}<button
+      type="button"
+      data-part="entry"
+      tabindex="-1"
+      {...entry.attributes}
+    >
+      {#if entry.icon !== undefined}{@html iconNamed(entry.icon, 16)}{/if}<span>
+        {entry.label}
+      </span>{#if entry.isCurrent}<span data-part="check">{@html checkmark16}</span>{/if}
+    </button>{/each}{/snippet}
+
 <div {...root} {@attach whileShown(menuList.bindMenu)}>
   <Button
     id={triggerId}
@@ -52,21 +65,15 @@
     {...icon ? { children: icon } : {}}
   />
   <div id={listId} data-part="list" role="menu" popover="manual" aria-labelledby={triggerId}>
-    {#each items as item, i (item.value)}{#if item.divider === true && i > 0}<div
+    {#each menuParts(items) as { set, hasLine, entries } (entries[0]?.value)}{#if hasLine}<div
           role="separator"
           data-part="divider"
-        ></div>{/if}<button
-        type="button"
-        data-part="entry"
-        role="menuitem"
-        tabindex="-1"
-        data-value={item.value}
-        aria-current={item.current === true ? 'true' : undefined}
-        aria-disabled={item.disabled === true ? 'true' : undefined}
-      >
-        {#if item.icon !== undefined}{@html iconNamed(item.icon, 16)}{/if}<span>
-          {item.label}
-        </span>{#if item.current === true}<span data-part="check">{@html checkmark16}</span>{/if}
-      </button>{/each}
+        ></div>{/if}{#if set === undefined}{@render drawn(entries)}{:else}<div
+          role="group"
+          data-part="set"
+          aria-label={set}
+        >
+          {@render drawn(entries)}
+        </div>{/if}{/each}
   </div>
 </div>

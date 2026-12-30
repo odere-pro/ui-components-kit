@@ -8,9 +8,11 @@ import {
   menu,
   menuEvents,
   menuList,
+  menuParts,
   menuProblems,
   partId,
   rootAttributes,
+  type MenuEntry,
   type MenuProps as ContractProps,
 } from '@odere-pro/ui-components-kit-core';
 import { checkmark16 } from '@odere-pro/ui-components-kit-icons';
@@ -56,31 +58,35 @@ export default function Menu({ icon, ref: page, ...props }: MenuProps) {
         {icon}
       </Button>
       <div id={listId} data-part="list" role="menu" popover="manual" aria-labelledby={triggerId}>
-        {items.map((item, i) => (
-          <Fragment key={item.value}>
-            {item.divider === true && i > 0 && <div role="separator" data-part="divider" />}
-            <button
-              type="button"
-              data-part="entry"
-              role="menuitem"
-              tabIndex={-1}
-              data-value={item.value}
-              aria-current={item.current === true ? 'true' : undefined}
-              aria-disabled={item.disabled === true ? 'true' : undefined}
-            >
-              <EntryIcon name={item.icon} />
-              <span>{item.label}</span>
-              {item.current === true && (
-                <span data-part="check">
-                  <Icon svg={checkmark16} />
-                </span>
-              )}
-            </button>
+        {menuParts(items).map(({ set, hasLine, entries }) => (
+          <Fragment key={entries[0]?.value}>
+            {hasLine && <div role="separator" data-part="divider" />}
+            {set === undefined ? (
+              <Entries entries={entries} />
+            ) : (
+              <div role="group" data-part="set" aria-label={set}>
+                <Entries entries={entries} />
+              </div>
+            )}
           </Fragment>
         ))}
       </div>
     </div>
   );
+}
+
+function Entries({ entries }: { entries: readonly MenuEntry[] }) {
+  return entries.map((entry) => (
+    <button key={entry.value} type="button" data-part="entry" tabIndex={-1} {...entry.attributes}>
+      <EntryIcon name={entry.icon} />
+      <span>{entry.label}</span>
+      {entry.isCurrent && (
+        <span data-part="check">
+          <Icon svg={checkmark16} />
+        </span>
+      )}
+    </button>
+  ));
 }
 
 function EntryIcon({ name }: { name: string | undefined }) {
