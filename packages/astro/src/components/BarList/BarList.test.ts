@@ -62,6 +62,18 @@ describe('K-9 BarList draws named rows with a bar', () => {
     expect(rowsOf(await render(edges)).map(widths)).toEqual([['0%'], [], ['100%']]);
   });
 
+  it('ends with the total row, with no bar, and only in a list with rows (BarList Q-5)', async () => {
+    const last = rowsOf(await render(barList.fixtures.total)).at(-1);
+    expect(last).toMatch(/^data-part="row" data-total(="[^"]*")?>/);
+    expect(last).toMatch(/All stores<\/span>\s*<span data-part="number">3,015<\/span>/);
+    expect(last).not.toContain('<svg');
+    expect(await render({ ...barList.fixtures.total, rows: [] })).not.toContain('<li');
+    expect(await render(barList.fixtures.compact)).toMatch(
+      /<div class="ui-bar-list"[^>]* data-compact/,
+    );
+    expect(await render(fixture)).not.toContain('data-compact');
+  });
+
   it('shows only the title for an empty list', async () => {
     const html = await render({ title: 'Orders', rows: [] });
     expect(html).toContain('Orders');

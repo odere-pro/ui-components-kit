@@ -105,6 +105,12 @@ const dataColumns = head.map((name) => {
     </tfoot>}
   </table>
 </div>
+<script>
+  import { tableScroll } from '@odere-pro/ui-components-kit-core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => tableScroll.bindTableScrolls(document));
+</script>
 {stickyHead === true && <script>
   import { stickyHeads } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';

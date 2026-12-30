@@ -18,13 +18,14 @@ type Props = BarListProps & Omit<HTMLAttributes<'div'>, keyof BarListProps>;
 const problems = barListProblems(Astro.props);
 if (problems.length > 0) throw new Error(`BarList: ${problems.join('; ')}`);
 
-const { title, titleHidden, rows, max, marked, markedLabel, ...attributes } = givenProps(
-  barList.props,
-  Astro.props,
-);
+const { title, titleHidden, rows, max, marked, markedLabel, total, compact, ...attributes } =
+  givenProps(barList.props, Astro.props);
 const bars = barListRows(rows, max);
 const titleId = partId('bar-list', 'title');
-const root = rootAttributes({ class: 'ui-bar-list', 'data-part': 'root' }, attributes);
+const root = rootAttributes(
+  { class: 'ui-bar-list', 'data-part': 'root', 'data-compact': compact === true ? '' : undefined },
+  attributes,
+);
 ---
 
 <div {...root}>
@@ -49,5 +50,9 @@ const root = rootAttributes({ class: 'ui-bar-list', 'data-part': 'root' }, attri
         {note !== undefined && <Badge label={note} tone={tone} />}
       </li>;
     })}
+    {total && <li data-part="row" data-total>
+      <span data-part="name">{total.label}</span>
+      <span data-part="number">{total.text}</span>
+    </li>}
   </ul>}
 </div>

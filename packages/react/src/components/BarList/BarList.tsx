@@ -17,13 +17,19 @@ export type BarListProps = Own & Omit<ComponentProps<'div'>, keyof Own | 'childr
 
 export default function BarList(props: BarListProps) {
   const titleId = partId('bar-list', 'title', useId());
-  const { title, titleHidden, rows, max, marked, markedLabel, ...attributes } = givenProps(
-    barList.props,
-    checked('BarList', props, barListProblems),
-  );
+  const { title, titleHidden, rows, max, marked, markedLabel, total, compact, ...attributes } =
+    givenProps(barList.props, checked('BarList', props, barListProblems));
   const bars = barListRows(rows, max);
+  const root = rootAttributes(
+    {
+      className: 'ui-bar-list',
+      'data-part': 'root',
+      'data-compact': compact === true ? '' : undefined,
+    },
+    attributes,
+  );
   return (
-    <div {...rootAttributes({ className: 'ui-bar-list', 'data-part': 'root' }, attributes)}>
+    <div {...root}>
       <p data-part="title" id={titleId} className={titleHidden ? 'ui-visually-hidden' : undefined}>
         {title}
       </p>
@@ -50,6 +56,12 @@ export default function BarList(props: BarListProps) {
               </li>
             );
           })}
+          {total && (
+            <li data-part="row" data-total="">
+              <span data-part="name">{total.label}</span>
+              <span data-part="number">{total.text}</span>
+            </li>
+          )}
         </ul>
       )}
     </div>

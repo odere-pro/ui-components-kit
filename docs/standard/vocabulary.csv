@@ -81,7 +81,7 @@ caption,anatomy,The text of a table or a figure,label (for a table)
 focus ring,anatomy,"The ring on `:focus-visible`: its colour `color.focus`, its width `focus.width` and its offset `focus.offset`",glow; outline halo
 aura,anatomy,The agent aura: the edge and the pulse around a control while an agent works on it (A-4),glow (for an agent); halo (for an agent)
 target,anatomy,"The goal value of a chart, drawn dashed",goal line
-limit,anatomy,"The value of a full bar for 1 row of a BarList. The term target is for the dashed line of a BarChart",
+limit,anatomy,"The value of a full bar for 1 row of a BarList or of a Table. In a Composer, the line that shows when the text is as long as it can be. The term target is for the dashed line of a BarChart",
 series,anatomy,"One data line of a chart, in one of the colours `color.series.1` to `color.series.6` of C-7. A line of context is grey ink: see context",category colour
 key,anatomy,"One entry of a Legend: `s1` to `s6`, `context`, `measured` or `target`",swatch (for a Legend)
 measured,anatomy,The key of a Legend and the bar of a chart for the measured value,
@@ -263,7 +263,7 @@ columns,concept,"The prop of a DataTable that gives the kind of a column: `text`
 agentStates,concept,The prop of a DataTable that maps a cell text to an agent state. The cell then shows an AgentState,
 labelHidden,concept,"The prop of a Checkbox, a Field, a Select or a CopyButton that hides the label from view and keeps it for a screen reader",
 captionHidden,concept,The prop of a Table and of a DataTable that hides the caption from view and keeps it for a screen reader,
-compact,concept,The prop of a Table and of a DataTable that gives the compact row of K-7,dense (for a row)
+compact,concept,"The prop of a Table, a DataTable and a BarList that gives the compact row of K-7",dense (for a row)
 filterColumns,concept,The prop of a DataTable that names the columns whose cells give the filter values of each row,tagColumns
 PageTitle,component,"The one title of an app screen with its lead, over the ink mesh",Hero; Masthead
 mesh,anatomy,"The soft ink pattern behind the title and the lead of a PageTitle (S-2). Its fields are `color.mesh.ink`, `color.mesh.ink-soft` and `color.mesh.seal`",gradient blob
@@ -314,6 +314,15 @@ buttonsContent,anatomy,"The slot of a Composer for more buttons of the page, suc
 maxLength,concept,The prop of a Composer with the most characters that a message can have,
 limitLabel,anatomy,The words that a Composer shows when the text is at its limit,
 slotContent,anatomy,"The parts of the page that a Markdown text puts between its blocks, one for each name in a slot comment",
+middleHidden,concept,A column of a Table that does not show in a container of a middle width,tablet column
+headHidden,concept,The prop of a Table that hides the header row for the eye and keeps it for a screen reader,
+wrapHead,concept,The prop of a Table whose column names wrap at a space,
+breakWords,concept,The columns of a Table whose text wraps and whose long words break,
+mutedRows,anatomy,The rows of a Table that count less. They have the muted colour,greyed rows; inactive rows
+markedRow,anatomy,The 1 row of a Table that matters. It has a line in the seal,highlighted row
+barColumn,anatomy,The column of a Table with a bar after each number,
+bars,anatomy,The values of the bars in a column of a Table,
+total,anatomy,The last row of a Table or a BarList. It holds the sum,
 sortable,anatomy,The prop of a Table with the columns that the user can sort,orderable
 sortColumn,anatomy,The prop of a Table with the index of the sorted column,
 sortDirection,anatomy,"The prop of a Table with the direction of the sorted column: `ascending` or `descending`",
@@ -323,6 +332,7 @@ chooseRows,concept,The prop of a Table that lets the user choose a row,
 loadingLabel,anatomy,The words that a Table shows while it loads,
 set,anatomy,"The prop of an entry of a Menu with the name of the set of choices that the entry belongs to, such as ""Order"". A menu shows the entries of 1 set next to each other",
 narrowHidden,concept,The prop of a Table with the columns that do not show in a narrow container,
+table-scroll,behaviour,The logic that makes a Table a tab stop only while it scrolls,
 table-choices,behaviour,The logic that sends the sort and the row that the user chooses in a Table,
 showLabel,anatomy,The name of the button of a Field that shows the text of a password,
 password-show,behaviour,The logic that shows and hides the text of a password in a Field,

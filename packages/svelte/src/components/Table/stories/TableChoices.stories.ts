@@ -1,5 +1,5 @@
 import { expect, userEvent } from 'storybook/test';
-import { table, tableChoices } from '@odere-pro/ui-components-kit-core';
+import { table, tableChoices, tableScroll } from '@odere-pro/ui-components-kit-core';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { showsEachRing } from '@odere-pro/ui-components-kit-test-kit/focus-ring.ts';
 import Table from '../Table.svelte';
@@ -8,8 +8,10 @@ type Play = { canvasElement: HTMLElement };
 
 const { fixtures } = table;
 
-const start = (root: HTMLElement) =>
-  tableChoices.bindTableChoice(firstOf<HTMLElement>(root, 'table'));
+const start = (root: HTMLElement) => {
+  tableScroll.bindTableScrolls(root);
+  return tableChoices.bindTableChoice(firstOf<HTMLElement>(root, 'table'));
+};
 const headAt = (root: HTMLElement, column: number) =>
   firstOf<HTMLElement>(root, `thead th:nth-child(${column})`);
 const heightOf = (element: Element) => element.getBoundingClientRect().height;
@@ -54,7 +56,6 @@ export const Ascending = {
     const heard: unknown[] = [];
     const hear = (event: Event) => heard.push((event as CustomEvent).detail);
     canvasElement.addEventListener('changeSort', hear);
-    await userEvent.tab();
     await userEvent.tab();
     await expect(firstOf(headAt(canvasElement, 1), 'button')).toHaveFocus();
     await userEvent.keyboard('{Enter}');

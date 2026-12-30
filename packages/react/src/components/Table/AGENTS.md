@@ -36,6 +36,7 @@ All files of the Table are in this folder: the code, the example, the stories an
 | `stories/TableChoices.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableFramed.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableLayers.stories.ts` | More cases in Storybook, each with its check |
+| `stories/TableLooks.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableNotes.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableRings.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableSlot.stories.ts` | More cases in Storybook, each with its check |
@@ -48,7 +49,7 @@ All files of the Table are in this folder: the code, the example, the stories an
 The component needs:
 
 - Other components: [VisuallyHidden](../VisuallyHidden)
-- Shared files: [Icon.tsx](../../Icon.tsx), [checked.ts](../../checked.ts), [events.ts](../../events.ts), [has-content.ts](../../has-content.ts), [use-root.ts](../../use-root.ts)
+- Shared files: [Icon.tsx](../../Icon.tsx), [checked.ts](../../checked.ts), [events.ts](../../events.ts), [has-content.ts](../../has-content.ts), [table/Bar.tsx](../../table/Bar.tsx), [use-root.ts](../../use-root.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

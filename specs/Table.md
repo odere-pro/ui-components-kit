@@ -27,14 +27,15 @@ Bottom line: a Table is a native data table that shows the rows of its props, wi
 - The Table holds no fixed text. The caption, the header cells and the cells come from the props, or the cells come from the slot `rowsContent`.
 - Narrow screen: the Table is never wider than its container. When the columns need more width, the Table scrolls to the side in its own box. The page does not scroll to the side.
 - This is the one exception to WCAG 1.4.10 Reflow at 320 px: only a Table can scroll in its own box ([accessibility.md](../docs/design/principles/accessibility.md)).
-- The scroll box is a box around the native table. It has `role="region"`, `tabindex="0"` and `aria-labelledby` with the id of the caption (Q-9). Q-13 gives where the id comes from.
-- The scroll box is the tab stop of the scroll. A Link in a cell of the slot `rowsContent` is a tab stop of its own. The table stays a native table.
+- The scroll box is a box around the native table. It has `role="region"`, a `tabindex` and `aria-labelledby` with the id of the caption (Q-9). It is a tab stop only while it scrolls (Q-35). Q-13 gives where the id comes from.
+- The scroll box is the tab stop of the scroll, and only while it scrolls (Q-35). The behaviour `tableScroll` of core compares the box and the table, also after a change of the size. When nothing scrolls, it writes `tabindex="-1"`. The server writes `tabindex="0"`, so the keyboard can scroll the table with no script too.
+- A page can move the focus to the scroll box from code, for example after the user closes the detail of a row. It calls `tableScroll.focusTable(part)` with the `table` or a part in it. This also works when nothing scrolls. A Link in a cell of the slot `rowsContent` is a tab stop of its own. The table stays a native table.
 - The scroll box cuts what is outside it. So while a Link, a Button or another control in a cell has the keyboard focus, a box that scrolls is 8 px larger on each side, and the focus ring shows on each side. No text and no line moves, and the next part of the page stays in its place (L-4).
 - The caption is required (Q-8). So the table and the scroll box always have a name.
 - If a title directly above the Table says the same as the caption, the page sets `captionHidden`. The caption is then for a screen reader only (K-7, Q-8).
 - For logs and dense data, the page sets `compact`. The rows are then 34 px high (K-7, Q-1).
 - The Table sets no outer space. The parent layout sets the gap around it (L-3, Q-10).
-- Keyboard: Tab moves the focus to the scroll box. The Left and Right arrow keys then scroll it. The browser gives these keys.
+- Keyboard: when the table scrolls, Tab moves the focus to the scroll box. The Left and Right arrow keys then scroll it. The browser gives these keys.
 - Screen reader: it reads the caption as the name of the table, and the count of rows and columns. It reads the column name with each cell.
 - The header row scrolls with the rows (Q-5). With `stickyHead`, it stays at the top of the window while the user reads the table (Q-22).
 - The header row can stay only while the table is not wider than its container, because a scroll box holds it back. The behaviour `stickyHeads` of core compares the 2 widths, also after a change of the size. It writes `data-fits` on the scroll box when the table fits. The style then turns off the scroll box and keeps the header row in place. With no script, the header row scrolls with the rows.
@@ -65,6 +66,19 @@ Bottom line: a Table is a native data table that shows the rows of its props, wi
 - The behaviour `tableChoices` of core sends the 2 events. A page of Astro changes the table with `showSort`, `showCurrentRow` and `setLoading` of the same behaviour.
 - Keyboard: Tab goes to each column name and each row name. Enter and Space do the same as a press.
 
+### More looks of a row, a column and the header row
+
+- `middleHidden` gives the columns that do not show in a container under 880 px (Q-31). They also do not show under 440 px. The rules of `narrowHidden` apply: the name of the row and a column that sorts always show, and print shows each column. A column is in 1 of the 2 lists only. A wide screen at 200% zoom is under 880 px too, so the page puts each hidden value in another place, such as the detail of the chosen row.
+- `mutedRows` gives the rows that count less, such as a supplier that the shop does not use now (Q-32). Their text has the muted colour. The page says the reason in a cell, because the colour is only for the eye.
+- `markedRow` gives the 1 row that matters, with the words in `markedLabel`, such as "Your store" (Q-33). A line in the seal is at its start, and its text has weight 500. A screen reader reads the words after the name of the row. This is the rule of the marked row of a [BarList](BarList.md).
+- `barColumn` and `bars` put a bar after the number of each cell of 1 column (Q-34). A bar is 89 px wide and 8 px high. With a `limit`, it is ink on a grey track. With no `limit`, it is grey, and the largest value is a full bar. A row with no bar keeps the space, so the digits line up. The text of the cell says the value, so a screen reader does not read the bar.
+- In a container under 440 px, the bar is under its number.
+- `breakWords` gives the columns whose text always wraps and whose long words break, such as a column of file names (Q-37). These columns are 89 px wide or more. Each other column keeps Q-19 and Q-23.
+- With `wrapHead`, the column names wrap at a space (Q-38). With no value, they stay on 1 line, as Q-20 says.
+- `headHidden` is for a list of facts: a name and a value in each row (Q-36). The header row does not show, and a screen reader still reads the column names. No other part of the library shows such a list: [StatTiles](StatTiles.md) shows 2 to 6 main numbers, and a [List](List.md) has no second column.
+- In the slot `rowsContent`, the page writes the same markup: `data-middle-hidden` and `data-break-words` on each cell of the column, and `data-muted` or `data-marked` on the row. A marked row also has a [VisuallyHidden](VisuallyHidden.md) with its words after the name.
+- A bar in the slot is an `svg` with `data-part="bar"` and `aria-hidden="true"` after the number. It holds a `rect` for the track and a `rect` with the width from `barListRows` of core. A header row in the slot with `headHidden` has a VisuallyHidden in each header cell.
+
 ### The note of a row
 
 A page with rows in the slot `rowsContent` can give a row a note: more detail that opens in the table, directly under the row (Q-21).
@@ -87,7 +101,7 @@ A page with rows in the slot `rowsContent` can give a row a note: more detail th
 
 | Part | Definition |
 |---|---|
-| scroll box | The box that holds the table, with `role="region"`, `tabindex="0"` and `aria-labelledby` to the caption. It scrolls to the side when the table is wider than the container. It is the one tab stop when no cell holds a Link |
+| scroll box | The box that holds the table, with `role="region"`, a `tabindex` and `aria-labelledby` to the caption. It scrolls to the side when the table is wider than the container, and it is then a tab stop (Q-35) |
 | caption | The text of the table, from the required prop `caption`. It is also the name of the table and of the scroll box. It has the `id` that the scroll box points to. With `captionHidden`, the `caption` element holds a [VisuallyHidden](VisuallyHidden.md) and takes no space (Q-8) |
 | header row | One row of header cells, one for each item of `head`. A line in the line colour is under it (K-7, L-4). Each of its texts stays on 1 line (Q-20) |
 | header cell | A `th` with `scope="col"`. Its text uses the type role Label, 8 px above the line (K-7, T-2) |
@@ -99,6 +113,8 @@ A page with rows in the slot `rowsContent` can give a row a note: more detail th
 | number column | A column whose index is in `numeric`. Its cells use tabular figures (T-1, K-7). Its cells and its header cell align to the end (Q-2) |
 | column button | The `button` in the header cell of a sortable column. It is 29 px high, and its icon is 5 px from the name. In a number column the icon is before the name, so the name stays above the digits (Q-26) |
 | row button | The `button` in the row header cell with `chooseRows`. It has the line of a [Link](Link.md) (Q-27) |
+| marked words | A VisuallyHidden with `markedLabel` after the name of the marked row (Q-33) |
+| bar | An `svg` with `data-part="bar"` after the number of a cell (Q-34) |
 | status | The line under the table with `role="status"` and `loadingLabel` while the table loads (Q-28) |
 | focus ring | The 2 px ring on the scroll box on `:focus-visible`, 2 px outside the edge (L-4) |
 
@@ -131,6 +147,15 @@ A page with rows in the slot `rowsContent` can give a row a note: more detail th
 | `loading` | `boolean` | `false` | The table waits for new rows (Q-28). It needs `loadingLabel` |
 | `loadingLabel` | `string` | No value | The words of the status while the table loads, such as "Loading the orders" |
 | `narrowHidden` | `number[]` | `[]` | The indexes of the columns that do not show in a container under 440 px (Q-29). It cannot hold the column of `rowHeader` or a column of `sortable` or `sortColumn` |
+| `middleHidden` | `number[]` | `[]` | The indexes of the columns that do not show in a container under 880 px (Q-31). It has the limits of `narrowHidden`, and no column of that list |
+| `headHidden` | `boolean` | `false` | The header row does not show, and a screen reader still reads it (Q-36). Not with `sortable` |
+| `wrapHead` | `boolean` | `false` | The column names wrap at a space (Q-38) |
+| `breakWords` | `number[]` | `[]` | The indexes of the columns whose text wraps and whose long words break (Q-37) |
+| `mutedRows` | `number[]` | `[]` | The indexes of the rows in the muted colour (Q-32) |
+| `markedRow` | `number` | No value | The index of the 1 row that matters (Q-33). It needs `markedLabel` |
+| `markedLabel` | `string` | No value | What the marked row is, for a screen reader |
+| `barColumn` | `number` | No value | The index of the column with a bar in each cell (Q-34). It needs `bars` |
+| `bars` | List of `{ value, limit? }` | No value | The value of each bar, in the order of `rows`. `limit` is the value of a full bar |
 
 - A row with fewer values than header cells renders an empty `td` for each missing value. Then each row has one cell for each header cell.
 - `rows` can be empty, and a cell of a row or of the header row can be an empty text.
@@ -156,6 +181,8 @@ A page with rows in the slot `rowsContent` can give a row a note: more detail th
 | hover on a button | The pointer is on a column name or a row name | The column name fades to the text colour. The line under a row name fades to the strong edge, as a Link (K-11, M-3) |
 | sorted | The column of `sortColumn` | The name and the arrow have the text colour. `aria-sort` gives the direction (K-7) |
 | current | The row of `currentRow` | `color.surface`, and a 1 px line in the strong edge at its start, 8 px from the text, as the current [Link](Link.md) (L-4) |
+| muted | A row of `mutedRows` | Its text has the muted colour (C-1, Q-32) |
+| marked | The row of `markedRow` | A 1 px line in the seal at its start, 8 px from the text, and weight 500 (C-3, Q-33). A row that is current and marked has the fill of the current row and the line of the marked row |
 | loading | `loading` | The text of the body has the muted colour. The words show under the table (K-7) |
 | disabled | A button with no script | The look of a text, with no icon and no line (K-7) |
 | focus-visible | The scroll box has the keyboard focus | A 2 px ring in the focus colour, 2 px outside the edge. The layout does not move (L-4) |
@@ -178,13 +205,16 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `size.row.comfortable` | `--ui-size-row-comfortable` | 55 px: 54 px plus the 1 px line | K-7, S-1, S-5 | The height of a comfortable row, the default (Q-1) |
 | `size.row.compact` | `--ui-size-row-compact` | 34 px: 33 px plus the 1 px line | K-7, L-4 | The height of a row with `compact`, for logs and dense data (Q-1) |
 | `space.5` | `--ui-space-5` | 21 px | K-7, L-3 | The space between columns in a comfortable row: P of 55 px |
-| `space.2` | `--ui-space-2` | 5 px | K-7 | From a column name to its icon (Q-26) |
+| `space.2` | `--ui-space-2` | 5 px | K-7 | From a column name to its icon (Q-26). From a number to the bar under it (Q-34) |
 | `color.strong` | `--ui-color-strong` | The strong edge | L-4 | The line at the start of the current row (Q-27) |
-| `color.seal` | `--ui-color-seal` | The seal | K-11 | The line under a row name that is a button (Q-27) |
+| `color.seal` | `--ui-color-seal` | The seal | C-3, K-11 | The line under a row name that is a button (Q-27), and the line of the marked row (Q-33) |
+| `space.8` | `--ui-space-8` | 89 px | L-1 | The width of a bar (Q-34), and the least width of a column of `breakWords` (Q-37) |
+| `space.7` | `--ui-space-7` | 55 px | L-1 | The least width of a bar under its number (Q-34) |
+| `color.chart-context` | `--ui-color-chart-context` | Ink at 45% | K-9 | The track of a bar, and a bar with no track (Q-34) |
 | `radius.small` | `--ui-radius-small` | 5 px | L-5 | The focus ring of a column button and a row button |
-| `space.4` | `--ui-space-4` | 13 px | K-7, L-3 | The space between columns in a compact row: P of 34 px. The space above and under the text of a cell in a comfortable row, so a cell with wrapped text keeps 13 px from the lines (Q-6) |
-| `space.3` | `--ui-space-3` | 8 px | K-7, L-1 | From the header cell text to the header line. From the caption to the header row (Q-3). In a table with notes, from the 2 ends of a row to its text (Q-21). The room of the scroll box for the focus ring of a control in a cell (L-4) |
-| `border.width` | `--ui-border-width` | 1 px, inside the size | L-4 | The header line and the line under each row |
+| `space.4` | `--ui-space-4` | 13 px | K-7, L-3 | The space between columns in a compact row: P of 34 px. The space from a number to its bar (Q-34). The space above and under the text of a cell in a comfortable row, so a cell with wrapped text keeps 13 px from the lines (Q-6) |
+| `space.3` | `--ui-space-3` | 8 px | K-7, L-1 | From the header cell text to the header line. The height of a bar (Q-34). From the caption to the header row (Q-3). In a table with notes, from the 2 ends of a row to its text (Q-21). The room of the scroll box for the focus ring of a control in a cell (L-4) |
+| `border.width` | `--ui-border-width` | 1 px, inside the size | L-4 | The header line and the line under each row. The line at the start of the current row and of the marked row |
 | `color.line` | `--ui-color-line` | Light `#D5D4D0`, dark `#333333` | L-4, K-7, C-1, C-2 | The header line, the row lines and the scrollbar thumb. Decoration only. Not an ink line |
 | `color.text` | `--ui-color-text` | Light `#0D0D0D`, dark `#F5F5F5` | C-1, C-2 | The text of each cell |
 | `color.surface` | `--ui-color-surface` | The surface | M-3 | A body row, on hover (Q-21, Q-24) |
@@ -219,7 +249,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `table`, `caption`, `thead`, `tbody`, `tr`, `th` and `td`. Each header cell has `scope="col"`. Each cell of the `rowHeader` column is a `th` with `scope="row"`, so a screen reader reads the row name with each cell (Q-14). The caption is required, and it is the name of the table. The scroll box around the table has `role="region"`, `tabindex="0"` and `aria-labelledby` to the caption. It is a tab stop with a name, so a keyboard user can scroll it with the arrow keys. The table stays a native table. A row never shows a state with colour only (S-3, K-5) |
+| DS-1 | The native `table`, `caption`, `thead`, `tbody`, `tr`, `th` and `td`. Each header cell has `scope="col"`. Each cell of the `rowHeader` column is a `th` with `scope="row"`, so a screen reader reads the row name with each cell (Q-14). The caption is required, and it is the name of the table. The scroll box around the table has `role="region"`, a `tabindex` and `aria-labelledby` to the caption. While it scrolls, it is a tab stop with a name (Q-35), so a keyboard user can scroll it with the arrow keys. The table stays a native table. A row never shows a state with colour only (S-3, K-5) |
 | DS-2 | Test these pairs in each mode: `color.text` on `color.page` (17.66 and 16.44 to 1) and on `color.surface` (16.29 and 15.12 to 1). `color.muted` for the header text and the caption on `color.page` (6.09 and 5.54 to 1) and on `color.surface`, the card (5.62 and 5.10 to 1). `color.focus` on `color.page` (4.52 and 5.02 to 1) and on `color.surface`, the card (4.17 and 4.62 to 1). The line colour is decoration, so it has no contrast need (C-5). For the scrollbar thumb, see Q-12 |
 | DS-3 | The style uses only the variables of the section "Tokens". Tabular figures, the square corner and the scrollbar keywords are CSS keywords, not values |
 | DS-4 | The spec uses the terms Table, DataTable, FilterBar, caption, focus ring, focus-visible, slot, line, text, ground and space. Proposed terms are at the end |
@@ -243,6 +273,13 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `chooseRows` | The table of `ascending` with no sort, `chooseRows: true`, `currentRow: 1` | The current row and 3 row names that are buttons (Q-27) |
 | `loading` | As `ascending`, with `loading: true`, `loadingLabel: "Loading the orders"` | The muted rows and the words (Q-28) |
 | `narrowHidden` | The table of `ascending` with no sort, `narrowHidden: [1, 2]` | At 440 px each column shows. Under it, only the store and the total show (Q-29) |
+| `middleHidden` | The table of `ascending` with no sort, `middleHidden: [1]`, `narrowHidden: [2]` | At 880 px each column shows. Under it, the city does not show. Under 440 px, the orders do not show either (Q-31) |
+| `mutedRows` | 3 suppliers with a state, `mutedRows: [1]` | The text of the second row is muted, and its state says "Stopped in May" (Q-32) |
+| `markedRow` | The table of `ascending` with no sort, `markedRow: 1`, `markedLabel: "Your store"` | The seal line, weight 500 and the hidden words (Q-33) |
+| `bars` | 3 stores with a percent, `barColumn: 2`, a `limit` of 100 and a total | 3 bars on a track, a full bar for 104, and digits that line up with the total (Q-34) |
+| `breakWords` | 2 file names, `breakWords: [0]` | At 320 px the long name breaks, and nothing scrolls (Q-37) |
+| `wrapHead` | 3 long column names, `wrapHead: true` | At 320 px the names wrap at a space (Q-38) |
+| `headHidden` | 3 facts of an order, `headHidden: true` | The rows with no header row (Q-36) |
 
 These cases are not fixtures of the core contract. A story or a test sets them.
 
@@ -258,6 +295,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `rowHover` | As `default`. The test puts the pointer on a row | The row has `color.surface`. Each text in it has 4.5:1 or more (Q-24) |
 | `rowNote` | 3 rows in the slot `rowsContent`, each with a note, under a FilterBar | A press on the row and Enter on the row open the note under it. A second press closes it, and a second note closes the first. Escape closes it, and the focus is on the row. The hidden text says the state. A press on a Link in the row opens no note. The count of the FilterBar is 3 (Q-21) |
 | `rowNoteLink` | As `rowNote`, with an address that ends in the `id` of the third row | The note of the third row is open after the page loads (Q-21) |
+| `focusFromCode` | As `narrowHidden`, in a frame of 700 px and of 100 px | At 700 px, Tab does not stop at the box, and code can focus it. At 100 px, Tab stops at it (Q-35) |
 | `edgeControl` | 2 orders in the slot `rowsContent`, with a Link in each header cell and a Link or a Button in the first and the last cell of each row. The test moves the focus with Tab | The box cuts no side of a focus ring. The table and the part after it stay in their place (L-4) |
 | `edgeControlCompact` | As `edgeControl`, with `compact` and `captionHidden` | The same, also at the top of the header row and under the last row |
 | `edgeControlNarrow` | As `edgeControl`, in a frame of 320 px | The same in a table that scrolls to the side, at each end of the scroll |
@@ -303,6 +341,14 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-28 | Open. What does a table show while it loads? | Option A, built: the old rows in the muted colour and the words under the table. Option B: grey bars in the place of the texts |
 | Q-29 | Open. When does a column hide? | Option A, built: in a container under 440 px, the step of the Pager and the BarList. Option B: 880 px, the step of the Frame |
 | Q-30 | Open. How much room does the light of an AgentAura get in a table? | Option A, built: 21 px, the blur of the light. Option B: 34 px, but then a page with less space at its side scrolls sideways |
+| Q-31 | At which width does the second list of columns hide? | Open. Option A, built: in a container under 880 px, the step of the Frame. Option B: a new step, such as 640 px |
+| Q-32 | What is the look of a row that counts less? | Open. Option A, built: the muted text colour in the full row. Option B: only the name is muted. A fill or a line through the text would be a row tone, which S-3 does not permit |
+| Q-33 | What is the look of the 1 row that matters? | Open. Option A, built: a 1 px line in the seal at its start and weight 500, as the line of the current row (L-4). A line of 2 px needs an exception in L-4. Option B: a Badge in a cell and no other look. The seal stands for 1 mark (C-3), so only 1 row can have it |
+| Q-34 | Can a bar stand in a cell? | Open. Option A, built: the bar of the BarList, 89 px wide, after the number. Under 440 px it is under the number, so a compact row is about 45 px high, not 34 px. This changes the answer of Q-3 of the [BarList](BarList.md). Option B: the full width of the column, with the number above |
+| Q-35 | Is the scroll box a Tab stop when nothing scrolls? | Open. Option A, built: no. A stop with no use costs each user of the keyboard 1 press for each table. The [DataTable](DataTable.md) has the same rule. Option B: always a stop, as before |
+| Q-36 | How does a page show facts with no header row? | Open. Option A, built: `headHidden`, so a screen reader keeps the column names. Option B: a new component with a `dl` |
+| Q-37 | A long word or a file name makes its column wide. May it break? | Open. Option A, built: only in the columns of `breakWords`, which are 89 px wide or more. The 144 px of Q-23 stay for each other long cell. Option B: in each table |
+| Q-38 | May a column name wrap? Q-20 says no | Open. Option A, built: only with `wrapHead`. Option B: never, and the page gives short names |
 
 - The core function `tableProblems` refuses a total row with more values than header cells or with no name, an empty caption, an `id` that holds white space or `#`, an empty header row, a row with more values than header cells and a number column that is not the index of a header cell. The build fails with the problem.
 
@@ -318,5 +364,8 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | sortable | anatomy | The prop of a Table with the columns that the user can sort. Do not use: orderable |
 | current row | anatomy | The row of a Table that the page shows now. Do not use: active row, selected row |
 | narrowHidden | concept | A column of a Table that does not show in a narrow container. Do not use: collapsed column |
+| middleHidden | concept | A column of a Table that does not show in a container of a middle width. Do not use: tablet column |
+| marked row | anatomy | The 1 row of a Table that matters, with a line in the seal. Do not use: highlighted row |
+| muted row | anatomy | A row of a Table that counts less, in the muted colour. Do not use: inactive row, greyed row |
 | short cell | anatomy | A body cell or a row header cell with a text of 1 to 32 characters. It stays on 1 line. Do not use: compact cell |
 | note | anatomy | More detail about 1 row of a Table, in the next row. It opens with a press on the row. Do not use: expanded row, drawer |

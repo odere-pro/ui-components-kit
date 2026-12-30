@@ -109,6 +109,39 @@ export const Marked = {
   },
 };
 
+const totalOf = (root: Element) => firstOf<HTMLElement>(root, '[data-total]');
+
+export const Total = {
+  tags: ['visual-narrow'],
+  args: fixtures.total,
+  play: async ({ canvasElement: root }: Play) => {
+    await inColumns(root);
+    const total = totalOf(root);
+    await expect(all(root, 'row').at(-1)).toBe(total);
+    await expect(spoken(total)).toEqual(['All stores', '3,015']);
+    await expect(barOf(total)).toBeNull();
+    for (const part of total.children) await expect(getComputedStyle(part).fontWeight).toBe('500');
+    root.style.removeProperty('inline-size');
+  },
+};
+
+export const Compact = {
+  tags: ['visual-narrow'],
+  args: fixtures.compact,
+  play: async ({ canvasElement: root }: Play) => {
+    await inColumns(root);
+    root.style.inlineSize = '320px';
+    for (const row of all(root, 'row').slice(0, -1)) {
+      await expect(box(row).height).toBe(34);
+      await expect(box(barOf(row)!).height).toBe(5);
+      await expect(getComputedStyle(row).fontSize).toBe('13px');
+    }
+    await expect(box(totalOf(root)).height).toBe(34);
+    await expect(root.scrollWidth).toBeLessThanOrEqual(320);
+    root.style.removeProperty('inline-size');
+  },
+};
+
 export const Edges = {
   args: fixtures.edges,
   play: async ({ canvasElement: root }: Play) => {

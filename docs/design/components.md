@@ -88,7 +88,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - A menu and a toast are cards with a 1 px line and the soft shadow of L-4.
 - The list of a menu is as wide as its longest label, and 144 px (`space.9`) or more. An entry has no fill at rest, ink at 7% on hover and ink at 15% while pressed.
 - A menu can have a line above an entry: 1 px in `color.line`, from edge to edge of the list, with 5 px above and below. The entry that applies now has the weight 500 and the icon `checkmark` at its end. Open: the owner confirms the 2 looks (Q-9 and Q-10 of `specs/Menu.md`).
-- The entries of 1 set of choices in a menu look as each other entry. The one that applies now has the check, also when the menu has 2 or more sets.
+- The entries of 1 set of choices in a menu look as each other entry. The one that applies now has the check, also when the menu has 2 or more sets. Open: Q-10 of `specs/Menu.md`.
 - An entry for an action that the user cannot undo has the look of each other entry and is last in the list. The page asks with a dialog or gives an Undo.
 - A toast has the mark of a badge in the colour of the state done, because it only confirms. It stays until the user closes it or a new message comes.
 - A toast is at the bottom of the viewport, at the start side, 21 px from each edge. It is as wide as the measure at most. Below 880 px, it has the full width less 21 px at each side.
@@ -140,6 +140,11 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - The current row has the surface colour and a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text. A row that the user can choose has the line of a Link under its name.
 - A table that loads keeps its rows in the muted colour. The words sit 8 px under the table, in the Small role. No spinner.
 - A table can hide columns in a container under 440 px. The column that names the row and a column that sorts always show.
+- A second list of columns hides in a container under 880 px. Open: Q-31 of `specs/Table.md`.
+- A row that counts less has the muted text colour, and a cell says why. The 1 row that matters has a line of 1 px in the seal at its start and weight 500, and hidden words for a screen reader. Open: Q-32 and Q-33 of `specs/Table.md`.
+- A cell can have a bar after its number: 89 px (`space.8`) wide and 8 px high, in the colours of K-9. Under 440 px it is under the number, so a compact row is then about 45 px high. Open: Q-34 of `specs/Table.md`.
+- A table of facts can hide its header row for the eye. A screen reader still reads it. Open: Q-36 of `specs/Table.md`.
+- As an option, the text of a column breaks inside a long word at 89 px or more, and the column names wrap. Open: Q-37 and Q-38 of `specs/Table.md`.
 - Open: the owner confirms the looks of a sorted column, a current row, a table that loads and the width of 440 px (Q-26 to Q-29 of `specs/Table.md`).
 - A row can open a note under it with a press. That row has a chevron in its first cell, the surface colour on hover and a focus ring inside its edge. It needs no button.
 - The cells of a row align on their first line of text. A row with 1 line of text keeps it in the centre.

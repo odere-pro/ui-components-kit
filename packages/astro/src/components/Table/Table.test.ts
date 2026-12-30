@@ -4,8 +4,9 @@ import { table } from '@odere-pro/ui-components-kit-core';
 import Table from './Table.astro';
 import * as base from './Table.stories.ts';
 import * as choices from './stories/TableChoices.stories.ts';
+import * as looks from './stories/TableLooks.stories.ts';
 
-const stories = { ...base, ...choices };
+const stories = { ...base, ...choices, ...looks };
 
 const render = async (props: object | undefined) => {
   const container = await AstroContainer.create();
@@ -164,15 +165,16 @@ describe('W22-1 Table renders a native table in a scroll box with a name', () =>
     expect(tagsOf(html, 'th').filter((tag) => /scope="col".*data-short/.test(tag))).toEqual([]);
   });
 
-  it('sends a script only with stickyHead or with the slot rowsContent', async () => {
-    expect(await render(table.fixtures.default)).not.toContain('<script');
-    expect(await render(table.fixtures.stickyHead)).toContain('<script');
+  it('sends 1 script for the scroll box, and a second one only with stickyHead or with the slot rowsContent', async () => {
+    const scriptsIn = (html: string) => html.split('<script').length - 1;
+    expect(scriptsIn(await render(table.fixtures.default))).toBe(1);
+    expect(scriptsIn(await render(table.fixtures.stickyHead))).toBe(2);
     const container = await AstroContainer.create();
     const html = await container.renderToString(Table, {
       props: { caption: 'Days', head: ['Day'], rows: [] },
       slots: { rowsContent: '<tbody></tbody>' },
     });
-    expect(html).toContain('<script');
+    expect(scriptsIn(html)).toBe(2);
   });
 
   it('marks the scroll box of a header row that stays, and only with stickyHead (Table Q-22)', async () => {
@@ -200,6 +202,28 @@ describe('W22-1 Table renders a native table in a scroll box with a name', () =>
     await expect(
       render({ caption: 'Days', head: ['Day'], rows: [], numeric: [3] }),
     ).rejects.toThrow(/3 is not the index/);
+  });
+
+  it('writes the look of a row, and the words of the marked row (Table Q-32, Q-33)', async () => {
+    expect(await render(table.fixtures.mutedRows)).toMatch(/<tr data-muted(="")?><th/);
+    expect(await render(table.fixtures.markedRow)).toMatch(
+      /<tr data-marked(="")?><th [^>]*>Old town<span class="ui-visually-hidden"> Your store<\/span><\/th>/,
+    );
+  });
+
+  it('draws 1 bar in each cell of barColumn, with no text of its own (Table Q-34)', async () => {
+    const html = await render(table.fixtures.bars);
+    expect(html).toMatch(
+      /82%<svg data-part="bar" aria-hidden="true" focusable="false">(?:<!--.*?-->)*<rect width="100%" height="100%"(?:><\/rect>|\/?>)(?:<!--.*?-->)*<rect width="82%" height="100%"/,
+    );
+    expect(html.match(/<svg data-part="bar"/g)).toHaveLength(4);
+    expect(html.match(/<rect /g)).toHaveLength(6);
+  });
+
+  it('keeps the names of the columns for a screen reader with headHidden (Table Q-36)', async () => {
+    expect(await render(table.fixtures.headHidden)).toContain(
+      '<th scope="col"><span class="ui-visually-hidden">Fact</span></th>',
+    );
   });
 });
 

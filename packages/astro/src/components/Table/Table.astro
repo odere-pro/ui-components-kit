@@ -9,6 +9,7 @@ import {
   tableProblems,
   type TableProps,
 } from '@odere-pro/ui-components-kit-core';
+import Bar from '../../table/Bar.astro';
 import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.astro';
 import { arrowSort16, arrowUp16 } from '@odere-pro/ui-components-kit-icons';
 import type { HTMLAttributes } from 'astro/types';
@@ -36,6 +37,15 @@ const {
   loading,
   loadingLabel,
   narrowHidden,
+  middleHidden,
+  headHidden,
+  wrapHead,
+  breakWords,
+  mutedRows,
+  markedRow,
+  markedLabel,
+  barColumn,
+  bars,
   total,
   ...attributes
 } = givenProps(table.props, Astro.props);
@@ -45,6 +55,8 @@ const root = rootAttributes(
     class: 'ui-table',
     'data-compact': compact === true ? '' : undefined,
     'data-ui-sticky-head': stickyHead === true ? '' : undefined,
+    'data-head-hidden': headHidden === true ? '' : undefined,
+    'data-wrap-head': wrapHead === true ? '' : undefined,
     role: 'region',
     tabindex: 0,
     'aria-labelledby': captionId,
@@ -55,6 +67,12 @@ const cells = tableCells({
   numeric,
   rowHeader,
   narrowHidden,
+  middleHidden,
+  breakWords,
+  mutedRows,
+  markedRow,
+  barColumn,
+  bars,
   sortable,
   sortColumn,
   sortDirection,
@@ -82,6 +100,8 @@ const hasScript =
                 <span>{text}</span
                 ><Fragment set:html={arrowSort16} /><Fragment set:html={arrowUp16} />
               </button>
+            ) : headHidden === true ? (
+              <VisuallyHidden text={text} />
             ) : (
               text
             )}
@@ -98,7 +118,8 @@ const hasScript =
                 <button {...cells.rowButton(index)}>{text}</button>
               ) : (
                 text
-              )}
+              )}{cells.hasBar(column) && <Bar bar={cells.bar(index)} />}{column === rowHeader &&
+                index === markedRow && <VisuallyHidden text={` ${markedLabel ?? ''}`} />}
             </Cell>;
           })}
         </tr>)}
@@ -108,7 +129,9 @@ const hasScript =
       <tr>
         {head.map((_, column) => {
           const Cell = column === rowHeader ? 'th' : 'td';
-          return <Cell {...cells.cell(column, total[column])}>{total[column] ?? ''}</Cell>;
+          return <Cell {...cells.cell(column, total[column])}
+            >{total[column] ?? ''}{cells.hasBar(column) && <Bar bar={undefined} />}</Cell
+          >;
         })}
       </tr>
     </tfoot>}
@@ -117,6 +140,12 @@ const hasScript =
     {loading === true ? loadingLabel : ''}
   </p>}
 </div>
+<script>
+  import { tableScroll } from '@odere-pro/ui-components-kit-core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => tableScroll.bindTableScrolls(document));
+</script>
 {hasScript && <script>
   import { rowNotes, stickyHeads, tableChoices } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
