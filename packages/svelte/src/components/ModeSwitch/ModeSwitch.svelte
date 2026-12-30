@@ -7,6 +7,7 @@
     modeSwitchProblems,
     type ModeSwitchProps,
   } from '@odere-pro/ui-components-kit-core';
+  import { weatherMoon16, weatherSunny16 } from '@odere-pro/ui-components-kit-icons';
   import { givenProps } from '../../given-props.ts';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
@@ -35,10 +36,11 @@
     class="ui-button"
     type="button"
     data-variant="plain"
+    data-icon-alone=""
     aria-pressed="true"
     aria-keyshortcuts={mode.keyShortcuts(shortcut)}
     hidden
   >
-    {label}
+    {@html weatherSunny16 + weatherMoon16}<span class="ui-visually-hidden">{label}</span>
   </button>
 </span>
