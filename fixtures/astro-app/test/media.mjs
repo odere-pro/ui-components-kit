@@ -43,6 +43,14 @@ export const markRail = (page) =>
     document.querySelector('.ui-frame[data-ui-right-overlay]').style.inlineSize = '1000px';
   });
 
+export const markDarkMode = (page) =>
+  page
+    .locator('.ui-mode-switch > button')
+    .first()
+    .evaluate((button) => {
+      button.setAttribute('aria-pressed', 'true');
+    });
+
 export const markOpen = (page) =>
   page
     .locator('.ui-multi-select button[data-part="control"]')

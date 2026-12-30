@@ -75,6 +75,8 @@ export const ICON_SOURCES = [
   ['history'],
   ['subtract'],
   ['fingerprint'],
+  ['weather_sunny'],
+  ['weather_moon'],
 ];
 
 export const SIXTEEN_PX_DRAWINGS = {

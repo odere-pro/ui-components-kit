@@ -38,6 +38,8 @@ export const iconGroups: readonly IconGroup[] = [
       arrow_sort: 'Sort',
       arrow_swap: 'Switch',
       options: 'Adjust',
+      weather_sunny: 'Light mode',
+      weather_moon: 'Dark mode',
     }),
   },
   {
