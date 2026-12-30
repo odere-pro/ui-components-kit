@@ -22,7 +22,7 @@ timestamp: 2026-12-28T21:40:00Z
 
 ## Needs
 
-- A place at the start of the content, in the default slot of the Frame.
+- A place at the start of the content, in the default slot of the Frame. For a bar over the content, set `inBar`.
 - A PageTitle or a title of the page. In a container under 440 px, the Breadcrumbs show only the link to the level directly above, so the title gives the name of the page.
 
 ## Accessibility
@@ -33,6 +33,6 @@ timestamp: 2026-12-28T21:40:00Z
 
 ## Mistakes
 
-- Breadcrumbs in the slot `header` of a Frame or in a top bar. The muted text is too weak there.
+- Breadcrumbs in the slot `header` of a Frame or in the top bar of a phone. The muted text is too weak there.
 - An item before the last one with no `href`. The build stops.
 - The list ends with the level above the page. The last item is always the current page, so that level is then no link.

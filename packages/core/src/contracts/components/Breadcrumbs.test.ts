@@ -7,8 +7,8 @@ const current = { label: 'Opening hours' };
 
 describe('DS-1 Breadcrumbs: the path to a page', () => {
   it('has the 2 props and the 3 fixtures of the spec', () => {
-    expect(Object.keys(breadcrumbs.props)).toEqual(['label', 'items']);
-    expect(Object.keys(breadcrumbs.fixtures)).toEqual(['default', 'onlyCurrent', 'long']);
+    expect(Object.keys(breadcrumbs.props)).toEqual(['label', 'items', 'inBar']);
+    expect(Object.keys(breadcrumbs.fixtures)).toEqual(['default', 'inBar', 'onlyCurrent', 'long']);
     expect(breadcrumbs.fixtures.default.items.map((item) => item.label)).toEqual([
       'Stores',
       'Malmö',

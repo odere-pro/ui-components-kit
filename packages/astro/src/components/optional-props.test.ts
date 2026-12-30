@@ -34,6 +34,7 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Field.step': 'the type "text" has no step',
   'TaskCard.agent': 'the name of an agent needs its hidden word',
   'Breadcrumbs.items.0.href': 'each item before the last one needs an address',
+  'Breadcrumbs.inBar': 'each item before the last one needs an address',
   'List.items.0.checked': 'a task needs a word for its state',
   'BarList.rows.0.tone': 'a tone needs a note',
   'SearchDialog.groups.0.items.0.mark': 'a mark needs a markLabel',
@@ -42,6 +43,7 @@ const REFUSED: Readonly<Record<string, string>> = {
   'AppNav.items.0.group': 'an item with no group is after a group',
   'StatusBar.items.0.keys': 'keys need a href or a value',
   'StatusBar.items.0.macKeys': 'macKeys need keys',
+  'BarList.markedLabel': 'no row is marked',
   'Table.sortDirection': 'the direction needs sortColumn',
   'Table.loading': 'a table that loads needs loadingLabel',
   'Tabs.items.0.panel': NO_VIEW,
@@ -51,8 +53,8 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Tabs.items.0.closable': NO_VIEW,
   'Tabs.current': NO_VIEW,
   'Tabs.closeHint': NO_VIEW,
-};
   'Tabs.closeLabel': NO_VIEW,
+};
 
 const SAMPLES: Props = {
   'ReviewPanel.currentFile': 'src/report.test.ts',

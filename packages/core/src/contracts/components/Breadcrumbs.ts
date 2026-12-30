@@ -1,5 +1,19 @@
-import { defineContract, listOf, optional, shape, string, type PropsOf } from '../schema.ts';
+import {
+  boolean,
+  defineContract,
+  listOf,
+  optional,
+  shape,
+  string,
+  type PropsOf,
+} from '../schema.ts';
 import { problemsOf } from '../given.ts';
+
+const items = [
+  { label: 'Stores', href: '/stores' },
+  { label: 'Malmö', href: '/stores/malmo' },
+  { label: 'Opening hours' },
+];
 
 export const breadcrumbs = defineContract({
   name: 'Breadcrumbs',
@@ -7,16 +21,11 @@ export const breadcrumbs = defineContract({
   props: {
     label: string(),
     items: listOf(shape({ label: string(), href: optional(string()) })),
+    inBar: optional(boolean()),
   },
   fixtures: {
-    default: {
-      label: 'Path',
-      items: [
-        { label: 'Stores', href: '/stores' },
-        { label: 'Malmö', href: '/stores/malmo' },
-        { label: 'Opening hours' },
-      ],
-    },
+    default: { label: 'Path', items },
+    inBar: { label: 'Path', items, inBar: true },
     onlyCurrent: { label: 'Path', items: [{ label: 'Stores' }] },
     long: {
       label: 'Path',

@@ -22,8 +22,9 @@ Bottom line: Breadcrumbs show the path from the top of the app to the current pa
 ### The place on the page
 
 - The page puts the Breadcrumbs at the start of the content, in the padded part of the main slot.
-- The content after them starts 21 px under them, as a text under its heading (L-1). The Breadcrumbs give this space.
+- The content after them starts 21 px under them, as a text under its heading (L-1). The Breadcrumbs give this space. In a bar, `inBar` takes it away, so the bar can centre them.
 - They do not go in the slot `header` of a [Frame](Frame.md), because the ink mesh holds only the title and the lead (S-2).
+- A bar of the page can hold them, such as the bar over the content of an app. It has a solid ground: the page colour or the side colour. Set `inBar`.
 - They do not go in the top bar of a phone, because it can be glass, and muted text is too weak on it (S-3).
 
 ### A narrow container
@@ -91,6 +92,7 @@ The pattern `docs/patterns/app-screen.md` gets this row in its table "Parts":
 | `items` | List of `{ label, href }`, required | None | The levels, from the top to the current page |
 | `items[].label` | `string`, required | None | The name of the level |
 | `items[].href` | `string` | No value | The address of the level. Each item but the last needs it. The last item does not use it |
+| `inBar` | `boolean` | `false` | The Breadcrumbs stand in a bar, with no space under them (Q-5) |
 
 - Core refuses an empty `label`, an empty list, an item with no `label`, and an item before the last one with no `href`.
 - 2 levels can have the same `label`.
@@ -142,6 +144,7 @@ The component style reads only `--ui-*` variables.
 | Fixture | Props | What it shows |
 |---|---|---|
 | `default` | `label: "Path"`, the items "Stores", "Malmö" and "Opening hours" | 2 links and the current page |
+| `inBar` | As `default`, with `inBar: true` | No space under the path |
 | `onlyCurrent` | 1 item, "Stores" | Only the text |
 | `long` | 5 items with long names | The wrap at 600 px, and only the level above at 320 px |
 
@@ -161,6 +164,7 @@ The component style reads only `--ui-*` variables.
 | Q-2 | No rule gives the sign between 2 levels | A: a chevron. B: a slash. The component has A, because a chevron shows the direction |
 | Q-3 | No rule gives the path in a narrow container | A: only the level directly above. B: the full path on more lines. The component has A |
 | Q-4 | Closed. No rule gives the space under the Breadcrumbs, and the content touched them | Owner answer, 2026-12-29: "21px". It is `space.5` |
+| Q-5 | L-1 gives 21 px under the Breadcrumbs. In a bar, this space moves them from the centre | A: the prop `inBar` takes the space away. B: each bar takes it away in its own style. The component has A, because the Breadcrumbs cannot see which part of a page is a bar |
 
 ## Proposed terms
 

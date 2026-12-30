@@ -15,6 +15,10 @@ test('L-1 the content after the Breadcrumbs starts 21 px under them', () => {
   assert.ok(has(rulesOf(css), '.ui-breadcrumbs', 'margin-block-end: var(--ui-space-5)'));
 });
 
+test('L-1 a bar holds the Breadcrumbs with no space under them', () => {
+  assert.ok(has(rulesOf(css), '.ui-breadcrumbs[data-in-bar]', 'margin-block-end: 0'));
+});
+
 test('K-11 a link of the Breadcrumbs is muted with no underline, and forced colours add it', () => {
   assert.ok(has(rulesOf(css), LINK, 'color: var(--ui-color-muted)'));
   assert.ok(has(rulesOf(css), LINK, 'text-decoration-line: none'));

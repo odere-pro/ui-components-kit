@@ -7,6 +7,11 @@
     margin-block-end: var(--ui-space-5);
   }
 
+  .ui-breadcrumbs[data-in-bar] {
+    min-inline-size: 0;
+    margin-block-end: 0;
+  }
+
   .ui-breadcrumbs > [data-part='list'] {
     display: flex;
     flex-wrap: wrap;
