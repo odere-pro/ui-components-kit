@@ -7,7 +7,7 @@ const specs = new URL('../../../../specs/', import.meta.url);
 const sources = new URL('./', import.meta.url);
 const slotsOf = (name: string) => {
   const source = readFileSync(new URL(`${name}/${name}.tsx`, sources), 'utf8');
-  const named = ['actions', 'icon', 'buttonIcon', 'end'].filter((slot) =>
+  const named = ['actions', 'icon', 'buttonIcon', 'buttonsContent', 'end'].filter((slot) =>
     source.includes(`${slot}?: ReactNode`),
   );
   const all = source.includes('children?: ReactNode') ? ['default', ...named] : named;

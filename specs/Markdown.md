@@ -214,7 +214,7 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | block | A heading, a paragraph, a list, a Table, a code block, a DataTable, a diff, a quote, a Callout, a Figure, a slot or a divider |
 | footnotes | A `div` with `role="group"` and the name `texts.footnotes`, under a line at the end. Only when the text has a footnote |
 
-- A slot is a `div` with `data-part="slot"`, only when the page gives a part for a name. For a name with no part, it is empty and does not show. The other content comes from the text.
+- A slot is a `div` with `data-part="slot"`, only when the page gives a part for a name. For a name with no part, it is empty and does not show. At another place than the start or after the title, it can change the space to the next block, so give a part for each name. The other content comes from the text.
 
 ## Props
 
@@ -308,7 +308,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `emptySlots` | `text`: a slot comment with no part above the title, and 1 between the title and the first section | The title is at the top, and the section is 34 px under it, as with no comment (Q-23) |
 | `partFocus` | A root with the classes `ui-part` and `ui-markdown` and its `h1` in a `header`. The test goes to it with a link of the keyboard | The ring is around the title. No ring is around the part (Q-22) |
 
-- The tests check the 9 cases in each library. The text that a screen reader gets and the text that a user copies do not change with `data-unbroken`.
+- The tests check the 10 cases in each library. The text that a screen reader gets and the text that a user copies do not change with `data-unbroken`.
 
 ## Questions to the owner
 

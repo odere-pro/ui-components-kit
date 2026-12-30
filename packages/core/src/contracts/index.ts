@@ -23,6 +23,7 @@ export * from './PartNav.types.ts';
 export * from './ProgressBar.types.ts';
 export * from './Table.types.ts';
 export * from './table-cells.ts';
+export * from './table-rows.ts';
 export * from './Toc.types.ts';
 export * from './VisuallyHidden.types.ts';
 export * from './components/AppNav.ts';
