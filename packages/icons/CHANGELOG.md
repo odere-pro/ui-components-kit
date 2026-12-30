@@ -1,5 +1,11 @@
 # @odere-pro/ui-components-kit-icons
 
+## 1.1.0
+
+### Minor Changes
+
+- 6eeff44: The ModeSwitch shows an icon in place of its text: a sun in the dark mode, and a moon in the light mode. The fill is the same in both modes. The `label` stays required, and a screen reader reads it. The icon set has 2 new icons, `weatherSunny` and `weatherMoon`.
+
 ## 1.0.0
 
 No changes in this release.
