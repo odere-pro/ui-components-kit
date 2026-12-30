@@ -4,11 +4,13 @@ import '@odere-pro/ui-components-kit-css/components/app-nav.css';
 import { useId, type ComponentProps, type ReactNode } from 'react';
 import {
   appNav,
+  appNavGroups,
   appNavList,
   appNavProblems,
   givenProps,
   partId,
   rootAttributes,
+  type AppNavItem,
   type AppNavProps as ContractProps,
 } from '@odere-pro/ui-components-kit-core';
 import { chevronDown16, navigation16 } from '@odere-pro/ui-components-kit-icons';
@@ -30,6 +32,7 @@ const problemsOf = (given: ContractProps): string[] => [
 export default function AppNav({ end, ref: page, ...props }: AppNavProps) {
   const uid = useId();
   const list = partId('app-nav', 'list', uid);
+  const groupId = partId('app-nav', 'group', uid);
   const moreList = partId('app-nav', 'more', uid);
   const { root, ref } = useRoot(page);
   const { label, appName, menuLabel, moreLabel, items, ...attributes } = givenProps(
@@ -63,18 +66,19 @@ export default function AppNav({ end, ref: page, ...props }: AppNavProps) {
         </p>
       )}
       <ul id={list} role="list" data-part="list">
-        {items.map((item, i) => (
-          <li key={i}>
-            <a
-              href={item.href}
-              data-part="link"
-              aria-current={item.current === true ? 'page' : undefined}
-            >
-              <NavIcon name={item.icon} />
-              <span>{item.label}</span>
-            </a>
-          </li>
-        ))}
+        {appNavGroups(items).map((group, at) => {
+          const name = `${groupId}-${String(at)}`;
+          return group.label === undefined ? (
+            <NavLinks key={at} items={group.items} />
+          ) : (
+            <li key={at} data-part="group">
+              <p id={name}>{group.label}</p>
+              <ul role="list" aria-labelledby={name}>
+                <NavLinks items={group.items} />
+              </ul>
+            </li>
+          );
+        })}
       </ul>
       {moreLabel !== undefined && (
         <div data-part="more" hidden>
@@ -101,6 +105,21 @@ export default function AppNav({ end, ref: page, ...props }: AppNavProps) {
       {hasContent(end) && <div data-part="end">{end}</div>}
     </nav>
   );
+}
+
+function NavLinks({ items }: { items: AppNavItem[] }) {
+  return items.map((item, i) => (
+    <li key={i}>
+      <a
+        href={item.href}
+        data-part="link"
+        aria-current={item.current === true ? 'page' : undefined}
+      >
+        <NavIcon name={item.icon} />
+        <span>{item.label}</span>
+      </a>
+    </li>
+  ));
 }
 
 function NavIcon({ name }: { name: string | undefined }) {

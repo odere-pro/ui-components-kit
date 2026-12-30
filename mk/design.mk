@@ -8,7 +8,7 @@ docs.all: design.refs-check
 
 test.gates: design.changed
 
-check-all: design.all
+test.all: design.all
 
 design.changed: ## Check the changed lines of the style files against the design rules
 	node scripts/design-check.mjs $(BASE_OPT)

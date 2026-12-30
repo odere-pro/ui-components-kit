@@ -27,10 +27,12 @@ All files of the Table are in this folder: the code, the example, the stories an
 | `example/TableExample.stories.ts` | Shows the example in Storybook |
 | `stories/EdgeControls.tsx` | Used by the stories only |
 | `stories/FramedTable.tsx` | Used by the stories only |
+| `stories/LayerTables.tsx` | Used by the stories only |
 | `stories/RowNotes.tsx` | Used by the stories only |
 | `stories/SlotCells.tsx` | Used by the stories only |
 | `stories/TableCases.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableFramed.stories.ts` | More cases in Storybook, each with its check |
+| `stories/TableLayers.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableNotes.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableRings.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableSlot.stories.ts` | More cases in Storybook, each with its check |

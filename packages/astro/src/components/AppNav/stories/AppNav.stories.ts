@@ -92,6 +92,36 @@ export const MoreLabel = {
   },
 };
 
+export const Groups = {
+  args: fixtures.groups,
+  play: async ({ canvasElement }: Play) => {
+    const [alone, install, backup] = linksOf(canvasElement) as [
+      HTMLElement,
+      HTMLElement,
+      HTMLElement,
+    ];
+    await expect(gapBetween(alone, install)).toBe(3 + 21 + 21 + 5);
+    await expect(gapBetween(install, backup)).toBe(3);
+    await currentPage(canvasElement);
+    const groups = [...canvasElement.querySelectorAll<HTMLElement>('[data-part="group"]')];
+    const names = ['Guides', 'Decisions'];
+    await expect(groups).toHaveLength(2);
+    for (const [i, group] of groups.entries()) {
+      const heading = firstOf<HTMLElement>(group, 'p');
+      const own = firstOf<HTMLElement>(group, 'ul');
+      await expect(own).toHaveAccessibleName(names[i]);
+      await expect(own.querySelectorAll('a')).toHaveLength(2);
+      await expect(getComputedStyle(heading).color).toBe(tokenRgb('--ui-color-muted'));
+      await expect(getComputedStyle(heading).textTransform).toBe('uppercase');
+      const link = firstOf<HTMLElement>(own, 'a');
+      await expect(getComputedStyle(heading).marginInlineStart).toBe(
+        getComputedStyle(link).paddingInlineStart,
+      );
+    }
+    await reflowsAt(canvasElement, 240);
+  },
+};
+
 export const Long = {
   args: fixtures.long,
   play: async ({ canvasElement }: Play) => {

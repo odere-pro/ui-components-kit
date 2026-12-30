@@ -133,3 +133,29 @@ test('the nightly run checks each known fault in 1 job, and no job runs 2 groups
     faults.map(({ id }) => id).sort(),
   );
 });
+
+test('the nightly run gives each fault of the measures a job of its own', () => {
+  const workflow = read('.github/workflows/nightly.yml');
+  const slow = select(faults, 'measure').map(({ id }) => id);
+  assert.ok(slow.length > 1);
+  for (const id of slow) assert.match(workflow, new RegExp(`^ +- ${id}$`, 'm'));
+});
+
+test('the nightly run and the release split make check-all, and together the parts run all of it', () => {
+  const all = [...makeCommands(ROOT, ['check-all'])].sort();
+  for (const file of ['nightly.yml', 'release.yml']) {
+    const workflow = read(`.github/workflows/${file}`);
+    assert.doesNotMatch(workflow, /run: make check-all/, file);
+    assert.match(workflow, /run: make test all$/m, file);
+    const job = /^ {2}fixtures:\n(?: {4}.*\n|\n)+/m.exec(workflow)?.[0] ?? '';
+    assert.match(job, /run: make pkg fixture LIBRARY=\$\{\{ matrix\.library \}\}$/m, file);
+    const libraries = /library: \[(.+)\]/.exec(job)[1].split(', ');
+    const apps = libraries.map((name) => makeCommands(ROOT, ['pkg', 'fixture', `LIBRARY=${name}`]));
+    const rest = [...makeCommands(ROOT, ['test', 'all'])];
+    assert.ok(
+      apps.every((app) => app.size === 1 && !rest.includes([...app][0])),
+      file,
+    );
+    assert.deepEqual([...rest, ...apps.flatMap((app) => [...app])].sort(), all, file);
+  }
+});

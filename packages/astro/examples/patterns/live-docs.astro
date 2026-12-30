@@ -1,0 +1,194 @@
+---
+import '@odere-pro/ui-components-kit-css/theme.css';
+import { mode, sideColumns } from '@odere-pro/ui-components-kit-core';
+import Button from '@odere-pro/ui-components-kit-astro/Button.astro';
+import Card from '@odere-pro/ui-components-kit-astro/Card.astro';
+import CardGrid from '@odere-pro/ui-components-kit-astro/CardGrid.astro';
+import Frame from '@odere-pro/ui-components-kit-astro/Frame.astro';
+import InlineCommand from '@odere-pro/ui-components-kit-astro/InlineCommand.astro';
+import Link from '@odere-pro/ui-components-kit-astro/Link.astro';
+import ModeSwitch from '@odere-pro/ui-components-kit-astro/ModeSwitch.astro';
+import PageFoot from '@odere-pro/ui-components-kit-astro/PageFoot.astro';
+import PageTitle from '@odere-pro/ui-components-kit-astro/PageTitle.astro';
+import Part from '@odere-pro/ui-components-kit-astro/Part.astro';
+import PartEnd from '@odere-pro/ui-components-kit-astro/PartEnd.astro';
+import PartMenu from '@odere-pro/ui-components-kit-astro/PartMenu.astro';
+import PartNav from '@odere-pro/ui-components-kit-astro/PartNav.astro';
+import ProgressBar from '@odere-pro/ui-components-kit-astro/ProgressBar.astro';
+import SearchDialog from '@odere-pro/ui-components-kit-astro/SearchDialog.astro';
+import Section from '@odere-pro/ui-components-kit-astro/Section.astro';
+import Toc from '@odere-pro/ui-components-kit-astro/Toc.astro';
+
+type Entry = { id: string; title: string; text: string; command?: string };
+type Topic = { id: string; number: string; title: string; time: string; sections: Entry[] };
+
+const facts: Topic[] = [
+  {
+    id: 'about',
+    number: '1',
+    title: 'About the service',
+    time: '2 min',
+    sections: [
+      { id: 'job', title: 'What it does', text: 'Each store sends its orders with it.' },
+      { id: 'late', title: 'A late order', text: 'The service shows the order in red after 2 h.' },
+    ],
+  },
+  {
+    id: 'set-up',
+    number: '2',
+    title: 'Set up',
+    time: '4 min',
+    sections: [
+      { id: 'install', title: 'Install', text: 'Get the packages first.', command: 'make install' },
+      {
+        id: 'tests',
+        title: 'Run the tests',
+        text: 'All tests end in 1 min.',
+        command: 'make test',
+      },
+    ],
+  },
+];
+
+const parts = facts.map((part, i) => {
+  const sections = part.sections.map((section, at) => ({
+    ...section,
+    number: `${part.number}.${String(at + 1)}`,
+  }));
+  const [before, after] = [facts[i - 1], facts[i + 1]];
+  return {
+    ...part,
+    sections,
+    items: sections.map(({ id, number, title }) => ({ id, number, label: title })),
+    previous: before && { href: `#${before.id}`, label: `Previous: ${before.title}` },
+    next: after && { href: `#${after.id}`, label: `Next: ${after.title}` },
+  };
+});
+
+const readers = [
+  { value: 'store', label: 'I work in a store' },
+  { value: 'developer', label: 'I build the service' },
+];
+
+const dialog = {
+  label: 'Search the docs',
+  fieldLabel: 'Search sections and commands',
+  closeLabel: 'Close the search',
+  resultsLabel: 'Results',
+  count: 'Results: {shown}',
+  emptyText: 'Nothing matches. Try a command or the title of a section.',
+  controlKey: 'Ctrl',
+  omitButton: true,
+  groups: parts.map(({ title, sections }) => ({
+    label: title,
+    items: sections.map(({ id, number, title: name, command }) => ({
+      label: `${number} ${name}`,
+      href: `#${id}`,
+      ...(command === undefined ? {} : { context: command }),
+    })),
+  })),
+};
+
+const opener = { 'data-ui-search-open': 'docs-search', 'aria-haspopup': 'dialog' } as const;
+
+const version = {
+  text: 'Built from commit {version} of {date}',
+  label: 'a1b2c3d',
+  href: 'https://example.com/store-orders/commit/a1b2c3d',
+  date: '2026-12-28',
+};
+
+const copy = {
+  label: 'Copy',
+  done: 'Copied',
+  error: 'Select the text and copy it.',
+  errorLabel: 'Error',
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Store orders docs</title>
+    <script is:inline set:html={mode.prePaint} />
+    <script is:inline set:html={sideColumns.prePaint} />
+  </head>
+  <body>
+    <Frame
+      leftLabel="Site"
+      rightLabel="On this page"
+      skipLabel="Skip to the content"
+      sideControls
+      rightWideOnly
+    >
+      <Fragment slot="left">
+        <Button label="Search" {...opener} />
+        <PartNav
+          label="Parts"
+          parts={parts.map(({ id, number, title, time }) => ({ id, number, label: title, time }))}
+        />
+        <ProgressBar
+          label="Read so far"
+          value={0}
+          text="0%"
+          template="{percent}%"
+          detail="Start"
+          detailStart="Start"
+          detailTemplate="Part {part} of {total}"
+          variant="dotted"
+        />
+        <ModeSwitch label="Dark mode" />
+      </Fragment>
+      <PageTitle
+        slot="header"
+        title="Store orders"
+        lead="The docs of the service that each store uses to send its orders."
+        tallMesh
+      />
+      <Button label="Search the docs" {...opener} />
+      <SearchDialog id="docs-search" {...dialog} />
+      <CardGrid label="Start here" items={readers}>
+        <Card
+          slot="store"
+          level={2}
+          title="I work in a store"
+          text="Find what to do with a late order."
+        >
+          <Link href="#about" label="Read part 1" />
+        </Card>
+        <Card slot="developer" level={2} title="I build the service" text="Start it in 2 steps.">
+          <Link href="#set-up" label="Go to part 2" />
+        </Card>
+      </CardGrid>
+      {parts.map(({ id, number, title, sections, items, previous, next }) => <Part
+        id={id}
+        number={number}
+        kicker=""
+        title={title}
+        showNumber
+        level={2}
+      >
+        <PartMenu label="In this part" navLabel={`In this part: ${title}`} items={items} />
+        {sections.map(({ command, text, ...section }) => <Section
+          {...section}
+          level={3}
+          linkLabel={`Link to ${section.title}`}
+        >
+          <p>
+            {text}
+            {command !== undefined && <InlineCommand command={command} {...copy} />}
+          </p>
+        </Section>)}
+        <PartEnd label={`After: ${title}`} previous={previous} next={next} />
+      </Part>)}
+      <PageFoot name="Store orders docs" version={version} topLabel="Back to top" topHref="#main" />
+      <Fragment slot="right">
+        {parts.map(({ number, title, items }) => (
+          <Toc part={number} label={`Sections of ${title}`} items={items} />
+        ))}
+      </Fragment>
+    </Frame>
+  </body>
+</html>

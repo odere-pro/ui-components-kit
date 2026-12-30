@@ -24,6 +24,7 @@ const {
   template,
   detail,
   detailTemplate,
+  detailStart,
   variant = 'plain',
   ...attributes
 } = givenProps(progressBar.props, Astro.props);
@@ -49,6 +50,7 @@ const root = rootAttributes(
   {(detail !== undefined || detailTemplate !== undefined) && <p
     data-ui-counter={detailTemplate === undefined ? undefined : ''}
     data-text={detailTemplate}
+    data-start={detailStart}
     hidden={detail === undefined}
   >
     {detail}

@@ -16,15 +16,15 @@ const JOBS = jobs(WORKFLOW);
 const tagPush = ['git', 'push', 'origin', '"refs/tags/$tag"'].join(' ');
 const OUTWARD = /\bgit\s+(?:push|commit|tag\s+-a)\b|\bgh\s+release\b|id-token|contents: write/;
 
-test('R5-2 release.yml has a verify job and a publish job', () => {
-  assert.deepEqual(Object.keys(JOBS), ['verify', 'publish']);
+test('R5-2 release.yml has 2 jobs that check and a publish job', () => {
+  assert.deepEqual(Object.keys(JOBS), ['verify', 'fixtures', 'publish']);
 });
 
-test('R5-2 the verify job runs the steps of the dry run in the same order, then the report', () => {
+test('R5-2 the verify job runs the steps of the dry run in the same order, but no fixture app, then the report', () => {
   const runs = [...JOBS.verify.matchAll(/^\s+run: (.+)$/gm)].map((match) => match[1].trim());
   let at = -1;
   for (const step of [
-    ...STEPS.map((item) => item.command.join(' ')),
+    ...STEPS.map((item) => (item.checks ? 'make test all' : item.command.join(' '))),
     'node scripts/release-dry-run.mjs --report',
   ]) {
     const next = runs.indexOf(step, at + 1);
@@ -36,23 +36,26 @@ test('R5-2 the verify job runs the steps of the dry run in the same order, then 
 test('R5-2 each full check on GitHub runs 1 task at a time', () => {
   const nightly = new URL('../.github/workflows/nightly.yml', import.meta.url);
   for (const workflow of [WORKFLOW, readFileSync(nightly, 'utf8')]) {
-    const full = steps(workflow).filter((step) => step.includes('run: make check-all'));
+    const full = steps(workflow).filter((step) => step.includes('run: make test all'));
     assert.equal(full.length, 1);
     assert.match(full[0], /\n {10}TURBO_CONCURRENCY: '1'$/m);
   }
 });
 
-test('R5-2 the verify job can read only, keeps no token and never publishes or pushes', () => {
-  const verify = JOBS.verify;
-  assert.match(verify, /permissions:\n\s+contents: read\n\s+actions: read\n {4}steps:/);
-  assert.match(verify, /persist-credentials: false/);
-  assert.doesNotMatch(verify, OUTWARD);
-  assert.deepEqual(findCommands(verify), []);
+test('R5-2 the jobs that check can read only, keep no token and never publish or push', () => {
+  assert.match(JOBS.verify, /permissions:\n\s+contents: read\n\s+actions: read\n {4}steps:/);
+  assert.match(WORKFLOW, /\npermissions:\n {2}contents: read\n\n/);
+  assert.doesNotMatch(JOBS.fixtures, /permissions:|continue-on-error/);
+  for (const job of [JOBS.verify, JOBS.fixtures]) {
+    assert.match(job, /persist-credentials: false/);
+    assert.doesNotMatch(job, OUTWARD);
+    assert.deepEqual(findCommands(job), []);
+  }
 });
 
-test('R5-2 the publish job runs only for a tag, after verify, in the npm environment', () => {
+test('R5-2 the publish job runs only for a tag, after each check, in the npm environment', () => {
   const publish = JOBS.publish;
-  assert.match(publish, /\n {4}needs: verify\n/);
+  assert.match(publish, /\n {4}needs: \[verify, fixtures\]\n/);
   assert.match(publish, /\n {4}if: github\.event_name == 'push'\n/);
   assert.match(publish, /\n {4}environment: npm\n/);
   assert.match(publish, /id-token: write/);
@@ -76,7 +79,7 @@ test('T-1 each job checks the tag before the slow steps and before the publish',
   const inPublish = at(publish, (step) => step.includes(check));
   assert.match(verify[inVerify], /if: github\.event_name == 'push'/);
   assert.doesNotMatch(publish[inPublish], /if:|continue-on-error/);
-  assert.ok(inVerify < at(verify, (step) => step.includes('make check-all')));
+  assert.ok(inVerify < at(verify, (step) => step.includes('make test all')));
   assert.ok(inPublish !== -1 && inPublish < at(publish, (step) => findCommands(step).length > 0));
 });
 
@@ -137,7 +140,7 @@ test('R-7 each job stops before the publish when npm does not have a name', () =
   const verify = steps(JOBS.verify);
   const inVerify = verify.findIndex((step) => check.test(step));
   assert.match(verify[inVerify], /if: github\.event_name == 'push'/);
-  assert.ok(inVerify < verify.findIndex((step) => step.includes('make check-all')));
+  assert.ok(inVerify < verify.findIndex((step) => step.includes('make test all')));
   const publish = steps(JOBS.publish);
   const inPublish = publish.findIndex((step) => check.test(step));
   const sends = publish.findIndex((step) => findCommands(step).length > 0);
@@ -184,9 +187,8 @@ test('T-1 a start by hand reaches no step that publishes', () => {
   );
   assert.deepEqual(
     open.map(([name]) => name),
-    ['verify'],
+    ['verify', 'fixtures'],
   );
-  assert.deepEqual(findCommands(JOBS.verify), []);
 });
 
 test('R5-2 release.yml holds no token', () => {

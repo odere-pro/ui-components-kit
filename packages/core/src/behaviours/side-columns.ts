@@ -1,9 +1,10 @@
 import { bindEach, bindOnce } from './shared/bind.ts';
+import { onPageReturn, type PageEvents } from './shared/page-return.ts';
 import { browserStorage, readStored, writeStored, type Store } from './shared/storage.ts';
 
 export type Side = 'left' | 'right';
 
-export type SideEnv = { root: HTMLElement; storage: Store | undefined };
+export type SideEnv = { root: HTMLElement; storage: Store | undefined; page?: PageEvents };
 
 export const sides = ['left', 'right'] as const satisfies readonly Side[];
 
@@ -57,8 +58,8 @@ export function restoreSides({ root, storage }: SideEnv): void {
   for (const side of sides) {
     const width = readStored(storage, widthKey(side));
     if (width !== null && WIDTH.test(width)) setShare(root, side, Number(width));
-    if (readStored(storage, collapsedKey(side)) === 'true')
-      root.setAttribute(collapsedName(side), '');
+    const collapsed = readStored(storage, collapsedKey(side));
+    if (collapsed) root.toggleAttribute(collapsedName(side), collapsed === 'true');
   }
 }
 
@@ -193,7 +194,9 @@ export function bindFrame(frame: HTMLElement, env: SideEnv): () => void {
       const parts = partsOf(frame, side);
       return parts ? [bindSide(side, parts, env)] : [];
     });
-    return stops.length === 0 ? undefined : () => stops.forEach((stop) => stop());
+    if (stops.length === 0) return undefined;
+    stops.push(onPageReturn(env.page, () => restoreSides(env)));
+    return () => stops.forEach((stop) => stop());
   });
 }
 
@@ -203,4 +206,5 @@ export const bindFrames = (scope: ParentNode, env: SideEnv): (() => void) =>
 export const browserEnv = (win: Window): SideEnv => ({
   root: win.document.documentElement,
   storage: browserStorage(win),
+  page: win,
 });

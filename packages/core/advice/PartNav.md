@@ -24,6 +24,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Needs
 
+- `time` for each entry when the reader plans the reading, such as "4 min". Compute it from the count of words, so it stays true.
 - A Part for each entry, with the same `id` and `number`, in the `main` element of the page.
 
 ## Accessibility
@@ -36,6 +37,7 @@ timestamp: 2026-12-23T12:30:00Z
 ## Mistakes
 
 - A `number` that is not the place in the list. The first entry has "1", the next one has "2". The build stops.
+- The time in the `label`. In a side column a long label ends with "…", and the time is then lost. Use `time`.
 - The number in the `label` too. The reader then sees "1 1. Start".
 - An `id` that no Part has. The link goes nowhere, and no error shows.
 - A `number` that is different from the `number` of the Part. The script then marks the wrong link or no link.

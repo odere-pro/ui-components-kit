@@ -6,9 +6,9 @@ timestamp: 2026-12-28T02:05:47Z
 
 # Component coverage of a live docs site
 
-Bottom line: the kit covers 26 of the 29 parts at version 1.0.0. [The spec](spec.md#page-anatomy) lists the parts. 3 parts need a change of 3 components, and no component is missing. Storybook shows each part together with the others in `Examples/Live docs`.
+Bottom line: the kit covers all 29 parts from the version after 1.0.0. [The spec](spec.md#page-anatomy) lists the parts. Version 1.0.0 covers 26, and 3 components changed for the others. Storybook shows each part together with the others in `Examples/Live docs`.
 
-This table is a record of 2026-12-29, on version 1.0.0 of the packages. The record of 2026-12-28 had 4 parts that exist, 21 that needed a change and 4 that were missing. Read the spec of a component before you build.
+This table is a record of 2026-12-29, on version 1.0.0 of the packages and the 3 changes after it. The record of 2026-12-28 had 4 parts that exist, 21 that needed a change and 4 that were missing. Read the spec of a component before you build.
 
 ## Parts
 
@@ -17,8 +17,8 @@ This table is a record of 2026-12-29, on version 1.0.0 of the packages. The reco
 | P-1 | Skip link | Frame, prop `skipLabel` | Exists | [Frame](../../specs/Frame.md) |
 | P-2 | Site label | Link and text in the left slot of the Frame | Exists | [Frame](../../specs/Frame.md) |
 | P-3 | Search button | SearchDialog | Exists | [SearchDialog](../../specs/SearchDialog.md) |
-| P-4 | Part list | PartNav | Needs a change | [PartNav](../../specs/PartNav.md) |
-| P-5 | Reading progress | ProgressBar, variant `dotted` | Needs a change | [ProgressBar](../../specs/ProgressBar.md) |
+| P-4 | Part list | PartNav, with `time` | Exists | [PartNav](../../specs/PartNav.md) |
+| P-5 | Reading progress | ProgressBar, variant `dotted`, with `detailStart` | Exists | [ProgressBar](../../specs/ProgressBar.md) |
 | P-6 | Outside links and mode button | Link, ModeSwitch | Exists | [ModeSwitch](../../specs/ModeSwitch.md) |
 | P-7 | Column controls | Frame, prop `sideControls` | Exists | [Frame](../../specs/Frame.md) |
 | P-8 | Landing area | PageTitle | Exists | [PageTitle](../../specs/PageTitle.md) |
@@ -42,27 +42,27 @@ This table is a record of 2026-12-29, on version 1.0.0 of the packages. The reco
 | P-26 | Page foot | PageFoot | Exists | [PageFoot](../../specs/PageFoot.md) |
 | P-27 | Section list | Toc | Exists | [Toc](../../specs/Toc.md) |
 | P-28 | Search window | SearchDialog | Exists | [SearchDialog](../../specs/SearchDialog.md) |
-| P-29 | Document page | Frame, AppNav, Breadcrumbs, Markdown | Needs a change | [AppNav](../../specs/AppNav.md) |
+| P-29 | Document page | Frame, AppNav with groups, Breadcrumbs, Markdown | Exists | [AppNav](../../specs/AppNav.md) |
 
 | State | Parts |
 |---|---|
-| Exists | 26 |
-| Needs a change | 3 |
+| Exists | 29 |
+| Needs a change | 0 |
 | Missing | 0 |
 | Total | 29 |
 
 A part gets the state of its weakest component.
 
-## Changes that are open
+## Changes after version 1.0.0
 
-| # | Component | Part | What live docs need | What the example does today |
-|---|---|---|---|---|
-| 1 | PartNav | P-4 | A reading time for each part | It shows no time |
-| 2 | ProgressBar | P-5 | The text "Start" while no part is in view (LD-7) | It shows "Part 1 of 6" on the landing area |
-| 3 | AppNav | P-29 | Groups in the list of the documents, such as "Guides" and "Decisions" | It shows a flat list of 2 documents |
+| # | Component | Part | What changed |
+|---|---|---|---|
+| 1 | PartNav | P-4 | `parts[].time` shows a reading time after each link |
+| 2 | ProgressBar | P-5 | `detailStart` gives the text while no part is in view, such as "Start" (LD-7) |
+| 3 | AppNav | P-29 | `items[].group` puts the documents under names, such as "Guides" and "Decisions" |
 
-- For row 2, the behaviour `scrollspy` marks no link while no part is in view. But it writes the number of the first part in the text of the ProgressBar.
-- For row 3, a list of 40 documents needs names between its items.
+2 limits stay open:
+
 - The icon package has no search icon, so the search button shows only its word.
 - A CopyButton in a table cell breaks a command into single letters at 390 px. The example uses an InlineCommand there.
 

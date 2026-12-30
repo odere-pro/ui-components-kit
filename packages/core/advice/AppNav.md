@@ -26,6 +26,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 - A Frame around it. The Frame changes the list to a top bar when the screen is narrow.
 - `current: true` on the item of the open page. Set it again for each page.
+- `group` on each item when a list is long, such as 40 documents under "Guides" and "Decisions". Put the items of 1 group next to each other, and the items with no group first.
 - `moreLabel`, such as "More", when the AppNav is in the slot `top` and all its links can be wider than the bar. The links that do not fit go to a list under this button. The current page stays in the bar.
 
 ## Slots
@@ -45,6 +46,8 @@ timestamp: 2026-12-23T12:30:00Z
 - 2 items with `current`, or an empty `items` list. The build stops.
 - An `icon` name that the library does not have. The build stops. Write a name such as `chat_multiple`, with no size.
 - A control in the slot `end` that the user also needs on a wide screen, with the AppNav in the slot `left`. It does not show there. Put the AppNav in the slot `top`.
+- The same label in 2 groups, such as "Overview". In the slot `top` the names of the groups do not show.
+- A `group` together with `moreLabel`, or 1 group in 2 places. The build stops.
 - More than 2 tools in the slot `end`. On a phone they take the space of the page name.
 - Many links in the slot `top` with no `moreLabel`. The bar then scrolls to the side.
 - A label of more than 50 letters in the slot `top`. When its page is open, the label ends with "…", and no part of the page shows the full text.

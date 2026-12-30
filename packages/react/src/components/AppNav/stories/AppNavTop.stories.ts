@@ -86,6 +86,29 @@ export const Top = {
   },
 };
 
+export const TopGroups = {
+  args: { ...args, nav: fixtures.groups },
+  play: async ({ canvasElement }: Play) => {
+    const { bar, list } = at(canvasElement, 1440);
+    await inOneLine(bar);
+    const links = [...list.querySelectorAll<HTMLElement>('a')];
+    await expect(links).toHaveLength(5);
+    const groups = [...list.querySelectorAll<HTMLElement>('[data-part="group"]')];
+    for (const [i, group] of groups.entries()) {
+      await expect(firstOf(group, 'p')).not.toBeVisible();
+      await expect(firstOf(group, 'ul')).toHaveAccessibleName(['Guides', 'Decisions'][i]);
+    }
+    for (const [i, link] of links.entries())
+      if (i > 0)
+        await expect(boxOf(link).left - boxOf(links[i - 1] as HTMLElement).right).toBeCloseTo(3, 0);
+    links[0]?.focus();
+    for (const link of links.slice(1)) {
+      await userEvent.tab();
+      await expect(link).toHaveFocus();
+    }
+  },
+};
+
 export const TopMore = {
   args: many,
   play: async ({ canvasElement }: Play) => {

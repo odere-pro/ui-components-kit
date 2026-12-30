@@ -106,9 +106,11 @@ export function bindScrollspy(root: ParentNode, win: Window): () => void {
       toc.hidden = toc.dataset.toc !== number && !focused(toc);
     });
     tocLinks.forEach((a) => mark(a, !!section && a.getAttribute('href') === `#${section.id}`));
+    const isBefore = shownPart === undefined && !atEnd && (boxes[0]?.top ?? line) > line;
     counters.forEach((counter) => {
+      const { text = '', start } = counter.dataset;
       counter.hidden = false;
-      counter.textContent = (counter.dataset.text ?? '')
+      counter.textContent = (isBefore && start !== undefined ? start : text)
         .replace('{part}', number)
         .replace('{total}', String(parts.length));
     });

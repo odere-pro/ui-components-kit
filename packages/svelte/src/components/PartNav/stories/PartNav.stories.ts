@@ -69,12 +69,28 @@ export const Default = {
   play: async ({ canvasElement }: Play) => {
     await expect(nav(canvasElement)).toHaveAccessibleName('Parts');
     await expect(counters(canvasElement).map((c) => c.textContent)).toEqual(['1', '2']);
-    await expect(links(canvasElement)[0]).toHaveAccessibleName('Start · 4 min');
+    await expect(links(canvasElement)[0]).toHaveAccessibleName('Start');
     await expect(rows(canvasElement)[0]?.getBoundingClientRect().height).toBe(21);
     const [first = 0, second = 0] = topsOf(canvasElement);
     await expect(second - first).toBe(34);
     await rowLook(canvasElement);
     await expect(canvasElement.querySelector('[aria-current]')).toBeNull();
+  },
+};
+
+export const Time = {
+  args: fixtures.time,
+  play: async ({ canvasElement }: Play) => {
+    await rowLook(canvasElement);
+    const times = [...canvasElement.querySelectorAll<HTMLElement>('[data-part="time"]')];
+    await expect(times.map((time) => time.textContent)).toEqual(['4 min', '12 min']);
+    await expect(links(canvasElement)[0]).toHaveAccessibleName('Start');
+    for (const time of times) await labelLook(time, 'muted');
+    const gap =
+      (times[0]?.getBoundingClientRect().left ?? 0) -
+      (links(canvasElement)[0]?.getBoundingClientRect().right ?? 0);
+    await expect(gap).toBeGreaterThanOrEqual(8);
+    await reflowsAt(canvasElement, 160);
   },
 };
 

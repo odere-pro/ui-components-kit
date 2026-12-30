@@ -2,7 +2,7 @@
 
 test.gates: skill.lint
 
-check-all: skill.lint
+test.all: skill.lint
 
 EVAL_RUNS ?= 3
 EVAL_ARGS ?=

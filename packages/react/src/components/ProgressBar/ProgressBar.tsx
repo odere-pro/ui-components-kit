@@ -32,6 +32,7 @@ export default function ProgressBar({ ref: page, ...props }: ProgressBarProps) {
     template,
     detail,
     detailTemplate,
+    detailStart,
     variant = 'plain',
     ...attributes
   } = givenProps(progressBar.props, checked('ProgressBar', props, progressBarProblems));
@@ -55,7 +56,12 @@ export default function ProgressBar({ ref: page, ...props }: ProgressBarProps) {
         </span>
       </Fragment>
       {detailTemplate !== undefined ? (
-        <Counter key={detailTemplate} template={detailTemplate} detail={detail} />
+        <Counter
+          key={detailTemplate}
+          template={detailTemplate}
+          start={detailStart}
+          detail={detail}
+        />
       ) : (
         detail !== undefined && <p>{detail}</p>
       )}
@@ -63,11 +69,19 @@ export default function ProgressBar({ ref: page, ...props }: ProgressBarProps) {
   );
 }
 
-function Counter({ template, detail }: { template: string; detail: string | undefined }) {
+type CounterProps = { template: string; start: string | undefined; detail: string | undefined };
+
+function Counter({ template, start, detail }: CounterProps) {
   const line = useRef<HTMLParagraphElement>(null);
   useShown(line, bindPageScrollspy, detail);
   return (
-    <p ref={line} data-ui-counter="" data-text={template} hidden={detail === undefined}>
+    <p
+      ref={line}
+      data-ui-counter=""
+      data-text={template}
+      data-start={start}
+      hidden={detail === undefined}
+    >
       {detail}
     </p>
   );

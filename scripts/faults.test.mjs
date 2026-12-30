@@ -193,6 +193,16 @@ test('an image fault needs a changed image of its component, and no other compon
   assert.deepEqual(other, ['x-link-actual.png']);
 });
 
+test('an example that uses the component can change too, but it is no catch and it cannot break', () => {
+  const names = [fault('names', 'image', { on: 'barchart', also: ['live-docs'] })];
+  const image = 'examples-live-docs__default-actual.png';
+  const { results, other } = judgeImages(names, [image, 'x-link-actual.png']);
+  assert.equal(results[0].verdict, 'missed');
+  assert.deepEqual(other, ['x-link-actual.png']);
+  const story = 'visual-dark (chromium)  src/screens/live-docs/live-docs.stories.ts > Default';
+  assert.deepEqual(judgeImages(names, [], [story]).other, [story]);
+});
+
 test('a story that fails before its image proves nothing, also when another image changed', () => {
   const story = 'visual-dark (chromium)  src/components/BarChart/BarChart.stories.ts > Default';
   const names = [fault('names', 'image', { on: 'barchart' })];

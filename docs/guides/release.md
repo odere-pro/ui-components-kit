@@ -93,17 +93,18 @@ The dry run changes no file of the checkout. A test proves that it calls no publ
 
 | Start | Who | What runs |
 |---|---|---|
-| A tag of the shape `v1.2.3` | The owner | `verify`, then `publish` after the approval |
-| Run workflow on `main`, by hand | The owner | `verify` only. This is the dry run on GitHub. It cannot publish |
+| A tag of the shape `v1.2.3` | The owner | `verify` and `fixtures`, then `publish` after the approval |
+| Run workflow on `main`, by hand | The owner | `verify` and `fixtures`. This is the dry run on GitHub. It cannot publish |
 
 A tag of 1 package, such as `@odere-pro/ui-components-kit-css@0.4.0`, starts nothing. Its name does not have the shape. GitHub also starts no run for a tag that a workflow pushes with its own token.
 
 | Job | Rights | Steps |
 |---|---|---|
-| `verify` | Read only. The checkout keeps no token | For a tag, the check of the tag, the check of the environment `npm`, and the check of the names on npm. Then the install, the check of the `repository` field, `make check-all`, `changeset version`, the build, `make pkg pack`, then the report of the versions, the changelog and the package contents to the job summary |
+| `verify` | Read only. The checkout keeps no token | For a tag, the check of the tag, the check of the environment `npm`, and the check of the names on npm. Then the install, the check of the `repository` field, `make test all`, `changeset version`, the build, `make pkg pack`, then the report of the versions, the changelog and the package contents to the job summary |
+| `fixtures` | Read only. The checkout keeps no token | 1 job for each library, at the same time as `verify`: the install, then `make pkg fixture`. With `make test all` in `verify`, this is the whole of `make check-all` |
 | `publish` | Write to the repo, and an OpenID Connect (OIDC) token for npm. It waits for the approval of the environment `npm` | Install with no dependency scripts, the check of the tag, the build, the check of the `repository` field, the check of the names on npm, a name for git, the publish with provenance, the missing tags, the check that each package has its tag, the push of the tags, one GitHub release for each tag, and one GitHub release for all packages |
 
-`make check-all` runs with `TURBO_CONCURRENCY` set to 1 in `verify` and in the nightly run. So the machine of GitHub tests 1 library at a time. With the 3 libraries at the same time, a long story passes its limit of 15 s.
+`make test all` runs with `TURBO_CONCURRENCY` set to 1 in `verify` and in the nightly run. So the machine of GitHub tests 1 library at a time. With the 3 libraries at the same time, a long story passes its limit of 15 s.
 
 `node scripts/release-tag.mjs <tag>` is the check of the tag. It stops the run in each of these cases:
 

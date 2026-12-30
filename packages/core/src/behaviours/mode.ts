@@ -1,5 +1,6 @@
 import { bindEach, bindOnce } from './shared/bind.ts';
 import { stopHeldKey } from './shared/held-key.ts';
+import { onPageReturn, type PageEvents } from './shared/page-return.ts';
 import { browserStorage, readStored, writeStored, type Store } from './shared/storage.ts';
 
 export type Mode = 'dark' | 'light';
@@ -22,6 +23,7 @@ export type ModeEnv = {
   root: HTMLElement;
   query: Pick<MediaQueryList, 'matches' | 'addEventListener' | 'removeEventListener'>;
   storage: Store | undefined;
+  page?: PageEvents;
 };
 
 const FIELDS = 'input, textarea, select, [contenteditable]';
@@ -70,9 +72,17 @@ export function bindModeSwitch(root: HTMLElement, env: ModeEnv): () => void {
       stopHeldKey(event);
       if (!event.repeat && isShortcut(event, shortcut)) toggle();
     };
+    const showStored = (): void => {
+      restoreMode(env);
+    };
+    const onStore = ({ key }: StorageEvent): void => {
+      if (key === MODE_KEY) showStored();
+    };
     const pageMode = new MutationObserver(paint);
     pageMode.observe(env.root, { attributes: true, attributeFilter: ['data-mode'] });
     env.query.addEventListener('change', paint);
+    env.page?.addEventListener('storage', onStore);
+    const stopReturn = onPageReturn(env.page, showStored);
     button.addEventListener('click', toggle);
     button.addEventListener('keydown', onKey);
     paint();
@@ -80,6 +90,8 @@ export function bindModeSwitch(root: HTMLElement, env: ModeEnv): () => void {
     return () => {
       pageMode.disconnect();
       env.query.removeEventListener('change', paint);
+      env.page?.removeEventListener('storage', onStore);
+      stopReturn();
       button.removeEventListener('click', toggle);
       button.removeEventListener('keydown', onKey);
       button.hidden = true;
@@ -94,4 +106,5 @@ export const browserEnv = (win: Window): ModeEnv => ({
   root: win.document.documentElement,
   query: win.matchMedia('(prefers-color-scheme: light)'),
   storage: browserStorage(win),
+  page: win,
 });

@@ -3,6 +3,8 @@
 import '@odere-pro/ui-components-kit-css/components/part-nav.css';
 import type { ComponentProps } from 'react';
 import {
+  givenProps,
+  partNav,
   partNavProblems,
   rootAttributes,
   type PartNavProps as Own,
@@ -16,7 +18,10 @@ export type PartNavProps = Own & Omit<ComponentProps<'nav'>, keyof Own | 'childr
 
 export default function PartNav({ ref: page, ...props }: PartNavProps) {
   const { root, ref } = useRoot(page);
-  const { label, parts, ...attributes } = checked('PartNav', props, partNavProblems);
+  const { label, parts, ...attributes } = givenProps(
+    partNav.props,
+    checked('PartNav', props, partNavProblems),
+  );
   useShown(root, bindPageScrollspy, JSON.stringify(parts));
   const own = { className: 'ui-part-nav', 'aria-label': label };
   return (
@@ -28,6 +33,12 @@ export default function PartNav({ ref: page, ...props }: PartNavProps) {
             <span>
               <Link href={`#${part.id}`} label={part.label} title={part.label} />
             </span>
+            {part.time !== undefined && (
+              <>
+                {' '}
+                <span data-part="time">{part.time}</span>
+              </>
+            )}
           </li>
         ))}
       </ol>

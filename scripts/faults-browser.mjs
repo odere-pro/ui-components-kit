@@ -149,6 +149,7 @@ export const browserFaults = [
     id: 'legend-names',
     layer: 'image',
     on: 'barchart',
+    also: ['budget-chart', 'live-docs'],
     fault: 'The Legend of the BarChart gives a bar the name of another mark',
     file: 'packages/core/src/contracts/components/BarChart.ts',
     find: "{ key: 'context', label: texts.budget }",
@@ -189,5 +190,14 @@ export const browserFaults = [
     file: style('table'),
     find: '.ui-table:not([data-fits]):has(:is(th, td) :focus-visible) {',
     replace: '.ui-table:not(*) {',
+  },
+  {
+    id: 'head-in-a-dialog',
+    layer: 'story',
+    on: 'components/Table/',
+    fault: 'The rows of a Table in a Dialog show above its header row',
+    file: style('table'),
+    find: 'inset-block-start: calc(var(--ui-border-width) - var(--ui-space-6));',
+    replace: 'inset-block-start: 0;',
   },
 ];
