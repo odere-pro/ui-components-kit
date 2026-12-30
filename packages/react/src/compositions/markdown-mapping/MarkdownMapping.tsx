@@ -3,6 +3,7 @@ import './markdown-mapping.css';
 import { markdown } from '@odere-pro/ui-components-kit-core';
 import { parseMarkdown, type AddressUse } from '@odere-pro/ui-components-kit-markdown';
 import { Fragment } from 'react';
+import Button from '../../components/Button/Button.tsx';
 import CopyButton from '../../components/CopyButton/CopyButton.tsx';
 import Kicker from '../../components/Kicker/Kicker.tsx';
 import Markdown from '../../components/Markdown/Markdown.tsx';
@@ -58,7 +59,12 @@ export default function MarkdownMapping({ part }: Props) {
         <div data-result="">
           <Kicker text={entry.by ?? part} />
           {entry.toc === true && <Toc part="1" label="On this page" items={tree.sections} />}
-          <Markdown tree={tree} texts={{ ...texts, table: part }} part="1" />
+          <Markdown
+            tree={tree}
+            texts={{ ...texts, table: part }}
+            part="1"
+            slotContent={(name) => name === 'orders' && <Button label="Show the orders" />}
+          />
         </div>
       </div>
     </main>

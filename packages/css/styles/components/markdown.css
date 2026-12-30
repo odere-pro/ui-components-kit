@@ -111,6 +111,10 @@
     color: inherit;
   }
 
+  .ui-markdown [data-part='slot']:empty {
+    display: none;
+  }
+
   .ui-markdown [data-unbroken] {
     white-space: nowrap;
   }

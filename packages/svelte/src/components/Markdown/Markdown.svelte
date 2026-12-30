@@ -12,6 +12,7 @@
     type MarkdownOptions,
     type MarkdownTree,
   } from '@odere-pro/ui-components-kit-markdown';
+  import type { Snippet } from 'svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
@@ -33,6 +34,7 @@
     tree?: MarkdownTree;
     resolve?: MarkdownOptions['resolve'];
     components?: MarkdownComponents;
+    slotContent?: Snippet<[string]>;
   };
   type Props = Own & Omit<HTMLAttributes<HTMLElement>, keyof Own>;
 
@@ -48,6 +50,7 @@
     figureHosts,
     resolve,
     components = {},
+    slotContent,
     ...attributes
   } = $derived(
     checked('Markdown', givenProps(markdown.props, props), (given) => [
@@ -65,7 +68,7 @@
   const read = $derived(
     prefix === (idPrefix ?? '') ? plain : parseMarkdown(text, { ...options, idPrefix: prefix }),
   );
-  const context = $derived({ texts, components, level });
+  const context = $derived({ texts, components, slotContent, level });
   const blocks = $derived(omitTitle === true ? withoutTitle(read) : read.children);
   const groups = $derived(
     components.heading === undefined ? groupSections(blocks) : [{ children: [...blocks] }],

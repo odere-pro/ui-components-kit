@@ -52,6 +52,7 @@ export const List = { args: { part: 'List' } };
 export const Figure = { args: { part: 'Figure' }, name: 'Picture (Figure)' };
 export const InlineFigure = { args: { part: 'InlineFigure' }, name: 'Picture in a line' };
 export const Quote = { args: { part: 'Quote' } };
+export const Slot = { args: { part: 'Slot' } };
 export const Table = { args: { part: 'Table' } };
 export const Toc = { args: { part: 'Toc' }, name: 'Table of contents (Toc)' };
 export const Checkbox = { args: { part: 'Checkbox' }, name: 'Task (Checkbox)' };

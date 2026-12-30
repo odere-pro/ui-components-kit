@@ -54,7 +54,8 @@ if (problems.length > 0) throw new Error(`Markdown: ${problems.join('; ')}`);
 
 const options = { idPrefix, figureHosts, resolve };
 const read = tree ?? readOnPage(Astro.request, text ?? '', options);
-const context = { texts, components, level };
+const slotContent = async (name: string) => (Astro.slots.has(name) ? Astro.slots.render(name) : '');
+const context = { texts, components, slotContent, level };
 const blocks = omitTitle === true ? withoutTitle(read) : read.children;
 const groups =
   components.heading === undefined ? groupSections(blocks) : [{ children: [...blocks] }];

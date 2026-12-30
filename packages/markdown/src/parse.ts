@@ -17,7 +17,7 @@ import { readAddress } from './address.ts';
 import { readCallout } from './callout.ts';
 import { readDiff } from './diff.ts';
 import { splitFrontMatter } from './front-matter.ts';
-import { anchorsOf, textOfHtml } from './html.ts';
+import { anchorsOf, slotOf, textOfHtml } from './html.ts';
 import {
   collapse,
   figureSource,
@@ -219,6 +219,8 @@ class Reader {
   }
 
   private html(value: string): BlockNode[] {
+    const name = slotOf(value);
+    if (name !== undefined) return [{ type: 'slot', name }];
     const texts = textOfHtml(value)
       .split(/\n\s*\n/)
       .map(collapse)

@@ -1,0 +1,12 @@
+---
+import type { DrawContext } from './draw.ts';
+
+interface Props {
+  name: string;
+  content: DrawContext['slotContent'];
+}
+
+const html = await Astro.props.content(Astro.props.name);
+---
+
+{html.trim() !== '' && <div data-part="slot" set:html={html} />}

@@ -30,9 +30,12 @@ All files of the Markdown are in this folder: the code, the example, the stories
 | `stories/MarkdownCases.stories.ts` | More cases in Storybook, each with its check |
 | `stories/MarkdownInAPage.stories.ts` | More cases in Storybook, each with its check |
 | `stories/MarkdownOwn.svelte` | Used by the stories only |
+| `stories/MarkdownSlot.stories.ts` | More cases in Storybook, each with its check |
+| `stories/MarkdownSlot.svelte` | Used by the stories only |
 | `stories/MarkdownTwice.stories.ts` | More cases in Storybook, each with its check |
 | `stories/MarkdownTwice.svelte` | Used by the stories only |
 | `stories/by-hand.css` | Used by the stories only |
+| `stories/report.ts` | Used by the stories only |
 
 The component needs:
 

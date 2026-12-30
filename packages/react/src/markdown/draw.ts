@@ -27,6 +27,7 @@ export type MarkdownComponents = {
 export type DrawContext = {
   texts: MarkdownTexts;
   components: MarkdownComponents;
+  slotContent?: ((name: string) => ReactNode) | undefined;
   level: number;
 };
 

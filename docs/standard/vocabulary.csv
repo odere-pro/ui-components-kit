@@ -313,6 +313,7 @@ indeterminate,state,A ProgressBar of a task with no known end,
 buttonsContent,anatomy,"The slot of a Composer for more buttons of the page, such as a microphone",
 maxLength,concept,The prop of a Composer with the most characters that a message can have,
 limitLabel,anatomy,The words that a Composer shows when the text is at its limit,
+slotContent,anatomy,"The parts of the page that a Markdown text puts between its blocks, one for each name in a slot comment",
 sortable,anatomy,The prop of a Table with the columns that the user can sort,orderable
 sortColumn,anatomy,The prop of a Table with the index of the sorted column,
 sortDirection,anatomy,"The prop of a Table with the direction of the sorted column: `ascending` or `descending`",
