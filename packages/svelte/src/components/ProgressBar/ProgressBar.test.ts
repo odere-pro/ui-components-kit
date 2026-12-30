@@ -88,7 +88,7 @@ describe('W22-3 ProgressBar renders a native progress with a visible label', () 
   it('refuses a bad max, a NaN value and an empty label', async () => {
     await expect(render({ value: 1, max: 0, label: 'Read', text: '1' })).rejects.toThrow(/max: 0/);
     await expect(render({ value: Number.NaN, label: 'Read', text: '1' })).rejects.toThrow(
-      /value: NaN/,
+      /value: a bar with a known end needs a number/,
     );
     await expect(render({ value: 1, label: '', text: '1' })).rejects.toThrow(
       /label: the text is empty/,

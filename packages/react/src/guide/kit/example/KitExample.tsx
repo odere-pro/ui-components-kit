@@ -51,7 +51,6 @@ export default function KitExample() {
             confirmLabel="Delete the run"
             cancelLabel="Cancel"
             destructive
-            open
           />
         </KitInspect>
       </KitSection>

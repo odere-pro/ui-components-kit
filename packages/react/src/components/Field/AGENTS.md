@@ -34,7 +34,7 @@ All files of the Field are in this folder: the code, the example, the stories an
 
 The component needs:
 
-- Shared files: [checked.ts](../../checked.ts), [form/FormControl.tsx](../../form/FormControl.tsx), [form/controls.ts](../../form/controls.ts), [form/use-filled.ts](../../form/use-filled.ts), [form/use-form-value.ts](../../form/use-form-value.ts), [use-root.ts](../../use-root.ts)
-- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
+- Shared files: [Icon.tsx](../../Icon.tsx), [checked.ts](../../checked.ts), [form/FormControl.tsx](../../form/FormControl.tsx), [form/controls.ts](../../form/controls.ts), [form/use-filled.ts](../../form/use-filled.ts), [form/use-form-value.ts](../../form/use-form-value.ts), [use-root.ts](../../use-root.ts)
+- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

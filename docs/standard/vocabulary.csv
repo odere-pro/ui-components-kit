@@ -10,7 +10,7 @@ ButtonGroup,component,"A named row of Buttons that belong together: actions, or 
 Callout,component,"A short block apart from the text, with a line, an icon and a word",Admonition; NoteBox
 Card,component,"A filled block for one item, with a title, a text and buttons",Tile; ContentBox
 CardGrid,component,An even grid of cards that the user can put in another order,Dashboard; Masonry; TileGrid
-wide,variant,A card that takes the full row of a CardGrid,
+wide,variant,"A card that takes the full row of a CardGrid, or a Dialog of 8 columns",
 arrange,state,A CardGrid in which the user can move and remove the cards,edit mode
 ChatBubble,component,One message of the user in the chat with an agent,MessageBubble; SpeechBubble
 Composer,component,"The field where the user writes to an agent, with a button to send",PromptBox; ChatInput
@@ -30,7 +30,7 @@ Select,component,"One form field with 1 choice: a label, a native select with it
 MultiSelect,component,"One form field with several choices: a button with a summary that opens a panel with a Checkbox for each option",MultiPicker; CheckList
 Autocomplete,component,"One form field for a text with suggestions: an input with a list of options that match the text. Also the name of its behaviour",ComboBox; TypeAhead
 TagField,component,A form field where the user adds several short texts,
-Divider,component,"A thin line between 2 topics of a text. Also the middle dot between 2 parts of one line",HorizontalRule; RuleLine
+Divider,component,"A thin line between 2 topics of a text. Also the middle dot between 2 parts of one line, and the line above an entry of a Menu",HorizontalRule; RuleLine
 Figure,component,An image or a drawing with a caption,Image; Picture
 FilterBar,component,Chips that filter the rows of a table or the cards of a list,Filters; ChipBar
 Kicker,component,A short label above a heading,Eyebrow; Overline
@@ -95,7 +95,7 @@ word of the decision,anatomy,"The text that says accepted or rejected, in a hunk
 status region,anatomy,The visually hidden region with `role="status"` that reads one message after each decision,
 announce,anatomy,The text that a screen reader hears when it changes. A prop of a StatusBar,
 pressed,state,A Button or a ModeSwitch that the user has turned on,active; selected; toggled
-current,state,"A Link that points to the page or the place in the page that the user reads, or a Button of the item that the user sees now in a list of buttons",active; selected
+current,state,"A Link that points to the page or the place in the page that the user reads, or a Button of the item that the user sees now in a list of buttons. In a Menu, the entry that applies now",active; selected
 external,state,A Link that leaves the site,outbound; offsite
 externalHint,anatomy,"The text that a screen reader reads after the label of an external Link, in a VisuallyHidden component. A prop of a Link. Give it when `external` is true",new window text
 focus-visible,state,"A control that has the keyboard focus, with the focus ring on",focused (for the ring)
@@ -121,7 +121,7 @@ working text,anatomy,"The line that says what an agent does now, with one pass o
 placeholder,anatomy,"The text in the empty field of a Composer. It holds no more than the label",
 sendLabel,anatomy,The name of the button that sends the text of a Composer,
 sendingLabel,anatomy,The words that a Button shows while the app sends,
-stopLabel,anatomy,The name of the button of a Composer that stops the agent,
+stopLabel,anatomy,"The name of the button of a Composer that stops the agent, or of a ProgressBar that stops the work",
 attachLabel,anatomy,The name of the button of a Composer that opens the file dialog of the page,
 isNew,anatomy,The prop of a ChatBubble that says that the page added the message after the load,
 checked,state,"A Checkbox or an Option that the user has turned on. In a List, a task that is done",
@@ -261,7 +261,7 @@ example,concept,"A sample output of a skill. A good example follows the skill, a
 trigger,concept,"An evaluation case that shows that a plain request loads a skill or starts an agent. In a spec, the trigger is also the Button that opens the list of a Menu, the panel of a Popover or a MultiSelect, or the window of a SearchDialog, and the label of a Disclosure or a PartMenu",scheduled task (for an evaluation case)
 columns,concept,"The prop of a DataTable that gives the kind of a column: `text`, `number` or `code`",
 agentStates,concept,The prop of a DataTable that maps a cell text to an agent state. The cell then shows an AgentState,
-labelHidden,concept,The prop of a Checkbox that hides the label from view and keeps it for a screen reader,
+labelHidden,concept,"The prop of a Checkbox, a Field, a Select or a CopyButton that hides the label from view and keeps it for a screen reader",
 captionHidden,concept,The prop of a Table and of a DataTable that hides the caption from view and keeps it for a screen reader,
 compact,concept,The prop of a Table and of a DataTable that gives the compact row of K-7,dense (for a row)
 filterColumns,concept,The prop of a DataTable that names the columns whose cells give the filter values of each row,tagColumns
@@ -304,3 +304,20 @@ ink fill,token-role,"The fill of a toggle that is on or open (K-1): the text col
 code colour,token-role,"The colour of a part of a code block (C-11): `color.code.option`, `color.code.name`, `color.code.string` or `color.code.comment`",syntax theme
 short cell,anatomy,"A body cell of a Table or a DataTable with a text of 32 characters or less. It has `data-short` and stays on 1 line",
 short ID,anatomy,"An ID or a file name of 24 characters or less in a Markdown text. It has `data-unbroken` and stays on 1 line",
+closeLabel,anatomy,The name of the button that closes the window of a Figure or a Dialog that asks nothing,
+dropLabel,anatomy,The words of the drop area of a FileField,
+drop area,anatomy,The box of a FileField that takes the files that the user drops,
+over,state,A drop area with a file of the user above it,
+file-choice,behaviour,The logic of the drop area and the event of a FileField,
+indeterminate,state,A ProgressBar of a task with no known end,
+sortable,anatomy,The prop of a Table with the columns that the user can sort,orderable
+sortColumn,anatomy,The prop of a Table with the index of the sorted column,
+sortDirection,anatomy,"The prop of a Table with the direction of the sorted column: `ascending` or `descending`",
+sorted,state,A column of a Table that gives the order of the rows,
+current row,anatomy,"The row of a Table that the page shows now, for example in a panel next to it. It has `aria-current`",active row; selected row
+chooseRows,concept,The prop of a Table that lets the user choose a row,
+loadingLabel,anatomy,The words that a Table shows while it loads,
+narrowHidden,concept,The prop of a Table with the columns that do not show in a narrow container,
+table-choices,behaviour,The logic that sends the sort and the row that the user chooses in a Table,
+showLabel,anatomy,The name of the button of a Field that shows the text of a password,
+password-show,behaviour,The logic that shows and hides the text of a password in a Field,

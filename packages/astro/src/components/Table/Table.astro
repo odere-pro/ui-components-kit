@@ -3,13 +3,14 @@ import '@odere-pro/ui-components-kit-css/components/table.css';
 import {
   table,
   givenProps,
-  isShortCell,
   partId,
   rootAttributes,
+  tableCells,
   tableProblems,
   type TableProps,
 } from '@odere-pro/ui-components-kit-core';
 import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.astro';
+import { arrowSort16, arrowUp16 } from '@odere-pro/ui-components-kit-icons';
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = TableProps & Omit<HTMLAttributes<'div'>, keyof TableProps>;
@@ -24,9 +25,17 @@ const {
   captionHidden,
   compact,
   id,
-  numeric = [],
+  numeric,
   rowHeader = 0,
   stickyHead,
+  sortable,
+  sortColumn,
+  sortDirection,
+  chooseRows,
+  currentRow,
+  loading,
+  loadingLabel,
+  narrowHidden,
   total,
   ...attributes
 } = givenProps(table.props, Astro.props);
@@ -42,57 +51,82 @@ const root = rootAttributes(
   },
   attributes,
 );
-const num = (column: number) => (numeric.includes(column) ? '' : undefined);
-const short = (text = '') => (isShortCell(text) ? '' : undefined);
-const hasScript = stickyHead === true || Astro.slots.has('rowsContent');
+const cells = tableCells({
+  numeric,
+  rowHeader,
+  narrowHidden,
+  sortable,
+  sortColumn,
+  sortDirection,
+  currentRow,
+  loading,
+});
+const hasScript =
+  stickyHead === true ||
+  sortable !== undefined ||
+  chooseRows === true ||
+  Astro.slots.has('rowsContent');
 ---
 
 <div {...root}>
-  <table id={id}>
+  <table id={id} aria-busy={loading === true ? 'true' : undefined}>
     <caption id={captionId} data-hidden={captionHidden === true ? '' : undefined}>
       {captionHidden === true ? <VisuallyHidden text={caption} /> : caption}
     </caption>
     <slot name="rowsContent">
       <thead>
         <tr>
-          {head.map((text, column) => <th scope="col" data-num={num(column)}>{text}</th>)}
+          {head.map((text, column) => <th {...cells.head(column)}>
+            {cells.isSortable(column) ? (
+              <button {...cells.sortButton}>
+                <span>{text}</span
+                ><Fragment set:html={arrowSort16} /><Fragment set:html={arrowUp16} />
+              </button>
+            ) : (
+              text
+            )}
+          </th>)}
         </tr>
       </thead>
       <tbody>
-        {rows.map((row) => <tr>
-          {head.map((_, column) =>
-            column === rowHeader ? (
-              <th scope="row" data-num={num(column)} data-short={short(row[column])}>
-                {row[column] ?? ''}
-              </th>
-            ) : (
-              <td data-num={num(column)} data-short={short(row[column])}>{row[column] ?? ''}</td>
-            ),
-          )}
+        {rows.map((row, index) => <tr {...cells.row(index)}>
+          {head.map((_, column) => {
+            const Cell = column === rowHeader ? 'th' : 'td';
+            const text = row[column] ?? '';
+            return <Cell {...cells.cell(column, text)}>
+              {column === rowHeader && chooseRows === true ? (
+                <button {...cells.rowButton(index)}>{text}</button>
+              ) : (
+                text
+              )}
+            </Cell>;
+          })}
         </tr>)}
       </tbody>
     </slot>
     {total && <tfoot>
       <tr>
-        {head.map((_, column) =>
-          column === rowHeader ? (
-            <th scope="row" data-num={num(column)} data-short={short(total[column])}>
-              {total[column]}
-            </th>
-          ) : (
-            <td data-num={num(column)} data-short={short(total[column])}>{total[column] ?? ''}</td>
-          ),
-        )}
+        {head.map((_, column) => {
+          const Cell = column === rowHeader ? 'th' : 'td';
+          return <Cell {...cells.cell(column, total[column])}>{total[column] ?? ''}</Cell>;
+        })}
       </tr>
     </tfoot>}
   </table>
+  {loadingLabel !== undefined && <p data-part="status" role="status" data-text={loadingLabel}>
+    {loading === true ? loadingLabel : ''}
+  </p>}
 </div>
 {hasScript && <script>
-  import { rowNotes, stickyHeads } from '@odere-pro/ui-components-kit-core';
+  import { rowNotes, stickyHeads, tableChoices } from '@odere-pro/ui-components-kit-core';
   import { bindOnPages } from '../../page-binds.ts';
 
   bindOnPages(() => {
-    const stops = [stickyHeads.bindStickyHeads(document), rowNotes.bindRowNotes(document)];
+    const stops = [
+      stickyHeads.bindStickyHeads(document),
+      rowNotes.bindRowNotes(document),
+      tableChoices.bindTableChoices(document),
+    ];
     return () => stops.forEach((stop) => stop());
   });
 </script>}

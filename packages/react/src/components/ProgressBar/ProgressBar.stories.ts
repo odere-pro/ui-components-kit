@@ -1,4 +1,4 @@
-import { progress, progressBar, scrollspy } from '@odere-pro/ui-components-kit-core';
+import { progress, progressBar } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import ProgressBar from './ProgressBar.tsx';
 import {
@@ -9,44 +9,26 @@ import {
   tokenRgb,
 } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { colourOf } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
+import { scrollToShare } from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
 import {
-  addParts,
-  leavePage,
-  scrollTo,
-  scrollToShare,
-} from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
+  namesThePart,
+  startsBeforeTheParts,
+} from '@odere-pro/ui-components-kit-test-kit/progress-parts.ts';
+import {
+  barWords,
+  noKnownEnd,
+  over,
+  stopsWork,
+} from '@odere-pro/ui-components-kit-test-kit/progress-work.ts';
 
 type Play = { canvasElement: HTMLElement };
-
-const over = (rgba: string, ground: number[]): number[] => {
-  const [r = 0, g = 0, b = 0, alpha = 1] = (rgba.match(/[\d.]+/g) ?? []).map(Number);
-  return [r, g, b].map((value, index) => alpha * value + (1 - alpha) * (ground[index] ?? 0));
-};
 
 const fixtures = progressBar.fixtures;
 const bar = (root: HTMLElement) => firstOf<HTMLProgressElement>(root, 'progress');
 const valueText = (root: HTMLElement) => firstOf<HTMLElement>(root, '[data-ui-progress-text]');
 
-const words = async ({ canvasElement }: Play) => {
-  const label = firstOf<HTMLLabelElement>(canvasElement, 'label');
-  const labelStyle = getComputedStyle(label);
-  await expect(labelStyle.fontSize).toBe('13px');
-  await expect(labelStyle.lineHeight).toBe('21px');
-  await expect(labelStyle.color).toBe(tokenRgb('--ui-color-muted'));
-  const track = bar(canvasElement).getBoundingClientRect();
-  await expect(track.top - label.getBoundingClientRect().bottom).toBe(8);
-  const out = valueText(canvasElement);
-  const outStyle = getComputedStyle(out);
-  await expect(outStyle.fontSize).toBe('13px');
-  await expect(outStyle.color).toBe(tokenRgb('--ui-color-text'));
-  await expect(outStyle.fontVariantNumeric).toBe('tabular-nums');
-  await expect(out).toHaveAttribute('aria-hidden', 'true');
-  await expect(getComputedStyle(bar(canvasElement)).borderTopLeftRadius).toBe('0px');
-  await expect(bar(canvasElement)).toHaveAccessibleName(label.textContent ?? '');
-};
-
 const look = async (play: Play) => {
-  await words(play);
+  await barWords(play.canvasElement);
   const { canvasElement } = play;
   const track = bar(canvasElement).getBoundingClientRect();
   await expect(track.height).toBe(5);
@@ -71,7 +53,7 @@ const look = async (play: Play) => {
 const DOTTED = '.ui-progress-bar[data-variant="dotted"] > progress';
 
 const dotted = async (play: Play) => {
-  await words(play);
+  await barWords(play.canvasElement);
   const { canvasElement } = play;
   const track = bar(canvasElement).getBoundingClientRect();
   await expect(track.height).toBe(8);
@@ -127,26 +109,6 @@ const follows = async ({ canvasElement }: Play, steps: [number, number, string][
     tall.remove();
     await scrollToShare(0);
     progress.watchProgress(canvasElement, window)();
-  }
-};
-
-const namesThePart = async ({ canvasElement }: Play) => {
-  const line = firstOf<HTMLElement>(canvasElement, 'p');
-  const start = line.textContent;
-  const main = addParts(
-    canvasElement,
-    ['1', '2', '3'].map((number) => ({ number, id: `read-${number}`, sections: [] })),
-  );
-  const stop = scrollspy.bindPageScrollspy(window);
-  try {
-    for (const number of ['1', '3', '2']) {
-      await scrollTo(`read-${number}`);
-      await expect(line.textContent).toBe(`Part ${number} of the long guide, which has 3 parts`);
-    }
-  } finally {
-    stop();
-    leavePage(main);
-    line.textContent = start;
   }
 };
 
@@ -209,6 +171,31 @@ export const Plain = {
   },
 };
 
+export const Indeterminate = {
+  args: fixtures.indeterminate,
+  play: async (play: Play) => {
+    await barWords(play.canvasElement);
+    await noKnownEnd(play.canvasElement, 5);
+  },
+};
+
+export const StopLabel = {
+  args: fixtures.stopLabel,
+  play: async ({ canvasElement }: Play) => {
+    progress.bindProgressStops(canvasElement);
+    await stopsWork(canvasElement);
+  },
+};
+
+export const DottedIndeterminate = {
+  args: fixtures.dottedIndeterminate,
+  play: async ({ canvasElement }: Play) => {
+    progress.bindProgressStops(canvasElement);
+    await noKnownEnd(canvasElement, 8);
+    await stopsWork(canvasElement);
+  },
+};
+
 export const Dotted = {
   args: fixtures.dotted,
   tags: ['visual-print'],
@@ -222,33 +209,9 @@ export const Dotted = {
 export const DottedStart = {
   args: fixtures.dottedStart,
   play: async (play: Play) => {
-    const { canvasElement } = play;
     await dotted(play);
     await detail(play, 'Start');
-    const line = firstOf<HTMLElement>(canvasElement, 'p');
-    const landing = document.createElement('div');
-    landing.style.blockSize = '200vh';
-    canvasElement.append(landing);
-    const main = addParts(
-      canvasElement,
-      ['1', '2'].map((number) => ({ number, id: `start-${number}`, sections: [] })),
-    );
-    const stop = scrollspy.bindPageScrollspy(window);
-    try {
-      await scrollToShare(0);
-      await expect(line.textContent).toBe('Start');
-      await scrollTo('start-1');
-      await expect(line.textContent).toBe('Part 1 of 2');
-      await scrollToShare(0);
-      await expect(line.textContent).toBe('Start');
-    } finally {
-      stop();
-      leavePage(main);
-      landing.remove();
-      await scrollToShare(0);
-      progress.watchProgress(canvasElement, window)();
-      line.textContent = 'Start';
-    }
+    await startsBeforeTheParts(play.canvasElement);
   },
 };
 
@@ -292,7 +255,7 @@ export const DottedLong = {
       [0.25, 2, '25% of the long guide'],
       [1, 8, '100% of the long guide'],
     ]);
-    await namesThePart(play);
+    await namesThePart(play.canvasElement);
     await detail(play, 'Part 1 of the long guide, which has 9 parts');
     canvasElement.style.inlineSize = '240px';
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(240);

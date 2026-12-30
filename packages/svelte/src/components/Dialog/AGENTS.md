@@ -26,6 +26,8 @@ All files of the Dialog are in this folder: the code, the example, the stories a
 | `example/Dialog.svelte` | The example: the code to copy for a first use |
 | `example/DialogExample.stories.ts` | Shows the example in Storybook |
 | `stories/Dialog.stories.ts` | The states in Storybook, each with its check |
+| `stories/DialogDetails.stories.ts` | More cases in Storybook, each with its check |
+| `stories/DialogDetails.svelte` | Used by the stories only |
 | `stories/DialogWithField.stories.ts` | More cases in Storybook, each with its check |
 | `stories/DialogWithField.svelte` | Used by the stories only |
 
@@ -33,7 +35,7 @@ The component needs:
 
 - Other components: [Button](../Button)
 - Shared files: [checked.ts](../../checked.ts), [events.ts](../../events.ts), [given-props.ts](../../given-props.ts), [root-attributes.ts](../../root-attributes.ts), [while-shown.ts](../../while-shown.ts)
-- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
+- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
 

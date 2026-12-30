@@ -10,6 +10,7 @@ timestamp: 2026-12-23T15:10:00Z
 
 - The user picks 1 option of many in a form, such as a store or a language.
 - The page has no space to show each option.
+- The control stands in a cell of a table, and the row and the column say what it does. Set `labelHidden`, and name the object in `label`, such as "Store of order 2184".
 
 ## Use something else when
 
@@ -29,13 +30,14 @@ timestamp: 2026-12-23T15:10:00Z
 
 ## Accessibility
 
-- `label` always shows and names the control. A click on it moves the focus to the control.
+- `label` names the control, also with `labelHidden`. A click on it moves the focus to the control.
 - A screen reader reads the `message` and the `help` with the control.
 - After a failed send, move the focus to the first invalid field.
 - A screen reader reads `filledLabel` with the control, before the `help`.
 
 ## Mistakes
 
+- `labelHidden` in a form. The user then sees a control with no name.
 - `required` with a first option that has a value. The browser then never refuses the form. Give the first option an empty value: `{ value: '', label: 'Choose a store' }`.
 - `required` with no word about it in `label`. The Select shows no mark. Write "(required)" in the label.
 - A `value` that is not in `options`, or 2 options with the same value. The build stops.

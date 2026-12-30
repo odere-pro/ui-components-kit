@@ -28,7 +28,7 @@ All files of the FileField are in this folder: the code, the example, the storie
 
 The component needs:
 
-- Shared files: [checked.ts](../../checked.ts), [form/FormControl.tsx](../../form/FormControl.tsx)
+- Shared files: [checked.ts](../../checked.ts), [events.ts](../../events.ts), [form/FormControl.tsx](../../form/FormControl.tsx), [use-root.ts](../../use-root.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

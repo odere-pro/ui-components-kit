@@ -1,6 +1,11 @@
 import { defineContract, oneOf, optional, string, type PropsOf } from '../schema.ts';
 import { problemsOf } from '../given.ts';
-import { filledProps, formControlProblems, formControlProps } from '../form-control.ts';
+import {
+  filledProps,
+  formControlProblems,
+  formControlProps,
+  labelHiddenProps,
+} from '../form-control.ts';
 import { limitProblems } from './field-limits.ts';
 
 export const fieldTypes = [
@@ -21,6 +26,7 @@ export const field = defineContract({
   group: 'component',
   props: {
     ...formControlProps,
+    ...labelHiddenProps,
     ...filledProps,
     value: optional(string()),
     type: optional(oneOf(fieldTypes, 'text')),
@@ -28,6 +34,7 @@ export const field = defineContract({
     max: optional(string()),
     step: optional(string()),
     autocomplete: optional(string()),
+    showLabel: optional(string()),
   },
   fixtures: {
     default: {
@@ -44,6 +51,14 @@ export const field = defineContract({
       message: 'A branch name has no spaces. Use a hyphen.',
       help: 'Letters, numbers and hyphens',
     },
+    labelHidden: {
+      label: 'Pieces of the wool blanket',
+      name: 'pieces',
+      type: 'number',
+      value: '1',
+      min: '0',
+      labelHidden: true,
+    },
     text: { label: 'Agent name', name: 'agent', type: 'text' },
     email: { label: 'Work email', name: 'email', type: 'email', autocomplete: 'email' },
     url: { label: 'Address of the repository', name: 'repository', type: 'url' },
@@ -53,6 +68,13 @@ export const field = defineContract({
       name: 'password',
       type: 'password',
       autocomplete: 'current-password',
+    },
+    passwordShow: {
+      label: 'Password',
+      name: 'password',
+      type: 'password',
+      autocomplete: 'current-password',
+      showLabel: 'Show password',
     },
     searchType: { label: 'Name of the run', name: 'run', type: 'search', value: 'report' },
     number: {
@@ -115,4 +137,7 @@ export type FieldProps = PropsOf<typeof field>;
 export const fieldProblems = problemsOf(field.props, (props) => [
   ...formControlProblems(props),
   ...limitProblems(props),
+  ...(props.showLabel !== undefined && props.type !== 'password'
+    ? [`showLabel: the type "${props.type ?? 'text'}" hides no text`]
+    : []),
 ]);

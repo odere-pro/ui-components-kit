@@ -30,18 +30,25 @@ All files of the Table are in this folder: the code, the example, the stories an
 | `stories/LayerTables.tsx` | Used by the stories only |
 | `stories/RowNotes.tsx` | Used by the stories only |
 | `stories/SlotCells.tsx` | Used by the stories only |
+| `stories/SortedTable.tsx` | Used by the stories only |
+| `stories/TableAgent.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableCases.stories.ts` | More cases in Storybook, each with its check |
+| `stories/TableChoices.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableFramed.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableLayers.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableNotes.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableRings.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableSlot.stories.ts` | More cases in Storybook, each with its check |
+| `stories/TableSorts.stories.ts` | More cases in Storybook, each with its check |
+| `stories/WorkingRow.tsx` | Used by the stories only |
+| `stories/agent-rows.ts` | Used by the stories only |
+| `stories/stores.ts` | Used by the stories only |
 | `stories/table-cells.ts` | Used by the stories only |
 
 The component needs:
 
 - Other components: [VisuallyHidden](../VisuallyHidden)
-- Shared files: [checked.ts](../../checked.ts), [has-content.ts](../../has-content.ts), [use-root.ts](../../use-root.ts)
-- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
+- Shared files: [Icon.tsx](../../Icon.tsx), [checked.ts](../../checked.ts), [events.ts](../../events.ts), [has-content.ts](../../has-content.ts), [use-root.ts](../../use-root.ts)
+- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

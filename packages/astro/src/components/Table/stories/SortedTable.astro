@@ -1,0 +1,29 @@
+---
+import Table from '../Table.astro';
+import { rowOf, sorted, texts } from './stores.ts';
+
+const sort = { column: 0, direction: 'ascending' } as const;
+---
+
+<Table
+  {...texts}
+  data-sorts-rows=""
+  rows={sorted(sort).map(rowOf)}
+  sortColumn={sort.column}
+  sortDirection={sort.direction}
+/>
+
+<script>
+  import { tableChoices } from '@odere-pro/ui-components-kit-core';
+  import { bindOnPages } from '../../../page-binds.ts';
+  import { sortsRows } from './sorts-rows.ts';
+
+  bindOnPages(() => {
+    const stop = sortsRows(document);
+    const stopChoices = tableChoices.bindTableChoices(document);
+    return () => {
+      stop();
+      stopChoices();
+    };
+  });
+</script>

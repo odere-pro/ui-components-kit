@@ -8,7 +8,12 @@ import {
   type PropsOf,
 } from '../schema.ts';
 import { problemsOf } from '../given.ts';
-import { filledProps, formControlProblems, formControlProps } from '../form-control.ts';
+import {
+  filledProps,
+  formControlProblems,
+  formControlProps,
+  labelHiddenProps,
+} from '../form-control.ts';
 import { optionListProblems } from '../problems.ts';
 
 const options = [
@@ -28,6 +33,7 @@ export const select = defineContract({
   group: 'component',
   props: {
     ...formControlProps,
+    ...labelHiddenProps,
     ...filledProps,
     options: listOf(shape({ value: mayBeEmpty(string(), 'no choice yet'), label: string() })),
     value: optional(string()),
@@ -48,6 +54,13 @@ export const select = defineContract({
       invalidLabel: 'Invalid.',
       message: 'Choose the store of the report.',
       help: 'The report counts the orders of this store.',
+    },
+    labelHidden: {
+      label: 'Store of order 2184',
+      name: 'store',
+      value: 'north',
+      options: stores,
+      labelHidden: true,
     },
     required: { ...store, options: stores },
     disabled: { label: 'Model', name: 'model', options, disabled: true },

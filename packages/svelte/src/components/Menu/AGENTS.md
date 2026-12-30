@@ -32,7 +32,7 @@ The component needs:
 
 - Other components: [Button](../Button)
 - Shared files: [checked.ts](../../checked.ts), [events.ts](../../events.ts), [given-props.ts](../../given-props.ts), [icon-named.ts](../../icon-named.ts), [root-attributes.ts](../../root-attributes.ts), [while-shown.ts](../../while-shown.ts)
-- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
+- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
 

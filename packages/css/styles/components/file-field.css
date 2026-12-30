@@ -39,6 +39,54 @@
     background: var(--ui-color-fill-quiet-pressed);
   }
 
+  .ui-file-field > [data-part='box']:has(> [data-part='drop']:not([hidden])) {
+    display: grid;
+    gap: var(--ui-space-3);
+    padding: calc(var(--ui-space-4) - var(--ui-border-width));
+    border: var(--ui-border-width) dashed var(--ui-color-subtle);
+    border-radius: var(--ui-radius-large);
+    corner-shape: squircle;
+  }
+
+  .ui-file-field > [data-part='box'][data-over]:has(> [data-part='drop']:not([hidden])) {
+    border-color: var(--ui-color-text);
+    border-style: solid;
+    background: var(--ui-color-fill-quiet);
+  }
+
+  .ui-file-field > [data-part='box'] > [data-part='drop'] {
+    margin: 0;
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+    overflow-wrap: anywhere;
+  }
+
+  [data-mode='print'] .ui-file-field > [data-part='box']:has(> [data-part='drop']:not([hidden])) {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  [data-mode='print'] .ui-file-field > [data-part='box'] > [data-part='drop'] {
+    display: none;
+  }
+
+  @media print {
+    .ui-file-field > [data-part='box']:has(> [data-part='drop']:not([hidden])) {
+      display: block;
+      padding: 0;
+      border: 0;
+    }
+
+    .ui-file-field > [data-part='box'] > [data-part='drop'] {
+      display: none;
+    }
+  }
+
   @media (forced-colors: active) {
     .ui-file-field [data-part='control']::file-selector-button {
       border-inline-end: var(--ui-border-width) solid ButtonBorder;

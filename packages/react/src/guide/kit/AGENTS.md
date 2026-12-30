@@ -52,7 +52,7 @@ Copy the form from `example/KitExample.tsx`: it shows each tool on 1 page, and i
 - Give `KitRule` its examples in the props `useExample` and `avoidExample`. The props `use` and `avoid` are the texts below them.
 - A tool of a page starts with the ref of `useKitTool` on its own root. Give it the props that its script reads as 1 text, so that a change binds the tool again. `bindKit(scope)` binds each tool below an element that no ref has bound, so a test can give its own clipboard.
 - The scripts write the codes, the ratios and the list "Piece" into elements that React draws empty or 1 time. Do not give such an element a text that changes. In `KitCopy`, a `key` draws the text again.
-- Give `KitInspect` a Dialog with `open` and without a wrapper. The kit puts it in the flow of the page. In a wrapper it stays absolute and lies over the page.
+- Give `KitInspect` a Dialog without `open` and without a wrapper. The style of the kit shows the closed Dialog in the flow of the page. With `open`, it opens as a window over the page. In a wrapper it stays absolute and lies over the page.
 - Give each Dialog of a page its own `id`.
 - Do not name a prop `token`: the secret check of the git hook reads a long value of it as a secret.
 - A style of the kit must not reach a live example. Write `>` down to the element, and never `.kit-page svg`.

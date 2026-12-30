@@ -1,4 +1,5 @@
-import { rootsOf } from './shared/bind.ts';
+import { bindActionButton } from './shared/action-button.ts';
+import { bindEach, rootsOf } from './shared/bind.ts';
 
 export function percentRead(y: number, height: number, view: number): number {
   const room = height - view;
@@ -57,3 +58,8 @@ export function watchProgress(scope: ParentNode, win: Window): () => void {
     win.removeEventListener('resize', update);
   };
 }
+
+export const bindProgressStop = (root: HTMLElement): (() => void) => bindActionButton(root, 'stop');
+
+export const bindProgressStops = (scope: ParentNode): (() => void) =>
+  bindEach(scope, '[data-ui-progress-stop]', bindProgressStop);

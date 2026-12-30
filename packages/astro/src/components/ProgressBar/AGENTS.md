@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # ProgressBar
 
-**Bottom line:** A bar that shows how much of 1 task with a known end is done. It can also show how much of a long page the reader has read.
+**Bottom line:** A bar that shows how much of 1 task is done, or that a task with no known end runs. It can also show how much of a long page the reader has read.
 
 ## Why
 

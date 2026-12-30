@@ -19,7 +19,9 @@ Bottom line: a ProgressBar is a native progress bar that shows how far a task or
 - The component keeps `value` between 0 and `max` before it writes the element. For example, a value of 140 with `max` 100 writes 100. One function of the core package does this. See the bullets under "Props".
 - The value text shows the prop `text`. It has `aria-hidden="true"`, so a screen reader does not read it 2 times.
 - The ProgressBar sets `aria-valuetext` on the `progress` element from the prop `text`. Then a screen reader hears the value text, for example "3 of 9", and not only a percent.
-- With no `template`, the bar keeps its value. No behaviour runs on it.
+- With `indeterminate`, the bar has no value, because nobody knows the end of the work (Q-22). The `progress` element has no `value`, and the `text` says what goes on. When the end is known, the page takes `indeterminate` away and gives a `value`.
+- With `stopLabel`, a quiet button is after the value text (Q-23). A press sends the event `stop`. The page stops the work and changes the bar. When the page then takes the bar or only its button away, it moves the focus to the result. If not, the user of a keyboard starts again at the top of the page (WCAG 2.4.3).
+- With no `template`, the bar keeps its value. No behaviour changes it.
 - With a `template`, the behaviour `progress` makes the bar follow the scroll of the page.
 - A bar with a `template` starts at 0 until the behaviour runs. The component writes `value="0"`. It puts 0 in place of `{percent}` in the template and writes the result to the value text and to `aria-valuetext`. So a page with no script shows 0, not a fixed value. See Q-11.
 - The behaviour `progress` calculates the percent read: 100 × the scroll position ÷ (the page height − the view height). It rounds to a whole number and keeps it at 100 or less.
@@ -28,16 +30,16 @@ Bottom line: a ProgressBar is a native progress bar that shows how far a task or
 - The behaviour changes only the first `{percent}` of the template.
 - The behaviour `progress` never changes the `detail`.
 - With a `detailTemplate`, the `detail` names the part in view while the page scrolls. The behaviour `scrollspy` puts the number of the part in place of `{part}` and the count of the Parts in place of `{total}`. It is the same behaviour that marks the current part of a PartNav, so the 2 name the same part, also after a jump and at the end of the page ([Toc](Toc.md)). Before the first Part and after the last Part, the PartNav marks no part. With no `detailStart`, the `detail` then names the first or the last part. It also writes the `id` of the part in view into the page address, as the [PartNav](PartNav.md) does, also on a page with no PartNav.
-- With a `detailStart`, the `detail` has this text while the page is before the first Part, for example "Start" on a landing area. So the text and the PartNav agree that no part is in view (Q-21). After the last Part, the `detail` still names the last part.
+- With a `detailStart`, the `detail` has this text while the page is before the first Part, for example "Start" on a landing area. So the text and the PartNav agree that no part is in view (Q-21). After the last Part, the `detail` still names the last part. This also holds with `indeterminate`, because the `detail` follows the page and not the bar.
 - The `detail` is the text before the script runs. It stays when the page has no Part. A `detailTemplate` with no `detail` shows no text before the script runs.
 - With no `detailTemplate`, the `detail` keeps the text that the page wrote, and the page changes it.
 - The filled part of a bar with a `template` grows with the scroll, with no transition (Q-7, Q-20).
 - The behaviour runs on load, on a change of the window size, and once for each animation frame of scroll. Each ProgressBar with a template on the page shows the same percent.
 - The ProgressBar writes no `style` attribute and no inline event handler. The behaviour sets the `value` property of the element.
 - The ProgressBar holds no fixed text. The label, the value text and the template come from props.
-- For a long task, the page gives a step count in `text`, for example "3 of 9". A Button to cancel the task goes next to the ProgressBar ([interaction and motion](../docs/design/principles/interaction-and-motion.md)).
+- For a long task, the page gives a step count in `text`, for example "3 of 9". The button of `stopLabel` cancels the task ([interaction and motion](../docs/design/principles/interaction-and-motion.md)).
 - The ProgressBar is not an agent part. It does not show the agent state `working`. An agent shows its state in words (P-6, A-2).
-- Keyboard: none. The ProgressBar is not a control, so the Tab key passes over it.
+- Keyboard: the bar is not a control, so the Tab key passes over it. The button of `stopLabel` is a native `button`: Tab moves to it, and Enter or Space presses it. A held key presses it 1 time.
 - Screen reader: it reads the label as the name, the role "progress bar" and the value text of `aria-valuetext`. It does not read each step of the scroll, because the element is not a live region.
 - Screen reader, `detail`: it is a plain `p` after the value text, in the reading order, so a screen reader reads it 1 time. It is not a live region, so a screen reader does not read each new part while the page scrolls. The `progress` element has no `aria-describedby` to it, because then a screen reader reads it 2 times. The source text stays as the page wrote it. The capitals come from the style.
 
@@ -51,6 +53,7 @@ Bottom line: a ProgressBar is a native progress bar that shows how far a task or
 | filled part | The part of the track from 0 to the value |
 | value text | A `span` element with `aria-hidden="true"`, placed after the `progress` element. Its text comes from the prop `text` or the template. A screen reader hears the same text from `aria-valuetext`. See [Proposed terms](#proposed-terms) |
 | detail | A `p` element under the bar, from the prop `detail`. With no `detail`, the component writes no element. With a `detailTemplate`, it has `data-ui-counter`, and `data-text` with the template. With a `detailStart`, it also has `data-start` |
+| stop | A quiet native `button` after the value text. Only with `stopLabel`, and `hidden` until the script runs. `aria-describedby` names the label, so a screen reader reads which task it stops |
 
 - The ProgressBar has no slot. Each text comes from a prop.
 - The bar takes the width of its container that the value text does not use.
@@ -64,22 +67,29 @@ Bottom line: a ProgressBar is a native progress bar that shows how far a task or
 
 | Prop | Values | Default | Definition |
 |---|---|---|---|
-| `value` | `number`, required | None | The value. The component keeps it between 0 and `max`. With a `template`, the bar starts at 0 and does not use `value` (Q-11) |
+| `value` | `number` | No value | The value. A bar needs it, unless it has `indeterminate`. The component keeps it between 0 and `max`. With a `template`, the bar starts at 0 and does not use `value` (Q-11) |
 | `label` | `string`, required | None | The visible text above the bar. It is also the accessible name of the bar |
 | `text` | `string`, required | None | The value text, for example a percent or a step count. It also sets `aria-valuetext`. With a `template`, the template gives the text and the bar does not use `text` (Q-11) |
 | `max` | `number` | `100` | The value of the full bar |
+| `indeterminate` | `boolean` | `false` | The end of the work is not known. The bar then does not use `value`. Core refuses it with a `template` (Q-22) |
+| `stopLabel` | `string` | No value | The text of a button that stops the work, such as "Cancel" (Q-23) |
 | `template` | `string` | No value | The value text while the page scrolls. `{percent}` becomes the percent read. With it, the bar follows the scroll |
 | `detail` | `string` | No value | The text under the bar |
 | `detailTemplate` | `string` | No value | The `detail` while the page scrolls. `{part}` becomes the number of the part in view, and `{total}` the count of the Parts. It needs a `detail` |
 | `detailStart` | `string` | No value | The `detail` while the page is before the first Part. It needs a `detailTemplate` |
 | `variant` | `plain`, `dotted` | `plain` | The look of the bar |
 
+| Event | Payload | When |
+|---|---|---|
+| `stop` | None | The user presses the button of `stopLabel` |
+
+- The event is a Document Object Model (DOM) `CustomEvent` that bubbles. See [Events](README.md#events).
 - One function of the core package keeps the value between 0 and `max`. The Astro, Svelte and React libraries and the behaviour `progress` call the same function. It gives these results:
 
 | Input | Result |
 |---|---|
 | `max` is 0 or below 0 | The build fails with an error that names the prop `max` |
-| `value` is `NaN` | The build fails with an error that names the prop `value` |
+| `value` is `NaN` or has no value, and the bar has no `indeterminate` | The build fails with an error that names the prop `value` |
 | `value` is below 0 | The component writes 0 |
 | `value` is above `max` | The component writes `max` |
 | `value` is from 0 to `max` | The component writes `value` with no change |
@@ -87,15 +97,14 @@ Bottom line: a ProgressBar is a native progress bar that shows how far a task or
 - No prop is renamed. Each name is a term of the vocabulary or a plain word.
 - The vocabulary defines `label` as the visible text of a control. Here the label is visible, but the ProgressBar is not a control. See [Proposed terms](#proposed-terms).
 - The prop `text` is not the token role `text`, which is a colour. The spec calls the part "value text". See [Proposed terms](#proposed-terms).
-- The import source has no prop for a bar with no value. See Q-9.
 
 ## States
 
 | State | When it applies | Look and rule |
 |---|---|---|
-| None | The ProgressBar has no state of the vocabulary. It has no bar with no value (Q-9) | None |
+| indeterminate | The bar has `indeterminate` | A broken line: 8 px of ink, then 16 px of the track. It moves 1 time to the end side in 2 s, as the working text, and then stands still (Q-22, M-3). With reduced motion and in forced colours it stands still from the start (M-5). In the look `dotted`, the track shows no dots |
 
-- The ProgressBar has no `hover`, `focus-visible`, `pressed` or `disabled` state. It is not a control.
+- The bar has no `hover`, `focus-visible`, `pressed` or `disabled` state. It is not a control. The button of `stopLabel` has the states of a quiet [Button](Button.md).
 - A value between 0 and `max` and a full bar are not states of the vocabulary. The section "Fixtures" gives them.
 - The state `loading` is not the agent state `working`. A component that waits for data is `loading`.
 
@@ -112,6 +121,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `color.chart-context` | `--ui-color-chart-context` | Grey ink: 45% of the text colour | K-9 | The track (Q-2) |
 | `space.2` | `--ui-space-2` | 5 px | L-1, K-3 | The height of the bar (Q-1) |
 | `space.3` | `--ui-space-3` | 8 px | L-1, L-3 | The gap from the bar to the value text (Q-6) |
+| `duration.working`, `easing.working` | `--ui-duration-working`, `--ui-easing-working` | 2 s, linear | M-3 | The move of the broken line |
 | `space.8` | `--ui-space-8` | 89 px | L-1 | The least width of the bar. A long value text wraps next to it |
 | `space.3` | `--ui-space-3` | 8 px | L-1, K-4 | The gap from the label to the bar (Q-8) |
 | None | None | Square, no radius | L-5, K-9 | The corners of the track and the filled part. Q-4 is closed |
@@ -161,6 +171,9 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `full` | `value: 100`, `label: "Read so far"`, `text: "100%"` | A full bar with no template. No behaviour runs on it |
 | `long` | `value: 5`, `max: 8`, `label: "Parts of the long guide that you read so far"`, `text: "63% of the long guide"`, `template: "{percent}% of the long guide"` | A long label and a long value text, with `max` other than 100 |
 | `plain` | `value: 2`, `max: 9`, `label: "Parts that are done"`, `text: "22%"`, `detail: "Part 2 of 9"`, `variant: "plain"` | A text under a `plain` bar |
+| `indeterminate` | `indeterminate: true`, `label: "Order list of the stores"`, `text: "Reading"` | Work with no known end |
+| `stopLabel` | `value: 3`, `max: 9`, `label: "Stores in the report"`, `text: "3 of 9"`, `stopLabel: "Cancel"` | A button that stops the work |
+| `dottedIndeterminate` | As `indeterminate`, with `stopLabel: "Cancel"` and `variant: "dotted"` | Both in the look `dotted` |
 | `dotted` | `value: 11`, `label: "Read so far"`, `text: "11%"`, `detail: "Part 2 of 9"`, `variant: "dotted"` | The look `dotted`, with a value that ends in a dot |
 | `dottedEmpty` | `value: 0`, `label: "Read so far"`, `text: "0%"`, `variant: "dotted"` | The dots of the track only |
 | `dottedFull` | `value: 100`, `label: "Read so far"`, `text: "100%"`, `variant: "dotted"` | A filled part over the full track |
@@ -188,7 +201,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Q-6 | Closed. No rule gives the place of the value text and its gap to the bar | Owner answer, 2026-12-22: option A. The value text is after the bar, on the same line, 8 px (`space.3`) |
 | Q-7 | Closed. M-3 has no row for a change of the value. Does the filled part move? | Owner answer, 2026-12-22: option A. No motion. The value changes at once |
 | Q-8 | Closed. The label is for a screen reader only. A sighted user sees no name for the bar | Owner answer, 2026-12-22: option B. The label shows above the bar, 8 px (`space.3`, L-1, K-4), in the type role of Q-5. The bar takes its name from that visible text |
-| Q-9 | Closed. The vocabulary has the state `loading`. The import source has no bar with no value | Owner answer, 2026-12-22: option B. No bar with no value. `value` stays required |
+| Q-9 | Closed. The vocabulary has the state `loading`. The import source has no bar with no value | Owner answer, 2026-12-22: option B. No bar with no value. `value` stays required. The owner asked for such a bar on 2026-12-29, so Q-22 replaces it |
 | Q-10 | Closed. The behaviour `progress` rounds half up. The `percent` of the behaviour `charts` rounds half to even | Owner answer, 2026-12-22: option A. The behaviour `progress` keeps half up |
 | Q-11 | Closed. A bar with a `template` starts at 0 and takes its text from the template, so it does not use `value` and `text`. Both props are required in the import source | Owner answer, 2026-12-22: option B. `value` and `text` stay required. A bar with a `template` does not use them |
 | Q-12 | Closed. The bar takes its name from the visible label. No answer says how | Owner answer, 2026-12-22: option A. A native `label` element with `for`, and the id of the bar from `partId` of the core package |
@@ -201,6 +214,8 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | Q-19 | Closed. Does the label show above a `dotted` bar? | Owner answer, 2026-12-22: option V. The label shows above the bar, because it gives the context |
 | Q-20 | Closed. Q-7 gives no motion. How do the pixels of `dotted` move? | Owner answer, 2026-12-22: as in a bar that the owner showed. The filled part grows with the scroll of the page, with no transition, and the `detail` names the part in view (K-12) |
 | Q-21 | To confirm. On a landing area, the `detail` named part 1 while the PartNav marked no part | Built, to confirm: the prop `detailStart` gives the text. With no `detailStart`, nothing changes |
+| Q-22 | How does a bar with no known end look? | Open. Option A, built until the owner answers: a broken line that moves 1 time in 2 s, as the working text of M-3, and then stands still. Option B: a line that moves until the work ends. Option B needs a control that stops it (WCAG 2.2.2) |
+| Q-23 | Where is the button that stops the work, and what is its name? | Open. Option A, built: a quiet button after the value text, with the prop `stopLabel` and the event `stop` of the [Composer](Composer.md). Option B: a button under the bar |
 
 - The id of the bar comes from `partId` of the core package. The function that keeps the value in range is `progress.clampValue`. The behaviour `progress` puts the template text in `aria-valuetext` too.
 - The line colour fails in print: there it is ink, so the filled part has 1:1 on the track (C-8). With `color.chart-context`, the filled part has 3:1 or more on the track in print. On the screen it has less (Q-15).

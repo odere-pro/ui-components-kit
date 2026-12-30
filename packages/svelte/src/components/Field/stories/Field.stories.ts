@@ -1,7 +1,8 @@
-import { field } from '@odere-pro/ui-components-kit-core';
-import { expect } from 'storybook/test';
+import { field, passwordShow } from '@odere-pro/ui-components-kit-core';
+import { expect, userEvent } from 'storybook/test';
 import Field from '../Field.svelte';
 import { tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { showsRing } from '@odere-pro/ui-components-kit-test-kit/focus-ring.ts';
 import { filledLook } from '@odere-pro/ui-components-kit-test-kit/filled-line.ts';
 import { gapBetween, reflowsAt } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import {
@@ -62,6 +63,43 @@ export const Password = {
     await expect(control).toHaveAttribute('type', 'password');
     await expect(control).toHaveValue('');
     await expect(control.getBoundingClientRect().height).toBe(34);
+  },
+};
+
+export const PasswordShow = {
+  args: fixtures.passwordShow,
+  play: async ({ canvasElement }: Play) => {
+    passwordShow.bindPasswordShows(canvasElement);
+    const control = controlOf(canvasElement);
+    const button = partOf(canvasElement, 'show');
+    const [box, place] = [control.getBoundingClientRect(), button.getBoundingClientRect()];
+    await expect([place.width, place.height]).toEqual([24, 24]);
+    await expect([place.top - box.top, box.right - place.right]).toEqual([5, 5]);
+    await expect(button).toHaveAccessibleName('Show password');
+    await showsRing(button);
+    await userEvent.type(control, 'blue-lamp-7');
+    await expect(control).toHaveAttribute('type', 'password');
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect(control).toHaveAttribute('type', 'text');
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(control).toHaveValue('blue-lamp-7');
+    button.blur();
+  },
+};
+
+export const LabelHidden = {
+  args: fixtures.labelHidden,
+  play: async ({ canvasElement }: Play) => {
+    const control = controlOf(canvasElement);
+    await expect(control).toHaveAccessibleName('Pieces of the wool blanket');
+    await expect(partOf(canvasElement, 'label').getBoundingClientRect().width).toBeLessThanOrEqual(
+      1,
+    );
+    const root = partOf(canvasElement, 'root').getBoundingClientRect();
+    await expect(root.height).toBe(34);
+    await expect(control.getBoundingClientRect().top).toBe(root.top);
   },
 };
 

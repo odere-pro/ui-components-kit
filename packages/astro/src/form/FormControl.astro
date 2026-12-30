@@ -6,15 +6,22 @@ import FormMessage from './FormMessage.astro';
 interface Props {
   root: Record<string, unknown>;
   label: string;
+  labelHidden?: boolean | undefined;
   parts: FormControlParts;
 }
 
-const { root, label, parts } = Astro.props;
+const { root, label, labelHidden, parts } = Astro.props;
 const { labelId, controlId, message = parts.emptyMessage, filled, help } = parts;
 ---
 
 <div {...root}>
-  <label data-part="label" id={labelId} for={controlId}>{label}</label>
+  <label
+    class={labelHidden === true ? 'ui-visually-hidden' : undefined}
+    data-part="label"
+    id={labelId}
+    for={controlId}
+    >{label}</label
+  >
   <slot name="value" />
   <div data-part="box"><slot /></div>
   <slot name="messages" />

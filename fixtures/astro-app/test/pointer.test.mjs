@@ -1,6 +1,7 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { openBrowser, openPage } from './site.mjs';
+import { assertLook } from './look.mjs';
 import { scrollTo } from './scripts.mjs';
 
 const FILL = '--ui-color-fill-quiet';
@@ -60,6 +61,18 @@ const looks = {
     rest: { background: 'rgba(0, 0, 0, 0)' },
     hover: { background: '--ui-color-surface' },
     held: { background: '--ui-color-surface' },
+  },
+  'a column name that sorts': {
+    selector: '.ui-table th:not([aria-sort]) > [data-ui-sort]:enabled:not([aria-disabled])',
+    rest: { text: '--ui-color-muted' },
+    hover: { text: '--ui-color-text' },
+    held: { text: '--ui-color-text' },
+  },
+  'a row name that chooses its row': {
+    selector: '.ui-table [data-ui-choose-row]:enabled',
+    rest: { line: '--ui-color-seal' },
+    hover: { line: '--ui-color-strong' },
+    held: { line: '--ui-color-strong' },
   },
   'a closed WorkSummary': {
     selector: '.ui-work-summary[aria-expanded="false"]',
@@ -122,51 +135,6 @@ before(async () => {
 });
 after(() => browser.close());
 
-const lookOf = (target, wanted, pseudo) =>
-  target.evaluate(
-    (element, [look, part]) => {
-      const {
-        backgroundColor,
-        borderTopColor,
-        color,
-        cursor,
-        filter,
-        opacity,
-        textDecorationColor,
-      } = getComputedStyle(element, part);
-      const probe = document.createElement('i');
-      element.parentElement.append(probe);
-      const colourOf = (value) => {
-        const token = getComputedStyle(probe).getPropertyValue(value).trim();
-        if (!CSS.supports('color', token)) throw new Error(`no colour token "${value}"`);
-        probe.style.color = `var(${value})`;
-        return getComputedStyle(probe).color;
-      };
-      const actual = {
-        background: backgroundColor,
-        cursor,
-        edge: borderTopColor,
-        filter,
-        line: textDecorationColor,
-        opacity,
-        text: color,
-      };
-      const pairs = Object.entries(look).map(([key, value]) => [
-        key,
-        actual[key],
-        value.startsWith('--') ? colourOf(value) : value,
-      ]);
-      probe.remove();
-      return pairs;
-    },
-    [wanted, pseudo],
-  );
-
-const assertLook = async (target, wanted, state, pseudo) => {
-  for (const [key, actual, expected] of await lookOf(target, wanted, pseudo))
-    assert.equal(actual, expected, `${state}: ${key}`);
-};
-
 for (const mode of ['light', 'dark'])
   describe(`the real pointer, ${mode}`, () => {
     let page;
@@ -211,6 +179,25 @@ for (const mode of ['light', 'dark'])
       await assertLook(target, { background: held }, `${value}, held`);
       await page.mouse.move(0, 0);
       await page.mouse.up();
+    }
+    await page.context().close();
+  });
+
+for (const mode of ['light', 'dark'])
+  test(`the close button of a Dialog shows rest, hover and held, ${mode}`, async () => {
+    const page = await openPage(browser, '/media/', { reducedMotion: 'reduce' });
+    await page.evaluate((value) => (document.documentElement.dataset.mode = value), mode);
+    const root = page.locator('.ui-dialog[data-close-only]').first();
+    await root.evaluate((dialog) => dialog.showModal());
+    const target = root.locator(':scope > [data-value="dismiss"]');
+    for (const [state, act, fill] of [
+      ['rest', () => page.mouse.move(0, 0), FILL],
+      ['hover', () => target.hover(), `${FILL}-hover`],
+      ['held', () => page.mouse.down(), `${FILL}-pressed`],
+    ]) {
+      await act();
+      await assertLook(target, { background: '--ui-color-surface' }, state);
+      await assertLook(target, { background: fill }, `${state}, fill`, '::before');
     }
     await page.context().close();
   });

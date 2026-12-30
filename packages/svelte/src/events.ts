@@ -5,16 +5,21 @@ import type {
   composerEvents,
   dialogEvents,
   entryList,
+  fileChoice,
+  fileFieldEvents,
   emptyStateEvents,
   errorNoteEvents,
   inlineDiffEvents,
   menuEvents,
   pagerEvents,
+  progressBarEvents,
   reviewPanelEvents,
   searchDialogEvents,
   searchWindow,
   statusBarEvents,
   summary,
+  tableChoices,
+  tableEvents,
   tabsEvents,
   tagFieldEvents,
   taskCardEvents,
@@ -37,9 +42,11 @@ export type ComponentEvents = {
   Dialog: Events<typeof dialogEvents>;
   EmptyState: Events<typeof emptyStateEvents>;
   ErrorNote: Events<typeof errorNoteEvents>;
+  FileField: Events<typeof fileFieldEvents, { chooseFiles: fileChoice.FileChoice }>;
   InlineDiff: Events<typeof inlineDiffEvents, { accept: Part; reject: Part; undo: Part }>;
   Menu: Events<typeof menuEvents, { choose: Choice }>;
   Pager: Events<typeof pagerEvents, { changePage: { page: number }; changeSize: { size: number } }>;
+  ProgressBar: Events<typeof progressBarEvents>;
   ReviewPanel: Events<typeof reviewPanelEvents, { showFile: { file: string } }>;
   SearchDialog: Events<
     typeof searchDialogEvents,
@@ -51,6 +58,10 @@ export type ComponentEvents = {
     }
   >;
   StatusBar: Events<typeof statusBarEvents, { chooseItem: Choice }>;
+  Table: Events<
+    typeof tableEvents,
+    { changeSort: tableChoices.TableSort; chooseRow: tableChoices.RowChoice }
+  >;
   Tabs: Events<typeof tabsEvents, { chooseTab: Choice; closeTab: Choice }>;
   TagField: Events<
     typeof tagFieldEvents,

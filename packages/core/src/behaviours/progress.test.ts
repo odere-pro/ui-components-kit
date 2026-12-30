@@ -1,5 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { bindProgress, clampValue, fillTemplate, percentRead, watchProgress } from './progress.ts';
+import {
+  bindProgress,
+  clampValue,
+  fillTemplate,
+  percentRead,
+  watchProgress,
+  bindProgressStops,
+} from './progress.ts';
 
 describe('C-1 progress', () => {
   it('gives the percent of the page that the reader passed', () => {
@@ -145,5 +152,24 @@ describe('W22-3 progress keeps the value in range and gives the value text', () 
 
   it('changes only the first {percent} of the template', () => {
     expect(fillTemplate('{percent}% and {percent}', 7)).toBe('7% and {percent}');
+  });
+});
+
+describe('Q-22 the button that stops the work', () => {
+  it('sends stop from the root, and hides after the cleanup', () => {
+    document.body.innerHTML =
+      '<div data-ui-progress-stop><button data-value="stop" hidden>Cancel</button></div>';
+    const button = document.querySelector('button') as HTMLButtonElement;
+    const heard: EventTarget[] = [];
+    const hear = (event: Event): void => void heard.push(event.target as EventTarget);
+    document.body.addEventListener('stop', hear);
+    const stop = bindProgressStops(document);
+    expect(button.hidden).toBe(false);
+    button.click();
+    stop();
+    button.click();
+    document.body.removeEventListener('stop', hear);
+    expect(heard).toEqual([button.parentElement]);
+    expect(button.hidden).toBe(true);
   });
 });

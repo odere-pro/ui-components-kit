@@ -41,6 +41,7 @@
   );
   const {
     label,
+    labelHidden,
     name,
     options,
     help,
@@ -55,10 +56,19 @@
   const parts = $derived(
     formControlParts('select', { help, message, invalidLabel, filledLabel: filled }, uid),
   );
-  const root = $derived(rootAttributes({ class: 'ui-select', 'data-part': 'root' }, attributes));
+  const root = $derived(
+    rootAttributes(
+      {
+        class: 'ui-select',
+        'data-part': 'root',
+        'data-label-hidden': labelHidden === true ? '' : undefined,
+      },
+      attributes,
+    ),
+  );
 </script>
 
-<FormControl {root} {label} {parts} follow={bound.follow} {filler}>
+<FormControl {root} {label} {labelHidden} {parts} follow={bound.follow} {filler}>
   <select
     data-part="control"
     id={parts.controlId}

@@ -63,3 +63,20 @@ export const InADialog = {
     }
   },
 };
+
+export const InADialogWithAClose = {
+  play: async ({ canvasElement }: Play) => {
+    canvasElement.style.inlineSize = '1440px';
+    const layer = firstOf<HTMLDialogElement>(canvasElement, 'dialog[data-close-only]');
+    if (!layer.open) layer.showModal();
+    await settled(layer);
+    const head = await fitted(layer);
+    twentieth(layer);
+    const edge = layer.getBoundingClientRect().top + layer.clientTop;
+    await expect(head.getBoundingClientRect().top).toBeCloseTo(edge, 0);
+    const close = firstOf<HTMLElement>(layer, '[data-value="dismiss"]').getBoundingClientRect();
+    const last = firstOf<HTMLElement>(layer, 'thead th:last-child').getBoundingClientRect();
+    await expect(close.top).toBeGreaterThanOrEqual(edge);
+    await expect(close.left - last.right).toBeGreaterThanOrEqual(12);
+  },
+};

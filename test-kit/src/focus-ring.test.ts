@@ -1,6 +1,6 @@
 import { beforeEach, expect, test } from 'vitest';
 import { firstOf } from './computed.ts';
-import { cutSides, showsEachRing } from './focus-ring.ts';
+import { cutSides, showsEachRing, showsRing } from './focus-ring.ts';
 import { addHtml, addStyle, clearPage } from './testing/page.ts';
 
 beforeEach(clearPage);
@@ -52,4 +52,20 @@ test('showsEachRing fails for a ring that is cut', async () => {
 test('showsEachRing fails when the room moves the content', async () => {
   const moves = '.box:has(button:focus) { padding: 4px; }';
   await expect(showsEachRing(pageWith(moves), '.box')).rejects.toThrow();
+});
+
+const ringOn = (css: string): Promise<void> => {
+  const colour = ':root { --ui-color-focus: #a02020; }';
+  const root = pageWith(`${colour} .box { padding: 4px; } button:focus { ${css} }`);
+  return showsRing(firstOf<HTMLElement>(root, 'button'));
+};
+
+test('showsRing passes for a ring of 2 px in the focus colour', async () => {
+  await ringOn('outline-color: #a02020;');
+});
+
+test('showsRing fails for another colour and for a thin ring', async () => {
+  await expect(ringOn('outline-color: #101010;')).rejects.toThrow();
+  clearPage();
+  await expect(ringOn('outline: 1px solid #a02020;')).rejects.toThrow();
 });

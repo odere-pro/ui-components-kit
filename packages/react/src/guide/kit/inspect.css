@@ -40,8 +40,9 @@
   min-inline-size: 0;
 }
 
-.kit-inspect-stage > [data-kit-part] > dialog[open]:not(:modal) {
+.kit-inspect-stage > [data-kit-part] > dialog:not(:modal) {
   position: static;
+  display: block;
   max-block-size: none;
 }
 

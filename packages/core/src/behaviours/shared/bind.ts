@@ -2,17 +2,17 @@ type Stop = () => void;
 
 const nothing: Stop = () => undefined;
 
-export function bindOnce(root: HTMLElement, bind: () => Stop | undefined): Stop {
-  if (root.dataset.uiBound !== undefined) return nothing;
+export function bindOnce(root: HTMLElement, bind: () => Stop | undefined, mark = 'uiBound'): Stop {
+  if (root.dataset[mark] !== undefined) return nothing;
   const stop = bind();
   if (!stop) return nothing;
-  root.dataset.uiBound = '';
+  root.dataset[mark] = '';
   let bound = true;
   return () => {
     if (!bound) return;
     bound = false;
     stop();
-    delete root.dataset.uiBound;
+    delete root.dataset[mark];
   };
 }
 

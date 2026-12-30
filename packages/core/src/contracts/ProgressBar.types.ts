@@ -1,12 +1,14 @@
-import { number, oneOf, optional, string, type Infer, type Shape } from './schema.ts';
+import { boolean, number, oneOf, optional, string, type Infer, type Shape } from './schema.ts';
 import { problemsOf } from './given.ts';
 import { emptyText } from './problems.ts';
 
 export const progressBarProps = {
-  value: number(),
+  value: optional(number()),
   label: string(),
   text: string(),
   max: optional(number()),
+  indeterminate: optional(boolean()),
+  stopLabel: optional(string()),
   template: optional(string()),
   detail: optional(string()),
   detailTemplate: optional(string()),
@@ -22,6 +24,11 @@ export const progressBarProblems = problemsOf(progressBarProps, (props) => {
     problems.push('detailStart: it needs a detailTemplate');
   const max = props.max ?? 100;
   if (!(max > 0)) problems.push(`max: ${max} is not above 0`);
-  if (Number.isNaN(props.value)) problems.push('value: NaN is not a number');
+  if (props.indeterminate === true && props.template !== undefined)
+    problems.push('indeterminate: a bar that follows the scroll has a known end');
+  if (props.indeterminate !== true && props.value === undefined)
+    problems.push('value: a bar with a known end needs a number');
   return problems;
 });
+
+export const progressBarEvents = ['stop'] as const;

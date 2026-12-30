@@ -10,12 +10,13 @@ timestamp: 2026-12-23T12:30:00Z
 
 - An item has 2 or more actions that the user needs only at times, such as copy, pin and delete.
 - A row or a card has no space for a button for each action. Set `iconAlone` and fill the slot `icon`.
+- The user changes how a part shows, such as the order of a list. Set `current` on the entry that applies now, and move it after `choose`.
 
 ## Use something else when
 
 - There is 1 action, or an action that the user needs often: use a Button.
 - The entries go to other pages: use an AppNav or a Link.
-- The user picks a value: use a Select.
+- The user picks a value in a form: use a Select.
 - The actions are those of the full app, and the user finds them by name: use a SearchDialog.
 - Up to about 5 actions have space next to each other: use a ButtonGroup.
 - The panel holds a form or details: use a Popover.
@@ -36,9 +37,11 @@ timestamp: 2026-12-23T12:30:00Z
 - `label` is always the name of the button, also with `iconAlone`. Name the item: "More actions of the run".
 - The arrow keys, Home, End and the first letter move through the entries. Escape closes the list.
 - The focus is back on the button before `choose` goes out. A Dialog that you open there gives the focus back to it.
+- The `current` entry has `aria-current`. Not each screen reader reads it, so say the choice in another place too, such as the label of the button. It goes past a `divider`.
 
 ## Mistakes
 
+- A `divider` between each 2 entries. Use 1 or 2 lines, for example above a delete.
 - `iconAlone` with an empty slot `icon`. The button then shows its label.
 - An `icon` that the library does not have. The build stops. The names have an underscore, such as `chat_multiple`.
 - Fewer than 2 items, or 2 items with the same `value`. The build stops.

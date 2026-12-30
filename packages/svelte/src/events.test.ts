@@ -41,6 +41,12 @@ const cases: Cases = {
   Dialog: { confirm: press('confirm'), dismiss: press('dismiss') },
   EmptyState: { start: press('start') },
   ErrorNote: { retry: press('retry') },
+  FileField: {
+    chooseFiles: {
+      steps: [['input[type="file"]', 'orders.csv']],
+      detail: { files: [{} as File], refused: [] },
+    },
+  },
   InlineDiff: {
     accept: { steps: [button('accept')], detail: { id: 'h1' } },
     reject: { steps: [button('reject')], detail: { id: 'h1' } },
@@ -53,6 +59,7 @@ const cases: Cases = {
       detail: { value: 'copy' },
     },
   },
+  ProgressBar: { stop: press('stop') },
   ReviewPanel: {
     showFile: {
       steps: [button('src/report.test.ts')],
@@ -63,6 +70,13 @@ const cases: Cases = {
   Pager: {
     changePage: { steps: ['[data-part="next"]'], detail: { page: 6 } },
     changeSize: { steps: [['select', '200']], detail: { size: 200 } },
+  },
+  Table: {
+    changeSort: {
+      steps: ['th[aria-sort] > button'],
+      detail: { column: 0, direction: 'descending' },
+    },
+    chooseRow: { steps: ['tbody tr:nth-child(2) td'], detail: { row: 1 } },
   },
   SearchDialog: {
     searchText: {
@@ -127,6 +141,10 @@ describe('a listener in a prop of a component', () => {
     for (const step of steps) {
       if (typeof step === 'string') await page.locator(step).first().click();
       else if (step[0] === 'select') await page.locator('select').first().selectOption(step[1]);
+      else if (step[0] === 'input[type="file"]')
+        await page
+          .locator(step[0])
+          .setInputFiles({ name: step[1], mimeType: 'text/csv', buffer: Buffer.from('store') });
       else await page.locator(step[0]).first().fill(step[1]);
     }
     return page.evaluate(() => window.testPage.heardEvents());

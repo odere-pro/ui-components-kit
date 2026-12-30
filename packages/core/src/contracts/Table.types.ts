@@ -3,6 +3,7 @@ import {
   listOf,
   mayBeEmpty,
   number,
+  oneOf,
   optional,
   string,
   type Infer,
@@ -25,7 +26,17 @@ export const tableProps = {
   total: optional(listOf(mayBeEmpty(string(), 'an empty cell'))),
   compact: optional(boolean()),
   stickyHead: optional(boolean()),
+  sortable: optional(listOf(number())),
+  sortColumn: optional(number()),
+  sortDirection: optional(oneOf(['ascending', 'descending'], 'ascending')),
+  chooseRows: optional(boolean()),
+  currentRow: optional(number()),
+  loading: optional(boolean()),
+  loadingLabel: optional(string()),
+  narrowHidden: optional(listOf(number())),
 } satisfies Shape;
+
+export const tableEvents = ['changeSort', 'chooseRow'] as const;
 
 export type TableProps = Infer<typeof tableProps>;
 
@@ -42,8 +53,23 @@ export const tableProblems = problemsOf(tableProps, (props) => {
   if (width > 0 && (!Number.isInteger(header) || header < 0 || header >= width))
     problems.push(`rowHeader: ${header} is not the index of a header cell`);
   else problems.push(...totalProblems(props.total, width, header));
-  for (const column of props.numeric ?? [])
-    if (!Number.isInteger(column) || column < 0 || column >= width)
-      problems.push(`numeric: ${column} is not the index of a header cell`);
+  const isColumn = (column: number) => Number.isInteger(column) && column >= 0 && column < width;
+  for (const name of ['numeric', 'sortable', 'narrowHidden'] as const)
+    for (const column of props[name] ?? [])
+      if (!isColumn(column)) problems.push(`${name}: ${column} is not the index of a header cell`);
+  const { sortColumn, sortDirection, currentRow } = props;
+  if (sortColumn !== undefined && !isColumn(sortColumn))
+    problems.push(`sortColumn: ${sortColumn} is not the index of a header cell`);
+  if (sortDirection !== undefined && sortColumn === undefined)
+    problems.push('sortDirection: the direction needs sortColumn');
+  if (props.narrowHidden?.includes(header) === true)
+    problems.push(`narrowHidden: column ${header} names each row, so it always shows`);
+  for (const column of new Set([...(props.sortable ?? []), sortColumn]))
+    if (column !== undefined && isColumn(column) && props.narrowHidden?.includes(column) === true)
+      problems.push(`narrowHidden: column ${column} sorts the rows, so it always shows`);
+  if (currentRow !== undefined && !(Number.isInteger(currentRow) && currentRow >= 0))
+    problems.push(`currentRow: ${currentRow} is not the index of a row`);
+  if (props.loading === true && props.loadingLabel === undefined)
+    problems.push('loading: a table that loads needs loadingLabel');
   return problems;
 });

@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { componentText, mediaOf, rulesOf } from './test/read.ts';
+import { blockOf, componentText, mediaOf, rulesOf } from './test/read.ts';
 
 const css = componentText('table');
 const base = css.slice(0, css.indexOf('@media print'));
@@ -40,6 +40,14 @@ test('M-5 the fill of a row has no fade with reduced motion', () => {
   assert.ok(has(reduced, "tbody > tr:not([data-part='detail-row'])", 'transition: none'));
 });
 
+test('K-11 a row name has the strong line on hover, and no fade with reduced motion', () => {
+  const name = '[data-ui-choose-row]';
+  assert.ok(has(base, `${name}:hover`, 'text-decoration-color: var(--ui-color-strong)'));
+  const reduced = mediaOf(css, '(prefers-reduced-motion: reduce)');
+  for (const button of [name, '[data-ui-sort]'])
+    assert.ok(has(reduced, button, 'transition: none'));
+});
+
 test('L-4 the box has room for a focus ring only while a control in a cell has the focus', () => {
   const rooms = rulesOf(base).filter(({ declarations }) =>
     declarations.includes('padding: var(--ui-space-3)'),
@@ -76,6 +84,12 @@ test('Q-22 the header row stays at the top edge of a Dialog or a Popover, over i
   }
 });
 
+test('Q-22 the close button of a Dialog covers no column of a table with a header row that stays', () => {
+  const content = `.ui-dialog[data-close-only]:has(.ui-table[data-ui-sticky-head]) > [data-part='content']`;
+  const room = 'padding-inline-end: calc(var(--ui-space-4) + var(--ui-height-control))';
+  assert.ok(has(componentText('dialog'), content, room));
+});
+
 test('Q-22 a bar of the Frame moves no header row of a Dialog or a Popover', () => {
   const places = rulesOf(componentText('frame')).filter(({ selectors }) =>
     selectors.join(', ').includes('.ui-table[data-fits]'),
@@ -92,4 +106,29 @@ test('Q-21 only a page with a script hides a note, and print shows no button and
   for (const sign of ['[data-ui-chevron]', "[data-value='dismiss']"])
     assert.ok(has(mediaOf(css, 'print'), sign, 'display: none'), sign);
   assert.ok(has(mediaOf(css, '(scripting: none)'), "[data-value='dismiss']", 'display: none'));
+});
+
+test('Q-28 a table that loads has the muted colour on its body text', () => {
+  assert.ok(has(base, "> table[aria-busy='true']", 'color: var(--ui-color-muted)'));
+});
+
+test('Q-29 a narrow column hides in a container under 440 px, and never in print', () => {
+  const narrow = blockOf(css, '@container ui-table (width < 440px)');
+  assert.ok(has(narrow, '[data-narrow-hidden]', 'display: none'));
+  const first = ':nth-child(1 of :not([data-narrow-hidden]))';
+  const line = 'border-inline-start: var(--ui-border-width) solid var(--ui-color-strong)';
+  assert.ok(has(narrow, first, line));
+  assert.ok(
+    has(narrow, ':nth-last-child(1 of :not([data-narrow-hidden]))', 'padding-inline-end: 0'),
+  );
+});
+
+test('Q-30 the box has 21 px of room only while an AgentAura works in a cell', () => {
+  const working = ':has(:is(th, td) [data-ui-aura][data-working])';
+  assert.ok(has(base, `.ui-table:not([data-fits])${working}`, 'padding: var(--ui-space-5)'));
+  assert.ok(
+    rulesOf(css).every(
+      ({ selectors }) => !/data-ui-aura\](?!\[data-working)/.test(selectors.join(', ')),
+    ),
+  );
 });

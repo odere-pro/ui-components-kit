@@ -8,6 +8,7 @@ type Props = {
   root: Record<string, unknown>;
   ref: Ref<HTMLDivElement>;
   label: string;
+  labelHidden?: boolean | undefined;
   parts: FormControlParts;
   children: ReactNode;
   value?: ReactNode;
@@ -20,6 +21,7 @@ export default function FormControl({
   root,
   ref,
   label,
+  labelHidden,
   parts,
   children,
   value,
@@ -31,7 +33,12 @@ export default function FormControl({
   const message = parts.message ?? parts.emptyMessage;
   return (
     <div {...root} ref={ref}>
-      <label data-part="label" id={labelId} htmlFor={controlId}>
+      <label
+        className={labelHidden === true ? 'ui-visually-hidden' : undefined}
+        data-part="label"
+        id={labelId}
+        htmlFor={controlId}
+      >
         {label}
       </label>
       {value}

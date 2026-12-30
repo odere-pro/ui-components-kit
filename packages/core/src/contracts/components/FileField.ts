@@ -9,6 +9,7 @@ export const fileField = defineContract({
     ...formControlProps,
     accept: optional(string()),
     multiple: optional(boolean()),
+    dropLabel: optional(string()),
   },
   fixtures: {
     default: {
@@ -18,6 +19,13 @@ export const fileField = defineContract({
       help: 'A CSV file of 5 MB or less',
     },
     multiple: { label: 'Images of the store', name: 'images', accept: 'image/*', multiple: true },
+    dropLabel: {
+      label: 'List of the orders',
+      name: 'orders',
+      accept: '.csv,text/csv',
+      dropLabel: 'Drop a CSV file here, or choose one.',
+      help: 'A CSV file of 5 MB or less',
+    },
     invalid: {
       label: 'List of the orders (required)',
       name: 'orders',
@@ -39,6 +47,8 @@ export const fileField = defineContract({
     },
   },
 });
+
+export const fileFieldEvents = ['chooseFiles'] as const;
 
 export type FileFieldProps = PropsOf<typeof fileField>;
 

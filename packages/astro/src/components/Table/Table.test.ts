@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { table } from '@odere-pro/ui-components-kit-core';
 import Table from './Table.astro';
-import * as stories from './Table.stories.ts';
+import * as base from './Table.stories.ts';
+import * as choices from './stories/TableChoices.stories.ts';
+
+const stories = { ...base, ...choices };
 
 const render = async (props: object | undefined) => {
   const container = await AstroContainer.create();

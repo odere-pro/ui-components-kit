@@ -1,5 +1,5 @@
 import { expect, userEvent } from 'storybook/test';
-import { firstOf } from './computed.ts';
+import { firstOf, tokenRgb } from './computed.ts';
 
 const PART_OF_A_PIXEL = 0.5;
 
@@ -29,6 +29,16 @@ export const cutSides = (control: Element): string[] => {
     if (ring.bottom > shown.bottom + PART_OF_A_PIXEL) cut.add('bottom');
   }
   return [...cut];
+};
+
+export const showsRing = async (control: HTMLElement): Promise<void> => {
+  control.focus();
+  await expect(control).toHaveFocus();
+  const { outlineStyle, outlineWidth, outlineOffset, outlineColor } = getComputedStyle(control);
+  await expect([outlineStyle, outlineWidth, outlineOffset]).toEqual(['solid', '2px', '2px']);
+  await expect(outlineColor).toBe(tokenRgb('--ui-color-focus'));
+  await expect(cutSides(control)).toEqual([]);
+  control.blur();
 };
 
 export const showsEachRing = async (root: HTMLElement, selector: string): Promise<void> => {

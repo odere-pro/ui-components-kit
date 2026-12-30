@@ -193,7 +193,7 @@ describe('the clean text', () => {
     expect(snippetsOf('  type Props = CardProps;')).toEqual([]);
   });
 
-  it('names each prop that takes bind, on the form controls and the Disclosure only', () => {
+  it('names each prop that takes bind, on the form controls, the Dialog and the Disclosure only', () => {
     const boundIn = (name: string) => page(`${name}.md`).matchAll(/Works with `bind:(\w+)`/g);
     const bound = names.flatMap((name) =>
       [...boundIn(name)].map(([, prop]) => `${name}.${String(prop)}`),
@@ -205,6 +205,7 @@ describe('the clean text', () => {
       'Checkbox.indeterminate',
       'CheckboxGroup.filledLabel',
       'CheckboxGroup.values',
+      'Dialog.open',
       'Disclosure.open',
       'Field.filledLabel',
       'Field.value',

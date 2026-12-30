@@ -2,7 +2,7 @@
 
 import '@odere-pro/ui-components-kit-css/components/button.css';
 import '@odere-pro/ui-components-kit-css/components/menu.css';
-import { useId, type ComponentProps, type ReactNode } from 'react';
+import { Fragment, useId, type ComponentProps, type ReactNode } from 'react';
 import {
   givenProps,
   menu,
@@ -13,6 +13,7 @@ import {
   rootAttributes,
   type MenuProps as ContractProps,
 } from '@odere-pro/ui-components-kit-core';
+import { checkmark16 } from '@odere-pro/ui-components-kit-icons';
 import { checked } from '../../checked.ts';
 import { takeEvents, useEvents, type EventProps } from '../../events.ts';
 import Icon from '../../Icon.tsx';
@@ -55,19 +56,27 @@ export default function Menu({ icon, ref: page, ...props }: MenuProps) {
         {icon}
       </Button>
       <div id={listId} data-part="list" role="menu" popover="manual" aria-labelledby={triggerId}>
-        {items.map((item) => (
-          <button
-            key={item.value}
-            type="button"
-            data-part="entry"
-            role="menuitem"
-            tabIndex={-1}
-            data-value={item.value}
-            aria-disabled={item.disabled === true ? 'true' : undefined}
-          >
-            <EntryIcon name={item.icon} />
-            <span>{item.label}</span>
-          </button>
+        {items.map((item, i) => (
+          <Fragment key={item.value}>
+            {item.divider === true && i > 0 && <div role="separator" data-part="divider" />}
+            <button
+              type="button"
+              data-part="entry"
+              role="menuitem"
+              tabIndex={-1}
+              data-value={item.value}
+              aria-current={item.current === true ? 'true' : undefined}
+              aria-disabled={item.disabled === true ? 'true' : undefined}
+            >
+              <EntryIcon name={item.icon} />
+              <span>{item.label}</span>
+              {item.current === true && (
+                <span data-part="check">
+                  <Icon svg={checkmark16} />
+                </span>
+              )}
+            </button>
+          </Fragment>
         ))}
       </div>
     </div>

@@ -30,7 +30,7 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 - 2 steps in is the gap inside one part, for example a label to a title or a field to its help text.
 - A message of the user has P at its sides, and 2 steps in above and below its text. The space between 2 paragraphs is 1 step in.
 - A control is P × 2.618 (φ²) high. So a padding of 13 px gives 34 px, and 21 px gives 55 px.
-- `height.small` is for display only. It is never pressable. A pressable part uses `height.control` or larger, so it meets the target size of 24 px of WCAG 2.2.
+- `height.small` is for display only. It is never pressable. A pressable part uses `height.control` or larger, so it meets the target size of 24 px of WCAG 2.2. The button in a password field is the exception: it is 24 by 24 px, because it sits inside a control of 34 px (K-4).
 - A menu is the exception to the padding of a popover, because 21 px around rows of 34 px makes the list too large. The list sits 8 px (`space.3`) from its button.
 - A button with an icon alone is square: 34 by 34 px, or 55 by 55 px as a large control.
 - The gap between fields is the gap of the container: 13 px in a card, 21 px in a dialog.
@@ -43,7 +43,7 @@ Each component has one padding P, a Fibonacci number. Each step inward is one Fi
 - A side slot of a frame touches the edge of the viewport. Its focus ring is inside its edge, from 2 px to 4 px in, so the viewport cannot cut it. An entry of a menu has the same ring inside its edge, so the ring does not touch the next entry. While the ring shows, a pressed entry has the hover fill, because the ring has less than 3:1 on the pressed fill in dark mode. A ring inside an ink fill has the page colour, because the ring has 2.67:1 on that fill in the classic dark mode.
 - The border is inside the size. A button of 34 px is 34 px with its border. In CSS the padding is P − 1 px, so the space from the edge to the text is P. A menu and a toast are the exception: their line is around the padding P.
 - Every control has a border. A filled control has a transparent border, so a filled control and an outline control have the same size and the same text position. An entry of a menu has no border, because the list has the line.
-- A component has a fill or a visible border, not both. A card has a fill and no border. A menu, a toast, a dialog and a swatch are the exceptions. A menu and a toast have a fill, a 1 px line and the soft shadow (K-4 of [components.md](components.md)). A dialog has a fill and its own shadow, with no line (K-8). The swatch of a colour value has a fill and an edge too (A-6 of [agent-parts.md](agent-parts.md)). In print, a card has the line edge (C-8 of [colour.md](colour.md)).
+- A component has a fill or a visible border, not both. A card has a fill and no border. A menu, a toast, a dialog and a swatch are the exceptions. A menu and a toast have a fill, a 1 px line and the soft shadow (K-4 of [components.md](components.md)). A dialog has a fill and its own shadow, with no line (K-8). The swatch of a colour value has a fill and an edge too (A-6 of [agent-parts.md](agent-parts.md)). So has the drop area of a file field while a file is over it (K-4). In print, a card has the line edge (C-8 of [colour.md](colour.md)).
 - Only a menu, a toast and a dialog have a shadow. The light of the agent aura is not a shadow of the part (A-4 of [agent-parts.md](agent-parts.md)). The table below gives the values. They are the same in each mode.
 - The line of a table row is inside the row height. K-7 of [components.md](components.md) gives the row heights.
 
@@ -73,7 +73,7 @@ The edge of a control must have a contrast of 3:1 or more, from the Web Content 
 
 - The radius is 1 Fibonacci step below the padding P. A message of the user is the exception: its radius is P. For a control, the radius is its height ÷ 4.236 (φ³).
 - A continuous corner starts its curve earlier and ends it more softly than a circle. In CSS, `corner-shape: squircle` gives this curve. A browser without that property shows a round corner of the same radius.
-- Nested corners follow the iOS rule: the inner radius is the outer radius minus the padding. In this system the padding is always larger than the outer radius, so an inner part keeps its own radius. A menu and a toast are the exception: their padding is smaller than their radius of 13 px. An entry has 8 px, which is 13 px less the padding of 5 px. A message of the user holds only text, so it has no inner part.
+- Nested corners follow the iOS rule: the inner radius is the outer radius minus the padding. In this system the padding is always larger than the outer radius, so an inner part keeps its own radius. A menu and a toast are the exception: their padding is smaller than their radius of 13 px. An entry has 8 px, which is 13 px less the padding of 5 px. The button in a password field is an exception too: it has the smallest corner, 5 px (K-4). A message of the user holds only text, so it has no inner part.
 - These stay square: tables and their rows, dividers, chart bars, the page, the side column, the seal mark and the swatch of a colour value (A-6 of [agent-parts.md](agent-parts.md)).
 
 ## Button states (K-2)
@@ -98,6 +98,7 @@ A button that sends is always as wide as the longer one of its 2 labels. So its 
 | New content | A new message, a dialog or a toast rises 10 px as it fades in. A dialog and a toast go at once | 200 ms, `cubic-bezier(.165, .84, .44, 1)` |
 | Menus and popovers | The menu grows from 92% and 6 px lower, with a small overshoot. It closes at once | 450 ms, `cubic-bezier(.34, 1.3, .64, 1)` |
 | Working text | A light band moves once across the words of each new step. No spinner | 2 s, linear |
+| A bar with no known end | The broken line of K-12 moves once to the end side. Open: Q-22 of `specs/ProgressBar.md` | 2 s, linear |
 | Agent aura | See [agent-parts.md](agent-parts.md) | 2 pulses that stop after 5 s, 450 ms fade |
 | Scroll to a target | A link to a part of the same page scrolls the view smoothly | `scroll-behavior: smooth` |
 | Page change | The new page replaces the old one at once, and it starts at its place at once | No transition |

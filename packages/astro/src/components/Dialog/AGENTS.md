@@ -25,6 +25,8 @@ All files of the Dialog are in this folder: the code, the example, the stories a
 | `example/Dialog.astro` | The example: the code to copy for a first use |
 | `example/DialogExample.stories.ts` | Shows the example in Storybook |
 | `stories/Dialog.stories.ts` | The states in Storybook, each with its check |
+| `stories/DialogDetails.astro` | Used by the stories only |
+| `stories/DialogDetails.stories.ts` | More cases in Storybook, each with its check |
 | `stories/DialogWithField.astro` | Used by the stories only |
 | `stories/DialogWithField.stories.ts` | More cases in Storybook, each with its check |
 
@@ -32,7 +34,7 @@ The component needs:
 
 - Other components: [Button](../Button)
 - Shared files: [page-binds.ts](../../page-binds.ts)
-- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
+- Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".
 

@@ -12,6 +12,8 @@ export const formControlProps = {
   disabled: optional(boolean()),
 };
 
+export const labelHiddenProps = { labelHidden: optional(boolean()) };
+
 export const filledProps = {
   filledLabel: optionalText('the part keeps a hidden place for the line, so a script can show it'),
 };

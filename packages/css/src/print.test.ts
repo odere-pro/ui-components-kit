@@ -75,6 +75,7 @@ test('C-8 no part prints a button that sends an action', () => {
     ['task-card', '.ui-task-card > .ui-button'],
     ['card', ".ui-card > [data-part='actions']"],
     ['empty-state', '.ui-empty-state > .ui-button'],
+    ['progress-bar', '.ui-progress-bar > .ui-button'],
     ['error-note', ".ui-error-note > [data-part='body'] > .ui-button"],
   ] as const) {
     const css = componentText(name);
@@ -138,4 +139,13 @@ test('L-2 the Lead is as wide as the measure at most', () => {
   assert.ok(
     declared(componentText('lead'), '.ui-lead', 'max-inline-size: var(--ui-width-measure)'),
   );
+});
+
+test('Q-3 a drop area prints as a normal file field', () => {
+  const print = mediaOf(componentText('file-field'), 'print');
+  const box = ".ui-file-field > [data-part='box']";
+  assert.ok(declared(print, `${box} > [data-part='drop']`, 'display: none'));
+  assert.ok(declared(print, `${box}:has(> [data-part='drop']:not([hidden]))`, 'border: 0'));
+  const drop = `[data-mode='print'] ${box} > [data-part='drop']`;
+  assert.ok(declared(componentText('file-field'), drop, 'display: none'));
 });

@@ -21,6 +21,7 @@ const {
   name,
   accept,
   multiple,
+  dropLabel,
   help,
   message,
   invalidLabel,
@@ -29,7 +30,10 @@ const {
   ...attributes
 } = givenProps(fileField.props, Astro.props);
 const parts = formControlParts('file-field', { help, message, invalidLabel });
-const root = rootAttributes({ class: 'ui-file-field', 'data-part': 'root' }, attributes);
+const root = rootAttributes(
+  { class: 'ui-file-field', 'data-part': 'root', 'data-ui-file-field': '' },
+  attributes,
+);
 ---
 
 <FormControl root={root} label={label} parts={parts}
@@ -44,4 +48,12 @@ const root = rootAttributes({ class: 'ui-file-field', 'data-part': 'root' }, att
     disabled={disabled === true}
     aria-invalid={parts.message === undefined ? undefined : 'true'}
     aria-describedby={parts.describedBy}
-/></FormControl>
+  />{dropLabel !== undefined && <p data-part="drop" hidden>{dropLabel}</p>}</FormControl
+>
+
+<script>
+  import { fileChoice } from '@odere-pro/ui-components-kit-core';
+  import { bindOnPages } from '../../page-binds.ts';
+
+  bindOnPages(() => fileChoice.bindFileChoices(document));
+</script>

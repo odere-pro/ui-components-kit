@@ -1,0 +1,34 @@
+---
+import AgentAura from '../../AgentAura/AgentAura.astro';
+import Button from '../../Button/Button.astro';
+import Table from '../Table.astro';
+import { agentRows, agentTable } from './agent-rows.ts';
+---
+
+<div data-story-page style="padding: 21px">
+  <Table {...agentTable}>
+    <Fragment slot="rowsContent">
+      <thead>
+        <tr>
+          {agentTable.head.map((text) => <th scope="col">{text}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {agentRows.map(({ first, name, last }) => <tr>
+          <td>
+            <AgentAura stateLabel={`agent-2 reads ${name}`} working={first}>
+              <Button label="Read" />
+            </AgentAura>
+          </td>
+          <th scope="row" data-short>{name}</th>
+          <td>
+            <AgentAura stateLabel={`agent-2 packs ${name}`} working={last}>
+              <Button label="Pack" />
+            </AgentAura>
+          </td>
+        </tr>)}
+      </tbody>
+    </Fragment>
+  </Table>
+  <p>14 orders wait.</p>
+</div>

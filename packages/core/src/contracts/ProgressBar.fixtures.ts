@@ -20,6 +20,21 @@ export const progressBarFixtures = {
     detail: 'Part 2 of 9',
     variant: 'plain',
   },
+  indeterminate: { indeterminate: true, label: 'Order list of the stores', text: 'Reading' },
+  stopLabel: {
+    value: 3,
+    max: 9,
+    label: 'Stores in the report',
+    text: '3 of 9',
+    stopLabel: 'Cancel',
+  },
+  dottedIndeterminate: {
+    indeterminate: true,
+    label: 'Order list of the stores',
+    text: 'Reading',
+    stopLabel: 'Cancel',
+    variant: 'dotted',
+  },
   dotted: {
     value: 11,
     label: 'Read so far',

@@ -81,7 +81,6 @@
       confirmLabel="Delete"
       cancelLabel="Cancel"
       destructive
-      open
       data-rules-still
     />
   </PartNumbers>

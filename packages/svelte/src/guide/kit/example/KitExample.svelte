@@ -40,7 +40,6 @@
         confirmLabel="Delete the run"
         cancelLabel="Cancel"
         destructive
-        open
       />
     </KitInspect>
   </KitSection>

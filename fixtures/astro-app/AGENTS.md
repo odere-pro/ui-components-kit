@@ -65,6 +65,7 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 | `test/scripts.mjs` | One check for each component with a script. A check uses the component as a user does and reads the result |
 | `test/form-scripts.mjs` | The same checks for the parts of a form. `test/scripts.mjs` takes them |
 | `test/aura-works.mjs` | The check of the AgentAura for `test/scripts.mjs`: the place and the corner of the ring with 2 looks of the root, and no sideways scroll |
+| `test/look.mjs` | `assertLook` reads the computed look of a part and compares it with the tokens. `test/pointer.test.mjs` uses it |
 | `test/layer-scripts.mjs` | The same checks for the parts that open a window or a panel: Dialog, Figure and Popover. `test/scripts.mjs` takes them |
 | `test/filled.mjs` | The checks of the line that says who filled a form part. `takesOver` proves that the line shows, and that it goes away when the user changes the value |
 | `test/scroll.test.mjs` | A page change with the `ClientRouter`, Back and forward start at their place at once. A link to a part of the page glides, and jumps with reduced motion |

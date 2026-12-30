@@ -30,6 +30,7 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Figure.src': 'a picture from src needs alt text',
   'Field.min': 'the type "text" has no min',
   'Field.max': 'the type "text" has no max',
+  'Field.showLabel': 'the type "text" hides no text',
   'Field.step': 'the type "text" has no step',
   'TaskCard.agent': 'the name of an agent needs its hidden word',
   'Breadcrumbs.items.0.href': 'each item before the last one needs an address',
@@ -39,6 +40,8 @@ const REFUSED: Readonly<Record<string, string>> = {
   'StatusBar.items.0.expanded': 'expanded needs a value',
   'BarList.markedLabel': 'no row is marked',
   'AppNav.items.0.group': 'an item with no group is after a group',
+  'Table.sortDirection': 'the direction needs sortColumn',
+  'Table.loading': 'a table that loads needs loadingLabel',
   'Tabs.items.0.panel': NO_VIEW,
   'Tabs.items.0.href': NO_VIEW,
   'Tabs.items.0.icon': NO_VIEW,
@@ -55,7 +58,10 @@ const SAMPLES: Props = {
   'StatTiles.tiles.0.verdict': { label: 'Goal met', tone: 'pass' },
 };
 
-const NEEDED: Readonly<Record<string, Props>> = { FilterBar: { table: 'orders' } };
+const NEEDED: Readonly<Record<string, Props>> = {
+  FilterBar: { table: 'orders' },
+  ProgressBar: { value: 30 },
+};
 const large = { caption: 'The steps', closeLabel: 'Close' };
 const START = { previous: { href: '#start', label: 'Previous: Start' } };
 const USE = { next: { href: '#use', label: 'Next: Use it' } };
@@ -68,10 +74,31 @@ const CARD_TEXTS = {
   removedText: '{card} is removed',
 };
 const TYPES = { filters: [{ value: '', label: 'All' }] };
-const COUNTED = { detail: 'Start', detailTemplate: 'Part {part} of {total}' };
 const ACTIONS = { actionsLabel: 'Actions' };
 
+const CLOSE = { closeLabel: 'Close' };
+const PAIR = { confirmLabel: 'Send it', cancelLabel: 'Cancel' };
+
+const DONE = { value: 30 };
+const COUNTED = { ...DONE, detail: 'Start', detailTemplate: 'Part {part} of {total}' };
+
 const NEEDS: Needs = {
+  'ProgressBar.value': { bare: { indeterminate: true } },
+  'ProgressBar.indeterminate': { alone: DONE, bare: DONE },
+  'ProgressBar.max': { alone: DONE, bare: DONE },
+  'ProgressBar.stopLabel': { alone: DONE, bare: DONE },
+  'ProgressBar.template': { alone: DONE, bare: DONE },
+  'ProgressBar.detail': { alone: DONE, bare: DONE },
+  'ProgressBar.detailTemplate': { alone: DONE, bare: DONE },
+  'ProgressBar.variant': { alone: DONE, bare: DONE },
+
+  'Dialog.text': { alone: CLOSE, bare: CLOSE },
+  'Dialog.confirmLabel': { alone: { cancelLabel: 'Cancel' }, bare: CLOSE },
+  'Dialog.cancelLabel': { alone: { confirmLabel: 'Send it' }, bare: CLOSE },
+  'Dialog.closeLabel': { bare: PAIR },
+  'Dialog.destructive': { alone: PAIR, bare: PAIR },
+  'Dialog.open': { alone: CLOSE, bare: CLOSE },
+  'Dialog.wide': { alone: CLOSE, bare: CLOSE },
   'SearchDialog.filterKeys': { alone: TYPES, bare: TYPES },
   'SearchDialog.groups.0.items.0.actions': { alone: ACTIONS, bare: ACTIONS },
   'SearchDialog.groups.0.items.0.actions.0.icon': { alone: ACTIONS, bare: ACTIONS },

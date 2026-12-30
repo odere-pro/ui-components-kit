@@ -1,4 +1,4 @@
-import { fileField } from '@odere-pro/ui-components-kit-core';
+import { fileChoice, fileField } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent } from 'storybook/test';
 import FileField from './FileField.astro';
 import { colourOf } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
@@ -53,6 +53,41 @@ export const Multiple = {
   play: async (play: Play) => {
     await look(play, EDGE, flush);
     await expect(controlOf(play.canvasElement)).toHaveAttribute('multiple');
+  },
+};
+
+export const DropLabel = {
+  args: fixtures.dropLabel,
+  play: async ({ canvasElement }: Play) => {
+    fileChoice.bindFileChoices(canvasElement);
+    const control = controlOf(canvasElement) as HTMLInputElement;
+    const box = control.parentElement as HTMLElement;
+    const heard: string[][] = [];
+    const hear = (event: Event) => {
+      const { files, refused } = (event as CustomEvent<fileChoice.FileChoice>).detail;
+      heard.push([...files, ...refused].map(({ name }) => name));
+    };
+    canvasElement.addEventListener('chooseFiles', hear);
+    const drag = (type: string, names: string[]) => {
+      const dataTransfer = new DataTransfer();
+      names.forEach((name) => dataTransfer.items.add(new File(['store'], name)));
+      box.dispatchEvent(new DragEvent(type, { dataTransfer, bubbles: true, cancelable: true }));
+    };
+    const style = getComputedStyle(box);
+    await expect([style.borderTopStyle, style.borderTopWidth]).toEqual(['dashed', '1px']);
+    await expect([style.borderTopLeftRadius, style.paddingTop]).toEqual(['13px', '12px']);
+    await expect(style.borderTopColor).toBe(tokenRgb(EDGE));
+    drag('dragover', ['orders.csv']);
+    await expect(style.borderTopStyle).toBe('solid');
+    await expect(style.backgroundColor).toBe(colourOf(canvasElement, '--ui-color-fill-quiet'));
+    drag('dragleave', []);
+    await expect(style.borderTopStyle).toBe('dashed');
+    drag('drop', ['shelf.png']);
+    await expect(control.files).toHaveLength(0);
+    drag('drop', ['shelf.png', 'orders.csv']);
+    await expect([...(control.files ?? [])].map(({ name }) => name)).toEqual(['orders.csv']);
+    await expect(heard).toEqual([['shelf.png'], ['orders.csv', 'shelf.png']]);
+    canvasElement.removeEventListener('chooseFiles', hear);
   },
 };
 
