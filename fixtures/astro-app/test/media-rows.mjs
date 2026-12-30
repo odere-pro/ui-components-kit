@@ -2,7 +2,8 @@ const band = '.ui-agent-state[data-state="working"] > span:last-child';
 const title = '.ui-progress-log summary[data-state="working"] > [data-part="title"]';
 const cards = '.ui-card, .ui-change-preview, .ui-review-panel, .ui-task-card';
 const page = '.ui-app-nav a[aria-current="page"]';
-const pressed = '.ui-button[aria-pressed="true"]';
+const pressed = ':not(.ui-mode-switch) > .ui-button[aria-pressed="true"]';
+const darkMode = '.ui-mode-switch > .ui-button[aria-pressed="true"]';
 const openLine = '.ui-work-summary[aria-expanded="true"]';
 const current = '.ui-review-panel > ul > li > .ui-button[aria-current="true"]';
 const currentLink =
@@ -181,6 +182,7 @@ export const rows = {
     [pressed, 'background-color', 'Highlight'],
     [pressed, 'color', 'HighlightText'],
     [`${pressed} > svg`, 'color', 'HighlightText'],
+    [darkMode, 'color', 'ButtonText'],
     [openLine, 'background-color', 'Highlight'],
     [openLine, 'color', 'HighlightText'],
     [openLine, 'outline-color', 'CanvasText'],

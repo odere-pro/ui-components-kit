@@ -1,5 +1,5 @@
 ---
-description: "A button that changes the full page between the dark mode and the light mode. It keeps the choice for the next visit. For another setting, use a Checkbox or a Button."
+description: "A button with a sun or a moon that changes the full page between the dark mode and the light mode. It keeps the choice for the next visit. For another setting, use a Checkbox or a Button."
 tags: [advice, component]
 timestamp: 2026-12-23T12:30:00Z
 ---
@@ -22,6 +22,7 @@ timestamp: 2026-12-23T12:30:00Z
 
 ## Accessibility
 
+- The button shows an icon alone: a sun in the dark mode, and a moon in the light mode. The label is only for a screen reader.
 - A screen reader reads the label and the state: "Dark mode, toggle button, pressed". The button is pressed in the dark mode.
 - The key of `shortcut` works only while the button has the focus. It is T when you do not set it.
 - After a change, a screen reader reads the new state. The label does not change.

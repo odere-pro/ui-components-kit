@@ -11,7 +11,9 @@ import {
   rootAttributes,
   type ModeSwitchProps as ContractProps,
 } from '@odere-pro/ui-components-kit-core';
+import { weatherMoon16, weatherSunny16 } from '@odere-pro/ui-components-kit-icons';
 import { checked } from '../../checked.ts';
+import Icon from '../../Icon.tsx';
 import { useRoot, useShown } from '../../use-root.ts';
 
 export type ModeSwitchProps = ContractProps &
@@ -36,11 +38,14 @@ export default function ModeSwitch({ ref: page, ...props }: ModeSwitchProps) {
         className="ui-button"
         type="button"
         data-variant="plain"
+        data-icon-alone=""
         aria-pressed="true"
         aria-keyshortcuts={mode.keyShortcuts(shortcut)}
         hidden
       >
-        {label}
+        <Icon svg={weatherSunny16} />
+        <Icon svg={weatherMoon16} />
+        <span className="ui-visually-hidden">{label}</span>
       </button>
     </span>
   );
