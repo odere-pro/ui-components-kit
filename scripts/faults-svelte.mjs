@@ -79,7 +79,7 @@ export const svelteFaults = [
     on: 'components/Part/',
     fault: 'The title of a Part starts a fraction of a pixel too far from its number',
     file: sveltePart('Part'),
-    find: '{` ${title}`}{:else}{title}{/if}',
+    find: '{/if}{showNumber\n        ? ` ${title}`\n        : title}',
     replace: "{' '}{/if}{title}",
   },
   {
@@ -88,7 +88,7 @@ export const svelteFaults = [
     on: 'components/Section/',
     fault: 'The title of a Section starts a fraction of a pixel too far from its number',
     file: sveltePart('Section'),
-    find: '{words}',
+    find: '{number ===\n      undefined\n        ? title\n        : ` ${title}`}',
     replace: "{#if number !== undefined}{' '}{/if}{title}",
   },
   {

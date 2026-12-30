@@ -25,7 +25,6 @@
     linkLabel,
     ...attributes
   } = $derived(givenProps(section.props, checked('Section', props, sectionProblems)));
-  const words = $derived(number === undefined ? title : ` ${title}`);
   const root = $derived(
     rootAttributes({ class: 'ui-section', id, tabindex: -1, 'data-section': '' }, attributes),
   );
@@ -35,7 +34,10 @@
   <svelte:element this={level === 3 ? 'h3' : 'h2'}>
     {#if number !== undefined}<span data-part="number">
         {number}
-      </span>{#if titleContent}{' '}{/if}{/if}{#if titleContent}{@render titleContent()}{:else}{words}{/if}{#if linkLabel !== undefined}<Link
+      </span>{/if}{#if titleContent}{#if number !== undefined}{' '}{/if}{@render titleContent()}{:else}{number ===
+      undefined
+        ? title
+        : ` ${title}`}{/if}{#if linkLabel !== undefined}<Link
         {...headingLink(id, linkLabel)}
       />{/if}
   </svelte:element>{@render children?.()}
