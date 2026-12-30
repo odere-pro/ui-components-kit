@@ -32,7 +32,7 @@
   <header>
     {#if kicker.trim() !== ''}<Kicker text={kicker} />{/if}
     <svelte:element this={level === 2 ? 'h2' : 'h1'}>
-      {#if showNumber}<span data-part="number">{number}.</span>{' '}{/if}{title}
+      {#if showNumber}<span data-part="number">{number}.</span>{` ${title}`}{:else}{title}{/if}
     </svelte:element>
     {#if lead !== undefined}<Lead text={lead} />{/if}
   </header>

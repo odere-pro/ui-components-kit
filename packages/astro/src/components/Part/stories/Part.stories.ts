@@ -8,6 +8,7 @@ import {
   paragraphs,
   reflowsAt,
   takesTextWidth,
+  textNodesOf,
 } from '@odere-pro/ui-components-kit-test-kit/layout.ts';
 import SectionPair from '../../../test/SectionPair.astro';
 import TextBlocks from '../../../test/TextBlocks.astro';
@@ -100,6 +101,7 @@ export const ShowNumber = {
     const heading = firstOf<HTMLElement>(canvasElement, 'section.ui-part > header > h1');
     const number = getComputedStyle(firstOf(heading, '[data-part="number"]'));
     await expect(heading).toHaveTextContent(/^1\. Start$/);
+    await expect(textNodesOf(heading)).toEqual([' Start']);
     const titles = [...canvasElement.querySelectorAll('h2')].map((title) => title.textContent);
     await expect(titles).toEqual(['1.1 Install', '1.2 Run']);
     await expect(number.color).toBe(tokenRgb('--ui-color-muted'));

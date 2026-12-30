@@ -112,5 +112,6 @@ An app can write `bind:value`, `bind:values` or `bind:checked` on a form control
 6. Bind a behaviour on the root with `{@attach whileShown(dialogOpening.bindDialog)}`. Use the function for 1 root, not the function for a whole page. If the behaviour reads children that a prop can change, give that data as the second argument.
 7. For a form control, write `defaultValue` and `defaultChecked` from `bound.start`. Then a form reset gives the first value back.
 8. Svelte keeps a line break between 2 inline elements as a space. Write them with no white space between them, `/><Button`, where the page must show no space. Write `{' '}` where it must.
+   Keep a space and the text after it in the same block: ``{#if number}…{` ${title}`}{:else}{title}{/if}``, not `{#if number}…{' '}{/if}{title}`. Svelte makes 2 text nodes of the second form. Chromium rounds the width of each node up to 1/64 px, so the text can start 1 pixel further right than in Astro.
 9. Do not use `{@const}` or a syntax that needs a Svelte newer than the `peerDependencies`.
 10. A new or changed story needs the same change in the Astro library. The outside check fails until both have it.

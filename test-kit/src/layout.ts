@@ -12,6 +12,12 @@ export const longText = 'The store sends each order on the day that the customer
 export const gapBetween = (upper: Element, lower: Element): number =>
   Math.round(lower.getBoundingClientRect().top - upper.getBoundingClientRect().bottom);
 
+export const textNodesOf = (element: Element): string[] =>
+  [...element.childNodes]
+    .filter((node) => node.nodeType === Node.TEXT_NODE)
+    .map((node) => node.nodeValue ?? '')
+    .filter((text) => text !== '');
+
 export const reflowsAt = async (root: HTMLElement, width: number): Promise<void> => {
   root.style.inlineSize = `${String(width)}px`;
   await expect(root.scrollWidth).toBeLessThanOrEqual(root.clientWidth);
