@@ -149,6 +149,7 @@ export const browserFaults = [
     id: 'legend-names',
     layer: 'image',
     on: 'barchart',
+    also: ['budget-chart', 'live-docs'],
     fault: 'The Legend of the BarChart gives a bar the name of another mark',
     file: 'packages/core/src/contracts/components/BarChart.ts',
     find: "{ key: 'context', label: texts.budget }",
