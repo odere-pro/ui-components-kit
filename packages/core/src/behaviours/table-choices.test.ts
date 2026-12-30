@@ -80,6 +80,19 @@ describe('Q-26 a column name sorts the table', () => {
     stops.forEach((stop) => stop());
   });
 
+  it('binds a table 1 time, also with a second copy of core on the page', async () => {
+    const { box, heard } = setup();
+    vi.resetModules();
+    const second = await import('./table-choices.ts');
+    expect(second.bindTableChoice).not.toBe(bindTableChoice);
+    const stops = [bindTableChoice(box), second.bindTableChoice(box)];
+    find('thead button').click();
+    find('tbody button').click();
+    expect(heard).toHaveLength(2);
+    stops.forEach((stop) => stop());
+    expect(find('table').hasAttribute('data-ui-choices-bound')).toBe(false);
+  });
+
   it('sends nothing while the table loads', () => {
     const { box, heard } = setup();
     const stop = bindTableChoice(box);

@@ -1,5 +1,5 @@
 import { stopHeldKey } from './shared/held-key.ts';
-import { rootsOf } from './shared/bind.ts';
+import { bindOnce, rootsOf } from './shared/bind.ts';
 import { isNote } from './row-notes.ts';
 
 export const keyboard = [
@@ -15,7 +15,7 @@ const SORT = 'button[data-ui-sort]';
 const ROW = 'button[data-ui-choose-row]';
 const CONTROL = 'a[href], button, input, select, textarea, label, summary, dialog, [popover]';
 
-const bound = new WeakSet<HTMLElement>();
+const MARK = 'uiChoicesBound';
 
 const tableOf = (root: HTMLElement): HTMLElement =>
   root.matches('table') ? root : (root.querySelector<HTMLElement>(':scope > table') ?? root);
@@ -40,8 +40,10 @@ const hasSelection = (row: HTMLElement): boolean => {
 
 export function bindTableChoice(root: HTMLElement): () => void {
   const table = tableOf(root);
-  if (bound.has(table)) return () => undefined;
-  bound.add(table);
+  return bindOnce(table, () => bindChoices(table), MARK);
+}
+
+function bindChoices(table: HTMLElement): () => void {
   const started = new Set<HTMLButtonElement>();
 
   const start = (): void => {
@@ -91,15 +93,11 @@ export function bindTableChoice(root: HTMLElement): () => void {
   changes.observe(table, { childList: true, subtree: true });
   table.addEventListener('click', onClick);
   table.addEventListener('keydown', onKey);
-  let isBound = true;
   return () => {
-    if (!isBound) return;
-    isBound = false;
     changes.disconnect();
     table.removeEventListener('click', onClick);
     table.removeEventListener('keydown', onKey);
     for (const button of started) button.disabled = true;
-    bound.delete(table);
   };
 }
 
