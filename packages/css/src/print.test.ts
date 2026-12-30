@@ -75,6 +75,7 @@ test('C-8 no part prints a button that sends an action', () => {
     ['task-card', '.ui-task-card > .ui-button'],
     ['card', ".ui-card > [data-part='actions']"],
     ['empty-state', '.ui-empty-state > .ui-button'],
+    ['progress-bar', '.ui-progress-bar > .ui-button'],
     ['error-note', ".ui-error-note > [data-part='body'] > .ui-button"],
   ] as const) {
     const css = componentText(name);

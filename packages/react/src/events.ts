@@ -13,6 +13,7 @@ import type {
   inlineDiffEvents,
   menuEvents,
   pagerEvents,
+  progressBarEvents,
   reviewPanelEvents,
   searchDialogEvents,
   searchWindow,
@@ -46,6 +47,7 @@ export type ComponentEvents = {
   InlineDiff: Events<typeof inlineDiffEvents, { accept: Part; reject: Part; undo: Part }>;
   Menu: Events<typeof menuEvents, { choose: Choice }>;
   Pager: Events<typeof pagerEvents, { changePage: { page: number }; changeSize: { size: number } }>;
+  ProgressBar: Events<typeof progressBarEvents>;
   ReviewPanel: Events<typeof reviewPanelEvents, { showFile: { file: string } }>;
   SearchDialog: Events<
     typeof searchDialogEvents,

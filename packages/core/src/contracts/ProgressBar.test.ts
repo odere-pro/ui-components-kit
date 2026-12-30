@@ -17,7 +17,21 @@ describe('W22-3 ProgressBar: the props that the build refuses', () => {
     expect(progressBarProblems({ value: Number.NaN, label: ' ', text: '' })).toEqual([
       'label: the text is empty',
       'text: the text is empty',
-      'value: NaN is not a number',
+      'value: a bar with a known end needs a number',
+    ]);
+  });
+
+  it('needs a value, unless the end of the work is not known', () => {
+    const base = { label: 'Read', text: 'Reading' };
+    expect(progressBarProblems(base)).toEqual(['value: a bar with a known end needs a number']);
+    expect(progressBarProblems({ ...base, indeterminate: true })).toEqual([]);
+    expect(progressBarProblems({ ...base, indeterminate: true, value: 3 })).toEqual([]);
+  });
+
+  it('refuses a bar with no known end that follows the scroll', () => {
+    const props = { label: 'Read', text: '0%', template: '{percent}%', indeterminate: true };
+    expect(progressBarProblems(props)).toEqual([
+      'indeterminate: a bar that follows the scroll has a known end',
     ]);
   });
 

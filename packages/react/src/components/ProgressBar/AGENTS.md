@@ -6,7 +6,7 @@ timestamp: 2026-12-25T23:45:00Z
 
 # ProgressBar
 
-**Bottom line:** A bar that shows how much of 1 task with a known end is done. It can also show how much of a long page the reader has read.
+**Bottom line:** A bar that shows how much of 1 task is done, or that a task with no known end runs. It can also show how much of a long page the reader has read.
 
 ## Why
 
@@ -28,7 +28,7 @@ All files of the ProgressBar are in this folder: the code, the example, the stor
 
 The component needs:
 
-- Shared files: [checked.ts](../../checked.ts), [page-scrollspy.ts](../../page-scrollspy.ts), [use-root.ts](../../use-root.ts)
+- Shared files: [checked.ts](../../checked.ts), [events.ts](../../events.ts), [page-scrollspy.ts](../../page-scrollspy.ts), [use-root.ts](../../use-root.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

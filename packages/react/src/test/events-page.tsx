@@ -12,6 +12,7 @@ import FileField from '../components/FileField/FileField.tsx';
 import InlineDiff from '../components/InlineDiff/InlineDiff.tsx';
 import Menu from '../components/Menu/Menu.tsx';
 import Pager from '../components/Pager/Pager.tsx';
+import ProgressBar from '../components/ProgressBar/ProgressBar.tsx';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.tsx';
 import SearchDialog from '../components/SearchDialog/SearchDialog.tsx';
 import StatusBar from '../components/StatusBar/StatusBar.tsx';
@@ -41,6 +42,7 @@ const parts: Partial<Record<keyof ComponentEvents, Part>> = {
   InlineDiff: [InlineDiff, core.inlineDiff.fixtures.default],
   Menu: [Menu, core.menu.fixtures.default],
   Pager: [Pager, core.pager.fixtures.default],
+  ProgressBar: [ProgressBar, { ...core.progressBar.fixtures.stopLabel }],
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, { ...core.searchDialog.fixtures.endKeys }],
   StatusBar: [StatusBar, core.statusBar.fixtures.default],

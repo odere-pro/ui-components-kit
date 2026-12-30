@@ -46,6 +46,10 @@
     background: var(--ui-color-text);
   }
 
+  .ui-progress-bar[data-ui-progress-stop] {
+    grid-template-columns: minmax(min(100%, var(--ui-space-8)), 1fr) auto auto;
+  }
+
   .ui-progress-bar > [data-ui-progress-text] {
     color: var(--ui-color-text);
     font-variant-numeric: tabular-nums;
@@ -129,11 +133,65 @@
     }
   }
 
+  .ui-progress-bar > progress:indeterminate {
+    background: linear-gradient(90deg, var(--ui-color-text) var(--ui-space-3), transparent 0) 0 0 /
+      calc(var(--ui-space-3) * 3) 100% var(--ui-color-chart-context);
+    animation: ui-progress-bar-run var(--ui-duration-working) var(--ui-easing-working) 1 both;
+  }
+
+  .ui-progress-bar[data-variant='dotted'] > progress:indeterminate {
+    background-color: transparent;
+  }
+
+  .ui-progress-bar[data-variant='dotted'][data-ui-progress-stop] {
+    align-items: center;
+  }
+
+  .ui-progress-bar[data-variant='dotted'][data-ui-progress-stop] > progress {
+    margin-block-start: 0;
+  }
+
+  .ui-progress-bar > progress:indeterminate::-moz-progress-bar {
+    background: transparent;
+  }
+
+  @keyframes ui-progress-bar-run {
+    from {
+      background-position: calc(var(--ui-space-3) * -12) 0;
+    }
+
+    to {
+      background-position: 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-progress-bar > progress:indeterminate {
+      animation: none;
+    }
+  }
+
+  [data-mode='print'] .ui-progress-bar > .ui-button {
+    display: none;
+  }
+
+  @media print {
+    .ui-progress-bar > .ui-button {
+      display: none;
+    }
+  }
+
   @media (forced-colors: active) {
     .ui-progress-bar > progress {
       forced-color-adjust: none;
       outline: var(--ui-border-width) solid CanvasText;
       background: Canvas;
+    }
+
+    .ui-progress-bar > progress:indeterminate {
+      background: linear-gradient(90deg, CanvasText var(--ui-space-3), Canvas 0) 0 0 /
+        calc(var(--ui-space-3) * 3) 100%;
+      animation: none;
     }
 
     .ui-progress-bar > progress::-webkit-progress-value {

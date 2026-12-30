@@ -47,7 +47,10 @@ const SAMPLES: Props = {
   'StatTiles.tiles.0.verdict': { label: 'Goal met', tone: 'pass' },
 };
 
-const NEEDED: Readonly<Record<string, Props>> = { FilterBar: { table: 'orders' } };
+const NEEDED: Readonly<Record<string, Props>> = {
+  FilterBar: { table: 'orders' },
+  ProgressBar: { value: 30 },
+};
 const large = { caption: 'The steps', closeLabel: 'Close' };
 const START = { previous: { href: '#start', label: 'Previous: Start' } };
 const USE = { next: { href: '#use', label: 'Next: Use it' } };
@@ -66,7 +69,18 @@ const ACTIONS = { actionsLabel: 'Actions' };
 const CLOSE = { closeLabel: 'Close' };
 const PAIR = { confirmLabel: 'Send it', cancelLabel: 'Cancel' };
 
+const DONE = { value: 30 };
+
 const NEEDS: Needs = {
+  'ProgressBar.value': { bare: { indeterminate: true } },
+  'ProgressBar.indeterminate': { alone: DONE, bare: DONE },
+  'ProgressBar.max': { alone: DONE, bare: DONE },
+  'ProgressBar.stopLabel': { alone: DONE, bare: DONE },
+  'ProgressBar.template': { alone: DONE, bare: DONE },
+  'ProgressBar.detail': { alone: DONE, bare: DONE },
+  'ProgressBar.detailTemplate': { alone: DONE, bare: DONE },
+  'ProgressBar.variant': { alone: DONE, bare: DONE },
+
   'Dialog.text': { alone: CLOSE, bare: CLOSE },
   'Dialog.confirmLabel': { alone: { cancelLabel: 'Cancel' }, bare: CLOSE },
   'Dialog.cancelLabel': { alone: { confirmLabel: 'Send it' }, bare: CLOSE },

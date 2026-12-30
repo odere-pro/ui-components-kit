@@ -10,6 +10,7 @@ import FileField from '../components/FileField/FileField.svelte';
 import InlineDiff from '../components/InlineDiff/InlineDiff.svelte';
 import Menu from '../components/Menu/Menu.svelte';
 import Pager from '../components/Pager/Pager.svelte';
+import ProgressBar from '../components/ProgressBar/ProgressBar.svelte';
 import ReviewPanel from '../components/ReviewPanel/ReviewPanel.svelte';
 import SearchDialog from '../components/SearchDialog/SearchDialog.svelte';
 import StatusBar from '../components/StatusBar/StatusBar.svelte';
@@ -40,6 +41,7 @@ const parts: Record<keyof ComponentEvents, Part> = {
   InlineDiff: [InlineDiff, core.inlineDiff.fixtures.default],
   Menu: [Menu, core.menu.fixtures.default],
   Pager: [Pager, core.pager.fixtures.default],
+  ProgressBar: [ProgressBar, { ...core.progressBar.fixtures.stopLabel }],
   ReviewPanel: [ReviewPanel, core.reviewPanel.fixtures.default],
   SearchDialog: [SearchDialog, { ...core.searchDialog.fixtures.endKeys }],
   StatusBar: [StatusBar, core.statusBar.fixtures.default],

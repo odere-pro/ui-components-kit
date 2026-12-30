@@ -162,6 +162,7 @@ ste_keep = [
   "hover",
   "hunk",
   "iconalone",
+  "indeterminate",
   "ink fill",
   "inlinecommand",
   "inlinediff",

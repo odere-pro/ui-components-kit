@@ -15,38 +15,21 @@ import {
   scrollTo,
   scrollToShare,
 } from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
+import {
+  barWords,
+  noKnownEnd,
+  over,
+  stopsWork,
+} from '@odere-pro/ui-components-kit-test-kit/progress-work.ts';
 
 type Play = { canvasElement: HTMLElement };
-
-const over = (rgba: string, ground: number[]): number[] => {
-  const [r = 0, g = 0, b = 0, alpha = 1] = (rgba.match(/[\d.]+/g) ?? []).map(Number);
-  return [r, g, b].map((value, index) => alpha * value + (1 - alpha) * (ground[index] ?? 0));
-};
 
 const fixtures = progressBar.fixtures;
 const bar = (root: HTMLElement) => firstOf<HTMLProgressElement>(root, 'progress');
 const valueText = (root: HTMLElement) => firstOf<HTMLElement>(root, '[data-ui-progress-text]');
 
-const words = async ({ canvasElement }: Play) => {
-  const label = firstOf<HTMLLabelElement>(canvasElement, 'label');
-  const labelStyle = getComputedStyle(label);
-  await expect(labelStyle.fontSize).toBe('13px');
-  await expect(labelStyle.lineHeight).toBe('21px');
-  await expect(labelStyle.color).toBe(tokenRgb('--ui-color-muted'));
-  const track = bar(canvasElement).getBoundingClientRect();
-  await expect(track.top - label.getBoundingClientRect().bottom).toBe(8);
-  const out = valueText(canvasElement);
-  const outStyle = getComputedStyle(out);
-  await expect(outStyle.fontSize).toBe('13px');
-  await expect(outStyle.color).toBe(tokenRgb('--ui-color-text'));
-  await expect(outStyle.fontVariantNumeric).toBe('tabular-nums');
-  await expect(out).toHaveAttribute('aria-hidden', 'true');
-  await expect(getComputedStyle(bar(canvasElement)).borderTopLeftRadius).toBe('0px');
-  await expect(bar(canvasElement)).toHaveAccessibleName(label.textContent ?? '');
-};
-
 const look = async (play: Play) => {
-  await words(play);
+  await barWords(play.canvasElement);
   const { canvasElement } = play;
   const track = bar(canvasElement).getBoundingClientRect();
   await expect(track.height).toBe(5);
@@ -71,7 +54,7 @@ const look = async (play: Play) => {
 const DOTTED = '.ui-progress-bar[data-variant="dotted"] > progress';
 
 const dotted = async (play: Play) => {
-  await words(play);
+  await barWords(play.canvasElement);
   const { canvasElement } = play;
   const track = bar(canvasElement).getBoundingClientRect();
   await expect(track.height).toBe(8);
@@ -206,6 +189,31 @@ export const Plain = {
   play: async (play: Play) => {
     await look(play);
     await detail(play, 'Part 2 of 9');
+  },
+};
+
+export const Indeterminate = {
+  args: fixtures.indeterminate,
+  play: async (play: Play) => {
+    await barWords(play.canvasElement);
+    await noKnownEnd(play.canvasElement, 5);
+  },
+};
+
+export const StopLabel = {
+  args: fixtures.stopLabel,
+  play: async ({ canvasElement }: Play) => {
+    progress.bindProgressStops(canvasElement);
+    await stopsWork(canvasElement);
+  },
+};
+
+export const DottedIndeterminate = {
+  args: fixtures.dottedIndeterminate,
+  play: async ({ canvasElement }: Play) => {
+    progress.bindProgressStops(canvasElement);
+    await noKnownEnd(canvasElement, 8);
+    await stopsWork(canvasElement);
   },
 };
 

@@ -58,6 +58,7 @@ const cases: Partial<Cases> = {
       detail: { value: 'copy' },
     },
   },
+  ProgressBar: { stop: press('stop') },
   ReviewPanel: {
     showFile: {
       steps: [button('src/report.test.ts')],

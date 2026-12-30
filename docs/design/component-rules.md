@@ -98,6 +98,7 @@ A button that sends is always as wide as the longer one of its 2 labels. So its 
 | New content | A new message, a dialog or a toast rises 10 px as it fades in. A dialog and a toast go at once | 200 ms, `cubic-bezier(.165, .84, .44, 1)` |
 | Menus and popovers | The menu grows from 92% and 6 px lower, with a small overshoot. It closes at once | 450 ms, `cubic-bezier(.34, 1.3, .64, 1)` |
 | Working text | A light band moves once across the words of each new step. No spinner | 2 s, linear |
+| A bar with no known end | The broken line of K-12 moves once to the end side | 2 s, linear |
 | Agent aura | See [agent-parts.md](agent-parts.md) | 2 pulses that stop after 5 s, 450 ms fade |
 | Scroll to a target | A link to a part of the same page scrolls the view smoothly | `scroll-behavior: smooth` |
 | Page change | The new page replaces the old one at once, and it starts at its place at once | No transition |

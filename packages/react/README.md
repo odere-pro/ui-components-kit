@@ -111,7 +111,7 @@ The package has 80 components. [See each one in the Storybook](https://odere-pro
 | [Badge](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-badge--default) | 1 or 2 words with a colour mark that tell the result of a row or an item, such as Pass, Fail or Draft. It is a text, not a control. |
 | [EmptyState](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-emptystate--default) | A block in the place of a list or a view that has no data. It tells why, and 1 button starts the next step. If the data did not load, use an ErrorNote. |
 | [ErrorNote](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-errornote--default) | An error at the place where it happened: what went wrong, what the user can do, and an optional button to try again. It stays until the problem is solved. |
-| [ProgressBar](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-progressbar--default) | A bar that shows how much of 1 task with a known end is done. It can also show how much of a long page the reader has read. |
+| [ProgressBar](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-progressbar--default) | A bar that shows how much of 1 task is done, or that a task with no known end runs. It can also show how much of a long page the reader has read. |
 | [StatusBar](https://odere-pro.github.io/ui-components-kit/react/?path=/story/components-statusbar--default) | A quiet row at the bottom of each screen of an app that tells what runs and which part has a fault. Its facts are true on each page, not only for 1 item. |
 
 ### Work with an agent
