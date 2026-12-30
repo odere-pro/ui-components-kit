@@ -57,7 +57,7 @@ function placeOf({ list, more, button, rest, menu }: Parts, focused: Element, is
   if (!focused.closest('[hidden]')) return null;
   if (!more.hidden) return button;
   const index = rowsOf(rest).findIndex((row) => row.contains(focused));
-  return rowsOf(list)[Math.max(index, 0)]?.querySelector('a') ?? null;
+  return rowsOf(list)[Math.max(index, 0)]?.querySelector<HTMLElement>('a, button') ?? null;
 }
 
 export function bindMore(root: HTMLElement): () => void {

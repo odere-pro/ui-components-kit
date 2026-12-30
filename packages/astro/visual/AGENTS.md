@@ -49,7 +49,8 @@ A page of the guide follows the toolbar, so its story has a `light` and a `dark`
 - **Fonts.** The setup loads each font face before the screenshot. A character that Geist and Fragment Mono do not have comes from the system font. The container thus keeps only the Liberation fonts and checks their checksum. In `fonts.conf`, `system-ui` and `sans-serif` are Liberation Sans. The value `monospace` is Liberation Mono. If the image build fails at that step, set the new checksum and update the baselines.
 - **Clock.** `Date` has a fixed value during a story.
 - **Size.** The page is 1200 px wide. If a story is wider or taller, the browser window grows to hold it. The setup measures again when the page grew with the window. The variants `narrow-dark` and `print` remove the width that `play` sets.
-- **Window height.** A value in `vh` grows with the window. `fixHeights` uses its value in a window of 900 px.
+- **A bar at the bottom.** The image holds the box of `body`. A bar of a Frame at the bottom of the screen hangs below that box, so its story ends with a padding of 55 px on the canvas. Without it, the image cuts the bar.
+- **Window height.** A value in `vh` grows with the window. `fixHeights` uses its value in a window of 900 px. It changes the text of the whole rule, because a shorthand with `var()` gives an empty value for each of its parts.
 - **Raster.** `--disable-partial-raster` makes Chromium draw a full tile again after a change. Without it, a button that changed had 2 results. The corners differed in 20 pixels, by 7 of 255 levels or less.
 - **Machine.** The container pins the Node image, the browser and the processor type. The files come from `git ls-files`, so a file that git ignores is not in it.
 

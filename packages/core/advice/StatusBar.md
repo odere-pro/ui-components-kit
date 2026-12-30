@@ -10,6 +10,7 @@ timestamp: 2026-12-28T23:30:00Z
 
 - The app has 2 to 7 short facts about itself that are true on each page, such as "Sync stopped" or "3 imports run".
 - A fact leads to more. Set `href` for a page, or `value` for a Button that opens a log.
+- Work goes on, such as an import. Set the `tone` to `working`, and say it in the label.
 
 ## Use something else when
 
@@ -30,10 +31,12 @@ timestamp: 2026-12-28T23:30:00Z
 
 - `label` names the bar: "State of the app".
 - Write the state in words: "Sync stopped", not "Sync" with a red mark.
+- `keys` shows a shortcut and names it for a screen reader. It starts nothing: your page listens to the keys.
 - A screen reader hears only `announce`. Set it for a change that matters, such as "Import done". The text of an item can change each second with no noise.
 
 ## Mistakes
 
+- A fact that is only in the `title`. A finger and a keyboard do not see it. Write it in the label.
 - A text of `announce` for each step of a task. The screen reader then never stops. Announce the start and the end.
 - The main action of the screen in the bar. Put it in the PageTitle or above the content.
 - A new place for an item when the state changes. The library matches an item by its place, so keep the order.

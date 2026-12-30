@@ -52,7 +52,7 @@ Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break 
 | A-5 | The look of each part | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | A-6 | The swatch of a colour value | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | M-1 | Icons | [icons.md](../../../../docs/design/icons.md) | manual |
-| M-2 | The 77 icon names | [icons.md](../../../../docs/design/icons.md) | manual |
+| M-2 | The 78 icon names | [icons.md](../../../../docs/design/icons.md) | manual |
 | M-3 | Motion | [component-rules.md](../../../../docs/design/component-rules.md) | auto: motion times and curves |
 | M-4 | Scrollbar | [component-rules.md](../../../../docs/design/component-rules.md) | manual |
 | M-5 | Reduced motion | [component-rules.md](../../../../docs/design/component-rules.md) | auto: a reduced-motion rule next to each motion |
@@ -605,6 +605,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 | fail | The colour of the state error |
 | warn | The colour of the state waiting for input |
 | neutral | No mark. The text is muted ink |
+| working | Only in a StatusBar, for work that goes on. The colour of the state working. It does not move. Open: Q-4 of `specs/StatusBar.md` |
 
 ## K-4: Fields and controls
 
@@ -636,6 +637,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - A menu and a toast are cards with a 1 px line and the soft shadow of L-4.
 - The list of a menu is as wide as its longest label, and 144 px (`space.9`) or more. An entry has no fill at rest, ink at 7% on hover and ink at 15% while pressed.
 - A menu can have a line above an entry: 1 px in `color.line`, from edge to edge of the list, with 5 px above and below. The entry that applies now has the weight 500 and the icon `checkmark` at its end. Open: the owner confirms the 2 looks (Q-9 and Q-10 of `specs/Menu.md`).
+- The entries of 1 set of choices in a menu look as each other entry. The one that applies now has the check, also when the menu has 2 or more sets. Open: Q-10 of `specs/Menu.md`.
 - An entry for an action that the user cannot undo has the look of each other entry and is last in the list. The page asks with a dialog or gives an Undo.
 - A toast has the mark of a badge in the colour of the state done, because it only confirms. It stays until the user closes it or a new message comes.
 - A toast is at the bottom of the viewport, at the start side, 21 px from each edge. It is as wide as the measure at most. Below 880 px, it has the full width less 21 px at each side.
@@ -687,6 +689,11 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - The current row has the surface colour and a 1 px line in the strong edge at its start, 8 px (`space.3`) from the text. A row that the user can choose has the line of a Link under its name.
 - A table that loads keeps its rows in the muted colour. The words sit 8 px under the table, in the Small role. No spinner.
 - A table can hide columns in a container under 440 px. The column that names the row and a column that sorts always show.
+- A second list of columns hides in a container under 880 px. Open: Q-31 of `specs/Table.md`.
+- A row that counts less has the muted text colour, and a cell says why. The 1 row that matters has a line of 1 px in the seal at its start and weight 500, and hidden words for a screen reader. Open: Q-32 and Q-33 of `specs/Table.md`.
+- A cell can have a bar after its number: 89 px (`space.8`) wide and 8 px high, in the colours of K-9. Under 440 px it is under the number, so a compact row is then about 45 px high. Open: Q-34 of `specs/Table.md`.
+- A table of facts can hide its header row for the eye. A screen reader still reads it. Open: Q-36 of `specs/Table.md`.
+- As an option, the text of a column breaks inside a long word at 89 px or more, and the column names wrap. Open: Q-37 and Q-38 of `specs/Table.md`.
 - Open: the owner confirms the looks of a sorted column, a current row, a table that loads and the width of 440 px (Q-26 to Q-29 of `specs/Table.md`).
 - A row can open a note under it with a press. That row has a chevron in its first cell, the surface colour on hover and a focus ring inside its edge. It needs no button.
 - The cells of a row align on their first line of text. A row with 1 line of text keeps it in the centre.
@@ -727,6 +734,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - A line chart has no axis line, because its scale does not start at 0. It has 4 guides or less, at round values.
 - The first and the last time of a line chart are 5 px below its plot, in the Small role and the muted colour.
 - The visible title of a line chart uses the Label role in the muted colour, 13 px above the plot. It names the unit.
+- A list of bars can end with a total row: weight 500 and no bar. In a container under 440 px, its rows can be 34 px high, with the Small role and a bar of 5 px (`space.2`). Open: Q-5 and Q-6 of `specs/BarList.md`.
 - A chart has a width to height ratio of 1.618 to 1. Chart bars are square.
 - The bars of a BarChart share its width, with a gap of 8 px (`space.3`) between them. A label has no padding at its sides.
 - A BarChart marks one value. Each bar has its number directly above it. The number of the marked bar has weight 500 and the text colour, and each other number has the muted colour. With more than 12 bars, only the marked bar has its number. The key of the target in the Legend ends with the value of the target. A target and its Legend are an option.
@@ -835,6 +843,8 @@ The line has 3:1 or more at its weakest point (C-6 of [colour.md](../../../../do
 - A second button, such as Reject in `InlineDiff`, is a quiet button of [components.md](../../../../docs/design/components.md).
 - Each button of the composer is a quiet button with an icon alone, also Send. Stop shows next to Send while an agent works, when the page can stop the agent. It never takes the place of Send.
 - The composer has the height and the corners of a large control (L-3 of [component-rules.md](../../../../docs/design/component-rules.md)) and no fill, as a field. From its edge to the text there are 13 px, and 8 px to a button. Its parts are 8 px apart.
+- The composer can have more buttons of the page, such as a microphone. They are after the text, before Stop and Send, 8 px apart. A button with an agent aura shows its full light. Open: the owner confirms the place (Q-9 of `specs/Composer.md`).
+- At its text limit, the composer has 1 line under it that says so, 8 px from its edge, in the Small role and the muted colour. Open: the owner confirms the look (Q-10 of `specs/Composer.md`).
 - The composer grows to 5 lines, then its text scrolls. Its buttons stay at the lower edge.
 - `AgentLabel` uses the bot icon at 16 px, next to text of 16 px.
 - `AgentLine` is one line in the Label role and the muted colour, at the top of a card of an agent. It has the bot icon at 16 px, the word for the role, the word of the state and the time, with a middle dot between 2 parts. It has no wash and no mark, so the seal button of the card stays the one strong mark. The error icon takes the place of the bot icon in an error.
@@ -885,7 +895,7 @@ A line of a diff that holds a colour value shows the colour next to the value. S
 
 - Exception: an icon in a row of the `AppNav` is 20 px, also in a row of 34 px. The icons form a column that the eye scans.
 
-## M-2: The 77 icon names
+## M-2: The 78 icon names
 
 The name is the name in the package, at 20 px in the regular style. In the row of the search icon, the package uses the row name as the icon name. The project vocabulary does not allow that word as a code name, so the table does not repeat it.
 
@@ -896,7 +906,7 @@ The set has no 16 px drawing of share, terminal and panel bottom. At 16 px, shar
 | Navigation and app | sidebar left: `panel_left` · back: `chevron_left` · forward: `chevron_right` · chat search: `chat_bubbles_question` · code: `code` · share: `share_ios` · list: `text_bullet_list_ltr` · palette: `color` · bot: `bot` · capabilities: `shapes` · message: `chat` · artifacts: `document_copy` · scheduled job: `clock_alarm` · search: the row name · pin: `pin` · filter: `filter` · home: `home` · add: `add` · cloud download: `cloud_arrow_down` · more: `more_horizontal` · plug: `plug_connected` · open menu: `chevron_down` · microphone: `mic` · send: `arrow_up` · settings: `settings` · layout: `board` · chats: `chat_multiple` · switch: `arrow_swap` · sidebar right: `panel_right` · panel bottom: `panel_bottom` · guide: `book_open` |
 | States and feedback | check: `checkmark` · some chosen: `subtract` · close: `dismiss` · warning: `warning` · error: `error_circle` · info: `info` · help: `question_circle` · loading: `spinner_ios` · notification: `alert` |
 | Actions | edit: `edit` · delete: `delete` · copy: `copy` · download: `arrow_download` · open outside: `open` · refresh: `arrow_clockwise` · run: `play` · stop: `stop` · undo: `arrow_undo` · link: `link` · show: `eye` · hide: `eye_off` · attach: `attach` · sort: `arrow_sort` · adjust: `options` · light mode: `weather_sunny` · dark mode: `weather_moon` |
-| Objects and agents | terminal: `window_console` · file: `document` · folder: `folder` · user: `person` · lock: `lock_closed` · calendar: `calendar` · time: `clock` · branch: `branch` · database: `database` · chart: `data_bar_vertical` · sparkle: `sparkle` · tool: `wrench` · menu: `navigation` · globe: `globe` · text: `text_align_left` · parts of a total: `data_pie` · category: `tag` · structure: `organization` · tasks: `checkbox_checked` · history: `history` |
+| Objects and agents | terminal: `window_console` · file: `document` · folder: `folder` · user: `person` · lock: `lock_closed` · fingerprint: `fingerprint` · calendar: `calendar` · time: `clock` · branch: `branch` · database: `database` · chart: `data_bar_vertical` · sparkle: `sparkle` · tool: `wrench` · menu: `navigation` · globe: `globe` · text: `text_align_left` · parts of a total: `data_pie` · category: `tag` · structure: `organization` · tasks: `checkbox_checked` · history: `history` |
 
 ## M-3: Motion
 
@@ -935,10 +945,11 @@ When the system asks for less motion, these rules apply:
 |---|---|
 | Columns | The side column has the width of S-6, and the content takes the rest, with no gutter (L-2). The side column uses the side colour (C-1, C-2 of [colour.md](../../../../docs/design/colour.md)) over the full height of the page. A second side column is an option |
 | Padding | The side column has 34 px above and below, and 13 px at its sides. The content has 34 px above, 55 px at its sides and 89 px below. Under a page title, it has 0 above, and 34 px on a phone |
-| Navigation row | 34 px high, corners of 8 px and 3 px between rows. The padding is 8 px at the sides, not the 13 px of a control (L-3 of [component-rules.md](../../../../docs/design/component-rules.md)), and 3 px above and below. The icon (M-1 of [icons.md](../../../../docs/design/icons.md)) sits 8 px from the label. The text is muted. A long label wraps. On hover, the row has the quiet fill and the text colour. The focus ring is inside the row, as the ring of a menu entry (L-4) |
+| Navigation row | 34 px high, corners of 8 px and 3 px between rows. The padding is 8 px at the sides, not the 13 px of a control (L-3 of [component-rules.md](../../../../docs/design/component-rules.md)), and 3 px above and below. The icon (M-1 of [icons.md](../../../../docs/design/icons.md)) sits 8 px from the label. The text is muted. A long label wraps. A count sits at the end of the row in the Small role and the muted colour. Open: Q-17 of `specs/AppNav.md`. On hover, the row has the quiet fill and the text colour. The focus ring is inside the row, as the ring of a menu entry (L-4) |
 | Current page in the navigation | The page colour as the fill, the text colour and weight 500 |
 | App name | The Label role in the text colour, 24 px above the first row: 21 px and the 3 px between rows |
 | Top bar | An option from 880 px: the side column laid flat, over the full width and on the side colour. It is 55 px high, with 55 px at its sides and 34 px between the app name, the navigation rows and the tools of the app. The rows are in 1 line with 3 px between them. The rows that do not fit are in the list of a quiet button, 13 px after the last row. The list has the card of a menu (K-4 of [components.md](../../../../docs/design/components.md)) and opens at once, as the list of the phone. The row of the current page always stays in the bar, and it ends with "…" when it is too long. With no such button, the rows scroll to the side. The bar stays at the top of the screen, and the side columns start under it |
+| Bottom of the screen | Options of a `Frame`. A panel over the content column has 5 of 13 parts of the height of the screen, a line at its top and its own scroll. A `StatusBar` is under it, 35 px high over the full width. The side columns end above the bar. On a screen lower than 480 px, they are at the end of the page. Open: Q-31 of `specs/Frame.md` |
 | Page title | The Display role of [type.md](../../../../docs/design/type.md): Geist 300 at 110 px, once on the screen |
 | Space of the page title | 89 px above and below, 55 px at the sides and 13 px from the title to the lead. The actions of the page sit under it |
 | Behind the title | An ink mesh with grain (S-2). It reaches the edges of the content and fades into the page, with no hard boundary |
@@ -999,6 +1010,7 @@ A screen changes to these rules at the top bar step: a `Frame` width of less tha
 |---|---|
 | Navigation | A top bar of 55 px, on the side colour. It has a button with an icon alone, the name of the page 13 px after it, and the optional tools at the end, 8 px apart. The name has the Label role and the text colour, and it ends with "…" when it is too long. A screen with the top bar of S-1 has this bar too. Its left column is then a second bar under it, which scrolls away with the page |
 | Open navigation | The button opens the list under the bar, over the page, with rows of 55 px and 13 px at its sides and below. The padding, the gap and the corners of a row stay 8 px. The list scrolls by itself. It closes on Escape, on a press of a link, on a press outside and when the focus leaves the `AppNav` |
+| Navigation at the bottom | An option: a bar of 55 px on the side colour, with a line at its top. It holds 5 pages or fewer, each with its icon above its name in the Small role. The current page has the text colour and the page colour as its fill. It is solid, with no glass. The `StatusBar` is at the end of the page. Open: Q-19 of `specs/AppNav.md` |
 | Page title | The Title role: 42 px in weight 300. 34 px above and below, 21 px at the sides and 8 px from the title to the lead |
 | Document title | The H1 of a document takes the size and the line height of H2: 42 px on 48 px |
 | Lead | 16 px on 26 px in weight 400 |
@@ -1020,6 +1032,8 @@ A side column has a width that does not grow with the screen, so a larger screen
 | Change of the width | The user drags the edge, uses the arrow keys, Home and End, or presses the edge with no drag. A press goes to the next of 3 widths: the least, the middle and the largest |
 | Collapse | A button with an icon alone at the outer corner of each column (`panel_left` and `panel_right` of M-2 in [icons.md](../../../../docs/design/icons.md)). It is 8 px from the top or from the top bar of S-1, and 13 px from the side. It stays at its place when the column goes, above each part of the content. It has the ink fill of K-1 in [components.md](../../../../docs/design/components.md) while the column shows. The column has 55 px above its content, not 34 px, while its button shows |
 | Saved choice | The width and the collapsed state of each column stay for the next visit. They are there before the first paint |
-| No controls | The top bar step (S-5), print and a page with no script. The right column has no controls while it is under the content |
+| No controls | The top bar step (S-5), print and a page with no script. The right column has no controls while it is under the content. With `rightOverlay` of the Frame, the right toggle shows at each width, also on the top bar step |
+| Rail | An option for the left column, `leftRail`. A collapsed column stays 60 px wide, 34 px and 13 px at each side. It shows only the icons of the navigation. A count is a square mark of 5 px, and the current page has a line of 3 px at its start edge. Open: Q-29 of `specs/Frame.md` |
+| Over the content | An option for the right column, `rightOverlay`. Under 1266 px, its button opens it over the content, with the side colour and a line of 1 px. It has no shadow and no scrim. Escape and a press outside close it. Open: Q-30 of `specs/Frame.md` |
 
 - A change of the width and a collapse have no motion (M-3 of [component-rules.md](../../../../docs/design/component-rules.md)).

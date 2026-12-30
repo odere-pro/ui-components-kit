@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import type { GivenGroup } from '@odere-pro/ui-components-kit-core';
+import { keySetsOf, resultShortcuts, type GivenGroup } from '@odere-pro/ui-components-kit-core';
 import { moreHorizontal16 } from '@odere-pro/ui-components-kit-icons';
 import Icon from '../../../Icon.tsx';
 import { iconNamed } from '../../../icon-named.ts';
@@ -12,6 +12,7 @@ export type FirstResults = {
   noMessage: boolean;
   hasMenu: boolean;
   hasEnter: boolean;
+  cut: string;
 };
 
 type Props = { listId: string; label: string; first: FirstResults };
@@ -30,14 +31,13 @@ function Result({ item, hasMenu, hasEnter }: ResultProps) {
     item.href === undefined
       ? { type: 'button' as const, 'data-value': item.value ?? item.label }
       : { href: item.href };
-  const keys =
-    hasMenu && actions !== undefined
-      ? { 'data-actions': JSON.stringify(actions), 'aria-keyshortcuts': 'Alt+Enter' }
-      : undefined;
+  const menu =
+    hasMenu && actions !== undefined ? { 'data-actions': JSON.stringify(actions) } : undefined;
   const row = (
     <Element
       {...target}
-      {...keys}
+      {...menu}
+      aria-keyshortcuts={resultShortcuts(item, hasMenu)}
       data-part="result"
       data-filter={item.filter}
       role="option"
@@ -70,6 +70,19 @@ function Result({ item, hasMenu, hasEnter }: ResultProps) {
           <span data-part="end">{item.endText}</span>
         </>
       )}
+      {keySetsOf(item).map(({ signs, mac }, set) => (
+        <span
+          key={set}
+          data-part="keys"
+          data-ui-mac={mac}
+          hidden={mac === 'true'}
+          aria-hidden="true"
+        >
+          {signs.map((sign, at) => (
+            <kbd key={at}>{sign}</kbd>
+          ))}
+        </span>
+      ))}
       {hasEnter && (
         <kbd data-part="enter" aria-hidden="true">
           ↵
@@ -77,7 +90,7 @@ function Result({ item, hasMenu, hasEnter }: ResultProps) {
       )}
     </Element>
   );
-  if (keys === undefined) return row;
+  if (menu === undefined) return row;
   return (
     <div>
       {row}
@@ -113,6 +126,9 @@ function SearchResults({ listId, label, first }: Props) {
           </div>
         ))}
       </div>
+      <p data-part="cut" aria-hidden="true" hidden={first.cut === ''}>
+        {first.cut}
+      </p>
     </>
   );
 }

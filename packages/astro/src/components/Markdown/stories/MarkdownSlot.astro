@@ -1,0 +1,17 @@
+---
+import Button from '../../Button/Button.astro';
+import StatTiles from '../../StatTiles/StatTiles.astro';
+import Markdown from '../Markdown.astro';
+import { report, texts, tiles } from './report.ts';
+
+interface Props {
+  text?: string;
+}
+
+const { text = report } = Astro.props;
+---
+
+<Markdown text={text} texts={texts}>
+  <StatTiles slot="numbers" tiles={tiles} />
+  <Button slot="action" label="Read the orders" />
+</Markdown>

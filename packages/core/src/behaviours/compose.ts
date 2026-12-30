@@ -9,10 +9,15 @@ const fieldOf = (root: HTMLElement): HTMLTextAreaElement | null => root.querySel
 
 const composes = (event: KeyboardEvent): boolean => event.isComposing || event.keyCode === 229;
 
+const ownButtons = (root: HTMLElement): HTMLButtonElement[] =>
+  [...root.querySelectorAll<HTMLButtonElement>('button[data-value]')].filter(
+    (button) => button.closest('[data-part="buttons"]') === null,
+  );
+
 const showButtons = (root: HTMLElement): void => {
   const bound = root.dataset.uiBound !== undefined;
   const working = root.dataset.working !== undefined;
-  for (const button of root.querySelectorAll<HTMLButtonElement>('button[data-value]'))
+  for (const button of ownButtons(root))
     button.hidden = !bound || (button.dataset.value === 'stop' && !working);
 };
 
@@ -21,10 +26,23 @@ const fit = (field: HTMLTextAreaElement): void => {
   field.style.blockSize = `${field.scrollHeight}px`;
 };
 
+const goesOver = (field: HTMLTextAreaElement, event: InputEvent): boolean => {
+  if (field.maxLength < 0 || event.isComposing || event.data === null) return false;
+  const kept = field.value.length - (field.selectionEnd - field.selectionStart);
+  return kept + event.data.length > field.maxLength;
+};
+
+const tellLimit = (root: HTMLElement, field: HTMLTextAreaElement, stopped = false): void => {
+  const line = root.querySelector<HTMLElement>(':scope > [data-part="limit"]');
+  if (!line) return;
+  const text = stopped || field.value.length >= field.maxLength ? (line.dataset.text ?? '') : '';
+  if (line.textContent !== text) line.textContent = text;
+};
+
 export function setWorking(root: HTMLElement, text: string | undefined): void {
   turnAura(root, text);
   if (text === undefined) writeWords(root, '');
-  const stop = root.querySelector<HTMLElement>('button[data-value="stop"]');
+  const stop = ownButtons(root).find((button) => button.dataset.value === 'stop');
   if (text === undefined && stop && stop === root.ownerDocument.activeElement)
     fieldOf(root)?.focus();
   showButtons(root);
@@ -33,12 +51,14 @@ export function setWorking(root: HTMLElement, text: string | undefined): void {
 const bindField = (root: HTMLElement, field: HTMLTextAreaElement): (() => void) => {
   const tell = (action: ComposerAction, detail?: { text: string }): boolean =>
     root.dispatchEvent(new CustomEvent(action, { bubbles: true, cancelable: true, detail }));
+  let stopped = false;
   const send = (): void => {
     const text = field.value;
     field.focus();
     if (text.trim() === '' || !tell('send', { text })) return;
     field.value = '';
-    fit(field);
+    stopped = false;
+    onInput();
   };
   const onKey = (event: KeyboardEvent): void => {
     if (event.target !== field) return stopHeldKey(event);
@@ -47,13 +67,21 @@ const bindField = (root: HTMLElement, field: HTMLTextAreaElement): (() => void) 
     if (!event.repeat) send();
   };
   const onClick = (event: Event): void => {
-    const action = (event.target as Element).closest<HTMLElement>('button[data-value]')?.dataset
+    const action = ownButtons(root).find((button) => button.contains(event.target as Node))?.dataset
       .value;
     if (action === 'send') send();
     if (action === 'stop' || action === 'attach') tell(action);
   };
   const onSubmit = (event: Event): void => event.preventDefault();
-  const onInput = (): void => fit(field);
+  const onBeforeInput = (event: InputEvent): void => {
+    stopped = goesOver(field, event);
+    tellLimit(root, field, stopped);
+  };
+  const onInput = (): void => {
+    fit(field);
+    tellLimit(root, field, stopped);
+    stopped = false;
+  };
   let width = field.clientWidth;
   const resized = new ResizeObserver(() => {
     if (field.clientWidth === width) return;
@@ -68,15 +96,18 @@ const bindField = (root: HTMLElement, field: HTMLTextAreaElement): (() => void) 
   root.addEventListener('keydown', onKey);
   root.addEventListener('click', onClick);
   root.addEventListener('submit', onSubmit);
+  field.addEventListener('beforeinput', onBeforeInput);
   field.addEventListener('input', onInput);
   resized.observe(field);
   onFonts();
+  tellLimit(root, field);
   return () => {
     resized.disconnect();
     fonts?.removeEventListener('loadingdone', onFonts);
     root.removeEventListener('keydown', onKey);
     root.removeEventListener('click', onClick);
     root.removeEventListener('submit', onSubmit);
+    field.removeEventListener('beforeinput', onBeforeInput);
     field.removeEventListener('input', onInput);
   };
 };

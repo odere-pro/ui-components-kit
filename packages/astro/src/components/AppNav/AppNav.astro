@@ -3,6 +3,7 @@ import '@odere-pro/ui-components-kit-css/components/app-nav.css';
 import {
   appNav,
   appNavGroups,
+  appNavItems,
   givenProps,
   appNavProblems,
   partId,
@@ -11,9 +12,9 @@ import {
 } from '@odere-pro/ui-components-kit-core';
 import { chevronDown16, navigation16 } from '@odere-pro/ui-components-kit-icons';
 import Button from '../Button/Button.astro';
-import NavLink from '../../list/NavLink.astro';
+import NavEntry from '../../list/NavEntry.astro';
 import type { HTMLAttributes } from 'astro/types';
-import { iconNamed, missingIcons } from '../../icon-named.ts';
+import { missingIcons } from '../../icon-named.ts';
 
 type Props = AppNavProps & Omit<HTMLAttributes<'nav'>, keyof AppNavProps>;
 
@@ -26,7 +27,8 @@ const list = partId('app-nav', 'list');
 const moreList = moreLabel === undefined ? undefined : partId('app-nav', 'more');
 const current = items.find((item) => item.current === true);
 const groupId = partId('app-nav', 'group');
-const groups = appNavGroups(items).map((group, at) => ({
+const entries = appNavItems(items);
+const groups = appNavGroups(entries).map((group, at) => ({
   ...group,
   id: `${groupId}-${String(at)}`,
 }));
@@ -51,13 +53,13 @@ const root = rootAttributes(
   <ul id={list} role="list" data-part="list">
     {groups.map((group) =>
       group.label === undefined ? (
-        group.items.map((item) => <NavLink {...item} />)
+        group.items.map((item) => <NavEntry item={item} />)
       ) : (
         <li data-part="group">
           <p id={group.id}>{group.label}</p>
           <ul role="list" aria-labelledby={group.id}>
             {group.items.map((item) => (
-              <NavLink {...item} />
+              <NavEntry item={item} />
             ))}
           </ul>
         </li>
@@ -69,13 +71,9 @@ const root = rootAttributes(
       ><Fragment set:html={chevronDown16}
     /></Button>
     <ul id={moreList} role="list" data-part="more-list">
-      {items.map((item) => <li hidden>
-        <a href={item.href} data-part="link"
-          >{item.icon !== undefined && <Fragment set:html={iconNamed(item.icon, 20)} />}<span
-            >{item.label}</span
-          ></a
-        >
-      </li>)}
+      {entries.map((item) => (
+        <NavEntry item={item} isTwin />
+      ))}
     </ul>
   </div>}
   {Astro.slots.has('end') && <div data-part="end"><slot name="end" /></div>}

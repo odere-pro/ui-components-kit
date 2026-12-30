@@ -3,7 +3,9 @@ import { renderHtml } from '../../test/render-html.ts';
 import { frame } from '@odere-pro/ui-components-kit-core';
 import Frame from './Frame.svelte';
 import * as frameStories from './stories/Frame.stories.ts';
+import * as barStories from './stories/FrameBars.stories.ts';
 import * as controlStories from './stories/FrameControls.stories.ts';
+import * as sideStories from './stories/FrameSides.stories.ts';
 
 const slots = {
   left: '<ul><li>Start</li></ul>',
@@ -176,6 +178,33 @@ describe('W23-2 Frame renders the 3 slots in native landmarks', () => {
     );
   });
 
+  it('S-1, S-5 writes each bar at the bottom in the order of the focus, and none with no content', async () => {
+    const bars = { bottom: '<p>Log</p>', status: '<p>State</p>', phoneNav: '<p>Pages</p>' };
+    const { html } = await render(frame.fixtures.bottomLabel, { ...slots, ...bars });
+    const order = [...html.matchAll(/data-slot="([\w-]+)"/g)].map(([, slot]) => slot);
+    expect(order).toEqual(['left', 'bottom', 'right', 'status', 'phone-nav']);
+    const panel = /<section[^>]*>/.exec(html)?.[0] ?? '';
+    for (const text of ['aria-label="Log"', 'tabindex="0"']) expect(panel).toContain(text);
+    expect(panel).not.toMatch(/\shidden/);
+    const closed = await render(frame.fixtures.bottomClosed, { ...slots, ...bars });
+    expect(closed.html).toMatch(/<section[^>]*\shidden/);
+    const plain = await render(frame.fixtures.leftOnly, slots);
+    expect(plain.html).not.toMatch(/data-slot="(?:bottom|status|phone-nav)"/);
+    await expect(render(frame.fixtures.leftOnly, { ...slots, ...bars })).rejects.toThrow(
+      /bottomLabel: the panel at the bottom has no name/,
+    );
+  });
+
+  it('S-6 marks the root for a rail and for an overlay', async () => {
+    const root = async (props: object | undefined) =>
+      (await render(props, slots)).html.slice(0, 200);
+    expect(await root(frame.fixtures.leftRail)).toMatch(/^<div[^>]*data-ui-left-rail/);
+    expect(await root(frame.fixtures.rightOverlay)).toMatch(/^<div[^>]*data-ui-right-overlay/);
+    expect(await root(frame.fixtures.sideControls)).not.toMatch(
+      /data-ui-(?:left-rail|right-overlay)/,
+    );
+  });
+
   it('writes no style attribute and no inline handler', async () => {
     const { right, ...one } = slots;
     for (const fixture of Object.values(frame.fixtures)) {
@@ -193,10 +222,12 @@ describe('W23-2 Frame renders the 3 slots in native landmarks', () => {
 
 describe('W23-2 the Frame stories come from the core fixtures', () => {
   it('has one story for each fixture, with the fixture in its args', () => {
-    const named = { ...frameStories, ...controlStories } as unknown as Record<
-      string,
-      { args?: Record<string, unknown> }
-    >;
+    const named = {
+      ...frameStories,
+      ...controlStories,
+      ...sideStories,
+      ...barStories,
+    } as unknown as Record<string, { args?: Record<string, unknown> }>;
     for (const [name, fixture] of Object.entries(frame.fixtures)) {
       const story = named[name.charAt(0).toUpperCase() + name.slice(1)];
       expect(story?.args, name).toMatchObject(fixture);

@@ -1,7 +1,7 @@
 'use client';
 
 import '@odere-pro/ui-components-kit-css/components/markdown.css';
-import { Fragment, type ComponentProps } from 'react';
+import { Fragment, type ComponentProps, type ReactNode } from 'react';
 import {
   givenProps,
   markdown,
@@ -32,6 +32,7 @@ type Own = ContractProps & {
   tree?: MarkdownTree;
   resolve?: MarkdownOptions['resolve'];
   components?: MarkdownComponents;
+  slotContent?: (name: string) => ReactNode;
 };
 export type MarkdownProps = Own & Omit<ComponentProps<'article'>, keyof Own>;
 
@@ -47,6 +48,7 @@ export default function Markdown(props: MarkdownProps) {
     figureHosts,
     resolve,
     components = {},
+    slotContent,
     ...attributes
   } = checked('Markdown', givenProps(markdown.props, props), (given) => [
     ...markdownProblems(given),
@@ -59,7 +61,7 @@ export default function Markdown(props: MarkdownProps) {
     ...(figureHosts === undefined ? {} : { figureHosts }),
     ...(resolve === undefined ? {} : { resolve }),
   });
-  const context = { texts, components, level };
+  const context = { texts, components, slotContent, level };
   const blocks = omitTitle === true ? withoutTitle(read) : read.children;
   const groups =
     components.heading === undefined ? groupSections(blocks) : [{ children: [...blocks] }];

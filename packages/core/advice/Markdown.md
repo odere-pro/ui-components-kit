@@ -31,6 +31,10 @@ timestamp: 2026-12-23T12:30:00Z
 - For colours in a code block: a highlighter of the app. It reads the class `language-<name>` of the `code` element and writes the `span` elements that the CopyButton describes.
 - For the look of a `diff` block: the words `added` and `removed` in `texts`. Without them, the block shows as code.
 
+## Slots
+
+- `slotContent`: a live part of the page between 2 blocks of the text, such as a StatTiles or a Button. Write `<!-- slot: orders -->` on its own line in the text, and give the part in a slot with the name `orders`.
+
 ## Accessibility
 
 - The heading levels come from the text. In a DocLayout, set `omitTitle`, so the page has 1 `h1`. To show the title of the text under the `h1` of the page, set `level` to 2. Do the same for an answer in a chat, and give the chat an `h2`.
@@ -44,4 +48,5 @@ timestamp: 2026-12-23T12:30:00Z
 - 2 trees on 1 page with no `idPrefix` in `parseMarkdown`. The ids can be the same, so a link goes to the wrong text. 2 texts in `text` do not need it.
 - A link of the page to a place in the second text with no `idPrefix`. The component picks the prefix, and it can change.
 - `texts.headingLink` with no `{heading}`. The build stops, because each link then has the same name.
+- A live part that deletes or sends without a question, in a text that you do not know. The text can put it at any place. Give only parts that are safe there.
 - A picture of another site with no `figureHosts`. It shows as a link, not as a picture.

@@ -19,6 +19,10 @@ const ANCHOR = /<a\s[^<>]*?\b(?:id|name)\s*=\s*["']?([\w.:-]+)[^<>]*>/gi;
 export const anchorsOf = (html: string): string[] =>
   [...html.replace(COMMENT, '').replace(RAW, '').matchAll(ANCHOR)].map((match) => match[1] ?? '');
 
+const SLOT = /^<!--\s*slot:\s*([a-z][\w-]*)\s*-->$/i;
+
+export const slotOf = (html: string): string | undefined => SLOT.exec(html.trim())?.[1];
+
 export const isBreak = (html: string): boolean => BREAK.test(html.trim());
 
 const PICTURE = /<img\s(?:[^<>]*?\s)?alt\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+))[^<>]*>/gi;

@@ -64,6 +64,15 @@ export const Default = {
   },
 };
 
+export const InBar = {
+  args: fixtures.inBar,
+  play: async ({ canvasElement }: Play) => {
+    const path = firstOf<HTMLElement>(canvasElement, 'nav');
+    await expect(getComputedStyle(path).marginBlockEnd).toBe('0px');
+    await looks(canvasElement);
+  },
+};
+
 export const Narrow = {
   args: fixtures.default,
   play: async ({ canvasElement }: Play) => {

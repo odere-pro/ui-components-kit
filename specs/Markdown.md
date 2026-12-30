@@ -83,6 +83,7 @@ The column "Node" is the name of the node in the tree. The prop `components` tak
 | `quote` | Quote | [Quote](Quote.md) (K-13) |
 | `callout` | Quote that starts with `[!word]` | [Callout](Callout.md) with the word of the text |
 | `divider` | `---` | [Divider](Divider.md) |
+| `slot` | `<!-- slot: name -->` on its own line | The part that the page gives for the name (Q-23) |
 | `link` | Link | [Link](Link.md). A link to another site is external |
 | `noteRef` | Footnote | A Link in `sup`, and a [List](List.md) at the end with a Link back for each reference |
 | `anchor` | `<a id="…">` or `{#id}` | An empty `span` with the `id` |
@@ -184,6 +185,16 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 | ChangePreview | None | It needs a decision of the user. A `diff` block has the lines only |
 | ReviewPanel | None | It needs a decision of the user |
 
+### Slots
+
+- A comment on its own line, such as `<!-- slot: orders -->`, is the place of a live part of the page. The page gives the part for the name, and the component puts it between the 2 blocks (Q-23).
+- A name starts with a letter. It has letters, digits, `-` and `_`. A comment with another form is a usual comment and does not show.
+- A slot also works in a list, a quote, a callout and a footnote. A comment inside a sentence is not a slot.
+- When the page gives no part for a name, nothing shows. In another reader of Markdown, the comment does not show either.
+- The text only picks a name. It gives no prop and no HTML to the part. So a text that nobody checked can show only the parts that the page gave, and it can show 1 of them 2 times. Give a part an effect only if that is safe for the text.
+- Astro: a named slot with the name of the comment. Svelte: the snippet `slotContent` gets the name. React: the prop `slotContent` is a function that gets the name and gives a node.
+- The space above and below the part is 21 px, as for each block. The part has the full width of the text.
+
 ### Astro
 
 - The Astro component has 3 more props, because a function and a tree are not values of the core contract.
@@ -200,10 +211,10 @@ Each part of the library has 1 row. The column "Use" has 4 values:
 |---|---|
 | root | An `article` that holds the blocks before the first Section, each Section and the footnotes |
 | Section | A heading of level 2 and each block up to the next heading of level 1 or 2 |
-| block | A heading, a paragraph, a list, a Table, a code block, a DataTable, a diff, a quote, a Callout, a Figure or a divider |
+| block | A heading, a paragraph, a list, a Table, a code block, a DataTable, a diff, a quote, a Callout, a Figure, a slot or a divider |
 | footnotes | A `div` with `role="group"` and the name `texts.footnotes`, under a line at the end. Only when the text has a footnote |
 
-- The component has no slot. Its content comes from the text.
+- A slot is a `div` with `data-part="slot"`, only when the page gives a part for a name. For a name with no part, it is empty and does not show. At another place than the start or after the title, it can change the space to the next block, so give a part for each name. The other content comes from the text.
 
 ## Props
 
@@ -293,9 +304,11 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `shortLines` | As `fullWidth`, in an element that sets `--ui-width-text: var(--ui-width-measure)` | The text is 672 px wide or less (Q-19) |
 | `inlineCode` | `text`: a paragraph, a heading of level 3 and a table cell, each with code in a line, `texts` | The code has the font and the size of its text, italics and the colour of C-11. In a Link, it has the colour of the Link (Q-20) |
 | `headingLinks` | As `inPart`, with `texts.headingLink: "Link to {heading}"` | The sign `#` after each title on hover and with the keyboard focus. A test reads its name (Q-21) |
+| `slotContent` | `text`: a report with 3 slot comments. The page gives a [StatTiles](StatTiles.md) and a [Button](Button.md), and no part for the third name | The 2 parts are 21 px from the text. The third name shows nothing (Q-23) |
+| `emptySlots` | `text`: a slot comment with no part above the title, and 1 between the title and the first section | The title is at the top, and the section is 34 px under it, as with no comment (Q-23) |
 | `partFocus` | A root with the classes `ui-part` and `ui-markdown` and its `h1` in a `header`. The test goes to it with a link of the keyboard | The ring is around the title. No ring is around the part (Q-22) |
 
-- The tests check the 8 cases in each library. The text that a screen reader gets and the text that a user copies do not change with `data-unbroken`.
+- The tests check the 10 cases in each library. The text that a screen reader gets and the text that a user copies do not change with `data-unbroken`.
 
 ## Questions to the owner
 
@@ -323,3 +336,4 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | Q-20 | Closed. Code in a line had the font Fragment Mono at 13 px and looked smaller than its text | Owner answer, 2026-12-28: "do not change the font, a little different colour and the cursive is fine". T-1 has the rule. The colour is that of an option (C-11). Geist has no italic drawing, so the browser slants the letters |
 | Q-21 | Closed. A reader could not link to a heading of a text | Owner answer, 2026-12-28: "Accept all". The heading link of the [Section](Section.md), only with `texts.headingLink` |
 | Q-22 | Closed. A root that is also a Part drew the ring around the full part, because its style looks for a title only as a direct child | L-4 puts the ring on the title. So this is a fault, not a choice |
+| Q-23 | A page could not put a live part between 2 blocks of a text | Open. A: a comment with the word `slot` and a name. Other readers of Markdown do not show it. B: a code block with the language `slot`. Other readers show it as code. Built as A |

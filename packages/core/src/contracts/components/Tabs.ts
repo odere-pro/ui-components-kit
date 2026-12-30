@@ -61,6 +61,7 @@ export const tabs = defineContract({
     ),
     current: optional(string()),
     closeHint: optional(string()),
+    closeLabel: optional(string()),
   },
   fixtures: {
     default: { label: 'Views of the product', items: [facts, stock, history] },
@@ -73,7 +74,13 @@ export const tabs = defineContract({
       ],
       current: 'team',
     },
-    closable: { label: 'Open files', items: files, current: 'prices', closeHint },
+    closable: {
+      label: 'Open files',
+      items: files,
+      current: 'prices',
+      closeHint,
+      closeLabel: 'Close the file',
+    },
     counts: {
       label: 'Views of the product',
       items: [facts, { ...stock, count: '3' }, history],

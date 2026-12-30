@@ -46,6 +46,8 @@ export const barList = defineContract({
     max: optional(number()),
     marked: optional(number()),
     markedLabel: optional(string()),
+    total: optional(shape({ label: string(), text: string() })),
+    compact: optional(boolean()),
   },
   fixtures: {
     default: { title: 'Orders for each store', rows: stores },
@@ -67,6 +69,17 @@ export const barList = defineContract({
       ],
     },
     marked: { title: 'Orders for each store', rows: stores, marked: 1, markedLabel: 'Your store' },
+    total: {
+      title: 'Orders for each store',
+      rows: stores,
+      total: { label: 'All stores', text: '3,015' },
+    },
+    compact: {
+      title: 'Orders for each store',
+      rows: stores.map(({ label, value, text }) => ({ label, value, text })),
+      total: { label: 'All stores', text: '3,015' },
+      compact: true,
+    },
     edges: {
       title: 'Change of the stock of each store',
       rows: [

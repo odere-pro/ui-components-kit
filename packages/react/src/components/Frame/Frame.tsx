@@ -11,17 +11,22 @@ import {
   type FrameProps as ContractProps,
 } from '@odere-pro/ui-components-kit-core';
 import { checked } from '../../checked.ts';
+import type { EventProps } from '../../events.ts';
 import { LeftToggle, RightToggle } from '../../frame/SideToggles.tsx';
 import { hasContent } from '../../has-content.ts';
 import { PageTexts } from '../../markdown/PageTexts.tsx';
 
-type Own = ContractProps & {
-  children?: ReactNode;
-  top?: ReactNode;
-  header?: ReactNode;
-  left?: ReactNode;
-  right?: ReactNode;
-};
+type Own = ContractProps &
+  EventProps<'Frame'> & {
+    children?: ReactNode;
+    top?: ReactNode;
+    header?: ReactNode;
+    left?: ReactNode;
+    right?: ReactNode;
+    bottom?: ReactNode;
+    status?: ReactNode;
+    phoneNav?: ReactNode;
+  };
 export type FrameProps = Own & Omit<ComponentProps<'div'>, keyof Own>;
 
 type HandleProps = { side: sideColumns.Side; label: string; column: string };
@@ -31,15 +36,40 @@ function Handle({ side, label, column }: HandleProps) {
   return <div {...attributes} tabIndex={tabindex} />;
 }
 
-export default function Frame({ children, top, header, left, right, ...props }: FrameProps) {
+export default function Frame({
+  children,
+  top,
+  header,
+  left,
+  right,
+  bottom,
+  status,
+  phoneNav,
+  onChangeSide,
+  ...props
+}: FrameProps) {
   const uid = useId();
   const twoSides = hasContent(right);
   const hasLeft = !hasContent(top) || hasContent(left);
-  const { leftLabel, rightLabel, skipLabel, sideControls, rightWideOnly, ...attributes } =
-    givenProps(
-      frame.props,
-      checked('Frame', props, (given) => frameProblems(given, twoSides)),
-    );
+  const hasBottom = hasContent(bottom);
+  const {
+    leftLabel,
+    rightLabel,
+    skipLabel,
+    sideControls,
+    rightWideOnly,
+    leftRail,
+    rightOverlay,
+    bottomLabel,
+    bottomClosed,
+    ...attributes
+  } = givenProps(
+    frame.props,
+    checked('Frame', props, (given) =>
+      frameProblems(given, { right: twoSides, bottom: hasBottom }),
+    ),
+  );
+  const bound = { onChangeSide, overlay: rightOverlay === true };
   const controls = sideControls === true;
   const leftId = partId('frame', 'left', uid);
   const rightId = partId('frame', 'right', uid);
@@ -47,6 +77,8 @@ export default function Frame({ children, top, header, left, right, ...props }: 
     className: 'ui-frame',
     'data-ui-side-controls': controls ? '' : undefined,
     'data-ui-right-wide-only': rightWideOnly === true ? '' : undefined,
+    'data-ui-left-rail': leftRail === true ? '' : undefined,
+    'data-ui-right-overlay': rightOverlay === true ? '' : undefined,
   };
   return (
     <PageTexts>
@@ -54,7 +86,7 @@ export default function Frame({ children, top, header, left, right, ...props }: 
         {skipLabel !== undefined && <a href="#main">{skipLabel}</a>}
         {hasContent(top) && <header data-slot="top">{top}</header>}
         {controls && hasLeft && (
-          <LeftToggle label={leftLabel} column={leftId} twoSides={twoSides} />
+          <LeftToggle {...bound} label={leftLabel} column={leftId} twoSides={twoSides} />
         )}
         {hasLeft && (
           <aside
@@ -78,10 +110,20 @@ export default function Frame({ children, top, header, left, right, ...props }: 
           )}
         </main>
         {controls && twoSides && rightLabel !== undefined && (
-          <>
-            <Handle side="right" label={rightLabel} column={rightId} />
-            <RightToggle label={rightLabel} column={rightId} binds={!hasLeft} />
-          </>
+          <Handle side="right" label={rightLabel} column={rightId} />
+        )}
+        {hasBottom && (
+          <section
+            aria-label={bottomLabel}
+            tabIndex={0}
+            data-slot="bottom"
+            hidden={bottomClosed === true}
+          >
+            {bottom}
+          </section>
+        )}
+        {controls && twoSides && rightLabel !== undefined && (
+          <RightToggle {...bound} label={rightLabel} column={rightId} binds={!hasLeft} />
         )}
         {twoSides && (
           <aside
@@ -93,6 +135,8 @@ export default function Frame({ children, top, header, left, right, ...props }: 
             {right}
           </aside>
         )}
+        {hasContent(status) && <div data-slot="status">{status}</div>}
+        {hasContent(phoneNav) && <div data-slot="phone-nav">{phoneNav}</div>}
       </div>
     </PageTexts>
   );

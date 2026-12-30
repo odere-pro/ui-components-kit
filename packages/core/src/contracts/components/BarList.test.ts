@@ -14,12 +14,16 @@ describe('K-9 BarList: named rows with a bar', () => {
       'max',
       'marked',
       'markedLabel',
+      'total',
+      'compact',
     ]);
     expect(Object.keys(barList.fixtures)).toEqual([
       'default',
       'titleHidden',
       'limits',
       'marked',
+      'total',
+      'compact',
       'edges',
       'long',
     ]);
@@ -36,6 +40,7 @@ describe('K-9 BarList: named rows with a bar', () => {
     expect(given({ title: ' ' })).toEqual(['title: the text is empty']);
     expect(given({ rows: [{ ...row, label: '' }] })).toEqual(['rows[0].label: the text is empty']);
     expect(given({ rows: [{ ...row, text: '' }] })).toEqual(['rows[0].text: the text is empty']);
+    expect(given({ total: { label: '', text: '3' } })).toEqual(['total.label: the text is empty']);
   });
 
   it('refuses a number that is not finite', () => {

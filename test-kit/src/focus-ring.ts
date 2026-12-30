@@ -1,5 +1,6 @@
 import { expect, userEvent } from 'storybook/test';
 import { firstOf, tokenRgb } from './computed.ts';
+import { nextFrame } from './wait.ts';
 
 const PART_OF_A_PIXEL = 0.5;
 
@@ -51,8 +52,12 @@ export const showsEachRing = async (root: HTMLElement, selector: string): Promis
     return [left + box.scrollLeft, top, width, next.getBoundingClientRect().top].map(Math.round);
   };
   try {
-    await userEvent.tab();
-    await expect(box).toHaveFocus();
+    await nextFrame();
+    await nextFrame();
+    if (box.tabIndex >= 0) {
+      await userEvent.tab();
+      await expect(box).toHaveFocus();
+    }
     const before = places();
     const cut: string[] = [];
     for (const control of box.querySelectorAll('a[href], button')) {

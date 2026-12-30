@@ -1,0 +1,21 @@
+---
+import { appNavTwin, type AppNavEntry } from '@odere-pro/ui-components-kit-core';
+import { iconNamed } from '../icon-named.ts';
+
+type Props = { item: AppNavEntry; isTwin?: boolean };
+
+const { item, isTwin = false } = Astro.props;
+const { tag: Control, label, icon, count } = item;
+const attributes = isTwin ? appNavTwin(item) : item.attributes;
+---
+
+<li hidden={isTwin}>
+  <Control {...attributes}
+    >{icon !== undefined && <span aria-hidden="true" data-part="icon"
+      ><Fragment set:html={iconNamed(icon, 20)}
+    /></span>}<span>{label}</span
+    >{count !== undefined && <Fragment
+      >{' '}<span data-part="count">{count}</span></Fragment
+    >}</Control
+  >
+</li>

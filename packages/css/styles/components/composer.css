@@ -97,6 +97,31 @@
     scrollbar-gutter: stable;
   }
 
+  .ui-composer > [data-part='box'] > [data-part='buttons'] {
+    display: flex;
+    flex: none;
+    gap: var(--ui-space-3);
+  }
+
+  .ui-composer > [data-part='box']:has(> [data-part='buttons']) > :is(textarea, button) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ui-composer > [data-part='limit'] {
+    margin: 0;
+    color: var(--ui-color-muted);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+    overflow-wrap: anywhere;
+  }
+
+  .ui-composer > [data-part='limit']:empty {
+    margin-block-start: calc(-1 * var(--ui-space-3));
+  }
+
   .ui-composer textarea::placeholder {
     color: var(--ui-color-muted);
     opacity: 1;

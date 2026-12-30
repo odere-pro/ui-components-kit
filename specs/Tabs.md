@@ -94,7 +94,7 @@ The rule for this section is in [When to use it](README.md#when-to-use-it).
 | item | `div` with `role="presentation"`, or `li` | `item` | 1 tab and its close button |
 | tab | `button` with `role="tab"`, or `a` | `tab` | An optional icon, the label and an optional count |
 | count | `span` | `count` | The number after the label |
-| close | `button` with `aria-hidden="true"` | `close` | `dismiss` at 16 px (M-2). Only with `closable` |
+| close | `button` with `aria-hidden="true"` | `close` | `dismiss` at 16 px (M-2). Only with `closable`. Its native `title` is `closeLabel`. A screen reader hears `closeHint` instead |
 | actions | `div` | `actions` | The slot `actions`: Buttons or a Menu at the end side |
 
 - A label stays on 1 line. A label of more than 144 px ends with "…". The full label stays the name for a screen reader and shows in the native `title`.
@@ -115,6 +115,7 @@ The rule for this section is in [When to use it](README.md#when-to-use-it).
 | `items[].closable` | `boolean` | `false` | The user can close the tab |
 | `current` | `string` | The first item | The `value` of the current item |
 | `closeHint` | `string` | No value | What the Delete key does, such as "Press Delete to close". An item with `closable` needs it |
+| `closeLabel` | `string` | No value | The words that a pointer sees on each close button, such as "Close the file" |
 
 | Event | Payload | When |
 |---|---|---|

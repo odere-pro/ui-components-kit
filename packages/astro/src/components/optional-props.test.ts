@@ -25,6 +25,7 @@ const contracts: readonly Contract[] = [...components, ...layouts, ...agentParts
 const files = import.meta.glob<{ default: AstroComponent }>('./*/*.astro', { eager: true });
 const container = await AstroContainer.create();
 
+const NO_TARGET = 'an item has a href or a value';
 const NO_VIEW = 'an item needs a panel or a href';
 const REFUSED: Readonly<Record<string, string>> = {
   'Figure.src': 'a picture from src needs alt text',
@@ -34,13 +35,31 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Field.step': 'the type "text" has no step',
   'TaskCard.agent': 'the name of an agent needs its hidden word',
   'Breadcrumbs.items.0.href': 'each item before the last one needs an address',
+  'AppNav.appName': NO_TARGET,
+  'AppNav.moreLabel': NO_TARGET,
+  'AppNav.items.0.href': NO_TARGET,
+  'AppNav.items.0.value': NO_TARGET,
+  'AppNav.items.0.icon': NO_TARGET,
+  'AppNav.items.0.count': NO_TARGET,
+  'AppNav.items.0.current': NO_TARGET,
+  'Breadcrumbs.inBar': 'each item before the last one needs an address',
   'List.items.0.checked': 'a task needs a word for its state',
   'BarList.rows.0.tone': 'a tone needs a note',
   'SearchDialog.groups.0.items.0.mark': 'a mark needs a markLabel',
+  'SearchDialog.groups.0.items.0.macKeys': 'macKeys need keys',
   'StatusBar.items.0.expanded': 'expanded needs a value',
   'BarList.markedLabel': 'no row is marked',
   'AppNav.items.0.group': 'an item with no group is after a group',
+  'StatusBar.items.0.keys': 'keys need a href or a value',
+  'StatusBar.items.0.macKeys': 'macKeys need keys',
+  'Composer.maxLength': 'a text limit needs limitLabel',
+  'Composer.limitLabel': 'there is no maxLength',
   'Table.sortDirection': 'the direction needs sortColumn',
+  'Table.markedRow': 'a marked row needs markedLabel',
+  'Table.markedLabel': 'no row is marked',
+  'Table.barColumn': 'the bars need barColumn',
+  'Table.bars': 'the bars need barColumn',
+  'Table.bars.0.limit': 'the bars need barColumn',
   'Table.loading': 'a table that loads needs loadingLabel',
   'Tabs.items.0.panel': NO_VIEW,
   'Tabs.items.0.href': NO_VIEW,
@@ -49,6 +68,7 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Tabs.items.0.closable': NO_VIEW,
   'Tabs.current': NO_VIEW,
   'Tabs.closeHint': NO_VIEW,
+  'Tabs.closeLabel': NO_VIEW,
 };
 
 const SAMPLES: Props = {
@@ -75,6 +95,7 @@ const CARD_TEXTS = {
 };
 const TYPES = { filters: [{ value: '', label: 'All' }] };
 const ACTIONS = { actionsLabel: 'Actions' };
+const CUT = { cutText: '{shown} of {total}' };
 
 const CLOSE = { closeLabel: 'Close' };
 const PAIR = { confirmLabel: 'Send it', cancelLabel: 'Cancel' };
@@ -99,6 +120,7 @@ const NEEDS: Needs = {
   'Dialog.destructive': { alone: PAIR, bare: PAIR },
   'Dialog.open': { alone: CLOSE, bare: CLOSE },
   'Dialog.wide': { alone: CLOSE, bare: CLOSE },
+  'SearchDialog.total': { alone: CUT, bare: CUT },
   'SearchDialog.filterKeys': { alone: TYPES, bare: TYPES },
   'SearchDialog.groups.0.items.0.actions': { alone: ACTIONS, bare: ACTIONS },
   'SearchDialog.groups.0.items.0.actions.0.icon': { alone: ACTIONS, bare: ACTIONS },
@@ -121,6 +143,8 @@ const NEEDS: Needs = {
     alone: { sendingLabel: 'Saving' },
     bare: { sendingLabel: 'Saving' },
   },
+  'Frame.leftRail': { alone: { sideControls: true }, bare: { sideControls: true } },
+  'Frame.rightOverlay': { alone: { sideControls: true }, bare: { sideControls: true } },
   'FilterBar.table': { bare: { list: 'tasks' } },
   'FilterBar.list': { bare: { table: 'orders' } },
   'FilterBar.searchField': { alone: { table: 'orders' }, bare: { table: 'orders' } },

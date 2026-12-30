@@ -13,6 +13,7 @@ export type SearchState = {
   groups: readonly GivenGroup[];
   isLoading: boolean;
   loadingText: string | undefined;
+  total: number | undefined;
 };
 
 const triggerOf = (root: HTMLElement | null) => root?.querySelector<HTMLElement>(':scope > button');
@@ -24,12 +25,12 @@ const showLoading = (root: HTMLElement, text: string): void => {
 
 export const useSearchWindow = (
   root: RefObject<HTMLDivElement | null>,
-  { setup, source, groups, isLoading, loadingText }: SearchState,
+  { setup, source, groups, isLoading, loadingText, total }: SearchState,
 ): string => {
   const [applied, setApplied] = useState(setup);
   const held = useRef(false);
   const [look] = JSON.parse(applied) as [[boolean, boolean]];
-  const content = JSON.stringify([groups, isLoading, look]);
+  const content = JSON.stringify([groups, isLoading, look, total]);
   const shown = useRef({ source, content });
   useShown(root, searchWindow.bindSearchDialog, applied);
   useLayoutEffect(() => {
@@ -58,7 +59,7 @@ export const useSearchWindow = (
     if (element === null) return;
     const changed = content !== last.content;
     if (!changed && (source === last.source || element.dataset.loading === undefined)) return;
-    if (!isLoading) searchWindow.showResults(element, groups);
+    if (!isLoading) searchWindow.showResults(element, groups, undefined, total);
     else if (changed) showLoading(element, loadingText ?? '');
   });
   return applied;

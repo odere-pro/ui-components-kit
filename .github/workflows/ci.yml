@@ -41,7 +41,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [lint, typecheck, test, pack-check, measure]
+        task: [lint, typecheck, test, measure]
         library: [all]
         part: [1]
         exclude:
@@ -68,6 +68,17 @@ jobs:
           - task: pack-check
             library: all
             part: 1
+          - task: pack-check
+            library: astro
+            part: 3
+            browser: chromium
+          - task: pack-check
+            library: svelte
+            part: 3
+            browser: chromium
+          - task: pack-check
+            library: react
+            part: 3
             browser: chromium
           - task: pack-check
             library: astro
@@ -134,16 +145,17 @@ jobs:
           restore-keys: turbo-${{ matrix.task }}-${{ matrix.library }}${{ matrix.part }}-${{ runner.os }}-
       - if: matrix.task == 'test' || matrix.task == 'measure'
         run: pnpm --filter @odere-pro/ui-components-kit-astro exec playwright install --only-shell chromium
-      - run: make test affected TASKS=${{ matrix.task }}
+      - if: ${{ !matrix.browser }}
+        run: make test affected TASKS=${{ matrix.task }}
         env:
           LIBRARY: ${{ matrix.library != 'all' && matrix.library || matrix.task == 'test' && 'none' || '' }}
           SHARD: ${{ matrix.library != 'all' && (matrix.task == 'measure' && format('{0}/4', matrix.part) || matrix.task == 'test' && format('{0}/2', matrix.part)) || '' }}
       - if: matrix.task == 'lint'
         run: make test lint
-      - if: matrix.task == 'pack-check'
+      - if: matrix.task == 'pack-check' && matrix.browser
         run: make pkg fixture-changed
         env:
-          LIBRARY: ${{ matrix.library != 'all' && matrix.library || '' }}
+          LIBRARY: ${{ matrix.library }}
           FIXTURE_BROWSERS: ${{ matrix.browser }}
       - if: matrix.task == 'pack-check' && matrix.part == 1
         run: make pkg size

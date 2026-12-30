@@ -21,6 +21,12 @@ const button = (value: string): string => `button[data-value="${value}"]`;
 const press = (value: string): Case<null> => ({ steps: [button(value)], detail: null });
 
 const cases: Partial<Cases> = {
+  AppNav: {
+    chooseItem: {
+      steps: ['[data-part="list"] button[data-value="new-order"]'],
+      detail: { value: 'new-order' },
+    },
+  },
   CardGrid: {
     moveCard: {
       steps: ['[data-part="later"]:not([aria-disabled])'],
@@ -44,6 +50,12 @@ const cases: Partial<Cases> = {
     chooseFiles: {
       steps: [['input[type="file"]', 'orders.csv']],
       detail: { files: [{} as File], refused: [] },
+    },
+  },
+  Frame: {
+    changeSide: {
+      steps: ['[data-part="left-toggle"] > button'],
+      detail: { side: 'left', open: false },
     },
   },
   InlineDiff: {
@@ -78,6 +90,7 @@ const cases: Partial<Cases> = {
     chooseRow: { steps: ['tbody tr:nth-child(2) td'], detail: { row: 1 } },
   },
   SearchDialog: {
+    openSearch: { steps: ['[data-ui-search-dialog] > button'], detail: null },
     searchText: {
       steps: ['[data-ui-search-dialog] > button', ['input', 'order']],
       detail: { text: 'order', filter: '' },
@@ -128,7 +141,7 @@ const sources = import.meta.glob<string>('./components/*/*.tsx', {
 
 it('has a case for each component that sends an event', () => {
   const senders = Object.entries(sources)
-    .filter(([, source]) => source.includes('useEvents('))
+    .filter(([, source]) => source.includes('EventProps<'))
     .map(([path]) => path.split('/')[2]);
   expect(Object.keys(cases).sort()).toEqual(senders.sort());
 });

@@ -15,6 +15,7 @@ export const drawnBy: Readonly<Record<NodeType, string>> = {
   callout: 'Callout',
   quote: 'Quote',
   divider: 'Divider',
+  slot: 'The part that the page gives',
   link: 'Link',
   code: 'code',
   strong: 'strong',

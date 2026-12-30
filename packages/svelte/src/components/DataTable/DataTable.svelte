@@ -7,6 +7,7 @@
     isShortCell,
     partId,
     stickyHeads,
+    tableScroll,
     type DataTableProps,
   } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
@@ -86,7 +87,11 @@
       label={text}
     />{:else if tone}<Badge label={text} {tone} />{:else}{text}{/if}{/snippet}
 
-<div {...root} {@attach whileShown(stickyHead === true ? stickyHeads.bindStickyHead : nothing)}>
+<div
+  {...root}
+  {@attach whileShown(tableScroll.bindTableScroll)}
+  {@attach whileShown(stickyHead === true ? stickyHeads.bindStickyHead : nothing)}
+>
   <table {id}>
     <caption id={captionId} data-hidden={captionHidden === true ? '' : undefined}>
       {#if captionHidden === true}<VisuallyHidden text={caption} />{:else}{caption}{/if}

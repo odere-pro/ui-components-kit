@@ -103,3 +103,37 @@ describe('parseMarkdown gives the sections of a text', () => {
     expect(tree.ids).toEqual(['x-a', 'x-b', 'x-footnote-1', 'x-footnote-1-ref']);
   });
 });
+
+describe('parseMarkdown gives a slot for a part of the page', () => {
+  const blocks = (text: string) => parseMarkdown(text).children;
+
+  it('reads a comment with the word slot and a name, also in a quote and a list', () => {
+    expect(blocks('A\n\n<!-- slot: open-orders -->\n\nB').map((node) => node.type)).toEqual([
+      'paragraph',
+      'slot',
+      'paragraph',
+    ]);
+    expect(blocks('<!--slot:orders-->\nB')[0]).toEqual({ type: 'slot', name: 'orders' });
+    expect(blocks('> <!-- slot: a -->')).toEqual([
+      { type: 'quote', children: [{ type: 'slot', name: 'a' }] },
+    ]);
+    expect(blocks('- <!-- slot: a -->')[0]).toMatchObject({
+      items: [{ children: [{ type: 'slot', name: 'a' }] }],
+    });
+  });
+
+  it.each([
+    '<!-- slot: -->',
+    '<!-- slot: 2 words -->',
+    '<!-- slot: a"b -->',
+    '<!-- the slot: a -->',
+    '<!-- slot: a',
+    '<!-- slot: a --><!-- slot: b -->',
+  ])('shows nothing for %s', (text) => {
+    expect(blocks(text)).toEqual([]);
+  });
+
+  it('keeps the text of a line that has more than the comment', () => {
+    expect(blocks('Read <!-- slot: a --> it.').map((node) => node.type)).toEqual(['paragraph']);
+  });
+});

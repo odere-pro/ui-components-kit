@@ -14,13 +14,13 @@ export interface Sources {
 export const REQUIRED = ['Use it when', 'Use something else when', 'Accessibility', 'Mistakes'];
 const OPTIONAL = ['Slots', 'Needs'];
 const SLOT = /<slot\b([^>]*)>/g;
-const RENDERED = /Astro\.slots\.render\((?:'([^']+)'|(\w+))\)/g;
+const RENDERED = /(?:const (\w+Content) =[^;]*?)?Astro\.slots\.render\((?:'([^']+)'|(\w+))\)/g;
 const NAME = /(?:^|\s)name="([^"]+)"/;
 
 export const slotsOf = (source: string): string[] => {
   const names = [...source.matchAll(SLOT)].map(([, attributes = '']) => NAME.exec(attributes)?.[1]);
   const rendered = [...source.matchAll(RENDERED)].map(
-    ([, name, variable]) => name ?? `{${variable ?? ''}}`,
+    ([, prop, name, variable]) => name ?? prop ?? `{${variable ?? ''}}`,
   );
   return [...new Set([...names, ...rendered].map((name) => name ?? 'default'))].sort();
 };

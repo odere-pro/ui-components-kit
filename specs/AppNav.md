@@ -43,7 +43,9 @@ Bottom line: an AppNav shows the links to the pages of an app and marks the curr
 | page name | `p` with `aria-hidden="true"` | `page-name` | The label of the current page in the top bar |
 | list | `ul` | `list` | The links |
 | group | `li` with a `p` and a `ul` | `group` | The name of a group and its links |
-| link | `a` | `link` | One page: an optional icon and its label |
+| link | `a`, or a `button` for an item with a `value` | `link` | One page, or one action: an optional icon, the label and an optional count |
+| icon | `span` with `aria-hidden="true"` | `icon` | The icon of an item. On the icons-only form, a pointer on it shows the label and the count in a native `title` |
+| count | `span` | `count` | A small number at the end of the row. A screen reader reads it after the label |
 | more | `div` | `more` | The button "More" and its list. It shows only in the slot `top`, when a link does not fit |
 | more button | A quiet [Button](Button.md) with the icon `chevron_down` | `more-button` | Opens the list of the links that do not fit |
 | more list | `ul` | `more-list` | The links that do not fit, on a card as a menu (K-4) |
@@ -65,15 +67,22 @@ Bottom line: an AppNav shows the links to the pages of an app and marks the curr
 | `appName` | `string` | No value | The name of the app above the list |
 | `menuLabel` | `string`, required | None | The label of the button that opens the list on the top bar step |
 | `moreLabel` | `string` | No value | The text of the button with the links that do not fit in the slot `top`, for example "More". It has no effect in the side column |
-| `items` | Array of `{ label, href, icon, current, group }`, required | None | The links, in their order |
+| `items` | Array of `{ label, href, value, icon, count, current, group }`, required | None | The links, in their order |
 | `items[].label` | `string`, required | None | The name of the page |
-| `items[].href` | `string`, required | None | The address of the page |
+| `items[].href` | `string` | No value | The address of the page. An item has a `href` or a `value`, and not both |
+| `items[].value` | `string` | No value | Makes the item a `button`, and names it in the event `chooseItem` |
+| `items[].count` | `string` | No value | A short number after the label, for example "3". The page writes it in its own language |
 | `items[].icon` | `string` | No value | The name of an icon of M-2, for example `chat_multiple`. The search icon has the name `filters`. The AppNav refuses a name that the library does not have |
 | `items[].current` | `boolean` | No value | The user reads this page now. One item or none has it |
 | `items[].group` | `string` | No value | The name of the group of the item. The items of 1 group are next to each other |
 
-- The AppNav sends no event. The links are native.
-- Core refuses an empty `label`, an empty `menuLabel`, an item with an empty `label` or `href`, an empty array and 2 items with `current`. It also refuses a group in 2 places, an item with no group after a group, and a group together with `moreLabel`.
+| Event | Payload | When |
+|---|---|---|
+| `chooseItem` | `{ value }` | The user presses a button item. The page then does the work |
+
+- The event is a DOM `CustomEvent` that bubbles. See [Events](README.md#events). In Svelte the listener is `onchooseItem`, and in React `onChooseItem`. The links are native and send no event.
+- On a phone, and in the list "More", a press on a button item closes the list first. The focus goes back to the button of the list. Then the event goes out, so a dialog that the page opens gives the focus back to a control that shows.
+- Core refuses an empty `label`, an empty `menuLabel`, an item with an empty `label`, an empty array and 2 items with `current`. It also refuses an item with a `href` and a `value`, or with neither. A button item with `current` and 2 items with the same `value` are errors too. It also refuses a group in 2 places, an item with no group after a group, and a group together with `moreLabel`.
 
 ## States
 
@@ -83,6 +92,8 @@ Bottom line: an AppNav shows the links to the pages of an app and marks the curr
 | hover | The pointer is over a link | The quiet fill fades in 150 ms, and the text has `color.text` (M-3, C-6) |
 | focus-visible | A link has the keyboard focus | The 2 px ring in `color.focus`, from 2 px to 4 px inside the edge of the row, as an entry of a menu (S-1, L-4) |
 | current | The link has `aria-current="page"` | The page ground, `color.text` and weight 500 (Q-1) |
+| icons only | The AppNav is in the slot `left` of a Frame with `leftRail`, and the side is collapsed | A column of icons, 34 by 34 px each. The label stays for a screen reader. A count shows as a square mark of 5 px. The current item has a line of 3 px at its start edge (Q-18) |
+| slot `phoneNav` | The AppNav is in the slot `phoneNav` and the Frame has less than 880 px | 1 line of 55 px: each item has an equal part, with its icon above its label (Q-19) |
 | slot `top` | The AppNav is in the slot `top` and the Frame has 880 px or more | A bar of 55 px: the app name, the rows in 1 line and the slot `end` (S-1) |
 | more open | The user opened the list "More" | A card under the button, with rows of 34 px (K-4, S-1) |
 | top bar | The Frame is on its top bar step | A bar of 55 px with the button and the page name (S-5) |
@@ -108,6 +119,7 @@ The component style reads only `--ui-*` variables.
 | `space.3` | `--ui-space-3` | 8 px | L-3, S-5 | The padding of a link, the icon to the label (Q-4), between 2 tools, and the button "More" to its list |
 | `space.4` | `--ui-space-4` | 13 px | L-3, S-5 | The button to the page name in the bar, the last link to the button "More", and the padding of the open list at its sides and below |
 | `space.6` | `--ui-space-6` | 34 px | S-1 | In the slot `top`: between the app name, the links and the slot `end` |
+| `type.small.*` | `--ui-type-small-*` | 13 px | T-2 | The count, and the labels in the slot `phoneNav` |
 | `space.9` | `--ui-space-9` | 144 px | K-4 | The least width of the list "More". 2 times this value is the largest width of the app name in the bar and of the list (Q-14) |
 | `color.surface`, `color.line`, `shadow.soft`, `radius.large` | `--ui-color-surface`, `--ui-color-line`, `--ui-shadow-soft`, `--ui-radius-large` | The card of a menu | K-4, L-4, L-5 | The list "More" |
 | `space.2` | `--ui-space-2` | 5 px | K-4 | The padding of the list "More", and the name of a group to its links (Q-16) |
@@ -135,6 +147,8 @@ The component style reads only `--ui-*` variables.
 | `default` | `{ label: "Pages", appName: "Runs", menuLabel: "List of pages", items: [{ label: "Home", href: "#home", icon: "home" }, { label: "Chats", href: "#chats", icon: "chat_multiple", current: true }, { label: "Files", href: "#files", icon: "folder" }, { label: "Settings", href: "#settings", icon: "settings" }] }` | 4 links with the second one current |
 | `noCurrent` | As `default`, with no `current` | A page that is not in the list |
 | `noIcons` | As `default`, with no `icon` | Labels only |
+| `counts` | As `default`, with the count "3" on Chats and "1 200" on Files | A small number at the end of 2 rows |
+| `buttonItem` | As `default`, with a fifth item: `{ label: "New order", value: "new-order", icon: "add" }` | A button that looks as the links |
 | `moreLabel` | As `default`, with `moreLabel: "More"` and 7 items: Home, Orders of all stores (current), Deliveries, Returns, Customers, Reports and Settings, with no `icon` | More links than a bar of 880 px holds. In the side column, it looks as a list of 7 links |
 | `groups` | As `default`, with 5 items and no `icon`: All documents, then Install the service and Run a backup (current) in the group "Guides", then Use 1 database and Keep the logs for 30 days in the group "Decisions" | A list of documents in 2 groups |
 | `long` | As `default`, with the label "The weekly report of the open orders of each store" on the current link | A label that is longer than the column |
@@ -174,6 +188,9 @@ These cases are not fixtures of the core contract:
 | Q-14 | To confirm. No rule gives the largest width of the app name in the bar and of the list "More" | Built, to confirm: 288 px, 2 times the least width of a menu |
 | Q-15 | Closed. The button of the bar had the same look with the list open and closed | Owner answer, 2026-12-27: "all toggle buttons must have toggle state", with the option "Ink fill when on" (K-1). After Escape or a press outside, the button has the quiet fill again |
 | Q-16 | To confirm. No rule gives the look of a group in the navigation | Built, to confirm: the name in the Label role and the muted colour, at the left edge of the texts of the links. 24 px before the name: 21 px and the 3 px between 2 rows. 5 px after it. In the open list of a phone, 13 px before the first name |
+| Q-17 | To confirm. No rule gives the look of a count in a navigation row, or of a row that is an action | Built, to confirm: the count has the Small role in the muted colour at the end of the row, as a count of [Tabs](Tabs.md). A button item looks as a link of the list, because it does the same job for the user: it opens a part of the app. The other option is a Button under the list |
+| Q-18 | To confirm. No rule gives a navigation with icons alone | Built, to confirm: 34 by 34 px for each item, the label in a native `title` that shows only on this form, the count as a square mark of 5 px (`space.2`), and a line of 3 by 21 px (`space.1`, `space.5`) for the current page. The page colour alone has too low a contrast to mark it. The other option shows a [Tooltip](Tooltip.md) on each item. An item with no icon shows the start of its label. The names of the groups hide, and 8 px more is between 2 groups |
+| Q-19 | To confirm. S-5 gives a phone a top bar, and no bar at the bottom | Built, to confirm: the icon above the label in the Small role, with no fill. The current item has the page colour. The names of the groups hide. The count is 13 px (`space.4`) after the middle of the icon. A label that is too long ends with "…". The bar has the side colour and a line, so it needs an exception in L-4. Use 5 items or fewer, so that each one is 64 px wide or more on a screen of 320 px |
 
 ## Proposed terms
 

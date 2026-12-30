@@ -10,6 +10,8 @@ timestamp: 2026-12-23T12:30:00Z
 
 - The user writes messages to an agent, such as "Show the late orders", and the page shows that the agent works.
 - The user adds a file to a message for an agent. Set `attachLabel`.
+- The user speaks a message or adds data to it. Put the buttons in the slot `buttonsContent`.
+- The agent takes a message of a limited length. Set `maxLength` with `limitLabel`.
 
 ## Use something else when
 
@@ -28,10 +30,15 @@ timestamp: 2026-12-23T12:30:00Z
 - The same call with `undefined` when the agent stops, also after an error.
 - With `stopLabel` or `attachLabel`, a listener for `stop` or `attach`. The page opens the file dialog.
 
+## Slots
+
+- `buttonsContent`: more buttons, next to the field. Use a Button with `iconAlone`, or a Menu with `iconAlone`. Listen to each one yourself: the Composer sends no event for them. While a model writes what the user says, put an AgentAura around the microphone.
+
 ## Accessibility
 
 - `label` is the name of the field. The placeholder goes away, so it is not enough.
 - A screen reader reads each new working text. It reads nothing when the agent stops, so announce the reply.
+- A status region reads `limitLabel` when the text is at its limit. Say the limit in it: "A message has 2,000 characters or less."
 - Enter sends and Shift+Enter makes a new line. The focus stays in the field.
 
 ## Mistakes
@@ -39,4 +46,5 @@ timestamp: 2026-12-23T12:30:00Z
 - A Composer in a `form`. It is a form itself, and HTML allows no form in a form.
 - No `stopLabel` when the agent can stop. A script cannot add the button later.
 - A text that the page cannot send, with no `event.preventDefault()` in the listener. The field becomes empty.
+- More than 2 buttons in the slot. On a phone, the field is then too narrow for a sentence. Put the other actions in a Menu.
 - A working text such as "Please wait". Say what the agent does: "agent-2 reads the orders".

@@ -3,6 +3,7 @@ import { withThemeByDataAttribute } from '@storybook/addon-themes';
 import classicCss from '@odere-pro/ui-components-kit-tokens/classic.css?inline';
 import { withControls } from '@odere-pro/ui-components-kit-test-kit/code/controls.ts';
 import { showCode } from '@odere-pro/ui-components-kit-test-kit/code/show-code.ts';
+import { nextFrame } from '@odere-pro/ui-components-kit-test-kit/wait.ts';
 import { keepAttributes, loadFonts, paintFrame, scrollAtOnce, scrollToStart } from './canvas.ts';
 import { holdWarnings } from './warnings.ts';
 import { keepPlaceLinksInStory } from './links.ts';
@@ -78,10 +79,12 @@ export default {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     };
   },
-  afterEach: () => {
+  afterEach: async () => {
     warnings?.check();
     startComponentScripts();
-    return scrollToStart(window);
+    scrollToStart(window);
+    await nextFrame();
+    await nextFrame();
   },
   parameters: {
     a11y: { test: 'error', options: { rules: { 'target-size': { enabled: true } } } },

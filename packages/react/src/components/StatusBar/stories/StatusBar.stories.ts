@@ -98,6 +98,34 @@ export const Working = {
   },
 };
 
+export const AtWork = {
+  args: fixtures.atWork,
+  play: async ({ canvasElement }: Play) => {
+    bind(canvasElement);
+    const work = controlOf(itemsOf(canvasElement)[0]);
+    const mark = firstOf<HTMLElement>(work, '[data-part="mark"]');
+    await expect(colourOf(work)).toBe(tokenRgb('--ui-color-text'));
+    await expect(getComputedStyle(mark).backgroundColor).toBe(tokenRgb('--ui-color-agent-working'));
+    await expect(getComputedStyle(mark).animationName).toBe('none');
+  },
+};
+
+export const Keys = {
+  args: fixtures.keys,
+  play: async ({ canvasElement }: Play) => {
+    bind(canvasElement);
+    const [text, link, button] = itemsOf(canvasElement).map(controlOf);
+    await expect(text?.title).toBe('The last import ended at 09:40');
+    await expect(link).toHaveAccessibleDescription('Open the page of the server');
+    await expect(button).toHaveAccessibleName('Log');
+    await expect(button).toHaveAttribute('aria-keyshortcuts', 'Control+J Meta+J');
+    const sets = [...(button?.querySelectorAll<HTMLElement>('[data-part="keys"] > span') ?? [])];
+    await expect(sets.filter((set) => set.checkVisibility())).toHaveLength(1);
+    const sign = firstOf<HTMLElement>(button as HTMLElement, 'kbd');
+    await expect(sign.closest('li')?.getBoundingClientRect().height).toBe(34);
+  },
+};
+
 export const Long = {
   tags: ['visual-narrow'],
   args: fixtures.long,

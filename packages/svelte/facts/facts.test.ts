@@ -81,6 +81,7 @@ describe('the facts of this version', () => {
   it('name each slot as the snippet prop of the component', () => {
     expect(page('Dialog.md')).toContain('\n## Slots\n\n- `children`: ');
     expect(page('Table.md')).toContain('\n## Slots\n\n- `rowsContent`: ');
+    expect(page('Markdown.md')).toContain('Write `<!-- slot: orders -->` on its own line');
   });
 
   it('point at a section of the page for the side columns', () => {

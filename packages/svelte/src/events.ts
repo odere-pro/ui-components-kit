@@ -1,4 +1,5 @@
 import type {
+  appNavEvents,
   cardGridEvents,
   cardMoves,
   changePreviewEvents,
@@ -7,6 +8,7 @@ import type {
   entryList,
   fileChoice,
   fileFieldEvents,
+  frameEvents,
   emptyStateEvents,
   errorNoteEvents,
   inlineDiffEvents,
@@ -17,6 +19,7 @@ import type {
   searchDialogEvents,
   searchWindow,
   statusBarEvents,
+  sideColumns,
   summary,
   tableChoices,
   tableEvents,
@@ -33,6 +36,7 @@ type Part = { id: string };
 type Choice = { value: string };
 
 export type ComponentEvents = {
+  AppNav: Events<typeof appNavEvents, { chooseItem: Choice }>;
   CardGrid: Events<
     typeof cardGridEvents,
     { moveCard: cardMoves.CardMove; removeCard: cardMoves.CardRemove }
@@ -43,6 +47,7 @@ export type ComponentEvents = {
   EmptyState: Events<typeof emptyStateEvents>;
   ErrorNote: Events<typeof errorNoteEvents>;
   FileField: Events<typeof fileFieldEvents, { chooseFiles: fileChoice.FileChoice }>;
+  Frame: Events<typeof frameEvents, { changeSide: sideColumns.SideChange }>;
   InlineDiff: Events<typeof inlineDiffEvents, { accept: Part; reject: Part; undo: Part }>;
   Menu: Events<typeof menuEvents, { choose: Choice }>;
   Pager: Events<typeof pagerEvents, { changePage: { page: number }; changeSize: { size: number } }>;
@@ -51,6 +56,7 @@ export type ComponentEvents = {
   SearchDialog: Events<
     typeof searchDialogEvents,
     {
+      openSearch: null;
       searchText: searchWindow.SearchText;
       choose: Choice;
       chooseAction: searchWindow.ActionChoice;

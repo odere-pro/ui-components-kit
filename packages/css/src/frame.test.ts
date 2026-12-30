@@ -61,7 +61,8 @@ test('S-6 an edge shows no outline after a press, also not the one of the browse
 
 test('S-6, K-1 the toggle of a saved collapsed column has the quiet fill before its script runs', () => {
   for (const side of ['left', 'right']) {
-    const toggle = `:root[data-${side}-collapsed] ${SAVED} > [data-part='${side}-toggle'] > .ui-button[aria-expanded='true']`;
+    const over = side === 'right' ? ':not([data-ui-right-open])' : '';
+    const toggle = `:root[data-${side}-collapsed] ${SAVED}${over} > [data-part='${side}-toggle'] > .ui-button[aria-expanded='true']`;
     assert.deepEqual(declarationsOf(css, toggle), [
       'background: var(--ui-color-fill-quiet)',
       'color: var(--ui-color-text)',
@@ -142,6 +143,23 @@ test('C-8 print shows the main slot alone, with no side ground', () => {
   assert.ok(main.includes('margin: 0') && main.includes('padding: 0'));
 });
 
+test('Q-7 a rail and the toggle of an overlay show on a screen only', () => {
+  const rail = ':root[data-left-collapsed] .ui-frame[data-ui-side-controls][data-ui-left-rail]';
+  const toggle = ".ui-frame[data-ui-right-overlay] > [data-part='right-toggle']:not([hidden])";
+  const shown = (text: string) =>
+    [
+      declarationsOf(text, `${rail}:has(> [data-slot='left'])::before`).includes('display: block'),
+      declarationsOf(text, `${rail} > [data-slot='left']`).includes('display: grid'),
+      declarationsOf(text, toggle).includes('display: block'),
+    ].filter(Boolean).length;
+  assert.equal(shown(css), 3);
+  const screens = css
+    .split('@media screen {')
+    .slice(1)
+    .map((part) => blockOf(`{${part}`, '{'));
+  assert.equal(shown(screens.join('\n')), 3);
+});
+
 test('S-1 the slot top is a bar of 55 px over each column, and it stays at the top', () => {
   const bar = declarationsOf(css, ".ui-frame > [data-slot='top']");
   for (const line of [
@@ -190,4 +208,46 @@ test('L-3 a PageFoot in the main slot has 89 px above it, also in a DocLayout', 
   assert.deepEqual(declarationsOf(css, '.ui-frame > main .ui-page-foot'), [
     'margin-block-start: var(--ui-space-8)',
   ]);
+});
+
+test('S-6 a rail is 34 px of icons with 13 px at each side, and only with the prop', () => {
+  const rail = ':root[data-left-collapsed] .ui-frame[data-ui-side-controls][data-ui-left-rail]';
+  const [columns = ''] = plain(declarationsOf(css, rail));
+  assert.match(
+    columns,
+    /^grid-template-columns: calc\(var\(--ui-height-control\) \+ 2 \* var\(--ui-space-4\)\)/,
+  );
+});
+
+test('S-6, L-4 a right side over the content has a line and no shadow, and shows in the page with no script', () => {
+  const narrower = blockOf(css, '@media not (scripting: none)');
+  const open = ".ui-frame[data-ui-right-overlay][data-ui-right-open] > [data-slot='right']";
+  assert.ok(
+    declarationsOf(narrower, open).includes(
+      'border-inline-start: var(--ui-border-width) solid var(--ui-color-line)',
+    ),
+  );
+  assert.doesNotMatch(css, /box-shadow/);
+});
+
+test('S-1 a style of the Frame itself never depends on a container query, because it cannot', () => {
+  const own = /^(?::root\[[^\]]+\] )?\.ui-frame(?:\[[^\]]+\]|:not\(\[[^)]*\)|:has\([^)]*\))*$/;
+  const bars = css.slice(css.indexOf("[data-slot='bottom']"));
+  for (const [, size] of bars.matchAll(/@container ui-frame (\([^{]+\)) \{/g))
+    for (const { selectors } of rulesOf(blockOf(bars, `@container ui-frame ${size ?? ''}`)))
+      for (const selector of selectors.filter((text) => /bottom|status|phone-nav/.test(text)))
+        assert.doesNotMatch(selector, own);
+});
+
+test('WCAG 2.4.11 the content has a scroll margin at the end for each bar at the bottom', () => {
+  const phone = css.slice(css.lastIndexOf('@container ui-frame (width < 880px)'));
+  assert.match(phone, /scroll-margin-block-end: var\(--ui-height-large\)/);
+  assert.match(css, /scroll-margin-block-end: calc\(100dvh \* 5 \/ 13\)/);
+});
+
+test('C-8 no bar at the bottom prints', () => {
+  assert.match(
+    mediaOf(css, 'print'),
+    /\[data-slot='bottom'\], \[data-slot='status'\], \[data-slot='phone-nav'\]/,
+  );
 });

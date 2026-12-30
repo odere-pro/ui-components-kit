@@ -3,6 +3,7 @@
   import './markdown-mapping.css';
   import { markdown } from '@odere-pro/ui-components-kit-core';
   import { parseMarkdown, type AddressUse } from '@odere-pro/ui-components-kit-markdown';
+  import Button from '../../components/Button/Button.svelte';
   import CopyButton from '../../components/CopyButton/CopyButton.svelte';
   import Kicker from '../../components/Kicker/Kicker.svelte';
   import Markdown from '../../components/Markdown/Markdown.svelte';
@@ -52,7 +53,11 @@
     <div data-result>
       <Kicker text={by} />
       {#if entry.toc === true}<Toc part="1" label="On this page" items={tree.sections} />{/if}
-      <Markdown {tree} texts={{ ...texts, table: part }} part="1" />
+      <Markdown {tree} texts={{ ...texts, table: part }} part="1">
+        {#snippet slotContent(name)}{#if name === 'orders'}<Button
+              label="Show the orders"
+            />{/if}{/snippet}
+      </Markdown>
     </div>
   </div>
 </main>

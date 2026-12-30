@@ -15,13 +15,18 @@
   type Props = BreadcrumbsProps & Omit<HTMLAttributes<HTMLElement>, keyof BreadcrumbsProps>;
 
   const props: Props = $props();
-  const { label, items, ...attributes } = $derived(
+  const { label, items, inBar, ...attributes } = $derived(
     givenProps(breadcrumbs.props, checked('Breadcrumbs', props, breadcrumbsProblems)),
   );
   const last = $derived(items.length - 1);
   const root = $derived(
     rootAttributes(
-      { class: 'ui-breadcrumbs', 'data-part': 'root', 'aria-label': label },
+      {
+        class: 'ui-breadcrumbs',
+        'data-part': 'root',
+        'data-in-bar': inBar === true ? '' : undefined,
+        'aria-label': label,
+      },
       attributes,
     ),
   );

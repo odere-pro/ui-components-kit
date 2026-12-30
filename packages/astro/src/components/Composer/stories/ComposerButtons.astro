@@ -1,0 +1,23 @@
+---
+import { add16, mic16 } from '@odere-pro/ui-components-kit-icons';
+import AgentAura from '../../AgentAura/AgentAura.astro';
+import Button from '../../Button/Button.astro';
+import Menu from '../../Menu/Menu.astro';
+import Composer from '../Composer.astro';
+import { add, listens, talk } from './talk.ts';
+---
+
+<div data-story-page style="padding: 34px">
+  <Composer {...talk}>
+    <Fragment slot="buttonsContent">
+      <Menu {...add} iconAlone>
+        <Fragment slot="icon" set:html={add16} />
+      </Menu>
+      <AgentAura stateLabel={listens} working>
+        <Button label="Speak" iconAlone value="stop">
+          <Fragment set:html={mic16} />
+        </Button>
+      </AgentAura>
+    </Fragment>
+  </Composer>
+</div>

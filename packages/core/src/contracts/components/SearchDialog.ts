@@ -3,6 +3,7 @@ import {
   defineContract,
   listOf,
   mayBeEmpty,
+  number,
   oneOf,
   optional,
   shape,
@@ -11,10 +12,17 @@ import {
   type InferGiven,
 } from '../schema.ts';
 import { problemsOf } from '../given.ts';
+import { keyShortcuts } from '../key-shortcuts.ts';
 import { emptyText } from '../problems.ts';
 import { searchDialogFixtures } from './SearchDialog.fixtures.ts';
 
-export const searchDialogEvents = ['searchText', 'choose', 'chooseAction', 'compose'] as const;
+export const searchDialogEvents = [
+  'openSearch',
+  'searchText',
+  'choose',
+  'chooseAction',
+  'compose',
+] as const;
 
 export const resultAction = shape({ value: string(), label: string(), icon: optional(string()) });
 
@@ -29,6 +37,8 @@ export const searchResult = shape({
   actions: optional(listOf(resultAction)),
   mark: optional(oneOf(['pass', 'fail', 'warn'])),
   markLabel: optional(string()),
+  keys: optional(listOf(string())),
+  macKeys: optional(listOf(string())),
 });
 
 export const searchGroup = shape({
@@ -65,6 +75,8 @@ export const searchDialogProps = {
   actionsLabel: optional(string()),
   composeLabel: optional(string()),
   altKey: optional(string()),
+  cutText: optional(string()),
+  total: optional(number()),
 };
 
 export type SearchDialogProps = Infer<typeof searchDialogProps>;
@@ -86,6 +98,11 @@ type Given = InferGiven<typeof searchDialogProps>;
 
 export const searchShortcut = (shortcut = DEFAULT_SHORTCUT): string | undefined =>
   shortcut === SHORTCUT_OFF ? undefined : shortcut.trim().toLowerCase();
+
+export const cutNote = (text: string | undefined, given: number, total = 0): string =>
+  text === undefined || given === 0 || total <= given
+    ? ''
+    : text.replaceAll('{shown}', String(given)).replaceAll('{total}', String(total));
 
 const filterProblems = ({ filters = [], filterKeys }: Given): string[] => {
   if (filters.length === 0)
@@ -138,6 +155,8 @@ const resultProblems = ({ groups, filters = [], actionsLabel }: Given): string[]
       if (item.filter !== undefined && filters.length > 0 && !known.has(item.filter))
         problems.push(`${path}: no chip has the value "${item.filter}"`);
       problems.push(...actionProblems(item, `${path}.actions`, actionsLabel));
+      if (item.macKeys !== undefined && item.keys === undefined)
+        problems.push(`${path}: macKeys need keys`);
       if (item.mark !== undefined && item.markLabel === undefined)
         problems.push(
           `${path}.mark: a mark needs a markLabel, because a colour alone tells nothing`,
@@ -145,6 +164,14 @@ const resultProblems = ({ groups, filters = [], actionsLabel }: Given): string[]
     });
     return problems;
   });
+};
+
+type KeyedResult = Pick<GivenResult, 'keys' | 'macKeys' | 'actions'>;
+
+export const resultShortcuts = ({ keys, macKeys, actions }: KeyedResult, hasMenu: boolean) => {
+  const own = keyShortcuts(keys, macKeys);
+  const more = hasMenu && actions !== undefined ? 'Alt+Enter' : undefined;
+  return own === undefined || more === undefined ? (own ?? more) : `${own} ${more}`;
 };
 
 export const searchDialogProblems = problemsOf(searchDialogProps, (props) => {
@@ -158,6 +185,8 @@ export const searchDialogProblems = problemsOf(searchDialogProps, (props) => {
   ]);
   if (props.count.trim() !== '' && !props.count.includes('{shown}'))
     problems.push('count: the text has no {shown}, so nobody hears the number of results');
+  if (props.total !== undefined && props.cutText === undefined)
+    problems.push('total: it needs a cutText, so the user knows that more results exist');
   const shortcut = searchShortcut(props.shortcut);
   if (shortcut !== undefined && !/^[a-z0-9]$/.test(shortcut))
     problems.push(`shortcut: "${shortcut}" is not 1 letter, 1 digit or "${SHORTCUT_OFF}"`);

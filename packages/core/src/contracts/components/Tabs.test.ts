@@ -10,7 +10,13 @@ const team = { label: 'Team', value: 'team', href: '#team' };
 
 describe('DS-1 Tabs: views of the same rank', () => {
   it('has the 4 props, the 2 events and the 5 fixtures of the spec', () => {
-    expect(Object.keys(tabs.props)).toEqual(['label', 'items', 'current', 'closeHint']);
+    expect(Object.keys(tabs.props)).toEqual([
+      'label',
+      'items',
+      'current',
+      'closeHint',
+      'closeLabel',
+    ]);
     expect(tabsEvents).toEqual(['chooseTab', 'closeTab']);
     expect(Object.keys(fixtures)).toEqual(['default', 'links', 'closable', 'counts', 'many']);
     expect(components).toContain(tabs);

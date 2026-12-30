@@ -18,6 +18,12 @@ timestamp: 2026-12-23T12:30:00Z
 - A press on a row shows its detail in another part of the page. Set `chooseRows`, and give the row back in `currentRow`.
 - New rows are on their way. Set `loading` with `loadingLabel`, and keep the old rows.
 - The table has columns that a phone can do without. Give them in `narrowHidden`.
+- A column can also go away on a tablet. Give it in `middleHidden`. It hides under 880 px of the table width, also at 200% zoom. Put each hidden value in another place too, such as the detail of the chosen row.
+- A row counts less, such as a rule that is off. Give it in `mutedRows`, and say why in a cell.
+- 1 row matters most. Give it in `markedRow`, with its words in `markedLabel`.
+- A number is easier to compare with a bar. Set `barColumn` and `bars`.
+- A column holds file names or addresses. Give it in `breakWords`, so a long word breaks.
+- Each row is a fact: a name and a value. Set `headHidden`.
 - The list has more rows than 1 page shows. Put a Pager under the Table.
 
 ## Use something else when
@@ -40,6 +46,7 @@ timestamp: 2026-12-23T12:30:00Z
 - A note of a row is the next `tr`, with `data-part="detail-row"` and 1 `td` that has a `colspan` over all columns. Write `data-closed-label` and `data-open-label` on the `tbody`: they are the texts for a screen reader, such as "Details closed" and "Details open". A press on the row opens the note. A Button in the note with `data-value="dismiss"` closes it.
 - To sort in the slot, write `<button type="button" data-ui-sort disabled>` with a `span` for the name and the icons `arrowSort16` and `arrowUp16` in the header cell, and `aria-sort` on the header cell of the sorted column. To choose a row, write `<button type="button" data-ui-choose-row disabled>` around its name. The behaviour starts the buttons.
 - To hide a column in the slot, write `data-narrow-hidden` on each of its cells.
+- For the other looks in the slot, write `data-middle-hidden` or `data-break-words` on each cell of the column, and `data-muted` or `data-marked` on the row.
 - Give a row an `id`, and an address that ends in `#` and that `id` opens its note.
 
 ## Accessibility
@@ -47,7 +54,9 @@ timestamp: 2026-12-23T12:30:00Z
 - `caption` is the name of the table for a screen reader. It is always required.
 - The first column names each row. Set `rowHeader` when another column does that.
 - The total row is a table footer, and its cell in the column of `rowHeader` names it. A screen reader reads "Total" with each sum.
-- A wide table scrolls in its own box, and the keyboard can scroll it.
+- A wide table scrolls in its own box, and the keyboard can scroll it. The box is a Tab stop only while it scrolls.
+- To move the focus to the table from code, call `tableScroll.focusTable(table)` of the core package.
+- A bar is for the eye only. The text of the cell gives the value.
 - A row with a note takes the focus. Enter and Space open its note, and Escape closes it. With no script, each note shows.
 - `aria-sort` tells a screen reader the sorted column, and `aria-current` the current row. A status region reads `loadingLabel`. With `currentRow` and no `chooseRows`, say in the text of the page which row is current, because some screen readers do not read `aria-current` on a row.
 - In the slot, write `scope` on each header cell, and `data-num` on each cell of a number column.
@@ -62,7 +71,10 @@ timestamp: 2026-12-23T12:30:00Z
 - A page that hears `changeSort` and gives only new rows. Give `sortColumn` and `sortDirection` too, or the arrow stays in its place.
 - A column in `narrowHidden` that is also in `sortable`. The build stops, because the user of a phone could not sort by it.
 - A column in `narrowHidden` with a fact that the page shows nowhere else. The user of a phone then cannot read it.
-- A long column name. The header cells stay on 1 line, so it makes its column wide. Give each column a short name.
+- A row in `mutedRows` with no word that says why. A screen reader and a user who does not see the colour then miss it.
+- `barColumn` with no `bars`, or more bars than rows. The build stops.
+- `headHidden` on a table of 3 columns or more. The reader then does not know what each column holds.
+- A long column name. The header cells stay on 1 line, so it makes its column wide. Give each column a short name, or set `wrapHead`. With `stickyHead`, a name of more than 3 lines can cover a row that takes the focus.
 - `stickyHead` on a table that is wider than its box. The header row then scrolls with the rows. Take columns out, or leave the prop out.
 - A `tbody` with notes and no `data-closed-label` or no `data-open-label`. The rows then do not open, and each note shows.
 - A total that the Table must compute. It adds no numbers: give each sum as a text with its unit.

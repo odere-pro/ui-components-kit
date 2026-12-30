@@ -1,4 +1,4 @@
-import { stickyHeads, table } from '@odere-pro/ui-components-kit-core';
+import { stickyHeads, table, tableScroll } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import Table from './Table.astro';
 import { firstOf, ruleOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
@@ -64,6 +64,7 @@ export const Default = {
     await expect(box(canvasElement)).toHaveAccessibleName('Orders of each day');
     await expect(firstOf(canvasElement, 'table')).toHaveAccessibleName('Orders of each day');
     await userEvent.tab();
+    tableScroll.focusTable(firstOf(canvasElement, 'table'));
     await expect(box(canvasElement)).toHaveFocus();
     const ring = getComputedStyle(box(canvasElement));
     await expect(ring.outlineStyle).toBe('solid');
@@ -201,6 +202,7 @@ export const Wide = {
     );
     await expect(() => ruleOf('.ui-table:hover')).toThrow('no rule for .ui-table:hover');
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
+    await waitFor(() => expect(scroll.tabIndex).toBe(0));
     await userEvent.tab();
     await expect(scroll).toHaveFocus();
   },

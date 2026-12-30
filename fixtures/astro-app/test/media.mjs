@@ -30,6 +30,19 @@ export const markMore = (page) =>
       row.setAttribute('data-ui-more', 'left right');
     });
 
+export const markRail = (page) =>
+  page.evaluate(() => {
+    const count = document.querySelector('.ui-app-nav a > [data-part="count"]');
+    const nav = count.closest('.ui-app-nav').cloneNode(true);
+    const current = nav.querySelector('a[aria-current="page"]');
+    if (!current.querySelector('[data-part="count"]')) current.append(count.cloneNode(true));
+    const side = document.querySelector('.ui-frame > [data-slot="left"]');
+    side.append(nav);
+    side.parentElement.setAttribute('data-ui-left-rail', '');
+    document.documentElement.setAttribute('data-left-collapsed', '');
+    document.querySelector('.ui-frame[data-ui-right-overlay]').style.inlineSize = '1000px';
+  });
+
 export const markDarkMode = (page) =>
   page
     .locator('.ui-mode-switch > button')

@@ -74,6 +74,7 @@ export const ICON_SOURCES = [
   ['checkbox_checked'],
   ['history'],
   ['subtract'],
+  ['fingerprint'],
   ['weather_sunny'],
   ['weather_moon'],
 ];

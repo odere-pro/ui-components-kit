@@ -186,5 +186,7 @@ describe('the clean text', () => {
     const source = 'Astro.slots.render(\'right\') <slot /> <slot name="left" />';
     expect(slotsOf(source)).toEqual(['default', 'left', 'right']);
     expect(slotsOf('await Astro.slots.render(value)')).toEqual(['{value}']);
+    const byName = 'const slotContent = (name: string) => Astro.slots.render(name);';
+    expect(slotsOf(byName)).toEqual(['slotContent']);
   });
 });

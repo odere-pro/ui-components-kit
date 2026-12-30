@@ -1,8 +1,11 @@
 import { bindEach, bindOnce } from './shared/bind.ts';
 import { onPageReturn, type PageEvents } from './shared/page-return.ts';
+import { sideState } from './shared/side-state.ts';
 import { browserStorage, readStored, writeStored, type Store } from './shared/storage.ts';
 
 export type Side = 'left' | 'right';
+
+export { isSideOpen, setSideOpen, type SideChange } from './shared/side-state.ts';
 
 export type SideEnv = { root: HTMLElement; storage: Store | undefined; page?: PageEvents };
 
@@ -91,15 +94,25 @@ function partsOf(frame: HTMLElement, side: Side): SideParts | undefined {
   return box && toggle && handle && column ? { box, toggle, handle, column } : undefined;
 }
 
-function bindSide(side: Side, parts: SideParts, { root, storage }: SideEnv): () => void {
+function bindSide(
+  frame: HTMLElement,
+  side: Side,
+  parts: SideParts,
+  { root, storage }: SideEnv,
+): () => void {
   const { box, toggle, handle, column } = parts;
   const life = new AbortController();
   let drag: AbortController | undefined;
-  const isCollapsed = (): boolean => root.hasAttribute(collapsedName(side));
+  const isOpen = (): boolean => !root.hasAttribute(collapsedName(side));
+  const setOpen = (open: boolean): void => {
+    root.toggleAttribute(collapsedName(side), !open);
+    writeStored(storage, collapsedKey(side), String(!open));
+  };
+  const state = sideState(side, { frame, ...parts }, { isOpen, setOpen });
 
   const paint = (): void => {
     handle.setAttribute('aria-valuenow', String(shareOf(root, side)));
-    toggle.setAttribute('aria-expanded', String(!isCollapsed()));
+    state.tell();
   };
   const show = (value: number): void => {
     setShare(root, side, value);
@@ -114,12 +127,6 @@ function bindSide(side: Side, parts: SideParts, { root, storage }: SideEnv): () 
   const pixelsAt = (value: number): number => {
     setShare(root, side, value);
     return column.getBoundingClientRect().width;
-  };
-
-  const onToggle = (): void => {
-    root.toggleAttribute(collapsedName(side));
-    writeStored(storage, collapsedKey(side), String(isCollapsed()));
-    paint();
   };
 
   const forgetPress = (): void => handle.removeAttribute('data-pointer');
@@ -166,7 +173,7 @@ function bindSide(side: Side, parts: SideParts, { root, storage }: SideEnv): () 
   };
 
   const { signal } = life;
-  toggle.addEventListener('click', onToggle, { signal });
+  toggle.addEventListener('click', state.switchOver, { signal });
   handle.addEventListener('keydown', onKey, { signal });
   handle.addEventListener('pointerdown', onDown, { signal });
   handle.addEventListener('blur', forgetPress, { signal });
@@ -181,6 +188,7 @@ function bindSide(side: Side, parts: SideParts, { root, storage }: SideEnv): () 
   return () => {
     life.abort();
     drag?.abort();
+    state.stop();
     pageState.disconnect();
     forgetPress();
     box.hidden = true;
@@ -192,7 +200,7 @@ export function bindFrame(frame: HTMLElement, env: SideEnv): () => void {
   return bindOnce(frame, () => {
     const stops = sides.flatMap((side) => {
       const parts = partsOf(frame, side);
-      return parts ? [bindSide(side, parts, env)] : [];
+      return parts ? [bindSide(frame, side, parts, env)] : [];
     });
     if (stops.length === 0) return undefined;
     stops.push(onPageReturn(env.page, () => restoreSides(env)));

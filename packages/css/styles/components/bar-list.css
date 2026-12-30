@@ -1,6 +1,7 @@
 @layer reset, tokens, base, components;
 
 @import url('./visually-hidden.css');
+@import url('../shared/bars.css');
 
 @layer components {
   .ui-bar-list {
@@ -84,28 +85,22 @@
     margin-inline-start: calc(var(--ui-space-3) - var(--ui-space-4));
   }
 
-  .ui-bar-list [data-part='bar'] > rect {
-    fill: var(--ui-color-chart-context);
-  }
-
-  .ui-bar-list [data-part='bar'] > rect + rect {
-    fill: var(--ui-color-text);
-  }
-
-  .ui-bar-list [data-part='bar'] > rect:only-child[width='0%'] {
-    width: var(--ui-space-1);
-  }
-
-  .ui-bar-list [data-part='bar'] > rect:only-child[width='1%'] {
-    width: max(var(--ui-space-1), 1%);
-  }
-
   .ui-bar-list [data-part='row'][data-marked] rect {
     fill: var(--ui-color-seal);
   }
 
   .ui-bar-list [data-part='row'][data-marked] > [data-part='number'] {
     font-weight: var(--ui-type-label-weight);
+  }
+
+  .ui-bar-list [data-part='row'][data-total] > :is([data-part='name'], [data-part='number']) {
+    font-weight: var(--ui-type-h4-weight);
+  }
+
+  @media (pointer: coarse) {
+    .ui-bar-list [data-part='row'] {
+      padding-block: calc((var(--ui-size-row-comfortable) - var(--ui-type-body-line-height)) / 2);
+    }
   }
 
   @container ui-bar-list (width < 440px) {
@@ -128,30 +123,32 @@
       margin-block-start: var(--ui-space-3);
       margin-inline-start: 0;
     }
+
+    .ui-bar-list[data-compact] [data-part='row'] {
+      padding-block: 0 var(--ui-space-2);
+      font-size: var(--ui-type-small-size);
+      line-height: var(--ui-type-small-line-height);
+    }
+
+    .ui-bar-list[data-compact] [data-part='row'][data-total] {
+      padding-block: calc((var(--ui-size-row-compact) - var(--ui-type-small-line-height)) / 2);
+    }
+
+    .ui-bar-list[data-compact] [data-part='bar'] {
+      block-size: var(--ui-space-2);
+      margin-block-start: var(--ui-space-1);
+    }
   }
 
   @media (pointer: coarse) {
-    .ui-bar-list [data-part='row'] {
+    .ui-bar-list [data-part='row']:has(> .ui-link) {
       padding-block: calc((var(--ui-size-row-comfortable) - var(--ui-type-body-line-height)) / 2);
     }
   }
 
   @media (forced-colors: active) {
-    .ui-bar-list [data-part='bar'] > rect,
-    .ui-bar-list [data-part='bar'] > rect + rect {
-      fill: CanvasText;
-    }
-
     .ui-bar-list [data-part='row'][data-marked] rect {
       fill: Highlight;
-    }
-
-    .ui-bar-list [data-part='bar'] > rect:not(:only-child):first-child {
-      fill: Canvas;
-    }
-
-    .ui-bar-list [data-part='bar']:has(rect + rect) {
-      outline: var(--ui-border-width) solid CanvasText;
     }
   }
 }

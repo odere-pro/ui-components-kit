@@ -4,6 +4,7 @@ import '@odere-pro/ui-components-kit-css/components/menu.css';
 import {
   menu,
   givenProps,
+  menuParts,
   menuProblems,
   partId,
   rootAttributes,
@@ -52,21 +53,27 @@ const root = rootAttributes(
     />
   )}
   <div id={listId} data-part="list" role="menu" popover="manual" aria-labelledby={triggerId}>
-    {items.map((item, i) => <Fragment
-      >{item.divider === true && i > 0 && <div role="separator" data-part="divider"></div>}<button
+    {menuParts(items).map(({ set, hasLine, entries }) => {
+      const drawn = entries.map((entry) => <button
         type="button"
         data-part="entry"
-        role="menuitem"
         tabindex="-1"
-        data-value={item.value}
-        aria-current={item.current === true ? 'true' : undefined}
-        aria-disabled={item.disabled === true ? 'true' : undefined}
+        {...entry.attributes}
       >
-        {item.icon !== undefined && <Fragment set:html={iconNamed(item.icon, 16)} />}<span
-          >{item.label}</span
-        >{item.current === true && <span data-part="check" set:html={checkmark16} />}
-      </button></Fragment
-    >)}
+        {entry.icon !== undefined && <Fragment set:html={iconNamed(entry.icon, 16)} />}<span
+          >{entry.label}</span
+        >{entry.isCurrent && <span data-part="check" set:html={checkmark16} />}
+      </button>);
+      return <Fragment
+        >{hasLine && <div role="separator" data-part="divider"></div>}{set === undefined ? (
+          drawn
+        ) : (
+          <div role="group" data-part="set" aria-label={set}>
+            {drawn}
+          </div>
+        )}</Fragment
+      >;
+    })}
   </div>
 </div>
 

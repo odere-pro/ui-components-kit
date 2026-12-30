@@ -4,6 +4,7 @@ import { markdown } from '@odere-pro/ui-components-kit-core';
 import { parseMarkdown } from '@odere-pro/ui-components-kit-markdown';
 import Markdown from './Markdown.tsx';
 import MarkdownOwn from './stories/MarkdownOwn.tsx';
+import MarkdownSlot from './stories/MarkdownSlot.tsx';
 import * as stories from './stories/Markdown.stories.ts';
 
 const { texts } = markdown.fixtures.default;
@@ -241,6 +242,21 @@ describe('Markdown takes a text or a tree', () => {
     expect(await inside('> [*a*](/b)', { components: own })).toBe(
       '<div data-own="quote"><p><div data-own="link"><em>a</em></div></p></div>',
     );
+  });
+});
+
+describe('Markdown puts a part of the page in a slot', () => {
+  it('puts each part at the place of its name, between the blocks', async () => {
+    const html = await renderHtml(MarkdownSlot, { props: {} });
+    expect(html).toMatch(
+      /last week\.<\/p><div data-part="slot">(?:<!--.*?-->)*<[^>]*ui-stat-tiles/,
+    );
+    expect(html).toMatch(/18:00\.<\/p><div data-part="slot">(?:<!--.*?-->)*<button/);
+    expect(html).not.toContain('unknown');
+  });
+
+  it('shows nothing when the page gives no part', async () => {
+    expect(await inside('A\n\n<!-- slot: orders -->\n\nB')).toBe('<p>A</p><p>B</p>');
   });
 });
 

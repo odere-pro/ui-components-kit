@@ -100,6 +100,7 @@ export const iconGroups: readonly IconGroup[] = [
       spinner_ios: 'Loading data',
       clock: 'Time',
       lock_closed: 'Locked',
+      fingerprint: 'Confirm who you are',
     }),
   },
   {

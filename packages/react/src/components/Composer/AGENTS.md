@@ -25,11 +25,14 @@ All files of the Composer are in this folder: the code, the example, the stories
 | `Composer.tsx` | The component. An app gets this file |
 | `example/Composer.tsx` | The example: the code to copy for a first use |
 | `example/ComposerExample.stories.ts` | Shows the example in Storybook |
+| `stories/ComposerButtons.tsx` | Used by the stories only |
+| `stories/ComposerSlot.stories.ts` | More cases in Storybook, each with its check |
+| `stories/talk.ts` | Used by the stories only |
 
 The component needs:
 
 - Other components: [Button](../Button)
-- Shared files: [Icon.tsx](../../Icon.tsx), [checked.ts](../../checked.ts), [events.ts](../../events.ts), [use-root.ts](../../use-root.ts)
+- Shared files: [Icon.tsx](../../Icon.tsx), [checked.ts](../../checked.ts), [events.ts](../../events.ts), [has-content.ts](../../has-content.ts), [use-root.ts](../../use-root.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

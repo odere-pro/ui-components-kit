@@ -11,6 +11,7 @@ import {
   partId,
   rootAttributes,
   stickyHeads,
+  tableScroll,
   type DataTableProps as ContractProps,
 } from '@odere-pro/ui-components-kit-core';
 import { checked } from '../../checked.ts';
@@ -57,6 +58,7 @@ export default function DataTable({ ref: page, ...props }: DataTableProps) {
     },
     attributes,
   );
+  useShown(box, tableScroll.bindTableScroll);
   useShown(box, stickyHead === true ? stickyHeads.bindStickyHead : nothing);
   const dataColumns = head.map((name) => {
     const dataColumn = valueOf(columns, name);

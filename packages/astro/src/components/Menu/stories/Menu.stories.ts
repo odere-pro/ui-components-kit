@@ -16,7 +16,7 @@ const icon = { component: StoryIcon, props: { svg: moreHorizontal16 } };
 const triggerOf = (canvas: HTMLElement) => firstOf<HTMLButtonElement>(canvas, '.ui-menu > button');
 const listOf = (canvas: HTMLElement) => firstOf<HTMLElement>(canvas, '[role="menu"]');
 const entriesOf = (canvas: HTMLElement) => [
-  ...canvas.querySelectorAll<HTMLButtonElement>('[role="menuitem"]'),
+  ...canvas.querySelectorAll<HTMLButtonElement>('[role^="menuitem"]'),
 ];
 
 const bound = async (canvas: HTMLElement) => {
@@ -134,6 +134,41 @@ export const Current = {
   },
 };
 
+export const Sets = {
+  args: { ...fixtures.sets, slots: { icon } },
+  play: async ({ canvasElement }: Play) => {
+    const list = await opened(canvasElement);
+    const sets = [...list.querySelectorAll<HTMLElement>('[role="group"]')];
+    await expect(sets).toHaveLength(2);
+    await expect(sets[0]).toHaveAccessibleName('Order');
+    await expect(sets[1]).toHaveAccessibleName('Stores');
+    const entries = entriesOf(canvasElement);
+    await expect(entries.map((entry) => entry.getAttribute('aria-checked'))).toEqual([
+      'true',
+      'false',
+      'false',
+      'true',
+      null,
+    ]);
+    for (const [at, weight] of ['500', '400', '400', '500', '400'].entries())
+      await expect(getComputedStyle(entries[at] as HTMLElement).fontWeight).toBe(weight);
+    await expect(list.querySelectorAll('[data-part="check"]')).toHaveLength(2);
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+    await expect(entries[2]).toHaveFocus();
+    const chosen: unknown[] = [];
+    canvasElement.addEventListener(
+      'choose',
+      (event) => chosen.push((event as CustomEvent).detail),
+      { once: true },
+    );
+    await userEvent.keyboard('{Enter}');
+    await expect(chosen).toEqual([{ value: 'all' }]);
+    await expect(triggerOf(canvasElement)).toHaveFocus();
+    await userEvent.click(triggerOf(canvasElement));
+    await settled(list);
+  },
+};
+
 export const Long = {
   args: { ...fixtures.long, slots: { icon } },
   tags: ['visual-narrow'],
@@ -173,7 +208,7 @@ export const Closed = {
     await expect(triggerOf(canvasElement)).toHaveFocus();
     await expect(listOf(canvasElement)).not.toBeVisible();
     await fillsQuiet(trigger);
-    const hover = ruleOf('.ui-menu [role="menuitem"]:hover:not([aria-disabled="true"])');
+    const hover = ruleOf('.ui-menu [role^="menuitem"]:hover:not([aria-disabled="true"])');
     await expect(hover.background).toBe('var(--ui-color-fill-quiet)');
     const still = mediaRuleOf(
       'prefers-reduced-motion: reduce',

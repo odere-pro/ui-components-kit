@@ -39,7 +39,7 @@ export async function openPage(browser, path, { media, headers, ...options } = {
   const page = await context.newPage();
   page.setDefaultTimeout(3000);
   if (media) await page.emulateMedia({ media });
-  await page.goto(`${ORIGIN}${path}`);
+  await page.goto(`${ORIGIN}${path}`, { timeout: 15_000 });
   return page;
 }
 

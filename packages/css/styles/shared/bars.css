@@ -1,0 +1,42 @@
+@layer reset, tokens, base, components;
+
+@layer components {
+  .ui-bar-list [data-part='bar'] > rect,
+  .ui-table [data-part='bar'] > rect {
+    fill: var(--ui-color-chart-context);
+  }
+
+  .ui-bar-list [data-part='bar'] > rect + rect,
+  .ui-table [data-part='bar'] > rect + rect {
+    fill: var(--ui-color-text);
+  }
+
+  .ui-bar-list [data-part='bar'] > rect:only-child[width='0%'],
+  .ui-table [data-part='bar'] > rect:only-child[width='0%'] {
+    width: var(--ui-space-1);
+  }
+
+  .ui-bar-list [data-part='bar'] > rect:only-child[width='1%'],
+  .ui-table [data-part='bar'] > rect:only-child[width='1%'] {
+    width: max(var(--ui-space-1), 1%);
+  }
+
+  @media (forced-colors: active) {
+    .ui-bar-list [data-part='bar'] > rect,
+    .ui-table [data-part='bar'] > rect,
+    .ui-bar-list [data-part='bar'] > rect + rect,
+    .ui-table [data-part='bar'] > rect + rect {
+      fill: CanvasText;
+    }
+
+    .ui-bar-list [data-part='bar'] > rect:not(:only-child):first-child,
+    .ui-table [data-part='bar'] > rect:not(:only-child):first-child {
+      fill: Canvas;
+    }
+
+    .ui-bar-list [data-part='bar']:has(rect + rect),
+    .ui-table [data-part='bar']:has(rect + rect) {
+      outline: var(--ui-border-width) solid CanvasText;
+    }
+  }
+}
