@@ -33,7 +33,7 @@ export default function Tabs({ actions, ref: page, ...props }: TabsProps) {
   const id = partId('tabs', 'tab', useId());
   const { root, ref } = useRoot(page);
   const { listeners, others } = takeEvents(tabsEvents, props);
-  const { label, items, current, closeHint, ...attributes } = givenProps(
+  const { label, items, current, closeHint, closeLabel, ...attributes } = givenProps(
     tabs.props,
     checked('Tabs', others, problemsOf),
   );
@@ -60,7 +60,13 @@ export default function Tabs({ actions, ref: page, ...props }: TabsProps) {
               )}
             </Tab>
             {item.closable === true && (
-              <button type="button" data-part="close" aria-hidden="true" tabIndex={-1}>
+              <button
+                type="button"
+                data-part="close"
+                title={closeLabel}
+                aria-hidden="true"
+                tabIndex={-1}
+              >
                 <Icon svg={dismiss16} />
               </button>
             )}

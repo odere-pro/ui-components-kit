@@ -41,6 +41,7 @@ const REFUSED: Readonly<Record<string, string>> = {
   'Tabs.current': NO_VIEW,
   'Tabs.closeHint': NO_VIEW,
 };
+  'Tabs.closeLabel': NO_VIEW,
 
 const SAMPLES: Props = {
   'ReviewPanel.currentFile': 'src/report.test.ts',

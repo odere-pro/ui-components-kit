@@ -38,7 +38,7 @@ timestamp: 2026-12-28T21:40:00Z
 
 - `label` is the name of the row for a screen reader. It does not show. Name what the views share: "Views of the product".
 - The row with panels is 1 stop of the Tab key. The arrow keys, Home and End move between the tabs. Each link is a stop of its own.
-- The close button is for a pointer only. With the keyboard, the user presses Delete, and `closeHint` says so.
+- The close button is for a pointer only. `closeLabel` gives it a title. With the keyboard, the user presses Delete, and `closeHint` says so.
 - A user with a screen reader on a touch screen cannot press Delete. So give the action "close this tab" in the slot `actions` too.
 - With no script, the row with panels does not show, and the page shows each panel.
 

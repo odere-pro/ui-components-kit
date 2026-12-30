@@ -304,7 +304,7 @@ ink fill,token-role,"The fill of a toggle that is on or open (K-1): the text col
 code colour,token-role,"The colour of a part of a code block (C-11): `color.code.option`, `color.code.name`, `color.code.string` or `color.code.comment`",syntax theme
 short cell,anatomy,"A body cell of a Table or a DataTable with a text of 32 characters or less. It has `data-short` and stays on 1 line",
 short ID,anatomy,"An ID or a file name of 24 characters or less in a Markdown text. It has `data-unbroken` and stays on 1 line",
-closeLabel,anatomy,The name of the button that closes the window of a Figure or a Dialog that asks nothing,
+closeLabel,anatomy,"The name of the button that closes the window of a Figure or a Dialog that asks nothing. In Tabs, the title of each close button",
 dropLabel,anatomy,The words of the drop area of a FileField,
 drop area,anatomy,The box of a FileField that takes the files that the user drops,
 over,state,A drop area with a file of the user above it,
