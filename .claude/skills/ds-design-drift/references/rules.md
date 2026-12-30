@@ -623,6 +623,7 @@ The text of a badge is ink. Only the square mark takes a state colour of [colour
 - An invalid field has the error edge, the error icon and the word "Invalid" in front of its message. The message sits above the help text, and the help text stays.
 - A field has no change on hover. A disabled field and a disabled check box have the look of a disabled button (K-2). The help text of a disabled field keeps its colour.
 - A field has the same height for a finger as for a mouse.
+- A file field can show a drop area around its control: a dashed edge of 1 px in the control colour, corners of 13 px, a padding of 13 px and the words in the Small role 8 px below the control. While a file is over it, the edge is solid in the text colour and the area has the quiet fill.
 - A check box is 16 px. L-5 of [component-rules.md](../../../../docs/design/component-rules.md) gives its corners. Its row is as high as a field, with 8 px from the box to the label. The full row is the target.
 - A checked box is ink, not the seal. The check has the page colour.
 - A check box above a group shows "some chosen" when the user chose a part of the group. The box is ink, as a checked box, with a dash in the page colour in the place of the check. The dash is the icon `subtract` at 16 px (M-2).

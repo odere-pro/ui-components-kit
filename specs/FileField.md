@@ -14,7 +14,10 @@ Bottom line: a FileField is one form field for 1 or more files of the user. It i
 - The label, the edge, the help text, the message and the states are those of the Field.
 - The button and the text next to it come from the browser, in the language of the browser. The library cannot change these words. The text gives the name of the file, or the number of files.
 - A press on the button or on the name opens the window of the system. A click on the label opens it too.
-- The browser has its own drop: the user can drop a file on the control. The FileField shows no drop area (Q-2).
+- The browser has its own drop: the user can drop a file on the control.
+- With `dropLabel`, the FileField shows a drop area around the control (Q-2, Q-3). The user drops a file anywhere in the area. The control stays, so a user with no mouse chooses a file with it (WCAG 2.5.7, 2.1.1).
+- A drop puts the files in the control, so the form sends them. It takes only the files that `accept` allows, and 1 file with no `multiple`. The new files replace the files before them, as in the window of the system.
+- The behaviour `fileChoice` of the core package owns the drop and the event. With no script, the FileField shows no drop area, and the control works.
 - The FileField works in a native `form` with no script. The `form` needs `method="post"` and `enctype="multipart/form-data"`, or only the name of the file goes to the server.
 - `accept` is a help for the user, not a check. The user can still choose another file, so the server checks the type and the size.
 - With a `message`, the control has `aria-invalid="true"`. The message says what is wrong and what the user can do (K-5, Web Content Accessibility Guidelines (WCAG) 3.3.1, 3.3.3).
@@ -30,8 +33,9 @@ Bottom line: a FileField is one form field for 1 or more files of the user. It i
 |---|---|---|---|
 | root | `div` | `root` | Holds the parts of one form field |
 | label | `label` | `label` | The visible name, from the prop `label` |
-| box | `div` | `box` | Holds the control |
+| box | `div` | `box` | Holds the control. With `dropLabel`, it is the drop area |
 | control | `input` of the type `file` | `control` | The native element with its button and the name of the file |
+| drop | `p` | `drop` | The words of the drop area. Only with `dropLabel`, and `hidden` until the script runs |
 | message | `p` | `message` | The error icon, the word and the message of the invalid state. Only with `message`, or empty and `hidden` with only `invalidLabel` |
 | help | `p` | `help` | The help text. Only with `help` |
 
@@ -48,16 +52,22 @@ Bottom line: a FileField is one form field for 1 or more files of the user. It i
 | `name` | `string`, required | None | The native `name`: the name of the value in the form |
 | `accept` | `string` | No value | The native `accept`: the types of file that the window shows, such as `.csv,text/csv` |
 | `multiple` | `boolean` | No value | The user can choose more than 1 file |
+| `dropLabel` | `string` | No value | The words of the drop area. It turns the area on |
 | `help` | `string` | No value | The help text under the control |
 | `message` | `string` | No value | What is wrong with the value and what to do. It turns on the state invalid |
 | `invalidLabel` | `string` | No value | The word in front of the message with its full stop, such as "Invalid.". With no `message`, it gives a script the place for one |
 | `required` | `boolean` | No value | The user must choose a file before the browser sends the form. The label says so |
 | `disabled` | `boolean` | No value | The native `disabled` attribute |
 
+| Event | Payload | When |
+|---|---|---|
+| `chooseFiles` | `{ files, refused }` | The user chooses files in the window or drops them. `files` are the native `File` objects in the control. `refused` are the dropped files that the FileField did not take |
+
+- The event is a Document Object Model (DOM) `CustomEvent` that bubbles. See [Events](README.md#events). When no dropped file fits, `files` is empty and the control keeps its files. Then show a `message`.
 - An attribute that is not a prop goes to the root, not to the control. See [Attributes of the root](README.md#attributes-of-the-root).
 - It has no `value`. A page cannot choose a file for the user.
 - After a failed send, the browser empties the control when the page loads again. So the message asks for the file again.
-- The FileField sends no event of its own. The page listens to the native `input` and `change` events.
+- The control also sends the native `input` and `change` events, after a drop too.
 - Core refuses an empty `label` or `name`.
 
 ## States
@@ -66,6 +76,7 @@ Bottom line: a FileField is one form field for 1 or more files of the user. It i
 |---|---|---|
 | default | The control takes a file | A 1 px edge in the control colour (K-4, L-4). The button is in the edge, with the fill of a quiet Button (K-2, Q-1) |
 | hover | The pointer is over the control | The button has the hover fill of a quiet Button (K-2). The edge does not change (K-4) |
+| over | The user holds a file over the drop area | A solid edge in the text colour and the quiet fill (Q-3) |
 | pressed | The user holds the control down | The button has the pressed fill of a quiet Button (K-2) |
 | focus-visible | The control has the keyboard focus | The 2 px ring in `color.focus`, 2 px outside the edge (L-4, K-2) |
 | invalid | `message` has a text | The error edge, the error icon and the word in front of the message (K-4, K-5) |
@@ -80,16 +91,17 @@ The component style reads only `--ui-*` variables.
 
 | Token path | Variable | Value | Rule | Use |
 |---|---|---|---|---|
-| `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, C-6 | The label, the value, the word and the message |
+| `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2, C-6 | The label, the value, the word, the message and the words of the drop area |
 | `color.muted` | `--ui-color-muted` | The muted ink | C-1, C-2 | The help text |
 | `color.subtle` | `--ui-color-subtle` | The control edge | K-4, L-4 | The edge |
 | `color.agent.error` | `--ui-color-agent-error` | The error colour | K-4, C-4 | The edge and the icon of the invalid state |
 | `color.focus`, `focus.width`, `focus.offset` | `--ui-color-focus`, `--ui-focus-width`, `--ui-focus-offset` | 2 px wide, 2 px out | L-4 | The ring |
 | `border.width` | `--ui-border-width` | 1 px | L-4 | The edge, inside the size |
 | `height.control` | `--ui-height-control` | 34 px | K-4, L-3 | The height of the control |
-| `space.4` | `--ui-space-4` | 13 px | K-4, L-3 | The padding P of the button, less 1 px |
-| `space.3` | `--ui-space-3` | 8 px | K-4, L-3 | The label to the control, and the button to the name of the file |
+| `space.4` | `--ui-space-4` | 13 px | K-4, L-3 | The padding P of the button, less 1 px. The padding of the drop area |
+| `space.3` | `--ui-space-3` | 8 px | K-4, L-3 | The label to the control, the control to the words of the drop area, and the button to the name of the file |
 | `space.2` | `--ui-space-2` | 5 px | K-4, L-3 | The control to the text under it, and the icon to the word |
+| `radius.large` | `--ui-radius-large` | 13 px | L-5 | The corners of the drop area |
 | `radius.control` | `--ui-radius-control` | 8 px | K-4, L-5 | The corners of the control. The corners of the button are 1 px smaller, because it is inside the edge |
 | `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The error icon. The icon carries its own size: no token yet (SQ-6) |
 | `font.sans` | `--ui-font-sans` | The one font for all text | T-1 | All text |
@@ -118,6 +130,7 @@ The component style reads only `--ui-*` variables.
 |---|---|---|
 | `default` | `{ label: "List of the orders", name: "orders", accept: ".csv,text/csv", help: "A CSV file of 5 MB or less" }` | 1 file, with the type and the size in the help text |
 | `multiple` | `{ label: "Images of the store", name: "images", accept: "image/*", multiple: true }` | More than 1 file |
+| `dropLabel` | As `default`, with `dropLabel: "Drop a CSV file here, or choose one."` | The drop area |
 | `invalid` | `{ label: "List of the orders (required)", name: "orders", accept: ".csv,text/csv", required: true, invalidLabel: "Invalid.", message: "Choose a CSV file.", help: "A CSV file of 5 MB or less" }` | The error edge, the icon and the word, with the help text under the message |
 | `required` | `{ label: "Contract (required)", name: "contract", required: true }` | The browser refuses the form until the user chooses a file |
 | `disabled` | `{ label: "List of the orders", name: "orders", disabled: true }` | A FileField that the user cannot use now |
@@ -128,4 +141,5 @@ The component style reads only `--ui-*` variables.
 | ID | Question | Options |
 |---|---|---|
 | Q-1 | No rule gives the look of a file input | A: the control edge around the button and the name, so it is a field like the others and can show the error edge. B: only a quiet Button with the name next to it, and no edge. The component has A |
-| Q-2 | Does the FileField show an area to drop a file? | A: no area. The browser already takes a drop on the control. B: a large area with a dashed edge. The component has A |
+| Q-2 | Does the FileField show an area to drop a file? | A: no area. The browser already takes a drop on the control. B: a large area with a dashed edge. The component has A, and B with `dropLabel` |
+| Q-3 | How does the drop area look, and what does it do with a file that `accept` does not allow? | Open. Option A, built until the owner answers: a dashed 1 px edge in the control colour with a corner of 13 px, a solid edge and the quiet fill while a file is over it. It refuses the file and gives it to the page in `chooseFiles`. Option B: it takes each file, and the page checks them |

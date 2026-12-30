@@ -14,6 +14,7 @@ export * as entryList from './entry-list.ts';
 export * as errorLinks from './error-links.ts';
 export * as errorRetry from './error-retry.ts';
 export * as dialogOpening from './dialog.ts';
+export * as fileChoice from './file-choice.ts';
 export * as filledLine from './filled-line.ts';
 export * as filters from './filters.ts';
 export * as keySigns from './key-signs.ts';

@@ -28,7 +28,7 @@ All files of the FileField are in this folder: the code, the example, the storie
 
 The component needs:
 
-- Shared files: [form/FormControl.astro](../../form/FormControl.astro)
+- Shared files: [form/FormControl.astro](../../form/FormControl.astro), [page-binds.ts](../../page-binds.ts)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

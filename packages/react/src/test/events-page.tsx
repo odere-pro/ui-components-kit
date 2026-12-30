@@ -8,6 +8,7 @@ import Composer from '../components/Composer/Composer.tsx';
 import Dialog from '../components/Dialog/Dialog.tsx';
 import EmptyState from '../components/EmptyState/EmptyState.tsx';
 import ErrorNote from '../components/ErrorNote/ErrorNote.tsx';
+import FileField from '../components/FileField/FileField.tsx';
 import InlineDiff from '../components/InlineDiff/InlineDiff.tsx';
 import Menu from '../components/Menu/Menu.tsx';
 import Pager from '../components/Pager/Pager.tsx';
@@ -36,6 +37,7 @@ const parts: Partial<Record<keyof ComponentEvents, Part>> = {
   Dialog: [Dialog, core.dialog.fixtures.default],
   EmptyState: [EmptyState, core.emptyState.fixtures.default],
   ErrorNote: [ErrorNote, core.errorNote.fixtures.default],
+  FileField: [FileField, core.fileField.fixtures.default],
   InlineDiff: [InlineDiff, core.inlineDiff.fixtures.default],
   Menu: [Menu, core.menu.fixtures.default],
   Pager: [Pager, core.pager.fixtures.default],

@@ -40,6 +40,12 @@ const cases: Partial<Cases> = {
   Dialog: { confirm: press('confirm'), dismiss: press('dismiss') },
   EmptyState: { start: press('start') },
   ErrorNote: { retry: press('retry') },
+  FileField: {
+    chooseFiles: {
+      steps: [['input[type="file"]', 'orders.csv']],
+      detail: { files: [{} as File], refused: [] },
+    },
+  },
   InlineDiff: {
     accept: { steps: [button('accept')], detail: { id: 'h1' } },
     reject: { steps: [button('reject')], detail: { id: 'h1' } },
@@ -149,6 +155,10 @@ describe('a listener in a prop of a component', () => {
     for (const step of steps) {
       if (typeof step === 'string') await page.locator(step).first().click();
       else if (step[0] === 'select') await page.locator('select').first().selectOption(step[1]);
+      else if (step[0] === 'input[type="file"]')
+        await page
+          .locator(step[0])
+          .setInputFiles({ name: step[1], mimeType: 'text/csv', buffer: Buffer.from('store') });
       else await page.locator(step[0]).first().fill(step[1]);
     }
     return page.evaluate(() => window.testPage.heardEvents());

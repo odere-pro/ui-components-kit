@@ -6,6 +6,7 @@ import Composer from '../components/Composer/Composer.svelte';
 import Dialog from '../components/Dialog/Dialog.svelte';
 import EmptyState from '../components/EmptyState/EmptyState.svelte';
 import ErrorNote from '../components/ErrorNote/ErrorNote.svelte';
+import FileField from '../components/FileField/FileField.svelte';
 import InlineDiff from '../components/InlineDiff/InlineDiff.svelte';
 import Menu from '../components/Menu/Menu.svelte';
 import Pager from '../components/Pager/Pager.svelte';
@@ -35,6 +36,7 @@ const parts: Record<keyof ComponentEvents, Part> = {
   Dialog: [Dialog, core.dialog.fixtures.default],
   EmptyState: [EmptyState, core.emptyState.fixtures.default],
   ErrorNote: [ErrorNote, { ...core.errorNote.fixtures.default, buttonLabel: 'Run again' }],
+  FileField: [FileField, core.fileField.fixtures.default],
   InlineDiff: [InlineDiff, core.inlineDiff.fixtures.default],
   Menu: [Menu, core.menu.fixtures.default],
   Pager: [Pager, core.pager.fixtures.default],

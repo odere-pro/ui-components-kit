@@ -6,6 +6,8 @@ import type {
   composerEvents,
   dialogEvents,
   entryList,
+  fileChoice,
+  fileFieldEvents,
   emptyStateEvents,
   errorNoteEvents,
   inlineDiffEvents,
@@ -40,6 +42,7 @@ export type ComponentEvents = {
   Dialog: Events<typeof dialogEvents>;
   EmptyState: Events<typeof emptyStateEvents>;
   ErrorNote: Events<typeof errorNoteEvents>;
+  FileField: Events<typeof fileFieldEvents, { chooseFiles: fileChoice.FileChoice }>;
   InlineDiff: Events<typeof inlineDiffEvents, { accept: Part; reject: Part; undo: Part }>;
   Menu: Events<typeof menuEvents, { choose: Choice }>;
   Pager: Events<typeof pagerEvents, { changePage: { page: number }; changeSize: { size: number } }>;

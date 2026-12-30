@@ -305,6 +305,10 @@ code colour,token-role,"The colour of a part of a code block (C-11): `color.code
 short cell,anatomy,"A body cell of a Table or a DataTable with a text of 32 characters or less. It has `data-short` and stays on 1 line",
 short ID,anatomy,"An ID or a file name of 24 characters or less in a Markdown text. It has `data-unbroken` and stays on 1 line",
 closeLabel,anatomy,The name of the button that closes the window of a Figure or a Dialog that asks nothing,
+dropLabel,anatomy,The words of the drop area of a FileField,
+drop area,anatomy,The box of a FileField that takes the files that the user drops,
+over,state,A drop area with a file of the user above it,
+file-choice,behaviour,The logic of the drop area and the event of a FileField,
 sortable,anatomy,The prop of a Table with the columns that the user can sort,orderable
 sortColumn,anatomy,The prop of a Table with the index of the sorted column,
 sortDirection,anatomy,"The prop of a Table with the direction of the sorted column: `ascending` or `descending`",
