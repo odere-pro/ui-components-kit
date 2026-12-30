@@ -74,6 +74,7 @@ export const ICON_SOURCES = [
   ['checkbox_checked'],
   ['history'],
   ['subtract'],
+  ['fingerprint'],
 ];
 
 export const SIXTEEN_PX_DRAWINGS = {
