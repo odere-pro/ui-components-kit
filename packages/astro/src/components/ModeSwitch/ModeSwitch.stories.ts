@@ -1,7 +1,8 @@
 import { mode, modeSwitch } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import ModeSwitch from './ModeSwitch.astro';
-import { firstOf, tokenOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { colourOf } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
+import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { stopComponentScripts } from '../../test/component-scripts.ts';
 
 type Play = { canvasElement: HTMLElement };
@@ -55,7 +56,9 @@ const bound = async (root: HTMLElement) => {
   await expect([width, height]).toEqual([34, 34]);
   await shows(root, pageMode());
   await waitFor(() =>
-    expect(getComputedStyle(button(root)).backgroundColor).toBe(tokenOf('--ui-color-fill-quiet')),
+    expect(getComputedStyle(button(root)).backgroundColor).toBe(
+      colourOf(root, '--ui-color-fill-quiet'),
+    ),
   );
   return env;
 };

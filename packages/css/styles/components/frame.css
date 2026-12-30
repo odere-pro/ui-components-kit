@@ -605,29 +605,41 @@
 
     .ui-frame
       > :is([data-slot='top'], [data-slot='left'])
-      .ui-button:not([data-seal], [aria-expanded='true'], [aria-pressed='true']) {
+      .ui-button:not(
+        [data-seal],
+        [aria-expanded='true'],
+        [aria-pressed='true']:not(.ui-mode-switch > *)
+      ) {
       background: linear-gradient(var(--ui-color-fill-quiet) 0 0) var(--ui-color-side);
     }
 
     .ui-frame
       > :is([data-slot='top'], [data-slot='left'])
-      .ui-button:not([data-seal], [aria-expanded='true'], [aria-pressed='true']):hover:not(
-        :disabled
-      ) {
+      .ui-button:not(
+        [data-seal],
+        [aria-expanded='true'],
+        [aria-pressed='true']:not(.ui-mode-switch > *)
+      ):hover:not(:disabled) {
       background: linear-gradient(var(--ui-color-fill-quiet-hover) 0 0) var(--ui-color-side);
     }
 
     .ui-frame
       > :is([data-slot='top'], [data-slot='left'])
-      .ui-button:not([data-seal], [aria-expanded='true'], [aria-pressed='true']):active:not(
-        :disabled
-      ) {
+      .ui-button:not(
+        [data-seal],
+        [aria-expanded='true'],
+        [aria-pressed='true']:not(.ui-mode-switch > *)
+      ):active:not(:disabled) {
       background: linear-gradient(var(--ui-color-fill-quiet-pressed) 0 0) var(--ui-color-side);
     }
 
     .ui-frame
       > :is([data-slot='top'], [data-slot='left'])
-      .ui-button:not([data-seal], [aria-expanded='true'], [aria-pressed='true'])
+      .ui-button:not(
+        [data-seal],
+        [aria-expanded='true'],
+        [aria-pressed='true']:not(.ui-mode-switch > *)
+      )
       > svg {
       color: var(--ui-color-text);
     }

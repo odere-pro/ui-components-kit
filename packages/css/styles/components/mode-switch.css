@@ -34,7 +34,9 @@
   }
 
   @media (forced-colors: active) {
-    .ui-mode-switch > .ui-button[aria-pressed] {
+    .ui-mode-switch > .ui-button[aria-pressed='true'],
+    .ui-mode-switch > .ui-button[aria-pressed='true']:hover:not(:disabled),
+    .ui-mode-switch > .ui-button[aria-pressed='true']:active:not(:disabled) {
       forced-color-adjust: auto;
     }
   }
