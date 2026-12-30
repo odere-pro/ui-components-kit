@@ -71,6 +71,12 @@ describe('W22-3 ProgressBar renders a native progress with a visible label', () 
     );
   });
 
+  it('LD-7 gives scrollspy the text for the area before the first part', async () => {
+    const { html } = await render(progressBar.fixtures.dottedStart);
+    expect(html).toMatch(/<p[^>]*data-start="Start"[^>]*>\s*Start\s*<\/p>/);
+    expect((await render(progressBar.fixtures.dottedLong)).html).not.toContain('data-start');
+  });
+
   it('marks no detail for scrollspy with no detail template', async () => {
     expect((await render(progressBar.fixtures.dotted)).html).not.toContain('data-ui-counter');
   });

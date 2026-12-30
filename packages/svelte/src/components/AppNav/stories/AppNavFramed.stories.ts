@@ -25,6 +25,11 @@ const phone = async (canvas: HTMLElement) => {
   return partsOf(canvas);
 };
 
+const grouped = {
+  ...appNav.fixtures.groups,
+  items: (appNav.fixtures.groups?.items ?? []).filter(({ group }) => group !== undefined),
+};
+
 export default {
   title: 'Compositions/Navigation/AppNav/In a Frame',
   id: 'components-appnav-in-a-frame',
@@ -74,6 +79,24 @@ export const MobileOpen = {
     const { x, y, width, height } = row.getBoundingClientRect();
     const drawn = document.elementFromPoint(x + width / 2, y + height / 2);
     await expect(row.contains(drawn)).toBe(true);
+  },
+};
+
+export const MobileGroups = {
+  args: { ...args, nav: grouped },
+  play: async ({ canvasElement }: Play) => {
+    const { bar, button, list } = await phone(canvasElement);
+    await userEvent.click(button);
+    const [first, second] = [...list.querySelectorAll<HTMLElement>('[data-part="group"] > p')];
+    const textTop = (name?: Element) => {
+      const range = document.createRange();
+      range.selectNodeContents(name as Element);
+      return range.getBoundingClientRect().top;
+    };
+    const below = bar.getBoundingClientRect().bottom;
+    await expect(textTop(first) - below).toBeGreaterThanOrEqual(13);
+    await expect(textTop(first) - below).toBeLessThan(21);
+    await expect(second).toBeVisible();
   },
 };
 

@@ -78,6 +78,18 @@ describe('S-1 AppNav renders the links to the pages of an app', () => {
     }
   });
 
+  it('puts each group in a list with the name of the group, after the items with no group', async () => {
+    const html = await render(fixtures.groups);
+    const names = [...html.matchAll(/<p id="([^"]+)">([^<]+)<\/p>/g)];
+    expect(names.map(([, , label]) => label)).toEqual(['Guides', 'Decisions']);
+    for (const [, id] of names) expect(html).toContain(`aria-labelledby="${String(id)}"`);
+    expect(new Set(names.map(([, id]) => id)).size).toBe(2);
+    expect(html.match(/<a href="#/g)).toHaveLength(5);
+    expect(html.match(/aria-current/g)).toHaveLength(1);
+    expect(html.indexOf('All documents')).toBeLessThan(html.indexOf('Guides'));
+    expect(await render(fixtures.default)).not.toContain('data-part="group"');
+  });
+
   it('refuses a wrong item and an icon that the library does not have', async () => {
     await expect(render({ ...fixtures.default, items: [] })).rejects.toThrow(/items: the list/);
     const items = [{ label: 'Home', href: '#home', icon: 'castle' }];

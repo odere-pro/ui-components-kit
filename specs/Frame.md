@@ -93,7 +93,7 @@ With `sideControls`, each side slot has an edge and a toggle (S-6). Their names 
 | No controls | On the top bar step, in print and with no script. The right slot has no controls below 1266 px. A collapsed slot then shows again (S-5, S-6) |
 | 2 Frames | A page has 1 Frame. If a tool shows 2, they have the same widths and the same state (S-6) |
 
-The behaviour keeps the choice in the local storage. A browser that refuses the storage keeps it until the page closes.
+The behaviour keeps the choice in the local storage. A browser that refuses the storage keeps it until the page closes. When the browser gives a page back from its cache, such as after the Back button, the page reads the choice again. A second open tab keeps its own columns until its next load, because its window can have another width.
 
 | Key | Value |
 |---|---|
@@ -120,7 +120,7 @@ The behaviour keeps the choice in the local storage. A browser that refuses the 
 | open | A side slot shows, with `sideControls` | Its toggle has the ink fill of a Button that is open (K-1, S-6, Q-23) |
 | focus-visible | A side slot, an edge or the main slot has the keyboard focus | The focus ring: `color.focus`, 2 px wide. It sits inside the edge, from 2 px to 4 px in, because the slot touches the edge of the viewport (Q-9, L-4) |
 | wide screen | The Frame has 880 px or more | The left slot has its own width, 277 px at the start, and the main slot takes the rest (S-6, Q-1, Q-24). With 1266 px or more, a right slot has 307 px at the start |
-| mobile screen | The screen is 390 px wide | S-5: the left slot becomes a top bar of 55 px, and the main slot follows under it. The main slot, the right slot and each element in them have a scroll margin of 55 px at the top. A Link in the top bar has 5 px more space on each side, so the bar shows its full focus ring after it scrolls to the Link (K-2, L-4). No empty space is between the top bar, the main slot and the right slot, also on a short page. The right slot leaves its column: Q-2 gives the width where it goes |
+| mobile screen | The screen is 390 px wide | S-5: the left slot becomes a top bar of 55 px, and the main slot follows under it. The main slot, the right slot and each element in them have a scroll margin of 55 px at the top. A Link in the top bar has 5 px more space on each side, so the bar shows its full focus ring after it scrolls to the Link (K-2, L-4). A Link on 2 lines has this space on each line, so the ring does not cover its text. No empty space is between the top bar, the main slot and the right slot, also on a short page. The right slot leaves its column: Q-2 gives the width where it goes |
 | solid top bar | A part of the top bar has the keyboard focus or `aria-expanded="true"`. Or the user asks for less transparency, the browser forces its colours, or it has no `backdrop-filter` | The bar has `color.side` at its full strength and no blur (S-3, Q-27) |
 | dark mode and light mode | The mode of the page changes | The grounds and the text take the colour of each mode (C-1, C-2, S-4). The side slots have the side ground `color.side` in each mode (Q-6) |
 

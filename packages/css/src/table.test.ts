@@ -55,9 +55,34 @@ test('Q-22 the header row that stays has the ground under it, also on a Card, an
   const cell = '.ui-table[data-fits] > table > thead th';
   assert.ok(has(base, cell, 'position: sticky'));
   assert.ok(has(base, cell, 'background: var(--ui-color-page)'));
-  const raised = `:is(.ui-card, .ui-dialog, .ui-popover) ${cell}`;
+  const raised = `:is(.ui-card, .ui-dialog, .ui-popover, .ui-chat-bubble) ${cell}`;
   assert.ok(has(base, raised, 'background: var(--ui-color-surface)'));
+  const side = `:where(.ui-frame > aside) ${cell}`;
+  assert.ok(has(base, side, 'background: var(--ui-color-side)'));
+  assert.ok(base.indexOf(side) < base.indexOf(raised), 'a Card in a side column is a surface');
   assert.ok(has(mediaOf(css, 'print'), cell, 'position: static'));
+});
+
+test('Q-22 the header row stays at the top edge of a Dialog or a Popover, over its padding', () => {
+  const cell = '.ui-table[data-fits] > table > thead th';
+  for (const [layer, space] of [
+    ['dialog', 6],
+    ['popover', 5],
+  ]) {
+    const padding = `padding: calc(var(--ui-space-${String(space)}) - var(--ui-border-width))`;
+    assert.ok(componentText(String(layer)).includes(padding), String(layer));
+    const inset = `inset-block-start: calc(var(--ui-border-width) - var(--ui-space-${String(space)}))`;
+    assert.ok(has(base, `.ui-${String(layer)} ${cell}`, inset), String(layer));
+  }
+});
+
+test('Q-22 a bar of the Frame moves no header row of a Dialog or a Popover', () => {
+  const places = rulesOf(componentText('frame')).filter(({ selectors }) =>
+    selectors.join(', ').includes('.ui-table[data-fits]'),
+  );
+  assert.equal(places.length, 7);
+  for (const { selectors } of places)
+    assert.match(selectors.join(', '), /\[data-fits\]:not\(dialog \*, \[popover\] \*\)/);
 });
 
 test('Q-21 only a page with a script hides a note, and print shows no button and no chevron', () => {

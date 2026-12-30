@@ -42,6 +42,22 @@ export const coreFaults = [
     replace: '',
   },
   {
+    id: 'mode-of-another-tab',
+    layer: 'core',
+    fault: 'A page does not follow the mode that another tab stores',
+    file: behaviour('mode'),
+    find: 'if (key === MODE_KEY) showStored();',
+    replace: 'if (key === SHORTCUT) showStored();',
+  },
+  {
+    id: 'old-page-from-the-cache',
+    layer: 'core',
+    fault: 'The Back button shows a page with an old mode and old side columns',
+    file: behaviour('shared/page-return'),
+    find: 'if (persisted) run();',
+    replace: 'if (!persisted) run();',
+  },
+  {
     id: 'mode-not-pressed',
     layer: 'core',
     fault: 'The ModeSwitch is not pressed in the dark mode',

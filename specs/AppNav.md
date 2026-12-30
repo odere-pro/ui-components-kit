@@ -20,6 +20,8 @@ Bottom line: an AppNav shows the links to the pages of an app and marks the curr
 - The navigation row, its hover state and the top bar of a phone are one component. They hold the same links, and the step of the Frame changes only their form.
 - The [PartNav](PartNav.md) links to the parts of one document. The AppNav links to the pages of an app.
 - The AppNav is a native `nav` element with a list of native links. A link works with no script.
+- A long list can have groups, from `items[].group`, for example "Guides" and "Decisions" in a list of documents. Each group is a list of its own, and its visible name is also its name for a screen reader (Q-16). The items with no group come first.
+- The groups are for the side column and the list of a phone. In the slot `top` of a wide Frame, the bar shows the links in 1 line with no group names. So each label must make sense without its group: 2 groups never both have a link "Overview". A list with groups has no button "More".
 - The current page has `aria-current="page"`.
 - On the top bar step, the bar shows a button and the label of the current page. The button opens and closes the list (disclosure pattern of the Authoring Practices for Accessible Rich Internet Applications (ARIA)). It has `aria-expanded` and `aria-controls`. While the list is open, the button has the ink fill (K-1, Q-15).
 - The behaviour `app-nav` of the core package owns the open state. With no script, the button does not show, and the list shows in the flow of the page (Q-6). The media feature `scripting` selects this look, so the page does not move when the script starts. If a browser runs scripts but the script of the page does not load, a phone shows no list (Q-11).
@@ -40,6 +42,7 @@ Bottom line: an AppNav shows the links to the pages of an app and marks the curr
 | menu button | A quiet [Button](Button.md) | `menu-button` | Opens the list on the top bar step |
 | page name | `p` with `aria-hidden="true"` | `page-name` | The label of the current page in the top bar |
 | list | `ul` | `list` | The links |
+| group | `li` with a `p` and a `ul` | `group` | The name of a group and its links |
 | link | `a` | `link` | One page: an optional icon and its label |
 | more | `div` | `more` | The button "More" and its list. It shows only in the slot `top`, when a link does not fit |
 | more button | A quiet [Button](Button.md) with the icon `chevron_down` | `more-button` | Opens the list of the links that do not fit |
@@ -62,14 +65,15 @@ Bottom line: an AppNav shows the links to the pages of an app and marks the curr
 | `appName` | `string` | No value | The name of the app above the list |
 | `menuLabel` | `string`, required | None | The label of the button that opens the list on the top bar step |
 | `moreLabel` | `string` | No value | The text of the button with the links that do not fit in the slot `top`, for example "More". It has no effect in the side column |
-| `items` | Array of `{ label, href, icon, current }`, required | None | The links, in their order |
+| `items` | Array of `{ label, href, icon, current, group }`, required | None | The links, in their order |
 | `items[].label` | `string`, required | None | The name of the page |
 | `items[].href` | `string`, required | None | The address of the page |
 | `items[].icon` | `string` | No value | The name of an icon of M-2, for example `chat_multiple`. The search icon has the name `filters`. The AppNav refuses a name that the library does not have |
 | `items[].current` | `boolean` | No value | The user reads this page now. One item or none has it |
+| `items[].group` | `string` | No value | The name of the group of the item. The items of 1 group are next to each other |
 
 - The AppNav sends no event. The links are native.
-- Core refuses an empty `label`, an empty `menuLabel`, an item with an empty `label` or `href`, an empty array and 2 items with `current`.
+- Core refuses an empty `label`, an empty `menuLabel`, an item with an empty `label` or `href`, an empty array and 2 items with `current`. It also refuses a group in 2 places, an item with no group after a group, and a group together with `moreLabel`.
 
 ## States
 
@@ -106,10 +110,10 @@ The component style reads only `--ui-*` variables.
 | `space.6` | `--ui-space-6` | 34 px | S-1 | In the slot `top`: between the app name, the links and the slot `end` |
 | `space.9` | `--ui-space-9` | 144 px | K-4 | The least width of the list "More". 2 times this value is the largest width of the app name in the bar and of the list (Q-14) |
 | `color.surface`, `color.line`, `shadow.soft`, `radius.large` | `--ui-color-surface`, `--ui-color-line`, `--ui-shadow-soft`, `--ui-radius-large` | The card of a menu | K-4, L-4, L-5 | The list "More" |
-| `space.2` | `--ui-space-2` | 5 px | K-4 | The padding of the list "More" |
-| `space.5` | `--ui-space-5` | 21 px | L-1, L-3 | The app name to the list, and the padding of the bar at its sides |
+| `space.2` | `--ui-space-2` | 5 px | K-4 | The padding of the list "More", and the name of a group to its links (Q-16) |
+| `space.5` | `--ui-space-5` | 21 px | L-1, L-3 | The app name to the list, a group to the name of the next group, with the 3 px between 2 rows (Q-16), and the padding of the bar at its sides |
 | `size.icon.alone` | `--ui-size-icon-alone` | 20 px | M-1 | The icon of a link. The drawing has the size, so the style does not read the variable (Q-2) |
-| `type.label.*`, `type.body.*`, `type.h4.*` | `--ui-type-label-*`, `--ui-type-body-*`, `--ui-type-h4-*` | The roles of T-2 | T-2 | The app name and the page name, a link, the current link |
+| `type.label.*`, `type.body.*`, `type.h4.*` | `--ui-type-label-*`, `--ui-type-body-*`, `--ui-type-h4-*` | The roles of T-2 | T-2 | The app name, the page name and the name of a group, a link, the current link |
 | `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms | M-3 | The fade of the fill |
 
 ## Design rules
@@ -132,6 +136,7 @@ The component style reads only `--ui-*` variables.
 | `noCurrent` | As `default`, with no `current` | A page that is not in the list |
 | `noIcons` | As `default`, with no `icon` | Labels only |
 | `moreLabel` | As `default`, with `moreLabel: "More"` and 7 items: Home, Orders of all stores (current), Deliveries, Returns, Customers, Reports and Settings, with no `icon` | More links than a bar of 880 px holds. In the side column, it looks as a list of 7 links |
+| `groups` | As `default`, with 5 items and no `icon`: All documents, then Install the service and Run a backup (current) in the group "Guides", then Use 1 database and Keep the logs for 30 days in the group "Decisions" | A list of documents in 2 groups |
 | `long` | As `default`, with the label "The weekly report of the open orders of each store" on the current link | A label that is longer than the column |
 
 These cases are not fixtures of the core contract:
@@ -142,6 +147,7 @@ These cases are not fixtures of the core contract:
 | `topBarOpen` | As `topBar`, after a click on the button | The open list, and the button with the ink fill (Q-15) |
 | `wide` | As `default`, in a Frame of 1440 px | The list in the side column |
 | `top` | As `default`, in the slot `top` of a Frame of 1440 px, with a ModeSwitch in the slot `end` | The side column laid flat |
+| `topGroups` | As `groups`, in the slot `top` of a Frame of 1440 px | 5 links in 1 line. The names of the groups do not show, and a screen reader still reads them |
 | `topMore` | As `moreLabel`, in the slot `top` of a Frame of 880 px | The links that do not fit are in the list "More" |
 | `topMoreOpen` | As `topMore`, after a click on "More" | The open list |
 | `topLong` | As `long`, with `moreLabel: "More"`, in the slot `top` of a Frame of 880 px | A long current link with its full label. A longer label ends with "…" |
@@ -167,6 +173,7 @@ These cases are not fixtures of the core contract:
 | Q-13 | To confirm. The answer does not say what happens to a current link that does not fit | Built, to confirm: the current link always stays in the bar, so the user sees which page is open |
 | Q-14 | To confirm. No rule gives the largest width of the app name in the bar and of the list "More" | Built, to confirm: 288 px, 2 times the least width of a menu |
 | Q-15 | Closed. The button of the bar had the same look with the list open and closed | Owner answer, 2026-12-27: "all toggle buttons must have toggle state", with the option "Ink fill when on" (K-1). After Escape or a press outside, the button has the quiet fill again |
+| Q-16 | To confirm. No rule gives the look of a group in the navigation | Built, to confirm: the name in the Label role and the muted colour, at the left edge of the texts of the links. 24 px before the name: 21 px and the 3 px between 2 rows. 5 px after it. In the open list of a phone, 13 px before the first name |
 
 ## Proposed terms
 

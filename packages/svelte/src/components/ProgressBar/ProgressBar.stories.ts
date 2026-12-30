@@ -219,6 +219,39 @@ export const Dotted = {
   },
 };
 
+export const DottedStart = {
+  args: fixtures.dottedStart,
+  play: async (play: Play) => {
+    const { canvasElement } = play;
+    await dotted(play);
+    await detail(play, 'Start');
+    const line = firstOf<HTMLElement>(canvasElement, 'p');
+    const landing = document.createElement('div');
+    landing.style.blockSize = '200vh';
+    canvasElement.append(landing);
+    const main = addParts(
+      canvasElement,
+      ['1', '2'].map((number) => ({ number, id: `start-${number}`, sections: [] })),
+    );
+    const stop = scrollspy.bindPageScrollspy(window);
+    try {
+      await scrollToShare(0);
+      await expect(line.textContent).toBe('Start');
+      await scrollTo('start-1');
+      await expect(line.textContent).toBe('Part 1 of 2');
+      await scrollToShare(0);
+      await expect(line.textContent).toBe('Start');
+    } finally {
+      stop();
+      leavePage(main);
+      landing.remove();
+      await scrollToShare(0);
+      progress.watchProgress(canvasElement, window)();
+      line.textContent = 'Start';
+    }
+  },
+};
+
 export const DottedEmpty = {
   args: fixtures.dottedEmpty,
   play: async (play: Play) => {

@@ -39,6 +39,8 @@ Bottom line: a Table is a native data table that shows the rows of its props, wi
 - The header row scrolls with the rows (Q-5). With `stickyHead`, it stays at the top of the window while the user reads the table (Q-22).
 - The header row can stay only while the table is not wider than its container, because a scroll box holds it back. The behaviour `stickyHeads` of core compares the 2 widths, also after a change of the size. It writes `data-fits` on the scroll box when the table fits. The style then turns off the scroll box and keeps the header row in place. With no script, the header row scrolls with the rows.
 - On the top bar step of a [Frame](Frame.md), the header row stays under the top bar, 55 px from the top of the window. The slot `top` of a Frame stays in view on each width. So with a slot `top`, the header row stays under it on each width, also 55 px from the top of the window.
+- A [Dialog](Dialog.md) and a [Popover](Popover.md) scroll their own content. In them, the header row stays at the top edge of the layer, over its padding, so no row shows above it. The top bar of a Frame does not move it.
+- A side column of a [Frame](Frame.md) scrolls its own content too, so the header row stays at the top edge of the column. With `sideControls`, it stays 55 px lower, so the toggle covers no column name. A right slot under the content scrolls with the window, so its header row stays under the top bar.
 - Each body cell with no `data-short` and with a text has a least width of 144 px (`space.9`), so a long text does not become a column of 3 words (Q-23).
 - A row can have a note that opens under it. See [The note of a row](#the-note-of-a-row).
 - In print, the scroll box shows each column (Q-15).
@@ -146,7 +148,7 @@ The style reads only `--ui-*` variables. The build writes each variable from its
 | `color.surface` | `--ui-color-surface` | The surface | M-3 | A body row, on hover (Q-21, Q-24) |
 | `duration.hover`, `easing.hover` | `--ui-duration-hover`, `--ui-easing-hover` | 150 ms | M-3 | The fade of the fill of a row (Q-24) |
 | `height.large` | `--ui-height-large` | 55 px | S-5 | In the style of the [Frame](Frame.md): the place of a header row that stays under its top bar (Q-22) |
-| `color.page` | `--ui-color-page` | The ground | C-1, C-2 | Behind a header row that stays in place. On a Card, it is `color.surface` (Q-22) |
+| `color.page` | `--ui-color-page` | The ground | C-1, C-2 | Behind a header row that stays in place. On a Card, a Dialog, a Popover and a ChatBubble, it is `color.surface`. In a side slot of a Frame, it is `color.side` (Q-22) |
 | `space.9` | `--ui-space-9` | 144 px | L-1 | The least width of a long cell (Q-23) |
 | `color.muted` | `--ui-color-muted` | Light `#5C5C5A`, dark `#8F8F8F` | C-1, C-2 | The text of each header cell: C-1 gives muted for labels. The caption (Q-3) |
 | `font.sans` | `--ui-font-sans` | Geist | T-1 | All text of the Table. The header cells do not use a monospace |
@@ -199,6 +201,8 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 
 | Case | Props | Shows |
 |---|---|---|
+| `inASideColumn` | As `stickyHead`, in the slot `left` of a Frame | The header row has `color.side`, the colour of its ground. It stays at the top edge of the column, and no row shows above it (Q-22) |
+| `inADialog` | As `stickyHead`, in a Dialog on a page with a top bar, at 1440 px and 390 px | The header row stays at the top edge of the Dialog. No row shows above it (Q-22) |
 | `shortCells` | `caption: "Checks of each rule"`, `head: ["Rule", "Result", "Note"]`, `rows: [["R-M10", "Not checked", "A note of 32 characters is short"], ["R-M11", "Pass", "A note of 33 characters can wrap."]]`, in a frame of 390 px | The first 5 short cells and the note of 32 characters stay on 1 line. The note of 33 characters wraps (Q-19) |
 | `shortCellsSlot` | The words of `shortCells` in the slot `rowsContent`, with a Link in the first cell of each row | The page writes `data-short`. The look is the look of `shortCells` |
 | `firstLine` | As `shortCells`, with `head: ["Rule of the project", "Result", "Note"]` | The header cell stays on 1 line. The 3 cells of the second row align on their first line (Q-20) |

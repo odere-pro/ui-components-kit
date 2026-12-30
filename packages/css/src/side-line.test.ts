@@ -22,7 +22,10 @@ for (const [name, root] of [
       'white-space: nowrap',
     ])
       assert.ok(declarations.includes(line), line);
-    assert.doesNotMatch(css.replace(blockOf(css, WIDE), ''), /text-overflow|nowrap/);
+    const others = rulesOf(css.replace(blockOf(css, WIDE), '')).filter(
+      ({ selectors }) => !selectors.every((selector) => selector.endsWith("[data-part='time']")),
+    );
+    assert.doesNotMatch(JSON.stringify(others), /text-overflow|nowrap/);
   });
 
   test(`K-11 the ${name} is not wider than its place in a grid`, () => {
