@@ -1,5 +1,6 @@
 import { firstOf } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { expect, userEvent } from 'storybook/test';
+import { emptyPlaces } from './report.ts';
 import MarkdownSlot from './MarkdownSlot.svelte';
 
 type Play = { canvasElement: HTMLElement };
@@ -35,5 +36,17 @@ export const SlotContent = {
     action.blur();
     await expect(root.textContent).not.toMatch(/slot|unknown/);
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(canvasElement.clientWidth);
+  },
+};
+
+export const EmptySlots = {
+  tags: ['visual-none'],
+  args: { text: emptyPlaces },
+  play: async ({ canvasElement }: Play) => {
+    const root = firstOf<HTMLElement>(canvasElement, 'article.ui-markdown');
+    const title = firstOf(root, 'h1');
+    await expect(root.querySelectorAll('[data-part="slot"]')).toHaveLength(2);
+    await expect(Math.round(topOf(title) - topOf(root))).toBe(0);
+    await expect(Math.round(topOf(firstOf(root, 'h2')) - endOf(title))).toBe(34);
   },
 };

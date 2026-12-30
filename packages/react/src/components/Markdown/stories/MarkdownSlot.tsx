@@ -8,6 +8,6 @@ const parts = new Map([
   ['action', <Button key="action" label="Read the orders" />],
 ]);
 
-export default function MarkdownSlot() {
-  return <Markdown text={report} texts={texts} slotContent={(name) => parts.get(name)} />;
+export default function MarkdownSlot({ text = report }) {
+  return <Markdown text={text} texts={texts} slotContent={(name) => parts.get(name)} />;
 }

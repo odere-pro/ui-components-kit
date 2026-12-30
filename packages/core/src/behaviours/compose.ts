@@ -51,11 +51,13 @@ export function setWorking(root: HTMLElement, text: string | undefined): void {
 const bindField = (root: HTMLElement, field: HTMLTextAreaElement): (() => void) => {
   const tell = (action: ComposerAction, detail?: { text: string }): boolean =>
     root.dispatchEvent(new CustomEvent(action, { bubbles: true, cancelable: true, detail }));
+  let stopped = false;
   const send = (): void => {
     const text = field.value;
     field.focus();
     if (text.trim() === '' || !tell('send', { text })) return;
     field.value = '';
+    stopped = false;
     onInput();
   };
   const onKey = (event: KeyboardEvent): void => {
@@ -71,7 +73,6 @@ const bindField = (root: HTMLElement, field: HTMLTextAreaElement): (() => void) 
     if (action === 'stop' || action === 'attach') tell(action);
   };
   const onSubmit = (event: Event): void => event.preventDefault();
-  let stopped = false;
   const onBeforeInput = (event: InputEvent): void => {
     stopped = goesOver(field, event);
     tellLimit(root, field, stopped);

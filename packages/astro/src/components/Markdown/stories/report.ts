@@ -19,3 +19,14 @@ Read the open orders before 18:00.
 
 The next report starts on Monday.
 `;
+
+export const emptyPlaces = `<!-- slot: none -->
+
+# The report of the week
+
+<!-- slot: none -->
+
+## The next step
+
+Read the open orders before 18:00.
+`;

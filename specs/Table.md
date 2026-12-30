@@ -74,7 +74,7 @@ Bottom line: a Table is a native data table that shows the rows of its props, wi
 - `barColumn` and `bars` put a bar after the number of each cell of 1 column (Q-34). A bar is 89 px wide and 8 px high. With a `limit`, it is ink on a grey track. With no `limit`, it is grey, and the largest value is a full bar. A row with no bar keeps the space, so the digits line up. The text of the cell says the value, so a screen reader does not read the bar.
 - In a container under 440 px, the bar is under its number.
 - `breakWords` gives the columns whose text always wraps and whose long words break, such as a column of file names (Q-37). These columns are 89 px wide or more. Each other column keeps Q-19 and Q-23.
-- With `wrapHead`, the column names wrap at a space (Q-38). With no value, they stay on 1 line, as Q-20 says.
+- With `wrapHead`, the column names wrap at a space (Q-38). With no value, they stay on 1 line, as Q-20 says. With `stickyHead`, the row that takes the focus has room for a name of 3 lines or less. The page gives shorter names than that.
 - `headHidden` is for a list of facts: a name and a value in each row (Q-36). The header row does not show, and a screen reader still reads the column names. No other part of the library shows such a list: [StatTiles](StatTiles.md) shows 2 to 6 main numbers, and a [List](List.md) has no second column.
 - In the slot `rowsContent`, the page writes the same markup: `data-middle-hidden` and `data-break-words` on each cell of the column, and `data-muted` or `data-marked` on the row. A marked row also has a [VisuallyHidden](VisuallyHidden.md) with its words after the name.
 - A bar in the slot is an `svg` with `data-part="bar"` and `aria-hidden="true"` after the number. It holds a `rect` for the track and a `rect` with the width from `barListRows` of core. A header row in the slot with `headHidden` has a VisuallyHidden in each header cell.
@@ -285,7 +285,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 
 | Case | Props | Shows |
 |---|---|---|
-| `stickyWrapped` | As `stickyHead`, with `wrapHead` and `middleHidden: [1]`, at 220 px | The second column hides. The column names wrap, stay at the top of the window and cover no row (Q-22, Q-31, Q-38) |
+| `stickyWrapped` | As `stickyHead`, with `wrapHead` and `middleHidden: [1]`, at 220 px | The second column hides. The column names wrap, have 3 lines or less, stay at the top of the window and cover no row (Q-22, Q-31, Q-38) |
 | `inASideColumn` | As `stickyHead`, in the slot `left` of a Frame | The header row has `color.side`, the colour of its ground. It stays at the top edge of the column, and no row shows above it (Q-22) |
 | `inADialog` | As `stickyHead`, in a Dialog on a page with a top bar, at 1440 px and 390 px | The header row stays at the top edge of the Dialog. No row shows above it (Q-22) |
 | `inADialogWithAClose` | As `stickyHead`, in a Dialog with `closeLabel` | The header row stays at the top edge of the Dialog. The close button is 13 px after the last column (Q-22) |

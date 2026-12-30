@@ -89,9 +89,9 @@ test('M-13 the size budget bundles each entry and measures the styles, the fonts
     'packages/css/styles/{components,shared}/*.css',
     'packages/css/fonts/**/*.woff2',
     'packages/tokens/dist/tokens.css',
-    'packages/astro/src/{components/*,form,list}/*.astro',
-    'packages/svelte/dist/src/{components/*,form,list}/*.svelte',
-    'packages/react/dist/{components/*,form,frame,list}/*.js',
+    'packages/astro/src/{components/*,form,list,table}/*.astro',
+    'packages/svelte/dist/src/{components/*,form,list,table}/*.svelte',
+    'packages/react/dist/{components/*,form,frame,list,table}/*.js',
   ])
     assert.ok(paths.includes(path), path);
   assert.ok(entries.every((entry) => /^[1-9]\d* B$/.test(entry.limit)));

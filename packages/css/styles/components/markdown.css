@@ -163,8 +163,18 @@
   }
 
   .ui-markdown > span[id]:first-child + *:not(:first-child),
-  .ui-markdown > span[id]:first-child + span[id] + *:not(:first-child) {
+  .ui-markdown > [data-part='slot']:empty:first-child + *:not(:first-child),
+  .ui-markdown > span[id]:first-child + span[id] + *:not(:first-child),
+  .ui-markdown > .ui-section > [data-part='slot']:empty:first-child + *:not(:first-child) {
     margin-block-start: 0;
+  }
+
+  .ui-markdown > [data-part='slot']:empty:first-child + :is(h1, h2) + .ui-section,
+  .ui-markdown
+    > :is(h1, h2):is(:first-child, [data-part='slot']:empty:first-child + *)
+    + [data-part='slot']:empty
+    + .ui-section {
+    margin-block-start: var(--ui-space-6);
   }
 
   @media print {

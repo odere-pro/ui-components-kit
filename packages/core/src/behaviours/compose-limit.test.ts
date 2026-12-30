@@ -60,6 +60,15 @@ describe('Q-10 the text limit', () => {
     expect(line()).toBe('');
   });
 
+  it('is quiet after the message goes out, also when the browser took no character before it', () => {
+    const [root, line] = withLimit('abcd');
+    bindComposer(root);
+    tries(root, '\u{1F33F}');
+    press(field(root));
+    expect(field(root).value).toBe('');
+    expect(line()).toBe('');
+  });
+
   it('is quiet for a text that takes the place of the selected text', () => {
     const [root, line] = withLimit('abcd');
     bindComposer(root);

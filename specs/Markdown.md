@@ -305,6 +305,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 | `inlineCode` | `text`: a paragraph, a heading of level 3 and a table cell, each with code in a line, `texts` | The code has the font and the size of its text, italics and the colour of C-11. In a Link, it has the colour of the Link (Q-20) |
 | `headingLinks` | As `inPart`, with `texts.headingLink: "Link to {heading}"` | The sign `#` after each title on hover and with the keyboard focus. A test reads its name (Q-21) |
 | `slotContent` | `text`: a report with 3 slot comments. The page gives a [StatTiles](StatTiles.md) and a [Button](Button.md), and no part for the third name | The 2 parts are 21 px from the text. The third name shows nothing (Q-23) |
+| `emptySlots` | `text`: a slot comment with no part above the title, and 1 between the title and the first section | The title is at the top, and the section is 34 px under it, as with no comment (Q-23) |
 | `partFocus` | A root with the classes `ui-part` and `ui-markdown` and its `h1` in a `header`. The test goes to it with a link of the keyboard | The ring is around the title. No ring is around the part (Q-22) |
 
 - The tests check the 9 cases in each library. The text that a screen reader gets and the text that a user copies do not change with `data-unbroken`.

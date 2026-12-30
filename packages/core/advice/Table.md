@@ -74,7 +74,7 @@ timestamp: 2026-12-23T12:30:00Z
 - A row in `mutedRows` with no word that says why. A screen reader and a user who does not see the colour then miss it.
 - `barColumn` with no `bars`, or more bars than rows. The build stops.
 - `headHidden` on a table of 3 columns or more. The reader then does not know what each column holds.
-- A long column name. The header cells stay on 1 line, so it makes its column wide. Give each column a short name, or set `wrapHead`.
+- A long column name. The header cells stay on 1 line, so it makes its column wide. Give each column a short name, or set `wrapHead`. With `stickyHead`, a name of more than 3 lines can cover a row that takes the focus.
 - `stickyHead` on a table that is wider than its box. The header row then scrolls with the rows. Take columns out, or leave the prop out.
 - A `tbody` with notes and no `data-closed-label` or no `data-open-label`. The rows then do not open, and each note shows.
 - A total that the Table must compute. It adds no numbers: give each sum as a text with its unit.
