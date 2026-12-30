@@ -84,6 +84,12 @@ test('Q-22 the header row stays at the top edge of a Dialog or a Popover, over i
   }
 });
 
+test('Q-22 the close button of a Dialog covers no column of a table with a header row that stays', () => {
+  const content = `.ui-dialog[data-close-only]:has(.ui-table[data-ui-sticky-head]) > [data-part='content']`;
+  const room = 'padding-inline-end: calc(var(--ui-space-4) + var(--ui-height-control))';
+  assert.ok(has(componentText('dialog'), content, room));
+});
+
 test('Q-22 a bar of the Frame moves no header row of a Dialog or a Popover', () => {
   const places = rulesOf(componentText('frame')).filter(({ selectors }) =>
     selectors.join(', ').includes('.ui-table[data-fits]'),

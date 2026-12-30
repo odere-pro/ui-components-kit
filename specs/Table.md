@@ -250,6 +250,7 @@ These cases are not fixtures of the core contract. A story or a test sets them.
 |---|---|---|
 | `inASideColumn` | As `stickyHead`, in the slot `left` of a Frame | The header row has `color.side`, the colour of its ground. It stays at the top edge of the column, and no row shows above it (Q-22) |
 | `inADialog` | As `stickyHead`, in a Dialog on a page with a top bar, at 1440 px and 390 px | The header row stays at the top edge of the Dialog. No row shows above it (Q-22) |
+| `inADialogWithAClose` | As `stickyHead`, in a Dialog with `closeLabel` | The header row stays at the top edge of the Dialog. The close button is 13 px after the last column (Q-22) |
 | `shortCells` | `caption: "Checks of each rule"`, `head: ["Rule", "Result", "Note"]`, `rows: [["R-M10", "Not checked", "A note of 32 characters is short"], ["R-M11", "Pass", "A note of 33 characters can wrap."]]`, in a frame of 390 px | The first 5 short cells and the note of 32 characters stay on 1 line. The note of 33 characters wraps (Q-19) |
 | `shortCellsSlot` | The words of `shortCells` in the slot `rowsContent`, with a Link in the first cell of each row | The page writes `data-short`. The look is the look of `shortCells` |
 | `firstLine` | As `shortCells`, with `head: ["Rule of the project", "Result", "Note"]` | The header cell stays on 1 line. The 3 cells of the second row align on their first line (Q-20) |

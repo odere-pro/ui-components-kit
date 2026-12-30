@@ -93,6 +93,10 @@
     margin-block-start: var(--ui-space-5);
   }
 
+  .ui-dialog[data-close-only]:has(.ui-table[data-ui-sticky-head]) > [data-part='content'] {
+    padding-inline-end: calc(var(--ui-space-4) + var(--ui-height-control));
+  }
+
   .ui-dialog > [data-part='content'] > :is(.ui-badge, .ui-agent-state, .ui-provenance-badge) {
     justify-self: start;
   }

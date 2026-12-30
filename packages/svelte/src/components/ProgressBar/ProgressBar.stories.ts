@@ -1,4 +1,4 @@
-import { progress, progressBar, scrollspy } from '@odere-pro/ui-components-kit-core';
+import { progress, progressBar } from '@odere-pro/ui-components-kit-core';
 import { expect } from 'storybook/test';
 import ProgressBar from './ProgressBar.svelte';
 import {
@@ -9,12 +9,11 @@ import {
   tokenRgb,
 } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { colourOf } from '@odere-pro/ui-components-kit-test-kit/colour.ts';
+import { scrollToShare } from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
 import {
-  addParts,
-  leavePage,
-  scrollTo,
-  scrollToShare,
-} from '@odere-pro/ui-components-kit-test-kit/nav-page.ts';
+  namesThePart,
+  startsBeforeTheParts,
+} from '@odere-pro/ui-components-kit-test-kit/progress-parts.ts';
 import {
   barWords,
   noKnownEnd,
@@ -110,26 +109,6 @@ const follows = async ({ canvasElement }: Play, steps: [number, number, string][
     tall.remove();
     await scrollToShare(0);
     progress.watchProgress(canvasElement, window)();
-  }
-};
-
-const namesThePart = async ({ canvasElement }: Play) => {
-  const line = firstOf<HTMLElement>(canvasElement, 'p');
-  const start = line.textContent;
-  const main = addParts(
-    canvasElement,
-    ['1', '2', '3'].map((number) => ({ number, id: `read-${number}`, sections: [] })),
-  );
-  const stop = scrollspy.bindPageScrollspy(window);
-  try {
-    for (const number of ['1', '3', '2']) {
-      await scrollTo(`read-${number}`);
-      await expect(line.textContent).toBe(`Part ${number} of the long guide, which has 3 parts`);
-    }
-  } finally {
-    stop();
-    leavePage(main);
-    line.textContent = start;
   }
 };
 
@@ -230,33 +209,9 @@ export const Dotted = {
 export const DottedStart = {
   args: fixtures.dottedStart,
   play: async (play: Play) => {
-    const { canvasElement } = play;
     await dotted(play);
     await detail(play, 'Start');
-    const line = firstOf<HTMLElement>(canvasElement, 'p');
-    const landing = document.createElement('div');
-    landing.style.blockSize = '200vh';
-    canvasElement.append(landing);
-    const main = addParts(
-      canvasElement,
-      ['1', '2'].map((number) => ({ number, id: `start-${number}`, sections: [] })),
-    );
-    const stop = scrollspy.bindPageScrollspy(window);
-    try {
-      await scrollToShare(0);
-      await expect(line.textContent).toBe('Start');
-      await scrollTo('start-1');
-      await expect(line.textContent).toBe('Part 1 of 2');
-      await scrollToShare(0);
-      await expect(line.textContent).toBe('Start');
-    } finally {
-      stop();
-      leavePage(main);
-      landing.remove();
-      await scrollToShare(0);
-      progress.watchProgress(canvasElement, window)();
-      line.textContent = 'Start';
-    }
+    await startsBeforeTheParts(play.canvasElement);
   },
 };
 
@@ -300,7 +255,7 @@ export const DottedLong = {
       [0.25, 2, '25% of the long guide'],
       [1, 8, '100% of the long guide'],
     ]);
-    await namesThePart(play);
+    await namesThePart(play.canvasElement);
     await detail(play, 'Part 1 of the long guide, which has 9 parts');
     canvasElement.style.inlineSize = '240px';
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(240);

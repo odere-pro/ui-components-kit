@@ -16,6 +16,9 @@ export default function LayerTables() {
       <Dialog id="orders" title="Orders" confirmLabel="Export" cancelLabel="Close">
         <Table {...days} caption="Orders in the dialog" />
       </Dialog>
+      <Dialog id="days" title="Days" closeLabel="Close the days">
+        <Table {...days} caption="Days in the dialog" />
+      </Dialog>
     </Frame>
   );
 }

@@ -53,4 +53,13 @@ describe('W22-3 ProgressBar: the props that the build refuses', () => {
     expect(progressBarProblems(props)).toEqual(['detailStart: it needs a detailTemplate']);
     expect(progressBarProblems({ ...props, detailTemplate: 'Part {part}' })).toEqual([]);
   });
+
+  it('accepts a detailStart with no known end, because the detail follows the page and not the bar', () => {
+    const texts = { detailTemplate: 'Part {part}', detailStart: 'Start' };
+    const props = { label: 'Read', text: 'Reading', indeterminate: true, ...texts };
+    expect(progressBarProblems(props)).toEqual([]);
+    expect(progressBarProblems({ ...props, detailTemplate: undefined })).toEqual([
+      'detailStart: it needs a detailTemplate',
+    ]);
+  });
 });

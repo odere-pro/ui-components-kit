@@ -63,13 +63,13 @@ const CARD_TEXTS = {
   removedText: '{card} is removed',
 };
 const TYPES = { filters: [{ value: '', label: 'All' }] };
-const COUNTED = { detail: 'Start', detailTemplate: 'Part {part} of {total}' };
 const ACTIONS = { actionsLabel: 'Actions' };
 
 const CLOSE = { closeLabel: 'Close' };
 const PAIR = { confirmLabel: 'Send it', cancelLabel: 'Cancel' };
 
 const DONE = { value: 30 };
+const COUNTED = { ...DONE, detail: 'Start', detailTemplate: 'Part {part} of {total}' };
 
 const NEEDS: Needs = {
   'ProgressBar.value': { bare: { indeterminate: true } },
