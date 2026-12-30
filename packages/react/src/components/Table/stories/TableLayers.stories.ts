@@ -38,6 +38,10 @@ export const InASideColumn = {
     await expect(row.getBoundingClientRect().top).toBeGreaterThanOrEqual(
       Math.floor(head.getBoundingClientRect().bottom),
     );
+    firstOf(side, 'caption').scrollIntoView({ block: 'end', behavior: 'instant' });
+    await expect(firstOf(side, 'tbody tr').getBoundingClientRect().top).toBeGreaterThanOrEqual(
+      Math.floor(head.getBoundingClientRect().bottom),
+    );
   },
 };
 

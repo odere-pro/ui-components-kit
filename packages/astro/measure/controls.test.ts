@@ -41,6 +41,7 @@ const noText = new Set([
   'components-markdown-two-texts--default',
   'components-partend-in-a-page--in-a-page',
   'components-table-in-a-frame--under-the-top-bar',
+  'components-table-in-a-layer--in-a-side-column',
   'components-table-note-of-a-row--row-note',
   'layouts-part-cases--pair',
   'layouts-part-in-a-frame--wide',
