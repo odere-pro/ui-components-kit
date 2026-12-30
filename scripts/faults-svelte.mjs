@@ -83,6 +83,15 @@ export const svelteFaults = [
     replace: "{' '}{/if}{title}",
   },
   {
+    id: 'svelte-section-title-node',
+    layer: 'svelte-story',
+    on: 'components/Section/',
+    fault: 'The title of a Section starts a fraction of a pixel too far from its number',
+    file: sveltePart('Section'),
+    find: '{words}',
+    replace: "{#if number !== undefined}{' '}{/if}{title}",
+  },
+  {
     id: 'svelte-bind-first-value',
     layer: 'svelte-render',
     on: 'two-way.test.ts',
