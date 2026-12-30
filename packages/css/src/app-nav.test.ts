@@ -34,7 +34,16 @@ test('S-6 a rail keeps each label for a screen reader, and only with a Frame tha
   const wide = blockOf(css, '@container ui-frame (width >= 880px)');
   all(wide, `${RAIL} [data-part='icon'] ~ span:not([data-part])`, [
     'position: absolute',
+    'block-size: var(--ui-border-width)',
     'clip-path: inset(50%)',
+  ]);
+  all(wide, `${RAIL} [data-part='count']`, [
+    'inline-size: var(--ui-border-width)',
+    'clip-path: inset(50%)',
+  ]);
+  all(wide, `${RAIL} [data-part='link']:has(> [data-part='count'])::after`, [
+    'inline-size: var(--ui-space-2)',
+    'background: var(--ui-color-text)',
   ]);
   all(wide, `${RAIL} [aria-current='page']::before`, ['background: currentcolor']);
   for (const { selectors } of rulesOf(css))

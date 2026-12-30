@@ -31,9 +31,14 @@ const longPages = {
   })),
 };
 const icons = ['home', 'folder', 'settings', 'chat_multiple', 'add'];
+const shortLabels = ['All', 'Install', 'Backup', 'Data', 'Logs'];
 const grouped = {
   ...appNav.fixtures.groups,
-  items: (appNav.fixtures.groups?.items ?? []).map((item, at) => ({ ...item, icon: icons[at] })),
+  items: (appNav.fixtures.groups?.items ?? []).map((item, at) => ({
+    ...item,
+    label: shortLabels[at] ?? item.label,
+    icon: icons[at],
+  })),
 };
 const phoneNav = { component: AppNav, props: pages };
 const main = (count: number) => ({
@@ -63,6 +68,10 @@ const lastShowsAbove = async (canvas: HTMLElement, bar: string) => {
   const last = firstOf<HTMLElement>(canvas, 'main p:last-child').getBoundingClientRect();
   await expect(last.bottom).toBeLessThanOrEqual(boxOf(canvas, bar).top + 0.5);
   window.scrollTo({ top: 0, behavior: 'instant' });
+};
+
+const showWholeBar = (canvas: HTMLElement) => {
+  canvas.style.paddingBlockEnd = 'var(--ui-height-large)';
 };
 
 export default {
@@ -114,6 +123,7 @@ export const StatusRow = {
         await near(side.getBoundingClientRect().bottom, box.top, 'end of a side');
     });
     await lastShowsAbove(canvasElement, STATUS);
+    showWholeBar(canvasElement);
   },
 };
 
@@ -121,12 +131,13 @@ export const StatusShortPage = {
   args: { ...fixtures.leftOnly, slots: { left, default: main(2), status } },
   play: async ({ canvasElement }: Play) => {
     canvasElement.style.inlineSize = '1440px';
-    await expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(window.innerHeight);
+    await expect(boxOf(canvasElement, '.ui-frame').bottom).toBeLessThanOrEqual(window.innerHeight);
     await near(boxOf(canvasElement, STATUS).bottom, window.innerHeight, 'end of the bar');
     canvasElement.style.inlineSize = '390px';
-    await expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(window.innerHeight);
+    await expect(boxOf(canvasElement, '.ui-frame').bottom).toBeLessThanOrEqual(window.innerHeight);
     await near(boxOf(canvasElement, STATUS).bottom, window.innerHeight, 'its end on a phone');
     canvasElement.style.inlineSize = '1440px';
+    showWholeBar(canvasElement);
   },
 };
 
@@ -145,6 +156,7 @@ export const EachBar = {
       await near(box.right, boxOf(canvasElement, 'aside[data-slot="right"]').left, 'its end');
     });
     await lastShowsAbove(canvasElement, BOTTOM);
+    showWholeBar(canvasElement);
   },
 };
 
@@ -167,6 +179,7 @@ export const PhoneNav = {
     await expect(getComputedStyle(current).fontSize).toBe('13px');
     await expect(firstOf(canvasElement, `${PHONE} [data-part="menu-button"]`)).not.toBeVisible();
     await lastShowsAbove(canvasElement, PHONE);
+    showWholeBar(canvasElement);
   },
 };
 
@@ -191,6 +204,7 @@ export const PhoneGroups = {
       await near(box.width, 78, 'equal parts');
       await near(box.top, first?.getBoundingClientRect().top ?? 0, '1 line');
     }
+    showWholeBar(canvasElement);
   },
 };
 

@@ -11,11 +11,9 @@ const styleOf = (rule: CSSRule) => (rule instanceof CSSStyleRule ? rule.style : 
 const fixRules = (rules: CSSRuleList) => {
   for (const rule of rules) {
     const style = styleOf(rule);
-    for (const name of style ?? []) {
-      const value = style?.getPropertyValue(name) ?? '';
-      const fixed = withFixedHeight(value);
-      if (fixed !== value) style?.setProperty(name, fixed, style.getPropertyPriority(name));
-    }
+    const text = style?.cssText ?? '';
+    const fixed = withFixedHeight(text);
+    if (style && fixed !== text) style.cssText = fixed;
     if ('cssRules' in rule) fixRules(rule.cssRules as CSSRuleList);
   }
 };

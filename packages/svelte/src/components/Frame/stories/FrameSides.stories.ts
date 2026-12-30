@@ -86,9 +86,9 @@ export const LeftRail = {
     await expect([width, height]).toEqual([34, 34]);
     await near(start - rail.left, 13, 'space before an icon');
     await near(icon.getBoundingClientRect().width, 34, 'width of the area with the title');
-    const count = firstOf<HTMLElement>(canvasElement, '[aria-current="page"] [data-part="count"]');
-    await expect(count.getBoundingClientRect().width).toBe(5);
-    await expect(getComputedStyle(count).backgroundColor).toBe(tokenRgb('--ui-color-text'));
+    const mark = getComputedStyle(firstOf(canvasElement, '[aria-current="page"]'), '::after');
+    await expect(mark.inlineSize).toBe('5px');
+    await expect(mark.backgroundColor).toBe(tokenRgb('--ui-color-text'));
     await expect(firstOf(canvasElement, '[aria-current="page"]')).toHaveAccessibleName('Chats 3');
   },
 };

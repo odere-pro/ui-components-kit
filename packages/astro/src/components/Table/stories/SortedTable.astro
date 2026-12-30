@@ -7,7 +7,7 @@ const sort = { column: 0, direction: 'ascending' } as const;
 
 <Table
   {...texts}
-  data-sorts-rows
+  data-sorts-rows=""
   rows={sorted(sort).map(rowOf)}
   sortColumn={sort.column}
   sortDirection={sort.direction}
