@@ -22,9 +22,9 @@ type Topic = { id: string; number: string; title: string; time: string; sections
 
 const facts: Topic[] = [
   {
-    id: 'about',
+    id: 'idea',
     number: '1',
-    title: 'About the service',
+    title: 'Idea',
     time: '2 min',
     sections: [
       { id: 'job', title: 'What it does', text: 'Each store sends its orders with it.' },
@@ -32,9 +32,9 @@ const facts: Topic[] = [
     ],
   },
   {
-    id: 'set-up',
+    id: 'how-it-works',
     number: '2',
-    title: 'Set up',
+    title: 'How it works',
     time: '4 min',
     sections: [
       { id: 'install', title: 'Install', text: 'Get the packages first.', command: 'make install' },
@@ -48,18 +48,20 @@ const facts: Topic[] = [
   },
 ];
 
-const parts = facts.map((part, i) => {
+const parts = facts.map((part) => {
   const sections = part.sections.map((section, at) => ({
     ...section,
     number: `${part.number}.${String(at + 1)}`,
   }));
-  const [before, after] = [facts[i - 1], facts[i + 1]];
   return {
     ...part,
     sections,
     items: sections.map(({ id, number, title }) => ({ id, number, label: title })),
-    previous: before && { href: `#${before.id}`, label: `Previous: ${before.title}` },
-    next: after && { href: `#${after.id}`, label: `Next: ${after.title}` },
+    source: {
+      href: `https://example.com/store-orders/${part.id}.md`,
+      label: 'Source of this part',
+      externalHint: '(opens in a new tab)',
+    },
   };
 });
 
@@ -69,8 +71,8 @@ const readers = [
 ];
 
 const starts: Record<string, { text: string; href: string; link: string }> = {
-  store: { text: 'Find what to do with a late order.', href: '#about', link: 'Read part 1' },
-  developer: { text: 'Start it in 2 steps.', href: '#set-up', link: 'Go to part 2' },
+  store: { text: 'Find what to do with a late order.', href: '#idea', link: 'Read part 1' },
+  developer: { text: 'Start it in 2 steps.', href: '#how-it-works', link: 'Go to part 2' },
 };
 
 const dialog = {
@@ -169,7 +171,7 @@ export default function LiveDocs() {
         <Button label="Search the docs" {...opener} />
         <SearchDialog id="docs-search" {...dialog} />
         <CardGrid label="Start here" items={readers} card={cardOf} />
-        {parts.map(({ id, number, title, sections, items, previous, next }) => (
+        {parts.map(({ id, number, title, sections, items, source }) => (
           <Part key={id} id={id} number={number} kicker="" title={title} showNumber level={2}>
             <PartMenu label="In this part" navLabel={`In this part: ${title}`} items={items} />
             {sections.map(({ command, text, ...section }) => (
@@ -186,7 +188,7 @@ export default function LiveDocs() {
                 </p>
               </Section>
             ))}
-            <PartEnd label={`After: ${title}`} previous={previous} next={next} />
+            <PartEnd label={`After: ${title}`} source={source} />
           </Part>
         ))}
         <PageFoot

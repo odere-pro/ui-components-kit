@@ -19,7 +19,7 @@ This table is a record of 2026-12-29, on version 1.0.0 of the packages and the 3
 | P-3 | Search button | SearchDialog | Exists | [SearchDialog](../../specs/SearchDialog.md) |
 | P-4 | Part list | PartNav, with `time` | Exists | [PartNav](../../specs/PartNav.md) |
 | P-5 | Reading progress | ProgressBar, variant `dotted`, with `detailStart` | Exists | [ProgressBar](../../specs/ProgressBar.md) |
-| P-6 | Outside links and mode button | Link, ModeSwitch | Exists | [ModeSwitch](../../specs/ModeSwitch.md) |
+| P-6 | Outside links and mode button | Link, ModeSwitch, Frame | Needs a change | [ModeSwitch](../../specs/ModeSwitch.md), [Frame](../../specs/Frame.md) |
 | P-7 | Column controls | Frame, prop `sideControls` | Exists | [Frame](../../specs/Frame.md) |
 | P-8 | Landing area | PageTitle | Exists | [PageTitle](../../specs/PageTitle.md) |
 | P-9 | Start cards | Card, Link | Exists | [Card](../../specs/Card.md) |
@@ -38,7 +38,7 @@ This table is a record of 2026-12-29, on version 1.0.0 of the packages and the 3
 | P-22 | Chart | BarChart | Exists | [BarChart](../../specs/BarChart.md) |
 | P-23 | API reference | Table, CopyButton, Badge | Exists | [Table](../../specs/Table.md) |
 | P-24 | Question list | FilterBar with a list, Section, Link | Exists | [FilterBar](../../specs/FilterBar.md) |
-| P-25 | Part end | PartEnd | Exists | [PartEnd](../../specs/PartEnd.md) |
+| P-25 | Part end | PartEnd, with only `source` | Exists | [PartEnd](../../specs/PartEnd.md) |
 | P-26 | Page foot | PageFoot | Exists | [PageFoot](../../specs/PageFoot.md) |
 | P-27 | Section list | Toc | Exists | [Toc](../../specs/Toc.md) |
 | P-28 | Search window | SearchDialog | Exists | [SearchDialog](../../specs/SearchDialog.md) |
@@ -46,8 +46,8 @@ This table is a record of 2026-12-29, on version 1.0.0 of the packages and the 3
 
 | State | Parts |
 |---|---|
-| Exists | 29 |
-| Needs a change | 0 |
+| Exists | 28 |
+| Needs a change | 1 |
 | Missing | 0 |
 | Total | 29 |
 
@@ -61,10 +61,12 @@ A part gets the state of its weakest component.
 | 2 | ProgressBar | P-5 | `detailStart` gives the text while no part is in view, such as "Start" (LD-7) |
 | 3 | AppNav | P-29 | `items[].group` puts the documents under names, such as "Guides" and "Decisions" |
 
-2 limits stay open:
+4 limits stay open:
 
 - The icon package has no search icon, so the search button shows only its word.
 - A CopyButton in a table cell breaks a command into single letters at 390 px. The example uses an InlineCommand there.
+- The Frame has no place for the foot of the left column (P-5, P-6). The example keeps the foot at the bottom with a style of its own.
+- The example `Examples/Live docs` still shows the answers from before 2026-12-30: its part end has links to the part before and after, and its parts have other names than the thread.
 
 ## Examples in Storybook
 

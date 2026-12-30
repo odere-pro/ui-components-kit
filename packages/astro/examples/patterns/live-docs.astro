@@ -24,9 +24,9 @@ type Topic = { id: string; number: string; title: string; time: string; sections
 
 const facts: Topic[] = [
   {
-    id: 'about',
+    id: 'idea',
     number: '1',
-    title: 'About the service',
+    title: 'Idea',
     time: '2 min',
     sections: [
       { id: 'job', title: 'What it does', text: 'Each store sends its orders with it.' },
@@ -34,9 +34,9 @@ const facts: Topic[] = [
     ],
   },
   {
-    id: 'set-up',
+    id: 'how-it-works',
     number: '2',
-    title: 'Set up',
+    title: 'How it works',
     time: '4 min',
     sections: [
       { id: 'install', title: 'Install', text: 'Get the packages first.', command: 'make install' },
@@ -50,18 +50,20 @@ const facts: Topic[] = [
   },
 ];
 
-const parts = facts.map((part, i) => {
+const parts = facts.map((part) => {
   const sections = part.sections.map((section, at) => ({
     ...section,
     number: `${part.number}.${String(at + 1)}`,
   }));
-  const [before, after] = [facts[i - 1], facts[i + 1]];
   return {
     ...part,
     sections,
     items: sections.map(({ id, number, title }) => ({ id, number, label: title })),
-    previous: before && { href: `#${before.id}`, label: `Previous: ${before.title}` },
-    next: after && { href: `#${after.id}`, label: `Next: ${after.title}` },
+    source: {
+      href: `https://example.com/store-orders/${part.id}.md`,
+      label: 'Source of this part',
+      externalHint: '(opens in a new tab)',
+    },
   };
 });
 
@@ -156,13 +158,13 @@ const copy = {
           title="I work in a store"
           text="Find what to do with a late order."
         >
-          <Link href="#about" label="Read part 1" />
+          <Link href="#idea" label="Read part 1" />
         </Card>
         <Card slot="developer" level={2} title="I build the service" text="Start it in 2 steps.">
-          <Link href="#set-up" label="Go to part 2" />
+          <Link href="#how-it-works" label="Go to part 2" />
         </Card>
       </CardGrid>
-      {parts.map(({ id, number, title, sections, items, previous, next }) => <Part
+      {parts.map(({ id, number, title, sections, items, source }) => <Part
         id={id}
         number={number}
         kicker=""
@@ -181,7 +183,7 @@ const copy = {
             {command !== undefined && <InlineCommand command={command} {...copy} />}
           </p>
         </Section>)}
-        <PartEnd label={`After: ${title}`} previous={previous} next={next} />
+        <PartEnd label={`After: ${title}`} source={source} />
       </Part>)}
       <PageFoot name="Store orders docs" version={version} topLabel="Back to top" topHref="#main" />
       <Fragment slot="right">
