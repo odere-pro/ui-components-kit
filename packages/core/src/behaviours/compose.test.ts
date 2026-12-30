@@ -225,3 +225,88 @@ describe('CO-4 the field grows with its text', () => {
     expect(field(root).style.blockSize).toBe('26px');
   });
 });
+
+describe('Q-9 the slot for more buttons belongs to the page', () => {
+  const withSlot = (working?: string): HTMLElement => {
+    const root = mount(working);
+    const slot = document.createElement('div');
+    slot.dataset.part = 'buttons';
+    slot.innerHTML =
+      '<button type="button" data-value="stop">Speak</button><button type="button" data-value="send">Add</button>';
+    field(root).after(slot);
+    return root;
+  };
+  const inSlot = (root: HTMLElement, value: string) =>
+    root.querySelector(`[data-part="buttons"] > [data-value="${value}"]`) as HTMLButtonElement;
+
+  it('sends no event for a button in the slot, whatever its value is', () => {
+    const root = withSlot();
+    bindComposer(root);
+    const events = heard();
+    field(root).value = 'Count the orders';
+    inSlot(root, 'stop').click();
+    inSlot(root, 'send').click();
+    expect(events).toEqual([]);
+    expect(field(root).value).toBe('Count the orders');
+  });
+
+  it('hides and shows only its own buttons', () => {
+    const root = withSlot();
+    const stop = bindComposer(root);
+    setWorking(root, undefined);
+    expect(inSlot(root, 'stop').hidden).toBe(false);
+    stop();
+    expect(inSlot(root, 'send').hidden).toBe(false);
+  });
+
+  it('keeps the focus on a button in the slot when the agent stops', () => {
+    const root = withSlot('agent-2 reads');
+    bindComposer(root);
+    inSlot(root, 'stop').focus();
+    setWorking(root, undefined);
+    expect(document.activeElement).toBe(inSlot(root, 'stop'));
+  });
+});
+
+describe('Q-10 the text limit', () => {
+  const withLimit = (text = ''): [HTMLElement, () => string | null | undefined] => {
+    const root = mount();
+    field(root).maxLength = 5;
+    field(root).value = text;
+    root.insertAdjacentHTML(
+      'beforeend',
+      '<p data-part="limit" role="status" data-text="5 characters or less"></p>',
+    );
+    return [root, () => root.querySelector('[data-part="limit"]')?.textContent];
+  };
+  const write = (root: HTMLElement, text: string): void => {
+    field(root).value = text;
+    field(root).dispatchEvent(new Event('input', { bubbles: true }));
+  };
+
+  it('says why the text stops at the limit, and is quiet under it', () => {
+    const [root, line] = withLimit();
+    bindComposer(root);
+    expect(line()).toBe('');
+    write(root, 'abcd');
+    expect(line()).toBe('');
+    write(root, 'abcde');
+    expect(line()).toBe('5 characters or less');
+    write(root, 'abc');
+    expect(line()).toBe('');
+  });
+
+  it('is quiet again after the message goes out', () => {
+    const [root, line] = withLimit();
+    bindComposer(root);
+    write(root, 'abcde');
+    press(field(root));
+    expect(line()).toBe('');
+  });
+
+  it('reads a text that the browser kept from before', () => {
+    const [root, line] = withLimit('abcde');
+    bindComposer(root);
+    expect(line()).toBe('5 characters or less');
+  });
+});

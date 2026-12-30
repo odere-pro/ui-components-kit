@@ -8,6 +8,7 @@
   } from '@odere-pro/ui-components-kit-core';
   import { givenProps } from '../../given-props.ts';
   import { arrowUp16, attach16, sparkle16, stop16 } from '@odere-pro/ui-components-kit-icons';
+  import type { Snippet } from 'svelte';
   import type { HTMLFormAttributes } from 'svelte/elements';
   import { rootAttributes } from '../../root-attributes.ts';
   import { checked } from '../../checked.ts';
@@ -15,13 +16,21 @@
   import { whileShown } from '../../while-shown.ts';
   import Button from '../Button/Button.svelte';
 
-  type Props = ComposerProps &
-    EventProps<'Composer'> &
-    Omit<HTMLFormAttributes, keyof ComposerProps>;
+  type Own = ComposerProps & EventProps<'Composer'> & { buttonsContent?: Snippet };
+  type Props = Own & Omit<HTMLFormAttributes, keyof Own>;
 
-  const props: Props = $props();
-  const { label, placeholder, sendLabel, stopLabel, attachLabel, working, ...attributes } =
-    $derived(givenProps(composer.props, checked('Composer', props, composerProblems)));
+  const { buttonsContent, ...props }: Props = $props();
+  const {
+    label,
+    placeholder,
+    sendLabel,
+    stopLabel,
+    attachLabel,
+    working,
+    maxLength,
+    limitLabel,
+    ...attributes
+  } = $derived(givenProps(composer.props, checked('Composer', props, composerProblems)));
   const root = $derived(
     rootAttributes(
       {
@@ -38,7 +47,7 @@
 
 <form
   {...root}
-  {@attach whileShown(compose.bindComposer, [attachLabel, stopLabel])}
+  {@attach whileShown(compose.bindComposer, [attachLabel, stopLabel, maxLength, limitLabel])}
   {@attach (shown) => compose.setWorking(shown, working)}
 >
   <p data-part="working-text" role="status" data-ui-working>
@@ -47,8 +56,14 @@
   <div data-part="box">
     {#if attachLabel !== undefined}<Button label={attachLabel} value="attach" iconAlone hidden>
         {@html attach16}
-      </Button>{/if}<textarea data-part="control" rows="1" aria-label={label} {placeholder}
-    ></textarea>{#if stopLabel !== undefined}<Button
+      </Button>{/if}<textarea
+      data-part="control"
+      rows="1"
+      aria-label={label}
+      {placeholder}
+      maxlength={maxLength}></textarea>{#if buttonsContent}<div data-part="buttons">
+        {@render buttonsContent()}
+      </div>{/if}{#if stopLabel !== undefined}<Button
         label={stopLabel}
         value="stop"
         iconAlone
@@ -59,4 +74,5 @@
       {@html arrowUp16}
     </Button>
   </div>
+  {#if limitLabel !== undefined}<p data-part="limit" role="status" data-text={limitLabel}></p>{/if}
 </form>

@@ -86,6 +86,31 @@ export const Working = {
   },
 };
 
+export const Limit = {
+  args: fixtures.limit,
+  play: async ({ canvasElement }: Play) => {
+    const root = bind(canvasElement);
+    const field = fieldOf(canvasElement);
+    const line = part(root, 'limit');
+    const height = heightOf(root);
+    await expect(height).toBe(21 + 8 + 55);
+    await userEvent.click(field);
+    await userEvent.type(field, 'Count the orders of the last 2 weeks, ');
+    await expect(line).toHaveTextContent('');
+    await userEvent.type(field, 'then stop');
+    await expect(field.value).toHaveLength(40);
+    await expect(line).toHaveTextContent('A message has 40 characters or less.');
+    await expect(getComputedStyle(line).color).toBe(tokenRgb('--ui-color-muted'));
+    const space =
+      line.getBoundingClientRect().top - part(root, 'box').getBoundingClientRect().bottom;
+    await expect(space).toBe(8);
+    await userEvent.keyboard('{Backspace}');
+    await expect(line).toHaveTextContent('');
+    await expect(heightOf(root)).toBe(height);
+    await userEvent.keyboard('s');
+  },
+};
+
 export const Long = {
   args: fixtures.long,
   play: async ({ canvasElement }: Play) => {

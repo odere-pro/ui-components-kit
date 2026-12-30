@@ -310,6 +310,9 @@ drop area,anatomy,The box of a FileField that takes the files that the user drop
 over,state,A drop area with a file of the user above it,
 file-choice,behaviour,The logic of the drop area and the event of a FileField,
 indeterminate,state,A ProgressBar of a task with no known end,
+buttonsContent,anatomy,"The slot of a Composer for more buttons of the page, such as a microphone",
+maxLength,concept,The prop of a Composer with the most characters that a message can have,
+limitLabel,anatomy,The words that a Composer shows when the text is at its limit,
 sortable,anatomy,The prop of a Table with the columns that the user can sort,orderable
 sortColumn,anatomy,The prop of a Table with the index of the sorted column,
 sortDirection,anatomy,"The prop of a Table with the direction of the sorted column: `ascending` or `descending`",
@@ -317,6 +320,7 @@ sorted,state,A column of a Table that gives the order of the rows,
 current row,anatomy,"The row of a Table that the page shows now, for example in a panel next to it. It has `aria-current`",active row; selected row
 chooseRows,concept,The prop of a Table that lets the user choose a row,
 loadingLabel,anatomy,The words that a Table shows while it loads,
+set,anatomy,"The prop of an entry of a Menu with the name of the set of choices that the entry belongs to, such as ""Order"". A menu shows the entries of 1 set next to each other",
 narrowHidden,concept,The prop of a Table with the columns that do not show in a narrow container,
 table-choices,behaviour,The logic that sends the sort and the row that the user chooses in a Table,
 showLabel,anatomy,The name of the button of a Field that shows the text of a password,

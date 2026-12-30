@@ -836,6 +836,8 @@ The line has 3:1 or more at its weakest point (C-6 of [colour.md](../../../../do
 - A second button, such as Reject in `InlineDiff`, is a quiet button of [components.md](../../../../docs/design/components.md).
 - Each button of the composer is a quiet button with an icon alone, also Send. Stop shows next to Send while an agent works, when the page can stop the agent. It never takes the place of Send.
 - The composer has the height and the corners of a large control (L-3 of [component-rules.md](../../../../docs/design/component-rules.md)) and no fill, as a field. From its edge to the text there are 13 px, and 8 px to a button. Its parts are 8 px apart.
+- The composer can have more buttons of the page, such as a microphone. They are after the text, before Stop and Send, 8 px apart. A button with an agent aura shows its full light. Open: the owner confirms the place (Q-9 of `specs/Composer.md`).
+- At its text limit, the composer has 1 line under it that says so, 8 px from its edge, in the Small role and the muted colour. Open: the owner confirms the look (Q-10 of `specs/Composer.md`).
 - The composer grows to 5 lines, then its text scrolls. Its buttons stay at the lower edge.
 - `AgentLabel` uses the bot icon at 16 px, next to text of 16 px.
 - `AgentLine` is one line in the Label role and the muted colour, at the top of a card of an agent. It has the bot icon at 16 px, the word for the role, the word of the state and the time, with a middle dot between 2 parts. It has no wash and no mark, so the seal button of the card stays the one strong mark. The error icon takes the place of the bot icon in an error.
