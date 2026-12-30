@@ -91,6 +91,7 @@ const cases: Cases = {
     chooseRow: { steps: ['tbody tr:nth-child(2) td'], detail: { row: 1 } },
   },
   SearchDialog: {
+    openSearch: { steps: [trigger], detail: null },
     searchText: {
       steps: [trigger, ['input', 'order']],
       detail: { text: 'order', filter: '' },

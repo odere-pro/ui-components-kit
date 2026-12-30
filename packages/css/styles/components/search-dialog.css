@@ -120,6 +120,7 @@
 
   .ui-search-dialog [data-part='results'],
   .ui-search-dialog [data-part='message'],
+  .ui-search-dialog [data-part='cut'],
   .ui-search-dialog [data-part='hints'] {
     border-block-start: var(--ui-border-width) solid var(--ui-color-line);
   }
@@ -208,6 +209,14 @@
 
   .ui-search-dialog [data-part='mark'][data-tone='warn'] {
     background: var(--ui-color-agent-waiting-for-input);
+  }
+
+  .ui-search-dialog [data-part='result'] > [data-part='keys'] {
+    align-self: baseline;
+  }
+
+  .ui-search-dialog [data-part='result'] > [data-part='keys'][hidden] {
+    display: none;
   }
 
   .ui-search-dialog [data-part='enter'] {
@@ -300,6 +309,18 @@
 
   .ui-search-dialog > .ui-dialog:has([role='menu']) [data-part='result'] {
     padding-inline-end: var(--ui-height-control);
+  }
+
+  .ui-search-dialog [data-part='cut'] {
+    flex: none;
+    margin: 0;
+    padding: var(--ui-space-4) calc(var(--ui-space-5) - var(--ui-border-width));
+    color: var(--ui-color-muted);
+    font-size: var(--ui-type-small-size);
+    font-weight: var(--ui-type-small-weight);
+    line-height: var(--ui-type-small-line-height);
+    letter-spacing: var(--ui-type-small-letter-spacing);
+    overflow-wrap: anywhere;
   }
 
   .ui-search-dialog [data-part='message'] {
@@ -421,6 +442,7 @@
 
   @media (pointer: coarse) {
     .ui-search-dialog [data-part='hints'],
+    .ui-search-dialog [data-part='result'] > [data-part='keys'],
     .ui-search-dialog > .ui-button > [data-part='keys'],
     .ui-search-dialog [data-part='end-row'] .ui-button > [data-part='keys'],
     .ui-search-dialog [data-part='enter'] {

@@ -8,8 +8,8 @@ import SearchDialog from '../SearchDialog.astro';
 type Play = { canvasElement: HTMLElement };
 
 const { fixtures } = searchDialog;
-const shortcut = () =>
-  /mac|iphone|ipad/i.test(navigator.platform) ? '{Meta>}k{/Meta}' : '{Control>}k{/Control}';
+const isMac = () => /mac|iphone|ipad/i.test(navigator.platform);
+const shortcut = () => (isMac() ? '{Meta>}k{/Meta}' : '{Control>}k{/Control}');
 const altEnter = '{Alt>}{Enter}{/Alt}';
 
 const inputOf = (canvas: HTMLElement) => within(canvas).getByRole<HTMLInputElement>('combobox');
@@ -179,6 +179,44 @@ export const Marks = {
     const root = firstOf<HTMLElement>(canvasElement, '[data-ui-search-dialog]');
     searchWindow.showResults(root, fixtures.marks?.groups ?? []);
     await expect(markupOf(list)).toEqual(before);
+  },
+};
+
+const RESULT_KEYS = '[role="option"] > [data-part="keys"]:not([hidden])';
+
+export const ResultKeys = {
+  args: fixtures.resultKeys,
+  play: async ({ canvasElement }: Play) => {
+    await opened(canvasElement);
+    const signs = [...canvasElement.querySelectorAll(RESULT_KEYS)].map((keys) =>
+      [...keys.querySelectorAll('kbd')].map((key) => key.textContent),
+    );
+    await expect(signs).toEqual([[isMac() ? '⌘' : 'Ctrl', 'I'], ['F2']]);
+    const row = within(canvasElement).getByRole('option', { name: /^New order$/ });
+    await expect(row).toHaveAttribute('aria-keyshortcuts', 'Control+I Meta+I');
+    const list = within(canvasElement).getByRole('listbox');
+    const before = markupOf(list);
+    const root = firstOf<HTMLElement>(canvasElement, '[data-ui-search-dialog]');
+    searchWindow.showResults(root, fixtures.resultKeys?.groups ?? []);
+    await expect(markupOf(list)).toEqual(before);
+  },
+};
+
+export const Cut = {
+  args: fixtures.cut,
+  play: async ({ canvasElement }: Play) => {
+    await opened(canvasElement);
+    const note = firstOf<HTMLElement>(canvasElement, '[data-part="cut"]');
+    await expect(note).toBeVisible();
+    await expect(note).toHaveTextContent('6 of 128 results show. Write more to find the others.');
+    await expect(getComputedStyle(note).color).toBe(tokenRgb('--ui-color-muted'));
+    await userEvent.keyboard('up');
+    await expect(note).not.toBeVisible();
+    const root = firstOf<HTMLElement>(canvasElement, '[data-ui-search-dialog]');
+    searchWindow.showResults(root, fixtures.cut?.groups ?? [], 'up', 6);
+    await expect(note).not.toBeVisible();
+    searchWindow.showResults(root, fixtures.cut?.groups ?? [], 'up', 40);
+    await expect(note).toHaveTextContent('6 of 40 results show.');
   },
 };
 

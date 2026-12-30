@@ -57,6 +57,7 @@ export type ComponentEvents = {
   SearchDialog: Events<
     typeof searchDialogEvents,
     {
+      openSearch: null;
       searchText: searchWindow.SearchText;
       choose: Choice;
       chooseAction: searchWindow.ActionChoice;

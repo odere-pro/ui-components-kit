@@ -327,3 +327,7 @@ rightOverlay,anatomy,"The prop of a Frame that opens the right slot over the con
 bottomLabel,anatomy,"The name of the panel at the bottom of a Frame for a screen reader",
 bottomClosed,anatomy,"The prop of a Frame that hides the panel at the bottom",
 phoneNav,anatomy,"The slot of a Frame for an AppNav at the bottom of the screen of a phone",tabBar; bottomNav
+cutText,anatomy,"The note under the results of a SearchDialog that are cut. It gives the number that shows and the total",moreText; truncatedText
+bottom,anatomy,"The slot of a Frame for a panel at the bottom of the screen, such as a log",drawer; tray
+status,anatomy,"The slot of a Frame for a StatusBar at the bottom of the screen",footer
+total,anatomy,"The number of results that a page has, when it gives a SearchDialog only the first ones",

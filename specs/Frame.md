@@ -263,7 +263,6 @@ The owner took the recommended option of each question on 2026-12-22. This table
 | `sideControls` | As `default`, with `sideControls: true` | The edge and the toggle of each side slot (S-6) |
 | `rightWideOnly` | As `default`, with `rightWideOnly: true` | In a frame of 1265 px, the right slot does not show. At 1266 px, it shows (Q-28) |
 | `skipLink` | As `default`, with `skipLabel: "Skip to the content"` | The skip link: out of view, and at the top left of the Frame while it has the focus (Q-4) |
-
 | `leftRail` | As `sideControls`, with `leftRail: true` | The collapsed left slot as a rail (Q-29) |
 | `rightOverlay` | As `sideControls`, with `rightOverlay: true` | Under 1266 px, the right slot over the content (Q-30) |
 | `bottomLabel` | As `leftOnly`, with `bottomLabel: "Log"` and a slot `bottom` | The panel at the bottom of the screen (Q-31) |

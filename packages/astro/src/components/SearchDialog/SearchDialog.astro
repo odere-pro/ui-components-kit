@@ -5,7 +5,10 @@ import '@odere-pro/ui-components-kit-css/components/menu.css';
 import '@odere-pro/ui-components-kit-css/components/search-dialog.css';
 import {
   givenProps,
+  cutNote,
+  keySetsOf,
   partId,
+  resultShortcuts,
   rootAttributes,
   searchDialog,
   searchDialogProblems,
@@ -47,6 +50,8 @@ const {
   actionsLabel,
   composeLabel,
   altKey,
+  cutText,
+  total,
   ...attributes
 } = given;
 
@@ -67,6 +72,7 @@ const hasMenu = actionsLabel !== undefined;
 const hasEndRow = hasMenu || composeLabel !== undefined;
 const isLoading = loading === true;
 const isEmpty = isLoading || items.length === 0;
+const cut = cutNote(cutText, isEmpty ? 0 : items.length, total);
 const names = [
   ...new Set(
     [
@@ -87,6 +93,8 @@ const root = rootAttributes(
     'data-count': count,
     'data-empty-text': emptyText,
     'data-loading-text': loadingText,
+    'data-cut-text': cutText,
+    'data-total': total,
     'data-loading': isLoading ? '' : undefined,
     'data-remote': remote === true ? '' : undefined,
     'data-filter-keys': filterKeys === true ? '' : undefined,
@@ -94,10 +102,8 @@ const root = rootAttributes(
   },
   attributes,
 );
-const keysOf = (action: readonly { value: string }[] | undefined) =>
-  hasMenu && action !== undefined
-    ? { 'data-actions': JSON.stringify(action), 'aria-keyshortcuts': 'Alt+Enter' }
-    : {};
+const menuOf = (action: readonly { value: string }[] | undefined) =>
+  hasMenu && action !== undefined ? { 'data-actions': JSON.stringify(action) } : {};
 ---
 
 <div {...root}>
@@ -176,7 +182,8 @@ const keysOf = (action: readonly { value: string }[] | undefined) =>
               : { type: 'button', 'data-value': item.value ?? item.label };
           const row = <Row
             {...own}
-            {...keysOf(item.actions)}
+            {...menuOf(item.actions)}
+            aria-keyshortcuts={resultShortcuts(item, hasMenu)}
             data-part="result"
             data-filter={item.filter}
             role="option"
@@ -198,7 +205,13 @@ const keysOf = (action: readonly { value: string }[] | undefined) =>
               </Fragment>}</span
             >{item.endText !== undefined && <Fragment>
               {' '}<span data-part="end">{item.endText}</span>
-            </Fragment>}{markFirst === true && <kbd data-part="enter" aria-hidden="true">↵</kbd>}
+            </Fragment>}{keySetsOf(item).map(({ signs, mac }) => <span
+              data-part="keys"
+              data-ui-mac={mac}
+              hidden={mac === 'true'}
+              aria-hidden="true"
+              >{signs.map((sign) => <kbd>{sign}</kbd>)}</span
+            >)}{markFirst === true && <kbd data-part="enter" aria-hidden="true">↵</kbd>}
           </Row>;
           return hasMenu && item.actions !== undefined ? (
             <div>
@@ -212,6 +225,7 @@ const keysOf = (action: readonly { value: string }[] | undefined) =>
         })}
       </div>)}
     </div>
+    <p data-part="cut" aria-hidden="true" hidden={cut === ''}>{cut}</p>
     {!hasEndRow && hints.length > 0 && <p data-part="hints">
       {hints.map((hint) => <span data-part="hint"
         >{hint.label}{' '}<span data-part="keys"

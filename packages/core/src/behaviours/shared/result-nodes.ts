@@ -1,14 +1,16 @@
 import {
+  resultShortcuts,
   searchGroup,
   type GivenGroup,
   type SearchGroup,
 } from '../../contracts/components/SearchDialog.ts';
 import { givenProps } from '../../contracts/given.ts';
+import { keySetsOf, type KeySet } from '../../contracts/key-shortcuts.ts';
 import { listOf } from '../../contracts/schema.ts';
 import type { IconOf } from './search-actions.ts';
 
 type GivenResult = GivenGroup['items'][number];
-export type ResultLook = { iconOf: IconOf; hasActions: boolean; hasEnter: boolean };
+export type ResultLook = { iconOf: IconOf; hasActions: boolean; hasEnter: boolean; mac: boolean };
 
 const SAFE = new Set(['http:', 'https:', 'mailto:', 'tel:']);
 
@@ -44,6 +46,21 @@ const markOf = (page: Document, { mark }: GivenResult): HTMLElement[] => {
   return [square];
 };
 
+const keysOf = (page: Document, { signs, mac }: KeySet, onMac: boolean): HTMLElement => {
+  const keys = part(page, 'keys', '');
+  keys.setAttribute('aria-hidden', 'true');
+  if (mac !== undefined) {
+    keys.dataset.uiMac = mac;
+    keys.hidden = (mac === 'true') !== onMac;
+  }
+  for (const sign of signs) {
+    const key = page.createElement('kbd');
+    key.textContent = sign;
+    keys.append(key);
+  }
+  return keys;
+};
+
 const enterOf = (page: Document): HTMLElement => {
   const sign = page.createElement('kbd');
   sign.dataset.part = 'enter';
@@ -65,19 +82,20 @@ function moreOf(page: Document, iconOf: IconOf): HTMLElement {
 
 function withActions(page: Document, row: HTMLElement, item: GivenResult, iconOf: IconOf) {
   row.dataset.actions = JSON.stringify(item.actions);
-  row.setAttribute('aria-keyshortcuts', 'Alt+Enter');
   const place = page.createElement('div');
   place.append(row, moreOf(page, iconOf));
   return place;
 }
 
 function resultOf(page: Document, item: GivenResult, look: ResultLook): HTMLElement {
-  const { iconOf, hasActions, hasEnter } = look;
+  const { iconOf, hasActions, hasEnter, mac } = look;
   const row = rowOf(page, item);
   row.dataset.part = 'result';
   row.setAttribute('role', 'option');
   row.setAttribute('aria-selected', 'false');
   row.tabIndex = -1;
+  const shortcuts = resultShortcuts(item, hasActions);
+  if (shortcuts !== undefined) row.setAttribute('aria-keyshortcuts', shortcuts);
   if (item.filter !== undefined) row.dataset.filter = item.filter;
   const icon = item.icon === undefined ? undefined : iconOf(item.icon);
   const words = page.createElement('span');
@@ -96,6 +114,7 @@ function resultOf(page: Document, item: GivenResult, look: ResultLook): HTMLElem
   }
   row.append(...(icon ? [icon] : []), ...markOf(page, item), words);
   if (item.endText !== undefined) row.append(' ', part(page, 'end', item.endText));
+  row.append(...keySetsOf(item).map((set) => keysOf(page, set, mac)));
   if (hasEnter) row.append(enterOf(page));
   return hasActions && item.actions ? withActions(page, row, item, iconOf) : row;
 }

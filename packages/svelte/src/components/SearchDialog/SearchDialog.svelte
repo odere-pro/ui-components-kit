@@ -4,6 +4,7 @@
   import '@odere-pro/ui-components-kit-css/components/menu.css';
   import '@odere-pro/ui-components-kit-css/components/search-dialog.css';
   import {
+    cutNote,
     partId,
     searchDialog,
     searchDialogProblems,
@@ -77,6 +78,8 @@
     actionsLabel,
     composeLabel,
     altKey,
+    cutText,
+    total,
     ...attributes
   } = $derived(givenProps(searchDialog.props, checked('SearchDialog', props, problemsOf)));
 
@@ -105,6 +108,8 @@
         'data-count': count,
         'data-empty-text': emptyText,
         'data-loading-text': loadingText,
+        'data-cut-text': cutText,
+        'data-total': total,
         'data-loading': isLoading ? '' : undefined,
         'data-remote': remote === true ? '' : undefined,
         'data-filter-keys': filterKeys === true ? '' : undefined,
@@ -120,7 +125,7 @@
       [filterKeys === true, actionsLabel, composeLabel, altKey],
       [key, controlKey, searchPage !== undefined, remote === true],
       [slashKey === true, omitButton === true],
-      [count, emptyText, loadingText, filters],
+      [count, emptyText, loadingText, filters, cutText],
     ]),
   );
   let element: HTMLElement | undefined = $state.raw();
@@ -142,12 +147,15 @@
   });
   const source = $derived(props.groups);
   const look = $derived((JSON.parse(applied) as [[boolean, boolean]])[0]);
-  const content = $derived(JSON.stringify([groups, isLoading, look]));
+  const content = $derived(JSON.stringify([groups, isLoading, look, total]));
   const first = untrack(() => {
     const isEmpty = isLoading || groups.every(({ items }) => items.length === 0);
     const text = isLoading ? loadingText : emptyText;
     const [hasMenu, hasEnter] = look;
-    return { groups, isEmpty, text, noMessage: !isEmpty || text === undefined, hasMenu, hasEnter };
+    const given = isEmpty ? 0 : groups.flatMap(({ items }) => items).length;
+    const cut = cutNote(cutText, given, total);
+    const noMessage = !isEmpty || text === undefined;
+    return { groups, isEmpty, text, noMessage, hasMenu, hasEnter, cut };
   });
   let shown = untrack(() => ({ source, content }));
 
@@ -155,7 +163,7 @@
     if (source === shown.source && content === shown.content) return;
     shown = { source, content };
     untrack(() => {
-      if (!isLoading) return searchWindow.showResults(dialog, groups);
+      if (!isLoading) return searchWindow.showResults(dialog, groups, undefined, total);
       searchWindow.showMessage(dialog, loadingText ?? '');
       dialog.dataset.loading = '';
     });
@@ -244,6 +252,7 @@
             />{/each}
         </div>{/each}
     </div>
+    <p data-part="cut" aria-hidden="true" hidden={first.cut === ''}>{first.cut}</p>
     {#key applied}
       <EndRow id={endId} {menuId} {hints} {actionsLabel} {composeLabel} {altKey} />
     {/key}

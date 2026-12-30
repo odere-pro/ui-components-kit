@@ -11,7 +11,7 @@ import {
 } from '../schema.ts';
 import { tones } from '../Badge.types.ts';
 import { problemsOf } from '../given.ts';
-import { keyShortcuts } from '../key-shortcuts.ts';
+import { keySetsOf, keyShortcuts } from '../key-shortcuts.ts';
 
 export const statusBarEvents = ['chooseItem'] as const;
 
@@ -112,15 +112,6 @@ export const statusBarProblems = problemsOf(statusBar.props, ({ items }) => [
   ),
   ...twice(items).map((value) => `items: 2 items have the value "${value}"`),
 ]);
-
-const keySetsOf = ({ keys, macKeys }: Item) => {
-  if (keys === undefined) return [];
-  if (macKeys === undefined) return [{ signs: keys, mac: undefined }];
-  return [
-    { signs: keys, mac: 'false' as const },
-    { signs: macKeys, mac: 'true' as const },
-  ];
-};
 
 const controlOf = ({ href, value, expanded, title, keys, macKeys }: Item) => {
   const hints = { title, 'aria-keyshortcuts': keyShortcuts(keys, macKeys) };

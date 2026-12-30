@@ -35,6 +35,7 @@ const REFUSED: Readonly<Record<string, string>> = {
   'List.items.0.checked': 'a task needs a word for its state',
   'BarList.rows.0.tone': 'a tone needs a note',
   'SearchDialog.groups.0.items.0.mark': 'a mark needs a markLabel',
+  'SearchDialog.groups.0.items.0.macKeys': 'macKeys need keys',
   'StatusBar.items.0.expanded': 'expanded needs a value',
   'BarList.markedLabel': 'no row is marked',
   'AppNav.items.0.group': 'an item with no group is after a group',
@@ -76,6 +77,7 @@ const CARD_TEXTS = {
 };
 const TYPES = { filters: [{ value: '', label: 'All' }] };
 const ACTIONS = { actionsLabel: 'Actions' };
+const CUT = { cutText: '{shown} of {total}' };
 
 const CLOSE = { closeLabel: 'Close' };
 const PAIR = { confirmLabel: 'Send it', cancelLabel: 'Cancel' };
@@ -100,6 +102,7 @@ const NEEDS: Needs = {
   'Dialog.destructive': { alone: PAIR, bare: PAIR },
   'Dialog.open': { alone: CLOSE, bare: CLOSE },
   'Dialog.wide': { alone: CLOSE, bare: CLOSE },
+  'SearchDialog.total': { alone: CUT, bare: CUT },
   'SearchDialog.filterKeys': { alone: TYPES, bare: TYPES },
   'SearchDialog.groups.0.items.0.actions': { alone: ACTIONS, bare: ACTIONS },
   'SearchDialog.groups.0.items.0.actions.0.icon': { alone: ACTIONS, bare: ACTIONS },

@@ -37,6 +37,8 @@ timestamp: 2026-12-23T16:10:00Z
 - A listener for the event `chooseAction` when a result has `actions`. It gets `{ action, href }` for a link and `{ action, value }` for each other result.
 - A listener for the event `compose` with `composeLabel`. It gets `{ text }`, and the text can be empty. Move the focus to your Composer there.
 - `altKey`: the text of the Alt key, such as "Alt", to show the keys on the Button `actionsLabel`.
+- `cutText` and `total` when the server gives only the first results of many. Or give the total as the fourth argument of `searchWindow.showResults(root, groups, text, total)`. Use them with `remote`.
+- A listener for the event `openSearch` if the page loads its newest results each time that the window opens.
 - `icons`: the names of the icons that only results from a server use.
 
 ## Accessibility
@@ -59,6 +61,8 @@ timestamp: 2026-12-23T16:10:00Z
 - A script that moves the SearchDialog to another place of the page. The next update of the page then breaks.
 - An action in the results that the user cannot undo. Ask with a Dialog when `choose` comes. The window is closed at that time.
 - Filters with no result behind them. Leave them out if all results have 1 type.
+- `keys` of a result with no listener of the page. The SearchDialog only shows the keys.
+- A list that is cut with no `cutText`. The user then thinks that the result does not exist.
 - 1 item in `actions`, or `actions` with no `actionsLabel`. The build stops.
 - `hints` that name a key with its prop left out. The key then does nothing.
 - An `emptyText` that says only that nothing is there. Say what the user can try.

@@ -90,6 +90,7 @@ const cases: Partial<Cases> = {
     chooseRow: { steps: ['tbody tr:nth-child(2) td'], detail: { row: 1 } },
   },
   SearchDialog: {
+    openSearch: { steps: ['[data-ui-search-dialog] > button'], detail: null },
     searchText: {
       steps: ['[data-ui-search-dialog] > button', ['input', 'order']],
       detail: { text: 'order', filter: '' },
