@@ -18,7 +18,9 @@ Bottom line: a Menu is a quiet button that opens a short list of actions. The us
 - The list has `role="menu"` and `aria-labelledby` with the id of the trigger. Each entry is a native `button` with `role="menuitem"` and `tabindex="-1"`.
 - The behaviour `menuList` of the core package owns the open state. The trigger has the `hidden` attribute until the behaviour binds.
 - `divider` puts a line above an entry, for example above an action that the user cannot undo (Q-9). The line has `role="separator"`, and the arrow keys go past it.
-- `current` marks the entry that applies now, for example the order of a list (Q-10). It has `aria-current="true"`. A press still sends `choose`. The page then gives the new `current`. A menu has 1 current entry or none. In a form, use a [Select](Select.md).
+- `current` marks the entry that applies now, for example the order of a list (Q-10). A press still sends `choose`. The page then gives the new `current`. In a form, use a [Select](Select.md).
+- `set` names the set of choices that an entry belongs to, such as "Order" (Q-10). The entries of a set have `role="menuitemradio"` and `aria-checked`, in a `div` with `role="group"` and the name of the set. The name does not show. A screen reader reads it.
+- Each set has 1 current entry or none. A menu can hold 2 or more sets, and actions with no set. An action with `current` has `aria-current="true"`. Give the entries a `set` when the user picks 1 of them.
 - The list opens under the trigger, at its start side. If no space is below, it opens above. It stays 8 px or more inside the viewport. A list that is too high scrolls inside itself, and a long label wraps.
 - The list closes when the user picks an entry, presses Escape, presses Tab, or clicks outside it. It also closes when the focus goes to another part, for example with a voice command.
 - The focus is on the trigger before `choose` goes out. So a Dialog that the page opens gives the focus back to the trigger (Web Content Accessibility Guidelines (WCAG) 2.4.3).
@@ -40,7 +42,7 @@ Keyboard:
 | An entry | Escape | The list closes, and the focus goes back to the trigger |
 | An entry | Tab | The list closes, and the focus moves on from the trigger |
 
-- Screen reader: it reads the label of the trigger, that it opens a menu, and if the menu is open. Then it reads each entry and its place in the list.
+- Screen reader: it reads the label of the trigger, that it opens a menu, and if the menu is open. Then it reads each entry and its place in the list. For a choice, it also reads the name of the set and if the choice is on.
 
 ## Anatomy
 
@@ -49,7 +51,8 @@ Keyboard:
 | root | `div` | `root` | Holds the trigger and the list |
 | trigger | A quiet [Button](Button.md) | The parts of that spec | Opens the list |
 | list | `div` with `role="menu"` and `popover="manual"` | `list` | The card with the entries |
-| entry | `button` with `role="menuitem"` | `entry` | One action: an optional icon and a label |
+| entry | `button` with `role="menuitem"`, or `role="menuitemradio"` in a set | `entry` | One action or one choice: an optional icon and a label |
+| set | `div` with `role="group"` and `aria-label` | `set` | The entries of 1 set of choices. It has no look of its own |
 | divider | `div` with `role="separator"` | `divider` | The line above an entry with `divider` |
 | check | `span` | `check` | The icon `checkmark` at the end of the current entry |
 
@@ -62,20 +65,22 @@ Keyboard:
 |---|---|---|---|
 | `label` | `string`, required | None | The label of the trigger |
 | `iconAlone` | `boolean` | `false` | The trigger shows only the icon of the slot, 34 by 34 px. A screen reader reads the label (Q-7) |
-| `items` | Array of `{ value, label, icon, disabled, divider, current }`, required | None | The entries, in their order. 2 or more |
+| `items` | Array of `{ value, label, icon, disabled, divider, current, set }`, required | None | The entries, in their order. 2 or more |
 | `items[].value` | `string`, required | None | The action, for the page |
 | `items[].label` | `string`, required | None | The visible text |
 | `items[].icon` | `string` | No value | The name of an icon of M-2 |
 | `items[].disabled` | `boolean` | No value | The user cannot use the entry now. It has `aria-disabled="true"` and keeps its place in the arrow order |
 | `items[].divider` | `boolean` | No value | A line above the entry. On the first entry, it shows nothing (Q-9) |
-| `items[].current` | `boolean` | No value | The entry applies now (Q-10). 1 entry or none |
+| `items[].current` | `boolean` | No value | The entry applies now (Q-10). 1 entry or none in each set, and 1 or none outside the sets |
+| `items[].set` | `string` | No value | The name of the set of choices, for a screen reader (Q-10). The entries of a set are next to each other |
 
 | Event | Payload | When |
 |---|---|---|
 | `choose` | `{ value }` | The user picks an entry that is not disabled |
 
 - The event is a Document Object Model (DOM) `CustomEvent` that bubbles. See [Events](README.md#events).
-- Core refuses less than 2 entries, 2 current entries, 2 entries with the same `value`, and an entry with an empty `value` or `label`. The Astro component refuses the name of an icon that `@odere-pro/ui-components-kit-icons` does not have.
+- Core refuses a set with its entries in 2 places, a set with a `divider` on an entry after its first one, and 2 current entries in 1 set or outside the sets.
+- Core refuses less than 2 entries, 2 entries with the same `value`, and an entry with an empty `value` or `label`. The Astro component refuses the name of an icon that `@odere-pro/ui-components-kit-icons` does not have.
 
 ## States
 
@@ -119,7 +124,7 @@ The component style reads only `--ui-*` variables.
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The menu button pattern: `aria-haspopup`, `aria-expanded`, `role="menu"` and `role="menuitem"` on native `button` elements, with one place in the Tab order (WCAG 2.1.1, 4.1.2). Escape closes the list and gives the focus back (WCAG 2.4.3). The focused entry is never under another part (WCAG 2.4.11) |
+| DS-1 | The menu button pattern: `aria-haspopup`, `aria-expanded`, `role="menu"`, and `role="menuitem"` or `role="menuitemradio"` on native `button` elements, with one place in the Tab order (WCAG 2.1.1, 4.1.2). Escape closes the list and gives the focus back (WCAG 2.4.3). The focused entry is never under another part (WCAG 2.4.11) |
 | DS-2 | `color.text` on `color.surface`: 16.29 and 15.12 to 1. `color.text` on the quiet fill of the surface: 14.04 and 12.46 to 1. The muted icon on that fill: 4.84 and 4.20 to 1, and it needs 3 to 1 (C-5) |
 | DS-3 | The style uses only the variables of the section "Tokens". |
 | DS-4 | Menu, trigger, list, entry, open and closed are terms of the vocabulary |
@@ -136,6 +141,7 @@ The component style reads only `--ui-*` variables.
 | `iconAlone` | `{ label: "More actions of the run", iconAlone: true, items: … }`, with the entries of `default` and an icon in the slot | A trigger with an icon alone |
 | `divider` | As `default`, with `divider: true` on the last entry | The line above the last entry |
 | `current` | `{ label: "Order of the list", items: [{ value: "newest", label: "Newest first", current: true }, { value: "store", label: "By store" }, { value: "total", label: "By total" }] }` | The current entry |
+| `sets` | `{ label: "View of the orders", items: [{ value: "newest", label: "Newest first", set: "Order", current: true }, { value: "total", label: "By total", set: "Order" }, { value: "all", label: "All stores", set: "Stores", divider: true }, { value: "own", label: "Only your store", set: "Stores", current: true }, { value: "copy", label: "Copy the list", icon: "copy", divider: true }] }` | 2 sets of choices and an action |
 | `long` | `{ label: "More", items: [{ value: "report", label: "Send the weekly report of each store to the team", icon: "share_ios" }, { value: "stop", label: "Stop", icon: "stop" }] }` | A label that wraps |
 
 - The stories show each fixture open. The story `Closed` shows the trigger alone, after the user picked an entry.
@@ -155,4 +161,4 @@ The component style reads only `--ui-*` variables.
 | Q-7 | A Menu often has a trigger with an icon alone. The [Button](Button.md) always shows its label | See [Composer](Composer.md) Q-1. Answered A, 2026-12-22 ("Accept recommended"): the Button has the prop `iconAlone` |
 | Q-8 | The trigger had the same look with the list open and closed | A: the ink fill of K-1 while the list is open. B: the quiet fill. Answered A, 2026-12-27: "all toggle buttons must have toggle state", with the option "Ink fill when on" |
 | Q-9 | How does a line between 2 entries look? | Open. Option A, built until the owner answers: 1 px in `color.line` from edge to edge of the list, with 5 px above and below. Option B: more space and no line |
-| Q-10 | How does an entry show that it applies now? | Open. Option A, built: the weight 500 of the AppNav and a check at the end, with `aria-current` on the `menuitem`. Option B: the line at the start of the current Link. Option C: the look of A with `menuitemradio` and `aria-checked`. A screen reader tells the state of a radio entry more surely. But the props do not say which entries are 1 set of choices and which are actions, so C needs a new prop |
+| Q-10 | How does an entry show that it applies now? | Open. The prop `set` gives each choice `menuitemradio` and `aria-checked`, so a screen reader tells its state. The look still needs an answer. Option A, built: the weight 500 of the AppNav and a check at the end, for a choice and for an action. Option B: the line at the start of the current Link. Option C: the name of the set shows above its entries, as a Label |

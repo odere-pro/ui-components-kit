@@ -38,7 +38,10 @@ export const matchesText = (text: string, query: string): boolean => {
 };
 
 const wordsOf = (option: HTMLElement): string =>
-  `${option.textContent ?? ''} ${option.dataset.uiWords ?? ''}`;
+  `${[...option.childNodes]
+    .filter((node) => !(node instanceof HTMLElement && node.dataset.part === 'keys'))
+    .map((node) => node.textContent)
+    .join('')} ${option.dataset.uiWords ?? ''}`;
 
 export function bindOptionList({
   input,

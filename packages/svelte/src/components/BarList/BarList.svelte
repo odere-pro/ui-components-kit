@@ -18,13 +18,21 @@
 
   const uid = $props.id();
   const props: Props = $props();
-  const { title, titleHidden, rows, max, marked, markedLabel, ...attributes } = $derived(
-    givenProps(barList.props, checked('BarList', props, barListProblems)),
-  );
+  const { title, titleHidden, rows, max, marked, markedLabel, total, compact, ...attributes } =
+    $derived(givenProps(barList.props, checked('BarList', props, barListProblems)));
   const bars = $derived(barListRows(rows, max));
   const drawn = $derived(rows.map((row, i) => ({ ...row, bar: bars[i] })));
   const titleId = partId('bar-list', 'title', uid);
-  const root = $derived(rootAttributes({ class: 'ui-bar-list', 'data-part': 'root' }, attributes));
+  const root = $derived(
+    rootAttributes(
+      {
+        class: 'ui-bar-list',
+        'data-part': 'root',
+        'data-compact': compact === true ? '' : undefined,
+      },
+      attributes,
+    ),
+  );
 </script>
 
 <div {...root}>
@@ -47,6 +55,8 @@
               {markedLabel}
             </span>{/if}{#if note !== undefined}<Badge label={note} {tone} />{/if}
         </li>
-      {/each}
+      {/each}{#if total}<li data-part="row" data-total>
+          <span data-part="name">{total.label}</span><span data-part="number">{total.text}</span>
+        </li>{/if}
     </ul>{/if}
 </div>

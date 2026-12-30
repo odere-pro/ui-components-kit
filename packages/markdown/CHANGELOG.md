@@ -2,7 +2,9 @@
 
 ## 1.1.0
 
-No changes in this release.
+### Minor Changes
+
+- bedf3bc: A Markdown text can hold live parts of the page. A comment such as `<!-- slot: orders -->` on its own line gives the place, and the page gives the part for that name: a named slot in Astro, `slotContent(name)` in Svelte and React. A name with no part shows nothing.
 
 ## 1.0.0
 

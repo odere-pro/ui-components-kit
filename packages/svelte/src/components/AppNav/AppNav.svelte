@@ -3,12 +3,15 @@
   import {
     appNav,
     appNavGroups,
+    appNavItems,
     appNavList,
     appNavProblems,
+    appNavTwin,
     partId,
-    type AppNavItem,
+    type AppNavEntry,
     type AppNavProps,
   } from '@odere-pro/ui-components-kit-core';
+  import type { EventProps } from '../../events.ts';
   import { givenProps } from '../../given-props.ts';
   import { chevronDown16, navigation16 } from '@odere-pro/ui-components-kit-icons';
   import type { Snippet } from 'svelte';
@@ -19,7 +22,7 @@
   import { whileShown } from '../../while-shown.ts';
   import Button from '../Button/Button.svelte';
 
-  type Own = AppNavProps & { end?: Snippet };
+  type Own = AppNavProps & EventProps<'AppNav'> & { end?: Snippet };
   type Props = Own & Omit<HTMLAttributes<HTMLElement>, keyof Own>;
 
   const uid = $props.id();
@@ -37,8 +40,9 @@
   const moreList = partId('app-nav', 'more', uid);
   const groupId = partId('app-nav', 'group', uid);
   const current = $derived(items.find((item) => item.current === true));
+  const shown = $derived(appNavItems(items));
   const groups = $derived(
-    appNavGroups(items).map((group, at) => ({
+    appNavGroups(shown).map((group, at) => ({
       ...group,
       id: `${groupId}-${String(at)}`,
     })),
@@ -51,16 +55,19 @@
   );
 </script>
 
-{#snippet links(entries: AppNavItem[])}{#each entries as item, i (i)}<li>
-      <a
-        href={item.href}
-        data-part="link"
-        aria-current={item.current === true ? 'page' : undefined}
-      >
-        {#if item.icon !== undefined}{@html iconNamed(item.icon, 20)}{/if}<span>
-          {item.label}
-        </span>
-      </a>
+{#snippet entry({ icon, label, count }: AppNavEntry)}{#if icon !== undefined}<span
+      aria-hidden="true"
+      data-part="icon"
+    >
+      {@html iconNamed(icon, 20)}
+    </span>{/if}<span>
+    {label}
+  </span>{#if count !== undefined}{' '}<span data-part="count">{count}</span>{/if}{/snippet}
+
+{#snippet links(entries: AppNavEntry[])}{#each entries as item, i (i)}<li>
+      <svelte:element this={item.tag} {...item.attributes}>
+        {@render entry(item)}
+      </svelte:element>
     </li>{/each}{/snippet}
 
 <nav {...root} {@attach whileShown(appNavList.bindAppNav, moreLabel !== undefined)}>
@@ -94,12 +101,10 @@
         {@html chevronDown16}
       </Button>
       <ul id={moreList} role="list" data-part="more-list">
-        {#each items as item, i (i)}<li hidden>
-            <a href={item.href} data-part="link">
-              {#if item.icon !== undefined}{@html iconNamed(item.icon, 20)}{/if}<span>
-                {item.label}
-              </span>
-            </a>
+        {#each shown as item, i (i)}<li hidden>
+            <svelte:element this={item.tag} {...appNavTwin(item)}>
+              {@render entry(item)}
+            </svelte:element>
           </li>{/each}
       </ul>
     </div>{/if}

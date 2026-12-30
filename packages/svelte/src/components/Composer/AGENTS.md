@@ -25,6 +25,9 @@ All files of the Composer are in this folder: the code, the example, the stories
 | `Composer.test.ts` | The tests of the HTML that it renders |
 | `example/Composer.svelte` | The example: the code to copy for a first use |
 | `example/ComposerExample.stories.ts` | Shows the example in Storybook |
+| `stories/ComposerButtons.svelte` | Used by the stories only |
+| `stories/ComposerSlot.stories.ts` | More cases in Storybook, each with its check |
+| `stories/talk.ts` | Used by the stories only |
 
 The component needs:
 

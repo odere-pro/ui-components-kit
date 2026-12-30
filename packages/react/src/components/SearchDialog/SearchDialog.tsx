@@ -7,6 +7,7 @@ import '@odere-pro/ui-components-kit-css/components/search-dialog.css';
 import { Fragment, useId, useState, type ComponentProps } from 'react';
 import {
   givenProps,
+  cutNote,
   partId,
   rootAttributes,
   searchDialog,
@@ -85,6 +86,8 @@ export default function SearchDialog({ ref: page, ...props }: SearchDialogProps)
     actionsLabel,
     composeLabel,
     altKey,
+    cutText,
+    total,
     ...attributes
   } = givenProps(searchDialog.props, checked('SearchDialog', others, problemsOf));
   const key = searchShortcut(shortcut);
@@ -94,7 +97,9 @@ export default function SearchDialog({ ref: page, ...props }: SearchDialogProps)
     const text = isLoading ? loadingText : emptyText;
     const hasMenu = actionsLabel !== undefined;
     const noMessage = !isEmpty || text === undefined;
-    return { groups, isEmpty, text, noMessage, hasMenu, hasEnter: markFirst === true };
+    const given = isEmpty ? 0 : groups.flatMap(({ items }) => items).length;
+    const cut = cutNote(cutText, given, total);
+    return { groups, isEmpty, text, noMessage, hasMenu, hasEnter: markFirst === true, cut };
   });
   useEvents(root, listeners);
   const applied = useSearchWindow(root, {
@@ -103,12 +108,13 @@ export default function SearchDialog({ ref: page, ...props }: SearchDialogProps)
       [filterKeys === true, actionsLabel, composeLabel, altKey],
       [key, controlKey, searchPage !== undefined, remote === true],
       [slashKey === true, omitButton === true],
-      [count, emptyText, loadingText, filters],
+      [count, emptyText, loadingText, filters, cutText],
     ]),
     source: others.groups,
     groups,
     isLoading,
     loadingText,
+    total,
   });
   const inputId = partId('search-dialog', 'field', uid);
   const listId = partId('search-dialog', 'results', uid);
@@ -126,6 +132,8 @@ export default function SearchDialog({ ref: page, ...props }: SearchDialogProps)
     'data-count': count,
     'data-empty-text': emptyText,
     'data-loading-text': loadingText,
+    'data-cut-text': cutText,
+    'data-total': total,
     'data-loading': isLoading ? '' : undefined,
     'data-remote': remote === true ? '' : undefined,
     'data-filter-keys': filterKeys === true ? '' : undefined,

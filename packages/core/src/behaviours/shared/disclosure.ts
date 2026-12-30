@@ -5,9 +5,11 @@ export function bindDisclosure(box: HTMLElement, button: HTMLButtonElement): () 
   const setOpen = (open: boolean): void => button.setAttribute('aria-expanded', String(open));
   const onClick = (event: MouseEvent): void => {
     const target = event.target as Element;
-    if (button.contains(target)) setOpen(!isOpen());
-    else if (target.closest('a') && !(event.metaKey || event.ctrlKey || event.shiftKey))
-      setOpen(false);
+    if (button.contains(target)) return setOpen(!isOpen());
+    const entry = target.closest('a, [data-part="link"]');
+    if (!entry || !isOpen() || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    setOpen(false);
+    if (entry.localName === 'button') button.focus();
   };
   const onKeydown = (event: KeyboardEvent): void => {
     if (event.key !== 'Escape' || !isOpen()) return;

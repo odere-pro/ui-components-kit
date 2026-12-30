@@ -98,6 +98,7 @@ export const Closable = {
     await expect(current).toHaveAccessibleDescription('Press Delete to close');
     const close = firstOf<HTMLElement>(current.parentElement as HTMLElement, '[data-part="close"]');
     await expect(close).toBeVisible();
+    await expect(close.title).toBe('Close the file');
     await expect(close.getBoundingClientRect().width).toBe(24);
     await expect(close.getBoundingClientRect().height).toBeGreaterThanOrEqual(24);
     await expect(canvasElement.querySelectorAll('[data-part="close"]')).toHaveLength(3);

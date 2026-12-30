@@ -7,9 +7,17 @@ const label = 'State of the app';
 const text = { label: 'Nothing runs' };
 
 describe('DS-1 StatusBar: 1 row that tells how the app is', () => {
-  it('has the 3 props and the 5 fixtures of the spec', () => {
+  it('has the 3 props and the 7 fixtures of the spec', () => {
     expect(Object.keys(statusBar.props)).toEqual(['label', 'items', 'announce']);
-    expect(Object.keys(fixtures)).toEqual(['default', 'fault', 'opened', 'working', 'long']);
+    expect(Object.keys(fixtures)).toEqual([
+      'default',
+      'fault',
+      'opened',
+      'working',
+      'atWork',
+      'keys',
+      'long',
+    ]);
     expect(fixtures.long?.items).toHaveLength(7);
     expect(components).toContain(statusBar);
   });
@@ -36,6 +44,26 @@ describe('DS-1 StatusBar: 1 row that tells how the app is', () => {
     expect(statusBarProblems({ label, items: [log, log, log] })).toEqual([
       'items: 2 items have the value "log"',
     ]);
+  });
+
+  it('refuses the keys of a text, and the keys of a Mac alone', () => {
+    expect(statusBarProblems({ label, items: [{ ...text, keys: ['Ctrl', 'J'] }] })).toEqual([
+      'items[0]: keys need a href or a value, because a text starts nothing',
+    ]);
+    expect(
+      statusBarProblems({ label, items: [{ ...text, href: '/server', macKeys: ['⌘', 'J'] }] }),
+    ).toEqual(['items[0]: macKeys need keys']);
+  });
+
+  it('gives the title and the keys of an item to its control', () => {
+    const [quiet, , log] = statusBarItems(fixtures.keys?.items as never);
+    expect(quiet?.attributes).toEqual({ title: 'The last import ended at 09:40' });
+    expect(quiet?.cutTitle).toBeUndefined();
+    expect(log?.attributes).toMatchObject({
+      title: 'Show the log of today',
+      'aria-keyshortcuts': 'Control+J Meta+J',
+    });
+    expect(log?.keySets.map(({ mac }) => mac)).toEqual(['false', 'true']);
   });
 
   it('gives each item its form, its mark and its side', () => {

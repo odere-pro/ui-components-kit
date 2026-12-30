@@ -13,6 +13,7 @@ import {
   tableChoices,
   tableEvents,
   tableProblems,
+  tableScroll,
   type TableProps as ContractProps,
 } from '@odere-pro/ui-components-kit-core';
 import { arrowSort16, arrowUp16 } from '@odere-pro/ui-components-kit-icons';
@@ -21,6 +22,7 @@ import { takeEvents, useEvents, type EventProps } from '../../events.ts';
 import { hasContent } from '../../has-content.ts';
 import Icon from '../../Icon.tsx';
 import { useRoot, useShown } from '../../use-root.ts';
+import Bar from '../../table/Bar.tsx';
 import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.tsx';
 
 type Own = ContractProps & EventProps<'Table'> & { rowsContent?: ReactNode };
@@ -51,6 +53,15 @@ export default function Table({ rowsContent, ref: page, ...props }: TableProps) 
     loading,
     loadingLabel,
     narrowHidden,
+    middleHidden,
+    headHidden,
+    wrapHead,
+    breakWords,
+    mutedRows,
+    markedRow,
+    markedLabel,
+    barColumn,
+    bars,
     total,
     ...attributes
   } = givenProps(table.props, checked('Table', others, tableProblems));
@@ -59,6 +70,8 @@ export default function Table({ rowsContent, ref: page, ...props }: TableProps) 
       className: 'ui-table',
       'data-compact': compact === true ? '' : undefined,
       'data-ui-sticky-head': stickyHead === true ? '' : undefined,
+      'data-head-hidden': headHidden === true ? '' : undefined,
+      'data-wrap-head': wrapHead === true ? '' : undefined,
       role: 'region',
       tabIndex: 0,
       'aria-labelledby': captionId,
@@ -66,6 +79,7 @@ export default function Table({ rowsContent, ref: page, ...props }: TableProps) 
     attributes,
   );
   useEvents(box, listeners);
+  useShown(box, tableScroll.bindTableScroll);
   useShown(box, stickyHead === true ? stickyHeads.bindStickyHead : nothing);
   useShown(content, hasContent(rowsContent) ? rowNotes.bindTableNotes : nothing);
   const hasChoice = sortable !== undefined || chooseRows === true || hasContent(rowsContent);
@@ -74,6 +88,12 @@ export default function Table({ rowsContent, ref: page, ...props }: TableProps) 
     numeric,
     rowHeader,
     narrowHidden,
+    middleHidden,
+    breakWords,
+    mutedRows,
+    markedRow,
+    barColumn,
+    bars,
     sortable,
     sortColumn,
     sortDirection,
@@ -100,6 +120,8 @@ export default function Table({ rowsContent, ref: page, ...props }: TableProps) 
                         <Icon svg={arrowSort16} />
                         <Icon svg={arrowUp16} />
                       </button>
+                    ) : headHidden === true ? (
+                      <VisuallyHidden text={text} />
                     ) : (
                       text
                     )}
@@ -120,6 +142,10 @@ export default function Table({ rowsContent, ref: page, ...props }: TableProps) 
                         ) : (
                           text
                         )}
+                        {cells.hasBar(column) && <Bar bar={cells.bar(i)} />}
+                        {column === rowHeader && i === markedRow && (
+                          <VisuallyHidden text={` ${markedLabel ?? ''}`} />
+                        )}
                       </Cell>
                     );
                   })}
@@ -136,6 +162,7 @@ export default function Table({ rowsContent, ref: page, ...props }: TableProps) 
                 return (
                   <Cell key={column} {...cells.cell(column, total[column])}>
                     {total[column] ?? ''}
+                    {cells.hasBar(column) && <Bar bar={undefined} />}
                   </Cell>
                 );
               })}

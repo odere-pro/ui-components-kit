@@ -22,3 +22,22 @@ describe('Composer: each text that shows or is read is a real text', () => {
     expect(composerProblems(props)).toEqual([`${name}: the text is empty`]);
   });
 });
+
+describe('Q-10 Composer: a text limit has words', () => {
+  const base = { label: 'Reply', sendLabel: 'Send' };
+
+  it.each([0, -1, 2.5])('refuses a limit of %s', (maxLength) => {
+    expect(composerProblems({ ...base, maxLength, limitLabel: 'Too long' })).toEqual([
+      `maxLength: ${maxLength} is not a whole number above 0`,
+    ]);
+  });
+
+  it('refuses a limit with no words, and words with no limit', () => {
+    expect(composerProblems({ ...base, maxLength: 5 })).toEqual([
+      'maxLength: a text limit needs limitLabel, so the user knows why the text stops',
+    ]);
+    expect(composerProblems({ ...base, limitLabel: 'Too long' })).toEqual([
+      'limitLabel: there is no maxLength',
+    ]);
+  });
+});

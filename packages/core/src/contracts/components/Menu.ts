@@ -5,6 +5,7 @@ import {
   optional,
   shape,
   string,
+  type GivenOf,
   type PropsOf,
 } from '../schema.ts';
 import { problemsOf } from '../given.ts';
@@ -19,6 +20,7 @@ export const menuItem = shape({
   disabled: optional(boolean()),
   divider: optional(boolean()),
   current: optional(boolean()),
+  set: optional(string()),
 });
 
 const copy = { value: 'copy', label: 'Copy the link', icon: 'link' };
@@ -43,6 +45,16 @@ export const menu = defineContract({
         { value: 'total', label: 'By total' },
       ],
     },
+    sets: {
+      label: 'View of the orders',
+      items: [
+        { value: 'newest', label: 'Newest first', set: 'Order', current: true },
+        { value: 'total', label: 'By total', set: 'Order' },
+        { value: 'all', label: 'All stores', set: 'Stores', divider: true },
+        { value: 'own', label: 'Only your store', set: 'Stores', current: true },
+        { value: 'copy', label: 'Copy the list', icon: 'copy', divider: true },
+      ],
+    },
     long: {
       label: 'More',
       items: [
@@ -59,6 +71,27 @@ export const menu = defineContract({
 
 export type MenuProps = PropsOf<typeof menu>;
 
+type Entries = GivenOf<typeof menu>['items'];
+
+const setProblems = (entries: Entries): string[] => {
+  const problems: string[] = [];
+  for (const name of new Set(entries.map(({ set }) => set))) {
+    const own = entries.filter(({ set }) => set === name);
+    const isMany = own.filter(({ current }) => current === true).length > 1;
+    if (name === undefined) {
+      if (isMany) problems.push('items: a menu has 1 current entry');
+      continue;
+    }
+    if (isMany) problems.push(`items: the set "${name}" has 1 current entry`);
+    const start = entries.findIndex(({ set }) => set === name);
+    if (entries.slice(start, start + own.length).some(({ set }) => set !== name))
+      problems.push(`items: the entries of the set "${name}" are not next to each other`);
+    if (own.slice(1).some(({ divider }) => divider === true))
+      problems.push(`items: a line goes above the set "${name}", not into it`);
+  }
+  return problems;
+};
+
 export const menuProblems = problemsOf(menu.props, ({ label, items: entries }) => {
   const problems = emptyText({ label }, ['label']);
   if (entries.length < 2) problems.push('items: a menu has 2 entries or more');
@@ -68,7 +101,5 @@ export const menuProblems = problemsOf(menu.props, ({ label, items: entries }) =
     if (seen.has(entry.value)) problems.push(`items: 2 entries have the value "${entry.value}"`);
     seen.add(entry.value);
   });
-  if (entries.filter((entry) => entry.current === true).length > 1)
-    problems.push('items: a menu has 1 current entry');
-  return problems;
+  return [...problems, ...setProblems(entries)];
 });

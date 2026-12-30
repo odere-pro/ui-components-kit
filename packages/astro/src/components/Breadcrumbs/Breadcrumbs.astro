@@ -16,10 +16,15 @@ type Props = BreadcrumbsProps & Omit<HTMLAttributes<'nav'>, keyof BreadcrumbsPro
 const problems = breadcrumbsProblems(Astro.props);
 if (problems.length > 0) throw new Error(`Breadcrumbs: ${problems.join('; ')}`);
 
-const { label, items, ...attributes } = givenProps(breadcrumbs.props, Astro.props);
+const { label, items, inBar, ...attributes } = givenProps(breadcrumbs.props, Astro.props);
 const last = items.length - 1;
 const root = rootAttributes(
-  { class: 'ui-breadcrumbs', 'data-part': 'root', 'aria-label': label },
+  {
+    class: 'ui-breadcrumbs',
+    'data-part': 'root',
+    'data-in-bar': inBar === true ? '' : undefined,
+    'aria-label': label,
+  },
   attributes,
 );
 ---

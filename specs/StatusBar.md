@@ -23,6 +23,8 @@ Bottom line: a StatusBar is 1 quiet row at the bottom of an app. Each item is a 
 
 - An item says its state in words, such as "Sync stopped". The mark in front of it only helps the eye (Web Content Accessibility Guidelines (WCAG) 1.4.1).
 - A Button with `expanded` opens and closes a part of the page. The page sets the value after it opens the part.
+- An item can have a `title`: a longer text that shows under a pointer, such as "Show the log of today". On a link and a Button, a screen reader reads it as the description. The item says what matters in its label, because a finger and a keyboard do not see the title.
+- A link or a Button can show the keys of its shortcut (`keys`), as the signs of a [Kbd](Kbd.md). The page owns the shortcut. The bar only shows it, and it gives `aria-keyshortcuts` to the control. So the signs are hidden from a screen reader.
 - The bar has 1 polite status region that does not show. It reads only the text of `announce`, such as "Import done" (WCAG 4.1.3).
 - So the page decides what a screen reader hears. The text of an item can change each second with no noise.
 - The StatusBar does not stay in view by itself. The page or the layout that holds it sets its place.
@@ -75,10 +77,11 @@ The pattern `docs/patterns/app-screen.md` gets this row in its table "Parts":
 | list | `ul` with `role="list"` | `list` | The items |
 | item | `li` | `item` | 1 item: a text, a link or a Button |
 | mark | `span` with `aria-hidden="true"` | `mark` | The 5 px square of a Badge in the colour of the tone (K-3) |
+| keys | `span` with `aria-hidden="true"` | `keys` | The signs of a [Kbd](Kbd.md) after the text, from `keys`. They do not show on a touch screen |
 | announce | `p` with `role="status"` in a [VisuallyHidden](VisuallyHidden.md) | `announce` | The text for a screen reader |
 
 - The items sit at the start side. The first item with `end` and each item after it sit at the end side.
-- An item stays on 1 line. Its text ends with "…" when it is wider than the bar. The `title` of the text holds the full text, so a pointer still shows it.
+- An item stays on 1 line. Its text ends with "…" when it is wider than the bar. The `title` of the text holds the full text, so a pointer still shows it. An item with its own `title` shows that text instead, so keep its label short.
 - The StatusBar has no slot.
 
 ### A narrow container
@@ -95,8 +98,11 @@ The pattern `docs/patterns/app-screen.md` gets this row in its table "Parts":
 | `items[].href` | `string` | No value | The address. An item has a `href` or a `value`, not both |
 | `items[].value` | `string` | No value | The value of a Button, for the page |
 | `items[].expanded` | `boolean` | No value | The Button opens and closes a part of the page. Sets `aria-expanded`. Only with `value` |
-| `items[].tone` | `pass`, `fail`, `warn` or `neutral` | `neutral` | The colour of the mark (K-3). `neutral` has no mark |
+| `items[].tone` | `pass`, `fail`, `warn`, `working` or `neutral` | `neutral` | The colour of the mark (K-3). `working` is for work that goes on (Q-4). `neutral` has no mark |
 | `items[].end` | `boolean` | `false` | This item and the next ones sit at the end side |
+| `items[].title` | `string` | No value | A longer text for a pointer, and the description of a link or a Button |
+| `items[].keys` | List of `string` | No value | The keys that start the link or the Button, 1 sign for each key, such as `["Ctrl", "J"]`. Only with `href` or `value` |
+| `items[].macKeys` | List of `string` | No value | The keys on a Mac, such as `["⌘", "J"]`. Only with `keys` |
 | `announce` | `string` | No value | What a screen reader hears when this text changes |
 
 | Event | Payload | When |
@@ -107,21 +113,22 @@ The pattern `docs/patterns/app-screen.md` gets this row in its table "Parts":
 - An item that changes keeps its element, so a control keeps the focus. The library matches an item by its place in the list.
 - Core refuses an empty text, an empty list, and 2 items with the same `value`.
 - Core refuses an item with a `href` and a `value`, and `expanded` with no `value`.
+- Core refuses `keys` on a text, and `macKeys` with no `keys`.
 
 ## States
 
 | State | When it applies | Look and rule |
 |---|---|---|
 | default | Always | The Small role in the muted colour, with a 1 px line above the bar (T-2, L-4, Q-1) |
-| fail, warn, pass | The item has that tone | The mark of the state, and the text in the text colour (K-3, C-4) |
+| fail, warn, pass, working | The item has that tone | The mark of the state, and the text in the text colour (K-3, C-4) |
 | hover | The pointer is on a link or a closed Button | The quiet fill and the text colour (K-4). An open Button does not change (K-1) |
 | held | The user holds a link or a closed Button | Ink at 15% (K-4) |
 | open | `expanded` is `true` | The ink fill of a toggle, with the text in the page colour (K-1, Q-2) |
 | focus-visible | A link or a Button has the keyboard focus | The 2 px ring inside the edge, because the bar touches the edge of the viewport (L-4). On the ink fill of an open Button, the ring has the page colour |
-| touch screen | The pointer is coarse | Each link and each Button is 55 px high (L-3, S-5) |
+| touch screen | The pointer is coarse | Each link and each Button is 55 px high (L-3, S-5). In the slot `status` of a [Frame](Frame.md) of 880 px or more, each one stays 34 px high ([Frame](Frame.md) Q-31) |
 | print | The page prints | No StatusBar (C-8) |
 
-- The StatusBar never moves, blinks or shows a spinner. Work of an agent shows in an [AgentState](AgentState.md) or an [AgentLine](AgentLine.md).
+- The StatusBar never moves, blinks or shows a spinner, also with the tone `working`. Work of an agent shows in an [AgentState](AgentState.md) or an [AgentLine](AgentLine.md).
 
 ## Tokens
 
@@ -132,7 +139,7 @@ The component style reads only `--ui-*` variables.
 | `color.muted` | `--ui-color-muted` | Muted ink | C-1, C-2 | The text of an item with no tone |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The text of an item with a tone, on hover, and the ink fill |
 | `color.page` | `--ui-color-page` | The page ground | C-1, C-2, K-1 | The fill of the bar (Q-1), and the text on the ink fill |
-| `color.agent.done`, `color.agent.error`, `color.agent.waiting-for-input` | `--ui-color-agent-*` | The colour of each state | C-4, K-3 | The mark |
+| `color.agent.done`, `color.agent.error`, `color.agent.waiting-for-input`, `color.agent.working` | `--ui-color-agent-*` | The colour of each state | C-4, K-3 | The mark |
 | `color.line` | `--ui-color-line` | The line | L-4 | The line above the bar |
 | `color.fill.quiet`, `color.fill.quiet-pressed` | `--ui-color-fill-quiet`, `--ui-color-fill-quiet-pressed` | Ink at 7% and 15% | K-4 | A control on hover and while held |
 | `color.focus`, `focus.width`, `focus.offset` | `--ui-color-focus`, `--ui-focus-width`, `--ui-focus-offset` | 2 px and 2 px | L-4 | The focus ring |
@@ -151,7 +158,7 @@ The component style reads only `--ui-*` variables.
 | DS-3 | The style uses only the variables of the section "Tokens" |
 | DS-4 | StatusBar, announce and status-items are in "Proposed terms". Each other term is in the vocabulary |
 | DS-5 | Each link and each Button has the 2 px ring |
-| DS-6 | Each control is 34 px high, and 55 px on a touch screen (WCAG 2.5.8) |
+| DS-6 | Each control is 34 px high, and 55 px on a touch screen (WCAG 2.5.8). In the slot `status` of a wide [Frame](Frame.md), it is 34 px on each screen |
 | DS-7 | The fade of the fill stops with reduced motion (M-5) |
 
 ## Fixtures
@@ -162,6 +169,8 @@ The component style reads only `--ui-*` variables.
 | `fault` | As `default`, with "Server stopped" and the tone `fail` | The mark and the words |
 | `opened` | As `default`, the Button "Log" with `expanded: true` | The ink fill |
 | `working` | "Import: 40 of 120 files", with `announce: "Import started"` | A text that changes, and the text for a screen reader |
+| `atWork` | "Import runs" with the tone `working`, then the other items of `default` | The mark of work that goes on |
+| `keys` | As `default`, with a `title` on 3 items, and `keys` and `macKeys` on the Button "Log" | The titles, and the signs of the shortcut |
 | `long` | 7 items with long texts | The wrap at 320 px |
 
 ## Acceptance
@@ -179,7 +188,9 @@ The component style reads only `--ui-*` variables.
 |---|---|---|
 | Q-1 | No rule gives the ground of a bar at the bottom | A: the page colour with a line above. B: the side colour, as the side column (S-1). The component has A, because the mark of the tone `pass` has only 2.85:1 on the side colour in light mode |
 | Q-2 | Closed. A Button with `expanded` opens and closes a part of the page. In a quiet bar, the ink fill is a strong sign | K-1 gives the ink fill to each toggle that opens and closes a part. So the open Button has it, as each other toggle |
-| Q-3 | Who keeps the bar in view? | A: the page or the [Frame](Frame.md), with a slot at the bottom that comes in its own change. B: the bar itself, with a fixed place. The component has A |
+| Q-3 | Who keeps the bar in view? | A: the page or the [Frame](Frame.md), with its slot `status`. B: the bar itself, with a fixed place. The component has A |
+| Q-4 | No rule gives a mark for work that goes on. K-3 has 3 tones, and none of them says it | A: the square mark in the colour of the state working (C-4), only in a StatusBar. B: a mark that moves. C: no mark. The component has A, because M-3 keeps motion for the work of an agent |
+| Q-5 | No rule tells how an item shows its shortcut | A: the signs of a Kbd after the text. B: only in the `title`. The component has A, because a `title` does not show for a keyboard |
 
 ## Proposed terms
 

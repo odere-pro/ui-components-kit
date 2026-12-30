@@ -160,6 +160,33 @@ export const searchDialogFixtures = {
   markFirst: { ...shop, markFirst: true },
   endKeys,
   marks,
+  resultKeys: {
+    ...shop,
+    markFirst: true,
+    groups: [
+      { label: 'Open now', items: [order1042, order1039] },
+      {
+        label: 'Actions',
+        items: [
+          {
+            label: 'New order',
+            value: 'new-order',
+            icon: 'add',
+            keys: ['Ctrl', 'I'],
+            macKeys: ['⌘', 'I'],
+          },
+          { label: 'Show the log', value: 'log', icon: 'document', keys: ['F2'] },
+        ],
+      },
+    ],
+  },
+  cut: {
+    ...shop,
+    remote: true,
+    loadingText: 'Loading the results',
+    cutText: '{shown} of {total} results show. Write more to find the others.',
+    total: 128,
+  },
   long: {
     ...texts,
     label: 'Search the orders, the stores and the reports of the shop',

@@ -73,6 +73,7 @@ export type BlockNode =
   | { type: 'codeBlock'; text: string; language: string; place: string }
   | { type: 'figure'; src: string; alt: string; caption: string }
   | { type: 'anchor'; id: string }
+  | { type: 'slot'; name: string }
   | { type: 'divider' };
 
 export type MarkdownNode = BlockNode | InlineNode;

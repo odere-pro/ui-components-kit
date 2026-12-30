@@ -91,7 +91,7 @@ export async function visit(browser, path, run, { build = 'dist', expected, ...o
         problems.push(`${message.type()}: ${message.text()}`);
     });
     if (options.javaScriptEnabled !== false) await page.addInitScript(watchPage);
-    await page.goto(`${ORIGIN}${path}`);
+    await page.goto(`${ORIGIN}${path}`, { timeout: 15_000 });
     if (options.javaScriptEnabled !== false) await arrived(page, 1);
     await run(page);
     assert.deepEqual(

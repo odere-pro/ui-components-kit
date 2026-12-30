@@ -80,15 +80,41 @@ test('a library that CI splits has no coverage limit, because 1 part never reach
     );
 });
 
-test('CI tests the app of each library in WebKit, each in its own job', () => {
+const packRows = (workflow) =>
+  [
+    ...workflow.matchAll(
+      /- task: pack-check\n +library: (\w+)\n +part: (\d+)\n(?: +browser: (\w+)\n)?/g,
+    ),
+  ].map(([, library, part, browser]) => ({ library, part, browser }));
+
+test('CI tests the app of each library in Chromium and in WebKit, each in its own job', () => {
   const workflow = read('.github/workflows/ci.yml');
-  const jobs = workflow.matchAll(
-    /- task: pack-check\n +library: (\w+)\n +part: \d+\n +browser: webkit\n/g,
+  const rows = packRows(workflow).filter(({ browser }) => browser !== undefined);
+  assert.deepEqual(
+    rows.map(({ library, browser }) => `${browser} ${library}`).sort(),
+    ['chromium', 'webkit'].flatMap((browser) => LIBRARIES.map((name) => `${browser} ${name}`)),
   );
-  assert.deepEqual([...jobs].map(([, library]) => library).sort(), [...LIBRARIES].sort());
+  assert.equal(new Set(rows.map(({ library, part }) => `${library}${part}`)).size, rows.length);
   assert.match(
     workflow,
-    /run: make pkg fixture-changed\n +env:\n +LIBRARY: \$\{\{ matrix\.library != 'all' && matrix\.library \|\| '' \}\}\n/,
+    /- if: matrix\.task == 'pack-check' && matrix\.browser\n +run: make pkg fixture-changed\n +env:\n +LIBRARY: \$\{\{ matrix\.library \}\}\n +FIXTURE_BROWSERS: \$\{\{ matrix\.browser \}\}\n/,
+  );
+});
+
+test('CI checks the packed packages and the size budget in 1 job that runs no fixture app', () => {
+  const workflow = read('.github/workflows/ci.yml');
+  const rows = packRows(workflow);
+  const whole = rows.filter(({ browser }) => browser === undefined);
+  assert.deepEqual(whole, [{ library: 'all', part: '1', browser: undefined }]);
+  assert.deepEqual(
+    rows.filter(({ part }) => part === '1'),
+    whole,
+  );
+  assert.doesNotMatch(/ {8}task: \[(.+)\]/.exec(workflow)[1], /pack-check/);
+  assert.match(workflow, /- if: \$\{\{ !matrix\.browser \}\}\n +run: make test affected TASKS=/);
+  assert.match(
+    workflow,
+    /- if: matrix\.task == 'pack-check' && matrix\.part == 1\n +run: make pkg size\n/,
   );
 });
 

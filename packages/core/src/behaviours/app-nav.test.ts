@@ -70,6 +70,23 @@ describe('S-5 app-nav: the button of the top bar opens and closes the list', () 
     expect(document.activeElement).toBe(button);
   });
 
+  it('sends chooseItem for a button item, closes the list and gives the focus back first', () => {
+    const { nav, button, open } = opened();
+    const entry = '<li><button type="button" data-part="link" data-value="new">New</button></li>';
+    nav.querySelector('ul')?.insertAdjacentHTML('beforeend', entry);
+    const seen: unknown[] = [];
+    nav.addEventListener('chooseItem', (event) =>
+      seen.push((event as CustomEvent<unknown>).detail, open(), document.activeElement === button),
+    );
+    const item = nav.querySelector<HTMLElement>('[data-value]');
+    item?.focus();
+    item?.click();
+    expect(seen).toEqual([{ value: 'new' }, 'false', true]);
+    item?.focus();
+    item?.click();
+    expect(document.activeElement).toBe(item);
+  });
+
   it('leaves the focus alone on Escape when the list is closed', () => {
     const { nav, two } = page();
     stops.push(bindAppNav(nav));
@@ -130,6 +147,25 @@ describe('S-5 app-nav: the button of the top bar opens and closes the list', () 
     const { button } = opened();
     expect(press(button, 'Enter', true).defaultPrevented).toBe(true);
     expect(press(button, 'Enter').defaultPrevented).toBe(false);
+  });
+
+  it('gives an icon a title only while its label does not show', () => {
+    const { nav, one } = page();
+    one.innerHTML =
+      '<span data-part="icon"><i></i></span><span>Chats</span> <span data-part="count">3</span>';
+    const [icon, label] = one.querySelectorAll('span');
+    if (!icon || !label) throw new Error('an icon and a label');
+    const point = () => icon.firstChild?.dispatchEvent(new Event('pointerover', { bubbles: true }));
+    let width = 80;
+    Object.defineProperty(label, 'offsetWidth', { get: () => width });
+    const stop = bindAppNav(nav);
+    point();
+    expect(icon.hasAttribute('title')).toBe(false);
+    width = 1;
+    point();
+    expect(icon.title).toBe('Chats, 3');
+    stop();
+    expect(icon.hasAttribute('title')).toBe(false);
   });
 
   it('binds each AppNav once, and a nav with no button not at all', () => {

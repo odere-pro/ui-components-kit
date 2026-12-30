@@ -34,7 +34,8 @@ timestamp: 2026-12-22T14:00:00Z
 | `<img alt="x">` | The text `x` |
 | A picture alone in its paragraph | A `figure`. Its caption is the Markdown title |
 | A footnote | `notes`, in the order of the text, with an id for each way back |
-| A comment, `script` or `style` | Nothing |
+| A comment `<!-- slot: name -->` alone in its block | A `slot` with the name, for a part of the page. The tree has nothing else from the comment |
+| Another comment, `script` or `style` | Nothing |
 | `<a id="x">`, or `{#x}` at the end of a heading or a paragraph | An `anchor`, or the id of the heading. The first use of an id wins |
 | Another HTML tag | The text in the tag. `<br>` is a line break |
 | A word such as `<your-name>` | The word, because it is not an HTML tag |

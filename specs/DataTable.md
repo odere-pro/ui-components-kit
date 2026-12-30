@@ -45,7 +45,7 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 - When the prop `id` has a value, the DataTable writes it as the `id` of the `table` element. With no value, the `id` attribute is absent. The FilterBar finds the table by its prop `table`, which has the same value.
 - The behaviour `filters` reads `data-values` on each `tbody tr`. A row shows when the chip value is empty, or when its filter values hold the chip value. Each other row gets the HTML attribute `hidden`.
 - The DataTable writes no style attribute and no inline handler. It holds no fixed text: each text comes from a prop or from the CSV text.
-- Keyboard: the scroll box of [Table.md](Table.md) has `tabindex="0"`, and the `table` element has none ([Q-10](#questions-to-the-owner)). Tab moves the focus to the scroll box. Then the arrow keys scroll a wide table in its own box. No cell is a control.
+- Keyboard: the scroll box of [Table.md](Table.md) is a tab stop while the table scrolls, and the `table` element is none ([Q-10](#questions-to-the-owner), [Table](Table.md) Q-35). Tab then moves the focus to the scroll box. Then the arrow keys scroll a wide table in its own box. No cell is a control.
 - Screen reader: it reads a region and a table, each with the caption as its name. It reads the header cell of each column with each cell. A Badge or an AgentState cell reads the label only.
 - Screen reader: a row with the attribute `hidden` leaves the accessibility tree. The screen reader does not read it, and the row count that it reads drops.
 - Screen reader: the DataTable gives no live region. The FilterBar writes the count of shown rows and the caption of the table in its live region. The focus stays on the chip.
@@ -64,7 +64,7 @@ Bottom line: a DataTable is a Table that the behaviour `csv-table` fills from a 
 | code column | A column with the kind `code`. Each of its cells and its header cell have `data-column="code"` |
 | Badge | A [Badge](Badge.md) in a cell, with the cell text as its label |
 | AgentState | An [AgentState](AgentState.md) in a cell, with the cell text as its label |
-| scroll box | The `div` of [Table.md](Table.md) around the `table`, with `role="region"`, `tabindex="0"` and the caption as its name |
+| scroll box | The `div` of [Table.md](Table.md) around the `table`, with `role="region"`, a `tabindex` and the caption as its name. It is a tab stop only while it scrolls ([Table](Table.md) Q-35) |
 | focus ring | The ring of the scroll box on `:focus-visible`. [Table.md](Table.md) gives its look |
 
 - The DataTable has no slot. The CSV text fills it.
@@ -127,7 +127,7 @@ The style reads only `--ui-*` variables. The DataTable has the look of the Table
 
 | ID | How the component meets the rule |
 |---|---|
-| DS-1 | The native `table`, `caption`, `thead`, `tbody`, `th` and `td` elements, with `scope="col"` on each header cell. No ARIA role. The scroll box has `role="region"`, the caption as its name and `tabindex="0"`, so the keyboard scrolls a wide table (Q-10). The first cell of each row is a row header cell. The caption is required, so the table always has a name (Q-6). A row out has the HTML attribute `hidden`, so a screen reader skips it. The FilterBar live region tells the count. The word of a Badge or of an AgentState carries its meaning, so colour is never the only sign |
+| DS-1 | The native `table`, `caption`, `thead`, `tbody`, `th` and `td` elements, with `scope="col"` on each header cell. No ARIA role. The scroll box has `role="region"`, the caption as its name and a tab stop while it scrolls, so the keyboard scrolls a wide table (Q-10). The first cell of each row is a row header cell. The caption is required, so the table always has a name (Q-6). A row out has the HTML attribute `hidden`, so a screen reader skips it. The FilterBar live region tells the count. The word of a Badge or of an AgentState carries its meaning, so colour is never the only sign |
 | DS-2 | The pairs of [Table.md](Table.md) and of [Badge.md](Badge.md), in each mode. Test the Badge on the ground of the row and of the scroll box. The text of the Badge is ink (`color.text` on `color.page` and on `color.surface`) and needs 4.5:1. The text of a `neutral` Badge, of a number cell and of a code cell is muted: `color.muted` on `color.page` (6.09 and 5.54 to 1) and on `color.surface` (5.62 and 5.10 to 1) (C-5). The square mark of the Badge is decoration and has no contrast need (C-6) |
 | DS-3 | The style uses only the variables of [Table.md](Table.md), [Badge.md](Badge.md), [AgentState.md](AgentState.md) and the section "Tokens" |
 | DS-4 | The spec uses the terms DataTable, Table, Badge, AgentState, FilterBar, chip, `tone`, caption, focus ring, `csv-table` and `filters`. The prop `filterColumns` is a term of the vocabulary (Q-9). "Proposed terms" lists the missing terms |

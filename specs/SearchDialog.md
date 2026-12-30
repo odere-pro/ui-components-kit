@@ -130,6 +130,9 @@ Compose:
 - A result with a `value` is an action. The window closes, the focus goes back, and then the SearchDialog sends `choose`. So the page can open a Dialog.
 - The library finds each result that has all words of the text, in any order. Capitals and accents do not count.
 - With `remote`, the page finds the results. Each change of the text or the filter sends `searchText`, and the window shows `loadingText`. The page then calls `showResults(root, groups, text)`. An answer to an older text changes nothing. After a fault, the page calls `showMessage(root, message)`. The next opening or the next change of the text then asks again.
+- When more results come for the same text, the marked result stays marked, and the list does not jump (Q-20). It is the result with the same `href` or `value`. If it is gone, the first result is marked. If the user took the mark away, no result gets it.
+- A page can give only the first results of many. It then sets `total`, or gives it as the fourth argument: `showResults(root, groups, text, total)`. While `total` is larger than the number of results that the page gave, `cutText` shows under the list (Q-21). The status region says it after the number of results, and when the window opens with a list that is cut.
+- A result can show the keys that start it from any place of the app (`keys`). The page owns these keys. The list only shows them and gives `aria-keyshortcuts` to the result. The text of the user does not search in them.
 - With `loading`, the first results are not there yet. The first opening sends `searchText` with an empty text. Until `showResults` comes, each change of the text sends it again.
 - `showResults` makes the rows from data, never from HTML. It drops a result whose address has another protocol than `http`, `https`, `mailto` or `tel`.
 
@@ -178,6 +181,8 @@ The rule for this section is in [When to use it](README.md#when-to-use-it). The 
 | result | `a` or `button` with `role="option"` | `result` | 1 result: an icon, the words and an end text |
 | words | `span` | `words`, `name`, `divider`, `context` | The name, then a middle dot and the muted context |
 | end text | `span` | `end` | A short text at the end side, such as a state |
+| result keys | `span` with `aria-hidden="true"` | `keys` | The keys of the result as key signs, from `keys`. They do not show on a touch screen |
+| cut note | `p` with `aria-hidden="true"` | `cut` | `cutText` under the list, only while the page has more results than it gave |
 | hints | `p` | `hints`, `hint`, `keys` | The keys of the window, only with `hints` and not on a touch screen |
 | result mark | `span` | `mark` | The 5 px square of a [Badge](Badge.md) at the corner of the icon, only with `mark`. The word `markLabel` is in a [VisuallyHidden](VisuallyHidden.md) after the name |
 | more | `button` with `aria-hidden="true"` | `more` | Opens the actions of the result for a pointer, only with `actions` |
@@ -216,6 +221,8 @@ The rule for this section is in [When to use it](README.md#when-to-use-it). The 
 | `actionsLabel` | `string` | No Button | The label of the Button for the actions of the marked result, such as "Actions" (Q-12). An item with `actions` needs it |
 | `composeLabel` | `string` | No Button | The label of the Button that starts a message, such as "Compose" (Q-15). It gives the Tab key its new use |
 | `altKey` | `string` | No keys on the Button | The text of the Alt key, such as "Alt" (Q-12). A Mac shows the sign of the Option key |
+| `cutText` | `string` with `{shown}` and `{total}` | No note | The note under a list that is cut, such as "{shown} of {total} results show. Write more to find the others." (Q-21) |
+| `total` | `number` | No note | The number of results that the page has. It needs `cutText` |
 
 The fields of an item of `groups`:
 
@@ -231,9 +238,12 @@ The fields of an item of `groups`:
 | `groups[].items[].actions` | List of `{ value, label, icon }` | No action | The actions of the result, 2 or more (Q-12) |
 | `groups[].items[].mark` | `pass`, `fail` or `warn` | No mark | The tone of the mark at the icon (Q-17). The label of the group or `endText` says the same in visible words |
 | `groups[].items[].markLabel` | `string` | No text | The state in words, such as "Needs an answer" (Q-17). `mark` needs it |
+| `groups[].items[].keys` | List of `string` | No keys | The keys that start the result, 1 sign for each key, such as `["Ctrl", "I"]` |
+| `groups[].items[].macKeys` | List of `string` | No keys | The keys on a Mac, such as `["⌘", "I"]`. It needs `keys` |
 
 | Event | Payload | When |
 |---|---|---|
+| `openSearch` | None | The window opened. The page can then load its newest results |
 | `searchText` | `{ text, filter }` | The text or the filter changes |
 | `choose` | `{ value }` | The user picks an action. A link sends no event |
 | `chooseAction` | `{ action, value, href }` | The user picks 1 of the `actions` of a result. `action` is its value. A link gives its `href`, and each other result gives its `value` |
@@ -253,6 +263,7 @@ The fields of an item of `groups`:
 | held | The user holds a result that is not marked | The pressed fill (K-4). A marked result keeps the quiet fill, because the ring has less than 3 to 1 on the pressed fill in dark mode (L-4) |
 | touch screen | The pointer is coarse | Each result is 55 px high or more (L-3, S-5). The hints and the keys on the button do not show, because a phone has no such keys |
 | loading | The page waits for its results | `loadingText` in the place of the list, muted, in the Small role (Q-9) |
+| cut | The page has more results than it gave | `cutText` under the list, muted, in the Small role, with a line above it (Q-21) |
 | empty | Nothing matches | `emptyText`, as in the state loading (Q-9) |
 | print | The page prints | No SearchDialog (C-8) |
 
@@ -266,9 +277,9 @@ The component style reads only `--ui-*` variables. The window also has the token
 |---|---|---|---|---|
 | `color.surface` | `--ui-color-surface` | The card ground | K-8, C-1, C-2 | The fill of the window |
 | `color.text` | `--ui-color-text` | Ink in each mode | C-1, C-2 | The names, and each text of a marked result |
-| `color.muted` | `--ui-color-muted` | Muted ink | C-1, C-2 | The icons, the context, the end text, the group labels, the hints |
+| `color.muted` | `--ui-color-muted` | Muted ink | C-1, C-2 | The icons, the context, the end text, the group labels, the hints, the cut note |
 | `color.subtle` | `--ui-color-subtle` | The control edge | K-4, L-4 | The edge of the field |
-| `color.line` | `--ui-color-line` | The line | L-4 | The line above the list and the hints, the edge of a key |
+| `color.line` | `--ui-color-line` | The line | L-4 | The line above the list, the cut note and the hints, the edge of a key |
 | `color.fill.quiet`, `color.fill.quiet-pressed` | `--ui-color-fill-quiet`, `--ui-color-fill-quiet-pressed` | Ink at 7% and 15% | K-4 | A marked result, a result on hover, a held result |
 | `color.focus`, `focus.width`, `focus.offset` | `--ui-color-focus`, `--ui-focus-width`, `--ui-focus-offset` | 2 px wide | L-4 | The ring of the field and of the marked result |
 | `height.control` | `--ui-height-control` | 34 px | K-4, L-3 | The field, and a result or more |
@@ -310,6 +321,8 @@ The component style reads only `--ui-*` variables. The window also has the token
 | `markFirst` | As `default`, `markFirst: true` | The first result is marked with an empty field, with the sign of Enter (Q-16) |
 | `endKeys` | As `default`, with `filterKeys`, `markFirst`, `actionsLabel`, `composeLabel`, `altKey: "Alt"`, the hints "Close", "Change type" and "Filters", and 2 results with `actions` | Each key of the picture |
 | `marks` | As `endKeys`, 3 results with a `mark` | The mark and its word |
+| `resultKeys` | As `default`, `markFirst: true`, and 2 actions with `keys`. 1 of them has `macKeys` | The keys of a result |
+| `cut` | As `default`, `remote: true`, `cutText`, `total: 128` | The note that the results are cut |
 | `long` | Long names, a file name with no space, 6 filters | The wrap at 320 px |
 
 These cases are not fixtures of the core contract:
@@ -365,6 +378,8 @@ These points are for the keys at the end of the window.
 | Q-17 | The picture shows a dot of 2 colours at the icon. A colour alone tells nothing to some users (WCAG 1.4.1) | A: the square mark of a Badge (K-3) with a word for a screen reader, and a group label that says the same. B: no mark. The spec has A |
 | Q-18 | Closed. A site opens the search with `/` too. The owner did not name this key, and WCAG 2.1.4 limits a shortcut of 1 sign | Owner answer, 2026-12-28: "Accept all". An option, off by default. A page that turns it on gives the user a setting to turn it off (WCAG 2.1.4) |
 | Q-19 | Closed. The search did not open while its side slot was collapsed. The site moved the element with a script | Owner answer, 2026-12-28: "Accept all". The SearchDialog is in a part that always shows, and other Buttons open it. No script moves the element, because that breaks Svelte and React |
+| Q-20 | More results that came for the same text moved the mark to the first result. Enter then opened a result that the user did not choose | A: the mark stays on the same result. B: the mark goes to the first result. The component has A, because K-4 keeps Enter with the keyboard |
+| Q-21 | No rule tells how a list says that it is cut | A: a muted line under the list, with a line above it, as the hints. B: a last row in the list. The component has A, because a row in the list looks like a result |
 
 ## Proposed terms
 

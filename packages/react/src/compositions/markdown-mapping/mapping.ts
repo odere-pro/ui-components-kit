@@ -151,6 +151,16 @@ export const mapping = [
     draws: ['blockquote.ui-quote > p + p'],
   },
   {
+    part: 'Slot',
+    form: 'Slot',
+    nodes: ['slot'],
+    by: 'The part that the page gives',
+    elements: [],
+    note: 'A comment with the word slot and a name is the place of a part of the page. Here, the page gives a Button.',
+    source: 'The store has 12 open orders.\n\n<!-- slot: orders -->\n\nThe report starts at 18:00.',
+    draws: ['p + [data-part="slot"] > .ui-button'],
+  },
+  {
     part: 'Table',
     form: 'Table',
     nodes: ['table'],

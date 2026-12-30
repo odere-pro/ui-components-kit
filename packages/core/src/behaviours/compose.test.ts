@@ -225,3 +225,45 @@ describe('CO-4 the field grows with its text', () => {
     expect(field(root).style.blockSize).toBe('26px');
   });
 });
+
+describe('Q-9 the slot for more buttons belongs to the page', () => {
+  const withSlot = (working?: string): HTMLElement => {
+    const root = mount(working);
+    const slot = document.createElement('div');
+    slot.dataset.part = 'buttons';
+    slot.innerHTML =
+      '<button type="button" data-value="stop">Speak</button><button type="button" data-value="send">Add</button>';
+    field(root).after(slot);
+    return root;
+  };
+  const inSlot = (root: HTMLElement, value: string) =>
+    root.querySelector(`[data-part="buttons"] > [data-value="${value}"]`) as HTMLButtonElement;
+
+  it('sends no event for a button in the slot, whatever its value is', () => {
+    const root = withSlot();
+    bindComposer(root);
+    const events = heard();
+    field(root).value = 'Count the orders';
+    inSlot(root, 'stop').click();
+    inSlot(root, 'send').click();
+    expect(events).toEqual([]);
+    expect(field(root).value).toBe('Count the orders');
+  });
+
+  it('hides and shows only its own buttons', () => {
+    const root = withSlot();
+    const stop = bindComposer(root);
+    setWorking(root, undefined);
+    expect(inSlot(root, 'stop').hidden).toBe(false);
+    stop();
+    expect(inSlot(root, 'send').hidden).toBe(false);
+  });
+
+  it('keeps the focus on a button in the slot when the agent stops', () => {
+    const root = withSlot('agent-2 reads');
+    bindComposer(root);
+    inSlot(root, 'stop').focus();
+    setWorking(root, undefined);
+    expect(document.activeElement).toBe(inSlot(root, 'stop'));
+  });
+});

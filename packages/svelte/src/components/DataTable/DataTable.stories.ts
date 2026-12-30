@@ -1,4 +1,4 @@
-import { dataTable, stickyHeads } from '@odere-pro/ui-components-kit-core';
+import { dataTable, stickyHeads, tableScroll } from '@odere-pro/ui-components-kit-core';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import DataTable from './DataTable.svelte';
 import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
@@ -57,6 +57,7 @@ export const Default = {
     await expect(box(canvasElement)).toHaveAccessibleName('Each order');
     await expect(firstOf(canvasElement, 'table')).toHaveAccessibleName('Each order');
     await userEvent.tab();
+    tableScroll.focusTable(firstOf(canvasElement, 'table'));
     await expect(box(canvasElement)).toHaveFocus();
     const ring = getComputedStyle(box(canvasElement));
     await expect(ring.outlineWidth).toBe('2px');
@@ -195,10 +196,16 @@ export const LongWord = {
     },
   },
   play: async ({ canvasElement }: Play) => {
-    canvasElement.style.inlineSize = '320px';
     const scroll = box(canvasElement);
+    tableScroll.bindTableScrolls(canvasElement);
+    await waitFor(() => expect(scroll.tabIndex).toBe(-1));
+    canvasElement.style.inlineSize = '320px';
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(320);
     await expect(scroll.scrollWidth).toBeGreaterThan(scroll.clientWidth);
+    await waitFor(() => expect(scroll.tabIndex).toBe(0));
+    await userEvent.tab();
+    await expect(scroll).toHaveFocus();
+    scroll.blur();
     const badges = [...canvasElement.querySelectorAll<HTMLElement>('tbody .ui-badge')];
     await expect(badges).toHaveLength(4);
     for (const badge of badges) {

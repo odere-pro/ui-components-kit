@@ -170,8 +170,10 @@ describe('W22-5 DataTable renders the CSV text as a Table at build time', () => 
     const boxOf = (html: string) => /<div[^>]*>/.exec(html)?.[0] ?? '';
     expect(boxOf(await render(dataTable.fixtures.stickyHead))).toContain('data-ui-sticky-head');
     expect(await render(dataTable.fixtures.default)).not.toContain('data-ui-sticky-head');
-    expect(await render(dataTable.fixtures.stickyHead)).toContain('<script');
-    expect(await render(dataTable.fixtures.default)).not.toContain('<script');
+    const scripts = async (props: object | undefined) =>
+      (await render(props)).split('<script').length - 1;
+    expect(await scripts(dataTable.fixtures.stickyHead)).toBe(2);
+    expect(await scripts(dataTable.fixtures.default)).toBe(1);
   });
 
   it('writes no style attribute and no inline handler', async () => {

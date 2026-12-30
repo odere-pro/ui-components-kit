@@ -21,13 +21,24 @@ const top = Astro.slots.has('top') ? (await Astro.slots.render('top')).trim() : 
 const left = Astro.slots.has('left') ? await Astro.slots.render('left') : '';
 const hasLeft = top === '' || left.trim() !== '';
 const right = Astro.slots.has('right') ? (await Astro.slots.render('right')).trim() : '';
-const problems = frameProblems(Astro.props, right !== '');
+const bottom = Astro.slots.has('bottom') ? (await Astro.slots.render('bottom')).trim() : '';
+const status = Astro.slots.has('status') ? (await Astro.slots.render('status')).trim() : '';
+const phoneNav = Astro.slots.has('phoneNav') ? (await Astro.slots.render('phoneNav')).trim() : '';
+const problems = frameProblems(Astro.props, { right: right !== '', bottom: bottom !== '' });
 if (problems.length > 0) throw new Error(`Frame: ${problems.join('; ')}`);
 
-const { leftLabel, rightLabel, skipLabel, sideControls, rightWideOnly, ...attributes } = givenProps(
-  frame.props,
-  Astro.props,
-);
+const {
+  leftLabel,
+  rightLabel,
+  skipLabel,
+  sideControls,
+  rightWideOnly,
+  leftRail,
+  rightOverlay,
+  bottomLabel,
+  bottomClosed,
+  ...attributes
+} = givenProps(frame.props, Astro.props);
 const controls = sideControls === true;
 const ids = controls
   ? { left: partId('frame', 'left'), right: partId('frame', 'right') }
@@ -37,6 +48,8 @@ const root = rootAttributes(
     class: 'ui-frame',
     'data-ui-side-controls': controls ? '' : undefined,
     'data-ui-right-wide-only': rightWideOnly === true ? '' : undefined,
+    'data-ui-left-rail': leftRail === true ? '' : undefined,
+    'data-ui-right-overlay': rightOverlay === true ? '' : undefined,
   },
   attributes,
 );
@@ -64,17 +77,27 @@ const root = rootAttributes(
       </Fragment>
     )}
   </main>
-  {controls && rightLabel !== undefined && right !== '' && <Fragment>
+  {controls && rightLabel !== undefined && right !== '' && (
     <div {...sideColumns.handleAttributes('right', rightLabel, ids.right)} />
-    <div data-part="right-toggle" hidden>
-      <Button label={rightLabel} iconAlone aria-expanded="true" aria-controls={ids.right}
-        ><Fragment set:html={panelRight16}
-      /></Button>
-    </div>
-  </Fragment>}
+  )}
+  {bottom !== '' && <section
+    aria-label={bottomLabel}
+    tabindex="0"
+    data-slot="bottom"
+    hidden={bottomClosed === true}
+  >
+    <Fragment set:html={bottom} />
+  </section>}
+  {controls && rightLabel !== undefined && right !== '' && <div data-part="right-toggle" hidden>
+    <Button label={rightLabel} iconAlone aria-expanded="true" aria-controls={ids.right}
+      ><Fragment set:html={panelRight16}
+    /></Button>
+  </div>}
   {right !== '' && <aside id={ids.right} aria-label={rightLabel} tabindex="0" data-slot="right">
     <Fragment set:html={right} />
   </aside>}
+  {status !== '' && <div data-slot="status"><Fragment set:html={status} /></div>}
+  {phoneNav !== '' && <div data-slot="phone-nav"><Fragment set:html={phoneNav} /></div>}
 </div>
 
 <script>

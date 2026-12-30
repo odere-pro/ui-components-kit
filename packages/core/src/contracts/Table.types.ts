@@ -5,11 +5,13 @@ import {
   number,
   oneOf,
   optional,
+  shape,
   string,
   type Infer,
   type Shape,
 } from './schema.ts';
 import { problemsOf } from './given.ts';
+import { rowLookProblems } from './table-rows.ts';
 import { elementIdProblems, emptyText, totalProblems } from './problems.ts';
 
 export const tableProps = {
@@ -34,6 +36,15 @@ export const tableProps = {
   loading: optional(boolean()),
   loadingLabel: optional(string()),
   narrowHidden: optional(listOf(number())),
+  middleHidden: optional(listOf(number())),
+  headHidden: optional(boolean()),
+  wrapHead: optional(boolean()),
+  breakWords: optional(listOf(number())),
+  mutedRows: optional(listOf(number())),
+  markedRow: optional(number()),
+  markedLabel: optional(string()),
+  barColumn: optional(number()),
+  bars: optional(listOf(shape({ value: number(), limit: optional(number()) }))),
 } satisfies Shape;
 
 export const tableEvents = ['changeSort', 'chooseRow'] as const;
@@ -54,7 +65,7 @@ export const tableProblems = problemsOf(tableProps, (props) => {
     problems.push(`rowHeader: ${header} is not the index of a header cell`);
   else problems.push(...totalProblems(props.total, width, header));
   const isColumn = (column: number) => Number.isInteger(column) && column >= 0 && column < width;
-  for (const name of ['numeric', 'sortable', 'narrowHidden'] as const)
+  for (const name of ['numeric', 'sortable', 'narrowHidden', 'middleHidden', 'breakWords'] as const)
     for (const column of props[name] ?? [])
       if (!isColumn(column)) problems.push(`${name}: ${column} is not the index of a header cell`);
   const { sortColumn, sortDirection, currentRow } = props;
@@ -62,14 +73,22 @@ export const tableProblems = problemsOf(tableProps, (props) => {
     problems.push(`sortColumn: ${sortColumn} is not the index of a header cell`);
   if (sortDirection !== undefined && sortColumn === undefined)
     problems.push('sortDirection: the direction needs sortColumn');
-  if (props.narrowHidden?.includes(header) === true)
-    problems.push(`narrowHidden: column ${header} names each row, so it always shows`);
-  for (const column of new Set([...(props.sortable ?? []), sortColumn]))
-    if (column !== undefined && isColumn(column) && props.narrowHidden?.includes(column) === true)
-      problems.push(`narrowHidden: column ${column} sorts the rows, so it always shows`);
+  for (const name of ['narrowHidden', 'middleHidden'] as const) {
+    if (props[name]?.includes(header) === true)
+      problems.push(`${name}: column ${header} names each row, so it always shows`);
+    for (const column of new Set([...(props.sortable ?? []), sortColumn]))
+      if (column !== undefined && isColumn(column) && props[name]?.includes(column) === true)
+        problems.push(`${name}: column ${column} sorts the rows, so it always shows`);
+  }
+  for (const column of props.middleHidden ?? [])
+    if (props.narrowHidden?.includes(column) === true)
+      problems.push(`middleHidden: column ${column} is also in narrowHidden. Use 1 of the 2 lists`);
+  if (props.headHidden === true && props.sortable !== undefined)
+    problems.push('headHidden: the user sorts with the header row, so it always shows');
   if (currentRow !== undefined && !(Number.isInteger(currentRow) && currentRow >= 0))
     problems.push(`currentRow: ${currentRow} is not the index of a row`);
   if (props.loading === true && props.loadingLabel === undefined)
     problems.push('loading: a table that loads needs loadingLabel');
+  problems.push(...rowLookProblems(props, isColumn));
   return problems;
 });

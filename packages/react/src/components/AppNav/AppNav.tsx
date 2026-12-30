@@ -1,27 +1,31 @@
 'use client';
 
 import '@odere-pro/ui-components-kit-css/components/app-nav.css';
-import { useId, type ComponentProps, type ReactNode } from 'react';
+import { useId, type ComponentProps, type ElementType, type ReactNode } from 'react';
 import {
   appNav,
+  appNavEvents,
   appNavGroups,
+  appNavItems,
   appNavList,
   appNavProblems,
+  appNavTwin,
   givenProps,
   partId,
   rootAttributes,
-  type AppNavItem,
+  type AppNavEntry,
   type AppNavProps as ContractProps,
 } from '@odere-pro/ui-components-kit-core';
 import { chevronDown16, navigation16 } from '@odere-pro/ui-components-kit-icons';
 import { checked } from '../../checked.ts';
+import { takeEvents, useEvents, type EventProps } from '../../events.ts';
 import { hasContent } from '../../has-content.ts';
 import Icon from '../../Icon.tsx';
 import { iconNamed, missingIcons } from '../../icon-named.ts';
 import { useRoot, useShown } from '../../use-root.ts';
 import Button from '../Button/Button.tsx';
 
-type Own = ContractProps & { end?: ReactNode };
+type Own = ContractProps & EventProps<'AppNav'> & { end?: ReactNode };
 export type AppNavProps = Own & Omit<ComponentProps<'nav'>, keyof Own | 'children'>;
 
 const problemsOf = (given: ContractProps): string[] => [
@@ -35,10 +39,13 @@ export default function AppNav({ end, ref: page, ...props }: AppNavProps) {
   const groupId = partId('app-nav', 'group', uid);
   const moreList = partId('app-nav', 'more', uid);
   const { root, ref } = useRoot(page);
+  const { listeners, others } = takeEvents(appNavEvents, props);
   const { label, appName, menuLabel, moreLabel, items, ...attributes } = givenProps(
     appNav.props,
-    checked('AppNav', props, problemsOf),
+    checked('AppNav', others, problemsOf),
   );
+  const shown = appNavItems(items);
+  useEvents(root, listeners);
   useShown(root, appNavList.bindAppNav, String(moreLabel !== undefined));
   const current = items.find((item) => item.current === true);
   const own = {
@@ -66,7 +73,7 @@ export default function AppNav({ end, ref: page, ...props }: AppNavProps) {
         </p>
       )}
       <ul id={list} role="list" data-part="list">
-        {appNavGroups(items).map((group, at) => {
+        {appNavGroups(shown).map((group, at) => {
           const name = `${groupId}-${String(at)}`;
           return group.label === undefined ? (
             <NavLinks key={at} items={group.items} />
@@ -91,12 +98,9 @@ export default function AppNav({ end, ref: page, ...props }: AppNavProps) {
             <Icon svg={chevronDown16} />
           </Button>
           <ul id={moreList} role="list" data-part="more-list">
-            {items.map((item, i) => (
+            {shown.map((item, i) => (
               <li key={i} hidden>
-                <a href={item.href} data-part="link">
-                  <NavIcon name={item.icon} />
-                  <span>{item.label}</span>
-                </a>
+                <Entry item={item} attributes={appNavTwin(item)} />
               </li>
             ))}
           </ul>
@@ -107,22 +111,31 @@ export default function AppNav({ end, ref: page, ...props }: AppNavProps) {
   );
 }
 
-function NavLinks({ items }: { items: AppNavItem[] }) {
+function NavLinks({ items }: { items: AppNavEntry[] }) {
   return items.map((item, i) => (
     <li key={i}>
-      <a
-        href={item.href}
-        data-part="link"
-        aria-current={item.current === true ? 'page' : undefined}
-      >
-        <NavIcon name={item.icon} />
-        <span>{item.label}</span>
-      </a>
+      <Entry item={item} attributes={item.attributes} />
     </li>
   ));
 }
 
-function NavIcon({ name }: { name: string | undefined }) {
-  const svg = name === undefined ? undefined : iconNamed(name, 20);
-  return svg === undefined ? null : <Icon svg={svg} />;
+function Entry({ item, attributes }: { item: AppNavEntry; attributes: object }) {
+  const Control: ElementType = item.tag;
+  const svg = item.icon === undefined ? undefined : iconNamed(item.icon, 20);
+  return (
+    <Control {...attributes}>
+      {svg !== undefined && (
+        <span aria-hidden="true" data-part="icon">
+          <Icon svg={svg} />
+        </span>
+      )}
+      <span>{item.label}</span>
+      {item.count !== undefined && (
+        <>
+          {' '}
+          <span data-part="count">{item.count}</span>
+        </>
+      )}
+    </Control>
+  );
 }

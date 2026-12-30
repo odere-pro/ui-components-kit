@@ -94,7 +94,7 @@ test('Q-22 a bar of the Frame moves no header row of a Dialog or a Popover', () 
   const places = rulesOf(componentText('frame')).filter(({ selectors }) =>
     selectors.join(', ').includes('.ui-table[data-fits]'),
   );
-  assert.equal(places.length, 7);
+  assert.equal(places.length, 9);
   for (const { selectors } of places)
     assert.match(selectors.join(', '), /\[data-fits\]:not\(dialog \*, \[popover\] \*\)/);
 });
@@ -115,11 +115,15 @@ test('Q-28 a table that loads has the muted colour on its body text', () => {
 test('Q-29 a narrow column hides in a container under 440 px, and never in print', () => {
   const narrow = blockOf(css, '@container ui-table (width < 440px)');
   assert.ok(has(narrow, '[data-narrow-hidden]', 'display: none'));
-  const first = ':nth-child(1 of :not([data-narrow-hidden]))';
+  const first = ':nth-child(1 of :not([data-narrow-hidden], [data-middle-hidden]))';
   const line = 'border-inline-start: var(--ui-border-width) solid var(--ui-color-strong)';
   assert.ok(has(narrow, first, line));
   assert.ok(
-    has(narrow, ':nth-last-child(1 of :not([data-narrow-hidden]))', 'padding-inline-end: 0'),
+    has(
+      narrow,
+      ':nth-last-child(1 of :not([data-narrow-hidden], [data-middle-hidden]))',
+      'padding-inline-end: 0',
+    ),
   );
 });
 
@@ -131,4 +135,19 @@ test('Q-30 the box has 21 px of room only while an AgentAura works in a cell', (
       ({ selectors }) => !/data-ui-aura\](?!\[data-working)/.test(selectors.join(', ')),
     ),
   );
+});
+
+test('Q-31 a middle column hides in a container under 880 px, also under 440 px, and never in print', () => {
+  const middle = blockOf(css, '@container ui-table (width < 880px)');
+  const narrow = blockOf(css, '@container ui-table (width < 440px)');
+  assert.ok(has(middle, '[data-middle-hidden]', 'display: none'));
+  assert.ok(!has(middle, '[data-narrow-hidden]', 'display: none'));
+  assert.ok(narrow.includes(':not([data-narrow-hidden], [data-middle-hidden])'));
+  assert.ok(css.indexOf('@media not print') < css.indexOf('(width < 880px)'));
+});
+
+test('Q-33 the marked row has 1 seal line and weight 500', () => {
+  assert.ok(has(base, 'tr[data-marked] > *', 'font-weight: var(--ui-type-h4-weight)'));
+  const line = 'border-inline-start: var(--ui-border-width) solid var(--ui-color-seal)';
+  assert.ok(has(base, 'tr[data-marked] > :first-child', line));
 });

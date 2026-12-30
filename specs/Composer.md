@@ -21,10 +21,13 @@ Bottom line: a Composer is the field where the user writes to an agent, with a b
 - While `working` has a text, the Composer is in the state working. The user can still write.
 - `compose.setWorking(root, text)` of the core package sets the working text after the load. With `undefined`, the agent stops. A page in Astro calls it, because its component does not render again.
 - With `stopLabel`, the button Stop shows next to the button Send while the agent works (Q-3). If Stop has the focus when the agent stops, the focus moves to the field.
+- The slot `buttonsContent` takes more buttons of the page, such as a microphone or a [Menu](Menu.md) with a "+" (Q-9). They are next to the field, before Stop and Send. The Composer sends no event for them and never hides them: the page listens to them.
+- A button in the slot can have an [AgentAura](AgentAura.md) of its own while a model works on it, for example while it writes what the user says. No part of the Composer cuts its light, and the light goes behind the text of the field and the other buttons. The page gives 34 px of space around the Composer.
+- `maxLength` is the text limit, in the characters that the browser counts (Q-10). The browser takes no character after it, also when the user pastes a text. The words of `limitLabel` then show under the box, in a second status region. They go away when the text is shorter. They also show when the browser refuses a character of 2 units, such as an emoji, with 1 unit left.
 - The working text has `role="status"`. The region is on the page from the start, so a screen reader reads each new text (Web Content Accessibility Guidelines (WCAG) 4.1.3). It reads nothing when the agent stops: the page tells the user about the reply.
 - The aura is decoration. The words of the working text carry the state (A-4).
 - The Composer writes no `style` attribute and no inline event handler. The behaviour sets the height of the field with a property of the element.
-- Keyboard: Tab moves to the attach button, to the field, to the stop button and then to the send button.
+- Keyboard: Tab moves to the attach button, to the field, to each button of the slot, to the stop button and then to the send button.
 - Screen reader: it reads the label of the field, then the name of each button.
 - In print, the Composer does not show.
 - In forced colours, there is no aura, and the working text has the text colour of the system.
@@ -40,6 +43,8 @@ Bottom line: a Composer is the field where the user writes to an agent, with a b
 | attach | A quiet [Button](Button.md) | The parts of that spec | Opens the file dialog of the page. Only with `attachLabel` |
 | control | `textarea` | `control` | The text of the user |
 | send | A quiet [Button](Button.md) | The parts of that spec | Sends the message: the icon `arrow_up` (M-2) |
+| more buttons | `div` | `buttons` | The slot `buttonsContent`, 8 px between its parts. Only when the slot is not empty |
+| limit | `p` with `role="status"` | `limit` | The words of `limitLabel` when the text is at its limit. Only with `maxLength` |
 | stop | A quiet [Button](Button.md) | The parts of that spec | Stops the agent: the icon `stop` (M-2) |
 
 - The visible name of the field is its placeholder in the guide. A placeholder goes away, so the prop `label` gives the name with `aria-label`.
@@ -47,7 +52,7 @@ Bottom line: a Composer is the field where the user writes to an agent, with a b
 - The working text keeps the space of one line when no agent works, so the box does not move (A-4).
 - The line of the aura takes the place of the control edge, inside the size of the box. So the Composer does not get wider while an agent works.
 - The Composer and the [AgentAura](AgentAura.md) read the same style of the aura, and the same `data-working` turns it on. `compose.setWorking` calls `aura.setWorking` of the core package, then shows the stop button. A page does not put an AgentAura around a Composer.
-- The Document Object Model (DOM) order is attach, field, stop, send.
+- The Document Object Model (DOM) order is attach, field, more buttons, stop, send.
 - The buttons stay at the lower edge of the box while the field grows.
 
 ## Props
@@ -60,6 +65,8 @@ Bottom line: a Composer is the field where the user writes to an agent, with a b
 | `stopLabel` | `string` | No value | The name of the stop button. With no value, there is no stop button |
 | `attachLabel` | `string` | No value | The name of the attach button. With no value, there is no attach button |
 | `working` | `string` | No value | The working text. A value turns on the state working |
+| `maxLength` | `number` | No value | The text limit (Q-10). A whole number above 0. It needs `limitLabel` |
+| `limitLabel` | `string` | No value | The words at the limit, such as "A message has 2,000 characters or less." |
 
 | Event | Payload | When |
 |---|---|---|
@@ -68,7 +75,8 @@ Bottom line: a Composer is the field where the user writes to an agent, with a b
 | `attach` | None | The user activates the attach button |
 
 - Each event is a DOM `CustomEvent` that bubbles. See [Events](README.md#events).
-- Core refuses an empty `label` and an empty `sendLabel`.
+- The slot has one form in each library. Astro: the named slot. Svelte: the snippet. React: the prop, a React node.
+- Core refuses an empty `label` and an empty `sendLabel`, a `maxLength` with no `limitLabel`, and a `limitLabel` with no `maxLength`.
 
 ## States
 
@@ -77,6 +85,7 @@ Bottom line: a Composer is the field where the user writes to an agent, with a b
 | default | No agent works | A 1 px edge in the control colour (K-4, L-4) |
 | focus-visible | The field has the focus | The 2 px ring in `color.focus` around the box, 2 px outside its edge. While an agent works, the ring is 3 px outside the line of the aura, and the light starts 3 px outside the ring (L-4, A-4, Q-6) |
 | working | `working` has a text | The aura fades in, and the working text shows with one pass of the light band for each new text (A-4, M-3) |
+| at the limit | The text has `maxLength` characters | The words of `limitLabel` show 8 px under the box, in the Small role and the muted colour (Q-10) |
 | print | The page prints | No Composer and no aura (C-8, A-4) |
 
 - The aura: the light goes to its full strength 2 times and stops after 5 s. Then the line and the light at 72% stay (A-4).
@@ -96,8 +105,8 @@ The component style reads only `--ui-*` variables.
 | `height.control` | `--ui-height-control` | 34 px | L-3, K-1 | The buttons |
 | `radius.large` | `--ui-radius-large` | 13 px | L-3, L-5 | The corners of the box |
 | `space.4` | `--ui-space-4` | 13 px | A-5 | The edge to the text at the start side |
-| `space.3` | `--ui-space-3` | 8 px | A-5 | The edge to a button, between the parts, and the working text to the box |
-| `type.body.*`, `type.small.*` | `--ui-type-body-*`, `--ui-type-small-*` | The roles of T-2 | T-2 | The field and the working text |
+| `space.3` | `--ui-space-3` | 8 px | A-5 | The edge to a button, between the parts, the working text to the box, and the box to the words of the limit |
+| `type.body.*`, `type.small.*` | `--ui-type-body-*`, `--ui-type-small-*` | The roles of T-2 | T-2 | The field, the working text and the words of the limit |
 | `size.icon.inline` | `--ui-size-icon-inline` | 16 px | M-1 | The icon of the working text and of each button. The icon carries its own size: no token yet (SQ-6) |
 | `duration.working`, `easing.working` | `--ui-duration-working`, `--ui-easing-working` | 2 s, linear | M-3 | One pass of the light band |
 | `duration.menu`, `easing.enter` | `--ui-duration-menu`, `--ui-easing-enter` | 450 ms | A-4 | The aura fades in and out |
@@ -124,13 +133,15 @@ The component style reads only `--ui-*` variables.
 |---|---|---|
 | `default` | `{ label: "Reply to the agent", placeholder: "Reply to the agent", sendLabel: "Send", attachLabel: "Attach a file" }` | The empty field |
 | `working` | `{ label: "Reply to the agent", placeholder: "Reply to the agent", sendLabel: "Send", stopLabel: "Stop the agent", working: "agent-2 is writing a reply" }` | The aura, the working text and the stop button |
+| `limit` | `{ label: "Reply to the agent", placeholder: "Reply to the agent", sendLabel: "Send", maxLength: 40, limitLabel: "A message has 40 characters or less." }` | The text limit. The story writes to the limit |
 | `long` | `{ label: "Reply to the agent with the next step of the weekly report", placeholder: "Reply to the agent with the next step of the weekly report", sendLabel: "Send", working: "agent-2 reads the orders of each store and compares them with the week before" }` | A long working text |
 
+- The story `ButtonsContent` has a Menu and a microphone in the slot. An AgentAura works around the microphone.
 - The story `Grown` has 5 lines, then 8 lines. The story `Keyboard` types with the keys. The story `Writes` has the focus ring and the aura together. The story `Starts` turns the state working on and off.
 
 ## Questions to the owner
 
-No question is open. The owner answered each one on 2026-12-22 with "accept recommended". On 2026-12-23 the owner chose a new look of the aura, option A of A-4.
+Q-9 and Q-10 are open. The owner answered each other one on 2026-12-22 with "accept recommended". On 2026-12-23 the owner chose a new look of the aura, option A of A-4.
 
 | ID | Question | Answer | Home |
 |---|---|---|---|
@@ -142,3 +153,5 @@ No question is open. The owner answered each one on 2026-12-22 with "accept reco
 | Q-6 | The aura and the focus ring at the same time | A: the ring is outside the aura and always shows | Rule A-4 |
 | Q-7 | The light band of the working text | A: muted, with a band in `color.text` | Rule A-4 |
 | Q-8 | The ground of the box | No fill, as [Field](Field.md) Q-2 | Rule A-5 |
+| Q-9 | Where are more buttons of the page? | Open. Option A, built until the owner answers: 1 slot after the field, before Stop and Send. Option B: 2 slots, 1 at each side of the field, so a "+" sits in the place of the attach button | Rule A-5 |
+| Q-10 | What shows at the text limit? | Open. Option A, built: the words under the box, only at the limit. Option B: a count that always shows, such as "38 of 40" | Rule A-5 |

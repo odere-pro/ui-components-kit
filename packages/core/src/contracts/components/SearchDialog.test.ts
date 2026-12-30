@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  cutNote,
+  resultShortcuts,
   searchDialog,
   searchDialogEvents,
   searchDialogProblems,
@@ -95,8 +97,44 @@ describe('SearchDialog: a search window with results in groups', () => {
     ]);
   });
 
-  it('names its 4 events', () => {
-    expect(searchDialogEvents).toEqual(['searchText', 'choose', 'chooseAction', 'compose']);
+  it('refuses the keys of a Mac alone, and a total that no text tells', () => {
+    expect(searchDialogProblems(group([{ label: 'A', href: '/a', macKeys: ['⌘', 'A'] }]))).toEqual([
+      'groups[0].items[0]: macKeys need keys',
+    ]);
+    expect(searchDialogProblems({ ...base, total: 40 })).toEqual([
+      'total: it needs a cutText, so the user knows that more results exist',
+    ]);
+  });
+
+  it('tells that the results are cut only while the page has more', () => {
+    const text = '{shown} of {total}';
+    expect(cutNote(text, 5, 40)).toBe('5 of 40');
+    for (const [given, total] of [
+      [5, 5],
+      [0, 40],
+      [5, undefined],
+    ] as const)
+      expect(cutNote(text, given, total)).toBe('');
+    expect(cutNote(undefined, 5, 40)).toBe('');
+  });
+
+  it('gives a screen reader the keys of a result and the key of its actions', () => {
+    const keys = ['Ctrl', 'I'];
+    const actions = [{ value: 'copy', label: 'Copy' }];
+    expect(resultShortcuts({ keys, actions }, true)).toBe('Control+I Alt+Enter');
+    expect(resultShortcuts({ keys, actions }, false)).toBe('Control+I');
+    expect(resultShortcuts({ actions }, true)).toBe('Alt+Enter');
+    expect(resultShortcuts({}, true)).toBeUndefined();
+  });
+
+  it('names its 5 events', () => {
+    expect(searchDialogEvents).toEqual([
+      'openSearch',
+      'searchText',
+      'choose',
+      'chooseAction',
+      'compose',
+    ]);
   });
 
   checkFixtures([searchDialog]);

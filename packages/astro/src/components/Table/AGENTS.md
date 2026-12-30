@@ -36,6 +36,7 @@ All files of the Table are in this folder: the code, the example, the stories an
 | `stories/TableChoices.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableFramed.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableLayers.stories.ts` | More cases in Storybook, each with its check |
+| `stories/TableLooks.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableNotes.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableRings.stories.ts` | More cases in Storybook, each with its check |
 | `stories/TableSlot.stories.ts` | More cases in Storybook, each with its check |
@@ -49,7 +50,7 @@ All files of the Table are in this folder: the code, the example, the stories an
 The component needs:
 
 - Other components: [VisuallyHidden](../VisuallyHidden)
-- Shared files: [page-binds.ts](../../page-binds.ts)
+- Shared files: [page-binds.ts](../../page-binds.ts), [table/Bar.astro](../../table/Bar.astro)
 - Packages: `@odere-pro/ui-components-kit-core`, `@odere-pro/ui-components-kit-css`, `@odere-pro/ui-components-kit-icons`
 
 If you change a file or an import, run `make docs guides`. It keeps the text under "Facts".

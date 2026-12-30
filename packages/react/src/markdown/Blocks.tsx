@@ -75,6 +75,8 @@ function DrawnNode({ node, context }: One) {
       return <span id={node.id} tabIndex={-1} />;
     case 'divider':
       return <Divider />;
+    case 'slot':
+      return context.slotContent && <div data-part="slot">{context.slotContent(node.name)}</div>;
     case 'figure':
       return (
         <Figure

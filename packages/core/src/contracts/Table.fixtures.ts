@@ -94,4 +94,64 @@ export const tableFixtures = {
     loadingLabel: 'Loading the orders',
   },
   narrowHidden: { ...stores, narrowHidden: [1, 2] },
+  middleHidden: { ...stores, middleHidden: [1], narrowHidden: [2] },
+  mutedRows: {
+    caption: 'Suppliers of the stores',
+    head: ['Supplier', 'State', 'Orders'],
+    rows: [
+      ['Wool mill', 'In use', '12'],
+      ['Glass works', 'Stopped in May', '0'],
+      ['Paper house', 'In use', '7'],
+    ],
+    numeric: [2],
+    mutedRows: [1],
+  },
+  markedRow: { ...stores, markedRow: 1, markedLabel: 'Your store' },
+  bars: {
+    caption: 'Boxes on the shelves of each store',
+    head: ['Store', 'City', 'Used'],
+    rows: [
+      ['North', 'Uppsala', '82%'],
+      ['Old town', 'Södermalm', '104%'],
+      ['South', 'Malmö', '8%'],
+    ],
+    numeric: [2],
+    barColumn: 2,
+    bars: [
+      { value: 82, limit: 100 },
+      { value: 104, limit: 100 },
+      { value: 8, limit: 100 },
+    ],
+    total: ['All stores', '', '65%'],
+  },
+  breakWords: {
+    caption: 'Files of the last import',
+    head: ['File', 'Rows'],
+    rows: [
+      ['orders-of-each-store-and-each-warehouse-of-the-north-2026-12.csv', '2 079'],
+      ['returns.csv', '12'],
+    ],
+    numeric: [1],
+    breakWords: [0],
+  },
+  wrapHead: {
+    caption: 'Returns of each store',
+    head: ['Store', 'Reason of the return', 'Days to the refund'],
+    rows: [
+      ['North', 'Too small', '3'],
+      ['South', 'Damaged', '5'],
+    ],
+    numeric: [2],
+    wrapHead: true,
+  },
+  headHidden: {
+    caption: 'Facts of order 2178',
+    head: ['Fact', 'Value'],
+    rows: [
+      ['Store', 'North'],
+      ['Sent', '12 May'],
+      ['Weight', '2.4 kg'],
+    ],
+    headHidden: true,
+  },
 } satisfies Fixtures<TableProps>;

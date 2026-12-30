@@ -15,12 +15,17 @@ import Link from '../Link/Link.tsx';
 export type BreadcrumbsProps = Own & Omit<ComponentProps<'nav'>, keyof Own | 'children'>;
 
 export default function Breadcrumbs(props: BreadcrumbsProps) {
-  const { label, items, ...attributes } = givenProps(
+  const { label, items, inBar, ...attributes } = givenProps(
     breadcrumbs.props,
     checked('Breadcrumbs', props, breadcrumbsProblems),
   );
   const last = items.length - 1;
-  const own = { className: 'ui-breadcrumbs', 'data-part': 'root', 'aria-label': label };
+  const own = {
+    className: 'ui-breadcrumbs',
+    'data-part': 'root',
+    'data-in-bar': inBar === true ? '' : undefined,
+    'aria-label': label,
+  };
   return (
     <nav {...rootAttributes(own, attributes)}>
       <ol role="list" data-part="list">

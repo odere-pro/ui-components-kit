@@ -25,9 +25,11 @@ All files of the Frame are in this folder: the code, the example, the stories an
 | `example/Frame.astro` | The example: the code to copy for a first use |
 | `example/FrameExample.stories.ts` | Shows the example in Storybook |
 | `stories/Frame.stories.ts` | The states in Storybook, each with its check |
+| `stories/FrameBars.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FrameCases.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FrameControls.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FrameGlass.stories.ts` | More cases in Storybook, each with its check |
+| `stories/FrameSides.stories.ts` | More cases in Storybook, each with its check |
 | `stories/FrameTop.stories.ts` | More cases in Storybook, each with its check |
 | `stories/StoryBar.astro` | Used by the stories only |
 | `stories/StoryBarList.astro` | Used by the stories only |

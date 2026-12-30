@@ -21,6 +21,7 @@ import Table from '../components/Table/Table.astro';
 import TaskMark from '../list/TaskMark.astro';
 import Diff from './Diff.astro';
 import Inlines from './Inlines.astro';
+import Slot from './Slot.astro';
 
 interface Props {
   nodes: readonly BlockNode[];
@@ -67,6 +68,8 @@ const diffWords = diffWordsOf(texts);
       return <span id={node.id} tabindex="-1" />;
     case 'divider':
       return <Divider />;
+    case 'slot':
+      return <Slot name={node.name} content={context.slotContent} />;
     case 'figure':
       return (
         <Figure

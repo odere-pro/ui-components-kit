@@ -1,8 +1,10 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { blockOf, componentText, mediaOf, rulesOf } from './test/read.ts';
+import { join } from 'node:path';
+import { blockOf, components, componentText, mediaOf, rulesOf, withImports } from './test/read.ts';
 
-const css = componentText('bar-list');
+const own = componentText('bar-list');
+const css = withImports(join(components, 'bar-list.css'));
 
 const declared = (text: string, selector: string, declaration: string): boolean =>
   rulesOf(text).some(
@@ -27,7 +29,11 @@ test('K-7 a row is 34 px high, and 55 px on a touch screen', () => {
   const height = (size: string) =>
     `padding-block: calc((var(--ui-size-row-${size}) - var(--ui-type-body-line-height)) / 2)`;
   assert.ok(declared(css, ROW, height('compact')));
-  assert.ok(declared(mediaOf(css, '(pointer: coarse)'), ROW, height('comfortable')));
+  const touch = mediaOf(own, '(pointer: coarse)');
+  assert.ok(declared(touch, ROW, height('comfortable')));
+  const last = own.slice(own.lastIndexOf('@media (pointer: coarse)'));
+  assert.ok(declared(last, `${ROW}:has(> .ui-link)`, height('comfortable')));
+  assert.ok(own.indexOf('@container ui-bar-list') < own.lastIndexOf('@media (pointer: coarse)'));
 });
 
 test('K-9 a container under 440 px puts the bar and the note on lines of their own', () => {

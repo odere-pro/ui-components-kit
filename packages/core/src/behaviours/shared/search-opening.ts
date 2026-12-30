@@ -61,3 +61,23 @@ export function bindOpening(setup: OpeningSetup): void {
   page.addEventListener('keydown', onSlash, { signal });
   page.addEventListener('click', onOpener, { signal });
 }
+
+export function bindLeaving({
+  layer,
+  signal,
+  close,
+}: Pick<OpeningSetup, 'layer' | 'signal' | 'close'>): void {
+  let outside = false;
+  const onCancel = (event: Event): void => {
+    if (event.target !== layer) return;
+    event.preventDefault();
+    close();
+  };
+  const onPress = ({ target }: Event): void => void (outside = target === layer);
+  const onClick = ({ target }: Event): void => {
+    if (outside && target === layer) close();
+  };
+  layer.addEventListener('cancel', onCancel, { signal });
+  layer.addEventListener('pointerdown', onPress, { signal });
+  layer.addEventListener('click', onClick, { signal });
+}

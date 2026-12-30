@@ -23,7 +23,7 @@
 
   const uid = $props.id();
   const { actions, ...props }: Props = $props();
-  const { label, items, current, closeHint, ...attributes } = $derived(
+  const { label, items, current, closeHint, closeLabel, ...attributes } = $derived(
     givenProps(
       tabs.props,
       checked('Tabs', props, (given) => [
@@ -53,6 +53,7 @@
         </svelte:element>{#if item.closable === true}<button
             type="button"
             data-part="close"
+            title={closeLabel}
             aria-hidden="true"
             tabindex="-1"
           >

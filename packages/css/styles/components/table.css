@@ -1,5 +1,7 @@
 @layer reset, tokens, base, components;
 
+@import url('../shared/bars.css');
+
 @layer components {
   .ui-table {
     position: relative;
@@ -236,12 +238,12 @@
     cursor: default;
   }
 
-  .ui-table:has(> table > tbody > tr[aria-current='true']) tr > :first-child,
+  .ui-table:has(> table > tbody > tr:is([aria-current='true'], [data-marked])) tr > :first-child,
   .ui-table:has(> table > tbody > tr > * > [data-ui-choose-row]) tr > :first-child {
     padding-inline-start: var(--ui-space-3);
   }
 
-  .ui-table:has(> table > tbody > tr[aria-current='true']) tr > :last-child,
+  .ui-table:has(> table > tbody > tr:is([aria-current='true'], [data-marked])) tr > :last-child,
   .ui-table:has(> table > tbody > tr > * > [data-ui-choose-row]) tr > :last-child {
     padding-inline-end: var(--ui-space-3);
   }
@@ -255,6 +257,11 @@
     > tr[aria-current='true']
     > :first-child {
     border-inline-start: var(--ui-border-width) solid var(--ui-color-strong);
+    padding-inline-start: calc(var(--ui-space-3) - var(--ui-border-width));
+  }
+
+  .ui-table:has(> table > tbody > tr[data-marked]) tbody > tr[data-marked] > :first-child {
+    border-inline-start: var(--ui-border-width) solid var(--ui-color-seal);
     padding-inline-start: calc(var(--ui-space-3) - var(--ui-border-width));
   }
 
@@ -272,8 +279,46 @@
     letter-spacing: var(--ui-type-small-letter-spacing);
   }
 
-  .ui-table:has(> table > thead [data-narrow-hidden]) {
+  .ui-table:has(> table [data-part='bar']),
+  .ui-table:has(> table > thead :is([data-narrow-hidden], [data-middle-hidden])) {
     container: ui-table / inline-size;
+  }
+
+  .ui-table[data-head-hidden] > table > thead th {
+    block-size: 0;
+    padding-block: 0;
+    border: 0;
+    line-height: 0;
+  }
+
+  .ui-table[data-wrap-head] > table > thead th {
+    white-space: normal;
+  }
+
+  .ui-table :is(tbody, tfoot) > tr > [data-break-words] {
+    min-inline-size: var(--ui-space-8);
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .ui-table tbody > tr[data-muted] > * {
+    color: var(--ui-color-muted);
+  }
+
+  .ui-table tbody > tr[data-marked] > * {
+    font-weight: var(--ui-type-h4-weight);
+  }
+
+  .ui-table :is(tbody, tfoot) > tr > :has(> [data-part='bar']) {
+    white-space: nowrap;
+  }
+
+  .ui-table [data-part='bar'] {
+    display: inline-block;
+    inline-size: var(--ui-space-8);
+    block-size: var(--ui-space-3);
+    margin-inline-start: var(--ui-space-4);
+    vertical-align: middle;
   }
 
   .ui-table [data-num],
@@ -331,6 +376,24 @@
   .ui-table[data-fits] > table > tbody :is(tr, tr *) {
     scroll-margin-block-start: calc(
       var(--ui-type-label-line-height) + var(--ui-space-3) + var(--ui-border-width)
+    );
+  }
+
+  .ui-table[data-fits][data-wrap-head] > table > tbody :is(tr, tr *) {
+    scroll-margin-block-start: calc(
+      3 * var(--ui-type-label-line-height) + var(--ui-space-3) + var(--ui-border-width)
+    );
+  }
+
+  .ui-frame:has(> [data-slot])
+    > :is(main, [data-slot='right'])
+    .ui-table[data-fits][data-wrap-head]:not(dialog *, [popover] *)
+    > table
+    > tbody
+    :is(tr, tr *) {
+    scroll-margin-block-start: calc(
+      var(--ui-height-large) + 3 * var(--ui-type-label-line-height) + var(--ui-space-3) +
+        var(--ui-border-width)
     );
   }
 
@@ -437,45 +500,119 @@
   }
 
   @media not print {
-    @container ui-table (width < 440px) {
-      .ui-table [data-narrow-hidden] {
+    @container ui-table (width < 880px) {
+      .ui-table [data-middle-hidden] {
         display: none;
       }
 
-      .ui-table tr > :nth-last-child(1 of :not([data-narrow-hidden])) {
+      .ui-table tr > :nth-last-child(1 of :not([data-middle-hidden])) {
         padding-inline-end: 0;
       }
 
-      .ui-table:has(> table > tbody > tr[aria-current='true'])
+      .ui-table:has(> table > tbody > tr:is([aria-current='true'], [data-marked]))
         tr
-        > :nth-child(1 of :not([data-narrow-hidden])),
+        > :nth-child(1 of :not([data-middle-hidden])),
       .ui-table:has(> table > tbody > tr > * > [data-ui-choose-row])
         tr
-        > :nth-child(1 of :not([data-narrow-hidden])),
+        > :nth-child(1 of :not([data-middle-hidden])),
       .ui-table:has(> table > tbody[data-closed-label][data-open-label])
         tr
-        > :nth-child(1 of :not([data-narrow-hidden])) {
+        > :nth-child(1 of :not([data-middle-hidden])) {
         padding-inline-start: var(--ui-space-3);
       }
 
-      .ui-table:has(> table > tbody > tr[aria-current='true'])
+      .ui-table:has(> table > tbody > tr:is([aria-current='true'], [data-marked]))
         tr
-        > :nth-last-child(1 of :not([data-narrow-hidden])),
+        > :nth-last-child(1 of :not([data-middle-hidden])),
       .ui-table:has(> table > tbody > tr > * > [data-ui-choose-row])
         tr
-        > :nth-last-child(1 of :not([data-narrow-hidden])),
+        > :nth-last-child(1 of :not([data-middle-hidden])),
       .ui-table:has(> table > tbody[data-closed-label][data-open-label])
         tr
-        > :nth-last-child(1 of :not([data-narrow-hidden])) {
+        > :nth-last-child(1 of :not([data-middle-hidden])) {
         padding-inline-end: var(--ui-space-3);
       }
 
       .ui-table:has(> table > tbody > tr[aria-current='true'])
         tbody
         > tr[aria-current='true']
-        > :nth-child(1 of :not([data-narrow-hidden])) {
+        > :nth-child(1 of :not([data-middle-hidden])) {
         border-inline-start: var(--ui-border-width) solid var(--ui-color-strong);
         padding-inline-start: calc(var(--ui-space-3) - var(--ui-border-width));
+      }
+
+      .ui-table:has(> table > tbody > tr[data-marked])
+        tbody
+        > tr[data-marked]
+        > :nth-child(1 of :not([data-middle-hidden])) {
+        border-inline-start: var(--ui-border-width) solid var(--ui-color-seal);
+        padding-inline-start: calc(var(--ui-space-3) - var(--ui-border-width));
+      }
+    }
+
+    @container ui-table (width < 440px) {
+      .ui-table [data-narrow-hidden] {
+        display: none;
+      }
+
+      .ui-table tr > :nth-last-child(1 of :not([data-narrow-hidden], [data-middle-hidden])) {
+        padding-inline-end: 0;
+      }
+
+      .ui-table:has(> table > tbody > tr:is([aria-current='true'], [data-marked]))
+        tr
+        > :nth-child(1 of :not([data-narrow-hidden], [data-middle-hidden])),
+      .ui-table:has(> table > tbody > tr > * > [data-ui-choose-row])
+        tr
+        > :nth-child(1 of :not([data-narrow-hidden], [data-middle-hidden])),
+      .ui-table:has(> table > tbody[data-closed-label][data-open-label])
+        tr
+        > :nth-child(1 of :not([data-narrow-hidden], [data-middle-hidden])) {
+        padding-inline-start: var(--ui-space-3);
+      }
+
+      .ui-table:has(> table > tbody > tr:is([aria-current='true'], [data-marked]))
+        tr
+        > :nth-last-child(1 of :not([data-narrow-hidden], [data-middle-hidden])),
+      .ui-table:has(> table > tbody > tr > * > [data-ui-choose-row])
+        tr
+        > :nth-last-child(1 of :not([data-narrow-hidden], [data-middle-hidden])),
+      .ui-table:has(> table > tbody[data-closed-label][data-open-label])
+        tr
+        > :nth-last-child(1 of :not([data-narrow-hidden], [data-middle-hidden])) {
+        padding-inline-end: var(--ui-space-3);
+      }
+
+      .ui-table:has(> table > tbody > tr[aria-current='true'])
+        tbody
+        > tr[aria-current='true']
+        > :nth-child(1 of :not([data-narrow-hidden], [data-middle-hidden])) {
+        border-inline-start: var(--ui-border-width) solid var(--ui-color-strong);
+        padding-inline-start: calc(var(--ui-space-3) - var(--ui-border-width));
+      }
+
+      .ui-table:has(> table > tbody > tr[data-marked])
+        tbody
+        > tr[data-marked]
+        > :nth-child(1 of :not([data-narrow-hidden], [data-middle-hidden])) {
+        border-inline-start: var(--ui-border-width) solid var(--ui-color-seal);
+        padding-inline-start: calc(var(--ui-space-3) - var(--ui-border-width));
+      }
+
+      .ui-table [data-part='bar'] {
+        display: block;
+        inline-size: 100%;
+        min-inline-size: var(--ui-space-7);
+        margin-block-start: var(--ui-space-2);
+        margin-inline-start: 0;
+      }
+
+      .ui-table [data-part='bar']:empty {
+        display: none;
+      }
+
+      .ui-table[data-compact] tbody > tr > :has(> [data-part='bar']) {
+        padding-block-end: var(--ui-space-2);
       }
     }
   }

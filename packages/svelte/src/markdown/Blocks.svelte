@@ -72,7 +72,10 @@
   {:else if node.type === 'callout'}<Callout label={node.label} icon={node.icon}>
       <Blocks nodes={node.children} {context} />
     </Callout>{:else if node.type === 'anchor'}<span id={node.id} tabindex="-1"
-    ></span>{:else if node.type === 'divider'}<Divider />{:else if node.type === 'figure'}<Figure
+    ></span>{:else if node.type === 'divider'}<Divider
+    />{:else if node.type === 'slot'}{#if context.slotContent}<div data-part="slot">
+        {@render context.slotContent(node.name)}
+      </div>{/if}{:else if node.type === 'figure'}<Figure
       src={node.src}
       alt={node.alt}
       {...node.caption === '' ? {} : { caption: node.caption }}

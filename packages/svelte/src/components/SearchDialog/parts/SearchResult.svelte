@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { GivenGroup } from '@odere-pro/ui-components-kit-core';
+  import { keySetsOf, resultShortcuts, type GivenGroup } from '@odere-pro/ui-components-kit-core';
   import { moreHorizontal16 } from '@odere-pro/ui-components-kit-icons';
   import { iconNamed } from '../../../icon-named.ts';
   import VisuallyHidden from '../../VisuallyHidden/VisuallyHidden.svelte';
@@ -15,8 +15,9 @@
       ? { type: 'button', 'data-value': item.value ?? item.label }
       : { href: item.href }}
     {...hasMenu && item.actions !== undefined
-      ? { 'data-actions': JSON.stringify(item.actions), 'aria-keyshortcuts': 'Alt+Enter' }
+      ? { 'data-actions': JSON.stringify(item.actions) }
       : {}}
+    aria-keyshortcuts={resultShortcuts(item, hasMenu)}
     data-part="result"
     data-filter={item.filter}
     role="option"
@@ -40,7 +41,14 @@
         </span>{' '}<span data-part="context">{item.context}</span>{/if}
     </span>{#if item.endText !== undefined}{' '}<span data-part="end">
         {item.endText}
-      </span>{/if}{#if hasEnter}<kbd data-part="enter" aria-hidden="true">↵</kbd>{/if}
+      </span>{/if}{#each keySetsOf(item) as { signs, mac }, set (set)}<span
+        data-part="keys"
+        data-ui-mac={mac}
+        hidden={mac === 'true'}
+        aria-hidden="true"
+      >
+        {#each signs as sign, at (at)}<kbd>{sign}</kbd>{/each}
+      </span>{/each}{#if hasEnter}<kbd data-part="enter" aria-hidden="true">↵</kbd>{/if}
   </svelte:element>{/snippet}
 
 {#if hasMenu && item.actions !== undefined}<div>

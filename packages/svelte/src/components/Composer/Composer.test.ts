@@ -54,6 +54,19 @@ describe('Composer renders a native form that waits for its behaviour', () => {
     expect(html).not.toMatch(/(class|data-part)="[^"]*aura/);
   });
 
+  it('writes the text limit on the field, and an empty status region with its words', async () => {
+    const html = await render(fixtures.limit);
+    expect(/<textarea[^>]*>/.exec(html)?.[0]).toMatch(/\smaxlength="40"/i);
+    expect(html).toMatch(
+      /<p data-part="limit" role="status" data-text="A message has 40 characters or less\."[^>]*><\/p>/,
+    );
+    expect(await render(fixtures.default)).not.toContain('data-part="limit"');
+  });
+
+  it('writes no place for more buttons when the slot is empty', async () => {
+    expect(await render(fixtures.default)).not.toContain('data-part="buttons"');
+  });
+
   it('refuses an empty label', async () => {
     await expect(render({ ...fixtures.default, label: '' })).rejects.toThrow(
       'Composer: label: the text is empty',

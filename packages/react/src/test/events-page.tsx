@@ -2,6 +2,7 @@ import { StrictMode, type ComponentType } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import * as core from '@odere-pro/ui-components-kit-core';
+import AppNav from '../components/AppNav/AppNav.tsx';
 import CardGrid from '../components/CardGrid/CardGrid.tsx';
 import ChangePreview from '../components/ChangePreview/ChangePreview.tsx';
 import Composer from '../components/Composer/Composer.tsx';
@@ -9,6 +10,7 @@ import Dialog from '../components/Dialog/Dialog.tsx';
 import EmptyState from '../components/EmptyState/EmptyState.tsx';
 import ErrorNote from '../components/ErrorNote/ErrorNote.tsx';
 import FileField from '../components/FileField/FileField.tsx';
+import Frame from '../components/Frame/Frame.tsx';
 import InlineDiff from '../components/InlineDiff/InlineDiff.tsx';
 import Menu from '../components/Menu/Menu.tsx';
 import Pager from '../components/Pager/Pager.tsx';
@@ -29,6 +31,7 @@ type Part = readonly [component: ComponentType<never>, props: object];
 export type Heard = { by: string; detail: unknown };
 
 const parts: Partial<Record<keyof ComponentEvents, Part>> = {
+  AppNav: [AppNav, { ...core.appNav.fixtures.buttonItem }],
   CardGrid: [CardGrid, { ...core.cardGrid.fixtures.arrange }],
   ChangePreview: [ChangePreview, core.changePreview.fixtures.default],
   Composer: [
@@ -39,6 +42,7 @@ const parts: Partial<Record<keyof ComponentEvents, Part>> = {
   EmptyState: [EmptyState, core.emptyState.fixtures.default],
   ErrorNote: [ErrorNote, core.errorNote.fixtures.default],
   FileField: [FileField, core.fileField.fixtures.default],
+  Frame: [Frame, { ...core.frame.fixtures.sideControls }],
   InlineDiff: [InlineDiff, core.inlineDiff.fixtures.default],
   Menu: [Menu, core.menu.fixtures.default],
   Pager: [Pager, core.pager.fixtures.default],
@@ -67,6 +71,7 @@ export const show = (
   event: string,
   [first, then]: readonly [first: string | undefined, then: string | undefined],
 ): void => {
+  core.sideColumns.setSideOpen(document, 'left', true);
   root?.unmount();
   heard = [];
   const part = parts[name];

@@ -68,7 +68,7 @@ describe('the facts of this version', () => {
 
   it('name no other framework, and no way that only a script of a page needs', () => {
     const otherWords =
-      /astro|svelte|snippet|set:html|\$state|the build (stops|fails)|build time|\bslots?\b(?!")|formMessages|toastMessages|compose\.set|aura\.set|showResults|closeReviewPanel|setAgentState/i;
+      /astro|svelte|snippet|set:html|\$state|the build (stops|fails)|build time|\bslots?\b(?!"|: \w+ -->)|formMessages|toastMessages|compose\.set|aura\.set|showResults|closeReviewPanel|setAgentState/i;
     const lines = [...files].flatMap(([name, text]) =>
       withoutHeading(text).flatMap((line) => (otherWords.test(line) ? [`${name}: ${line}`] : [])),
     );
@@ -86,6 +86,7 @@ describe('the facts of this version', () => {
   it('name each slot as the prop of the component', () => {
     expect(page('Dialog.md')).toContain('\n## Slots\n\n- `children`: ');
     expect(page('Table.md')).toContain('\n## Slots\n\n- `rowsContent`: ');
+    expect(page('Markdown.md')).toContain('Write `<!-- slot: orders -->` on its own line');
   });
 
   it('hold no internal word', () => {

@@ -22,6 +22,12 @@ const press = (value: string): Case<null> => ({ steps: [button(value)], detail: 
 const trigger = '[data-ui-search-dialog] > button';
 
 const cases: Cases = {
+  AppNav: {
+    chooseItem: {
+      steps: ['[data-part="list"] button[data-value="new-order"]'],
+      detail: { value: 'new-order' },
+    },
+  },
   CardGrid: {
     moveCard: {
       steps: ['[data-part="later"]:not([aria-disabled])'],
@@ -45,6 +51,12 @@ const cases: Cases = {
     chooseFiles: {
       steps: [['input[type="file"]', 'orders.csv']],
       detail: { files: [{} as File], refused: [] },
+    },
+  },
+  Frame: {
+    changeSide: {
+      steps: ['[data-part="left-toggle"] > button'],
+      detail: { side: 'left', open: false },
     },
   },
   InlineDiff: {
@@ -79,6 +91,7 @@ const cases: Cases = {
     chooseRow: { steps: ['tbody tr:nth-child(2) td'], detail: { row: 1 } },
   },
   SearchDialog: {
+    openSearch: { steps: [trigger], detail: null },
     searchText: {
       steps: [trigger, ['input', 'order']],
       detail: { text: 'order', filter: '' },

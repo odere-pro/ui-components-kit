@@ -12,7 +12,11 @@ export const WORDS: readonly (readonly [RegExp, string])[] = [
   [/\b(left|right) slot\b/g, 'snippet `$1`'],
   [/`set:html`/g, '`{@html}`'],
   [/\beach side slot\b/g, 'each side column'],
-  [/\bslot(s?)\b/g, 'snippet$1'],
+  [
+    /\bgive the part in a slot with the name `orders`/g,
+    'give the part when the snippet gets the name `orders`',
+  ],
+  [/\bslot(s?)\b(?!: \w+ -->)/g, 'snippet$1'],
   [/\bThe build stops\b/g, 'The component throws an error'],
   [/\bfails the build\b/g, 'makes the component throw an error'],
   [/, or a `tree` in Astro\b/g, ', or a `tree`'],

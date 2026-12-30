@@ -38,6 +38,7 @@ export * as sliderValue from './slider.ts';
 export * as stateChange from './state-change.ts';
 export * as stickyHeads from './sticky-heads.ts';
 export * as summary from './summary.ts';
+export * as tableScroll from './table-scroll.ts';
 export * as statusItems from './status-items.ts';
 export * as tableChoices from './table-choices.ts';
 export * as tabList from './tab-list.ts';

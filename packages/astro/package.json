@@ -34,6 +34,7 @@
     "src/list/*.astro",
     "src/markdown/*.astro",
     "src/markdown/draw.ts",
+    "src/table/*.astro",
     "src/icon-named.ts",
     "src/page-binds.ts"
   ],

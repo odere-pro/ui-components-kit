@@ -1,6 +1,6 @@
 # @odere-pro/ui-components-kit-icons
 
-The icons of [ui-components-kit](https://github.com/odere-pro/ui-components-kit): 77 icons at 16 and 20 px, as SVG strings. A bundler keeps only the icons that you import.
+The icons of [ui-components-kit](https://github.com/odere-pro/ui-components-kit): 78 icons at 16 and 20 px, as SVG strings. A bundler keeps only the icons that you import.
 
 ## Install
 
