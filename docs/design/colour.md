@@ -326,5 +326,6 @@ Code computed each ratio with the formula of C-5.
 - Light and dark set the CSS property `color-scheme` to their own mode, so the parts that the browser draws follow the mode. Print sets `color-scheme` to `light`.
 - When the page prints, the print values of C-8 apply, whatever `data-mode` says.
 - A picture keeps its own tones in both modes.
-- The `ModeSwitch` is a toggle with one label, such as "Dark mode". It is pressed in the dark mode and has the look of K-1 in [components.md](components.md).
+- The `ModeSwitch` is a toggle with an icon alone. The icon shows the mode that a press gives: a sun in the dark mode, and a moon that opens to the right in the light mode. K-1 of [components.md](components.md) has its look.
+- The `ModeSwitch` has one label for a screen reader, such as "Dark mode". It is pressed in the dark mode.
 - The one-letter shortcut of `ModeSwitch` works only while `ModeSwitch` has focus (WCAG 2.1.4).

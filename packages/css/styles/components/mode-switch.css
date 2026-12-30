@@ -1,15 +1,42 @@
 @layer reset, tokens, base, components;
 
+@import url('./visually-hidden.css');
+
 @layer components {
   .ui-mode-switch {
     display: inline-flex;
-    max-inline-size: 100%;
   }
 
-  .ui-mode-switch > button:not([hidden]) {
-    display: inline-grid;
-    grid-template-columns: minmax(0, auto);
-    overflow-wrap: break-word;
+  .ui-mode-switch > .ui-button[aria-pressed] {
+    background: var(--ui-color-fill-quiet);
+    color: var(--ui-color-text);
+  }
+
+  .ui-mode-switch > .ui-button[aria-pressed]:hover:not(:disabled) {
+    background: var(--ui-color-fill-quiet-hover);
+  }
+
+  .ui-mode-switch > .ui-button[aria-pressed]:active:not(:disabled) {
+    background: var(--ui-color-fill-quiet-pressed);
+  }
+
+  .ui-mode-switch > .ui-button[aria-pressed] > svg {
+    color: inherit;
+  }
+
+  .ui-mode-switch > .ui-button > svg:nth-of-type(2) {
+    scale: -1 1;
+  }
+
+  .ui-mode-switch > .ui-button[aria-pressed='true'] > svg:nth-of-type(2),
+  .ui-mode-switch > .ui-button[aria-pressed='false'] > svg:nth-of-type(1) {
+    display: none;
+  }
+
+  @media (forced-colors: active) {
+    .ui-mode-switch > .ui-button[aria-pressed] {
+      forced-color-adjust: auto;
+    }
   }
 
   @media print {

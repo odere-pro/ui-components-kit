@@ -1,7 +1,7 @@
 import { mode, modeSwitch } from '@odere-pro/ui-components-kit-core';
-import { expect, userEvent, waitFor } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import ModeSwitch from './ModeSwitch.tsx';
-import { firstOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
+import { firstOf, tokenOf, tokenRgb } from '@odere-pro/ui-components-kit-test-kit/computed.ts';
 import { stopComponentScripts } from '../../test/component-scripts.ts';
 
 type Play = { canvasElement: HTMLElement };
@@ -9,12 +9,18 @@ type Play = { canvasElement: HTMLElement };
 const fixtures = modeSwitch.fixtures;
 const button = (root: HTMLElement) => firstOf<HTMLButtonElement>(root, '.ui-mode-switch > button');
 
+const pageMode = (): mode.Mode =>
+  mode.currentMode(
+    document.documentElement,
+    window.matchMedia('(prefers-color-scheme: light)').matches,
+  );
+
 const fakeEnv = (): mode.ModeEnv => {
   const saved = new Map<string, string>();
   return {
     root: document.createElement('div'),
     query: {
-      matches: false,
+      matches: pageMode() === 'light',
       addEventListener: () => undefined,
       removeEventListener: () => undefined,
     },
@@ -25,38 +31,45 @@ const fakeEnv = (): mode.ModeEnv => {
   };
 };
 
-const hasColours = (root: HTMLElement, fill: string | null, text: string) =>
-  waitFor(() => {
-    const style = getComputedStyle(button(root));
-    if (fill) expect(style.backgroundColor).toBe(tokenRgb(fill));
-    expect(style.color).toBe(tokenRgb(text));
-  });
+const shownIcons = (root: HTMLElement) =>
+  [...button(root).querySelectorAll('svg')].map(
+    (icon) => getComputedStyle(icon).display !== 'none',
+  );
+
+const shows = async (root: HTMLElement, current: mode.Mode) => {
+  const dark = current === 'dark';
+  await expect(button(root).getAttribute('aria-pressed')).toBe(String(dark));
+  await expect(shownIcons(root)).toEqual([dark, !dark]);
+  await waitFor(() =>
+    expect(getComputedStyle(button(root)).color).toBe(tokenRgb('--ui-color-text')),
+  );
+};
 
 const bound = async (root: HTMLElement) => {
   stopComponentScripts();
   await expect(button(root).hidden).toBe(true);
   const env = fakeEnv();
   mode.bindModeSwitches(root, env);
-  const style = getComputedStyle(button(root));
+  const { width, height } = button(root).getBoundingClientRect();
   await expect(button(root).hidden).toBe(false);
-  await expect(style.display).not.toBe('none');
-  await expect(style.minHeight).toBe('34px');
-  await expect(button(root).getAttribute('aria-pressed')).toBe('true');
-  await hasColours(root, '--ui-color-text', '--ui-color-page');
+  await expect([width, height]).toEqual([34, 34]);
+  await shows(root, pageMode());
+  await waitFor(() =>
+    expect(getComputedStyle(button(root)).backgroundColor).toBe(tokenOf('--ui-color-fill-quiet')),
+  );
   return env;
 };
 
 const switches = async (root: HTMLElement, key: string) => {
   const env = await bound(root);
+  const next = mode.nextMode(pageMode());
   await userEvent.keyboard(key);
   await expect(env.root.dataset.mode).toBeUndefined();
   button(root).focus();
   await userEvent.keyboard(key);
-  await expect(env.root.dataset.mode).toBe('light');
-  await expect(button(root).getAttribute('aria-pressed')).toBe('false');
-  await expect(button(root).textContent?.trim()).toBe('Dark mode');
-  await hasColours(root, null, '--ui-color-text');
-  await expect(button(root)).toHaveFocus();
+  await expect(env.root.dataset.mode).toBe(next);
+  await shows(root, next);
+  await expect(within(root).getByRole('button', { name: 'Dark mode' })).toHaveFocus();
 };
 
 export default {
@@ -70,7 +83,7 @@ export const Default = {
   play: async ({ canvasElement }: Play) => {
     await switches(canvasElement, 't');
     await userEvent.click(button(canvasElement));
-    await expect(button(canvasElement).getAttribute('aria-pressed')).toBe('true');
+    await shows(canvasElement, pageMode());
     await expect(getComputedStyle(button(canvasElement)).outlineColor).toBe(
       tokenRgb('--ui-color-focus'),
     );
@@ -89,10 +102,8 @@ export const Long = {
   args: fixtures.long,
   play: async ({ canvasElement }: Play) => {
     await bound(canvasElement);
-    canvasElement.style.inlineSize = '320px';
-    await expect(button(canvasElement).getBoundingClientRect().width).toBeLessThanOrEqual(320);
-    await expect(button(canvasElement).textContent?.trim()).toBe(
-      'Show the full site in the dark mode',
-    );
+    await expect(
+      within(canvasElement).getByRole('button', { name: 'Show the full site in the dark mode' }),
+    ).toBeVisible();
   },
 };

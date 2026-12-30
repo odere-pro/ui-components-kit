@@ -74,6 +74,8 @@ export const ICON_SOURCES = [
   ['checkbox_checked'],
   ['history'],
   ['subtract'],
+  ['weather_sunny'],
+  ['weather_moon'],
 ];
 
 export const SIXTEEN_PX_DRAWINGS = {

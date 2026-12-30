@@ -52,7 +52,7 @@ Each rule has an ID. "auto" means that `scripts/design-check.mjs` finds a break 
 | A-5 | The look of each part | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | A-6 | The swatch of a colour value | [agent-parts.md](../../../../docs/design/agent-parts.md) | manual |
 | M-1 | Icons | [icons.md](../../../../docs/design/icons.md) | manual |
-| M-2 | The 75 icon names | [icons.md](../../../../docs/design/icons.md) | manual |
+| M-2 | The 77 icon names | [icons.md](../../../../docs/design/icons.md) | manual |
 | M-3 | Motion | [component-rules.md](../../../../docs/design/component-rules.md) | auto: motion times and curves |
 | M-4 | Scrollbar | [component-rules.md](../../../../docs/design/component-rules.md) | manual |
 | M-5 | Reduced motion | [component-rules.md](../../../../docs/design/component-rules.md) | auto: a reduced-motion rule next to each motion |
@@ -556,6 +556,7 @@ There are 2 kinds of button. Both kinds have the same height and the same text p
 - A separate prop turns on the seal look. The variants `plain` and `chip` stay as they are.
 - A toggle is a button with 2 states. A toggle that turns something on and off has `aria-pressed`. A toggle that opens and closes a part has `aria-expanded`. No button has the 2 attributes.
 - A toggle that is on or open has an ink fill, as the checked box of K-4. Its label and its icon have the page colour. A toggle that is off or closed has the quiet fill. The closed Button of a StatusBar and the closed WorkSummary have no fill, because they are a line of text until the user points at them.
+- Exception: the `ModeSwitch` has an icon alone, and the icon shows its state. It has the quiet fill in both modes, and its icon has the text colour. S-4 of [colour.md](../../../../docs/design/colour.md) gives the icons.
 - The ink fill does not change on hover or while the user holds the button. It stays in print. In forced colours, it has the system colours of a selected text.
 - The toggles with `aria-pressed` are a chip, a `plain` Button with a pressed state and the ModeSwitch.
 - The toggles with `aria-expanded` are the buttons of a side column, a Menu, a Popover, a MultiSelect, an AppNav and a WorkSummary, and the Buttons of a StatusBar. The label of a Disclosure is a toggle too. It is a native `summary`, so the browser tells if it is open, and it has no `aria-expanded`. A field with a list, such as the Autocomplete, is not a button.
@@ -861,7 +862,7 @@ A line of a diff that holds a colour value shows the colour next to the value. S
 |---|---|
 | Set | Fluent System Icons, regular. Package `@fluentui/svg-icons`, licence `MIT` |
 | Drawing | Each line is a filled shape with round ends. Each size has its own drawing, so a thin line stays sharp |
-| Colour | The colour of its text. A quiet button uses a muted icon |
+| Colour | The colour of its text. A quiet button uses a muted icon. The `ModeSwitch` is an exception (K-1 of [components.md](../../../../docs/design/components.md)) |
 | Label | An icon alone needs a text label for a screen reader |
 
 | Size (px) | Use |
@@ -871,7 +872,7 @@ A line of a diff that holds a colour value shows the colour next to the value. S
 
 - Exception: an icon in a row of the `AppNav` is 20 px, also in a row of 34 px. The icons form a column that the eye scans.
 
-## M-2: The 75 icon names
+## M-2: The 77 icon names
 
 The name is the name in the package, at 20 px in the regular style. In the row of the search icon, the package uses the row name as the icon name. The project vocabulary does not allow that word as a code name, so the table does not repeat it.
 
@@ -881,7 +882,7 @@ The set has no 16 px drawing of share, terminal and panel bottom. At 16 px, shar
 |---|---|
 | Navigation and app | sidebar left: `panel_left` · back: `chevron_left` · forward: `chevron_right` · chat search: `chat_bubbles_question` · code: `code` · share: `share_ios` · list: `text_bullet_list_ltr` · palette: `color` · bot: `bot` · capabilities: `shapes` · message: `chat` · artifacts: `document_copy` · scheduled job: `clock_alarm` · search: the row name · pin: `pin` · filter: `filter` · home: `home` · add: `add` · cloud download: `cloud_arrow_down` · more: `more_horizontal` · plug: `plug_connected` · open menu: `chevron_down` · microphone: `mic` · send: `arrow_up` · settings: `settings` · layout: `board` · chats: `chat_multiple` · switch: `arrow_swap` · sidebar right: `panel_right` · panel bottom: `panel_bottom` · guide: `book_open` |
 | States and feedback | check: `checkmark` · some chosen: `subtract` · close: `dismiss` · warning: `warning` · error: `error_circle` · info: `info` · help: `question_circle` · loading: `spinner_ios` · notification: `alert` |
-| Actions | edit: `edit` · delete: `delete` · copy: `copy` · download: `arrow_download` · open outside: `open` · refresh: `arrow_clockwise` · run: `play` · stop: `stop` · undo: `arrow_undo` · link: `link` · show: `eye` · hide: `eye_off` · attach: `attach` · sort: `arrow_sort` · adjust: `options` |
+| Actions | edit: `edit` · delete: `delete` · copy: `copy` · download: `arrow_download` · open outside: `open` · refresh: `arrow_clockwise` · run: `play` · stop: `stop` · undo: `arrow_undo` · link: `link` · show: `eye` · hide: `eye_off` · attach: `attach` · sort: `arrow_sort` · adjust: `options` · light mode: `weather_sunny` · dark mode: `weather_moon` |
 | Objects and agents | terminal: `window_console` · file: `document` · folder: `folder` · user: `person` · lock: `lock_closed` · calendar: `calendar` · time: `clock` · branch: `branch` · database: `database` · chart: `data_bar_vertical` · sparkle: `sparkle` · tool: `wrench` · menu: `navigation` · globe: `globe` · text: `text_align_left` · parts of a total: `data_pie` · category: `tag` · structure: `organization` · tasks: `checkbox_checked` · history: `history` |
 
 ## M-3: Motion
@@ -972,7 +973,8 @@ When the system asks for less motion, these rules apply:
 - Light and dark set the CSS property `color-scheme` to their own mode, so the parts that the browser draws follow the mode. Print sets `color-scheme` to `light`.
 - When the page prints, the print values of C-8 apply, whatever `data-mode` says.
 - A picture keeps its own tones in both modes.
-- The `ModeSwitch` is a toggle with one label, such as "Dark mode". It is pressed in the dark mode and has the look of K-1 in [components.md](../../../../docs/design/components.md).
+- The `ModeSwitch` is a toggle with an icon alone. The icon shows the mode that a press gives: a sun in the dark mode, and a moon that opens to the right in the light mode. K-1 of [components.md](../../../../docs/design/components.md) has its look.
+- The `ModeSwitch` has one label for a screen reader, such as "Dark mode". It is pressed in the dark mode.
 - The one-letter shortcut of `ModeSwitch` works only while `ModeSwitch` has focus (WCAG 2.1.4).
 
 ## S-5: The screen on a phone
