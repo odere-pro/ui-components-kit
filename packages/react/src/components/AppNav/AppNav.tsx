@@ -32,6 +32,7 @@ const problemsOf = (given: ContractProps): string[] => [
 export default function AppNav({ end, ref: page, ...props }: AppNavProps) {
   const uid = useId();
   const list = partId('app-nav', 'list', uid);
+  const groupId = partId('app-nav', 'group', uid);
   const moreList = partId('app-nav', 'more', uid);
   const { root, ref } = useRoot(page);
   const { label, appName, menuLabel, moreLabel, items, ...attributes } = givenProps(
@@ -66,7 +67,7 @@ export default function AppNav({ end, ref: page, ...props }: AppNavProps) {
       )}
       <ul id={list} role="list" data-part="list">
         {appNavGroups(items).map((group, at) => {
-          const name = partId('app-nav', `group-${String(at)}`, uid);
+          const name = `${groupId}-${String(at)}`;
           return group.label === undefined ? (
             <NavLinks key={at} items={group.items} />
           ) : (

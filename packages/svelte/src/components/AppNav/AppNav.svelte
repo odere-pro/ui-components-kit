@@ -35,11 +35,12 @@
   );
   const list = partId('app-nav', 'list', uid);
   const moreList = partId('app-nav', 'more', uid);
+  const groupId = partId('app-nav', 'group', uid);
   const current = $derived(items.find((item) => item.current === true));
   const groups = $derived(
     appNavGroups(items).map((group, at) => ({
       ...group,
-      id: partId('app-nav', `group-${String(at)}`, uid),
+      id: `${groupId}-${String(at)}`,
     })),
   );
   const root = $derived(

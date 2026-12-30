@@ -11,7 +11,7 @@ import {
 } from '@odere-pro/ui-components-kit-core';
 import { chevronDown16, navigation16 } from '@odere-pro/ui-components-kit-icons';
 import Button from '../Button/Button.astro';
-import NavLink from './NavLink.astro';
+import NavLink from './parts/NavLink.astro';
 import type { HTMLAttributes } from 'astro/types';
 import { iconNamed, missingIcons } from '../../icon-named.ts';
 
@@ -25,9 +25,10 @@ const { label, appName, menuLabel, moreLabel, items, ...attributes } = given;
 const list = partId('app-nav', 'list');
 const moreList = moreLabel === undefined ? undefined : partId('app-nav', 'more');
 const current = items.find((item) => item.current === true);
+const groupId = partId('app-nav', 'group');
 const groups = appNavGroups(items).map((group, at) => ({
   ...group,
-  id: partId('app-nav', `group-${String(at)}`),
+  id: `${groupId}-${String(at)}`,
 }));
 const root = rootAttributes(
   { class: 'ui-app-nav', 'aria-label': label, 'data-part': 'root', 'data-ui-app-nav': '' },

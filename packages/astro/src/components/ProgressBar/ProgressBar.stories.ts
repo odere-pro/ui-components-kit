@@ -245,6 +245,8 @@ export const DottedStart = {
       stop();
       leavePage(main);
       landing.remove();
+      await scrollToShare(0);
+      progress.watchProgress(canvasElement, window)();
       line.textContent = 'Start';
     }
   },

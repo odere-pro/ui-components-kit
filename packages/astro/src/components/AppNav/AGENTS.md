@@ -22,9 +22,9 @@ All files of the AppNav are in this folder: the code, the example, the stories a
 |---|---|
 | `AppNav.astro` | The component. An app gets this file |
 | `AppNav.test.ts` | The tests of the HTML that it renders |
-| `NavLink.astro` | A helper of the component |
 | `example/AppNav.astro` | The example: the code to copy for a first use |
 | `example/AppNavExample.stories.ts` | Shows the example in Storybook |
+| `parts/NavLink.astro` | A helper of the component |
 | `stories/AppNav.stories.ts` | The states in Storybook, each with its check |
 | `stories/AppNavFramed.astro` | Used by the stories only |
 | `stories/AppNavFramed.stories.ts` | More cases in Storybook, each with its check |
