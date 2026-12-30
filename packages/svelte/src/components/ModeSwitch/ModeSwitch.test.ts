@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderHtml } from '../../test/render-html.ts';
 import { modeSwitch } from '@odere-pro/ui-components-kit-core';
+import { weatherMoon16, weatherSunny16 } from '@odere-pro/ui-components-kit-icons';
 import ModeSwitch from './ModeSwitch.svelte';
 import * as stories from './ModeSwitch.stories.ts';
 
@@ -9,6 +10,8 @@ const render = async (props: object | undefined) => {
   const tag = /<button[^>]*>/.exec(html)?.[0] ?? '';
   return { html, tag };
 };
+
+const drawings = (html: string) => [...html.matchAll(/ d="([^"]+)"/g)].map((match) => match[1]);
 
 describe('W21-12 ModeSwitch renders a hidden toggle with 1 label', () => {
   it('Q-10 writes the label, the pressed state and the shortcut, with the button hidden', async () => {
@@ -20,7 +23,13 @@ describe('W21-12 ModeSwitch renders a hidden toggle with 1 label', () => {
     expect(tag).toContain('aria-pressed="true"');
     expect(tag).toContain('aria-keyshortcuts="T"');
     expect(tag).toMatch(/\shidden[\s>]/);
-    expect(html).toMatch(/>\s*Dark mode\s*<\/button>/);
+    expect(html).toMatch(/<span class="ui-visually-hidden">\s*Dark mode\s*<\/span>/);
+  });
+
+  it('Q-11 writes the sun, then the moon, in a button with an icon alone', async () => {
+    const { html, tag } = await render(modeSwitch.fixtures.default);
+    expect(tag).toContain('data-icon-alone');
+    expect(drawings(html)).toEqual(drawings(weatherSunny16 + weatherMoon16));
   });
 
   it('writes the shortcut prop in capitals', async () => {

@@ -1414,3 +1414,16 @@ The owner read a list of the faults and the choices that the build found, and an
 | The lead on a tall mesh has the text colour. K-9 does not name the BarList. No rule gives the space between the Cards and the first Part of a landing area | accepted | "OK" |
 
 - S-3 of [layout.md](../design/layout.md) has the exception for the classic theme. The limit of C-5 stays for each other text.
+
+### Owner verdict on the ModeSwitch (2026-12-30)
+
+The owner sent a picture with the 2 states of the ModeSwitch: a sun on the quiet fill in the dark mode, and a moon on the quiet fill in the light mode.
+
+| Option | Verdict | Words of the owner |
+|---|---|---|
+| A button with an icon alone: a sun in the dark mode, and a moon in the light mode | want | "proper states for light dark mode switcher" |
+| The quiet fill in both modes, with the icon in the text colour | want | The picture shows it |
+
+- K-1 of [components.md](../design/components.md), S-4 of [colour.md](../design/colour.md) and M-2 of [icons.md](../design/icons.md) have the rules. The library now has 77 icons.
+- The verdict replaces 2 answers for the ModeSwitch: words only (2026-12-22), and the ink fill in the dark mode (2026-12-27).
+- The one label and `aria-pressed` of 2026-12-27 stay. The label is now only for a screen reader.

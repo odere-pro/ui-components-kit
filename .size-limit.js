@@ -26,7 +26,7 @@ const budgets = [
   files('css', 'component styles', 'packages/css/styles/{components,shared}/*.css', 51600),
   files('css', 'fonts', 'packages/css/fonts/**/*.woff2', 110000, { brotli: false }),
   code('core', 62700),
-  code('icons', 13700),
+  code('icons', 13800),
   code('icons', 400, '{ copy16 }', '1 icon'),
   code('markdown', 27700),
   code('astro', 250),

@@ -18,7 +18,7 @@ The package has 80 components. [See each one in the Storybook](https://odere-pro
 | [Disclosure](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-disclosure--default) | A short label that shows and hides 1 block of more detail in its place in the page. The text under it moves down, and nothing lies over the page. |
 | [InlineCommand](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-inlinecommand--default) | A short command of 1 line in a sentence, that the user copies with 1 press on it. For a code block, use a CopyButton. |
 | [Link](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-link--default) | A text that takes the user to another page, another site or another place on the page. For an action, use a Button. |
-| [ModeSwitch](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-modeswitch--default) | A button that changes the full page between the dark mode and the light mode. It keeps the choice for the next visit. For another setting, use a Checkbox or a Button. |
+| [ModeSwitch](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-modeswitch--default) | A button with a sun or a moon that changes the full page between the dark mode and the light mode. It keeps the choice for the next visit. For another setting, use a Checkbox or a Button. |
 | [Tabs](https://odere-pro.github.io/ui-components-kit/astro/?path=/story/components-tabs--default) | A row of names that shows 1 of several views in the same place, or that links to sister pages. For fewer rows of 1 table, use a FilterBar. |
 
 ### Forms

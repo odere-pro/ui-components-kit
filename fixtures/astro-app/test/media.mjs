@@ -30,6 +30,14 @@ export const markMore = (page) =>
       row.setAttribute('data-ui-more', 'left right');
     });
 
+export const markDarkMode = (page) =>
+  page
+    .locator('.ui-mode-switch > button')
+    .first()
+    .evaluate((button) => {
+      button.setAttribute('aria-pressed', 'true');
+    });
+
 export const markOpen = (page) =>
   page
     .locator('.ui-multi-select button[data-part="control"]')
