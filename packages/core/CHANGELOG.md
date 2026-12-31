@@ -1,5 +1,36 @@
 # @odere-pro/ui-components-kit-core
 
+## 1.1.0
+
+### Minor Changes
+
+- 64bce04: AppNav items take `count`, a small number at the end of the row. An item with `value` in place of `href` is a button, and it sends the event `chooseItem`. In the type of `items`, `href` is now optional.
+- 638b11a: A BarList can end with a total row (`total`). With `compact`, its rows are 34 px high in a container under 440 px.
+- 3c9de4f: Breadcrumbs take `inBar` for a place in a bar. They then have no space under them.
+- 86eb30a: A Composer has the slot `buttonsContent` for more buttons, such as a microphone or a Menu. An AgentAura around a button in it shows its full light. `maxLength` sets a text limit, and `limitLabel` gives the words that show under the field when the text reaches it.
+- 5378b3f: A Dialog can show content with only a close button: set `closeLabel` in place of `confirmLabel` and `cancelLabel`, which are now optional. `open` lets your page open and close it, and `wide` gives it 8 columns. In a Svelte page, use `bind:open`. If you wrote the HTML attribute `open` on a Dialog before, it now opens as a window over the page.
+- 04852f8: A Field and a Select take `labelHidden`, as a Checkbox does. The label then shows to a screen reader only. Use it where the place says what the control does, such as a cell of a table.
+- 644b4dc: A Field of the type `password` takes `showLabel`, such as "Show password". It adds a button with an eye that shows the text and hides it again. The text hides when the form is sent or reset.
+- da5cba8: A FileField sends `chooseFiles` with the files, and `dropLabel` shows a drop area around the control.
+- 1104568: A Frame takes the slots `bottom`, `status` and `phoneNav`, and the props `bottomLabel`, `bottomClosed`, `leftRail` and `rightOverlay`. It sends the event `changeSide`. A page opens and closes a side with `sideColumns.setSideOpen` of core.
+- c8b5c85: 3 parts for a site with documents. A PartNav shows a reading time for each part with `time`. A ProgressBar has its own text before the first part with `detailStart`, such as "Start" on a landing area. An AppNav puts its links in groups with `group`, such as "Guides" and "Decisions". In the top bar of a phone, each link of a PartNav has the text colour, and the focus ring of a link on 2 lines does not cover its text.
+- bedf3bc: A Markdown text can hold live parts of the page. A comment such as `<!-- slot: orders -->` on its own line gives the place, and the page gives the part for that name: a named slot in Astro, `slotContent(name)` in Svelte and React. A name with no part shows nothing.
+- bbaf482: An entry of a Menu takes `divider`, which puts a line above it, and `current`, which marks the entry that applies now with a check.
+- d15e1b2: An entry of a Menu takes `set`, the name of the set of choices that it belongs to, such as "Order". A screen reader then reads the entry as 1 choice of that set and tells if it is on. Each set has its own `current` entry, and a menu can hold sets and actions.
+- 45f9085: A ProgressBar takes `indeterminate` for work with no known end, and `stopLabel` for a button that sends `stop`. `value` is now optional, and a bar with a known end still needs it.
+- b4bdd9e: A SearchDialog keeps the marked result when more results come for the same text. A result takes `keys` and `macKeys`. The props `cutText` and `total` tell that the results are cut, and `showResults` takes the total as its fourth argument. The event `openSearch` tells that the window opened.
+- 83224a9: An item of a StatusBar takes a `title`, the `keys` and the `macKeys` of its shortcut, and the tone `working` for work that goes on.
+- fedb987: A Table can hide a second list of columns under 880 px (`middleHidden`), show rows that count less (`mutedRows`), mark 1 row (`markedRow` with `markedLabel`) and put a bar in a cell (`barColumn` with `bars`). `breakWords` breaks long words in some columns, `wrapHead` wraps the column names and `headHidden` hides the header row of a list of facts.
+  
+  The scroll box of a Table and a DataTable is a Tab stop only while it scrolls. `tableScroll.focusTable(table)` of core moves the focus to it from code.
+- 9cb8aaf: A Table can sort, choose a row, load and hide columns. `sortable` turns column names into buttons that send `changeSort`: your page sorts its values and gives `sortColumn` and `sortDirection` back. `chooseRows` sends `chooseRow`, and `currentRow` marks the row that your page shows. `loading` with `loadingLabel` keeps the old rows and says that new ones come. `narrowHidden` hides columns in a container under 440 px. The box of a Table no longer cuts the light of a working AgentAura in a cell.
+- b6a9b84: Tabs take `closeLabel`, the title of the close button of each tab.
+
+### Patch Changes
+
+- 6eeff44: The ModeSwitch shows an icon in place of its text: a sun in the dark mode, and a moon in the light mode. The fill is the same in both modes. The `label` stays required, and a screen reader reads it. The icon set has 2 new icons, `weatherSunny` and `weatherMoon`.
+- bda7ed5: Each open tab follows the mode that another tab stores. After the Back button, a page shows the stored mode and the saved side columns. The header row of a Table with `stickyHead` has the colour of a side column and of a ChatBubble, and it stays at the top edge of a Dialog and a Popover.
+
 ## 1.0.0
 
 ### Major Changes
