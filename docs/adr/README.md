@@ -47,6 +47,7 @@ Bottom line: this folder holds one record for each decision of the project. Read
 | [0033](0033-ids-of-a-text-in-react.md) | Keep the ids of 2 Markdown texts apart in React | Accepted |
 | [0034](0034-react-uses-the-images-of-astro.md) | Compare the React stories with the images of Astro | Accepted |
 | [0035](0035-light-checks-before-a-push.md) | Run only the light checks before a push | Accepted |
+| [0036](0036-webkit-tests-in-the-playwright-image.md) | Run the WebKit tests in the image of Playwright | Accepted |
 
 ## Rules for a record
 
