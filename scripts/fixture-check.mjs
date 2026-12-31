@@ -12,12 +12,13 @@ import {
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { testIn } from './fixture-browser.mjs';
 import { copyCode, copyPatterns } from './fixture-copied.mjs';
 
 const SCOPE = '@odere-pro/ui-components-kit-';
 const SOURCE = /\.(?:astro|svelte|[cm]?[jt]sx?)$/;
 const CHANGE =
-  /^(?:packages|fixtures)\/|^scripts\/fixture-(?:check|copied)\.mjs$|^pnpm-(?:lock|workspace)\.yaml$/;
+  /^(?:packages|fixtures)\/|^scripts\/fixture-(?:browser|check|copied)\.mjs$|^pnpm-(?:lock|workspace)\.yaml$/;
 const MODULE =
   /(?:^|[\s;])(import|export)\s+(type\s+)?([^;'"]*?)\s*from\s+['"](@odere-pro\/[\w.-]+)(\/[^'"]*)?['"]|(?:^|[\s;])import\s+['"](@odere-pro\/[\w.-]+)(?:\/[^'"]*)?['"]/g;
 const BROWSERS = ['chromium', 'webkit'];
@@ -202,13 +203,6 @@ function packInto(root, app) {
     renameSync(JSON.parse(out).filename, join(app, 'tarballs', tarball));
   }
   return problems;
-}
-
-function testIn(browser, app) {
-  const system = browser === 'webkit' && process.env.CI ? ['--with-deps'] : [];
-  run('pnpm', ['exec', 'playwright', 'install', ...system, '--only-shell', browser], app);
-  console.log(`fixture-check: the browser tests in ${browser}`);
-  run('pnpm', ['run', 'test'], app, { FIXTURE_BROWSER: browser });
 }
 
 async function fullCheck(root, name, keep, browsers) {

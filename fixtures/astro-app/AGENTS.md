@@ -19,7 +19,7 @@ A package can pass its own tests and still fail for a user. Examples are a file 
 3. It copies the pages of `packages/astro/examples/patterns/` and the code of the Code panel into the copy. Then it packs each package that `package.json` names to `tarballs/<name>.tgz` in the copy. `pnpm-workspace.yaml` overrides each `@odere-pro` package with its tarball, so a package that depends on another one also gets the tarball, not the registry version.
 4. It installs the app and loads each entry. Each entry must have an export, and each named import of `src/` must exist.
 5. It runs `astro check`, so the types of the packed components fit their use in the app. Then it runs `astro build` and checks `dist/index.html`.
-6. It installs each browser of `FIXTURE_BROWSERS` (`chromium` by default) for the pinned Playwright version, if the machine does not have it.
+6. It installs each browser of `FIXTURE_BROWSERS` (`chromium` by default) for the pinned Playwright version, if the machine does not have it. In CI, WebKit comes with the Docker image of Playwright ([ADR 0036](../../docs/adr/0036-webkit-tests-in-the-playwright-image.md)).
 7. It runs `node --test` in the copy, 1 time for each browser. `FIXTURE_BROWSER` tells `test/site.mjs` which one. The tests read `dist` from the disk with a Playwright route, so they need no server and no port.
 
 | Command | What it does |
